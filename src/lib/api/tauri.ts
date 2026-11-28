@@ -1054,6 +1054,23 @@ export interface DiscoveryFindingItem {
     top_trait?: string;
     best_pvalue?: number | null;
     primary_gene?: string;
+    associations?: Array<{
+      trait_name?: string | null;
+      mapped_trait?: string | null;
+      pvalue?: number | null;
+      study_accession?: string | null;
+      source_url?: string | null;
+      first_author?: string | null;
+      study_title?: string | null;
+      study_date?: string | null;
+      initial_sample_size?: string | null;
+      replication_sample_size?: string | null;
+      reported_risk_allele?: string | null;
+      risk_allele_frequency?: string | null;
+      effect_estimate_text?: string | null;
+      confidence_interval?: string | null;
+      pubmed_url?: string | null;
+    }>;
   } | null;
   pharmgkb?: {
     gene?: string;

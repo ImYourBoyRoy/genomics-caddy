@@ -203,7 +203,7 @@ describe('condition-level evidence aggregation', () => {
         association_scope: 'locus',
         best_p_value: 1e-9,
         study_accessions: ['GCST000001'],
-        evidence_summary: expect.stringContaining('keeps up to 12 strongest study records per marker'),
+        evidence_summary: expect.stringContaining('keeps up to 24 strongest study records per marker'),
       }),
       expect.objectContaining({
         label: 'Synthetic gene-level condition',
@@ -334,6 +334,29 @@ describe('condition-level evidence aggregation', () => {
       inheritance_models: ['autosomal_dominant'],
     });
     expect(summary?.plain_meaning).toBe('A biological pathway signal is present.');
+  });
+
+  it('surfaces clinically confirmed BRCA cross-site links without merging prostate marker counts', () => {
+    const summary = buildConditionEvidenceSummaries(report([marker({
+      rsid: 'PANEL_BRCA1_PATHOGENIC_VARIANTS',
+      gene: 'BRCA1',
+      variant_type: 'gene_panel',
+      evidence_tier: 'A_clinical_variant',
+      clinical_confirmation_required: true,
+    })])).find((item) => item.id === 'hereditary_breast_ovarian_cancer_clinical_route');
+    const crossLink = summary?.cross_condition_links?.[0];
+
+    expect(summary?.label).toBe('BRCA1/2 and PALB2 hereditary cancer clinical route');
+    expect(crossLink?.related_condition_ids).toContain('prostate_cancer_susceptibility_context');
+    expect(crossLink?.related_condition_labels).toContain('Prostate-cancer susceptibility context');
+    expect(crossLink?.summary).toContain('clinically confirmed');
+    expect(crossLink?.summary).toContain('consumer-array call');
+    expect(crossLink?.sources).toContainEqual(expect.objectContaining({
+      id: 'nci_br_ca_pdq',
+      url: 'https://www.cancer.gov/publications/pdq/information-summaries/genetics/brca-genes-hp-pdq',
+    }));
+    expect(summary?.coded_indicator_count).toBe(7);
+    expect(summary?.matched_indicator_count).toBe(1);
   });
 
   it('keeps uncalled authored condition members in the denominator', () => {

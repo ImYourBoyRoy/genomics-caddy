@@ -2,6 +2,7 @@ import researchTaxonomy from '../marker-packs/research_taxonomy.json';
 import type {
   GenomeWideClinVarAssociation,
   GenomeWideConditionRelevance,
+  GenomeWidePlausibility,
 } from '../types/genomics';
 import { cleanConditionName } from './plainConditionCopy';
 
@@ -37,6 +38,8 @@ export interface GenomeWideConditionGroup {
   relevance: GenomeWideConditionRelevance;
   /** Inheritance is summarized only when every record gives the same modes. */
   inheritance: string[];
+  /** The least credible plausibility among the grouped records. */
+  plausibility: GenomeWidePlausibility;
 }
 
 export interface GenomeWideRelevanceSection {
@@ -94,6 +97,40 @@ function relevanceFor(assertions: readonly GenomeWideClinVarAssociation[]): Geno
   return values.size === 1 ? [...values][0] : 'unclear';
 }
 
+const PLAUSIBILITY_ORDER: readonly GenomeWidePlausibility[] = [
+  'too_common_for_disease',
+  'implausible_homozygous_rare',
+  'frequency_unchecked',
+  'single_copy_frequency_unchecked',
+  'plausible',
+];
+
+const PLAUSIBILITY_NOTES: Record<GenomeWidePlausibility, string> = {
+  plausible: '',
+  single_copy_frequency_unchecked:
+    'How common this variant is could not be checked. One copy is shown as a possible carrier only; consumer-array calls at rare sites can be wrong.',
+  too_common_for_disease:
+    'This variant is common in the population, which does not fit a rare disease-causing change, so it is not treated as a likely match.',
+  frequency_unchecked:
+    'How common this variant is could not be checked, so it is not treated as a likely match.',
+  implausible_homozygous_rare:
+    'Two copies of a very rare variant is unusual. Consumer-array calls at rare sites are often assay errors, so treat this as unconfirmed.',
+};
+
+/** A record with no plausibility (an older report) counts as not checked, never as credible. */
+export function plausibilityOf(item: Pick<GenomeWideClinVarAssociation, 'plausibility'>): GenomeWidePlausibility {
+  return item.plausibility ?? 'frequency_unchecked';
+}
+
+export function plausibilityNote(value: GenomeWidePlausibility): string {
+  return PLAUSIBILITY_NOTES[value];
+}
+
+function plausibilityFor(assertions: readonly GenomeWideClinVarAssociation[]): GenomeWidePlausibility {
+  const present = new Set(assertions.map(plausibilityOf));
+  return PLAUSIBILITY_ORDER.find((value) => present.has(value)) ?? 'frequency_unchecked';
+}
+
 function inheritanceFor(assertions: readonly GenomeWideClinVarAssociation[]): string[] {
   const normalizedModes = assertions.map((item) =>
     [...new Set((item.inheritance ?? []).map(normalize))].sort().join('|')
@@ -148,6 +185,7 @@ export function groupGenomeWideConditionAssociations(
       existing.variantSummaryConflict ||= association.variant_summary_conflict;
       existing.relevance = relevanceFor(existing.assertions);
       existing.inheritance = inheritanceFor(existing.assertions);
+      existing.plausibility = plausibilityFor(existing.assertions);
       continue;
     }
 
@@ -166,6 +204,7 @@ export function groupGenomeWideConditionAssociations(
       unnamed,
       relevance: association.relevance ?? 'unclear',
       inheritance: association.inheritance ?? [],
+      plausibility: plausibilityOf(association),
     });
   }
 

@@ -49,20 +49,24 @@ export function buildStandardMarkdown(
   return md;
 }
 
-function renderRawGenotypeCalls(generatedReport: any): string {
-  const rows = (generatedReport?.sections || []).flatMap((section: any) =>
-    (section.markers || []).map((marker: any) => {
-      const rawCall = String(marker.user_genotype ?? '').trim() || '--';
-      const normalizedCall = String(marker.normalized_genotype ?? '').trim() || '--';
-      return `- ${section.name} | ${marker.rsid || 'marker without rsID'} | ${marker.gene || 'gene not recorded'} | raw call: ${rawCall} | normalized call: ${normalizedCall}`;
-    }),
-  );
+interface HandoffFinding {
+  sectionName: string;
+  marker: any;
+}
+
+/** Only the calls behind the findings listed in the handoff; unrelated or unevaluated calls stay local. */
+function renderRawGenotypeCalls(findings: HandoffFinding[]): string {
+  const rows = findings.map(({ sectionName, marker }) => {
+    const rawCall = String(marker.user_genotype ?? '').trim() || '--';
+    const normalizedCall = String(marker.normalized_genotype ?? '').trim() || '--';
+    return `- ${sectionName} | ${marker.rsid || 'marker without rsID'} | ${marker.gene || 'gene not recorded'} | raw call: ${rawCall} | normalized call: ${normalizedCall}`;
+  });
   return [
     `## ${aiPromptPolicy.export_disclosures.raw_genotype_section_title}`,
     '',
     aiPromptPolicy.export_disclosures.raw_genotype_notice,
     '',
-    rows.length > 0 ? rows.join('\n') : 'No evaluated genotype calls were available in this report.',
+    rows.length > 0 ? rows.join('\n') : 'No findings are listed in this handoff, so no genotype calls are included.',
     '',
   ].join('\n');
 }
@@ -81,12 +85,12 @@ export function buildClinicalHandoffMarkdown(
   generatedReport: any,
   includeTrace: boolean = false
 ): string {
-  let md = `# Genomics Caddy AI - Clinical Handoff & Biohacking Summary\n`;
-  md += `## Patient & Metadata\n`;
-  md += `* **Patient Name:** ${selectedSample ? selectedSample.name : "N/A"}\n`;
+  let md = `# Genomics Caddy — Consultation Handoff\n`;
+  md += `## Profile\n`;
+  md += `* **Profile:** ${selectedSample ? selectedSample.name : "N/A"}\n`;
   md += `* **Sex (DNA):** ${formatDisplaySex(selectedSample?.genetic_sex, "")}\n`;
-  md += `* **Date of Report:** ${new Date().toLocaleString()}\n`;
-  md += `* **Inference Model:** ${selectedModel}\n\n`;
+  md += `* **Date of report:** ${new Date().toISOString().slice(0, 10)}\n`;
+  md += `* **AI model used in the conversation:** ${selectedModel}\n\n`;
   md += `---\n\n`;
   md += `${aiPromptPolicy.export_disclosures.privacy_warning}\n\n`;
 
@@ -105,7 +109,7 @@ export function buildClinicalHandoffMarkdown(
     md += `*${aiPromptPolicy.export_disclosures.import_provenance_notice}*\n\n`;
   }
 
-  md += `## 👤 Biohacking & Health Profile (Self-Reported)\n`;
+  md += `## Self-reported health profile\n`;
   md += `* **Goals:** ${userProfile.goals || "None declared"}\n`;
   md += `* **Challenges & Symptoms:** ${userProfile.challenges || "None declared"}\n`;
   md += `* **Relevant Body Systems & Life Context:** ${userProfile.relevantBodySystems || "Not specified"}\n`;
@@ -155,16 +159,18 @@ export function buildClinicalHandoffMarkdown(
   }
   md += `---\n\n`;
 
-  md += `## 🧬 Clinical Findings Summary (Active Variants of Interest)\n`;
+  md += `## Findings to review\n`;
   
   let clinicalCount = 0;
+  const listedFindings: HandoffFinding[] = [];
   if (generatedReport) {
     for (const sec of generatedReport.sections) {
       for (const m of sec.markers) {
-        if (m.effect_count > 0 && (m.clinical_confirmation_required || m.severity_class === "high_risk" || m.severity_class === "moderate_risk")) {
+        if (m.effect_count > 0 && m.interpretation_allowed !== false && (m.clinical_confirmation_required || m.severity_class === "high_risk" || m.severity_class === "moderate_risk")) {
           clinicalCount++;
+          listedFindings.push({ sectionName: sec.name, marker: m });
           const semantics = normalizeFindingSemantics(m);
-          md += `### ⚠️ ${m.gene} (${m.rsid})\n`;
+          md += `### ${m.gene} (${m.rsid})\n`;
           md += `* **Genotype:** ${m.user_genotype} (Effect allele: ${m.effect_allele}, count: ${m.effect_count})\n`;
           md += `* **Severity Rating:** ${m.severity_class.toUpperCase().replace("_", " ")}\n`;
           md += `* **Interpretation Class:** ${interpretationClassLabel(semantics.interpretation_class)}\n`;
@@ -181,18 +187,18 @@ export function buildClinicalHandoffMarkdown(
   if (clinicalCount === 0) {
     md += `*No high-stakes or risk-associated active variants were detected in the evaluated packs.*\n\n`;
   }
-  md += `${renderRawGenotypeCalls(generatedReport)}\n`;
+  md += `${renderRawGenotypeCalls(listedFindings)}\n`;
   md += `---\n\n`;
 
-  md += `## 🤖 Frontier LLM Copy-Paste Context Bundle\n`;
-  md += `> [!TIP]\n`;
-  md += `> Copy the block below to paste directly into frontier models (Claude 3.5 Sonnet, GPT-4o, Gemini 1.5 Pro) to continue biohacking consultations outside of MCP.\n\n`;
+  md += `## Context for continuing in another AI assistant\n`;
+  md += `> Copy the block below into an AI assistant to continue this consultation. It is the instruction and evidence context that was used here.\n\n`;
   md += `\`\`\`markdown\n`;
   md += `${currentSystemPrompt}\n`;
   md += `\`\`\`\n\n`;
   md += `---\n\n`;
 
-  md += `## 💬 Consultation Conversation History\n`;
+  md += `## Consultation conversation\n`;
+  md += `> The replies below are AI-generated text. They are not findings produced by the genomics tool; check them against the findings above and the cited sources.\n\n`;
   for (const msg of messages) {
     if (msg.role === "system") {
       md += `> **System Event:** ${msg.content}\n\n`;

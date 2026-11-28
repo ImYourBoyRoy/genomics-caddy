@@ -63,6 +63,34 @@ function hasActionableEvidence(marker: EvaluatedMarker): boolean {
     || (tier.startsWith('A') && /hypersensitivity|severe toxicity|drug-specific|pathogenic|loss.of.function/.test(text));
 }
 
+const MEDICINE_RESPONSE_IMPACT = /\b(dose|dosing|drug|medicines?|medication|metaboli[sz]\w*|pharmaco\w*|enzyme (?:activity|clearance)|transporter|acetylator|statin|metformin|thiopurine|irinotecan|sensitivity to \w+|response to \w+|toxicity)\b/i;
+const MEDICINE_RESPONSE_GENES = new Set([
+  'CYP2D6', 'CYP2C9', 'CYP2C19', 'CYP2C8', 'CYP2B6', 'CYP3A4', 'CYP3A5', 'CYP4F2', 'CYP2A6', 'SLCO1B1', 'VKORC1',
+  'DPYD', 'TPMT', 'NUDT15', 'UGT1A1', 'NAT2', 'CES1', 'ABCG2', 'SLC22A1', 'SLC22A2', 'SLC47A1', 'IFNL3', 'IFNL4',
+]);
+
+/**
+ * True for markers whose own curated identity is a medicine response: a pharmacogenomic gene or star allele,
+ * or a curated impact about dosing or drug handling. A ClinPGx annotation alone does not count; disease
+ * variants such as Factor V Leiden carry one (oral-contraceptive risk) and are still disease variants.
+ */
+export function isMedicineResponseMarker(marker: EvaluatedMarker): boolean {
+  const gene = String(marker.gene || '').split(/[/\s]+/)[0].toUpperCase();
+  return /PHARMACOGENOMIC|DRUG_SAFETY/i.test(String(marker.evidence_tier || ''))
+    || MEDICINE_RESPONSE_GENES.has(gene)
+    || /\*\d+/.test(String(marker.variant_name || ''))
+    || MEDICINE_RESPONSE_IMPACT.test(String(marker.impact || ''));
+}
+
+const COMMON_ASSOCIATION_WORDING = /\b(low[- ]effect|GWAS|PRS|locus)\b/i;
+
+/** A common low-effect association (a GWAS or PRS locus) is not the gene's rare disease. */
+export function isCommonAssociationMarker(marker: EvaluatedMarker): boolean {
+  return /LOW_EFFECT/i.test(String(marker.evidence_tier || ''))
+    || COMMON_ASSOCIATION_WORDING.test(String(marker.impact || ''))
+    || COMMON_ASSOCIATION_WORDING.test(String(marker.variant_name || ''));
+}
+
 function derivedInterpretationClass(marker: EvaluatedMarker): FindingInterpretationClass {
   if (!marker.interpretation_allowed || marker.severity_class === 'no_data' || marker.severity_class === 'not_evaluated') return 'unknown';
   if (marker.effect_direction === 'protective') return 'protective_context';
@@ -88,7 +116,11 @@ export function normalizeFindingSemantics(marker: EvaluatedMarker): NormalizedFi
   const interpretationClass = authored.interpretation_class || derivedInterpretationClass(marker);
   const clinicalState = authored.clinical_state
     || (interpretationClass === 'carrier_possibility' ? 'carrier_possibility' : 'unknown');
+  // A ClinGen disease label describes the gene's rare disease. It is not the condition of a medicine-response
+  // marker (VKORC1 warfarin dosing is not "combined clotting-factor deficiency") or of a common low-effect
+  // GWAS locus (FGFR2 rs2981582 is not Apert syndrome).
   const catalogCondition = marker.clingen?.disease_label && confirmationRequired(marker)
+    && !isMedicineResponseMarker(marker) && !isCommonAssociationMarker(marker)
     ? nonEmpty(marker.clingen.disease_label)
     : null;
 

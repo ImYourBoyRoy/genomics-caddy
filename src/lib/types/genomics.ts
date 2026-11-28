@@ -275,6 +275,20 @@ export interface GwasAssociation {
   ancestry?: string | null;
   sample_size?: number | null;
   pubmed_id?: string | null;
+  first_author?: string | null;
+  study_title?: string | null;
+  study_date?: string | null;
+  initial_sample_size?: string | null;
+  replication_sample_size?: string | null;
+  mapped_trait?: string | null;
+  mapped_trait_uri?: string | null;
+  /** Catalog-reported allele string; never implies alignment to this profile. */
+  reported_risk_allele?: string | null;
+  risk_allele_frequency?: string | null;
+  effect_estimate_text?: string | null;
+  confidence_interval?: string | null;
+  source_url?: string | null;
+  pubmed_url?: string | null;
   source?: string | null;
 }
 
@@ -533,9 +547,23 @@ export interface GenomeWideClinVarAssociation {
   source_url: string;
   /** Copies of the ClinVar variant allele in the call; the bases are never serialized. */
   alt_allele_copies: number;
+  /**
+   * Whether the call is credible given how common the variant is. Reports made before
+   * this field existed omit it, which is treated as "not checked".
+   */
+  plausibility?: GenomeWidePlausibility;
+  /** Global frequency of the variant allele when it was checked. */
+  allele_frequency?: number;
   inheritance?: string[];
   relevance: GenomeWideConditionRelevance;
 }
+
+export type GenomeWidePlausibility =
+  | 'plausible'
+  | 'single_copy_frequency_unchecked'
+  | 'frequency_unchecked'
+  | 'implausible_homozygous_rare'
+  | 'too_common_for_disease';
 
 export type GenomeWideConditionRelevance = 'may_be_relevant' | 'carrier' | 'unclear';
 

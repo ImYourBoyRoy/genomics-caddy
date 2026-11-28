@@ -1,0 +1,462 @@
+// ./src/lib/utils/clinicianSummary.ts
+import type { EvaluatedMarker, GeneratedReport, GenomeSample } from '../types/genomics';
+import { deriveActionablePlan, type LabTest } from './actionabilityEngine';
+import { getTierInfo } from './evidence';
+import { formatDisplaySex } from './uiLabels';
+import { isCommonAssociationMarker, isMedicineResponseMarker } from './findingSemantics';
+import { countTiers, markerTier, tierEntries } from './exportTiers';
+import { groupGenomeWideConditionAssociations } from './genomewideConditionDiscovery';
+import { yourCopiesLabel } from './plainConditionCopy';
+
+/**
+ * Deterministic, tool-generated lead summary for the clinician handoff.
+ *
+ * One model feeds both the Markdown export and the printable clinician sheet so
+ * the two never disagree. Every row names the matched marker it is based on; no
+ * row is produced from catalog presence alone, and nothing here is model output.
+ */
+
+export const CLINICIAN_PRIORITY_LIMIT = 10;
+export const CLINICIAN_TEST_LIMIT = 8;
+
+export interface ClinicianPriorityFinding {
+  gene: string;
+  rsid: string;
+  topic: string;
+  evidence: string;
+  confirmation: string;
+  limit: string;
+}
+
+export interface ClinicianTestRow {
+  name: string;
+  reason: string;
+  basis: string;
+}
+
+export interface ClinicianPgxRow {
+  label: string;
+  status: string;
+  callable: string;
+  /** Components with no usable call: absent from the file, uncallable, or blocked. */
+  unavailable: string;
+}
+
+export interface ClinicianClinVarRow {
+  gene: string;
+  rsid: string;
+  /** Named conditions only (unnamed lab records are left to the detailed handoff). */
+  conditions: string;
+  copies: string;
+  /** ClinVar's classification and the strongest review status among the matched records. */
+  classification: string;
+}
+
+export interface ClinicianContextRow {
+  label: string;
+  value: string;
+}
+
+export interface ClinicianSummary {
+  profileName: string;
+  sexLabel: string;
+  generatedAt: string;
+  dataLine: string;
+  counts: {
+    evaluated: number;
+    priority: number;
+    notEvaluated: number;
+    notOnArray: number;
+    pgxIncomplete: number;
+    clinvar: number;
+  };
+  priority: ClinicianPriorityFinding[];
+  priorityOverflow: number;
+  clinvar: ClinicianClinVarRow[];
+  clinvarOverflow: number;
+  tests: ClinicianTestRow[];
+  testsOverflow: number;
+  pgx: ClinicianPgxRow[];
+  context: ClinicianContextRow[];
+  readingGuide: string[];
+}
+
+export interface ClinicianSummaryInput {
+  report: GeneratedReport;
+  sample: GenomeSample;
+  /** Already-labelled, self-reported context lines; empty placeholders are dropped here. */
+  contextLines: readonly string[];
+}
+
+const READING_GUIDE = [
+  'A consumer-array call is an observation, not a diagnosis. Common variants are probabilistic context.',
+  '“Not evaluated” means no scored conclusion was produced; it is not a negative result.',
+  'In the detailed clinician handoff, every finding names its evidence tier, allele and assay limits, and source IDs.',
+  'Nothing in this document recommends starting, stopping, or changing a medication.',
+];
+
+const PGX_STATUS_LABELS: Record<string, string> = {
+  incomplete: 'Incomplete',
+  component_coverage_only: 'Components called; phenotype needs clinical interpretation',
+  not_observed: 'No component observed',
+};
+
+// Only a curator-confirmed large effect (high_risk) or a confirmation request leads the summary. Common
+// variants (moderate_risk, low_risk) are individually small and are listed in the detailed handoff.
+const PRIORITY_RANK: Record<string, number> = {
+  high_risk: 1,
+  confirmation_required: 2,
+};
+
+/** A finding is "priority" when it is notable and asks for clinical confirmation or has a confirmed large effect. */
+export function isPriorityMarker(marker: EvaluatedMarker): boolean {
+  if (markerTier(marker) !== 'notable') return false;
+  return Boolean(marker.clinical_confirmation_required) || marker.severity_class in PRIORITY_RANK;
+}
+
+/**
+ * Disease-variant findings with clinical-grade (tier A) evidence that ask for a confirmation test lead; a homozygous common GWAS
+ * allele (high_risk) comes next, then medicine-response and moderate findings. Without this a profile
+ * with ten common risk-allele pairs would push a pathogenic variant out of the short "review first" list.
+ */
+function priorityRank(marker: EvaluatedMarker): number {
+  const asksConfirmation = marker.clinical_confirmation_required === true || marker.severity_class === 'confirmation_required';
+  const clinicalEvidence = tierRank(marker) === 0;
+  if (asksConfirmation && clinicalEvidence && !isMedicineResponseMarker(marker) && !isCommonAssociationMarker(marker)) return 0;
+  return PRIORITY_RANK[marker.severity_class] ?? 4;
+}
+
+/** A (guideline) before B before C...; unknown tiers last. */
+function tierRank(marker: EvaluatedMarker): number {
+  const code = String(marker.evidence_tier || '').trim().toUpperCase().charCodeAt(0);
+  return code >= 65 && code <= 69 ? code - 65 : 9;
+}
+
+function cleanText(value: unknown, fallback = ''): string {
+  const text = String(value ?? '').replace(/\s+/g, ' ').trim();
+  return text || fallback;
+}
+
+function dataLineFor(report: GeneratedReport): string {
+  const provenance = report.import_provenance;
+  if (!provenance) {
+    return 'Import provenance was not recorded; confirm genome build and strand before relying on any call.';
+  }
+  const d = provenance.diagnostics;
+  const source = [...new Set([cleanText(d.vendor, 'Unknown vendor'), cleanText(d.format, '')].filter(Boolean))].join(' ');
+  return [
+    `${source} file`,
+    `build ${cleanText(d.source_build, 'not recorded')}`,
+    `allele orientation: ${cleanText(d.allele_orientation, 'not recorded')}`,
+    `${provenance.liftover_mapped_rows} rows lifted over, ${provenance.liftover_unmapped_rows} unmapped`,
+  ].join(' · ');
+}
+
+function confirmationFor(marker: EvaluatedMarker): string {
+  if (marker.confirm_with.length > 0) return marker.confirm_with.map((item) => cleanText(item)).join('; ');
+  return 'Validated clinical genotyping before any decision';
+}
+
+function limitFor(marker: EvaluatedMarker): string {
+  const first = marker.do_not_claim.map((item) => cleanText(item)).find(Boolean);
+  return first || 'Not a diagnosis';
+}
+
+function splitList(value: string): string[] {
+  return value.split(';').map((item) => item.trim()).filter(Boolean);
+}
+
+const MAX_CONFIRMATIONS = 3;
+
+function comparable(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, '').replace(/s$/, '');
+}
+
+/** Adds an item unless it repeats (or is contained in) one already listed. */
+function addDistinct(list: string[], item: string): void {
+  const key = comparable(item);
+  if (!key) return;
+  const index = list.findIndex((known) => {
+    const other = comparable(known);
+    return other.includes(key) || key.includes(other);
+  });
+  if (index === -1) {
+    list.push(item);
+  } else if (comparable(list[index]).length < key.length) {
+    list[index] = item; // keep the more specific wording
+  }
+}
+
+function summarizeConfirmations(items: string[]): string {
+  if (items.length <= MAX_CONFIRMATIONS) return items.join('; ');
+  return `${items.slice(0, MAX_CONFIRMATIONS).join('; ')} (+${items.length - MAX_CONFIRMATIONS} more in the clinician handoff)`;
+}
+
+/**
+ * One row per marker. A marker that appears in several packs is merged: the most
+ * actionable class decides the order, and distinct confirmations are combined.
+ */
+function priorityFindings(report: GeneratedReport): { rows: ClinicianPriorityFinding[]; total: number } {
+  const markers = report.sections.flatMap((section) => section.markers).filter(isPriorityMarker);
+  const sorted = markers
+    .map((marker, index) => ({ marker, index }))
+    .sort((a, b) => priorityRank(a.marker) - priorityRank(b.marker) || tierRank(a.marker) - tierRank(b.marker) || a.index - b.index)
+    .map(({ marker }) => marker);
+
+  const merged = new Map<string, ClinicianPriorityFinding & { confirmations: string[] }>();
+  for (const marker of sorted) {
+    const key = `${cleanText(marker.gene)}|${cleanText(marker.rsid)}`;
+    const confirmations = splitList(confirmationFor(marker));
+    const existing = merged.get(key);
+    if (existing) {
+      for (const item of confirmations) addDistinct(existing.confirmations, item);
+      continue;
+    }
+    merged.set(key, {
+      gene: cleanText(marker.gene, 'Gene not recorded'),
+      rsid: cleanText(marker.rsid, 'no rsID'),
+      topic: cleanText(marker.variant_name, cleanText(marker.gene, 'Marker')),
+      evidence: getTierInfo(marker.evidence_tier).label,
+      confirmation: '',
+      limit: limitFor(marker),
+      confirmations: confirmations.reduce<string[]>((list, item) => { addDistinct(list, item); return list; }, []),
+    });
+  }
+  const all = [...merged.values()].map(({ confirmations, ...row }) => ({ ...row, confirmation: summarizeConfirmations(confirmations) }));
+  return { rows: all.slice(0, CLINICIAN_PRIORITY_LIMIT), total: all.length };
+}
+
+const CLINVAR_LIMIT = 5;
+const CLINVAR_REVIEW_RANK: Array<[RegExp, number]> = [
+  [/practice guideline/i, 0],
+  [/expert panel/i, 1],
+  [/multiple submitters/i, 2],
+  [/single submitter/i, 3],
+];
+
+function reviewRank(status: string): number {
+  return CLINVAR_REVIEW_RANK.find(([pattern]) => pattern.test(status))?.[1] ?? 4;
+}
+
+/** ClinVar matches the engine says may be relevant after the population-frequency guard; one row per variant. */
+function clinvarFindings(report: GeneratedReport): { rows: ClinicianClinVarRow[]; total: number } {
+  const groups = groupGenomeWideConditionAssociations(report.genomewide_clinvar?.associations ?? [])
+    .filter((group) => group.relevance === 'may_be_relevant' && !group.unnamed);
+  const byVariant = new Map<string, typeof groups>();
+  for (const group of groups) byVariant.set(group.rsid, [...(byVariant.get(group.rsid) ?? []), group]);
+  const rows = [...byVariant.values()].map((variantGroups) => {
+    const first = variantGroups[0];
+    const names = [...new Set(variantGroups.map((group) => cleanText(group.condition)))];
+    const assertions = variantGroups.flatMap((group) => group.assertions);
+    const best = [...assertions].sort((a, b) => reviewRank(a.review_status) - reviewRank(b.review_status))[0];
+    return {
+      gene: cleanText(first.geneSymbol, 'Gene not recorded'),
+      rsid: cleanText(first.rsid),
+      conditions: names.length > 2 ? `${names.slice(0, 2).join('; ')} (+${names.length - 2} more)` : names.join('; '),
+      copies: yourCopiesLabel(first.copyCount),
+      classification: [cleanText(best?.clinical_significance), cleanText(best?.review_status)].filter(Boolean).join(' · '),
+    };
+  });
+  return { rows: rows.slice(0, CLINVAR_LIMIT), total: rows.length };
+}
+
+const URGENCY_RANK: Record<LabTest['urgency'], number> = { urgent: 1, consider: 2, routine: 3 };
+const TIER_RANK: Record<LabTest['tier'], number> = { counselor: 1, discuss: 2, optional: 3 };
+
+const PGX_TEST_NAME = /^clinical pgx\b/i;
+const MAX_GENES_IN_REASON = 4;
+
+/** "DNA-linked A/B/C/D/E/F pathway" → "DNA-linked A/B/C/D (+2 more) pathway". */
+export function shortenGeneList(reason: string): string {
+  return reason.replace(/\b([A-Z0-9]{2,}(?:\/[A-Z0-9]{2,}){4,})\b/g, (match) => {
+    const genes = match.split('/');
+    return `${genes.slice(0, MAX_GENES_IN_REASON).join('/')} (+${genes.length - MAX_GENES_IN_REASON} more)`;
+  });
+}
+
+function testRows(tests: readonly LabTest[]): { rows: ClinicianTestRow[]; total: number } {
+  // The resource defines several wordings of "clinical PGx testing"; one request covers them all.
+  const pgx = tests.filter((test) => PGX_TEST_NAME.test(test.name));
+  const others = tests.filter((test) => !PGX_TEST_NAME.test(test.name));
+  const merged: LabTest[] = [...others];
+  if (pgx.length > 0) {
+    const genes = [...new Set(pgx.flatMap((test) => test.basis_genes))];
+    merged.push({
+      ...pgx[0],
+      name: 'Clinical pharmacogenomic (PGx) testing',
+      reason: `DNA-linked ${genes.slice(0, MAX_GENES_IN_REASON).join('/')}${genes.length > MAX_GENES_IN_REASON ? ` (+${genes.length - MAX_GENES_IN_REASON} more)` : ''} pathways`,
+      basis_genes: genes,
+      basis_marker_ids: [...new Set(pgx.flatMap((test) => test.basis_marker_ids))],
+    });
+  }
+  const sorted = merged.sort((a, b) =>
+    TIER_RANK[a.tier] - TIER_RANK[b.tier]
+    || URGENCY_RANK[a.urgency] - URGENCY_RANK[b.urgency]
+    || a.name.localeCompare(b.name));
+  const rows = sorted.slice(0, CLINICIAN_TEST_LIMIT).map((test) => ({
+    name: cleanText(test.name),
+    reason: shortenGeneList(cleanText(test.reason, cleanText(test.purpose))),
+    basis: [...test.basis_marker_ids, ...test.basis_genes].filter(Boolean).slice(0, 4).join(', ') || 'matched marker',
+  }));
+  return { rows, total: sorted.length };
+}
+
+const EMPTY_CONTEXT = /^(none recorded|not specified|not recorded|none|n\/a)$/i;
+
+/** Splits "- Label: value" lines and drops placeholders so the clinician sees only what was reported. */
+export function reportedContextRows(lines: readonly string[]): ClinicianContextRow[] {
+  const rows: ClinicianContextRow[] = [];
+  for (const line of lines) {
+    const match = /^-\s*(.+?):\s*(.*)$/.exec(line.trim());
+    if (!match) continue;
+    const value = cleanText(match[2]);
+    if (!value || EMPTY_CONTEXT.test(value)) continue;
+    rows.push({ label: cleanText(match[1]), value });
+  }
+  return rows;
+}
+
+export function buildClinicianSummary(input: ClinicianSummaryInput): ClinicianSummary {
+  const { report, sample } = input;
+  const tiers = countTiers(tierEntries(report.sections));
+  const priority = priorityFindings(report);
+  const clinvar = clinvarFindings(report);
+  const plan = deriveActionablePlan(report);
+  const tests = testRows(plan.labTests);
+  const coverage = plan.pgxGuidance.componentCoverage.filter((pathway) => pathway.status !== 'not_observed');
+
+  return {
+    profileName: cleanText(sample.name, 'Unnamed profile'),
+    sexLabel: formatDisplaySex(sample.genetic_sex, ''),
+    generatedAt: cleanText(report.generated_at),
+    dataLine: dataLineFor(report),
+    counts: {
+      evaluated: tiers.notable + tiers.quiet,
+      priority: priority.total,
+      notEvaluated: tiers.not_evaluated,
+      notOnArray: tiers.no_data,
+      pgxIncomplete: coverage.filter((pathway) => pathway.status === 'incomplete').length,
+      clinvar: clinvar.total,
+    },
+    priority: priority.rows,
+    priorityOverflow: Math.max(0, priority.total - priority.rows.length),
+    clinvar: clinvar.rows,
+    clinvarOverflow: Math.max(0, clinvar.total - clinvar.rows.length),
+    tests: tests.rows,
+    testsOverflow: Math.max(0, tests.total - tests.rows.length),
+    pgx: coverage.map((pathway) => ({
+      label: cleanText(pathway.label),
+      status: PGX_STATUS_LABELS[pathway.status] ?? cleanText(pathway.status),
+      callable: pathway.callable_marker_ids.join(', ') || 'none',
+      unavailable: [...new Set([
+        ...pathway.not_present_marker_ids,
+        ...pathway.blocked_marker_ids,
+        ...pathway.not_callable_marker_ids,
+        ...pathway.missing_from_report_marker_ids,
+      ])].join(', ') || 'none',
+    })),
+    context: reportedContextRows(input.contextLines),
+    readingGuide: READING_GUIDE,
+  };
+}
+
+/** Shared wording so the Markdown export and the printable sheet never drift. */
+export const CLINICIAN_EMPTY_PRIORITY = 'No evaluated finding in this report was flagged for priority confirmation.';
+export const CLINICIAN_PGX_LIMIT = 'An array call cannot assign a star allele, metabolizer phenotype, or dose. A validated clinical PGx result is required before any medication decision.';
+export const CLINICIAN_CLINVAR_NOTE = 'ClinVar lists these exact variants as pathogenic, and the population-frequency check found the call credible. A consumer array can mis-call rare variants: confirm with a clinical test before any decision.';
+
+export function clinicianClinvarOverflowText(summary: ClinicianSummary): string {
+  const n = summary.clinvarOverflow;
+  return n > 0 ? `${n} more ClinVar ${n === 1 ? 'variant is' : 'variants are'} listed in the clinician handoff.` : '';
+}
+
+export const CLINICIAN_EMPTY_PGX = 'No curated pharmacogenomic pathway had a component in this report.';
+export const CLINICIAN_EMPTY_TESTS = 'No DNA-linked follow-up tests were generated.';
+
+export function clinicianPriorityOverflowText(summary: ClinicianSummary): string {
+  const n = summary.priorityOverflow;
+  if (n <= 0) return '';
+  return `${n} more flagged ${n === 1 ? 'finding is' : 'findings are'} listed in the clinician handoff.`;
+}
+
+export function clinicianTestsFootnote(summary: ClinicianSummary): string {
+  return summary.testsOverflow > 0
+    ? `${summary.testsOverflow} more in the clinician handoff's request list. These are discussion prompts, not orders.`
+    : 'These are discussion prompts, not orders.';
+}
+
+export function clinicianAtAGlance(summary: ClinicianSummary): string {
+  const { counts } = summary;
+  const clinvar = counts.clinvar > 0 ? ` · ${counts.clinvar} ClinVar ${counts.clinvar === 1 ? 'variant' : 'variants'} to confirm` : '';
+  return `${counts.evaluated} evaluated findings · ${counts.priority} to review first${clinvar} · ${counts.notEvaluated} not evaluated · ${counts.notOnArray} not on this file · ${counts.pgxIncomplete} PGx ${counts.pgxIncomplete === 1 ? 'pathway' : 'pathways'} with incomplete coverage`;
+}
+
+function cell(value: string): string {
+  return value.replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
+}
+
+function table(header: string[], rows: string[][]): string[] {
+  return [
+    `| ${header.join(' | ')} |`,
+    `| ${header.map(() => '---').join(' | ')} |`,
+    ...rows.map((row) => `| ${row.map(cell).join(' | ')} |`),
+  ];
+}
+
+/** Markdown for the lead summary: scannable in under a minute, details follow below it. */
+export function renderClinicianSummaryMarkdown(summary: ClinicianSummary): string[] {
+  const lines: string[] = [
+    '## Summary for the clinician',
+    '',
+    `- **Data:** ${summary.dataLine}`,
+    `- **At a glance:** ${clinicianAtAGlance(summary)}`,
+    '',
+    '### Review first',
+    '',
+  ];
+
+  if (summary.priority.length === 0) {
+    lines.push(CLINICIAN_EMPTY_PRIORITY);
+  } else {
+    lines.push(...table(
+      ['Gene', 'Marker', 'Topic', 'Evidence', 'Suggested confirmation', 'Do not claim'],
+      summary.priority.map((row) => [row.gene, row.rsid, row.topic, row.evidence, row.confirmation, row.limit]),
+    ));
+    if (summary.priorityOverflow > 0) lines.push('', clinicianPriorityOverflowText(summary));
+  }
+
+  if (summary.clinvar.length > 0) {
+    lines.push('', '### ClinVar variants to confirm', '', ...table(
+      ['Gene', 'Marker', 'Condition', 'Copies', 'ClinVar classification'],
+      summary.clinvar.map((row) => [row.gene, row.rsid, row.conditions, row.copies, row.classification]),
+    ), '', CLINICIAN_CLINVAR_NOTE);
+    if (summary.clinvarOverflow > 0) lines.push('', clinicianClinvarOverflowText(summary));
+  }
+
+  lines.push('', '### Medication-relevant pharmacogenomics', '');
+  if (summary.pgx.length === 0) {
+    lines.push(CLINICIAN_EMPTY_PGX);
+  } else {
+    lines.push(...table(
+      ['Pathway', 'Coverage', 'Callable components', 'No usable call'],
+      summary.pgx.map((row) => [row.label, row.status, row.callable, row.unavailable]),
+    ));
+    lines.push('', CLINICIAN_PGX_LIMIT);
+  }
+
+  lines.push('', '### Suggested follow-up for discussion', '');
+  if (summary.tests.length === 0) {
+    lines.push(CLINICIAN_EMPTY_TESTS);
+  } else {
+    lines.push(...summary.tests.map((test) => `- **${test.name}** — ${test.reason} _(basis: ${test.basis})_`));
+    lines.push('', clinicianTestsFootnote(summary));
+  }
+
+  if (summary.context.length > 0) {
+    lines.push('', '### Reported by the patient', '');
+    lines.push(...summary.context.map((row) => `- ${row.label}: ${row.value}`));
+  }
+
+  lines.push('', '### How to read this document', '', ...summary.readingGuide.map((item) => `- ${item}`));
+  return lines;
+}

@@ -21,12 +21,11 @@ import aiPromptPolicy from "../marker-packs/ai_prompt_policy.json";
 import consultationModes from "../marker-packs/consultation_modes.json";
 import { buildVectorResearchBlock, type VectorSearchMeta } from "./qdrantRag";
 import { markerPacksStore } from "./markerPacksState.svelte";
-import { buildSupportResourceContext } from "./supportResourceContext";
+import { buildSupportResourceContext, exactHairMarkerIdsFromEvidence } from "./supportResourceContext";
 import {
   buildCatalogAssociationSummaries,
   buildConditionCoverageSummaries,
   buildConditionEvidenceSummaries,
-  getConditionCoverageGaps,
 } from './conditionEvidence';
 import { getLaypersonTranslation, getSimpleFindingCopy, type LaypersonTranslation } from "./layperson";
 import { normalizeFindingSemantics } from './findingSemantics';
@@ -224,6 +223,8 @@ export function buildMarkerPayload(
     gene: m.gene,
     variant_name: m.variant_name || undefined,
     variant_type: m.variant_type || undefined,
+    source_build: m.source_build || undefined,
+    expected_plus_alleles: m.expected_plus_alleles || undefined,
     callability_policy: callabilityPolicyForVariantType(m.variant_type),
     callability_state: m.callability_state || callabilityStateForResult(m.variant_type, m.assertion_status),
     orientation_state: m.orientation_state || orientationStateForResult(m.assertion_status, m.requires_orientation_verification),
@@ -322,8 +323,20 @@ export function buildSystemPrompt(params: PromptBuildParams): string {
     : sectionsData
       .map((section) => section.pack_id)
       .filter((packId): packId is string => typeof packId === "string");
+  const supportFindings = sectionsData.flatMap((section) => section.findings).filter((finding) => (
+    (finding.effect_count ?? 0) > 0
+      || ['high_risk', 'moderate_risk', 'low_risk', 'confirmation_required', 'context_dependent'].includes(finding.severity)
+  ));
+  const conditionEvidence = buildConditionEvidenceSummaries(generatedReport);
+  const matchedConditionIds = new Set(conditionEvidence.map((summary) => summary.id));
+  const conditionCoverage = buildConditionCoverageSummaries(generatedReport)
+    .filter((summary) => matchedConditionIds.has(summary.id));
   const supportResources = buildSupportResourceContext({
     packIds: supportPackIds,
+    matchedConditionIds: [...matchedConditionIds],
+    matchedGenes: [...new Set(supportFindings.map((finding) => finding.gene).filter(Boolean))],
+    matchedMarkerIds: [...new Set(supportFindings.flatMap((finding) => [finding.link_id, finding.rsid]).filter(Boolean))],
+    matchedHairMarkerIds: exactHairMarkerIdsFromEvidence(supportFindings),
     consultationMode,
     reproductiveContext: sharedReproductiveContext,
     personalSafetyContext: sharedPersonalSafetyContext,
@@ -339,10 +352,7 @@ export function buildSystemPrompt(params: PromptBuildParams): string {
         ].join(' ')
       : undefined,
   });
-  const conditionEvidence = buildConditionEvidenceSummaries(generatedReport);
   const catalogAssociations = buildCatalogAssociationSummaries(generatedReport);
-  const conditionCoverage = buildConditionCoverageSummaries(generatedReport);
-  const conditionCoverageGaps = getConditionCoverageGaps();
 
   // --- Construct Payload JSON ---
   let payloadContext: any = {};
@@ -366,7 +376,6 @@ export function buildSystemPrompt(params: PromptBuildParams): string {
         condition_evidence: omitHeavyContext ? undefined : conditionEvidence,
         catalog_associations: omitHeavyContext ? undefined : catalogAssociations,
         condition_coverage: omitHeavyContext ? undefined : conditionCoverage,
-        condition_coverage_gaps: omitHeavyContext ? undefined : conditionCoverageGaps,
         // Full raw reports routinely exceed ChatGPT's instructions cap; keep
         // them for local Ollama developer mode only.
         raw_report: omitHeavyContext ? undefined : generatedReport,
@@ -412,7 +421,8 @@ export function buildSystemPrompt(params: PromptBuildParams): string {
         condition_evidence: omitHeavyContext ? undefined : conditionEvidence,
         catalog_associations: omitHeavyContext ? undefined : catalogAssociations,
         condition_coverage: omitHeavyContext ? undefined : conditionCoverage,
-        condition_coverage_gaps: omitHeavyContext ? undefined : conditionCoverageGaps,
+        // Catalog-wide gaps are not personal findings. Keep them out of normal
+        // consultations; the explicit developer raw export retains them above.
         sections: sectionsData,
         context_budget: omitHeavyContext || maxFindings != null
           ? {

@@ -8,6 +8,7 @@ describe('support resource context', () => {
   it('selects reproductive phenotype and lab resources without inventing a diagnosis', () => {
     const context = buildSupportResourceContext({
       packIds: ['hormones_reproductive'],
+      matchedConditionIds: ['pmdd_steroid_sensitivity', 'eds_spectrum_connective_tissue'],
       consultationMode: 'hormones_reproductive',
       reproductiveContext: 'menstrual_cycle',
     });
@@ -27,7 +28,7 @@ describe('support resource context', () => {
     expect(context.supplement_safety.rules.some((rule) => rule.id === 'b12_status')).toBe(true);
     expect(context.supplement_safety.rules.find((rule) => rule.id === 'b12_status')?.sources).toContain('nih_ods_b12');
     expect(context.supplement_safety.rules.find((rule) => rule.id === 'vitamin_b6')?.sources).toContain('nih_ods_vitamin_b6');
-    expect(context.food_safety.profile_minimum_required.length).toBeGreaterThan(0);
+    expect(context.food_safety.profile_minimum_required?.length).toBeGreaterThan(0);
     expect(context.food_safety.profile_routes.allergies_confirmed.fish).toContain('RULE_ALLERGY_MAJOR_FOOD_STRICT_AVOIDANCE');
     expect(context.food_safety.context_routes.menstrual_cycle).toContain('RULE_LOW_IRON_OR_ANEMIA_CONTEXT');
     expect(context.food_safety.profile_notes.confirmed_allergies).toContain('not a genetic finding');
@@ -177,6 +178,9 @@ describe('support resource context', () => {
     expect(context.cycle_support.source_registry.cdc_medicine_pregnancy).toBeDefined();
     expect(context.cycle_support.source_registry.ncbi_lactmed).toBeDefined();
     expect(context.safety_guardrails.some((rule) => rule.id === 'PREGNANCY_LACTATION_MEDICATION_REVIEW_NOT_IN_DNA')).toBe(true);
+    expect(context.phenotype_prompts.some((domain) => domain.id === 'pregnancy_response_history')).toBe(true);
+    expect(context.cycle_support.source_registry.acog_perinatal_mental_health_screening).toBeDefined();
+    expect(context.cycle_support.source_registry.acog_gestational_diabetes).toBeDefined();
   });
 
   it('includes rare clinical-panel routes and their registered sources', () => {
@@ -210,15 +214,15 @@ describe('support resource context', () => {
     expect(context.cycle_support.source_registry.gene_reviews_alpha1_antitrypsin).toBeDefined();
     expect(context.cycle_support.source_registry.gene_reviews_wilson).toBeDefined();
     expect(context.cycle_support.source_registry.gene_reviews_riboflavin_transport).toBeDefined();
-    expect(context.allergy_sensitivity.dna_contexts.map((context) => context.id)).toEqual(expect.arrayContaining([
+    expect(context.allergy_sensitivity?.dna_contexts.map((context) => context.id)).toEqual(expect.arrayContaining([
       'atopy_ige',
       'food_allergy_context',
       'inhalant_atopy',
     ]));
-    expect(context.allergy_sensitivity.exposure_checklists.find((group) => group.id === 'foods')?.items.map((item) => item.label))
+    expect(context.allergy_sensitivity?.exposure_checklists.find((group) => group.id === 'foods')?.items.map((item) => item.label))
       .toEqual(expect.arrayContaining(['Peanut', 'Tree nuts', 'Sesame']));
-    expect(context.allergy_sensitivity.source_registry.fda_major_food_allergens).toBeDefined();
-    expect(context.allergy_sensitivity.source_registry.fda_pharmacogenomic_biomarkers).toBeDefined();
+    expect(context.allergy_sensitivity?.source_registry.fda_major_food_allergens).toBeDefined();
+    expect(context.allergy_sensitivity?.source_registry.fda_pharmacogenomic_biomarkers).toBeDefined();
   });
 
   it('routes preconception and fertility context across body and partner factors', () => {
@@ -322,6 +326,29 @@ describe('support resource context', () => {
     expect(context.context_routing.profile_context_ids).toEqual(['androgen_reproductive']);
   });
 
+  it('routes EBV and congenital-history goals to bounded clinical context prompts', () => {
+    const ebv = buildSupportResourceContext({
+      packIds: [],
+      consultationMode: 'general',
+      profileContext: 'I want to understand Epstein-Barr virus and possible reactivation.',
+    });
+    const congenital = buildSupportResourceContext({
+      packIds: [],
+      consultationMode: 'general',
+      profileContext: 'There is a family history of congenital disorder; ask about carrier screening.',
+    });
+
+    expect(ebv.phenotype_prompts.some((domain) => domain.id === 'infectious_host_response')).toBe(true);
+    expect(ebv.context_routing.profile_category_ids).toContain('infectious_host_response');
+    expect(ebv.cycle_support.source_registry.cdc_ebv_lab_testing).toBeDefined();
+    expect(ebv.cycle_support.source_registry.ebv_host_control_gwas_2026).toBeDefined();
+    expect(congenital.phenotype_prompts.some((domain) => domain.id === 'congenital_conditions')).toBe(true);
+    expect(congenital.context_routing.profile_category_ids).toContain('congenital_conditions');
+    expect(congenital.cycle_support.source_registry.acmg_carrier_screening_2021).toBeDefined();
+    expect(congenital.phenotype_prompts.find((domain) => domain.id === 'congenital_conditions')?.questions.join(' '))
+      .toContain('consumer SNP file is not a comprehensive carrier screen');
+  });
+
   it('lets an explicit context override a conflicting profile-text route', () => {
     const context = buildSupportResourceContext({
       packIds: [],
@@ -372,11 +399,11 @@ describe('support resource context', () => {
     expect(hlaPhenytoinRule?.marker_ids).toContain('HLA-B*15:02');
     expect(context.food_safety.priority_order[1]).toContain('medication');
     expect(context.supplement_safety.do_not_do.some((item) => item.includes('common SNP'))).toBe(true);
-    expect(context.food_safety.nutrient_matrix.length).toBeGreaterThan(0);
-    expect(context.pgx_diplotype.relevant_genes.some((gene) => gene.id === 'CYP2D6')).toBe(true);
-    expect(context.pgx_diplotype.relevant_genes.some((gene) => gene.id === 'TPMT_NUDT15')).toBe(true);
-    expect(context.pgx_diplotype.source_registry.cpic_clopidogrel_2022).toBeDefined();
-    expect(context.pgx_diplotype.policy.display_rule).toContain('never assign');
+    expect(context.food_safety.nutrient_matrix?.length).toBeGreaterThan(0);
+    expect(context.pgx_diplotype?.relevant_genes.some((gene) => gene.id === 'CYP2D6')).toBe(true);
+    expect(context.pgx_diplotype?.relevant_genes.some((gene) => gene.id === 'TPMT_NUDT15')).toBe(true);
+    expect(context.pgx_diplotype?.source_registry.cpic_clopidogrel_2022).toBeDefined();
+    expect(context.pgx_diplotype?.policy.display_rule).toContain('never assign');
   });
 
   it('keeps PRS and common-marker evidence probabilistic', () => {
@@ -394,15 +421,19 @@ describe('support resource context', () => {
   });
 
   it('routes neuropsych questions to symptom assessment without creating a DNA diagnosis or supplement action', () => {
-    const context = buildSupportResourceContext({ packIds: ['neuropsych'], consultationMode: 'brain_mood' });
+    const context = buildSupportResourceContext({
+      packIds: ['neuropsych'],
+      matchedConditionIds: ['adhd_attention_research_context', 'bpd_symptom_research_context'],
+      consultationMode: 'brain_mood',
+    });
     const prompt = context.phenotype_prompts.find((domain) => domain.id === 'neuropsych');
 
     expect(prompt?.questions.join(' ')).toContain('earlier in life');
     expect(prompt?.confirmations.join(' ')).toContain('DNA markers do not establish ADHD');
     expect(prompt?.questions.join(' ')).toContain('asexuality');
-    expect(context.bpd_symptom_context.display.title).toBe('Potential BPD-adjacent symptom patterns');
-    expect(context.bpd_symptom_context.display.summary).toContain('may be relevant to experiencing specific patterns');
-    expect(context.bpd_symptom_context.domains.some((domain) => domain.id === 'sexual_behavior_context')).toBe(true);
+    expect(context.bpd_symptom_context?.display.title).toBe('Potential BPD-adjacent symptom patterns');
+    expect(context.bpd_symptom_context?.display.summary).toContain('may be relevant to experiencing specific patterns');
+    expect(context.bpd_symptom_context?.domains.some((domain) => domain.id === 'sexual_behavior_context')).toBe(true);
     expect(context.condition_integrations.conditions).toContainEqual(expect.objectContaining({
       id: 'bpd_symptom_research_context',
       symptom_context_resource: 'bpd_symptom_context',
@@ -421,15 +452,15 @@ describe('support resource context', () => {
 
   it('routes the inflammation domain schema and canonical lab IDs', () => {
     const context = buildSupportResourceContext({ packIds: ['core'] });
-    const systemic = context.inflammation_support.domains.find((domain) => domain.id === 'systemic_inflammatory_signaling');
+    const systemic = context.inflammation_support?.domains.find((domain) => domain.id === 'systemic_inflammatory_signaling');
     const actionability = context.actionability_rules.find((rule) => rule.id === 'inflammation_foundational_context');
 
     expect(systemic?.marker_ids).toEqual(['rs1800795', 'rs1800629', 'rs1205']);
     expect(systemic?.foundational_lifestyle?.food_pattern).toHaveLength(3);
     expect(systemic?.lab_ids).toEqual(expect.arrayContaining(['hs_crp', 'crp', 'esr']));
-    expect(context.inflammation_support.domains.find((domain) => domain.id === 'immune_autoimmune_context')?.lifestyle_recommendation)
+    expect(context.inflammation_support?.domains.find((domain) => domain.id === 'immune_autoimmune_context')?.lifestyle_recommendation)
       .toBeNull();
-    expect(context.inflammation_support.lab_ids.map((lab) => lab.id)).toEqual(expect.arrayContaining(['hs_crp', 'crp', 'esr', 'fecal_calprotectin']));
+    expect(context.inflammation_support?.lab_ids.map((lab) => lab.id)).toEqual(expect.arrayContaining(['hs_crp', 'crp', 'esr', 'fecal_calprotectin']));
     expect(actionability?.marker_ids).toEqual(expect.arrayContaining(['rs1800795', 'rs1800629', 'rs1205']));
     expect(context.food_safety.source_registry.dietary_guidelines_2025_2030).toBeDefined();
   });

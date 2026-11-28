@@ -1,12 +1,27 @@
 import activityGuardrails from '../marker-packs/activity_guardrails.json';
 import { activeReproductiveContextIds, selectedReproductiveContextOption } from './reproductiveContext';
 import type { EvaluatedMarker } from '../types/genomics';
+import { isCallableGenotype } from './genotype';
+import { isVerifiedAssertionStatus } from './reportStatuses';
 import type { PersonalSafetyContext } from './personalSafetyContext';
 
 type ActivityRoutingFields = {
   context_ids?: readonly string[];
   personal_context_keywords?: readonly string[];
 };
+
+/** Require an actual interpreted signal; a callable reference genotype is not a match. */
+export function activityMarkerHasSignal(marker: EvaluatedMarker): boolean {
+  const activeSeverity = ['high_risk', 'moderate_risk', 'low_risk', 'confirmation_required', 'context_dependent']
+    .includes(marker.severity_class);
+  return isVerifiedAssertionStatus(marker.assertion_status)
+    && marker.interpretation_allowed !== false
+    && isCallableGenotype(marker.user_genotype)
+    && ((marker.effect_count ?? 0) > 0 || activeSeverity)
+    && marker.severity_class !== 'benign'
+    && marker.severity_class !== 'protective'
+    && marker.severity_class !== 'no_data';
+}
 
 function routingFields(
   domain: typeof activityGuardrails.domains[number],
@@ -55,11 +70,11 @@ export function activityDomainMatches(
   reproductiveContext?: string,
   activeContextIds: readonly string[] = [],
 ): boolean {
-  const context = [
-    ...sectionNames,
-    ...markers.map((marker) => `${marker.gene} ${marker.variant_name || ''} ${marker.sex_scope || ''} ${(marker.context_tags || []).join(' ')}`),
-  ].join(' ').toLowerCase();
+  const activeContext = markers.flatMap((marker, index) => activityMarkerHasSignal(marker)
+    ? [`${sectionNames[index] || ''} ${marker.gene} ${marker.variant_name || ''} ${marker.sex_scope || ''} ${(marker.context_tags || []).join(' ')}`]
+    : []);
+  const context = activeContext.join(' ').toLowerCase();
   const keywords = Array.isArray(domain.section_keywords) ? domain.section_keywords : [];
-  return keywords.some((keyword) => context.includes(String(keyword).toLowerCase()))
+  return (activeContext.length > 0 && keywords.some((keyword) => context.includes(String(keyword).toLowerCase())))
     || activityDomainMatchesPersonalContext(domain, personalContextText, reproductiveContext, activeContextIds);
 }

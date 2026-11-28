@@ -22,6 +22,7 @@ import dietaryRequirements from '../marker-packs/dietary_requirements.json';
 import evidencePolicy from '../marker-packs/evidence_policy.json';
 import foodNutrientMatrix from '../marker-packs/food_nutrient_matrix.json';
 import foodRequirementPrompts from '../marker-packs/food_requirement_prompts.json';
+import hairHealthGuidance from '../marker-packs/hair_health_guidance.json';
 import inflammationSupportGuidance from '../marker-packs/inflammation_support_guidance.json';
 import labOverlays from '../marker-packs/lab_overlays.json';
 import mealPlanningRules from '../marker-packs/meal_planning_rules.json';
@@ -45,8 +46,43 @@ import { activityDomainMatchesPersonalContext, activityPersonalContextText } fro
 import { reviewCycleDiary, type CycleDiaryReview } from './cycleDiaryReview';
 import { cycleDiaryAppliesToContexts } from './cycleDiary';
 import type { PersonalSafetyContext } from './personalSafetyContext';
+import { isVerifiedAssertionStatus } from './reportStatuses';
 
 export type SupportConsultationMode = typeof consultationModes.modes[number]['id'];
+
+interface HairMarkerEvidenceCandidate {
+  link_id?: string;
+  rsid?: string;
+  effect_allele?: string | null;
+  effect_count?: number | null;
+  source_build?: string | null;
+  expected_plus_alleles?: string[] | null;
+  interpretation_allowed?: boolean;
+  assertion_status?: unknown;
+}
+
+/** Only route a hair marker when the report confirms this exact effect allele. */
+export function exactHairMarkerIdsFromEvidence(
+  candidates: readonly HairMarkerEvidenceCandidate[],
+): string[] {
+  const contextsByRsid = new Map(
+    hairHealthGuidance.marker_contexts.map((context) => [context.rsid.toLowerCase(), context]),
+  );
+  const matchedIds = new Set<string>();
+  for (const candidate of candidates) {
+    const rsid = String(candidate.rsid || '').trim().toLowerCase();
+    const context = contextsByRsid.get(rsid);
+    if (!context || candidate.effect_count == null || candidate.effect_count <= 0) continue;
+    if (candidate.interpretation_allowed !== true || !isVerifiedAssertionStatus(candidate.assertion_status)) continue;
+    const effectAllele = context.effect_allele.toUpperCase();
+    if (String(candidate.effect_allele || '').trim().toUpperCase() !== effectAllele) continue;
+    if (!/^GRCH(?:37|38)$/.test(String(candidate.source_build || '').trim().toUpperCase())) continue;
+    if (!(candidate.expected_plus_alleles || []).some((allele) => allele.toUpperCase() === effectAllele)) continue;
+    matchedIds.add(context.rsid.toLowerCase());
+    if (candidate.link_id) matchedIds.add(candidate.link_id.trim().toLowerCase());
+  }
+  return [...matchedIds];
+}
 
 export interface SupportResourceContext {
   context_routing: {
@@ -69,7 +105,7 @@ export interface SupportResourceContext {
   };
   callability_rules: typeof callabilityRules.rules;
   callability_registry: typeof callabilityRules.variant_type_registry;
-  pgx_diplotype: {
+  pgx_diplotype?: {
     policy: typeof pgxDiplotypeGuidance.policy;
     genes: typeof pgxDiplotypeGuidance.genes;
     relevant_genes: typeof pgxDiplotypeGuidance.genes;
@@ -77,9 +113,19 @@ export interface SupportResourceContext {
     source_registry: Record<string, unknown>;
   };
   phenotype_prompts: typeof phenotypePrompts.domains;
-  bpd_symptom_context: typeof bpdSymptomContext;
+  bpd_symptom_context?: typeof bpdSymptomContext;
+  hair_health?: {
+    activation_basis: 'matched_dna_finding' | 'user_provided_hair_context' | 'matched_dna_and_user_context';
+    policy: typeof hairHealthGuidance.policy;
+    marker_contexts: typeof hairHealthGuidance.marker_contexts;
+    care_context?: typeof hairHealthGuidance.care_context;
+    topic_contexts: typeof hairHealthGuidance.topic_contexts;
+    condition_contexts?: typeof hairHealthGuidance.condition_contexts;
+    source_ids: string[];
+    source_registry: Record<string, unknown>;
+  };
   lab_overlays: Array<Record<string, unknown>>;
-  inflammation_support: typeof inflammationSupportGuidance;
+  inflammation_support?: typeof inflammationSupportGuidance;
   actionability_policy: {
     default_actionability?: string;
     confirm_with_cap?: number;
@@ -96,17 +142,17 @@ export interface SupportResourceContext {
     meal_decision_pipeline: typeof mealPlanningRules.decision_pipeline;
     priority_weights: typeof mealPlanningRules.priority_weights;
     relevant_rules: Array<Record<string, unknown>>;
-    nutrient_matrix: typeof foodNutrientMatrix.food_groups;
-    diet_pattern_profiles: typeof dietPatternProfiles.profiles;
-    profile_schema: typeof userDietProfileSchema.schema;
-    profile_minimum_required: typeof userDietProfileSchema.minimum_required_for_food_advice;
+    nutrient_matrix?: typeof foodNutrientMatrix.food_groups;
+    diet_pattern_profiles?: typeof dietPatternProfiles.profiles;
+    profile_schema?: typeof userDietProfileSchema.schema;
+    profile_minimum_required?: typeof userDietProfileSchema.minimum_required_for_food_advice;
     profile_do_not_infer: typeof userDietProfileSchema.do_not_infer;
     source_registry: Record<string, unknown>;
     do_not_do: typeof mealPlanningRules.do_not_do;
-    intake_questions: typeof foodRequirementPrompts.global_first_run_questions;
+    intake_questions?: typeof foodRequirementPrompts.global_first_run_questions;
     conditional_questions: Record<string, string[]>;
   };
-  allergy_sensitivity: {
+  allergy_sensitivity?: {
     display: typeof allergySensitivityCatalog.display;
     dna_contexts: typeof allergySensitivityCatalog.dna_contexts;
     clinical_safety_routes: typeof allergySensitivityCatalog.clinical_safety_routes;
@@ -205,8 +251,14 @@ function overlayPackIds(overlay: Record<string, unknown>): string[] {
   return Array.isArray(values) ? values.filter((value): value is string => typeof value === 'string') : [];
 }
 
-function selectPhenotypeDomains(packIds: Set<string>): typeof phenotypePrompts.domains {
-  return phenotypePrompts.domains.filter((domain) => packIds.has(domain.id));
+function selectPhenotypeDomains(
+  packIds: Set<string>,
+  activeContextIds: readonly string[] = [],
+  profileCategoryIds: readonly string[] = [],
+): typeof phenotypePrompts.domains {
+  return phenotypePrompts.domains.filter((domain) => packIds.has(domain.id)
+    || (domain.id === 'pregnancy_response_history' && activeContextIds.includes('pregnancy_postpartum'))
+    || profileCategoryIds.includes(domain.id));
 }
 
 function selectLabOverlays(packIds: Set<string>): Array<Record<string, unknown>> {
@@ -220,7 +272,7 @@ function selectDietaryRules(packIds: Set<string>): Array<Record<string, unknown>
   return dietaryRequirements.rules
     .filter((rule) => {
       const signals = Array.isArray(rule.relevant_pack_signals) ? rule.relevant_pack_signals : [];
-      return signals.length === 0 || signals.some((signal) => packIds.has(signal));
+      return signals.length > 0 && signals.some((signal) => packIds.has(signal));
     })
     .map((rule) => ({
       id: rule.id,
@@ -237,6 +289,25 @@ function selectDietaryRules(packIds: Set<string>): Array<Record<string, unknown>
     .slice(0, 18) as Array<Record<string, unknown>>;
 }
 
+function selectActionabilityRules(
+  packIds: Set<string>,
+  matchedGenes?: string[],
+  matchedMarkerIds?: string[],
+): typeof actionabilityGuidance.rules {
+  const explicitFindingScope = matchedGenes !== undefined || matchedMarkerIds !== undefined;
+  const geneSet = new Set((matchedGenes || []).map((gene) => gene.trim().toUpperCase()).filter(Boolean));
+  const markerSet = new Set((matchedMarkerIds || []).map((marker) => marker.trim().toLowerCase()).filter(Boolean));
+  return actionabilityGuidance.rules.filter((rule) => {
+    if (explicitFindingScope) {
+      const markerMatch = (rule.marker_ids || []).some((marker) => markerSet.has(marker.trim().toLowerCase()));
+      const geneMatch = (rule.genes || []).some((gene) => geneSet.has(gene.trim().toUpperCase()));
+      return markerMatch || geneMatch;
+    }
+    const hints = rule.pack_hints || [];
+    return hints.some((packId) => packIds.has(packId));
+  });
+}
+
 function selectSourceRecords(sourceIds: string[]): Record<string, unknown> {
   const registry = sourceRegistry.sources as Record<string, unknown>;
   const selected: Record<string, unknown> = {};
@@ -249,15 +320,20 @@ function selectSourceRecords(sourceIds: string[]): Record<string, unknown> {
 function supportSourceIds(
   selectedPackIds: Set<string>,
   relevantCycleDomains: typeof cycleSupport.domains,
+  activeContextIds: readonly string[] = [],
+  profileCategoryIds: readonly string[] = [],
+  relevantActionabilityRules: typeof actionabilityGuidance.rules = [],
+  relevantInflammationDomains: typeof inflammationSupportGuidance.domains = [],
+  includeDietarySources = true,
 ): string[] {
   const ids = new Set<string>([
-    ...foodNutrientMatrix.sources,
+    ...(includeDietarySources ? foodNutrientMatrix.sources : []),
     ...activityGuardrails.sources,
-    ...actionabilityGuidance.rules.flatMap((rule) => rule.sources || []),
+    ...relevantActionabilityRules.flatMap((rule) => rule.sources || []),
     ...supplementSafety.rules.flatMap((rule) => rule.sources),
-    ...inflammationSupportGuidance.sources,
+    ...(relevantInflammationDomains.length > 0 ? inflammationSupportGuidance.sources : []),
     ...relevantCycleDomains.flatMap((domain) => domain.sources || []),
-    ...selectPhenotypeDomains(selectedPackIds).flatMap((domain) => domain.sources || []),
+    ...selectPhenotypeDomains(selectedPackIds, activeContextIds, profileCategoryIds).flatMap((domain) => domain.sources || []),
   ]);
   for (const rule of selectDietaryRules(selectedPackIds)) {
     if (Array.isArray(rule.sources)) {
@@ -282,16 +358,54 @@ function selectConditionalQuestions(packIds: Set<string>): Record<string, string
   return result;
 }
 
-function selectPgxGenes(packIds: Set<string>): typeof pgxDiplotypeGuidance.genes {
-  return packIds.has('pgx') ? pgxDiplotypeGuidance.genes : [];
+function selectPgxGenes(packIds: Set<string>, matchedMarkerIds?: string[]): typeof pgxDiplotypeGuidance.genes {
+  if (!packIds.has('pgx')) return [];
+  if (matchedMarkerIds === undefined) return pgxDiplotypeGuidance.genes;
+  const markerIds = new Set(matchedMarkerIds.map((id) => id.trim().toLowerCase()));
+  return pgxDiplotypeGuidance.genes.filter((gene) =>
+    gene.marker_ids.some((id) => markerIds.has(id.trim().toLowerCase()))
+  );
 }
 
-function selectAllergyDnaContexts(packIds: Set<string>): typeof allergySensitivityCatalog.dna_contexts {
-  return packIds.has('allergy_atopy_mast_cell') ? allergySensitivityCatalog.dna_contexts : [];
+function selectAllergyDnaContexts(packIds: Set<string>, matchedMarkerIds?: string[]): typeof allergySensitivityCatalog.dna_contexts {
+  if (!packIds.has('allergy_atopy_mast_cell')) return [];
+  if (matchedMarkerIds === undefined) return allergySensitivityCatalog.dna_contexts;
+  const markerIds = new Set(matchedMarkerIds.map((id) => id.trim().toLowerCase()));
+  return allergySensitivityCatalog.dna_contexts.filter((context) =>
+    context.matched_marker_ids.some((id) => markerIds.has(id.trim().toLowerCase()))
+  );
 }
 
-function selectAllergyMedicationRoutes(packIds: Set<string>): typeof allergySensitivityCatalog.clinical_safety_routes {
-  return packIds.has('pgx') ? allergySensitivityCatalog.clinical_safety_routes : [];
+function selectAllergyMedicationRoutes(
+  packIds: Set<string>,
+  actionabilityRules: typeof actionabilityGuidance.rules,
+): typeof allergySensitivityCatalog.clinical_safety_routes {
+  if (!packIds.has('pgx')) return [];
+  const relevantRuleIds = new Set(actionabilityRules.map((rule) => String(rule.id || '')));
+  return allergySensitivityCatalog.clinical_safety_routes.filter((route) => relevantRuleIds.has(route.actionability_rule_id));
+}
+
+function selectBpdDomains(matchedGenes?: string[], matchedMarkerIds?: string[]): typeof bpdSymptomContext.domains {
+  if (matchedGenes === undefined && matchedMarkerIds === undefined) return bpdSymptomContext.domains;
+  const genes = new Set((matchedGenes || []).map((gene) => gene.trim().toUpperCase()));
+  const markers = new Set((matchedMarkerIds || []).map((marker) => marker.trim().toLowerCase()));
+  return bpdSymptomContext.domains.filter((domain) =>
+    (domain.marker_genes || []).some((gene) => genes.has(gene.trim().toUpperCase()))
+      || (domain.marker_rsids || []).some((marker) => markers.has(marker.trim().toLowerCase()))
+  );
+}
+
+function selectInflammationDomains(
+  matchedGenes?: string[],
+  matchedMarkerIds?: string[],
+): typeof inflammationSupportGuidance.domains {
+  if (matchedGenes === undefined && matchedMarkerIds === undefined) return inflammationSupportGuidance.domains;
+  const genes = new Set((matchedGenes || []).map((gene) => gene.trim().toUpperCase()));
+  const markers = new Set((matchedMarkerIds || []).map((marker) => marker.trim().toLowerCase()));
+  return inflammationSupportGuidance.domains.filter((domain) =>
+    domain.marker_ids.some((marker) => markers.has(marker.trim().toLowerCase()))
+      || domain.gene_symbols.some((gene) => genes.has(gene.trim().toUpperCase()))
+  );
 }
 
 function selectActivityDomains(
@@ -324,12 +438,23 @@ function selectCycleDomains(packIds: Set<string>): typeof cycleSupport.domains {
  */
 export function buildSupportResourceContext({
   packIds,
+  matchedConditionIds,
+  matchedGenes,
+  matchedMarkerIds,
+  matchedHairMarkerIds,
   consultationMode = 'general',
   reproductiveContext,
   personalSafetyContext,
   profileContext,
 }: {
   packIds: string[];
+  /** Matched condition routes from this report; unrelated definitions stay out of AI context. */
+  matchedConditionIds?: string[];
+  /** Genes and marker identifiers for the findings included in this consultation. */
+  matchedGenes?: string[];
+  matchedMarkerIds?: string[];
+  /** Hair markers whose exact study allele is callable, verified, and present. */
+  matchedHairMarkerIds?: string[];
   consultationMode?: SupportConsultationMode;
   reproductiveContext?: string;
   personalSafetyContext?: PersonalSafetyContext;
@@ -344,7 +469,39 @@ export function buildSupportResourceContext({
     profileContext,
   );
   const selectedPackIds = routing.selected;
-  const phenotype = selectPhenotypeDomains(selectedPackIds);
+  const normalizedMatchedHairMarkerTokens = new Set(
+    (matchedHairMarkerIds || []).flatMap((id) => id.trim().toLowerCase().split(':')).filter(Boolean),
+  );
+  const matchedHairContexts = hairHealthGuidance.marker_contexts.filter((context) =>
+    normalizedMatchedHairMarkerTokens.has(context.rsid.toLowerCase()),
+  );
+  const hasExplicitHairContext = routing.profileRouting.category_ids.includes('hair_health');
+  const hairContextText = String(profileContext || '').trim().toLowerCase();
+  const matchedHairTopicContexts = hasExplicitHairContext
+    ? hairHealthGuidance.topic_contexts.filter((topic) =>
+        topic.activation_terms.some((term) => hairContextText.includes(term.toLowerCase())),
+      )
+    : [];
+  const matchedHairConditionTopics = hasExplicitHairContext
+    ? hairHealthGuidance.condition_contexts.topics.filter((topic) =>
+        topic.activation_terms.some((term) => hairContextText.includes(term.toLowerCase())),
+      )
+    : [];
+  const includeGeneralHairCare = hasExplicitHairContext
+    && (matchedHairTopicContexts.length === 0
+      || matchedHairTopicContexts.some((topic) => topic.id === 'hair_shedding_cross_domain'));
+  const includeHairHealth = matchedHairContexts.length > 0 || hasExplicitHairContext;
+  const hairSourceIds = uniqueStrings([
+    ...(includeGeneralHairCare ? hairHealthGuidance.care_context.sources : []),
+    ...matchedHairTopicContexts.flatMap((topic) => topic.sources),
+    ...matchedHairConditionTopics.flatMap((topic) => topic.sources),
+    ...matchedHairContexts.flatMap((context) => context.sources),
+  ]);
+  const phenotype = selectPhenotypeDomains(
+    selectedPackIds,
+    routing.activeContextIds,
+    routing.profileRouting.category_ids,
+  ).filter((domain) => domain.id !== 'skin_hair_dermatology' || !includeHairHealth);
   const overlays = selectLabOverlays(selectedPackIds);
   const relevantCycleDomains = cycleSupportDomainsForContextIds(routing.activeContextIds).filter((domain) => {
     const signals = Array.isArray(domain.relevant_pack_signals) ? domain.relevant_pack_signals : [];
@@ -354,17 +511,41 @@ export function buildSupportResourceContext({
   const diaryReview = cycleDiaryAppliesToContexts(routing.activeContextIds)
     ? reviewCycleDiary(personalSafetyContext?.cycleDiary)
     : null;
-  const relevantPgxGenes = selectPgxGenes(selectedPackIds);
-  const relevantAllergyDnaContexts = selectAllergyDnaContexts(selectedPackIds);
-  const relevantAllergyMedicationRoutes = selectAllergyMedicationRoutes(selectedPackIds);
+  const relevantPgxGenes = selectPgxGenes(selectedPackIds, matchedMarkerIds);
+  const relevantActionabilityRules = selectActionabilityRules(selectedPackIds, matchedGenes, matchedMarkerIds);
+  const relevantAllergyDnaContexts = selectAllergyDnaContexts(selectedPackIds, matchedMarkerIds);
+  const relevantAllergyMedicationRoutes = selectAllergyMedicationRoutes(selectedPackIds, relevantActionabilityRules);
+  const relevantBpdDomains = selectedPackIds.has('neuropsych')
+    ? selectBpdDomains(matchedGenes, matchedMarkerIds)
+    : [];
+  const relevantInflammationDomains = selectInflammationDomains(matchedGenes, matchedMarkerIds);
+  const explicitFindingScope = matchedGenes !== undefined || matchedMarkerIds !== undefined;
+  const dietaryProfileValues = Object.values(personalSafetyContext?.dietaryProfile || {});
+  const hasPersonalDietaryProfile = dietaryProfileValues.some((values) => Array.isArray(values) && values.length > 0);
+  const relevantDietaryRules = selectDietaryRules(selectedPackIds);
+  const includeDietaryResources = !explicitFindingScope || hasPersonalDietaryProfile || relevantDietaryRules.length > 0;
+  const includePgxSupport = !explicitFindingScope || relevantPgxGenes.length > 0;
+  const includeAllergySupport = !explicitFindingScope
+    || relevantAllergyDnaContexts.length > 0
+    || relevantAllergyMedicationRoutes.length > 0;
+  const matchedConditionIdSet = new Set(matchedConditionIds || []);
   const selectedSourceRecords = selectSourceRecords([
-    ...supportSourceIds(selectedPackIds, relevantCycleDomains),
+    ...supportSourceIds(
+      selectedPackIds,
+      relevantCycleDomains,
+      routing.activeContextIds,
+      routing.profileRouting.category_ids,
+      relevantActionabilityRules,
+      relevantInflammationDomains,
+      includeDietaryResources,
+    ),
     ...relevantCycleEvidenceLayers.flatMap((layer) => layer.sources || []),
     ...relevantPgxGenes.flatMap((gene) => gene.sources || []),
-    ...(selectedPackIds.has('neuropsych') ? bpdSymptomContext.sources : []),
-    ...(selectedPackIds.has('allergy_atopy_mast_cell') || selectedPackIds.has('pgx')
+    ...(relevantBpdDomains.length > 0 ? bpdSymptomContext.sources : []),
+    ...(relevantAllergyDnaContexts.length > 0 || relevantAllergyMedicationRoutes.length > 0
       ? allergySensitivityCatalog.source_ids
       : []),
+    ...hairSourceIds,
   ]);
 
   return {
@@ -388,26 +569,52 @@ export function buildSupportResourceContext({
     },
     callability_rules: callabilityRules.rules,
     callability_registry: callabilityRules.variant_type_registry,
-    pgx_diplotype: {
+    ...(includePgxSupport ? { pgx_diplotype: {
       policy: pgxDiplotypeGuidance.policy,
-      genes: pgxDiplotypeGuidance.genes,
+      genes: relevantPgxGenes,
       relevant_genes: relevantPgxGenes,
       do_not_do: pgxDiplotypeGuidance.do_not_do,
       source_registry: selectedSourceRecords,
-    },
+    } } : {}),
     phenotype_prompts: phenotype,
-    bpd_symptom_context: selectedPackIds.has('neuropsych') ? bpdSymptomContext : {
-      ...bpdSymptomContext,
-      domains: [],
-    },
+    ...(relevantBpdDomains.length > 0 ? {
+      bpd_symptom_context: { ...bpdSymptomContext, domains: relevantBpdDomains },
+    } : {}),
+    ...(includeHairHealth ? {
+      hair_health: {
+        activation_basis: matchedHairContexts.length > 0
+          ? (hasExplicitHairContext ? 'matched_dna_and_user_context' : 'matched_dna_finding')
+          : 'user_provided_hair_context',
+        policy: hairHealthGuidance.policy,
+        marker_contexts: matchedHairContexts,
+        ...(includeGeneralHairCare ? { care_context: hairHealthGuidance.care_context } : {}),
+        topic_contexts: matchedHairTopicContexts,
+        ...(matchedHairConditionTopics.length > 0 ? {
+          condition_contexts: {
+            availability: hairHealthGuidance.condition_contexts.availability,
+            topics: matchedHairConditionTopics,
+          },
+        } : {}),
+        source_ids: hairSourceIds,
+        source_registry: selectSourceRecords(hairSourceIds),
+      },
+    } : {}),
     lab_overlays: overlays,
-    inflammation_support: inflammationSupportGuidance,
+    ...(relevantInflammationDomains.length > 0 ? {
+      inflammation_support: {
+        ...inflammationSupportGuidance,
+        domains: relevantInflammationDomains,
+        lab_ids: inflammationSupportGuidance.lab_ids.filter((lab) =>
+          relevantInflammationDomains.some((domain) => domain.lab_ids.includes(lab.id))
+        ),
+      },
+    } : {}),
     actionability_policy: {
       default_actionability: actionabilityGuidance.policy?.default_actionability,
       confirm_with_cap: actionabilityGuidance.policy?.confirm_with_cap,
       safety_notes: actionabilityGuidance.policy?.safety_notes,
     },
-    actionability_rules: actionabilityGuidance.rules.map((rule) => ({
+    actionability_rules: relevantActionabilityRules.map((rule) => ({
       id: rule.id,
       genes: rule.genes,
       marker_ids: rule.marker_ids,
@@ -423,7 +630,14 @@ export function buildSupportResourceContext({
       notes: rule.notes,
       sources: rule.sources,
     })),
-    condition_integrations: conditionIntegrations,
+    condition_integrations: {
+      ...conditionIntegrations,
+      policy: {
+        ...conditionIntegrations.policy,
+        coverage_gaps: [],
+      },
+      conditions: conditionIntegrations.conditions.filter((condition) => matchedConditionIdSet.has(condition.id)),
+    },
     food_safety: {
       priority_order: dietaryRequirements.priority_order,
       profile_routes: dietaryRequirements.profile_routes,
@@ -432,24 +646,26 @@ export function buildSupportResourceContext({
       recommendation_conflicts: dietaryRequirements.recommendation_conflicts,
       meal_decision_pipeline: mealPlanningRules.decision_pipeline,
       priority_weights: mealPlanningRules.priority_weights,
-      relevant_rules: selectDietaryRules(selectedPackIds),
-      nutrient_matrix: foodNutrientMatrix.food_groups,
-      diet_pattern_profiles: dietPatternProfiles.profiles,
-      profile_schema: userDietProfileSchema.schema,
-      profile_minimum_required: userDietProfileSchema.minimum_required_for_food_advice,
+      relevant_rules: relevantDietaryRules,
+      ...(includeDietaryResources ? {
+        nutrient_matrix: foodNutrientMatrix.food_groups,
+        diet_pattern_profiles: dietPatternProfiles.profiles,
+        profile_schema: userDietProfileSchema.schema,
+        profile_minimum_required: userDietProfileSchema.minimum_required_for_food_advice,
+        intake_questions: foodRequirementPrompts.global_first_run_questions,
+      } : {}),
       profile_do_not_infer: userDietProfileSchema.do_not_infer,
       source_registry: selectedSourceRecords,
       do_not_do: mealPlanningRules.do_not_do,
-      intake_questions: foodRequirementPrompts.global_first_run_questions,
       conditional_questions: selectConditionalQuestions(selectedPackIds),
     },
-    allergy_sensitivity: {
+    ...(includeAllergySupport ? { allergy_sensitivity: {
       display: allergySensitivityCatalog.display,
       dna_contexts: relevantAllergyDnaContexts,
       clinical_safety_routes: relevantAllergyMedicationRoutes,
       exposure_checklists: allergySensitivityCatalog.exposure_checklists,
       source_registry: selectedSourceRecords,
-    },
+    } } : {}),
     prs_policy: {
       principle: prsRegistry.principle,
       modules: prsRegistry.prs_modules,

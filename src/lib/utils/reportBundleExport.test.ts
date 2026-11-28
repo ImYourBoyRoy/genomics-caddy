@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { EvaluatedMarker, GeneratedReport, GenomeSample } from '../types/genomics';
 import { CYCLE_DIARY_SCHEMA } from './cycleDiary';
 import { EMPTY_PROFILE_CONTEXT, type ProfileContext } from './profileContext';
-import { buildAiReviewJson, buildReportBundleFiles } from './reportBundleExport';
+import { buildAiReviewJson, buildReportBundleFiles, stringifyExport } from './reportBundleExport';
 
 function marker(overrides: Partial<EvaluatedMarker> = {}): EvaluatedMarker {
   return {
@@ -105,6 +105,31 @@ describe('report bundle export', () => {
     }
   });
 
+  it('omits GWAS statistics for a common context-dependent variant and counts the omission', () => {
+    const sourceReport: GeneratedReport = {
+      ...report(),
+      sections: [{
+        ...report().sections[0],
+        markers: [marker({
+          rsid: 'rs-bundle-context',
+          gene: 'SYNTHETIC2',
+          severity_class: 'context_dependent',
+          gwas_associations: [{
+            association_is: 'variant_trait_statistical_association',
+            trait_name: 'Context trait',
+            pvalue: 1e-9,
+            study_accession: 'GCST000002',
+          }],
+        })],
+      }],
+    };
+    const files = buildReportBundleFiles({ audience: 'personal', report: sourceReport, sample, profileContext });
+    const dna = JSON.parse(files.find((file) => file.filename === 'dna_analysis.json')!.content);
+
+    expect(dna.catalog_associations.some((item: { label: string }) => item.label === 'Context trait')).toBe(false);
+    expect(dna.coverage.catalog_associations_omitted).toBeGreaterThan(0);
+  });
+
   it('includes source-scoped catalog associations without adding genotype values to that metadata', () => {
     const sourceReport: GeneratedReport = {
       ...report(),
@@ -113,6 +138,7 @@ describe('report bundle export', () => {
         markers: [marker({
           rsid: 'rs-bundle-gwas',
           gene: 'SYNTHETIC1',
+          severity_class: 'high_risk',
           user_genotype: 'AG',
           normalized_genotype: 'AG',
           gwas_associations: [{
@@ -168,6 +194,8 @@ describe('report bundle export', () => {
           variant_summary_conflict: false,
           source_url: 'https://www.ncbi.nlm.nih.gov/clinvar/?term=SCV000000001.1',
           alt_allele_copies: 2,
+          plausibility: 'plausible',
+          allele_frequency: 0.03,
           inheritance: ['Autosomal recessive'],
           relevance: 'may_be_relevant',
         }],
@@ -227,9 +255,7 @@ describe('report bundle export', () => {
     expect(personalMarker.assertion_key).not.toContain('CALL_VALUE');
     expect(JSON.parse(personalFiles.find((file) => file.filename === 'dna_analysis.json')!.content).condition_evidence).toEqual([]);
     expect(JSON.parse(personalFiles.find((file) => file.filename === 'dna_analysis.json')!.content).condition_coverage)
-      .toEqual(expect.arrayContaining([
-        expect.objectContaining({ id: 'pmdd_steroid_sensitivity', status: 'not_observed' }),
-      ]));
+      .toEqual([]);
   });
 
   it('exports the resolved callability policy beside non-SNP technical context', () => {
@@ -282,11 +308,7 @@ describe('report bundle export', () => {
       phenotype_or_dose_allowed: false,
       required_inputs: expect.arrayContaining(['Complete CYP2C19 diplotype or phenotype']),
     });
-    expect(dna.prs.modules[0]).toMatchObject({
-      status: 'unscored',
-      score: null,
-      missing_inputs: expect.any(Array),
-    });
+    expect(dna).not.toHaveProperty('prs');
     expect(JSON.stringify(pathway)).not.toContain('CALL_VALUE');
   });
 
@@ -364,6 +386,66 @@ describe('report bundle export', () => {
       'Serum or plasma vitamin B12 — DNA-linked FUT2/TCN2/CUBN pathway',
     );
     expect(dna.recommendations.clinician_request_list).not.toContain('Duplicate');
+  });
+
+  describe('tiered DNA JSON', () => {
+    const tiered = (): GeneratedReport => {
+      const base = report();
+      return {
+        ...base,
+        sections: [{
+          ...base.sections[0],
+          markers: [
+            marker({ link_id: 't:notable', rsid: 'rs-notable', severity_class: 'high_risk' }),
+            marker({ link_id: 't:quiet', rsid: 'rs-quiet', gene: 'QUIET1', severity_class: 'benign' }),
+            marker({ link_id: 't:unscored', rsid: 'rs-unscored', gene: 'UNSC1', severity_class: 'not_evaluated', assertion_status: 'NotEvaluated', interpretation_allowed: false, effect_count: null }),
+            marker({ link_id: 't:absent', rsid: 'rs-absent', gene: 'ABS1', severity_class: 'no_data', interpretation_allowed: false, effect_count: null, user_genotype: '--' }),
+          ],
+        }],
+      };
+    };
+    const dna = (audience: 'clinician' | 'personal') => {
+      const file = buildReportBundleFiles({ audience, report: tiered(), sample, profileContext })
+        .find((item) => item.filename === 'dna_analysis.json')!;
+      return JSON.parse(file.content) as Record<string, any>;
+    };
+
+    it('gives full detail only to notable findings and tiers everything else compactly', () => {
+      const analysis = dna('clinician');
+
+      expect(analysis.schema_version).toBe(2);
+      expect(analysis.coverage).toMatchObject({ notable_findings: 1, no_notable_signal: 1, not_evaluated: 1, not_on_array: 1 });
+      expect(analysis.sections.flatMap((section: any) => section.markers.map((item: any) => item.rsid))).toEqual(['rs-notable']);
+      expect(analysis.no_notable_signal).toEqual([{ rsid: 'rs-quiet', gene: 'QUIET1', raw_call: 'CALL_VALUE' }]);
+      expect(analysis.not_evaluated).toEqual([
+        { rsid: 'rs-unscored', gene: 'UNSC1', reason: 'No matchable allele rule for this marker', raw_call: 'CALL_VALUE' },
+      ]);
+      expect(analysis.not_on_array).toEqual({ count: 1, rsids: ['rs-absent'] });
+    });
+
+    it('keeps the personal JSON to notable findings and counts only', () => {
+      const analysis = dna('personal');
+
+      expect(analysis.coverage.not_evaluated).toBe(1);
+      expect(analysis.no_notable_signal).toBeUndefined();
+      expect(analysis.not_evaluated).toBeUndefined();
+      expect(analysis.not_on_array).toBeUndefined();
+      expect(JSON.stringify(analysis)).not.toContain('CALL_VALUE');
+    });
+
+    it('lists only the references that the emitted content cites', () => {
+      const analysis = dna('clinician');
+      const cited = new Set(JSON.stringify({ ...analysis, references: undefined }).match(/REF-[A-F0-9]{8}/g));
+      expect(analysis.references.map((reference: any) => reference.id).sort()).toEqual([...cited].sort());
+    });
+  });
+
+  it('writes compact, line-per-row JSON that still parses', () => {
+    const text = stringifyExport({ a: 1, rows: [{ x: 1 }, { x: 2 }], nested: { deep: { deeper: { k: [1, 2] } } } });
+
+    expect(JSON.parse(text)).toEqual({ a: 1, rows: [{ x: 1 }, { x: 2 }], nested: { deep: { deeper: { k: [1, 2] } } } });
+    expect(text).toContain('"rows": [\n    {"x":1},\n    {"x":2}\n  ]');
+    expect(text).toContain('"deep": {"deeper":{"k":[1,2]}}');
   });
 
   it('uses the resource-defined diary schema for CSV headers and rows', () => {

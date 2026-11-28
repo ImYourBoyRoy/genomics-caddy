@@ -298,7 +298,30 @@
             <strong>Top trait:</strong> {marker.gwas_top_trait}<br/>
             <strong>Best p-value:</strong> {formatPvalue(marker.gwas_best_pvalue)}
             {#if marker.gwas_association_count}
-              <span class="gwas-count">({marker.gwas_association_count} studies)</span>
+              <span class="gwas-count">({marker.gwas_association_count} catalog associations)</span>
+            {/if}
+            {#if marker.gwas_associations?.length}
+              <ul class="gwas-records">
+                {#each marker.gwas_associations as association, i (`${marker.rsid}:gwas:${i}`)}
+                  <li>
+                    <strong>{association.trait_name || association.mapped_trait || "Catalog trait"}</strong>
+                    {#if association.pvalue != null} · p={formatPvalue(association.pvalue)}{/if}
+                    {#if association.first_author} · {association.first_author}{/if}
+                    {#if association.study_date} ({association.study_date}){/if}
+                    {#if association.study_title}<div>{association.study_title}</div>{/if}
+                    {#if association.initial_sample_size}<div>Initial sample: {association.initial_sample_size}</div>{/if}
+                    {#if association.replication_sample_size}<div>Replication sample: {association.replication_sample_size}</div>{/if}
+                    {#if association.effect_estimate_text}<div>Reported effect: {association.effect_estimate_text}{#if association.confidence_interval} · 95% CI {association.confidence_interval}{/if}</div>{/if}
+                    {#if association.reported_risk_allele}<div>Catalog-reported allele: {association.reported_risk_allele}{#if association.risk_allele_frequency} · frequency {association.risk_allele_frequency}{/if}</div>{/if}
+                    {#if association.mapped_gene}<div>Mapped gene: {association.mapped_gene}</div>{/if}
+                    <div class="gwas-links">
+                      {#if association.source_url}<a href={association.source_url} target="_blank" rel="noreferrer">GWAS Catalog study</a>{/if}
+                      {#if association.pubmed_url}<a href={association.pubmed_url} target="_blank" rel="noreferrer">PubMed</a>{/if}
+                    </div>
+                  </li>
+                {/each}
+              </ul>
+              <p class="gwas-disclaimer">Population study associations only. Catalog-reported alleles are not aligned to this profile’s calls and do not estimate personal risk.</p>
             {/if}
           </div>
         </details>
@@ -657,6 +680,11 @@
     color: var(--text-secondary);
   }
   .gwas-count { opacity: 0.7; font-size: 0.7rem; margin-left: 0.3rem; }
+  .gwas-records { margin: 0.45rem 0 0; padding-left: 1.1rem; }
+  .gwas-records li { margin: 0.45rem 0; }
+  .gwas-links { display: flex; gap: 0.7rem; }
+  .gwas-links a { color: var(--status-accent-text); }
+  .gwas-disclaimer { margin: 0.45rem 0 0; font-size: 0.7rem; }
 
   .simple-finding-summary {
     display: flex;

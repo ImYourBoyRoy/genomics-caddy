@@ -151,7 +151,16 @@
         lines.push(`ClinPGx · ${label}${level}${phenotype}`);
       }
     }
-    if (item.gwas?.top_trait) {
+    const gwasRows = item.gwas?.associations ?? [];
+    if (gwasRows.length) {
+      for (const association of gwasRows) {
+        const trait = association.trait_name || association.mapped_trait || "Catalog trait";
+        const p = association.pvalue != null ? ` · p=${association.pvalue}` : "";
+        const author = association.first_author ? ` · ${association.first_author}` : "";
+        const study = association.study_accession ? ` · ${association.study_accession}` : "";
+        lines.push(`GWAS · ${trait}${p}${author}${study}`);
+      }
+    } else if (item.gwas?.top_trait) {
       const p = item.gwas.best_pvalue != null ? ` · p=${item.gwas.best_pvalue}` : "";
       lines.push(`GWAS · ${item.gwas.top_trait}${p}`);
     }
@@ -331,6 +340,19 @@
                 <li>{line}</li>
               {/each}
             </ul>
+            {#if item.gwas?.associations?.length}
+              <div class="discovery-study-links">
+                <span>Population associations; reported alleles are not aligned to this profile’s calls.</span>
+                {#each item.gwas.associations as association, i (`${item.rsid}:gwascat:${i}`)}
+                  {#if association.source_url}
+                    <a href={association.source_url} target="_blank" rel="noreferrer">{association.study_accession || "GWAS study"}</a>
+                  {/if}
+                  {#if association.pubmed_url}
+                    <a href={association.pubmed_url} target="_blank" rel="noreferrer">PubMed</a>
+                  {/if}
+                {/each}
+              </div>
+            {/if}
           </div>
 
           {#if onNavigate}

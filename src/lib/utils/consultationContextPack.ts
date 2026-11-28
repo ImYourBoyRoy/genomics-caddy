@@ -25,14 +25,12 @@ import type { ChatProvider } from "./chatProvider";
 import type { PersonalSafetyContext } from "./personalSafetyContext";
 import type { LaypersonTranslation } from "./layperson";
 import { buildVectorResearchBlock, type VectorSearchMeta } from "./qdrantRag";
-import { buildSupportResourceContext } from "./supportResourceContext";
+import { buildSupportResourceContext, exactHairMarkerIdsFromEvidence } from "./supportResourceContext";
 import {
   buildCatalogAssociationSummaries,
   buildConditionCoverageSummaries,
   buildConditionEvidenceSummaries,
-  getConditionCoverageGaps,
 } from "./conditionEvidence";
-import { markerPacksStore } from "./markerPacksState.svelte";
 
 /** Rough token estimate; chars/4 is good enough until a real tokenizer is wired. */
 export function estimateTokens(text: string): number {
@@ -309,27 +307,37 @@ function trimHistory(
 
 function supportSummary(
   packIds: string[],
+  matchedConditionIds: string[],
+  matchedGenes: string[],
+  matchedMarkerIds: string[],
+  matchedHairMarkerIds: string[],
   consultationMode: ConsultationMode,
   reproductiveContext: string | undefined,
   personalSafetyContext: PersonalSafetyContext | undefined,
   userProfile: UserBiohackingProfile,
+  askText: string,
 ): unknown {
+  const explicitProfileContext = userProfile.injectProfile
+    ? [
+        userProfile.goals,
+        userProfile.challenges,
+        userProfile.relevantBodySystems,
+        userProfile.reproductiveHormoneContext,
+        userProfile.bloodwork,
+        userProfile.diagnoses,
+        userProfile.supportiveTests,
+      ]
+    : [];
   const full = buildSupportResourceContext({
     packIds,
+    matchedConditionIds,
+    matchedGenes,
+    matchedMarkerIds,
+    matchedHairMarkerIds,
     consultationMode,
     reproductiveContext,
     personalSafetyContext,
-    profileContext: userProfile.injectProfile
-      ? [
-          userProfile.goals,
-          userProfile.challenges,
-          userProfile.relevantBodySystems,
-          userProfile.reproductiveHormoneContext,
-          userProfile.bloodwork,
-          userProfile.diagnoses,
-          userProfile.supportiveTests,
-        ].join(" ")
-      : undefined,
+    profileContext: [askText, ...explicitProfileContext].filter(Boolean).join(" "),
   });
   // Compact: keep operational keys, drop long prose blobs when present.
   if (!full || typeof full !== "object") return full;
@@ -443,31 +451,41 @@ export function buildConsultationPack(input: BuildConsultationPackInput): Consul
     const packIds = [
       ...new Set(findings.map((f) => f.pack_id).filter((id): id is string => typeof id === "string")),
     ];
+    const conditionEvidence = includeHeavy
+      ? buildConditionEvidenceSummaries(input.generatedReport)
+      : [];
+    const matchedConditionIds = new Set(conditionEvidence.map((summary) => summary.id));
+    const supportFindings = findings.filter((finding) => (
+      (finding.payload.effect_count ?? 0) > 0
+        || ['high_risk', 'moderate_risk', 'low_risk', 'confirmation_required', 'context_dependent']
+          .includes(finding.payload.severity)
+    ));
     const turn = {
       sample_context: {
         sections: groupFindings(findings),
         raw_genotypes_included: true,
         raw_genotype_policy: aiPromptPolicy.raw_genotype_policy,
-        condition_evidence: includeHeavy
-          ? buildConditionEvidenceSummaries(input.generatedReport)
-          : undefined,
+        condition_evidence: includeHeavy ? conditionEvidence : undefined,
         catalog_associations: includeHeavy
           ? buildCatalogAssociationSummaries(input.generatedReport)
           : undefined,
         condition_coverage: includeHeavy
           ? buildConditionCoverageSummaries(input.generatedReport)
+              .filter((summary) => matchedConditionIds.has(summary.id))
           : undefined,
-        condition_coverage_gaps: includeHeavy ? getConditionCoverageGaps() : undefined,
       },
       support_resources: includeHeavy
         ? supportSummary(
-            packIds.length
-              ? packIds
-              : markerPacksStore.manifest.packs.map((p) => p.id),
+            packIds,
+            [...matchedConditionIds],
+            [...new Set(supportFindings.map((finding) => finding.payload.gene).filter(Boolean))],
+            [...new Set(supportFindings.flatMap((finding) => [finding.payload.link_id, finding.payload.rsid]).filter(Boolean))],
+            exactHairMarkerIdsFromEvidence(supportFindings.map((finding) => finding.payload)),
             input.consultationMode,
             sharedReproductive,
             sharedSafety,
             input.userProfile,
+            input.askText,
           )
         : undefined,
       vector_research: buildVectorResearchBlock(

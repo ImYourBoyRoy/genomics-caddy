@@ -13,6 +13,7 @@
  */
 
 import conditionIntegrations from '../marker-packs/condition_integrations.json';
+import sourceRegistry from '../marker-packs/source_registry.json';
 import type {
   EffectDirection,
   EvaluatedMarker,
@@ -69,6 +70,7 @@ export interface ConditionEvidenceSummary {
   matched_marker_link_ids: string[];
   reference_ids: string[];
   source_ids: string[];
+  cross_condition_links?: ConditionCrossLink[];
   /** Optional detailed symptom-context resource linked by the condition registry. */
   symptom_context_resource?: string;
   /** True when this summary came from an authored clinical condition label. */
@@ -77,6 +79,15 @@ export interface ConditionEvidenceSummary {
   interpretation_classes?: FindingInterpretationClass[];
   inheritance_models?: FindingInheritanceModel[];
   clinical_states?: FindingClinicalState[];
+}
+
+export interface ConditionCrossLink {
+  id: string;
+  label: string;
+  summary: string;
+  related_condition_ids: string[];
+  related_condition_labels: string[];
+  sources: Array<{ id: string; name: string; url: string }>;
 }
 
 export type ConditionCoverageStatus =
@@ -185,6 +196,13 @@ interface ConditionDefinition {
   plain_meaning: string;
   clinical_route: string;
   sources: string[];
+  cross_condition_links?: Array<{
+    id: string;
+    label: string;
+    summary: string;
+    related_condition_ids: string[];
+    sources: string[];
+  }>;
 }
 
 interface SourceMarker {
@@ -193,6 +211,8 @@ interface SourceMarker {
 }
 
 const definitions = conditionIntegrations.conditions as ConditionDefinition[];
+const sourceDefinitions = sourceRegistry.sources as Record<string, { name?: string; url?: string }>;
+const conditionLabels = new Map(definitions.map((definition) => [definition.id, definition.label]));
 const coverageGaps = ((conditionIntegrations.policy as typeof conditionIntegrations.policy & {
   coverage_gaps?: ConditionCoverageGap[];
 }).coverage_gaps || []) as ConditionCoverageGap[];
@@ -549,7 +569,7 @@ export function buildCatalogAssociationSummaries(
           association_scope: 'locus',
           source_type: 'GWAS Catalog',
           relationship_label: 'GWAS locus–trait association',
-          evidence_summary: 'A published statistical association is reported at this locus. The local index keeps up to 12 strongest study records per marker and does not establish effect-allele alignment or personal disease risk.',
+          evidence_summary: 'A published statistical association is reported at this locus. The local index keeps up to 24 strongest study records per marker and retains available study metadata; Catalog-reported alleles are not aligned to profile calls and do not establish personal disease risk.',
           record_id: study || marker.rsid,
           study_accession: study,
           p_value: pValue,
@@ -691,6 +711,16 @@ function summaryFromDefinition(
     matched_marker_link_ids: links,
     reference_ids: refs,
     source_ids: [...definition.sources],
+    ...(definition.cross_condition_links?.length ? {
+      cross_condition_links: definition.cross_condition_links.map((link) => ({
+        ...link,
+        related_condition_labels: link.related_condition_ids.map((id) => conditionLabels.get(id) || id),
+        sources: link.sources.flatMap((id) => {
+          const source = sourceDefinitions[id];
+          return source?.name && source.url ? [{ id, name: source.name, url: source.url }] : [];
+        }),
+      })),
+    } : {}),
     ...(definition.symptom_context_resource ? { symptom_context_resource: definition.symptom_context_resource } : {}),
     authored_condition: false,
   };

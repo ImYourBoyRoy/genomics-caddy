@@ -13,6 +13,7 @@
     onExportCuratedJson: () => void | Promise<void>;
     onExportFullCatalogJson: () => void | Promise<void>;
     onPrintReport: () => void | Promise<void>;
+    onPrintClinician: () => void | Promise<void>;
   }
 
   let {
@@ -27,6 +28,7 @@
     onExportCuratedJson,
     onExportFullCatalogJson,
     onPrintReport,
+    onPrintClinician,
   }: Props = $props();
 
   let hasStatus = $derived(Boolean(audienceExportHint || discoveryExportHint));
@@ -44,11 +46,14 @@
     <button type="button" class="btn btn-secondary btn-sm" onclick={() => onExportAudience('clinician')} disabled={Boolean(audienceExportBusy)}>
       {audienceExportBusy === 'clinician' ? 'Saving…' : 'Clinician handoff'}
     </button>
+    <button type="button" class="btn btn-secondary btn-sm" onclick={onPrintClinician} disabled={isPreparingPrint}>
+      {isPreparingPrint ? 'Preparing PDF…' : 'Clinician PDF'}
+    </button>
     <button type="button" class="btn btn-secondary btn-sm" onclick={() => onExportAudience('personal')} disabled={Boolean(audienceExportBusy)}>
       {audienceExportBusy === 'personal' ? 'Saving…' : 'Personal report'}
     </button>
     <button type="button" class="btn btn-secondary btn-sm" onclick={onPrintReport} disabled={isPreparingPrint}>
-      {isPreparingPrint ? 'Preparing PDF…' : 'PDF'}
+      {isPreparingPrint ? 'Preparing PDF…' : 'Report PDF'}
     </button>
 
     <details class="report-export-more">
@@ -67,7 +72,7 @@
     </details>
   </div>
 
-  <p class="report-export-note">Local-only. AI and clinician handoffs include raw genotype calls; Personal and PDF are summaries.</p>
+  <p class="report-export-note">Local-only. AI and clinician handoffs include raw genotype calls; The clinician PDF is a one-to-two page summary; Personal and Report PDF are summaries.</p>
 
   {#if hasStatus}
     <div class="report-export-status" role="status">

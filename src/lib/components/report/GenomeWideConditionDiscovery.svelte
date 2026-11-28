@@ -2,6 +2,7 @@
   import type { GenomeWideClinVarDiscovery, GenomeWideConditionRelevance } from '../../types/genomics';
   import {
     copyCountLabel,
+    plausibilityNote,
     groupGenomeWideConditionAssociations,
     sectionConditionGroupsByRelevance,
   } from '../../utils/genomewideConditionDiscovery';
@@ -94,6 +95,9 @@
                     <span class="genomewide-condition-marker">
                       DNA marker {group.rsid}{#if group.geneSymbol} · {group.geneSymbol} gene{/if}
                     </span>
+                    {#if plausibilityNote(group.plausibility)}
+                      <p class="genomewide-plausibility">{plausibilityNote(group.plausibility)}</p>
+                    {/if}
                   </div>
                   <Tooltip
                     label="DNA variant copy count"
@@ -271,6 +275,7 @@
   .genomewide-condition-details a { flex: 0 0 auto; align-self: flex-start; color: var(--accent-strong, var(--accent-primary)); }
   .genomewide-discovery-more { width: fit-content; min-height: 2rem; margin: 0.1rem 0 0; padding: 0.2rem 0; border: 0; color: var(--accent-strong, var(--accent-primary)); background: transparent; font: inherit; font-size: 0.82rem; text-align: left; cursor: pointer; }
   .genomewide-discovery-footnote { margin: 0.4rem 0 0; }
+  .genomewide-plausibility { margin: 0.3rem 0 0; max-width: 70ch; color: var(--text-secondary); font-size: 0.82rem; line-height: 1.45; }
   .genomewide-relevance { display: grid; gap: 0.45rem; margin-top: 0.9rem; }
   .genomewide-relevance-header h3 { display: flex; align-items: baseline; gap: 0.45rem; margin: 0; color: var(--text-primary); font-size: 0.96rem; }
   .genomewide-relevance-header h3 span { color: var(--text-secondary); font-size: 0.8rem; font-variant-numeric: tabular-nums; }

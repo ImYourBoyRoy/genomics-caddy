@@ -24,6 +24,7 @@ import activityGuardrails from '../marker-packs/activity_guardrails.json';
 import allergySensitivityCatalog from '../marker-packs/allergy_sensitivity_catalog.json';
 import cycleSupport from '../marker-packs/cycle_support_guidance.json';
 import dietaryRequirements from '../marker-packs/dietary_requirements.json';
+import hairHealthGuidance from '../marker-packs/hair_health_guidance.json';
 import pgxDiplotypeGuidance from '../marker-packs/pgx_diplotype_guidance.json';
 import safetyGuardrails from '../marker-packs/safety_guardrails.json';
 import supplementSafety from '../marker-packs/supplement_safety.json';
@@ -34,7 +35,7 @@ import {
   reproductiveDnaCoverageForReport,
   selectedReproductiveContextOption,
 } from './reproductiveContext';
-import { activityDomainMatches, activityPersonalContextText } from './activityContext';
+import { activityDomainMatches, activityMarkerHasSignal, activityPersonalContextText } from './activityContext';
 import { reviewCycleDiary, type CycleDiaryReview } from './cycleDiaryReview';
 import type { PersonalSafetyContext } from './personalSafetyContext';
 import type { ReproductiveIntakeValues } from './reproductiveIntake';
@@ -303,6 +304,8 @@ export interface ActionablePlan {
   conditionEvidence: ConditionEvidenceSummary[];
   /** ClinVar, GWAS, and ClinGen relationships with their source-specific scope retained. */
   catalogAssociations: CatalogAssociationSummary[];
+  /** Exact matched hair-marker research context; never a hair-loss score or treatment selector. */
+  hairHealth: HairHealthGuidance;
   diet: DietaryGuidance;
   /** Fully qualified mixed-domain rule guidance for Clinical/AI consumers. */
   advancedGuidance: string[];
@@ -321,6 +324,27 @@ export interface ActionablePlan {
   personalContext: PersonalContextGuidance;
   /** Guardrails shown with every generated actionability plan. */
   safetyNotes: string[];
+}
+
+export interface HairHealthFinding {
+  marker_link_id: string;
+  rsid: string;
+  gene: string;
+  effect_allele: string;
+  source_build: string;
+  trait_label: string;
+  evidence_label: string;
+  study_population: string;
+  association_summary: string;
+  source_ids: string[];
+}
+
+export interface HairHealthGuidance {
+  hasDnaSignal: boolean;
+  matches: HairHealthFinding[];
+  scopeNote: string;
+  careLabel: string;
+  careNote: string;
 }
 
 export interface ActionabilityContext {
@@ -521,9 +545,7 @@ function recommendationItems(
 }
 
 function activityMarkerIsKnown(marker: EvaluatedMarker): boolean {
-  return isVerifiedAssertionStatus(marker.assertion_status)
-    && marker.interpretation_allowed !== false
-    && isCallableGenotype(marker.user_genotype);
+  return activityMarkerHasSignal(marker);
 }
 
 function activityDomainMatchesMarker(
@@ -2011,10 +2033,47 @@ export function deriveActionablePlan(
   );
   const allergy = deriveAllergySensitivityGuidance(report);
 
+  const hairContextsByRsid = new Map(
+    hairHealthGuidance.marker_contexts.map((context) => [context.rsid.toLowerCase(), context]),
+  );
+  const hairHealthMatches: HairHealthFinding[] = [];
+  const seenHairRsids = new Set<string>();
+  for (const { marker } of allMarkers) {
+    const rsid = String(marker.rsid || '').trim().toLowerCase();
+    const context = hairContextsByRsid.get(rsid);
+    if (!context || seenHairRsids.has(rsid)) continue;
+    if (!marker.interpretation_allowed || !isVerifiedAssertionStatus(marker.assertion_status)) continue;
+    if (marker.effect_count == null || marker.effect_count <= 0) continue;
+    if (String(marker.effect_allele || '').trim().toUpperCase() !== context.effect_allele.toUpperCase()) continue;
+    if (!/^GRCH(?:37|38)$/.test(String(marker.source_build || '').trim().toUpperCase())) continue;
+    if (!(marker.expected_plus_alleles || []).some((allele) => allele.toUpperCase() === context.effect_allele.toUpperCase())) continue;
+    seenHairRsids.add(rsid);
+    hairHealthMatches.push({
+      marker_link_id: marker.link_id || marker.rsid,
+      rsid: context.rsid,
+      gene: context.gene,
+      effect_allele: context.effect_allele,
+      source_build: String(marker.source_build),
+      trait_label: context.trait_label,
+      evidence_label: context.evidence_label,
+      study_population: context.study_population,
+      association_summary: context.association_summary,
+      source_ids: [...context.sources],
+    });
+  }
+  const hairHealth: HairHealthGuidance = {
+    hasDnaSignal: hairHealthMatches.length > 0,
+    matches: hairHealthMatches,
+    scopeNote: 'These rows are exact matched-marker population research associations. They do not add up to a validated hair-loss or hair-density score and do not show a measured hair trait.',
+    careLabel: hairHealthGuidance.care_context.label,
+    careNote: 'If you have hair loss, breakage, or scalp symptoms, the pattern, timing, scalp exam, family and medication history, and relevant exposures guide evaluation. Care guidance is not derived from these DNA markers.',
+  };
+
   return {
     topFindings,
     conditionEvidence,
     catalogAssociations,
+    hairHealth,
     diet: {
       favor: candidateDietFavor.filter((item) => !foodSafety.suppressedSuggestions.includes(item)),
       avoid: dietaryAvoidItems.map((item) => item.name),

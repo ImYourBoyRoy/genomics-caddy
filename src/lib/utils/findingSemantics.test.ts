@@ -156,4 +156,51 @@ describe('finding semantics', () => {
     expect(semantics.inheritance_model).toBe('unknown');
     expect(semantics.clinical_state).toBe('unknown');
   });
+
+  describe('ClinGen disease labels', () => {
+    const clingen = {
+      gene_symbol: 'GENE1',
+      disease_label: 'Example gene-disease label',
+      classification: 'Definitive',
+    };
+
+    it('name the condition of a confirmation-required disease-gene variant', () => {
+      const semantics = normalizeFindingSemantics(marker({ clingen, clinical_confirmation_required: true, impact: 'Altered protein function' }));
+      expect(semantics.condition_label).toBe('Example gene-disease label');
+    });
+
+    it('never become the condition of a medicine-response marker', () => {
+      const warfarin = marker({
+        clingen,
+        clinical_confirmation_required: true,
+        impact: 'Increased sensitivity to warfarin',
+        evidence_tier: 'A_clinical_guideline',
+      });
+      expect(normalizeFindingSemantics(warfarin).condition_label).toBeNull();
+      expect(normalizeFindingSemantics({ ...warfarin, impact: 'Reduced enzyme activity' }).condition_label).toBeNull();
+      expect(normalizeFindingSemantics(marker({ clingen, clinical_confirmation_required: true, gene: 'CYP2C19', variant_name: 'CYP2C19*2' })).condition_label).toBeNull();
+    });
+
+    it('still name a disease variant that merely has a ClinPGx annotation', () => {
+      const leiden = marker({
+        clingen,
+        clinical_confirmation_required: true,
+        gene: 'F5',
+        evidence_tier: 'A_clinically_actionable_common_variant',
+        impact: 'Activated protein C resistance / increased venous thromboembolism risk',
+        pharmgkb_annotations: [{} as never],
+      });
+      expect(normalizeFindingSemantics(leiden).condition_label).toBe('Example gene-disease label');
+    });
+
+    it('never become the condition of a common low-effect GWAS locus', () => {
+      const locus = marker({
+        clingen,
+        clinical_confirmation_required: true,
+        evidence_tier: 'C_replicated_low_effect_marker',
+        impact: 'Common low-effect breast cancer susceptibility marker',
+      });
+      expect(normalizeFindingSemantics(locus).condition_label).toBeNull();
+    });
+  });
 });

@@ -5,11 +5,16 @@ import { TRAIT_CATEGORIES } from './traitCategories';
 describe('shared research taxonomy', () => {
   it('drives the discovery category UI from the resource file', () => {
     expect(TRAIT_CATEGORIES).toHaveLength(researchTaxonomy.categories.length);
+    const source = researchTaxonomy.categories.find((category) => category.id === 'hormones_reproductive');
+    expect(source).toBeDefined();
     expect(TRAIT_CATEGORIES.find((category) => category.id === 'hormones_reproductive')).toEqual({
       id: 'hormones_reproductive',
-      label: 'Hormone & reproductive',
-      queryHint: 'menstrual cycle pmdd menopause fertility estrogen progesterone testosterone prostate adenomyosis fibroid leiomyoma myomectomy',
+      label: source?.label,
+      queryHint: source?.query_hint,
     });
+    // The routing hint must keep the core reproductive vocabulary even as the shared taxonomy grows.
+    expect(source?.query_hint).toContain('menstrual cycle');
+    expect(source?.query_hint).toContain('fibroid');
   });
 
   it('keeps routing coverage symmetric across body and health domains', () => {

@@ -48,7 +48,7 @@ describe('plain-English claim framing', () => {
       .map((marker) => marker.rsid)
       .filter((rsid) => /^rs\d+$/i.test(rsid));
 
-    expect(hormoneRsids).toHaveLength(49);
+    expect(hormoneRsids).toHaveLength(52);
     for (const rsid of hormoneRsids) {
       expect(LAYPERSON_MAP[rsid]?.simpleMeaning, rsid).toBeTruthy();
     }

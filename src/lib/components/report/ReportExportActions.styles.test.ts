@@ -15,6 +15,14 @@ describe('report export actions', () => {
     expect(source).toContain('Local-only');
   });
 
+  it('offers a one-to-two page clinician PDF beside the clinician handoff, before More', () => {
+    const moreIndex = source.indexOf('<details class="report-export-more">');
+    const pdfIndex = source.indexOf('Clinician PDF');
+    expect(pdfIndex).toBeGreaterThan(-1);
+    expect(pdfIndex).toBeLessThan(moreIndex);
+    expect(source).toContain('onPrintClinician');
+  });
+
   it('keeps technical and secondary exports behind More', () => {
     const moreIndex = source.indexOf('<details class="report-export-more">');
     const clinicianIndex = source.indexOf('Clinician handoff');

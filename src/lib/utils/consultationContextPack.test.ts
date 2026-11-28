@@ -16,6 +16,7 @@ vi.mock("./markerPacksState.svelte", () => ({
 
 vi.mock("./supportResourceContext", () => ({
   buildSupportResourceContext: () => ({ note: "support" }),
+  exactHairMarkerIdsFromEvidence: () => [],
 }));
 
 vi.mock("./conditionEvidence", () => ({

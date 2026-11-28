@@ -33,6 +33,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }: Props = $props();
 
   let plan = $derived<ActionablePlan>(deriveActionablePlan(report));
+  const hairSourceRecords = sourceRegistry.sources as unknown as Record<string, { name: string; url: string }>;
   let hasNeuropsychSection = $derived(report.sections.some((section) => section.name === 'Neurotransmitter & Mood Resiliency'));
   let brainMoodCatalogAssociations = $derived(catalogAssociationsForTopic(plan.catalogAssociations, 'neuropsych'));
   let bpdSymptomContext = $derived(buildBpdSymptomContext(report));
@@ -140,6 +141,18 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     if (markerIds.length === 0) return;
     onJumpToMarkers?.(markerIds);
     if (!onJumpToMarkers) onJumpToMarker?.(markerIds[0]);
+  }
+
+  function hairSourcesForMarker(sourceIds: readonly string[]): { id: string; name: string; url: string }[] {
+    return [...new Set(sourceIds)].flatMap((id) => {
+      const source = hairSourceRecords[id];
+      return source?.name && source?.url ? [{ id, name: source.name, url: source.url }] : [];
+    });
+  }
+
+  function viewHairMarker(linkId: string): void {
+    if (onJumpToMarkers) onJumpToMarkers([linkId]);
+    else onJumpToMarker?.(linkId);
   }
 
   function catalogAlleleMatchLabel(value: CatalogAssociationSummary['allele_match']): string {
@@ -373,6 +386,50 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     </section>
   {/if}
 
+  {#if plan.hairHealth.hasDnaSignal}
+    <section class="hair-health-context summary-card card" aria-labelledby="hair-health-context-title">
+      <div class="hair-health-context-header">
+        <div>
+          <span class="section-kicker">Hair health</span>
+          <h3 id="hair-health-context-title">Research linked to matched DNA</h3>
+          <p>Only the hair-related markers that matched in this report are listed.</p>
+        </div>
+        <span class="hair-health-context-badge">{plan.hairHealth.matches.length} matched {plan.hairHealth.matches.length === 1 ? 'marker' : 'markers'}</span>
+      </div>
+
+      <p class="hair-health-context-scope">{plan.hairHealth.scopeNote}</p>
+
+      <div class="hair-health-context-grid">
+        {#each plan.hairHealth.matches as match (match.rsid)}
+          <article class="hair-health-context-item">
+            <div class="hair-health-context-item-heading">
+              <h4>{match.trait_label}</h4>
+              <span>{match.rsid} · {match.gene}</span>
+            </div>
+            <p class="hair-health-context-basis"><strong>Matched study allele:</strong> {match.effect_allele} · <strong>Reference build:</strong> {match.source_build}; forward-strand allele set verified</p>
+            <p>{match.association_summary}</p>
+            <p class="hair-health-context-meta"><strong>Evidence:</strong> {match.evidence_label}<br><strong>Study group:</strong> {match.study_population}</p>
+            {#if onJumpToMarkers || onJumpToMarker}
+              <button class="btn btn-xs btn-link" type="button" onclick={() => viewHairMarker(match.marker_link_id)}>
+                View matched DNA →
+              </button>
+            {/if}
+            <div class="hair-health-context-sources">
+              {#each hairSourcesForMarker(match.source_ids) as source (source.id)}
+                <a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>
+              {/each}
+            </div>
+          </article>
+        {/each}
+      </div>
+
+      <div class="hair-health-context-boundary">
+        <strong>{plan.hairHealth.careLabel}</strong>
+        <p>{plan.hairHealth.careNote}</p>
+      </div>
+    </section>
+  {/if}
+
   {#if otherConditionEvidence.length > 0}
     <section class="condition-evidence summary-card card" aria-labelledby="condition-evidence-title">
       <div class="condition-evidence-header">
@@ -398,6 +455,20 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
               <span>{summary.callable_indicator_count} callable</span>
             </div>
             <p class="condition-evidence-meaning">{summary.plain_meaning}</p>
+            {#if summary.cross_condition_links?.length}
+              {#each summary.cross_condition_links as crossLink (crossLink.id)}
+                <div class="condition-evidence-cross-link">
+                  <strong>{crossLink.label}:</strong>
+                  <span>{crossLink.summary}</span>
+                  {#if crossLink.related_condition_labels.length}
+                    <span class="condition-evidence-cross-link-related">Related route: {crossLink.related_condition_labels.join(' · ')}</span>
+                  {/if}
+                  {#each crossLink.sources as source (source.id)}
+                    <a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>
+                  {/each}
+                </div>
+              {/each}
+            {/if}
             <p class="condition-evidence-route"><strong>Look into:</strong> {summary.clinical_route}</p>
             <div class="condition-evidence-meta">
               <span>{summary.evidence_label}</span>
@@ -1563,6 +1634,24 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     line-height: 1.4;
   }
 
+  .condition-evidence-cross-link {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.45rem 0.55rem;
+    border-left: 2px solid var(--status-info-border);
+    border-radius: 0 0.4rem 0.4rem 0;
+    background: var(--surface-card);
+    color: var(--text-primary);
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+
+  .condition-evidence-cross-link-related,
+  .condition-evidence-cross-link a {
+    color: var(--text-secondary);
+    font-size: 0.67rem;
+  }
+
   .condition-evidence-route {
     padding: 0.45rem 0.55rem;
     border-left: 2px solid var(--accent);
@@ -1625,6 +1714,118 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     padding: 0.85rem 1rem;
     border-color: color-mix(in srgb, var(--status-info-border) 45%, var(--border-color));
     background: var(--surface-raised);
+  }
+
+  .hair-health-context {
+    width: min(100%, var(--report-dashboard-surface-width));
+    margin-inline: auto;
+    padding: 0.85rem 1rem;
+    border-color: color-mix(in srgb, var(--status-info-border) 45%, var(--border-color));
+    background: var(--surface-raised);
+  }
+
+  .hair-health-context-header,
+  .hair-health-context-item-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .hair-health-context-header h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1.05rem;
+  }
+
+  .hair-health-context-header p,
+  .hair-health-context-scope,
+  .hair-health-context-item p,
+  .hair-health-context-boundary p {
+    margin: 0.35rem 0 0;
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+
+  .hair-health-context-badge {
+    flex: 0 0 auto;
+    padding: 0.3rem 0.5rem;
+    border: 1px solid var(--status-info-border);
+    border-radius: 999px;
+    color: var(--status-info-text);
+    font-size: 0.62rem;
+    font-weight: 700;
+  }
+
+  .hair-health-context-scope {
+    margin-top: 0.7rem;
+    padding: 0.5rem 0.6rem;
+    border-left: 2px solid var(--status-info-border);
+    background: var(--surface-subtle);
+  }
+
+  .hair-health-context-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin-top: 0.65rem;
+  }
+
+  .hair-health-context-item {
+    min-width: 0;
+    padding: 0.65rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.45rem;
+    background: var(--surface-card);
+  }
+
+  .hair-health-context-item-heading h4 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 0.76rem;
+  }
+
+  .hair-health-context-item-heading span,
+  .hair-health-context-meta {
+    color: var(--text-secondary);
+    font-size: 0.65rem;
+    overflow-wrap: anywhere;
+  }
+
+  .hair-health-context-basis {
+    color: var(--text-primary) !important;
+  }
+
+  .hair-health-context-item .btn {
+    margin-top: 0.45rem;
+    padding-inline: 0;
+  }
+
+  .hair-health-context-sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.65rem;
+    margin-top: 0.5rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .hair-health-context-sources a {
+    color: var(--status-info-text);
+    font-size: 0.64rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .hair-health-context-boundary {
+    margin-top: 0.65rem;
+    padding: 0.55rem 0.65rem;
+    border-left: 2px solid var(--status-warning-border);
+    background: var(--surface-subtle);
+    color: var(--text-primary);
+    font-size: 0.7rem;
+    line-height: 1.45;
   }
 
   .brain-mood-context-header {
@@ -3406,6 +3607,10 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
       grid-template-columns: 1fr;
     }
 
+    .hair-health-context-grid {
+      grid-template-columns: 1fr;
+    }
+
     .bpd-symptom-context-grid {
       grid-template-columns: 1fr;
     }
@@ -3444,6 +3649,11 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     }
 
     .brain-mood-context-header {
+      flex-direction: column;
+    }
+
+    .hair-health-context-header,
+    .hair-health-context-item-heading {
       flex-direction: column;
     }
   }

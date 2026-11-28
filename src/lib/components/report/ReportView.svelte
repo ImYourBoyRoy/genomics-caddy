@@ -6,6 +6,7 @@
   import ReportHeader from './ReportHeader.svelte';
   import ReportLoadingState from './ReportLoadingState.svelte';
   import ReportExportActions from './ReportExportActions.svelte';
+  import ClinicianPrintSheet from './ClinicianPrintSheet.svelte';
   import ReferenceIndex from './ReferenceIndex.svelte';
   import SectionCard from './SectionCard.svelte';
   import DashboardSummaryPanel from './DashboardSummaryPanel.svelte';
@@ -24,8 +25,10 @@
     type PresentationMode,
   } from '../../utils/presentationPreferences';
   import {
+    personalContextLines,
     type ReportExportAudience,
   } from '../../utils/reportAudienceExport';
+  import { buildClinicianSummary, type ClinicianSummary } from '../../utils/clinicianSummary';
   import { buildAiReviewJson, buildReportBundleFiles, reportBundleFilename } from '../../utils/reportBundleExport';
   import { buildCanonicalFindingGroups } from '../../utils/findingIdentity';
   import {
@@ -103,6 +106,7 @@
   let collapsedSections = $state<Record<string, boolean>>({});
   let loadedCollapseProfileId = $state<number | null>(null);
   let isPreparingPrint = $state(false);
+  let clinicianPrintSummary = $state<ClinicianSummary | null>(null);
   let printRestore: (() => void) | null = null;
   let clinicalProvenanceExpanded = $state(false);
   let showClinicalExtraColumns = $state(false);
@@ -290,6 +294,39 @@
     if (printRestore !== restore) return;
 
     try {
+      window.print();
+    } catch {
+      restore();
+    }
+  }
+
+  /** Prints only the one-to-two page clinician summary; the sheet is mounted just for the print. */
+  async function printClinicianSummary() {
+    if (!browser || !generatedReport || isPreparingPrint) return;
+
+    isPreparingPrint = true;
+    const root = document.documentElement;
+    const restore = () => {
+      window.removeEventListener('afterprint', restore);
+      delete root.dataset.printTarget;
+      clinicianPrintSummary = null;
+      isPreparingPrint = false;
+    };
+
+    window.addEventListener('afterprint', restore, { once: true });
+    try {
+      clinicianPrintSummary = buildClinicianSummary({
+        report: generatedReport,
+        sample: selectedSample,
+        contextLines: personalContextLines({
+          profileContext: profileContext || EMPTY_PROFILE_CONTEXT,
+          personalSafetyContext: profileContext?.safety,
+          reproductiveContext: profileContext?.selectedReproductiveContext,
+        }),
+      });
+      root.dataset.printTarget = 'clinician';
+      await tick();
+      await new Promise<void>((resolve) => window.setTimeout(resolve, 150));
       window.print();
     } catch {
       restore();
@@ -564,6 +601,10 @@
     onSelectFocus={focusFindings}
   />
 
+  {#if clinicianPrintSummary}
+    <ClinicianPrintSheet summary={clinicianPrintSummary} />
+  {/if}
+
   <ReportExportActions
     {audienceExportBusy}
     {aiJsonBusy}
@@ -576,6 +617,7 @@
     onExportCuratedJson={exportCuratedJson}
     onExportFullCatalogJson={exportFullCatalogJson}
     onPrintReport={printReport}
+    onPrintClinician={printClinicianSummary}
   />
 
   {#if generatedReport}

@@ -4,6 +4,8 @@ import {
   classifyConditionTopic,
   groupGenomeWideConditionAssociations,
   sectionConditionGroupsByRelevance,
+  plausibilityNote,
+  plausibilityOf,
   UNNAMED_CONDITION_LABEL,
 } from './genomewideConditionDiscovery';
 
@@ -27,10 +29,36 @@ function association(
     variant_summary_conflict: false,
     source_url: 'https://www.ncbi.nlm.nih.gov/clinvar/?term=SCV000000001.1',
     alt_allele_copies: 1,
+    plausibility: 'plausible',
+    allele_frequency: 0.02,
     relevance: 'unclear',
     ...overrides,
   };
 }
+
+describe('genome-wide call plausibility', () => {
+  it('treats a record without the field (an older report) as not checked, never as credible', () => {
+    expect(plausibilityOf({})).toBe('frequency_unchecked');
+    expect(plausibilityOf({ plausibility: 'plausible' })).toBe('plausible');
+  });
+
+  it('keeps the least credible plausibility when records are grouped', () => {
+    const groups = groupGenomeWideConditionAssociations([
+      association('Cystic fibrosis', 'rs1', { scv_accession: 'SCV1', plausibility: 'plausible' }),
+      association('Cystic fibrosis', 'rs1', { scv_accession: 'SCV2', plausibility: 'implausible_homozygous_rare' }),
+    ]);
+
+    expect(groups).toHaveLength(1);
+    expect(groups[0].plausibility).toBe('implausible_homozygous_rare');
+  });
+
+  it('explains each non-credible state in plain words and says nothing for a credible call', () => {
+    expect(plausibilityNote('plausible')).toBe('');
+    expect(plausibilityNote('frequency_unchecked')).toContain('could not be checked');
+    expect(plausibilityNote('implausible_homozygous_rare')).toContain('assay errors');
+    expect(plausibilityNote('too_common_for_disease')).toContain('common in the population');
+  });
+});
 
 describe('genome-wide condition discovery grouping', () => {
   it('routes broad topics through the shared taxonomy without creating associations', () => {

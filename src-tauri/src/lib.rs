@@ -83,6 +83,7 @@ pub mod liftover;
 pub mod mcp;
 pub mod offline;
 pub mod pack_bundle;
+pub mod pack_refresh;
 pub mod parser;
 pub mod paths;
 pub mod report;
@@ -2151,6 +2152,7 @@ pub fn run() {
             let data_dir = paths::initialize_data_dir(app.handle());
             app_log::init(data_dir.clone());
             db::dump_default_marker_packs_if_missing(&data_dir);
+            let _ = pack_refresh::refresh_installed_packs(&data_dir);
             let _ = research::pack_draft::ensure_research_found_pack(&data_dir);
             agent_ui::start_http_bridge(app.handle().clone());
             // Apply window icon + ensure Linux/GNOME can match our .desktop (app id = identifier).

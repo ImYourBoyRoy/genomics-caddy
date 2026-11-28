@@ -557,6 +557,8 @@ export interface PackBundleInfo {
   pack_count: number;
   /** Pack files whose installed content differs from, or is absent from, this app's built-in set. */
   differing_packs?: string[];
+  /** Packs this app does not ship (for example Research Found) that hold markers and shaped the report. */
+  user_packs?: string[];
 }
 
 export interface GeneratedReport {

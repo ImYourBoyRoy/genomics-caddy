@@ -2235,7 +2235,12 @@ fn get_registry() -> &'static Mutex<MarkerPackRegistry> {
 
 pub fn get_warnings() -> HashMap<String, String> {
     let reg = get_registry().lock().unwrap();
-    reg.warnings.clone()
+    let mut warnings = reg.warnings.clone();
+    // Packs kept at start-up because they were edited; a validation warning for the same pack wins.
+    for (id, note) in crate::pack_refresh::kept_pack_warnings() {
+        warnings.entry(id).or_insert(note);
+    }
+    warnings
 }
 
 pub fn clear_marker_packs_registry() {

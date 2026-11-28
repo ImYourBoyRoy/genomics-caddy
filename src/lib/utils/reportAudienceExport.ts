@@ -1160,14 +1160,16 @@ function renderImportProvenance(report: GeneratedReport): string[] {
 export function packBundleLine(report: GeneratedReport, audience: ReportExportAudience): string {
   const bundle = report.pack_bundle;
   if (!bundle) return '';
+  const userPacks = (bundle.user_packs ?? []).join(', ');
   if (bundle.status === 'matches_app') {
-    return audience === 'personal' ? '' : `- Marker packs: ${bundle.bundle_id} (this app's built-in set)`;
+    if (audience === 'personal') return '';
+    return `- Marker packs: ${bundle.bundle_id} (this app's built-in set${userPacks ? `, plus user packs: ${userPacks}` : ''})`;
   }
-  const differing = (bundle.differing_packs ?? []).slice(0, 6).join(', ');
   if (audience === 'personal') {
     return '- Marker packs: this report used marker packs that differ from the ones built into this app, so results may not match a fresh install.';
   }
-  return `- Marker packs: ${bundle.bundle_id} (differs from this app's built-in set ${bundle.app_bundle_id}${differing ? `: ${differing}` : ''}; interpretations may not match a fresh install)`;
+  const differing = (bundle.differing_packs ?? []).slice(0, 6).join(', ');
+  return `- Marker packs: ${bundle.bundle_id} (differs from this app's built-in set ${bundle.app_bundle_id}${differing ? `: ${differing}` : ''}${userPacks ? `; plus user packs: ${userPacks}` : ''}; interpretations may not match a fresh install)`;
 }
 
 export function buildReportAudienceMarkdown(options: ReportExportOptions): string {

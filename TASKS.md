@@ -131,21 +131,18 @@ had not exposed them. Counts only; no genotype values are recorded here.
   more. It confirmed the corrections above and found no other clear inversion, but
   it is not proof for the unscreened markers. Many single-association rows
   (n of 1 to 3) need a human read of the paper.
-- **Existing installs keep stale marker packs (found 2026-11-28).** The app writes
-  a pack to the data directory only if the file is missing, and the registry then
-  prefers the on-disk copy (`db.rs` `dump_default_marker_packs_if_missing`,
-  `sync_marker_packs_registry`). An app update therefore never refreshes packs, so
-  allele corrections, severity fixes and effect sizes reach fresh installs only.
-  Reports now expose this (`pack_bundle.status = differs_from_app`). Phase 2:
-  record the hash of each pack the app last wrote (`.pack-state.json`); on start,
-  replace a pack that still matches its recorded hash with the built-in copy (keep a
-  backup), keep and flag a pack the user edited, and treat a data directory with no
-  record as unknown (compare against a list of previously shipped hashes built from
-  release tags). Then add the signed fetch: verify `pack-bundle.json.sig` against
-  the embedded updater public key, check `min_app_version` and `schema_version`,
-  validate every pack with the engine's loader, swap atomically, keep the last
-  known-good set, and show what changed. Pack content then updates without an app
-  release; new field types still need one (`deny_unknown_fields`).
+- **Pack refresh follow-ups.** Start-up refresh is in (replace unedited packs after
+  a backup, keep and flag edited ones). Still open: a "Reset to built-in" action
+  in the UI for a flagged pack (today the warning tells the user to delete the file
+  and restart), a restore-from-backup action, and showing what changed after a
+  refresh. Installs from dev builds between tags have an unknown origin and are
+  kept, by design. Phase 2b, the signed fetch from GitHub: verify
+  `pack-bundle.json.sig` against the embedded updater public key, check
+  `min_app_version` and `schema_version`, validate every pack with the engine's
+  loader, swap atomically through the same backup path, keep the last known-good
+  set, and show what changed. Pack content then updates without an app release;
+  new field types still need one (`deny_unknown_fields`).
+
 - **Effect-size and actionability coverage.** `effect_evidence` is populated for
   PTPN22, PNPLA3, Factor V Leiden, prothrombin, HFE C282Y, TCF7L2, KCNQ1 and APOE
   (21 assertions); every other scored marker still states no effect size, and

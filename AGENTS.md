@@ -139,12 +139,21 @@ toolkit has no `cargo test` or vitest lane, so those stay local. Retired:
   differing files) and clinician/AI exports print it, so a stale or edited pack is
   visible. The release workflow signs `pack-bundle.json` with the updater key and
   attaches it (`publish-pack-bundle`); `pnpm run packs:bundle` builds it locally.
-  Phase 1 is read-only: the app never downloads or replaces packs yet.
-- Installed packs win over built-in ones. `dump_default_marker_packs_if_missing`
-  writes a pack only when its file is absent, and the registry then serves the
-  on-disk copy, so an app update does not refresh existing installs' packs.
-  Treat a `differs_from_app` report as real, and never assume a pack fix has
-  reached an existing install until the refresh policy in `TASKS.md` ships.
+  Reading is separate from refreshing: the stamp itself never changes a pack.
+- Installed packs are refreshed on start-up (`src-tauri/src/pack_refresh.rs`).
+  The engine still serves the on-disk copy under `marker-packs/` in the data
+  directory, so on launch each built-in pack file is compared with its installed
+  copy: identical means nothing to do; identical to what the app last wrote
+  (`.pack-state`) or to a pack from an earlier release
+  (`src-tauri/src/shipped_pack_hashes.json`) means the user never edited it, so it
+  is replaced after a backup under `marker-packs/.backups/` (newest 5 kept);
+  anything else is treated as edited, kept, and flagged in the pack warnings and
+  the report stamp. `manifest.json` is merged (built-in entries from this version,
+  unknown entries kept) and `research_found.json` is the user's own data and is
+  never touched or compared (`USER_OWNED_PACKS`). No network, nothing deleted.
+  Before tagging a release run `pnpm run packs:shipped-hashes` and commit the
+  result, so the next version can recognise this one's packs as unedited. Never
+  weaken the keep-if-unsure rule: an unknown copy must not be overwritten.
 - `scripts/audit_marker_inventory.mjs` (`pnpm run audit:marker-inventory`) is the
   machine-readable marker inventory: every assertion lands in exactly one scoring
   outcome (`scored`, `scored_strand_verified`, `quarantined_strand`,

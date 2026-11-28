@@ -345,6 +345,12 @@ describe('audience-specific report exports', () => {
     expect(buildReportAudienceMarkdown({ audience: 'personal', report: matching, sample })).not.toContain('Marker packs');
     expect(buildReportAudienceMarkdown({ audience: 'personal', report: differing, sample })).toContain('may not match a fresh install');
     expect(buildReportAudienceMarkdown({ audience: 'clinician', report: base, sample })).not.toContain('Marker packs');
+    // A user pack that holds markers is named but does not make the built-in set look edited.
+    const withUserPack = { ...base, pack_bundle: { ...matching.pack_bundle, bundle_id: '2222222222222222', user_packs: ['research_found'] } };
+    const userLine = buildReportAudienceMarkdown({ audience: 'ai', report: withUserPack, sample });
+    expect(userLine).toContain("(this app's built-in set, plus user packs: research_found)");
+    expect(userLine).not.toContain('differs from this app');
+    expect(buildReportAudienceMarkdown({ audience: 'personal', report: withUserPack, sample })).not.toContain('Marker packs');
   });
 
   it('includes explicit evidence-boundary instructions in AI Review exports', () => {

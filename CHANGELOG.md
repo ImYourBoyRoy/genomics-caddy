@@ -4,6 +4,7 @@
 
 ### Added
 
+- Updating the app now updates the marker packs already installed on your computer. Before this, a pack was copied once on first launch and never refreshed, so corrections (allele fixes, severity rules, effect sizes) reached only new installs. On start-up an untouched pack is replaced by the new built-in version after a backup (kept under `marker-packs/.backups`), a pack you edited is kept and flagged, and your Research Found pack is never touched. Reports say when your installed packs differ from the app's built-in set.
 - Every report now names the marker packs that produced it (a 16-character bundle id) in the clinician and AI exports and the AI JSON, and says so when the installed packs differ from the ones built into the app. The release workflow now signs and attaches a reproducible marker-pack bundle (`pack-bundle.json` with per-file SHA-256 hashes) to each draft release, the groundwork for updating packs without an app update.
 - The clinician handoff now opens with a one-page summary (findings to review first, pharmacogenomic coverage, follow-up to discuss, patient-reported context) and a Clinician PDF prints the same summary on one to two pages.
 

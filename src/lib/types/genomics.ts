@@ -448,6 +448,7 @@ export interface NormalizedReport {
 export interface DisplayMarker {
   link_id: string;
   assertion_key?: string;
+  effect_evidence?: EffectEvidence[] | null;
   rsid: string;
   gene: string;
   variant_name: string;

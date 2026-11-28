@@ -33,6 +33,7 @@ describe('report display view models', () => {
         'test:panel': {
           link_id: 'test:panel',
           rsid: 'PANEL_EXAMPLE',
+          effect_evidence: [{ measure: 'OR', estimate: 2.5, contrast: 'per_copy', phenotype: 'Synthetic outcome', verification_status: 'unverified' }],
           category_id: 'panel',
           category_label: 'Panel',
           impact: 'Clinical panel context',
@@ -99,6 +100,7 @@ describe('report display view models', () => {
     expect(marker?.variant_type).toBe('gene_panel');
     expect(marker?.callability_state).toBe('not_callable');
     expect(marker?.assertion_key).toContain('"version":1');
+    expect(marker?.effect_evidence?.[0]?.phenotype).toBe('Synthetic outcome');
     expect(marker?.assertion_key).not.toContain('NotInRawFile');
     expect(marker?.clinvar_annotations?.[0]?.conditions).toBe('Synthetic linked condition');
     expect(marker?.gwas_associations?.[0]?.study_accession).toBe('GCST000001');

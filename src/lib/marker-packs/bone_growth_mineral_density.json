@@ -156,6 +156,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs6426749 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "reported_allele_frequency",
+      "effect_allele_strand_evidence": "GWAS Catalog effect-allele frequencies (14 associations, median difference 0.03) match the dbSNP frequency of G (0.79), not its complement (0.21)",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

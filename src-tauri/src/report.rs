@@ -358,6 +358,12 @@ pub struct MarkerDefinition {
     /// `high_risk`; every other risk marker is capped below it. Evidence tier says how well an
     /// association is replicated, not how big it is.
     pub effect_magnitude: Option<String>,
+    /// How the effect allele's strand was established for an A/T or C/G (palindromic) site, where
+    /// the allele set alone cannot show it: `protein_consequence`, `gene_strand_nomenclature`,
+    /// `reported_allele_frequency` or `primary_source`. A palindromic marker without one is not
+    /// scored: the raw genotype stays visible but no interpretation is produced.
+    pub effect_allele_strand_basis: Option<String>,
+    pub effect_allele_strand_evidence: Option<String>,
     /// Explicit disease/inheritance semantics; never inferred from a gene name.
     pub clinical_semantics: Option<ClinicalSemantics>,
 }
@@ -3155,6 +3161,21 @@ where
                 severity_class = "not_evaluated".to_string();
                 interpretation = "Interpretation not evaluated: this assertion does not define a matchable raw-DNA allele. No genotype-based conclusion was produced.".to_string();
                 not_evaluated_count += 1;
+            } else if is_palindromic
+                && m
+                    .effect_allele_strand_basis
+                    .as_deref()
+                    .is_none_or(|basis| basis.trim().is_empty())
+            {
+                // An A/T or C/G site cannot be strand-checked from its alleles, and the curated
+                // effect letter could be on either strand. Without a named strand basis the
+                // marker fails closed: the raw genotype stays visible, nothing is scored.
+                assertion_status = AssertionStatus::NotEvaluated;
+                interpretation_allowed = false;
+                severity_class = "not_evaluated".to_string();
+                impact = "Interpretation Blocked (Effect-Allele Strand Unverified)".to_string();
+                interpretation = "Interpretation not evaluated: this A/T or C/G variant is strand-ambiguous and the strand of its curated effect allele has not been verified against a primary source. The raw genotype is shown, but no genotype-based conclusion or risk contribution was produced.".to_string();
+                not_evaluated_count += 1;
             } else if expected_plus_alleles.is_none() {
                 assertion_status = AssertionStatus::NotEvaluated;
                 interpretation_allowed = false;
@@ -3987,6 +4008,8 @@ mod tests {
             orientation_source: Some("synthetic test".to_string()),
             interpretation_blocked_if_unverified: Some(false),
             effect_magnitude: None,
+            effect_allele_strand_basis: None,
+            effect_allele_strand_evidence: None,
             clinical_semantics: None,
         }
     }
@@ -4898,6 +4921,77 @@ mod tests {
         }));
     }
 
+    fn palindromic_marker_report(basis: Option<&str>) -> (VariantCategoryLink, UserCall) {
+        let conn = setup_test_db();
+        let sample_id = 1;
+        conn.execute(
+            "INSERT INTO genotypes (sample_id, rsid, chromosome, position_grch37, position_grch38, allele1, allele2)
+             VALUES (?, ?, ?, ?, ?, ?, ?)",
+            [&sample_id.to_string(), "rs-pal", "1", "100", "100", "G", "G"],
+        )
+        .unwrap();
+        let marker = MarkerDefinition {
+            rsid: "rs-pal".to_string(),
+            gene: "PALTEST".to_string(),
+            variant_name: Some("synthetic palindromic marker".to_string()),
+            effect_allele: "G".to_string(),
+            impact: "Synthetic".to_string(),
+            evidence_tier: "B".to_string(),
+            interpretation: "Synthetic.".to_string(),
+            do_not_claim: vec![],
+            confirm_with: vec![],
+            effect_direction: EffectDirection::Risk,
+            raw_dna_limitation: None,
+            clinical_confirmation_required: None,
+            sex_scope: None,
+            context_tags: None,
+            sources: None,
+            variant_type: Some("snp".to_string()),
+            expected_plus_alleles: Some(vec!["C".to_string(), "G".to_string()]),
+            strand: None,
+            source_build: Some("GRCh38".to_string()),
+            hgvs: None,
+            allele_orientation_verified: Some(true),
+            orientation_source: Some("synthetic test".to_string()),
+            interpretation_blocked_if_unverified: None,
+            effect_magnitude: None,
+            effect_allele_strand_basis: basis.map(str::to_string),
+            effect_allele_strand_evidence: basis.map(|_| "synthetic evidence".to_string()),
+            clinical_semantics: None,
+        };
+        let template = ReportTemplate {
+            title: "Test".to_string(),
+            description: "Test".to_string(),
+            sections: vec![SectionDefinition {
+                name: "Test".to_string(),
+                markers: vec![marker],
+            }],
+        };
+        let report = generate_report(&conn, sample_id, &template).unwrap();
+        let link_id = &report.sections[0].link_ids[0];
+        (
+            report.category_links.get(link_id).unwrap().clone(),
+            report.user_calls.get("rs-pal").unwrap().clone(),
+        )
+    }
+
+    #[test]
+    fn palindromic_marker_without_strand_basis_fails_closed() {
+        let (assertion, call) = palindromic_marker_report(None);
+        // The raw genotype stays visible, but nothing is scored.
+        assert_eq!(call.user_genotype, "GG");
+        assert_eq!(assertion.severity_class, "not_evaluated");
+        assert_eq!(assertion.effect_count, None);
+        assert!(assertion.interpretation.contains("strand-ambiguous"));
+    }
+
+    #[test]
+    fn palindromic_marker_with_strand_basis_is_scored() {
+        let (assertion, _call) = palindromic_marker_report(Some("protein_consequence"));
+        assert_eq!(assertion.effect_count, Some(2));
+        assert_ne!(assertion.severity_class, "not_evaluated");
+    }
+
     #[test]
     fn test_dpyd_rs55886062_safety_gate() {
         let conn = setup_test_db();
@@ -4943,6 +5037,8 @@ mod tests {
             orientation_source: Some("dbSNP".to_string()),
             interpretation_blocked_if_unverified: Some(true),
             effect_magnitude: None,
+            effect_allele_strand_basis: None,
+            effect_allele_strand_evidence: None,
             clinical_semantics: Some(ClinicalSemantics {
                 condition_label: Some("DPYD fluoropyrimidine toxicity context".to_string()),
                 interpretation_class: Some(FindingInterpretationClass::ClinicallyActionableVariant),
@@ -5103,6 +5199,8 @@ mod tests {
                     orientation_source: Some("test".to_string()),
                     interpretation_blocked_if_unverified: Some(false),
                     effect_magnitude: None,
+                    effect_allele_strand_basis: None,
+                    effect_allele_strand_evidence: None,
                     clinical_semantics: None,
                 }],
             }],
@@ -5175,6 +5273,8 @@ mod tests {
                         orientation_source: Some("test".to_string()),
                         interpretation_blocked_if_unverified: Some(false),
                         effect_magnitude: None,
+                        effect_allele_strand_basis: None,
+                        effect_allele_strand_evidence: None,
                         clinical_semantics: None,
                     }],
                 }],
@@ -5293,6 +5393,8 @@ mod tests {
             orientation_source: None,
             interpretation_blocked_if_unverified: None,
             effect_magnitude: None,
+            effect_allele_strand_basis: Some("primary_source".to_string()),
+            effect_allele_strand_evidence: None,
             clinical_semantics: None,
         };
 
@@ -5321,6 +5423,8 @@ mod tests {
             orientation_source: None,
             interpretation_blocked_if_unverified: None,
             effect_magnitude: None,
+            effect_allele_strand_basis: Some("primary_source".to_string()),
+            effect_allele_strand_evidence: None,
             clinical_semantics: None,
         };
 
@@ -5349,6 +5453,8 @@ mod tests {
             orientation_source: None,
             interpretation_blocked_if_unverified: None,
             effect_magnitude: None,
+            effect_allele_strand_basis: None,
+            effect_allele_strand_evidence: None,
             clinical_semantics: None,
         };
 

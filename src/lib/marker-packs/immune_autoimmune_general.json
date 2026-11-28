@@ -51,7 +51,7 @@
       "effect_allele": "T",
       "impact": "Broad autoimmunity risk modifier",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "PTPN22 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context. A 2026 whole-genome sequencing study also reported this locus in a GWAS of EBV read detection in blood, a proxy for higher viral load during persistent infection. This is cross-trait population research; the phenotype is not EBV infection status, symptomatic reactivation, or a clinical test, and the finding does not establish a personal immune response.",
+      "interpretation": "PTPN22 R620W is included as broad autoimmune/immune context. The R620W allele is one of the stronger common autoimmune susceptibility variants in European ancestry populations. The primary quantified estimate is disease-specific: two copies carried about 4.6-fold odds of rheumatoid-factor-positive rheumatoid arthritis (OR 4.57, 95% CI 2.35-8.89; Lee 2005, PMID 15674368), with a smaller per-copy effect (OR 1.75) and no clear effect on rheumatoid-factor-negative disease. It is not a general autoimmune risk multiplier. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context. A 2026 whole-genome sequencing study also reported this locus in a GWAS of EBV read detection in blood, a proxy for higher viral load during persistent infection. This is cross-trait population research; the phenotype is not EBV infection status, symptomatic reactivation, or a clinical test.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -769,6 +769,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs34536443 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward C encodes Ala, alternative Pro; matches the named amino-acid change",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -965,6 +967,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800795 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "gene_strand_nomenclature",
+      "effect_allele_strand_evidence": "IL6 lies on the forward (+) strand (Ensembl), so the published gene-strand letters in -174G>C equal the forward-strand letters",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

@@ -187,6 +187,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2066845 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward C encodes Arg, alternative Gly; matches the named amino-acid change",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -511,6 +513,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs11887534 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward C encodes His, alternative Asp; matches the named amino-acid change",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -559,7 +563,7 @@
       "effect_allele": "G",
       "impact": "Fatty liver / hepatic triglyceride retention context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "PNPLA3 I148M is a strong common fatty-liver modifier. It does not diagnose NAFLD/NASH and needs liver enzymes/imaging context.",
+      "interpretation": "PNPLA3 rs738409 G encodes I148M. In the original Dallas Heart Study genome-wide scan, hepatic fat content was more than twofold higher in G homozygotes than in noncarriers (Romeo 2008, PMID 18820647). That is a measured liver-fat difference, not a twofold chance of developing liver disease. Use with liver enzymes, metabolic status, alcohol exposure, and imaging.",
       "do_not_claim": [
         "fatty liver diagnosis"
       ],
@@ -579,6 +583,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs738409 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Met, alternative Ile; matches the named amino-acid change",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1528,6 +1534,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800795 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "gene_strand_nomenclature",
+      "effect_allele_strand_evidence": "IL6 lies on the forward (+) strand (Ensembl), so the published gene-strand letters in -174G>C equal the forward-strand letters",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

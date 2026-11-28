@@ -414,9 +414,9 @@
       "gene": "CYP3A5",
       "variant_name": "CYP3A5*3",
       "effect_allele": "C",
-      "impact": "Impaired CYP3A5 enzyme activity (non-expressor)",
+      "impact": "CYP3A5 non-expressor status (tacrolimus dosing context only)",
       "evidence_tier": "A_clinical_guideline",
-      "interpretation": "Two C copies at this marker are consistent with CYP3A5*3 and may be associated with reduced expression. A *3/*3 call requires a complete clinical genotype; drug clearance can differ by drug and patient context.",
+      "interpretation": "Two C copies at this marker are consistent with CYP3A5*3/*3, the normal non-expressor state in most people of European ancestry. It is not a health problem. It matters only if tacrolimus is prescribed: CPIC recommends the standard starting dose for non-expressers and a higher starting dose with drug-level monitoring for expressers (*1 carriers). A diplotype call needs the other CYP3A5 alleles and clinical genotyping.",
       "do_not_claim": [
         "immunosuppressant dose calculation"
       ],
@@ -424,9 +424,9 @@
         "clinical PGx testing",
         "therapeutic drug monitoring"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "CYP3A4 activity can partially overlap and compensate for CYP3A5 non-expression.",
-      "clinical_confirmation_required": true,
+      "clinical_confirmation_required": false,
       "variant_type": "snp",
       "source_build": "GRCh38",
       "expected_plus_alleles": [
@@ -634,6 +634,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI DPYD nomenclature plus-strand conversion with CPIC guidance",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward A encodes Val, alternative Asp; matches the named amino-acid change",
       "interpretation_blocked_if_unverified": true,
       "sources": [
         {
@@ -1721,6 +1723,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs28371686 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Glu, alternative Asp; matches the CYP2C9*5 definition (CPIC/PharmVar amino-acid change)",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -2139,6 +2143,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI DPYD nomenclature plus-strand conversion with CPIC guidance",
+      "effect_allele_strand_basis": "reported_allele_frequency",
+      "effect_allele_strand_evidence": "DPYD HapB3 (c.1129-5923C>G, gene on the minus strand) is a rare allele of about 1 to 2% in Europeans in the CPIC DPYD guideline tables; dbSNP forward C is 0.013 and G 0.987, so the counted forward letter C is the rare HapB3 allele, not its complement",
       "interpretation_blocked_if_unverified": true,
       "sources": [
         {
@@ -2262,6 +2268,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "CPIC positive-chromosomal-strand nomenclature",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Pro, alternative Ala; matches the TPMT*2 definition (CPIC/PharmVar amino-acid change)",
       "interpretation_blocked_if_unverified": true,
       "sources": [
         {
@@ -3614,6 +3622,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1058930 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward C encodes Met, alternative Ile; matches the CYP2C8*4 definition (CPIC/PharmVar amino-acid change)",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -3914,6 +3924,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1801272 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward T encodes His, alternative Leu; matches the CYP2A6*2 definition (CPIC/PharmVar amino-acid change)",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",

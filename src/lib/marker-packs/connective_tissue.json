@@ -531,6 +531,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2104772 GRCh38.p14 forward alleles (global frequency >= 0.001); A/T is strand-ambiguous, so the allele follows Saunders 2013 and Gibbon 2018 (A reported as the risk-haplotype allele). Corrected from T on 2026-11-28",
+      "effect_allele_strand_basis": "primary_source",
+      "effect_allele_strand_evidence": "Letter taken from the primary tendinopathy studies (Saunders 2013; Gibbon 2018), which report A as the susceptibility allele; frequency alone cannot separate A/T here (A 0.47, T 0.53)",
       "sources": [
         {
           "name": "Tenascin-C variants and Achilles tendon injury research",
@@ -572,6 +574,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2010963 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_strand_basis": "gene_strand_nomenclature",
+      "effect_allele_strand_evidence": "VEGFA lies on the forward (+) strand (Ensembl), so the published gene-strand letters in +405G>C (c.-94C>G) equal the forward-strand letters",
       "sources": [
         {
           "name": "VEGFA polymorphisms and tissue repair",
@@ -694,6 +698,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800471 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Pro, alternative Arg; matches the named amino-acid change",
       "sources": [
         {
           "name": "TGFB1 polymorphisms and tissue fibrosis / bone remodeling",
@@ -735,6 +741,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800795 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "gene_strand_nomenclature",
+      "effect_allele_strand_evidence": "IL6 lies on the forward (+) strand (Ensembl), so the published gene-strand letters in -174G>C equal the forward-strand letters",
       "sources": [
         {
           "name": "IL6 promoter polymorphism and musculoskeletal inflammation",
@@ -1185,6 +1193,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2073618 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward C encodes Lys, alternative Asn; matches the named amino-acid change",
       "sources": [
         {
           "name": "TNFRSF11B rs2073618 and bone mineral density",

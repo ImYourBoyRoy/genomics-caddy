@@ -257,6 +257,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1049434 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward T encodes Glu, alternative Asp; matches the T1470A lactate transporter marker definition (CPIC/PharmVar amino-acid change)",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -368,6 +370,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1042714 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward C encodes Gln, alternative Glu; matches the named amino-acid change",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -701,6 +705,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800795 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "gene_strand_nomenclature",
+      "effect_allele_strand_evidence": "IL6 lies on the forward (+) strand (Ensembl), so the published gene-strand letters in -174G>C equal the forward-strand letters",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -814,6 +820,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1801282 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Ala, alternative Pro; matches the named amino-acid change",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -851,6 +859,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs9939609 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_strand_basis": "reported_allele_frequency",
+      "effect_allele_strand_evidence": "GWAS Catalog effect-allele frequencies (7 associations, median difference 0.01) match the dbSNP frequency of A (0.41), not its complement (0.59)",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

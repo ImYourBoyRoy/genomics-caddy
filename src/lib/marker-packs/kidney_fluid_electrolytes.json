@@ -461,7 +461,7 @@
       "rsid": "rs699",
       "gene": "AGT",
       "variant_name": "Met235Thr",
-      "effect_allele": "T",
+      "effect_allele": "G",
       "impact": "RAAS blood pressure / salt sensitivity context",
       "evidence_tier": "C_candidate_OR_mechanistic",
       "interpretation": "AGT is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
@@ -487,7 +487,7 @@
         "G"
       ],
       "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs699 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "orientation_source": "NCBI dbSNP rs699 GRCh38.p14 forward alleles (global frequency >= 0.001); forward G encodes Thr (M235T, NM_000029.4 c.803T>C is C on the gene strand, G on the forward strand). Corrected on 2026-11-28: the curated letter T was the amino acid Thr, not the base T, and had been counting Met",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

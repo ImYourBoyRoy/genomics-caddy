@@ -16,6 +16,8 @@ interface PackMarker {
   evidence_tier?: string;
   clinical_confirmation_required?: boolean;
   expected_plus_alleles?: string[];
+  effect_allele_strand_basis?: string;
+  effect_allele_strand_evidence?: string;
 }
 
 const PACK_DIR = join(__dirname, '..', 'marker-packs');
@@ -50,6 +52,8 @@ describe('corrected effect alleles', () => {
     ['rs2104772', 'A', 'TNC A is the reported tendinopathy allele'],
     ['rs9923231', 'T', 'VKORC1 T is the warfarin-sensitivity allele on the forward strand'],
     ['rs147390019', 'A', 'NUDT15*4 is the forward A allele'],
+    ['rs225014', 'C', 'DIO2 forward C encodes Ala92 (the curated letter A had been the amino acid, not the base)'],
+    ['rs699', 'G', 'AGT forward G encodes Thr235 (the curated letter T had been the amino acid, not the base)'],
   ];
   it.each(expected)('%s counts forward allele %s (%s)', (rsid, allele) => {
     const entries = entriesFor(rsid);
@@ -76,7 +80,25 @@ describe('corrected effect alleles', () => {
   });
 });
 
+/*
+Context-dependent markers (no risk/protective claim) are still counted per pack, so two packs that count different
+alleles of one SNP show the same person as a carrier in one place and not in another. These seven are known framing
+differences (each pack's text matches its own letter, e.g. IL10 -1082G vs -1082A) with no scoring effect; they wait
+for a curator to pick one counted allele per SNP. A new disagreement fails here and needs a decision.
+*/
+const KNOWN_CONTEXT_ALLELE_FRAMING_CONFLICTS = ['rs1800896', 'rs2234693', 'rs4880', 'rs5751876', 'rs6269', 'rs762551', 'rs9594738'];
+
 describe('cross-pack consistency', () => {
+  it('limits counted-allele disagreements between packs to the known context-only framing differences', () => {
+    const byRsid = new Map<string, Set<string>>();
+    for (const marker of markers) {
+      const allele = forwardEffect(marker);
+      if (allele) byRsid.set(marker.rsid, (byRsid.get(marker.rsid) ?? new Set()).add(allele));
+    }
+    const conflicts = [...byRsid].filter(([, alleles]) => alleles.size > 1).map(([rsid]) => rsid).sort();
+    expect(conflicts).toEqual([...KNOWN_CONTEXT_ALLELE_FRAMING_CONFLICTS].sort());
+  });
+
   it('counts the same forward allele wherever a marker makes a directional (risk or protective) claim', () => {
     const byRsid = new Map<string, Set<string>>();
     for (const marker of markers) {
@@ -90,5 +112,56 @@ describe('cross-pack consistency', () => {
       return alleles.size > 1;
     });
     expect(conflicts.map(([rsid]) => rsid)).toEqual([]);
+  });
+});
+
+/*
+A/T and C/G sites cannot be strand-checked from their alleles, so the engine only scores them when the pack
+names how the effect allele's strand was established. These markers are deliberately quarantined (raw genotype
+shown, nothing scored) until a curator sources them. Adding a palindromic marker without a basis fails here;
+sourcing one means adding effect_allele_strand_basis/evidence and removing it from this list.
+*/
+const QUARANTINED_PALINDROMIC = new Set([
+  'rs1042522', // TP53 Arg72Pro: forward Pro72 is G, curated letter C is likely inverted
+  'rs12934922', // BCMO1
+  'rs174575', // FADS2
+  'rs1800544', // ADRA2A
+  'rs222747', // TRPV1
+  'rs41423247', // NR3C1 BclI (minus-strand gene; legacy letters ambiguous)
+  'rs42524', // COL1A2
+  'rs4727338', // CRHR2
+  'rs6013897', // CYP24A1
+  'rs6295', // HTR1A C-1019G (minus-strand gene; legacy letters ambiguous)
+  'rs713598', // TAS2R38
+  'rs7754840', // CDKAL1
+  'rs854560', // PON1 L55M (merged dbSNP record)
+  'rs9540745', // PCDH9
+]);
+const STRAND_BASES = new Set(['protein_consequence', 'gene_strand_nomenclature', 'reported_allele_frequency', 'primary_source']);
+
+describe('palindromic effect-allele strand basis', () => {
+  const palindromic = markers.filter((marker) => {
+    const set = new Set(marker.expected_plus_alleles ?? []);
+    return set.size === 2 && ((set.has('A') && set.has('T')) || (set.has('C') && set.has('G')));
+  });
+
+  it('finds the palindromic markers', () => {
+    expect(palindromic.length).toBeGreaterThan(40);
+  });
+
+  it('requires a named strand basis with evidence, unless the marker is knowingly quarantined', () => {
+    const unsourced = palindromic
+      .filter((marker) => !marker.effect_allele_strand_basis)
+      .map((marker) => marker.rsid)
+      .filter((rsid) => !QUARANTINED_PALINDROMIC.has(rsid));
+    expect([...new Set(unsourced)]).toEqual([]);
+  });
+
+  it('keeps basis values valid and never marks a quarantined marker as sourced without removing it from the list', () => {
+    for (const marker of palindromic.filter((item) => item.effect_allele_strand_basis)) {
+      expect(STRAND_BASES.has(marker.effect_allele_strand_basis as string), `${marker.rsid} basis`).toBe(true);
+      expect((marker.effect_allele_strand_evidence ?? '').trim().length, `${marker.rsid} evidence`).toBeGreaterThan(20);
+      expect(QUARANTINED_PALINDROMIC.has(marker.rsid), `${marker.rsid} is sourced; remove it from the quarantine list`).toBe(false);
+    }
   });
 });

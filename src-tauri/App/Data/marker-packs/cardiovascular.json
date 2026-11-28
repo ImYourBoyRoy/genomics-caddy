@@ -572,6 +572,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs328 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Ter, alternative Ser; matches the named amino-acid change",
       "sources": [
         {
           "name": "The lipoprotein lipase gene in combined hyperlipidemia",
@@ -1163,6 +1165,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs12190287 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_strand_basis": "reported_allele_frequency",
+      "effect_allele_strand_evidence": "GWAS Catalog effect-allele frequencies (31 associations, median difference 0.03) match the dbSNP frequency of C (0.66), not its complement (0.34)",
       "sources": [
         {
           "name": "CAD genetics review: TCF21 and vascular wall biology",
@@ -3497,6 +3501,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800795 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "gene_strand_nomenclature",
+      "effect_allele_strand_evidence": "IL6 lies on the forward (+) strand (Ensembl), so the published gene-strand letters in -174G>C equal the forward-strand letters",
       "sources": [
         {
           "name": "IL6 -174G>C and cardiovascular disease meta-analysis",

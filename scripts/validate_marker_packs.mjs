@@ -133,6 +133,15 @@ for (const fileName of fs.readdirSync(sourceDir).filter((name) => name.endsWith(
           }
         }
       }
+      if (marker.effect_allele_strand_basis !== undefined) {
+        const allowedStrandBases = new Set(['protein_consequence', 'gene_strand_nomenclature', 'reported_allele_frequency', 'primary_source']);
+        if (!allowedStrandBases.has(marker.effect_allele_strand_basis)) {
+          errors.push(`${location} ${marker.rsid || '(unknown)'}: invalid effect_allele_strand_basis ${marker.effect_allele_strand_basis}`);
+        }
+        if (typeof marker.effect_allele_strand_evidence !== 'string' || marker.effect_allele_strand_evidence.trim() === '') {
+          errors.push(`${location} ${marker.rsid || '(unknown)'}: effect_allele_strand_basis requires effect_allele_strand_evidence`);
+        }
+      }
       if (!allowedDirections.has(marker.effect_direction)) {
         errors.push(`${location} ${marker.rsid || '(unknown)'}: invalid effect_direction ${marker.effect_direction}`);
       }

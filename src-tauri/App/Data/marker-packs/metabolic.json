@@ -27,6 +27,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs9939609 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_strand_basis": "reported_allele_frequency",
+      "effect_allele_strand_evidence": "GWAS Catalog effect-allele frequencies (7 associations, median difference 0.01) match the dbSNP frequency of A (0.41), not its complement (0.59)",
       "sources": [
         {
           "name": "FTO gene variants and obesity association",
@@ -66,6 +68,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1801282 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Ala, alternative Pro; matches the named amino-acid change",
       "sources": [
         {
           "name": "PPARG Pro12Ala and Type 2 Diabetes Risk Meta-Analysis",
@@ -506,6 +510,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs328 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Ter, alternative Ser; matches the named amino-acid change",
       "sources": [
         {
           "name": "LPL Ser447Ter meta-analysis",
@@ -843,6 +849,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs10830963 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "reported_allele_frequency",
+      "effect_allele_strand_evidence": "GWAS Catalog effect-allele frequencies (107 associations, median difference 0.05) match the dbSNP frequency of G (0.23), not its complement (0.77)",
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -1373,6 +1381,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs266729 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "gene_strand_nomenclature",
+      "effect_allele_strand_evidence": "ADIPOQ lies on the forward (+) strand (Ensembl), so the published gene-strand letters in -11377C>G equal the forward-strand letters",
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -1935,7 +1945,7 @@
       "effect_allele": "G",
       "impact": "Fatty liver susceptibility / hepatic triglyceride remodeling",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "PNPLA3 I148M G is one of the strongest common genetic modifiers of fatty liver and steatohepatitis susceptibility. It still requires labs/imaging.",
+      "interpretation": "PNPLA3 rs738409 G encodes I148M. In the original Dallas Heart Study genome-wide scan, hepatic fat content was more than twofold higher in G homozygotes than in noncarriers (Romeo 2008, PMID 18820647). That is a measured liver-fat difference, not a twofold chance of developing liver disease. Use with liver enzymes, metabolic status, alcohol exposure, and imaging.",
       "do_not_claim": [
         "fatty liver diagnosis",
         "cirrhosis prediction"
@@ -1956,6 +1966,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs738409 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Met, alternative Ile; matches the named amino-acid change",
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",

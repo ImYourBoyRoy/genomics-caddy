@@ -131,6 +131,13 @@ export interface MarkerDefinition {
   allele_orientation_verified?: boolean | null;
   orientation_source?: string | null;
   interpretation_blocked_if_unverified?: boolean | null;
+  /**
+   * How the effect allele's strand was established for an A/T or C/G (palindromic) site:
+   * protein_consequence, gene_strand_nomenclature, reported_allele_frequency or primary_source.
+   * A palindromic marker without one is not scored (raw genotype only).
+   */
+  effect_allele_strand_basis?: string | null;
+  effect_allele_strand_evidence?: string | null;
   /** Explicit disease/inheritance semantics; never inferred from a gene name. */
   clinical_semantics?: ClinicalSemantics | null;
 }

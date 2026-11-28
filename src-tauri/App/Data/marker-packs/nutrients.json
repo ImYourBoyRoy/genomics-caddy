@@ -109,6 +109,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800795 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "gene_strand_nomenclature",
+      "effect_allele_strand_evidence": "IL6 lies on the forward (+) strand (Ensembl), so the published gene-strand letters in -174G>C equal the forward-strand letters",
       "sources": [
         {
           "name": "IL-6 promoter polymorphism and baseline inflammation",
@@ -235,6 +237,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1799945 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Asp, alternative His; matches the named amino-acid change",
       "sources": [
         {
           "name": "HFE H63D mutation and clinical penetrance",
@@ -347,6 +351,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1801198 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Arg, alternative Pro; matches the named amino-acid change",
       "sources": [
         {
           "name": "TCN2 Pro259Arg and serum transcobalamin levels",
@@ -2323,7 +2329,7 @@
       "rsid": "rs225014",
       "gene": "DIO2",
       "variant_name": "Thr92Ala",
-      "effect_allele": "A",
+      "effect_allele": "C",
       "impact": "Local T4-to-T3 conversion context / selenium-thyroid axis",
       "evidence_tier": "C_candidate_OR_mechanistic",
       "interpretation": "DIO2 converts T4 to T3 in tissues. rs225014 is a thyroid-conversion context marker; selenium/iodine/thyroid labs and symptoms dominate.",
@@ -2346,7 +2352,7 @@
         "C"
       ],
       "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs225014 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "orientation_source": "NCBI dbSNP rs225014 GRCh38.p14 forward alleles (global frequency >= 0.001); forward C encodes Ala92 (NM_000793.6 c.274A>G is G on the gene strand, C on the forward strand). Corrected on 2026-11-28: the curated letter A was the amino acid Ala, not the base A, and had been counting Thr92",
       "sources": [
         {
           "name": "DIO2 Thr92Ala and thyroid hormone metabolism",

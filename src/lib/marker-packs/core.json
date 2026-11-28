@@ -423,6 +423,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1799945 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Asp, alternative His; matches the named amino-acid change",
       "sources": [
         {
           "name": "HFE-Related Hemochromatosis GeneReviews",
@@ -652,6 +654,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1801198 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Arg, alternative Pro; matches the named amino-acid change",
       "sources": [
         {
           "name": "TCN2 rs1801198 and vitamin B12 markers",
@@ -931,6 +935,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs9939609 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_strand_basis": "reported_allele_frequency",
+      "effect_allele_strand_evidence": "GWAS Catalog effect-allele frequencies (7 associations, median difference 0.01) match the dbSNP frequency of A (0.41), not its complement (0.59)",
       "sources": [
         {
           "name": "FTO rs9939609 appetite/satiety response",
@@ -1029,6 +1035,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1801282 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Ala, alternative Pro; matches the named amino-acid change",
       "sources": [
         {
           "name": "PPARG Pro12Ala common variant review",
@@ -1104,7 +1112,7 @@
       "effect_allele": "G",
       "impact": "Hepatic fat accumulation and fatty-liver severity modifier",
       "evidence_tier": "A_replicated_common_marker",
-      "interpretation": "PNPLA3 rs738409 G encodes I148M and is one of the strongest common genetic modifiers of fatty liver susceptibility and progression risk. Use with liver enzymes, metabolic status, alcohol exposure, and imaging.",
+      "interpretation": "PNPLA3 rs738409 G encodes I148M. In the original Dallas Heart Study genome-wide scan, hepatic fat content was more than twofold higher in G homozygotes than in noncarriers (Romeo 2008, PMID 18820647). That is a measured liver-fat difference, not a twofold chance of developing liver disease. Use with liver enzymes, metabolic status, alcohol exposure, and imaging.",
       "do_not_claim": [
         "fatty liver diagnosis",
         "cirrhosis prediction",
@@ -1128,6 +1136,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs738409 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Met, alternative Ile; matches the named amino-acid change",
       "sources": [
         {
           "name": "PNPLA3 rs738409 C>G and hepatic fibrosis/HCC risk",
@@ -1151,10 +1161,10 @@
       "rsid": "rs225014",
       "gene": "DIO2",
       "variant_name": "Thr92Ala",
-      "effect_allele": "A",
+      "effect_allele": "C",
       "impact": "Local T4-to-T3 conversion modifier / thyroid hormone signaling context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "DIO2 rs225014 A encodes the Ala92 form and has been studied as a modifier of intracellular T3 production and levothyroxine response in some cohorts. Interpret only with thyroid labs and symptoms.",
+      "interpretation": "DIO2 rs225014 C (forward strand; G on the gene strand) encodes the Ala92 form and has been studied as a modifier of intracellular T3 production and levothyroxine response in some cohorts. Interpret only with thyroid labs and symptoms.",
       "do_not_claim": [
         "hypothyroidism diagnosis",
         "levothyroxine failure diagnosis",
@@ -1177,7 +1187,7 @@
         "C"
       ],
       "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs225014 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "orientation_source": "NCBI dbSNP rs225014 GRCh38.p14 forward alleles (global frequency >= 0.001); forward C encodes Ala92 (NM_000793.6 c.274A>G is G on the gene strand, C on the forward strand). Corrected on 2026-11-28: the curated letter A was the amino acid Ala, not the base A, and had been counting Thr92",
       "sources": [
         {
           "name": "DIO2 Thr92Ala physiology review",
@@ -1205,7 +1215,7 @@
       "effect_allele": "A",
       "impact": "Common autoimmune susceptibility marker",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "PTPN22 rs2476601 A encodes the R620W allele, one of the stronger common autoimmune susceptibility variants in European ancestry populations, including thyroid autoimmunity, type 1 diabetes, and rheumatoid arthritis contexts.",
+      "interpretation": "The R620W allele is one of the stronger common autoimmune susceptibility variants in European ancestry populations. The primary quantified estimate is disease-specific: two copies carried about 4.6-fold odds of rheumatoid-factor-positive rheumatoid arthritis (OR 4.57, 95% CI 2.35-8.89; Lee 2005, PMID 15674368), with a smaller per-copy effect (OR 1.75) and no clear effect on rheumatoid-factor-negative disease. It is not a general autoimmune risk multiplier.",
       "do_not_claim": [
         "autoimmune disease diagnosis",
         "Hashimoto's diagnosis",
@@ -1513,6 +1523,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800795 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_strand_basis": "gene_strand_nomenclature",
+      "effect_allele_strand_evidence": "IL6 lies on the forward (+) strand (Ensembl), so the published gene-strand letters in -174G>C equal the forward-strand letters",
       "sources": [
         {
           "name": "IL6 rs1800795 promoter polymorphism overview",

@@ -29,6 +29,7 @@ import type {
   NormalizedReport,
   ReportPayload,
   GenomeImportPreview,
+  PackBundleInfo,
 } from "../types/genomics";
 import { denormalizeReport } from "../utils/viewModels";
 import { normalizeReportStatuses } from "../utils/reportStatuses";
@@ -525,6 +526,84 @@ export async function mergePackDraftIntoPack(
 
 export async function reloadMarkerPacks(): Promise<Record<string, string>> {
   return invoke<Record<string, string>>("reload_marker_packs");
+}
+
+/** How one built-in pack compares with its installed copy. */
+export interface MarkerPackStatusEntry {
+  id: string;
+  label: string;
+  /** current = matches the built-in copy; updated = from a signed pack update; edited = differs from
+   * anything the app wrote; missing; user_owned = your own research pack. */
+  status: "current" | "updated" | "edited" | "missing" | "user_owned";
+  marker_count: number | null;
+}
+
+export interface MarkerPackBackupSet {
+  /** Directory name; also the id used to restore. */
+  name: string;
+  created_unix: number;
+  app_version: string;
+  files: string[];
+}
+
+export interface MarkerPackStatus {
+  packs: MarkerPackStatusEntry[];
+  backups: MarkerPackBackupSet[];
+  bundle: PackBundleInfo;
+  warnings: Record<string, string>;
+}
+
+export interface MarkerPackChange {
+  id: string;
+  label: string;
+  change: "new" | "changed" | "unchanged";
+  markers_before: number;
+  markers_after: number;
+  added: number;
+  removed: number;
+  changed: number;
+  examples: string[];
+  /** False when the installed copy was edited, so applying would keep it. */
+  will_apply: boolean;
+}
+
+export interface MarkerPackUpdateCheck {
+  state: "available" | "up_to_date" | "not_applicable";
+  reason: "needs_newer_app" | "older_than_app" | "unsupported_schema" | null;
+  message: string;
+  bundle_id: string | null;
+  sequence: number | null;
+  changes: MarkerPackChange[];
+}
+
+export interface MarkerPackUpdateApplied {
+  replaced: string[];
+  kept_edited: string[];
+  manifest_merged: boolean;
+  bundle_id: string;
+  pack_bundle: PackBundleInfo;
+}
+
+export async function getMarkerPackStatus(): Promise<MarkerPackStatus> {
+  return invoke<MarkerPackStatus>("get_marker_pack_status");
+}
+
+/** Replace one pack with the app's built-in copy. The current copy is backed up first. */
+export async function resetMarkerPack(packId: string): Promise<boolean> {
+  return invoke<boolean>("reset_marker_pack", { packId });
+}
+
+export async function restoreMarkerPackBackup(backupName: string, file: string): Promise<void> {
+  return invoke<void>("restore_marker_pack_backup", { backupName, file });
+}
+
+/** Download and verify the published pack bundle from GitHub. Nothing is written until applied. */
+export async function checkMarkerPackUpdate(): Promise<MarkerPackUpdateCheck> {
+  return invoke<MarkerPackUpdateCheck>("check_marker_pack_update");
+}
+
+export async function applyMarkerPackUpdate(): Promise<MarkerPackUpdateApplied> {
+  return invoke<MarkerPackUpdateApplied>("apply_marker_pack_update");
 }
 
 export interface ResearchFoundPackView {

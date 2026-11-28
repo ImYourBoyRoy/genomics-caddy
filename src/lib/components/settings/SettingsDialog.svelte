@@ -2,8 +2,8 @@
 <script lang="ts">
   /*
   Purpose: One home for app-level preferences that used to crowd the sidebar:
-  appearance, genome assembly (liftover), reference data and updates, connections,
-  and the library folder.
+  appearance, genome assembly (liftover), reference data and updates, marker packs,
+  connections, and the library folder.
   Inputs: open (bindable), onOpenConnections, and `liftover` / `referenceData`
   snippets rendered by the sidebar because it owns the catalog-sync state.
   Outputs: A native modal <dialog> (focus trap, Esc, inert backdrop for free).
@@ -12,6 +12,7 @@
   import type { Snippet } from 'svelte';
   import ThemeToggle from '../common/ThemeToggle.svelte';
   import LibraryPanel from '../sidebar/LibraryPanel.svelte';
+  import MarkerPacksPanel from './MarkerPacksPanel.svelte';
   import '#lib/styles/components/settings-dialog.css';
   import '#lib/styles/components/library-panel.css';
 
@@ -82,6 +83,11 @@
             {@render referenceData()}
           </section>
         {/if}
+
+        <section class="settings-section" aria-labelledby="settings-packs">
+          <h3 id="settings-packs">Marker packs</h3>
+          <MarkerPacksPanel {runtimeAvailable} />
+        </section>
 
         {#if onOpenConnections}
           <section class="settings-section" aria-labelledby="settings-connections">

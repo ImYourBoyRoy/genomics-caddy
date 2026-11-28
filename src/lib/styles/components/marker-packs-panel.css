@@ -1,0 +1,142 @@
+/* ./src/lib/styles/components/marker-packs-panel.css
+ * Marker packs section of the Settings dialog: bundle status, packs needing attention,
+ * update check, backups. Semantic tokens only so every theme stays readable.
+ */
+
+.marker-packs-panel {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  color: var(--text-primary);
+}
+
+.marker-packs-summary p,
+.marker-packs-update p {
+  margin: 0;
+}
+
+.marker-packs-summary code {
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.35rem;
+  background: var(--surface-control);
+  color: var(--text-primary);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.78rem;
+}
+
+.marker-packs-muted {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.marker-packs-live {
+  min-height: 1.2rem;
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.marker-packs-success {
+  color: var(--status-success-text);
+}
+
+.marker-packs-error {
+  color: var(--status-danger-text);
+}
+
+.marker-packs-chip {
+  display: inline-block;
+  margin-inline-start: 0.35rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-control);
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.marker-packs-chip-ok {
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+}
+
+.marker-packs-chip-warn {
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
+}
+
+.marker-packs-list,
+.marker-packs-compact {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.marker-packs-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.7rem;
+  background: var(--surface-control);
+}
+
+.marker-packs-item-main {
+  display: grid;
+  flex: 1 1 14rem;
+  min-width: 0;
+  gap: 0.25rem;
+}
+
+.marker-packs-item-main p {
+  margin: 0;
+}
+
+.marker-packs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.marker-packs-compact li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+}
+
+.marker-packs-details {
+  border: 1px solid var(--border-color);
+  border-radius: 0.7rem;
+  background: var(--surface-raised);
+  padding: 0.5rem 0.75rem;
+}
+
+.marker-packs-details summary {
+  cursor: pointer;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.marker-packs-details[open] summary {
+  margin-bottom: 0.5rem;
+}
+
+.marker-packs-update {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.marker-packs-update h4 {
+  margin: 0;
+  font-size: 0.9rem;
+}

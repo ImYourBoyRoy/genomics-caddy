@@ -366,6 +366,8 @@ pub struct MarkerDefinition {
     pub effect_allele_strand_evidence: Option<String>,
     /// Published, source-checked effect sizes; `effect_magnitude: "large"` must be backed by one.
     pub effect_evidence: Option<Vec<EffectEvidence>>,
+    /// Separate from effect size and evidence tier: what the result lets someone do.
+    pub clinical_actionability: Option<ClinicalActionability>,
     /// Explicit disease/inheritance semantics; never inferred from a gene name.
     pub clinical_semantics: Option<ClinicalSemantics>,
 }
@@ -377,11 +379,15 @@ pub struct MarkerDefinition {
 #[derive(Debug, Deserialize, Serialize, Clone)]
 #[serde(deny_unknown_fields)]
 pub struct EffectEvidence {
-    /// `OR`, `RR`, `HR`, `beta`, `fold_difference`, `enzyme_activity` or `penetrance`.
+    /// `OR`, `RR`, `HR`, `beta`, `fold_difference`, `enzyme_activity`, `penetrance` or
+    /// `absolute_risk` (a proportion, for example 0.284 for 28.4%).
     pub measure: String,
     pub estimate: Option<f64>,
     /// `more_than` when the source only states a lower bound (for example "more than twofold").
     pub estimate_qualifier: Option<String>,
+    /// The allele the estimate is stated for, when it differs from the marker's counted effect
+    /// allele (for example an odds ratio published for the risk allele of a protective marker).
+    pub estimate_allele: Option<String>,
     pub ci_low: Option<f64>,
     pub ci_high: Option<f64>,
     /// `two_copies_vs_none`, `one_copy_vs_none` or `per_copy`.
@@ -392,10 +398,24 @@ pub struct EffectEvidence {
     pub phenotype: String,
     pub comparison: Option<String>,
     pub population: Option<String>,
+    /// Follow-up window for an absolute risk or penetrance (for example "about 12 years").
+    pub follow_up: Option<String>,
     pub source_pmid: Option<String>,
     pub source_doi: Option<String>,
     /// `primary_source_checked` or `unverified`.
     pub verification_status: String,
+}
+
+/// What a result lets a person or clinician do, kept separate from effect size and evidence
+/// strength: a small effect can be actionable (a dosing guideline) and a large one may not be.
+#[derive(Debug, Deserialize, Serialize, Clone)]
+#[serde(deny_unknown_fields)]
+pub struct ClinicalActionability {
+    /// `guideline_action` (a named guideline specifies a next step), `confirm_then_discuss`,
+    /// `monitoring_context` or `none_established`.
+    pub level: String,
+    /// The guideline or reasoning behind the level, with its source.
+    pub basis: String,
 }
 
 #[derive(Debug, Deserialize, Clone)]
@@ -507,6 +527,8 @@ pub struct VariantCategoryLink {
     pub orientation_source: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub effect_evidence: Option<Vec<EffectEvidence>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clinical_actionability: Option<ClinicalActionability>,
     pub category_id: String,
     pub category_label: String,
     pub impact: String,
@@ -870,6 +892,43 @@ pub struct GenomeWideClinVarAssociation {
 // ---------------------------------------------------------------------------
 // Severity classification
 // ---------------------------------------------------------------------------
+
+/// Effect magnitude for the number of effect-allele copies actually carried.
+///
+/// `effect_magnitude: "large"` is the curator gate. Once it is set, a copy count counts as large
+/// only when a source-checked ratio record for that contrast has an estimate of about 2 or more
+/// and a confidence interval that excludes 1, so one copy is not promoted by a two-copy estimate.
+/// Records stated for a different allele are ignored. With the gate unset, evidence alone never
+/// raises severity (sensitive late-onset markers such as APOE stay un-escalated by design).
+fn resolved_effect_magnitude(
+    flag: Option<&str>,
+    evidence: Option<&[EffectEvidence]>,
+    effect_allele: &str,
+    effect_count: u8,
+) -> Option<&'static str> {
+    if !flag.is_some_and(|value| value.eq_ignore_ascii_case("large")) {
+        return None;
+    }
+    let Some(records) = evidence.filter(|records| !records.is_empty()) else {
+        return Some("large");
+    };
+    let qualifies = |record: &EffectEvidence| {
+        let ratio = matches!(record.measure.as_str(), "OR" | "RR" | "HR");
+        let checked = record.verification_status == "primary_source_checked";
+        let big = record.estimate.is_some_and(|estimate| estimate >= 2.0)
+            && record.ci_low.is_none_or(|low| low > 1.0);
+        let same_allele = record
+            .estimate_allele
+            .as_deref()
+            .is_none_or(|allele| allele.eq_ignore_ascii_case(effect_allele));
+        let contrast = matches!(
+            (record.contrast.as_str(), effect_count),
+            ("two_copies_vs_none", 2) | ("one_copy_vs_none", 1) | ("per_copy", 1 | 2)
+        );
+        ratio && checked && big && same_allele && contrast
+    };
+    records.iter().any(qualifies).then_some("large")
+}
 
 /// Determine the visual severity class for a single marker.
 fn compute_severity_class(
@@ -3293,7 +3352,12 @@ where
                         &m.effect_direction,
                         &m.evidence_tier,
                         m.clinical_confirmation_required,
-                        m.effect_magnitude.as_deref(),
+                        resolved_effect_magnitude(
+                            m.effect_magnitude.as_deref(),
+                            m.effect_evidence.as_deref(),
+                            &m.effect_allele,
+                            count,
+                        ),
                         false,
                     );
 
@@ -3629,6 +3693,7 @@ where
                 hgvs: m.hgvs.clone(),
                 orientation_source: m.orientation_source.clone(),
                 effect_evidence: m.effect_evidence.clone(),
+                clinical_actionability: m.clinical_actionability.clone(),
                 category_id: category_id.clone(),
                 category_label: sec.name.clone(),
                 impact,
@@ -4044,6 +4109,7 @@ mod tests {
             effect_allele_strand_basis: None,
             effect_allele_strand_evidence: None,
             effect_evidence: None,
+            clinical_actionability: None,
             clinical_semantics: None,
         }
     }
@@ -4955,6 +5021,49 @@ mod tests {
         }));
     }
 
+    fn evidence(contrast: &str, estimate: f64, ci_low: f64) -> EffectEvidence {
+        EffectEvidence {
+            measure: "OR".to_string(),
+            estimate: Some(estimate),
+            estimate_qualifier: None,
+            estimate_allele: None,
+            ci_low: Some(ci_low),
+            ci_high: Some(estimate * 2.0),
+            contrast: contrast.to_string(),
+            inheritance_model: None,
+            phenotype: "Synthetic outcome".to_string(),
+            comparison: None,
+            population: None,
+            follow_up: None,
+            source_pmid: Some("1".to_string()),
+            source_doi: None,
+            verification_status: "primary_source_checked".to_string(),
+        }
+    }
+
+    #[test]
+    fn large_magnitude_is_resolved_per_copy_count_from_the_evidence() {
+        let records = vec![evidence("two_copies_vs_none", 4.57, 2.35), evidence("per_copy", 1.75, 1.46)];
+        // Two copies are backed by a two-copy OR of 4.57; one copy only by a per-copy OR of 1.75.
+        assert_eq!(resolved_effect_magnitude(Some("large"), Some(&records), "T", 2), Some("large"));
+        assert_eq!(resolved_effect_magnitude(Some("large"), Some(&records), "T", 1), None);
+        // Evidence alone never raises severity: the curator gate must be set.
+        assert_eq!(resolved_effect_magnitude(None, Some(&records), "T", 2), None);
+        // An estimate stated for the other allele, an unchecked record, or an interval touching 1 do not qualify.
+        let mut other_allele = evidence("two_copies_vs_none", 4.0, 2.0);
+        other_allele.estimate_allele = Some("C".to_string());
+        assert_eq!(resolved_effect_magnitude(Some("large"), Some(&[other_allele]), "T", 2), None);
+        let mut unchecked = evidence("two_copies_vs_none", 4.0, 2.0);
+        unchecked.verification_status = "unverified".to_string();
+        assert_eq!(resolved_effect_magnitude(Some("large"), Some(&[unchecked]), "T", 2), None);
+        assert_eq!(
+            resolved_effect_magnitude(Some("large"), Some(&[evidence("two_copies_vs_none", 2.2, 0.9)]), "T", 2),
+            None
+        );
+        // Without records the curator flag stands (the pack validator forbids this for shipped packs).
+        assert_eq!(resolved_effect_magnitude(Some("large"), None, "T", 2), Some("large"));
+    }
+
     fn palindromic_marker_report(basis: Option<&str>) -> (VariantCategoryLink, UserCall) {
         let conn = setup_test_db();
         let sample_id = 1;
@@ -4992,6 +5101,7 @@ mod tests {
             effect_allele_strand_basis: basis.map(str::to_string),
             effect_allele_strand_evidence: basis.map(|_| "synthetic evidence".to_string()),
             effect_evidence: None,
+            clinical_actionability: None,
             clinical_semantics: None,
         };
         let template = ReportTemplate {
@@ -5075,6 +5185,7 @@ mod tests {
             effect_allele_strand_basis: None,
             effect_allele_strand_evidence: None,
             effect_evidence: None,
+            clinical_actionability: None,
             clinical_semantics: Some(ClinicalSemantics {
                 condition_label: Some("DPYD fluoropyrimidine toxicity context".to_string()),
                 interpretation_class: Some(FindingInterpretationClass::ClinicallyActionableVariant),
@@ -5238,6 +5349,7 @@ mod tests {
                     effect_allele_strand_basis: None,
                     effect_allele_strand_evidence: None,
                     effect_evidence: None,
+                    clinical_actionability: None,
                     clinical_semantics: None,
                 }],
             }],
@@ -5313,6 +5425,7 @@ mod tests {
                         effect_allele_strand_basis: None,
                         effect_allele_strand_evidence: None,
                         effect_evidence: None,
+                        clinical_actionability: None,
                         clinical_semantics: None,
                     }],
                 }],
@@ -5434,6 +5547,7 @@ mod tests {
             effect_allele_strand_basis: Some("primary_source".to_string()),
             effect_allele_strand_evidence: None,
             effect_evidence: None,
+            clinical_actionability: None,
             clinical_semantics: None,
         };
 
@@ -5465,6 +5579,7 @@ mod tests {
             effect_allele_strand_basis: Some("primary_source".to_string()),
             effect_allele_strand_evidence: None,
             effect_evidence: None,
+            clinical_actionability: None,
             clinical_semantics: None,
         };
 
@@ -5496,6 +5611,7 @@ mod tests {
             effect_allele_strand_basis: None,
             effect_allele_strand_evidence: None,
             effect_evidence: None,
+            clinical_actionability: None,
             clinical_semantics: None,
         };
 

@@ -19,7 +19,8 @@ interface PackMarker {
   effect_allele_strand_basis?: string;
   effect_allele_strand_evidence?: string;
   effect_magnitude?: string;
-  effect_evidence?: Array<{ measure: string; estimate?: number; contrast: string; phenotype: string; verification_status: string; source_pmid?: string }>;
+  effect_evidence?: Array<{ measure: string; estimate?: number; contrast: string; phenotype: string; verification_status: string; source_pmid?: string; estimate_allele?: string; follow_up?: string }>;
+  clinical_actionability?: { level: string; basis: string };
 }
 
 const PACK_DIR = join(__dirname, '..', 'marker-packs');
@@ -186,5 +187,44 @@ describe('effect-size evidence', () => {
     const pnpla3 = entriesFor('rs738409').flatMap((marker) => marker.effect_evidence ?? []);
     expect(pnpla3.length).toBeGreaterThan(0);
     for (const record of pnpla3) expect(record.phenotype).toMatch(/hepatic fat/i);
+  });
+});
+
+describe('structured effect sizes and actionability', () => {
+  const pick = (rsid: string) => entriesFor(rsid).flatMap((marker) => marker.effect_evidence ?? []);
+
+  it('records the primary-source estimates for Factor V Leiden, prothrombin, HFE, TCF7L2, KCNQ1 and APOE', () => {
+    expect(pick('rs6025').map((record) => record.estimate).sort()).toEqual([11.45, 4.22]);
+    expect(pick('rs1799963').map((record) => record.estimate).sort()).toEqual([2.79, 6.74]);
+    const hfe = pick('rs1800562');
+    expect(hfe.some((record) => record.measure === 'penetrance' && record.estimate === 0.284 && /men/.test(record.phenotype))).toBe(true);
+    expect(hfe.some((record) => record.measure === 'penetrance' && record.estimate === 0.012 && /women/.test(record.phenotype))).toBe(true);
+    expect(pick('rs7903146').every((record) => record.contrast === 'per_copy' && record.estimate === 1.37)).toBe(true);
+    for (const record of pick('rs429358')) expect(record.phenotype).toBe('Alzheimer disease');
+  });
+
+  it('states the KCNQ1 odds ratio for the risk allele C, not the counted protective T', () => {
+    for (const record of pick('rs2237897')) expect(record.estimate_allele).toBe('C');
+  });
+
+  it('does not escalate APOE: evidence is recorded but the curator large-effect gate stays unset', () => {
+    for (const marker of [...entriesFor('rs429358'), ...entriesFor('rs7412')]) expect(marker.effect_magnitude).toBeUndefined();
+  });
+
+  it('requires a follow-up window on every absolute risk and penetrance record', () => {
+    for (const marker of markers) {
+      for (const record of marker.effect_evidence ?? []) {
+        if (['penetrance', 'absolute_risk'].includes(record.measure)) expect((record.follow_up ?? '').length, `${marker.rsid}`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('names a guideline for guideline_action and keeps every actionability basis substantive', () => {
+    for (const marker of markers.filter((item) => item.clinical_actionability)) {
+      const { level, basis } = marker.clinical_actionability!;
+      expect(basis.length, `${marker.rsid}`).toBeGreaterThan(20);
+      if (level === 'guideline_action') expect(basis, `${marker.rsid}`).toMatch(/PMID \d+/);
+    }
+    expect(entriesFor('rs1800562').every((marker) => marker.clinical_actionability?.level === 'guideline_action')).toBe(true);
   });
 });

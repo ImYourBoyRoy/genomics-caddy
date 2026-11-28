@@ -131,14 +131,18 @@ had not exposed them. Counts only; no genotype values are recorded here.
   more. It confirmed the corrections above and found no other clear inversion, but
   it is not proof for the unscreened markers. Many single-association rows
   (n of 1 to 3) need a human read of the paper.
-- **Effect-size coverage.** The `effect_evidence` structure exists and PTPN22
-  and PNPLA3 are populated from the original papers (PMID 15674368, 18820647).
-  Every other scored marker still states no effect size. Add records per
-  assertion from checked primary sources only (candidates: Factor V Leiden, HFE
-  C282Y penetrance, TCF7L2, APOE, KCNQ1 OR about 0.8); unknown magnitude must stay
-  unknown. Absolute risk and clinical actionability are separate fields not yet
-  modelled, and the engine still takes severity from the curated `large` flag
-  rather than reading the record.
+- **Effect-size and actionability coverage.** `effect_evidence` is populated for
+  PTPN22, PNPLA3, Factor V Leiden, prothrombin, HFE C282Y, TCF7L2, KCNQ1 and APOE
+  (21 assertions); every other scored marker still states no effect size, and
+  `clinical_actionability` is recorded only for HFE, FVL, prothrombin, TCF7L2 and
+  APOE. Extend from checked primary sources only (PGx markers can take CPIC
+  guideline actionability; candidates for effect sizes: HFE H63D, MTHFR, LPL,
+  ABCG8, FTO). TCF7L2 and KCNQ1 use per-copy GWAS meta-analysis odds ratios from
+  European-ancestry data; ancestry-specific estimates are not stored. APOE needs an
+  explicit disclosure design (consent, wording, insurance caveat) before it can be
+  escalated, so its `effect_magnitude` gate stays unset. Absolute risk is modelled
+  as a proportion with a follow-up window, but no lifetime-risk or
+  age-specific model exists.
 
 - **Export size grows with scored markers.** After 690 markers became scorable the AI JSON is about 3 MB and the AI Markdown about 600 KB per profile. A budgeted AI export (a lean priority file plus the full JSON as an appendix, sized for a chat context window) would let a model read all of it. Also review lay titles built from direction labels, which can mismatch the marker (for example a glucose-pathway meaning under a "Statins" title for LEPR).
 - **Separate "source verified", "strand verified", "array detected" and "clinically

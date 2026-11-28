@@ -113,13 +113,23 @@ toolkit has no `cargo test` or vitest lane, so those stay local. Retired:
   Never write an amino-acid letter (A=Ala, T=Thr, G=Gly, C=Cys) as `effect_allele`:
   the engine reads it as a base (DIO2 and AGT were inverted this way).
 - Effect sizes are structured data, never inferred. A marker may carry
-  `effect_evidence` (measure, estimate, CI, contrast, inheritance model, exact
-  phenotype, comparison, population, PMID/DOI, `verification_status`); with none, no
-  effect size is stated. `effect_magnitude: "large"` requires a
-  `primary_source_checked` OR/RR/HR record of about 2 or more (the validator and
-  `markerPackAlleles.test.ts` enforce it). Keep the measured phenotype in the
-  record: PTPN22's OR 4.57 is for rheumatoid-factor-positive rheumatoid arthritis
-  only, and PNPLA3's twofold is hepatic fat content, not a disease probability.
+  `effect_evidence` (measure incl. `penetrance`/`absolute_risk` proportions with a
+  required `follow_up`, estimate, CI, contrast, `estimate_allele` when the paper
+  states it for the other allele, exact phenotype, comparison, population,
+  PMID/DOI, `verification_status`); with none, no effect size is stated.
+  `effect_magnitude: "large"` is the curator gate and requires a
+  `primary_source_checked` OR/RR/HR record of about 2 or more (validator and
+  `markerPackAlleles.test.ts`). With the gate set, the engine
+  (`resolved_effect_magnitude`) calls a copy count large only if a checked record
+  for that contrast (CI excluding 1, same allele) backs it, so one copy is not
+  promoted by a two-copy estimate; evidence alone never raises severity. APOE
+  carries evidence but no gate on purpose: late-onset-disease markers need an
+  explicit disclosure design before any automatic escalation. Keep the measured
+  phenotype in the record (PTPN22's OR 4.57 is rheumatoid-factor-positive
+  rheumatoid arthritis only; PNPLA3's twofold is hepatic fat, not disease risk).
+- `clinical_actionability` (`guideline_action` needs a named guideline with PMID,
+  `confirm_then_discuss`, `monitoring_context`, `none_established`, plus a basis)
+  is separate from effect size and evidence tier; never infer it from either.
 - `scripts/audit_marker_inventory.mjs` (`pnpm run audit:marker-inventory`) is the
   machine-readable marker inventory: every assertion lands in exactly one scoring
   outcome (`scored`, `scored_strand_verified`, `quarantined_strand`,

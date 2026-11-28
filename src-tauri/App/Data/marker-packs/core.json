@@ -376,6 +376,79 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800562 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "clinical_actionability": {
+        "level": "guideline_action",
+        "basis": "EASL 2022 (PMID 35662478) and ACG 2019 (PMID 31335359) guidelines recommend evaluating C282Y homozygotes with serum ferritin and transferrin saturation; treatment follows those results, not the genotype alone"
+      },
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 411.1,
+          "ci_low": 299.0,
+          "ci_high": 565.3,
+          "contrast": "two_copies_vs_none",
+          "phenotype": "Diagnosed haemochromatosis, men",
+          "comparison": "Men with no p.C282Y variant",
+          "source_pmid": "30651232",
+          "source_doi": "10.1136/bmj.k5222",
+          "population": "UK Biobank, European descent, aged 40-70",
+          "follow_up": "to end of follow-up (mean about 7 years)",
+          "verification_status": "primary_source_checked"
+        },
+        {
+          "measure": "penetrance",
+          "estimate": 0.284,
+          "ci_low": 0.188,
+          "ci_high": 0.402,
+          "contrast": "two_copies_vs_none",
+          "phenotype": "Iron-overload-related disease (documented iron overload plus cirrhosis, fibrosis, liver cancer, raised aminotransferases, symptomatic haemochromatosis or characteristic arthropathy), men",
+          "source_pmid": "18199861",
+          "source_doi": "10.1056/NEJMoa073286",
+          "population": "Melbourne Collaborative Cohort Study, northern European, aged 40-69",
+          "follow_up": "about 12 years",
+          "verification_status": "primary_source_checked"
+        },
+        {
+          "measure": "penetrance",
+          "estimate": 0.012,
+          "ci_low": 0.0003,
+          "ci_high": 0.065,
+          "contrast": "two_copies_vs_none",
+          "phenotype": "Iron-overload-related disease (documented iron overload plus cirrhosis, fibrosis, liver cancer, raised aminotransferases, symptomatic haemochromatosis or characteristic arthropathy), women",
+          "source_pmid": "18199861",
+          "source_doi": "10.1056/NEJMoa073286",
+          "population": "Melbourne Collaborative Cohort Study, northern European, aged 40-69",
+          "follow_up": "about 12 years",
+          "verification_status": "primary_source_checked"
+        },
+        {
+          "measure": "absolute_risk",
+          "estimate": 0.217,
+          "ci_low": 0.195,
+          "ci_high": 0.241,
+          "contrast": "two_copies_vs_none",
+          "phenotype": "Clinically diagnosed haemochromatosis, men",
+          "source_pmid": "30651232",
+          "source_doi": "10.1136/bmj.k5222",
+          "population": "UK Biobank, European descent, aged 40-70",
+          "follow_up": "to end of follow-up (mean about 7 years)",
+          "verification_status": "primary_source_checked"
+        },
+        {
+          "measure": "absolute_risk",
+          "estimate": 0.098,
+          "ci_low": 0.084,
+          "ci_high": 0.112,
+          "contrast": "two_copies_vs_none",
+          "phenotype": "Clinically diagnosed haemochromatosis, women",
+          "source_pmid": "30651232",
+          "source_doi": "10.1136/bmj.k5222",
+          "population": "UK Biobank, European descent, aged 40-70",
+          "follow_up": "to end of follow-up (mean about 7 years)",
+          "verification_status": "primary_source_checked"
+        }
+      ],
+      "effect_magnitude": "large",
       "sources": [
         {
           "name": "HFE-Related Hemochromatosis GeneReviews",
@@ -885,6 +958,25 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs7903146 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "clinical_actionability": {
+        "level": "none_established",
+        "basis": "Common-variant risk marker; standard diabetes screening and prevention advice does not depend on this genotype"
+      },
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.37,
+          "ci_low": 1.35,
+          "ci_high": 1.39,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Type 2 diabetes",
+          "source_pmid": "30297969",
+          "source_doi": "10.1038/s41588-018-0241-6",
+          "population": "European-ancestry type 2 diabetes GWAS meta-analysis",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "TCF7L2 and type 2 diabetes review",

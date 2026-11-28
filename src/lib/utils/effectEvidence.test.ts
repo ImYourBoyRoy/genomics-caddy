@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { EffectEvidence } from '../types/genomics';
-import { effectEvidenceLines, formatEffectEvidence } from './effectEvidence';
+import { clinicalActionabilityLine, effectEvidenceLines, formatEffectEvidence } from './effectEvidence';
 
 const twoCopies: EffectEvidence = {
   measure: 'OR',
@@ -52,5 +52,32 @@ describe('effect evidence formatting', () => {
   it('prints nothing when no record exists', () => {
     expect(effectEvidenceLines(undefined)).toEqual([]);
     expect(effectEvidenceLines([])).toEqual([]);
+  });
+
+  it('writes absolute risks and penetrance as percentages with their follow-up window', () => {
+    const line = formatEffectEvidence({
+      measure: 'penetrance',
+      estimate: 0.284,
+      ci_low: 0.188,
+      ci_high: 0.402,
+      contrast: 'two_copies_vs_none',
+      phenotype: 'Iron-overload-related disease, men',
+      population: 'Melbourne cohort',
+      follow_up: 'about 12 years',
+      source_pmid: '18199861',
+      verification_status: 'primary_source_checked',
+    });
+    expect(line).toBe('penetrance 28% (95% CI 19% to 40%), two copies vs none: Iron-overload-related disease, men (Melbourne cohort; follow-up about 12 years; PMID 18199861)');
+  });
+
+  it('says when an estimate is stated for the other allele', () => {
+    const line = formatEffectEvidence({ ...twoCopies, contrast: 'per_copy', estimate_allele: 'C' });
+    expect(line).toContain('per copy, stated for the C allele');
+  });
+
+  it('describes clinical actionability separately from effect size', () => {
+    expect(clinicalActionabilityLine(null)).toBe('');
+    expect(clinicalActionabilityLine({ level: 'none_established', basis: 'Standard screening does not depend on genotype' }))
+      .toBe('No clinical action established (Standard screening does not depend on genotype)');
   });
 });

@@ -135,7 +135,7 @@ for (const fileName of fs.readdirSync(sourceDir).filter((name) => name.endsWith(
       }
       if (marker.effect_evidence !== undefined) {
         const where = `${location} ${marker.rsid || '(unknown)'}`;
-        const measures = new Set(['OR', 'RR', 'HR', 'beta', 'fold_difference', 'enzyme_activity', 'penetrance']);
+        const measures = new Set(['OR', 'RR', 'HR', 'beta', 'fold_difference', 'enzyme_activity', 'penetrance', 'absolute_risk']);
         const contrasts = new Set(['two_copies_vs_none', 'one_copy_vs_none', 'per_copy']);
         if (!Array.isArray(marker.effect_evidence) || marker.effect_evidence.length === 0) {
           errors.push(`${where}: effect_evidence must be a non-empty array when present`);
@@ -152,10 +152,23 @@ for (const fileName of fs.readdirSync(sourceDir).filter((name) => name.endsWith(
             if (hasLow !== hasHigh) errors.push(`${at}: ci_low and ci_high must be given together`);
             if (hasLow && hasHigh && !(record.ci_low <= record.ci_high)) errors.push(`${at}: ci_low must not exceed ci_high`);
             if (hasLow && (record.estimate === undefined || record.estimate === null)) errors.push(`${at}: a confidence interval needs an estimate`);
+            if (['penetrance', 'absolute_risk'].includes(record.measure)) {
+              const proportions = [record.estimate, record.ci_low, record.ci_high].filter((value) => value !== undefined && value !== null);
+              if (proportions.some((value) => value > 1)) errors.push(`${at}: ${record.measure} is a proportion between 0 and 1`);
+              if (!String(record.follow_up || '').trim()) errors.push(`${at}: ${record.measure} requires follow_up (the window the risk applies to)`);
+            }
             if (record.verification_status === 'primary_source_checked' && !String(record.source_pmid || record.source_doi || '').trim()) {
               errors.push(`${at}: primary_source_checked requires source_pmid or source_doi`);
             }
           }
+        }
+      }
+      if (marker.clinical_actionability !== undefined) {
+        const levels = new Set(['guideline_action', 'confirm_then_discuss', 'monitoring_context', 'none_established']);
+        const actionability = marker.clinical_actionability || {};
+        if (!levels.has(actionability.level)) errors.push(`${location} ${marker.rsid || '(unknown)'}: invalid clinical_actionability level ${actionability.level}`);
+        if (typeof actionability.basis !== 'string' || actionability.basis.trim().length < 20) {
+          errors.push(`${location} ${marker.rsid || '(unknown)'}: clinical_actionability requires a basis naming the guideline or reasoning`);
         }
       }
       if (marker.effect_magnitude === 'large') {

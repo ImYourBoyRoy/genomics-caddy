@@ -108,6 +108,22 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2237897 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the protective allele and C the risk allele (GWAS Catalog: Unoki 2008, Mahajan 2018, Suzuki 2019). Corrected from risk allele A (opposite-strand T) on 2026-11-28",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.23,
+          "ci_low": 1.19,
+          "ci_high": 1.27,
+          "contrast": "per_copy",
+          "estimate_allele": "C",
+          "inheritance_model": "additive",
+          "phenotype": "Type 2 diabetes (risk allele C, carried by about 95% of Europeans; this marker counts the rare protective T)",
+          "source_pmid": "30297969",
+          "source_doi": "10.1038/s41588-018-0241-6",
+          "population": "European-ancestry type 2 diabetes GWAS meta-analysis",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "KCNQ1 variants and Type 2 Diabetes susceptibility in East Asian populations",
@@ -148,6 +164,25 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs7903146 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "clinical_actionability": {
+        "level": "none_established",
+        "basis": "Common-variant risk marker; standard diabetes screening and prevention advice does not depend on this genotype"
+      },
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.37,
+          "ci_low": 1.35,
+          "ci_high": 1.39,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Type 2 diabetes",
+          "source_pmid": "30297969",
+          "source_doi": "10.1038/s41588-018-0241-6",
+          "population": "European-ancestry type 2 diabetes GWAS meta-analysis",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "TCF7L2 polymorphism and T2D risk",

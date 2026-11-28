@@ -84,10 +84,13 @@ export type SeverityClass =
  * unknown: no record means no stated effect size, never an inferred one.
  */
 export interface EffectEvidence {
-  measure: 'OR' | 'RR' | 'HR' | 'beta' | 'fold_difference' | 'enzyme_activity' | 'penetrance';
+  /** absolute_risk and penetrance are proportions (0.284 = 28.4%). */
+  measure: 'OR' | 'RR' | 'HR' | 'beta' | 'fold_difference' | 'enzyme_activity' | 'penetrance' | 'absolute_risk';
   estimate?: number | null;
   /** "more_than" when the source states only a lower bound (for example "more than twofold"). */
   estimate_qualifier?: 'more_than' | null;
+  /** The allele the estimate is stated for, when it differs from the marker's counted effect allele. */
+  estimate_allele?: string | null;
   ci_low?: number | null;
   ci_high?: number | null;
   contrast: 'two_copies_vs_none' | 'one_copy_vs_none' | 'per_copy';
@@ -96,9 +99,21 @@ export interface EffectEvidence {
   phenotype: string;
   comparison?: string | null;
   population?: string | null;
+  /** Follow-up window for an absolute risk or penetrance. */
+  follow_up?: string | null;
   source_pmid?: string | null;
   source_doi?: string | null;
   verification_status: 'primary_source_checked' | 'unverified';
+}
+
+/**
+ * What a result lets someone do, kept separate from effect size and evidence strength: a small effect can be
+ * actionable (a dosing guideline) and a large one may not be.
+ */
+export interface ClinicalActionability {
+  level: 'guideline_action' | 'confirm_then_discuss' | 'monitoring_context' | 'none_established';
+  /** The guideline or reasoning behind the level, with its source. */
+  basis: string;
 }
 
 export interface MarkerSource {
@@ -162,6 +177,7 @@ export interface MarkerDefinition {
   effect_allele_strand_evidence?: string | null;
   /** Published, source-checked effect sizes; effect_magnitude "large" must be backed by one. */
   effect_evidence?: EffectEvidence[] | null;
+  clinical_actionability?: ClinicalActionability | null;
   /** Explicit disease/inheritance semantics; never inferred from a gene name. */
   clinical_semantics?: ClinicalSemantics | null;
 }
@@ -233,6 +249,7 @@ export interface VariantCategoryLink {
   hgvs?: string | null;
   orientation_source?: string | null;
   effect_evidence?: EffectEvidence[] | null;
+  clinical_actionability?: ClinicalActionability | null;
   category_id: string;
   category_label: string;
   impact: string;
@@ -449,6 +466,7 @@ export interface DisplayMarker {
   link_id: string;
   assertion_key?: string;
   effect_evidence?: EffectEvidence[] | null;
+  clinical_actionability?: ClinicalActionability | null;
   rsid: string;
   gene: string;
   variant_name: string;

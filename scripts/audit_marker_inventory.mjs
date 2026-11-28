@@ -75,6 +75,7 @@ for (const pack of manifest.packs) {
       effect_direction: marker.effect_direction ?? null,
       effect_magnitude: marker.effect_magnitude ?? null,
       effect_evidence_records: Array.isArray(marker.effect_evidence) ? marker.effect_evidence.length : 0,
+      clinical_actionability: marker.clinical_actionability?.level ?? null,
       effect_size_stored: Array.isArray(marker.effect_evidence) && marker.effect_evidence.some((record) => record.verification_status === 'primary_source_checked' && record.estimate != null),
       source_count: Array.isArray(marker.sources) ? marker.sources.length : 0,
       clinical_confirmation_required: marker.clinical_confirmation_required === true,
@@ -119,6 +120,7 @@ if (printJson) {
   for (const [outcome, total] of Object.entries(outcomes).sort()) console.log(`  ${outcome}: ${total}`);
   console.log(`  strand bases: ${JSON.stringify(summary.strand_basis)}`);
   console.log(`  effect size stored (source-checked effect_evidence): ${summary.effect_size_stored} of ${summary.assertions}`);
+  console.log(`  clinical actionability recorded: ${rows.filter((row) => row.clinical_actionability).length} of ${summary.assertions}`);
   console.log(`  cross-pack effect-allele conflicts: ${summary.cross_pack_effect_allele_conflicts.join(', ') || 'none'}`);
   const quarantined = [...new Set(rows.filter((row) => row.scoring_outcome === 'quarantined_strand').map((row) => `${row.rsid} (${row.gene})`))];
   console.log(`  quarantined (strand unverified): ${quarantined.join(', ') || 'none'}`);

@@ -30,6 +30,36 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs429358 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "clinical_actionability": {
+        "level": "none_established",
+        "basis": "Predictive APOE testing is not part of routine care for people without symptoms; discuss with a genetic counsellor before acting on it"
+      },
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 14.9,
+          "ci_low": 10.8,
+          "ci_high": 20.6,
+          "contrast": "two_copies_vs_none",
+          "source_pmid": "9343467",
+          "population": "Caucasian participants of clinic- and autopsy-based studies (5,930 cases, 8,607 controls)",
+          "phenotype": "Alzheimer disease",
+          "comparison": "APOE e3/e3 genotype. The estimate describes the full APOE genotype (rs429358 with rs7412), not this SNP alone",
+          "verification_status": "primary_source_checked"
+        },
+        {
+          "measure": "OR",
+          "estimate": 3.2,
+          "ci_low": 2.8,
+          "ci_high": 3.8,
+          "contrast": "one_copy_vs_none",
+          "source_pmid": "9343467",
+          "population": "Caucasian participants of clinic- and autopsy-based studies (5,930 cases, 8,607 controls)",
+          "phenotype": "Alzheimer disease",
+          "comparison": "APOE e3/e3 genotype. The estimate describes the full APOE genotype (rs429358 with rs7412), not this SNP alone",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "APOE Haplotypes and Alzheimer's Risk Consensus",
@@ -69,6 +99,24 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs7412 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "clinical_actionability": {
+        "level": "none_established",
+        "basis": "Predictive APOE testing is not part of routine care for people without symptoms; discuss with a genetic counsellor before acting on it"
+      },
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 0.6,
+          "ci_low": 0.5,
+          "ci_high": 0.8,
+          "contrast": "one_copy_vs_none",
+          "source_pmid": "9343467",
+          "population": "Caucasian participants of clinic- and autopsy-based studies (5,930 cases, 8,607 controls)",
+          "phenotype": "Alzheimer disease",
+          "comparison": "APOE e3/e3 genotype. The estimate describes the full APOE genotype (rs429358 with rs7412), not this SNP alone",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "APOE variant molecular classification",
@@ -1702,6 +1750,39 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs6025 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "A moderate risk factor for a first venous clot, not a diagnosis; a consumer-array call needs laboratory confirmation, and any management depends on personal and family clot history"
+      },
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 11.45,
+          "ci_low": 6.79,
+          "ci_high": 19.29,
+          "contrast": "two_copies_vs_none",
+          "source_pmid": "23900608",
+          "source_doi": "10.1007/s10654-013-9825-8",
+          "population": "Pooled analysis of 31 case-control and cohort databases (11,239 cases, 21,521 controls)",
+          "phenotype": "First venous thromboembolism",
+          "comparison": "Non-carriers",
+          "verification_status": "primary_source_checked"
+        },
+        {
+          "measure": "OR",
+          "estimate": 4.22,
+          "ci_low": 3.35,
+          "ci_high": 5.32,
+          "contrast": "one_copy_vs_none",
+          "source_pmid": "23900608",
+          "source_doi": "10.1007/s10654-013-9825-8",
+          "population": "Pooled analysis of 31 case-control and cohort databases (11,239 cases, 21,521 controls)",
+          "phenotype": "First venous thromboembolism",
+          "comparison": "Non-carriers",
+          "verification_status": "primary_source_checked"
+        }
+      ],
+      "effect_magnitude": "large",
       "sources": [
         {
           "name": "Thrombosis risk in Factor V Leiden and prothrombin carriers",
@@ -1757,6 +1838,39 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1799963 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "A moderate risk factor for a first venous clot, not a diagnosis; a consumer-array call needs laboratory confirmation, and any management depends on personal and family clot history"
+      },
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 6.74,
+          "ci_low": 2.19,
+          "ci_high": 20.72,
+          "contrast": "two_copies_vs_none",
+          "source_pmid": "23900608",
+          "source_doi": "10.1007/s10654-013-9825-8",
+          "population": "Pooled analysis of 31 case-control and cohort databases (11,239 cases, 21,521 controls)",
+          "phenotype": "First venous thromboembolism",
+          "comparison": "Non-carriers",
+          "verification_status": "primary_source_checked"
+        },
+        {
+          "measure": "OR",
+          "estimate": 2.79,
+          "ci_low": 2.25,
+          "ci_high": 3.46,
+          "contrast": "one_copy_vs_none",
+          "source_pmid": "23900608",
+          "source_doi": "10.1007/s10654-013-9825-8",
+          "population": "Pooled analysis of 31 case-control and cohort databases (11,239 cases, 21,521 controls)",
+          "phenotype": "First venous thromboembolism",
+          "comparison": "Non-carriers",
+          "verification_status": "primary_source_checked"
+        }
+      ],
+      "effect_magnitude": "large",
       "sources": [
         {
           "name": "Thrombosis risk in FVL and prothrombin carriers",
@@ -3000,6 +3114,79 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800562 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "clinical_actionability": {
+        "level": "guideline_action",
+        "basis": "EASL 2022 (PMID 35662478) and ACG 2019 (PMID 31335359) guidelines recommend evaluating C282Y homozygotes with serum ferritin and transferrin saturation; treatment follows those results, not the genotype alone"
+      },
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 411.1,
+          "ci_low": 299.0,
+          "ci_high": 565.3,
+          "contrast": "two_copies_vs_none",
+          "phenotype": "Diagnosed haemochromatosis, men",
+          "comparison": "Men with no p.C282Y variant",
+          "source_pmid": "30651232",
+          "source_doi": "10.1136/bmj.k5222",
+          "population": "UK Biobank, European descent, aged 40-70",
+          "follow_up": "to end of follow-up (mean about 7 years)",
+          "verification_status": "primary_source_checked"
+        },
+        {
+          "measure": "penetrance",
+          "estimate": 0.284,
+          "ci_low": 0.188,
+          "ci_high": 0.402,
+          "contrast": "two_copies_vs_none",
+          "phenotype": "Iron-overload-related disease (documented iron overload plus cirrhosis, fibrosis, liver cancer, raised aminotransferases, symptomatic haemochromatosis or characteristic arthropathy), men",
+          "source_pmid": "18199861",
+          "source_doi": "10.1056/NEJMoa073286",
+          "population": "Melbourne Collaborative Cohort Study, northern European, aged 40-69",
+          "follow_up": "about 12 years",
+          "verification_status": "primary_source_checked"
+        },
+        {
+          "measure": "penetrance",
+          "estimate": 0.012,
+          "ci_low": 0.0003,
+          "ci_high": 0.065,
+          "contrast": "two_copies_vs_none",
+          "phenotype": "Iron-overload-related disease (documented iron overload plus cirrhosis, fibrosis, liver cancer, raised aminotransferases, symptomatic haemochromatosis or characteristic arthropathy), women",
+          "source_pmid": "18199861",
+          "source_doi": "10.1056/NEJMoa073286",
+          "population": "Melbourne Collaborative Cohort Study, northern European, aged 40-69",
+          "follow_up": "about 12 years",
+          "verification_status": "primary_source_checked"
+        },
+        {
+          "measure": "absolute_risk",
+          "estimate": 0.217,
+          "ci_low": 0.195,
+          "ci_high": 0.241,
+          "contrast": "two_copies_vs_none",
+          "phenotype": "Clinically diagnosed haemochromatosis, men",
+          "source_pmid": "30651232",
+          "source_doi": "10.1136/bmj.k5222",
+          "population": "UK Biobank, European descent, aged 40-70",
+          "follow_up": "to end of follow-up (mean about 7 years)",
+          "verification_status": "primary_source_checked"
+        },
+        {
+          "measure": "absolute_risk",
+          "estimate": 0.098,
+          "ci_low": 0.084,
+          "ci_high": 0.112,
+          "contrast": "two_copies_vs_none",
+          "phenotype": "Clinically diagnosed haemochromatosis, women",
+          "source_pmid": "30651232",
+          "source_doi": "10.1136/bmj.k5222",
+          "population": "UK Biobank, European descent, aged 40-70",
+          "follow_up": "to end of follow-up (mean about 7 years)",
+          "verification_status": "primary_source_checked"
+        }
+      ],
+      "effect_magnitude": "large",
       "sources": [
         {
           "name": "HFE-Related Hemochromatosis - GeneReviews",

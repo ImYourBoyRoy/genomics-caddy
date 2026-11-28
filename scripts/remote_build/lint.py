@@ -26,9 +26,10 @@ from remote_build.upgrade.host import host_bash
 from remote_build.ssh import vm_ssh
 
 # Clippy flags — standard clippy checks for code correctness
+# stderr is merged so a failing gate prints its reason instead of an exit code alone.
 _CLIPPY_BASE = "cargo clippy --manifest-path src-tauri/Cargo.toml"
-_CLIPPY_STRICT = _CLIPPY_BASE + " -- -D warnings"
-_CLIPPY_REPORT = _CLIPPY_BASE  # warnings visible, not fatal
+_CLIPPY_STRICT = _CLIPPY_BASE + " -- -D warnings 2>&1"
+_CLIPPY_REPORT = _CLIPPY_BASE + " 2>&1"  # warnings visible, not fatal
 
 _SVELTE_CHECK = "pnpm run check 2>&1"
 _SVELTE_CHECK_STRICT = "pnpm run check -- --fail-on-warnings 2>&1"
@@ -81,6 +82,11 @@ if [ -d "$HOME/.local/share/fnm" ] || [ -f "$HOME/.local/bin/fnm" ]; then
     eval "$(fnm env 2>/dev/null || true)"
 fi
 export PATH="$HOME/.cargo/bin:$PATH"
+# Non-interactive shells do not load ~/.bashrc, so npm's global bin (where the
+# toolchain step installs pnpm) is missing from PATH even though pnpm is installed.
+if command -v npm >/dev/null 2>&1; then
+    export PATH="$(npm prefix -g 2>/dev/null)/bin:$PATH"
+fi
 cd '{guest_dir}'
 
 echo ""
@@ -126,6 +132,11 @@ if [ -d "$HOME/.local/share/fnm" ] || [ -f "$HOME/.local/bin/fnm" ]; then
     eval "$(fnm env --shell bash 2>/dev/null || true)"
 fi
 source "$HOME/.cargo/env" 2>/dev/null || export PATH="$HOME/.cargo/bin:$PATH"
+# Non-interactive shells do not load ~/.bashrc, so npm's global bin (where the
+# toolchain step installs pnpm) is missing from PATH even though pnpm is installed.
+if command -v npm >/dev/null 2>&1; then
+    export PATH="$(npm prefix -g 2>/dev/null)/bin:$PATH"
+fi
 cd '{guest_dir}'
 
 echo ""
@@ -229,7 +240,7 @@ def lint_windows(
     """Run lint for Windows x86_64 target on the Ubuntu builder host."""
     s = settings or get_settings()
     clippy_base = "cargo clippy --manifest-path src-tauri/Cargo.toml --target x86_64-pc-windows-gnu"
-    clippy_cmd = f"{clippy_base} -- -D warnings" if strict else clippy_base
+    clippy_cmd = f"{clippy_base} -- -D warnings 2>&1" if strict else f"{clippy_base} 2>&1"
     svelte_cmd = _SVELTE_CHECK_STRICT if strict else _SVELTE_CHECK
     mode = "STRICT" if strict else "REPORT-ONLY"
     print(f"[LINT] Running Windows target lint on Linux host ({s.remote_host}) — mode={mode}")

@@ -54,6 +54,10 @@ export PNPM_HOME="${{PNPM_HOME:-$HOME/.local/share/pnpm}}"
 
 GUEST_DIR='{guest_dir}'
 {cache_exports}
+# A dedicated sccache server for this project. The builder is shared and its default server is
+# started by whichever project built last; a server from another job's context made this build
+# fail with "No such file" on its own temp files. The on-disk cache stays shared.
+export SCCACHE_SERVER_PORT="${{SCCACHE_SERVER_PORT:-4701}}"
 cd "$GUEST_DIR"
 
 echo ""

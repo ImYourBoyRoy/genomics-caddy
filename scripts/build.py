@@ -20,6 +20,8 @@ Flags:
   --strict-lint      fail build on any lint warning (default: report-only)
   --no-purge-after   keep remote build caches after success (for debugging)
   --lint-only        run lint and exit, do not build
+  --test             also run cargo tests, vitest, type checks, pack validation, audits, and
+                     Python script tests on the Linux builder
 
 Config (DNA_Tools/.env or Remote_Build/.env):
   REMOTE_HOST          Ubuntu builder hostname or IP
@@ -116,6 +118,8 @@ from remote_build.config import Settings, get_settings  # noqa: E402
 _sync = _load_dna_module("sync")
 _toolchain = _load_dna_module("toolchain")
 _lint = _load_dna_module("lint")
+_rusttests = _load_dna_module("rusttests")
+_checks = _load_dna_module("checks")
 _macos = _load_dna_module("macos")
 _linux = _load_dna_module("linux")
 _windows = _load_dna_module("windows")
@@ -228,6 +232,11 @@ def _build_linux(
     if not args.skip_lint:
         _lint.lint_linux(guest_dir, strict=args.strict_lint, settings=s)
 
+    if args.test and not _rusttests.run_rust_tests(guest_dir, settings=s):
+        sys.exit("[FAIL] Rust unit tests failed on the builder.")
+    if args.test and not _checks.run_remote_checks(guest_dir, settings=s):
+        sys.exit("[FAIL] A repository check failed on the builder.")
+
     if args.lint_only:
         print("[LINT-ONLY] Linux done.")
         return
@@ -316,6 +325,7 @@ def main() -> None:
     parser.add_argument("--strict-lint", action="store_true", default=True, help="Treat lint warnings as errors (default: True)")
     parser.add_argument("--no-purge-after", action="store_true", help="Keep remote caches after build")
     parser.add_argument("--lint-only", action="store_true", help="Run lint only, skip compile")
+    parser.add_argument("--test", action="store_true", help="Also run the Rust tests, frontend tests, type checks, pack validation, audits, and Python script tests on the Linux builder (never on this machine)")
     args = parser.parse_args()
 
     # Expand 'all'

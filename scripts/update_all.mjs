@@ -314,6 +314,8 @@ async function main() {
     ensureCargoUpgrade();
     // Bump Cargo.toml deps past major barriers when crates.io has newer majors.
     // Never take Tauri 3.0 alpha or libc 1.0 alpha from `cargo upgrade --incompatible`.
+    // webkit2gtk and cairo-rs must stay on the GTK 0.18 line that Tauri 2.x links;
+    // webkit2gtk 3 pulls gtk-sys 0.19 and fails the single-`links = "gtk-3"` rule.
     run(
       "cargo",
       [
@@ -333,6 +335,10 @@ async function main() {
         "tauri-plugin-process",
         "--exclude",
         "libc",
+        "--exclude",
+        "webkit2gtk",
+        "--exclude",
+        "cairo-rs",
       ],
       { allowFail: true }
     );

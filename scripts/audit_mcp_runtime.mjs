@@ -7,7 +7,7 @@ GENOMICS_MCP_EXECUTABLE to an alternate compiled binary.
 Privacy: Only protocol/tool counts and aggregate status fields are printed.
 */
 
-import { access, mkdtemp, rm } from "node:fs/promises";
+import { access, mkdtemp, rm, stat } from "node:fs/promises";
 import { execFile, spawn } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -124,12 +124,32 @@ async function prepareFixture() {
   }
 }
 
+/**
+ * A debug binary resolves its default data folder beside itself, so a cleaned
+ * `src-tauri/target` would otherwise audit an empty directory. Prefer the
+ * repository's `App/Data` unless the caller set GENOMICS_DATA_DIR.
+ */
+async function localDataDir() {
+  if (process.env.GENOMICS_DATA_DIR?.trim()) return null;
+  const candidate = resolve(projectRoot, "App/Data");
+  try {
+    return (await stat(candidate)).isDirectory() ? candidate : null;
+  } catch {
+    return null;
+  }
+}
+
 async function run() {
   await access(executable);
+  const defaultDataDir = fixtureAudit ? null : await localDataDir();
   const fixtureDir = fixtureAudit ? await prepareFixture() : null;
   const child = spawn(executable, fixtureAudit ? ["--mcp", "--mcp-write"] : ["--mcp"], {
     cwd: projectRoot,
-    env: fixtureDir ? { ...process.env, GENOMICS_DATA_DIR: fixtureDir } : process.env,
+    env: fixtureDir
+      ? { ...process.env, GENOMICS_DATA_DIR: fixtureDir }
+      : defaultDataDir
+        ? { ...process.env, GENOMICS_DATA_DIR: defaultDataDir }
+        : process.env,
     stdio: ["pipe", "pipe", "pipe"],
   });
 

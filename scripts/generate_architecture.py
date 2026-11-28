@@ -93,6 +93,7 @@ PACK_SUPPORT = {
     "actionability_guidance.json": "Food, supplement, lab, and medication prompt rules.",
     "source_registry.json": "Registered citation sources for packs and support resources.",
     "ai_prompt_policy.json": "Default AI instructions and forbidden-action policy.",
+    "hair_health_guidance.json": "Matched hair-trait context and symptom-led clinical follow-up boundaries.",
     "consultation_modes.json": "Specialty-mode labels and routing for Connected Chat.",
     "callability_rules.json": "When a consumer-array row can or cannot score an assertion.",
 }

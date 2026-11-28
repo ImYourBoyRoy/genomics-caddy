@@ -14,5 +14,10 @@ minimumReleaseAgeExclude:
   - "@tauri-apps/cli-win32-arm64-msvc@2.12.0"
   - "@tauri-apps/cli-win32-ia32-msvc@2.12.0"
   - "@tauri-apps/cli-win32-x64-msvc@2.12.0"
-patchedDependencies:
-  '@sveltejs/kit@3.1.1': patches/@sveltejs__kit@3.1.1.patch
+  - "@sveltejs/kit@3.4.1"
+  - "@types/node@26.6.11"
+  - "@vitest/mocker@5.1.2"
+  - "@vitest/spy@5.1.2"
+  - isomorphic-dompurify@4.9.0
+  - svelte@5.59.2
+  - vitest@5.1.2

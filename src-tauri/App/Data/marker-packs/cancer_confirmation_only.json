@@ -4168,6 +4168,10 @@
       "expected_plus_alleles": ["C", "T"],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI DPYD nomenclature plus-strand conversion with CPIC guidance",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using DPYD genotype to adjust prescribing: DPYD and Fluoropyrimidines (PMID 29152729, 2017). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "interpretation_blocked_if_unverified": true,
       "sources": [
         {
@@ -4206,6 +4210,10 @@
       "expected_plus_alleles": ["A", "C"],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI DPYD nomenclature plus-strand conversion with CPIC guidance",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using DPYD genotype to adjust prescribing: DPYD and Fluoropyrimidines (PMID 29152729, 2017). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "interpretation_blocked_if_unverified": true,
       "sources": [
         {
@@ -4245,6 +4253,10 @@
       "orientation_source": "NCBI DPYD nomenclature plus-strand conversion with CPIC guidance",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward A encodes Val, alternative Asp; matches the named amino-acid change",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using DPYD genotype to adjust prescribing: DPYD and Fluoropyrimidines (PMID 29152729, 2017). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "interpretation_blocked_if_unverified": true,
       "sources": [
         {
@@ -4285,6 +4297,10 @@
       "orientation_source": "NCBI DPYD nomenclature plus-strand conversion with CPIC guidance",
       "effect_allele_strand_basis": "reported_allele_frequency",
       "effect_allele_strand_evidence": "DPYD HapB3 (c.1129-5923C>G, gene on the minus strand) is a rare allele of about 1 to 2% in Europeans in the CPIC DPYD guideline tables; dbSNP forward C is 0.013 and G 0.987, so the counted forward letter C is the rare HapB3 allele, not its complement",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using DPYD genotype to adjust prescribing: DPYD and Fluoropyrimidines (PMID 29152729, 2017). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "interpretation_blocked_if_unverified": true,
       "sources": [
         {
@@ -4323,6 +4339,10 @@
       "expected_plus_alleles": ["C", "T"],
       "allele_orientation_verified": true,
       "orientation_source": "CPIC positive-chromosomal-strand nomenclature",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using TPMT genotype to adjust prescribing: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "interpretation_blocked_if_unverified": true,
       "sources": [
         {
@@ -4360,6 +4380,10 @@
       "expected_plus_alleles": ["C", "T"],
       "allele_orientation_verified": true,
       "orientation_source": "CPIC positive-chromosomal-strand nomenclature",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using TPMT genotype to adjust prescribing: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "interpretation_blocked_if_unverified": true,
       "sources": [
         {
@@ -4399,6 +4423,10 @@
       "orientation_source": "CPIC positive-chromosomal-strand nomenclature",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Pro, alternative Ala; matches the TPMT*2 definition (CPIC/PharmVar amino-acid change)",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using TPMT genotype to adjust prescribing: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "interpretation_blocked_if_unverified": true,
       "sources": [
         {
@@ -4439,6 +4467,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs116855232 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using NUDT15 genotype to adjust prescribing: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "CPIC Guideline for thiopurines and TPMT/NUDT15",

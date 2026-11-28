@@ -100,30 +100,23 @@ had not exposed them. Counts only; no genotype values are recorded here.
   re-checks every existing allele set against dbSNP. The 169 opposite-strand
   effect alleles may be worth rewriting in forward notation so the prose and the
   data agree.
-- **Palindromic strand audit (53 rsIDs, 72 assertions scored, 16 quarantined).**
-  A/T and C/G sites now fail closed: the engine scores one only when the pack
-  names `effect_allele_strand_basis`. 39 rsIDs are sourced by protein consequence
-  (dbSNP/RefSeq amino-acid change vs the marker name), forward-strand gene
-  nomenclature, GWAS-reported allele frequency vs dbSNP frequency, or a primary
-  paper. 14 rsIDs stay quarantined (raw genotype shown, nothing scored): CDKAL1
-  rs7754840, CYP24A1 rs6013897, BCMO1 rs12934922, FADS2 rs174575, ADRA2A
-  rs1800544, HTR1A rs6295, NR3C1 rs41423247, PCDH9 rs9540745, COL1A2 rs42524,
-  CRHR2 rs4727338, TRPV1 rs222747, TAS2R38 rs713598, TP53 rs1042522 (forward Pro72
-  is G, so the curated C is likely inverted) and PON1 rs854560. Each needs a
-  curator to name the effect allele's strand from a paper or frequency table, then
-  add the basis and remove it from `QUARANTINED_PALINDROMIC` in
-  `markerPackAlleles.test.ts`. SLC16A1 rs1049434: strand is resolved (forward T
-  encodes Glu490) but the direction stays unresolved because papers disagree. The
-  frequency basis is weakest for SNPs near 50% minor-allele frequency; FTO
-  rs9939609 (A 0.41 vs T 0.59) passed only narrowly, worth a second source.
-- **Cross-pack disagreement, seven context-only markers left.** DIO2 rs225014 and
-  AGT rs699 were real inversions (an amino-acid letter read as a base) and are
-  fixed. IL10 rs1800896, ESR1 PvuII rs2234693, SOD2 rs4880, ADORA2A rs5751876
-  (T for anxiety, C for sleep: legitimately phenotype-specific), COMT rs6269,
-  CYP1A2 rs762551 and TNFSF11 rs9594738 still count different alleles of one SNP
-  in different packs, each matching its own text. They make no directional claim;
-  `markerPackAlleles.test.ts` freezes the set so a new disagreement fails. Pick one
-  counted allele per SNP and rewrite the text to match.
+- **Palindromic strand audit (53 rsIDs, 80 assertions scored, 8 quarantined).**
+  A/T and C/G sites fail closed (`effect_allele_strand_basis`). 46 rsIDs are
+  sourced by protein consequence (dbSNP/RefSeq or Ensembl VEP vs the marker name),
+  forward-strand gene nomenclature, GWAS-reported frequency vs Ensembl/dbSNP
+  frequency, or a paper. Seven stay quarantined (raw genotype shown, nothing
+  scored): BCMO1 rs12934922 (needs the named conversion paper), NR3C1 rs41423247
+  BclI (minus-strand gene; published minor G matches forward C, so the curated G is
+  probably inverted), COL1A2 rs42524, CRHR2 rs4727338 (GWAS counts C, the pack
+  counts G), HTR1A rs6295 (EUR G 0.458 vs C 0.542 too close for frequency),
+  TRPV1 rs222747 and PCDH9 rs9540745. Source each, add the basis and remove it from
+  `QUARANTINED_PALINDROMIC` in `markerPackAlleles.test.ts`. SLC16A1 rs1049434:
+  strand resolved, direction unresolved. FTO rs9939609 and TAS2R38 rs713598 passed the
+  frequency test narrowly; a second source would help.
+- **Cross-pack allele disagreement.** Resolved for IL10, ESR1 PvuII, SOD2, COMT,
+  CYP1A2 and TNFSF11 (one counted allele per SNP); ADORA2A rs5751876 stays
+  phenotype-specific by design. The test fails on any new disagreement.
+
 - **GWAS Catalog screen of the 519 scored markers.** (519 was a count of unique
   rsIDs with an allele set at screening time; `pnpm run audit:marker-inventory`
   now gives the exclusive per-assertion breakdown.) 303 had usable

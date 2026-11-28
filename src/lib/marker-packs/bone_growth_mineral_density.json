@@ -289,7 +289,7 @@
       "rsid": "rs9594738",
       "gene": "RANKL/TNFSF11",
       "variant_name": "RANKL bone resorption locus",
-      "effect_allele": "C",
+      "effect_allele": "T",
       "impact": "Osteoclast activation context",
       "evidence_tier": "B_replicated_common_marker",
       "interpretation": "RANKL/TNFSF11 is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
@@ -314,7 +314,7 @@
         "T"
       ],
       "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs9594738 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "orientation_source": "NCBI dbSNP rs9594738 GRCh38.p14 forward alleles (global frequency >= 0.001); forward T is the lower-bone-density allele (GWAS Catalog: C raises heel BMD, Morris 2019, PMID 30598549; T associates with osteoporosis, Loya 2024, PMID 39789286). Changed from C on 2026-11-28 to match the connective-tissue pack",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

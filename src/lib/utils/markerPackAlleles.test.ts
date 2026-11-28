@@ -84,22 +84,23 @@ describe('corrected effect alleles', () => {
 });
 
 /*
-Context-dependent markers (no risk/protective claim) are still counted per pack, so two packs that count different
-alleles of one SNP show the same person as a carrier in one place and not in another. These seven are known framing
-differences (each pack's text matches its own letter, e.g. IL10 -1082G vs -1082A) with no scoring effect; they wait
-for a curator to pick one counted allele per SNP. A new disagreement fails here and needs a decision.
+The same SNP must be counted on the same allele in every pack, or one report shows a person as a carrier in one
+place and not in another. The one deliberate exception is ADORA2A rs5751876, where the literature really differs by
+phenotype: T for caffeine-induced anxiety (Alsene 2003) and C for caffeine's effect on sleep (Retey 2007). Any other
+disagreement fails here and needs a decision (the six former framing differences, IL10, ESR1 PvuII, SOD2, COMT,
+CYP1A2 and TNFSF11, were aligned on 2026-11-28).
 */
-const KNOWN_CONTEXT_ALLELE_FRAMING_CONFLICTS = ['rs1800896', 'rs2234693', 'rs4880', 'rs5751876', 'rs6269', 'rs762551', 'rs9594738'];
+const PHENOTYPE_SPECIFIC_ALLELE_DIFFERENCES = ['rs5751876'];
 
 describe('cross-pack consistency', () => {
-  it('limits counted-allele disagreements between packs to the known context-only framing differences', () => {
+  it('counts one SNP on one allele across packs, except the documented phenotype-specific ADORA2A case', () => {
     const byRsid = new Map<string, Set<string>>();
     for (const marker of markers) {
       const allele = forwardEffect(marker);
       if (allele) byRsid.set(marker.rsid, (byRsid.get(marker.rsid) ?? new Set()).add(allele));
     }
     const conflicts = [...byRsid].filter(([, alleles]) => alleles.size > 1).map(([rsid]) => rsid).sort();
-    expect(conflicts).toEqual([...KNOWN_CONTEXT_ALLELE_FRAMING_CONFLICTS].sort());
+    expect(conflicts).toEqual([...PHENOTYPE_SPECIFIC_ALLELE_DIFFERENCES].sort());
   });
 
   it('counts the same forward allele wherever a marker makes a directional (risk or protective) claim', () => {
@@ -125,20 +126,13 @@ shown, nothing scored) until a curator sources them. Adding a palindromic marker
 sourcing one means adding effect_allele_strand_basis/evidence and removing it from this list.
 */
 const QUARANTINED_PALINDROMIC = new Set([
-  'rs1042522', // TP53 Arg72Pro: forward Pro72 is G, curated letter C is likely inverted
-  'rs12934922', // BCMO1
-  'rs174575', // FADS2
-  'rs1800544', // ADRA2A
-  'rs222747', // TRPV1
-  'rs41423247', // NR3C1 BclI (minus-strand gene; legacy letters ambiguous)
+  'rs12934922', // BCMO1 R267S: the reduced-conversion allele needs a named paper (Ensembl: forward T encodes Ser)
+  'rs41423247', // NR3C1 BclI: the gene is on the minus strand and the published minor G matches forward C (EUR 0.38), so the curated G is probably inverted
   'rs42524', // COL1A2
-  'rs4727338', // CRHR2
-  'rs6013897', // CYP24A1
-  'rs6295', // HTR1A C-1019G (minus-strand gene; legacy letters ambiguous)
-  'rs713598', // TAS2R38
-  'rs7754840', // CDKAL1
-  'rs854560', // PON1 L55M (merged dbSNP record)
-  'rs9540745', // PCDH9
+  'rs4727338', // CRHR2: GWAS reports C as the effect allele; the counted G has no stated meaning
+  'rs6295', // HTR1A C-1019G: minus-strand gene, EUR G 0.458 vs C 0.542 is too close to settle by frequency
+  'rs222747', // TRPV1 M315I
+  'rs9540745', // PCDH9: no effect-allele frequency or consequence source
 ]);
 const STRAND_BASES = new Set(['protein_consequence', 'gene_strand_nomenclature', 'reported_allele_frequency', 'primary_source']);
 

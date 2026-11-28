@@ -1698,7 +1698,7 @@
       "rsid": "rs2234693",
       "gene": "ESR1",
       "variant_name": "ESR1 PvuII intron variant",
-      "effect_allele": "C",
+      "effect_allele": "T",
       "impact": "Estrogen receptor alpha signaling context / PMDD candidate overlap",
       "evidence_tier": "D_candidate_contextual",
       "interpretation": "ESR1 variants have candidate-study links to PMDD and hormone-sensitive mood symptoms. This marker is included only as a steroid-sensitivity overlay and should not be scored as causal.",
@@ -1722,7 +1722,7 @@
         "C"
       ],
       "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs2234693 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "orientation_source": "NCBI dbSNP rs2234693 GRCh38.p14 forward alleles (global frequency >= 0.001); the forward-strand allele counted is T. Aligned with the neuropsych, hormones and bone packs on 2026-11-28 so one SNP is not counted on opposite alleles",
       "sources": [
         {
           "name": "Risk for PMDD is associated with genetic variation in ESR1",

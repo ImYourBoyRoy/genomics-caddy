@@ -1275,6 +1275,10 @@
       "expected_plus_alleles": ["G", "A"],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4244285 GRCh38.p14 forward alleles; A is the CYP2C19*2 defining allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP2C19 genotype to adjust prescribing: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023); CYP2C19 and Clopidogrel (PMID 35034351, 2022); CYP2C19 and Proton Pump Inhibitors (PMID 32770672, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "CPIC: CYP2C19 and Proton Pump Inhibitor Guideline",
@@ -1321,6 +1325,10 @@
       "expected_plus_alleles": ["G", "A"],
       "allele_orientation_verified": true,
       "orientation_source": "CYP2C19 c.636G>A allele nomenclature and GRCh38 forward orientation",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP2C19 genotype to adjust prescribing: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023); CYP2C19 and Clopidogrel (PMID 35034351, 2022); CYP2C19 and Proton Pump Inhibitors (PMID 32770672, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "CPIC: CYP2C19 and Proton Pump Inhibitor Guideline",
@@ -1367,6 +1375,10 @@
       "expected_plus_alleles": ["C", "T"],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs12248560 GRCh38.p14 forward alleles; T is the CYP2C19*17 defining allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP2C19 genotype to adjust prescribing: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023); CYP2C19 and Clopidogrel (PMID 35034351, 2022); CYP2C19 and Proton Pump Inhibitors (PMID 32770672, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "CPIC: CYP2C19 and Proton Pump Inhibitor Guideline",

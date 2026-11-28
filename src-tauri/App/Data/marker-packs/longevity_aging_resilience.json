@@ -312,6 +312,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1042522 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "Ensembl REST/VEP (GRCh38 forward strand, 1000 Genomes phase 3 EUR): forward C encodes Arg72 (P/R against the Pro reference G), matching the named Arg72Pro pair; GWAS Catalog effect-allele frequency for C is 0.75 against EUR C 0.715. Context-only marker: the counted letter is Arg72",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1559,6 +1561,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs854560 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_strand_basis": "protein_consequence",
+      "effect_allele_strand_evidence": "Ensembl REST/VEP (GRCh38 forward strand, 1000 Genomes phase 3 EUR): forward T encodes Met55 (L/M), matching the named L55M variant; EUR T 0.358",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

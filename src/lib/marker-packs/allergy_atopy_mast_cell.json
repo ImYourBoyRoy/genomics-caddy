@@ -763,7 +763,7 @@
       "rsid": "rs1800896",
       "gene": "IL10",
       "variant_name": "IL10 promoter anti-inflammatory tone",
-      "effect_allele": "A",
+      "effect_allele": "G",
       "impact": "Anti-inflammatory cytokine expression context",
       "evidence_tier": "C_candidate_OR_mechanistic",
       "interpretation": "IL10 promoter variation can modify anti-inflammatory cytokine tone. Use as a weak inflammation/allergy context marker.",
@@ -784,7 +784,7 @@
         "C"
       ],
       "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs1800896 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "orientation_source": "NCBI dbSNP rs1800896 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the gene strand (IL10 lies on the minus strand), so the forward-strand allele counted is C. Aligned with the thyroid pack, which names IL10 -1082G, on 2026-11-28",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

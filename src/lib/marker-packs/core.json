@@ -1412,10 +1412,10 @@
       "rsid": "rs4880",
       "gene": "SOD2",
       "variant_name": "Ala16Val",
-      "effect_allele": "T",
+      "effect_allele": "G",
       "impact": "Mitochondrial antioxidant transport/activity context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "SOD2 rs4880 alters the mitochondrial targeting sequence of manganese superoxide dismutase. The T/Val allele is often interpreted as a modifier of mitochondrial antioxidant handling, but clinical effects are heterogeneous.",
+      "interpretation": "SOD2 rs4880 alters the mitochondrial targeting sequence of manganese superoxide dismutase. The Ala16 allele (forward G) is often interpreted as a modifier of mitochondrial antioxidant handling, but clinical effects are heterogeneous.",
       "do_not_claim": [
         "oxidative stress diagnosis",
         "mitochondrial disease diagnosis",
@@ -1437,7 +1437,7 @@
         "G"
       ],
       "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs4880 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "orientation_source": "NCBI dbSNP rs4880 GRCh38.p14 forward alleles (global frequency >= 0.001); forward G encodes Ala16 (NM_000636.4 c.47T>C is C on the gene strand and G on the forward strand). Changed from T (Val16) on 2026-11-28 to match the nutrients, muscle, respiratory and longevity packs",
       "sources": [
         {
           "name": "SOD2 Ala16Val mitochondrial targeting review",

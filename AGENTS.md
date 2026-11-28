@@ -175,6 +175,18 @@ toolkit has no `cargo test` or vitest lane, so those stay local. Retired:
   `restore_marker_pack_backup`, `check_marker_pack_update`, `apply_marker_pack_update`.
   Reset and restore always back up the current copy and refuse `research_found` and
   `manifest.json`.
+- `src-tauri/src/report_marker_fixtures.rs` sweeps every shipped marker with synthetic
+  genotypes (both homozygotes, heterozygote, reversed strand, invalid, missing) against a
+  simple oracle that shares no code with the engine. It proves the engine and pack format
+  agree across the catalogue; it cannot show that a curated effect allele is biologically
+  right (that needs the strand-basis fields, `markerPackAlleles.test.ts` and primary
+  sources). Keep it passing; do not loosen it to make a pack pass.
+- Run cross-platform tests on the macOS and Windows guests, not only Linux: the macOS run
+  caught a real symlink bug in `library.rs`. `build.py --test` covers the Linux builder only;
+  for the others sync a disposable workspace (macOS: the toolkit's tarball, builder, rsync and
+  `vm_ssh`; Windows: Server_Manager's `windows` adapter under `C:\rb-work\dna_tools\<stamp>`
+  with `CARGO_HOME`, `CARGO_TARGET_DIR` and the pnpm store inside it, and the Common
+  Controls manifest `RUSTFLAGS` from ci.yml), then remove the workspace and purge caches.
 - `scripts/audit_marker_inventory.mjs` (`pnpm run audit:marker-inventory`) is the
   machine-readable marker inventory: every assertion lands in exactly one scoring
   outcome (`scored`, `scored_strand_verified`, `quarantined_strand`,

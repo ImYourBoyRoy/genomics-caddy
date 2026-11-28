@@ -1292,6 +1292,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs887829 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using UGT1A1 genotype to adjust prescribing: UGT1A1 and Atazanavir (PMID 26417955, 2015). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1341,6 +1345,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4148323 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using UGT1A1 genotype to adjust prescribing: UGT1A1 and Atazanavir (PMID 26417955, 2015). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -2470,7 +2478,7 @@
       "rsid": "rs6269",
       "gene": "COMT",
       "variant_name": "COMT haplotype marker for catecholamine/estrogen context",
-      "effect_allele": "A",
+      "effect_allele": "G",
       "impact": "Catecholamine and catechol-estrogen clearance haplotype context",
       "evidence_tier": "C_candidate_OR_mechanistic",
       "interpretation": "COMT rs6269 can contribute to a COMT haplotype with rs4680 and nearby variants. It is included as a weak mechanistic context marker, not as a predictor of menstrual mood, estrogen level, or medication response.",
@@ -2495,7 +2503,7 @@
         "G"
       ],
       "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs6269 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "orientation_source": "NCBI dbSNP rs6269 GRCh38.p14 forward alleles (global frequency >= 0.001); the forward-strand allele counted is G. Aligned with the neuropsych and pain packs on 2026-11-28 so one SNP is not counted on opposite alleles",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

@@ -940,6 +940,8 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs7754840 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_strand_basis": "reported_allele_frequency",
+      "effect_allele_strand_evidence": "GWAS Catalog effect-allele frequency for C is about 0.31 across 7+ associations; Ensembl REST/VEP (GRCh38 forward strand, 1000 Genomes phase 3 EUR) gives C 0.318 and G 0.682, so the counted forward letter C is the 31% allele, not its complement",
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -2277,6 +2279,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2231142 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using ABCG2 genotype to adjust prescribing: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",

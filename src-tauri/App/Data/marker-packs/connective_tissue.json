@@ -798,7 +798,7 @@
       "rsid": "rs2234693",
       "gene": "ESR1",
       "variant_name": "ESR1 PvuII",
-      "effect_allele": "C",
+      "effect_allele": "T",
       "impact": "Estrogen receptor signaling variation / ligament laxity and bone density context",
       "evidence_tier": "C_biohacker_hypothesis",
       "interpretation": "ESR1 affects collagen metabolism, ligament response and bone turnover. rs2234693 is a common estrogen receptor polymorphism studied in bone-density and injury-risk phenotypes.",
@@ -823,7 +823,7 @@
         "C"
       ],
       "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs2234693 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "orientation_source": "NCBI dbSNP rs2234693 GRCh38.p14 forward alleles (global frequency >= 0.001); the forward-strand allele counted is T. Aligned with the neuropsych, hormones and bone packs on 2026-11-28 so one SNP is not counted on opposite alleles",
       "sources": [
         {
           "name": "ESR1 polymorphisms and bone density / ligament traits",

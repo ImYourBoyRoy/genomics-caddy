@@ -29,6 +29,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs3892097 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP2D6 genotype to adjust prescribing: CYP2D6 and Ondansetron and Tropisetron (PMID 41979467, 2026); CYP2D6, ADRB1, ADRB2, ADRA2C, GRK4, and GRK5 and Beta-Blockers (PMID 38951961, 2024); CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "CPIC Guidelines for CYP2D6",
@@ -75,6 +79,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1057910 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP2C9 genotype to adjust prescribing: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022); CYP2C9 and NSAIDs (PMID 32189324, 2020); CYP2C9, HLA-B and Phenytoin (PMID 32779747, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "CPIC Guideline for CYP2C9 and NSAIDs",
@@ -113,6 +121,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1799853 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP2C9 genotype to adjust prescribing: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022); CYP2C9 and NSAIDs (PMID 32189324, 2020); CYP2C9, HLA-B and Phenytoin (PMID 32779747, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "CPIC Guideline for CYP2C9",
@@ -151,6 +163,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs12248560 GRCh38.p14 forward alleles; T is the CYP2C19*17 defining allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP2C19 genotype to adjust prescribing: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023); CYP2C19 and Clopidogrel (PMID 35034351, 2022); CYP2C19 and Proton Pump Inhibitors (PMID 32770672, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "CPIC Guideline for CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin-Reuptake Antidepressants (2023)",
@@ -190,6 +206,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4244285 GRCh38.p14 forward alleles; A is the CYP2C19*2 defining allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP2C19 genotype to adjust prescribing: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023); CYP2C19 and Clopidogrel (PMID 35034351, 2022); CYP2C19 and Proton Pump Inhibitors (PMID 32770672, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "CPIC Guideline for CYP2C19 and Clopidogrel",
@@ -237,6 +257,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "CYP2C19 c.636G>A allele nomenclature and GRCh38 forward orientation",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP2C19 genotype to adjust prescribing: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023); CYP2C19 and Clopidogrel (PMID 35034351, 2022); CYP2C19 and Proton Pump Inhibitors (PMID 32770672, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "CPIC Guideline for CYP2C19 and Clopidogrel",
@@ -283,6 +307,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4149056 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using SLCO1B1 genotype to adjust prescribing: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "CPIC Guideline for SLCO1B1 and Statins",
@@ -298,10 +326,10 @@
       "rsid": "rs762551",
       "gene": "CYP1A2",
       "variant_name": "CYP1A2*1F",
-      "effect_allele": "C",
-      "impact": "Slower caffeine clearance rate",
+      "effect_allele": "A",
+      "impact": "Caffeine clearance rate (A is the faster, inducible allele)",
       "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "CYP1A2*1F C-carriers (A/C or C/C) are slow caffeine metabolizers. Slower clearance prolongs caffeine's systemic effects, increasing the risk of sleep disruption, anxiety, and cardiovascular stress under heavy caffeine intake.",
+      "interpretation": "CYP1A2*1F A/A is the inducible, faster caffeine-metabolizer pattern; C-carriers (A/C or C/C) are slower metabolizers. Slower clearance prolongs caffeine's systemic effects, increasing the chance of sleep disruption, anxiety, and cardiovascular stress under heavy caffeine intake.",
       "do_not_claim": [
         "arrhythmia diagnosis",
         "caffeine addiction diagnosis"
@@ -321,7 +349,7 @@
         "A"
       ],
       "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs762551 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "orientation_source": "NCBI dbSNP rs762551 GRCh38.p14 forward alleles (global frequency >= 0.001); CYP1A2 lies on the forward strand, so the published -163C>A letters equal the forward letters and A is counted. Changed from C on 2026-11-28 to match the core and sleep packs",
       "sources": [
         {
           "name": "Association of Caffeine Intake and CYP1A2 Haplotype",
@@ -360,6 +388,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "CPIC and ClinVar GRCh38 plus strand: C (reference) and T (variant) at chr16:31096368, which is c.-1639G>A on the VKORC1 gene strand. The variant allele counted is T. Set corrected from A/G on 2026-11-28",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using VKORC1 genotype to adjust prescribing: CYP2C9, VKORC1, CYP4F2 and Warfarin (PMID 28198005, 2017). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "interpretation_blocked_if_unverified": true,
       "sources": [
         {
@@ -398,6 +430,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2108622 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP4F2 genotype to adjust prescribing: CYP2C9, VKORC1, CYP4F2 and Warfarin (PMID 28198005, 2017). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "CYP4F2 association with warfarin dosing",
@@ -435,6 +471,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs776746 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP3A5 genotype to adjust prescribing: CYP3A5 and Tacrolimus (PMID 25801146, 2015). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "CPIC Guideline for CYP3A5 and Tacrolimus",
@@ -448,6 +488,10 @@
     },
     {
       "rsid": "rs3745274",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP2B6 genotype to adjust prescribing: CYP2B6 and methadone (PMID 38863207, 2024); CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023); CYP2B6 and efavirenz (PMID 31006110, 2019). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "gene": "CYP2B6",
       "variant_name": "CYP2B6*9 / CYP2B6*6-associated component",
       "effect_allele": "T",
@@ -522,6 +566,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2231142 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using ABCG2 genotype to adjust prescribing: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "CPIC Guideline for ABCG2 and Statins",
@@ -560,6 +608,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI DPYD nomenclature plus-strand conversion with CPIC guidance",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using DPYD genotype to adjust prescribing: DPYD and Fluoropyrimidines (PMID 29152729, 2017). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "interpretation_blocked_if_unverified": true,
       "sources": [
         {
@@ -597,6 +649,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI DPYD nomenclature plus-strand conversion with CPIC guidance",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using DPYD genotype to adjust prescribing: DPYD and Fluoropyrimidines (PMID 29152729, 2017). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "interpretation_blocked_if_unverified": true,
       "sources": [
         {
@@ -636,6 +692,10 @@
       "orientation_source": "NCBI DPYD nomenclature plus-strand conversion with CPIC guidance",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward A encodes Val, alternative Asp; matches the named amino-acid change",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using DPYD genotype to adjust prescribing: DPYD and Fluoropyrimidines (PMID 29152729, 2017). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "interpretation_blocked_if_unverified": true,
       "sources": [
         {
@@ -674,6 +734,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "CPIC positive-chromosomal-strand nomenclature",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using TPMT genotype to adjust prescribing: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "interpretation_blocked_if_unverified": true,
       "sources": [
         {
@@ -712,6 +776,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "CPIC positive-chromosomal-strand nomenclature",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using TPMT genotype to adjust prescribing: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "interpretation_blocked_if_unverified": true,
       "sources": [
         {
@@ -750,6 +818,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "CPIC positive-chromosomal-strand nomenclature",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using NUDT15 genotype to adjust prescribing: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "interpretation_blocked_if_unverified": true,
       "sources": [
         {
@@ -977,6 +1049,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1065852 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP2D6 genotype to adjust prescribing: CYP2D6 and Ondansetron and Tropisetron (PMID 41979467, 2026); CYP2D6, ADRB1, ADRB2, ADRA2C, GRK4, and GRK5 and Beta-Blockers (PMID 38951961, 2024); CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -1039,6 +1115,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs28371725 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP2D6 genotype to adjust prescribing: CYP2D6 and Ondansetron and Tropisetron (PMID 41979467, 2026); CYP2D6, ADRB1, ADRB2, ADRA2C, GRK4, and GRK5 and Beta-Blockers (PMID 38951961, 2024); CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -1207,6 +1287,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs28371706 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP2D6 genotype to adjust prescribing: CYP2D6 and Ondansetron and Tropisetron (PMID 41979467, 2026); CYP2D6, ADRB1, ADRB2, ADRA2C, GRK4, and GRK5 and Beta-Blockers (PMID 38951961, 2024); CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -1354,6 +1438,10 @@
     },
     {
       "rsid": "rs28399504",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP2C19 genotype to adjust prescribing: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023); CYP2C19 and Clopidogrel (PMID 35034351, 2022); CYP2C19 and Proton Pump Inhibitors (PMID 32770672, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "gene": "CYP2C19",
       "variant_name": "CYP2C19*4",
       "effect_allele": "G",
@@ -1424,6 +1512,10 @@
     },
     {
       "rsid": "rs56337013",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP2C19 genotype to adjust prescribing: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023); CYP2C19 and Clopidogrel (PMID 35034351, 2022); CYP2C19 and Proton Pump Inhibitors (PMID 32770672, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "gene": "CYP2C19",
       "variant_name": "CYP2C19*5",
       "effect_allele": "T",
@@ -1493,6 +1585,10 @@
     },
     {
       "rsid": "rs72558186",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP2C19 genotype to adjust prescribing: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023); CYP2C19 and Clopidogrel (PMID 35034351, 2022); CYP2C19 and Proton Pump Inhibitors (PMID 32770672, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "gene": "CYP2C19",
       "variant_name": "CYP2C19*7",
       "effect_allele": "A",
@@ -1563,6 +1659,10 @@
     },
     {
       "rsid": "rs72552267",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP2C19 genotype to adjust prescribing: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023); CYP2C19 and Clopidogrel (PMID 35034351, 2022); CYP2C19 and Proton Pump Inhibitors (PMID 32770672, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "gene": "CYP2C19",
       "variant_name": "CYP2C19*6",
       "effect_allele": "A",
@@ -1631,6 +1731,10 @@
     },
     {
       "rsid": "rs41291556",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP2C19 genotype to adjust prescribing: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023); CYP2C19 and Clopidogrel (PMID 35034351, 2022); CYP2C19 and Proton Pump Inhibitors (PMID 32770672, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "gene": "CYP2C19",
       "variant_name": "CYP2C19*8",
       "effect_allele": "C",
@@ -1725,6 +1829,10 @@
       "orientation_source": "NCBI dbSNP rs28371686 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Glu, alternative Asp; matches the CYP2C9*5 definition (CPIC/PharmVar amino-acid change)",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP2C9 genotype to adjust prescribing: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022); CYP2C9 and NSAIDs (PMID 32189324, 2020); CYP2C9, HLA-B and Phenytoin (PMID 32779747, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -1838,6 +1946,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs7900194 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP2C9 genotype to adjust prescribing: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022); CYP2C9 and NSAIDs (PMID 32189324, 2020); CYP2C9, HLA-B and Phenytoin (PMID 32779747, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -1898,6 +2010,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs28371685 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP2C9 genotype to adjust prescribing: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022); CYP2C9 and NSAIDs (PMID 32189324, 2020); CYP2C9, HLA-B and Phenytoin (PMID 32779747, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -1960,6 +2076,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2306283 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using SLCO1B1 genotype to adjust prescribing: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -2020,6 +2140,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs11045819 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using SLCO1B1 genotype to adjust prescribing: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -2082,6 +2206,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4363657 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using SLCO1B1 genotype to adjust prescribing: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -2145,6 +2273,10 @@
       "orientation_source": "NCBI DPYD nomenclature plus-strand conversion with CPIC guidance",
       "effect_allele_strand_basis": "reported_allele_frequency",
       "effect_allele_strand_evidence": "DPYD HapB3 (c.1129-5923C>G, gene on the minus strand) is a rare allele of about 1 to 2% in Europeans in the CPIC DPYD guideline tables; dbSNP forward C is 0.013 and G 0.987, so the counted forward letter C is the rare HapB3 allele, not its complement",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using DPYD genotype to adjust prescribing: DPYD and Fluoropyrimidines (PMID 29152729, 2017). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "interpretation_blocked_if_unverified": true,
       "sources": [
         {
@@ -2206,6 +2338,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI DPYD nomenclature plus-strand conversion with CPIC guidance",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using DPYD genotype to adjust prescribing: DPYD and Fluoropyrimidines (PMID 29152729, 2017). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "interpretation_blocked_if_unverified": true,
       "sources": [
         {
@@ -2270,6 +2406,10 @@
       "orientation_source": "CPIC positive-chromosomal-strand nomenclature",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Pro, alternative Ala; matches the TPMT*2 definition (CPIC/PharmVar amino-acid change)",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using TPMT genotype to adjust prescribing: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "interpretation_blocked_if_unverified": true,
       "sources": [
         {
@@ -2331,6 +2471,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs147390019 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the NUDT15*4 allele (NM_018283.4 c.416G>A). Relabelled from *2 component on 2026-11-28",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using NUDT15 genotype to adjust prescribing: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -2501,6 +2645,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs887829 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using UGT1A1 genotype to adjust prescribing: UGT1A1 and Atazanavir (PMID 26417955, 2015). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -2562,6 +2710,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4148323 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using UGT1A1 genotype to adjust prescribing: UGT1A1 and Atazanavir (PMID 26417955, 2015). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -2845,6 +2997,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1050828 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using G6PD genotype to adjust prescribing: G6PD (PMID 36049896, 2022). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -2906,6 +3062,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1050829 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the opposite strand, so the forward-strand allele counted is C",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using G6PD genotype to adjust prescribing: G6PD (PMID 36049896, 2022). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -3198,6 +3358,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1041983 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using NAT2 genotype to adjust prescribing: NAT2 and Hydralazine (PMID 40974042, 2025). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -3258,6 +3422,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1801280 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using NAT2 genotype to adjust prescribing: NAT2 and Hydralazine (PMID 40974042, 2025). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -3319,6 +3487,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1799930 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using NAT2 genotype to adjust prescribing: NAT2 and Hydralazine (PMID 40974042, 2025). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -3379,6 +3551,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1799931 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using NAT2 genotype to adjust prescribing: NAT2 and Hydralazine (PMID 40974042, 2025). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -3685,6 +3861,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs12979860 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using IFNL3 genotype to adjust prescribing: IFNL3 and Peginterferon-alpha-based Regimens (PMID 24096968, 2013). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -4159,6 +4339,10 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "chr19:41009358 GRCh38.p14; NCBI dbSNP rs2279343 Build 157 forward alleles; G defines CYP2B6*4 and is a *6 haplotype component with rs3745274 in cis",
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "CPIC guideline(s) using CYP2B6 genotype to adjust prescribing: CYP2B6 and methadone (PMID 38863207, 2024); CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023); CYP2B6 and efavirenz (PMID 31006110, 2019). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
       "sources": [
         {
           "name": "CPIC Guideline for Serotonin-Reuptake Inhibitor Antidepressants (2023)",

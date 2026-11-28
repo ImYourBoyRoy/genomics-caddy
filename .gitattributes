@@ -1,0 +1,2 @@
+# Signed fixtures are verified byte-for-byte (minisign), so git must never rewrite their line endings.
+src-tauri/testdata/pack_update/** -text

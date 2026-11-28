@@ -88,6 +88,8 @@ pub mod pack_update;
 pub mod parser;
 pub mod paths;
 pub mod report;
+#[cfg(test)]
+mod report_marker_fixtures;
 pub mod research;
 mod service_ops;
 mod stream_control;

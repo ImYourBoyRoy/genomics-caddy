@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "bundle_id": "6734b7d5f02a5bb4",
+  "app_version": "99.0.0",
+  "min_app_version": "0.0.1",
+  "sequence": 5,
+  "pack_count": 2,
+  "files": [
+    {
+      "name": "core.json",
+      "sha256": "524e23a5f0b504c6c896aa1931706f308d9bde077efd2fa24892e490cee3125f",
+      "bytes": 1817
+    },
+    {
+      "name": "manifest.json",
+      "sha256": "5b6bc1d52c42c4342283ffc4b134171f3fa8f89ee0bb164ad9b25353fc3aa37a",
+      "bytes": 114
+    }
+  ]
+}

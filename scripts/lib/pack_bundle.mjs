@@ -39,14 +39,17 @@ export const GOLDEN = {
   bundleId: '2060c227567969e8',
 };
 
+/** Packs the user grows (vector-research drafts merge into them); never shipped or compared. Mirrors USER_OWNED_PACKS in Rust. */
+export const USER_OWNED_PACKS = ['research_found'];
+
 export function readManifestPackIds(packDir) {
   const manifest = JSON.parse(fs.readFileSync(path.join(packDir, 'manifest.json'), 'utf8'));
   return manifest.packs.map((pack) => pack.id);
 }
 
 /** Build the bundle description from a pack directory. Deterministic: no timestamps or paths. */
-export function buildBundle(packDir, appVersion) {
-  const names = ['manifest.json', ...readManifestPackIds(packDir).map((id) => `${id}.json`)];
+export function buildBundle(packDir, appVersion, options = {}) {
+  const names = ['manifest.json', ...readManifestPackIds(packDir).filter((id) => !USER_OWNED_PACKS.includes(id)).map((id) => `${id}.json`)];
   const files = names.map((name) => {
     const text = fs.readFileSync(path.join(packDir, name), 'utf8');
     const normalized = text.replace(/\r\n/g, '\n');
@@ -56,9 +59,14 @@ export function buildBundle(packDir, appVersion) {
   return {
     schema_version: BUNDLE_SCHEMA_VERSION,
     bundle_id: bundleId(files),
+    // Version of the source the packs were built from. An app never applies a bundle built from older
+    // source than its own built-in packs.
     app_version: appVersion,
-    // Phase 1 is read-only: a bundle is only ever loaded by the app version that shipped with it or newer.
-    min_app_version: appVersion,
+    // Oldest app that can read these packs (new pack fields need a new app).
+    min_app_version: options.minAppVersion ?? appVersion,
+    // Monotonic number for the update channel (a Unix timestamp); an app refuses a bundle at or below the
+    // last one it applied, so an old signed bundle cannot roll packs back. 0 for bundles attached to releases.
+    sequence: options.sequence ?? 0,
     pack_count: files.length,
     files,
   };

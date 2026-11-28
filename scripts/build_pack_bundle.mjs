@@ -9,6 +9,12 @@
  *                                                      also sign pack-bundle.json (needs the updater key)
  *   node scripts/build_pack_bundle.mjs --out <dir> --sign --upload --tag v0.2.13
  *                                                      attach the bundle to a GitHub release
+ *   node scripts/build_pack_bundle.mjs --out <dir> --sign --channel
+ *                                                      publish to the rolling `pack-channel` release that
+ *                                                      installed apps check for pack updates (sequence =
+ *                                                      current Unix time unless --sequence is given)
+ *   --pack-dir <dir> --app-version <v> --min-app-version <v> --sequence <n>
+ *                                                      override the inputs (used for test fixtures)
  *   node scripts/build_pack_bundle.mjs --self-test     verify the golden vectors shared with Rust
  *
  * The signature covers pack-bundle.json, which lists every file's SHA-256, so verifying the one
@@ -22,13 +28,13 @@ import { fileURLToPath } from 'node:url';
 import { GOLDEN, bundleId, buildBundle, normalizedSha256 } from './lib/pack_bundle.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const packDir = path.join(root, 'src', 'lib', 'marker-packs');
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
 const value = (name) => {
   const index = args.indexOf(name);
   return index >= 0 ? args[index + 1] : null;
 };
+const packDir = value('--pack-dir') ? path.resolve(value('--pack-dir')) : path.join(root, 'src', 'lib', 'marker-packs');
 
 if (flag('--self-test')) {
   const problems = [];
@@ -45,8 +51,15 @@ if (flag('--self-test')) {
   process.exit(0);
 }
 
-const appVersion = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
-const bundle = buildBundle(packDir, appVersion);
+const appVersion = value('--app-version') || JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
+const sequence = value('--sequence') !== null
+  ? Number(value('--sequence'))
+  : flag('--channel') ? Math.floor(Date.now() / 1000) : 0;
+if (!Number.isInteger(sequence) || sequence < 0) {
+  console.error('--sequence must be a non-negative integer');
+  process.exit(1);
+}
+const bundle = buildBundle(packDir, appVersion, { minAppVersion: value('--min-app-version') || undefined, sequence });
 const manifestText = `${JSON.stringify(bundle, null, 2)}\n`;
 
 if (flag('--json')) {
@@ -69,6 +82,25 @@ if (outDir) {
       console.error('Signing pack-bundle.json failed; no signature was produced.');
       process.exit(1);
     }
+  }
+
+  if (flag('--channel')) {
+    if (!fs.existsSync(`${manifestPath}.sig`)) {
+      console.error('Refusing to publish an unsigned pack bundle to the channel; run with --sign.');
+      process.exit(1);
+    }
+    const tag = 'pack-channel';
+    const view = spawnSync('gh', ['release', 'view', tag], { stdio: 'ignore' });
+    if (view.status !== 0) {
+      // A pre-release is never "latest", so it cannot shadow the app's own updater feed.
+      const created = spawnSync('gh', ['release', 'create', tag, '--prerelease', '--title', 'Marker pack channel', '--notes',
+        'Rolling release that installed apps check for signed marker-pack updates. Not an app release.'], { stdio: 'inherit' });
+      if (created.status !== 0) process.exit(created.status ?? 1);
+    }
+    const assets = [manifestPath, `${manifestPath}.sig`, ...bundle.files.map((file) => path.join(outDir, file.name))];
+    const uploaded = spawnSync('gh', ['release', 'upload', tag, ...assets, '--clobber'], { stdio: 'inherit' });
+    if (uploaded.status !== 0) process.exit(uploaded.status ?? 1);
+    console.log(`Published signed pack bundle ${bundle.bundle_id} (sequence ${sequence}) to the ${tag} channel`);
   }
 
   if (flag('--upload')) {

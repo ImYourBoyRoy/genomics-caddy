@@ -77,7 +77,7 @@ pub fn current_update_channel() -> UpdateChannel {
     UpdateChannel::Installer
 }
 
-fn updater_pubkey() -> Result<String, String> {
+pub(crate) fn updater_pubkey() -> Result<String, String> {
     let conf: serde_json::Value =
         serde_json::from_str(TAURI_CONF).map_err(|error| format!("tauri.conf.json: {error}"))?;
     conf.pointer("/plugins/updater/pubkey")
@@ -88,7 +88,7 @@ fn updater_pubkey() -> Result<String, String> {
         .ok_or_else(|| "updater pubkey missing from tauri.conf.json".to_string())
 }
 
-fn github_download_origin() -> Result<String, String> {
+pub(crate) fn github_download_origin() -> Result<String, String> {
     let conf: serde_json::Value =
         serde_json::from_str(TAURI_CONF).map_err(|error| format!("tauri.conf.json: {error}"))?;
     let endpoint = conf
@@ -139,17 +139,23 @@ fn decode_minisign_blob(raw: &str) -> Result<String, String> {
     String::from_utf8(decoded).map_err(|_| "signature is not UTF-8".to_string())
 }
 
-pub fn verify_portable_signature(bytes: &[u8], signature_file: &str, pubkey_b64: &str) -> Result<(), String> {
+/// Verify `bytes` against a Tauri minisign signature (base64 file text or raw) and public key.
+/// `label` names the artifact in error messages ("portable zip", "marker-pack bundle").
+pub fn verify_minisign(bytes: &[u8], signature_file: &str, pubkey_b64: &str, label: &str) -> Result<(), String> {
     let pubkey_text = decode_minisign_blob(pubkey_b64)?;
     let public_key =
         PublicKey::decode(&pubkey_text).map_err(|error| format!("updater pubkey: {error}"))?;
     let signature_text = decode_minisign_blob(signature_file)
         .unwrap_or_else(|_| signature_file.trim().to_string());
     let signature = Signature::decode(&signature_text)
-        .map_err(|error| format!("portable zip signature: {error}"))?;
+        .map_err(|error| format!("{label} signature: {error}"))?;
     public_key
         .verify(bytes, &signature, true)
-        .map_err(|error| format!("portable zip failed signature check: {error}"))
+        .map_err(|error| format!("{label} failed signature check: {error}"))
+}
+
+pub fn verify_portable_signature(bytes: &[u8], signature_file: &str, pubkey_b64: &str) -> Result<(), String> {
+    verify_minisign(bytes, signature_file, pubkey_b64, "portable zip")
 }
 
 fn emit_progress(app: &AppHandle, percentage: u32, status: &str) {

@@ -298,6 +298,27 @@ disclosed in the UI.
 Audience ZIP bundles contain `report.md`, `dna_analysis.json`, `context.json`,
 `diary.csv`, `manifest.json`, and `PRIVACY.txt`.
 
+## Marker packs and updates
+
+The marker packs that drive every interpretation live in `marker-packs/` under
+the data folder. Settings → Marker packs shows which set produced your reports
+and whether it matches the packs built into the app.
+
+- **App updates refresh unedited packs.** On launch an untouched pack is
+  replaced by the new built-in version after a backup (`marker-packs/.backups`,
+  newest five kept). A pack you edited is kept and flagged. Your own
+  `research_found` pack is never touched.
+- **Reset to built-in** replaces one flagged pack after backing up your copy;
+  **Restore** puts a backed-up file back (also backed up first).
+- **Check for pack updates** downloads the public `pack-bundle.json` and pack
+  files from the project's GitHub `pack-channel` release, verifies the signature
+  against the app's updater key, checks each file's SHA-256, loads every pack
+  with the engine's own strict reader, and only then shows what would change.
+  Nothing is written until you press **Apply update**. Only an HTTPS GET of
+  public files leaves your computer; no genotype, profile or setting is sent. A
+  bundle older than the last one applied, built from source older than your app,
+  or needing a newer app is refused or reported.
+
 ## Where data lives
 
 Plaintext SQLite under `App/Data/` (next to a release binary, or the

@@ -84,6 +84,7 @@ pub mod mcp;
 pub mod offline;
 pub mod pack_bundle;
 pub mod pack_refresh;
+pub mod pack_update;
 pub mod parser;
 pub mod paths;
 pub mod report;
@@ -374,6 +375,69 @@ async fn get_all_marker_packs(app: AppHandle) -> Result<serde_json::Value, Strin
 #[tauri::command]
 async fn get_marker_pack_warnings() -> Result<std::collections::HashMap<String, String>, String> {
     Ok(db::get_warnings())
+}
+
+#[derive(serde::Serialize)]
+struct MarkerPackStatus {
+    packs: Vec<pack_refresh::PackStatusEntry>,
+    backups: Vec<pack_refresh::BackupSet>,
+    bundle: pack_bundle::PackBundleInfo,
+    warnings: std::collections::HashMap<String, String>,
+}
+
+#[tauri::command]
+async fn get_marker_pack_status(app: AppHandle) -> Result<MarkerPackStatus, String> {
+    let data_dir = get_data_dir(&app);
+    tauri::async_runtime::spawn_blocking(move || {
+        db::sync_marker_packs_registry(Some(&data_dir));
+        Ok(MarkerPackStatus {
+            packs: pack_refresh::pack_statuses(&data_dir),
+            backups: pack_refresh::list_backups(&data_dir),
+            bundle: pack_bundle::pack_bundle_info(Some(&data_dir)),
+            warnings: db::get_warnings(),
+        })
+    })
+    .await
+    .map_err(|e| format!("Pack status worker failed: {e}"))?
+}
+
+#[tauri::command]
+async fn reset_marker_pack(app: AppHandle, pack_id: String) -> Result<bool, String> {
+    let data_dir = get_data_dir(&app);
+    tauri::async_runtime::spawn_blocking(move || pack_refresh::reset_pack(&data_dir, &pack_id))
+        .await
+        .map_err(|e| format!("Pack reset worker failed: {e}"))?
+}
+
+#[tauri::command]
+async fn restore_marker_pack_backup(
+    app: AppHandle,
+    backup_name: String,
+    file: String,
+) -> Result<(), String> {
+    let data_dir = get_data_dir(&app);
+    tauri::async_runtime::spawn_blocking(move || {
+        pack_refresh::restore_backup(&data_dir, &backup_name, &file)
+    })
+    .await
+    .map_err(|e| format!("Pack restore worker failed: {e}"))?
+}
+
+/// Download and verify the published pack bundle. Nothing is written until the user applies it.
+#[tauri::command]
+async fn check_marker_pack_update(app: AppHandle) -> Result<pack_update::UpdateCheck, String> {
+    let data_dir = get_data_dir(&app);
+    tauri::async_runtime::spawn_blocking(move || pack_update::check_for_update(&data_dir))
+        .await
+        .map_err(|e| format!("Pack update worker failed: {e}"))?
+}
+
+#[tauri::command]
+async fn apply_marker_pack_update(app: AppHandle) -> Result<pack_update::ApplyResult, String> {
+    let data_dir = get_data_dir(&app);
+    tauri::async_runtime::spawn_blocking(move || pack_update::apply_staged_update(&data_dir))
+        .await
+        .map_err(|e| format!("Pack update worker failed: {e}"))?
 }
 
 #[tauri::command]
@@ -2236,6 +2300,11 @@ pub fn run() {
             get_all_marker_packs,
             get_marker_pack_warnings,
             reload_marker_packs,
+            get_marker_pack_status,
+            reset_marker_pack,
+            restore_marker_pack_backup,
+            check_marker_pack_update,
+            apply_marker_pack_update,
             query_local_reference_db,
             import_genome,
             inspect_genome,

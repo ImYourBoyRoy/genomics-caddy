@@ -1,0 +1,44 @@
+{
+  "name": "Fixture core",
+  "markers": [
+    {
+      "rsid": "rs10156191",
+      "gene": "AOC1",
+      "variant_name": "DAO promoter",
+      "effect_allele": "T",
+      "impact": "Reduced Diamine Oxidase (DAO) activity",
+      "evidence_tier": "C_biohacker_hypothesis",
+      "interpretation": "The AOC1 rs10156191 T allele is associated with lower DAO enzyme production. DAO is a major enzyme that helps break down ingested histamine in the gut. T-carriers may experience elevated sensitivity to high-histamine foods, but symptoms and food tolerance vary.",
+      "do_not_claim": [
+        "histamine intolerance diagnosis",
+        "mast cell activation syndrome (MCAS) diagnosis"
+      ],
+      "confirm_with": [
+        "histamine-rich food response",
+        "serum DAO activity",
+        "plasma histamine levels"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Gut microbiome, inflammatory bowel conditions, and DAO inhibitors (alcohol, certain medications) play a massive role in actual histamine tolerance.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10156191 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "sources": [
+        {
+          "name": "AOC1 gene variants and diamine oxidase activity",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22428537/",
+          "accessed": "2026-06-07",
+          "evidence_type": "Peer-reviewed Paper",
+          "conflict_of_interest": "None declared",
+          "notes": "Identifies promoter SNPs associated with decreased DAO expression."
+        }
+      ]
+    }
+  ]
+}

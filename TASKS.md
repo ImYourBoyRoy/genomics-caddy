@@ -131,17 +131,14 @@ had not exposed them. Counts only; no genotype values are recorded here.
   more. It confirmed the corrections above and found no other clear inversion, but
   it is not proof for the unscreened markers. Many single-association rows
   (n of 1 to 3) need a human read of the paper.
-- **Pack refresh follow-ups.** Start-up refresh is in (replace unedited packs after
-  a backup, keep and flag edited ones). Still open: a "Reset to built-in" action
-  in the UI for a flagged pack (today the warning tells the user to delete the file
-  and restart), a restore-from-backup action, and showing what changed after a
-  refresh. Installs from dev builds between tags have an unknown origin and are
-  kept, by design. Phase 2b, the signed fetch from GitHub: verify
-  `pack-bundle.json.sig` against the embedded updater public key, check
-  `min_app_version` and `schema_version`, validate every pack with the engine's
-  loader, swap atomically through the same backup path, keep the last known-good
-  set, and show what changed. Pack content then updates without an app release;
-  new field types still need one (`deny_unknown_fields`).
+- **Pack channel follow-ups.** Settings has reset, restore and a manual signed
+  update check; the `Publish Marker Packs` workflow publishes the channel. Still
+  open: run the workflow once to create the `pack-channel` release and try Check on
+  a real install; an opt-in "check on launch" setting (default off, because it is
+  network traffic); a "what changed" note per published bundle (release notes text
+  in the manifest); a documented key-rotation plan (the app trusts only the
+  updater key compiled in); and a hard ceiling on how many bundles are kept
+  (assets are overwritten per publish, so history lives in git).
 
 - **Effect-size and actionability coverage.** `effect_evidence` is populated for
   PTPN22, PNPLA3, Factor V Leiden, prothrombin, HFE C282Y, TCF7L2, KCNQ1 and APOE

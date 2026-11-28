@@ -1,0 +1,9 @@
+{
+  "packs": [
+    {
+      "id": "core",
+      "label": "Fixture core",
+      "default_enabled": true
+    }
+  ]
+}

@@ -154,6 +154,27 @@ toolkit has no `cargo test` or vitest lane, so those stay local. Retired:
   Before tagging a release run `pnpm run packs:shipped-hashes` and commit the
   result, so the next version can recognise this one's packs as unedited. Never
   weaken the keep-if-unsure rule: an unknown copy must not be overwritten.
+- Signed pack updates (`src-tauri/src/pack_update.rs`, `scripts/build_pack_bundle.mjs`,
+  `.github/workflows/publish-packs.yml`). Installed apps fetch `pack-bundle.json` +
+  `.sig` from the rolling `pack-channel` GitHub pre-release (a pre-release so it never
+  becomes `/releases/latest`, which the app updater uses) only when the user presses
+  Check. The signature (updater key, `portable_update::verify_minisign`) is checked
+  before the manifest is read; then schema, `min_app_version`, `app_version` (never
+  older than the app's own packs), `sequence` (never at or below the last applied: no
+  rollback), per-file SHA-256/size, recomputed `bundle_id`, and a strict parse of every
+  pack with `MarkerDefinition` (`deny_unknown_fields`). Any failure rejects the whole
+  bundle. The verified bundle is held in memory; Apply goes through
+  `pack_refresh::refresh_with` (backup, atomic write, edited packs kept) and records a
+  `RemoteMark` so start-up refresh does not roll back to the older built-in copy until a
+  newer app ships. Fetching is HTTPS to github.com / githubusercontent.com only. New
+  pack field types need an app release; publishing packs that older apps cannot read is
+  prevented by `min_app_version` = the publishing commit's package version. Tests use a
+  throwaway key under `src-tauri/testdata/pack_update/`; never commit the real key.
+- Settings → Marker packs (`MarkerPacksPanel.svelte`) exposes status, reset, restore and
+  the update check through `get_marker_pack_status`, `reset_marker_pack`,
+  `restore_marker_pack_backup`, `check_marker_pack_update`, `apply_marker_pack_update`.
+  Reset and restore always back up the current copy and refuse `research_found` and
+  `manifest.json`.
 - `scripts/audit_marker_inventory.mjs` (`pnpm run audit:marker-inventory`) is the
   machine-readable marker inventory: every assertion lands in exactly one scoring
   outcome (`scored`, `scored_strand_verified`, `quarantined_strand`,

@@ -1,0 +1,74 @@
+# ./.github/workflows/publish-packs.yml
+# Manual publish of the signed marker-pack channel. Installed apps check the rolling `pack-channel`
+# pre-release for a newer bundle (Settings > Marker packs > Check for pack updates), verify its
+# signature with the updater public key, and apply it after the user confirms. Run this only from a
+# commit whose CI passed and whose packs a human reviewed: it is the way corrections reach users
+# without an app release.
+#
+# Bundle rules (see scripts/lib/pack_bundle.mjs): app_version/min_app_version come from package.json,
+# so an app older than the source these packs were built from ignores the bundle; `sequence` is the
+# build time, so an older signed bundle can never roll packs back.
+# The pre-release flag keeps `pack-channel` out of /releases/latest, which the app updater uses.
+# Signing secrets: TAURI_SIGNING_PRIVATE_KEY and TAURI_SIGNING_PRIVATE_KEY_PASSWORD.
+
+name: Publish Marker Packs
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: publish-marker-packs
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate pack source
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    name: Sign and publish the pack channel
+    needs: validate
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm and Node.js
+        uses: pnpm/setup@v3
+        with:
+          version: "12"
+          runtime: node@26
+          install: false
+          cache: false
+
+      - name: Install frontend dependencies
+        run: node ./scripts/pnpm_unlocked.mjs install
+
+      - name: Require updater signing key
+        shell: bash
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: |
+          if [ -z "${TAURI_SIGNING_PRIVATE_KEY}" ]; then
+            echo "TAURI_SIGNING_PRIVATE_KEY is not set. Add the minisign private key as a repo secret."
+            exit 1
+          fi
+
+      - name: Verify the bundle algorithm and reproducibility
+        run: |
+          set -euo pipefail
+          node ./scripts/build_pack_bundle.mjs --self-test
+          node ./scripts/validate_marker_packs.mjs
+          a="$(node ./scripts/build_pack_bundle.mjs --json --sequence 1 | sha256sum)"
+          b="$(node ./scripts/build_pack_bundle.mjs --json --sequence 1 | sha256sum)"
+          [ "$a" = "$b" ] || { echo "pack bundle is not reproducible"; exit 1; }
+
+      - name: Sign and publish to the pack-channel release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: node ./scripts/build_pack_bundle.mjs --out "${RUNNER_TEMP}/pack-bundle" --sign --channel

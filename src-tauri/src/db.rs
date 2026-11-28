@@ -2249,7 +2249,7 @@ pub fn clear_marker_packs_registry() {
     reg.warnings.clear();
 }
 
-fn validate_pack_json(content: &str) -> Result<(), String> {
+pub(crate) fn validate_pack_json(content: &str) -> Result<(), String> {
     #[derive(serde::Deserialize)]
     struct ValidateMarker {
         rsid: String,

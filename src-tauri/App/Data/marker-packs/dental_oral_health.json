@@ -65,6 +65,13 @@
       "raw_dna_limitation": "Dental outcomes are dominated by oral hygiene, diet/sugar frequency, fluoride exposure, saliva flow, microbiome, dental anatomy, and access to care.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs12640848 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -98,6 +105,13 @@
       "raw_dna_limitation": "Dental outcomes are dominated by oral hygiene, diet/sugar frequency, fluoride exposure, saliva flow, microbiome, dental anatomy, and access to care.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3796704 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -131,6 +145,13 @@
       "raw_dna_limitation": "Dental outcomes are dominated by oral hygiene, diet/sugar frequency, fluoride exposure, saliva flow, microbiome, dental anatomy, and access to care.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs17878486 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -164,6 +185,13 @@
       "raw_dna_limitation": "Dental outcomes are dominated by oral hygiene, diet/sugar frequency, fluoride exposure, saliva flow, microbiome, dental anatomy, and access to care.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs11362 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -197,6 +225,13 @@
       "raw_dna_limitation": "Dental outcomes are dominated by oral hygiene, diet/sugar frequency, fluoride exposure, saliva flow, microbiome, dental anatomy, and access to care.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800587 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -230,6 +265,13 @@
       "raw_dna_limitation": "Dental outcomes are dominated by oral hygiene, diet/sugar frequency, fluoride exposure, saliva flow, microbiome, dental anatomy, and access to care.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1143634 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -263,6 +305,13 @@
       "raw_dna_limitation": "Dental outcomes are dominated by oral hygiene, diet/sugar frequency, fluoride exposure, saliva flow, microbiome, dental anatomy, and access to care.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800795 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -296,6 +345,13 @@
       "raw_dna_limitation": "Dental outcomes are dominated by oral hygiene, diet/sugar frequency, fluoride exposure, saliva flow, microbiome, dental anatomy, and access to care.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800629 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -362,6 +418,13 @@
       "raw_dna_limitation": "Dental outcomes are dominated by oral hygiene, diet/sugar frequency, fluoride exposure, saliva flow, microbiome, dental anatomy, and access to care.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3918242 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -395,6 +458,13 @@
       "raw_dna_limitation": "Dental outcomes are dominated by oral hygiene, diet/sugar frequency, fluoride exposure, saliva flow, microbiome, dental anatomy, and access to care.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs11225395 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -428,6 +498,13 @@
       "raw_dna_limitation": "Dental outcomes are dominated by oral hygiene, diet/sugar frequency, fluoride exposure, saliva flow, microbiome, dental anatomy, and access to care.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2228570 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -461,6 +538,13 @@
       "raw_dna_limitation": "Dental outcomes are dominated by oral hygiene, diet/sugar frequency, fluoride exposure, saliva flow, microbiome, dental anatomy, and access to care.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1544410 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -494,6 +578,13 @@
       "raw_dna_limitation": "Dental outcomes are dominated by oral hygiene, diet/sugar frequency, fluoride exposure, saliva flow, microbiome, dental anatomy, and access to care.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs601338 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -527,6 +618,13 @@
       "raw_dna_limitation": "Dental outcomes are dominated by oral hygiene, diet/sugar frequency, fluoride exposure, saliva flow, microbiome, dental anatomy, and access to care.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs713598 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -560,6 +658,13 @@
       "raw_dna_limitation": "Dental outcomes are dominated by oral hygiene, diet/sugar frequency, fluoride exposure, saliva flow, microbiome, dental anatomy, and access to care.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1726866 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -593,6 +698,13 @@
       "raw_dna_limitation": "Dental outcomes are dominated by oral hygiene, diet/sugar frequency, fluoride exposure, saliva flow, microbiome, dental anatomy, and access to care.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10246939 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -626,6 +738,13 @@
       "raw_dna_limitation": "Dental outcomes are dominated by oral hygiene, diet/sugar frequency, fluoride exposure, saliva flow, microbiome, dental anatomy, and access to care.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs35874116 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -659,6 +778,13 @@
       "raw_dna_limitation": "Dental outcomes are dominated by oral hygiene, diet/sugar frequency, fluoride exposure, saliva flow, microbiome, dental anatomy, and access to care.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs307355 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -692,6 +818,13 @@
       "raw_dna_limitation": "Dental outcomes are dominated by oral hygiene, diet/sugar frequency, fluoride exposure, saliva flow, microbiome, dental anatomy, and access to care.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7349332 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -706,11 +839,11 @@
     {
       "rsid": "rs3827760",
       "gene": "EDAR",
-      "variant_name": "Ectodermal morphology marker",
+      "variant_name": "EDAR V370A ectodermal morphology marker",
       "effect_allele": "G",
-      "impact": "Tooth/hair morphology context",
+      "impact": "Tooth morphology and hair-shaft shape/thickness context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "EDAR is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context.",
+      "interpretation": "EDAR rs3827760-G is associated with hair-shaft shape and thickness in some East Asian populations and also appears in tooth-morphology research. These are normal trait associations, not dental disease, hair loss, or measured hair density.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -727,14 +860,38 @@
       "variant_type": "snp",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Curated GWAS Catalog",
-          "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "name": "EDAR V370A and human hair morphology",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18065779/",
+          "accessed": "2026-11-24",
+          "evidence_type": "Population and functional hair-morphology study",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "EDAR rs3827760-G has been associated with hair-shaft morphology and greater cross-sectional area in Asian/East Asian samples. Shaft diameter is distinct from follicle density, and this does not establish an individual measurement."
+        },
+        {
+          "name": "Wu et al. EDAR and hair straightness in Han Chinese and Uyghur populations",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27487801/",
+          "accessed": "2026-11-24",
+          "evidence_type": "Genome-wide association study in East Asian populations",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "In 2,899 Han Chinese and 709 Uyghur participants, EDAR rs3827760 was strongly associated with hair straightness. The effect and allele frequencies are ancestry-dependent."
+        },
+        {
+          "name": "Adhikari et al. GWAS of scalp and facial hair features in admixed Latin Americans",
+          "url": "https://www.nature.com/articles/ncomms10815",
+          "accessed": "2026-11-24",
+          "evidence_type": "Genome-wide association study with functional follow-up for PRSS53",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Studied more than 6,000 admixed Latin Americans. It reported scalp hair-shape, greying, and balding associations including EDAR rs3827760-G, PRSS53 rs11150606-C, IRF4 rs12203592-T, and GRID1 rs2814331-T. These are population trait associations and do not predict an individual phenotype."
         }
-      ]
+      ],
+      "source_build": "GRCh37",
+      "expected_plus_alleles": [
+        "A",
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh37 Variation record, plus-strand alleles A/C/G; hair-shape studies report G as the associated allele."
     },
     {
       "rsid": "rs1800012",
@@ -758,6 +915,13 @@
       "raw_dna_limitation": "Dental outcomes are dominated by oral hygiene, diet/sugar frequency, fluoride exposure, saliva flow, microbiome, dental anatomy, and access to care.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800012 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

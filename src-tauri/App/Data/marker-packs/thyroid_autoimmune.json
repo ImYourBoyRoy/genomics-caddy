@@ -24,6 +24,13 @@
       "raw_dna_limitation": "Serum thyroid measurements do not measure intracellular levels directly. Cellular T3 depends on nutrient cofactors (selenium, zinc, iron) as well.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs225014 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the opposite strand, so the forward-strand allele counted is C",
       "sources": [
         {
           "name": "DIO2 Thr92Ala and Thyroid Hormone Replacement Response",
@@ -57,6 +64,13 @@
       "raw_dna_limitation": "Actual GPX1 activity is highly dependent on selenium status; supplementation can rescue enzyme expression levels in some genotypes.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1050450 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "ClinVar GPX1 variant entry",
@@ -88,6 +102,13 @@
       "raw_dna_limitation": "CTLA4 is one of many polygenic risk modifiers; environmental triggers and intestinal permeability are primary determinants.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs231775 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "CTLA4 polymorphisms and autoimmune thyroid disease",
@@ -101,6 +122,7 @@
     },
     {
       "rsid": "rs2476601",
+      "effect_magnitude": "large",
       "gene": "PTPN22",
       "variant_name": "Arg620Trp",
       "effect_allele": "T",
@@ -119,6 +141,13 @@
       "raw_dna_limitation": "Low prevalence but highly significant common modifier; requires clinical confirmation if autoimmune symptoms present.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2476601 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "PTPN22 and autoimmune diseases",
@@ -149,6 +178,13 @@
       "raw_dna_limitation": "Highly polygenic modifier; thyroid antibodies must be directly checked in serum.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1883832 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "CD40 gene variants in thyroid autoimmunity",
@@ -180,6 +216,13 @@
       "raw_dna_limitation": "Circulating thyroid antibodies provide direct evidence of pathology, not raw array SNPs.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs179247 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "TSHR variants and thyroid dysfunction",
@@ -211,6 +254,13 @@
       "raw_dna_limitation": "Substrate partitioning depends on liver health and cortisol levels.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2235544 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "DIO1 polymorphisms and thyroid hormone levels",
@@ -804,6 +854,13 @@
       "raw_dna_limitation": "Effect size is small; TSH is also affected by illness, sleep, calories, medication, iodine, and body weight.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4704397 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "Phosphodiesterase 8B gene variants and serum TSH",
@@ -846,6 +903,13 @@
       "raw_dna_limitation": "FOXE1-region associations are pleiotropic and ancestry-dependent; do not over-interpret a single SNP.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs965513 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "Genetic variants associated with serum TSH levels",
@@ -961,6 +1025,13 @@
       "raw_dna_limitation": "Effect size is modest and cohort-dependent.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3087243 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "Immunogenetics of Autoimmune Thyroid Diseases",
@@ -993,6 +1064,13 @@
       "raw_dna_limitation": "Candidate-gene results are heterogeneous across populations.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs5742909 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Immunogenetics of Autoimmune Thyroid Diseases",
@@ -1187,6 +1265,13 @@
       "raw_dna_limitation": "Association strength varies across autoimmune diseases and ancestry groups.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7528684 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
           "name": "Immunogenetics of Autoimmune Thyroid Diseases",
@@ -1219,6 +1304,13 @@
       "raw_dna_limitation": "Not thyroid-specific; environmental and infectious context dominates.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1990760 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Genome-Wide Association Studies of Autoimmune Thyroid Diseases",
@@ -1251,6 +1343,13 @@
       "raw_dna_limitation": "Pleiotropic autoimmune locus; not disease-specific.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7574865 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Immunogenetics of Autoimmune Thyroid Diseases",
@@ -1283,6 +1382,13 @@
       "raw_dna_limitation": "Cytokine genotype does not equal cytokine level; infection, sleep, adiposity, and stress dominate.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800872 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "Immunogenetics of Autoimmune Thyroid Diseases",
@@ -1315,6 +1421,13 @@
       "raw_dna_limitation": "Cytokine production is dynamic and genotype-only interpretation is weak.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800896 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the opposite strand, so the forward-strand allele counted is C",
       "sources": [
         {
           "name": "Immunogenetics of Autoimmune Thyroid Diseases",
@@ -1349,6 +1462,13 @@
       "raw_dna_limitation": "Inflammatory cytokine production is state-dependent, not genotype-fixed.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1143634 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "Immunogenetics of Autoimmune Thyroid Diseases",
@@ -1380,6 +1500,13 @@
       "raw_dna_limitation": "IL2 pathway effects are small and depend on immune state.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2069762 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the opposite strand, so the forward-strand allele counted is C",
       "sources": [
         {
           "name": "Immunogenetics of Autoimmune Thyroid Diseases",
@@ -1545,6 +1672,13 @@
       "raw_dna_limitation": "ESR1 candidate-gene results are not a validated PMDD test.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2234693 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "Risk for PMDD is associated with genetic variation in ESR1",
@@ -1585,6 +1719,13 @@
       "raw_dna_limitation": "Candidate-gene associations are small and not consistently transferable across cohorts.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs9340799 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "Risk for PMDD is associated with genetic variation in ESR1",
@@ -1625,6 +1766,13 @@
       "raw_dna_limitation": "PMDD is more strongly tied to CNS response to neurosteroids than to one progesterone receptor SNP.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1042838 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "Towards Understanding the Biology of Premenstrual Dysphoric Disorder",
@@ -1667,6 +1815,13 @@
       "raw_dna_limitation": "COMT is already better interpreted in neuropsych; duplication here is for cross-domain PMDD discoverability only.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4680 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "Towards Understanding the Biology of Premenstrual Dysphoric Disorder",
@@ -1700,6 +1855,13 @@
       "raw_dna_limitation": "BDNF is not thyroid-specific and not PMDD-specific.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6265 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "Towards Understanding the Biology of Premenstrual Dysphoric Disorder",
@@ -2074,6 +2236,13 @@
       "raw_dna_limitation": "Cytokine expression is state-dependent and heavily influenced by sleep, visceral fat, infection, and exercise.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800795 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "Immunogenetics of Autoimmune Thyroid Diseases",
@@ -2107,6 +2276,13 @@
       "raw_dna_limitation": "Inflammatory cytokine levels require direct measurement.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800629 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "Immunogenetics of Autoimmune Thyroid Diseases",
@@ -2140,6 +2316,13 @@
       "raw_dna_limitation": "Antioxidant capacity depends more on actual selenium status and oxidative load than this SNP alone.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs713041 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Genetics of Thyroid Function: Relevance for Biology and Medicine",
@@ -2173,6 +2356,13 @@
       "raw_dna_limitation": "Sparse thyroid-specific evidence; pathway context only.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs28665122 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "Genetics of Thyroid Function: Relevance for Biology and Medicine",
@@ -2417,6 +2607,13 @@
       "raw_dna_limitation": "Metabolic symptoms can mimic thyroid symptoms; labs separate them.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs780094 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Genetics of Thyroid Function: Relevance for Biology and Medicine",
@@ -2451,6 +2648,13 @@
       "raw_dna_limitation": "This is not a thyroid gene; it belongs primarily in metabolic interpretation.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs738409 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "Genetics of Thyroid Function: Relevance for Biology and Medicine",

@@ -22,6 +22,13 @@
       "raw_dna_limitation": "Common polymorphism with modest odds ratio; bone density is heavily driven by resistance training, vitamin D/K2 status, and hormonal balance.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800012 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "COL1A1 Sp1 polymorphism and osteoporosis",
@@ -54,6 +61,13 @@
       "raw_dna_limitation": "Array genotyping does not rule out rare coding mutations in COL5A1/COL5A2 that cause classical Ehlers-Danlos Syndrome.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs12722 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "COL5A1 and Range of Motion",
@@ -85,6 +99,13 @@
       "raw_dna_limitation": "This common variant is benign in ClinVar. Do not mistake common SNPs for rare syndromic mutations (e.g. pathogenic COL3A1 variants causing vascular EDS).",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800255 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "COL3A1 Ala531Thr in joint laxity cohorts",
@@ -116,6 +137,13 @@
       "raw_dna_limitation": "Highly common allele; cartilage loss is also driven by mechanical loading, joint alignment, and systemic inflammatory tone.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs143383 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "GDF5 promoter polymorphism association with osteoarthritis",
@@ -178,6 +206,13 @@
       "raw_dna_limitation": "Intronic marker with minor risk effect; does not screen for rare pathogenic FBN1 stop/missense mutations.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2118181 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "FBN1 variants and sporadic thoracic aortic dissection",
@@ -238,6 +273,13 @@
       "raw_dna_limitation": "Muscle composition is heavily determined by resistance and anaerobic physical training regimes.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1815739 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "ACTN3 genotype and athletic performance",
@@ -268,6 +310,13 @@
       "raw_dna_limitation": "Common modifier; injury risk is primarily driven by biomechanics, warmups, and joint loading patterns.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs970547 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "COL12A1 and ACL injury risk",
@@ -298,6 +347,13 @@
       "raw_dna_limitation": "Overall enzyme activity is guided by secondary factors (zinc/calcium availability).",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3918242 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "MMP9 promoter polymorphism expression",
@@ -332,6 +388,13 @@
       "raw_dna_limitation": "Common COL1A1 regulatory markers do not screen for rare COL1A1 pathogenic variants that cause osteogenesis imperfecta or EDS-like syndromes.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1107946 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "Osteogenesis Imperfecta Overview - GeneReviews",
@@ -373,6 +436,13 @@
       "raw_dna_limitation": "Consumer SNPs do not evaluate the broad set of rare COL1A2 missense/splice/CNV variants relevant to clinical collagenopathies.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs42524 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "Osteogenesis Imperfecta Overview - GeneReviews",
@@ -407,6 +477,13 @@
       "raw_dna_limitation": "This is not a pathogenic cEDS variant; rare coding/splice variants require clinical sequencing.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs13946 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "COL5A1 rs12722 and tendon/ligament injury meta-analysis",
@@ -430,10 +507,10 @@
       "rsid": "rs2104772",
       "gene": "TNC",
       "variant_name": "Tenascin-C tendon matrix variant",
-      "effect_allele": "T",
+      "effect_allele": "A",
       "impact": "Altered tendon extracellular matrix signaling / Achilles tendinopathy modifier",
-      "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "TNC encodes tenascin-C, an extracellular matrix glycoprotein expressed during tendon loading and repair. rs2104772 has been investigated in Achilles tendinopathy cohorts as a common susceptibility marker.",
+      "evidence_tier": "D_research_only",
+      "interpretation": "TNC encodes tenascin-C, an extracellular matrix glycoprotein expressed during tendon loading and repair. At rs2104772 the A allele has been reported as the susceptibility allele in some tendinopathy cohorts (for example odds ratio about 1.4 in one study), while other studies found no significant Achilles tendinopathy effect. Evidence is mixed, so treat it as research context only.",
       "do_not_claim": [
         "Achilles tendinopathy diagnosis",
         "tendon rupture prediction"
@@ -447,6 +524,13 @@
       "raw_dna_limitation": "Tendon injury is dominated by load progression, recovery, footwear, biomechanics, and age; this marker is not clinically diagnostic.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2104772 GRCh38.p14 forward alleles (global frequency >= 0.001); A/T is strand-ambiguous, so the allele follows Saunders 2013 and Gibbon 2018 (A reported as the risk-haplotype allele). Corrected from T on 2026-11-28",
       "sources": [
         {
           "name": "Tenascin-C variants and Achilles tendon injury research",
@@ -481,6 +565,13 @@
       "raw_dna_limitation": "VEGF biology is context-sensitive; inflammation, hypoxia, diabetes and mechanical loading dominate phenotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2010963 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "VEGFA polymorphisms and tissue repair",
@@ -515,6 +606,13 @@
       "raw_dna_limitation": "Do not infer repair speed from this SNP; local injury environment and metabolic status are stronger predictors.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs699947 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "VEGFA -2578C>A and angiogenesis-related traits",
@@ -549,6 +647,13 @@
       "raw_dna_limitation": "TGF-beta effects differ by tissue, injury state, immune tone and ancestry; single-SNP interpretation is fragile.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800470 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
           "name": "TGFB1 polymorphisms and tissue fibrosis / bone remodeling",
@@ -582,6 +687,13 @@
       "raw_dna_limitation": "The phenotype depends heavily on tissue injury, inflammation, hormones and metabolic status.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800471 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "TGFB1 polymorphisms and tissue fibrosis / bone remodeling",
@@ -616,6 +728,13 @@
       "raw_dna_limitation": "Cytokine SNP effects are small, ancestry-dependent and strongly overridden by infection, adiposity, training load and sleep.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800795 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "IL6 promoter polymorphism and musculoskeletal inflammation",
@@ -649,6 +768,13 @@
       "raw_dna_limitation": "TNF genotype does not replace clinical inflammatory markers, imaging or rheumatology evaluation.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800629 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "TNF -308 polymorphism and inflammatory musculoskeletal traits",
@@ -683,6 +809,13 @@
       "raw_dna_limitation": "Sex hormone exposure, age, training and vitamin D/calcium status dominate phenotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2234693 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "ESR1 polymorphisms and bone density / ligament traits",
@@ -717,6 +850,13 @@
       "raw_dna_limitation": "Effects are small and depend on age, sex hormones, mechanical loading and mineral status.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs9340799 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "ESR1 XbaI and bone/connective tissue traits",
@@ -751,6 +891,13 @@
       "raw_dna_limitation": "VDR genotype does not indicate actual vitamin D status; measure serum 25-OH vitamin D.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2228570 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "VDR FokI and bone mineral density research",
@@ -784,6 +931,13 @@
       "raw_dna_limitation": "Common VDR polymorphisms have small effects and vary by ancestry, age, sex and nutrition.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1544410 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "VDR BsmI and bone mineral density research",
@@ -818,6 +972,13 @@
       "raw_dna_limitation": "This is a common low-effect marker; rare pathogenic LRP5 variants require clinical sequencing.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3736228 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "LRP5 variants and bone mineral density",
@@ -858,6 +1019,13 @@
       "raw_dna_limitation": "Single LRP5 SNPs do not detect monogenic high-bone-mass or osteoporosis-pseudoglioma syndromes.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4988321 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "LRP5 variants and bone mineral density",
@@ -892,6 +1060,13 @@
       "raw_dna_limitation": "WNT16 common variants do not replace bone-density testing or fracture-risk tools.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3801382 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
           "name": "WNT signaling loci and bone mineral density / fracture risk",
@@ -924,6 +1099,13 @@
       "raw_dna_limitation": "Effect size is small and population-calibrated PRS is more informative than a single SNP.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2707466 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "WNT signaling loci and bone mineral density / fracture risk",
@@ -957,6 +1139,13 @@
       "raw_dna_limitation": "Clinical interpretation requires phenotype; SOST effects are embedded in WNT-pathway network behavior.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1230399 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "SOST polymorphisms and bone mineral density",
@@ -989,6 +1178,13 @@
       "raw_dna_limitation": "Bone resorption is influenced by hormones, inflammation, vitamin D status, kidney function and mechanical loading.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2073618 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "TNFRSF11B rs2073618 and bone mineral density",
@@ -1021,6 +1217,13 @@
       "raw_dna_limitation": "Use as pathway context only; labs and DEXA dominate interpretation.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs9594738 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "TNFSF11/RANKL variants and bone mineral density",
@@ -1087,6 +1290,13 @@
       "raw_dna_limitation": "Cartilage disease is biomechanical and inflammatory; MMP13 common variants are weak modifiers.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2252070 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "MMP13 polymorphisms and osteoarthritis/cartilage degeneration",
@@ -1152,6 +1362,13 @@
       "raw_dna_limitation": "Common ELN SNPs do not detect ELN deletions or rare pathogenic variants causing elastinopathies.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2071307 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "ELN rs2071307 and vascular/tissue elasticity",
@@ -1186,6 +1403,13 @@
       "raw_dna_limitation": "LOX biology is also influenced by copper status, hypoxia, inflammation and rare pathogenic variants; this common SNP is not diagnostic.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800449 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "Clinical validity of genes for heritable thoracic aortic aneurysm and dissection",
@@ -1226,6 +1450,13 @@
       "raw_dna_limitation": "Do not use this SNP to infer systemic thyroid status or cartilage disease.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10160518 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
           "name": "DIO2 polymorphisms and osteoarthritis/cartilage metabolism",
@@ -1259,6 +1490,13 @@
       "raw_dna_limitation": "Periodontal connective tissue loss is dominated by oral microbiome, hygiene, immune tone and smoking.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs11225395 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "MMP8 polymorphisms and periodontal/connective tissue remodeling",
@@ -1291,6 +1529,13 @@
       "raw_dna_limitation": "Purinergic signaling is context-dependent; this is not a clinical bone fragility marker.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1718119 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "P2RX7 rs1718119 and bone mineral density research",
@@ -1323,6 +1568,13 @@
       "raw_dna_limitation": "Osteopontin signaling is highly injury- and inflammation-dependent.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs9671286 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
           "name": "SPP1 polymorphisms and bone/connective tissue remodeling",

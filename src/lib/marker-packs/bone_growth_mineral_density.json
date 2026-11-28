@@ -67,6 +67,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3736228 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -101,6 +108,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs599083 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -135,6 +149,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6426749 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -169,6 +190,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3801387 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -203,6 +231,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4792909 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -271,6 +306,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs9594738 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -305,6 +347,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800012 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -339,6 +388,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2228570 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -373,6 +429,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1544410 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -407,6 +470,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs731236 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -441,6 +511,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7975232 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -475,6 +552,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2282679 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -490,7 +574,7 @@
       "rsid": "rs10741657",
       "gene": "CYP2R1",
       "variant_name": "Vitamin D 25-hydroxylation marker",
-      "effect_allele": "A",
+      "effect_allele": "G",
       "impact": "Vitamin D conversion context",
       "evidence_tier": "B_replicated_common_marker",
       "interpretation": "CYP2R1 is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
@@ -509,6 +593,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10741657 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the 25(OH)D-lowering allele (Jiang 2018 Nat Commun; Wang 2010 Lancet). Corrected from A on 2026-11-28",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -543,6 +634,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs12785878 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -577,6 +675,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1801725 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -611,6 +716,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1042636 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -645,6 +757,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2016266 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -679,6 +798,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs13245690 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -713,6 +839,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7117858 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -747,6 +880,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4727338 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -781,6 +921,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs13204965 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -815,6 +962,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2234693 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -849,6 +1003,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs9340799 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -883,6 +1044,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs16945612 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -917,6 +1085,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs430727 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -951,6 +1126,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs17724206 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -985,6 +1167,13 @@
       "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1107748 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

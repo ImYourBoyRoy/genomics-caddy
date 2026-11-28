@@ -23,6 +23,13 @@
       "raw_dna_limitation": "Epigenetic changes (methylation of FKBP5) driven by early-life stress are the primary molecular switch.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1360780 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "FKBP5 gene-environment interactions and HPA axis",
@@ -55,6 +62,13 @@
       "raw_dna_limitation": "Promoter activity varies widely based on localized cellular factors and epigenetic methylation state.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6311 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "HTR2A promoter polymorphism expression studies",
@@ -86,6 +100,13 @@
       "raw_dna_limitation": "Oxytocin dynamics are heavily modulated by early maternal bonding, social environment, and vasopressin pathways.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs53576 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "OXTR polymorphism and emotional reactivity",
@@ -118,6 +139,13 @@
       "raw_dna_limitation": "MAOA is X-linked. Hemizygous males carrying the low-activity allele are affected much more strongly than heterozygous females.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6323 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "MAOA activity polymorphism and emotional regulation",
@@ -154,6 +182,13 @@
       "raw_dna_limitation": "Cell type, sex hormones, environment, and many other factors shape COMT activity. Common genotype does not measure neurotransmitter levels or establish a 'warrior/worrier' personality type.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4680 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "COMT Val158Met impact on cognition and stress",
@@ -188,6 +223,13 @@
       "raw_dna_limitation": "This older candidate marker is not a clinical test. Published group-level binding estimates are not individual measurements and should not be presented as a personal percentage.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800497 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "ANKK1 TaqIA and dopamine D2 receptor binding",
@@ -222,6 +264,13 @@
       "raw_dna_limitation": "Candidate-gene findings do not yield a clinical measure of receptor abundance or a dependable prediction of cognition.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6277 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "DRD2 C957T effects on translation and mRNA stability",
@@ -253,6 +302,13 @@
       "raw_dna_limitation": "Extremely weak statistical odds ratio; not diagnostic for any neurodevelopmental condition.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7794154 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "CNTNAP2 and language processing in the general population",
@@ -284,6 +340,13 @@
       "raw_dna_limitation": "Non-diagnostic common variant with very low penetrance.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4307059 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "MSNP1AS expression changes in autism cerebral cortex",
@@ -317,6 +380,13 @@
       "raw_dna_limitation": "Candidate response findings are not sufficient for medication selection; use clinical assessment and observed response with a prescriber.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800544 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "ADRA2A polymorphism and methylphenidate response",
@@ -331,11 +401,11 @@
     {
       "rsid": "rs1801132",
       "gene": "ESR1",
-      "variant_name": "Pvull polymorphism",
+      "variant_name": "ESR1 c.975C>G (p.Pro325=)",
       "effect_allele": "G",
       "impact": "Estrogen receptor alpha transcriptional sensitivity",
       "evidence_tier": "D_research_only",
-      "interpretation": "The ESR1 Pvull G allele is a research-grade marker associated with altered transcriptional activity of estrogen receptor alpha, investigated in studies of mood fluctuations during rapid hormone drops.",
+      "interpretation": "The ESR1 rs1801132 G allele (a synonymous coding change, p.Pro325=, often confused with the PvuII site) is a research-grade marker associated with altered transcriptional activity of estrogen receptor alpha, investigated in studies of mood fluctuations during rapid hormone drops.",
       "do_not_claim": [
         "PMDD diagnosis",
         "estrogen deficiency diagnosis"
@@ -348,6 +418,13 @@
       "raw_dna_limitation": "Hormone sensitivity is a complex neurobiological trait involving estrogen receptor complexing, progesterone balance, and central GABAA receptors.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1801132 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "ESR1 polymorphisms and premenstrual dysphoric symptoms",
@@ -362,7 +439,7 @@
     {
       "rsid": "rs2234693",
       "gene": "ESR1",
-      "variant_name": "Xbal polymorphism",
+      "variant_name": "ESR1 PvuII (rs2234693)",
       "effect_allele": "T",
       "impact": "Estrogen receptor splicing / binding affinity variation",
       "evidence_tier": "D_research_only",
@@ -379,6 +456,13 @@
       "raw_dna_limitation": "Replication in PMDD is restricted to candidate-gene studies; GWAS results show highly polygenic etiology.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2234693 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Estrogen receptor alpha gene (ESR1) and mood regulation",
@@ -410,6 +494,13 @@
       "raw_dna_limitation": "Progesterone's neuroactive metabolite (allopregnanolone) acts directly on GABAA receptors; PGR sequence is only part of the pathway.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs8079626 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "PGR variants and progesterone sensitivity in mood disorders",
@@ -441,6 +532,13 @@
       "raw_dna_limitation": "Overall BDNF levels are highly modifiable by exercise, environmental enrichment, heat shock (sauna), and dietary polyphenols.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6265 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "BDNF Val66Met polymorphism impact on brain plasticity",
@@ -471,6 +569,13 @@
       "raw_dna_limitation": "Synonymous genetic background; other cannabinoid receptor variants (CNR1) modulate the actual endocannabinoid tone.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs324420 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "FAAH Pro129Thr and anxiety phenotypes",
@@ -501,6 +606,13 @@
       "raw_dna_limitation": "Interacts closely with CYP1A2 clearance velocity; fast metabolizers clear caffeine before anxiety spikes.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs5751876 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "ADORA2A and caffeine anxiety",
@@ -531,6 +643,13 @@
       "raw_dna_limitation": "Epigenetic endorphin feedback loops are heavily dependent on environmental social stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1799971 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "OPRM1 A118G and opioid receptor expression",
@@ -562,6 +681,13 @@
       "raw_dna_limitation": "Norepinephrine release is heavily buffered by cellular adrenal output and MAO-A clearance rates.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1611115 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "DBH promoter polymorphism and plasma activity",
@@ -990,6 +1116,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6295 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -1037,6 +1170,13 @@
       "raw_dna_limitation": "Medication response is multigenic and environment/diagnosis-dependent.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7997012 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -1132,6 +1272,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4570625 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -1274,6 +1421,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs28386840 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -1462,6 +1616,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800955 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -1509,6 +1670,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1076560 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -1556,6 +1724,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2283265 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the opposite strand, so the forward-strand allele counted is C",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -1603,6 +1778,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6280 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -1696,6 +1878,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1049353 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -1743,6 +1932,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2023239 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -1836,6 +2032,13 @@
       "raw_dna_limitation": "Gene-environment interactions are difficult to replicate and should not be scored as deterministic.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs110402 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -1883,6 +2086,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs242924 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -1930,6 +2140,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7209436 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -1978,6 +2195,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs41423247 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -2025,6 +2249,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6198 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the opposite strand, so the forward-strand allele counted is C",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -2072,6 +2303,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2254298 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -2118,6 +2356,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1042778 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -2258,6 +2503,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs279858 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -2354,6 +2606,13 @@
       "raw_dna_limitation": "Single GWAS loci have tiny effects and cannot classify individuals.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1006737 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -2401,6 +2660,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10994336 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -2448,6 +2714,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1344706 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -2494,6 +2767,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1625579 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -2540,6 +2820,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6994992 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -2586,6 +2873,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs821616 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -2633,6 +2927,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs16944 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -2680,6 +2981,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1205 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -2711,6 +3019,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs17070145 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -2758,6 +3073,13 @@
       "raw_dna_limitation": "KL-VS requires haplotype context with rs9527025.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs9536314 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -2851,6 +3173,13 @@
       "raw_dna_limitation": "Effect is exposure-dependent; do not infer behavior in never-smokers.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs16969968 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -2897,6 +3226,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1044396 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -3081,6 +3417,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6356 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -3128,6 +3471,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1042713 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -3174,6 +3524,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1042714 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -3221,6 +3578,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs16147 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -3267,6 +3631,13 @@
       "raw_dna_limitation": "Standalone effect allele orientation is insufficient for COMT haplotype inference.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6269 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -3313,6 +3684,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4633 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -3359,6 +3737,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4818 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -3409,6 +3794,13 @@
       "raw_dna_limitation": "A consumer array may not contain this locus or may report it on a different strand or build. The study effect allele does not create a personal score; this app calculates no BPD polygenic score.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2143288 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association analyses of borderline personality disorder",
@@ -3443,6 +3835,13 @@
       "raw_dna_limitation": "A consumer array may not contain this locus or may report it on a different strand or build. The study effect allele does not create a personal score; this app calculates no BPD polygenic score.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs9970854 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association analyses of borderline personality disorder",
@@ -3477,6 +3876,13 @@
       "raw_dna_limitation": "A consumer array may not contain this locus or may report it on a different strand or build. The study effect allele does not create a personal score; this app calculates no BPD polygenic score.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs12466671 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association analyses of borderline personality disorder",
@@ -3511,6 +3917,13 @@
       "raw_dna_limitation": "A consumer array may not contain this locus or may report it on a different strand or build. The study effect allele does not create a personal score; this app calculates no BPD polygenic score.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6549383 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association analyses of borderline personality disorder",
@@ -3545,6 +3958,13 @@
       "raw_dna_limitation": "A consumer array may not contain this locus or may report it on a different strand or build. The study effect allele does not create a personal score; this app calculates no BPD polygenic score.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2135029 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association analyses of borderline personality disorder",
@@ -3579,6 +3999,13 @@
       "raw_dna_limitation": "A consumer array may not contain this locus or may report it on a different strand or build. The study effect allele does not create a personal score; this app calculates no BPD polygenic score.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4727799 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association analyses of borderline personality disorder",
@@ -3613,6 +4040,13 @@
       "raw_dna_limitation": "A consumer array may not contain this locus or may report it on a different strand or build. The study effect allele does not create a personal score; this app calculates no BPD polygenic score.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10953781 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association analyses of borderline personality disorder",
@@ -3647,6 +4081,13 @@
       "raw_dna_limitation": "A consumer array may not contain this locus or may report it on a different strand or build. The study effect allele does not create a personal score; this app calculates no BPD polygenic score.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs73581580 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association analyses of borderline personality disorder",
@@ -3681,6 +4122,13 @@
       "raw_dna_limitation": "A consumer array may not contain this locus or may report it on a different strand or build. The study effect allele does not create a personal score; this app calculates no BPD polygenic score.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7304862 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association analyses of borderline personality disorder",
@@ -3715,6 +4163,13 @@
       "raw_dna_limitation": "A consumer array may not contain this locus or may report it on a different strand or build. The study effect allele does not create a personal score; this app calculates no BPD polygenic score.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7210027 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association analyses of borderline personality disorder",
@@ -3749,6 +4204,13 @@
       "raw_dna_limitation": "A consumer array may not contain this locus or may report it on a different strand or build. The study effect allele does not create a personal score; this app calculates no BPD polygenic score.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs5944622 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association analyses of borderline personality disorder",
@@ -3757,6 +4219,258 @@
           "evidence_type": "Peer-reviewed genome-wide association study",
           "conflict_of_interest": "Peer-reviewed research publication; not a clinical validation of a consumer DNA test",
           "notes": "Lead locus from the 2026 BPD GWAS; use as research-only population context."
+        }
+      ]
+    },
+    {
+      "rsid": "rs758170",
+      "gene": "CACNA1C",
+      "variant_name": "Premenstrual symptom GWAS lead locus",
+      "effect_allele": "C",
+      "impact": "Research association for premenstrual symptom phenotype near CACNA1C; not a PMDD marker",
+      "evidence_tier": "D_research_only",
+      "interpretation": "A 2026 study of premenstrual symptoms reported this lead locus near CACNA1C. The cohort phenotype was premenstrual symptoms, not prospective diagnostic confirmation of PMDD. CACNA1C is also investigated across psychiatric traits, but shared gene or linkage disequilibrium does not make this a bipolar or BPD marker.",
+      "do_not_claim": [
+        "bipolar disorder, BPD, PMDD, or postpartum depression diagnosis",
+        "individual mood, anger, impulsivity, or behavior prediction",
+        "current hormone, neurotransmitter, immune, or microbiome state",
+        "psychiatric polygenic risk score or medication selection"
+      ],
+      "confirm_with": [
+        "symptom onset, duration, severity, and functional impact",
+        "sleep and energy pattern, stress or trauma, medication and substance context",
+        "cycle or postpartum timing when relevant",
+        "clinician-led evaluation when symptoms are persistent, severe, or impairing"
+      ],
+      "effect_direction": "context_dependent",
+      "raw_dna_limitation": "This is a research lead from a population study. A consumer array may not assay it or may use a different strand/build; one locus has negligible individual interpretability. No risk tally or polygenic score is calculated from this entry.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs758170 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "sources": [
+        {
+          "name": "A Genome-Wide Association Study of Premenstrual Symptoms in Two Nordic Populations",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13499404/",
+          "accessed": "2026-11-22",
+          "evidence_type": "Peer-reviewed genome-wide association study",
+          "conflict_of_interest": "Population association research; not clinical validation of a consumer DNA test",
+          "notes": "Lead association reported for questionnaire/register-based premenstrual symptoms. Do not equate the phenotype with a prospective PMDD diagnosis or infer individual effect direction."
+        }
+      ]
+    },
+    {
+      "rsid": "rs358651",
+      "gene": "KCTD16",
+      "variant_name": "Premenstrual disorder / postpartum depression cross-trait lead",
+      "effect_allele": "A",
+      "impact": "Cross-trait research locus near KCTD16; no individual phenotype inference",
+      "evidence_tier": "D_research_only",
+      "interpretation": "A 2026 cross-trait study reported this lead signal in shared PMD/postpartum-depression research and discussed GABA-B signaling as a hypothesis. It cannot predict either condition, current receptor activity, or postpartum/cycle response.",
+      "do_not_claim": [
+        "bipolar disorder, BPD, PMDD, or postpartum depression diagnosis",
+        "individual mood, anger, impulsivity, or behavior prediction",
+        "current hormone, neurotransmitter, immune, or microbiome state",
+        "psychiatric polygenic risk score or medication selection"
+      ],
+      "confirm_with": [
+        "symptom onset, duration, severity, and functional impact",
+        "sleep and energy pattern, stress or trauma, medication and substance context",
+        "cycle or postpartum timing when relevant",
+        "clinician-led evaluation when symptoms are persistent, severe, or impairing"
+      ],
+      "effect_direction": "context_dependent",
+      "raw_dna_limitation": "This is a research lead from a population study. A consumer array may not assay it or may use a different strand/build; one locus has negligible individual interpretability. No risk tally or polygenic score is calculated from this entry.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs358651 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "sources": [
+        {
+          "name": "Shared Genetic Architecture of Premenstrual Disorder and Postpartum Depression: Registry-Based and Genetic Evidence",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13484846/",
+          "accessed": "2026-11-22",
+          "evidence_type": "Peer-reviewed genome-wide association study",
+          "conflict_of_interest": "Population association research; not clinical validation of a consumer DNA test",
+          "notes": "Cross-trait lead SNP; allele listed as study A1. No personal effect direction is assigned in this pack."
+        }
+      ]
+    },
+    {
+      "rsid": "rs7338841",
+      "gene": "PCDH9",
+      "variant_name": "Premenstrual disorder / postpartum depression cross-trait lead",
+      "effect_allele": "A",
+      "impact": "Cross-trait research locus near PCDH9; no individual phenotype inference",
+      "evidence_tier": "D_research_only",
+      "interpretation": "A 2026 cross-trait study reported this lead signal in shared PMD/postpartum-depression research. The association is population-level and does not predict an individual’s mood or postpartum outcome.",
+      "do_not_claim": [
+        "bipolar disorder, BPD, PMDD, or postpartum depression diagnosis",
+        "individual mood, anger, impulsivity, or behavior prediction",
+        "current hormone, neurotransmitter, immune, or microbiome state",
+        "psychiatric polygenic risk score or medication selection"
+      ],
+      "confirm_with": [
+        "symptom onset, duration, severity, and functional impact",
+        "sleep and energy pattern, stress or trauma, medication and substance context",
+        "cycle or postpartum timing when relevant",
+        "clinician-led evaluation when symptoms are persistent, severe, or impairing"
+      ],
+      "effect_direction": "context_dependent",
+      "raw_dna_limitation": "This is a research lead from a population study. A consumer array may not assay it or may use a different strand/build; one locus has negligible individual interpretability. No risk tally or polygenic score is calculated from this entry.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7338841 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "sources": [
+        {
+          "name": "Shared Genetic Architecture of Premenstrual Disorder and Postpartum Depression: Registry-Based and Genetic Evidence",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13484846/",
+          "accessed": "2026-11-22",
+          "evidence_type": "Peer-reviewed genome-wide association study",
+          "conflict_of_interest": "Population association research; not clinical validation of a consumer DNA test",
+          "notes": "Cross-trait lead SNP; allele listed as study A1. No personal effect direction is assigned in this pack."
+        }
+      ]
+    },
+    {
+      "rsid": "rs358673",
+      "gene": "KCTD16",
+      "variant_name": "Premenstrual disorder / postpartum depression cross-trait locus",
+      "effect_allele": "T",
+      "impact": "Secondary cross-trait research locus near KCTD16; no individual phenotype inference",
+      "evidence_tier": "D_research_only",
+      "interpretation": "A 2026 cross-trait study listed this secondary locus in shared PMD/postpartum-depression analyses. This is hypothesis-generating population research only.",
+      "do_not_claim": [
+        "bipolar disorder, BPD, PMDD, or postpartum depression diagnosis",
+        "individual mood, anger, impulsivity, or behavior prediction",
+        "current hormone, neurotransmitter, immune, or microbiome state",
+        "psychiatric polygenic risk score or medication selection"
+      ],
+      "confirm_with": [
+        "symptom onset, duration, severity, and functional impact",
+        "sleep and energy pattern, stress or trauma, medication and substance context",
+        "cycle or postpartum timing when relevant",
+        "clinician-led evaluation when symptoms are persistent, severe, or impairing"
+      ],
+      "effect_direction": "context_dependent",
+      "raw_dna_limitation": "This is a research lead from a population study. A consumer array may not assay it or may use a different strand/build; one locus has negligible individual interpretability. No risk tally or polygenic score is calculated from this entry.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs358673 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "sources": [
+        {
+          "name": "Shared Genetic Architecture of Premenstrual Disorder and Postpartum Depression: Registry-Based and Genetic Evidence",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13484846/",
+          "accessed": "2026-11-22",
+          "evidence_type": "Peer-reviewed genome-wide association study",
+          "conflict_of_interest": "Population association research; not clinical validation of a consumer DNA test",
+          "notes": "Secondary cross-trait locus; allele listed as study A1. No personal effect direction is assigned in this pack."
+        }
+      ]
+    },
+    {
+      "rsid": "rs9540745",
+      "gene": "PCDH9",
+      "variant_name": "Premenstrual disorder / postpartum depression cross-trait locus",
+      "effect_allele": "C",
+      "impact": "Secondary cross-trait research locus near PCDH9; no individual phenotype inference",
+      "evidence_tier": "D_research_only",
+      "interpretation": "A 2026 cross-trait study listed this secondary locus in shared PMD/postpartum-depression analyses. This is hypothesis-generating population research only.",
+      "do_not_claim": [
+        "bipolar disorder, BPD, PMDD, or postpartum depression diagnosis",
+        "individual mood, anger, impulsivity, or behavior prediction",
+        "current hormone, neurotransmitter, immune, or microbiome state",
+        "psychiatric polygenic risk score or medication selection"
+      ],
+      "confirm_with": [
+        "symptom onset, duration, severity, and functional impact",
+        "sleep and energy pattern, stress or trauma, medication and substance context",
+        "cycle or postpartum timing when relevant",
+        "clinician-led evaluation when symptoms are persistent, severe, or impairing"
+      ],
+      "effect_direction": "context_dependent",
+      "raw_dna_limitation": "This is a research lead from a population study. A consumer array may not assay it or may use a different strand/build; one locus has negligible individual interpretability. No risk tally or polygenic score is calculated from this entry.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs9540745 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "sources": [
+        {
+          "name": "Shared Genetic Architecture of Premenstrual Disorder and Postpartum Depression: Registry-Based and Genetic Evidence",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13484846/",
+          "accessed": "2026-11-22",
+          "evidence_type": "Peer-reviewed genome-wide association study",
+          "conflict_of_interest": "Population association research; not clinical validation of a consumer DNA test",
+          "notes": "Secondary cross-trait locus; allele listed as study A1. No personal effect direction is assigned in this pack."
+        }
+      ]
+    },
+    {
+      "rsid": "rs4884671",
+      "gene": "PCDH9",
+      "variant_name": "Premenstrual disorder / postpartum depression cross-trait locus",
+      "effect_allele": "A",
+      "impact": "Secondary cross-trait research locus near PCDH9; no individual phenotype inference",
+      "evidence_tier": "D_research_only",
+      "interpretation": "A 2026 cross-trait study listed this secondary locus in shared PMD/postpartum-depression analyses. This is hypothesis-generating population research only.",
+      "do_not_claim": [
+        "bipolar disorder, BPD, PMDD, or postpartum depression diagnosis",
+        "individual mood, anger, impulsivity, or behavior prediction",
+        "current hormone, neurotransmitter, immune, or microbiome state",
+        "psychiatric polygenic risk score or medication selection"
+      ],
+      "confirm_with": [
+        "symptom onset, duration, severity, and functional impact",
+        "sleep and energy pattern, stress or trauma, medication and substance context",
+        "cycle or postpartum timing when relevant",
+        "clinician-led evaluation when symptoms are persistent, severe, or impairing"
+      ],
+      "effect_direction": "context_dependent",
+      "raw_dna_limitation": "This is a research lead from a population study. A consumer array may not assay it or may use a different strand/build; one locus has negligible individual interpretability. No risk tally or polygenic score is calculated from this entry.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4884671 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "sources": [
+        {
+          "name": "Shared Genetic Architecture of Premenstrual Disorder and Postpartum Depression: Registry-Based and Genetic Evidence",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13484846/",
+          "accessed": "2026-11-22",
+          "evidence_type": "Peer-reviewed genome-wide association study",
+          "conflict_of_interest": "Population association research; not clinical validation of a consumer DNA test",
+          "notes": "Secondary cross-trait locus; allele listed as study A1. No personal effect direction is assigned in this pack."
         }
       ]
     }

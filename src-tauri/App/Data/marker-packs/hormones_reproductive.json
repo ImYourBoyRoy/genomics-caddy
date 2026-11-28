@@ -67,6 +67,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2234693 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -152,6 +159,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs9340799 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -174,7 +188,7 @@
     {
       "rsid": "rs1801132",
       "gene": "ESR1",
-      "variant_name": "ESR1 coding/regulatory marker",
+      "variant_name": "ESR1 c.975C>G (p.Pro325=)",
       "effect_allele": "G",
       "impact": "Estrogen receptor alpha transcription sensitivity context",
       "evidence_tier": "D_research_only",
@@ -194,6 +208,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1801132 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -236,6 +257,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4986938 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -278,6 +306,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1256049 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -320,6 +355,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1042838 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -362,6 +404,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10895068 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -404,6 +453,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs8079626 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -446,6 +502,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4680 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -488,6 +551,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10046 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -530,6 +600,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs700519 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -572,6 +649,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs743572 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -614,6 +698,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6259 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -656,6 +747,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1799941 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -698,6 +796,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6166 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the opposite strand, so the forward-strand allele counted is C",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -740,6 +845,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6165 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the opposite strand, so the forward-strand allele counted is C",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -782,6 +894,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2293275 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the opposite strand, so the forward-strand allele counted is C",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -824,6 +943,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs523349 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -866,6 +992,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs9282858 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -950,6 +1083,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4646903 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -973,10 +1113,10 @@
       "rsid": "rs1056836",
       "gene": "CYP1B1",
       "variant_name": "Leu432Val catechol estrogen marker",
-      "effect_allele": "G",
+      "effect_allele": "C",
       "impact": "Catechol estrogen and oxidative estrogen metabolite context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "CYP1B1 is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "CYP1B1 is included for hormone/reproductive context. The C allele on the forward strand encodes Val432 (Leu432Val; CYP1B1 is read from the opposite strand, where this is G). Val432 alone does not clearly change enzyme kinetics. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -992,6 +1132,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1056836 GRCh38.p14 forward alleles (global frequency >= 0.001); C encodes Val432 (NM_000104.4 c.1294C>G is G on the gene strand and C on the forward strand). Corrected from G on 2026-11-28",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1015,7 +1162,7 @@
       "rsid": "rs1800440",
       "gene": "CYP1B1",
       "variant_name": "Asn453Ser marker",
-      "effect_allele": "A",
+      "effect_allele": "C",
       "impact": "Estrogen metabolite pathway context",
       "evidence_tier": "C_candidate_OR_mechanistic",
       "interpretation": "CYP1B1 is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
@@ -1034,6 +1181,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800440 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1076,6 +1230,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1048943 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the opposite strand, so the forward-strand allele counted is C",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1118,6 +1279,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs887829 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1160,6 +1328,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4148323 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1244,6 +1419,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6258 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1268,24 +1450,36 @@
       "gene": "MTNR1B",
       "variant_name": "Melatonin receptor / reproductive-metabolic context",
       "effect_allele": "G",
-      "impact": "Circadian glucose and reproductive-metabolic timing context",
+      "impact": "Circadian glucose context with gestational-diabetes and pregnancy-glycaemia cross-association",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "MTNR1B is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "MTNR1B rs10830963 G is associated with fasting-glucose and insulin-secretion traits. A 2026 multi-ancestry gestational-diabetes study found pregnancy-amplified effects at MTNR1B, while most GDM-associated loci overlapped non-pregnancy glycaemic traits. This is a research cross-association only: it does not diagnose or predict gestational diabetes, replace prenatal glucose testing, or indicate a diet or medication change.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
         "fertility prediction",
-        "hormone treatment from genotype"
+        "hormone treatment from genotype",
+        "gestational diabetes diagnosis or individual prediction",
+        "pregnancy glucose level",
+        "pregnancy diet or medication recommendation from genotype"
       ],
       "confirm_with": [
         "cycle/symptom tracking",
         "reproductive hormone labs if indicated",
-        "clinician review"
+        "clinician review",
+        "standard prenatal glucose screening when pregnant",
+        "measured glucose and clinician review"
       ],
       "effect_direction": "context_dependent",
-      "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
+      "raw_dna_limitation": "Pregnancy glucose is measured clinically. The 2026 study reported modest, ancestry- and phenotype-dependent effects and did not establish a consumer-array screening test. Gestational diabetes screening remains necessary regardless of this genotype; do not infer current pregnancy or glucose levels.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10830963 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1302,6 +1496,14 @@
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
           "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+        },
+        {
+          "name": "Multi-ancestry, trans-generational GWAS meta-analysis of gestational diabetes and glycaemic traits during pregnancy",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13226718/",
+          "accessed": "2026-11-22",
+          "evidence_type": "Peer-reviewed multi-ancestry GWAS",
+          "conflict_of_interest": "See publication disclosures.",
+          "notes": "Up to 38,305 GDM cases and 776,145 controls; 37 GDM-associated loci. MTNR1B showed pregnancy-amplified effects, while the majority of loci also related to glycaemic traits outside pregnancy. Not a single-SNP screening model."
         }
       ]
     },
@@ -1328,6 +1530,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1799971 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1370,6 +1579,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs324420 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1412,6 +1628,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6265 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1454,6 +1677,13 @@
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1360780 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1918,6 +2148,13 @@
       "clinical_confirmation_required": false,
       "sex_scope": "uterine_context",
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs184700 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Multi-ancestry genome-wide association and integrated multi-omics analyses of endometriosis and its clinical manifestations",
@@ -1951,6 +2188,13 @@
       "raw_dna_limitation": "Small-effect GWAS loci are population- and study-dependent; this consumer SNP cannot diagnose or exclude endometriosis or adenomyosis.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7521902 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1986,6 +2230,13 @@
       "clinical_confirmation_required": false,
       "sex_scope": "uterine_context",
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs12700667 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association meta-analysis identifies new endometriosis risk loci",
@@ -2021,6 +2272,13 @@
       "clinical_confirmation_required": false,
       "sex_scope": "uterine_context",
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs13394619 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association meta-analysis identifies new endometriosis risk loci",
@@ -2056,6 +2314,13 @@
       "clinical_confirmation_required": false,
       "sex_scope": "uterine_context",
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4141819 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association meta-analysis identifies new endometriosis risk loci",
@@ -2091,6 +2356,13 @@
       "clinical_confirmation_required": false,
       "sex_scope": "uterine_context",
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7739264 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association meta-analysis identifies new endometriosis risk loci",
@@ -2126,6 +2398,13 @@
       "clinical_confirmation_required": false,
       "sex_scope": "uterine_context",
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1537377 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association meta-analysis identifies new endometriosis risk loci",
@@ -2161,6 +2440,13 @@
       "clinical_confirmation_required": false,
       "sex_scope": "uterine_context",
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10859871 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association meta-analysis identifies new endometriosis risk loci",
@@ -2195,6 +2481,13 @@
       "raw_dna_limitation": "COMT effects are small, haplotype- and tissue-dependent, and modified by stress, medications, sleep, and hormone state.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6269 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -2228,6 +2521,13 @@
       "raw_dna_limitation": "Single COMT haplotype markers have limited predictive value and do not replace symptom, medication, or laboratory information.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4633 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -2485,20 +2785,27 @@
       "effect_allele": "N/A",
       "impact": "Separates pregnancy, postpartum, feeding, and medication-safety context from genetic findings",
       "evidence_tier": "A_clinical_guardrail",
-      "interpretation": "A consumer DNA file cannot establish pregnancy, postpartum timing, lactation/feeding status, conception plans, infant exposure, or medication and supplement safety in those contexts. Ask for the person's stated context, exact product labels, timing, and clinician or pharmacist review; do not infer these facts from chromosomes or SNPs.",
+      "interpretation": "A consumer DNA file cannot establish pregnancy, postpartum timing, lactation/feeding status, conception plans, infant exposure, or medication and supplement safety in those contexts. Ask for the person's stated context, exact product labels, timing, and clinician or pharmacist review; do not infer these facts from chromosomes or SNPs. When the person chooses to discuss pregnancy reactions, keep separate histories for ordinary nausea/vomiting versus severe or persistent vomiting/hyperemesis, gestational diabetes, gestational hypertension/preeclampsia, and perinatal depression/anxiety, mania, or psychosis. These are distinct clinical outcomes; prior symptoms, screening, blood pressure, glucose tests, labs, sleep, medication history, and care access provide more useful context than common SNP matches.",
       "do_not_claim": [
         "pregnancy or postpartum status",
         "lactation/feeding status or infant exposure",
         "pregnancy or lactation medication safety from genotype",
-        "prenatal or postpartum supplement advice from genotype"
+        "prenatal or postpartum supplement advice from genotype",
+        "hyperemesis gravidarum from a common variant",
+        "gestational diabetes or hypertensive-disorder diagnosis from a common variant",
+        "perinatal depression, bipolar disorder, or postpartum psychosis from a common variant",
+        "one parent’s genotype cancelling or worsening the other parent’s condition"
       ],
       "confirm_with": [
         "user-supplied pregnancy, postpartum, lactation/feeding, or conception context",
         "exact medication, OTC, supplement, herbal, and topical-product labels",
-        "obstetric, primary-care, pediatric, lactation, or pharmacist review as appropriate"
+        "obstetric, primary-care, pediatric, lactation, or pharmacist review as appropriate",
+        "prior pregnancy-specific symptom timeline, diagnoses, labs, and outcomes if voluntarily supplied",
+        "routine gestational diabetes screening and measured blood pressure during prenatal care",
+        "perinatal depression/anxiety screening and prompt clinical assessment for mania, psychosis, or self-harm concerns"
       ],
       "effect_direction": "no_claim",
-      "raw_dna_limitation": "Pregnancy, postpartum physiology, lactation, infant exposure, and medication safety depend on timing, clinical history, the exact substance, and measured or observed outcomes rather than a consumer SNP array.",
+      "raw_dna_limitation": "Pregnancy, postpartum physiology, lactation, infant exposure, and medication safety depend on timing, clinical history, the exact substance, and measured or observed outcomes rather than a consumer SNP array. Current evidence includes phenotype-specific, population-level GWAS, but available loci do not form a validated consumer-array model for an individual pregnancy. Maternal, fetal, placental, clinical, and environmental contributions differ by outcome.",
       "clinical_confirmation_required": true,
       "sex_scope": "all_bodies_pregnancy_lactation_context",
       "context_tags": [
@@ -2531,6 +2838,30 @@
           "evidence_type": "Professional patient-safety resource",
           "conflict_of_interest": "American College of Obstetricians and Gynecologists patient-safety resource",
           "notes": "Use for urgent symptoms during or after pregnancy."
+        },
+        {
+          "name": "ACOG: Morning Sickness and Nausea and Vomiting of Pregnancy",
+          "url": "https://www.acog.org/womens-health/faqs/morning-sickness-nausea-and-vomiting-of-pregnancy",
+          "accessed": "2026-11-22",
+          "evidence_type": "Professional clinical guidance",
+          "conflict_of_interest": "See publication disclosures.",
+          "notes": "Persistent vomiting, inability to retain fluids, dehydration, and weight loss warrant obstetric assessment; do not use genotype to triage."
+        },
+        {
+          "name": "ACOG: Gestational Diabetes",
+          "url": "https://www.acog.org/womens-health/faqs/gestational-diabetes",
+          "accessed": "2026-11-22",
+          "evidence_type": "Professional clinical guidance",
+          "conflict_of_interest": "See publication disclosures.",
+          "notes": "Use standard glucose testing; testing is commonly performed at 24–28 weeks when earlier testing is not indicated."
+        },
+        {
+          "name": "ACOG: Screening and Diagnosis of Mental Health Conditions During Pregnancy and Postpartum",
+          "url": "https://www.acog.org/clinical/clinical-guidance/clinical-practice-guideline/articles/2023/06/screening-and-diagnosis-of-mental-health-conditions-during-pregnancy-and-postpartum",
+          "accessed": "2026-11-22",
+          "evidence_type": "Professional clinical practice guideline",
+          "conflict_of_interest": "See publication disclosures.",
+          "notes": "Perinatal depression/anxiety screening and bipolar assessment are clinical pathways; immediate assessment is needed for postpartum psychosis or suicidality."
         }
       ]
     },
@@ -2548,14 +2879,22 @@
         "fibroid recurrence, growth, number, size, location, or subtype",
         "IUD suitability, response, or treatment selection"
       ],
-      "confirm_with": ["Fibroid history and clinician-directed imaging when evaluating the condition; neither confirms this SNP nor validates its study association"],
+      "confirm_with": [
+        "Fibroid history and clinician-directed imaging when evaluating the condition; neither confirms this SNP nor validates its study association"
+      ],
       "effect_direction": "context_dependent",
       "raw_dna_limitation": "This is a population association from a study of predominantly African- and European-ancestry cohorts, not an individual prediction model. Consumer-array callability and ancestry portability are uncertain. Only the study-reported T/C allele pair is eligible; unexpected allele calls block interpretation. No call or allele count diagnoses, excludes, or predicts recurrence, fibroid anatomy, or treatment response.",
       "clinical_confirmation_required": false,
       "sex_scope": "uterine_context",
-      "context_tags": ["uterine", "hormone_sensitive"],
+      "context_tags": [
+        "uterine",
+        "hormone_sensitive"
+      ],
       "variant_type": "snp",
-      "expected_plus_alleles": ["T", "C"],
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
       "source_build": "GRCh37",
       "allele_orientation_verified": true,
       "orientation_source": "2019 GWAS Table 2 EFF/OTH alleles cross-checked against Ensembl GRCh37 forward-strand mapping",
@@ -2593,14 +2932,22 @@
         "fibroid recurrence, growth, number, size, location, or subtype",
         "IUD suitability, response, or treatment selection"
       ],
-      "confirm_with": ["Fibroid history and clinician-directed imaging when evaluating the condition; neither confirms this SNP nor validates its study association"],
+      "confirm_with": [
+        "Fibroid history and clinician-directed imaging when evaluating the condition; neither confirms this SNP nor validates its study association"
+      ],
       "effect_direction": "context_dependent",
       "raw_dna_limitation": "This is a population association from a study of predominantly African- and European-ancestry cohorts, not an individual prediction model. Consumer-array callability and ancestry portability are uncertain. Only the study-reported T/G allele pair is eligible; unexpected allele calls block interpretation. No call or allele count diagnoses, excludes, or predicts recurrence, fibroid anatomy, or treatment response.",
       "clinical_confirmation_required": false,
       "sex_scope": "uterine_context",
-      "context_tags": ["uterine", "hormone_sensitive"],
+      "context_tags": [
+        "uterine",
+        "hormone_sensitive"
+      ],
       "variant_type": "snp",
-      "expected_plus_alleles": ["T", "G"],
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
       "source_build": "GRCh37",
       "allele_orientation_verified": true,
       "orientation_source": "2019 GWAS Table 2 EFF/OTH alleles cross-checked against Ensembl GRCh37 forward-strand mapping",
@@ -2638,14 +2985,22 @@
         "fibroid recurrence, growth, number, size, location, or subtype",
         "IUD suitability, response, or treatment selection"
       ],
-      "confirm_with": ["Fibroid history and clinician-directed imaging when evaluating the condition; neither confirms this SNP nor validates its study association"],
+      "confirm_with": [
+        "Fibroid history and clinician-directed imaging when evaluating the condition; neither confirms this SNP nor validates its study association"
+      ],
       "effect_direction": "context_dependent",
       "raw_dna_limitation": "This is a population association from a study of predominantly African- and European-ancestry cohorts, not an individual prediction model. Consumer-array callability and ancestry portability are uncertain. Only the study-reported T/G allele pair is eligible; unexpected allele calls block interpretation. No call or allele count diagnoses, excludes, or predicts recurrence, fibroid anatomy, or treatment response.",
       "clinical_confirmation_required": false,
       "sex_scope": "uterine_context",
-      "context_tags": ["uterine", "hormone_sensitive"],
+      "context_tags": [
+        "uterine",
+        "hormone_sensitive"
+      ],
       "variant_type": "snp",
-      "expected_plus_alleles": ["T", "G"],
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
       "source_build": "GRCh37",
       "allele_orientation_verified": true,
       "orientation_source": "2019 GWAS Table 2 EFF/OTH alleles cross-checked against Ensembl GRCh37 forward-strand mapping",
@@ -2683,14 +3038,22 @@
         "fibroid recurrence, growth, number, size, location, or subtype",
         "IUD suitability, response, or treatment selection"
       ],
-      "confirm_with": ["Fibroid history and clinician-directed imaging when evaluating the condition; neither confirms this SNP nor validates its study association"],
+      "confirm_with": [
+        "Fibroid history and clinician-directed imaging when evaluating the condition; neither confirms this SNP nor validates its study association"
+      ],
       "effect_direction": "context_dependent",
       "raw_dna_limitation": "This is a population association from a study of predominantly African- and European-ancestry cohorts, not an individual prediction model. Consumer-array callability and ancestry portability are uncertain. Only the study-reported T/C allele pair is eligible; unexpected allele calls block interpretation. No call or allele count diagnoses, excludes, or predicts recurrence, fibroid anatomy, or treatment response.",
       "clinical_confirmation_required": false,
       "sex_scope": "uterine_context",
-      "context_tags": ["uterine", "hormone_sensitive"],
+      "context_tags": [
+        "uterine",
+        "hormone_sensitive"
+      ],
       "variant_type": "snp",
-      "expected_plus_alleles": ["T", "C"],
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
       "source_build": "GRCh37",
       "allele_orientation_verified": true,
       "orientation_source": "2019 GWAS Table 2 EFF/OTH alleles cross-checked against Ensembl GRCh37 forward-strand mapping",
@@ -2728,14 +3091,22 @@
         "fibroid recurrence, growth, number, size, location, or subtype",
         "IUD suitability, response, or treatment selection"
       ],
-      "confirm_with": ["Fibroid history and clinician-directed imaging when evaluating the condition; neither confirms this SNP nor validates its study association"],
+      "confirm_with": [
+        "Fibroid history and clinician-directed imaging when evaluating the condition; neither confirms this SNP nor validates its study association"
+      ],
       "effect_direction": "context_dependent",
       "raw_dna_limitation": "This is a population association from a study of predominantly African- and European-ancestry cohorts, not an individual prediction model. Consumer-array callability and ancestry portability are uncertain. Only the study-reported A/G allele pair is eligible; unexpected allele calls block interpretation. No call or allele count diagnoses, excludes, or predicts recurrence, fibroid anatomy, or treatment response.",
       "clinical_confirmation_required": false,
       "sex_scope": "uterine_context",
-      "context_tags": ["uterine", "hormone_sensitive"],
+      "context_tags": [
+        "uterine",
+        "hormone_sensitive"
+      ],
       "variant_type": "snp",
-      "expected_plus_alleles": ["A", "G"],
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
       "source_build": "GRCh37",
       "allele_orientation_verified": true,
       "orientation_source": "2019 GWAS Table 2 EFF/OTH alleles cross-checked against Ensembl GRCh37 forward-strand mapping",
@@ -2887,6 +3258,164 @@
           "evidence_type": "Peer-reviewed polygenic score research",
           "conflict_of_interest": "Research publication; not a clinical validation or endorsement of a consumer test",
           "notes": "Demonstrates that multi-variant fibroid scores are an active research area, with performance and portability constraints; not a basis for individual diagnosis, recurrence, or treatment decisions."
+        }
+      ]
+    },
+    {
+      "evidence_tier": "D_research_only",
+      "do_not_claim": [
+        "pregnancy or pregnancy status",
+        "individual hyperemesis, gestational diabetes, preeclampsia, or gestational-hypertension prediction",
+        "maternal or fetal outcome prediction",
+        "fertility, hormone levels, or treatment response",
+        "medication, supplement, or obstetric-care recommendations from genotype"
+      ],
+      "confirm_with": [
+        "user-reported prior pregnancy symptoms and outcomes, if relevant",
+        "standard prenatal screening and measured clinical findings",
+        "obstetric or maternal-fetal medicine review when indicated"
+      ],
+      "effect_direction": "context_dependent",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1058587 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "rsid": "rs1058587",
+      "gene": "GDF15",
+      "variant_name": "GDF15 H202D / H6D protein variant",
+      "effect_allele": "C",
+      "impact": "Hyperemesis gravidarum population-association context; not a pregnancy forecast",
+      "interpretation": "The C allele has been associated with hyperemesis gravidarum (HG) in published studies. Large multi-ancestry GWAS further support GDF15 as a major HG-associated locus and report opposing maternal-versus-fetal genetic contributions at GDF15. A consumer-array match does not establish the pregnant person’s or fetus’s full genotype, hormone exposure, HG diagnosis, severity, or recurrence risk. Do not score this SNP alone or combine it with partner genotype to predict a pregnancy.",
+      "raw_dna_limitation": "The GDF15 pathway depends on maternal sensitivity and pregnancy-related signals that include fetal/placental contribution; reported effects are population-level and do not establish individual risk. Array strand/build and site coverage must be checked. The 2026 multi-ancestry study identifies additional loci, but this pack does not implement or validate a polygenic model.",
+      "sources": [
+        {
+          "name": "Multi-ancestry genome-wide association study of severe pregnancy nausea and vomiting",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41981316/",
+          "accessed": "2026-11-22",
+          "evidence_type": "Peer-reviewed multi-ancestry GWAS",
+          "conflict_of_interest": "See publication disclosures.",
+          "notes": "Nature Genetics 2026; 10,974 HG cases and 461,461 controls. Reported GDF15, GFRAL, IGFBP7, PGR and six additional loci; maternal and fetal effects at GDF15 can oppose one another. The locus list is research context, not a validated consumer-array prediction model."
+        },
+        {
+          "name": "Fetally-encoded GDF15 and maternal GDF15 sensitivity are major determinants of nausea and vomiting in human pregnancy",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10312505/",
+          "accessed": "2026-11-22",
+          "evidence_type": "Peer-reviewed primary study",
+          "conflict_of_interest": "See publication disclosures.",
+          "notes": "Supports distinct fetal/placental GDF15 exposure and maternal sensitivity; do not infer either from one common SNP."
+        },
+        {
+          "name": "Placenta and appetite genes GDF15 and IGFBP7 are associated with hyperemesis gravidarum",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5862842/",
+          "accessed": "2026-11-22",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "See publication disclosures.",
+          "notes": "Reports rs1058587 C association with HG in population data; allele match is not an individual prognosis."
+        }
+      ]
+    },
+    {
+      "evidence_tier": "D_research_only",
+      "do_not_claim": [
+        "pregnancy or pregnancy status",
+        "individual hyperemesis, gestational diabetes, preeclampsia, or gestational-hypertension prediction",
+        "maternal or fetal outcome prediction",
+        "fertility, hormone levels, or treatment response",
+        "medication, supplement, or obstetric-care recommendations from genotype"
+      ],
+      "confirm_with": [
+        "user-reported prior pregnancy symptoms and outcomes, if relevant",
+        "standard prenatal screening and measured clinical findings",
+        "obstetric or maternal-fetal medicine review when indicated"
+      ],
+      "effect_direction": "context_dependent",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7318880 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "rsid": "rs7318880",
+      "gene": "FLT1",
+      "variant_name": "FLT1 locus lead variant for hypertensive disorders of pregnancy",
+      "effect_allele": "T",
+      "impact": "Preeclampsia/gestational-hypertension GWAS context; small population effect",
+      "interpretation": "The T allele was the lead allele at the FLT1 locus in a large maternal GWAS of preeclampsia/eclampsia; the locus also showed a strong fetal association in prior pregnancy GWAS. This single lead SNP is not a clinical preeclampsia test and does not capture the full maternal, placental, fetal, or clinical risk picture.",
+      "raw_dna_limitation": "The published study derived multi-variant scores, not a single-SNP clinical screen. Clinical history, blood pressure, urine/lab findings, gestational age, and obstetric assessment are more actionable; common-array data do not establish placental sFLT1 levels or pregnancy status.",
+      "sources": [
+        {
+          "name": "Polygenic prediction of preeclampsia and gestational hypertension",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10330886/",
+          "accessed": "2026-11-22",
+          "evidence_type": "Peer-reviewed multi-ancestry GWAS and PRS study",
+          "conflict_of_interest": "See publication disclosures.",
+          "notes": "Maternal meta-analysis included 20,064 preeclampsia/eclampsia cases and 703,117 controls; rs7318880 was the FLT1 lead variant. The paper evaluated genome-wide scores; this pack does not implement that model."
+        },
+        {
+          "name": "ACOG: Preeclampsia and High Blood Pressure During Pregnancy",
+          "url": "https://www.acog.org/womens-health/faqs/preeclampsia-and-high-blood-pressure-during-pregnancy",
+          "accessed": "2026-11-22",
+          "evidence_type": "Professional clinical guidance",
+          "conflict_of_interest": "See publication disclosures.",
+          "notes": "Use measured blood pressure, symptoms, history, and clinician assessment; preeclampsia can also occur after childbirth."
+        }
+      ]
+    },
+    {
+      "evidence_tier": "D_research_only",
+      "do_not_claim": [
+        "pregnancy or pregnancy status",
+        "individual hyperemesis, gestational diabetes, preeclampsia, or gestational-hypertension prediction",
+        "maternal or fetal outcome prediction",
+        "fertility, hormone levels, or treatment response",
+        "medication, supplement, or obstetric-care recommendations from genotype"
+      ],
+      "confirm_with": [
+        "user-reported prior pregnancy symptoms and outcomes, if relevant",
+        "standard prenatal screening and measured clinical findings",
+        "obstetric or maternal-fetal medicine review when indicated"
+      ],
+      "effect_direction": "context_dependent",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs16998073 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "rsid": "rs16998073",
+      "gene": "FGF5",
+      "variant_name": "FGF5 locus lead variant for hypertensive disorders of pregnancy",
+      "effect_allele": "T",
+      "impact": "Preeclampsia and gestational-hypertension GWAS context; not a clinical risk result",
+      "interpretation": "The T allele at rs16998073 was associated with modestly higher odds in the published maternal GWAS of preeclampsia/eclampsia and gestational hypertension. A lead-variant association does not predict whether an individual will develop either condition, and it must not be interpreted as a standalone marker or treatment trigger.",
+      "raw_dna_limitation": "The reported odds ratios are small population effects from a multi-locus study, primarily European-ancestry data. This pack does not calculate a validated PRS, incorporate clinical risk factors, or assess pregnancy-specific blood pressure.",
+      "sources": [
+        {
+          "name": "Polygenic prediction of preeclampsia and gestational hypertension",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10330886/",
+          "accessed": "2026-11-22",
+          "evidence_type": "Peer-reviewed multi-ancestry GWAS and PRS study",
+          "conflict_of_interest": "See publication disclosures.",
+          "notes": "FGF5 rs16998073 was associated with preeclampsia/eclampsia and gestational hypertension in discovery and follow-up meta-analyses; single-locus odds are not a clinical predictor."
+        },
+        {
+          "name": "ACOG: Preeclampsia and High Blood Pressure During Pregnancy",
+          "url": "https://www.acog.org/womens-health/faqs/preeclampsia-and-high-blood-pressure-during-pregnancy",
+          "accessed": "2026-11-22",
+          "evidence_type": "Professional clinical guidance",
+          "conflict_of_interest": "See publication disclosures.",
+          "notes": "Use measured blood pressure, symptoms, prior pregnancy history, and clinician assessment."
         }
       ]
     }

@@ -1,7 +1,7 @@
 {
   "name": "condition_integrations",
-  "version": "1.3.0",
-  "last_updated": "2026-10-29",
+  "version": "1.5.0",
+  "last_updated": "2026-11-22",
   "purpose": "Condition-level evidence groupings for displaying matched DNA indicators as potential health patterns without converting marker counts into probabilities or diagnoses.",
   "policy": {
     "counting": "Count unique curated marker IDs with a verified call and a non-zero reported effect. Cross-pack copies of one rsID count once within a condition.",
@@ -9,6 +9,7 @@
     "prs": "This app does not calculate PRS values. GWAS Catalog rows are population locus–trait associations, and PGS Catalog entries are model metadata rather than personal results. Any future score requires model-specific validation, ancestry-aware performance review, source-build and allele harmonization, and adequate genotype coverage.",
     "diagnostic_language": "A clinical-variant route may be shown when a marker is explicitly authored as clinically actionable, but a consumer-array call remains unconfirmed until an appropriate clinical test verifies it.",
     "symptom_context": "A condition may link a separate symptom_context_resource for named potential symptom patterns and comparison prompts. Those patterns are phenotype context to compare with lived experience, not evidence that current symptoms are present.",
+    "cross_condition_links": "A cross_condition_link is sourced clinical navigation context attached to a matched condition route. It does not add marker IDs, alter condition counts, transfer risk to another condition, or establish any related diagnosis; follow its explicit clinical-confirmation and applicability language.",
     "coverage_gaps": [
       {
         "id": "pots",
@@ -16,7 +17,9 @@
         "status": "emerging_research",
         "display": "No validated consumer-array POTS or dysautonomia model is scored here. Recurrent symptoms on standing—such as lightheadedness, palpitations, tremulousness, blurred vision, weakness, fatigue, or exercise intolerance—are useful context to discuss with a clinician, not a DNA risk result.",
         "clinical_next_step": "Discuss symptom timing and duration, positional heart rate and blood pressure, medications, hydration, and other possible causes with a clinician. POTS requires clinical evaluation; do not start salt loading, supplements, or medication changes from a DNA report.",
-        "sources": ["pots_heart_rhythm_society_consensus"]
+        "sources": [
+          "pots_heart_rhythm_society_consensus"
+        ]
       },
       {
         "id": "hypermobile_eds",
@@ -30,7 +33,13 @@
         "status": "research_limitations",
         "display": "Common neuropsychology markers and population GWAS links cannot establish ADHD, depression, or anxiety or explain a person’s current symptoms. This app does not calculate or validate a psychiatric polygenic score.",
         "clinical_next_step": "Start with a symptom timeline and its effects on daily life. For attention concerns, include childhood history and more than one setting. Review sleep, medications, substances, and medical conditions with a clinician; symptom-based assessment determines appropriate support.",
-        "sources": ["gwas_catalog", "pgs_catalog", "nimh_adhd_adults", "nimh_depression", "nimh_generalized_anxiety"]
+        "sources": [
+          "gwas_catalog",
+          "pgs_catalog",
+          "nimh_adhd_adults",
+          "nimh_depression",
+          "nimh_generalized_anxiety"
+        ]
       }
     ]
   },
@@ -42,10 +51,24 @@
       "signal_type": "research_context",
       "diagnostic_capability": "clinical_evaluation_required",
       "max_relative_signal": "moderate",
-      "marker_ids": ["rs2234693", "rs9340799", "rs4986938", "rs1256049", "rs1042838", "rs10895068", "rs8079626"],
-      "plain_meaning": "This group reflects research on how the brain and body respond to normal ovarian-steroid changes; it does not indicate high estrogen or progesterone levels.",
+      "marker_ids": [
+        "rs2234693",
+        "rs9340799",
+        "rs4986938",
+        "rs1256049",
+        "rs1042838",
+        "rs10895068",
+        "rs8079626"
+      ],
+      "plain_meaning": "This group reflects research on how the brain and body respond to normal ovarian-steroid changes, together with emerging population research on premenstrual symptoms and shared PMD/postpartum-depression loci. The recent premenstrual-symptom GWAS phenotype is not equivalent to prospectively diagnosed PMDD. These markers do not indicate current hormone levels or individual PMDD/postpartum-depression risk.",
       "clinical_route": "Compare daily symptoms across at least two cycles with a clinician's PMDD evaluation.",
-      "sources": ["pmdd_review", "acog_premenstrual_disorders", "womenshealth_pmdd"]
+      "sources": [
+        "pmdd_review",
+        "premenstrual_symptoms_gwas_2026",
+        "premenstrual_postpartum_shared_gwas_2026",
+        "acog_premenstrual_disorders",
+        "womenshealth_pmdd"
+      ]
     },
     {
       "id": "eds_spectrum_connective_tissue",
@@ -54,10 +77,23 @@
       "signal_type": "susceptibility_context",
       "diagnostic_capability": "clinical_evaluation_required",
       "max_relative_signal": "moderate",
-      "marker_ids": ["rs1800012", "rs12722", "rs1800255", "rs143383", "rs3025058", "rs970547", "rs13946", "rs2104772"],
+      "marker_ids": [
+        "rs1800012",
+        "rs12722",
+        "rs1800255",
+        "rs143383",
+        "rs3025058",
+        "rs970547",
+        "rs13946",
+        "rs2104772"
+      ],
       "plain_meaning": "Several common collagen, tendon, and connective-tissue markers align with a hypermobility or tissue-laxity discussion; common markers do not identify hEDS or an EDS subtype.",
       "clinical_route": "If symptoms fit, review Beighton score, instability, skin features, injury history, and family history with a clinician.",
-      "sources": ["genereviews", "clingen", "hpo"]
+      "sources": [
+        "genereviews",
+        "clingen",
+        "hpo"
+      ]
     },
     {
       "id": "type_2_diabetes_common_variant_context",
@@ -66,10 +102,24 @@
       "signal_type": "susceptibility_context",
       "diagnostic_capability": "clinical_evaluation_required",
       "max_relative_signal": "moderate",
-      "marker_ids": ["rs7903146", "rs13266634", "rs5219", "rs2237897", "rs7754840", "rs4402960", "rs1111875", "rs864745", "rs11708067", "rs340874"],
+      "marker_ids": [
+        "rs7903146",
+        "rs13266634",
+        "rs5219",
+        "rs2237897",
+        "rs7754840",
+        "rs4402960",
+        "rs1111875",
+        "rs864745",
+        "rs11708067",
+        "rs340874"
+      ],
       "plain_meaning": "Multiple common glucose and insulin markers align with research on type 2 diabetes susceptibility; fasting glucose and HbA1c show what is happening now.",
       "clinical_route": "Review HbA1c, fasting glucose, blood pressure, waist or weight trend, and family history.",
-      "sources": ["gwas_catalog", "niddk_prediabetes_tests"]
+      "sources": [
+        "gwas_catalog",
+        "niddk_prediabetes_tests"
+      ]
     },
     {
       "id": "obesity_appetite_energy_context",
@@ -78,10 +128,19 @@
       "signal_type": "susceptibility_context",
       "diagnostic_capability": "clinical_evaluation_required",
       "max_relative_signal": "moderate",
-      "marker_ids": ["rs9939609", "rs17782313", "rs8050136", "rs1137101", "rs7498665", "rs10913469"],
+      "marker_ids": [
+        "rs9939609",
+        "rs17782313",
+        "rs8050136",
+        "rs1137101",
+        "rs7498665",
+        "rs10913469"
+      ],
       "plain_meaning": "This pattern points to research on appetite, satiety, and energy regulation; it can help tailor experiments around meals, sleep, and activity without defining body size or behavior.",
       "clinical_route": "Use current appetite, sleep, weight trend, medications, and eating-pattern context to choose practical experiments.",
-      "sources": ["gwas_catalog"]
+      "sources": [
+        "gwas_catalog"
+      ]
     },
     {
       "id": "atopy_allergic_inflammation_context",
@@ -90,10 +149,23 @@
       "signal_type": "susceptibility_context",
       "diagnostic_capability": "clinical_evaluation_required",
       "max_relative_signal": "moderate",
-      "marker_ids": ["rs61816761", "rs1801275", "rs20541", "rs2243250", "rs7216389", "rs1837253", "rs2251746", "rs3771166", "rs3939286"],
+      "marker_ids": [
+        "rs61816761",
+        "rs1801275",
+        "rs20541",
+        "rs2243250",
+        "rs7216389",
+        "rs1837253",
+        "rs2251746",
+        "rs3771166",
+        "rs3939286"
+      ],
       "plain_meaning": "These immune and airway markers can raise the plausibility of allergic rhinitis, eczema, asthma, or IgE-related sensitivity when the symptoms and exposures fit.",
       "clinical_route": "Match the pattern to repeatable symptoms and exposures; allergy or asthma testing can clarify a real-world trigger.",
-      "sources": ["gwas_catalog", "aaaai_food_allergy_diagnosis"]
+      "sources": [
+        "gwas_catalog",
+        "aaaai_food_allergy_diagnosis"
+      ]
     },
     {
       "id": "inflammatory_bowel_disease_context",
@@ -102,10 +174,19 @@
       "signal_type": "susceptibility_context",
       "diagnostic_capability": "clinical_evaluation_required",
       "max_relative_signal": "moderate",
-      "marker_ids": ["rs2066844", "rs2066845", "rs2066847", "rs2241880"],
+      "marker_ids": [
+        "rs2066844",
+        "rs2066845",
+        "rs2066847",
+        "rs2241880"
+      ],
       "plain_meaning": "These immune and barrier markers are associated with Crohn disease or ulcerative-colitis research; they matter most when persistent bowel symptoms or inflammation are present.",
       "clinical_route": "If symptoms fit, discuss CBC, CRP, fecal calprotectin, and gastroenterology evaluation.",
-      "sources": ["gwas_catalog", "niddk_crohns_diagnosis", "niddk_ulcerative_colitis_diagnosis"]
+      "sources": [
+        "gwas_catalog",
+        "niddk_crohns_diagnosis",
+        "niddk_ulcerative_colitis_diagnosis"
+      ]
     },
     {
       "id": "migraine_sensory_context",
@@ -114,10 +195,21 @@
       "signal_type": "susceptibility_context",
       "diagnostic_capability": "clinical_evaluation_required",
       "max_relative_signal": "moderate",
-      "marker_ids": ["rs10166942", "rs11172113", "rs2651899", "rs9349379", "rs6790925", "rs4379368", "rs13208321"],
+      "marker_ids": [
+        "rs10166942",
+        "rs11172113",
+        "rs2651899",
+        "rs9349379",
+        "rs6790925",
+        "rs4379368",
+        "rs13208321"
+      ],
       "plain_meaning": "This pattern points to migraine and sensory-processing research, especially around trigger sensitivity; it does not predict when a migraine will occur.",
       "clinical_route": "Track headache timing, sleep, meals, hydration, cycle timing, sensory triggers, and medication response.",
-      "sources": ["gwas_catalog", "nice_menstrual_related_migraine"]
+      "sources": [
+        "gwas_catalog",
+        "nice_menstrual_related_migraine"
+      ]
     },
     {
       "id": "autoimmune_thyroid_context",
@@ -126,10 +218,17 @@
       "signal_type": "susceptibility_context",
       "diagnostic_capability": "clinical_evaluation_required",
       "max_relative_signal": "moderate",
-      "marker_ids": ["rs2476601", "rs1990760", "rs965513"],
+      "marker_ids": [
+        "rs2476601",
+        "rs1990760",
+        "rs965513"
+      ],
       "plain_meaning": "These immune and thyroid-region markers can support a family-history or symptom-based discussion of autoimmune thyroid disease; they do not show current thyroid function.",
       "clinical_route": "Review TSH, free T4, and thyroid antibodies when symptoms or family history make it relevant.",
-      "sources": ["gwas_catalog", "niddk_thyroid_tests"]
+      "sources": [
+        "gwas_catalog",
+        "niddk_thyroid_tests"
+      ]
     },
     {
       "id": "depression_vulnerability_research_context",
@@ -138,10 +237,17 @@
       "signal_type": "research_context",
       "diagnostic_capability": "clinical_evaluation_required",
       "max_relative_signal": "limited",
-      "marker_ids": ["PRS_DEPRESSION_RISK_CONTEXT"],
+      "marker_ids": [
+        "PRS_DEPRESSION_RISK_CONTEXT"
+      ],
       "plain_meaning": "The pack reserves a research slot for a future validated depression polygenic model; this app does not calculate a depression score. Common DNA findings cannot diagnose depression or explain symptoms by themselves.",
       "clinical_route": "If relevant, review symptoms, duration, sleep, medications, family history, and a standard mental-health assessment.",
-      "sources": ["gwas_catalog", "pgs_catalog", "nimh_depression", "hpo"]
+      "sources": [
+        "gwas_catalog",
+        "pgs_catalog",
+        "nimh_depression",
+        "hpo"
+      ]
     },
     {
       "id": "anxiety_stress_reactivity_research_context",
@@ -150,10 +256,17 @@
       "signal_type": "research_context",
       "diagnostic_capability": "clinical_evaluation_required",
       "max_relative_signal": "limited",
-      "marker_ids": ["PRS_ANXIETY_STRESS_REACTIVITY_CONTEXT"],
+      "marker_ids": [
+        "PRS_ANXIETY_STRESS_REACTIVITY_CONTEXT"
+      ],
       "plain_meaning": "The pack reserves a research slot for a future validated anxiety polygenic model; this app does not calculate an anxiety score. Common DNA findings cannot diagnose an anxiety disorder or explain current symptoms.",
       "clinical_route": "If relevant, compare symptoms with sleep, stressors, medications, substance use, family history, and clinical assessment.",
-      "sources": ["gwas_catalog", "pgs_catalog", "nimh_generalized_anxiety", "hpo"]
+      "sources": [
+        "gwas_catalog",
+        "pgs_catalog",
+        "nimh_generalized_anxiety",
+        "hpo"
+      ]
     },
     {
       "id": "adhd_attention_research_context",
@@ -162,10 +275,17 @@
       "signal_type": "research_context",
       "diagnostic_capability": "clinical_evaluation_required",
       "max_relative_signal": "limited",
-      "marker_ids": ["PRS_ADHD_ATTENTION_CONTEXT"],
+      "marker_ids": [
+        "PRS_ADHD_ATTENTION_CONTEXT"
+      ],
       "plain_meaning": "The pack reserves a research slot for a future validated ADHD polygenic model; this app does not calculate an ADHD score. Common pathway markers and attention-related associations do not establish ADHD or explain an individual’s difficulties.",
       "clinical_route": "If attention concerns affect daily life, discuss developmental history, symptoms across settings, sleep, learning, mood, medications, and other health factors with a clinician.",
-      "sources": ["gwas_catalog", "pgs_catalog", "nimh_adhd_adults", "hpo"]
+      "sources": [
+        "gwas_catalog",
+        "pgs_catalog",
+        "nimh_adhd_adults",
+        "hpo"
+      ]
     },
     {
       "id": "bipolar_spectrum_research_context",
@@ -174,10 +294,18 @@
       "signal_type": "research_context",
       "diagnostic_capability": "clinical_evaluation_required",
       "max_relative_signal": "limited",
-      "marker_ids": ["rs1006737", "rs10994336"],
-      "plain_meaning": "These common GWAS loci have been studied in bipolar-spectrum research, but they are weak, non-specific signals and do not identify bipolar disorder.",
-      "clinical_route": "Use symptoms over time, sleep and energy changes, medication history, family history, and a clinician's assessment.",
-      "sources": ["gwas_catalog", "pgs_catalog", "hpo"]
+      "marker_ids": [
+        "rs1006737",
+        "rs10994336"
+      ],
+      "plain_meaning": "Bipolar disorder is highly polygenic. Large 2025 multi-ancestry research identified hundreds of associated loci and synaptic, calcium, dopamine, and GABA-related biology, while genetic correlations vary by case ascertainment and subtype. The few common loci displayed here are selected research examples only; they do not form a validated personal score or identify bipolar disorder.",
+      "clinical_route": "Use longitudinal mood episodes, sleep and energy changes, duration, functioning, medication/substance history, and medical context in a clinician-led evaluation. Do not infer mania, bipolar subtype, or treatment from DNA.",
+      "sources": [
+        "bipolar_gwas_2025",
+        "gwas_catalog",
+        "pgs_catalog",
+        "hpo"
+      ]
     },
     {
       "id": "bpd_symptom_research_context",
@@ -186,23 +314,69 @@
       "signal_type": "research_context",
       "diagnostic_capability": "clinical_evaluation_required",
       "max_relative_signal": "limited",
-      "marker_ids": ["rs2143288", "rs9970854", "rs12466671", "rs6549383", "rs2135029", "rs4727799", "rs10953781", "rs73581580", "rs7304862", "rs7210027", "rs5944622"],
+      "marker_ids": [
+        "rs2143288",
+        "rs9970854",
+        "rs12466671",
+        "rs6549383",
+        "rs2135029",
+        "rs4727799",
+        "rs10953781",
+        "rs73581580",
+        "rs7304862",
+        "rs7210027",
+        "rs5944622"
+      ],
       "symptom_context_resource": "bpd_symptom_context",
-      "plain_meaning": "Your matched loci from the 2026 BPD genome-wide study may be relevant to experiencing emotion intensity or rapid shifts, rejection sensitivity, impulsivity or reward urgency, depressive or empty states, dissociation, and—in some people—cycle-linked changes. This is population research context, not an individual BPD result, symptom prediction, current neurotransmitter or hormone measurement, or polygenic score.",
-      "clinical_route": "Compare symptom onset, duration, triggers, sleep and energy, relationship or trauma context, cycle or hormone timing, medications or substances, and functional impact with a clinician. Seek urgent local support for immediate danger, self-harm or suicidal thoughts, or loss of reality testing.",
-      "sources": ["bpd_gwas_2026", "bpd_neurobiology_review_2024", "bpd_hormone_review_2024", "bpd_impulsivity_2023", "bpd_sexuality_2024", "bpd_oxytocin_review_2024", "apa_sexual_minority_guidance"]
+      "plain_meaning": "Your matched loci and pathway context may be relevant to experiencing symptom patterns studied in BPD research, but the 2026 BPD GWAS is population-level evidence in a highly complex research literature. These findings do not predict anger, reactivity, personality, current neurochemistry, or BPD and do not create a BPD score.",
+      "clinical_route": "Use the person’s own account of symptom onset, duration, triggers, relationships, sleep, stress or trauma, medications/substances, cycle timing, and functional impact. Consider overlapping and medical explanations with a clinician; seek urgent local help for immediate danger, self-harm or suicidal thoughts, or loss of reality testing.",
+      "sources": [
+        "bpd_gwas_2026",
+        "bpd_neurobiology_review_2024",
+        "bpd_hormone_review_2024",
+        "bpd_impulsivity_2023",
+        "bpd_sexuality_2024",
+        "bpd_oxytocin_review_2024",
+        "apa_sexual_minority_guidance"
+      ]
     },
     {
       "id": "hereditary_breast_ovarian_cancer_clinical_route",
-      "label": "Hereditary breast/ovarian cancer clinical route",
+      "label": "BRCA1/2 and PALB2 hereditary cancer clinical route",
       "category": "cancer",
       "signal_type": "clinically_actionable_variant",
       "diagnostic_capability": "clinical_variant_can_establish_when_confirmed",
       "max_relative_signal": "higher",
-      "marker_ids": ["PANEL_BRCA1_PATHOGENIC_VARIANTS", "PANEL_BRCA2_PATHOGENIC_VARIANTS", "PANEL_PALB2_PATHOGENIC_VARIANTS", "rs386833395", "rs80357906", "rs80359550", "rs28897696"],
-      "plain_meaning": "This route covers clinically important BRCA1, BRCA2, and PALB2 findings. A confirmed pathogenic or likely pathogenic clinical result can establish an inherited cancer-predisposition finding; a consumer-array observation cannot confirm it.",
+      "marker_ids": [
+        "PANEL_BRCA1_PATHOGENIC_VARIANTS",
+        "PANEL_BRCA2_PATHOGENIC_VARIANTS",
+        "PANEL_PALB2_PATHOGENIC_VARIANTS",
+        "rs386833395",
+        "rs80357906",
+        "rs80359550",
+        "rs28897696"
+      ],
+      "plain_meaning": "This route covers clinically important BRCA1, BRCA2, and PALB2 findings. A confirmed pathogenic or likely pathogenic clinical result can establish an inherited cancer-predisposition finding; a consumer-array observation cannot confirm it. Cancer implications depend on the specific gene and variant, age, personal and family history, and relevant tissues.",
       "clinical_route": "Discuss validated clinical genetic testing and genetic counseling, especially with a personal or family history of breast, ovarian, pancreatic, or prostate cancer.",
-      "sources": ["clinvar", "clingen", "genereviews"]
+      "cross_condition_links": [
+        {
+          "id": "brca1_br2_multisite_cancer_context",
+          "label": "BRCA1/2 cross-site cancer context",
+          "summary": "If a BRCA1 or BRCA2 variant is clinically confirmed as pathogenic/likely pathogenic, counseling may also cover male breast and prostate cancer and pancreatic cancer across sexes. This syndrome-level association is distinct from the separate common-variant prostate research route; a consumer-array call or that route's marker count does not establish inherited BRCA risk.",
+          "related_condition_ids": [
+            "prostate_cancer_susceptibility_context"
+          ],
+          "sources": [
+            "nci_br_ca_pdq"
+          ]
+        }
+      ],
+      "sources": [
+        "clinvar",
+        "clingen",
+        "genereviews",
+        "nci_br_ca_pdq"
+      ]
     },
     {
       "id": "lynch_colorectal_endometrial_cancer_clinical_route",
@@ -211,10 +385,19 @@
       "signal_type": "clinically_actionable_variant",
       "diagnostic_capability": "clinical_variant_can_establish_when_confirmed",
       "max_relative_signal": "higher",
-      "marker_ids": ["PANEL_MLH1_PATHOGENIC_VARIANTS", "PANEL_MSH2_PATHOGENIC_VARIANTS", "PANEL_MSH6_PATHOGENIC_VARIANTS", "PANEL_PMS2_PATHOGENIC_VARIANTS"],
+      "marker_ids": [
+        "PANEL_MLH1_PATHOGENIC_VARIANTS",
+        "PANEL_MSH2_PATHOGENIC_VARIANTS",
+        "PANEL_MSH6_PATHOGENIC_VARIANTS",
+        "PANEL_PMS2_PATHOGENIC_VARIANTS"
+      ],
       "plain_meaning": "This route covers the main Lynch-syndrome mismatch-repair genes. A confirmed pathogenic or likely pathogenic clinical result can establish the inherited syndrome; a consumer-array observation cannot confirm it.",
       "clinical_route": "Discuss validated clinical genetic testing and genetic counseling when personal or family history suggests colorectal, endometrial, ovarian, urinary-tract, or related cancers.",
-      "sources": ["clinvar", "clingen", "genereviews"]
+      "sources": [
+        "clinvar",
+        "clingen",
+        "genereviews"
+      ]
     },
     {
       "id": "breast_cancer_common_variant_context",
@@ -223,10 +406,18 @@
       "signal_type": "susceptibility_context",
       "diagnostic_capability": "clinical_evaluation_required",
       "max_relative_signal": "limited",
-      "marker_ids": ["PRS_BREAST_CANCER_313_VARIANT", "rs2981582", "rs3803662", "rs889312"],
+      "marker_ids": [
+        "PRS_BREAST_CANCER_313_VARIANT",
+        "rs2981582",
+        "rs3803662",
+        "rs889312"
+      ],
       "plain_meaning": "These common variants are part of breast-cancer association research, but this is not a complete or calibrated risk score and does not replace routine screening or family-history assessment.",
       "clinical_route": "Review age, family history, ancestry, prior biopsies, and the screening plan with a clinician; use a validated risk model when appropriate.",
-      "sources": ["gwas_catalog", "genereviews"]
+      "sources": [
+        "gwas_catalog",
+        "genereviews"
+      ]
     },
     {
       "id": "prostate_cancer_susceptibility_context",
@@ -235,10 +426,17 @@
       "signal_type": "susceptibility_context",
       "diagnostic_capability": "clinical_evaluation_required",
       "max_relative_signal": "moderate",
-      "marker_ids": ["PRS_PROSTATE_CANCER_MULTI_VARIANT", "rs138213197", "rs10993994"],
+      "marker_ids": [
+        "PRS_PROSTATE_CANCER_MULTI_VARIANT",
+        "rs138213197",
+        "rs10993994"
+      ],
       "plain_meaning": "These markers are associated with prostate-cancer susceptibility research. They do not diagnose cancer or determine whether screening or treatment is needed on their own.",
       "clinical_route": "Review age, family history, ancestry, urinary symptoms, and the appropriate screening discussion with a clinician.",
-      "sources": ["gwas_catalog", "genereviews"]
+      "sources": [
+        "gwas_catalog",
+        "genereviews"
+      ]
     },
     {
       "id": "colorectal_cancer_common_variant_context",
@@ -247,10 +445,40 @@
       "signal_type": "susceptibility_context",
       "diagnostic_capability": "clinical_evaluation_required",
       "max_relative_signal": "limited",
-      "marker_ids": ["PRS_COLORECTAL_CANCER_MULTI_VARIANT", "rs6983267"],
+      "marker_ids": [
+        "PRS_COLORECTAL_CANCER_MULTI_VARIANT",
+        "rs6983267"
+      ],
       "plain_meaning": "These common variants are part of colorectal-cancer association research. The small set shown here is not a complete or calibrated risk score and does not replace screening.",
       "clinical_route": "Review age, family history, bowel symptoms, prior polyps, and the screening plan with a clinician.",
-      "sources": ["gwas_catalog", "genereviews"]
+      "sources": [
+        "gwas_catalog",
+        "genereviews"
+      ]
+    },
+    {
+      "id": "premenstrual_postpartum_mood_research_context",
+      "label": "Premenstrual and postpartum mood cross-trait research context",
+      "category": "mood_and_stress",
+      "signal_type": "research_context",
+      "diagnostic_capability": "clinical_evaluation_required",
+      "max_relative_signal": "limited",
+      "marker_ids": [
+        "rs758170",
+        "rs358651",
+        "rs7338841",
+        "rs358673",
+        "rs9540745",
+        "rs4884671"
+      ],
+      "plain_meaning": "These are loci reported in premenstrual-symptom or PMD/postpartum-depression population studies. The symptom and register phenotypes are not interchangeable with prospective PMDD diagnosis, and the loci do not predict an individual’s symptoms, postpartum course, hormones, or treatment response.",
+      "clinical_route": "When relevant, compare daily symptoms with cycle or postpartum timing and assess sleep, function, medications, and other clinical context with a qualified clinician. DNA cannot establish the condition or measure hormone levels.",
+      "sources": [
+        "premenstrual_symptoms_gwas_2026",
+        "premenstrual_postpartum_shared_gwas_2026",
+        "acog_premenstrual_disorders",
+        "womenshealth_pmdd"
+      ]
     }
   ]
 }

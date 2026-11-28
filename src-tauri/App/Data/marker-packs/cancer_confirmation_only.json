@@ -68,7 +68,7 @@
       "rsid": "rs11571833",
       "gene": "BRCA2",
       "variant_name": "BRCA2 Lys3326Ter",
-      "effect_allele": "A",
+      "effect_allele": "T",
       "impact": "BRCA2 truncation / double-strand DNA repair compromise",
       "evidence_tier": "C_biohacker_hypothesis",
       "interpretation": "ClinVar currently classifies this variant as benign for classic BRCA2-related hereditary breast/ovarian cancer predisposition. It may appear in literature as a low-penetrance modifier, but it must not be reported as a pathogenic BRCA2 mutation.",
@@ -82,8 +82,15 @@
       ],
       "effect_direction": "context_dependent",
       "raw_dna_limitation": "Can be reported on consumer chips, but ClinVar consensus classifies it as benign for hereditary cancer syndromes. Treat as low-penetrance modifier only.",
-      "clinical_confirmation_required": true,
+      "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs11571833 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NCBI ClinVar BRCA2 c.9976A>T Variation Entry",
@@ -900,6 +907,13 @@
       "raw_dna_limitation": "Low-penetrance findings are easy to overstate. Combine only with family history and clinical risk models.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs17879961 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
           "name": "ClinVar CHEK2 I157T",
@@ -1834,6 +1848,13 @@
       "raw_dna_limitation": "Effect size and management differ from classic APC pathogenic variants. Do not merge with FAP logic.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1801155 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "ClinVar APC I1307K",
@@ -1936,6 +1957,13 @@
       "raw_dna_limitation": "Single raw-DNA variant status is insufficient for recessive MAP diagnosis.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs34612342 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the opposite strand, so the forward-strand allele counted is C",
       "clinical_semantics": {
         "condition_label": "MUTYH-associated polyposis",
         "interpretation_class": "susceptibility_context",
@@ -1996,6 +2024,13 @@
       "raw_dna_limitation": "Single raw-DNA variant status is insufficient for recessive MAP diagnosis.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs36053993 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "clinical_semantics": {
         "condition_label": "MUTYH-associated polyposis",
         "interpretation_class": "susceptibility_context",
@@ -2692,6 +2727,13 @@
       "raw_dna_limitation": "Effect size depends on ancestry, family history, pigmentation, nevi, and UV exposure.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs149617956 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NCBI ClinVar",
@@ -2734,6 +2776,13 @@
       "raw_dna_limitation": "Melanoma risk is strongly environmental. UV exposure and phenotype can dominate over single SNPs.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1805007 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "MC1R variants as predictors of red hair and pigmentation traits",
@@ -2776,6 +2825,13 @@
       "raw_dna_limitation": "Report as UV-sensitivity context, not as a stand-alone cancer finding.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1805008 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "MC1R variants as predictors of red hair and pigmentation traits",
@@ -2818,6 +2874,13 @@
       "raw_dna_limitation": "Single MC1R variants should be interpreted alongside phenotype and UV exposure.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1805009 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "MC1R variants as predictors of red hair and pigmentation traits",
@@ -3591,6 +3654,13 @@
       "raw_dna_limitation": "Risk interpretation depends on ancestry and family history; raw SNP calls should be clinically confirmed before medical action.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs138213197 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "NCBI ClinVar",
@@ -3809,6 +3879,13 @@
       "raw_dna_limitation": "This marker is most useful as exposure-behavior context, not as a direct cancer-predisposition diagnosis.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs16969968 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "CHRNA5 rs16969968 smoking/lung cancer GWAS context",
@@ -3850,6 +3927,13 @@
       "raw_dna_limitation": "This is a low-effect noncoding marker. Do not report it as high-stakes outside a PRS.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6983267 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide polygenic risk scores for colorectal cancer",
@@ -3891,6 +3975,13 @@
       "raw_dna_limitation": "Low-effect common marker; use only as part of calibrated PRS.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2981582 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "Population-specific validation of 77- and 313-variant breast cancer PRS",
@@ -3931,6 +4022,13 @@
       "raw_dna_limitation": "Use only as a tiny component of a calibrated PRS.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3803662 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "Population-specific validation of 77- and 313-variant breast cancer PRS",
@@ -3971,6 +4069,13 @@
       "raw_dna_limitation": "Low-effect common marker; do not overinterpret.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs889312 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "Population-specific validation of 77- and 313-variant breast cancer PRS",
@@ -4012,6 +4117,13 @@
       "raw_dna_limitation": "Low-effect common marker; use only as part of validated PRS.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10993994 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "Polygenic risk score for genetic evaluation of prostate cancer risk",
@@ -4308,6 +4420,13 @@
       "raw_dna_limitation": "Thiopurine dosing must follow clinical PGx phenotype assignment and treatment context.",
       "clinical_confirmation_required": true,
       "variant_type": "pharmacogenomic_snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs116855232 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "CPIC Guideline for thiopurines and TPMT/NUDT15",

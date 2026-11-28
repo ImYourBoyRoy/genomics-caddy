@@ -108,6 +108,31 @@ for (const fileName of fs.readdirSync(sourceDir).filter((name) => name.endsWith(
           errors.push(`${location}: missing string field ${field}`);
         }
       }
+      if (marker.expected_plus_alleles !== undefined) {
+        // A forward-strand allele set is what lets the engine score a marker, so it must be
+        // internally consistent: real bases, no repeats, tied to the effect allele, with provenance.
+        const where = `${location} ${marker.rsid || '(unknown)'}`;
+        const validBases = new Set(['A', 'C', 'G', 'T']);
+        const complementOf = { A: 'T', C: 'G', G: 'C', T: 'A' };
+        const alleleSet = marker.expected_plus_alleles;
+        if (!Array.isArray(alleleSet) || alleleSet.length < 2 || alleleSet.length > 4
+          || !alleleSet.every((base) => typeof base === 'string' && validBases.has(base))
+          || new Set(alleleSet).size !== alleleSet.length) {
+          errors.push(`${where}: expected_plus_alleles must be 2 to 4 distinct A/C/G/T bases`);
+        } else {
+          const effect = String(marker.effect_allele || '').trim().toUpperCase();
+          if (validBases.has(effect) && !alleleSet.includes(effect) && !alleleSet.includes(complementOf[effect])) {
+            errors.push(`${where}: effect_allele ${effect} is neither in expected_plus_alleles nor its complement`);
+          }
+          if (typeof marker.source_build !== 'string' || marker.source_build.trim() === '') {
+            errors.push(`${where}: expected_plus_alleles requires source_build`);
+          }
+          if (marker.allele_orientation_verified === true
+            && (typeof marker.orientation_source !== 'string' || marker.orientation_source.trim() === '')) {
+            errors.push(`${where}: allele_orientation_verified requires orientation_source provenance`);
+          }
+        }
+      }
       if (!allowedDirections.has(marker.effect_direction)) {
         errors.push(`${location} ${marker.rsid || '(unknown)'}: invalid effect_direction ${marker.effect_direction}`);
       }
@@ -821,6 +846,37 @@ for (const [resourceId, contract] of Object.entries(supportContracts)) {
       }
       for (const sourceId of condition.sources || []) {
         if (!sourceIds.has(sourceId)) errors.push(`${location}: sources references unknown source ${sourceId}`);
+      }
+      if (condition.cross_condition_links !== undefined) {
+        if (!Array.isArray(condition.cross_condition_links)) {
+          errors.push(`${location}: cross_condition_links must be an array when present`);
+        } else {
+          const linkIds = new Set();
+          for (const [linkIndex, link] of condition.cross_condition_links.entries()) {
+            const linkLocation = `${location} cross_condition_links entry ${linkIndex + 1}`;
+            for (const field of ['id', 'label', 'summary']) {
+              if (typeof link[field] !== 'string' || link[field].trim() === '') {
+                errors.push(`${linkLocation}: ${field} must be a non-empty string`);
+              }
+            }
+            if (linkIds.has(link.id)) errors.push(`${linkLocation}: duplicate id ${link.id}`);
+            linkIds.add(link.id);
+            if (!isStringArray(link.related_condition_ids) || link.related_condition_ids.length === 0) {
+              errors.push(`${linkLocation}: related_condition_ids must be a non-empty string array`);
+            }
+            for (const relatedId of link.related_condition_ids || []) {
+              if (relatedId === condition.id || !(resource.conditions || []).some((item) => item.id === relatedId)) {
+                errors.push(`${linkLocation}: related_condition_ids references unknown or self condition ${relatedId}`);
+              }
+            }
+            if (!isStringArray(link.sources) || link.sources.length === 0) {
+              errors.push(`${linkLocation}: sources must be a non-empty string array`);
+            }
+            for (const sourceId of link.sources || []) {
+              if (!sourceIds.has(sourceId)) errors.push(`${linkLocation}: sources references unknown source ${sourceId}`);
+            }
+          }
+        }
       }
     }
   }

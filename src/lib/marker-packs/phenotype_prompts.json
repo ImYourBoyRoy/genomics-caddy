@@ -1,7 +1,7 @@
 {
   "name": "Phenotype Prompt Library",
-  "version": "1.3.0",
-  "last_updated": "2026-09-25",
+  "version": "1.5.0",
+  "last_updated": "2026-11-22",
   "domains": [
     {
       "id": "allergy_atopy_mast_cell",
@@ -145,23 +145,22 @@
         "MC1R",
         "FLG panel",
         "psoriasis loci",
-        "hair-loss loci"
+        "acne and skin-barrier markers"
       ],
       "questions": [
-        "Sunburn tendency, freckling, mole history, eczema, psoriasis, acne, scarring, hair thinning?",
-        "Triggers: UV, foods, stress, infections, products, hormones?"
+        "Sunburn tendency, freckling, mole history, eczema, psoriasis, acne, or scarring?",
+        "Which skin exposures, products, infections, or symptoms are relevant to your question?"
       ],
       "red_flags": [
         "changing mole",
         "non-healing lesion",
-        "rapid hair loss",
-        "infected eczema"
+        "infected or rapidly worsening skin inflammation"
       ],
       "confirmations": [
         "dermatology exam",
         "skin checks",
         "photos over time",
-        "vitamin D/iron/thyroid context when relevant"
+        "clinician-directed testing when symptoms or history support it"
       ],
       "sources": [
         "hpo",
@@ -720,6 +719,117 @@
         "hpo",
         "phenotype_required",
         "clinical_confirmation_required"
+      ]
+    },
+    {
+      "id": "pregnancy_response_history",
+      "trigger": [
+        "pregnancy response",
+        "pregnancy nausea",
+        "hyperemesis",
+        "gestational diabetes",
+        "preeclampsia",
+        "gestational hypertension",
+        "postpartum depression",
+        "perinatal mood",
+        "postpartum psychosis"
+      ],
+      "questions": [
+        "Only if the person wants to share: what happened in each prior pregnancy, and at what gestational or postpartum timing? Keep each pregnancy separate; absence of a recorded symptom is not a negative history.",
+        "Was nausea/vomiting mild, persistent, or diagnosed as hyperemesis? Were fluids or food hard to keep down, was there weight loss/dehydration, urgent care, IV fluids, or hospitalization?",
+        "Was gestational diabetes diagnosed by prenatal testing? What were the screening/diagnostic results, treatment, and postpartum glucose follow-up?",
+        "Was gestational hypertension or preeclampsia diagnosed? Include onset, blood-pressure readings, urine/protein or other labs, severity, delivery timing, and postpartum blood pressure follow-up if known.",
+        "Were depression, anxiety, panic, intrusive thoughts, mania/hypomania, psychosis, or severe sleep disruption present during pregnancy or after birth? What screening and clinician assessment occurred, and what support felt helpful?",
+        "Which current medications, supplements, sleep changes, medical conditions, pregnancy stage, postpartum timing, feeding context, or care barriers may affect symptoms? Do not infer medication safety from DNA."
+      ],
+      "red_flags": [
+        "inability to keep fluids down, very little or dark urine, fainting, confusion, or persistent vomiting",
+        "severe or persistent headache, vision changes, upper abdominal/shoulder pain, shortness of breath, sudden face/hand swelling, or severe blood pressure elevation during or after pregnancy",
+        "suicidal thoughts, thoughts of harming someone, hallucinations, delusions, severe confusion, or markedly reduced need for sleep with escalating energy after birth"
+      ],
+      "confirmations": [
+        "obstetric assessment and measured hydration/weight/laboratory findings when vomiting is severe",
+        "standard prenatal glucose screening and follow-up after gestational diabetes",
+        "measured blood pressure and clinician-directed urine/blood tests for hypertensive symptoms",
+        "validated perinatal depression/anxiety screening plus clinical bipolar/psychosis assessment when indicated",
+        "review of prior pregnancy and postpartum medical records if the person consents"
+      ],
+      "sources": [
+        "acog_morning_sickness",
+        "acog_gestational_diabetes",
+        "acog_preeclampsia_hypertension",
+        "acog_perinatal_mental_health_screening",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "infectious_host_response",
+      "trigger": [
+        "Epstein-Barr virus (EBV)",
+        "mononucleosis",
+        "suspected EBV reactivation",
+        "unusually severe or persistent viral illness"
+      ],
+      "questions": [
+        "What was the clinical question: possible recent EBV infection, past exposure, persistent symptoms, a high viral-load result, or a diagnosed EBV-associated complication? These are different questions.",
+        "If available, what did the exact EBV laboratory report show for VCA IgM, VCA IgG, EBNA, EA, or quantitative PCR, and when was it collected relative to symptoms? High antibody levels alone do not prove active infection or reactivation.",
+        "Were symptoms and diagnosis confirmed by a clinician? Include duration, fever, swollen lymph nodes, sore throat, fatigue, liver/spleen findings, blood counts, and liver tests when known.",
+        "Has there been transplant or immunosuppressive treatment, known immune deficiency, recurrent severe infections, unusual lymphoproliferation, or a family history of severe infection? Share only if relevant and comfortable.",
+        "Any neurologic symptoms or clinician-diagnosed autoimmune condition? EBV association with MS and other diseases does not mean EBV or a human genetic marker diagnoses them."
+      ],
+      "red_flags": [
+        "difficulty breathing or swallowing, inability to maintain hydration, fainting, severe abdominal pain, jaundice, or rapidly worsening illness",
+        "persistent high fever, unusual bruising/bleeding, confusion, severe weakness, or worsening symptoms in an immunocompromised person",
+        "new vision loss, focal weakness, loss of coordination, or other acute neurologic changes"
+      ],
+      "confirmations": [
+        "clinician-directed EBV serology interpreted by illness timing",
+        "CBC and liver tests when clinically indicated",
+        "quantitative EBV PCR only when the clinical context warrants it, interpreted by the treating team",
+        "infectious-disease, hematology, immunology, or neurology review for severe, persistent, or complicated presentations",
+        "clinical-grade sequencing and genetic counseling only when phenotype/family history suggests an inborn error of immunity"
+      ],
+      "sources": [
+        "cdc_ebv_lab_testing",
+        "ebv_host_control_gwas_2026",
+        "ebv_ms_longitudinal_2022",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "congenital_conditions",
+      "trigger": [
+        "congenital disorder or anomaly",
+        "birth defect",
+        "family history of genetic condition",
+        "carrier screening",
+        "prenatal genetic screening or diagnosis"
+      ],
+      "questions": [
+        "Is the question about a condition diagnosed in the person, a family member, a known carrier result, a current pregnancy, or general family planning? Do not infer any of these from DNA.",
+        "What exact diagnosis and clinical laboratory report exist, including variant nomenclature, genome build, classification, test method, and whether deletions/duplications or chromosome changes were assessed?",
+        "What relevant family history is known across both sides of the family: affected relatives, specific diagnosis, age at onset, pregnancy losses, congenital anomalies, developmental differences, or known familial variants? Share only what is relevant and consented.",
+        "For pregnancy planning, has clinical carrier screening been offered and, if a carrier variant is found, has partner testing/genetic counseling been discussed? A consumer SNP file is not a comprehensive carrier screen.",
+        "If a pregnancy is current, which clinician-directed screening or diagnostic tests were offered or completed? Screening estimates chance; diagnostic testing and fetal imaging answer different questions."
+      ],
+      "red_flags": [
+        "a clinician-identified fetal structural anomaly or abnormal prenatal screening result awaiting follow-up",
+        "a child with multiple congenital anomalies, unexplained developmental delay/intellectual disability, or a suspected rare genetic syndrome",
+        "a confirmed pathogenic/likely pathogenic result or strong family history needing clinical confirmation or time-sensitive reproductive counseling"
+      ],
+      "confirmations": [
+        "review of the original medical and laboratory records",
+        "clinical genetics or genetic-counselor assessment of personal and three-generation family history",
+        "condition-specific clinical testing selected by the genetics/obstetric team (for example, carrier testing, chromosomal testing, targeted sequencing, microarray, or exome/genome sequencing)",
+        "standard prenatal screening, diagnostic testing, ultrasound, and newborn screening as clinically appropriate"
+      ],
+      "sources": [
+        "cdc_genetic_testing",
+        "medlineplus_dtc_results",
+        "acmg_carrier_screening_2021",
+        "acog_carrier_screening",
+        "acog_current_prenatal_testing",
+        "phenotype_required"
       ]
     }
   ]

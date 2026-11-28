@@ -1,7 +1,7 @@
 {
   "name": "Plain-English Marker Translations",
-  "version": "1.9.1",
-  "last_updated": "2026-11-05",
+  "version": "1.10.0",
+  "last_updated": "2026-11-24",
   "type": "layperson_translation_resource",
   "purpose": "Provide short, plain-English impact and meaning text for curated marker IDs without changing evidence strength or claim boundaries.",
   "do_not_claim": [
@@ -15,7 +15,10 @@
   "identifier_templates": [
     {
       "id": "clinical_interpretation_route",
-      "variant_types": ["guardrail", "no_claim_guardrail"],
+      "variant_types": [
+        "guardrail",
+        "no_claim_guardrail"
+      ],
       "simpleImpact": "Clinical interpretation route",
       "simpleMeaning": "This entry marks the {name} route used to interpret related DNA findings. It is most useful when the related health question or symptom is present.",
       "plainTitle": "Clinical interpretation route",
@@ -26,7 +29,12 @@
     },
     {
       "id": "clinical_gene_panel",
-      "variant_types": ["gene_panel", "syndrome_panel", "copy_number_variant_panel", "pharmacogenomic_panel"],
+      "variant_types": [
+        "gene_panel",
+        "syndrome_panel",
+        "copy_number_variant_panel",
+        "pharmacogenomic_panel"
+      ],
       "simpleImpact": "Clinical gene-panel signal",
       "simpleMeaning": "This result relates to the {name} pathway and is designed to answer a focused clinical question. Its value comes from matching it to the relevant symptoms, family history, medication, or screening question.",
       "plainTitle": "Clinical gene-panel signal",
@@ -37,7 +45,14 @@
     },
     {
       "id": "polygenic_research_module",
-      "variant_types": ["polygenic_panel", "polygenic_trait", "prs_module", "prs_panel", "research_panel", "pathway_panel"],
+      "variant_types": [
+        "polygenic_panel",
+        "polygenic_trait",
+        "prs_module",
+        "prs_panel",
+        "research_panel",
+        "pathway_panel"
+      ],
       "simpleImpact": "Polygenic research signal",
       "simpleMeaning": "This result summarizes a group of variants studied together for {name}. Use it as background alongside the matching trait, family history, measured health data, and lifestyle factors.",
       "plainTitle": "Polygenic research signal",
@@ -48,7 +63,10 @@
     },
     {
       "id": "hla_clinical_context",
-      "variant_types": ["hla_panel", "hla_allele"],
+      "variant_types": [
+        "hla_panel",
+        "hla_allele"
+      ],
       "simpleImpact": "HLA-related clinical signal",
       "simpleMeaning": "This result relates to {name}, an HLA-associated compatibility or medication-safety pathway. Its importance depends on the exact HLA result and the specific clinical question.",
       "plainTitle": "HLA-related clinical signal",
@@ -59,7 +77,10 @@
     },
     {
       "id": "copy_number_context",
-      "variant_types": ["copy_number_variant", "cnv"],
+      "variant_types": [
+        "copy_number_variant",
+        "cnv"
+      ],
       "simpleImpact": "Copy-number context signal",
       "simpleMeaning": "This result relates to {name}, a copy-number pathway that ordinary SNP data may not resolve. Copy-number status can change how some genes or medicines are interpreted.",
       "plainTitle": "Copy-number context signal",
@@ -70,7 +91,12 @@
     },
     {
       "id": "repeat_length_context",
-      "variant_types": ["vntr", "str_repeat", "repeat", "microsatellite"],
+      "variant_types": [
+        "vntr",
+        "str_repeat",
+        "repeat",
+        "microsatellite"
+      ],
       "simpleImpact": "Repeat-length signal",
       "simpleMeaning": "This result relates to {name}, a repeat-length marker that requires the right assay and interpretation. Repeat number can matter differently from an ordinary SNP call.",
       "plainTitle": "Repeat-length signal",
@@ -81,7 +107,9 @@
     },
     {
       "id": "rare_variant_route",
-      "variant_types": ["rare_variant"],
+      "variant_types": [
+        "rare_variant"
+      ],
       "simpleImpact": "Rare-variant clinical route",
       "simpleMeaning": "This result relates to {name}, a rare-variant pathway with potential clinical significance. Confirmation and the surrounding clinical picture determine whether it matters.",
       "plainTitle": "Rare-variant clinical route",
@@ -92,7 +120,9 @@
     },
     {
       "id": "research_locus",
-      "variant_types": ["locus"],
+      "variant_types": [
+        "locus"
+      ],
       "simpleImpact": "Research-locus signal",
       "simpleMeaning": "This result marks the {name} region, which has been studied in relation to a health or behavioral trait. Use it as a research signal alongside lived experience and relevant testing.",
       "plainTitle": "Research-locus signal",
@@ -103,7 +133,9 @@
     },
     {
       "id": "clinical_overlay",
-      "variant_types": ["clinical_overlay"],
+      "variant_types": [
+        "clinical_overlay"
+      ],
       "simpleImpact": "Clinical context overlay",
       "simpleMeaning": "This result adds the {name} clinical context to the report. It organizes a question that is answered with history, symptoms, labs, or imaging.",
       "plainTitle": "Clinical context overlay",
@@ -114,7 +146,9 @@
     },
     {
       "id": "evidence_gap",
-      "variant_types": ["research_gap"],
+      "variant_types": [
+        "research_gap"
+      ],
       "simpleImpact": "Evidence-gap note",
       "simpleMeaning": "This entry records the {name} evidence gap. It helps show where current DNA data does not provide a useful individual prediction.",
       "plainTitle": "Evidence-gap note",
@@ -125,7 +159,11 @@
     },
     {
       "id": "focused_variant_context",
-      "variant_types": ["variant_panel", "snp", "indel"],
+      "variant_types": [
+        "variant_panel",
+        "snp",
+        "indel"
+      ],
       "simpleImpact": "Focused DNA context signal",
       "simpleMeaning": "This result relates to {name}, a focused DNA signal in the report. It is most useful alongside the related trait, symptom pattern, or measured data.",
       "plainTitle": "Focused DNA context signal",
@@ -1081,10 +1119,10 @@
     {
       "rsid": "rs10830963",
       "simpleImpact": "Altered sugar control in the morning (MTNR1B gene)",
-      "simpleMeaning": "This MTNR1B marker has been associated with fasting-glucose and glucose-timing traits. It does not measure melatonin or insulin release; sleep timing, meals, medicines, and glucose testing provide the useful context.",
+      "simpleMeaning": "This MTNR1B marker is linked to fasting-glucose traits, and a large 2026 study found pregnancy-amplified effects at this gene. It does not diagnose gestational diabetes or measure glucose; routine prenatal testing and clinical history matter.",
       "plainTitle": "Altered sugar control in the morning",
-      "signal": "This MTNR1B marker has been associated with fasting-glucose and glucose-timing traits.",
-      "whyItMatters": "It does not measure melatonin or insulin release; sleep timing, meals, medicines, and glucose testing provide the useful context.",
+      "signal": "This MTNR1B marker is linked to fasting-glucose traits; a large study also reported pregnancy-amplified effects at this gene.",
+      "whyItMatters": "It does not diagnose gestational diabetes or measure glucose; routine prenatal testing and clinical history matter.",
       "reviewAction": "Compare this signal with the relevant measurements and health history.",
       "evidenceLabel": "Research context"
     },
@@ -2624,6 +2662,167 @@
       "whyItMatters": "It is a small-effect association, not a diagnosis or a personal event prediction; blood pressure, lipids, smoking, diabetes, family history, and clinical care matter more.",
       "reviewAction": "If this pathway is relevant, review the complete clinical result with your clinician or pharmacist.",
       "evidenceLabel": "Clinical review route"
+    },
+    {
+      "rsid": "rs1058587",
+      "simpleImpact": "GDF15 hyperemesis gravidarum research association",
+      "simpleMeaning": "The C allele at this GDF15 marker has been associated with severe pregnancy nausea and vomiting in population studies. Maternal and fetal effects can differ; this result cannot predict an individual pregnancy or its severity.",
+      "plainTitle": "pregnancy nausea research association",
+      "signal": "This GDF15 variant has been associated with hyperemesis gravidarum in population studies.",
+      "whyItMatters": "It is not a personal forecast, and pregnancy-related symptoms need clinical assessment.",
+      "reviewAction": "If relevant, compare with the person’s own prior pregnancy history and discuss severe symptoms with obstetric care.",
+      "evidenceLabel": "Research context"
+    },
+    {
+      "rsid": "rs7318880",
+      "simpleImpact": "FLT1 preeclampsia research association",
+      "simpleMeaning": "This FLT1 lead variant was associated with preeclampsia in a large population study. One common marker cannot predict an individual pregnancy; measured blood pressure, symptoms, and prenatal care matter.",
+      "plainTitle": "hypertensive pregnancy research association",
+      "signal": "This FLT1 variant was associated with preeclampsia in a large population study.",
+      "whyItMatters": "It does not predict an individual outcome or replace blood-pressure monitoring.",
+      "reviewAction": "Use symptoms, prior pregnancy history, and measured blood pressure with an obstetric clinician.",
+      "evidenceLabel": "Research context"
+    },
+    {
+      "rsid": "rs16998073",
+      "simpleImpact": "FGF5 hypertensive pregnancy research association",
+      "simpleMeaning": "This FGF5 lead variant showed a small population association with preeclampsia and gestational hypertension. It cannot predict an individual pregnancy; measured blood pressure and clinical history are more useful.",
+      "plainTitle": "hypertensive pregnancy research association",
+      "signal": "This FGF5 variant showed a small population association with hypertensive pregnancy conditions.",
+      "whyItMatters": "One marker is not a clinical test or risk score.",
+      "reviewAction": "Use measured blood pressure, symptoms, and obstetric history with a clinician.",
+      "evidenceLabel": "Research context"
+    },
+    {
+      "rsid": "rs6152",
+      "simpleImpact": "AR androgenetic-alopecia research marker",
+      "simpleMeaning": "This marker was associated with hair loss in a small candidate-gene meta-analysis, but the broader evidence is controversial. It cannot tell whether you will lose hair or which treatment would work.",
+      "plainTitle": "AR androgenetic-alopecia research marker",
+      "signal": "This marker was associated with hair loss in a small candidate-gene meta-analysis, but the broader evidence is controversial.",
+      "whyItMatters": "This is a population-level research association; it does not diagnose a condition or select care.",
+      "reviewAction": "If hair loss or scalp symptoms are present, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Hair-trait research context"
+    },
+    {
+      "rsid": "rs1385699",
+      "simpleImpact": "EDA2R pattern-hair-loss research marker",
+      "simpleMeaning": "This Xq12 marker has been studied in pattern hair loss. Effects vary by population, and the result does not identify sex, hormone levels, hair-loss type, or a personal outcome.",
+      "plainTitle": "EDA2R pattern-hair-loss research marker",
+      "signal": "This Xq12 marker has been studied in pattern hair loss.",
+      "whyItMatters": "This is a population-level research association; it does not diagnose a condition or select care.",
+      "reviewAction": "If hair loss or scalp symptoms are present, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Hair-trait research context"
+    },
+    {
+      "rsid": "rs1160312",
+      "simpleImpact": "20p11.22 pattern-hair-loss research marker",
+      "simpleMeaning": "The A allele was associated with androgenetic hair loss in several European-ancestry cohorts. Hair loss depends on many genes and non-genetic factors, so this one marker is not a prediction or diagnosis.",
+      "plainTitle": "20p11.22 pattern-hair-loss research marker",
+      "signal": "The A allele was associated with androgenetic hair loss in several European-ancestry cohorts.",
+      "whyItMatters": "This is a population-level research association; it does not diagnose a condition or select care.",
+      "reviewAction": "If hair loss or scalp symptoms are present, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Hair-trait research context"
+    },
+    {
+      "rsid": "rs7349332",
+      "simpleImpact": "WNT10A hair-loss research marker",
+      "simpleMeaning": "This marker has been reported in androgenetic hair-loss research. A separate allele at this multi-allelic site has been studied for hair shape; the two traits must not be mixed into one prediction.",
+      "plainTitle": "WNT10A hair-loss research marker",
+      "signal": "This marker has been reported in androgenetic hair-loss research.",
+      "whyItMatters": "This is a population-level research association; it does not diagnose a condition or select care.",
+      "reviewAction": "If hair loss or scalp symptoms are present, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Hair-trait research context"
+    },
+    {
+      "rsid": "rs12203592",
+      "simpleImpact": "IRF4 pigmentation marker with uncertain greying context",
+      "simpleMeaning": "This IRF4 marker is associated with pigmentation in some populations. One study linked it to hair greying, but follow-up was inconsistent; it cannot predict whether or when hair will turn grey.",
+      "plainTitle": "IRF4 pigmentation marker with uncertain greying context",
+      "signal": "This IRF4 marker is associated with pigmentation in some populations.",
+      "whyItMatters": "This is a population-level research association; it does not diagnose a condition or select care.",
+      "reviewAction": "If hair loss or scalp symptoms are present, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Hair-trait research context"
+    },
+    {
+      "rsid": "rs2814331",
+      "simpleImpact": "GRID1 balding research marker",
+      "simpleMeaning": "This allele was associated with a measured balding trait in one admixed Latin American study, with a direction that does not support a simple personal risk label. It needs replication.",
+      "plainTitle": "GRID1 balding research marker",
+      "signal": "This allele was associated with a measured balding trait in one admixed Latin American study, with a direction that does not support a simple personal risk label.",
+      "whyItMatters": "This is a population-level research association; it does not diagnose a condition or select care.",
+      "reviewAction": "If hair loss or scalp symptoms are present, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Hair-trait research context"
+    },
+    {
+      "rsid": "rs11803731",
+      "simpleImpact": "TCHH hair-shape association marker",
+      "simpleMeaning": "TCHH rs11803731 has been associated with straight-hair morphology in European-ancestry studies. It does not measure your hair texture, thickness, density, or health.",
+      "plainTitle": "TCHH hair-shape association marker",
+      "signal": "TCHH rs11803731 has been associated with straight-hair morphology in European-ancestry studies.",
+      "whyItMatters": "This is a population-level research association; it does not diagnose a condition or select care.",
+      "reviewAction": "If hair loss or scalp symptoms are present, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Hair-trait research context"
+    },
+    {
+      "rsid": "rs3827760",
+      "simpleImpact": "EDAR hair-shaft and tooth-morphology marker",
+      "simpleMeaning": "EDAR rs3827760 has been associated with straighter hair and larger hair-shaft cross-sectional area in some East Asian studies, plus separate tooth-morphology traits. These are normal population trends, not a hair-loss diagnosis or density measurement.",
+      "plainTitle": "EDAR hair-shaft and tooth-morphology marker",
+      "signal": "EDAR rs3827760 has been associated with straighter hair and larger hair-shaft cross-sectional area in some East Asian studies, plus separate tooth-morphology traits.",
+      "whyItMatters": "This is a population-level research association; it does not diagnose a condition or select care.",
+      "reviewAction": "If hair loss or scalp symptoms are present, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Hair-trait research context"
+    },
+    {
+      "rsid": "rs11150606",
+      "simpleImpact": "PRSS53 hair-shape association marker",
+      "simpleMeaning": "PRSS53 rs11150606 has been associated with hair-shaft shape in population studies. The reported direction varies by cohort and trait definition, so it does not classify an individual’s hair.",
+      "plainTitle": "PRSS53 hair-shape association marker",
+      "signal": "PRSS53 rs11150606 has been associated with hair-shaft shape in population studies.",
+      "whyItMatters": "This is a population-level research association; it does not diagnose a condition or select care.",
+      "reviewAction": "If hair loss or scalp symptoms are present, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Hair-trait research context"
+    },
+    {
+      "rsid": "rs1268789",
+      "simpleImpact": "FRAS1 hair-shape association marker",
+      "simpleMeaning": "FRAS1 rs1268789-G was associated with straight-hair morphology in European replication work. It is one small population signal, not a personal hair prediction.",
+      "plainTitle": "FRAS1 hair-shape association marker",
+      "signal": "FRAS1 rs1268789-G was associated with straight-hair morphology in European replication work.",
+      "whyItMatters": "This is a population-level research association; it does not diagnose a condition or select care.",
+      "reviewAction": "If hair loss or scalp symptoms are present, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Hair-trait research context"
+    },
+    {
+      "rsid": "rs11940736",
+      "simpleImpact": "SPRY1-region hair-density research marker",
+      "simpleMeaning": "A 2025 East Asian study associated this allele with more hairs per follicular unit. This early population result does not measure your hair or predict hair loss.",
+      "plainTitle": "SPRY1-region hair-density research marker",
+      "signal": "A 2025 East Asian study associated this allele with more hairs per follicular unit.",
+      "whyItMatters": "This is a population-level research association; it does not diagnose a condition or select care.",
+      "reviewAction": "If hair loss or scalp symptoms are present, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Hair-trait research context"
+    },
+    {
+      "rsid": "rs3771033",
+      "simpleImpact": "NRP2 hair-density research marker",
+      "simpleMeaning": "A 2025 East Asian study associated this allele with higher follicular-unit density. A separate exploratory medicine interaction is not validated and cannot guide treatment or dose.",
+      "plainTitle": "NRP2 hair-density research marker",
+      "signal": "A 2025 East Asian study associated this allele with higher follicular-unit density.",
+      "whyItMatters": "This is a population-level research association; it does not diagnose a condition or select care.",
+      "reviewAction": "If hair loss or scalp symptoms are present, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Hair-trait research context"
+    },
+    {
+      "rsid": "rs2279343",
+      "simpleImpact": "CYP2B6 — one sertraline-processing component",
+      "simpleMeaning": "This is one of two DNA changes used to describe CYP2B6 types *4 and *6. A full clinical result can affect how some medicines, including sertraline, are processed, but this one change cannot show the full result or predict a side effect.",
+      "simpleNextStep": "If a medicine caused a side effect, tell the prescriber the medicine, dose, and timing; do not change medicine based on this marker.",
+      "plainTitle": "CYP2B6 — one sertraline-processing component",
+      "signal": "This marker contributes to a CYP2B6 type; another DNA change on the same chromosome copy is also needed to call *6.",
+      "whyItMatters": "A complete clinical CYP2B6 result may help explain medicine levels. This marker alone cannot show which copy carries which change, or predict a side effect.",
+      "reviewAction": "Discuss prior medicine effects with the prescriber; do not change a medicine based on this marker.",
+      "evidenceLabel": "Clinical review route"
     }
   ],
   "translation_groups": [
@@ -3015,7 +3214,6 @@
         "rs16891982",
         "rs12913832",
         "rs1129038",
-        "rs12203592",
         "rs6059655",
         "rs1042602",
         "rs1393350",
@@ -3025,12 +3223,7 @@
         "rs4085613",
         "rs17728338",
         "rs610604",
-        "rs11568818",
-        "rs6152",
-        "rs1385699",
-        "rs1160312",
-        "rs7349332",
-        "rs12350739"
+        "rs11568818"
       ],
       "simpleImpact": "Skin, hair, and pigmentation signal",
       "simpleMeaning": "Your result adds context for pigmentation, skin, hair, or related traits. It is most useful alongside your observed traits and skin history.",
@@ -3173,8 +3366,7 @@
         "rs11362",
         "rs1800587",
         "rs35874116",
-        "rs307355",
-        "rs3827760"
+        "rs307355"
       ],
       "simpleImpact": "Oral-health signal",
       "simpleMeaning": "Your result adds context for teeth, enamel, gums, or taste. It is most useful alongside dental history, hygiene, diet, and examination.",
@@ -3206,6 +3398,66 @@
       "signal": "Your result adds context for aging biology, inflammation, cell maintenance, or resilience.",
       "whyItMatters": "It is most useful alongside family history and measurable health factors.",
       "reviewAction": "Compare this signal with relevant symptoms, measurements, and health history.",
+      "evidenceLabel": "Research context"
+    },
+    {
+      "id": "glp1_response_research",
+      "rsids": [
+        "rs10305420",
+        "rs9357296",
+        "rs11760106",
+        "rs1800437"
+      ],
+      "simpleImpact": "Early research on weight-loss medicine response",
+      "simpleMeaning": "A few recent studies linked this DNA change to how some people respond to, or tolerate, GLP-1 and related weight-loss medicines. These are early group-level findings and cannot predict how you will respond or whether you will have side effects.",
+      "simpleNextStep": "If you take or are considering one of these medicines, decide with your prescriber using your own history and how you feel on it.",
+      "plainTitle": "Early research on weight-loss medicine response",
+      "signal": "Early studies link this DNA change to average response or side effects on certain medicines.",
+      "whyItMatters": "Group averages do not tell you what will happen for you. Your own response, dose, and health history matter far more.",
+      "reviewAction": "Do not start, stop, or change a medicine based on this marker; discuss any side effects with your prescriber.",
+      "evidenceLabel": "Research context"
+    },
+    {
+      "id": "bpd_gwas_research",
+      "rsids": [
+        "rs2143288",
+        "rs9970854",
+        "rs12466671",
+        "rs6549383",
+        "rs2135029",
+        "rs4727799",
+        "rs10953781",
+        "rs73581580",
+        "rs7304862",
+        "rs7210027",
+        "rs5944622"
+      ],
+      "simpleImpact": "Research-only locus linked to bipolar disorder in large groups",
+      "simpleMeaning": "Large research studies found that this common region of DNA differs slightly between groups of people with and without bipolar disorder. Most people carry one version or the other. It cannot show whether you have, or will develop, any mood condition.",
+      "simpleNextStep": "If mood changes concern you, talk with a clinician about your symptoms and history; this marker does not help with that decision.",
+      "plainTitle": "Research-only locus linked to bipolar disorder in large groups",
+      "signal": "A common region of DNA that differs slightly between groups in large research studies.",
+      "whyItMatters": "It is a population-level research signal, not a test. It does not diagnose, predict, or rule out a mood condition.",
+      "reviewAction": "Do not use this marker to make a mental-health or treatment decision.",
+      "evidenceLabel": "Research context"
+    },
+    {
+      "id": "premenstrual_postpartum_research",
+      "rsids": [
+        "rs758170",
+        "rs358651",
+        "rs7338841",
+        "rs358673",
+        "rs9540745",
+        "rs4884671"
+      ],
+      "simpleImpact": "Research-only locus studied for premenstrual and postpartum mood symptoms",
+      "simpleMeaning": "Recent research studied this region of DNA in groups of people with premenstrual or postpartum mood symptoms. It is a hypothesis-generating group-level finding and cannot show whether you have or will develop either condition.",
+      "simpleNextStep": "If cycle-related or postpartum mood symptoms affect you, track them and talk with a clinician; this marker does not help with that decision.",
+      "plainTitle": "Research-only locus studied for premenstrual and postpartum mood symptoms",
+      "signal": "A DNA region examined in research on premenstrual and postpartum mood symptoms.",
+      "whyItMatters": "It is a population-level research signal, not a test. It does not diagnose, predict, or rule out any condition.",
+      "reviewAction": "Do not use this marker to make a mental-health or treatment decision.",
       "evidenceLabel": "Research context"
     }
   ]

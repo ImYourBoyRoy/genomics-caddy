@@ -45,12 +45,13 @@
     },
     {
       "rsid": "rs2476601",
+      "effect_magnitude": "large",
       "gene": "PTPN22",
       "variant_name": "Arg620Trp",
       "effect_allele": "T",
       "impact": "Broad autoimmunity risk modifier",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "PTPN22 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "PTPN22 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context. A 2026 whole-genome sequencing study also reported this locus in a GWAS of EBV read detection in blood, a proxy for higher viral load during persistent infection. This is cross-trait population research; the phenotype is not EBV infection status, symptomatic reactivation, or a clinical test, and the finding does not establish a personal immune response.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -63,9 +64,16 @@
         "specialist review"
       ],
       "effect_direction": "context_dependent",
-      "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
+      "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history. EBV-read associations came from sequencing-based viral-read detection in biobanks, not consumer arrays; study allele/build orientation and phenotype cannot be transferred into an individual EBV result.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2476601 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -82,6 +90,14 @@
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
           "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+        },
+        {
+          "name": "Host control of persistent Epstein-Barr virus infection",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13171444/",
+          "accessed": "2026-11-22",
+          "evidence_type": "Peer-reviewed population-scale whole-genome sequencing GWAS",
+          "conflict_of_interest": "See publisher or agency disclosures.",
+          "notes": "Reported common-variant associations with EBV reads detected in blood, a viral-load proxy in persistent infection. This does not test serostatus, infection, reactivation, or clinical disease; no consumer-array model is implemented."
         }
       ]
     },
@@ -92,7 +108,7 @@
       "effect_allele": "G",
       "impact": "T-cell checkpoint autoimmune context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "CTLA4 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "CTLA4 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context. A 2026 whole-genome sequencing study also reported this locus in a GWAS of EBV read detection in blood, a proxy for higher viral load during persistent infection. This is cross-trait population research; the phenotype is not EBV infection status, symptomatic reactivation, or a clinical test, and the finding does not establish a personal immune response.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -105,9 +121,16 @@
         "specialist review"
       ],
       "effect_direction": "context_dependent",
-      "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
+      "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history. EBV-read associations came from sequencing-based viral-read detection in biobanks, not consumer arrays; study allele/build orientation and phenotype cannot be transferred into an individual EBV result.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs231775 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -124,6 +147,14 @@
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
           "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+        },
+        {
+          "name": "Host control of persistent Epstein-Barr virus infection",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13171444/",
+          "accessed": "2026-11-22",
+          "evidence_type": "Peer-reviewed population-scale whole-genome sequencing GWAS",
+          "conflict_of_interest": "See publisher or agency disclosures.",
+          "notes": "Reported common-variant associations with EBV reads detected in blood, a viral-load proxy in persistent infection. This does not test serostatus, infection, reactivation, or clinical disease; no consumer-array model is implemented."
         }
       ]
     },
@@ -150,6 +181,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3087243 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -192,6 +230,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1883832 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -234,6 +279,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2104286 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -276,6 +328,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs61839660 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -318,6 +377,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs11209026 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -360,6 +426,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2201841 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -402,6 +475,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2066844 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -444,6 +524,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2241880 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -486,6 +573,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1990760 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -528,6 +622,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7574865 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -612,6 +713,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2304256 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -654,6 +762,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs34536443 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -696,6 +811,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6920220 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -738,6 +860,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2230926 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -780,6 +909,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800629 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -822,6 +958,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800795 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -864,6 +1007,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3024505 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -906,6 +1056,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs9273363 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -948,6 +1105,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2187668 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1032,6 +1196,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs660895 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1074,6 +1245,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3135388 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1116,6 +1294,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2395029 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1158,6 +1343,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs11650354 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1200,6 +1392,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs12191877 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1242,6 +1441,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1143679 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1284,6 +1490,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2233287 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1326,6 +1539,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10516487 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1368,6 +1588,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs13277113 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1410,6 +1637,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs548234 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the opposite strand, so the forward-strand allele counted is C",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1567,6 +1801,58 @@
           "evidence_type": "Clinical genetics review resource",
           "conflict_of_interest": "NCBI Bookshelf clinical review resource",
           "notes": "Use for monogenic disease clinical context, inheritance, testing limits, and management overview."
+        }
+      ]
+    },
+    {
+      "rsid": "PANEL_EBV_HOST_CONTROL_RESEARCH_CONTEXT",
+      "gene": "HLA / PTPN22 / CTLA4 / additional loci",
+      "variant_name": "EBV host-control whole-genome research context",
+      "effect_allele": "N/A",
+      "impact": "Population research on host genetics and EBV read-level viral-load proxy",
+      "evidence_tier": "D_research_only",
+      "interpretation": "A 2026 study of sequencing-derived EBV reads found a polygenic host-control signal, including many HLA alleles and 27 non-MHC regions. It studied EBV read detection in blood as a proxy for viral load during persistent infection; this is not a test for whether someone has EBV, mono, reactivation, chronic active EBV, or an EBV-related complication. Consumer SNP arrays do not supply the sequencing-based viral-read phenotype or the study’s whole-genome/HLA model.",
+      "do_not_claim": [
+        "EBV infection, serostatus, mono, or reactivation",
+        "chronic fatigue syndrome caused by EBV",
+        "immune competence or viral control",
+        "multiple sclerosis or an EBV-associated cancer diagnosis",
+        "clinical prediction from the published GWAS or a partial SNP overlap"
+      ],
+      "confirm_with": [
+        "clinically interpreted EBV serology when indicated",
+        "quantitative EBV PCR or specialist-directed testing only for the appropriate clinical question",
+        "clinical immune evaluation for unusually severe or persistent EBV disease or recurrent serious infections",
+        "neurology/hematology/infectious-disease assessment for relevant symptoms"
+      ],
+      "effect_direction": "context_dependent",
+      "raw_dna_limitation": "The 2026 host-control phenotype was based on viral sequence reads from whole-genome sequencing and a polygenic model, not a human SNP-array call. EBV is a human virus; host DNA cannot establish infection or its current activity. The high prevalence of past infection also makes positive antibody history common and not equivalent to active disease.",
+      "clinical_confirmation_required": true,
+      "variant_type": "research_panel",
+      "sources": [
+        {
+          "name": "Host control of persistent Epstein-Barr virus infection",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13171444/",
+          "accessed": "2026-11-22",
+          "evidence_type": "Peer-reviewed population-scale whole-genome sequencing GWAS",
+          "conflict_of_interest": "See publisher or agency disclosures.",
+          "notes": "UK Biobank and All of Us data; EBV read detection served as a blood viral-load proxy. HLA and non-MHC associations were population-level and not a validated consumer-array diagnostic or risk test."
+        },
+        {
+          "name": "CDC: Laboratory Testing for Epstein-Barr Virus",
+          "url": "https://www.cdc.gov/epstein-barr/php/laboratories/",
+          "accessed": "2026-11-22",
+          "evidence_type": "U.S. CDC diagnostic guidance",
+          "conflict_of_interest": "See publisher or agency disclosures.",
+          "notes": "Serology can distinguish susceptibility, recent primary infection, and past infection; high antibody levels can persist and do not alone prove reactivation."
+        },
+        {
+          "name": "Longitudinal analysis reveals high prevalence of Epstein-Barr virus associated with multiple sclerosis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35025605/",
+          "accessed": "2026-11-22",
+          "evidence_type": "Peer-reviewed prospective longitudinal study",
+          "conflict_of_interest": "See publisher or agency disclosures.",
+          "notes": "Supports an epidemiologic EBV-MS connection; neither EBV nor MS status is determined from common host SNPs."
         }
       ]
     }

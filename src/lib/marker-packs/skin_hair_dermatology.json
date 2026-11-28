@@ -8,11 +8,13 @@
       "effect_allele": "N/A",
       "impact": "Prevents dermatology overcalling",
       "evidence_tier": "A_clinical_guardrail",
-      "interpretation": "DNA can provide limited risk context for some skin traits, but it cannot identify a makeup, skincare, or fragrance allergen or predict an individual product reaction. Acne caused by pore-clogging products (acne cosmetica), allergic contact dermatitis, irritation, and rosacea flares are different problems; assess symptoms and exposures. Alcohol-related flushing after drinking is separate from irritation after a topical product. Patch testing by a clinician can help identify allergic contact dermatitis.",
+      "interpretation": "DNA can provide limited research context for some skin and hair traits, but it cannot identify a makeup, skincare, or fragrance allergen, predict an individual product reaction, or diagnose a scalp condition. Scalp dryness, oiliness, flakes, and itch have overlapping causes such as dry skin, product irritation/residue, dandruff or seborrheic dermatitis, psoriasis, eczema, and scalp infection; symptoms and examination distinguish them. Acne cosmetica, allergic contact dermatitis, irritation, and rosacea flares are also different problems. Alcohol-related flushing after drinking is separate from irritation after a topical product. Patch testing by a clinician can help identify allergic contact dermatitis.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
         "hair-loss certainty",
+        "scalp dryness, oiliness, dandruff, seborrheic dermatitis, fungal infection, or scalp irritation from DNA",
+        "a beard, body-hair, or hirsutism prediction from scalp-hair markers",
         "a specific cosmetic or skincare allergy",
         "topical alcohol sensitivity or alcohol-caused acne",
         "product-triggered rosacea or acne from genotype"
@@ -22,10 +24,11 @@
         "skin phenotype",
         "family history",
         "sun exposure and product exposure history",
+        "scalp/hair symptom pattern and timing; clinician assessment for persistent, severe, painful, infectious, or scarring symptoms",
         "clinician-directed patch testing when contact allergy is suspected"
       ],
       "effect_direction": "context_dependent",
-      "raw_dna_limitation": "Consumer DNA cannot identify the ingredient causing an individual rash, irritation, acne cosmetica, or rosacea flare. Product history and symptoms matter; suspected allergic contact dermatitis may need clinician-directed patch testing.",
+      "raw_dna_limitation": "Consumer DNA cannot identify the ingredient causing an individual rash or product reaction, or tell whether scalp flakes are from dryness, seborrheic dermatitis, psoriasis, eczema, or infection. Product history, symptom pattern, and examination matter; suspected allergic contact dermatitis may need clinician-directed patch testing. Hair-trait variants do not diagnose scalp disease or predict beard/body-hair pattern.",
       "clinical_confirmation_required": true,
       "variant_type": "guardrail",
       "sources": [
@@ -68,6 +71,22 @@
           "evidence_type": "Dermatology clinical guidance",
           "conflict_of_interest": "Professional dermatology organization",
           "notes": "Alcohol, some cosmetics, and some skin or hair products can trigger flares in some people with rosacea; triggers differ by person."
+        },
+        {
+          "name": "American Academy of Dermatology: Is your dry scalp something more serious?",
+          "url": "https://www.aad.org/public/everyday-care/hair-scalp-care/scalp/dry-scalp-conditions",
+          "accessed": "2026-11-24",
+          "evidence_type": "Professional dermatology patient guidance",
+          "conflict_of_interest": "American Academy of Dermatology patient guidance",
+          "notes": "Dry scalp and dandruff overlap; psoriasis, eczema, product irritation, and tinea capitis can also produce scale or itch. Scaly patches with broken hairs or hair loss need clinician attention."
+        },
+        {
+          "name": "American Academy of Dermatology: How to treat dandruff",
+          "url": "https://www.aad.org/public/everyday-care/hair-scalp-care/scalp/treat-dandruff",
+          "accessed": "2026-11-24",
+          "evidence_type": "Professional dermatology patient guidance",
+          "conflict_of_interest": "American Academy of Dermatology patient guidance",
+          "notes": "Dandruff can relate to several factors, including oily skin and hair-care habits. Product selection and frequency should account for scalp symptoms, hair texture, and tolerance; persistent or severe symptoms warrant dermatology review."
         }
       ]
     },
@@ -94,7 +113,11 @@
       "clinical_confirmation_required": false,
       "variant_type": "snp",
       "source_build": "GRCh37",
-      "expected_plus_alleles": ["C", "A", "T"],
+      "expected_plus_alleles": [
+        "C",
+        "A",
+        "T"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "Ensembl GRCh37 Variation record for rs174594 (strand +1; C/A/T); Teder-Laving et al. report C as risk and A as protective at chr11:61619829.",
       "sources": [
@@ -130,6 +153,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1805008 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -163,6 +193,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1805009 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -196,6 +233,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2228479 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -229,6 +273,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs885479 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -262,6 +313,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1426654 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -295,6 +353,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs16891982 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -328,6 +393,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs12913832 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -361,6 +433,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1129038 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -375,35 +454,60 @@
     {
       "rsid": "rs12203592",
       "gene": "IRF4",
-      "variant_name": "Pigmentation/freckling marker",
+      "variant_name": "IRF4 pigmentation and limited hair-greying context",
       "effect_allele": "T",
-      "impact": "Freckling, pigmentation, sun sensitivity context",
+      "impact": "Pigmentation association; uncertain hair-greying association",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "IRF4 variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "IRF4 rs12203592-T is strongly associated with pigmentation traits in some ancestry groups. One admixed Latin American study also associated T with hair greying, but follow-up findings were inconsistent and common variants explain little of greying variation. Do not infer hair colour, the age greying begins, or a hair-health problem from this marker.",
       "do_not_claim": [
-        "skin disease diagnosis",
-        "melanoma diagnosis",
-        "cosmetic outcome prediction"
+        "hair-loss diagnosis or certainty",
+        "a personal hair-loss, thickness, density, texture, or greying prediction",
+        "a validated hair polygenic risk score",
+        "hair medicine or treatment choice, dose, safety, or response",
+        "a need for iron, biotin, or another supplement",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
       ],
       "confirm_with": [
-        "visible phenotype",
-        "family history",
-        "dermatology review if symptomatic"
+        "observed hair phenotype, onset, pattern, and change over time",
+        "family history and relevant scalp or styling history",
+        "dermatologist or clinician evaluation if hair loss, scalp symptoms, or rapid change is present"
       ],
       "effect_direction": "context_dependent",
-      "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
+      "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Curated GWAS Catalog",
-          "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "name": "Adhikari et al. GWAS of scalp and facial hair features in admixed Latin Americans",
+          "url": "https://www.nature.com/articles/ncomms10815",
+          "accessed": "2026-11-24",
+          "evidence_type": "Genome-wide association study with functional follow-up for PRSS53",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Studied more than 6,000 admixed Latin Americans. It reported scalp hair-shape, greying, and balding associations including EDAR rs3827760-G, PRSS53 rs11150606-C, IRF4 rs12203592-T, and GRID1 rs2814331-T. These are population trait associations and do not predict an individual phenotype."
+        },
+        {
+          "name": "Exploring genetic prediction of human head-hair greying",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7430834/",
+          "accessed": "2026-11-24",
+          "evidence_type": "Hair-greying follow-up association study",
+          "conflict_of_interest": "Peer-reviewed study",
+          "notes": "Follow-up work found that common variants explained only a small proportion of hair-greying variation and did not consistently reproduce the earlier IRF4 result. Do not infer age or timing of greying from rs12203592."
         }
-      ]
+      ],
+      "clinical_semantics": {
+        "condition_label": "Pigmentation and hair-appearance research",
+        "interpretation_class": "research_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "source_build": "GRCh37",
+      "expected_plus_alleles": [
+        "C",
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh37 Variation record, plus-strand alleles C/G/T; Adhikari et al. report T for pigmentation and hair-greying context."
     },
     {
       "rsid": "rs6059655",
@@ -427,6 +531,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6059655 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -460,6 +571,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1042602 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -493,6 +611,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1393350 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -526,6 +651,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1126809 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -559,6 +691,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800407 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -592,6 +731,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs11209026 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -625,6 +771,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs12191877 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -658,6 +811,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4085613 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -691,6 +851,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs17728338 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -724,6 +891,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs610604 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -757,6 +931,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs61816761 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -790,6 +971,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs20541 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -823,6 +1011,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7521902 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -856,6 +1051,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800012 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -889,6 +1091,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3918242 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -955,6 +1164,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800795 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -988,6 +1204,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800629 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1021,6 +1244,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs11568818 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1054,6 +1284,13 @@
       "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2228570 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1068,35 +1305,52 @@
     {
       "rsid": "rs6152",
       "gene": "AR",
-      "variant_name": "Androgen receptor hair/acne context marker",
-      "effect_allele": "A",
-      "impact": "Androgen sensitivity and hair/acne context",
+      "variant_name": "AR rs6152 androgenetic-alopecia association",
+      "effect_allele": "G",
+      "impact": "Limited population association with androgenetic alopecia",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "AR variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "A small candidate-gene meta-analysis reported an association between rs6152-G and androgenetic alopecia, especially in white populations, but the broader AR literature has been controversial. This is one population association, not a prediction of hair loss, androgen sensitivity, or treatment response.",
       "do_not_claim": [
-        "skin disease diagnosis",
-        "melanoma diagnosis",
-        "cosmetic outcome prediction"
+        "hair-loss diagnosis or certainty",
+        "a personal hair-loss, thickness, density, texture, or greying prediction",
+        "a validated hair polygenic risk score",
+        "hair medicine or treatment choice, dose, safety, or response",
+        "a need for iron, biotin, or another supplement",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
       ],
       "confirm_with": [
-        "visible phenotype",
-        "family history",
-        "dermatology review if symptomatic"
+        "observed hair phenotype, onset, pattern, and change over time",
+        "family history and relevant scalp or styling history",
+        "dermatologist or clinician evaluation if hair loss, scalp symptoms, or rapid change is present"
       ],
       "effect_direction": "context_dependent",
-      "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
+      "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Curated GWAS Catalog",
-          "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "name": "Zhuo et al. Androgen receptor polymorphisms and androgenetic alopecia: meta-analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21981665/",
+          "accessed": "2026-11-24",
+          "evidence_type": "Meta-analysis of candidate-gene studies",
+          "conflict_of_interest": "Peer-reviewed meta-analysis; evidence base was small",
+          "notes": "The meta-analysis included eight studies (2,074 cases and 1,115 controls) and reported an association for rs6152-G, especially in white populations. The authors described the broader AR literature as controversial; do not treat this as a validated prediction test."
         }
-      ]
+      ],
+      "clinical_semantics": {
+        "condition_label": "Androgenetic alopecia research",
+        "interpretation_class": "research_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "source_build": "GRCh37",
+      "expected_plus_alleles": [
+        "G",
+        "A",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh37 Variation record, plus-strand alleles G/A/T; Zhuo et al. report G as the AGA-associated allele."
     },
     {
       "rsid": "rs174594",
@@ -1121,6 +1375,13 @@
       "raw_dna_limitation": "The reported odds ratio is small and comes from a European-ancestry meta-analysis. A single common marker is not a personal risk score and does not explain product-triggered acne or allergy.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs174594 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "Teder-Laving et al. Genome-wide meta-analysis identifies novel loci conferring risk of acne vulgaris",
@@ -1151,134 +1412,177 @@
     {
       "rsid": "rs1385699",
       "gene": "EDA2R",
-      "variant_name": "Male-pattern hair loss locus",
+      "variant_name": "EDA2R Xq12 pattern-hair-loss association",
       "effect_allele": "T",
-      "impact": "Androgenic alopecia context",
-      "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "EDA2R variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "impact": "Population research association at an X-linked hair-loss locus",
+      "evidence_tier": "C_candidate_OR_mechanistic",
+      "interpretation": "The Xq12 AR/EDA2R region has been associated with androgenetic hair loss in population studies. rs1385699-T tags context-dependent research at this locus; linkage, allele frequency, and studied populations differ. A match does not identify sex, anatomy, hormone state, hair-loss type, or an individual outcome.",
       "do_not_claim": [
-        "skin disease diagnosis",
-        "melanoma diagnosis",
-        "cosmetic outcome prediction"
+        "hair-loss diagnosis or certainty",
+        "a personal hair-loss, thickness, density, texture, or greying prediction",
+        "a validated hair polygenic risk score",
+        "hair medicine or treatment choice, dose, safety, or response",
+        "a need for iron, biotin, or another supplement",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
       ],
       "confirm_with": [
-        "visible phenotype",
-        "family history",
-        "dermatology review if symptomatic"
+        "observed hair phenotype, onset, pattern, and change over time",
+        "family history and relevant scalp or styling history",
+        "dermatologist or clinician evaluation if hair loss, scalp symptoms, or rapid change is present"
       ],
       "effect_direction": "context_dependent",
-      "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
+      "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Curated GWAS Catalog",
-          "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "name": "Prodi et al. AR/EDA2R haplotype and male-pattern baldness",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3774421/",
+          "accessed": "2026-11-24",
+          "evidence_type": "Population association and haplotype study",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Reports associations at the Xq12 AR/EDA2R locus, including rs1385699-T in studied cohorts. Linkage and allele frequencies vary by population; this SNP alone does not establish androgen sensitivity or predict hair loss."
+        },
+        {
+          "name": "Hagenaars et al. Genetic prediction of male pattern baldness",
+          "url": "https://www.nature.com/articles/s41467-017-01490-8",
+          "accessed": "2026-11-24",
+          "evidence_type": "Large genome-wide association study",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "A large, predominantly European-ancestry study of more than 70,000 men identified many independent male-pattern baldness loci. It demonstrates polygenicity; this app does not calculate the study score or a hair-loss PRS."
         }
-      ]
+      ],
+      "clinical_semantics": {
+        "condition_label": "Pattern hair-loss research",
+        "interpretation_class": "research_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "source_build": "GRCh37",
+      "expected_plus_alleles": [
+        "C",
+        "A",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh37 Variation record, plus-strand alleles C/A/T; Prodi et al. report T in the Xq12 AGA association."
     },
     {
       "rsid": "rs1160312",
-      "gene": "TARDBP",
-      "variant_name": "Hair morphology/growth locus",
+      "gene": "20p11.22 locus",
+      "variant_name": "20p11.22 androgenetic-alopecia association",
       "effect_allele": "A",
-      "impact": "Hair trait context",
-      "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "TARDBP variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "impact": "Replicated population association with pattern hair loss",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "The A allele at rs1160312 was associated with androgenetic alopecia in a European discovery study of men and replicated in three independent cohorts. Hair loss remains highly polygenic and has many non-genetic causes; this single locus is not a personal risk estimate or diagnosis.",
       "do_not_claim": [
-        "skin disease diagnosis",
-        "melanoma diagnosis",
-        "cosmetic outcome prediction"
+        "hair-loss diagnosis or certainty",
+        "a personal hair-loss, thickness, density, texture, or greying prediction",
+        "a validated hair polygenic risk score",
+        "hair medicine or treatment choice, dose, safety, or response",
+        "a need for iron, biotin, or another supplement",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
       ],
       "confirm_with": [
-        "visible phenotype",
-        "family history",
-        "dermatology review if symptomatic"
+        "observed hair phenotype, onset, pattern, and change over time",
+        "family history and relevant scalp or styling history",
+        "dermatologist or clinician evaluation if hair loss, scalp symptoms, or rapid change is present"
       ],
       "effect_direction": "context_dependent",
-      "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
+      "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Curated GWAS Catalog",
-          "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "name": "Richards et al. Male-pattern baldness susceptibility locus at 20p11",
+          "url": "https://www.nature.com/articles/ng.255",
+          "accessed": "2026-11-24",
+          "evidence_type": "Genome-wide association with independent replication",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "The A allele at rs1160312 was associated with androgenetic alopecia in a European discovery cohort of men and replicated in three independent cohorts. The combined odds ratio was 1.60 per A in the male samples; it is not an individual probability."
+        },
+        {
+          "name": "Hagenaars et al. Genetic prediction of male pattern baldness",
+          "url": "https://www.nature.com/articles/s41467-017-01490-8",
+          "accessed": "2026-11-24",
+          "evidence_type": "Large genome-wide association study",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "A large, predominantly European-ancestry study of more than 70,000 men identified many independent male-pattern baldness loci. It demonstrates polygenicity; this app does not calculate the study score or a hair-loss PRS."
         }
-      ]
+      ],
+      "clinical_semantics": {
+        "condition_label": "Androgenetic alopecia research",
+        "interpretation_class": "research_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "source_build": "GRCh37",
+      "expected_plus_alleles": [
+        "A",
+        "C",
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh37 Variation record, plus-strand alleles A/C/G/T; Richards et al. report A as the replicated AGA-associated allele."
     },
     {
       "rsid": "rs7349332",
       "gene": "WNT10A",
-      "variant_name": "Hair/tooth/ectodermal context",
+      "variant_name": "WNT10A androgenetic-alopecia association",
       "effect_allele": "T",
-      "impact": "Ectodermal hair/tooth context",
+      "impact": "Population research association with pattern hair loss",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "WNT10A variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "WNT10A rs7349332-T has been reported in androgenetic-alopecia studies. The same multi-allelic site has separate hair-shape research with a different associated allele; these traits must not be conflated. Neither association predicts an individual hair-loss pattern or treatment response.",
       "do_not_claim": [
-        "skin disease diagnosis",
-        "melanoma diagnosis",
-        "cosmetic outcome prediction"
+        "hair-loss diagnosis or certainty",
+        "a personal hair-loss, thickness, density, texture, or greying prediction",
+        "a validated hair polygenic risk score",
+        "hair medicine or treatment choice, dose, safety, or response",
+        "a need for iron, biotin, or another supplement",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
       ],
       "confirm_with": [
-        "visible phenotype",
-        "family history",
-        "dermatology review if symptomatic"
+        "observed hair phenotype, onset, pattern, and change over time",
+        "family history and relevant scalp or styling history",
+        "dermatologist or clinician evaluation if hair loss, scalp symptoms, or rapid change is present"
       ],
       "effect_direction": "context_dependent",
-      "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
+      "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Curated GWAS Catalog",
-          "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        }
-      ]
-    },
-    {
-      "rsid": "rs12350739",
-      "gene": "HDAC9",
-      "variant_name": "Hair shape marker",
-      "effect_allele": "A",
-      "impact": "Hair morphology context",
-      "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "HDAC9 variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
-      "do_not_claim": [
-        "skin disease diagnosis",
-        "melanoma diagnosis",
-        "cosmetic outcome prediction"
-      ],
-      "confirm_with": [
-        "visible phenotype",
-        "family history",
-        "dermatology review if symptomatic"
-      ],
-      "effect_direction": "context_dependent",
-      "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications.",
-      "clinical_confirmation_required": false,
-      "variant_type": "snp",
-      "sources": [
+          "name": "Androgenetic alopecia GWAS, PMID 23358095",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23358095/",
+          "accessed": "2026-11-24",
+          "evidence_type": "Genome-wide association study",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Reports WNT10A-region rs7349332-T in androgenetic alopecia research. This is a locus-level population association, not a treatment-response or individual-risk test."
+        },
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Curated GWAS Catalog",
-          "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "name": "Male-pattern hair loss genetics review",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10842561/",
+          "accessed": "2026-11-24",
+          "evidence_type": "Peer-reviewed genetics review",
+          "conflict_of_interest": "Peer-reviewed review; summarizes heterogeneous population studies",
+          "notes": "Reviews androgenetic alopecia loci, including the WNT10A rs7349332-T signal, and emphasizes that much of the literature is European-ancestry and that non-European studies remain limited."
         }
-      ]
+      ],
+      "clinical_semantics": {
+        "condition_label": "Androgenetic alopecia research",
+        "interpretation_class": "research_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "source_build": "GRCh37",
+      "expected_plus_alleles": [
+        "C",
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh37 Variation record, plus-strand alleles C/G/T; AGA studies report T at this locus. Hair-shape associations at this multi-allelic site are a separate trait and are not combined here."
     },
     {
       "rsid": "PANEL_FILAGGRIN_BARRIER_ECZEMA",
@@ -1387,6 +1691,420 @@
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
           "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+        }
+      ]
+    },
+    {
+      "rsid": "rs2814331",
+      "gene": "GRID1",
+      "variant_name": "GRID1 balding research association",
+      "effect_allele": "T",
+      "impact": "Population research signal at a balding-associated locus",
+      "evidence_tier": "C_candidate_OR_mechanistic",
+      "interpretation": "In an admixed Latin American GWAS, rs2814331-T was associated with a measured balding trait. The pooled effect estimate was not a simple risk-increasing direction, the locus has no established hair mechanism, and the result needs replication. This is not a prediction of balding or a treatment marker.",
+      "do_not_claim": [
+        "hair-loss diagnosis or certainty",
+        "a personal hair-loss, thickness, density, texture, or greying prediction",
+        "a validated hair polygenic risk score",
+        "hair medicine or treatment choice, dose, safety, or response",
+        "a need for iron, biotin, or another supplement",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
+      ],
+      "confirm_with": [
+        "observed hair phenotype, onset, pattern, and change over time",
+        "family history and relevant scalp or styling history",
+        "dermatologist or clinician evaluation if hair loss, scalp symptoms, or rapid change is present"
+      ],
+      "effect_direction": "context_dependent",
+      "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh37",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh37 Variation record, plus-strand alleles C/T; Adhikari et al. report T as the associated derived allele for a measured balding trait in an admixed Latin American study; the direction is not treated as personal risk.",
+      "clinical_semantics": {
+        "condition_label": "GRID1 balding research association",
+        "interpretation_class": "research_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "sources": [
+        {
+          "name": "Adhikari et al. GWAS of scalp and facial hair features in admixed Latin Americans",
+          "url": "https://www.nature.com/articles/ncomms10815",
+          "accessed": "2026-11-24",
+          "evidence_type": "Genome-wide association study with functional follow-up for PRSS53",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Studied more than 6,000 admixed Latin Americans. It reported scalp hair-shape, greying, and balding associations including EDAR rs3827760-G, PRSS53 rs11150606-C, IRF4 rs12203592-T, and GRID1 rs2814331-T. These are population trait associations and do not predict an individual phenotype."
+        }
+      ]
+    },
+    {
+      "rsid": "rs11803731",
+      "gene": "TCHH",
+      "variant_name": "TCHH hair-shape association",
+      "effect_allele": "T",
+      "impact": "Hair-shaft shape association; not a disease marker",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "TCHH rs11803731-T is associated with scalp hair-shape variation, including straighter-hair morphology in European-ancestry studies. The association is ancestry-dependent and describes a population trend, not an individual curl pattern, shaft diameter, density, loss, or care need.",
+      "do_not_claim": [
+        "hair-loss diagnosis or certainty",
+        "a personal hair-loss, thickness, density, texture, or greying prediction",
+        "a validated hair polygenic risk score",
+        "hair medicine or treatment choice, dose, safety, or response",
+        "a need for iron, biotin, or another supplement",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
+      ],
+      "confirm_with": [
+        "observed hair phenotype, onset, pattern, and change over time",
+        "family history and relevant scalp or styling history",
+        "dermatologist or clinician evaluation if hair loss, scalp symptoms, or rapid change is present"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh37",
+      "expected_plus_alleles": [
+        "A",
+        "C",
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh37 Variation record, plus-strand alleles A/C/G/T; TCHH studies report T as associated with straight-hair morphology in European-ancestry cohorts.",
+      "clinical_semantics": {
+        "condition_label": "TCHH hair-shape association",
+        "interpretation_class": "trait_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "sources": [
+        {
+          "name": "Medland et al. Common TCHH variants associated with straight hair in Europeans",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2775823/",
+          "accessed": "2026-11-24",
+          "evidence_type": "Genome-wide association and replication study",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Reports a strong TCHH rs11803731 hair-shape association in European-ancestry cohorts; the allele effect does not classify an individual’s texture or hair health."
+        },
+        {
+          "name": "Adhikari et al. GWAS of scalp and facial hair features in admixed Latin Americans",
+          "url": "https://www.nature.com/articles/ncomms10815",
+          "accessed": "2026-11-24",
+          "evidence_type": "Genome-wide association study with functional follow-up for PRSS53",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Studied more than 6,000 admixed Latin Americans. It reported scalp hair-shape, greying, and balding associations including EDAR rs3827760-G, PRSS53 rs11150606-C, IRF4 rs12203592-T, and GRID1 rs2814331-T. These are population trait associations and do not predict an individual phenotype."
+        },
+        {
+          "name": "Karłowska-Pik et al. Replication of European hair-shape markers",
+          "url": "https://doi.org/10.1016/j.fsigen.2015.09.004",
+          "accessed": "2026-11-24",
+          "evidence_type": "Replication study in European populations",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "A study of 670 people across seven European populations confirmed hair-shape associations at TCHH rs11803731, WNT10A rs7349332, and FRAS1 rs1268789. Its multi-marker appearance model is not applied here."
+        },
+        {
+          "name": "Liu et al. Meta-analysis of hair-shape GWAS",
+          "url": "https://doi.org/10.1093/hmg/ddx416",
+          "accessed": "2026-11-24",
+          "evidence_type": "Multi-cohort GWAS meta-analysis",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Meta-analysis of head-hair shape studies identified and replicated multiple loci. Effect sizes and portability differed across ancestry groups; the app does not use the study’s multi-locus model."
+        }
+      ]
+    },
+    {
+      "rsid": "rs3827760",
+      "gene": "EDAR",
+      "variant_name": "EDAR hair-shaft shape and thickness association",
+      "effect_allele": "G",
+      "impact": "Hair-shaft morphology association; normal trait variation",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "EDAR rs3827760-G is associated with straighter hair shape and has been linked to larger hair-shaft cross-sectional area in Asian/East Asian studies. This is not a measurement of whole-scalp density or a medical problem; the association is strongly ancestry-dependent. EDAR also has separate tooth-morphology associations.",
+      "do_not_claim": [
+        "hair-loss diagnosis or certainty",
+        "a personal hair-loss, thickness, density, texture, or greying prediction",
+        "a validated hair polygenic risk score",
+        "hair medicine or treatment choice, dose, safety, or response",
+        "a need for iron, biotin, or another supplement",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
+      ],
+      "confirm_with": [
+        "observed hair phenotype, onset, pattern, and change over time",
+        "family history and relevant scalp or styling history",
+        "dermatologist or clinician evaluation if hair loss, scalp symptoms, or rapid change is present"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh37",
+      "expected_plus_alleles": [
+        "A",
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh37 Variation record, plus-strand alleles A/C/G; hair-shape studies report G as the associated allele.",
+      "clinical_semantics": {
+        "condition_label": "EDAR hair-shaft shape and thickness association",
+        "interpretation_class": "trait_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "sources": [
+        {
+          "name": "Adhikari et al. GWAS of scalp and facial hair features in admixed Latin Americans",
+          "url": "https://www.nature.com/articles/ncomms10815",
+          "accessed": "2026-11-24",
+          "evidence_type": "Genome-wide association study with functional follow-up for PRSS53",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Studied more than 6,000 admixed Latin Americans. It reported scalp hair-shape, greying, and balding associations including EDAR rs3827760-G, PRSS53 rs11150606-C, IRF4 rs12203592-T, and GRID1 rs2814331-T. These are population trait associations and do not predict an individual phenotype."
+        },
+        {
+          "name": "EDAR V370A and human hair morphology",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18065779/",
+          "accessed": "2026-11-24",
+          "evidence_type": "Population and functional hair-morphology study",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "EDAR rs3827760-G has been associated with hair-shaft morphology and greater cross-sectional area in Asian/East Asian samples. Shaft diameter is distinct from follicle density, and this does not establish an individual measurement."
+        },
+        {
+          "name": "Wu et al. EDAR and hair straightness in Han Chinese and Uyghur populations",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27487801/",
+          "accessed": "2026-11-24",
+          "evidence_type": "Genome-wide association study in East Asian populations",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "In 2,899 Han Chinese and 709 Uyghur participants, EDAR rs3827760 was strongly associated with hair straightness. The effect and allele frequencies are ancestry-dependent."
+        },
+        {
+          "name": "Liu et al. Meta-analysis of hair-shape GWAS",
+          "url": "https://doi.org/10.1093/hmg/ddx416",
+          "accessed": "2026-11-24",
+          "evidence_type": "Multi-cohort GWAS meta-analysis",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Meta-analysis of head-hair shape studies identified and replicated multiple loci. Effect sizes and portability differed across ancestry groups; the app does not use the study’s multi-locus model."
+        }
+      ]
+    },
+    {
+      "rsid": "rs11150606",
+      "gene": "PRSS53",
+      "variant_name": "PRSS53 hair-shape association",
+      "effect_allele": "C",
+      "impact": "Population association with hair-shaft shape",
+      "evidence_tier": "C_candidate_OR_mechanistic",
+      "interpretation": "PRSS53 rs11150606-C is a hair-shape-associated coding allele studied in admixed Latin American and East Asian samples. Reported direction depends on cohort and phenotype definition. Functional work supports a possible hair-follicle role, but this common marker does not classify a person’s texture, thickness, density, or hair health.",
+      "do_not_claim": [
+        "hair-loss diagnosis or certainty",
+        "a personal hair-loss, thickness, density, texture, or greying prediction",
+        "a validated hair polygenic risk score",
+        "hair medicine or treatment choice, dose, safety, or response",
+        "a need for iron, biotin, or another supplement",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
+      ],
+      "confirm_with": [
+        "observed hair phenotype, onset, pattern, and change over time",
+        "family history and relevant scalp or styling history",
+        "dermatologist or clinician evaluation if hair loss, scalp symptoms, or rapid change is present"
+      ],
+      "effect_direction": "context_dependent",
+      "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh37",
+      "expected_plus_alleles": [
+        "T",
+        "A",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh37 Variation record, plus-strand alleles T/A/C; Adhikari et al. report C as the derived hair-shape-associated allele. Shape direction varies with cohort/phenotype definition.",
+      "clinical_semantics": {
+        "condition_label": "PRSS53 hair-shape association",
+        "interpretation_class": "research_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "sources": [
+        {
+          "name": "Adhikari et al. GWAS of scalp and facial hair features in admixed Latin Americans",
+          "url": "https://www.nature.com/articles/ncomms10815",
+          "accessed": "2026-11-24",
+          "evidence_type": "Genome-wide association study with functional follow-up for PRSS53",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Studied more than 6,000 admixed Latin Americans. It reported scalp hair-shape, greying, and balding associations including EDAR rs3827760-G, PRSS53 rs11150606-C, IRF4 rs12203592-T, and GRID1 rs2814331-T. These are population trait associations and do not predict an individual phenotype."
+        },
+        {
+          "name": "Liu et al. Meta-analysis of hair-shape GWAS",
+          "url": "https://doi.org/10.1093/hmg/ddx416",
+          "accessed": "2026-11-24",
+          "evidence_type": "Multi-cohort GWAS meta-analysis",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Meta-analysis of head-hair shape studies identified and replicated multiple loci. Effect sizes and portability differed across ancestry groups; the app does not use the study’s multi-locus model."
+        }
+      ]
+    },
+    {
+      "rsid": "rs1268789",
+      "gene": "FRAS1",
+      "variant_name": "FRAS1 hair-shape association",
+      "effect_allele": "G",
+      "impact": "Hair-shape association in European cohorts",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "FRAS1 rs1268789-G was associated with straight-hair morphology in a European replication study and appears in hair-shape meta-analysis. It is one small component of a complex trait and does not predict an individual hair pattern or hair-loss condition.",
+      "do_not_claim": [
+        "hair-loss diagnosis or certainty",
+        "a personal hair-loss, thickness, density, texture, or greying prediction",
+        "a validated hair polygenic risk score",
+        "hair medicine or treatment choice, dose, safety, or response",
+        "a need for iron, biotin, or another supplement",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
+      ],
+      "confirm_with": [
+        "observed hair phenotype, onset, pattern, and change over time",
+        "family history and relevant scalp or styling history",
+        "dermatologist or clinician evaluation if hair loss, scalp symptoms, or rapid change is present"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh37",
+      "expected_plus_alleles": [
+        "T",
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh37 Variation record, plus-strand alleles T/C/G; the European replication study reports G as associated with straight-hair morphology.",
+      "clinical_semantics": {
+        "condition_label": "FRAS1 hair-shape association",
+        "interpretation_class": "trait_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "sources": [
+        {
+          "name": "Karłowska-Pik et al. Replication of European hair-shape markers",
+          "url": "https://doi.org/10.1016/j.fsigen.2015.09.004",
+          "accessed": "2026-11-24",
+          "evidence_type": "Replication study in European populations",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "A study of 670 people across seven European populations confirmed hair-shape associations at TCHH rs11803731, WNT10A rs7349332, and FRAS1 rs1268789. Its multi-marker appearance model is not applied here."
+        },
+        {
+          "name": "Liu et al. Meta-analysis of hair-shape GWAS",
+          "url": "https://doi.org/10.1093/hmg/ddx416",
+          "accessed": "2026-11-24",
+          "evidence_type": "Multi-cohort GWAS meta-analysis",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Meta-analysis of head-hair shape studies identified and replicated multiple loci. Effect sizes and portability differed across ancestry groups; the app does not use the study’s multi-locus model."
+        }
+      ]
+    },
+    {
+      "rsid": "rs11940736",
+      "gene": "SPRY1-region",
+      "variant_name": "SPRY1-region hairs-per-follicular-unit association",
+      "effect_allele": "C",
+      "impact": "Early population association with hairs per follicular unit",
+      "evidence_tier": "C_candidate_OR_mechanistic",
+      "interpretation": "The derived C allele at rs11940736 was associated with more hairs per follicular unit in a 2025 East Asian study. This is an early population finding, not a measured density result, balding diagnosis, or personal prediction; allele-frequency and effect portability to other populations are unknown.",
+      "do_not_claim": [
+        "hair-loss diagnosis or certainty",
+        "a personal hair-loss, thickness, density, texture, or greying prediction",
+        "a validated hair polygenic risk score",
+        "hair medicine or treatment choice, dose, safety, or response",
+        "a need for iron, biotin, or another supplement",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
+      ],
+      "confirm_with": [
+        "observed hair phenotype, onset, pattern, and change over time",
+        "family history and relevant scalp or styling history",
+        "dermatologist or clinician evaluation if hair loss, scalp symptoms, or rapid change is present"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh37",
+      "expected_plus_alleles": [
+        "T",
+        "A",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh37 Variation record, plus-strand alleles T/A/C; Qian et al. report derived allele C with higher hairs per follicular unit in East Asian cohorts.",
+      "clinical_semantics": {
+        "condition_label": "SPRY1-region hairs-per-follicular-unit association",
+        "interpretation_class": "trait_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "sources": [
+        {
+          "name": "Qian et al. Genetic and environmental factors affecting hair density in East Asian populations",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40251992/",
+          "accessed": "2026-11-24",
+          "evidence_type": "Hair-density GWAS and replication in East Asian cohorts",
+          "conflict_of_interest": "Peer-reviewed study; authors declared no conflicts of interest",
+          "notes": "Trichoscopic measures from 5,735 East Asian participants identified rs11940736-C with higher hairs per follicular unit and rs3771033-T with higher follicular-unit density. These are early, population-specific findings. A reported rs3771033-finasteride interaction is not validated for medication selection or response prediction."
+        }
+      ]
+    },
+    {
+      "rsid": "rs3771033",
+      "gene": "NRP2",
+      "variant_name": "NRP2 follicular-unit-density association",
+      "effect_allele": "T",
+      "impact": "Early population association with follicular-unit density",
+      "evidence_tier": "C_candidate_OR_mechanistic",
+      "interpretation": "The T allele at rs3771033 was associated with higher follicular-unit density in a 2025 East Asian study. An exploratory finasteride interaction was also reported, but it is not clinically validated and must not be used to choose, dose, or predict response to a medicine. This marker does not measure an individual’s hair density.",
+      "do_not_claim": [
+        "hair-loss diagnosis or certainty",
+        "a personal hair-loss, thickness, density, texture, or greying prediction",
+        "a validated hair polygenic risk score",
+        "hair medicine or treatment choice, dose, safety, or response",
+        "a need for iron, biotin, or another supplement",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
+      ],
+      "confirm_with": [
+        "observed hair phenotype, onset, pattern, and change over time",
+        "family history and relevant scalp or styling history",
+        "dermatologist or clinician evaluation if hair loss, scalp symptoms, or rapid change is present"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh37",
+      "expected_plus_alleles": [
+        "C",
+        "A",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh37 Variation record, plus-strand alleles C/A/T; Qian et al. report T with higher follicular-unit density in an East Asian study.",
+      "clinical_semantics": {
+        "condition_label": "NRP2 follicular-unit-density association",
+        "interpretation_class": "trait_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "sources": [
+        {
+          "name": "Qian et al. Genetic and environmental factors affecting hair density in East Asian populations",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40251992/",
+          "accessed": "2026-11-24",
+          "evidence_type": "Hair-density GWAS and replication in East Asian cohorts",
+          "conflict_of_interest": "Peer-reviewed study; authors declared no conflicts of interest",
+          "notes": "Trichoscopic measures from 5,735 East Asian participants identified rs11940736-C with higher hairs per follicular unit and rs3771033-T with higher follicular-unit density. These are early, population-specific findings. A reported rs3771033-finasteride interaction is not validated for medication selection or response prediction."
         }
       ]
     }

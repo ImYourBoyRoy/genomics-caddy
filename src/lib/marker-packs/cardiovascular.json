@@ -23,6 +23,13 @@
       "raw_dna_limitation": "Haplotype determination from single raw SNPs can occasionally fail if phasing is incorrect. Clinically confirm haplotype structure.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs429358 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "APOE Haplotypes and Alzheimer's Risk Consensus",
@@ -55,6 +62,13 @@
       "raw_dna_limitation": "Haplotype phasing requires validating both APOE loci (rs429358 and rs7412) in tandem.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7412 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "APOE variant molecular classification",
@@ -87,6 +101,13 @@
       "raw_dna_limitation": "Polygenic hazard score; absolute risk is highly modifiable by dietary lipids, smoking, and blood pressure control.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10757278 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "9p21 locus association with coronary artery disease",
@@ -119,6 +140,13 @@
       "raw_dna_limitation": "Nitric oxide levels are highly modifiable by dietary inorganic nitrates (beets, leafy greens) and UV sunlight exposure.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1799983 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NOS3 Glu298Asp and vascular function",
@@ -150,6 +178,13 @@
       "raw_dna_limitation": "Exercise training induces NOS3 transcription and can overcome genetic promoter reductions.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2070744 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "NOS3 promoter polymorphism and coronary spasm",
@@ -185,6 +220,13 @@
       "raw_dna_limitation": "A negative result does not rule out genetically high Lp(a), because LPA kringle IV copy number and other variants may not be captured in raw SNP files.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10455872 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "Genetic variants associated with Lp(a) lipoprotein level and coronary disease",
@@ -227,6 +269,13 @@
       "raw_dna_limitation": "Consumer raw DNA can tag this SNP but cannot quantify Lp(a). Lp(a) concentration and global bleeding risk matter more than genotype alone.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3798220 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "Genetic variants associated with Lp(a) lipoprotein level and coronary disease",
@@ -270,6 +319,13 @@
       "raw_dna_limitation": "Protective common/low-frequency alleles reduce average risk but do not override ApoB exposure, smoking, hypertension, diabetes, inflammation, or family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs11591147 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "PCSK9 SNP rs11591147 is associated with low cholesterol and lower CHD risk",
@@ -312,6 +368,13 @@
       "raw_dna_limitation": "This is a common-effect lipid marker. It does not detect rare LDLR pathogenic variants or copy-number changes.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6511720 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Identification of functional variants behind LDLR rs6511720 association",
@@ -355,6 +418,13 @@
       "raw_dna_limitation": "The 1p13.3 locus is ancestry- and LD-sensitive. Raw SNP files may report a tag SNP without resolving the causal regulatory variant.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs599839 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "The rs599839 A>G variant and cardiovascular risk traits",
@@ -396,6 +466,13 @@
       "raw_dna_limitation": "This marker is a small-effect regulatory proxy. It should not be used to decide statin therapy or dosing.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs12916 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Association between LDL-cholesterol lowering genetic variants and metabolic effects",
@@ -439,6 +516,13 @@
       "raw_dna_limitation": "Triglycerides are highly state-dependent. Genotype should be interpreted with repeated fasting TG and metabolic context.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs662799 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
           "name": "APOA5 rs662799 and triglyceride levels",
@@ -481,6 +565,13 @@
       "raw_dna_limitation": "Effect sizes are modest and can be overwhelmed by insulin resistance, alcohol, hypothyroidism, high refined carbohydrate intake, or medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs328 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "The lipoprotein lipase gene in combined hyperlipidemia",
@@ -524,6 +615,13 @@
       "raw_dna_limitation": "The effect can look beneficial for fasting glucose while worsening triglyceride-rich lipoproteins and fatty-liver context.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1260326 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Common P446L polymorphism in GCKR modulates fasting glucose and triglycerides",
@@ -567,6 +665,13 @@
       "raw_dna_limitation": "HDL genetics can raise HDL-C without guaranteeing lower ASCVD risk. Treat ApoB/LDL burden as the more actionable axis.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs708272 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "Common variation in CETP and HDL cholesterol",
@@ -609,6 +714,13 @@
       "raw_dna_limitation": "Low-frequency variant; array coverage and imputation quality vary. Effects are lipid-trait averages, not individual guarantees.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs116843064 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "ANGPTL4 loss-of-function and coronary disease",
@@ -1044,6 +1156,13 @@
       "raw_dna_limitation": "Single CAD loci carry small absolute effects; interpret in polygenic and clinical context.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs12190287 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "CAD genetics review: TCF21 and vascular wall biology",
@@ -1086,6 +1205,13 @@
       "raw_dna_limitation": "Pleiotropic locus; an allele can have different directionality across arterial phenotypes. Do not reduce to simple good/bad.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs9349379 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "CAD genetics review: PHACTR1 locus",
@@ -1128,6 +1254,13 @@
       "raw_dna_limitation": "Small-effect common marker with limited standalone actionability.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs9818870 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association of early-onset myocardial infarction",
@@ -1170,6 +1303,13 @@
       "raw_dna_limitation": "Small-effect CAD locus; clinical phenotype and cumulative risk dominate.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs501120 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association study of coronary artery disease identifies CXCL12",
@@ -1212,6 +1352,13 @@
       "raw_dna_limitation": "ABO haplotypes are not always cleanly inferred from one SNP and effect sizes are modest.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs579459 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "ABO blood group and cardiovascular/thrombotic disease genetics",
@@ -1299,6 +1446,13 @@
       "raw_dna_limitation": "Small-effect BP GWAS marker. Direction and effect size can vary by ancestry, phenotype, and LD structure; measured BP dominates.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs11191548 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "Blood pressure loci including CYP17A1",
@@ -1384,6 +1538,13 @@
       "raw_dna_limitation": "Direction differs by cohort and phenotype. Interpret against measured BP, renal function, sodium response, and ancestry context.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs13333226 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "UMOD variant and hypertension association",
@@ -1426,6 +1587,13 @@
       "raw_dna_limitation": "Candidate-gene evidence is weaker than modern BP PRS. Replication varies by ancestry and sodium exposure.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs699 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
           "name": "AGT M235T and hypertension meta-analysis",
@@ -1468,6 +1636,13 @@
       "raw_dna_limitation": "ACE I/D proxying from rs4343 is imperfect and phenotype effects are small/inconsistent.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4343 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "ACE polymorphism and cardiovascular traits review",
@@ -1496,7 +1671,7 @@
       "evidence_tier": "A_clinically_actionable_common_variant",
       "interpretation": "F5 rs6025 A is Factor V Leiden, one of the most established inherited thrombophilia variants. It increases venous clot risk, especially with estrogen exposure, surgery, immobility, pregnancy/postpartum, smoking, obesity, or prior VTE.",
       "clinical_semantics": {
-        "condition_label": "Factor V Leiden thrombophilia",
+        "condition_label": "Factor V Leiden (venous clot risk factor)",
         "interpretation_class": "susceptibility_context",
         "inheritance_model": "autosomal_dominant",
         "clinical_state": "unknown"
@@ -1516,6 +1691,13 @@
       "raw_dna_limitation": "Penetrance is incomplete. Many carriers never clot, and many clots occur without FVL. Do not make medication decisions from raw DNA.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6025 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "Thrombosis risk in Factor V Leiden and prothrombin carriers",
@@ -1544,7 +1726,7 @@
       "evidence_tier": "A_clinically_actionable_common_variant",
       "interpretation": "F2 rs1799963 A is the prothrombin G20210A variant, a well-established inherited thrombophilia marker. It is weaker than many monogenic disorders but clinically relevant in VTE risk contexts.",
       "clinical_semantics": {
-        "condition_label": "Prothrombin thrombophilia",
+        "condition_label": "Prothrombin G20210A (venous clot risk factor)",
         "interpretation_class": "susceptibility_context",
         "inheritance_model": "autosomal_dominant",
         "clinical_state": "unknown"
@@ -1564,6 +1746,13 @@
       "raw_dna_limitation": "Penetrance is incomplete and context-dependent. Raw DNA should be clinically confirmed before high-stakes decisions.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1799963 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "Thrombosis risk in FVL and prothrombin carriers",
@@ -1651,6 +1840,13 @@
       "raw_dna_limitation": "Major medical organizations discourage broad MTHFR testing for thrombophilia/CVD claims. Use homocysteine and nutrient status as the actionable phenotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1801133 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "CDC MTHFR Gene Variant and Folic Acid Facts",
@@ -1694,6 +1890,13 @@
       "raw_dna_limitation": "Do not medicalize this marker without abnormal homocysteine or a relevant clinical indication.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1801131 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "CDC MTHFR Gene Variant and Folic Acid Facts",
@@ -1823,6 +2026,13 @@
       "raw_dna_limitation": "AF requires rhythm evidence. A risk allele only changes prior probability.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2200733 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Chromosome 4q25 variants and atrial fibrillation",
@@ -1866,6 +2076,13 @@
       "raw_dna_limitation": "Small-effect common variant; environmental and structural triggers matter.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2106261 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "ZFHX3 variants and atrial fibrillation",
@@ -1909,6 +2126,13 @@
       "raw_dna_limitation": "Small-effect susceptibility marker. Clinical rhythm monitoring is required for diagnosis.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs13376333 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "KCNN3 and atrial fibrillation association",
@@ -1951,6 +2175,13 @@
       "raw_dna_limitation": "Conduction intervals are measured directly on ECG. Genotype should only annotate biology.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6795970 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association study of PR interval",
@@ -1974,10 +2205,10 @@
       "rsid": "rs10494366",
       "gene": "NOS1AP",
       "variant_name": "QT interval marker",
-      "effect_allele": "T",
+      "effect_allele": "G",
       "impact": "QT interval prolongation susceptibility / repolarization biology",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "NOS1AP rs10494366 T is associated with longer QT interval in population studies. It is useful for drug-QT caution context, not for diagnosing congenital long QT syndrome.",
+      "interpretation": "NOS1AP rs10494366 G is associated with a longer QT interval in population studies (about 3.8 ms per copy in one large cohort) and is carried by roughly a third of Europeans. It is useful for drug-QT caution context, not for diagnosing congenital long QT syndrome.",
       "do_not_claim": [
         "long QT syndrome diagnosis",
         "sudden death prediction",
@@ -1993,6 +2224,13 @@
       "raw_dna_limitation": "QTc is a measured phenotype and can be changed by drugs, electrolytes, illness, heart rate, and measurement method.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10494366 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the QT-lengthening effect allele (Aarnoudse 2007; Newton-Cheh 2009). Corrected from T on 2026-11-28",
       "sources": [
         {
           "name": "NOS1AP variants and QT interval",
@@ -2339,6 +2577,13 @@
       "raw_dna_limitation": "This is one of the few single variants where clinical confirmation matters. Presence is not diagnosis; absence does not rule out wild-type ATTR or other TTR variants.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs76992529 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "clinical_semantics": {
         "condition_label": "Hereditary transthyretin amyloidosis",
         "interpretation_class": "clinically_actionable_variant",
@@ -2643,6 +2888,13 @@
       "raw_dna_limitation": "Stroke subtypes differ. A large-artery genetic signal does not mean cardioembolic or hemorrhagic stroke risk.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2107595 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "HDAC9 and large-vessel ischemic stroke",
@@ -2737,6 +2989,13 @@
       "raw_dna_limitation": "Genotype is not phenotype. Many C282Y homozygotes do not develop severe disease, and heterozygotes usually require context.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800562 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "HFE-Related Hemochromatosis - GeneReviews",
@@ -2780,6 +3039,13 @@
       "raw_dna_limitation": "CPIC explicitly warns not to discontinue or avoid indicated statin therapy solely based on genotype. Use for statin selection/dose optimization.",
       "clinical_confirmation_required": true,
       "variant_type": "pharmacogenomic_snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4149056 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "CPIC guideline for SLCO1B1, ABCG2, CYP2C9 and statin-associated musculoskeletal symptoms",
@@ -2823,6 +3089,13 @@
       "raw_dna_limitation": "Effect is statin-specific and interacts with SLCO1B1, CYP2C9, dose, age, renal function, and interacting drugs.",
       "clinical_confirmation_required": true,
       "variant_type": "pharmacogenomic_snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2231142 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "CPIC statin PGx guideline",
@@ -2866,6 +3139,13 @@
       "raw_dna_limitation": "Clinical recommendation depends on indication and full CYP2C19 phenotype, not one SNP alone.",
       "clinical_confirmation_required": true,
       "variant_type": "pharmacogenomic_snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4244285 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "CPIC guideline for CYP2C19 and clopidogrel therapy",
@@ -2908,6 +3188,13 @@
       "raw_dna_limitation": "Needs diplotype-level CYP2C19 interpretation and indication-specific guidance.",
       "clinical_confirmation_required": true,
       "variant_type": "pharmacogenomic_snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4986893 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "CPIC CYP2C19-clopidogrel guideline portal",
@@ -2950,6 +3237,13 @@
       "raw_dna_limitation": "CYP2C19 *17 can be masked by no-function alleles. Use diplotype-level phenotype logic.",
       "clinical_confirmation_required": true,
       "variant_type": "pharmacogenomic_snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs12248560 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "CPIC CYP2C19-clopidogrel guideline portal",
@@ -2973,10 +3267,10 @@
       "rsid": "rs9923231",
       "gene": "VKORC1",
       "variant_name": "VKORC1 -1639G>A warfarin sensitivity marker",
-      "effect_allele": "A",
+      "effect_allele": "T",
       "impact": "Lower VKORC1 expression / lower warfarin dose requirement",
       "evidence_tier": "A_pharmacogenomic_actionable",
-      "interpretation": "VKORC1 rs9923231 A is a major warfarin sensitivity allele. A-carriers generally require lower initial/maintenance doses, but dosing algorithms require age, body size, interacting drugs, ancestry, INR target, and CYP2C9/CYP4F2 genotype.",
+      "interpretation": "VKORC1 rs9923231 T (c.-1639A on the gene strand) is a major warfarin sensitivity allele. T-carriers generally require lower initial/maintenance doses, but dosing algorithms require age, body size, interacting drugs, ancestry, INR target, and CYP2C9/CYP4F2 genotype.",
       "do_not_claim": [
         "warfarin dose by genotype alone",
         "bleeding prediction",
@@ -2995,9 +3289,12 @@
       "clinical_confirmation_required": true,
       "variant_type": "pharmacogenomic_snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["A", "G"],
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
       "allele_orientation_verified": true,
-      "orientation_source": "CPIC positive-chromosomal-strand nomenclature",
+      "orientation_source": "CPIC and ClinVar GRCh38 plus strand: C (reference) and T (variant) at chr16:31096368, which is c.-1639G>A on the VKORC1 gene strand. The variant allele counted is T. Set corrected from A/G on 2026-11-28",
       "interpretation_blocked_if_unverified": true,
       "sources": [
         {
@@ -3042,6 +3339,13 @@
       "raw_dna_limitation": "Must be interpreted as part of a dosing algorithm and full genotype; ancestry-specific variants may also matter.",
       "clinical_confirmation_required": true,
       "variant_type": "pharmacogenomic_snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1799853 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "CPIC warfarin dosing guideline",
@@ -3085,6 +3389,13 @@
       "raw_dna_limitation": "Warfarin dosing requires clinical factors and INR monitoring. Genotype alone is insufficient.",
       "clinical_confirmation_required": true,
       "variant_type": "pharmacogenomic_snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1057910 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "CPIC warfarin dosing guideline",
@@ -3128,6 +3439,13 @@
       "raw_dna_limitation": "CYP4F2 effect is smaller than VKORC1/CYP2C9 and must be used only inside a validated clinical model.",
       "clinical_confirmation_required": true,
       "variant_type": "pharmacogenomic_snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2108622 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "CPIC warfarin dosing guideline",
@@ -3172,6 +3490,13 @@
       "raw_dna_limitation": "Inflammatory biomarkers are state-dependent. Candidate-gene associations are not enough for clinical interpretation.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800795 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "IL6 -174G>C and cardiovascular disease meta-analysis",
@@ -3215,6 +3540,13 @@
       "raw_dna_limitation": "CRP is a biomarker and can rise from infection, injury, obesity, autoimmune disease, or training stress. Genetic CRP level is not equivalent to vascular inflammation burden.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1205 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "CRP genetics and cardiovascular disease Mendelian randomization",
@@ -3258,6 +3590,13 @@
       "raw_dna_limitation": "Effect depends heavily on alcohol exposure and ancestry. Do not infer identity or behavior from genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs671 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "ALDH2 polymorphism and cardiovascular disease review",

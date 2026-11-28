@@ -17,7 +17,7 @@
     {
       "id": "metabolic",
       "label": "Metabolic Health & T2D",
-      "description": "Glucose regulation, insulin secretion/resistance, appetite/adiposity, triglycerides, fatty liver, uric acid, and metabolic pharmacogenomic context.",
+      "description": "Glucose regulation, insulin secretion/resistance, appetite/adiposity, triglycerides, fatty liver, uric acid, and explicitly exploratory GLP-1 treatment-response research context.",
       "default_enabled": true,
       "requires_clinical_confirmation": false
     },
@@ -101,7 +101,7 @@
     {
       "id": "skin_hair_dermatology",
       "label": "Skin, Hair & Dermatology Context",
-      "description": "Pigmentation, UV sensitivity, eczema/psoriasis/acne context, one small-effect acne GWAS marker, scarring, collagen skin matrix, androgenic hair loss, and melanoma guardrails. DNA does not identify makeup allergens, skincare reactions, acne triggers, or rosacea triggers; use symptoms and product history.",
+      "description": "Skin and scalp context plus DNA-matched research on androgenetic pattern hair loss, hair-shaft shape/thickness, density, and pigmentation/greying. Most hair-loss and density traits are polygenic; the selected common markers are not a validated risk score, diagnosis, treatment selector, or hair-care product recommendation. Scalp symptoms, timing, family history, medications, health changes, styling, and clinician assessment guide care. DNA does not infer sex, anatomy, hormone levels, pregnancy, or postpartum status.",
       "default_enabled": true,
       "requires_clinical_confirmation": false
     },

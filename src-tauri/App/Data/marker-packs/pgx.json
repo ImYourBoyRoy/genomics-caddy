@@ -22,6 +22,13 @@
       "raw_dna_limitation": "Single-SNP CYP2D6 checks cannot infer full metabolizer phenotype. Copy-number variation, hybrid alleles, and additional star alleles require validated PGx calling. CYP2D6 may alter fluoxetine parent-to-metabolite ratios, but total active exposure and clinical outcomes are unclear; CPIC provides no gene-based fluoxetine dose recommendation.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3892097 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "CPIC Guidelines for CYP2D6",
@@ -61,6 +68,13 @@
       "raw_dna_limitation": "Array-based DNA testing only reads specific targeted SNPs. Full gene sequencing is required to detect rare novel variants.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1057910 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "CPIC Guideline for CYP2C9 and NSAIDs",
@@ -92,6 +106,13 @@
       "raw_dna_limitation": "Overall drug clearance depends on VKORC1 and CYP4F2 co-genotypes as well.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1799853 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "CPIC Guideline for CYP2C9",
@@ -124,7 +145,10 @@
       "clinical_confirmation_required": true,
       "variant_type": "snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["C", "T"],
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs12248560 GRCh38.p14 forward alleles; T is the CYP2C19*17 defining allele",
       "sources": [
@@ -160,7 +184,10 @@
       "clinical_confirmation_required": true,
       "variant_type": "snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["G", "A"],
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4244285 GRCh38.p14 forward alleles; A is the CYP2C19*2 defining allele",
       "sources": [
@@ -204,7 +231,10 @@
       "clinical_confirmation_required": true,
       "variant_type": "snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["G", "A"],
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "CYP2C19 c.636G>A allele nomenclature and GRCh38 forward orientation",
       "sources": [
@@ -246,6 +276,13 @@
       "raw_dna_limitation": "Statin tolerance is multifactorial and depends heavily on dosage, age, drug interactions, and thyroid status.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4149056 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "CPIC Guideline for SLCO1B1 and Statins",
@@ -278,6 +315,13 @@
       "raw_dna_limitation": "Induction by smoking or high cruciferous vegetable intake can drastically modify actual CYP1A2 clearance velocity.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs762551 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "Association of Caffeine Intake and CYP1A2 Haplotype",
@@ -293,10 +337,10 @@
       "rsid": "rs9923231",
       "gene": "VKORC1",
       "variant_name": "-1639G>A",
-      "effect_allele": "A",
+      "effect_allele": "T",
       "impact": "Increased sensitivity to warfarin",
       "evidence_tier": "A_clinical_guideline",
-      "interpretation": "The VKORC1 -1639G>A variant is associated with warfarin dose sensitivity. An A-containing result may contribute to lower dose requirements in a clinical dosing algorithm, but dose selection also requires INR response, CYP2C9/CYP4F2 status, age, body size, interacting drugs, and clinician oversight.",
+      "interpretation": "The VKORC1 -1639G>A variant (T on the forward strand) is associated with warfarin dose sensitivity. A T-carrying result may contribute to lower dose requirements in a clinical dosing algorithm, but dose selection also requires INR response, CYP2C9/CYP4F2 status, age, body size, interacting drugs, and clinician oversight.",
       "do_not_claim": [
         "anticoagulant plan",
         "bleeding diagnosis"
@@ -310,9 +354,12 @@
       "clinical_confirmation_required": true,
       "variant_type": "snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["A", "G"],
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
       "allele_orientation_verified": true,
-      "orientation_source": "CPIC positive-chromosomal-strand nomenclature",
+      "orientation_source": "CPIC and ClinVar GRCh38 plus strand: C (reference) and T (variant) at chr16:31096368, which is c.-1639G>A on the VKORC1 gene strand. The variant allele counted is T. Set corrected from A/G on 2026-11-28",
       "interpretation_blocked_if_unverified": true,
       "sources": [
         {
@@ -344,6 +391,13 @@
       "raw_dna_limitation": "Has a smaller effect size compared to CYP2C9 and VKORC1, but adds precision to dosing.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2108622 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "CYP4F2 association with warfarin dosing",
@@ -374,6 +428,13 @@
       "raw_dna_limitation": "CYP3A4 activity can partially overlap and compensate for CYP3A5 non-expression.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs776746 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "CPIC Guideline for CYP3A5 and Tacrolimus",
@@ -388,11 +449,11 @@
     {
       "rsid": "rs3745274",
       "gene": "CYP2B6",
-      "variant_name": "CYP2B6 rs3745274 (*6-associated component)",
+      "variant_name": "CYP2B6*9 / CYP2B6*6-associated component",
       "effect_allele": "T",
       "impact": "CYP2B6 reduced-function allele component; incomplete alone",
       "evidence_tier": "A_clinical_guideline",
-      "interpretation": "rs3745274 is one of the two core variants used to define CYP2B6*6; rs2279343 is the other. This SNP alone does not establish the *6 haplotype or a CYP2B6 phenotype. CPIC's optional sertraline guidance uses a validated phenotype and concerns exposure; this SNP is not validated to predict a specific effect such as emotional numbness.",
+      "interpretation": "rs3745274 defines CYP2B6*9 and is one of the two variants used to define *6 when rs2279343 is present on the same haplotype. This SNP alone does not establish phase, a *6 haplotype, or a CYP2B6 phenotype. CPIC sertraline guidance for CYP2B6 intermediate or poor phenotypes is optional and based mainly on pharmacokinetic evidence; it does not predict emotional numbness.",
       "do_not_claim": [
         "antidepressant selection plan",
         "Wellbutrin efficacy guarantee",
@@ -403,7 +464,7 @@
         "clinical PGx panel that assesses CYP2B6 allele coverage and phenotype"
       ],
       "effect_direction": "risk",
-      "raw_dna_limitation": "rs3745274 is only one CYP2B6*6 core variant; rs2279343, other relevant alleles, and clinical diplotype/phenotype interpretation are not established by this marker alone. CPIC's CYP2B6 sertraline recommendations are optional and based mainly on pharmacokinetic evidence, not evidence that this marker predicts emotional blunting.",
+      "raw_dna_limitation": "A consumer-array call at rs3745274 cannot establish CYP2B6*6 without rs2279343 in cis, and neither marker establishes full diplotype/phenotype. Other CYP2B6 alleles and phase matter. CPIC sertraline recommendations are optional and are not validated to predict emotional blunting.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
       "sources": [
@@ -414,8 +475,25 @@
           "evidence_type": "Clinical Guideline",
           "conflict_of_interest": "None",
           "notes": "Includes sertraline recommendations using a validated CYP2B6 phenotype. This single consumer-array marker does not establish that phenotype."
+        },
+        {
+          "name": "NCBI dbSNP rs3745274 RefSNP Report",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs3745274",
+          "accessed": "2026-11-24",
+          "evidence_type": "dbSNP forward-reference allele metadata",
+          "conflict_of_interest": "None",
+          "notes": "GRCh38.p14 forward allele set at chr19:41006936; CYP2B6*9 component and *6 haplotype component when in cis with rs2279343."
         }
-      ]
+      ],
+      "expected_plus_alleles": [
+        "A",
+        "C",
+        "G",
+        "T"
+      ],
+      "source_build": "GRCh38",
+      "allele_orientation_verified": true,
+      "orientation_source": "chr19:41006936 GRCh38.p14; NCBI dbSNP rs3745274 forward allele set; T is the CYP2B6*9/*6-associated component"
     },
     {
       "rsid": "rs2231142",
@@ -437,6 +515,13 @@
       "raw_dna_limitation": "Drug-induced myopathy risks are heavily mediated by SLCO1B1 and kidney clearance parameters.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2231142 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "CPIC Guideline for ABCG2 and Statins",
@@ -469,7 +554,10 @@
       "clinical_confirmation_required": true,
       "variant_type": "snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["C", "T"],
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI DPYD nomenclature plus-strand conversion with CPIC guidance",
       "interpretation_blocked_if_unverified": true,
@@ -503,7 +591,10 @@
       "clinical_confirmation_required": true,
       "variant_type": "snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["A", "C"],
+      "expected_plus_alleles": [
+        "A",
+        "C"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI DPYD nomenclature plus-strand conversion with CPIC guidance",
       "interpretation_blocked_if_unverified": true,
@@ -537,7 +628,10 @@
       "clinical_confirmation_required": true,
       "variant_type": "snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["A", "T"],
+      "expected_plus_alleles": [
+        "A",
+        "T"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI DPYD nomenclature plus-strand conversion with CPIC guidance",
       "interpretation_blocked_if_unverified": true,
@@ -572,7 +666,10 @@
       "clinical_confirmation_required": true,
       "variant_type": "snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["C", "T"],
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "CPIC positive-chromosomal-strand nomenclature",
       "interpretation_blocked_if_unverified": true,
@@ -607,7 +704,10 @@
       "clinical_confirmation_required": true,
       "variant_type": "snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["C", "T"],
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "CPIC positive-chromosomal-strand nomenclature",
       "interpretation_blocked_if_unverified": true,
@@ -642,7 +742,10 @@
       "clinical_confirmation_required": true,
       "variant_type": "snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["C", "T"],
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "CPIC positive-chromosomal-strand nomenclature",
       "interpretation_blocked_if_unverified": true,
@@ -865,6 +968,13 @@
       "raw_dna_limitation": "Star allele calls require additional variants and CNV status.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1065852 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -920,6 +1030,13 @@
       "raw_dna_limitation": "Requires haplotype context and CNV status.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs28371725 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -1081,6 +1198,13 @@
       "raw_dna_limitation": "Requires haplotype and CNV context.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs28371706 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -1230,7 +1354,7 @@
       "rsid": "rs28399504",
       "gene": "CYP2C19",
       "variant_name": "CYP2C19*4",
-      "effect_allele": "A",
+      "effect_allele": "G",
       "impact": "No-function CYP2C19 allele",
       "evidence_tier": "A_clinical_guideline",
       "interpretation": "CYP2C19*4 is a no-function allele. It should be integrated into CYP2C19 diplotype interpretation for clopidogrel, PPIs, SSRIs, and other substrates.",
@@ -1277,8 +1401,24 @@
           "evidence_type": "Regulatory Resource",
           "conflict_of_interest": "U.S. FDA",
           "notes": "Regulatory table of gene-drug relationships, not a standalone dosing guideline."
+        },
+        {
+          "name": "NCBI dbSNP rs28399504 RefSNP Report",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs28399504",
+          "accessed": "2026-11-24",
+          "evidence_type": "dbSNP forward-reference allele metadata",
+          "conflict_of_interest": "None",
+          "notes": "chr10:94762706 GRCh38.p14; NCBI dbSNP rs28399504 Build 157 forward alleles; G defines the no-function *4 component"
         }
-      ]
+      ],
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "chr10:94762706 GRCh38.p14; NCBI dbSNP rs28399504 Build 157 forward alleles; G defines the no-function *4 component"
     },
     {
       "rsid": "rs56337013",
@@ -1330,70 +1470,33 @@
           "evidence_type": "Regulatory Resource",
           "conflict_of_interest": "U.S. FDA",
           "notes": "Regulatory table of gene-drug relationships, not a standalone dosing guideline."
+        },
+        {
+          "name": "NCBI dbSNP rs56337013 RefSNP Report",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs56337013",
+          "accessed": "2026-11-24",
+          "evidence_type": "dbSNP forward-reference allele metadata",
+          "conflict_of_interest": "None",
+          "notes": "chr10:94852738 GRCh38; NCBI dbSNP rs56337013 forward alleles; T defines the no-function *5 component"
         }
-      ]
+      ],
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "chr10:94852738 GRCh38; NCBI dbSNP rs56337013 forward alleles; T defines the no-function *5 component"
     },
     {
       "rsid": "rs72558186",
-      "gene": "CYP2C19",
-      "variant_name": "CYP2C19*6",
-      "effect_allele": "A",
-      "impact": "No-function CYP2C19 allele",
-      "evidence_tier": "A_clinical_guideline",
-      "interpretation": "CYP2C19*6 is a no-function allele component. Use only in validated PGx calling.",
-      "do_not_claim": [
-        "drug recommendation from raw DNA"
-      ],
-      "confirm_with": [
-        "clinical PGx panel"
-      ],
-      "effect_direction": "risk",
-      "raw_dna_limitation": "Rare variant calls need confirmation.",
-      "clinical_confirmation_required": true,
-      "variant_type": "snp",
-      "sources": [
-        {
-          "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
-          "url": "https://cpicpgx.org/guidelines/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Clinical Guideline",
-          "conflict_of_interest": "NIH-funded CPIC/PharmGKB/St. Jude/Stanford consortium; guideline authors may include clinical PGx experts",
-          "notes": "Primary source for gene-drug clinical implementation guidance. CPIC explains how to use available PGx results, not whether to order testing."
-        },
-        {
-          "name": "CPIC overview and purpose",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6925644/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "Authors include CPIC leadership",
-          "notes": "Explains CPIC provides freely available, peer-reviewed, updated pharmacogenetic clinical practice guidelines."
-        },
-        {
-          "name": "PharmGKB clinical annotations and gene-drug knowledgebase",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "PharmGKB",
-          "conflict_of_interest": "NIH-funded pharmacogenomics knowledgebase; curated expert resource",
-          "notes": "Useful for current gene-drug annotations and variant function tables."
-        },
-        {
-          "name": "FDA Table of Pharmacogenetic Associations",
-          "url": "https://www.fda.gov/medical-devices/precision-medicine/table-pharmacogenetic-associations",
-          "accessed": "2026-07-01",
-          "evidence_type": "Regulatory Resource",
-          "conflict_of_interest": "U.S. FDA",
-          "notes": "Regulatory table of gene-drug relationships, not a standalone dosing guideline."
-        }
-      ]
-    },
-    {
-      "rsid": "rs72552267",
       "gene": "CYP2C19",
       "variant_name": "CYP2C19*7",
       "effect_allele": "A",
       "impact": "No-function CYP2C19 allele",
       "evidence_tier": "A_clinical_guideline",
-      "interpretation": "CYP2C19*7 is a splice/no-function allele. Confirm clinically.",
+      "interpretation": "CYP2C19*7 is a rare splice-disrupting no-function allele component. A matching raw-array call is only a marker observation; integrate it with other CYP2C19 alleles in a validated clinical diplotype.",
       "do_not_claim": [
         "drug recommendation from raw DNA"
       ],
@@ -1401,7 +1504,7 @@
         "clinical PGx panel"
       ],
       "effect_direction": "risk",
-      "raw_dna_limitation": "Rare variant calls need confirmation.",
+      "raw_dna_limitation": "This rare no-function allele component does not establish a CYP2C19 diplotype or phenotype. Confirm unusual consumer-array calls clinically.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
       "sources": [
@@ -1436,14 +1539,99 @@
           "evidence_type": "Regulatory Resource",
           "conflict_of_interest": "U.S. FDA",
           "notes": "Regulatory table of gene-drug relationships, not a standalone dosing guideline."
+        },
+        {
+          "name": "NCBI dbSNP rs72558186 RefSNP Report",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs72558186",
+          "accessed": "2026-11-24",
+          "evidence_type": "dbSNP forward-reference allele metadata",
+          "conflict_of_interest": "None",
+          "notes": "chr10:94781999 GRCh38.p14; NCBI dbSNP rs72558186 Build 157 forward alleles; A defines the no-function *7 component"
         }
-      ]
+      ],
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "C",
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "chr10:94781999 GRCh38.p14; NCBI dbSNP rs72558186 Build 157 forward alleles; A defines the no-function *7 component"
+    },
+    {
+      "rsid": "rs72552267",
+      "gene": "CYP2C19",
+      "variant_name": "CYP2C19*6",
+      "effect_allele": "A",
+      "impact": "No-function CYP2C19 allele",
+      "evidence_tier": "A_clinical_guideline",
+      "interpretation": "CYP2C19*6 is a no-function allele component. A matching raw-array call is only a marker observation; integrate it with other CYP2C19 alleles in a validated clinical diplotype before any drug-specific interpretation.",
+      "do_not_claim": [
+        "drug recommendation from raw DNA"
+      ],
+      "confirm_with": [
+        "clinical PGx panel"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "This rare no-function allele component does not establish a CYP2C19 diplotype or phenotype. Confirm unusual consumer-array calls clinically.",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "sources": [
+        {
+          "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
+          "url": "https://cpicpgx.org/guidelines/",
+          "accessed": "2026-07-01",
+          "evidence_type": "Clinical Guideline",
+          "conflict_of_interest": "NIH-funded CPIC/PharmGKB/St. Jude/Stanford consortium; guideline authors may include clinical PGx experts",
+          "notes": "Primary source for gene-drug clinical implementation guidance. CPIC explains how to use available PGx results, not whether to order testing."
+        },
+        {
+          "name": "CPIC overview and purpose",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6925644/",
+          "accessed": "2026-07-01",
+          "evidence_type": "Peer-reviewed Paper",
+          "conflict_of_interest": "Authors include CPIC leadership",
+          "notes": "Explains CPIC provides freely available, peer-reviewed, updated pharmacogenetic clinical practice guidelines."
+        },
+        {
+          "name": "PharmGKB clinical annotations and gene-drug knowledgebase",
+          "url": "https://www.pharmgkb.org/",
+          "accessed": "2026-07-01",
+          "evidence_type": "PharmGKB",
+          "conflict_of_interest": "NIH-funded pharmacogenomics knowledgebase; curated expert resource",
+          "notes": "Useful for current gene-drug annotations and variant function tables."
+        },
+        {
+          "name": "FDA Table of Pharmacogenetic Associations",
+          "url": "https://www.fda.gov/medical-devices/precision-medicine/table-pharmacogenetic-associations",
+          "accessed": "2026-07-01",
+          "evidence_type": "Regulatory Resource",
+          "conflict_of_interest": "U.S. FDA",
+          "notes": "Regulatory table of gene-drug relationships, not a standalone dosing guideline."
+        },
+        {
+          "name": "NCBI dbSNP rs72552267 RefSNP Report",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs72552267",
+          "accessed": "2026-11-24",
+          "evidence_type": "dbSNP forward-reference allele metadata",
+          "conflict_of_interest": "None",
+          "notes": "chr10:94775453 GRCh38.p14; NCBI dbSNP rs72552267 Build 157 forward alleles; A defines the no-function *6 component"
+        }
+      ],
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "chr10:94775453 GRCh38.p14; NCBI dbSNP rs72552267 Build 157 forward alleles; A defines the no-function *6 component"
     },
     {
       "rsid": "rs41291556",
       "gene": "CYP2C19",
       "variant_name": "CYP2C19*8",
-      "effect_allele": "T",
+      "effect_allele": "C",
       "impact": "No-function CYP2C19 allele",
       "evidence_tier": "A_clinical_guideline",
       "interpretation": "CYP2C19*8 is a no-function allele. Integrate into diplotype only after clinical confirmation.",
@@ -1489,14 +1677,29 @@
           "evidence_type": "Regulatory Resource",
           "conflict_of_interest": "U.S. FDA",
           "notes": "Regulatory table of gene-drug relationships, not a standalone dosing guideline."
+        },
+        {
+          "name": "NCBI dbSNP rs41291556 RefSNP Report",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs41291556",
+          "accessed": "2026-11-24",
+          "evidence_type": "dbSNP forward-reference allele metadata",
+          "conflict_of_interest": "None",
+          "notes": "chr10:94775416 GRCh38.p14; NCBI dbSNP rs41291556 Build 157 forward alleles; C defines the no-function *8 component"
         }
-      ]
+      ],
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "chr10:94775416 GRCh38.p14; NCBI dbSNP rs41291556 Build 157 forward alleles; C defines the no-function *8 component"
     },
     {
       "rsid": "rs28371686",
       "gene": "CYP2C9",
       "variant_name": "CYP2C9*5",
-      "effect_allele": "C",
+      "effect_allele": "G",
       "impact": "Reduced-function CYP2C9 allele",
       "evidence_tier": "A_clinical_guideline",
       "interpretation": "CYP2C9*5 reduces CYP2C9 function and is relevant to warfarin, phenytoin, and NSAID PGx in populations where covered.",
@@ -1511,6 +1714,13 @@
       "raw_dna_limitation": "CYP2C9 phenotype requires full diplotype and drug-specific guidance.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs28371686 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -1617,6 +1827,13 @@
       "raw_dna_limitation": "Ancestry coverage matters; many limited panels omit non-European alleles.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7900194 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -1656,7 +1873,7 @@
       "rsid": "rs28371685",
       "gene": "CYP2C9",
       "variant_name": "CYP2C9*11",
-      "effect_allele": "C",
+      "effect_allele": "T",
       "impact": "Reduced-function CYP2C9 allele",
       "evidence_tier": "A_clinical_guideline",
       "interpretation": "CYP2C9*11 is a decreased-function allele. Use only with clinical PGx interpretation.",
@@ -1670,6 +1887,13 @@
       "raw_dna_limitation": "Requires diplotype context.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs28371685 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -1725,6 +1949,13 @@
       "raw_dna_limitation": "SLCO1B1 haplotypes require multi-SNP interpretation.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2306283 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -1778,6 +2009,13 @@
       "raw_dna_limitation": "Requires haplotype interpretation.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs11045819 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -1833,6 +2071,13 @@
       "raw_dna_limitation": "Proxy marker; direct SLCO1B1 genotype is preferred.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4363657 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -1888,7 +2133,10 @@
       "clinical_confirmation_required": true,
       "variant_type": "snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["C", "G"],
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI DPYD nomenclature plus-strand conversion with CPIC guidance",
       "interpretation_blocked_if_unverified": true,
@@ -1946,7 +2194,10 @@
       "clinical_confirmation_required": true,
       "variant_type": "snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["C", "T"],
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI DPYD nomenclature plus-strand conversion with CPIC guidance",
       "interpretation_blocked_if_unverified": true,
@@ -2005,7 +2256,10 @@
       "clinical_confirmation_required": true,
       "variant_type": "snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["C", "G"],
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "CPIC positive-chromosomal-strand nomenclature",
       "interpretation_blocked_if_unverified": true,
@@ -2047,11 +2301,11 @@
     {
       "rsid": "rs147390019",
       "gene": "NUDT15",
-      "variant_name": "NUDT15*2 component",
-      "effect_allele": "T",
+      "variant_name": "NUDT15*4 (p.Arg139His)",
+      "effect_allele": "A",
       "impact": "Reduced NUDT15 activity / thiopurine toxicity risk",
       "evidence_tier": "A_clinical_guideline",
-      "interpretation": "NUDT15 decreased/no-function variants increase thiopurine intolerance risk. Use clinical PGx confirmation and CPIC guidance.",
+      "interpretation": "NUDT15*4 (R139H) is a no-function allele in the current CPIC thiopurine guideline. Carriers can have higher thiopurine toxicity risk. Use clinical PGx confirmation and CPIC guidance.",
       "do_not_claim": [
         "thiopurine dosing decision"
       ],
@@ -2062,6 +2316,13 @@
       "raw_dna_limitation": "Rare variant calls need confirmation.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs147390019 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the NUDT15*4 allele (NM_018283.4 c.416G>A). Relabelled from *2 component on 2026-11-28",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -2100,11 +2361,11 @@
     {
       "rsid": "rs186364861",
       "gene": "NUDT15",
-      "variant_name": "NUDT15*6 candidate/component",
+      "variant_name": "NUDT15*5 (p.Val18Ile)",
       "effect_allele": "A",
       "impact": "Reduced NUDT15 activity / thiopurine toxicity risk",
       "evidence_tier": "A_clinical_guideline",
-      "interpretation": "NUDT15 rare alleles can reduce enzyme activity and increase thiopurine toxicity risk. Confirm clinically.",
+      "interpretation": "NUDT15*5 (V18I, c.52G>A) is a decreased-function allele in the current CPIC thiopurine guideline. Carriers can have higher thiopurine toxicity risk. Confirm clinically.",
       "do_not_claim": [
         "thiopurine dosing decision"
       ],
@@ -2225,6 +2486,13 @@
       "raw_dna_limitation": "Proxy performance varies by ancestry.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs887829 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -2279,6 +2547,13 @@
       "raw_dna_limitation": "Rare/high-stakes drug toxicity marker needs confirmation.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4148323 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -2555,6 +2830,13 @@
       "raw_dna_limitation": "G6PD is X-linked and many deficiency variants exist; enzyme activity is often clinically preferred.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1050828 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -2609,6 +2891,13 @@
       "raw_dna_limitation": "Requires haplotype and sex-aware interpretation.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1050829 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the opposite strand, so the forward-strand allele counted is C",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -2703,8 +2992,8 @@
     {
       "rsid": "rs1799807",
       "gene": "BCHE",
-      "variant_name": "Butyrylcholinesterase K variant",
-      "effect_allele": "A",
+      "variant_name": "Butyrylcholinesterase atypical variant (Asp70Gly)",
+      "effect_allele": "C",
       "impact": "Altered succinylcholine/mivacurium metabolism context",
       "evidence_tier": "B_replicated_common_marker",
       "interpretation": "BCHE variants can contribute to prolonged apnea after succinylcholine or mivacurium. Clinical enzyme/dibucaine testing is preferred for anesthesia risk.",
@@ -2721,6 +3010,13 @@
       "raw_dna_limitation": "Multiple BCHE variants and enzyme testing determine clinical risk.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1799807 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -2887,6 +3183,13 @@
       "raw_dna_limitation": "NAT2 phenotype requires multi-SNP haplotype calling.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1041983 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -2940,6 +3243,13 @@
       "raw_dna_limitation": "Requires haplotype context.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1801280 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -2994,6 +3304,13 @@
       "raw_dna_limitation": "Requires haplotype context.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1799930 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -3047,6 +3364,13 @@
       "raw_dna_limitation": "Requires haplotype context.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1799931 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -3102,6 +3426,13 @@
       "raw_dna_limitation": "CYP3A4 is inducible and strongly affected by inhibitors/inducers.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs35599367 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -3141,7 +3472,7 @@
       "rsid": "rs10509681",
       "gene": "CYP2C8",
       "variant_name": "CYP2C8*3 component R139K",
-      "effect_allele": "T",
+      "effect_allele": "C",
       "impact": "Reduced/altered CYP2C8 metabolism context",
       "evidence_tier": "B_replicated_common_marker",
       "interpretation": "CYP2C8*3 can alter metabolism of some NSAIDs and oncology drugs such as paclitaxel. Use with drug-specific guidance.",
@@ -3156,6 +3487,13 @@
       "raw_dna_limitation": "CYP2C8*3 haplotype also includes rs11572080.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10509681 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -3209,6 +3547,13 @@
       "raw_dna_limitation": "Requires haplotype context.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs11572080 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -3248,7 +3593,7 @@
       "rsid": "rs1058930",
       "gene": "CYP2C8",
       "variant_name": "CYP2C8*4",
-      "effect_allele": "G",
+      "effect_allele": "C",
       "impact": "Altered CYP2C8 metabolism context",
       "evidence_tier": "B_replicated_common_marker",
       "interpretation": "CYP2C8*4 can modify metabolism for selected CYP2C8 substrates. Clinical utility is drug-specific.",
@@ -3262,6 +3607,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1058930 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -3316,6 +3668,13 @@
       "raw_dna_limitation": "Therapeutic relevance changed with modern HCV antivirals.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs12979860 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -3425,6 +3784,13 @@
       "raw_dna_limitation": "Anticoagulant risk depends strongly on renal function, age, dose, and drug interactions.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2244613 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -3479,6 +3845,13 @@
       "raw_dna_limitation": "Rare variant; false positives require confirmation.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs71647871 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -3518,7 +3891,7 @@
       "rsid": "rs1801272",
       "gene": "CYP2A6",
       "variant_name": "CYP2A6*2",
-      "effect_allele": "A",
+      "effect_allele": "T",
       "impact": "Reduced nicotine/coumarin metabolism",
       "evidence_tier": "B_replicated_common_marker",
       "interpretation": "CYP2A6 decreased-function variants affect nicotine metabolism and smoking cessation pharmacology research. Clinical implementation varies.",
@@ -3534,6 +3907,13 @@
       "raw_dna_limitation": "CYP2A6 phenotype often requires multiple variants/CNVs.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1801272 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -3642,6 +4022,13 @@
       "raw_dna_limitation": "CYP2E1 is highly inducible by alcohol and metabolic state.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2031920 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines",
@@ -3728,6 +4115,54 @@
           "evidence_type": "Regulatory Resource",
           "conflict_of_interest": "U.S. FDA",
           "notes": "Regulatory table of gene-drug relationships, not a standalone dosing guideline."
+        }
+      ]
+    },
+    {
+      "rsid": "rs2279343",
+      "gene": "CYP2B6",
+      "variant_name": "CYP2B6*4 / CYP2B6*6-associated component",
+      "effect_allele": "G",
+      "impact": "CYP2B6 haplotype component; activity interpretation depends on allele context",
+      "evidence_tier": "A_clinical_guideline",
+      "interpretation": "rs2279343 defines the CYP2B6*4 component and is the second locus used to define CYP2B6*6 when present in cis with rs3745274. This marker alone does not establish *6, phase, CYP2B6 phenotype, sertraline exposure, or a specific side effect.",
+      "do_not_claim": [
+        "CYP2B6*6 diplotype from this marker alone",
+        "sertraline dose or medicine choice",
+        "emotional numbness or anger prediction"
+      ],
+      "confirm_with": [
+        "validated clinical CYP2B6 diplotype and phenotype",
+        "sertraline dose, timing, response, and side-effect history"
+      ],
+      "effect_direction": "context_dependent",
+      "raw_dna_limitation": "The GRCh38 dbSNP record contains multiple alleles; G is the CYP2B6*4 defining allele. CYP2B6*6 requires the rs3745274 and rs2279343 variants on the same chromosome, and full star-allele calling requires broader variant coverage and phase. CPIC CYP2B6-sertraline guidance is optional and does not predict emotional blunting.",
+      "clinical_confirmation_required": true,
+      "variant_type": "pharmacogenomic_snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "chr19:41009358 GRCh38.p14; NCBI dbSNP rs2279343 Build 157 forward alleles; G defines CYP2B6*4 and is a *6 haplotype component with rs3745274 in cis",
+      "sources": [
+        {
+          "name": "CPIC Guideline for Serotonin-Reuptake Inhibitor Antidepressants (2023)",
+          "url": "https://files.cpicpgx.org/data/guideline/publication/serotonin_reuptake_inhibitor_antidepressants/2023/37032427.pdf",
+          "accessed": "2026-11-24",
+          "evidence_type": "Clinical Guideline",
+          "conflict_of_interest": "None",
+          "notes": "Sertraline CYP2B6 guidance uses validated phenotypes; intermediate/poor recommendations are optional and do not predict emotional blunting."
+        },
+        {
+          "name": "NCBI dbSNP rs2279343 RefSNP Report",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs2279343",
+          "accessed": "2026-11-24",
+          "evidence_type": "dbSNP forward-reference allele metadata",
+          "conflict_of_interest": "None",
+          "notes": "GRCh38.p14 forward allele set at chr19:41009358. G defines the CYP2B6*4 component; haplotype context is needed for *6."
         }
       ]
     }

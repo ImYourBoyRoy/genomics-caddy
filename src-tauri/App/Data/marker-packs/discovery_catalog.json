@@ -409,10 +409,10 @@
       "rsid": "rs3745274",
       "gene": "CYP2B6",
       "category": "pgx",
-      "name": "CYP2B6 rs3745274 (*6-associated component)",
+      "name": "CYP2B6*9 / CYP2B6*6-associated component",
       "risk_allele": "T",
       "impact": "CYP2B6 reduced-function allele component; incomplete alone",
-      "description": "The T allele at rs3745274 is one of two core variants used to define CYP2B6*6; rs2279343 is the other. A validated CYP2B6 phenotype can inform sertraline exposure, but this marker cannot establish the phenotype or reliably predict emotional numbness."
+      "description": "rs3745274 defines CYP2B6*9 and contributes to CYP2B6*6 only when rs2279343 is on the same haplotype. Neither marker alone establishes a phenotype. Complete clinical CYP2B6 results may inform sertraline exposure; DNA does not predict emotional numbness."
     },
     {
       "rsid": "rs2231142",
@@ -814,7 +814,7 @@
       "rsid": "rs1799807",
       "gene": "BCHE",
       "category": "pgx",
-      "name": "Butyrylcholinesterase K variant",
+      "name": "Butyrylcholinesterase atypical variant (Asp70Gly)",
       "risk_allele": "A",
       "impact": "Altered succinylcholine/mivacurium metabolism context",
       "description": "BCHE variants can contribute to prolonged apnea after succinylcholine or mivacurium. Clinical enzyme/dibucaine testing is preferred for anesthesia risk."
@@ -1957,7 +1957,10 @@
       "rsid": "rs1801132",
       "gene": "ESR1",
       "category": "neuropsych",
-      "categories": ["neuropsych", "hormones_reproductive"],
+      "categories": [
+        "neuropsych",
+        "hormones_reproductive"
+      ],
       "name": "Pvull polymorphism",
       "risk_allele": "G",
       "impact": "Estrogen receptor alpha transcriptional sensitivity",
@@ -1967,7 +1970,10 @@
       "rsid": "rs2234693",
       "gene": "ESR1",
       "category": "neuropsych",
-      "categories": ["neuropsych", "hormones_reproductive"],
+      "categories": [
+        "neuropsych",
+        "hormones_reproductive"
+      ],
       "name": "Xbal polymorphism",
       "risk_allele": "T",
       "impact": "Estrogen receptor splicing / binding affinity variation",
@@ -1977,7 +1983,10 @@
       "rsid": "rs8079626",
       "gene": "PGR",
       "category": "neuropsych",
-      "categories": ["neuropsych", "hormones_reproductive"],
+      "categories": [
+        "neuropsych",
+        "hormones_reproductive"
+      ],
       "name": "Progesterone receptor variant",
       "risk_allele": "A",
       "impact": "Progesterone receptor expression & sensitivity",
@@ -6532,10 +6541,9 @@
       "rsid": "rs12203592",
       "gene": "IRF4",
       "category": "skin_hair_dermatology",
-      "name": "Pigmentation/freckling marker",
-      "risk_allele": "T",
-      "impact": "Freckling, pigmentation, sun sensitivity context",
-      "description": "IRF4 variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history."
+      "name": "IRF4 pigmentation and hair-greying research locus",
+      "impact": "Pigmentation association; limited/uncertain greying research",
+      "description": "IRF4 rs12203592-T is associated with pigmentation in some populations. A hair-greying association has not been consistent across follow-up studies and does not predict age of greying."
     },
     {
       "rsid": "rs6059655",
@@ -6640,46 +6648,37 @@
       "rsid": "rs6152",
       "gene": "AR",
       "category": "skin_hair_dermatology",
-      "name": "Androgen receptor hair/acne context marker",
-      "risk_allele": "A",
-      "impact": "Androgen sensitivity and hair/acne context",
-      "description": "AR variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history."
+      "name": "AR androgenetic-alopecia association",
+      "risk_allele": "G",
+      "impact": "Androgenetic-alopecia population research",
+      "description": "A small candidate-gene meta-analysis reported an association for G; the broader AR evidence is controversial and does not predict an individual outcome."
     },
     {
       "rsid": "rs1385699",
       "gene": "EDA2R",
       "category": "skin_hair_dermatology",
-      "name": "Male-pattern hair loss locus",
+      "name": "EDA2R Xq12 pattern-hair-loss association",
       "risk_allele": "T",
-      "impact": "Androgenic alopecia context",
-      "description": "EDA2R variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history."
+      "impact": "Pattern hair-loss locus context",
+      "description": "Population studies report a context-dependent association at the AR/EDA2R locus. Linkage and frequency vary by population; no sex or hormone inference."
     },
     {
       "rsid": "rs1160312",
-      "gene": "TARDBP",
+      "gene": "20p11.22 locus",
       "category": "skin_hair_dermatology",
-      "name": "Hair morphology/growth locus",
+      "name": "20p11.22 androgenetic-alopecia association",
       "risk_allele": "A",
-      "impact": "Hair trait context",
-      "description": "TARDBP variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history."
+      "impact": "Replicated pattern hair-loss locus",
+      "description": "The A allele was associated with androgenetic alopecia and replicated across several cohorts, chiefly European; this is one locus in a highly polygenic trait."
     },
     {
       "rsid": "rs7349332",
       "gene": "WNT10A",
       "category": "skin_hair_dermatology",
-      "name": "Hair/tooth/ectodermal context",
+      "name": "WNT10A androgenetic-alopecia association",
       "risk_allele": "T",
-      "impact": "Ectodermal hair/tooth context",
-      "description": "WNT10A variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history."
-    },
-    {
-      "rsid": "rs12350739",
-      "gene": "HDAC9",
-      "category": "skin_hair_dermatology",
-      "name": "Hair shape marker",
-      "risk_allele": "A",
-      "impact": "Hair morphology context",
-      "description": "HDAC9 variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history."
+      "impact": "Pattern hair-loss research association",
+      "description": "T has been reported in androgenetic-alopecia studies. Hair-shape findings at this multi-allelic site concern a separate trait and allele."
     },
     {
       "rsid": "PANEL_FILAGGRIN_BARRIER_ECZEMA",
@@ -7647,11 +7646,10 @@
     {
       "rsid": "rs3827760",
       "gene": "EDAR",
-      "category": "dental_oral_health",
-      "name": "Ectodermal morphology marker",
-      "risk_allele": "G",
-      "impact": "Tooth/hair morphology context",
-      "description": "EDAR is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context."
+      "category": "skin_hair_dermatology",
+      "name": "EDAR hair-shaft morphology association",
+      "impact": "Hair-shaft shape/thickness and tooth morphology",
+      "description": "G is associated with hair-shaft shape and cross-sectional area in some East Asian studies; this is not whole-scalp density or a disease prediction."
     },
     {
       "rsid": "PANEL_AM_ECTODERMAL_TOOTH_DEFECTS",
@@ -7886,6 +7884,63 @@
       "risk_allele": "N/A",
       "impact": "Research context for fibroid biology and inherited susceptibility",
       "description": "Fibroid research includes tissue-level somatic drivers and many small-effect inherited loci, but these do not form a validated consumer-DNA panel. Use this as an evidence-gap note, not a diagnosis, personal risk percentage, recurrence prediction, subtype call, or IUD-response prediction."
+    },
+    {
+      "rsid": "rs2279343",
+      "gene": "CYP2B6",
+      "category": "pgx",
+      "name": "CYP2B6*4 / CYP2B6*6-associated component",
+      "risk_allele": "G",
+      "impact": "CYP2B6 haplotype component; activity interpretation depends on allele context",
+      "description": "G defines the CYP2B6*4 component and contributes to *6 only when rs3745274 is on the same haplotype. This marker alone does not establish phenotype or sertraline response."
+    },
+    {
+      "rsid": "rs2814331",
+      "gene": "GRID1",
+      "category": "skin_hair_dermatology",
+      "name": "GRID1 balding association",
+      "impact": "Balding-trait research in an admixed Latin American GWAS",
+      "description": "T was associated with a measured balding phenotype in one admixed Latin American GWAS; pooled direction was not a simple risk-increasing effect and replication is needed."
+    },
+    {
+      "rsid": "rs11803731",
+      "gene": "TCHH",
+      "category": "skin_hair_dermatology",
+      "name": "TCHH hair-shape association",
+      "impact": "Hair-shape population association",
+      "description": "T is associated with straight-hair morphology in European-ancestry studies; it does not classify a person’s texture or hair health."
+    },
+    {
+      "rsid": "rs11150606",
+      "gene": "PRSS53",
+      "category": "skin_hair_dermatology",
+      "name": "PRSS53 hair-shape association",
+      "impact": "Hair-shape population association",
+      "description": "C is a studied hair-shape-associated allele; direction varies with ancestry and phenotype definition."
+    },
+    {
+      "rsid": "rs1268789",
+      "gene": "FRAS1",
+      "category": "skin_hair_dermatology",
+      "name": "FRAS1 hair-shape association",
+      "impact": "Hair-shape population association",
+      "description": "G was associated with straight-hair morphology in European replication work; it does not predict individual texture."
+    },
+    {
+      "rsid": "rs11940736",
+      "gene": "SPRY1-region",
+      "category": "skin_hair_dermatology",
+      "name": "SPRY1-region hair-density association",
+      "impact": "Early hairs-per-follicular-unit association",
+      "description": "C was associated with higher hairs per follicular unit in one 2025 East Asian study; not a personal density measure or broadly validated risk allele."
+    },
+    {
+      "rsid": "rs3771033",
+      "gene": "NRP2",
+      "category": "skin_hair_dermatology",
+      "name": "NRP2 follicular-unit-density association",
+      "impact": "Early follicular-unit-density association",
+      "description": "T was associated with higher follicular-unit density in one 2025 East Asian study. A reported finasteride interaction is research-only and not a treatment selector."
     }
   ]
 }

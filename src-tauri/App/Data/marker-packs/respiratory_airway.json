@@ -65,6 +65,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs28929474 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -88,7 +95,7 @@
       "rsid": "rs17580",
       "gene": "SERPINA1",
       "variant_name": "PI*S / Glu264Val",
-      "effect_allele": "T",
+      "effect_allele": "A",
       "impact": "Alpha-1 antitrypsin deficiency modifier",
       "evidence_tier": "A_clinical_guideline",
       "interpretation": "SERPINA1 is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
@@ -106,6 +113,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs17580 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -147,6 +161,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7216389 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -188,6 +209,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4794820 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -229,6 +257,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2305480 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -270,6 +305,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1837253 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -311,6 +353,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3771166 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -352,6 +401,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3939286 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -393,6 +449,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs20541 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -434,6 +497,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1801275 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -475,6 +545,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1042713 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -516,6 +593,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1042714 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -557,6 +641,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1051730 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -598,6 +689,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs16969968 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -639,6 +737,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs8034191 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -721,6 +826,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs13118928 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -762,6 +874,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2070600 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -844,6 +963,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7671167 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -926,6 +1052,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800629 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -967,6 +1100,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4880 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1008,6 +1148,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1695 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

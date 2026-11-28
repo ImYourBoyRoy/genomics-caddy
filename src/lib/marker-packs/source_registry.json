@@ -1,8 +1,16 @@
 {
   "name": "Source Registry",
-  "version": "2.9.1",
-  "last_updated": "2026-11-05",
+  "version": "2.16.0",
+  "last_updated": "2026-11-24",
   "sources": {
+    "nci_br_ca_pdq": {
+      "name": "NCI PDQ: BRCA1 and BRCA2 Cancer Risks and Management",
+      "url": "https://www.cancer.gov/publications/pdq/information-summaries/genetics/brca-genes-hp-pdq",
+      "accessed": "2026-11-22",
+      "evidence_type": "National Cancer Institute evidence review",
+      "conflict_of_interest": "U.S. National Cancer Institute public clinical resource",
+      "notes": "Clinical overview of BRCA1/2-associated breast, ovarian, pancreatic, prostate, and other cancer risks, including risks relevant to men. Apply only to clinically classified pathogenic/likely pathogenic variants with variant-, age-, personal-history-, and family-history-specific counseling; a consumer array does not establish a BRCA result."
+    },
     "gwas_catalog": {
       "name": "NHGRI-EBI GWAS Catalog",
       "url": "https://www.ebi.ac.uk/gwas/",
@@ -1256,6 +1264,390 @@
       "evidence_type": "Peer-reviewed polygenic score research",
       "conflict_of_interest": "Research publication; not a clinical validation or endorsement of a consumer test",
       "notes": "Shows multi-variant fibroid scores are an active research area with model-performance and portability constraints; not a basis for individual diagnosis, recurrence, or treatment decisions."
+    },
+    "bipolar_gwas_2025": {
+      "name": "Genomics yields biological and phenotypic insights into bipolar disorder",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163093/",
+      "accessed": "2026-11-22",
+      "evidence_type": "Peer-reviewed multi-ancestry genome-wide association study",
+      "conflict_of_interest": "Peer-reviewed population research; not a clinically validated consumer DNA test",
+      "notes": "Analyzed up to 158,036 cases and 2,796,499 controls; identified 337 LD-independent significant variants across 298 loci and 36 credible genes. Also reported ascertainment/subtype differences, cross-disorder genetic correlations, and synaptic, calcium, dopamine, and GABA-related enrichments. Use as evidence of polygenic biology only; no personal score or diagnosis can be derived from isolated array loci."
+    },
+    "premenstrual_symptoms_gwas_2026": {
+      "name": "A Genome-Wide Association Study of Premenstrual Symptoms in Two Nordic Populations",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13499404/",
+      "accessed": "2026-11-22",
+      "evidence_type": "Peer-reviewed genome-wide association study",
+      "conflict_of_interest": "Peer-reviewed population research; symptom phenotype is not a prospective PMDD diagnosis",
+      "notes": "Study of 17,511 women with premenstrual symptoms and 54,786 controls of European ancestry reported one genome-wide significant locus, rs758170 near CACNA1C, plus six borderline loci. Questionnaire/register-based premenstrual symptoms should not be relabeled as clinically confirmed PMDD. The association does not measure an individual’s current hormones or predict mood."
+    },
+    "premenstrual_postpartum_shared_gwas_2026": {
+      "name": "Shared Genetic Architecture of Premenstrual Disorder and Postpartum Depression: Registry-Based and Genetic Evidence",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13484846/",
+      "accessed": "2026-11-22",
+      "evidence_type": "Peer-reviewed cross-trait genome-wide association study",
+      "conflict_of_interest": "Peer-reviewed population research; not a clinical biomarker or personal prediction model",
+      "notes": "Reported genetic correlation between registry-defined PMD and postpartum depression and two cross-trait loci near PCDH9 and KCTD16. The analyzed cohorts were of European ancestry. The lead signals are research context and do not establish PMDD, postpartum depression, hormone sensitivity, or a personal risk estimate."
+    },
+    "acog_morning_sickness": {
+      "name": "ACOG: Morning Sickness and Nausea and Vomiting of Pregnancy",
+      "url": "https://www.acog.org/womens-health/faqs/morning-sickness-nausea-and-vomiting-of-pregnancy",
+      "accessed": "2026-11-22",
+      "evidence_type": "Professional clinical guidance",
+      "conflict_of_interest": "Professional medical society clinical guidance.",
+      "notes": "Use for symptom history, dehydration warning signs, and obstetric assessment; not a genetic predictor."
+    },
+    "acog_gestational_diabetes": {
+      "name": "ACOG: Gestational Diabetes",
+      "url": "https://www.acog.org/womens-health/faqs/gestational-diabetes",
+      "accessed": "2026-11-22",
+      "evidence_type": "Professional clinical guidance",
+      "conflict_of_interest": "Professional medical society clinical guidance.",
+      "notes": "Use for standard prenatal glucose testing and clinical follow-up; common SNPs do not replace screening."
+    },
+    "acog_preeclampsia_hypertension": {
+      "name": "ACOG: Preeclampsia and High Blood Pressure During Pregnancy",
+      "url": "https://www.acog.org/womens-health/faqs/preeclampsia-and-high-blood-pressure-during-pregnancy",
+      "accessed": "2026-11-22",
+      "evidence_type": "Professional clinical guidance",
+      "conflict_of_interest": "Professional medical society clinical guidance.",
+      "notes": "Use measured blood pressure, symptoms, history, and clinician assessment; preeclampsia can also occur after childbirth."
+    },
+    "acog_perinatal_mental_health_screening": {
+      "name": "ACOG Clinical Practice Guideline 4: Screening and Diagnosis of Mental Health Conditions During Pregnancy and Postpartum",
+      "url": "https://www.acog.org/clinical/clinical-guidance/clinical-practice-guideline/articles/2023/06/screening-and-diagnosis-of-mental-health-conditions-during-pregnancy-and-postpartum",
+      "accessed": "2026-11-22",
+      "evidence_type": "Professional clinical practice guideline",
+      "conflict_of_interest": "Professional medical society clinical guidance.",
+      "notes": "Clinical screening/assessment includes depression, anxiety, bipolar disorder, suicidality, and acute postpartum psychosis; not inferable from common DNA."
+    },
+    "cdc_ebv_lab_testing": {
+      "name": "CDC: Laboratory Testing for Epstein-Barr Virus (EBV)",
+      "url": "https://www.cdc.gov/epstein-barr/php/laboratories/",
+      "accessed": "2026-11-22",
+      "evidence_type": "U.S. CDC diagnostic guidance",
+      "conflict_of_interest": "U.S. federal public-health guidance",
+      "notes": "Use clinically interpreted EBV antibody testing to distinguish susceptibility, primary/recent infection, and past infection. High antibody levels alone do not establish reactivation or chronic active disease."
+    },
+    "ebv_host_control_gwas_2026": {
+      "name": "Host control of persistent Epstein-Barr virus infection",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13171444/",
+      "accessed": "2026-11-22",
+      "evidence_type": "Peer-reviewed population-scale whole-genome sequencing GWAS",
+      "conflict_of_interest": "See publication disclosures.",
+      "notes": "Study of blood-derived EBV read detection as a proxy for increased viral load in persistent infection, not infection status or clinical reactivation. GWAS used sequencing, identified HLA and non-MHC loci, and does not supply a validated consumer-array clinical screen."
+    },
+    "ebv_ms_longitudinal_2022": {
+      "name": "Longitudinal analysis reveals high prevalence of Epstein-Barr virus associated with multiple sclerosis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35025605/",
+      "accessed": "2026-11-22",
+      "evidence_type": "Peer-reviewed prospective longitudinal study",
+      "conflict_of_interest": "See publication disclosures.",
+      "notes": "EBV seroconversion preceded most MS cases in a large military cohort; it establishes an epidemiologic EBV-MS link, not a personal genetic test or an MS diagnosis."
+    },
+    "cdc_genetic_testing": {
+      "name": "CDC: Genetic Testing",
+      "url": "https://www.cdc.gov/genomics-and-health/about/genetic-testing.html",
+      "accessed": "2026-11-22",
+      "evidence_type": "U.S. CDC clinical genetics information",
+      "conflict_of_interest": "U.S. federal public-health resource",
+      "notes": "Distinguishes clinical genetic testing from direct-to-consumer DNA and describes clinician-directed evaluation for rare disorders."
+    },
+    "medlineplus_dtc_results": {
+      "name": "MedlinePlus Genetics: What do the results of direct-to-consumer genetic testing mean?",
+      "url": "https://medlineplus.gov/genetics/understanding/dtcgenetictesting/dtcresults/",
+      "accessed": "2026-11-22",
+      "evidence_type": "U.S. National Library of Medicine patient information",
+      "conflict_of_interest": "NIH/NLM public health resource",
+      "notes": "Consumer tests often examine only a subset of relevant variants; results generally cannot diagnose or rule out a disease."
+    },
+    "acmg_carrier_screening_2021": {
+      "name": "ACMG practice resource: Screening for autosomal recessive and X-linked conditions during pregnancy and preconception",
+      "url": "https://www.nature.com/articles/s41436-021-01203-z",
+      "accessed": "2026-11-22",
+      "evidence_type": "Professional clinical genetics practice resource",
+      "conflict_of_interest": "See publication disclosures.",
+      "notes": "Use clinically validated carrier screening and reproductive genetic counseling; a consumer SNP file is not an expanded carrier screen."
+    },
+    "acog_carrier_screening": {
+      "name": "ACOG: Carrier Screening for Genetic Conditions",
+      "url": "https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/03/carrier-screening-for-genetic-conditions",
+      "accessed": "2026-11-22",
+      "evidence_type": "Professional obstetric clinical guidance",
+      "conflict_of_interest": "American College of Obstetricians and Gynecologists guidance",
+      "notes": "Carrier-screening results require condition-specific interpretation; partner testing and genetic counseling may be appropriate when a carrier result is identified."
+    },
+    "acog_current_prenatal_testing": {
+      "name": "ACOG: Current Guidance on Prenatal Genetic Screening and Diagnostic Testing",
+      "url": "https://www.acog.org/advocacy/policy-priorities/non-invasive-prenatal-testing/current-acog-guidance",
+      "accessed": "2026-11-22",
+      "evidence_type": "Professional obstetric clinical guidance",
+      "conflict_of_interest": "American College of Obstetricians and Gynecologists guidance",
+      "notes": "Prenatal screening and diagnostic testing are distinct choices; screening is not diagnostic and structural anomalies can occur with or without aneuploidy."
+    },
+    "hair_baldness_gwas_hagenaars_2017": {
+      "name": "Hagenaars et al. Genetic prediction of male pattern baldness",
+      "url": "https://www.nature.com/articles/s41467-017-01490-8",
+      "accessed": "2026-11-24",
+      "evidence_type": "Large genome-wide association study",
+      "conflict_of_interest": "Peer-reviewed population association study",
+      "notes": "A large, predominantly European-ancestry study of more than 70,000 men identified many independent male-pattern baldness loci. It demonstrates polygenicity; this app does not calculate the study score or a hair-loss PRS."
+    },
+    "hair_baldness_rs1160312_2008": {
+      "name": "Richards et al. Male-pattern baldness susceptibility locus at 20p11",
+      "url": "https://www.nature.com/articles/ng.255",
+      "accessed": "2026-11-24",
+      "evidence_type": "Genome-wide association with independent replication",
+      "conflict_of_interest": "Peer-reviewed population association study",
+      "notes": "The A allele at rs1160312 was associated with androgenetic alopecia in a European discovery cohort of men and replicated in three independent cohorts. The combined odds ratio was 1.60 per A in the male samples; it is not an individual probability."
+    },
+    "hair_ar_meta_2011": {
+      "name": "Zhuo et al. Androgen receptor polymorphisms and androgenetic alopecia: meta-analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21981665/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Meta-analysis of candidate-gene studies",
+      "conflict_of_interest": "Peer-reviewed meta-analysis; evidence base was small",
+      "notes": "The meta-analysis included eight studies (2,074 cases and 1,115 controls) and reported an association for rs6152-G, especially in white populations. The authors described the broader AR literature as controversial; do not treat this as a validated prediction test."
+    },
+    "hair_eda2r_haplotype_2013": {
+      "name": "Prodi et al. AR/EDA2R haplotype and male-pattern baldness",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3774421/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Population association and haplotype study",
+      "conflict_of_interest": "Peer-reviewed population association study",
+      "notes": "Reports associations at the Xq12 AR/EDA2R locus, including rs1385699-T in studied cohorts. Linkage and allele frequencies vary by population; this SNP alone does not establish androgen sensitivity or predict hair loss."
+    },
+    "hair_wnt10a_aga_2013": {
+      "name": "Androgenetic alopecia GWAS, PMID 23358095",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23358095/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Genome-wide association study",
+      "conflict_of_interest": "Peer-reviewed population association study",
+      "notes": "Reports WNT10A-region rs7349332-T in androgenetic alopecia research. This is a locus-level population association, not a treatment-response or individual-risk test."
+    },
+    "hair_aga_review_2023": {
+      "name": "Male-pattern hair loss genetics review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10842561/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Peer-reviewed genetics review",
+      "conflict_of_interest": "Peer-reviewed review; summarizes heterogeneous population studies",
+      "notes": "Reviews androgenetic alopecia loci, including the WNT10A rs7349332-T signal, and emphasizes that much of the literature is European-ancestry and that non-European studies remain limited."
+    },
+    "hair_shape_candela_2016": {
+      "name": "Adhikari et al. GWAS of scalp and facial hair features in admixed Latin Americans",
+      "url": "https://www.nature.com/articles/ncomms10815",
+      "accessed": "2026-11-24",
+      "evidence_type": "Genome-wide association study with functional follow-up for PRSS53",
+      "conflict_of_interest": "Peer-reviewed population association study",
+      "notes": "Studied 6,630 admixed Latin Americans; beard thickness, monobrow, and eyebrow thickness were assessed in the 2,922 male subset. It reported scalp hair-shape, greying, and balding associations including EDAR rs3827760-G, PRSS53 rs11150606-C, IRF4 rs12203592-T, and GRID1 rs2814331-T. These are population trait associations and do not predict an individual phenotype."
+    },
+    "hair_shape_meta_2018": {
+      "name": "Liu et al. Meta-analysis of hair-shape GWAS",
+      "url": "https://doi.org/10.1093/hmg/ddx416",
+      "accessed": "2026-11-24",
+      "evidence_type": "Multi-cohort GWAS meta-analysis",
+      "conflict_of_interest": "Peer-reviewed population association study",
+      "notes": "Meta-analysis of head-hair shape studies identified and replicated multiple loci. Effect sizes and portability differed across ancestry groups; the app does not use the study’s multi-locus model."
+    },
+    "hair_tchh_2009": {
+      "name": "Medland et al. Common TCHH variants associated with straight hair in Europeans",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2775823/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Genome-wide association and replication study",
+      "conflict_of_interest": "Peer-reviewed population association study",
+      "notes": "Reports a strong TCHH rs11803731 hair-shape association in European-ancestry cohorts; the allele effect does not classify an individual’s texture or hair health."
+    },
+    "hair_shape_european_replicate_2015": {
+      "name": "Karłowska-Pik et al. Replication of European hair-shape markers",
+      "url": "https://doi.org/10.1016/j.fsigen.2015.09.004",
+      "accessed": "2026-11-24",
+      "evidence_type": "Replication study in European populations",
+      "conflict_of_interest": "Peer-reviewed population association study",
+      "notes": "A study of 670 people across seven European populations confirmed hair-shape associations at TCHH rs11803731, WNT10A rs7349332, and FRAS1 rs1268789. Its multi-marker appearance model is not applied here."
+    },
+    "hair_edardiameter_2008": {
+      "name": "EDAR V370A and human hair morphology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18065779/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Population and functional hair-morphology study",
+      "conflict_of_interest": "Peer-reviewed population association study",
+      "notes": "EDAR rs3827760-G has been associated with hair-shaft morphology and greater cross-sectional area in Asian/East Asian samples. Shaft diameter is distinct from follicle density, and this does not establish an individual measurement."
+    },
+    "hair_edar_shape_2016": {
+      "name": "Wu et al. EDAR and hair straightness in Han Chinese and Uyghur populations",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27487801/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Genome-wide association study in East Asian populations",
+      "conflict_of_interest": "Peer-reviewed population association study",
+      "notes": "In 2,899 Han Chinese and 709 Uyghur participants, EDAR rs3827760 was strongly associated with hair straightness. The effect and allele frequencies are ancestry-dependent."
+    },
+    "hair_density_qian_2025": {
+      "name": "Qian et al. Genetic and environmental factors affecting hair density in East Asian populations",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40251992/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Hair-density GWAS and replication in East Asian cohorts",
+      "conflict_of_interest": "Peer-reviewed study; authors declared no conflicts of interest",
+      "notes": "Trichoscopic measures from 5,735 East Asian participants identified rs11940736-C with higher hairs per follicular unit and rs3771033-T with higher follicular-unit density. These are early, population-specific findings. A reported rs3771033-finasteride interaction is not validated for medication selection or response prediction."
+    },
+    "hair_grey_replication_2020": {
+      "name": "Exploring genetic prediction of human head-hair greying",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7430834/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Hair-greying follow-up association study",
+      "conflict_of_interest": "Peer-reviewed study",
+      "notes": "Follow-up work found that common variants explained only a small proportion of hair-greying variation and did not consistently reproduce the earlier IRF4 result. Do not infer age or timing of greying from rs12203592."
+    },
+    "aad_hair_loss_causes": {
+      "name": "American Academy of Dermatology: Hair-loss causes",
+      "url": "https://www.aad.org/public/diseases/hair-loss/causes/18-causes",
+      "accessed": "2026-11-24",
+      "evidence_type": "Professional dermatology guidance",
+      "conflict_of_interest": "American Academy of Dermatology patient guidance",
+      "notes": "Hair loss has many causes, including pattern loss, immune-mediated alopecia areata, medications, scalp disease, illness, and mechanical traction. Identifying the cause guides care."
+    },
+    "aad_hair_diagnosis": {
+      "name": "American Academy of Dermatology: Hair-loss diagnosis and treatment",
+      "url": "https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat",
+      "accessed": "2026-11-24",
+      "evidence_type": "Professional dermatology guidance",
+      "conflict_of_interest": "American Academy of Dermatology patient guidance",
+      "notes": "A clinician examines the scalp and hair; blood testing or scalp biopsy may be considered when history or examination suggests a relevant cause. It is not appropriate to order tests or choose treatment from these common SNPs."
+    },
+    "aad_hair_traction": {
+      "name": "American Academy of Dermatology: Hairstyles that pull can lead to hair loss",
+      "url": "https://www.aad.org/public/diseases/hair-loss/causes/hairstyles",
+      "accessed": "2026-11-24",
+      "evidence_type": "Professional dermatology guidance",
+      "conflict_of_interest": "American Academy of Dermatology patient guidance",
+      "notes": "Repeated traction can cause hair breakage and traction alopecia. Pain, stinging, crusting, or a receding hairline under tension are reasons to change the style and seek clinical advice."
+    },
+    "aad_hair_selfcare": {
+      "name": "American Academy of Dermatology: Hair-loss self-care",
+      "url": "https://www.aad.org/public/diseases/hair-loss/treatment/tips",
+      "accessed": "2026-11-24",
+      "evidence_type": "Professional dermatology guidance",
+      "conflict_of_interest": "American Academy of Dermatology patient guidance",
+      "notes": "Gentle washing and conditioning, lower heat, and limiting repeated chemical or mechanical damage can reduce breakage. Advice depends on symptoms and styling exposure, not genotype."
+    },
+    "aad_female_pattern": {
+      "name": "American Academy of Dermatology: Pattern hair loss and other causes",
+      "url": "https://www.aad.org/public/diseases/hair-loss/types/female-pattern",
+      "accessed": "2026-11-24",
+      "evidence_type": "Professional dermatology guidance",
+      "conflict_of_interest": "American Academy of Dermatology patient guidance",
+      "notes": "Pattern hair loss is hereditary, but other causes may look similar and require different care. A dermatologist can diagnose; medication decisions and pregnancy/lactation safety belong with a clinician."
+    },
+    "hair_fphl_korean_gwas_2024": {
+      "name": "Lee et al. Genetic differences between male and female pattern hair loss in a Korean population",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39202681/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Single-population exploratory GWAS",
+      "conflict_of_interest": "Several authors reported employment at commercial companies; see the article disclosure",
+      "notes": "Analyzed approximately 1,000 Korean participants (436 men and 568 women) and reported three novel loci. The authors state female-pattern genetic determinants remain unclear. These loci are not a validated, broadly replicated, or consumer-array hair-loss test and were not added as personal markers."
+    },
+    "hair_fphl_japanese_gwas_2023": {
+      "name": "Okuno et al. GWAS variant associated with hair thinning in Japanese women",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36978254/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Brief population-specific GWAS report",
+      "conflict_of_interest": "Authors affiliated with a cosmetic company and university collaboration; see article affiliations and disclosures",
+      "notes": "Reports a hair-thinning association in Japanese women. The PubMed record has no abstract, and this brief study does not establish an independently replicated, broadly portable consumer-array prediction test."
+    },
+    "hair_alopecia_areata_gwas_2015": {
+      "name": "Betz et al. Genome-wide meta-analysis in alopecia areata",
+      "url": "https://www.nature.com/articles/ncomms6966",
+      "accessed": "2026-11-24",
+      "evidence_type": "Genome-wide association meta-analysis",
+      "conflict_of_interest": "Peer-reviewed research; see article disclosures",
+      "notes": "Combined GWAS and replication evidence from 3,253 cases and 7,543 controls and resolved multiple immune-related susceptibility loci. Alopecia areata is polygenic; this research does not provide a validated consumer-array diagnosis or score."
+    },
+    "hair_ccca_padi3_2019": {
+      "name": "Malki et al. Variant PADI3 in central centrifugal cicatricial alopecia",
+      "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa1816614",
+      "accessed": "2026-11-24",
+      "evidence_type": "Rare-variant study in selected CCCA cases",
+      "conflict_of_interest": "Peer-reviewed research; see article disclosures",
+      "notes": "Reported PADI3 coding-sequence mutations in 14 of 58 selected patients, indicating that this finding applies to a subset and that CCCA is genetically heterogeneous. These rare coding variants are not represented by the common-SNP hair panel; neither a DNA match here nor its absence diagnoses or excludes CCCA. Do not infer race, ancestry, sex, or scalp disease."
+    },
+    "hair_scalp_sebderm_pilot_gwas_2017": {
+      "name": "Sanders et al. The genetics of seborrheic dermatitis: candidate genes and pilot GWAS",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29203360/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Single-cohort pilot GWAS",
+      "conflict_of_interest": "Peer-reviewed study; author affiliations include industry, see article disclosures",
+      "notes": "A pilot analysis of 4,050 older Rotterdam Study participants (609 cases) reported two genome-wide significant loci, rs58331610 at MAST4 and rs16944244 near PIRT/SHISA6. This is hypothesis-generating population research, not a validated scalp-condition or consumer-array test. No seborrheic-dermatitis genotype interpretation is made in this app."
+    },
+    "hair_facial_body_hairiness_gwas_2018": {
+      "name": "Endo et al. Genome-wide association study of skin-related traits in Japanese women",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5997657/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Single-population GWAS of self-reported traits",
+      "conflict_of_interest": "Several authors reported commercial-company affiliations; see article disclosures",
+      "notes": "In 11,311 Japanese women, the study used self-reported excessive hairiness and reported loci near TBX15, GCC2/LIMS1, and BCL2. This phenotype is not equivalent to clinically diagnosed hirsutism, does not separate normal variation from a disorder, and is not a validated individual prediction test."
+    },
+    "endocrine_society_hirsutism_guideline_2018": {
+      "name": "Endocrine Society Clinical Practice Guideline: Evaluation and Treatment of Hirsutism in Premenopausal Women",
+      "url": "https://academic.oup.com/jcem/article/103/4/1233/4924418",
+      "accessed": "2026-11-24",
+      "evidence_type": "Clinical practice guideline",
+      "conflict_of_interest": "Endocrine Society guideline; see article disclosures",
+      "notes": "Clinical evaluation is guided by a person's symptoms, hair pattern, rate of change, relevant history, examination, and clinician-selected testing. Sudden or rapidly progressive symptoms and virilizing features warrant attention; this is not a common-SNP prediction guideline."
+    },
+    "pcos_international_guideline_2023": {
+      "name": "2023 International Evidence-based Guideline for PCOS assessment and management",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10477934/",
+      "accessed": "2026-11-24",
+      "evidence_type": "International clinical practice guideline",
+      "conflict_of_interest": "International guideline; see article disclosures",
+      "notes": "The guideline notes that patient-reported unwanted excess hair deserves evaluation and that new-onset severe or worsening hyperandrogenism needs further investigation. It does not support diagnosing PCOS or hirsutism from common consumer DNA markers."
+    },
+    "aad_scalp_dryness_differential": {
+      "name": "American Academy of Dermatology: Is your dry scalp something more serious?",
+      "url": "https://www.aad.org/public/everyday-care/hair-scalp-care/scalp/dry-scalp-conditions",
+      "accessed": "2026-11-24",
+      "evidence_type": "Professional dermatology patient guidance",
+      "conflict_of_interest": "American Academy of Dermatology patient guidance",
+      "notes": "Dry scalp and dandruff can overlap. The differential includes product/weather-related dryness, seborrheic dermatitis, psoriasis, eczema, and tinea capitis; scaly patches with broken hairs or hair loss may need prompt clinician assessment. Symptoms do not identify a genetic cause."
+    },
+    "aad_dandruff_guidance": {
+      "name": "American Academy of Dermatology: How to treat dandruff",
+      "url": "https://www.aad.org/public/everyday-care/hair-scalp-care/scalp/treat-dandruff",
+      "accessed": "2026-11-24",
+      "evidence_type": "Professional dermatology patient guidance",
+      "conflict_of_interest": "American Academy of Dermatology patient guidance",
+      "notes": "Dandruff can relate to medical conditions, hair-care habits, or oily skin. Shampoo ingredients and frequency should follow product directions and account for hair texture/tolerance; persistent or severe symptoms warrant dermatology assessment."
+    },
+    "aad_hair_shedding_timing": {
+      "name": "American Academy of Dermatology: Hair shedding and telogen effluvium",
+      "url": "https://www.aad.org/public/diseases/hair-loss/insider/shedding",
+      "accessed": "2026-11-24",
+      "evidence_type": "Professional dermatology patient guidance",
+      "conflict_of_interest": "American Academy of Dermatology patient guidance",
+      "notes": "Excess shedding can follow major weight loss, childbirth, fever/illness, surgery, or major stress, often with a delay. Timeline is clinical history, not DNA evidence."
+    },
+    "aad_glp1_hair_changes": {
+      "name": "American Academy of Dermatology: GLP-1 medicines and skin, hair, and nail changes",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/prevent-skin-problems/glp1-drugs-and-side-effects",
+      "accessed": "2026-11-24",
+      "evidence_type": "Professional dermatology patient guidance",
+      "conflict_of_interest": "American Academy of Dermatology patient guidance",
+      "notes": "The AAD describes reported hair thinning around GLP-1 treatment and notes dermatologists believe sudden weight loss may contribute. This does not establish a pharmacogenomic hair response or justify stopping a prescribed medicine."
+    },
+    "niddk_celiac_malabsorption": {
+      "name": "NIDDK: Celiac disease definition and facts",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/definition-facts",
+      "accessed": "2026-11-24",
+      "evidence_type": "National Institute of Diabetes and Digestive and Kidney Diseases patient guidance",
+      "conflict_of_interest": "U.S. National Institutes of Health resource",
+      "notes": "Untreated celiac disease can impair nutrient absorption. A celiac risk genotype does not establish celiac disease, malabsorption, a nutrient deficiency, or a hair-loss cause; clinical testing and history are separate."
+    },
+    "fda_biotin_lab_interference": {
+      "name": "FDA: Biotin interference with laboratory tests",
+      "url": "https://www.fda.gov/medical-devices/in-vitro-diagnostics/biotin-interference-troponin-lab-tests-assays-subject-biotin-interference",
+      "accessed": "2026-11-24",
+      "evidence_type": "Regulatory safety communication",
+      "conflict_of_interest": "U.S. Food and Drug Administration",
+      "notes": "Biotin can interfere with some laboratory assays. This is a safety note, not a reason to start, stop, or dose biotin based on DNA."
     }
   }
 }

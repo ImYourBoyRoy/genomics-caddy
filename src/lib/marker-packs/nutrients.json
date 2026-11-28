@@ -24,6 +24,13 @@
       "raw_dna_limitation": "Enzymatic reduction is easily bypassed with dietary folate or methylfolate; genotype does not dictate clinical status if cofactor intake is optimal.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1801133 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "Homocysteine and MTHFR C677T Meta-Analysis",
@@ -56,6 +63,13 @@
       "raw_dna_limitation": "A1298C has minimal clinical impact on its own unless paired with a C677T allele.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1801131 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "MTHFR A1298C and disease association studies",
@@ -88,6 +102,13 @@
       "raw_dna_limitation": "Cytokine expression is dynamic and highly dependent on body composition, physical fitness, sleep, and chronic infectious loads.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800795 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "IL-6 promoter polymorphism and baseline inflammation",
@@ -120,6 +141,13 @@
       "raw_dna_limitation": "Baseline inflammatory markers are driven by diet, visceral fat volume, dental health, and gut barrier integrity.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800629 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "TNF-alpha promoter polymorphism and transcriptional activation",
@@ -157,6 +185,13 @@
       "raw_dna_limitation": "Clinical penetrance is low; many homozygotes do not develop clinical symptoms of iron overload without secondary factors.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800562 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "EASL Guidelines on Hemochromatosis",
@@ -193,6 +228,13 @@
       "raw_dna_limitation": "Array assays read this variant reliably, but actual iron toxicity is diagnostic-lab based.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1799945 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "HFE H63D mutation and clinical penetrance",
@@ -224,6 +266,13 @@
       "raw_dna_limitation": "MTR operates in close feedback loops with MTRR; single-gene status is non-predictive.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1805087 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "MTR A2756G polymorphism and homocysteine levels",
@@ -254,6 +303,13 @@
       "raw_dna_limitation": "Modest effect size; easily countered with adequate dietary cobalamin.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1801394 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "MTRR A66G polymorphism and neural tube defect risk",
@@ -284,6 +340,13 @@
       "raw_dna_limitation": "Serum B12 tests can hide cellular deficiency in G/G carriers.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1801198 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "TCN2 Pro259Arg and serum transcobalamin levels",
@@ -315,6 +378,13 @@
       "raw_dna_limitation": "Lower serum B12 in non-secretors does not always reflect intracellular deficiency.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs602662 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "FUT2 secretor status and serum B12 levels",
@@ -345,6 +415,13 @@
       "raw_dna_limitation": "Estrogens stimulate PEMT; premenopausal females have some protection unless they also carry MTHFR/MTHFD1 modifiers.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7946 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "PEMT polymorphisms and choline dietary requirements",
@@ -375,6 +452,13 @@
       "raw_dna_limitation": "Works synergistically with PEMT and MTHFR variants to compound choline demand.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2236225 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "MTHFD1 variants and choline/folate requirements",
@@ -405,6 +489,13 @@
       "raw_dna_limitation": "VDR function requires binding of active calcitriol and partner RXR receptors; cofactor status is critical.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2228570 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "VDR FokI and bone mineral density",
@@ -435,6 +526,13 @@
       "raw_dna_limitation": "Strongly in linkage disequilibrium with TaqI and ApaI; haplotype analyses are more informative.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1544410 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "VDR intronic polymorphisms and VDR expression",
@@ -464,6 +562,13 @@
       "raw_dna_limitation": "Free (unbound) Vitamin D levels can remain stable even when total DBP-bound Vitamin D drops.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2282679 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
           "name": "GWAS of vitamin D insufficiency",
@@ -479,10 +584,10 @@
       "rsid": "rs10741657",
       "gene": "CYP2R1",
       "variant_name": "rs10741657 promoter variant",
-      "effect_allele": "A",
-      "impact": "Impaired Vitamin D 25-hydroxylation efficiency",
+      "effect_allele": "G",
+      "impact": "Modestly lower circulating 25(OH)D (population association)",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "CYP2R1 is a major liver enzyme involved in converting vitamin D3 into circulating 25(OH)D. The A allele has been associated with modest differences in vitamin-D status in some studies; measured 25(OH)D, intake, sun exposure, and health context remain decisive.",
+      "interpretation": "CYP2R1 is a major liver enzyme involved in converting vitamin D3 into circulating 25(OH)D. The G allele (about 60% of Europeans) is associated with modestly lower 25(OH)D in large genome-wide studies; measured 25(OH)D, intake, sun exposure, and health context remain decisive.",
       "do_not_claim": [
         "vitamin D deficiency"
       ],
@@ -493,6 +598,13 @@
       "raw_dna_limitation": "Easily countered with direct Vitamin D3 oral supplementation.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10741657 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the 25(OH)D-lowering allele (Jiang 2018 Nat Commun; Wang 2010 Lancet). Corrected from A on 2026-11-28",
       "sources": [
         {
           "name": "GWAS of vitamin D insufficiency",
@@ -508,10 +620,10 @@
       "rsid": "rs12785878",
       "gene": "DHCR7",
       "variant_name": "rs12785878 intron variant",
-      "effect_allele": "T",
-      "impact": "Impaired skin synthesis of pre-vitamin D3",
+      "effect_allele": "G",
+      "impact": "Modestly lower circulating 25(OH)D (population association)",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "DHCR7 converts 7-dehydrocholesterol to cholesterol, regulating the precursor pool for Vitamin D3 synthesis in the skin. The T allele is linked to reduced efficiency in synthesizing vitamin D3 from UVB light.",
+      "interpretation": "DHCR7/NADSYN1 sits near the pathway that supplies the 7-dehydrocholesterol precursor for skin vitamin D3 synthesis. The G allele (about a quarter to a third of Europeans) is associated with modestly lower 25(OH)D in large genome-wide studies; measured 25(OH)D, sun exposure and diet remain decisive.",
       "do_not_claim": [
         "vitamin D deficiency"
       ],
@@ -523,6 +635,13 @@
       "raw_dna_limitation": "Irrelevant for individuals who obtain their Vitamin D from direct supplementation.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs12785878 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the 25(OH)D-lowering allele (Jiang 2018 Nat Commun; Wang 2010 Lancet). Corrected from T on 2026-11-28",
       "sources": [
         {
           "name": "GWAS of vitamin D insufficiency",
@@ -641,6 +760,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1051266 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "CDC MTHFR Gene Variant and Folic Acid Facts",
@@ -672,6 +798,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1979277 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "CDC MTHFR Gene Variant and Folic Acid Facts",
@@ -704,6 +837,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3733890 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "PEMT polymorphisms and choline dietary requirements",
@@ -735,6 +875,13 @@
       "raw_dna_limitation": "Common CBS SNPs are heavily overclaimed in biohacker contexts.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs234706 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "CDC MTHFR Gene Variant and Folic Acid Facts",
@@ -766,6 +913,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1801181 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "CDC MTHFR Gene Variant and Folic Acid Facts",
@@ -891,6 +1045,13 @@
       "raw_dna_limitation": "Secretor genetics differs by ancestry and pathogen strain.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs601338 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "FUT2 secretor status and serum vitamin B12 levels",
@@ -956,6 +1117,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1801222 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "FUT2 secretor status and serum vitamin B12 levels",
@@ -1052,6 +1220,13 @@
       "raw_dna_limitation": "VDR variants do not replace serum 25(OH)D testing.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs731236 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
           "name": "Genome-wide association study of vitamin D insufficiency",
@@ -1083,6 +1258,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7975232 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association study of vitamin D insufficiency",
@@ -1114,6 +1296,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6013897 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association study of vitamin D insufficiency",
@@ -1146,6 +1335,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10877012 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "Genome-wide association study of vitamin D insufficiency",
@@ -1177,6 +1373,13 @@
       "raw_dna_limitation": "Vitamin A status is also affected by fat absorption, liver stores, thyroid status, and infection.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs12934922 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "BCMO1 variants and beta-carotene conversion",
@@ -1208,6 +1411,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7501331 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "BCMO1 variants and beta-carotene conversion",
@@ -1271,6 +1481,13 @@
       "raw_dna_limitation": "Vitamin C status is strongly affected by intake, smoking, illness, and oxidative burden.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs33972313 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "SLC23A1 genetic variation and circulating vitamin C",
@@ -1333,6 +1550,13 @@
       "raw_dna_limitation": "Menstrual loss, diet, inflammation, and gut absorption dominate iron phenotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs855791 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "TMPRSS6 variant and iron status GWAS",
@@ -1365,6 +1589,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3811647 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "TMPRSS6 variant and iron status GWAS",
@@ -1493,6 +1724,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1050450 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "GPX1 Pro198Leu and enzyme activity",
@@ -1524,6 +1762,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3877899 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "SELENOP variants and selenium status",
@@ -1554,6 +1799,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7579 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "SELENOP variants and selenium status",
@@ -1586,6 +1838,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4880 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "SOD2 Ala16Val functional review",
@@ -1616,6 +1875,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1001179 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "CAT -262C>T and catalase expression",
@@ -1647,6 +1913,13 @@
       "raw_dna_limitation": "Detox enzyme phenotype depends on exposure, liver function, and other phase II enzymes.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800566 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NQO1 Pro187Ser functional effect",
@@ -1678,6 +1951,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1695 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "GSTP1 Ile105Val functional effect",
@@ -1772,6 +2052,13 @@
       "raw_dna_limitation": "Direct EPA/DHA intake can bypass conversion bottlenecks.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs174547 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "FADS1/FADS2 variants and fatty acid levels",
@@ -1802,6 +2089,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs174575 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "FADS1/FADS2 variants and fatty acid levels",
@@ -1832,6 +2126,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1535 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "FADS1/FADS2 variants and fatty acid levels",
@@ -1864,6 +2165,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1801725 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "CASR A986S and serum calcium",
@@ -1956,6 +2264,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs13266634 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -1986,6 +2301,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs8052394 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "Metallothionein genetics and metal handling review",
@@ -2018,6 +2340,13 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs225014 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "DIO2 Thr92Ala and thyroid hormone metabolism",

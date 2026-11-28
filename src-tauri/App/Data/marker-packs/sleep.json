@@ -22,6 +22,13 @@
       "raw_dna_limitation": "Actual sleep architecture is heavily impacted by circadian alignment, blue light exposure, and sleep hygiene.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs73598374 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "ADA genetic variant and human sleep EEG",
@@ -53,6 +60,13 @@
       "raw_dna_limitation": "Research variant with low statistical power; does not override entrainment factors (light exposure, timing of food).",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs934945 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "PER2 clock gene variants and sleep phenotype",
@@ -84,6 +98,13 @@
       "raw_dna_limitation": "Chronotype is highly plastic and entrains strongly to morning sunlight and meal times.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1801260 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
           "name": "CLOCK gene polymorphism and eveningness chronotype",
@@ -114,6 +135,13 @@
       "raw_dna_limitation": "Suggests avoidance of high-carbohydrate meals immediately after waking or close to bedtime.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10830963 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "MTNR1B and type 2 diabetes risk",
@@ -224,6 +252,13 @@
       "raw_dna_limitation": "Single chronotype SNPs explain tiny fractions of sleep timing; environment and light timing can override genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs516134 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "Genome-wide association analyses of chronotype in 697,828 individuals",
@@ -606,6 +641,13 @@
       "raw_dna_limitation": "Consumer raw DNA can capture the SNP, but phenotype overlap is a major limitation.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs113851554 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "GWAS of insomnia in 1,331,010 individuals",
@@ -640,6 +682,13 @@
       "raw_dna_limitation": "The genotype matters most under caffeine exposure; no-caffeine nights may show little or no effect.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs5751876 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "ADORA2A genetic variation and caffeine/sleep",
@@ -674,6 +723,13 @@
       "raw_dna_limitation": "CYP1A2 interpretation has replication and context issues; recent studies challenge simplistic fast/slow claims.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs762551 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "CYP1A2/ADORA2A caffeine pharmacogenetics review",
@@ -855,6 +911,13 @@
       "raw_dna_limitation": "Effect size and transferability vary across populations; do not use without ancestry-aware interpretation.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs5770917 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "CPT1B/CHKB variant and narcolepsy",
@@ -890,6 +953,13 @@
       "raw_dna_limitation": "RLS is clinical; genotype should trigger phenotype questions and iron status review.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2300478 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "RLS variants in MEIS1, BTBD9, MAP2K5/SKOR1",
@@ -924,6 +994,13 @@
       "raw_dna_limitation": "Association differs by ancestry and model; not deterministic.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3923809 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "BTBD9 and RLS/PLMS association",
@@ -965,6 +1042,13 @@
       "raw_dna_limitation": "Evidence is not equally strong across all ancestries; avoid universal scoring.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs9296249 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "BTBD9 RLS variants in Korean population",
@@ -999,6 +1083,13 @@
       "raw_dna_limitation": "Gene attribution is locus-level; effect allele should be harmonized in final PRS scoring.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3784709 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "MEIS1-SKOR1 interaction and RLS locus",
@@ -1070,6 +1161,13 @@
       "raw_dna_limitation": "OSA is strongly phenotype/anatomy/body-composition dependent; genotype is not a substitute for sleep testing.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800629 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "Review of genetic association studies of obstructive sleep apnea",
@@ -1113,6 +1211,13 @@
       "raw_dna_limitation": "Interpret through measured body composition; BMI adjustment attenuates much of the association.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs8050136 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "PheWAS showing FTO rs8050136 association with sleep apnea",
@@ -1148,6 +1253,13 @@
       "raw_dna_limitation": "Do not use as an OSA marker without phenotype and body-composition context.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs9939609 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "FTO rs8050136/obesity PheWAS and sleep apnea context",
@@ -1406,6 +1518,13 @@
       "raw_dna_limitation": "Epigenetics, trauma exposure, and current nervous-system state dominate interpretation; DNA alone is insufficient.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1360780 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "Nightmare GWAS psychiatric/sleep overlap",
@@ -1476,6 +1595,13 @@
       "raw_dna_limitation": "Single SNP effect is modest; RBD requires clinical phenotype and PSG confirmation.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3756059 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "REM sleep behavior disorder GWAS",
@@ -1511,6 +1637,13 @@
       "raw_dna_limitation": "GBA pathogenicity is variant-specific; GWAS markers are not the same as clinical GBA sequencing.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs12752133 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "RBD GWAS loci",
@@ -1545,6 +1678,13 @@
       "raw_dna_limitation": "GBA interpretation requires clinical variant nomenclature, zygosity, ancestry, and pathogenicity review.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs76763715 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "GWAS Catalog RBD association for rs76763715",

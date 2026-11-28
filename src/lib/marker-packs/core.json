@@ -22,6 +22,13 @@
       "raw_dna_limitation": "Gut microbiome, inflammatory bowel conditions, and DAO inhibitors (alcohol, certain medications) play a massive role in actual histamine tolerance.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10156191 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "AOC1 gene variants and diamine oxidase activity",
@@ -53,6 +60,13 @@
       "raw_dna_limitation": "Overall histamine load (including DAO status and mast cell degranulation) dictates central nervous system symptoms.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs11558538 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "HNMT Thr105Ile polymorphism impact on enzyme function",
@@ -84,6 +98,13 @@
       "raw_dna_limitation": "Specific to European ancestry; lactase persistence in other regions is driven by distinct MCM6 variants.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4988235 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
           "name": "MCM6 promoter mutations regulating LCT expression",
@@ -119,6 +140,13 @@
       "raw_dna_limitation": "Most consumer files can call rs671, but symptoms depend on alcohol dose, ADH1B status, medications, liver function, and ancestry background.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs671 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "ALDH2 rs671 and alcohol flushing/acetaldehyde",
@@ -154,6 +182,13 @@
       "raw_dna_limitation": "Interpret together with ALDH2, alcohol exposure, sex, body size, liver function, and cultural drinking context.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1229984 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "ADH1B rs1229984 and alcohol dependence",
@@ -196,6 +231,13 @@
       "raw_dna_limitation": "This marker should not be interpreted with a simplistic fast/slow binary; CYP1A2 is environmentally inducible.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs762551 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "CYP1A2/ADORA2A caffeine pharmacogenetics review",
@@ -230,6 +272,13 @@
       "raw_dna_limitation": "The signal matters most under caffeine exposure; no-caffeine nights may show little or no phenotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs5751876 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "ADORA2A genetic variation and caffeine/sleep",
@@ -264,6 +313,13 @@
       "raw_dna_limitation": "FUT2 effects vary by pathogen strain, ancestry, ABO type, microbiome, and the B12 biomarker being measured.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs601338 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "FUT2 rs601338 and vitamin B12 fractions",
@@ -313,6 +369,13 @@
       "raw_dna_limitation": "Genotype alone does not establish iron overload. Ferritin and transferrin saturation determine phenotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800562 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "HFE-Related Hemochromatosis GeneReviews",
@@ -353,6 +416,13 @@
       "raw_dna_limitation": "H63D is common and usually not sufficient for clinical hemochromatosis without phenotype or compound heterozygosity.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1799945 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "HFE-Related Hemochromatosis GeneReviews",
@@ -390,6 +460,13 @@
       "raw_dna_limitation": "Folate intake and lab values matter more than the genotype alone; common MTHFR variants are heavily overclaimed online.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1801133 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "CDC MTHFR gene variant and folic acid facts",
@@ -426,6 +503,13 @@
       "raw_dna_limitation": "A1298C is commonly overinterpreted; do not infer disease or supplement requirements without labs.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1801131 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "CDC MTHFR gene variant and folic acid facts",
@@ -461,6 +545,13 @@
       "raw_dna_limitation": "This is a weak-to-moderate context marker; labs and diet dominate interpretation.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1801394 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "MTRR A66G and homocysteine",
@@ -504,6 +595,13 @@
       "raw_dna_limitation": "Published findings are heterogeneous; do not score this as a strong causal marker.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1805087 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "MTR A2756G and homocysteine context",
@@ -547,6 +645,13 @@
       "raw_dna_limitation": "This is not a standalone B12-status test; diet, absorption, intrinsic factor, medications, and gut disease can dominate.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1801198 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "TCN2 rs1801198 and vitamin B12 markers",
@@ -581,6 +686,13 @@
       "raw_dna_limitation": "PEMT effects differ by sex, estrogen status, diet, and liver-metabolic context.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7946 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "PEMT rs7946 and choline/hepatic steatosis",
@@ -623,6 +735,13 @@
       "raw_dna_limitation": "Effect directions can vary by haplotype and ancestry; use as a desaturase-context flag rather than a standalone nutrition prescription.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs174547 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "FADS1 rs174547 and long-chain PUFA levels",
@@ -665,6 +784,13 @@
       "raw_dna_limitation": "VDR genotype does not replace 25(OH)D testing and should not dictate dosing by itself.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2228570 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "VDR polymorphism overview",
@@ -707,6 +833,13 @@
       "raw_dna_limitation": "This marker has heterogeneous associations across cohorts and should not override lab testing.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1544410 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "VDR polymorphisms FokI/BsmI/ApaI/TaqI context",
@@ -741,6 +874,13 @@
       "raw_dna_limitation": "Absolute risk depends heavily on body composition, diet, exercise, sleep, age, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7903146 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
           "name": "TCF7L2 and type 2 diabetes review",
@@ -784,6 +924,13 @@
       "raw_dna_limitation": "FTO effects are modest and often blunted by exercise, protein/fiber intake, sleep quality, and food environment.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs9939609 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "FTO rs9939609 appetite/satiety response",
@@ -826,6 +973,13 @@
       "raw_dna_limitation": "MC4R common markers have modest effects and are strongly modified by environment and behavior.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs17782313 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "MC4R rs17782313 and obesity risk meta-analysis context",
@@ -868,6 +1022,13 @@
       "raw_dna_limitation": "Associations are heterogeneous; use as a weak metabolic-context marker, not a standalone prediction.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1801282 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "PPARG Pro12Ala common variant review",
@@ -910,6 +1071,13 @@
       "raw_dna_limitation": "The effect is modest; metabolic phenotype and lifestyle factors dominate absolute risk.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs13266634 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
           "name": "SLC30A8 rs13266634 C allele and T2D risk",
@@ -953,6 +1121,13 @@
       "raw_dna_limitation": "Genotype is not diagnosis; phenotype requires liver labs/imaging and alcohol/metabolic context.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs738409 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "PNPLA3 rs738409 C>G and hepatic fibrosis/HCC risk",
@@ -996,6 +1171,13 @@
       "raw_dna_limitation": "Evidence is mixed; clinical thyroid management should be based on labs, symptoms, and clinician guidance, not genotype alone.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs225014 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
           "name": "DIO2 Thr92Ala physiology review",
@@ -1017,6 +1199,7 @@
     },
     {
       "rsid": "rs2476601",
+      "effect_magnitude": "large",
       "gene": "PTPN22",
       "variant_name": "R620W",
       "effect_allele": "A",
@@ -1038,6 +1221,13 @@
       "raw_dna_limitation": "Autoimmunity is polygenic and environment-modified; absence of this allele does not reduce clinical symptoms or family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2476601 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "PTPN22 R620W autoimmunity review",
@@ -1080,6 +1270,13 @@
       "raw_dna_limitation": "This is a mechanistic modifier, not a diagnostic marker; phenotype depends on mitochondrial load, inflammation, diet, and exercise.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4880 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "SOD2 Ala16Val mitochondrial targeting review",
@@ -1122,6 +1319,13 @@
       "raw_dna_limitation": "GPX1 activity depends on selenium status and broader redox biology; genotype alone is weak.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1050450 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "GPX1 Pro198Leu and reduced enzyme activity",
@@ -1163,6 +1367,13 @@
       "raw_dna_limitation": "Disease associations are inconsistent; the strongest claim is functional reduction in NQO1 activity, not disease prediction.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800566 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
           "name": "NQO1 C609T functional impact",
@@ -1205,6 +1416,13 @@
       "raw_dna_limitation": "GST detoxification is a multi-gene pathway; GSTM1/GSTT1 copy-number variants are not captured by ordinary SNP-only interpretation.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1695 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "GSTP1 Ile105Val functional polymorphism review",
@@ -1239,6 +1457,13 @@
       "raw_dna_limitation": "TLR4-response findings are heterogeneous and sometimes conflicting; do not infer immune competence from this SNP.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4986790 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "TLR4 Asp299Gly signaling consequences",
@@ -1281,6 +1506,13 @@
       "raw_dna_limitation": "Cytokine SNPs have small, inconsistent effects and are highly environment-dependent.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800795 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "IL6 rs1800795 promoter polymorphism overview",
@@ -1315,6 +1547,13 @@
       "raw_dna_limitation": "TNF biology is broad and disease associations are inconsistent; do not over-score this marker.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1800629 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
           "name": "TNF gene function summary",
@@ -1349,6 +1588,13 @@
       "raw_dna_limitation": "ACE activity is influenced by many variants and clinical factors; rs4343 is only an imperfect proxy.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4343 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
           "name": "ACE rs4343 as ACE I/D proxy",
@@ -1365,6 +1611,65 @@
           "evidence_type": "NCBI Gene",
           "conflict_of_interest": "NCBI",
           "notes": "NCBI gene summary for ACE role in blood pressure and electrolyte balance."
+        }
+      ]
+    },
+    {
+      "rsid": "GUARDRAIL_CONGENITAL_CONDITIONS_NOT_SCREENED_BY_ARRAY",
+      "gene": "MULTI_GENE",
+      "variant_name": "Congenital and birth-condition evaluation is not a common-SNP screen",
+      "effect_allele": "N/A",
+      "impact": "Routes congenital history and reproductive screening to appropriate clinical testing",
+      "evidence_tier": "A_clinical_guardrail",
+      "interpretation": "Congenital conditions have many causes, including chromosome-level changes, copy-number or structural variants, single-gene variants, multifactorial biology, and non-genetic exposures. A consumer SNP array cannot screen for all congenital disorders, identify fetal status, or rule out a condition. Use personal and family history plus clinician-directed carrier screening, prenatal screening/diagnostic testing, newborn screening, or diagnostic sequencing as appropriate.",
+      "do_not_claim": [
+        "congenital disorder diagnosis or absence",
+        "fetal or offspring condition prediction from a parent’s common SNPs",
+        "comprehensive carrier-screen result from a consumer SNP array",
+        "reassurance from an uncalled, untyped, or negative common variant"
+      ],
+      "confirm_with": [
+        "the person’s clinical diagnosis and original clinical laboratory report, if available",
+        "three-generation family history and genetic counseling when relevant",
+        "clinician-directed, condition-specific carrier screening or diagnostic testing",
+        "prenatal screening versus diagnostic test results, interpreted by the obstetric/genetics team"
+      ],
+      "effect_direction": "no_claim",
+      "raw_dna_limitation": "Consumer SNP arrays sample only a small set of positions and usually do not assess the full range of pathogenic variants, de novo changes, chromosome number/structure, many deletions/duplications, repeat expansions, mosaicism, or non-genetic causes. A negative array cannot rule out a congenital condition or carrier status.",
+      "clinical_confirmation_required": true,
+      "variant_type": "guardrail",
+      "sources": [
+        {
+          "name": "CDC: Genetic Testing",
+          "url": "https://www.cdc.gov/genomics-and-health/about/genetic-testing.html",
+          "accessed": "2026-11-22",
+          "evidence_type": "U.S. CDC clinical genetics information",
+          "conflict_of_interest": "See publisher or agency disclosures.",
+          "notes": "Clinical testing is selected according to personal history and suspected diagnosis; consumer testing is not equivalent to diagnostic testing."
+        },
+        {
+          "name": "MedlinePlus Genetics: Direct-to-consumer test results",
+          "url": "https://medlineplus.gov/genetics/understanding/dtcgenetictesting/dtcresults/",
+          "accessed": "2026-11-22",
+          "evidence_type": "U.S. National Library of Medicine patient information",
+          "conflict_of_interest": "See publisher or agency disclosures.",
+          "notes": "Consumer tests do not examine all relevant variants and are generally not intended to diagnose or rule out disease."
+        },
+        {
+          "name": "ACMG practice resource: Carrier screening during pregnancy and preconception",
+          "url": "https://www.nature.com/articles/s41436-021-01203-z",
+          "accessed": "2026-11-22",
+          "evidence_type": "Professional clinical genetics practice resource",
+          "conflict_of_interest": "See publisher or agency disclosures.",
+          "notes": "Use clinically validated carrier screening and reproductive genetic counseling rather than a consumer SNP array."
+        },
+        {
+          "name": "ACOG: Current Guidance on Prenatal Genetic Screening and Diagnostic Testing",
+          "url": "https://www.acog.org/advocacy/policy-priorities/non-invasive-prenatal-testing/current-acog-guidance",
+          "accessed": "2026-11-22",
+          "evidence_type": "Professional obstetric clinical guidance",
+          "conflict_of_interest": "See publisher or agency disclosures.",
+          "notes": "Distinguishes prenatal screening from diagnostic testing; neither is replaced by a parent’s consumer SNP file."
         }
       ]
     }

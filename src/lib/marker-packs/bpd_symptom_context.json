@@ -1,17 +1,17 @@
 {
   "name": "BPD-adjacent symptom context",
-  "version": "1.1.0",
-  "last_updated": "2026-10-29",
+  "version": "1.2.0",
+  "last_updated": "2026-11-22",
   "type": "symptom_context_resource",
-  "purpose": "Connect matched neuropsych and hormone-pathway context to user-reported symptom domains studied in borderline personality disorder research without inferring a disorder, current chemistry, behavior, or orientation.",
+  "purpose": "Connect matched neuropsych and hormone-pathway context to user-reported mood and emotion-regulation symptom domains studied across BPD, bipolar-spectrum, and reproductive-mood research without inferring a disorder, current chemistry, behavior, or identity.",
   "display": {
     "kicker": "Potential symptom patterns",
     "title": "Potential BPD-adjacent symptom patterns",
     "pathway_kicker": "Transdiagnostic pathway context",
     "pathway_title": "Potential emotion-regulation and mood symptom patterns",
-    "summary": "Your matched DNA findings may be relevant to experiencing specific patterns studied in BPD research: intense or rapidly shifting emotions, rejection sensitivity, impulsivity or reward urgency, depressive or empty states, dissociation, and—in some people—cycle-linked changes. Use these as symptoms to compare against your lived experience, timing, and function; the same patterns occur with many other conditions and physiological or environmental factors.",
-    "boundary": "This is a potential symptom-pattern signal, not a BPD result. DNA does not establish current neurotransmitter or hormone levels or infer sexual behavior or orientation. Asexuality, low desire, and other orientations are not symptoms to explain away.",
-    "compare_intro": "If any pattern fits your experience, record onset, duration, triggers, functional impact, sleep, medication or substance changes, stress or trauma context, and cycle or hormone timing when relevant. That information is more useful for next-step care than a DNA marker alone."
+    "summary": "Your matched DNA findings may be relevant to experiencing specific patterns studied across mood and BPD research, such as emotion intensity, rapid shifts, rejection sensitivity, impulsivity or reward urgency, depressive or empty states, dissociation, and—when relevant—cycle-linked changes. Use these only as prompts to compare against lived experience, timing, sleep and energy, and function; the same patterns occur with many psychiatric, medical, medication-related, sleep, and environmental factors. DNA findings do not explain an individual event or predict that a woman will become angry or lose control.",
+    "boundary": "This is a research context and symptom-history aid, not a BPD, bipolar, PMDD, or postpartum-depression result. DNA does not establish a diagnosis, predict anger or behavior, or measure current hormones, neurotransmitters, inflammation, or microbiome state. Asexuality, low desire, and other orientations are not symptoms to explain away.",
+    "compare_intro": "If any pattern fits your experience, record onset, duration, triggers, functional impact, sleep and energy, cycle or postpartum timing when relevant, medication or substance changes, physical or gut symptoms, and recovery. These observations are more useful for care than a DNA marker alone."
   },
   "domains": [
     {
@@ -22,7 +22,19 @@
         "Have emotions become unusually intense, rapidly shifting, or hard to settle after interpersonal stress?",
         "How long do the shifts last, what tends to trigger them, and what helps them settle?"
       ],
-      "marker_genes": ["HTR2A", "HTR1A", "SLC6A4", "TPH2", "MAOA", "COMT", "FKBP5", "NR3C1", "BDNF", "ESR1", "PGR"]
+      "marker_genes": [
+        "HTR2A",
+        "HTR1A",
+        "SLC6A4",
+        "TPH2",
+        "MAOA",
+        "COMT",
+        "FKBP5",
+        "NR3C1",
+        "BDNF",
+        "ESR1",
+        "PGR"
+      ]
     },
     {
       "id": "social_threat_attachment",
@@ -32,7 +44,14 @@
         "Do perceived rejection, abandonment, or relationship uncertainty trigger disproportionate distress, anger, shutdown, or rapid changes in closeness?",
         "Are these reactions specific to certain relationships or situations, or present across settings?"
       ],
-      "marker_genes": ["OXTR", "AVPR1A", "AVPR1B", "FKBP5", "CRHR1", "HTR2A"]
+      "marker_genes": [
+        "OXTR",
+        "AVPR1A",
+        "AVPR1B",
+        "FKBP5",
+        "CRHR1",
+        "HTR2A"
+      ]
     },
     {
       "id": "interpersonal_anger_recovery",
@@ -42,7 +61,20 @@
         "During conflict, does anger escalate into shouting, repeated re-engagement, or difficulty disengaging, then settle within hours or days?",
         "Afterward, is there remorse or recognition of the other person's perspective, and does this recur with particular relationships, sleep loss, cycle phases, medication or substance changes, or other stressors?"
       ],
-      "marker_genes": ["OXTR", "AVPR1A", "AVPR1B", "FKBP5", "CRHR1", "HTR2A", "SLC6A4", "MAOA", "COMT", "BDNF", "ESR1", "PGR"]
+      "marker_genes": [
+        "OXTR",
+        "AVPR1A",
+        "AVPR1B",
+        "FKBP5",
+        "CRHR1",
+        "HTR2A",
+        "SLC6A4",
+        "MAOA",
+        "COMT",
+        "BDNF",
+        "ESR1",
+        "PGR"
+      ]
     },
     {
       "id": "impulsivity_reward",
@@ -52,7 +84,19 @@
         "When distressed or highly activated, do you act before thinking, chase stimulation or reward, spend, use substances, drive unsafely, or take other risks?",
         "Does the behavior follow negative emotion, unusually elevated energy, sleep loss, social pressure, or a medication or substance change?"
       ],
-      "marker_genes": ["COMT", "DRD1", "DRD2", "DRD3", "DRD4", "SLC6A3", "DBH", "OPRM1", "FAAH", "GABRA2", "ADORA2A"]
+      "marker_genes": [
+        "COMT",
+        "DRD1",
+        "DRD2",
+        "DRD3",
+        "DRD4",
+        "SLC6A3",
+        "DBH",
+        "OPRM1",
+        "FAAH",
+        "GABRA2",
+        "ADORA2A"
+      ]
     },
     {
       "id": "dissociation_mood_overlap",
@@ -62,7 +106,17 @@
         "Do you experience persistent low mood, emptiness, shutdown, depersonalization, derealization, or feeling unreal or disconnected?",
         "Are there distinct episodes with very little need for sleep, unusually elevated energy, or loss of reality testing?"
       ],
-      "marker_genes": ["BDNF", "SLC6A4", "HTR1A", "TPH2", "FKBP5", "CRP", "IL1B", "CACNA1C", "ANK3"]
+      "marker_genes": [
+        "BDNF",
+        "SLC6A4",
+        "HTR1A",
+        "TPH2",
+        "FKBP5",
+        "CRP",
+        "IL1B",
+        "CACNA1C",
+        "ANK3"
+      ]
     },
     {
       "id": "hormone_cycle_context",
@@ -73,7 +127,12 @@
         "Record daily mood, irritability, anger, impulsivity, sleep, and function across at least two or three cycles, marking bleeding start and return toward baseline.",
         "Is there a baseline symptom pattern between cycles that worsens premenstrually, or are symptoms mostly confined to the premenstrual window? Include current medication, hormone treatment, and substance context."
       ],
-      "marker_genes": ["ESR1", "PGR", "COMT", "FAAH"]
+      "marker_genes": [
+        "ESR1",
+        "PGR",
+        "COMT",
+        "FAAH"
+      ]
     },
     {
       "id": "sexual_behavior_context",
@@ -94,7 +153,19 @@
         "Treat this as a research link only; compare symptoms, history, sleep, stress, medication or substance context, and functional impact separately."
       ],
       "marker_genes": [],
-      "marker_rsids": ["rs2143288", "rs9970854", "rs12466671", "rs6549383", "rs2135029", "rs4727799", "rs10953781", "rs73581580", "rs7304862", "rs7210027", "rs5944622"]
+      "marker_rsids": [
+        "rs2143288",
+        "rs9970854",
+        "rs12466671",
+        "rs6549383",
+        "rs2135029",
+        "rs4727799",
+        "rs10953781",
+        "rs73581580",
+        "rs7304862",
+        "rs7210027",
+        "rs5944622"
+      ]
     }
   ],
   "differential_context": [
@@ -105,7 +176,11 @@
     "premenstrual exacerbation of a baseline condition versus a cycle-specific PMDD pattern",
     "medication, caffeine, alcohol, or other substance effects",
     "thyroid, endocrine, neurologic, inflammatory, or other medical factors",
-    "relationship, safety, and environmental context"
+    "relationship, safety, and environmental context",
+    "distinct episodes of elevated or irritable mood with decreased need for sleep and sustained energy change versus brief trigger-linked shifts",
+    "sleep disruption, shift work, acute illness, pain, medication changes, or substance effects",
+    "thyroid, endocrine, neurologic, inflammatory, metabolic, or nutritional factors assessed through symptoms and appropriate clinical testing",
+    "gastrointestinal symptoms and current microbiome differences: host DNA arrays do not measure the person’s current microbiome or gut state"
   ],
   "safety": [
     "Self-harm thoughts, suicidal thoughts, immediate danger, or loss of reality testing need urgent local support rather than DNA interpretation.",
@@ -126,6 +201,9 @@
     "premenstrual_exacerbation_review_2022",
     "premenstrual_exacerbation_review_2024",
     "cycle_informed_care_2026",
-    "apa_sexual_minority_guidance"
+    "apa_sexual_minority_guidance",
+    "bipolar_gwas_2025",
+    "premenstrual_symptoms_gwas_2026",
+    "premenstrual_postpartum_shared_gwas_2026"
   ]
 }

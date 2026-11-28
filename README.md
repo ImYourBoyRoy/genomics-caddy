@@ -204,24 +204,46 @@ Change it from **Settings → Library folder** (sidebar footer). To wipe a porta
   import automatically, while skipped rows, warnings, or profile replacement
   require review
 - Scores curated marker packs into Simple, Clinical, and Compare reports
+- Metabolic Health includes four exact, forward-strand-checked GLP-1 treatment
+  response variants from a 2026 GWAS. They appear only as exploratory research
+  context when the relevant allele is matched; they do not diagnose obesity,
+  predict a person's response or side effects, establish "GLP-1 resistance," or
+  guide medication choice or dose. The TCF7L2/type 2 diabetes marker is kept
+  separate from drug response: endogenous incretin biology does not establish
+  response to GLP-1 medicines.
 - The Digestive & Gut pack includes food-digestion markers and selected
   PPI-metabolism context. Research-level IBS associations are labeled as
   context; they do not diagnose digestive conditions, measure natural
   stomach-acid production, or prescribe diet or medication.
-- Skin & Hair includes a small-effect acne research marker and explicit limits:
-  DNA cannot identify a makeup/skincare allergen, predict product-triggered
-  acne or rosacea, or tell whether topical alcohol will irritate your skin.
-  Symptoms and product history guide those questions.
+- Skin & Hair includes matched-marker research for pattern hair loss, hair-shaft
+  shape and thickness, follicular-unit density, pigmentation, and limited
+  greying context. Each displayed hair association must match an interpretable
+  DNA marker and names its study population; loci are not summed into a
+  validated hair-loss score or used to select a medicine, supplement, or
+  product. Explicit hair questions can also route symptom-specific context for
+  dry/oily/flaky/irritated scalp, facial/body hair traits, and reported
+  shedding/thinning contributors such as illness, rapid weight change,
+  measured nutrient status, gut/malabsorption history, thyroid/hormone context,
+  medication timing, or scalp inflammation. Those cross-domain links are
+  history/lab-led, not inferred from unrelated DNA markers. The pack has no
+  validated common-SNP test for dandruff, scalp dryness/oiliness, fungal causes,
+  beard/body-hair pattern, or hirsutism; limited population GWAS findings are
+  labeled as research and are not a carrier section or diagnosis. Relevant
+  female-pattern, alopecia-areata, CCCA, or hirsutism context is routed only
+  when the user asks about that topic or supplies a related pattern. The pack
+  also includes a small-effect acne marker; DNA cannot identify a makeup/
+  skincare allergen or predict a product-triggered acne or rosacea reaction.
 - Adds a compact, expandable index of broader ClinVar, GWAS, ClinGen, and
   pharmacogenomic references. It labels these separately from condition-specific
   ClinVar lab reports because some links describe a gene or marker broadly.
 - Provides a Discovery view that joins imported rsID calls with installed
   ClinVar, GWAS Catalog, and PharmGKB/ClinPGx indexes. It defaults to matches
   beyond curated packs, with an option to show pack-covered matches too. GWAS
-  entries currently show a summary by rsID (top trait, strongest catalog p-value,
-  association count, and gene). The local GWAS index retains at most 12 study
-  records per rsID; the view does not match study effect alleles to the person's
-  genotype or show full study-population details. Treat these as research
+  entries show catalog study records with available authorship, study title,
+  sample descriptions, effect text, source links, and the Catalog-reported allele.
+  The local index retains at most 24 strongest records per rsID, while its
+  association count reflects the full indexed count. Catalog-reported alleles
+  are not matched to a person's genotype. Treat these as population research
   associations, not a personal risk estimate. This view covers imported rsID
   calls, not every genomic position.
 - Pharmacogenomics shows selected DNA-marker components and gene–medicine
@@ -233,9 +255,12 @@ Change it from **Settings → Library folder** (sidebar footer). To wipe a porta
   sertraline; CYP2B6 also for sertraline; and CYP2D6 for paroxetine, fluvoxamine,
   venlafaxine, and vortioxetine. Only a complete clinical result can be used for
   that guidance; the app's individual consumer-array markers cannot establish
-  those results. CPIC gives no gene-based fluoxetine dosing recommendation, and
-  DNA testing is not validated to predict emotional numbness. A person's past
-  reaction to a medicine remains important history to discuss with a prescriber.
+  those results. The selected CYP2C19 pack includes *2 through *8 components
+  and *17; CYP2B6 includes both core *6-associated loci, but *6 requires phase
+  and neither array panel assigns a full clinical phenotype. CPIC gives no
+  gene-based fluoxetine dosing recommendation, and DNA testing is not validated
+  to predict emotional numbness. A person's past reaction to a medicine remains
+  important history to discuss with a prescriber.
 - Scans imported calls locally against ClinVar variant and condition-specific
   submission indexes. Each result is one condition at one exact DNA marker, so
   copy counts and inheritance are not combined across different variants.
@@ -252,6 +277,15 @@ Change it from **Settings → Library folder** (sidebar footer). To wipe a porta
   share of possible risk-associated copies found among scorable curated markers;
   they are not disease probabilities, and sections with clinical-confirm-first
   risk markers do not show a percentage.
+- Personal findings and recommendations are tied to matched report markers or
+  context the user entered. Database overlap is labeled by its scope and allele
+  match status; unrelated condition catalogs and generic health suggestions are
+  not presented as personalized results. General education is separate and
+  available when requested.
+- A SNP finding is not interpreted or counted unless a forward-strand allele
+  set is available from its curated record or installed dbSNP reference data.
+  Markers without that allele reference are shown as not evaluated, reducing
+  risk of strand-related false matches.
 - Download percentages show bytes received out of a known catalog file size.
   They do not mean that indexing or analysis is finished; the download panel
   explains the percentage and its time estimate.
@@ -273,8 +307,26 @@ Change it from **Settings → Library folder** (sidebar footer). To wipe a porta
   It does not infer BPD, current
   neurotransmitter or hormone levels, sexual behavior, or sexual orientation;
   asexuality is kept outside symptom interpretation.
+- Refreshes mood-related research context with the 2025 multi-ancestry bipolar
+  GWAS and 2026 premenstrual-symptom / premenstrual-postpartum cross-trait
+  studies. These findings inform pathway and symptom-context links only: the
+  app does not score psychiatric loci, infer current gut microbiome or hormone
+  state, or predict anger, bipolar disorder, BPD, PMDD, or postpartum depression.
+- Adds EBV history and congenital/family-history routes. EBV infection or
+  reactivation is not inferred from human SNP calls; the new host-control GWAS
+  is sequencing-based population research, not an EBV test. Congenital and
+  carrier-screening prompts route to clinical genetics and prenatal testing;
+  a consumer array cannot screen for or rule out congenital disorders.
+- Makes a sourced BRCA1/2 cross-site link visible in matched hereditary-cancer
+  summaries, including male breast/prostate and pancreatic cancer context.
+  This link does not merge prostate research-marker counts or imply a diagnosis;
+  a clinical pathogenic/likely pathogenic result is needed for syndrome-level
+  counseling.
 - Keeps food, gut, supplement, medication, menopause, and postpartum prompts
-  conditional on context *you* enter
+  conditional on context *you* enter. Pregnancy context separates severe
+  nausea/hyperemesis, gestational diabetes, hypertensive disorders, and
+  perinatal mood history; research-only genetic loci do not predict an
+  individual pregnancy.
 - Shows sex as **Male**, **Female**, or **Unknown** from conservative X/Y
   evidence; when the DNA result is Unknown the app asks which reproductive
   organs your body has by default, and a **Change** button lets you set or

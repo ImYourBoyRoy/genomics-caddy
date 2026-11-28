@@ -1,5 +1,31 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- The clinician handoff now opens with a one-page summary (findings to review first, pharmacogenomic coverage, follow-up to discuss, patient-reported context) and a Clinician PDF prints the same summary on one to two pages.
+
+### Changed
+
+- Exports are far shorter and clearer. Across three real profiles the clinician handoff is about 3,000 lines (it was about 35,000), the personal report about 1,000 (it was about 27,500), and the AI Markdown about 600 KB (it was about 1.1 MB after the extra markers were scored). Only findings that ask for attention get a full card (high risk, confirmation required, moderate or low risk, protective). Common, context-dependent variants become one table row in the clinician and AI files and one line per area in the personal report, and results that share identical wording list their genes once instead of repeating the sentence. Unscored and absent markers are counted instead of printed as repeated blocks, a variant asserted by several packs appears once, references are capped per finding, and the personal report no longer shows raw database labels or placeholder rows.
+- The consultation handoff lists raw calls only for the findings it shows and labels AI replies as AI-generated text.
+- ClinVar condition matches now pass a population-frequency check. Factor V Leiden-style records (where the reference genome carries the rare allele), rows whose reference equals their alternate, and implausible two-copy calls of very rare variants no longer appear as "may be relevant". On a real profile, "may be relevant" records went from dozens to zero, and the guard explains each demoted record.
+- Forward-strand allele sets were added for 690 curated SNP markers from dbSNP, so about 2.5 times as many markers are now scored on a real profile (unscored dropped from 306 to under 100), with 100% agreement between the sets and the file's calls. The engine now decides an effect allele's strand from the verified set. Nine more named-variant markers (CYP2C9*5/*11, CYP2C8*3/*4, CYP2A6*2, BRCA2 K3326X, SERPINA1 PI*S, BCHE, CYP1B1 N453S) were corrected to their forward-strand variant allele and are now scored; the BCHE marker is relabelled to its true variant (Asp70Gly, not the K variant). Six GWAS tag loci whose risk allele is unknown stay unscored for review. Added reviewed plain-English copy for 22 research-only markers.
+- Updated frontend and Rust dependencies; removed the obsolete SvelteKit patch and three unused crates; kept GTK-linked crates on Tauri's supported line.
+
+### Fixed
+
+- Seven curated effect alleles were counted backwards and are corrected against GWAS Catalog, CPIC, ClinVar and dbSNP: NOS1AP rs10494366 (G lengthens QT, not T), CYP2R1 rs10741657 and DHCR7 rs12785878 (G lowers 25(OH)D, not A or T), KCNQ1 rs2237897 (the risk allele is near-universal in Europeans, so it is now a protective-T marker), CYP1B1 rs1056836 (C encodes Val432), TNC rs2104772 (A, now research-only) and VKORC1 rs9923231 (the allele set is C/T on the forward strand, T is counted). People with the common, favourable genotype at these sites were being shown the opposite result. NUDT15 rs147390019 and rs186364861 are relabelled *4 and *5, the ESR1 PvuII/rs1801132 labels are corrected, and BRCA2 K3326X no longer asks for clinical confirmation (ENIGMA classifies it benign).
+- Severity no longer comes from evidence tier alone. Two copies of a common risk allele (per-allele odds ratio about 1.1 to 1.4) used to be `high_risk` because the evidence was replicated. Now only a curator-confirmed `effect_magnitude: "large"` marker (PTPN22 R620W) can be high risk; other risk markers cap at `moderate_risk` (two copies) or `low_risk`, matching the ClinGen low-penetrance recommendation of a 2 to 3 fold minimum for reporting a risk allele. The clinician summary now leads only with large-effect and confirmation findings, and common variants become compact table rows.
+- A female profile with a few isolated Y-probe calls (4 to 73 of about 1,700 Y probes, array cross-hybridization) is now read as XX instead of "Inconclusive" or "Unknown". A meaningful share of called Y probes still stays inconclusive.
+- Condition headlines for Factor V Leiden and prothrombin G20210A now say "venous clot risk factor" instead of "thrombophilia".
+- A ClinVar "pathogenic" record on a variant that is common in some population (10% or more) is no longer shown as "may be relevant". Real profiles showed a hereditary-pancreatitis PRSS1 record at 47% frequency, a paralog artifact that matched almost everyone; such records now say the variant is too common to fit a rare disease.
+- The clinician summary now lists ClinVar variants that may be relevant (with copies, condition and review status) instead of leaving them to the detailed section, and ranks tier-A disease variants (for example Factor V Leiden, HFE C282Y) ahead of homozygous common risk alleles, so a profile with many common risk pairs no longer pushes a pathogenic variant out of the short "review first" list.
+- A ClinGen gene-disease label is no longer used as the condition of a medicine-response marker or a common low-effect GWAS locus. Real profiles showed the VKORC1 warfarin marker headed "vitamin K-dependent clotting factors, combined deficiency of", an ATM metformin marker headed "ATM-related cancer predisposition", and the FGFR2 breast-cancer locus headed "Apert syndrome".
+- Remote builds no longer upload private data. The source archive is now built from git's file list with a case-insensitive private-path guard (the old filter let raw DNA files, `.env`, and local notes through), the builder workspace is mirrored on every sync so stale files cannot persist, and the Windows-target lint finds an unused import that Linux lint could not see. Clippy output is now shown when lint fails, and `pnpm` is found on the builder.
+- The MCP audit no longer depends on a pointer file inside `src-tauri/target`, and the test suite no longer prints Node's experimental `localStorage` warning.
+
 ## 0.2.12 — 2026-11-07
 
 ### Fixed

@@ -1,5 +1,158 @@
 # Deferred research and infrastructure
 
+## Personal relevance contract
+
+- Shipped in the AI context and report export: condition definitions and
+  coverage rows are scoped to conditions with matched report evidence; generic
+  condition-coverage gaps are omitted from user-facing consultations/exports.
+- Shipped in AI support context: actionability rules, mood symptom domains,
+  PGx genes, allergy pathways, inflammation domains, and broad dietary reference
+  tables are scoped to matched marker IDs/genes or explicit profile context.
+- Shipped in activity routing: DNA-derived activity guidance requires a
+  verified, callable, interpretable finding with a non-benign signal. Reference
+  calls alone cannot activate it. Explicitly supplied phenotype context may
+  still activate a context route.
+- Keep this invariant for new report, AI, discovery, and export surfaces:
+  every personalized suggestion must identify a matched marker or explicit
+  user context. Show generic education only on request and label it as general.
+  Research overlap must state locus/gene scope and whether effect-allele
+  alignment is verified. Do not use catalog presence alone as personal risk.
+- The latest marker audit found 836 matchable SNP rows lacking source-build
+  metadata and 836 lacking expected forward-allele metadata (repo-wide; the
+  queues may overlap). The report now fails closed for SNP assertions when
+  neither the curated record nor installed dbSNP supplies the forward-allele
+  set. Backfill verified metadata
+  first for markers that can raise disease/actionability severity; until each
+  row's build and forward alleles are sourced, keep its strand/build uncertainty
+  visible and do not upgrade the claim. New GLP-1 research markers include this
+  metadata and do not add to the disease-risk score.
+- AI prompts and evidence payloads are scoped, but free-form generated sentences
+  are not mechanically checked before display. Add a response-level check that
+  can flag unsupported personalized claims and distinguish general education;
+  preserve sourced explanations and let users request general information.
+- Hair-health panel follow-up: externally validate ancestry portability and
+  consumer-array coverage for the new pattern-loss, shaft-trait, density, and
+  greying associations. Do not sum them into a hair PRS or use exploratory
+  treatment interactions for medication selection. Keep the 2017 seborrheic
+  dermatitis pilot GWAS and available beard/facial/body-hair studies in
+  research-only context until independent replication, exact effect-allele and
+  forward-strand/build verification, consumer-array coverage, and phenotype/
+  population applicability are established. Do not label normal facial/body
+  hair traits as carrier findings. Consider additional density loci such as
+  rs10908366 only after independently verifying the study allele,
+  forward-strand/build mapping, and replication evidence. Female-pattern
+  candidate loci from small Korean/Japanese studies (including rs2163085,
+  rs7814359, and rs4793158) need independent replication, exact study-allele
+  verification, build mapping, and consumer-array coverage review before any
+  marker is made matchable. Alopecia-areata common-locus results and rare PADI3
+  variants reported in a subset of CCCA cases do not currently support a
+  diagnosis or score from this consumer SNP panel; do not add marker claims
+  without variant-level clinical validity and array coverage evidence.
+
+## Export follow-ups (from the clinician-handoff redesign)
+
+- Shipped: the clinician handoff leads with a deterministic summary
+  (`clinicianSummary.ts`), a one-to-two page Clinician PDF renders the same
+  model, and `exportInvariants.test.ts` enforces the relevance contract across
+  all three audiences. The consultation chat handoff now lists raw calls only
+  for the findings it shows.
+- Lab-request data has clinically redundant canonical IDs (for example several
+  separate homocysteine and folate/B12 entries for one pathway). Consolidate
+  them in the resource data into panels rather than string-matching names in
+  the exporter, then keep one request per clinical question.
+- Some PGx `clinical_next_step` text embeds a single-medication anecdote
+  (an SSRI side-effect example). Replace it with neutral wording unless the
+  profile context names that medicine or symptom.
+- The AI export now tiers rows (full detail only for notable findings;
+  compact rows for quiet and unscored markers; marker IDs for absent ones).
+  Still open: a lead summary for it, and whether lifestyle items belong in it.
+
+## Findings from running the real profiles (2026-11-26)
+
+These came from generating exports for two real profiles; synthetic fixtures
+had not exposed them. Counts only; no genotype values are recorded here.
+
+- **ClinVar false positives: fixed in the engine; follow-ups remain.** Cause
+  was a bare rsID plus alternate-base match with three failure modes (reference
+  carries the rare allele, ref equals alt, ultra-rare homozygous array calls).
+  The frequency guard now handles all three (see AGENTS.md). Follow-ups: (1)
+  frequency coverage comes from ClinVar's VCF (ExAC, 1000 Genomes, ESP) and covers
+  about 19,000 rsIDs, so many variants stay "unchecked"; add gnomAD v4 for
+  broader coverage. (2) Reference-is-variant flags cover only records ClinVar
+  marks with ALT "."; verify other swapped records against HGVS. (3) Revisit
+  one-copy rare calls: arrays still produce many false heterozygous rare calls.
+- **Allele sets backfilled for 699 of 724 curated SNP markers** from dbSNP
+  (690 by the bulk pass, 9 more after a curator pass). The 9 are markers named for
+  one rare variant whose curated effect allele was the reference base or a
+  coding-strand letter: CYP2C9*5 and *11, CYP2C8*3 and *4, CYP2A6*2, BRCA2 K3326X,
+  SERPINA1 PI*S, BCHE (relabelled "atypical variant (Asp70Gly)": rs1799807 is
+  D70G, not the K variant), CYP1B1 N453S. Their forward-strand variant allele is
+  pinned in `CURATED_FORWARD_EFFECT_ALLELES` and `apply` refuses it unless dbSNP
+  also shows it as the rare allele (each checked against the dbSNP HGVS change).
+  Still unscored, for a curator: 6 GWAS tag loci whose study risk allele is not in
+  the pack and may legitimately be common (TIMP2, HHIP, ABCG5/ABCG8 rs6756629,
+  HLA-DQ8 tag, MMP12, RAD50/IL13 region): take the risk allele from the GWAS
+  Catalog study, not from rarity. Also unscored: 15 with no usable dbSNP placement
+  or frequency (including BRCA1 pathogenic variants, NUDT15*6, CYP2C9*6, the MMP3
+  5A/6A site) and 4 whose effect allele is too rare to place; roughly 100 more
+  have a placeholder effect allele (`study_reported_allele`) and cannot be scored
+  until a curator names the allele. `scripts/backfill_allele_sets.py audit`
+  re-checks every existing allele set against dbSNP. The 169 opposite-strand
+  effect alleles may be worth rewriting in forward notation so the prose and the
+  data agree.
+- **Palindromic strand audit (53 markers).** A/T and C/G sites cannot be
+  strand-checked from alleles. The four most doubtful (CYP1B1, SLC16A1, SRD5A2,
+  TNC) were reviewed: CYP1B1 and TNC are corrected; SRD5A2 and SLC45A2 look
+  right; SLC16A1 rs1049434 stays unresolved because papers disagree on which
+  allele reduces lactate transport. About 20 more rest on curator letters with no
+  named source (listed by ChatGPT as ambiguous or unverifiable); either source
+  them or fail them closed with an `allele_strand_confirmed` field.
+- **Cross-pack disagreement still present for context-dependent markers.** IL10
+  rs1800896, DIO2 rs225014, SOD2 rs4880, ADORA2A rs5751876, COMT rs6269, AGT
+  rs699, CYP1A2 rs762551, ESR1 PvuII rs2234693 and TNFSF11 rs9594738 name
+  different effect alleles in different packs, so one report can show 0 and 2
+  copies for the same SNP. They make no directional claim today; pick one allele
+  per marker.
+- **GWAS Catalog screen of the 519 scored markers.** 303 had usable
+  associations; 207 had none, and the screen cannot judge trait polarity for 131
+  more. It confirmed the corrections above and found no other clear inversion, but
+  it is not proof for the unscreened markers. Many single-association rows
+  (n of 1 to 3) need a human read of the paper.
+- **Genotype-specific effect sizes are not stored.** Only `effect_magnitude:
+  "large"` is recorded (PTPN22). Per-allele odds ratios, confidence intervals and
+  ancestry should be added per marker so reports can state absolute risk.
+- **Export size grows with scored markers.** After 690 markers became scorable the AI JSON is about 3 MB and the AI Markdown about 600 KB per profile. A budgeted AI export (a lean priority file plus the full JSON as an appendix, sized for a chat context window) would let a model read all of it. Also review lay titles built from direction labels, which can mismatch the marker (for example a glucose-pathway meaning under a "Statins" title for LEPR).
+- **Condition labels from ClinGen are a fallback, not a curated headline.** The
+  worst mislabels (VKORC1 warfarin, ATM metformin, FGFR2 breast-cancer locus) are
+  fixed by excluding medicine-response and common GWAS markers, but any other
+  confirmation-required marker with a ClinGen gene-disease label still headlines
+  that disease. Author `clinical_semantics.condition_label` for disease-variant
+  markers and drop the fallback when coverage allows.
+- **Catalog associations are ordered alphabetically, then capped.** The first
+  30 shown in Markdown are not the most relevant. Rank by notable-marker link,
+  clinical source, then evidence before capping.
+- **Raw ClinVar labels leak through** (`not specified`, `Inborn genetic
+  diseases`, `Condition name not supplied by the lab`). The personal report
+  skips the last; consider normalizing the others in the engine.
+- **Reference index mapping.** Enrichment sources store the title in the
+  organization field and a pipeline string in the evidence role; the exports
+  now hide those, but the registry should map them correctly.
+- **Intermittent `get_offline_update_status` hang on real data.** Twice it
+  did not return within 240 to 900 s against the real `App/Data`, then returned
+  in 4 s and passed the audit on a later run. Its 8 s and 4 s `tokio` timeouts
+  cannot fire across a blocking SQLite call; run the blocking work in
+  `spawn_blocking` and bound it, then add a regression test.
+- **Remote builder housekeeping.** Old artifacts (for example a September
+  AppImage and installers at version 0.2.0) sit in the builder's
+  `src-tauri/target` and are re-collected as if current; `collect` should list
+  only files newer than the build. A macOS lane run with the new sync has not
+  been verified.
+- **Severity wording on weak GWAS markers.** A Tier B psychiatric GWAS variant
+  can surface as `high_risk` from a homozygous effect count. Cap severity by
+  evidence tier and effect size.
+- Add golden-snapshot fixtures (synthetic only) for the three export audiences
+  once the layouts settle, and a rendered-PDF visual check in CI.
+
 ## Report overhaul (user feedback 2026-09-26)
 
 Shipped: disease links (strand verification, ClinVar consensus gating,
@@ -46,18 +199,43 @@ Male / Female / Unknown sex with a user-supplied anatomy prompt. Remaining:
 - The in-app Discovery view already joins all imported sample rsIDs against the
   local GWAS, ClinVar, and PharmGKB/ClinPGx reference indexes. GWAS results are
   research context and are separate from the curated clinical report.
-- The installed GWAS Catalog TSV importer aggregates by rsID and retains trait,
-  p-value, genes, and study accession. It counts all imported associations but
-  retains at most 12 study records per rsID, prioritizing smaller p-values. It
-  does not currently retain the TSV's effect-allele, ancestry, or sample-size
-  fields, and the Discovery view displays an rsID summary rather than per-study
-  records. Extend the import and UI to expose per-study evidence only after
-  retaining those source fields; show direction only when allele orientation and
-  genome build are verified.
+- Shipped: the importer counts all Catalog rows but retains up to 24 strongest
+  per-rsID study records with available publication, sample, effect, reported
+  allele, mapped-trait, and source-link metadata. Report cards and Discovery
+  expose the details. Re-sync an existing catalog to rebuild its local index.
 - Do not turn association counts into a personal risk score. Preserve the
   study/source link and distinguish Catalog inclusion from genome-wide
   significance. Benchmark extra storage, query time, and report usefulness
   before importing full summary-statistics datasets.
+- Rework full Catalog import as bounded-memory/SQLite-streaming aggregation.
+  A full local re-index exceeded available process memory in the November 2026
+  audit before it committed; the existing installed index remained intact.
+- Use profile-to-Catalog overlap to prioritize evidence review only. Presence
+  of a typed rsID is not evidence that the person carries the reported risk
+  allele; do not promote sample-specific matches into shared curated packs
+  without independent population-level evidence and verified allele/build
+  alignment.
+- Explore opt-in polygenic discovery using compatible full GWAS summary
+  statistics, not Catalog lead hits alone. Require exact build/variant/allele
+  alignment, study and ancestry provenance, a defined and independently
+  validated model, calibration and portability review, and explicit limits on
+  phenotype/age/population applicability before exposing any score. Keep
+  psychiatric conditions research-only unless clinical utility is established;
+  never infer diagnosis, behavior, or treatment from a PRS. Prototype and
+  validate with synthetic fixtures and aggregate-only private-genome checks.
+- Add structured sex-stratified study metadata to the existing GWAS path when
+  source records explicitly provide it: cohort stratum, sample counts, effect
+  estimate, phenotype definition, ancestry, build, and allele provenance. Keep
+  male, female, combined, and unknown strata distinct; do not infer a study's
+  stratum from its title or use combined-sex associations as sex-specific
+  evidence. Treat comparisons as research context until independently
+  replicated and clinically validated.
+- Replace the loose `sex_scope` string convention with validated applicability
+  contexts for chromosome dosage, relevant organs/tissues, hormone exposure,
+  reproductive life stage, and pregnancy/lactation. Keep chromosome-pattern
+  output as presentation-only; unknown or absent context must not be treated as
+  either exclusion or evidence that an organ/status is present. Only suppress
+  or elevate a finding after explicit context selection and a reviewed rule.
 - Do not treat any variant in a ClinGen-valid gene as a disease finding;
   require the variant mechanism and inheritance evidence for that relationship.
   Keep PGx calls limited to interpretable gene/allele models.
@@ -69,7 +247,33 @@ Male / Female / Unknown sex with a user-supplied anatomy prompt. Remaining:
   symptom-context routing; do not add candidate-gene scores or genotype-based
   diet, supplement, or medication advice.
 
-## Two-profile comparison (couple / family) — proposed
+## Pharmacogenomic gene-drug coverage
+
+- Keep DNA-derived medication guidance focused on curated gene-drug pairs with
+  current CPIC, DPWG, FDA-label, or equivalent clinical evidence. For each pair,
+  show the exact matched marker basis, evidence strength, assay coverage gaps,
+  phenotype/diplotype requirements, and medicine-specific limits. Never infer
+  dose, medication choice, toxicity, or a named side effect from a single raw
+  SNP.
+- Antidepressant PGx currently shows CYP2C19 components relevant to selected
+  SSRI guidance and two CYP2B6 *6-associated components. CYP2B6 *6 requires
+  phase; the consumer array does not assign either clinical phenotype. Future
+  expansion should prioritize sourced allele definitions and assay coverage,
+  not candidate-gene mood-response claims.
+- Keep emerging medication-response genetics such as GLP-1 treatment GWAS in a
+  separate exploratory tier until prospectively validated and shown to improve
+  clinical decisions. Do not call a common variant "resistance."
+
+## Drug-drug interactions
+
+- This is outside the DNA report's core scope. Do not infer current drug
+  combinations from DNA. If a separate, opt-in medication-list feature is later
+  requested, base it on exact active ingredients, route, dose, and timing plus
+  authoritative versioned interaction sources; show provenance, update date,
+  seriousness, and uncertainty. Do not recommend starting, stopping, or changing
+  medicine, and prototype only with synthetic medication lists.
+
+## Two-profile health comparison (couple / family) — proposed
 
 - Goal: let a user open two local profiles side by side and see (a) shared
   carrier-status overlap for recessive conditions where both profiles carry
@@ -87,6 +291,22 @@ Male / Female / Unknown sex with a user-supplied anatomy prompt. Remaining:
   percentages, do not infer phase, penetrance, anatomy, fertility,
   pregnancy, or hormone status, and route reproductive planning to clinical
   carrier screening and genetic counseling.
+- Treat "compatibility" only as a user-friendly entry point to a consented
+  health comparison, never as a relationship score. Do not infer that one
+  person's DNA offsets, worsens, or protects the other person's disease or
+  mood risk. Keep shared traits, carrier overlap, and individual clinical
+  findings separate; only explain established inheritance models with clinical
+  confirmation and genetic-counseling context.
+- Explore pregnancy-response context as a separate maternal/fetal question:
+  capture prior pregnancy symptoms/outcomes, conditions, medications, labs,
+  and care history; distinguish the pregnant person's genotype from the fetal
+  genotype and inherited contributions from both parents. Investigate nausea /
+  hyperemesis, gestational diabetes, hypertensive disorders, and perinatal mood
+  only where robust, phenotype-specific evidence and validated models exist.
+  Keep GDF15/GFRAL and other emerging loci research-only until array coverage,
+  allele alignment, ancestry portability, and clinical utility are established.
+  Never infer pregnancy, predict an individual's reaction, or recommend
+  treatment from either partner's common-SNP matches.
 - Consent: both profiles are local, but treat the comparison as sensitive.
   Require an explicit acknowledgement that both people agreed, label the
   report with both profile names, and keep it out of AI chat context unless

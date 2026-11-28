@@ -28,6 +28,31 @@ Remote Linux and Windows builds use the sibling `Remote_Build` toolkit's
 Cargo, `/dev/shm`, or checkout-wide purge. The macOS guest retains its
 platform-specific artifact-preserving cleanup.
 
+Run compile, clippy, and svelte-check lanes on the builder with
+`python scripts/build.py --target linux windows` (add `--skip-upgrade` after a
+toolchain refresh). Add `--test` to also run, on the builder, the Rust unit
+tests, vitest, type checks, pack validation, the content/marker/resource audits,
+and the Python script tests (`scripts/remote_build/checks.py` and `rusttests.py`).
+Local disk and CPU are scarce: do not run builds or those tests locally. Only work
+that needs a real profile stays local (the MCP real-data audit, profile exports and
+reports, the DNA fixture audit). The Linux and Windows build scripts use a
+dedicated `SCCACHE_SERVER_PORT`; the shared default sccache server broke builds
+when another project's job had started it. Never upload private data: `scripts/remote_build/sync.py`
+builds its archive from git's file list (tracked plus untracked-not-ignored,
+plus the ignored `build/` frontend that Tauri embeds), applies a
+case-insensitive private-path guard, re-checks the finished archive, and never
+edits the working tree. It must not ship raw DNA, `.env`, `MEMORY*`, databases,
+logs, or `App/` runtime data; only the tracked curated mirror
+`src-tauri/App/Data/marker-packs/*.json` and synthetic `src-tauri/testdata/`
+fixtures are allowed there. The builder workspace is mirrored on every sync
+(everything except `node_modules` and `src-tauri/target` is replaced and the
+path must end in `dna_tools`), so stale or leaked files cannot persist. Do not
+run anything that needs real profiles (the MCP real-data audit, profile exports)
+on the builder; keep those local and pin them to an authorized sample. Run
+`pnpm run test:remote-build` after changing `scripts/remote_build/`. The
+toolkit has no `cargo test` or vitest lane, so those stay local. Retired:
+`scripts/sync_dna_to_server.py`.
+
 ## Resource workflow
 
 - A successfully parsed GRCh37-to-GRCh38 liftover chain is a hard prerequisite
@@ -44,9 +69,62 @@ platform-specific artifact-preserving cleanup.
 - Keep every curated pack synchronized with its mirror under
   `src-tauri/App/Data/marker-packs/`. Keep `discovery_catalog.json` mirrored as
   well because the research UI uses it directly.
+- ClinVar condition matches must pass the population-frequency guard
+  (`src-tauri/src/frequency_guard.rs`, resource
+  `src/lib/marker-packs/clinvar_frequency_guard.json`, built by
+  `scripts/build_clinvar_frequency_guard.py` from ClinVar's own VCF). The guard
+  rejects rows whose reference equals the alternate, counts the REF base when
+  ClinVar says the reference is the variant (Factor V Leiden) or the "alternate"
+  is the common allele, and refuses to call two copies of a variant rarer than
+  0.5% relevant (consumer arrays make ultra-rare homozygous calls that are almost
+  always assay artifacts), and caps any variant at or above 10% frequency as
+  `too_common_for_disease` (a paralog artifact such as PRSS1 at 47% matched almost
+  everyone). With no frequency, one copy stays a labelled carrier
+  and two copies are capped at `unclear`; never present either as "may be
+  relevant" on frequency-unchecked homozygous data. Rebuild the resource when
+  ClinVar is refreshed; absence of an rsID means "not checked", never "common".
+- Curated SNP markers carry `expected_plus_alleles` (forward strand, GRCh38,
+  alleles at least 0.1% common) with `orientation_source` provenance, produced
+  by `scripts/backfill_allele_sets.py` from NCBI dbSNP. The engine decides the
+  effect allele's orientation from that set (`forward_strand_effect_allele`): an
+  effect allele already in the set is forward; one whose complement is in the
+  set was written on the opposite strand and its complement is counted. The
+  MANE gene-strand fallback needs strand data this install lacks and applies only
+  when no set exists. Palindromic (A/T, C/G) sites cannot be resolved this way.
+  New SNP markers must have a set or they will be reported as not evaluated. Never
+  give a marker a set when its forward-strand effect allele is 90% or more common
+  (it is the reference base entered by mistake and would turn a normal genotype
+  into a false result). Named rare variants with a wrong curated letter are fixed through `CURATED_FORWARD_EFFECT_ALLELES` in that script (verified against dbSNP), not by hand; GWAS loci take the study's risk allele. Run `scripts/backfill_allele_sets.py audit` after editing
+  effect alleles or sets, and keep `validate:packs` passing (it checks every set).
+- An effect allele must be checked against a primary source, not just an allele
+  set: allele sets catch strand and base mismatches but cannot catch a curated
+  allele that is simply the wrong one (five inversions were found this way). For a
+  new or edited GWAS marker, confirm the risk allele and its strand against the
+  GWAS Catalog (V2 API, `associations?rs_id=`), the paper, or CPIC, and record the
+  source in `orientation_source`. The same rsID in several packs must count the
+  same forward allele wherever it makes a risk or protective claim
+  (`markerPackAlleles.test.ts` enforces this). Palindromic (A/T, C/G) sites cannot
+  be strand-checked from alleles, so their curated letter needs a named source.
+- Severity is effect size, not evidence tier. `high_risk` requires a curator-set
+  `effect_magnitude: "large"` (a published genotype-level odds ratio of about 2 or
+  more); every other risk marker caps at `moderate_risk`/`low_risk`
+  (`compute_severity_class`). Never raise a common GWAS allele to high risk
+  because its association replicates.
 - Treat common SNPs as probabilistic context, not diagnoses or certainties.
   Preserve evidence tiers, `do_not_claim`, `confirm_with`, raw-DNA limitations,
   actionability classes, and clinical-confirmation requirements.
+- A matchable SNP must have a forward-strand reference allele set from the
+  curated assertion or installed dbSNP data before its genotype can contribute
+  to a personal interpretation or score. If neither supplies the allele set,
+  mark the assertion not evaluated; never infer a genotype match from the
+  effect allele alone.
+- Every personalized report, AI, and export statement must name its basis in a
+  matched finding (link ID/rsID/gene plus evidence/allele limits) or explicit
+  user-provided context (symptoms, labs, medications, goals, or history). Keep
+  population/locus research labeled as research and distinct from allele-level
+  personal evidence. Do not surface unrelated catalog-wide conditions, gaps,
+  or generic recommendations as personalized guidance. General education is
+  shown only on request and labeled as general.
 - Keep `src/lib/marker-packs/research_taxonomy.json` as the shared source of
   truth for discovery category labels, keyword routing, pack links, and
   consultation-mode hints. The Svelte UI and Rust crossmap must consume this
@@ -107,6 +185,42 @@ outside the repository and removed on exit. Run
 workflow; it checks version-range policy, untracked/ignored lockfiles, and
 unlocked Cargo metadata. SvelteKit 3's current tooling requires TypeScript 6;
 keep the TypeScript range within 6.x until the project explicitly migrates.
+
+Personal, clinician, and AI exports are generated deterministically by the tool
+(`reportAudienceExport.ts`, `reportBundleExport.ts`); they are not model output,
+so enforce the relevance contract with tests (`exportInvariants.test.ts`), not a
+runtime checker. The clinician handoff leads with `clinicianSummary.ts` (review
+first, PGx coverage, follow-up for discussion, only patient-reported context),
+keeps lifestyle/food/supplement advice and machine assertion keys out, and its
+printable one-to-two page sheet (`ClinicianPrintSheet.svelte`) must render that
+same summary model so the Markdown and PDF never diverge. The consultation chat
+handoff (`aiExport.ts`) lists raw calls only for the findings it shows, labels
+assistant replies as AI-generated text, and must not carry informal or
+outdated model framing.
+
+Every export classifies markers with `exportTiers.ts` (notable, quiet,
+not_evaluated, no_data) and gives full detail only to notable findings;
+unscored and absent markers are counted (and listed by ID where a model can use
+them), never printed as filler blocks. Count distinct markers, not pack
+assertions, and check `no_data` before the generic "interpretation not
+allowed" case, since an absent marker has both. Markdown lists at most the
+capped, evidence-first references per finding (`reportReferenceScope.ts`) and a
+source index of only what the document cites; JSON keeps every reference the
+emitted content cites. Within notable findings, a full card goes only to those that ask for attention;
+common or context-dependent variants (`isContextOnlyMarker`: severity
+`context_dependent` or `trait` without a confirmation request) are one table row
+(clinician, AI) or one line per area (personal), and identical lay wording is
+printed once with its genes listed. A ClinGen disease label never becomes the
+condition of a medicine-response marker or a common GWAS locus
+(`isMedicineResponseMarker`, `isCommonAssociationMarker` in
+`findingSemantics.ts`). Personal reports stay compact and plain: no raw
+enums, accession dumps, placeholder rows, or count-only ClinVar labels. When
+changing an export, run it on a real authorized profile (not only fixtures)
+and read the output; fixtures hid every defect found in the 2026-11-26 audit.
+A debug binary resolves its data folder beside itself, so run MCP tools with
+`GENOMICS_DATA_DIR` set; `audit:mcp` now defaults to the repository's
+`App/Data`, and the audit's report step must be pinned to an authorized sample
+with `GENOMICS_MCP_SAMPLE_ID`.
 
 AI and clinician technical handoffs always include the exact raw calls used by
 their findings; the deprecated profile export toggles must not be reintroduced

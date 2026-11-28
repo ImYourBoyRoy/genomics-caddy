@@ -130,6 +130,21 @@ toolkit has no `cargo test` or vitest lane, so those stay local. Retired:
 - `clinical_actionability` (`guideline_action` needs a named guideline with PMID,
   `confirm_then_discuss`, `monitoring_context`, `none_established`, plus a basis)
   is separate from effect size and evidence tier; never infer it from either.
+- Marker-pack bundle identity. `scripts/lib/pack_bundle.mjs` and
+  `src-tauri/src/pack_bundle.rs` hash `manifest.json` plus every manifest pack
+  (CRLF normalised) into a 16-hex `bundle_id`; both test the same golden vectors
+  (computed independently with Python), so change the algorithm only together,
+  bump `BUNDLE_SCHEMA_VERSION`, and regenerate the vectors. Every report carries
+  `pack_bundle` (installed id, built-in id, `matches_app`/`differs_from_app`,
+  differing files) and clinician/AI exports print it, so a stale or edited pack is
+  visible. The release workflow signs `pack-bundle.json` with the updater key and
+  attaches it (`publish-pack-bundle`); `pnpm run packs:bundle` builds it locally.
+  Phase 1 is read-only: the app never downloads or replaces packs yet.
+- Installed packs win over built-in ones. `dump_default_marker_packs_if_missing`
+  writes a pack only when its file is absent, and the registry then serves the
+  on-disk copy, so an app update does not refresh existing installs' packs.
+  Treat a `differs_from_app` report as real, and never assume a pack fix has
+  reached an existing install until the refresh policy in `TASKS.md` ships.
 - `scripts/audit_marker_inventory.mjs` (`pnpm run audit:marker-inventory`) is the
   machine-readable marker inventory: every assertion lands in exactly one scoring
   outcome (`scored`, `scored_strand_verified`, `quarantined_strand`,

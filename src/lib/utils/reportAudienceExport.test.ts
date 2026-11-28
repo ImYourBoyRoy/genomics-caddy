@@ -333,6 +333,20 @@ describe('audience-specific report exports', () => {
     expect(personal).not.toContain('PMID');
   });
 
+  it('names the marker-pack bundle behind a report and flags packs that differ from the app', () => {
+    const base = report([marker({ severity_class: 'high_risk' })]);
+    const matching = { ...base, pack_bundle: { schema_version: 1, bundle_id: 'f0e6fdce849a7846', app_bundle_id: 'f0e6fdce849a7846', status: 'matches_app' as const, pack_count: 24 } };
+    const differing = { ...base, pack_bundle: { schema_version: 1, bundle_id: '1111111111111111', app_bundle_id: 'f0e6fdce849a7846', status: 'differs_from_app' as const, pack_count: 24, differing_packs: ['core.json', 'pgx.json'] } };
+    expect(buildReportAudienceMarkdown({ audience: 'clinician', report: matching, sample })).toContain("- Marker packs: f0e6fdce849a7846 (this app's built-in set)");
+    const stale = buildReportAudienceMarkdown({ audience: 'ai', report: differing, sample });
+    expect(stale).toContain('differs from this app');
+    expect(stale).toContain('core.json, pgx.json');
+    // The personal report stays quiet unless the packs differ, and then says so in plain words.
+    expect(buildReportAudienceMarkdown({ audience: 'personal', report: matching, sample })).not.toContain('Marker packs');
+    expect(buildReportAudienceMarkdown({ audience: 'personal', report: differing, sample })).toContain('may not match a fresh install');
+    expect(buildReportAudienceMarkdown({ audience: 'clinician', report: base, sample })).not.toContain('Marker packs');
+  });
+
   it('includes explicit evidence-boundary instructions in AI Review exports', () => {
     const output = buildReportAudienceMarkdown({
       audience: 'ai',

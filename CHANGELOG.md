@@ -4,6 +4,7 @@
 
 ### Added
 
+- Every report now names the marker packs that produced it (a 16-character bundle id) in the clinician and AI exports and the AI JSON, and says so when the installed packs differ from the ones built into the app. The release workflow now signs and attaches a reproducible marker-pack bundle (`pack-bundle.json` with per-file SHA-256 hashes) to each draft release, the groundwork for updating packs without an app update.
 - The clinician handoff now opens with a one-page summary (findings to review first, pharmacogenomic coverage, follow-up to discuss, patient-reported context) and a Clinician PDF prints the same summary on one to two pages.
 
 ### Changed

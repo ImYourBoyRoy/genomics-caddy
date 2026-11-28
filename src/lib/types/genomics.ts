@@ -546,10 +546,25 @@ export interface ReportGenerationProgress {
   phaseElapsedMs: number;
 }
 
+/** Identity of the marker packs that produced a report, so an interpretation can be reproduced. */
+export interface PackBundleInfo {
+  schema_version: number;
+  /** Hash of the packs actually in use (installed copies when present, else the built-in ones). */
+  bundle_id: string;
+  /** Hash of the packs compiled into this app version. */
+  app_bundle_id: string;
+  status: 'matches_app' | 'differs_from_app';
+  pack_count: number;
+  /** Pack files whose installed content differs from, or is absent from, this app's built-in set. */
+  differing_packs?: string[];
+}
+
 export interface GeneratedReport {
   schema_version: string;
   export_format: string;
   generated_at: string;
+  /** Marker packs used for this report; absent on reports generated before pack stamping. */
+  pack_bundle?: PackBundleInfo | null;
   title: string;
   description: string;
   overall_signal_score: number;

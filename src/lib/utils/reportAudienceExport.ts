@@ -1156,6 +1156,20 @@ function renderImportProvenance(report: GeneratedReport): string[] {
   ];
 }
 
+/** One header line naming the marker packs behind a report; empty when none was recorded. */
+export function packBundleLine(report: GeneratedReport, audience: ReportExportAudience): string {
+  const bundle = report.pack_bundle;
+  if (!bundle) return '';
+  if (bundle.status === 'matches_app') {
+    return audience === 'personal' ? '' : `- Marker packs: ${bundle.bundle_id} (this app's built-in set)`;
+  }
+  const differing = (bundle.differing_packs ?? []).slice(0, 6).join(', ');
+  if (audience === 'personal') {
+    return '- Marker packs: this report used marker packs that differ from the ones built into this app, so results may not match a fresh install.';
+  }
+  return `- Marker packs: ${bundle.bundle_id} (differs from this app's built-in set ${bundle.app_bundle_id}${differing ? `: ${differing}` : ''}; interpretations may not match a fresh install)`;
+}
+
 export function buildReportAudienceMarkdown(options: ReportExportOptions): string {
   const includeRawGenotypes = audienceRequiresRawGenotypes(options.audience);
   const registry = buildReportReferenceRegistry(options.report);
@@ -1175,6 +1189,7 @@ export function buildReportAudienceMarkdown(options: ReportExportOptions): strin
     `- Profile: ${clean(options.sample.name)}`,
     `- Sex (DNA): ${formatDisplaySex(options.sample.genetic_sex, '')}`,
     `- Report generated: ${generatedAt}`,
+    ...(packBundleLine(options.report, options.audience) ? [packBundleLine(options.report, options.audience)] : []),
     '- Data source: consumer DNA array, analyzed locally',
     '',
     PRIVACY_WARNING,

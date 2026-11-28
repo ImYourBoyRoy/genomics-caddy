@@ -462,6 +462,19 @@ describe('report bundle export', () => {
     expect(row.split(',')[0]).toBe('2026-08-01');
   });
 
+  it('stamps the marker-pack bundle into the AI JSON, or null when none was recorded', () => {
+    const stamped = JSON.parse(buildAiReviewJson({
+      audience: 'ai',
+      report: { ...report(), pack_bundle: { schema_version: 1, bundle_id: 'f0e6fdce849a7846', app_bundle_id: 'f0e6fdce849a7846', status: 'matches_app', pack_count: 24 } },
+      sample,
+      profileContext,
+      includeRawGenotypes: false,
+    }));
+    expect(stamped.pack_bundle).toMatchObject({ bundle_id: 'f0e6fdce849a7846', status: 'matches_app' });
+    const unstamped = JSON.parse(buildAiReviewJson({ audience: 'ai', report: report(), sample, profileContext, includeRawGenotypes: false }));
+    expect(unstamped.pack_bundle).toBeNull();
+  });
+
   it('creates a single AI-ready JSON handoff with DNA, context, diary, and instructions', () => {
     const aiJson = JSON.parse(buildAiReviewJson({
       audience: 'ai',

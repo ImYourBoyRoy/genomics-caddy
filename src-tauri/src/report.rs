@@ -787,6 +787,9 @@ pub struct GeneratedReport {
     /// Explicit catalog readiness notes (never silent when ClinVar/dbSNP expected but missing).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub catalog_warnings: Vec<String>,
+    /// Identity of the marker packs that produced this report, set by the command that generated it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pack_bundle: Option<crate::pack_bundle::PackBundleInfo>,
     /// Local, all-imported-variant ClinVar condition matches. Raw alleles are
     /// evaluated in-process and are never serialized into this summary.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -3869,6 +3872,7 @@ where
         sections: evaluated_sections,
         references: reference_registry.references,
         catalog_warnings,
+        pack_bundle: None,
         genomewide_clinvar,
         import_provenance,
     };

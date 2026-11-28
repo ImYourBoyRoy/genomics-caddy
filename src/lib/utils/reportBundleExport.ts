@@ -179,6 +179,7 @@ function dnaAnalysisPayload(options: ReportBundleOptions): Record<string, unknow
     schema_version: 2,
     audience: options.audience,
     generated_at: options.report.generated_at,
+    pack_bundle: options.report.pack_bundle ?? null,
     raw_genotypes_included: includeRawGenotypes,
     import_provenance: includeRawGenotypes ? options.report.import_provenance ?? null : null,
     coverage: {
@@ -261,6 +262,7 @@ export function buildAiReviewJson(options: ReportBundleOptions): string {
     export_kind: 'ai_review_json',
     audience: 'ai',
     generated_at: options.report.generated_at,
+    pack_bundle: options.report.pack_bundle ?? null,
     profile: {
       sample_id: options.sample.id,
       sample_name: options.sample.name,
@@ -293,6 +295,7 @@ export function buildReportBundleFiles(options: ReportBundleOptions): ReportBund
         chromosome_call_context: formatGeneticSexLabel(options.sample.genetic_sex),
         audience: options.audience,
         generated_at: generatedAt,
+        pack_bundle: options.report.pack_bundle ?? null,
         raw_genotypes_included: audienceRequiresRawGenotypes(options.audience),
         import_provenance: audienceRequiresRawGenotypes(options.audience) ? options.report.import_provenance ?? null : null,
         context_included: true,

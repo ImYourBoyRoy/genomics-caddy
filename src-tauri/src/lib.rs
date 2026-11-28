@@ -82,6 +82,7 @@ mod portable_update;
 pub mod liftover;
 pub mod mcp;
 pub mod offline;
+pub mod pack_bundle;
 pub mod parser;
 pub mod paths;
 pub mod report;
@@ -1036,13 +1037,16 @@ async fn generate_report(
     // the local report remains available when the public listing is offline.
     let _ = research::gnomad::load_effective_gnomad_config(&db_path, &data_dir).await;
     let progress_app = app.clone();
+    let pack_data_dir = data_dir.clone();
     let result = tauri::async_runtime::spawn_blocking(move || {
         let conn = db::connect_sample(&data_dir, sample_id).map_err(|e| e.to_string())?;
         let template: report::ReportTemplate = serde_json::from_str(&template_json)
             .map_err(|e| format!("Failed to parse report template JSON: {}", e))?;
-        report::generate_report_with_progress(&conn, sample_id, &template, |progress| {
+        let mut report = report::generate_report_with_progress(&conn, sample_id, &template, |progress| {
             progress_app.emit("report-progress", progress).ok();
-        })
+        })?;
+        report.pack_bundle = Some(pack_bundle::pack_bundle_info(Some(&pack_data_dir)));
+        Ok(report)
     })
     .await
     .map_err(|e| format!("Report worker failed: {e}"))?;

@@ -844,7 +844,8 @@ async fn mcp_generate_report(args: &Value, db_path: &Path) -> Result<Value, Stri
 
     let sample_conn = crate::db::connect_sample_from_registry_path(db_path, sample_id)
         .map_err(|e| e.to_string())?;
-    let report = crate::report::generate_report(&sample_conn, sample_id, &template)?;
+    let mut report = crate::report::generate_report(&sample_conn, sample_id, &template)?;
+    report.pack_bundle = Some(crate::pack_bundle::pack_bundle_info(app_data_dir));
     serde_json::to_value(report).map_err(|e| format!("Serialization error: {e}"))
 }
 
@@ -1041,6 +1042,7 @@ async fn execute_tool(
             let sample_conn = crate::db::connect_sample_from_registry_path(db_path, sample_id)
                 .map_err(|e| e.to_string())?;
             let mut report = crate::report::generate_report(&sample_conn, sample_id, &template)?;
+            report.pack_bundle = Some(crate::pack_bundle::pack_bundle_info(app_data_dir));
 
             // 4. Optionally filter to only active findings
             if only_active_findings {

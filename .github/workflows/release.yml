@@ -139,3 +139,50 @@ jobs:
             exit 1
           fi
           gh release upload "${{ github.ref_name }}" "$dmg" "${dmg}.sig" --clobber
+
+  publish-pack-bundle:
+    name: Sign and attach marker-pack bundle
+    needs: publish-tauri
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm and Node.js
+        uses: pnpm/setup@v3
+        with:
+          version: "12"
+          runtime: node@26
+          install: false
+          cache: false
+
+      - name: Install frontend dependencies
+        run: node ./scripts/pnpm_unlocked.mjs install
+
+      - name: Require updater signing key
+        shell: bash
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: |
+          if [ -z "${TAURI_SIGNING_PRIVATE_KEY}" ]; then
+            echo "TAURI_SIGNING_PRIVATE_KEY is not set. Add the minisign private key as a repo secret."
+            exit 1
+          fi
+
+      - name: Verify the bundle algorithm and build twice for reproducibility
+        run: |
+          set -euo pipefail
+          node ./scripts/build_pack_bundle.mjs --self-test
+          a="$(node ./scripts/build_pack_bundle.mjs --json | sha256sum)"
+          b="$(node ./scripts/build_pack_bundle.mjs --json | sha256sum)"
+          [ "$a" = "$b" ] || { echo "pack bundle is not reproducible"; exit 1; }
+
+      - name: Sign and attach the pack bundle to the draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: node ./scripts/build_pack_bundle.mjs --out "${RUNNER_TEMP}/pack-bundle" --sign --upload --tag "${{ github.ref_name }}"

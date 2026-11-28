@@ -9,7 +9,7 @@ does not block capture. Other OS builds return a clear unsupported error.
 */
 
 use std::time::Duration;
-use tauri::{AppHandle, Manager};
+use tauri::AppHandle;
 
 const CAPTURE_TIMEOUT: Duration = Duration::from_secs(20);
 
@@ -25,6 +25,7 @@ pub async fn capture_main_window_png(app: &AppHandle) -> Result<Vec<u8>, String>
     target_os = "openbsd"
 ))]
 async fn capture_main_window_png_inner(app: &AppHandle) -> Result<Vec<u8>, String> {
+    use tauri::Manager; // `get_webview_window` is only called on this platform
     use webkit2gtk::{SnapshotOptions, SnapshotRegion, WebViewExt};
 
     let window = app

@@ -1370,6 +1370,10 @@ fn migrate_legacy_sample_tables(conn: &Connection, data_dir: &Path) -> Result<()
 }
 
 const MIN_SEX_CHROMOSOME_CALLS: usize = 20;
+/// A Y panel at least this large can show whether the Y calls are isolated.
+const MIN_Y_PANEL_FOR_STRAY_CALLS: usize = 200;
+/// Called Y probes at or below one in this many are treated as stray (5%).
+const STRAY_Y_CALL_DENOMINATOR: usize = 20;
 
 fn allele_is_called(allele: &str) -> bool {
     let value = allele.trim();
@@ -1443,7 +1447,15 @@ fn classify_genetic_sex(
         && x_heterozygous >= 2
         && x_heterozygous.saturating_mul(10) >= x_calls;
 
-    if xx_like && y_calls > 0 {
+    // Consumer arrays call a handful of Y probes in females (cross-hybridization): real profiles showed
+    // 4 to 73 stray Y calls among about 1,700 Y probes in clearly XX files, while a male calls most of them.
+    // A few calls on a large Y panel, next to strong X heterozygosity, is an XX pattern; a meaningful share
+    // of Y probes called (or too small a panel to judge) stays inconclusive.
+    let stray_y_only = y_records >= MIN_Y_PANEL_FOR_STRAY_CALLS
+        && y_calls.saturating_mul(STRAY_Y_CALL_DENOMINATOR) <= y_records;
+    if xx_like && y_calls > 0 && stray_y_only {
+        "Female-like (XX chromosome pattern; only isolated Y-probe calls, consistent with array cross-hybridization)".to_string()
+    } else if xx_like && y_calls > 0 {
         "Inconclusive (mixed X/Y chromosome calls; not a mosaicism/chimerism diagnosis)".to_string()
     } else if xx_like {
         "Female-like (XX chromosome pattern; no Y calls observed)".to_string()
@@ -3129,7 +3141,7 @@ mod sex_context_tests {
     }
 
     #[test]
-    fn ancestry_zero_placeholders_do_not_hide_sparse_real_y_calls() {
+    fn ancestry_zero_placeholders_with_a_few_stray_y_calls_read_as_xx() {
         let mut records = (0..40)
             .map(|i| SnpRecord {
                 rsid: format!("rsx{i}"),
@@ -3147,6 +3159,26 @@ mod sex_context_tests {
             allele2: "0".to_string(),
         }));
         records.extend((0..9).map(|i| y_record(i, true)));
+
+        // 9 real calls among about 1,700 Y probes is the cross-hybridization pattern seen in female files.
+        assert_eq!(
+            infer_genetic_sex(&records),
+            "Female-like (XX chromosome pattern; only isolated Y-probe calls, consistent with array cross-hybridization)"
+        );
+    }
+
+    #[test]
+    fn a_meaningful_share_of_called_y_probes_stays_inconclusive_even_on_a_large_panel() {
+        let mut records = (0..40)
+            .map(|i| SnpRecord {
+                rsid: format!("rsx{i}"),
+                chromosome: "X".to_string(),
+                position: i as u64 + 1,
+                allele1: if i % 4 == 0 { "A" } else { "G" }.to_string(),
+                allele2: "G".to_string(),
+            })
+            .collect::<Vec<_>>();
+        records.extend((0..1_000).map(|i| y_record(i, i < 300)));
 
         assert_eq!(
             infer_genetic_sex(&records),

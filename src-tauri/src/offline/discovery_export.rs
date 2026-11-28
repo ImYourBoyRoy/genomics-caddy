@@ -75,7 +75,9 @@ fn check_discovery_cancel() -> Result<(), String> {
     }
 }
 
-fn pack_rsids_and_genes(data_dir: &Path) -> Result<(BTreeSet<String>, BTreeSet<String>, Value), String> {
+fn pack_rsids_and_genes(
+    data_dir: &Path,
+) -> Result<(BTreeSet<String>, BTreeSet<String>, Value), String> {
     let manifest_str = db::get_manifest_str(Some(data_dir));
     let manifest: Value = serde_json::from_str(&manifest_str)
         .map_err(|e| format!("Parse marker pack manifest: {e}"))?;
@@ -203,22 +205,20 @@ fn load_findings_via_join(
 
     let mut by_rsid: std::collections::BTreeMap<String, Value> = std::collections::BTreeMap::new();
 
-    let ensure = |map: &mut std::collections::BTreeMap<String, Value>,
-                  rsid: &str,
-                  a1: &str,
-                  a2: &str| {
-        map.entry(rsid.to_string()).or_insert_with(|| {
-            json!({
-                "rsid": rsid,
-                "genotype": format!("{a1}/{a2}"),
-                "clinvar": null,
-                "clinvar_annotations": [],
-                "gwas": null,
-                "pharmgkb": null,
-                "pharmgkb_annotations": [],
-            })
-        });
-    };
+    let ensure =
+        |map: &mut std::collections::BTreeMap<String, Value>, rsid: &str, a1: &str, a2: &str| {
+            map.entry(rsid.to_string()).or_insert_with(|| {
+                json!({
+                    "rsid": rsid,
+                    "genotype": format!("{a1}/{a2}"),
+                    "clinvar": null,
+                    "clinvar_annotations": [],
+                    "gwas": null,
+                    "pharmgkb": null,
+                    "pharmgkb_annotations": [],
+                })
+            });
+        };
 
     check_discovery_cancel()?;
     emit_discovery_progress(app, 25, "Joining ClinVar…");
@@ -279,9 +279,10 @@ fn load_findings_via_join(
         let mut stmt = conn
             .prepare(
                 "SELECT e.rsid, e.allele1, e.allele2,
-                        g.top_trait, g.best_pvalue, g.association_count, g.primary_gene
+                        g.top_trait, g.best_pvalue, g.association_count, g.primary_gene,
+                        g.associations_json
                  FROM temp.export_rsids e
-                 JOIN gwas_reference g ON LOWER(g.rsid) = e.rsid",
+                 JOIN gwas_reference g ON g.rsid = e.rsid",
             )
             .map_err(|e| e.to_string())?;
         let rows = stmt
@@ -294,17 +295,23 @@ fn load_findings_via_join(
                     r.get::<_, Option<f64>>(4)?,
                     r.get::<_, i64>(5)?,
                     r.get::<_, String>(6)?,
+                    r.get::<_, String>(7)?,
                 ))
             })
             .map_err(|e| e.to_string())?;
         for row in rows.flatten() {
             ensure(&mut by_rsid, &row.0, &row.1, &row.2);
             if let Some(entry) = by_rsid.get_mut(&row.0) {
+                let associations = serde_json::from_str::<Value>(&row.7)
+                    .ok()
+                    .and_then(|value| value.as_array().cloned())
+                    .unwrap_or_default();
                 entry["gwas"] = json!({
                     "top_trait": row.3,
                     "best_pvalue": row.4,
                     "association_count": row.5,
                     "primary_gene": row.6,
+                    "associations": associations,
                     "source": "gwas",
                 });
             }
@@ -488,8 +495,7 @@ fn finding_priority(v: &Value) -> i32 {
         }
     }
     if v.get("pharmgkb").and_then(|x| x.as_object()).is_some()
-        || v
-            .get("pharmgkb_annotations")
+        || v.get("pharmgkb_annotations")
             .and_then(Value::as_array)
             .is_some_and(|records| !records.is_empty())
     {
@@ -503,17 +509,21 @@ fn finding_priority(v: &Value) -> i32 {
 
 fn finding_matches_source(entry: &Value, source: &str) -> bool {
     match source {
-        "clinvar" => entry.get("clinvar").and_then(|v| v.as_object()).is_some()
-            || entry
-                .get("clinvar_annotations")
-                .and_then(Value::as_array)
-                .is_some_and(|records| !records.is_empty()),
+        "clinvar" => {
+            entry.get("clinvar").and_then(|v| v.as_object()).is_some()
+                || entry
+                    .get("clinvar_annotations")
+                    .and_then(Value::as_array)
+                    .is_some_and(|records| !records.is_empty())
+        }
         "gwas" => entry.get("gwas").and_then(|v| v.as_object()).is_some(),
-        "pharmgkb" => entry.get("pharmgkb").and_then(|v| v.as_object()).is_some()
-            || entry
-                .get("pharmgkb_annotations")
-                .and_then(Value::as_array)
-                .is_some_and(|records| !records.is_empty()),
+        "pharmgkb" => {
+            entry.get("pharmgkb").and_then(|v| v.as_object()).is_some()
+                || entry
+                    .get("pharmgkb_annotations")
+                    .and_then(Value::as_array)
+                    .is_some_and(|records| !records.is_empty())
+        }
         _ => true,
     }
 }
@@ -522,7 +532,9 @@ fn finding_matches_query(entry: &Value, q: &str) -> bool {
     if q.is_empty() {
         return true;
     }
-    let hay = serde_json::to_string(entry).unwrap_or_default().to_lowercase();
+    let hay = serde_json::to_string(entry)
+        .unwrap_or_default()
+        .to_lowercase();
     hay.contains(q)
 }
 

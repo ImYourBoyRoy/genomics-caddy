@@ -30,7 +30,7 @@ use zip::ZipArchive;
 const GWAS_DOWNLOAD_URL: &str = "https://ftp.ebi.ac.uk/pub/databases/gwas/releases/latest/gwas-catalog-associations_ontology-annotated-full.zip";
 const GWAS_DOWNLOAD_URL_LEGACY: &str =
     "https://ftp.ebi.ac.uk/pub/databases/gwas/releases/latest/gwas-catalog-associations-full.zip";
-const MAX_STORED_GWAS_ASSOCIATIONS_PER_RSID: usize = 12;
+const MAX_STORED_GWAS_ASSOCIATIONS_PER_RSID: usize = 24;
 
 #[derive(Debug, Serialize, Clone)]
 pub struct ReferenceStatus {
@@ -306,6 +306,66 @@ struct GwasRsidAggregate {
     associations: Vec<serde_json::Value>,
 }
 
+#[derive(Default)]
+struct GwasCatalogRecordDetails {
+    first_author: Option<String>,
+    pubmed_id: Option<String>,
+    study_title: Option<String>,
+    study_date: Option<String>,
+    initial_sample_size: Option<String>,
+    replication_sample_size: Option<String>,
+    mapped_trait: Option<String>,
+    mapped_trait_uri: Option<String>,
+    reported_risk_allele: Option<String>,
+    risk_allele_frequency: Option<String>,
+    effect_estimate_text: Option<String>,
+    confidence_interval: Option<String>,
+}
+
+impl GwasCatalogRecordDetails {
+    fn add_to(&self, association: &mut serde_json::Value) {
+        let source_url = association["study_accession"]
+            .as_str()
+            .map(|study| format!("https://www.ebi.ac.uk/gwas/studies/{study}"));
+        let pubmed_url = self.pubmed_id.as_ref().map(|id| {
+            format!(
+                "https://pubmed.ncbi.nlm.nih.gov/{}/",
+                id.trim().trim_end_matches('/')
+            )
+        });
+        let Some(object) = association.as_object_mut() else {
+            return;
+        };
+        for (key, value) in [
+            ("first_author", self.first_author.as_ref()),
+            ("pubmed_id", self.pubmed_id.as_ref()),
+            ("study_title", self.study_title.as_ref()),
+            ("study_date", self.study_date.as_ref()),
+            ("initial_sample_size", self.initial_sample_size.as_ref()),
+            (
+                "replication_sample_size",
+                self.replication_sample_size.as_ref(),
+            ),
+            ("mapped_trait", self.mapped_trait.as_ref()),
+            ("mapped_trait_uri", self.mapped_trait_uri.as_ref()),
+            ("reported_risk_allele", self.reported_risk_allele.as_ref()),
+            ("risk_allele_frequency", self.risk_allele_frequency.as_ref()),
+            ("effect_estimate_text", self.effect_estimate_text.as_ref()),
+            ("confidence_interval", self.confidence_interval.as_ref()),
+        ] {
+            if let Some(value) = value.filter(|value| !value.trim().is_empty()) {
+                object.insert(key.to_string(), serde_json::json!(value.trim()));
+            }
+        }
+        if let Some(source_url) = source_url {
+            object.insert("source_url".to_string(), serde_json::json!(source_url));
+        }
+        if let Some(pubmed_url) = pubmed_url {
+            object.insert("pubmed_url".to_string(), serde_json::json!(pubmed_url));
+        }
+    }
+}
+
 impl GwasRsidAggregate {
     fn record_association(
         &mut self,
@@ -314,6 +374,7 @@ impl GwasRsidAggregate {
         reported: &[String],
         mapped: Option<&str>,
         study_accession: Option<&str>,
+        details: &GwasCatalogRecordDetails,
     ) {
         self.count += 1;
         if self.top_trait.is_empty() && !trait_name.is_empty() {
@@ -333,7 +394,7 @@ impl GwasRsidAggregate {
         if let Some(gene) = mapped.filter(|g| !g.is_empty()) {
             self.mapped_genes.insert(gene.to_string());
         }
-        let association = super::util::canonical_gwas_association(
+        let mut association = super::util::canonical_gwas_association(
             trait_name,
             pvalue,
             reported,
@@ -341,6 +402,7 @@ impl GwasRsidAggregate {
             study_accession,
             "gwas_catalog_local",
         );
+        details.add_to(&mut association);
         if self.associations.len() < MAX_STORED_GWAS_ASSOCIATIONS_PER_RSID {
             self.associations.push(association);
         } else {
@@ -409,6 +471,18 @@ fn import_gwas_reference_tsv(
             "STUDY_ACCESSION",
         ],
     );
+    let first_author_idx = find_column(&cols, &["FIRST AUTHOR"]);
+    let pubmed_idx = find_column(&cols, &["PUBMEDID", "PUBMED ID"]);
+    let study_title_idx = find_column(&cols, &["STUDY"]);
+    let study_date_idx = find_column(&cols, &["DATE"]);
+    let initial_sample_size_idx = find_column(&cols, &["INITIAL SAMPLE SIZE"]);
+    let replication_sample_size_idx = find_column(&cols, &["REPLICATION SAMPLE SIZE"]);
+    let mapped_trait_idx = find_column(&cols, &["MAPPED_TRAIT"]);
+    let mapped_trait_uri_idx = find_column(&cols, &["MAPPED_TRAIT_URI"]);
+    let reported_risk_allele_idx = find_column(&cols, &["STRONGEST SNP-RISK ALLELE"]);
+    let risk_allele_frequency_idx = find_column(&cols, &["RISK ALLELE FREQUENCY"]);
+    let effect_estimate_idx = find_column(&cols, &["OR or BETA"]);
+    let confidence_interval_idx = find_column(&cols, &["95% CI (TEXT)"]);
 
     let gwas_table = if crate::offline::schema::schema_attached(conn, "gwas") {
         "gwas.gwas_reference"
@@ -456,6 +530,44 @@ fn import_gwas_reference_tsv(
             .and_then(|idx| parts.get(idx))
             .map(|s| s.trim().to_string())
             .filter(|s| !s.is_empty());
+        let details = GwasCatalogRecordDetails {
+            first_author: first_author_idx
+                .and_then(|idx| parts.get(idx))
+                .map(|s| s.trim().to_string()),
+            pubmed_id: pubmed_idx
+                .and_then(|idx| parts.get(idx))
+                .map(|s| s.trim().to_string()),
+            study_title: study_title_idx
+                .and_then(|idx| parts.get(idx))
+                .map(|s| s.trim().to_string()),
+            study_date: study_date_idx
+                .and_then(|idx| parts.get(idx))
+                .map(|s| s.trim().to_string()),
+            initial_sample_size: initial_sample_size_idx
+                .and_then(|idx| parts.get(idx))
+                .map(|s| s.trim().to_string()),
+            replication_sample_size: replication_sample_size_idx
+                .and_then(|idx| parts.get(idx))
+                .map(|s| s.trim().to_string()),
+            mapped_trait: mapped_trait_idx
+                .and_then(|idx| parts.get(idx))
+                .map(|s| s.trim().to_string()),
+            mapped_trait_uri: mapped_trait_uri_idx
+                .and_then(|idx| parts.get(idx))
+                .map(|s| s.trim().to_string()),
+            reported_risk_allele: reported_risk_allele_idx
+                .and_then(|idx| parts.get(idx))
+                .map(|s| s.trim().to_string()),
+            risk_allele_frequency: risk_allele_frequency_idx
+                .and_then(|idx| parts.get(idx))
+                .map(|s| s.trim().to_string()),
+            effect_estimate_text: effect_estimate_idx
+                .and_then(|idx| parts.get(idx))
+                .map(|s| s.trim().to_string()),
+            confidence_interval: confidence_interval_idx
+                .and_then(|idx| parts.get(idx))
+                .map(|s| s.trim().to_string()),
+        };
 
         for token in snps_field.split([';', ',', '|', ' ']) {
             if let Some(rsid) = normalize_rsid(token) {
@@ -466,6 +578,7 @@ fn import_gwas_reference_tsv(
                     &reported,
                     mapped.as_deref(),
                     study_accession.as_deref(),
+                    &details,
                 );
             }
         }
@@ -609,7 +722,7 @@ mod tests {
     #[test]
     fn keeps_the_strongest_gwas_records_within_the_per_rsid_limit() {
         let mut aggregate = GwasRsidAggregate::default();
-        for index in 0..20 {
+        for index in 0..40 {
             let trait_name = format!("Synthetic trait {index}");
             let study_accession = format!("GCST{index:06}");
             let pvalue = 10f64.powi(-(index + 1));
@@ -619,20 +732,65 @@ mod tests {
                 &[],
                 None,
                 Some(&study_accession),
+                &GwasCatalogRecordDetails::default(),
             );
         }
 
-        assert_eq!(aggregate.count, 20);
-        assert_eq!(aggregate.best_pvalue, Some(1e-20));
-        assert_eq!(aggregate.top_trait, "Synthetic trait 19");
-        assert_eq!(aggregate.associations.len(), MAX_STORED_GWAS_ASSOCIATIONS_PER_RSID);
-        assert!(aggregate
-            .associations
-            .iter()
-            .any(|record| record["trait_name"] == "Synthetic trait 19"));
-        assert!(!aggregate
-            .associations
-            .iter()
-            .any(|record| record["trait_name"] == "Synthetic trait 0"));
+        assert_eq!(aggregate.count, 40);
+        assert_eq!(aggregate.best_pvalue, Some(1e-40));
+        assert_eq!(aggregate.top_trait, "Synthetic trait 39");
+        assert_eq!(
+            aggregate.associations.len(),
+            MAX_STORED_GWAS_ASSOCIATIONS_PER_RSID
+        );
+        assert!(
+            aggregate
+                .associations
+                .iter()
+                .any(|record| record["trait_name"] == "Synthetic trait 39")
+        );
+        assert!(
+            !aggregate
+                .associations
+                .iter()
+                .any(|record| record["trait_name"] == "Synthetic trait 0")
+        );
+    }
+
+    #[test]
+    fn keeps_catalog_study_provenance_without_call_alignment() {
+        let mut aggregate = GwasRsidAggregate::default();
+        let details = GwasCatalogRecordDetails {
+            first_author: Some("Example et al.".into()),
+            pubmed_id: Some("12345678".into()),
+            study_title: Some("Mood trait study".into()),
+            initial_sample_size: Some("10,000 cases, 20,000 controls".into()),
+            reported_risk_allele: Some("rs123-A".into()),
+            risk_allele_frequency: Some("0.25".into()),
+            effect_estimate_text: Some("1.1".into()),
+            confidence_interval: Some("1.02-1.18".into()),
+            ..GwasCatalogRecordDetails::default()
+        };
+        aggregate.record_association(
+            "Mood trait",
+            Some(1e-8),
+            &[],
+            None,
+            Some("GCST000001"),
+            &details,
+        );
+
+        let record = &aggregate.associations[0];
+        assert_eq!(record["first_author"], "Example et al.");
+        assert_eq!(
+            record["pubmed_url"],
+            "https://pubmed.ncbi.nlm.nih.gov/12345678/"
+        );
+        assert_eq!(
+            record["source_url"],
+            "https://www.ebi.ac.uk/gwas/studies/GCST000001"
+        );
+        assert_eq!(record["reported_risk_allele"], "rs123-A");
+        assert!(record.get("effect_allele").is_none());
     }
 }

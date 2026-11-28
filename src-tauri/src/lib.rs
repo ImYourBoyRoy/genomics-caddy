@@ -75,6 +75,7 @@ pub mod db;
 pub mod db_crypto;
 mod db_runtime;
 pub mod file_utils;
+pub mod frequency_guard;
 pub mod inference_host;
 pub mod library;
 mod portable_update;

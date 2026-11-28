@@ -23,6 +23,7 @@ use std::collections::{BTreeSet, HashMap, HashSet};
 use std::sync::LazyLock;
 use std::time::Instant;
 
+use crate::frequency_guard::{FrequencyGuard, Plausibility, Rejection};
 use crate::offline::schema::schema_attached;
 
 #[derive(Debug, Deserialize)]
@@ -352,6 +353,11 @@ pub struct MarkerDefinition {
     pub allele_orientation_verified: Option<bool>,
     pub orientation_source: Option<String>,
     pub interpretation_blocked_if_unverified: Option<bool>,
+    /// Curator-confirmed size of the genotype effect. Only `"large"` (a published genotype-level
+    /// odds ratio of about 2 or more for the stated outcome) lets two copies of a risk allele reach
+    /// `high_risk`; every other risk marker is capped below it. Evidence tier says how well an
+    /// association is replicated, not how big it is.
+    pub effect_magnitude: Option<String>,
     /// Explicit disease/inheritance semantics; never inferred from a gene name.
     pub clinical_semantics: Option<ClinicalSemantics>,
 }
@@ -805,8 +811,17 @@ pub struct GenomeWideClinVarAssociation {
     pub origin_status: String,
     pub variant_summary_conflict: bool,
     pub source_url: String,
-    /// Count of the ClinVar variant allele in the call (1 or 2); never the bases.
+    /// Count of the ClinVar variant allele in the call (1 or 2); never the bases. After the
+    /// frequency guard this is the copies of the allele the record is actually about, which is
+    /// the reference base when the reference genome carries the rare allele.
     pub alt_allele_copies: u8,
+    /// `plausible`, `single_copy_frequency_unchecked`, `frequency_unchecked`,
+    /// `implausible_homozygous_rare`, or `too_common_for_disease`. Only `plausible` and
+    /// `single_copy_frequency_unchecked` records can be presented as relevant.
+    pub plausibility: String,
+    /// Global frequency of the variant allele when it was checked.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub allele_frequency: Option<f64>,
     /// ClinGen gene-level inheritance for Definitive/Strong/Moderate curations.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub inheritance: Vec<String>,
@@ -824,6 +839,7 @@ fn compute_severity_class(
     direction: &EffectDirection,
     evidence_tier: &str,
     clinical_confirmation_required: Option<bool>,
+    effect_magnitude: Option<&str>,
     is_missing: bool,
 ) -> String {
     // No data
@@ -850,19 +866,20 @@ fn compute_severity_class(
         EffectDirection::NotApplicable => "trait".to_string(),
         EffectDirection::NoClaim => "trait".to_string(),
         EffectDirection::Risk => {
-            // Evidence tier modulates severity:
-            // Tier A/B → full severity classification
-            // Tier C   → capped at moderate_risk (no high_risk for unvalidated markers)
-            // Tier D/E → low_risk ceiling (weak hypothesis, inform-only)
+            // Evidence tier says how well replicated an association is; effect size says how much it
+            // matters. A common GWAS allele (per-allele odds ratio about 1.1 to 1.4) is replicated
+            // to tier A or B and still changes absolute risk very little, so only a curator-confirmed
+            // large effect may reach high_risk.
+            //   large effect, tier A/B: two copies high_risk, one copy moderate_risk
+            //   everything else:        two copies of a tier A/B/C allele moderate_risk, otherwise low_risk
             let is_strong = evidence_tier.starts_with('A') || evidence_tier.starts_with('B');
             let is_weak = evidence_tier.starts_with('D') || evidence_tier.starts_with('E');
-            match (effect_count, is_strong, is_weak) {
-                (2, true, _) => "high_risk".to_string(),
-                (2, false, false) => "moderate_risk".to_string(), // Tier C, homozygous → moderate
-                (2, _, true) => "low_risk".to_string(),           // Tier D/E, any → low
-                (1, _, true) => "low_risk".to_string(),           // Tier D/E single copy
-                (1, _, _) => "moderate_risk".to_string(),         // Tier A/B/C, single copy
-                _ => "benign".to_string(),
+            let large = effect_magnitude.is_some_and(|value| value.eq_ignore_ascii_case("large"));
+            match (effect_count, large && is_strong, is_strong, is_weak) {
+                (2, true, _, _) => "high_risk".to_string(),
+                (1, true, _, _) => "moderate_risk".to_string(),
+                (2, false, _, false) => "moderate_risk".to_string(),
+                (_, _, _, _) => "low_risk".to_string(),
             }
         }
     }
@@ -1699,6 +1716,36 @@ fn is_palindromic_alleles(alleles: &[String]) -> bool {
         || (a1 == "G" && a2 == "C")
 }
 
+/// The effect allele in forward-strand notation, so it can be counted in a forward-strand call.
+///
+/// A verified forward allele set is the authority: an effect allele already in the set is forward;
+/// one whose complement is in the set was written on the opposite strand (for example in
+/// transcript orientation for a gene on the minus strand). Only without a set does the gene-strand
+/// fallback apply, and it needs strand data that not every install has. Palindromic sites (A/T,
+/// C/G) cannot be told apart this way, so their effect allele is taken as written.
+fn forward_strand_effect_allele(
+    effect_allele: &str,
+    expected_plus_alleles: Option<&[String]>,
+    gene_on_negative_strand: impl FnOnce() -> bool,
+) -> String {
+    let effect = effect_allele.trim().to_ascii_uppercase();
+    if let Some(set) = expected_plus_alleles {
+        let in_set = |allele: &str| set.iter().any(|item| item.eq_ignore_ascii_case(allele));
+        if in_set(&effect) {
+            return effect;
+        }
+        let flipped = complement(&effect);
+        if in_set(&flipped) {
+            return flipped;
+        }
+    }
+    if gene_on_negative_strand() {
+        complement(&effect)
+    } else {
+        effect
+    }
+}
+
 fn is_gene_on_negative_strand(conn: &Connection, gene: &str) -> bool {
     let sql = "SELECT grch38_coordinates FROM mane_transcripts WHERE UPPER(gene_symbol) = UPPER(?) LIMIT 1";
     if let Ok(coords) = conn.query_row(sql, [gene], |r| r.get::<_, String>(0)) {
@@ -2059,6 +2106,11 @@ fn variant_summary_is_pathogenic_consensus(summary: &str) -> bool {
 /// gene's curated inheritance. Only variant-wide pathogenic consensus can be
 /// `may_be_relevant` or `carrier`; mixed or missing inheritance stays `unclear`
 /// unless both copies carry the variant.
+fn plausibility_can_be_relevant(plausibility: &str) -> bool {
+    plausibility == Plausibility::Plausible.as_str()
+        || plausibility == Plausibility::SingleCopyUnchecked.as_str()
+}
+
 fn genomewide_condition_relevance(
     association_is: &str,
     variant_summary: &str,
@@ -2175,11 +2227,13 @@ fn fetch_genomewide_clinvar_discovery(
     conn: &Connection,
     sample_id: i64,
     provenance: Option<&crate::parser::ImportProvenance>,
+    guard: &FrequencyGuard,
 ) -> Result<GenomeWideClinVarDiscovery, String> {
     fetch_genomewide_clinvar_discovery_with_progress(
         conn,
         sample_id,
         provenance,
+        guard,
         &mut |_| {},
         Instant::now(),
     )
@@ -2189,6 +2243,7 @@ fn fetch_genomewide_clinvar_discovery_with_progress<F>(
     conn: &Connection,
     sample_id: i64,
     provenance: Option<&crate::parser::ImportProvenance>,
+    guard: &FrequencyGuard,
     on_progress: &mut F,
     report_started: Instant,
 ) -> Result<GenomeWideClinVarDiscovery, String>
@@ -2275,7 +2330,8 @@ where
                     c.alternate_allele_vcf, c.clinical_significance,
                     s.scv, s.clinical_significance, s.reported_phenotype_info,
                     s.submitted_phenotype_info, s.review_status, s.date_last_evaluated,
-                    s.origin_counts, s.somatic_clinical_impact, s.oncogenicity
+                    s.origin_counts, s.somatic_clinical_impact, s.oncogenicity,
+                    g.chromosome
              FROM genotypes AS g
              LEFT JOIN clinvar.clinvar_reference AS c
                ON c.rsid = g.rsid AND c.assembly = ?2
@@ -2413,13 +2469,30 @@ where
         let Some(allele2) = orient_dna_base(&allele2, reverse_strand) else {
             continue;
         };
-        if allele1 != reference_base
-            && allele1 != alternate_base
+        if allele1 != reference_base && allele1 != alternate_base
             || allele2 != reference_base && allele2 != alternate_base
-            || (allele1 != alternate_base && allele2 != alternate_base)
         {
             continue;
         }
+        // Haploid loci (male X/Y, mitochondrial) legitimately repeat one letter. The chromosome is
+        // read only for two-copy calls, so most rows never pay for it.
+        let haploid = || {
+            let chromosome: String = row.get(17).unwrap_or_default();
+            let chromosome = chromosome.trim().to_ascii_uppercase();
+            let chromosome = chromosome.trim_start_matches("CHR");
+            matches!(chromosome, "MT" | "M" | "25")
+                || (hemizygous_x && matches!(chromosome, "X" | "Y" | "23" | "24"))
+        };
+        let assessment = match guard.assess(
+            &rsid,
+            reference_base,
+            alternate_base,
+            [allele1, allele2],
+            haploid,
+        ) {
+            Ok(assessment) => assessment,
+            Err(Rejection::MalformedRow | Rejection::NotCarried) => continue,
+        };
 
         let condition = if clinvar_field_is_present(&submitted_phenotype) {
             submitted_phenotype
@@ -2459,8 +2532,9 @@ where
             source_url: format!(
                 "https://www.ncbi.nlm.nih.gov/clinvar/?term={scv}"
             ),
-            alt_allele_copies: u8::from(allele1 == alternate_base)
-                + u8::from(allele2 == alternate_base),
+            alt_allele_copies: assessment.copies,
+            plausibility: assessment.plausibility.as_str().to_string(),
+            allele_frequency: assessment.allele_frequency,
             inheritance: Vec::new(),
             relevance: RELEVANCE_UNCLEAR.to_string(),
         });
@@ -2494,14 +2568,20 @@ where
             }
         }
         item.inheritance = modes.into_iter().collect();
-        item.relevance = genomewide_condition_relevance(
-            &item.association_is,
-            &item.variant_summary_clinical_significance,
-            item.alt_allele_copies,
-            &item.inheritance,
-            hemizygous_x,
-        )
-        .to_string();
+        // A call that could not be checked, or that is implausible for a consumer array, is never
+        // presented as relevant, whatever the inheritance pattern says.
+        item.relevance = if plausibility_can_be_relevant(&item.plausibility) {
+            genomewide_condition_relevance(
+                &item.association_is,
+                &item.variant_summary_clinical_significance,
+                item.alt_allele_copies,
+                &item.inheritance,
+                hemizygous_x,
+            )
+            .to_string()
+        } else {
+            RELEVANCE_UNCLEAR.to_string()
+        };
     }
 
     if active_rsid.is_some() {
@@ -3075,6 +3155,13 @@ where
                 severity_class = "not_evaluated".to_string();
                 interpretation = "Interpretation not evaluated: this assertion does not define a matchable raw-DNA allele. No genotype-based conclusion was produced.".to_string();
                 not_evaluated_count += 1;
+            } else if expected_plus_alleles.is_none() {
+                assertion_status = AssertionStatus::NotEvaluated;
+                interpretation_allowed = false;
+                severity_class = "not_evaluated".to_string();
+                impact = "Interpretation Blocked (Allele Reference Unavailable)".to_string();
+                interpretation = "Interpretation not evaluated: no forward-strand reference allele set is available for this marker from the curated resource or installed dbSNP data. No genotype-based conclusion or risk contribution was produced.".to_string();
+                not_evaluated_count += 1;
             } else {
                 active_marker_count += 1;
                 let mut current_genotype = raw_call.clone();
@@ -3141,12 +3228,11 @@ where
                     blocked_unverified_count += 1;
                 } else {
                     assertion_status = AssertionStatus::Verified;
-                    let is_neg_strand = is_gene_on_negative_strand(conn, &m.gene);
-                    let eff_allele = if is_neg_strand {
-                        complement(&m.effect_allele)
-                    } else {
-                        m.effect_allele.clone()
-                    };
+                    let eff_allele = forward_strand_effect_allele(
+                        &m.effect_allele,
+                        expected_plus_alleles.as_deref(),
+                        || is_gene_on_negative_strand(conn, &m.gene),
+                    );
                     let count = count_effect_alleles(&current_genotype, &eff_allele);
                     effect_count = Some(count);
                     severity_class = compute_severity_class(
@@ -3154,6 +3240,7 @@ where
                         &m.effect_direction,
                         &m.evidence_tier,
                         m.clinical_confirmation_required,
+                        m.effect_magnitude.as_deref(),
                         false,
                     );
 
@@ -3618,6 +3705,7 @@ where
         conn,
         sample_id,
         import_provenance.as_ref(),
+        FrequencyGuard::bundled(),
         &mut on_progress,
         report_started,
     ) {
@@ -3843,6 +3931,33 @@ mod tests {
         conn
     }
 
+    /// Gives every synthetic ClinVar row a plausible alternate-allele frequency of 0.03
+    /// so tests that are not about the frequency guard keep their original meaning.
+    fn plausible_guard_for(conn: &Connection) -> FrequencyGuard {
+        let mut statement = conn
+            .prepare(
+                "SELECT DISTINCT rsid, reference_allele_vcf, alternate_allele_vcf \
+                 FROM clinvar.clinvar_reference",
+            )
+            .unwrap();
+        let rows = statement
+            .query_map([], |row| {
+                Ok((
+                    row.get::<_, String>(0)?,
+                    row.get::<_, String>(1)?,
+                    row.get::<_, String>(2)?,
+                ))
+            })
+            .unwrap();
+        let mut entries = serde_json::Map::new();
+        for row in rows {
+            let (rsid, reference, alternate) = row.unwrap();
+            entries.insert(rsid, serde_json::json!([[reference, alternate, 0.03]]));
+        }
+        FrequencyGuard::from_json(&serde_json::json!({ "variants": entries }).to_string())
+            .unwrap()
+    }
+
     fn score_test_risk_marker(
         rsid: &str,
         clinical_confirmation_required: Option<bool>,
@@ -3871,6 +3986,7 @@ mod tests {
             allele_orientation_verified: Some(true),
             orientation_source: Some("synthetic test".to_string()),
             interpretation_blocked_if_unverified: Some(false),
+            effect_magnitude: None,
             clinical_semantics: None,
         }
     }
@@ -3915,6 +4031,153 @@ mod tests {
         assert!(!summary.show_percent_score);
     }
 
+    /// Ground truth for how the engine counts an effect allele. Every row is a synthetic call with a
+    /// known correct answer, so a change to strand, set, or call handling fails here, not in a report.
+    #[test]
+    fn a_common_risk_allele_never_reaches_high_risk_without_a_confirmed_large_effect() {
+        let risk = EffectDirection::Risk;
+        // Two copies of a well-replicated (tier B) common allele: possible association, not high risk.
+        assert_eq!(compute_severity_class(2, &risk, "B_replicated_common_marker", Some(false), None, false), "moderate_risk");
+        assert_eq!(compute_severity_class(2, &risk, "A_clinical_guideline", None, None, false), "moderate_risk");
+        // One copy, or a weak tier, is only a preliminary signal.
+        assert_eq!(compute_severity_class(1, &risk, "B_replicated_common_marker", None, None, false), "low_risk");
+        assert_eq!(compute_severity_class(2, &risk, "D_research_only", None, None, false), "low_risk");
+        // A curator-confirmed large effect keeps the stronger labels.
+        assert_eq!(compute_severity_class(2, &risk, "B_replicated_common_marker", None, Some("large"), false), "high_risk");
+        assert_eq!(compute_severity_class(1, &risk, "B_replicated_common_marker", None, Some("large"), false), "moderate_risk");
+        // "Large" cannot rescue a weak tier, and never overrides clinical confirmation or zero copies.
+        assert_eq!(compute_severity_class(2, &risk, "D_research_only", None, Some("large"), false), "low_risk");
+        assert_eq!(compute_severity_class(2, &risk, "A_clinical_guideline", Some(true), Some("large"), false), "confirmation_required");
+        assert_eq!(compute_severity_class(0, &risk, "A_clinical_guideline", None, Some("large"), false), "benign");
+    }
+
+    #[test]
+    fn genotype_truth_table() {
+        use AssertionStatus::{BlockedRawCall, NoData, OrientationMismatch, Verified};
+
+        struct Case {
+            name: &'static str,
+            effect: &'static str,
+            set: &'static [&'static str],
+            calls: (&'static str, &'static str),
+            status: AssertionStatus,
+            count: Option<u8>,
+        }
+        let cases = [
+            // Effect allele written in forward notation.
+            Case { name: "hom reference", effect: "G", set: &["A", "G"], calls: ("A", "A"), status: Verified, count: Some(0) },
+            Case { name: "heterozygous", effect: "G", set: &["A", "G"], calls: ("A", "G"), status: Verified, count: Some(1) },
+            Case { name: "hom effect", effect: "G", set: &["A", "G"], calls: ("G", "G"), status: Verified, count: Some(2) },
+            Case { name: "order of alleles is irrelevant", effect: "G", set: &["A", "G"], calls: ("G", "A"), status: Verified, count: Some(1) },
+            // Effect allele written on the opposite strand: T in the file's notation is A going forward.
+            Case { name: "opposite-strand notation, hom forward effect", effect: "T", set: &["A", "G"], calls: ("A", "A"), status: Verified, count: Some(2) },
+            Case { name: "opposite-strand notation, het", effect: "T", set: &["A", "G"], calls: ("A", "G"), status: Verified, count: Some(1) },
+            Case { name: "opposite-strand notation, hom other", effect: "T", set: &["A", "G"], calls: ("G", "G"), status: Verified, count: Some(0) },
+            // A file on the opposite strand is never silently reinterpreted without orientation evidence.
+            Case { name: "strand-flipped file call", effect: "G", set: &["A", "G"], calls: ("T", "C"), status: OrientationMismatch, count: None },
+            Case { name: "base outside the set", effect: "G", set: &["A", "G"], calls: ("A", "C"), status: OrientationMismatch, count: None },
+            // Missing or ambiguous calls are never turned into a result.
+            Case { name: "no call", effect: "G", set: &["A", "G"], calls: ("-", "-"), status: NoData, count: None },
+            Case { name: "ambiguous call", effect: "G", set: &["A", "G"], calls: ("A", "N"), status: BlockedRawCall, count: None },
+            // A multi-allelic set counts only the effect allele.
+            Case { name: "multi-allelic set", effect: "T", set: &["C", "T", "A"], calls: ("T", "A"), status: Verified, count: Some(1) },
+        ];
+
+        for (index, case) in cases.iter().enumerate() {
+            let rsid = format!("rsTruth{index}");
+            let conn = setup_test_db();
+            insert_test_genotype(&conn, &rsid, case.calls.0, case.calls.1);
+            let mut marker = score_test_risk_marker(&rsid, None);
+            marker.effect_allele = case.effect.to_string();
+            marker.expected_plus_alleles = Some(case.set.iter().map(|base| (*base).to_string()).collect());
+            let template = ReportTemplate {
+                title: "Truth table".to_string(),
+                description: "Synthetic test".to_string(),
+                sections: vec![SectionDefinition { name: "Risk markers".to_string(), markers: vec![marker] }],
+            };
+
+            let report = generate_report(&conn, 1, &template).unwrap();
+            let link = report.category_links.get(&report.sections[0].link_ids[0]).unwrap();
+
+            assert_eq!(link.assertion_status, case.status, "{}: status", case.name);
+            assert_eq!(link.effect_count, case.count, "{}: effect copies", case.name);
+        }
+    }
+
+    #[test]
+    fn effect_allele_orientation_comes_from_the_verified_allele_set() {
+        let set = vec!["A".to_string(), "G".to_string()];
+        let never_negative = || panic!("the gene-strand fallback must not run when a set decides");
+
+        // Already forward.
+        assert_eq!(forward_strand_effect_allele("G", Some(&set), never_negative), "G");
+        // Written on the opposite strand: T is not in {A, G} but its complement A is.
+        assert_eq!(forward_strand_effect_allele("T", Some(&set), never_negative), "A");
+        assert_eq!(forward_strand_effect_allele("c", Some(&set), never_negative), "G");
+        // Without a set the old gene-strand fallback still applies.
+        assert_eq!(forward_strand_effect_allele("A", None, || true), "T");
+        assert_eq!(forward_strand_effect_allele("A", None, || false), "A");
+    }
+
+    #[test]
+    fn a_reverse_notation_effect_allele_is_counted_against_the_forward_strand_call() {
+        let conn = setup_test_db();
+        insert_test_genotype(&conn, "rsReverseNotation", "A", "G");
+        let mut marker = score_test_risk_marker("rsReverseNotation", None);
+        // Curated as T (opposite strand); the forward set is {A, G}, so the counted base is A.
+        marker.effect_allele = "T".to_string();
+        let template = ReportTemplate {
+            title: "Reverse notation".to_string(),
+            description: "Synthetic test".to_string(),
+            sections: vec![SectionDefinition {
+                name: "Risk markers".to_string(),
+                markers: vec![marker],
+            }],
+        };
+
+        let report = generate_report(&conn, 1, &template).unwrap();
+        let link = report
+            .category_links
+            .get(&report.sections[0].link_ids[0])
+            .unwrap();
+
+        assert_eq!(link.assertion_status, AssertionStatus::Verified);
+        assert_eq!(link.effect_count, Some(1));
+    }
+
+    #[test]
+    fn snp_without_a_forward_strand_allele_set_is_not_evaluated() {
+        let conn = setup_test_db();
+        insert_test_genotype(&conn, "rsNoAlleles", "A", "G");
+        let mut marker = score_test_risk_marker("rsNoAlleles", None);
+        marker.expected_plus_alleles = None;
+        marker.interpretation_blocked_if_unverified = Some(false);
+        let template = ReportTemplate {
+            title: "Missing forward allele set".to_string(),
+            description: "Synthetic test".to_string(),
+            sections: vec![SectionDefinition {
+                name: "Risk markers".to_string(),
+                markers: vec![marker],
+            }],
+        };
+
+        let report = generate_report(&conn, 1, &template).unwrap();
+        let link = report
+            .category_links
+            .get(&report.sections[0].link_ids[0])
+            .unwrap();
+
+        // The effect allele alone must never be enough to match a genotype.
+        assert_eq!(link.assertion_status, AssertionStatus::NotEvaluated);
+        assert_eq!(link.effect_count, None);
+        assert!(!link.interpretation_allowed);
+        assert_eq!(link.severity_class, "not_evaluated");
+        assert!(link.interpretation.contains("no forward-strand reference allele set"));
+        assert_eq!(report.sections[0].summary.risk_effect_count, 0);
+        assert_eq!(report.sections[0].summary.risk_possible, 0);
+        assert_eq!(report.overall_risk_effect_count, 0);
+    }
+
     #[test]
     fn unverified_risk_marker_calls_are_not_in_the_copy_percentage() {
         let conn = setup_test_db();
@@ -3938,6 +4201,97 @@ mod tests {
         assert!(!report.sections[0].summary.show_percent_score);
         assert_eq!(report.overall_risk_effect_count, 0);
         assert_eq!(report.overall_risk_possible, 0);
+    }
+
+    /// Synthetic rows reproduce the failure modes found on real profiles; no real data is used.
+    #[test]
+    fn genomewide_scan_applies_the_population_frequency_guard() {
+        let conn = setup_test_db();
+        conn.execute("ATTACH DATABASE ':memory:' AS clinvar", []).unwrap();
+        conn.execute("ATTACH DATABASE ':memory:' AS clinvar_submissions", []).unwrap();
+        conn.execute_batch(
+            "CREATE TABLE clinvar.clinvar_reference (
+                rsid TEXT, variation_id TEXT, gene_symbol TEXT,
+                reference_allele_vcf TEXT, alternate_allele_vcf TEXT,
+                clinical_significance TEXT, assembly TEXT
+            );
+            CREATE TABLE clinvar_submissions.clinvar_submissions (
+                scv TEXT, variation_id TEXT, clinical_significance TEXT,
+                reported_phenotype_info TEXT, submitted_phenotype_info TEXT,
+                review_status TEXT, date_last_evaluated TEXT, origin_counts TEXT,
+                somatic_clinical_impact TEXT, oncogenicity TEXT
+            );
+            INSERT INTO genotypes
+                (sample_id, rsid, chromosome, position_grch37, position_grch38, allele1, allele2)
+            VALUES (1, 'rsReferenceRare', '1', 1, 1, 'C', 'C'),
+                   (1, 'rsReferenceRareCarrier', '1', 2, 2, 'C', 'T'),
+                   (1, 'rsMalformed', '1', 3, 3, 'C', 'C'),
+                   (1, 'rsUltraRare', '1', 4, 4, 'G', 'G'),
+                   (1, 'rsUnchecked', '1', 5, 5, 'A', 'G'),
+                   (1, 'rsNormal', '1', 6, 6, 'A', 'G');
+            INSERT INTO clinvar.clinvar_reference VALUES
+                ('rsReferenceRare', '1', 'G1', 'T', 'C', 'Pathogenic', 'GRCh37'),
+                ('rsReferenceRareCarrier', '2', 'G2', 'T', 'C', 'Pathogenic', 'GRCh37'),
+                ('rsMalformed', '3', 'G3', 'C', 'C', 'Pathogenic', 'GRCh37'),
+                ('rsUltraRare', '4', 'G4', 'A', 'G', 'Pathogenic', 'GRCh37'),
+                ('rsUnchecked', '5', 'G5', 'A', 'G', 'Pathogenic', 'GRCh37'),
+                ('rsNormal', '6', 'G6', 'A', 'G', 'Pathogenic', 'GRCh37');
+            INSERT INTO clinvar_submissions VALUES
+                ('SCV1.1', '1', 'Pathogenic', 'MedGen:C1 (One)', 'Condition one', 'criteria provided, single submitter', '2026-01-01', 'germline:1', 'NA', '-'),
+                ('SCV2.1', '2', 'Pathogenic', 'MedGen:C2 (Two)', 'Condition two', 'criteria provided, single submitter', '2026-01-01', 'germline:1', 'NA', '-'),
+                ('SCV3.1', '3', 'Pathogenic', 'MedGen:C3 (Three)', 'Condition three', 'criteria provided, single submitter', '2026-01-01', 'germline:1', 'NA', '-'),
+                ('SCV4.1', '4', 'Pathogenic', 'MedGen:C4 (Four)', 'Condition four', 'criteria provided, single submitter', '2026-01-01', 'germline:1', 'NA', '-'),
+                ('SCV5.1', '5', 'Pathogenic', 'MedGen:C5 (Five)', 'Condition five', 'criteria provided, single submitter', '2026-01-01', 'germline:1', 'NA', '-'),
+                ('SCV6.1', '6', 'Pathogenic', 'MedGen:C6 (Six)', 'Condition six', 'criteria provided, single submitter', '2026-01-01', 'germline:1', 'NA', '-');",
+        )
+        .unwrap();
+        let provenance = crate::parser::ImportProvenance::new(
+            "synthetic-import".into(),
+            "synthetic.txt".into(),
+            "synthetic-sha".into(),
+            crate::parser::ParseDiagnostics {
+                format: "23andMe".into(),
+                vendor: "synthetic".into(),
+                delimiter: "tab".into(),
+                source_build: "GRCh37".into(),
+                coordinate_system: "1-based-inclusive".into(),
+                allele_orientation: "forward-strand (synthetic test)".into(),
+                total_rows: 6,
+                accepted_rows: 6,
+                malformed_rows: 0,
+                duplicate_rows: 0,
+                warnings: Vec::new(),
+            },
+        );
+        let guard = FrequencyGuard::with_entries(&[
+            // The reference (T) is the rare allele; ClinVar's alternate (C) is the common one.
+            ("rsReferenceRare", 'T', 'C', 0.98),
+            ("rsReferenceRareCarrier", 'T', 'C', 0.98),
+            ("rsUltraRare", 'A', 'G', 0.000001),
+            ("rsNormal", 'A', 'G', 0.03),
+        ]);
+
+        let discovery = fetch_genomewide_clinvar_discovery(&conn, 1, Some(&provenance), &guard).unwrap();
+        let find = |rsid: &str| discovery.associations.iter().find(|item| item.rsid == rsid);
+
+        // Homozygous for the common base is not carriage of the rare disease allele.
+        assert!(find("rsReferenceRare").is_none());
+        // One copy of the rare base (the reference) is a real, plausible carrier.
+        let carrier = find("rsReferenceRareCarrier").expect("carrier is kept");
+        assert_eq!(carrier.alt_allele_copies, 1);
+        assert_eq!(carrier.plausibility, "plausible");
+        // A row whose reference equals its alternate can never match a person.
+        assert!(find("rsMalformed").is_none());
+        // Two copies of an ultra-rare variant are kept for transparency but never called relevant.
+        let ultra = find("rsUltraRare").expect("kept, flagged");
+        assert_eq!(ultra.plausibility, "implausible_homozygous_rare");
+        assert_eq!(ultra.relevance, RELEVANCE_UNCLEAR);
+        // No frequency and a single copy is still a carrier either way, so it is kept and labelled.
+        let unchecked = find("rsUnchecked").expect("kept, labelled");
+        assert_eq!(unchecked.plausibility, "single_copy_frequency_unchecked");
+        // A normal, checked, plausible call is unaffected.
+        let normal = find("rsNormal").expect("kept");
+        assert_eq!((normal.plausibility.as_str(), normal.alt_allele_copies), ("plausible", 1));
     }
 
     #[test]
@@ -3991,7 +4345,7 @@ mod tests {
             },
         );
 
-        let discovery = fetch_genomewide_clinvar_discovery(&conn, 1, Some(&provenance)).unwrap();
+        let discovery = fetch_genomewide_clinvar_discovery(&conn, 1, Some(&provenance), &plausible_guard_for(&conn)).unwrap();
         assert!(discovery.local_index_ready);
         assert_eq!(discovery.genotypes_scanned, 2);
         assert_eq!(discovery.exact_variant_count, 1);
@@ -4012,14 +4366,14 @@ mod tests {
         reverse_provenance.diagnostics.allele_orientation =
             "reverse-strand (synthetic test)".into();
         let reverse_discovery =
-            fetch_genomewide_clinvar_discovery(&conn, 1, Some(&reverse_provenance)).unwrap();
+            fetch_genomewide_clinvar_discovery(&conn, 1, Some(&reverse_provenance), &plausible_guard_for(&conn)).unwrap();
         assert_eq!(reverse_discovery.exact_variant_count, 1);
         assert!(reverse_discovery.allele_orientation.starts_with("Reverse strand"));
 
         let mut unknown_provenance = provenance;
         unknown_provenance.diagnostics.allele_orientation = "Unknown".into();
         let unknown_discovery =
-            fetch_genomewide_clinvar_discovery(&conn, 1, Some(&unknown_provenance)).unwrap();
+            fetch_genomewide_clinvar_discovery(&conn, 1, Some(&unknown_provenance), &plausible_guard_for(&conn)).unwrap();
         assert_eq!(unknown_discovery.exact_variant_count, 0);
         assert!(unknown_discovery.allele_orientation.starts_with("Unverified"));
     }
@@ -4127,7 +4481,7 @@ mod tests {
                 warnings: Vec::new(),
             },
         );
-        let discovery = fetch_genomewide_clinvar_discovery(&conn, 1, Some(&provenance)).unwrap();
+        let discovery = fetch_genomewide_clinvar_discovery(&conn, 1, Some(&provenance), &plausible_guard_for(&conn)).unwrap();
         assert!(discovery.allele_orientation.contains("verified"));
         assert_eq!(discovery.exact_variant_count, 1);
         assert_eq!(discovery.associations[0].alt_allele_copies, 1);
@@ -4287,7 +4641,7 @@ mod tests {
                 warnings: Vec::new(),
             },
         );
-        let discovery = fetch_genomewide_clinvar_discovery(&conn, 1, Some(&provenance)).unwrap();
+        let discovery = fetch_genomewide_clinvar_discovery(&conn, 1, Some(&provenance), &plausible_guard_for(&conn)).unwrap();
         assert_eq!(discovery.exact_variant_count, 0);
         assert!(discovery.associations.is_empty());
     }
@@ -4588,6 +4942,7 @@ mod tests {
             allele_orientation_verified: Some(true),
             orientation_source: Some("dbSNP".to_string()),
             interpretation_blocked_if_unverified: Some(true),
+            effect_magnitude: None,
             clinical_semantics: Some(ClinicalSemantics {
                 condition_label: Some("DPYD fluoropyrimidine toxicity context".to_string()),
                 interpretation_class: Some(FindingInterpretationClass::ClinicallyActionableVariant),
@@ -4747,6 +5102,7 @@ mod tests {
                     allele_orientation_verified: Some(true),
                     orientation_source: Some("test".to_string()),
                     interpretation_blocked_if_unverified: Some(false),
+                    effect_magnitude: None,
                     clinical_semantics: None,
                 }],
             }],
@@ -4818,6 +5174,7 @@ mod tests {
                         allele_orientation_verified: Some(true),
                         orientation_source: Some("test".to_string()),
                         interpretation_blocked_if_unverified: Some(false),
+                        effect_magnitude: None,
                         clinical_semantics: None,
                     }],
                 }],
@@ -4928,13 +5285,14 @@ mod tests {
                 notes: None,
             }]),
             variant_type: None,
-            expected_plus_alleles: None,
+            expected_plus_alleles: Some(vec!["C".to_string(), "G".to_string()]),
             strand: None,
             source_build: None,
             hgvs: None,
             allele_orientation_verified: None,
             orientation_source: None,
             interpretation_blocked_if_unverified: None,
+            effect_magnitude: None,
             clinical_semantics: None,
         };
 
@@ -4955,13 +5313,14 @@ mod tests {
             context_tags: None,
             sources: None,
             variant_type: None,
-            expected_plus_alleles: None,
+            expected_plus_alleles: Some(vec!["C".to_string(), "G".to_string()]),
             strand: None,
             source_build: None,
             hgvs: None,
             allele_orientation_verified: None,
             orientation_source: None,
             interpretation_blocked_if_unverified: None,
+            effect_magnitude: None,
             clinical_semantics: None,
         };
 
@@ -4989,6 +5348,7 @@ mod tests {
             allele_orientation_verified: None,
             orientation_source: None,
             interpretation_blocked_if_unverified: None,
+            effect_magnitude: None,
             clinical_semantics: None,
         };
 

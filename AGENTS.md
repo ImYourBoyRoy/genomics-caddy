@@ -103,8 +103,19 @@ toolkit has no `cargo test` or vitest lane, so those stay local. Retired:
   GWAS Catalog (V2 API, `associations?rs_id=`), the paper, or CPIC, and record the
   source in `orientation_source`. The same rsID in several packs must count the
   same forward allele wherever it makes a risk or protective claim
-  (`markerPackAlleles.test.ts` enforces this). Palindromic (A/T, C/G) sites cannot
-  be strand-checked from alleles, so their curated letter needs a named source.
+  (`markerPackAlleles.test.ts` enforces this, and freezes the known context-only
+  framing differences). Palindromic (A/T, C/G) sites cannot be strand-checked from
+  alleles, so they fail closed: the engine scores one only when the pack carries
+  `effect_allele_strand_basis` (`protein_consequence`, `gene_strand_nomenclature`
+  for a forward-strand gene, `reported_allele_frequency`, or `primary_source`) plus
+  `effect_allele_strand_evidence`; otherwise the raw genotype shows and nothing is
+  scored. New unsourced palindromic markers fail `markerPackAlleles.test.ts`.
+  Never write an amino-acid letter (A=Ala, T=Thr, G=Gly, C=Cys) as `effect_allele`:
+  the engine reads it as a base (DIO2 and AGT were inverted this way).
+- `scripts/audit_marker_inventory.mjs` (`pnpm run audit:marker-inventory`) is the
+  machine-readable marker inventory: every assertion lands in exactly one scoring
+  outcome (`scored`, `scored_strand_verified`, `quarantined_strand`,
+  `no_allele_set`, `not_matchable`) and the counts must sum to the total.
 - Severity is effect size, not evidence tier. `high_risk` requires a curator-set
   `effect_magnitude: "large"` (a published genotype-level odds ratio of about 2 or
   more); every other risk marker caps at `moderate_risk`/`low_risk`

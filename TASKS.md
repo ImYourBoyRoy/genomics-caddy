@@ -100,28 +100,63 @@ had not exposed them. Counts only; no genotype values are recorded here.
   re-checks every existing allele set against dbSNP. The 169 opposite-strand
   effect alleles may be worth rewriting in forward notation so the prose and the
   data agree.
-- **Palindromic strand audit (53 markers).** A/T and C/G sites cannot be
-  strand-checked from alleles. The four most doubtful (CYP1B1, SLC16A1, SRD5A2,
-  TNC) were reviewed: CYP1B1 and TNC are corrected; SRD5A2 and SLC45A2 look
-  right; SLC16A1 rs1049434 stays unresolved because papers disagree on which
-  allele reduces lactate transport. About 20 more rest on curator letters with no
-  named source (listed by ChatGPT as ambiguous or unverifiable); either source
-  them or fail them closed with an `allele_strand_confirmed` field.
-- **Cross-pack disagreement still present for context-dependent markers.** IL10
-  rs1800896, DIO2 rs225014, SOD2 rs4880, ADORA2A rs5751876, COMT rs6269, AGT
-  rs699, CYP1A2 rs762551, ESR1 PvuII rs2234693 and TNFSF11 rs9594738 name
-  different effect alleles in different packs, so one report can show 0 and 2
-  copies for the same SNP. They make no directional claim today; pick one allele
-  per marker.
-- **GWAS Catalog screen of the 519 scored markers.** 303 had usable
+- **Palindromic strand audit (53 rsIDs, 72 assertions scored, 16 quarantined).**
+  A/T and C/G sites now fail closed: the engine scores one only when the pack
+  names `effect_allele_strand_basis`. 39 rsIDs are sourced by protein consequence
+  (dbSNP/RefSeq amino-acid change vs the marker name), forward-strand gene
+  nomenclature, GWAS-reported allele frequency vs dbSNP frequency, or a primary
+  paper. 14 rsIDs stay quarantined (raw genotype shown, nothing scored): CDKAL1
+  rs7754840, CYP24A1 rs6013897, BCMO1 rs12934922, FADS2 rs174575, ADRA2A
+  rs1800544, HTR1A rs6295, NR3C1 rs41423247, PCDH9 rs9540745, COL1A2 rs42524,
+  CRHR2 rs4727338, TRPV1 rs222747, TAS2R38 rs713598, TP53 rs1042522 (forward Pro72
+  is G, so the curated C is likely inverted) and PON1 rs854560. Each needs a
+  curator to name the effect allele's strand from a paper or frequency table, then
+  add the basis and remove it from `QUARANTINED_PALINDROMIC` in
+  `markerPackAlleles.test.ts`. SLC16A1 rs1049434: strand is resolved (forward T
+  encodes Glu490) but the direction stays unresolved because papers disagree. The
+  frequency basis is weakest for SNPs near 50% minor-allele frequency; FTO
+  rs9939609 (A 0.41 vs T 0.59) passed only narrowly, worth a second source.
+- **Cross-pack disagreement, seven context-only markers left.** DIO2 rs225014 and
+  AGT rs699 were real inversions (an amino-acid letter read as a base) and are
+  fixed. IL10 rs1800896, ESR1 PvuII rs2234693, SOD2 rs4880, ADORA2A rs5751876
+  (T for anxiety, C for sleep: legitimately phenotype-specific), COMT rs6269,
+  CYP1A2 rs762551 and TNFSF11 rs9594738 still count different alleles of one SNP
+  in different packs, each matching its own text. They make no directional claim;
+  `markerPackAlleles.test.ts` freezes the set so a new disagreement fails. Pick one
+  counted allele per SNP and rewrite the text to match.
+- **GWAS Catalog screen of the 519 scored markers.** (519 was a count of unique
+  rsIDs with an allele set at screening time; `pnpm run audit:marker-inventory`
+  now gives the exclusive per-assertion breakdown.) 303 had usable
   associations; 207 had none, and the screen cannot judge trait polarity for 131
   more. It confirmed the corrections above and found no other clear inversion, but
   it is not proof for the unscreened markers. Many single-association rows
   (n of 1 to 3) need a human read of the paper.
 - **Genotype-specific effect sizes are not stored.** Only `effect_magnitude:
-  "large"` is recorded (PTPN22). Per-allele odds ratios, confidence intervals and
+  "large"` is recorded (PTPN22, and it is outcome-specific: two copies OR 4.57,
+  95% CI 2.35-8.89 for rheumatoid-factor-positive rheumatoid arthritis, Lee 2005,
+  PMID 15674368). A structured evidence record per assertion (effect measure,
+  estimate, CI, inheritance model, phenotype, comparison genotype, population,
+  source DOI, verification status) should replace the flag; unknown magnitude must
+  stay unknown. Per-allele odds ratios, confidence intervals and
   ancestry should be added per marker so reports can state absolute risk.
 - **Export size grows with scored markers.** After 690 markers became scorable the AI JSON is about 3 MB and the AI Markdown about 600 KB per profile. A budgeted AI export (a lean priority file plus the full JSON as an appendix, sized for a chat context window) would let a model read all of it. Also review lay titles built from direction labels, which can mismatch the marker (for example a glucose-pathway meaning under a "Statins" title for LEPR).
+- **Separate "source verified", "strand verified", "array detected" and "clinically
+  confirmed" in the UI and exports.** The words "confirmed" and "confirmation"
+  currently mix curator checks with the lab confirmation a user needs.
+- **ClinVar matching is per rsID.** A multiallelic rsID can carry a different
+  ClinVar record per allele. Match on the exact allele (and transcript change)
+  before attaching a condition, with a regression test for multiallelic rsIDs. The
+  APC/TGFB1/TCN2 "defects" ChatGPT reported came from a scratch audit export that
+  kept the first ClinVar row per rsID, not from the packs.
+- **Pharmacogenomic presentation.** CYP3A5*3 is now a context row (non-expression
+  is normal; only tacrolimus dosing uses it). Apply the same split everywhere:
+  standard-prescribing results as compact rows, dosing or drug changes as
+  expanded medication-specific findings, and never infer a normal diplotype from
+  missing array coverage. Re-check NUDT15/TPMT definitions against each PharmVar
+  and CPIC release (CPIC API currently lists NUDT15 *4 no function, *5 decreased).
+- **Independent genotype fixtures.** Generate synthetic genotypes for every scored
+  marker (both homozygotes, heterozygote, missing, reversed strand, invalid) with
+  expected results from independent evidence, not from the pack under test.
 - **Condition labels from ClinGen are a fallback, not a curated headline.** The
   worst mislabels (VKORC1 warfarin, ATM metformin, FGFR2 breast-cancer locus) are
   fixed by excluding medicine-response and common GWAS markers, but any other

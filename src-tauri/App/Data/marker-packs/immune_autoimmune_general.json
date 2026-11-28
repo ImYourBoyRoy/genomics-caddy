@@ -74,6 +74,50 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2476601 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 4.57,
+          "ci_low": 2.35,
+          "ci_high": 8.89,
+          "contrast": "two_copies_vs_none",
+          "inheritance_model": "additive",
+          "phenotype": "Rheumatoid-factor-positive rheumatoid arthritis",
+          "comparison": "Controls without the R620W allele",
+          "population": "1,413 Caucasian cases and 1,401 controls",
+          "source_pmid": "15674368",
+          "source_doi": "10.1038/sj.gene.6364159",
+          "verification_status": "primary_source_checked"
+        },
+        {
+          "measure": "OR",
+          "estimate": 1.75,
+          "ci_low": 1.46,
+          "ci_high": 2.1,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Rheumatoid-factor-positive rheumatoid arthritis",
+          "comparison": "Controls",
+          "population": "1,413 Caucasian cases and 1,401 controls",
+          "source_pmid": "15674368",
+          "source_doi": "10.1038/sj.gene.6364159",
+          "verification_status": "primary_source_checked"
+        },
+        {
+          "measure": "OR",
+          "estimate": 1.19,
+          "ci_low": 0.92,
+          "ci_high": 1.53,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Rheumatoid-factor-negative rheumatoid arthritis (not significant)",
+          "comparison": "Controls",
+          "population": "1,413 Caucasian cases and 1,401 controls",
+          "source_pmid": "15674368",
+          "source_doi": "10.1038/sj.gene.6364159",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

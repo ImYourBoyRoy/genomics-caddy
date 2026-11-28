@@ -3,6 +3,7 @@ import type {
   GeneratedReport,
   GenomeSample,
 } from '../types/genomics';
+import { effectEvidenceLines } from './effectEvidence';
 import allergySensitivityCatalog from '../marker-packs/allergy_sensitivity_catalog.json';
 import sourceRegistry from '../marker-packs/source_registry.json';
 import { getTierInfo } from './evidence';
@@ -114,6 +115,8 @@ interface ExportFinding {
   clinicalState?: string;
   technicalInterpretation?: string;
   claimBoundary?: string;
+  /** Published, source-checked effect sizes (exactly what each study measured); empty when none is recorded. */
+  publishedEffects?: string[];
   callabilityState?: string;
   orientationState?: string;
   assertionKey?: string;
@@ -237,6 +240,7 @@ function findingFor(
     ])).map((warning) => warning.text);
     finding.claimBoundary = boundaries.join('; ') || 'Interpret with the evidence and context shown in this report.';
     finding.effectAllele = marker.effect_allele;
+    finding.publishedEffects = effectEvidenceLines(marker.effect_evidence);
     finding.effectCount = marker.effect_count;
     if (includeRawGenotypes) {
       finding.genotype = marker.user_genotype;
@@ -696,6 +700,7 @@ function renderTechnicalFinding(
     // Lay wording is category-level filler for a clinician; the technical interpretation carries the substance.
     ...(compact ? [] : [`- Plain-language meaning: ${finding.plainMeaning}`]),
     ...(!compact && finding.whyItMatters ? [`- Why it may matter: ${finding.whyItMatters}`] : []),
+    ...(finding.publishedEffects?.length ? [`- Published effect size${finding.publishedEffects.length > 1 ? 's' : ''}: ${finding.publishedEffects.join(' | ')}`] : []),
     `- Technical interpretation: ${finding.technicalInterpretation}`,
     `- Claim boundary: ${finding.claimBoundary}`,
     `- Next helpful step: ${finding.nextStep}`,

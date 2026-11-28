@@ -133,6 +133,37 @@ for (const fileName of fs.readdirSync(sourceDir).filter((name) => name.endsWith(
           }
         }
       }
+      if (marker.effect_evidence !== undefined) {
+        const where = `${location} ${marker.rsid || '(unknown)'}`;
+        const measures = new Set(['OR', 'RR', 'HR', 'beta', 'fold_difference', 'enzyme_activity', 'penetrance']);
+        const contrasts = new Set(['two_copies_vs_none', 'one_copy_vs_none', 'per_copy']);
+        if (!Array.isArray(marker.effect_evidence) || marker.effect_evidence.length === 0) {
+          errors.push(`${where}: effect_evidence must be a non-empty array when present`);
+        } else {
+          for (const [evidenceIndex, record] of marker.effect_evidence.entries()) {
+            const at = `${where} effect_evidence[${evidenceIndex}]`;
+            if (!measures.has(record.measure)) errors.push(`${at}: invalid measure ${record.measure}`);
+            if (!contrasts.has(record.contrast)) errors.push(`${at}: invalid contrast ${record.contrast}`);
+            if (typeof record.phenotype !== 'string' || record.phenotype.trim() === '') errors.push(`${at}: phenotype is required (state exactly what was measured)`);
+            if (!['primary_source_checked', 'unverified'].includes(record.verification_status)) errors.push(`${at}: invalid verification_status`);
+            if (record.estimate !== undefined && record.estimate !== null && !(Number.isFinite(record.estimate) && record.estimate > 0)) errors.push(`${at}: estimate must be a positive number`);
+            const hasLow = record.ci_low !== undefined && record.ci_low !== null;
+            const hasHigh = record.ci_high !== undefined && record.ci_high !== null;
+            if (hasLow !== hasHigh) errors.push(`${at}: ci_low and ci_high must be given together`);
+            if (hasLow && hasHigh && !(record.ci_low <= record.ci_high)) errors.push(`${at}: ci_low must not exceed ci_high`);
+            if (hasLow && (record.estimate === undefined || record.estimate === null)) errors.push(`${at}: a confidence interval needs an estimate`);
+            if (record.verification_status === 'primary_source_checked' && !String(record.source_pmid || record.source_doi || '').trim()) {
+              errors.push(`${at}: primary_source_checked requires source_pmid or source_doi`);
+            }
+          }
+        }
+      }
+      if (marker.effect_magnitude === 'large') {
+        // "large" lets two copies reach high_risk, so it must rest on a checked ratio-type estimate of about 2 or more.
+        const backed = (marker.effect_evidence || []).some((record) => record.verification_status === 'primary_source_checked'
+          && ['OR', 'RR', 'HR'].includes(record.measure) && Number(record.estimate) >= 2);
+        if (!backed) errors.push(`${location} ${marker.rsid || '(unknown)'}: effect_magnitude "large" requires a primary_source_checked OR/RR/HR effect_evidence record with estimate >= 2`);
+      }
       if (marker.effect_allele_strand_basis !== undefined) {
         const allowedStrandBases = new Set(['protein_consequence', 'gene_strand_nomenclature', 'reported_allele_frequency', 'primary_source']);
         if (!allowedStrandBases.has(marker.effect_allele_strand_basis)) {

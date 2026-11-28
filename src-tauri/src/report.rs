@@ -364,8 +364,38 @@ pub struct MarkerDefinition {
     /// scored: the raw genotype stays visible but no interpretation is produced.
     pub effect_allele_strand_basis: Option<String>,
     pub effect_allele_strand_evidence: Option<String>,
+    /// Published, source-checked effect sizes; `effect_magnitude: "large"` must be backed by one.
+    pub effect_evidence: Option<Vec<EffectEvidence>>,
     /// Explicit disease/inheritance semantics; never inferred from a gene name.
     pub clinical_semantics: Option<ClinicalSemantics>,
+}
+
+/// One published, source-checked effect size for an assertion. Unknown magnitude stays unknown:
+/// a marker with no record has no stated effect size, and nothing here is inferred from the
+/// evidence tier. Fields describe exactly what the study measured, so an odds ratio for one
+/// disease is never read as a general risk multiplier.
+#[derive(Debug, Deserialize, Serialize, Clone)]
+#[serde(deny_unknown_fields)]
+pub struct EffectEvidence {
+    /// `OR`, `RR`, `HR`, `beta`, `fold_difference`, `enzyme_activity` or `penetrance`.
+    pub measure: String,
+    pub estimate: Option<f64>,
+    /// `more_than` when the source only states a lower bound (for example "more than twofold").
+    pub estimate_qualifier: Option<String>,
+    pub ci_low: Option<f64>,
+    pub ci_high: Option<f64>,
+    /// `two_copies_vs_none`, `one_copy_vs_none` or `per_copy`.
+    pub contrast: String,
+    /// `additive`, `recessive`, `dominant` or `unspecified`.
+    pub inheritance_model: Option<String>,
+    /// The exact outcome the study measured.
+    pub phenotype: String,
+    pub comparison: Option<String>,
+    pub population: Option<String>,
+    pub source_pmid: Option<String>,
+    pub source_doi: Option<String>,
+    /// `primary_source_checked` or `unverified`.
+    pub verification_status: String,
 }
 
 #[derive(Debug, Deserialize, Clone)]
@@ -475,6 +505,8 @@ pub struct VariantCategoryLink {
     pub source_build: Option<String>,
     pub hgvs: Option<String>,
     pub orientation_source: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effect_evidence: Option<Vec<EffectEvidence>>,
     pub category_id: String,
     pub category_label: String,
     pub impact: String,
@@ -3596,6 +3628,7 @@ where
                 source_build: m.source_build.clone(),
                 hgvs: m.hgvs.clone(),
                 orientation_source: m.orientation_source.clone(),
+                effect_evidence: m.effect_evidence.clone(),
                 category_id: category_id.clone(),
                 category_label: sec.name.clone(),
                 impact,
@@ -4010,6 +4043,7 @@ mod tests {
             effect_magnitude: None,
             effect_allele_strand_basis: None,
             effect_allele_strand_evidence: None,
+            effect_evidence: None,
             clinical_semantics: None,
         }
     }
@@ -4957,6 +4991,7 @@ mod tests {
             effect_magnitude: None,
             effect_allele_strand_basis: basis.map(str::to_string),
             effect_allele_strand_evidence: basis.map(|_| "synthetic evidence".to_string()),
+            effect_evidence: None,
             clinical_semantics: None,
         };
         let template = ReportTemplate {
@@ -5039,6 +5074,7 @@ mod tests {
             effect_magnitude: None,
             effect_allele_strand_basis: None,
             effect_allele_strand_evidence: None,
+            effect_evidence: None,
             clinical_semantics: Some(ClinicalSemantics {
                 condition_label: Some("DPYD fluoropyrimidine toxicity context".to_string()),
                 interpretation_class: Some(FindingInterpretationClass::ClinicallyActionableVariant),
@@ -5201,6 +5237,7 @@ mod tests {
                     effect_magnitude: None,
                     effect_allele_strand_basis: None,
                     effect_allele_strand_evidence: None,
+                    effect_evidence: None,
                     clinical_semantics: None,
                 }],
             }],
@@ -5275,6 +5312,7 @@ mod tests {
                         effect_magnitude: None,
                         effect_allele_strand_basis: None,
                         effect_allele_strand_evidence: None,
+                        effect_evidence: None,
                         clinical_semantics: None,
                     }],
                 }],
@@ -5395,6 +5433,7 @@ mod tests {
             effect_magnitude: None,
             effect_allele_strand_basis: Some("primary_source".to_string()),
             effect_allele_strand_evidence: None,
+            effect_evidence: None,
             clinical_semantics: None,
         };
 
@@ -5425,6 +5464,7 @@ mod tests {
             effect_magnitude: None,
             effect_allele_strand_basis: Some("primary_source".to_string()),
             effect_allele_strand_evidence: None,
+            effect_evidence: None,
             clinical_semantics: None,
         };
 
@@ -5455,6 +5495,7 @@ mod tests {
             effect_magnitude: None,
             effect_allele_strand_basis: None,
             effect_allele_strand_evidence: None,
+            effect_evidence: None,
             clinical_semantics: None,
         };
 

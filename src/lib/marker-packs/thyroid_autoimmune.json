@@ -148,6 +148,50 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2476601 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 4.57,
+          "ci_low": 2.35,
+          "ci_high": 8.89,
+          "contrast": "two_copies_vs_none",
+          "inheritance_model": "additive",
+          "phenotype": "Rheumatoid-factor-positive rheumatoid arthritis",
+          "comparison": "Controls without the R620W allele",
+          "population": "1,413 Caucasian cases and 1,401 controls",
+          "source_pmid": "15674368",
+          "source_doi": "10.1038/sj.gene.6364159",
+          "verification_status": "primary_source_checked"
+        },
+        {
+          "measure": "OR",
+          "estimate": 1.75,
+          "ci_low": 1.46,
+          "ci_high": 2.1,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Rheumatoid-factor-positive rheumatoid arthritis",
+          "comparison": "Controls",
+          "population": "1,413 Caucasian cases and 1,401 controls",
+          "source_pmid": "15674368",
+          "source_doi": "10.1038/sj.gene.6364159",
+          "verification_status": "primary_source_checked"
+        },
+        {
+          "measure": "OR",
+          "estimate": 1.19,
+          "ci_low": 0.92,
+          "ci_high": 1.53,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Rheumatoid-factor-negative rheumatoid arthritis (not significant)",
+          "comparison": "Controls",
+          "population": "1,413 Caucasian cases and 1,401 controls",
+          "source_pmid": "15674368",
+          "source_doi": "10.1038/sj.gene.6364159",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "PTPN22 and autoimmune diseases",
@@ -2659,6 +2703,21 @@
       "orientation_source": "NCBI dbSNP rs738409 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Met, alternative Ile; matches the named amino-acid change",
+      "effect_evidence": [
+        {
+          "measure": "fold_difference",
+          "estimate": 2,
+          "estimate_qualifier": "more_than",
+          "contrast": "two_copies_vs_none",
+          "inheritance_model": "additive",
+          "phenotype": "Hepatic fat content (measured quantity, not disease probability)",
+          "comparison": "Non-carriers of rs738409[G]",
+          "population": "Dallas Heart Study: Hispanic, African American and European American adults",
+          "source_pmid": "18820647",
+          "source_doi": "10.1038/ng.257",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "Genetics of Thyroid Function: Relevance for Biology and Medicine",

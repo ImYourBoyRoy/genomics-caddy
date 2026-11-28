@@ -112,6 +112,14 @@ toolkit has no `cargo test` or vitest lane, so those stay local. Retired:
   scored. New unsourced palindromic markers fail `markerPackAlleles.test.ts`.
   Never write an amino-acid letter (A=Ala, T=Thr, G=Gly, C=Cys) as `effect_allele`:
   the engine reads it as a base (DIO2 and AGT were inverted this way).
+- Effect sizes are structured data, never inferred. A marker may carry
+  `effect_evidence` (measure, estimate, CI, contrast, inheritance model, exact
+  phenotype, comparison, population, PMID/DOI, `verification_status`); with none, no
+  effect size is stated. `effect_magnitude: "large"` requires a
+  `primary_source_checked` OR/RR/HR record of about 2 or more (the validator and
+  `markerPackAlleles.test.ts` enforce it). Keep the measured phenotype in the
+  record: PTPN22's OR 4.57 is for rheumatoid-factor-positive rheumatoid arthritis
+  only, and PNPLA3's twofold is hepatic fat content, not a disease probability.
 - `scripts/audit_marker_inventory.mjs` (`pnpm run audit:marker-inventory`) is the
   machine-readable marker inventory: every assertion lands in exactly one scoring
   outcome (`scored`, `scored_strand_verified`, `quarantined_strand`,

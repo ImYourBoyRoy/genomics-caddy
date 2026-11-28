@@ -131,14 +131,15 @@ had not exposed them. Counts only; no genotype values are recorded here.
   more. It confirmed the corrections above and found no other clear inversion, but
   it is not proof for the unscreened markers. Many single-association rows
   (n of 1 to 3) need a human read of the paper.
-- **Genotype-specific effect sizes are not stored.** Only `effect_magnitude:
-  "large"` is recorded (PTPN22, and it is outcome-specific: two copies OR 4.57,
-  95% CI 2.35-8.89 for rheumatoid-factor-positive rheumatoid arthritis, Lee 2005,
-  PMID 15674368). A structured evidence record per assertion (effect measure,
-  estimate, CI, inheritance model, phenotype, comparison genotype, population,
-  source DOI, verification status) should replace the flag; unknown magnitude must
-  stay unknown. Per-allele odds ratios, confidence intervals and
-  ancestry should be added per marker so reports can state absolute risk.
+- **Effect-size coverage.** The `effect_evidence` structure exists and PTPN22
+  and PNPLA3 are populated from the original papers (PMID 15674368, 18820647).
+  Every other scored marker still states no effect size. Add records per
+  assertion from checked primary sources only (candidates: Factor V Leiden, HFE
+  C282Y penetrance, TCF7L2, APOE, KCNQ1 OR about 0.8); unknown magnitude must stay
+  unknown. Absolute risk and clinical actionability are separate fields not yet
+  modelled, and the engine still takes severity from the curated `large` flag
+  rather than reading the record.
+
 - **Export size grows with scored markers.** After 690 markers became scorable the AI JSON is about 3 MB and the AI Markdown about 600 KB per profile. A budgeted AI export (a lean priority file plus the full JSON as an appendix, sized for a chat context window) would let a model read all of it. Also review lay titles built from direction labels, which can mismatch the marker (for example a glucose-pathway meaning under a "Statins" title for LEPR).
 - **Separate "source verified", "strand verified", "array detected" and "clinically
   confirmed" in the UI and exports.** The words "confirmed" and "confirmation"

@@ -18,6 +18,8 @@ interface PackMarker {
   expected_plus_alleles?: string[];
   effect_allele_strand_basis?: string;
   effect_allele_strand_evidence?: string;
+  effect_magnitude?: string;
+  effect_evidence?: Array<{ measure: string; estimate?: number; contrast: string; phenotype: string; verification_status: string; source_pmid?: string }>;
 }
 
 const PACK_DIR = join(__dirname, '..', 'marker-packs');
@@ -163,5 +165,26 @@ describe('palindromic effect-allele strand basis', () => {
       expect((marker.effect_allele_strand_evidence ?? '').trim().length, `${marker.rsid} evidence`).toBeGreaterThan(20);
       expect(QUARANTINED_PALINDROMIC.has(marker.rsid), `${marker.rsid} is sourced; remove it from the quarantine list`).toBe(false);
     }
+  });
+});
+
+describe('effect-size evidence', () => {
+  it('backs every "large" effect magnitude with a source-checked ratio estimate of about 2 or more', () => {
+    const large = markers.filter((marker) => marker.effect_magnitude === 'large');
+    expect(large.length).toBeGreaterThan(0);
+    for (const marker of large) {
+      const backed = (marker.effect_evidence ?? []).some(
+        (record) => record.verification_status === 'primary_source_checked' && ['OR', 'RR', 'HR'].includes(record.measure) && Number(record.estimate) >= 2,
+      );
+      expect(backed, `${marker.pack}:${marker.rsid}`).toBe(true);
+    }
+  });
+
+  it('keeps PTPN22 and PNPLA3 effect sizes tied to what the original studies measured', () => {
+    const ptpn22 = entriesFor('rs2476601').flatMap((marker) => marker.effect_evidence ?? []);
+    expect(ptpn22.some((record) => record.estimate === 4.57 && record.contrast === 'two_copies_vs_none' && /rheumatoid-factor-positive/i.test(record.phenotype) && record.source_pmid === '15674368')).toBe(true);
+    const pnpla3 = entriesFor('rs738409').flatMap((marker) => marker.effect_evidence ?? []);
+    expect(pnpla3.length).toBeGreaterThan(0);
+    for (const record of pnpla3) expect(record.phenotype).toMatch(/hepatic fat/i);
   });
 });

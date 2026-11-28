@@ -311,6 +311,28 @@ describe('audience-specific report exports', () => {
     expect(clinician).not.toContain('Assertion key:');
   });
 
+  it('prints a published effect size with its exact outcome in clinician and AI cards, and nothing when none is recorded', () => {
+    const withEvidence = marker({
+      severity_class: 'high_risk',
+      effect_evidence: [{
+        measure: 'OR',
+        estimate: 4.57,
+        ci_low: 2.35,
+        ci_high: 8.89,
+        contrast: 'two_copies_vs_none',
+        phenotype: 'Rheumatoid-factor-positive rheumatoid arthritis',
+        source_pmid: '15674368',
+        verification_status: 'primary_source_checked',
+      }],
+    });
+    const clinician = buildReportAudienceMarkdown({ audience: 'clinician', report: report([withEvidence]), sample });
+    expect(clinician).toContain('Published effect size: odds ratio 4.57 (95% CI 2.35-8.89), two copies vs none: Rheumatoid-factor-positive rheumatoid arthritis (PMID 15674368)');
+    const without = buildReportAudienceMarkdown({ audience: 'clinician', report: report([marker({ severity_class: 'high_risk' })]), sample });
+    expect(without).not.toContain('Published effect size');
+    const personal = buildReportAudienceMarkdown({ audience: 'personal', report: report([withEvidence]), sample });
+    expect(personal).not.toContain('PMID');
+  });
+
   it('includes explicit evidence-boundary instructions in AI Review exports', () => {
     const output = buildReportAudienceMarkdown({
       audience: 'ai',

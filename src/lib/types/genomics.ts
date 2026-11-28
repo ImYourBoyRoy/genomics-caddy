@@ -79,6 +79,28 @@ export type SeverityClass =
   | "no_data"
   | "benign";
 
+/**
+ * One published effect size for an assertion, exactly as the study measured it. Unknown magnitude stays
+ * unknown: no record means no stated effect size, never an inferred one.
+ */
+export interface EffectEvidence {
+  measure: 'OR' | 'RR' | 'HR' | 'beta' | 'fold_difference' | 'enzyme_activity' | 'penetrance';
+  estimate?: number | null;
+  /** "more_than" when the source states only a lower bound (for example "more than twofold"). */
+  estimate_qualifier?: 'more_than' | null;
+  ci_low?: number | null;
+  ci_high?: number | null;
+  contrast: 'two_copies_vs_none' | 'one_copy_vs_none' | 'per_copy';
+  inheritance_model?: 'additive' | 'recessive' | 'dominant' | 'unspecified' | null;
+  /** The exact outcome the study measured; never generalise it. */
+  phenotype: string;
+  comparison?: string | null;
+  population?: string | null;
+  source_pmid?: string | null;
+  source_doi?: string | null;
+  verification_status: 'primary_source_checked' | 'unverified';
+}
+
 export interface MarkerSource {
   name: string;
   url?: string;
@@ -138,6 +160,8 @@ export interface MarkerDefinition {
    */
   effect_allele_strand_basis?: string | null;
   effect_allele_strand_evidence?: string | null;
+  /** Published, source-checked effect sizes; effect_magnitude "large" must be backed by one. */
+  effect_evidence?: EffectEvidence[] | null;
   /** Explicit disease/inheritance semantics; never inferred from a gene name. */
   clinical_semantics?: ClinicalSemantics | null;
 }
@@ -208,6 +232,7 @@ export interface VariantCategoryLink {
   source_build?: string | null;
   hgvs?: string | null;
   orientation_source?: string | null;
+  effect_evidence?: EffectEvidence[] | null;
   category_id: string;
   category_label: string;
   impact: string;

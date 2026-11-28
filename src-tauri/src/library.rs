@@ -538,6 +538,11 @@ pub fn relocate_library(current: &Path, dest: &Path, mode: RelocateMode, inputs:
     let dest = dest
         .canonicalize()
         .map_err(|error| format!("Could not resolve {}: {error}", dest.display()))?;
+    // Compare like with like: `dest` is canonical, so `current` must be too. A library reached through a
+    // symlink (macOS /var is /private/var, and any symlinked home or drive) would otherwise never look
+    // like it contains a destination inside itself, and Move could copy the library into itself.
+    let current_canonical = current.canonicalize().unwrap_or_else(|_| current.to_path_buf());
+    let current = current_canonical.as_path();
     if path_is_inside(&dest, current) && dest != current {
         return Err("Choose a folder outside the current library, not a folder inside it.".to_string());
     }
@@ -790,6 +795,23 @@ mod tests {
         let error = relocate_library(&current, &dest, RelocateMode::UseEmpty, &inputs)
             .expect_err("nested dest");
         assert!(error.contains("outside the current library"));
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn relocate_refuses_a_nested_destination_when_the_library_is_reached_through_a_symlink() {
+        let root = temp_dir("nested-symlink");
+        let real = root.join("real");
+        fs::create_dir_all(real.join("Data/nested")).expect("real library");
+        let link = root.join("link");
+        std::os::unix::fs::symlink(&real, &link).expect("symlink");
+        // The app knows the library as link/Data; the chosen folder resolves to real/Data/nested.
+        let inputs = base_inputs(root);
+        let error = relocate_library(&link.join("Data"), &real.join("Data/nested"), RelocateMode::Move, &inputs)
+            .expect_err("nested dest through a symlink");
+        assert!(error.contains("outside the current library"));
+        // Nothing was copied into the library itself.
+        assert!(fs::read_dir(real.join("Data/nested")).expect("nested").next().is_none());
     }
 
     #[test]

@@ -20,4 +20,17 @@ describe('clinician print sheet', () => {
     expect(source).toContain('break-inside: avoid');
     expect(source).toContain('display: table-header-group');
   });
+
+  it('lets long tables flow across pages instead of pushing whole sections to a new page', () => {
+    expect(source).toMatch(/section\s*{\s*break-inside:\s*auto;/);
+    expect(source).not.toMatch(/section\s*{\s*break-inside:\s*avoid;/);
+    expect(source).toContain('table-layout: fixed');
+  });
+
+  it('shows the published effect size and actionability next to the finding, and bounds long patient text out loud', () => {
+    expect(source).toContain('Published effect:');
+    expect(source).toContain('Actionability:');
+    expect(source).toContain('(full text in the clinician handoff)');
+  });
 });
+

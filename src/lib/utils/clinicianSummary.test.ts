@@ -154,3 +154,46 @@ describe('clinician summary ClinVar block', () => {
     expect(renderClinicianSummaryMarkdown(summary).join('\n')).not.toContain('ClinVar variants to confirm');
   });
 });
+
+describe('clinician summary effect size and actionability', () => {
+  const evidence = [{
+    measure: 'OR' as const,
+    estimate: 11.45,
+    ci_low: 6.79,
+    ci_high: 19.29,
+    contrast: 'two_copies_vs_none' as const,
+    phenotype: 'First venous thromboembolism',
+    source_pmid: '23900608',
+    verification_status: 'primary_source_checked' as const,
+  }];
+  const actionability = { level: 'confirm_then_discuss' as const, basis: 'A moderate risk factor for a first venous clot, not a diagnosis' };
+
+  it('carries the published effect size and actionability onto the row and into Markdown', () => {
+    const summary = summaryFor([marker({ rsid: 'rs6025', gene: 'F5', effect_evidence: evidence, clinical_actionability: actionability })]);
+    expect(summary.priority[0].effect).toContain('odds ratio 11.45');
+    expect(summary.priority[0].effect).toContain('PMID 23900608');
+    expect(summary.priority[0].actionability).toContain('Confirm with a clinical test, then discuss');
+    const markdown = renderClinicianSummaryMarkdown(summary).join('\n');
+    expect(markdown).toContain('Published effect size');
+    expect(markdown).toContain('Clinical actionability');
+  });
+
+  it('leaves the effect and actionability columns out when no row has them, and never invents a value', () => {
+    const summary = summaryFor([marker({ rsid: 'rs-plain', gene: 'PLAIN' })]);
+    expect(summary.priority[0].effect).toBe('');
+    expect(summary.priority[0].actionability).toBe('');
+    const markdown = renderClinicianSummaryMarkdown(summary).join('\n');
+    expect(markdown).not.toContain('Published effect size');
+    expect(markdown).not.toContain('Clinical actionability');
+  });
+
+  it('keeps the first recorded effect when a marker repeats across packs', () => {
+    const summary = summaryFor([
+      marker({ rsid: 'rs6025', gene: 'F5', link_id: 'a:rs6025' }),
+      marker({ rsid: 'rs6025', gene: 'F5', link_id: 'b:rs6025', effect_evidence: evidence }),
+    ]);
+    expect(summary.priority).toHaveLength(1);
+    expect(summary.priority[0].effect).toContain('odds ratio 11.45');
+  });
+});
+

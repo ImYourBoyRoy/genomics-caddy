@@ -72,7 +72,7 @@
     </details>
   </div>
 
-  <p class="report-export-note">Local-only. AI and clinician handoffs include raw genotype calls; The clinician PDF is a one-to-two page summary; Personal and Report PDF are summaries.</p>
+  <p class="report-export-note">Local-only. AI and clinician handoffs include raw genotype calls; The clinician PDF is a short summary (usually one to two pages, up to three with many findings); Personal and Report PDF are summaries.</p>
 
   {#if hasStatus}
     <div class="report-export-status" role="status">

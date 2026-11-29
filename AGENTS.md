@@ -278,8 +278,13 @@ so enforce the relevance contract with tests (`exportInvariants.test.ts`), not a
 runtime checker. The clinician handoff leads with `clinicianSummary.ts` (review
 first, PGx coverage, follow-up for discussion, only patient-reported context),
 keeps lifestyle/food/supplement advice and machine assertion keys out, and its
-printable one-to-two page sheet (`ClinicianPrintSheet.svelte`) must render that
-same summary model so the Markdown and PDF never diverge. The consultation chat
+printable sheet (`ClinicianPrintSheet.svelte`) must render that
+same summary model so the Markdown and PDF never diverge. Measure the sheet with
+`pnpm run audit:clinician-print` (headless Chrome, Letter and A4; needs Chrome and
+poppler's `pdfinfo`, otherwise it skips): empty 1 page, typical and heavy at most 2,
+the extreme case at most 3, every capped table must print its overflow note, and
+nothing may be cut silently. Change the page limits only on purpose. Chrome stands
+in for WebView2; WKWebView and WebKitGTK print through other engines. The consultation chat
 handoff (`aiExport.ts`) lists raw calls only for the findings it shows, labels
 assistant replies as AI-generated text, and must not carry informal or
 outdated model framing.

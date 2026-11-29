@@ -16,7 +16,8 @@
 
   /*
   Module Docstring:
-  Purpose: Printable one-to-two page clinician summary (paper / PDF).
+  Purpose: Printable clinician summary (paper / PDF): one to two pages for typical and heavy reports, at most
+  three when every capped table is full. `node scripts/audit_clinician_print.mjs` measures it in headless Chrome.
   Responsibilities:
   - Render the deterministic ClinicianSummary model, the same one that leads the Markdown handoff.
   - Stay invisible on screen; ReportView mounts it only while printing.
@@ -34,6 +35,11 @@
   let generatedDate = $derived(summary.generatedAt.slice(0, 10));
   let overflowText = $derived(clinicianPriorityOverflowText(summary));
   let clinvarOverflowText = $derived(clinicianClinvarOverflowText(summary));
+  /** Patient-typed text can be arbitrarily long; the sheet bounds it and says so, never silently cuts. */
+  const CONTEXT_LIMIT = 260;
+  function printable(value: string): string {
+    return value.length > CONTEXT_LIMIT ? `${value.slice(0, CONTEXT_LIMIT).trimEnd()}… (full text in the clinician handoff)` : value;
+  }
   let metaLine = $derived(
     [summary.sexLabel ? `Sex (DNA): ${summary.sexLabel}` : '', `Generated ${generatedDate}`]
       .filter(Boolean)
@@ -61,24 +67,33 @@
     {#if summary.priority.length === 0}
       <p>{CLINICIAN_EMPTY_PRIORITY}</p>
     {:else}
-      <table>
+      <table class="cps-priority">
+        <colgroup>
+          <col class="c-marker" />
+          <col class="c-topic" />
+          <col class="c-confirm" />
+        </colgroup>
         <thead>
           <tr>
             <th scope="col">Gene · marker</th>
-            <th scope="col">Topic</th>
-            <th scope="col">Evidence</th>
-            <th scope="col">Suggested confirmation</th>
-            <th scope="col">Do not claim</th>
+            <th scope="col">Topic and evidence</th>
+            <th scope="col">Suggested confirmation · limits</th>
           </tr>
         </thead>
         <tbody>
           {#each summary.priority as row (row.rsid + row.gene)}
             <tr>
               <th scope="row"><strong>{row.gene}</strong><span class="cps-sub">{row.rsid}</span></th>
-              <td>{row.topic}</td>
-              <td>{row.evidence}</td>
-              <td>{row.confirmation}</td>
-              <td>{row.limit}</td>
+              <td>
+                {row.topic}
+                <span class="cps-sub"><span class="cps-label">Evidence:</span> {row.evidence}</span>
+                {#if row.effect}<span class="cps-sub"><span class="cps-label">Published effect:</span> {row.effect}</span>{/if}
+              </td>
+              <td>
+                {row.confirmation}
+                <span class="cps-sub"><span class="cps-label">Do not claim:</span> {row.limit}</span>
+                {#if row.actionability}<span class="cps-sub"><span class="cps-label">Actionability:</span> {row.actionability}</span>{/if}
+              </td>
             </tr>
           {/each}
         </tbody>
@@ -90,7 +105,13 @@
   {#if summary.clinvar.length > 0}
     <section>
       <h2>ClinVar variants to confirm</h2>
-      <table>
+      <table class="cps-clinvar">
+        <colgroup>
+          <col class="v-marker" />
+          <col class="v-condition" />
+          <col class="v-copies" />
+          <col class="v-class" />
+        </colgroup>
         <thead>
           <tr>
             <th scope="col">Gene · marker</th>
@@ -120,13 +141,17 @@
     {#if summary.pgx.length === 0}
       <p>{CLINICIAN_EMPTY_PGX}</p>
     {:else}
-      <table>
+      <table class="cps-pgx">
+        <colgroup>
+          <col class="c-pathway" />
+          <col class="c-coverage" />
+          <col class="c-components" />
+        </colgroup>
         <thead>
           <tr>
             <th scope="col">Pathway</th>
             <th scope="col">Coverage</th>
-            <th scope="col">Callable components</th>
-            <th scope="col">No usable call</th>
+            <th scope="col">Components (callable · no usable call)</th>
           </tr>
         </thead>
         <tbody>
@@ -134,8 +159,10 @@
             <tr>
               <th scope="row">{row.label}</th>
               <td>{row.status}</td>
-              <td>{row.callable}</td>
-              <td>{row.unavailable}</td>
+              <td>
+                {row.callable}
+                {#if row.unavailable !== 'none'}<span class="cps-sub"><span class="cps-label">No usable call:</span> {row.unavailable}</span>{/if}
+              </td>
             </tr>
           {/each}
         </tbody>
@@ -163,7 +190,7 @@
       <h2>Reported by the patient</h2>
       <ul>
         {#each summary.context as row (row.label)}
-          <li><strong>{row.label}:</strong> {row.value}</li>
+          <li><strong>{row.label}:</strong> {printable(row.value)}</li>
         {/each}
       </ul>
     </section>
@@ -205,12 +232,12 @@
       color: #111;
       background: #fff;
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      font-size: 9.5pt;
-      line-height: 1.4;
+      font-size: 9pt;
+      line-height: 1.3;
     }
 
     .cps-head {
-      padding-bottom: 8pt;
+      padding-bottom: 6pt;
       border-bottom: 2pt solid #0f766e;
     }
 
@@ -224,16 +251,16 @@
     }
 
     h1 {
-      margin: 2pt 0 0;
-      font-size: 18pt;
+      margin: 1pt 0 0;
+      font-size: 16pt;
       line-height: 1.15;
     }
 
     h2 {
-      margin: 10pt 0 4pt;
-      padding-bottom: 2pt;
+      margin: 8pt 0 3pt;
+      padding-bottom: 1.5pt;
       border-bottom: 0.75pt solid #94a3b8;
-      font-size: 11pt;
+      font-size: 10.5pt;
       break-after: avoid;
     }
 
@@ -250,12 +277,16 @@
     .cps-stats {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6pt;
-      margin: 10pt 0 0;
+      gap: 5pt;
+      margin: 7pt 0 0;
     }
 
     .cps-stats div {
-      padding: 5pt 7pt;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4pt;
+      padding: 2pt 6pt;
       border: 0.75pt solid #94a3b8;
       border-radius: 3pt;
       break-inside: avoid;
@@ -267,15 +298,65 @@
     }
 
     .cps-stats dd {
-      margin: 1pt 0 0;
-      font-size: 15pt;
+      margin: 0;
+      font-size: 11pt;
       font-weight: 700;
     }
 
     table {
       width: 100%;
+      table-layout: fixed;
       border-collapse: collapse;
-      font-size: 8.2pt;
+      font-size: 7.8pt;
+    }
+
+    td,
+    th {
+      overflow-wrap: anywhere;
+    }
+
+    .c-marker {
+      width: 19%;
+    }
+
+    .c-topic {
+      width: 30%;
+    }
+
+    .c-confirm {
+      width: 51%;
+    }
+
+    .v-marker {
+      width: 14%;
+    }
+
+    .v-condition {
+      width: 46%;
+    }
+
+    .v-copies {
+      width: 9%;
+    }
+
+    .v-class {
+      width: 31%;
+    }
+
+    .c-pathway {
+      width: 25%;
+    }
+
+    .c-coverage {
+      width: 38%;
+    }
+
+    .c-components {
+      width: 37%;
+    }
+
+    .cps-label {
+      font-weight: 700;
     }
 
     thead {
@@ -284,7 +365,7 @@
 
     th,
     td {
-      padding: 2.2pt 5pt;
+      padding: 1.8pt 4pt;
       border: 0.75pt solid #cbd5e1;
       text-align: left;
       vertical-align: top;
@@ -315,29 +396,31 @@
       margin-left: 3pt;
     }
 
+
     ul {
       margin: 0;
       padding-left: 14pt;
     }
 
     li {
-      margin: 0 0 2.5pt;
+      margin: 0 0 1.8pt;
       break-inside: avoid;
     }
 
     p {
-      margin: 3pt 0;
+      margin: 2pt 0;
     }
 
     .cps-note {
-      margin-top: 5pt;
+      margin-top: 3pt;
       color: #334155;
-      font-size: 8pt;
+      font-size: 7.8pt;
     }
 
-    /* Keep each block on one page when it fits, so a table is never stranded after two rows. */
+    /* Tables and lists flow across pages (rows stay whole and header rows repeat); a heading never
+       ends a page on its own. Only the short closing footer is kept in one piece. */
     section {
-      break-inside: avoid;
+      break-inside: auto;
     }
 
     footer {
@@ -345,8 +428,14 @@
       break-inside: avoid;
     }
 
+    footer ul {
+      columns: 2;
+      column-gap: 14pt;
+    }
+
     footer li {
-      font-size: 8.5pt;
+      margin: 0 0 1pt;
+      font-size: 8.2pt;
     }
   }
 </style>

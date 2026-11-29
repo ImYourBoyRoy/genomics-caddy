@@ -7,6 +7,7 @@ import { isCommonAssociationMarker, isMedicineResponseMarker } from './findingSe
 import { countTiers, markerTier, tierEntries } from './exportTiers';
 import { groupGenomeWideConditionAssociations } from './genomewideConditionDiscovery';
 import { yourCopiesLabel } from './plainConditionCopy';
+import { clinicalActionabilityLine, effectEvidenceLines } from './effectEvidence';
 
 /**
  * Deterministic, tool-generated lead summary for the clinician handoff.
@@ -26,6 +27,10 @@ export interface ClinicianPriorityFinding {
   evidence: string;
   confirmation: string;
   limit: string;
+  /** Published, source-checked effect size with the outcome it was measured for; empty when none is recorded. */
+  effect: string;
+  /** What the result lets someone do (guideline step, confirm-then-discuss, or none established); empty when not recorded. */
+  actionability: string;
 }
 
 export interface ClinicianTestRow {
@@ -162,6 +167,11 @@ function limitFor(marker: EvaluatedMarker): string {
   return first || 'Not a diagnosis';
 }
 
+/** The most informative published effect size (two copies first), one line; empty when none is recorded. */
+function effectFor(marker: EvaluatedMarker): string {
+  return effectEvidenceLines(marker.effect_evidence, 1)[0] ?? '';
+}
+
 function splitList(value: string): string[] {
   return value.split(';').map((item) => item.trim()).filter(Boolean);
 }
@@ -210,6 +220,8 @@ function priorityFindings(report: GeneratedReport): { rows: ClinicianPriorityFin
     const existing = merged.get(key);
     if (existing) {
       for (const item of confirmations) addDistinct(existing.confirmations, item);
+      existing.effect ||= effectFor(marker);
+      existing.actionability ||= clinicalActionabilityLine(marker.clinical_actionability);
       continue;
     }
     merged.set(key, {
@@ -219,6 +231,8 @@ function priorityFindings(report: GeneratedReport): { rows: ClinicianPriorityFin
       evidence: getTierInfo(marker.evidence_tier).label,
       confirmation: '',
       limit: limitFor(marker),
+      effect: effectFor(marker),
+      actionability: clinicalActionabilityLine(marker.clinical_actionability),
       confirmations: confirmations.reduce<string[]>((list, item) => { addDistinct(list, item); return list; }, []),
     });
   }
@@ -418,9 +432,11 @@ export function renderClinicianSummaryMarkdown(summary: ClinicianSummary): strin
   if (summary.priority.length === 0) {
     lines.push(CLINICIAN_EMPTY_PRIORITY);
   } else {
+    const hasEffect = summary.priority.some((row) => row.effect);
+    const hasActionability = summary.priority.some((row) => row.actionability);
     lines.push(...table(
-      ['Gene', 'Marker', 'Topic', 'Evidence', 'Suggested confirmation', 'Do not claim'],
-      summary.priority.map((row) => [row.gene, row.rsid, row.topic, row.evidence, row.confirmation, row.limit]),
+      ['Gene', 'Marker', 'Topic', 'Evidence', 'Suggested confirmation', 'Do not claim', ...(hasEffect ? ['Published effect size'] : []), ...(hasActionability ? ['Clinical actionability'] : [])],
+      summary.priority.map((row) => [row.gene, row.rsid, row.topic, row.evidence, row.confirmation, row.limit, ...(hasEffect ? [row.effect || '—'] : []), ...(hasActionability ? [row.actionability || '—'] : [])]),
     ));
     if (summary.priorityOverflow > 0) lines.push('', clinicianPriorityOverflowText(summary));
   }

@@ -861,6 +861,21 @@
       "orientation_source": "NCBI dbSNP rs9939609 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "effect_allele_strand_basis": "reported_allele_frequency",
       "effect_allele_strand_evidence": "GWAS Catalog effect-allele frequencies (7 associations, median difference 0.01) match the dbSNP frequency of A (0.41), not its complement (0.59)",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.33,
+          "ci_low": 0.27,
+          "ci_high": 0.39,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Body mass index (kg/m2 per allele)",
+          "population": "32,387 European ancestry individuals",
+          "source_pmid": "19079261",
+          "source_doi": "10.1038/ng.287",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -898,6 +913,21 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs17782313 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.2,
+          "ci_low": 0.12,
+          "ci_high": 0.28,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Body mass index (kg/m2 per allele)",
+          "population": "32,387 European ancestry individuals",
+          "source_pmid": "19079261",
+          "source_doi": "10.1038/ng.287",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

@@ -146,7 +146,11 @@ for (const fileName of fs.readdirSync(sourceDir).filter((name) => name.endsWith(
             if (!contrasts.has(record.contrast)) errors.push(`${at}: invalid contrast ${record.contrast}`);
             if (typeof record.phenotype !== 'string' || record.phenotype.trim() === '') errors.push(`${at}: phenotype is required (state exactly what was measured)`);
             if (!['primary_source_checked', 'unverified'].includes(record.verification_status)) errors.push(`${at}: invalid verification_status`);
-            if (record.estimate !== undefined && record.estimate !== null && !(Number.isFinite(record.estimate) && record.estimate > 0)) errors.push(`${at}: estimate must be a positive number`);
+            if (record.estimate !== undefined && record.estimate !== null) {
+              // Ratios and proportions are positive; a beta (a difference in a measured quantity) may be negative.
+              const finite = Number.isFinite(record.estimate);
+              if (!finite || (record.measure !== 'beta' && !(record.estimate > 0))) errors.push(`${at}: estimate must be a positive number (only beta may be negative)`);
+            }
             const hasLow = record.ci_low !== undefined && record.ci_low !== null;
             const hasHigh = record.ci_high !== undefined && record.ci_high !== null;
             if (hasLow !== hasHigh) errors.push(`${at}: ci_low and ci_high must be given together`);

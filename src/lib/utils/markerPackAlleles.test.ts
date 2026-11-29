@@ -221,4 +221,24 @@ describe('structured effect sizes and actionability', () => {
     }
     expect(entriesFor('rs1800562').every((marker) => marker.clinical_actionability?.level === 'guideline_action')).toBe(true);
   });
+
+  it('keeps every ratio estimate consistent with the marker direction when it is stated for the counted allele', () => {
+    const problems: string[] = [];
+    for (const marker of markers) {
+      if (!['risk', 'protective'].includes(marker.effect_direction)) continue;
+      for (const record of marker.effect_evidence ?? []) {
+        if (!['OR', 'RR', 'HR'].includes(record.measure) || record.estimate_allele || record.estimate === undefined) continue;
+        if (marker.effect_direction === 'risk' && record.estimate <= 1) problems.push(`${marker.pack}:${marker.rsid} risk allele with ratio ${record.estimate}`);
+        if (marker.effect_direction === 'protective' && record.estimate >= 1) problems.push(`${marker.pack}:${marker.rsid} protective allele with ratio ${record.estimate}`);
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+
+  it('does not claim the FUT2 A allele lowers vitamin B12 (GWAS: A is associated with higher B12)', () => {
+    for (const marker of entriesFor('rs602662')) {
+      expect(marker.effect_direction).not.toBe('risk');
+      expect(JSON.stringify(marker)).not.toMatch(/lower serum vitamin B12/i);
+    }
+  });
 });

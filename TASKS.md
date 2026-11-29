@@ -145,18 +145,20 @@ had not exposed them. Counts only; no genotype values are recorded here.
   updater key compiled in); and a hard ceiling on how many bundles are kept
   (assets are overwritten per publish, so history lives in git).
 
-- **Effect-size and actionability coverage.** `effect_evidence` is populated for
-  PTPN22, PNPLA3, Factor V Leiden, prothrombin, HFE C282Y, TCF7L2, KCNQ1 and APOE
-  (21 assertions); every other scored marker still states no effect size, and
-  `clinical_actionability` is recorded only for HFE, FVL, prothrombin, TCF7L2 and
-  APOE. Extend from checked primary sources only (PGx markers can take CPIC
-  guideline actionability; candidates for effect sizes: HFE H63D, MTHFR, LPL,
-  ABCG8, FTO). TCF7L2 and KCNQ1 use per-copy GWAS meta-analysis odds ratios from
-  European-ancestry data; ancestry-specific estimates are not stored. APOE needs an
-  explicit disclosure design (consent, wording, insurance caveat) before it can be
-  escalated, so its `effect_magnitude` gate stays unset. Absolute risk is modelled
-  as a proportion with a follow-up window, but no lifetime-risk or
-  age-specific model exists.
+- **Effect-size and actionability coverage.** `effect_evidence` is populated for 49
+  assertions (PTPN22, PNPLA3, FVL, prothrombin, HFE, TCF7L2, KCNQ1, APOE plus the 20
+  markers imported 2026-11-28 from a ChatGPT-assisted pass that was re-checked against the
+  GWAS Catalog and PubMed). `clinical_actionability` is recorded for 84 (HFE, FVL,
+  prothrombin, TCF7L2, APOE and CPIC pharmacogenes). Still without a source-checked
+  estimate: the other risk/protective markers. ChatGPT proposed 16 more figures whose
+  numbers I could not match to a Catalog row or abstract, so they were not imported
+  (LPA rs10455872, SLC30A8, CDKN2A/B, rs11708067, MBOAT7, FUT2 B12 beta, rs113851554,
+  rs5770917, PCSK9, CXCL12 allele, ZFHX3, MTHFR homocysteine units and four
+  vitamin D/ascorbate/cortical-bone betas with unclear units); fetch each from the paper
+  table, state units and the counted allele, then add. 41 markers had no suitable
+  outcome match (functional claims such as enzyme activity have no per-copy estimate).
+  Absolute risk is a proportion with a follow-up window; there is no lifetime-risk model.
+  APOE stays unescalated until a disclosure design exists.
 
 - **Export size grows with scored markers.** After 690 markers became scorable the AI JSON is about 3 MB and the AI Markdown about 600 KB per profile. A budgeted AI export (a lean priority file plus the full JSON as an appendix, sized for a chat context window) would let a model read all of it. Also review lay titles built from direction labels, which can mismatch the marker (for example a glucose-pathway meaning under a "Statins" title for LEPR).
 - **Separate "source verified", "strand verified", "array detected" and "clinically

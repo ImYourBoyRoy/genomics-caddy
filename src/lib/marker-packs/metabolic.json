@@ -29,6 +29,21 @@
       "orientation_source": "NCBI dbSNP rs9939609 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "effect_allele_strand_basis": "reported_allele_frequency",
       "effect_allele_strand_evidence": "GWAS Catalog effect-allele frequencies (7 associations, median difference 0.01) match the dbSNP frequency of A (0.41), not its complement (0.59)",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.33,
+          "ci_low": 0.27,
+          "ci_high": 0.39,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Body mass index (kg/m2 per allele)",
+          "population": "32,387 European ancestry individuals",
+          "source_pmid": "19079261",
+          "source_doi": "10.1038/ng.287",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "FTO gene variants and obesity association",
@@ -697,6 +712,21 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs17782313 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.2,
+          "ci_low": 0.12,
+          "ci_high": 0.28,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Body mass index (kg/m2 per allele)",
+          "population": "32,387 European ancestry individuals",
+          "source_pmid": "19079261",
+          "source_doi": "10.1038/ng.287",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "MC4R variants and obesity risk",
@@ -886,6 +916,21 @@
       "orientation_source": "NCBI dbSNP rs10830963 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "effect_allele_strand_basis": "reported_allele_frequency",
       "effect_allele_strand_evidence": "GWAS Catalog effect-allele frequencies (107 associations, median difference 0.05) match the dbSNP frequency of G (0.23), not its complement (0.77)",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.067,
+          "ci_low": 0.061,
+          "ci_high": 0.073,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Fasting glucose (mmol/L per allele)",
+          "population": "36,466 European ancestry individuals",
+          "source_pmid": "20081858",
+          "source_doi": "10.1038/ng.520",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -942,6 +987,21 @@
       "orientation_source": "NCBI dbSNP rs7754840 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "effect_allele_strand_basis": "reported_allele_frequency",
       "effect_allele_strand_evidence": "GWAS Catalog effect-allele frequency for C is about 0.31 across 7+ associations; Ensembl REST/VEP (GRCh38 forward strand, 1000 Genomes phase 3 EUR) gives C 0.318 and G 0.682, so the counted forward letter C is the 31% allele, not its complement",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.12,
+          "ci_low": 1.08,
+          "ci_high": 1.16,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Type 2 diabetes",
+          "population": "1,161 European ancestry cases, 1,174 European ancestry controls",
+          "source_pmid": "17463248",
+          "source_doi": "10.1126/science.1142382",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -1047,6 +1107,21 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4402960 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.14,
+          "ci_low": 1.11,
+          "ci_high": 1.18,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Type 2 diabetes",
+          "population": "1,161 European ancestry cases, 1,174 European ancestry controls",
+          "source_pmid": "17463248",
+          "source_doi": "10.1126/science.1142382",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -1099,6 +1174,21 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1111875 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.21,
+          "ci_low": 1.15,
+          "ci_high": 1.28,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Type 2 diabetes",
+          "population": "519 Japanese ancestry cases, 503 Japanese ancestry controls",
+          "source_pmid": "19401414",
+          "source_doi": "10.2337/db08-1494",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -2337,6 +2427,21 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs16890979 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 0.59,
+          "ci_low": 0.52,
+          "ci_high": 0.68,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Gout (white participants, per T allele)",
+          "population": "11,847 European ancestry individuals",
+          "source_pmid": "18834626",
+          "source_doi": "10.1016/S0140-6736(08)61343-4",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",

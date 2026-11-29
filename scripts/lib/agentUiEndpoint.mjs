@@ -214,7 +214,8 @@ export async function writeLoopbackEndpoint(fileName, payload, env = process.env
       await rename(tmp, path);
       break;
     } catch (error) {
-      const retryable = process.platform === "win32" && transient.has(error?.code) && attempt < 8;
+      const code = /** @type {NodeJS.ErrnoException} */ (error).code ?? "";
+      const retryable = process.platform === "win32" && transient.has(code) && attempt < 8;
       if (!retryable) {
         await unlink(tmp).catch(() => {});
         throw error;

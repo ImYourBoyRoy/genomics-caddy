@@ -144,6 +144,21 @@
       "orientation_source": "NCBI dbSNP rs10830963 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "effect_allele_strand_basis": "reported_allele_frequency",
       "effect_allele_strand_evidence": "GWAS Catalog effect-allele frequencies (107 associations, median difference 0.05) match the dbSNP frequency of G (0.23), not its complement (0.77)",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.067,
+          "ci_low": 0.061,
+          "ci_high": 0.073,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Fasting glucose (mmol/L per allele)",
+          "population": "36,466 European ancestry individuals",
+          "source_pmid": "20081858",
+          "source_doi": "10.1038/ng.520",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "MTNR1B and type 2 diabetes risk",
@@ -962,6 +977,21 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2300478 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.68,
+          "ci_low": 1.57,
+          "ci_high": 1.81,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Restless legs syndrome",
+          "population": "922 European ancestry cases, 1,526 European ancestry controls",
+          "source_pmid": "21779176",
+          "source_doi": "10.1371/journal.pgen.1002171",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "RLS variants in MEIS1, BTBD9, MAP2K5/SKOR1",
@@ -1003,6 +1033,21 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs3923809 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.55,
+          "ci_low": 1.43,
+          "ci_high": 1.67,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Restless legs syndrome",
+          "population": "3,652 European ancestry cases, 5,360 European ancestry controls",
+          "source_pmid": "35489115",
+          "source_doi": "10.1016/j.sleep.2022.04.001",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "BTBD9 and RLS/PLMS association",
@@ -1264,6 +1309,21 @@
       "orientation_source": "NCBI dbSNP rs9939609 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "effect_allele_strand_basis": "reported_allele_frequency",
       "effect_allele_strand_evidence": "GWAS Catalog effect-allele frequencies (7 associations, median difference 0.01) match the dbSNP frequency of A (0.41), not its complement (0.59)",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.33,
+          "ci_low": 0.27,
+          "ci_high": 0.39,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Body mass index (kg/m2 per allele)",
+          "population": "32,387 European ancestry individuals",
+          "source_pmid": "19079261",
+          "source_doi": "10.1038/ng.287",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "FTO rs8050136/obesity PheWAS and sleep apnea context",
@@ -1606,6 +1666,21 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs3756059 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.26,
+          "ci_low": 1.19,
+          "ci_high": 1.33,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "REM sleep behavior disorder (probable or isolated)",
+          "population": "2,843 European ancestry cases, 139,636 European ancestry controls",
+          "source_pmid": "36470867",
+          "source_doi": "10.1038/s41467-022-34732-5",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "REM sleep behavior disorder GWAS",
@@ -1648,6 +1723,21 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs12752133 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 2.09,
+          "ci_low": 1.73,
+          "ci_high": 2.54,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "REM sleep behavior disorder (probable or isolated)",
+          "population": "2,843 European ancestry cases, 139,636 European ancestry controls",
+          "source_pmid": "36470867",
+          "source_doi": "10.1038/s41467-022-34732-5",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "RBD GWAS loci",
@@ -1689,6 +1779,21 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs76763715 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 2.84,
+          "ci_low": 2.06,
+          "ci_high": 3.92,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "REM sleep behavior disorder (probable or isolated)",
+          "population": "2,843 European ancestry cases, 139,636 European ancestry controls",
+          "source_pmid": "36470867",
+          "source_doi": "10.1038/s41467-022-34732-5",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "GWAS Catalog RBD association for rs76763715",

@@ -2619,6 +2619,19 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1006737 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.18,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Bipolar disorder",
+          "population": "4,387 European ancestry cases, 6,209 European ancestry controls",
+          "source_pmid": "18711365",
+          "source_doi": "10.1038/ng.209",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -2673,6 +2686,19 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs10994336 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.45,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Bipolar disorder",
+          "population": "4,387 European ancestry cases, 6,209 European ancestry controls",
+          "source_pmid": "18711365",
+          "source_doi": "10.1038/ng.209",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -2727,6 +2753,19 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1344706 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.12,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Schizophrenia",
+          "population": "479 European ancestry cases, 2,937 European ancestry controls",
+          "source_pmid": "18677311",
+          "source_doi": "10.1038/ng.201",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",
@@ -2780,6 +2819,21 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1625579 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.12,
+          "ci_low": 1.09,
+          "ci_high": 1.16,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Schizophrenia",
+          "population": "9,394 European ancestry cases, 12,462 European ancestry controls",
+          "source_pmid": "21926974",
+          "source_doi": "10.1038/ng.940",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression",

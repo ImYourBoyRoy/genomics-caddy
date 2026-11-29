@@ -1496,6 +1496,21 @@
       "orientation_source": "NCBI dbSNP rs10830963 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "effect_allele_strand_basis": "reported_allele_frequency",
       "effect_allele_strand_evidence": "GWAS Catalog effect-allele frequencies (107 associations, median difference 0.05) match the dbSNP frequency of G (0.23), not its complement (0.77)",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.067,
+          "ci_low": 0.061,
+          "ci_high": 0.073,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Fasting glucose (mmol/L per allele)",
+          "population": "36,466 European ancestry individuals",
+          "source_pmid": "20081858",
+          "source_doi": "10.1038/ng.520",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

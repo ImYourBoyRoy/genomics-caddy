@@ -1313,6 +1313,21 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs9818870 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.15,
+          "ci_low": 1.11,
+          "ci_high": 1.19,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Coronary heart disease",
+          "population": "1,222 European ancestry cases, 1,298 European ancestry controls",
+          "source_pmid": "19198612",
+          "source_doi": "10.1038/ng.307",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "Genome-wide association of early-onset myocardial infarction",
@@ -2151,6 +2166,21 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2200733 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.72,
+          "ci_low": 1.59,
+          "ci_high": 1.86,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Atrial fibrillation/atrial flutter",
+          "population": "550 European ancestry cases, 4,476 European ancestry controls",
+          "source_pmid": "17603472",
+          "source_doi": "10.1038/nature06007",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "Chromosome 4q25 variants and atrial fibrillation",
@@ -2251,6 +2281,21 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs13376333 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.52,
+          "ci_low": 1.4,
+          "ci_high": 1.64,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Atrial fibrillation",
+          "population": "1,335 European ancestry cases, 12,844 European ancestry controls",
+          "source_pmid": "20173747",
+          "source_doi": "10.1038/ng.537",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "KCNN3 and atrial fibrillation association",

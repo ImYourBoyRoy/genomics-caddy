@@ -121,6 +121,21 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs16890979 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 0.59,
+          "ci_low": 0.52,
+          "ci_high": 0.68,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Gout (white participants, per T allele)",
+          "population": "11,847 European ancestry individuals",
+          "source_pmid": "18834626",
+          "source_doi": "10.1016/S0140-6736(08)61343-4",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

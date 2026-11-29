@@ -442,9 +442,9 @@
       "gene": "FUT2",
       "variant_name": "rs602662 secretor variant",
       "effect_allele": "A",
-      "impact": "Non-secretor status / lower serum vitamin B12 levels",
+      "impact": "Secretor-status marker; the A allele is associated with higher circulating vitamin B12 in GWAS",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "FUT2 rs602662 is associated with secretor-status and B12-related differences in some populations. A/A at one marker does not establish secretor status or B12 deficiency; use diet, symptoms, and laboratory context.",
+      "interpretation": "FUT2 rs602662 tags secretor status and is one of the strongest common determinants of circulating vitamin B12. In GWAS the A allele is associated with higher serum B12 (Grarup 2013, PMID 23754956; Nongmaithem 2017, PMID 28334792), so this is a context marker, not a deficiency signal. A/A at one marker does not establish secretor status or B12 status; use diet, symptoms, and laboratory context.",
       "do_not_claim": [
         "B12 deficiency diagnosis",
         "Crohn's disease diagnosis"
@@ -453,8 +453,8 @@
         "serum B12",
         "secretor status salivary test"
       ],
-      "effect_direction": "risk",
-      "raw_dna_limitation": "Lower serum B12 in non-secretors does not always reflect intracellular deficiency.",
+      "effect_direction": "context_dependent",
+      "raw_dna_limitation": "Serum B12 differs by FUT2 genotype, but a serum level does not always reflect intracellular status.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
       "source_build": "GRCh38",
@@ -1569,6 +1569,21 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs33972313 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": -5.98,
+          "ci_low": -8.23,
+          "ci_high": -3.73,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Circulating L-ascorbic acid (umol/L per minor allele)",
+          "population": "Pooled analysis of 15,087 participants across discovery and follow-up cohorts (per the abstract)",
+          "source_pmid": "20519558",
+          "source_doi": "10.3945/ajcn.2010.29438",
+          "verification_status": "primary_source_checked"
+        }
+      ],
       "sources": [
         {
           "name": "SLC23A1 genetic variation and circulating vitamin C",

@@ -124,6 +124,18 @@ had not exposed them. Counts only; no genotype values are recorded here.
   more. It confirmed the corrections above and found no other clear inversion, but
   it is not proof for the unscreened markers. Many single-association rows
   (n of 1 to 3) need a human read of the paper.
+- **Windows and macOS test lanes.** On 2026-11-28 the full Rust and vitest suites
+  ran on the macOS and Windows VMs (disposable workspaces, removed afterwards).
+  macOS found a real symlink bug in `relocate_library` (fixed). Windows found test
+  bugs (UTF-16 uninstall hint, `:` in a thread-named fixture file, an open database
+  during profile replacement, a `URL.pathname` path, a bash-only DMG test) and one real
+  race (`writeLoopbackEndpoint` renaming over a file another writer is replacing),
+  all fixed. `offline::download::tests::failed_download_preserves_known_good_file_and_retry_recovers_from_fixture`
+  is timing-sensitive: it passed alone and failed once under parallel load on the VM.
+  Still open: fold the macOS and Windows runs into `scripts/build.py --test`
+  (today a scratch driver does it), add the full Rust and vitest suites to the
+  Windows and macOS CI jobs (they run only the downloader tests), and make that
+  download fixture wait longer.
 - **Pack channel follow-ups.** Settings has reset, restore and a manual signed
   update check; the `Publish Marker Packs` workflow publishes the channel. Still
   open: run the workflow once to create the `pack-channel` release and try Check on

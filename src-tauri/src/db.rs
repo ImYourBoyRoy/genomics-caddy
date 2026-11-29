@@ -3540,6 +3540,8 @@ mod import_lifecycle_tests {
             .query_row("SELECT source_file_sha256 FROM import_provenance", [], |row| row.get(0))
             .expect("read provenance");
         assert_eq!(first_hash, "sha256-fixture");
+        // Windows cannot rename a profile directory while a connection still holds its database open.
+        drop(first);
 
         let mut replacement = provenance("import-two");
         replacement.source_file_sha256 = "sha256-replacement".to_string();

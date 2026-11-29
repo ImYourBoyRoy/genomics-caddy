@@ -206,11 +206,21 @@ export async function writeLoopbackEndpoint(fileName, payload, env = process.env
   } catch {
     // Windows has no POSIX modes.
   }
-  try {
-    await rename(tmp, path);
-  } catch (error) {
-    await unlink(tmp).catch(() => {});
-    throw error;
+  // Windows refuses to rename over a file another writer is replacing at the same moment (EPERM, EBUSY,
+  // EACCES). The other writer's file is a complete endpoint, so retry briefly before giving up.
+  const transient = new Set(["EPERM", "EBUSY", "EACCES"]);
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      await rename(tmp, path);
+      break;
+    } catch (error) {
+      const retryable = process.platform === "win32" && transient.has(error?.code) && attempt < 8;
+      if (!retryable) {
+        await unlink(tmp).catch(() => {});
+        throw error;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 15 * (attempt + 1)));
+    }
   }
   return path;
 }

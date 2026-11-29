@@ -723,7 +723,11 @@ mod tests {
         let path = std::env::temp_dir().join(format!(
             "genomics_caddy_zip_parser_test_{}_{}",
             std::process::id(),
-            std::thread::current().name().unwrap_or("test")
+            // A test thread is named `parser::tests::...`; `:` is not a legal Windows file name character.
+            std::thread::current()
+                .name()
+                .unwrap_or("test")
+                .replace(|c: char| !c.is_ascii_alphanumeric(), "_")
         ));
         let file = File::create(&path).expect("create ZIP fixture");
         let mut archive = ZipWriter::new(file);

@@ -840,7 +840,18 @@ mod tests {
             !parsed.pending_delete.contains_key("Ada_Lovelace"),
             "successful Move must clear pending_delete"
         );
-        let hint = fs::read_to_string(root.join("uninstall-library.txt")).expect("uninstall hint");
+        // The hint is UTF-16LE on Windows (so the NSIS uninstaller can read it) and UTF-8 elsewhere.
+        let hint_bytes = fs::read(root.join("uninstall-library.txt")).expect("uninstall hint");
+        #[cfg(windows)]
+        let hint = {
+            let units: Vec<u16> = hint_bytes
+                .chunks_exact(2)
+                .map(|pair| u16::from_le_bytes([pair[0], pair[1]]))
+                .collect();
+            String::from_utf16_lossy(&units)
+        };
+        #[cfg(not(windows))]
+        let hint = String::from_utf8_lossy(&hint_bytes).into_owned();
         assert!(hint.contains("alt"));
     }
 

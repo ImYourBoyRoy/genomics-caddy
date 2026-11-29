@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 
-describe('macOS folder-layout DMG', () => {
+// The packaging script is bash for macOS/Linux runners; it has no Windows lane.
+describe.skipIf(process.platform === 'win32')('macOS folder-layout DMG', () => {
   it('recovers Genomics Caddy.app from the updater tarball after Tauri cleans the live bundle', () => {
     const script = resolve(process.cwd(), 'scripts/package_macos_folder_dmg.sh');
     const result = spawnSync('bash', [script, '--self-test'], {

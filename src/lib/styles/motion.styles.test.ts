@@ -1,8 +1,9 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-const stylesDir = new URL('./', import.meta.url).pathname;
+const stylesDir = fileURLToPath(new URL('./', import.meta.url));
 const motion = readFileSync(join(stylesDir, 'motion.css'), 'utf8');
 
 function cssFiles(dir: string): string[] {

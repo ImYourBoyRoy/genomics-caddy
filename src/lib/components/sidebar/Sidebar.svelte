@@ -29,7 +29,7 @@ import { onMount, onDestroy } from 'svelte';
   import Tooltip from '../common/Tooltip.svelte';
   import DownloadProgressDetails from './DownloadProgressDetails.svelte';
   import ProgressTrack from './ProgressTrack.svelte';
-  import SettingsDialog from '../settings/SettingsDialog.svelte';
+  import SettingsDialog, { type SettingsSection } from '../settings/SettingsDialog.svelte';
   import DataStatusCard from './DataStatusCard.svelte';
   import { packUpdateStore } from '../../utils/packUpdateState.svelte';
   import { classifyUpdateError, type ClassifiedUpdateError } from '../../utils/updateErrors';
@@ -80,7 +80,7 @@ import { onMount, onDestroy } from 'svelte';
     sweepRunning?: boolean;
     onReady?: (api: {
       syncAllMissing: () => Promise<void>;
-      openSettings: () => void;
+      openSettings: (section?: SettingsSection) => void;
     }) => void;
     onOfflineStatusChange?: (status: OfflineUpdateCheck | null, fresh: boolean) => void;
     onDownloadChain: () => void;
@@ -572,7 +572,10 @@ import { onMount, onDestroy } from 'svelte';
 
     onReady?.({
       syncAllMissing: startSyncAllMissing,
-      openSettings: () => { settingsOpen = true; },
+      openSettings: (section?: SettingsSection) => {
+        if (section) settingsSection = section;
+        settingsOpen = true;
+      },
     });
 
     void loadSettingsAndStatus();
@@ -1074,6 +1077,11 @@ import { onMount, onDestroy } from 'svelte';
   // Only block the same asset or bulk sync — allow parallel downloads of other DBs.
   let bulkBusy = $derived(syncingAll || updatingAllOutdated);
   let settingsOpen = $state(false);
+  let settingsSection = $state<SettingsSection>('general');
+  function openSettingsAt(section: SettingsSection) {
+    settingsSection = section;
+    settingsOpen = true;
+  }
   // Surface blockers that affect report quality (assembly, missing or outdated catalogs)
   // on the footer button so the sidebar stays quiet while Settings holds the details.
   let settingsNeedsAttention = $derived(
@@ -1133,7 +1141,7 @@ import { onMount, onDestroy } from 'svelte';
 {#snippet referenceDataSetting()}
   <div class="data-updates-card">
     <div class="data-updates-heading">
-      <span class="data-updates-subtitle">Reference catalogs for local annotations. Freshness is checked at launch, daily, and on reconnect; downloads require your action.</span>
+      <span class="data-updates-subtitle">Local copies of public research databases. Your DNA never leaves this computer; downloads only start when you ask.</span>
       {#if collapsedStatusLabel}
         <span
           class="resource-status-pill"
@@ -1199,118 +1207,46 @@ import { onMount, onDestroy } from 'svelte';
       </div>
     {/if}
 
-    {#if needsAttention || importingAny}
-      <div class="db-attention-banner">
-        {#if importingAny}
-          <div>Import in progress — catalogs are processed in order while SQLite is occupied.</div>
-        {/if}
-        {#if notDownloadedPrimary.length > 0}
-          <div><strong>Not downloaded:</strong> {notDownloadedPrimary.join(', ')}.</div>
-        {/if}
-        {#if notIndexedPrimary.length > 0}
-          <div><strong>Downloaded but not indexed:</strong> {notIndexedPrimary.join(', ')} — use Re-sync (or wait if import is already running).</div>
-        {/if}
-        {#if pendingUpdates.length > 0}
-          <div class="updates-panel">
-            <div>
-              <strong>{pendingUpdates.length} newer remote file{pendingUpdates.length === 1 ? '' : 's'}</strong>
-              {#if primaryUpdatesAvailable === 0}
-                — supporting asset(s) only (not GWAS/ClinVar/PharmGKB/dbSNP)
-              {:else if primaryUpdatesAvailable < pendingUpdates.length}
-                — {primaryUpdatesAvailable} primary · {pendingUpdates.length - primaryUpdatesAvailable} supporting
-              {/if}
-            </div>
-            <ul class="updates-named-list">
-              {#each pendingUpdates as u (u.asset_id)}
-                <li>
-                  <div class="update-item-meta">
-                    <strong>{u.label}</strong>
-                    <span class="update-item-kind">
-                      Tier {u.tier} · {u.primary ? 'primary catalog' : 'supporting asset'}
-                      {#if u.display_size}
-                        · {u.display_size}
-                      {/if}
-                    </span>
-                    {#if u.message}
-                      <span class="update-item-msg">{u.message}</span>
-                    {/if}
-                  </div>
-                  <button
-                    type="button"
-                    class="btn btn-warning btn-xs"
-                    aria-label={`Update ${u.label}`}
-                    disabled={!!syncingAsset[u.asset_id] || bulkBusy || sweepRunning || updatingAllOutdated || !runtimeAvailable}
-                    onclick={() => handleSyncAsset(u.asset_id, forceRedownload)}
-                  >
-                    {syncingAsset[u.asset_id] ? 'Updating…' : 'Update'}
-                  </button>
-                </li>
-              {/each}
-            </ul>
-            <button
-              type="button"
-              class="btn btn-primary btn-sm updates-all-btn"
-              disabled={bulkBusy || updatingAllOutdated || Object.values(syncingAsset).some(Boolean) || sweepRunning || !runtimeAvailable}
-              onclick={handleUpdateAllOutdated}
-            >
-              {updatingAllOutdated ? 'Updating all…' : `Update all ${pendingUpdates.length} outdated`}
-            </button>
-            <div class="update-footnote">
-              Update downloads the newer remote file then re-imports. Re-sync only re-imports the local file you already have.
-            </div>
-          </div>
-        {/if}
-      </div>
+    {#if importingAny}
+      <div class="db-attention-banner" role="status">Import in progress. Catalogs are processed in order while the database is busy.</div>
     {/if}
 
-    <!-- Custom Directory Row -->
-    <div class="dir-setting">
-      <span class="setting-label">Download Location</span>
-      <div class="setting-row">
-        <input
-          type="text"
-          placeholder="Default App Directory"
-          value={customDir || ''}
-          readonly
-          aria-label="Download location"
-          class="download-location-input"
-        />
+    <div class="data-actions">
+      <button
+        type="button"
+        class="btn btn-sm"
+        class:btn-primary={missingPrimaryCount > 0}
+        class:btn-secondary={missingPrimaryCount === 0}
+        onclick={handleSyncAllMissing}
+        disabled={bulkBusy || Object.values(syncingAsset).some(Boolean) || !offlineStatus || sweepRunning || !runtimeAvailable || (missingPrimaryCount === 0 && !forceRedownload)}
+      >
+        {syncingAll ? 'Syncing…' : missingPrimaryCount > 0 ? `Download ${missingPrimaryCount} missing` : 'Nothing missing'}
+      </button>
+      {#if pendingUpdates.length > 0}
         <button
           type="button"
-          class="btn btn-secondary btn-sm compact-sidebar-button"
-          onclick={handleBrowseDir}
+          class="btn btn-primary btn-sm"
+          disabled={bulkBusy || updatingAllOutdated || Object.values(syncingAsset).some(Boolean) || sweepRunning || !runtimeAvailable}
+          onclick={handleUpdateAllOutdated}
         >
-          Browse
-        </button>
-      </div>
-      {#if customDir}
-        <button
-          type="button"
-          onclick={handleResetDir}
-          class="reset-dir-btn"
-        >
-          Reset to Default
+          {updatingAllOutdated ? 'Updating all…' : `Update all ${pendingUpdates.length} outdated`}
         </button>
       {/if}
+      <button
+        type="button"
+        class="btn btn-secondary btn-sm"
+        disabled={isCheckingStatus || syncingAll || updatingAllOutdated || Object.values(syncingAsset).some(Boolean)}
+        onclick={() => void loadSettingsAndStatus()}
+      >
+        {isCheckingStatus ? 'Checking…' : 'Check for updates'}
+      </button>
+      {#if importingAny}
+        <button type="button" class="btn btn-secondary btn-sm" onclick={handleCancelImport}>Cancel import</button>
+      {/if}
     </div>
-
-    <!-- Force re-download checkbox -->
-    <label class="force-redownload-label">
-      <input type="checkbox" bind:checked={forceRedownload} />
-      Force re-download existing files
-    </label>
-
-    <hr class="sidebar-rule" />
-
-    <!-- Sync All Missing -->
-    <button
-      type="button"
-      class="btn btn-primary btn-sm full-width-sidebar-button"
-      onclick={handleSyncAllMissing}
-      disabled={bulkBusy || Object.values(syncingAsset).some(Boolean) || !offlineStatus || sweepRunning || !runtimeAvailable}
-    >
-      {syncingAll ? '⏳ Syncing All…' : '⬇️ Sync All Missing'}
-    </button>
+    {#if pendingUpdates.length > 0}
+      <p class="data-actions-note">Updating downloads the newer file and re-imports it. Re-sync re-imports the file you already have.</p>
+    {/if}
 
     {#if syncingAll}
       <div class="bulk-sync-panel" role="status" aria-live="polite">
@@ -1338,24 +1274,12 @@ import { onMount, onDestroy } from 'svelte';
       <div class="bulk-sync-summary">{syncMessages.__all__}</div>
     {/if}
 
-    {#if importingAny}
-      <button
-        type="button"
-        class="btn btn-secondary btn-sm full-width-sidebar-button"
-        onclick={handleCancelImport}
-      >
-        ⏹ Cancel import
-      </button>
-    {/if}
-
     {#if syncErrors.__all__}
       <div class="sync-error-block">
         <strong>⚠️ Sync errors:</strong>
         <pre class="sidebar-error-detail">{syncErrors.__all__}</pre>
       </div>
     {/if}
-
-    <hr class="sidebar-rule" />
 
     <!-- Individual Databases list -->
     <div class="db-list">
@@ -1508,6 +1432,48 @@ import { onMount, onDestroy } from 'svelte';
       {/each}
     </div>
 
+    <details class="data-advanced">
+      <summary>Download location and options</summary>
+      <!-- Custom Directory Row -->
+      <div class="dir-setting">
+        <span class="setting-label">Download Location</span>
+        <div class="setting-row">
+          <input
+            type="text"
+            placeholder="Default App Directory"
+            value={customDir || ''}
+            readonly
+            aria-label="Download location"
+            class="download-location-input"
+          />
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm compact-sidebar-button"
+            onclick={handleBrowseDir}
+          >
+            Browse
+          </button>
+        </div>
+        {#if customDir}
+          <button
+            type="button"
+            onclick={handleResetDir}
+            class="reset-dir-btn"
+          >
+            Reset to Default
+          </button>
+        {/if}
+      </div>
+
+      <!-- Force re-download checkbox -->
+      <label class="force-redownload-label">
+        <input type="checkbox" bind:checked={forceRedownload} />
+        Force re-download existing files
+      </label>
+
+
+    </details>
+
     {#if referenceDetails}
       <div class="ref-status-details">
         <div class="ref-status-heading">
@@ -1620,6 +1586,7 @@ import { onMount, onDestroy } from 'svelte';
 
 <SettingsDialog
   bind:open={settingsOpen}
+  bind:section={settingsSection}
   {runtimeAvailable}
   version={$appUpdateState.currentVersion || ''}
   liftover={liftoverSetting}
@@ -1686,7 +1653,7 @@ import { onMount, onDestroy } from 'svelte';
       assemblyUpdateAvailable={liftoverUpdateAvailable}
       assemblyDownloading={isDownloadingChain}
       onCheckDatabases={loadSettingsAndStatus}
-      onOpenSettings={() => (settingsOpen = true)}
+      onOpenSettings={openSettingsAt}
     />
   {/if}
 

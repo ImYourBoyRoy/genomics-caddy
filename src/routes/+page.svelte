@@ -29,6 +29,7 @@
   import AppShell from "#lib/components/layout/AppShell.svelte";
   import Sidebar from "#lib/components/sidebar/Sidebar.svelte";
   import EmptyState from "#lib/components/common/EmptyState.svelte";
+  import CatalogStatusStrip from "#lib/components/common/CatalogStatusStrip.svelte";
   import ImportWorkspaceState from "#lib/components/common/ImportWorkspaceState.svelte";
   import BootstrapOverlay from "#lib/components/common/bootstrap/BootstrapOverlay.svelte";
   import {
@@ -380,7 +381,7 @@ function selectTab(tab: string) {
   );
   let sidebarApi = $state<{
     syncAllMissing: () => Promise<void>;
-    openSettings: () => void;
+    openSettings: (section?: 'general' | 'data' | 'packs') => void;
   } | null>(null);
 
   const SEX_DIALOG_TITLE = "Profile sex";
@@ -1027,7 +1028,7 @@ function selectTab(tab: string) {
             {runtimeAvailable}
             onImportGenome={handleWelcomeImport}
             onDownloadDatabases={handleWelcomeDownloadDatabases}
-            onOpenSettings={() => sidebarApi?.openSettings()}
+            onOpenSettings={() => sidebarApi?.openSettings('data')}
             onDownloadChain={downloadChain}
             onOpenHelp={() => activeTab = "help"}
           />
@@ -1053,37 +1054,16 @@ function selectTab(tab: string) {
             </button>
           </section>
         {:else}
-        {#if missingReferenceCatalogCount !== null && missingReferenceCatalogCount > 0}
-          <section class="catalog-reminder" role="status" aria-live="polite">
-            <div>
-              <strong>{missingReferenceCatalogCount} of {REFERENCE_CATALOG_IDS.length} reference catalogs need setup</strong>
-              <p>{#if referenceCatalogSetup?.notDownloaded}{referenceCatalogSetup.notDownloaded} not downloaded.{/if}{#if (referenceCatalogSetup?.notDownloaded ?? 0) > 0 && (referenceCatalogSetup?.notIndexed ?? 0) > 0}{' '}{/if}{#if referenceCatalogSetup?.notIndexed}{referenceCatalogSetup.notIndexed} downloaded but not indexed.{/if}{' '}Ready catalogs add ClinVar, GWAS, ClinPGx, ClinGen, MANE, and dbSNP results. DNA stays local during catalog downloads.</p>
-            </div>
-            <div class="catalog-reminder-actions">
-              {#if (referenceCatalogSetup?.notDownloaded ?? 0) > 0}
-                <button type="button" class="btn btn-secondary btn-sm" disabled={!runtimeAvailable || isResourceSyncing} onclick={handleWelcomeDownloadDatabases}>
-                  {isResourceSyncing ? 'Downloading…' : 'Download missing catalogs'}
-                </button>
-              {/if}
-              {#if (referenceCatalogSetup?.notIndexed ?? 0) > 0}
-                <button type="button" class="btn btn-secondary btn-sm" disabled={!runtimeAvailable} onclick={() => sidebarApi?.openSettings()}>
-                  Review indexing
-                </button>
-              {/if}
-            </div>
-          </section>
-        {/if}
-        {#if availableReferenceCatalogUpdates > 0}
-          <section class="catalog-reminder catalog-update-reminder" role="status" aria-live="polite">
-            <div>
-              <strong>{availableReferenceCatalogUpdates} newer reference catalog {availableReferenceCatalogUpdates === 1 ? 'version is' : 'versions are'} available</strong>
-              <p>The app checks for catalog changes at launch, periodically, and after network access returns. Your installed local data stays available until you choose to update it.</p>
-            </div>
-            <button type="button" class="btn btn-secondary btn-sm" disabled={!runtimeAvailable} onclick={() => sidebarApi?.openSettings()}>
-              Review catalog updates
-            </button>
-          </section>
-        {/if}
+        <CatalogStatusStrip
+          total={REFERENCE_CATALOG_IDS.length}
+          notDownloaded={referenceCatalogSetup?.notDownloaded ?? 0}
+          notIndexed={referenceCatalogSetup?.notIndexed ?? 0}
+          updates={availableReferenceCatalogUpdates}
+          {runtimeAvailable}
+          downloading={isResourceSyncing}
+          onDownloadMissing={handleWelcomeDownloadDatabases}
+          onOpenSettings={() => sidebarApi?.openSettings('data')}
+        />
         <header class="content-header">
           <div class="content-header-top">
             <div class="profile-summary">
@@ -1363,7 +1343,6 @@ function selectTab(tab: string) {
 <GlobalDialogs />
 
 <style>
-  .catalog-reminder,
   .liftover-required-state {
     width: min(100%, 52rem);
     margin: 0 auto 1rem;
@@ -1375,27 +1354,10 @@ function selectTab(tab: string) {
     color: var(--status-warning-text);
   }
 
-  .catalog-reminder {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .catalog-reminder-actions {
-    display: flex;
-    flex: 0 0 auto;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0.5rem;
-  }
-
-  .catalog-reminder strong,
   .liftover-required-state h2 {
     color: var(--text-primary);
   }
 
-  .catalog-reminder p,
   .liftover-required-state p {
     margin: 0.35rem 0 0;
     color: var(--text-secondary);
@@ -1434,17 +1396,6 @@ function selectTab(tab: string) {
 
   .liftover-required-state button {
     margin-top: 1rem;
-  }
-
-  @media (max-width: 700px) {
-    .catalog-reminder {
-      align-items: stretch;
-      flex-direction: column;
-    }
-
-    .catalog-reminder-actions {
-      justify-content: flex-start;
-    }
   }
 
   .sex-summary {

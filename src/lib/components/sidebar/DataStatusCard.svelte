@@ -26,7 +26,7 @@
     assemblyDownloading: boolean;
     /** Re-check the reference databases (and the genome map). */
     onCheckDatabases: () => void | Promise<unknown>;
-    onOpenSettings: () => void;
+    onOpenSettings: (section: 'general' | 'data' | 'packs') => void;
   }
 
   let {
@@ -56,7 +56,7 @@
         check: packUpdateStore.check,
         error: packUpdateStore.error,
         matchesApp: packUpdateStore.installed ? packUpdateStore.installed.bundle.status === 'matches_app' : null,
-        editedCount: (packUpdateStore.installed?.packs ?? []).filter((pack) => pack.status === 'edited' || pack.status === 'missing').length,
+        editedCount: (packUpdateStore.installed?.packs ?? []).filter((pack) => pack.status === 'edited').length,
       },
       databases: { checking: databasesChecking, status: databaseStatus, error: databaseError, missingPrimaryCount },
       assembly: { known: assemblyKnown, present: assemblyPresent, updateAvailable: assemblyUpdateAvailable, downloading: assemblyDownloading },
@@ -80,7 +80,7 @@
 
   function act(row: DataStatusRow) {
     if (row.action === 'install_app') $appUpdateState.installAvailable?.();
-    else if (row.action === 'open_settings') onOpenSettings();
+    else if (row.action === 'open_settings') onOpenSettings(row.id === 'packs' ? 'packs' : row.id === 'app' ? 'general' : 'data');
     else if (row.action === 'retry') retry(row);
   }
 

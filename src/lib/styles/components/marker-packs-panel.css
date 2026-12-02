@@ -10,12 +10,47 @@
   color: var(--text-primary);
 }
 
-.marker-packs-summary p,
 .marker-packs-update p {
   margin: 0;
 }
 
-.marker-packs-summary code {
+.marker-packs-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border-color);
+  border-left-width: 3px;
+  border-radius: 0.8rem;
+  background: var(--surface-control);
+}
+
+.marker-packs-hero[data-tone='ok'] {
+  border-left-color: var(--status-success-text);
+}
+
+.marker-packs-hero[data-tone='attention'] {
+  border-left-color: var(--status-warning-text);
+}
+
+.marker-packs-hero-copy {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.marker-packs-hero-copy strong {
+  font-size: 1rem;
+}
+
+.marker-packs-setid {
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+}
+
+.marker-packs-setid code {
   padding: 0.1rem 0.35rem;
   border: 1px solid var(--border-color);
   border-radius: 0.35rem;
@@ -134,6 +169,10 @@
 .marker-packs-update {
   display: grid;
   gap: 0.5rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.8rem;
+  background: var(--surface-control);
 }
 
 .marker-packs-update h4 {

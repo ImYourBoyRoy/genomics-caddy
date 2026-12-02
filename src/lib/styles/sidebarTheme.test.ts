@@ -140,7 +140,7 @@ describe('sidebar status theme tokens', () => {
   it('gives the desktop sidebar enough width for its action groups', () => {
     expect(theme).toContain('--sidebar-width: 320px;');
     expect(theme).toContain('--sidebar-width: 280px;');
-    expect(sidebarComponent).toContain('catalogs are processed in order while SQLite is occupied');
+    expect(sidebarComponent).toContain('Catalogs are processed in order while the database is busy');
     expect(sidebarComponent).not.toContain('downloads can still run in parallel');
   });
 

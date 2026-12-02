@@ -36,15 +36,17 @@
   let notice = $state<{ kind: 'ok' | 'error'; text: string } | null>(null);
 
   const STATUS_LABELS: Record<MarkerPackStatusEntry['status'], string> = {
-    current: 'Built-in',
+    current: 'Up to date',
     updated: 'Updated',
-    edited: 'Edited',
+    edited: 'Customised by you',
+    outdated: 'Older copy',
     missing: 'Missing',
     user_owned: 'Your research',
   };
 
-  const attention = $derived((status?.packs ?? []).filter((pack) => pack.status === 'edited' || pack.status === 'missing'));
-  const matchesApp = $derived(status?.bundle.status === 'matches_app');
+  const attention = $derived((status?.packs ?? []).filter((pack) => pack.status === 'edited' || pack.status === 'outdated' || pack.status === 'missing'));
+  const updatedCount = $derived((status?.packs ?? []).filter((pack) => pack.status === 'updated').length);
+  const totalMarkers = $derived((status?.packs ?? []).reduce((sum, pack) => sum + (pack.marker_count ?? 0), 0));
   const changedPacks = $derived((update?.changes ?? []).filter((change) => change.change !== 'unchanged'));
   const keptCount = $derived(changedPacks.filter((change) => !change.will_apply).length);
 
@@ -133,29 +135,38 @@
   {#if !runtimeAvailable}
     <p class="marker-packs-muted">Marker pack management is available in the desktop app.</p>
   {:else}
-    <div class="marker-packs-summary">
+    <div class="marker-packs-hero" data-tone={!status ? 'neutral' : attention.length ? 'attention' : 'ok'}>
       {#if status}
-        <p>
-          Reports use marker pack set <code>{status.bundle.bundle_id}</code>.
-          {#if matchesApp}
-            <span class="marker-packs-chip marker-packs-chip-ok">Matches this app</span>
-          {:else}
-            <span class="marker-packs-chip marker-packs-chip-warn">Differs from this app</span>
-          {/if}
-          {#if status.bundle.user_packs?.length}
-            <span class="marker-packs-chip">Plus your packs: {status.bundle.user_packs.join(', ')}</span>
-          {/if}
-        </p>
-        {#if !matchesApp}
-          <p class="marker-packs-muted">
-            Some installed packs differ from the ones built into this app version, so results can differ from a fresh install.
-            Reports say so.
-          </p>
-        {/if}
+        <div class="marker-packs-hero-copy">
+          <strong>
+            {#if attention.length}
+              {attention.length === 1 ? '1 pack needs a look' : `${attention.length} packs need a look`}
+            {:else if updatedCount > 0}
+              {updatedCount} {updatedCount === 1 ? 'pack is' : 'packs are'} newer than this app
+            {:else}
+              All {status.packs.length} packs are up to date
+            {/if}
+          </strong>
+          <span class="marker-packs-muted">
+            {#if attention.length}
+              Your report still works. These differ from the pack release this app ships.
+            {:else if updatedCount > 0}
+              Installed from a signed pack release, so you have the latest markers without updating the app.
+            {:else}
+              Your report checks {totalMarkers.toLocaleString()} markers across {status.packs.length} packs.
+            {/if}
+          </span>
+        </div>
+        <span class="marker-packs-setid" title="Identifies the exact set of markers a report was built from">
+          Pack set <code>{status.bundle.bundle_id.slice(0, 10)}</code>
+        </span>
       {:else if busy === 'loading'}
         <p class="marker-packs-muted">Reading marker packs…</p>
       {/if}
     </div>
+    {#if status?.bundle.user_packs?.length}
+      <p class="marker-packs-muted">Plus your own packs: {status.bundle.user_packs.join(', ')}</p>
+    {/if}
 
     <p class="marker-packs-live" role="status" aria-live="polite">
       {#if notice}
@@ -172,7 +183,11 @@
                 <strong>{pack.label}</strong>
                 <span class="marker-packs-chip marker-packs-chip-warn">{STATUS_LABELS[pack.status]}</span>
                 {#if pack.marker_count !== null}<span class="marker-packs-muted">{pack.marker_count} markers</span>{/if}
-                {#if status.warnings[pack.id]}<p class="marker-packs-muted">{status.warnings[pack.id]}</p>{/if}
+                {#if pack.status === 'edited'}
+                  <p class="marker-packs-muted">You changed this pack or restored your own copy, so the app keeps it instead of its updated version.</p>
+                {:else if pack.status === 'outdated'}
+                  <p class="marker-packs-muted">An older copy. The app replaces it with the current one next time it starts and keeps a backup.</p>
+                {/if}
               </div>
               {#if confirmReset === pack.id}
                 <div class="marker-packs-actions">
@@ -188,8 +203,6 @@
             </li>
           {/each}
         </ul>
-      {:else}
-        <p class="marker-packs-muted">Every built-in pack is unedited.</p>
       {/if}
 
       <details class="marker-packs-details">
@@ -208,6 +221,7 @@
     <div class="marker-packs-update">
       <h4>Pack updates</h4>
       <p class="marker-packs-muted">
+        New markers and corrections are published as signed pack releases, so you do not need a new app version to get them.
         Checking downloads public pack files from GitHub and verifies their signature. No genotype data, profile or setting is sent.
         Nothing changes until you apply an update.
       </p>

@@ -1,9 +1,9 @@
 <!-- ./src/lib/components/settings/SettingsDialog.svelte -->
 <script lang="ts">
   /*
-  Purpose: One home for app-level preferences that used to crowd the sidebar:
-  appearance, genome assembly (liftover), reference data and updates, marker packs,
-  connections, and the library folder.
+  Purpose: One home for app-level preferences, split into three pages so nothing is a long scroll:
+  General (appearance, library folder, connections), Data & updates (genome assembly and reference
+  databases) and Marker packs.
   Inputs: open (bindable), onOpenConnections, and `liftover` / `referenceData`
   snippets rendered by the sidebar because it owns the catalog-sync state.
   Outputs: A native modal <dialog> (focus trap, Esc, inert backdrop for free).
@@ -16,8 +16,12 @@
   import '#lib/styles/components/settings-dialog.css';
   import '#lib/styles/components/library-panel.css';
 
+  export type SettingsSection = 'general' | 'data' | 'packs';
+
   interface Props {
     open: boolean;
+    /** Which page is showing. Bindable so the sidebar and home page can open Settings on the page that needs action. */
+    section?: SettingsSection;
     runtimeAvailable?: boolean;
     version?: string;
     liftover?: Snippet;
@@ -25,7 +29,21 @@
     onOpenConnections?: () => void;
   }
 
-  let { open = $bindable(false), runtimeAvailable = true, version = '', liftover, referenceData, onOpenConnections }: Props = $props();
+  let {
+    open = $bindable(false),
+    section = $bindable<SettingsSection>('general'),
+    runtimeAvailable = true,
+    version = '',
+    liftover,
+    referenceData,
+    onOpenConnections,
+  }: Props = $props();
+
+  const PAGES: { id: SettingsSection; label: string; hint: string }[] = [
+    { id: 'general', label: 'General', hint: 'Appearance, library folder, connections' },
+    { id: 'data', label: 'Data & updates', hint: 'Reference databases and genome map' },
+    { id: 'packs', label: 'Marker packs', hint: 'What your report checks, and its updates' },
+  ];
 
   let dialogEl = $state<HTMLDialogElement | null>(null);
 
@@ -48,6 +66,17 @@
   function onBackdropClick(event: MouseEvent) {
     if (event.target === dialogEl) close();
   }
+
+  function onNavKeydown(event: KeyboardEvent) {
+    const index = PAGES.findIndex((page) => page.id === section);
+    let next = index;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % PAGES.length;
+    else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + PAGES.length) % PAGES.length;
+    else return;
+    event.preventDefault();
+    section = PAGES[next].id;
+    (event.currentTarget as HTMLElement).parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
+  }
 </script>
 
 <dialog
@@ -64,47 +93,69 @@
         <button type="button" class="settings-dialog-close" aria-label="Close settings" onclick={close}>✕</button>
       </header>
 
-      <div class="settings-dialog-body">
-        <section class="settings-section" aria-labelledby="settings-appearance">
-          <h3 id="settings-appearance">Appearance</h3>
-          <ThemeToggle />
-        </section>
+      <div class="settings-dialog-layout">
+        <div class="settings-nav" role="tablist" aria-label="Settings pages" aria-orientation="vertical">
+          {#each PAGES as page (page.id)}
+            <button
+              type="button"
+              role="tab"
+              id={`settings-tab-${page.id}`}
+              class="settings-nav-item"
+              aria-selected={section === page.id}
+              aria-controls={`settings-page-${page.id}`}
+              tabindex={section === page.id ? 0 : -1}
+              onclick={() => (section = page.id)}
+              onkeydown={onNavKeydown}
+            >
+              <span class="settings-nav-label">{page.label}</span>
+              <span class="settings-nav-hint">{page.hint}</span>
+            </button>
+          {/each}
+        </div>
 
-        {#if liftover}
-          <section class="settings-section" aria-labelledby="settings-assembly">
-            <h3 id="settings-assembly">Genome assembly</h3>
-            {@render liftover()}
-          </section>
-        {/if}
+        <div class="settings-dialog-body" role="tabpanel" id={`settings-page-${section}`} aria-labelledby={`settings-tab-${section}`}>
+          {#if section === 'general'}
+            <section class="settings-section" aria-labelledby="settings-appearance">
+              <h3 id="settings-appearance">Appearance</h3>
+              <ThemeToggle />
+            </section>
 
-        {#if referenceData}
-          <section class="settings-section" aria-labelledby="settings-data">
-            <h3 id="settings-data">Data &amp; updates</h3>
-            {@render referenceData()}
-          </section>
-        {/if}
+            <section class="settings-section" aria-labelledby="settings-library">
+              <h3 id="settings-library">Library folder</h3>
+              <LibraryPanel />
+            </section>
 
-        <section class="settings-section" aria-labelledby="settings-packs">
-          <h3 id="settings-packs">Marker packs</h3>
-          <MarkerPacksPanel {runtimeAvailable} />
-        </section>
-
-        {#if onOpenConnections}
-          <section class="settings-section" aria-labelledby="settings-connections">
-            <h3 id="settings-connections">Connections</h3>
-            <div class="settings-row">
-              <p>Ollama and vector database endpoints, health, and model settings.</p>
-              <button type="button" class="btn btn-secondary btn-sm" onclick={openConnections} disabled={!runtimeAvailable}>
-                Open Connections
-              </button>
-            </div>
-          </section>
-        {/if}
-
-        <section class="settings-section" aria-labelledby="settings-library">
-          <h3 id="settings-library">Library folder</h3>
-          <LibraryPanel />
-        </section>
+            {#if onOpenConnections}
+              <section class="settings-section" aria-labelledby="settings-connections">
+                <h3 id="settings-connections">Connections</h3>
+                <div class="settings-row">
+                  <p>Ollama and vector database endpoints, health, and model settings.</p>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick={openConnections} disabled={!runtimeAvailable}>
+                    Open Connections
+                  </button>
+                </div>
+              </section>
+            {/if}
+          {:else if section === 'data'}
+            {#if liftover}
+              <section class="settings-section" aria-labelledby="settings-assembly">
+                <h3 id="settings-assembly">Genome assembly</h3>
+                {@render liftover()}
+              </section>
+            {/if}
+            {#if referenceData}
+              <section class="settings-section" aria-labelledby="settings-data">
+                <h3 id="settings-data">Reference databases</h3>
+                {@render referenceData()}
+              </section>
+            {/if}
+          {:else}
+            <section class="settings-section" aria-labelledby="settings-packs">
+              <h3 id="settings-packs">Marker packs</h3>
+              <MarkerPacksPanel {runtimeAvailable} />
+            </section>
+          {/if}
+        </div>
       </div>
 
       {#if version}

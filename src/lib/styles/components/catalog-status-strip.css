@@ -1,0 +1,93 @@
+/* ./src/lib/styles/components/catalog-status-strip.css
+ * The single slim reference-data notice on the report page. Tokens only; wraps on narrow widths.
+ */
+
+.catalog-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: min(100%, 72rem);
+  margin: 0 auto 0.85rem;
+  padding: 0.55rem 0.75rem 0.55rem 0.9rem;
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  border-left-width: 3px;
+  border-radius: 0.7rem;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+.catalog-strip[data-tone='attention'] {
+  border-left-color: var(--status-warning-text);
+}
+
+.catalog-strip[data-tone='update'] {
+  border-left-color: var(--accent-primary, var(--status-info-text, currentColor));
+}
+
+.catalog-strip-dot {
+  display: none;
+}
+
+.catalog-strip-copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.7rem;
+  min-width: 0;
+}
+
+.catalog-strip-copy strong {
+  color: var(--text-primary);
+  font-size: 0.86rem;
+}
+
+.catalog-strip-summary {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.catalog-strip-consequence {
+  flex-basis: 100%;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.catalog-strip-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.catalog-strip-dismiss {
+  display: inline-grid;
+  width: 1.9rem;
+  height: 1.9rem;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.catalog-strip-dismiss:hover,
+.catalog-strip-dismiss:focus-visible {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+@media (max-width: 700px) {
+  .catalog-strip {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .catalog-strip-actions {
+    flex-wrap: wrap;
+  }
+}

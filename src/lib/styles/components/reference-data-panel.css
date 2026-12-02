@@ -382,3 +382,39 @@
   margin: 0;
   padding: 0 0 0.15rem 0;
 }
+
+/* Action bar above the database list: one row of buttons instead of banners and lists that repeated the rows below. */
+.data-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.data-actions-note {
+  margin: -0.35rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+.data-advanced {
+  border: 1px solid var(--border-color);
+  border-radius: 0.65rem;
+  background: var(--surface-subtle);
+}
+
+.data-advanced > summary {
+  padding: 0.55rem 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.data-advanced[open] > summary {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.data-advanced > :not(summary) {
+  margin: 0.65rem 0.75rem;
+}

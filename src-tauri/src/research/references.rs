@@ -30,7 +30,9 @@ use zip::ZipArchive;
 const GWAS_DOWNLOAD_URL: &str = "https://ftp.ebi.ac.uk/pub/databases/gwas/releases/latest/gwas-catalog-associations_ontology-annotated-full.zip";
 const GWAS_DOWNLOAD_URL_LEGACY: &str =
     "https://ftp.ebi.ac.uk/pub/databases/gwas/releases/latest/gwas-catalog-associations-full.zip";
-const MAX_STORED_GWAS_ASSOCIATIONS_PER_RSID: usize = 24;
+/// Pleiotropic variants have hundreds of catalog rows, and the strongest p-values are usually blood measurements.
+/// Keeping more rows lets disease and trait links survive next to them; only about 500 variants exceed this.
+const MAX_STORED_GWAS_ASSOCIATIONS_PER_RSID: usize = 96;
 
 #[derive(Debug, Serialize, Clone)]
 pub struct ReferenceStatus {
@@ -722,7 +724,7 @@ mod tests {
     #[test]
     fn keeps_the_strongest_gwas_records_within_the_per_rsid_limit() {
         let mut aggregate = GwasRsidAggregate::default();
-        for index in 0..40 {
+        for index in 0..140 {
             let trait_name = format!("Synthetic trait {index}");
             let study_accession = format!("GCST{index:06}");
             let pvalue = 10f64.powi(-(index + 1));
@@ -736,9 +738,9 @@ mod tests {
             );
         }
 
-        assert_eq!(aggregate.count, 40);
-        assert_eq!(aggregate.best_pvalue, Some(1e-40));
-        assert_eq!(aggregate.top_trait, "Synthetic trait 39");
+        assert_eq!(aggregate.count, 140);
+        assert!(aggregate.best_pvalue.is_some_and(|p| (p / 1e-140 - 1.0).abs() < 1e-9));
+        assert_eq!(aggregate.top_trait, "Synthetic trait 139");
         assert_eq!(
             aggregate.associations.len(),
             MAX_STORED_GWAS_ASSOCIATIONS_PER_RSID
@@ -747,7 +749,7 @@ mod tests {
             aggregate
                 .associations
                 .iter()
-                .any(|record| record["trait_name"] == "Synthetic trait 39")
+                .any(|record| record["trait_name"] == "Synthetic trait 139")
         );
         assert!(
             !aggregate

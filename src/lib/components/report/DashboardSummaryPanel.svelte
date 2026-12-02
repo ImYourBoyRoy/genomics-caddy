@@ -8,6 +8,7 @@ import { conditionDiagnosticCapabilityLabel, type CatalogAssociationSummary, typ
 import { catalogKindLabel, catalogLabelIsReadable, catalogPlainSummary, cleanConditionName } from '../../utils/plainConditionCopy';
 import GenomeWideConditionDiscovery from './GenomeWideConditionDiscovery.svelte';
   import ReviewFirstList from './ReviewFirstList.svelte';
+  import ConvergencePanel from './ConvergencePanel.svelte';
 import { getCompactGuidanceText, getCompactSupplementName, getCompactSupplementReason, getLaypersonTranslation, getSimpleFindingCopy } from '../../utils/layperson';
 import type { PresentationMode } from '../../utils/presentationPreferences';
 
@@ -267,6 +268,8 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
 <div class="dashboard-v2">
   <ReviewFirstList {report} {plan} {onJumpToMarker} {onOpenPlan} />
+
+  <ConvergencePanel {report} />
 
   {#if plan.labTests.length > 0}
     <section class="lab-spotlight summary-card card" aria-labelledby="lab-spotlight-title">

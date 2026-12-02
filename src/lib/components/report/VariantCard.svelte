@@ -5,6 +5,7 @@
   import EffectDirectionBadge from './EffectDirectionBadge.svelte';
   import ContextSummary from './ContextSummary.svelte';
   import SourcesList from './SourcesList.svelte';
+  import LinkedConditionsPanel from './LinkedConditionsPanel.svelte';
   import ConfirmWithList from './ConfirmWithList.svelte';
   import Tooltip from '../common/Tooltip.svelte';
   import { getEffectCount, getEffectAllele, isCallableGenotype } from '../../utils/genotype';
@@ -290,6 +291,13 @@
           </Tooltip>
         </div>
       {/if}
+
+      <LinkedConditionsPanel
+        associations={marker.gwas_associations}
+        genotype={marker.normalized_genotype || marker.user_genotype}
+        alleleSet={marker.expected_plus_alleles}
+        compact={viewMode === 'simple'}
+      />
 
       <!-- GWAS context (collapsed by default, expand on click) -->
       {#if viewMode !== 'simple' && marker.gwas_top_trait && marker.gwas_best_pvalue != null && marker.gwas_best_pvalue < 1e-5}

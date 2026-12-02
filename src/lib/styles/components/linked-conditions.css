@@ -1,0 +1,189 @@
+/* ./src/lib/styles/components/linked-conditions.css
+ * "What this variant is linked to" panel on a marker card and the cross-marker "Where your results line up" list.
+ * Semantic tokens only so every theme stays readable. Direction is carried by an arrow glyph and a word, never by colour alone.
+ */
+
+.linked-conditions,
+.convergence-panel {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.6rem;
+  background: var(--surface-control);
+}
+
+.linked-title,
+.convergence-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.6rem;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.linked-count {
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.linked-group {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.linked-group-title {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.linked-list,
+.convergence-list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linked-row,
+.convergence-row {
+  display: grid;
+  grid-template-columns: 1.1rem minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: start;
+}
+
+.linked-arrow {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.linked-row[data-direction='raises'] .linked-arrow {
+  color: var(--status-warning-text);
+}
+
+.linked-row[data-direction='lowers'] .linked-arrow {
+  color: var(--status-info-text);
+}
+
+.linked-body {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.linked-headline,
+.linked-sentence,
+.linked-meta,
+.linked-note {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.linked-headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.5rem;
+  color: var(--text-primary);
+  font-size: 0.82rem;
+}
+
+.linked-direction {
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.linked-sentence {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.linked-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.7rem;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.linked-copies[data-copies='1'],
+.linked-copies[data-copies='2'] {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.linked-meta a {
+  color: var(--status-info-text);
+}
+
+.linked-note {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.linked-toggle {
+  justify-self: start;
+  padding: 0.1rem 0;
+  border: 0;
+  background: none;
+  color: var(--status-info-text);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.linked-toggle:focus-visible {
+  outline: 2px solid var(--status-info-text);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+/* Cross-marker convergence */
+.convergence-intro {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.convergence-label {
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.convergence-detail {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.convergence-row-body {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}

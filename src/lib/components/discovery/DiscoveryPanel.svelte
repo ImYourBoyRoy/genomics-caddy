@@ -19,6 +19,7 @@
   } from "#lib/api/tauri.js";
   import type { GenomeSample } from "#lib/types/genomics.js";
   import "#lib/styles/components/discovery-panel.css";
+  import LinkedConditionsPanel from "#lib/components/report/LinkedConditionsPanel.svelte";
   import "#lib/styles/components/explore-help.css";
 
   interface Props {
@@ -341,8 +342,9 @@
               {/each}
             </ul>
             {#if item.gwas?.associations?.length}
+              <LinkedConditionsPanel associations={item.gwas.associations} genotype={item.genotype} compact />
               <div class="discovery-study-links">
-                <span>Population associations; reported alleles are not aligned to this profile’s calls.</span>
+                <span>Source studies:</span>
                 {#each item.gwas.associations as association, i (`${item.rsid}:gwascat:${i}`)}
                   {#if association.source_url}
                     <a href={association.source_url} target="_blank" rel="noreferrer">{association.study_accession || "GWAS study"}</a>

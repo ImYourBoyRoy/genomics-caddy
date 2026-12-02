@@ -132,7 +132,8 @@ export function buildReportReferenceRegistry(report: GeneratedReport): ReportRef
   for (const section of report.sections) {
     for (const marker of section.markers) {
       const sourceIds: string[] = [];
-      for (const source of [...marker.sources, ...marker.db_enriched_sources]) {
+      const modelSources = (marker.genetic_models || []).flatMap((model) => model.sources || []);
+      for (const source of [...marker.sources, ...modelSources, ...marker.db_enriched_sources]) {
         const key = reportReferenceKey(source);
         let reference = referencesByKey.get(key);
         if (!reference) {

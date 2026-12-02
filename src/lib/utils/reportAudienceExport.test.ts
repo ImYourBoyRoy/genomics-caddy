@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { EvaluatedMarker, GeneratedReport, GenomeSample } from '../types/genomics';
+import type { EvaluatedMarker, GeneratedReport, GeneticCombinationModel, GenomeSample } from '../types/genomics';
 import {
   buildReportAudienceMarkdown,
   reportAudienceFilename,
@@ -85,6 +85,50 @@ const sample: GenomeSample = {
   imported_at: '2026-08-26T00:00:00.000Z',
 };
 
+const f5F2Model: GeneticCombinationModel = {
+  id: 'f5_f2_double_heterozygous_vte_v1',
+  model_type: 'multi_variant_pattern',
+  reportability: 'reportable_population_association',
+  label: 'F5 Factor V Leiden and F2 prothrombin double-heterozygous pattern',
+  members: [
+    { rsid: 'rs6025', gene: 'F5', effect_allele: 'A' },
+    { rsid: 'rs1799963', gene: 'F2', effect_allele: 'A' },
+  ],
+  genotype_patterns: [{
+    id: 'double_heterozygous',
+    label: 'One Factor V Leiden copy and one prothrombin G20210A copy',
+    effect_allele_copies: { rs6025: 1, rs1799963: 1 },
+  }],
+  associations: [{
+    id: 'f5_f2_double_heterozygous_vte_association',
+    condition: 'Venous thromboembolism (VTE) susceptibility context',
+    pattern_id: 'double_heterozygous',
+    direction: 'higher_population_association',
+    summary: 'This is a cohort association, not an individual probability.',
+    effect_evidence: [{
+      measure: 'OR',
+      estimate: 5.24,
+      ci_low: 4.01,
+      ci_high: 6.84,
+      phenotype: 'Venous thromboembolism (VTE)',
+      comparison: 'Participants with neither variant',
+      population: 'FinnGen and UK Biobank combined analyses (937,939 participants)',
+      covariate_adjustment: 'Adjusted for age, sex, and ancestry',
+      pattern_id: 'double_heterozygous',
+      source_pmid: '38498041',
+      source_doi: '10.1182/blood.2023023326',
+      verification_status: 'primary_source_checked',
+    }],
+  }],
+  clinical_route: 'Confirm both calls clinically and discuss personal context with a clinician.',
+  limitations: ['An odds ratio from a cohort is not a personal probability.'],
+  sources: [{
+    name: '2024 FinnGen and UK Biobank Factor V Leiden/prothrombin study',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/38498041/',
+    evidence_type: 'Peer-reviewed primary study',
+  }],
+};
+
 describe('audience-specific report exports', () => {
   it('keeps personal exports plain-language and free of raw or medical fallback text', () => {
     const femaleSample = { ...sample, genetic_sex: 'Female-like (XX chromosome pattern; no Y calls observed)' };
@@ -98,7 +142,7 @@ describe('audience-specific report exports', () => {
     expect(output).toContain('- Sex (DNA): Female');
     // A context-dependent result is one line under its area, not a full card.
     expect(output).toContain('### Other results, by area');
-    expect(output).toMatch(/^- \*\*.+\(TEST1\)\*\* — A biological pathway signal is present\./m);
+    expect(output).toMatch(/^- \*\*Effect direction unavailable \(TEST1\)\*\* — No marker-specific effect direction or outcome is available to report\./m);
     expect(output).not.toContain('What this might mean:');
     expect(output).not.toContain('SYNTHETIC_CALL');
     expect(output).not.toContain('Technical impact text');
@@ -378,7 +422,8 @@ describe('audience-specific report exports', () => {
     expect(output).toContain('## Allergy & sensitivity map');
     expect(output).toContain('Atopy & IgE tendency');
     expect(output).toContain('Examples: seasonal or year-round rhinitis');
-    expect(output).toContain('What it points toward: Matched variants point to immune-response pathways');
+    expect(output).toContain('What it points toward: This group gathers matched variants studied');
+    expect(output).toContain('Direction is specific to each variant and outcome');
     expect(output).toContain('Relevant when: Most useful when seasonal allergies');
     expect(output).toContain('Matched genes: IL13');
     expect(output).toContain('### Focused follow-up');
@@ -388,23 +433,55 @@ describe('audience-specific report exports', () => {
     expect(output).not.toContain('confirmed allergy');
   });
 
-  it('includes named condition summaries with counts and clinical capability', () => {
+  it('does not promote one common marker into an EDS-spectrum condition summary', () => {
     const output = buildReportAudienceMarkdown({
       audience: 'personal',
-      report: report([marker({
-        rsid: 'rs2234693',
-        gene: 'ESR1',
-        link_id: 'test:pmdd',
-        effect_direction: 'risk',
-      })]),
+      report: report([marker({ rsid: 'rs1800012', gene: 'COL1A1', link_id: 'test:eds' })]),
       sample,
     });
 
-    expect(output).toContain('## Potential conditions & health patterns');
-    expect(output).toContain('PMDD-related steroid sensitivity');
-    expect(output).toContain('Indicators: 1 of 7 aligned; 1 callable');
-    expect(output).toContain('Relative signal: Limited relative signal');
-    expect(output).toContain('Clinical capability: Clinical evaluation is required');
+    expect(output).toContain('## Condition-linked DNA findings');
+    expect(output).toContain('No curated condition-linked marker group matched in this report.');
+    expect(output).not.toContain('EDS-spectrum connective-tissue pattern');
+    expect(output).not.toContain('Matched DNA basis:');
+    expect(output).not.toContain('Panel coverage:');
+    expect(output).not.toContain('Indicators:');
+    expect(output).not.toContain('Relative signal:');
+  });
+
+  it('exports exact multi-locus study estimates with their comparison and population limits', () => {
+    const output = buildReportAudienceMarkdown({
+      audience: 'personal',
+      report: report([
+        marker({
+          rsid: 'rs6025', gene: 'F5', effect_allele: 'A', effect_count: 1,
+          user_genotype: 'CT', normalized_genotype: 'CT', orientation_state: 'verified', genetic_models: [f5F2Model],
+        }),
+        marker({
+          rsid: 'rs1799963', gene: 'F2', effect_allele: 'A', effect_count: 1,
+          user_genotype: 'GA', normalized_genotype: 'GA', orientation_state: 'verified',
+        }),
+      ]),
+      sample,
+    });
+
+    expect(output).toContain('Matched combination: One Factor V Leiden copy and one prothrombin G20210A copy across 2 verified loci');
+    expect(output).toContain('Population study estimate: odds ratio 5.24 (95% CI 4.01–6.84)');
+    expect(output).toContain('compared with Participants with neither variant');
+    expect(output).toContain('Population: FinnGen and UK Biobank combined analyses (937,939 participants)');
+    expect(output).toContain('This is not an individual probability or lifetime risk.');
+  });
+
+  it('does not name a research-only mood condition in the personalized report', () => {
+    const output = buildReportAudienceMarkdown({
+      audience: 'personal',
+      report: report([marker({ rsid: 'rs2143288', gene: 'LINC00970/ATP1B1', link_id: 'test:bpd' })]),
+      sample,
+    });
+
+    expect(output).not.toContain('Borderline personality symptom-pattern research context');
+    expect(output).not.toContain('Potential BPD-adjacent symptom patterns');
+    expect(output).not.toContain('2 of 11');
   });
 
   describe('catalog relationships', () => {
@@ -471,17 +548,18 @@ describe('audience-specific report exports', () => {
     });
   });
 
-  it('keeps zero and partial condition coverage in technical handoffs', () => {
+  it('does not expose one-marker condition coverage as a disease-style handoff', () => {
     const output = buildReportAudienceMarkdown({
       audience: 'clinician',
-      report: report([marker({ rsid: 'rs2234693', gene: 'ESR1' })]),
+      report: report([marker({ rsid: 'rs1800012', gene: 'COL1A1' })]),
       sample,
     });
 
     expect(output).toContain('## Condition coverage');
-    expect(output).toContain('PMDD-related steroid sensitivity');
-    expect(output).toContain('Indicators: 1 available of 7; 1 callable; 1 aligned');
-    expect(output).toContain('absent from report: 6');
+    expect(output).toContain('No named condition route had matched evidence in this report.');
+    expect(output).not.toContain('EDS-spectrum connective-tissue pattern');
+    expect(output).not.toContain('Indicators:');
+    expect(output).not.toContain('absent from report:');
   });
 
   it('includes a concise grouped clinician request list for DNA-linked labs', () => {
@@ -696,7 +774,7 @@ describe('audience-specific report exports', () => {
         marker({ rsid: 'rs1', gene: 'AAA1', link_id: 'a', ...shared }),
         marker({ rsid: 'rs2', gene: 'BBB2', link_id: 'b', ...shared }),
       ]);
-      const sentence = 'A biological pathway signal is present.';
+      const sentence = 'No marker-specific effect direction or outcome is available to report.';
 
       expect(output.split(sentence)).toHaveLength(2);
       expect(output).toContain('(AAA1, BBB2)');

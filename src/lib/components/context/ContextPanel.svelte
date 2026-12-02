@@ -15,9 +15,8 @@
     EMPTY_PERSONAL_DIETARY_PROFILE,
     type PersonalSafetyContext,
   } from '../../utils/personalSafetyContext';
-  import { reproductiveContextOptionIsSuggestedForGeneticSex } from '../../utils/reproductiveContext';
-  import { formatDisplaySex } from '../../utils/uiLabels';
-  import { formatGeneticSexLabel } from '../../utils/uiLabels';
+  import { reproductiveContextOptionIsSuggestedForSex } from '../../utils/reproductiveContext';
+  import { formatProfileSexLabel } from '../../utils/uiLabels';
   import '#lib/styles/components/context-panel.css';
 
   interface Props {
@@ -64,13 +63,13 @@
   ];
 
   let legacyContext = $state(loadUnassignedLegacyAiProfile());
-  let suggestionSex = $derived(formatDisplaySex(selectedSample.genetic_sex, profileContext.reproductiveAnatomy));
+  let suggestionSex = $derived(formatProfileSexLabel(selectedSample.genetic_sex, profileContext.biologicalSexOverride));
   let contextOptions = $derived(cycleSupport.context_options.filter((option) => option.id !== 'none_or_unknown'));
   let suggestedContextOptions = $derived(contextOptions.filter((option) =>
-    reproductiveContextOptionIsSuggestedForGeneticSex(option.id, suggestionSex),
+    reproductiveContextOptionIsSuggestedForSex(option.id, suggestionSex),
   ));
   let otherContextOptions = $derived(contextOptions.filter((option) =>
-    !reproductiveContextOptionIsSuggestedForGeneticSex(option.id, suggestionSex),
+    !reproductiveContextOptionIsSuggestedForSex(option.id, suggestionSex),
   ));
   let hasContent = $derived(profileContextHasContent(profileContext));
 
@@ -181,7 +180,7 @@
     </div>
     <div class="context-profile-badge">
       <strong>{selectedSample.name}</strong>
-      <span>{formatGeneticSexLabel(selectedSample.genetic_sex)}</span>
+      <span>Sex: {suggestionSex}{profileContext.biologicalSexOverride ? ' · set by you' : ' · from DNA'}</span>
     </div>
   </header>
 
@@ -189,7 +188,7 @@
     <div>
       <span class="context-section-kicker">Optional focus</span>
       <h3 id="context-focus-title">What should this profile be reviewed around?</h3>
-      <p>Suggestions are organized from the chromosome-call context; choose only what is relevant.</p>
+      <p>Suggestions use the profile sex setting only to organize choices; all options remain available.</p>
     </div>
     <div class="context-toolbar-controls">
       <select aria-labelledby="context-focus-title" value={profileContext.selectedReproductiveContext} onchange={setReproductiveContext}>

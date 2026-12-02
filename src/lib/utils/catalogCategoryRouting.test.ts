@@ -3,18 +3,20 @@ import {
   buildCatalogCategories,
   catalogMarkerCategories,
   defaultCatalogCategorySelection,
+  isQueryableCatalogRsid,
   selectedCatalogCategoryIds
 } from "./catalogCategoryRouting";
 import researchTaxonomy from "../marker-packs/research_taxonomy.json";
 
 describe("catalog category routing", () => {
   const markers = [
-    { category: "hormones_reproductive" },
-    { category: "core" },
-    { category: "hormones_reproductive" },
-    { category: "new_domain" },
-    { category: "" },
-    { category: null }
+    { rsid: "rs1", category: "hormones_reproductive" },
+    { rsid: "rs2", category: "core" },
+    { rsid: "rs3", category: "hormones_reproductive" },
+    { rsid: "rs4", category: "new_domain" },
+    { rsid: "rs5", category: "" },
+    { rsid: "rs6", category: null },
+    { rsid: "PANEL_RARE_VARIANTS", category: "new_domain" }
   ];
 
   it("derives every present category with stable counts and labels", () => {
@@ -46,6 +48,7 @@ describe("catalog category routing", () => {
 
   it("counts a catalog record in every resource-authored category it declares", () => {
     const marker = {
+      rsid: "rs12345",
       category: "neuropsych",
       categories: ["neuropsych", "hormones_reproductive"]
     };
@@ -55,6 +58,17 @@ describe("catalog category routing", () => {
       { id: "neuropsych", label: "🧠 Neurotype & Mood", count: 1 },
       { id: "hormones_reproductive", label: "🌙 Hormones & Reproductive", count: 1 }
     ]);
+  });
+
+  it("counts and scans only valid rsID entries, not panel or route identifiers", () => {
+    expect(isQueryableCatalogRsid("rs123")).toBe(true);
+    expect(isQueryableCatalogRsid("RS123")).toBe(true);
+    expect(isQueryableCatalogRsid("PANEL_CYP2D6")).toBe(false);
+    expect(isQueryableCatalogRsid(null)).toBe(false);
+    expect(buildCatalogCategories([
+      { rsid: "PANEL_CYP2D6", category: "pgx" },
+      { rsid: "PRS_OBESITY", category: "metabolic" }
+    ])).toEqual([]);
   });
 
   it("keeps the user-facing adenomyosis spelling variant routable", () => {

@@ -41,8 +41,8 @@ describe('support resource context', () => {
     expect(context.cycle_support.source_registry.adenomyosis_2026_gwas).toBeDefined();
     expect(context.cycle_support.context_options.some((option) => option.id === 'menstrual_cycle')).toBe(true);
     expect(context.cycle_support.context_options.some((option) => option.id === 'androgen_reproductive')).toBe(true);
-    expect(context.condition_integrations.conditions.some((condition) => condition.id === 'pmdd_steroid_sensitivity')).toBe(true);
-    expect(context.condition_integrations.conditions.some((condition) => condition.id === 'eds_spectrum_connective_tissue')).toBe(true);
+    expect(context.condition_integrations.conditions.some((condition) => condition.id === 'pmdd_steroid_sensitivity')).toBe(false);
+    expect(context.condition_integrations.conditions.some((condition) => condition.id === 'eds_spectrum_connective_tissue')).toBe(false);
     expect(context.cycle_support.selected_context_id).toBe('menstrual_cycle');
     expect(context.cycle_support.intake_schema.fields.some((field) => field.id === 'active_ingredients')).toBe(true);
     expect(context.cycle_support.intake_schema.fields.some((field) => field.id === 'hormone_lab_timing_context')).toBe(true);
@@ -403,7 +403,7 @@ describe('support resource context', () => {
     expect(context.pgx_diplotype?.relevant_genes.some((gene) => gene.id === 'CYP2D6')).toBe(true);
     expect(context.pgx_diplotype?.relevant_genes.some((gene) => gene.id === 'TPMT_NUDT15')).toBe(true);
     expect(context.pgx_diplotype?.source_registry.cpic_clopidogrel_2022).toBeDefined();
-    expect(context.pgx_diplotype?.policy.display_rule).toContain('never assign');
+    expect(context.pgx_diplotype?.policy.display_rule).toMatch(/never assign/i);
   });
 
   it('keeps PRS and common-marker evidence probabilistic', () => {
@@ -429,25 +429,67 @@ describe('support resource context', () => {
     const prompt = context.phenotype_prompts.find((domain) => domain.id === 'neuropsych');
 
     expect(prompt?.questions.join(' ')).toContain('earlier in life');
-    expect(prompt?.confirmations.join(' ')).toContain('DNA markers do not establish ADHD');
-    expect(prompt?.questions.join(' ')).toContain('asexuality');
-    expect(context.bpd_symptom_context?.display.title).toBe('Potential BPD-adjacent symptom patterns');
-    expect(context.bpd_symptom_context?.display.summary).toContain('may be relevant to experiencing specific patterns');
-    expect(context.bpd_symptom_context?.domains.some((domain) => domain.id === 'sexual_behavior_context')).toBe(true);
-    expect(context.condition_integrations.conditions).toContainEqual(expect.objectContaining({
-      id: 'bpd_symptom_research_context',
-      symptom_context_resource: 'bpd_symptom_context',
-    }));
-    expect(context.condition_integrations.conditions.some((condition) => condition.id === 'adhd_attention_research_context')).toBe(true);
+    expect(prompt?.confirmations.join(' ')).toContain('DNA markers do not establish psychiatric diagnoses');
+    expect(prompt?.questions.join(' ')).not.toContain('asexuality');
+    expect(context.bpd_symptom_context).toBeUndefined();
+    expect(context.condition_integrations.conditions.some((condition) => condition.signal_type === 'research_context')).toBe(false);
     expect(context.condition_integrations.policy.prs).toContain('This app does not calculate PRS values');
     expect(context.food_safety.source_registry.pgs_catalog).toBeDefined();
     expect(context.food_safety.source_registry.nimh_adhd_adults).toBeDefined();
     expect(context.food_safety.source_registry.nimh_depression).toBeDefined();
     expect(context.food_safety.source_registry.nimh_generalized_anxiety).toBeDefined();
-    expect(context.food_safety.source_registry.bpd_gwas_2026).toBeDefined();
+    expect(context.food_safety.source_registry).not.toHaveProperty('bpd_gwas_2026');
     expect(context.actionability_policy.safety_notes?.some((note) =>
       note.includes('Do not recommend dopamine-, serotonin-, or acetylcholine-targeting supplements'),
     )).toBe(true);
+  });
+
+  it('adds BPD research education only when the user asks, without tying it to matched DNA', () => {
+    const context = buildSupportResourceContext({
+      packIds: ['neuropsych'],
+      matchedConditionIds: ['bpd_symptom_research_context'],
+      matchedGenes: ['COMT'],
+      matchedMarkerIds: ['rs4680'],
+      consultationMode: 'brain_mood',
+      profileContext: 'Please explain borderline personality disorder research.',
+    });
+    const bpd = context.condition_integrations.conditions.find((condition) => condition.id === 'bpd_symptom_research_context');
+
+    expect(context.bpd_symptom_context?.display.title).toBe('BPD-related symptom research context');
+    expect(context.bpd_symptom_context?.display.summary).not.toContain('matched DNA');
+    expect(context.bpd_symptom_context?.domains.some((domain) => domain.id === 'sexual_behavior_context')).toBe(false);
+    expect(bpd?.plain_meaning).toContain('These are population findings');
+    expect(bpd).not.toHaveProperty('max_relative_signal');
+    expect(bpd?.cross_condition_links?.[0]?.related_condition_ids).toEqual([
+      'bipolar_spectrum_research_context',
+      'depression_vulnerability_research_context',
+      'adhd_attention_research_context',
+    ]);
+    expect(bpd?.cross_condition_links?.[0]?.summary).toContain('not evidence that a person has');
+    expect(context.food_safety.source_registry.bpd_gwas_2026).toBeDefined();
+    expect(context.food_safety.source_registry.bipolar_gwas_2025).toBeDefined();
+  });
+
+  it('keeps an explicit bipolar research request separate from BPD context', () => {
+    const context = buildSupportResourceContext({
+      packIds: ['neuropsych'],
+      consultationMode: 'brain_mood',
+      profileContext: 'Please explain bipolar disorder genetics.',
+    });
+
+    const bipolar = context.condition_integrations.conditions.find((condition) => condition.id === 'bipolar_spectrum_research_context');
+    expect(bipolar).toBeDefined();
+    expect(bipolar?.cross_condition_links?.[0]?.related_condition_ids).toEqual([
+      'bpd_symptom_research_context',
+      'depression_vulnerability_research_context',
+      'adhd_attention_research_context',
+    ]);
+    expect(bipolar?.cross_condition_links?.[0]?.summary).toContain('not evidence of comorbidity');
+    expect(context.food_safety.source_registry.bipolar_genetics_review_2026).toBeDefined();
+    expect(context.food_safety.source_registry.bipolar_prs_allofus_2026).toBeDefined();
+    expect(context.condition_integrations.conditions.some((condition) => condition.id === 'bpd_symptom_research_context'))
+      .toBe(false);
+    expect(context.bpd_symptom_context).toBeUndefined();
   });
 
   it('routes the inflammation domain schema and canonical lab IDs', () => {

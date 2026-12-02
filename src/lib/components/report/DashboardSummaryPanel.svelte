@@ -4,9 +4,8 @@ import type { GeneratedReport } from '../../types/genomics';
 import allergySensitivityCatalog from '../../marker-packs/allergy_sensitivity_catalog.json';
 import sourceRegistry from '../../marker-packs/source_registry.json';
 import { buildLabRequestListText, deriveActionablePlan, type ActionablePlan, type LabTest } from '../../utils/actionabilityEngine';
-import { catalogAssociationsForTopic, conditionDiagnosticCapabilityLabel, type CatalogAssociationSummary, type ConditionEvidenceSummary } from '../../utils/conditionEvidence';
+import { conditionDiagnosticCapabilityLabel, type CatalogAssociationSummary, type ConditionEvidenceSummary } from '../../utils/conditionEvidence';
 import { catalogKindLabel, catalogLabelIsReadable, catalogPlainSummary, cleanConditionName } from '../../utils/plainConditionCopy';
-import { BPD_SYMPTOM_RESEARCH_CONTEXT_ID, buildBpdSymptomContext } from '../../utils/bpdSymptomContext';
 import GenomeWideConditionDiscovery from './GenomeWideConditionDiscovery.svelte';
   import ReviewFirstList from './ReviewFirstList.svelte';
 import { getCompactGuidanceText, getCompactSupplementName, getCompactSupplementReason, getLaypersonTranslation, getSimpleFindingCopy } from '../../utils/layperson';
@@ -34,22 +33,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   let plan = $derived<ActionablePlan>(deriveActionablePlan(report));
   const hairSourceRecords = sourceRegistry.sources as unknown as Record<string, { name: string; url: string }>;
-  let hasNeuropsychSection = $derived(report.sections.some((section) => section.name === 'Neurotransmitter & Mood Resiliency'));
-  let brainMoodCatalogAssociations = $derived(catalogAssociationsForTopic(plan.catalogAssociations, 'neuropsych'));
-  let bpdSymptomContext = $derived(buildBpdSymptomContext(report));
-  let bpdConditionEvidence = $derived(plan.conditionEvidence.find((summary) => summary.id === BPD_SYMPTOM_RESEARCH_CONTEXT_ID));
-  let otherConditionEvidence = $derived(plan.conditionEvidence.filter((summary) => summary.id !== BPD_SYMPTOM_RESEARCH_CONTEXT_ID));
-  const brainMoodAssessmentGuides = [
-    { label: 'NIMH: ADHD in adults', url: sourceRegistry.sources.nimh_adhd_adults.url },
-    { label: 'NIMH: Depression', url: sourceRegistry.sources.nimh_depression.url },
-    { label: 'NIMH: Generalized anxiety disorder', url: sourceRegistry.sources.nimh_generalized_anxiety.url },
-  ];
-  const bpdResearchSources = [
-    { label: '2026 BPD genome-wide study', url: sourceRegistry.sources.bpd_gwas_2026.url },
-    { label: '2024 BPD neurobiology review', url: sourceRegistry.sources.bpd_neurobiology_review_2024.url },
-    { label: '2024 hormone and BPD review', url: sourceRegistry.sources.bpd_hormone_review_2024.url },
-    { label: 'APA sexual-minority guidance', url: sourceRegistry.sources.apa_sexual_minority_guidance.url },
-  ];
+  let otherConditionEvidence = $derived(plan.conditionEvidence);
 
   // Fresh profile defaults keep Review-first + lab follow-ups open; other
   // guidance panels stay collapsed until the user expands them.
@@ -112,16 +96,27 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
 
-  function conditionTone(summary: ConditionEvidenceSummary): 'high' | 'moderate' | 'low' {
-    if (summary.relative_signal === 'higher') return 'high';
-    if (summary.relative_signal === 'moderate') return 'moderate';
-    return 'low';
+  function conditionMatchLabel(summary: ConditionEvidenceSummary): string {
+    if (summary.genetic_combination) {
+      return `Matched DNA pattern: ${summary.genetic_combination.matched_pattern_label}`;
+    }
+    if (summary.signal_type === 'clinically_actionable_variant') return 'Matched clinical-variant context';
+    if (summary.signal_type === 'carrier_possibility') return 'Matched carrier context';
+    return 'Matched marker context';
   }
 
-  function conditionCountLabel(summary: ConditionEvidenceSummary): string {
-    const matched = summary.matched_indicator_count;
-    const coded = summary.coded_indicator_count;
-    return `${matched} of ${coded} panel indicators matched`;
+  function conditionTypeLabel(summary: ConditionEvidenceSummary): string {
+    if (summary.genetic_combination) return 'Matched multi-locus model';
+    if (summary.signal_type === 'clinically_actionable_variant') return 'Clinical variant route';
+    if (summary.signal_type === 'susceptibility_context') return 'Susceptibility context';
+    return 'Condition-linked finding';
+  }
+
+  function combinationEstimateLabel(measure: string): string {
+    if (measure === 'OR') return 'Odds ratio';
+    if (measure === 'RR') return 'Risk ratio';
+    if (measure === 'HR') return 'Hazard ratio';
+    return 'Study estimate';
   }
 
   function viewConditionMarkers(summary: ConditionEvidenceSummary): void {
@@ -134,13 +129,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     if (summary.matched_marker_link_ids.length === 0) return;
     onJumpToMarkers?.(summary.matched_marker_link_ids);
     if (!onJumpToMarkers) onJumpToMarker?.(summary.matched_marker_link_ids[0]);
-  }
-
-  function viewBpdContextMarkers(linkIds: readonly string[]): void {
-    const markerIds = linkIds.filter(Boolean);
-    if (markerIds.length === 0) return;
-    onJumpToMarkers?.(markerIds);
-    if (!onJumpToMarkers) onJumpToMarker?.(markerIds[0]);
   }
 
   function hairSourcesForMarker(sourceIds: readonly string[]): { id: string; name: string; url: string }[] {
@@ -304,88 +292,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     </section>
   {/if}
 
-  {#if hasNeuropsychSection && brainMoodCatalogAssociations.length > 0}
-    <section class="brain-mood-context summary-card card" aria-labelledby="brain-mood-context-title">
-      <div class="brain-mood-context-header">
-        <div>
-          <span class="section-kicker">Brain, mood &amp; attention</span>
-          <h3 id="brain-mood-context-title">Published research at your loci</h3>
-          <p>Population studies reporting brain, mood, or attention links at markers in this report.</p>
-        </div>
-        <span class="brain-mood-context-badge">{brainMoodCatalogAssociations.length} links</span>
-      </div>
-
-      <div class="brain-mood-context-grid">
-        <ul class="brain-mood-research-list">
-          {#each brainMoodCatalogAssociations.slice(0, 5) as association (association.id)}
-            <li>
-              <span>{association.label}</span>
-              {#if association.source_urls[0]}
-                <a href={association.source_urls[0]} target="_blank" rel="noopener noreferrer">Open study</a>
-              {/if}
-            </li>
-          {/each}
-        </ul>
-
-        <div class="brain-mood-context-links">
-          <h4>If you have symptoms</h4>
-          {#each brainMoodAssessmentGuides as guide (guide.label)}
-            <a href={guide.url} target="_blank" rel="noopener noreferrer">{guide.label}</a>
-          {/each}
-          <p>In immediate danger? Contact local emergency support; in the U.S., call or text 988.</p>
-        </div>
-      </div>
-    </section>
-  {/if}
-
-  {#if hasNeuropsychSection && bpdSymptomContext.hasPathwayContext}
-    <section class="bpd-symptom-context summary-card card" aria-labelledby="bpd-symptom-context-title">
-      <div class="bpd-symptom-context-header">
-        <div>
-          <span class="section-kicker">{bpdSymptomContext.hasBpdLocusContext ? bpdSymptomContext.display.kicker : bpdSymptomContext.display.pathway_kicker}</span>
-          <h3 id="bpd-symptom-context-title">{bpdSymptomContext.hasBpdLocusContext ? bpdSymptomContext.display.title : bpdSymptomContext.display.pathway_title}</h3>
-          <p>{bpdSymptomContext.display.summary}</p>
-        </div>
-        <span class="bpd-symptom-context-badge">{bpdSymptomContext.matchedDomainCount} potential symptom domains</span>
-      </div>
-
-      <div class="bpd-symptom-context-match-note">
-        {#if bpdConditionEvidence}
-          <strong>Named research context:</strong> {conditionCountLabel(bpdConditionEvidence)} · {bpdConditionEvidence.relative_signal_label}.
-        {:else}
-          <strong>Pathway context only:</strong> no BPD-specific GWAS-locus match is being claimed; these patterns are transdiagnostic and can occur with many neurological, physiological, medical, or life-context factors.
-        {/if}
-      </div>
-
-      <div class="bpd-symptom-context-grid">
-        {#each bpdSymptomContext.domains as domain (domain.id)}
-          <article class="bpd-symptom-context-item">
-            <h4>{domain.label}</h4>
-            <p>{domain.summary}</p>
-            <p class="bpd-symptom-context-prompt"><strong>Compare with your experience:</strong> {domain.prompts.join(' ')}</p>
-            {#if (onJumpToMarkers || onJumpToMarker) && domain.matchedMarkerLinkIds.length > 0}
-              <button class="btn btn-xs btn-link" type="button" onclick={() => viewBpdContextMarkers(domain.matchedMarkerLinkIds)}>
-                View matched DNA →
-              </button>
-            {/if}
-          </article>
-        {/each}
-      </div>
-
-      <div class="bpd-symptom-context-boundary">
-        <p>{bpdSymptomContext.display.boundary}</p>
-        <p>{bpdSymptomContext.display.compare_intro}</p>
-      </div>
-
-      <div class="bpd-symptom-context-sources">
-        <h4>Research context</h4>
-        {#each bpdResearchSources as source (source.label)}
-          <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>
-        {/each}
-      </div>
-    </section>
-  {/if}
-
   {#if plan.hairHealth.hasDnaSignal}
     <section class="hair-health-context summary-card card" aria-labelledby="hair-health-context-title">
       <div class="hair-health-context-header">
@@ -434,27 +340,48 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     <section class="condition-evidence summary-card card" aria-labelledby="condition-evidence-title">
       <div class="condition-evidence-header">
         <div>
-          <span class="section-kicker">DNA signals</span>
-          <h3 id="condition-evidence-title">Potential health patterns</h3>
-          <p>DNA indicators grouped around health questions worth investigating.</p>
+          <span class="section-kicker">Matched condition context</span>
+          <h3 id="condition-evidence-title">Condition-linked DNA findings</h3>
+          <p>These are matched marker findings, not diagnoses or personal disease probabilities. A population estimate appears only when the required DNA calls form a complete, source-backed pattern; it still is not an individual risk estimate.</p>
         </div>
         <span class="condition-evidence-count">{otherConditionEvidence.length} shown</span>
       </div>
       <div class="condition-evidence-grid">
         {#each otherConditionEvidence as summary (summary.id)}
-          <article class="condition-evidence-item" data-signal={conditionTone(summary)}>
+          <article class="condition-evidence-item">
             <div class="condition-evidence-item-top">
               <h4>{summary.label}</h4>
-              <span class="condition-evidence-signal">
-                <span class="concern-dot" aria-hidden="true"></span>
-                {summary.relative_signal_label}
-              </span>
+              <span class="condition-evidence-type">{conditionTypeLabel(summary)}</span>
             </div>
             <div class="condition-evidence-counts">
-              <strong>{conditionCountLabel(summary)}</strong>
-              <span>{summary.callable_indicator_count} callable</span>
+              <strong>{conditionMatchLabel(summary)}</strong>
+              {#if summary.genetic_combination}
+                <span>{summary.genetic_combination.locus_count} verified loci</span>
+              {/if}
             </div>
             <p class="condition-evidence-meaning">{summary.plain_meaning}</p>
+            {#if summary.genetic_combination?.sources.length}
+              <div class="condition-evidence-cross-link">
+                <strong>Model evidence</strong>
+                {#each summary.genetic_combination.sources as source (source.url || source.name)}
+                  {#if source.url}
+                    <a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>
+                  {:else}
+                    <span>{source.name}</span>
+                  {/if}
+                {/each}
+              </div>
+            {/if}
+            {#if summary.genetic_combination?.effect_evidence.length}
+              {#each summary.genetic_combination.effect_evidence as estimate (`${estimate.source_pmid}-${estimate.measure}`)}
+                <div class="condition-evidence-cross-link">
+                  <strong>Population study estimate</strong>
+                  <span>{combinationEstimateLabel(estimate.measure)} {estimate.estimate.toFixed(2)} (95% CI {estimate.ci_low.toFixed(2)}–{estimate.ci_high.toFixed(2)}) for {estimate.phenotype}, compared with {estimate.comparison}.</span>
+                  <span>{estimate.population}{estimate.covariate_adjustment ? `; ${estimate.covariate_adjustment.toLowerCase()}` : ''}.</span>
+                  <span>This study estimate is not an individual probability or lifetime risk.</span>
+                </div>
+              {/each}
+            {/if}
             {#if summary.cross_condition_links?.length}
               {#each summary.cross_condition_links as crossLink (crossLink.id)}
                 <div class="condition-evidence-cross-link">
@@ -489,6 +416,14 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
                   {#if summary.inheritance_models?.length}
                     <span>Inheritance: {summary.inheritance_models.join(' · ')}</span>
                   {/if}
+                  {#if summary.genetic_combination}
+                    <span>Model: {summary.genetic_combination.model_label}</span>
+                    <span>Model type: {summary.genetic_combination.model_type}</span>
+                    <span>Matched components: {summary.genetic_combination.matched_component_labels.join(' · ')}</span>
+                    {#each summary.genetic_combination.limitations as limitation (limitation)}
+                      <span>Limit: {limitation}</span>
+                    {/each}
+                  {/if}
                 </div>
               </details>
             {/if}
@@ -500,7 +435,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
           </article>
         {/each}
       </div>
-      <p class="condition-evidence-footer">Counts show how many curated indicators matched in this report.</p>
+      <p class="condition-evidence-footer">Matched markers alone do not establish a condition or estimate personal risk. Multi-locus results require a complete, unambiguous match and remain population-level context; an absent result does not rule out a condition.</p>
     </section>
   {/if}
 
@@ -1423,14 +1358,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     font-size: 0.8rem;
   }
 
-  .concern-dot {
-    display: inline-block;
-    width: 0.48rem;
-    height: 0.48rem;
-    border-radius: 50%;
-    background: currentColor;
-  }
-
   .lab-spotlight {
     width: min(100%, var(--report-dashboard-surface-width));
     margin: 0.85rem auto 0;
@@ -1575,10 +1502,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     background: var(--surface-subtle);
   }
 
-  .condition-evidence-item[data-signal="high"] { border-left-color: var(--status-danger-border); }
-  .condition-evidence-item[data-signal="moderate"] { border-left-color: var(--status-warning-border); }
-  .condition-evidence-item[data-signal="low"] { border-left-color: var(--status-caution-border); }
-
   .condition-evidence-item-top {
     display: flex;
     align-items: flex-start;
@@ -1598,7 +1521,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     overflow-wrap: anywhere;
   }
 
-  .condition-evidence-signal {
+  .condition-evidence-type {
     display: inline-flex;
     min-width: 0;
     max-width: 100%;
@@ -1611,10 +1534,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     line-height: 1.2;
     text-align: right;
   }
-
-  .condition-evidence-item[data-signal="high"] .condition-evidence-signal { color: var(--status-danger-strong-text); }
-  .condition-evidence-item[data-signal="moderate"] .condition-evidence-signal { color: var(--status-warning-text); }
-  .condition-evidence-item[data-signal="low"] .condition-evidence-signal { color: var(--status-caution-text); }
 
   .condition-evidence-counts {
     display: flex;
@@ -1706,14 +1625,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     color: var(--text-secondary);
     font-size: 0.68rem;
     line-height: 1.4;
-  }
-
-  .brain-mood-context {
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin-inline: auto;
-    padding: 0.85rem 1rem;
-    border-color: color-mix(in srgb, var(--status-info-border) 45%, var(--border-color));
-    background: var(--surface-raised);
   }
 
   .hair-health-context {
@@ -1826,90 +1737,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     color: var(--text-primary);
     font-size: 0.7rem;
     line-height: 1.45;
-  }
-
-  .brain-mood-context-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
-  .brain-mood-context-header h3 {
-    margin: 0;
-    color: var(--text-primary);
-    font-size: 1.05rem;
-  }
-
-  .brain-mood-context-header p,
-  .brain-mood-context-grid p {
-    margin: 0.35rem 0 0;
-    color: var(--text-secondary);
-    font-size: 0.72rem;
-    line-height: 1.45;
-  }
-
-  .brain-mood-context-badge {
-    flex: 0 0 auto;
-    padding: 0.3rem 0.5rem;
-    border: 1px solid var(--status-info-border);
-    border-radius: 999px;
-    color: var(--status-info-text);
-    font-size: 0.62rem;
-    font-weight: 700;
-  }
-
-  .brain-mood-context-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(13rem, 1fr);
-    gap: 1rem;
-    margin-top: 0.75rem;
-  }
-
-  .brain-mood-context-grid h4 {
-    margin: 0;
-    color: var(--text-primary);
-    font-size: 0.76rem;
-  }
-
-  .brain-mood-context-grid ul {
-    display: grid;
-    gap: 0.3rem;
-    margin: 0.35rem 0 0;
-    padding-left: 1.1rem;
-    color: var(--text-secondary);
-    font-size: 0.7rem;
-    line-height: 1.42;
-  }
-
-  .brain-mood-context-links {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.35rem;
-    padding-left: 0.85rem;
-    border-left: 1px solid var(--border-color);
-  }
-
-  .brain-mood-context-links a,
-  .brain-mood-research-list a {
-    color: var(--status-info-text);
-    font-size: 0.7rem;
-    font-weight: 700;
-    overflow-wrap: anywhere;
-  }
-
-  .brain-mood-context-links p {
-    margin-top: 0.15rem;
-    font-size: 0.66rem;
-  }
-
-  .brain-mood-research-list li {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 0.65rem;
-    align-items: baseline;
   }
 
   .catalog-associations {
@@ -3422,122 +3249,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     margin-top: 0.65rem;
   }
 
-  .bpd-symptom-context {
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin-inline: auto;
-    padding: 0.85rem 1rem;
-    border-color: color-mix(in srgb, var(--status-warning-border) 48%, var(--border-color));
-    background: var(--surface-raised);
-  }
-
-  .bpd-symptom-context-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
-  .bpd-symptom-context-header h3 {
-    margin: 0;
-    color: var(--text-primary);
-    font-size: 1.05rem;
-  }
-
-  .bpd-symptom-context-header p,
-  .bpd-symptom-context-item p,
-  .bpd-symptom-context-boundary p {
-    margin: 0.35rem 0 0;
-    color: var(--text-secondary);
-    font-size: 0.72rem;
-    line-height: 1.48;
-  }
-
-  .bpd-symptom-context-match-note {
-    margin-top: 0.7rem;
-    padding: 0.55rem 0.65rem;
-    border: 1px solid var(--border-color);
-    border-radius: 0.45rem;
-    background: var(--surface-subtle);
-    color: var(--text-secondary);
-    font-size: 0.72rem;
-    line-height: 1.45;
-  }
-
-  .bpd-symptom-context-match-note strong {
-    color: var(--text-primary);
-  }
-
-  .bpd-symptom-context-badge {
-    flex: 0 0 auto;
-    padding: 0.3rem 0.5rem;
-    border: 1px solid var(--status-warning-border);
-    border-radius: 999px;
-    color: var(--status-warning-text);
-    font-size: 0.62rem;
-    font-weight: 700;
-  }
-
-  .bpd-symptom-context-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.65rem;
-    margin-top: 0.8rem;
-  }
-
-  .bpd-symptom-context-item {
-    min-width: 0;
-    padding: 0.65rem 0.7rem;
-    border: 1px solid var(--border-color);
-    border-radius: 0.45rem;
-    background: var(--surface-card);
-  }
-
-  .bpd-symptom-context-item h4,
-  .bpd-symptom-context-sources h4 {
-    margin: 0;
-    color: var(--text-primary);
-    font-size: 0.76rem;
-  }
-
-  .bpd-symptom-context-item .bpd-symptom-context-prompt {
-    margin-top: 0.5rem;
-    color: var(--text-primary);
-  }
-
-  .bpd-symptom-context-item .btn {
-    margin-top: 0.45rem;
-    padding-inline: 0;
-  }
-
-  .bpd-symptom-context-boundary {
-    margin-top: 0.75rem;
-    padding: 0.55rem 0.65rem;
-    border-left: 2px solid var(--status-warning-border);
-    background: var(--surface-subtle);
-  }
-
-  .bpd-symptom-context-boundary p:first-child {
-    margin-top: 0;
-    color: var(--text-primary);
-  }
-
-  .bpd-symptom-context-sources {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.35rem 0.7rem;
-    margin-top: 0.75rem;
-    padding-top: 0.65rem;
-    border-top: 1px solid var(--border-color);
-  }
-
-  .bpd-symptom-context-sources a {
-    color: var(--status-info-text);
-    font-size: 0.7rem;
-    font-weight: 700;
-    overflow-wrap: anywhere;
-  }
-
   .activity-stop-compact {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -3603,24 +3314,10 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .brain-mood-context-grid {
-      grid-template-columns: 1fr;
-    }
-
     .hair-health-context-grid {
       grid-template-columns: 1fr;
     }
 
-    .bpd-symptom-context-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .brain-mood-context-links {
-      padding-left: 0;
-      padding-top: 0.6rem;
-      border-top: 1px solid var(--border-color);
-      border-left: 0;
-    }
   }
 
   @media (min-width: 1101px) and (max-width: 1400px) {
@@ -3646,10 +3343,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
     .condition-evidence-grid {
       grid-template-columns: 1fr;
-    }
-
-    .brain-mood-context-header {
-      flex-direction: column;
     }
 
     .hair-health-context-header,

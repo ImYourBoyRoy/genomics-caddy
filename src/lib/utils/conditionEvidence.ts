@@ -17,6 +17,9 @@ import sourceRegistry from '../marker-packs/source_registry.json';
 import type {
   EffectDirection,
   EvaluatedMarker,
+  GeneticCombinationAssociation,
+  GeneticCombinationEffectEvidence,
+  GeneticCombinationModel,
   FindingClinicalState,
   FindingInheritanceModel,
   FindingInterpretationClass,
@@ -25,6 +28,7 @@ import type {
 import { normalizeFindingSemantics } from './findingSemantics';
 import { callabilityStateForResult } from './callability';
 import { isCallableGenotype } from './genotype';
+import { reportReferenceId } from './reportReferences';
 import { getLaypersonTranslation, getSimpleFindingCopy } from './layperson';
 import { isVerifiedAssertionStatus } from './reportStatuses';
 import { classifyConditionTopic } from './genomewideConditionDiscovery';
@@ -48,6 +52,7 @@ export interface ConditionEvidenceSummary {
   category: string;
   signal_type: ConditionSignalType;
   diagnostic_capability: ConditionDiagnosticCapability;
+  /** Compatibility field; summaries report insufficient rather than infer risk from marker counts. */
   relative_signal: ConditionRelativeSignal;
   relative_signal_label: string;
   /** Curated denominator; this is not a probability denominator. */
@@ -71,6 +76,8 @@ export interface ConditionEvidenceSummary {
   reference_ids: string[];
   source_ids: string[];
   cross_condition_links?: ConditionCrossLink[];
+  /** Exact, fully callable DNA combination; not a score or individual probability. */
+  genetic_combination?: GeneticCombinationEvidence;
   /** Optional detailed symptom-context resource linked by the condition registry. */
   symptom_context_resource?: string;
   /** True when this summary came from an authored clinical condition label. */
@@ -79,6 +86,18 @@ export interface ConditionEvidenceSummary {
   interpretation_classes?: FindingInterpretationClass[];
   inheritance_models?: FindingInheritanceModel[];
   clinical_states?: FindingClinicalState[];
+}
+
+export interface GeneticCombinationEvidence {
+  model_id: string;
+  model_label: string;
+  model_type: GeneticCombinationModel['model_type'];
+  matched_pattern_label: string;
+  matched_component_labels: string[];
+  locus_count: number;
+  limitations: string[];
+  sources: GeneticCombinationModel['sources'];
+  effect_evidence: GeneticCombinationEffectEvidence[];
 }
 
 export interface ConditionCrossLink {
@@ -217,10 +236,10 @@ const coverageGaps = ((conditionIntegrations.policy as typeof conditionIntegrati
   coverage_gaps?: ConditionCoverageGap[];
 }).coverage_gaps || []) as ConditionCoverageGap[];
 const RELATIVE_SIGNAL_LABELS: Record<ConditionRelativeSignal, string> = {
-  higher: 'Higher relative signal',
-  moderate: 'Moderate relative signal',
-  limited: 'Limited relative signal',
-  insufficient: 'Not enough callable data',
+  higher: 'More panel markers matched',
+  moderate: 'Some panel markers matched',
+  limited: 'Few panel markers matched',
+  insufficient: 'No individualized risk estimate',
 };
 
 const EVIDENCE_LABELS: Record<string, string> = {
@@ -270,31 +289,6 @@ function evidenceRank(marker: EvaluatedMarker): number {
 function evidenceLabel(markers: readonly EvaluatedMarker[]): string {
   const best = markers.reduce((winner, marker) => evidenceRank(marker) > winner ? evidenceRank(marker) : winner, 0);
   return EVIDENCE_LABELS[['', 'E', 'D', 'C', 'B', 'A'][best] || ''] || 'Evidence not classified';
-}
-
-function relativeSignal(
-  matched: number,
-  callable: number,
-  coded: number,
-  markers: readonly EvaluatedMarker[],
-  cap: Exclude<ConditionRelativeSignal, 'insufficient'>,
-): ConditionRelativeSignal {
-  if (matched === 0 || callable === 0 || coded === 0) return 'insufficient';
-  const ratio = matched / coded;
-  const bestEvidence = markers.reduce((winner, marker) => Math.max(winner, evidenceRank(marker)), 0);
-  let value: Exclude<ConditionRelativeSignal, 'insufficient'>;
-  if (bestEvidence >= 5) {
-    value = ratio >= 0.75 ? 'higher' : ratio >= 0.5 ? 'moderate' : 'limited';
-  } else if (bestEvidence >= 4) {
-    value = ratio >= 0.75 ? 'higher' : ratio >= 0.5 ? 'moderate' : 'limited';
-  } else if (bestEvidence >= 3) {
-    value = ratio >= 0.75 ? 'moderate' : 'limited';
-  } else {
-    value = ratio >= 0.5 ? 'moderate' : 'limited';
-  }
-
-  const capRank = { limited: 1, moderate: 2, higher: 3 };
-  return capRank[value] > capRank[cap] ? cap : value;
 }
 
 function directionSummary(markers: readonly EvaluatedMarker[]): string {
@@ -686,7 +680,10 @@ function summaryFromDefinition(
   const rsids = uniqueStrings(aligned.map((source) => source.marker.rsid));
   const links = uniqueStrings(aligned.map((source) => source.marker.link_id));
   const refs = uniqueStrings(aligned.flatMap((source) => source.marker.reference_ids || []));
-  const signal = relativeSignal(aligned.length, called.length, definition.marker_ids.length, evidenceMarkers, definition.max_relative_signal);
+  // The panel definitions do not contain a validated, weighted risk model.
+  // Preserve marker counts as coverage metadata, but never turn the fraction
+  // of matched markers into a personal risk tier.
+  const signal: ConditionRelativeSignal = 'insufficient';
 
   return {
     id: definition.id,
@@ -726,6 +723,177 @@ function summaryFromDefinition(
   };
 }
 
+function geneticCombinationSummaries(sources: readonly SourceMarker[]): ConditionEvidenceSummary[] {
+  const models = new Map<string, GeneticCombinationModel | null>();
+  for (const { marker } of sources) {
+    for (const model of marker.genetic_models || []) {
+      if (!model?.id
+        || model.reportability !== 'reportable_population_association'
+        || !['haplotype_diplotype', 'multi_variant_pattern'].includes(model.model_type)) continue;
+      const existing = models.get(model.id);
+      if (existing === undefined) models.set(model.id, model);
+      else if (JSON.stringify(existing) !== JSON.stringify(model)) models.set(model.id, null);
+    }
+  }
+
+  const results: ConditionEvidenceSummary[] = [];
+  for (const [modelId, model] of models) {
+    if (!model || model.members.length < 2) continue;
+    const memberCalls = new Map<string, SourceMarker[]>();
+    let complete = true;
+    for (const member of model.members) {
+      const rsid = normalize(member.rsid);
+      const candidates = sources.filter(({ marker }) =>
+        normalize(marker.rsid) === rsid
+          && normalize(marker.gene) === normalize(member.gene)
+          && normalize(marker.effect_allele) === normalize(member.effect_allele)
+          && knownCall(marker)
+          && marker.interpretation_allowed
+          && typeof marker.effect_count === 'number'
+          && Number.isInteger(marker.effect_count)
+          && marker.effect_count >= 0
+          && marker.effect_count <= 2
+          && (marker.orientation_state === 'verified' || marker.orientation_state === 'not_required'),
+      );
+      const counts = new Set(candidates.map(({ marker }) => marker.effect_count));
+      if (candidates.length === 0 || counts.size !== 1) {
+        complete = false;
+        break;
+      }
+      memberCalls.set(rsid, candidates);
+    }
+    if (!complete) continue;
+
+    const observedCopies = new Map(
+      model.members.map((member) => [
+        normalize(member.rsid),
+        memberCalls.get(normalize(member.rsid))?.[0]?.marker.effect_count as number,
+      ]),
+    );
+    let matchedPatternLabel = '';
+    let matchedComponentLabels: string[] = [];
+    let matchedHaplotypeIds: string[] = [];
+    let matchedGenotypePatternId: string | undefined;
+    let associationMatches: (association: GeneticCombinationAssociation) => boolean = () => false;
+    if (model.model_type === 'haplotype_diplotype') {
+      const haplotypes = model.haplotypes || [];
+      if (haplotypes.length < 2) continue;
+      const possibleDiplotypes: Array<[typeof haplotypes[number], typeof haplotypes[number]]> = [];
+      for (let left = 0; left < haplotypes.length; left += 1) {
+        for (let right = left; right < haplotypes.length; right += 1) {
+          const first = haplotypes[left];
+          const second = haplotypes[right];
+          const matches = model.members.every((member) => {
+            const rsid = normalize(member.rsid);
+            const firstCopies = first.effect_allele_copies[rsid];
+            const secondCopies = second.effect_allele_copies[rsid];
+            return (firstCopies === 0 || firstCopies === 1)
+              && (secondCopies === 0 || secondCopies === 1)
+              && firstCopies + secondCopies === observedCopies.get(rsid);
+          });
+          if (matches) possibleDiplotypes.push([first, second]);
+        }
+      }
+      // Unknown or multiply explainable phase is not a result. Never guess.
+      if (possibleDiplotypes.length !== 1) continue;
+      const [first, second] = possibleDiplotypes[0];
+      const matchedHaplotypes = [first, second];
+      matchedHaplotypeIds = matchedHaplotypes.map((haplotype) => haplotype.id).sort();
+      matchedComponentLabels = [...matchedHaplotypes]
+        .sort((left, right) => haplotypes.indexOf(left) - haplotypes.indexOf(right))
+        .map((haplotype) => haplotype.label);
+      matchedPatternLabel = matchedComponentLabels.join('/');
+      associationMatches = (association) => {
+        const copies = matchedHaplotypes.filter((haplotype) => haplotype.id === association.haplotype_id).length;
+        return copies >= (association.minimum_haplotype_copies || 1);
+      };
+    } else if (model.model_type === 'multi_variant_pattern') {
+      const patterns = model.genotype_patterns || [];
+      const matchingPatterns = patterns.filter((pattern) => model.members.every((member) => {
+        const rsid = normalize(member.rsid);
+        const count = pattern.effect_allele_copies[rsid];
+        return typeof count === 'number'
+          && Number.isInteger(count)
+          && count >= 0
+          && count <= 2
+          && count === observedCopies.get(rsid);
+      }));
+      if (matchingPatterns.length !== 1) continue;
+      const pattern = matchingPatterns[0];
+      matchedGenotypePatternId = pattern.id;
+      matchedPatternLabel = pattern.label;
+      matchedComponentLabels = model.members.map((member) => `${member.gene} ${member.rsid}`);
+      associationMatches = (association) => association.pattern_id === pattern.id;
+    } else {
+      continue;
+    }
+    const matchedSources = model.members.flatMap((member) => memberCalls.get(normalize(member.rsid)) || []);
+    const matchedMarkers = matchedSources.map((source) => source.marker);
+    const rsids = uniqueStrings(model.members.map((member) => member.rsid));
+    const genes = uniqueStrings(model.members.map((member) => member.gene));
+    const markerLinks = uniqueStrings(matchedMarkers.map((marker) => marker.link_id));
+    const references = uniqueStrings([
+      ...matchedMarkers.flatMap((marker) => marker.reference_ids || []),
+      ...model.sources.map((source) => reportReferenceId(source)),
+    ]);
+
+    for (const association of model.associations) {
+      if (!associationMatches(association)) continue;
+      const effectEvidence = (association.effect_evidence || []).filter((evidence) => {
+        if (model.model_type === 'haplotype_diplotype') {
+          const evidenceHaplotypes = evidence.haplotype_ids;
+          return Array.isArray(evidenceHaplotypes)
+            && evidenceHaplotypes.length === 2
+            && [...evidenceHaplotypes].sort().join('|') === matchedHaplotypeIds.join('|');
+        }
+        return evidence.pattern_id === matchedGenotypePatternId;
+      });
+      const direction = association.direction === 'higher_population_association'
+        ? 'Higher population-level association; no individual probability calculated'
+        : association.direction === 'lower_population_association'
+          ? 'Lower population-level association; no individual probability calculated'
+          : 'Population context; no individual probability calculated';
+      results.push({
+        id: association.id,
+        label: association.condition,
+        category: 'genetic_combination',
+        signal_type: 'susceptibility_context',
+        diagnostic_capability: 'not_diagnostic',
+        relative_signal: 'insufficient',
+        relative_signal_label: RELATIVE_SIGNAL_LABELS.insufficient,
+        coded_indicator_count: model.members.length,
+        callable_indicator_count: model.members.length,
+        matched_indicator_count: model.members.length,
+        available_indicator_count: model.members.length,
+        non_aligned_indicator_count: 0,
+        plain_meaning: association.summary,
+        clinical_route: model.clinical_route,
+        evidence_label: 'Source-backed genotype combination; population association',
+        direction_summary: direction,
+        genes,
+        rsids,
+        matched_marker_ids: rsids,
+        matched_marker_link_ids: markerLinks,
+        reference_ids: references,
+        source_ids: [],
+        genetic_combination: {
+          model_id: model.id,
+          model_label: model.label,
+          model_type: model.model_type,
+          matched_pattern_label: matchedPatternLabel,
+          matched_component_labels: matchedComponentLabels,
+          locus_count: model.members.length,
+          limitations: [...model.limitations],
+          sources: [...model.sources],
+          effect_evidence: effectEvidence,
+        },
+        authored_condition: false,
+      });
+    }
+  }
+  return results;
+}
+
 function authoredConditionSummaries(sources: readonly SourceMarker[]): ConditionEvidenceSummary[] {
   const groups = new Map<string, SourceMarker[]>();
   for (const source of dedupeSources(sources)) {
@@ -758,7 +926,8 @@ function authoredConditionSummaries(sources: readonly SourceMarker[]): Condition
     const coded = members.length;
     const matched = aligned.length;
     const refs = uniqueStrings(members.flatMap((source) => source.marker.reference_ids || []));
-    const signal = relativeSignal(matched, called.length, coded, evidenceMarkers, hasClinicalVariant ? 'higher' : 'moderate');
+    // A count of matching annotations is not a calibrated disease-risk model.
+    const signal: ConditionRelativeSignal = 'insufficient';
     return [{
       id: `authored-${normalize(label).replace(/[^a-z0-9]+/g, '-')}`,
       label,
@@ -790,7 +959,7 @@ function authoredConditionSummaries(sources: readonly SourceMarker[]): Condition
   });
 }
 
-/** Build named potential-condition and health-pattern summaries for a report. */
+/** Build condition-linked marker coverage summaries without a disease-risk score. */
 export function buildConditionEvidenceSummaries(
   report: Pick<GeneratedReport, 'sections'>,
 ): ConditionEvidenceSummary[] {
@@ -799,7 +968,12 @@ export function buildConditionEvidenceSummaries(
     for (const marker of section.markers || []) sources.push({ marker, sectionName: section.name });
   }
 
+  // Research-context definitions are population-level study sets, not
+  // personalized condition evidence. A count of matched loci is not a PRS,
+  // calibrated risk estimate, or diagnostic signal, so keep these in the
+  // research/discovery surfaces rather than reports, exports, or AI handoffs.
   const summaries = definitions.flatMap((definition) => {
+    if (definition.signal_type === 'research_context') return [];
     const targetIds = new Set(definition.marker_ids.map(normalize));
     return summaryFromDefinition(
       definition,
@@ -807,8 +981,13 @@ export function buildConditionEvidenceSummaries(
     ) || [];
   });
   const authored = authoredConditionSummaries(sources);
+  const combinations = geneticCombinationSummaries(sources);
   const seen = new Set(summaries.map((summary) => summary.label.toLowerCase()));
-  return [...summaries, ...authored.filter((summary) => !seen.has(summary.label.toLowerCase()))]
+  return [
+    ...summaries,
+    ...authored.filter((summary) => !seen.has(summary.label.toLowerCase())),
+    ...combinations,
+  ]
     .sort((left, right) => {
       const signalOrder = { higher: 0, moderate: 1, limited: 2, insufficient: 3 };
       return signalOrder[left.relative_signal] - signalOrder[right.relative_signal]
@@ -829,7 +1008,9 @@ export function buildConditionCoverageSummaries(
     for (const marker of section.markers || []) sources.push({ marker, sectionName: section.name });
   }
 
-  return definitions.map((definition) => {
+  // Population research routes are general research, not personal condition
+  // coverage. Never turn their marker-count fraction into a user-facing result.
+  return definitions.filter((definition) => definition.signal_type !== 'research_context').map((definition) => {
     const targetIds = new Set(definition.marker_ids.map(normalize));
     const byIndicator = new Map<string, SourceMarker[]>();
     for (const source of sources) {

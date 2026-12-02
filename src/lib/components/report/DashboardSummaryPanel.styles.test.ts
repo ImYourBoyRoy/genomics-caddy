@@ -39,17 +39,12 @@ describe('DashboardSummaryPanel semantic styling', () => {
     expect(source).toContain('.catalog-associations-summary:focus-visible');
   });
 
-  it('shows BPD-adjacent symptom context as a matched-pathway crosswalk', () => {
-    expect(source).toContain('buildBpdSymptomContext(report)');
-    expect(source).toContain('bpdSymptomContext.display.title');
-    expect(source).toContain('bpdSymptomContext.display.pathway_title');
-    expect(source).toContain('bpdSymptomContext.display.boundary');
-    expect(source).toContain('bpdConditionEvidence');
-    expect(source).toContain('BPD_SYMPTOM_RESEARCH_CONTEXT_ID');
-    expect(source).toContain('Pathway context only:');
-    expect(source).toContain('bpdResearchSources');
-    expect(styleBlock).toContain('.bpd-symptom-context-match-note');
-    expect(styleBlock).toContain('.bpd-symptom-context-grid');
+  it('does not present population GWAS overlap as a personal mood or BPD risk', () => {
+    expect(source).not.toContain('Published research at your loci');
+    expect(source).not.toContain('Potential BPD-adjacent symptom patterns');
+    expect(source).not.toContain('bpdStudyLocusCountLabel');
+    expect(source).not.toContain('potential symptom domains');
+    expect(source).toContain('Other database links for curated markers');
   });
 
   it('keeps repeated guidance boundaries compact and keeps personal context out of the report', () => {
@@ -333,12 +328,18 @@ describe('DashboardSummaryPanel semantic styling', () => {
     expect(labCard).toContain('max-width: 100%;');
   });
 
-  it('shows condition-level DNA evidence as a compact, count-based review surface', () => {
+  it('shows condition-linked DNA findings without treating panel coverage as risk', () => {
     const conditionGrid = styleBlock.match(/\.condition-evidence-grid \{[\s\S]*?\n  \}/)?.[0] ?? '';
 
-    expect(source).toContain('Potential health patterns');
-    expect(source).toContain('conditionCountLabel(summary)');
-    expect(source).toContain('Counts show how many curated indicators matched in this report.');
+    expect(source).toContain('Condition-linked DNA findings');
+    expect(source).toContain('conditionMatchLabel(summary)');
+    expect(source).toContain('not diagnoses or personal disease probabilities');
+    expect(source).toContain('Matched markers alone do not establish a condition or estimate personal risk');
+    expect(source).not.toContain('matched_indicator_count');
+    expect(source).not.toContain('coded_indicator_count');
+    expect(source).not.toContain('callable_indicator_count');
+    expect(source).not.toContain('relative_signal_label');
+    expect(source).not.toContain('data-signal={conditionTone(summary)}');
     expect(source).toContain('conditionDiagnosticCapabilityLabel');
     expect(conditionGrid).toContain('grid-template-columns: repeat(3, minmax(0, 1fr));');
     expect(source).toContain('.condition-evidence-grid {\n      grid-template-columns: repeat(2, minmax(0, 1fr));');
@@ -356,14 +357,12 @@ describe('DashboardSummaryPanel semantic styling', () => {
     expect(styleBlock).not.toContain('.catalog-associations-list {\n    display: grid;\n    grid-template-columns:');
   });
 
-  it('shows the brain and mood block only when it has research links, without disclaimer walls', () => {
-    expect(source).toContain('hasNeuropsychSection && brainMoodCatalogAssociations.length > 0');
-    expect(source).toContain('catalogAssociationsForTopic(plan.catalogAssociations, \'neuropsych\')');
-    expect(source).not.toContain('No psychiatric score calculated');
-    expect(source).not.toContain('not diagnoses or personal risk estimates');
-    expect(source).toContain('call or text 988');
-    expect(styleBlock).toContain('.brain-mood-context-grid {');
-    expect(styleBlock).toContain('grid-template-columns: 1fr;');
+  it('keeps population mood GWAS out of the personalized report', () => {
+    expect(source).not.toContain('hasNeuropsychSection && brainMoodCatalogAssociations.length > 0');
+    expect(source).not.toContain('Published research at your loci');
+    expect(source).not.toContain('bpd-symptom-context');
+    expect(source).toContain('<details class="catalog-associations summary-card card">');
+    expect(source).toContain('Other database links for curated markers');
   });
 
   it('uses the available desktop report pane without exceeding the shared surface cap', () => {

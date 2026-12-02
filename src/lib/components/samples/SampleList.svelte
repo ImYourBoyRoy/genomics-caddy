@@ -1,13 +1,14 @@
 <!-- ./src/lib/components/samples/SampleList.svelte -->
 <script lang="ts">
   import type { GenomeSample } from '../../types/genomics';
-  import { formatDisplaySex } from '../../utils/uiLabels';
+  import { formatProfileSexLabel } from '../../utils/uiLabels';
+  import type { BiologicalSexOverride } from '../../utils/profileContext';
 
   /*
   Module Docstring:
   Purpose: Displays a list of active imported genomic profiles.
   Responsibilities:
-  - Render list items containing sample name and concise chromosome-call context.
+  - Render list items containing sample name and the profile's sex context.
   - Highlight the currently active profile.
   - Expose select and delete event bindings.
   Key Inputs: samples, selectedSample, onSelectSample, onDeleteSample.
@@ -17,30 +18,36 @@
 
   interface Props {
     samples: GenomeSample[];
+    profileSexOverrides: Record<number, BiologicalSexOverride>;
     selectedSample: GenomeSample | null;
     disabled?: boolean;
     disabledReason?: string;
     selectionDisabled?: boolean;
     selectionDisabledReason?: string;
     onSelectSample: (sample: GenomeSample) => void;
-    onOpenChromosomeContext: (sample: GenomeSample) => void;
+    onOpenSexEditor: (sample: GenomeSample) => void;
     onDeleteSample: (id: number) => void;
   }
 
   let {
     samples,
+    profileSexOverrides,
     selectedSample,
     disabled = false,
     disabledReason = 'Profile actions are temporarily unavailable.',
     selectionDisabled = false,
     selectionDisabledReason = disabledReason,
     onSelectSample,
-    onOpenChromosomeContext,
+    onOpenSexEditor,
     onDeleteSample
   }: Props = $props();
 
-  function sexSymbol(value: string): string {
-    const label = formatDisplaySex(value, '');
+  function profileSex(sample: GenomeSample): string {
+    return formatProfileSexLabel(sample.genetic_sex, profileSexOverrides[sample.id]);
+  }
+
+  function sexSymbol(sample: GenomeSample): string {
+    const label = profileSex(sample);
     return label === 'Female' ? '♀' : label === 'Male' ? '♂' : '•';
   }
 </script>
@@ -64,11 +71,11 @@
               type="button"
               class="sample-sex-indicator"
               disabled={disabled || selectionDisabled}
-              aria-label={`Change sex for ${s.name}: ${formatDisplaySex(s.genetic_sex, '')}`}
-              title={disabled ? disabledReason : selectionDisabled ? selectionDisabledReason : `Change sex for ${s.name}`}
-              onclick={() => onOpenChromosomeContext(s)}
+              aria-label={`Sex for ${s.name}: ${profileSex(s)}. Edit profile sex.`}
+              title={disabled ? disabledReason : selectionDisabled ? selectionDisabledReason : `Edit profile sex for ${s.name}`}
+              onclick={() => onOpenSexEditor(s)}
             >
-              <span class="sample-sex-symbol">{sexSymbol(s.genetic_sex)}</span>
+              <span class="sample-sex-symbol">{sexSymbol(s)}</span>
             </button>
             <button
               type="button"

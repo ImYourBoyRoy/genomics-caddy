@@ -55,7 +55,7 @@
   import { resolveInitialOllamaUrl } from "#lib/utils/ollamaSettings.js";
   import { installAgentUiBridge } from "#lib/utils/agentUiBridge.js";
   import { installDesktopContextMenu } from "#lib/utils/desktopContextMenu.js";
-  import { formatDisplaySex, formatGeneticSexLabel } from "#lib/utils/uiLabels.js";
+  import { formatGeneticSexLabel, formatProfileSexLabel } from "#lib/utils/uiLabels.js";
   import {
     hasSeenReproductiveContextPrompt,
     markReproductiveContextPromptSeen,
@@ -71,13 +71,14 @@
   import type { GenomeSample, AppPaths, AppBootstrapStatus, GeneratedReport, NormalizedReport, DbSnpRecord, GenomeImportPreview, ReportGenerationProgress } from "#lib/types/genomics.js";
   import type { ResourceSyncTelemetry } from "#lib/utils/resourceSyncTelemetry.js";
   import { REFERENCE_CATALOG_IDS } from "#lib/utils/primaryCatalogs.js";
+  import { countFreshInstalledUpdates } from "#lib/utils/offlineUpdates.js";
   import type { VariantNavTarget } from "#lib/constants/traitCategories.js";
   import {
     EMPTY_PROFILE_CONTEXT,
     loadProfileContext,
     saveProfileContext,
+    type BiologicalSexOverride,
     type ProfileContext,
-    type ReproductiveAnatomy,
   } from "#lib/utils/profileContext.js";
   import {
     importPhaseForProgress,
@@ -88,6 +89,7 @@
 
   // State Runes (Svelte 5)
   let samples = $state<GenomeSample[]>([]);
+  let profileSexOverrides = $state<Record<number, BiologicalSexOverride>>({});
   let selectedSample = $state<GenomeSample | null>(null);
   let profileContext = $state<ProfileContext>({
     ...EMPTY_PROFILE_CONTEXT,
@@ -359,69 +361,86 @@ function selectTab(tab: string) {
   let activeSampleId = $state<number | null>(null);
   let offlineStatusForWelcome = $state<import("#lib/types/research.js").OfflineUpdateCheck | null>(null);
   let offlineStatusFreshForWelcome = $state(false);
-  let missingReferenceCatalogCount = $derived.by(() => {
+  let referenceCatalogSetup = $derived.by(() => {
     const status = offlineStatusForWelcome;
     if (!status) return null;
     const assets = new Map(status.tiers.flatMap((tier) => tier.assets).map((asset) => [asset.asset_id, asset]));
-    return REFERENCE_CATALOG_IDS.filter((id) => {
+    let notDownloaded = 0;
+    let notIndexed = 0;
+    for (const id of REFERENCE_CATALOG_IDS) {
       const asset = assets.get(id);
-      return !asset?.local_present || asset.row_count <= 0;
-    }).length;
+      if (!asset?.local_present) notDownloaded += 1;
+      else if (asset.row_count <= 0) notIndexed += 1;
+    }
+    return { notDownloaded, notIndexed, needsAttention: notDownloaded + notIndexed };
   });
+  let missingReferenceCatalogCount = $derived(referenceCatalogSetup?.needsAttention ?? null);
+  let availableReferenceCatalogUpdates = $derived(
+    countFreshInstalledUpdates(offlineStatusForWelcome, offlineStatusFreshForWelcome, REFERENCE_CATALOG_IDS),
+  );
   let sidebarApi = $state<{
     syncAllMissing: () => Promise<void>;
+    openSettings: () => void;
   } | null>(null);
 
-  const SEX_DIALOG_TITLE = "Sex";
-  const ANATOMY_CHOICES: readonly ReproductiveAnatomy[] = ["female", "male", "other"];
-  const USE_DNA_CHOICE = "use-dna";
+  const SEX_DIALOG_TITLE = "Profile sex";
+  const USE_DNA_RESULT_CHOICE = "use-dna-result";
 
-  let headerDisplaySex = $derived(
-    formatDisplaySex(selectedSample?.genetic_sex, profileContext.reproductiveAnatomy),
+  let headerSexOverride = $derived(
+    selectedSample
+      ? profileSexOverrides[selectedSample.id] ?? (
+          loadedProfileContextKey === String(selectedSample.id) ? profileContext.biologicalSexOverride : ""
+        )
+      : "",
   );
-  let headerSexIsUserSet = $derived(profileContext.reproductiveAnatomy !== "");
+  let headerProfileSex = $derived(formatProfileSexLabel(selectedSample?.genetic_sex, headerSexOverride));
+  let headerProfileSexIsManual = $derived(headerSexOverride !== "");
+
+  $effect(() => {
+    const next: Record<number, BiologicalSexOverride> = {};
+    for (const sample of samples) {
+      const context = loadProfileContext(sample.id);
+      next[sample.id] = context.biologicalSexOverride;
+    }
+    profileSexOverrides = next;
+  });
 
   function sexDialogMessage(sample: GenomeSample): string {
-    const pattern = formatGeneticSexLabel(sample.genetic_sex);
-    const dnaLine = pattern === "Female-like" || pattern === "Male-like"
-      ? `DNA shows a ${pattern.replace("-like", "").toLowerCase()} chromosome pattern.`
-      : "DNA could not determine a clear chromosome pattern.";
-    return `${dnaLine}\n\nWhich reproductive organs does your body have by default? This tailors reproductive and hormone sections.`;
+    const dnaSex = formatGeneticSexLabel(sample.genetic_sex);
+    return `DNA result: ${dnaSex}. The app estimates sex from the available sex-chromosome calls. Choose Male or Female if that result is wrong for this profile. Your choice changes the profile sex context and related suggestion ordering; it does not alter the DNA calls. Choose Use DNA result to clear your correction.`;
   }
 
-  function saveReproductiveAnatomy(sample: GenomeSample, anatomy: ReproductiveAnatomy): void {
-    const next = { ...loadProfileContext(sample.id), reproductiveAnatomy: anatomy };
+  function saveBiologicalSexOverride(sample: GenomeSample, override: BiologicalSexOverride): void {
+    const next = { ...loadProfileContext(sample.id), biologicalSexOverride: override };
     saveProfileContext(sample.id, next);
+    profileSexOverrides = { ...profileSexOverrides, [sample.id]: override };
     if (selectedSample?.id === sample.id) profileContext = loadProfileContext(sample.id);
   }
 
-  function openChromosomeContextDialog(sample: GenomeSample): void {
+  function openSexDialog(sample: GenomeSample): void {
     markReproductiveContextPromptSeen(sample.id);
-    const current = loadProfileContext(sample.id).reproductiveAnatomy;
+    const current = loadProfileContext(sample.id).biologicalSexOverride;
     dialogStore.choice(
       sexDialogMessage(sample),
       [
-        { id: "female", label: "Female organs", variant: current === "female" ? "accent" : "secondary" },
-        { id: "male", label: "Male organs", variant: current === "male" ? "accent" : "secondary" },
-        { id: "other", label: "Other / prefer not to say", variant: current === "other" ? "accent" : "secondary" },
-        { id: USE_DNA_CHOICE, label: "Use DNA result", variant: current === "" ? "accent" : "secondary" },
+        { id: "male", label: "Male", variant: current === "male" ? "accent" : "secondary" },
+        { id: "female", label: "Female", variant: current === "female" ? "accent" : "secondary" },
+        { id: USE_DNA_RESULT_CHOICE, label: "Use DNA result", variant: current === "" ? "accent" : "secondary" },
       ],
       (choice) => {
-        if (choice === USE_DNA_CHOICE) saveReproductiveAnatomy(sample, "");
-        else if (ANATOMY_CHOICES.includes(choice as ReproductiveAnatomy)) {
-          saveReproductiveAnatomy(sample, choice as ReproductiveAnatomy);
-        }
+        if (choice === USE_DNA_RESULT_CHOICE) saveBiologicalSexOverride(sample, "");
+        else if (choice === "male" || choice === "female") saveBiologicalSexOverride(sample, choice);
       },
       SEX_DIALOG_TITLE,
     );
   }
 
-  function maybeOfferInconclusiveContext(sample: GenomeSample, reportReady: boolean): void {
+  function maybeOfferUnknownSexSelection(sample: GenomeSample, reportReady: boolean): void {
     const saved = loadProfileContext(sample.id);
     if (
       !reportReady ||
-      formatDisplaySex(sample.genetic_sex, saved.reproductiveAnatomy) !== "Unknown" ||
-      saved.reproductiveAnatomy !== "" ||
+      formatProfileSexLabel(sample.genetic_sex, saved.biologicalSexOverride) !== "Unknown" ||
+      saved.biologicalSexOverride !== "" ||
       hasSeenReproductiveContextPrompt(sample.id) ||
       dialogStore.state.show
     ) return;
@@ -429,7 +448,7 @@ function selectTab(tab: string) {
     markReproductiveContextPromptSeen(sample.id);
     setTimeout(() => {
       if (selectedSample?.id === sample.id && !dialogStore.state.show) {
-        openChromosomeContextDialog(sample);
+        openSexDialog(sample);
       }
     }, 0);
   }
@@ -677,7 +696,7 @@ function selectTab(tab: string) {
       }
     }
     isBootstrapping = false;
-    if (pendingSample) maybeOfferInconclusiveContext(pendingSample, generatedReport != null);
+    if (pendingSample) maybeOfferUnknownSexSelection(pendingSample, generatedReport != null);
   }
 
   async function refreshChainStatus() {
@@ -703,7 +722,7 @@ function selectTab(tab: string) {
     );
     if (isChainDownloaded && selectedSample) {
       await warmReport(selectedSample.id);
-      maybeOfferInconclusiveContext(selectedSample, generatedReport != null);
+      maybeOfferUnknownSexSelection(selectedSample, generatedReport != null);
     }
   }
 
@@ -722,7 +741,7 @@ function selectTab(tab: string) {
       generatedReport: null,
       warmReportFn: (id) => warmReport(id),
     });
-    maybeOfferInconclusiveContext(sample, generatedReport != null);
+    maybeOfferUnknownSexSelection(sample, generatedReport != null);
   }
 
   /** Sidebar clicks on the already-open profile must not restart report generation. */
@@ -731,10 +750,10 @@ function selectTab(tab: string) {
     await selectSample(sample);
   }
 
-  async function openSampleChromosomeContext(sample: GenomeSample): Promise<void> {
+  async function openSampleSexEditor(sample: GenomeSample): Promise<void> {
     if (!isChainDownloaded) return;
     if (selectedSample?.id !== sample.id) await selectSample(sample);
-    openChromosomeContextDialog(sample);
+    openSexDialog(sample);
   }
 
   async function browseFile() {
@@ -950,7 +969,8 @@ function selectTab(tab: string) {
       onBrowseFile={browseFile}
       onImportGenome={importGenome}
       onSelectSample={selectSampleFromList}
-      onOpenChromosomeContext={openSampleChromosomeContext}
+      {profileSexOverrides}
+      onOpenSexEditor={openSampleSexEditor}
       onDeleteSample={deleteSample}
       onOpenConnections={() => selectTab("connections")}
       onResourcesUpdated={async () => {
@@ -1007,6 +1027,7 @@ function selectTab(tab: string) {
             {runtimeAvailable}
             onImportGenome={handleWelcomeImport}
             onDownloadDatabases={handleWelcomeDownloadDatabases}
+            onOpenSettings={() => sidebarApi?.openSettings()}
             onDownloadChain={downloadChain}
             onOpenHelp={() => activeTab = "help"}
           />
@@ -1035,11 +1056,31 @@ function selectTab(tab: string) {
         {#if missingReferenceCatalogCount !== null && missingReferenceCatalogCount > 0}
           <section class="catalog-reminder" role="status" aria-live="polite">
             <div>
-              <strong>{missingReferenceCatalogCount} of {REFERENCE_CATALOG_IDS.length} reference catalogs still need to be installed</strong>
-              <p>These catalogs add ClinVar, GWAS, ClinPGx, ClinGen, MANE, and dbSNP results. DNA stays local while the catalogs download.</p>
+              <strong>{missingReferenceCatalogCount} of {REFERENCE_CATALOG_IDS.length} reference catalogs need setup</strong>
+              <p>{#if referenceCatalogSetup?.notDownloaded}{referenceCatalogSetup.notDownloaded} not downloaded.{/if}{#if (referenceCatalogSetup?.notDownloaded ?? 0) > 0 && (referenceCatalogSetup?.notIndexed ?? 0) > 0}{' '}{/if}{#if referenceCatalogSetup?.notIndexed}{referenceCatalogSetup.notIndexed} downloaded but not indexed.{/if}{' '}Ready catalogs add ClinVar, GWAS, ClinPGx, ClinGen, MANE, and dbSNP results. DNA stays local during catalog downloads.</p>
             </div>
-            <button type="button" class="btn btn-secondary btn-sm" disabled={!runtimeAvailable || isResourceSyncing} onclick={handleWelcomeDownloadDatabases}>
-              {isResourceSyncing ? 'Downloading…' : 'Download missing catalogs'}
+            <div class="catalog-reminder-actions">
+              {#if (referenceCatalogSetup?.notDownloaded ?? 0) > 0}
+                <button type="button" class="btn btn-secondary btn-sm" disabled={!runtimeAvailable || isResourceSyncing} onclick={handleWelcomeDownloadDatabases}>
+                  {isResourceSyncing ? 'Downloading…' : 'Download missing catalogs'}
+                </button>
+              {/if}
+              {#if (referenceCatalogSetup?.notIndexed ?? 0) > 0}
+                <button type="button" class="btn btn-secondary btn-sm" disabled={!runtimeAvailable} onclick={() => sidebarApi?.openSettings()}>
+                  Review indexing
+                </button>
+              {/if}
+            </div>
+          </section>
+        {/if}
+        {#if availableReferenceCatalogUpdates > 0}
+          <section class="catalog-reminder catalog-update-reminder" role="status" aria-live="polite">
+            <div>
+              <strong>{availableReferenceCatalogUpdates} newer reference catalog {availableReferenceCatalogUpdates === 1 ? 'version is' : 'versions are'} available</strong>
+              <p>The app checks for catalog changes at launch, periodically, and after network access returns. Your installed local data stays available until you choose to update it.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" disabled={!runtimeAvailable} onclick={() => sidebarApi?.openSettings()}>
+              Review catalog updates
             </button>
           </section>
         {/if}
@@ -1049,19 +1090,19 @@ function selectTab(tab: string) {
               <h2>Profile: {selectedSample.name}</h2>
               <div class="sex-summary">
                 <span class="sex-summary-value">
-                  Sex: <strong>{headerDisplaySex}</strong>
-                  {#if headerSexIsUserSet}<span class="sex-summary-source">set by you</span>{/if}
+                  Sex: <strong>{headerProfileSex}</strong>
+                  <span class="sex-summary-source">{headerProfileSexIsManual ? "set by you" : "from DNA"}</span>
                 </span>
                 <button
                   type="button"
                   class="btn btn-secondary btn-sm sex-change-btn"
                   aria-haspopup="dialog"
-                  aria-label="Change sex and reproductive organs"
+                  aria-label="Edit profile sex"
                   onclick={() => {
-                    if (selectedSample) openChromosomeContextDialog(selectedSample);
+                    if (selectedSample) openSexDialog(selectedSample);
                   }}
                 >
-                  ✎ Change
+                  ✎ Edit sex
                 </button>
               </div>
             </div>
@@ -1341,6 +1382,14 @@ function selectTab(tab: string) {
     gap: 1rem;
   }
 
+  .catalog-reminder-actions {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+
   .catalog-reminder strong,
   .liftover-required-state h2 {
     color: var(--text-primary);
@@ -1392,10 +1441,15 @@ function selectTab(tab: string) {
       align-items: stretch;
       flex-direction: column;
     }
+
+    .catalog-reminder-actions {
+      justify-content: flex-start;
+    }
   }
 
   .sex-summary {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
     color: var(--text-secondary);

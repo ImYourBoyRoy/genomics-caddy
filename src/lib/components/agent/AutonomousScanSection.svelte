@@ -22,6 +22,7 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
     buildCatalogCategories,
     catalogMarkerCategories,
     defaultCatalogCategorySelection,
+    isQueryableCatalogRsid,
     selectedCatalogCategoryIds
   } from "../../utils/catalogCategoryRouting";
   import catalogData from "../../marker-packs/discovery_catalog.json";
@@ -84,7 +85,8 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
     try {
       const activeCatalogCategories = selectedCatalogCategoryIds(categories, selectedCategories);
       const catalogMarkers = catalogData.markers.filter(m =>
-        catalogMarkerCategories(m).some(category => activeCatalogCategories.has(category))
+        isQueryableCatalogRsid(m.rsid)
+        && catalogMarkerCategories(m).some(category => activeCatalogCategories.has(category))
       );
       const rsids = catalogMarkers.map(m => m.rsid);
       totalToScan = rsids.length;
@@ -273,7 +275,7 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
   <div class="category-filters-container">
     <span class="label-header">Filter Catalog Categories</span>
     <p class="input-hint">
-      {categories.length} catalog domains · {categories.reduce((total, category) => total + category.count, 0)} research entries. Select all or focus the scan to a smaller area.
+      {categories.length} catalog domains · {categories.reduce((total, category) => total + category.count, 0)} rsID-queryable research entries. Select all or focus the scan to a smaller area.
     </p>
     <div class="categories-grid">
       {#each categories as cat}

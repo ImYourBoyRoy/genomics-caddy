@@ -89,7 +89,7 @@ describe('VariantCard enrichment surface', () => {
 
   it('keeps the Simple card from repeating its direction label', () => {
     expect(source).toContain('{#if marker.effect_direction && viewMode !== \'simple\'}');
-    expect(source).toContain('<EffectDirectionBadge direction={marker.effect_direction} />');
+    expect(source).toContain('<EffectDirectionBadge direction={reportEffectDirection} />');
   });
 
   it('explains non-callable results on the Simple surface without exposing raw DNA', () => {
@@ -98,10 +98,12 @@ describe('VariantCard enrichment surface', () => {
     expect(source).toContain('role="note"');
   });
 
-  it('provides a compact plain-language Details disclosure before technical data', () => {
+  it('provides a compact marker-specific interpretation before technical data', () => {
     expect(source).toContain('<details class="simple-details">');
-    expect(source).toContain('<summary>Details</summary>');
-    expect(source).toContain('<p>{laypersonTranslation.simpleImpact}</p>');
+    expect(source).toContain('<summary>Marker-specific interpretation</summary>');
+    expect(source).toContain('marker.interpretation_allowed && hasCallableGenotype && marker.interpretation?.trim()');
+    expect(source).toContain('direction is not established here');
+    expect(source).toContain('cannot assign a higher or lower direction');
     expect(source).not.toContain('<summary>Why this is shown</summary>');
   });
 

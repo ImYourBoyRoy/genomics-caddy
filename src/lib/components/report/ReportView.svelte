@@ -37,6 +37,7 @@
     type ReportFocus,
   } from '../../utils/reportOverview';
   import { getRuntimeAppVersion } from '../../utils/appVersion';
+  import { formatGeneticSexLabel, formatProfileSexLabel } from '../../utils/uiLabels';
 
   /*
   Module Docstring:
@@ -482,8 +483,16 @@
         exported_at: new Date().toISOString(),
         sample: {
           name: selectedSample.name,
-          chromosome_call_context: selectedSample.genetic_sex,
+          chromosome_call_context: formatGeneticSexLabel(selectedSample.genetic_sex),
           genetic_sex: selectedSample.genetic_sex,
+          ...(profileContext?.biologicalSexOverride
+            ? {
+                profile_sex: {
+                  value: formatProfileSexLabel(selectedSample.genetic_sex, profileContext.biologicalSexOverride),
+                  source: 'user_set_override',
+                },
+              }
+            : {}),
           imported_at: selectedSample.imported_at
         },
         report: targetReport

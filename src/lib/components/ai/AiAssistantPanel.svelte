@@ -38,6 +38,7 @@
   } from "../../utils/consultationContextPack";
   import { markerPacksStore } from "../../utils/markerPacksState.svelte";
   import type { ProfileContext } from '../../utils/profileContext';
+  import { formatProfileSexLabel } from '../../utils/uiLabels';
   import "#lib/styles/components/ai-assistant-panel.css";
   import ChatSidebar from "./ChatSidebar.svelte";
   import ChatWindow from "./ChatWindow.svelte";
@@ -135,6 +136,9 @@
     supplements: profileContext.safety.supplements.join('\n'),
     medications: profileContext.safety.medications.join('\n'),
     bloodwork: profileContext.safety.labObservations.join('\n'),
+    biologicalSexContext: profileContext.biologicalSexOverride
+      ? `${formatProfileSexLabel(selectedSample?.genetic_sex, profileContext.biologicalSexOverride)} (set by you; DNA calls unchanged)`
+      : '',
     injectProfile: userProfile.injectProfile,
   });
 

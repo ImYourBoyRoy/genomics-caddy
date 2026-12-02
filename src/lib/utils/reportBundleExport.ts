@@ -10,7 +10,7 @@ import {
 } from './reportAudienceExport';
 import { buildReportReferenceRegistry } from './reportReferences';
 import type { ProfileContext } from './profileContext';
-import { formatGeneticSexLabel } from './uiLabels';
+import { formatGeneticSexLabel, formatProfileSexLabel } from './uiLabels';
 import { normalizeFindingSemantics } from './findingSemantics';
 import { buildConditionCoverageSummaries } from './conditionEvidence';
 import {
@@ -68,6 +68,14 @@ function contextJson(sample: GenomeSample, profileContext: ProfileContext): stri
       sample_id: sample.id,
       sample_name: sample.name,
       chromosome_call_context: formatGeneticSexLabel(sample.genetic_sex),
+      ...(profileContext.biologicalSexOverride
+        ? {
+            profile_sex: {
+              value: formatProfileSexLabel(sample.genetic_sex, profileContext.biologicalSexOverride),
+              source: 'user_set_override',
+            },
+          }
+        : {}),
     },
     selected_reproductive_context: profileContext.selectedReproductiveContext || null,
     notes: profileContext.notes,

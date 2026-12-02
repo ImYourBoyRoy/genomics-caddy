@@ -142,7 +142,8 @@ function uniqueLowercaseStrings(values: readonly string[]): string[] {
 }
 
 function taxonomyTopicForPack(packId: string): TopicDescriptor | undefined {
-  const category = researchTaxonomy.categories.find((item) =>
+  const directCategory = researchTaxonomy.categories.find((item) => item.id === packId);
+  const category = directCategory || researchTaxonomy.categories.find((item) =>
     Array.isArray(item.packs) && item.packs.includes(packId),
   );
   if (category) return { id: category.id, label: category.label };

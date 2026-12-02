@@ -23,6 +23,7 @@ import {
 } from "./aiPrompt";
 import type { ChatProvider } from "./chatProvider";
 import type { PersonalSafetyContext } from "./personalSafetyContext";
+import { formatGeneticSexLabel } from "./uiLabels";
 import type { LaypersonTranslation } from "./layperson";
 import { buildVectorResearchBlock, type VectorSearchMeta } from "./qdrantRag";
 import { buildSupportResourceContext, exactHairMarkerIdsFromEvidence } from "./supportResourceContext";
@@ -323,6 +324,7 @@ function supportSummary(
         userProfile.challenges,
         userProfile.relevantBodySystems,
         userProfile.reproductiveHormoneContext,
+        userProfile.biologicalSexContext,
         userProfile.bloodwork,
         userProfile.diagnoses,
         userProfile.supportiveTests,
@@ -586,11 +588,12 @@ export function buildConsultationPack(input: BuildConsultationPackInput): Consul
     },
     sample_context: {
       sample_name: input.selectedSample.name,
-      chromosome_call_context: input.selectedSample.genetic_sex,
+      chromosome_call_context: formatGeneticSexLabel(input.selectedSample.genetic_sex),
       import_provenance: input.generatedReport.import_provenance ?? null,
       profile: input.userProfile.injectProfile
         ? {
             goals: input.userProfile.goals.trim() || undefined,
+            biologicalSexContext: input.userProfile.biologicalSexContext?.trim() || undefined,
             challenges: input.userProfile.challenges.trim() || undefined,
             relevantBodySystems: input.userProfile.relevantBodySystems.trim() || undefined,
             reproductiveHormoneContext:

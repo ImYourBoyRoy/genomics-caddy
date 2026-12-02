@@ -10,6 +10,7 @@
 import researchTaxonomy from '../marker-packs/research_taxonomy.json';
 
 export interface DiscoveryCatalogMarkerLike {
+  rsid?: string | null;
   category?: string | null;
   categories?: readonly string[] | null;
 }
@@ -68,12 +69,17 @@ export function catalogMarkerCategories(marker: DiscoveryCatalogMarkerLike): str
   ].map((category) => String(category || '').trim()).filter(Boolean)));
 }
 
+export function isQueryableCatalogRsid(rsid: string | null | undefined): boolean {
+  return /^rs\d+$/i.test(String(rsid || '').trim());
+}
+
 export function buildCatalogCategories(
   markers: readonly DiscoveryCatalogMarkerLike[]
 ): CatalogCategoryOption[] {
   const counts = new Map<string, number>();
 
   for (const marker of markers) {
+    if (!isQueryableCatalogRsid(marker.rsid)) continue;
     for (const category of catalogMarkerCategories(marker)) {
       counts.set(category, (counts.get(category) ?? 0) + 1);
     }

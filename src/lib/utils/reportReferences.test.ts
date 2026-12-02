@@ -95,6 +95,34 @@ describe('report reference registry', () => {
     expect(firstIds?.[0]).toBe(registry.references[0].id);
   });
 
+  it('registers model citations as proof for the marker combination', () => {
+    const modelSource = {
+      name: 'Haplotype model source',
+      url: 'https://example.test/haplotype-model',
+      evidence_type: 'Model validation',
+    };
+    const registry = buildReportReferenceRegistry(report([marker({
+      genetic_models: [{
+        id: 'test_diplotype',
+        model_type: 'haplotype_diplotype',
+        reportability: 'research_only',
+        label: 'Test diplotype',
+        members: [
+          { rsid: 'rs123', gene: 'TEST1', effect_allele: 'A' },
+          { rsid: 'rs456', gene: 'TEST1', effect_allele: 'G' },
+        ],
+        haplotypes: [],
+        associations: [],
+        clinical_route: 'Confirm with a clinical assay.',
+        limitations: ['Synthetic test model.'],
+        sources: [modelSource],
+      }],
+    })]));
+
+    expect(registry.references.map(({ url }) => url)).toContain(modelSource.url);
+    expect(registry.idsByMarker.get('Test area:test:marker')).toContain(reportReferenceId(modelSource));
+  });
+
   it('uses persisted report references and per-finding IDs when available', () => {
     const persistedId = 'REF-1234ABCD';
     const payload = report([marker({

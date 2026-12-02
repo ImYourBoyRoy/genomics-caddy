@@ -37,7 +37,7 @@ describe('Sidebar update-state ordering', () => {
     expect(sidebarSource).toContain("if (!failureMessage && finalStatus === 'error')");
     expect(sidebarSource).toContain("failureRetry = { kind: 'status' };");
     expect(sidebarSource).toContain('const generation = ++statusRefreshGeneration;');
-    expect(sidebarSource).toContain('if (generation !== statusRefreshGeneration) return;');
+    expect(sidebarSource).toContain("if (generation !== statusRefreshGeneration) return 'stale';");
     expect(sidebarSource).toContain('async function handleSyncAsset(assetId: string, force: boolean, refreshAfter = true)');
     expect(sidebarSource).toContain('if (!await handleSyncAsset(item.asset_id, forceRedownload, false)) failed = true;');
     expect(sidebarSource).toContain('await refreshStatusInBackground();');

@@ -8,7 +8,7 @@ import {
   reproductiveDnaCoverageForReport,
   reproductiveContextIdsForProfileText,
   reproductiveContextIdsForPersonalContext,
-  reproductiveContextOptionIsSuggestedForGeneticSex,
+  reproductiveContextOptionIsSuggestedForSex,
   hasSeenReproductiveContextPrompt,
   markReproductiveContextPromptSeen,
   reproductiveMarkerContextIds,
@@ -19,17 +19,17 @@ import {
 } from './reproductiveContext';
 
 describe('reproductive marker context routing', () => {
-  it('groups, but does not hide, context options for known chromosome patterns', () => {
-    expect(reproductiveContextOptionIsSuggestedForGeneticSex('menstrual_cycle', 'Female')).toBe(true);
-    expect(reproductiveContextOptionIsSuggestedForGeneticSex('uterine_fibroid', 'Female-like (XX chromosome pattern; no Y calls observed)')).toBe(true);
-    expect(reproductiveContextOptionIsSuggestedForGeneticSex('androgen_reproductive', 'Female')).toBe(false);
-    expect(reproductiveContextOptionIsSuggestedForGeneticSex('androgen_reproductive', 'Male')).toBe(true);
-    expect(reproductiveContextOptionIsSuggestedForGeneticSex('menstrual_cycle', 'Male')).toBe(false);
-    expect(reproductiveContextOptionIsSuggestedForGeneticSex('menstrual_cycle', 'Male-like (XY chromosome pattern)')).toBe(false);
-    expect(reproductiveContextOptionIsSuggestedForGeneticSex('androgen_reproductive', 'Female-like (XX chromosome pattern; no Y calls observed)')).toBe(false);
-    expect(reproductiveContextOptionIsSuggestedForGeneticSex('uterine_fibroid', 'Inconclusive (mixed X/Y chromosome calls)')).toBe(true);
-    expect(reproductiveContextOptionIsSuggestedForGeneticSex('menstrual_cycle', 'Inconclusive (mixed X/Y chromosome calls)')).toBe(true);
-    expect(reproductiveContextOptionIsSuggestedForGeneticSex('menstrual_cycle', 'Unknown')).toBe(true);
+  it('groups, but does not hide, context options for known profile sex', () => {
+    expect(reproductiveContextOptionIsSuggestedForSex('menstrual_cycle', 'Female')).toBe(true);
+    expect(reproductiveContextOptionIsSuggestedForSex('uterine_fibroid', 'Female-like (XX chromosome pattern; no Y calls observed)')).toBe(true);
+    expect(reproductiveContextOptionIsSuggestedForSex('androgen_reproductive', 'Female')).toBe(false);
+    expect(reproductiveContextOptionIsSuggestedForSex('androgen_reproductive', 'Male')).toBe(true);
+    expect(reproductiveContextOptionIsSuggestedForSex('menstrual_cycle', 'Male')).toBe(false);
+    expect(reproductiveContextOptionIsSuggestedForSex('menstrual_cycle', 'Male-like (XY chromosome pattern)')).toBe(false);
+    expect(reproductiveContextOptionIsSuggestedForSex('androgen_reproductive', 'Female-like (XX chromosome pattern; no Y calls observed)')).toBe(false);
+    expect(reproductiveContextOptionIsSuggestedForSex('uterine_fibroid', 'Inconclusive (mixed X/Y chromosome calls)')).toBe(true);
+    expect(reproductiveContextOptionIsSuggestedForSex('menstrual_cycle', 'Inconclusive (mixed X/Y chromosome calls)')).toBe(true);
+    expect(reproductiveContextOptionIsSuggestedForSex('menstrual_cycle', 'Unknown')).toBe(true);
   });
 
   it('prioritizes menstrual-cycle markers without hiding other findings', () => {
@@ -68,7 +68,7 @@ describe('reproductive marker context routing', () => {
       (marker) => marker.rsid === 'GUARDRAIL_MENSTRUAL_PHASE_HORMONE_DIRECTION',
     );
 
-    expect(phaseGuardrail?.interpretation).toContain('both generally decline');
+    expect(phaseGuardrail?.interpretation).toContain('both usually fall near the end of the luteal phase');
     expect(phaseGuardrail?.do_not_claim).toContain('estrogen spike at the start of menstruation');
     expect(phaseGuardrail?.raw_dna_limitation).toContain('DNA cannot measure a current hormone level');
   });

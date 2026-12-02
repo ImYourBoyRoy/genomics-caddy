@@ -11,8 +11,11 @@ interface PackMarker {
   rsid: string;
   gene: string;
   variant_name?: string;
+  impact?: string;
+  interpretation?: string;
   effect_allele: string;
   effect_direction: string;
+  variant_type?: string;
   evidence_tier?: string;
   clinical_confirmation_required?: boolean;
   expected_plus_alleles?: string[];
@@ -93,6 +96,26 @@ CYP1A2 and TNFSF11, were aligned on 2026-11-28).
 const PHENOTYPE_SPECIFIC_ALLELE_DIFFERENCES = ['rs5751876'];
 
 describe('cross-pack consistency', () => {
+  it('does not label unscored panel and route records as personal risk or protection', () => {
+    const routeOnlyTypes = new Set([
+      'guardrail', 'gene_panel', 'hla_panel', 'copy_number_variant', 'repeat',
+      'microsatellite', 'polygenic_panel', 'polygenic_trait', 'research_gap',
+      'no_claim_guardrail', 'prs_panel', 'clinical_overlay', 'pathway_panel',
+      'research_panel', 'prs_module', 'copy_number_variant_panel', 'syndrome_panel',
+      'variant_panel', 'pharmacogenomic_panel', 'pharmacogenomic_repeat',
+    ]);
+    const directNonRsIdTypes = new Set(['hla_allele', 'rare_variant', 'repeat']);
+    const falselyDirectional = markers.filter((marker) =>
+      ['risk', 'protective'].includes(marker.effect_direction)
+      && !(
+        (/^rs\d+$/i.test(marker.rsid) && Boolean(marker.effect_allele)
+          && !routeOnlyTypes.has(String(marker.variant_type || '').toLowerCase()))
+        || directNonRsIdTypes.has(String(marker.variant_type || '').toLowerCase())
+      ),
+    ).map((marker) => `${marker.pack}:${marker.rsid}`);
+    expect(falselyDirectional).toEqual([]);
+  });
+
   it('counts one SNP on one allele across packs, except the documented phenotype-specific ADORA2A case', () => {
     const byRsid = new Map<string, Set<string>>();
     for (const marker of markers) {
@@ -233,6 +256,26 @@ describe('structured effect sizes and actionability', () => {
       }
     }
     expect(problems).toEqual([]);
+  });
+
+  it('does not call NAT2 rs1041983 slow by itself and states reduced-function direction for NAT2*5/*6/*7 alleles', () => {
+    const haplotypeTag = entriesFor('rs1041983')[0];
+    expect(haplotypeTag.effect_direction).toBe('context_dependent');
+    expect(haplotypeTag.impact).toMatch(/no standalone faster-or-slower acetylation direction/i);
+    expect(haplotypeTag.interpretation).toMatch(/synonymous/i);
+    expect(haplotypeTag.interpretation).toMatch(/cannot show whether NAT2 activity is faster or slower/i);
+
+    for (const [rsid, allele, star] of [
+      ['rs1801280', 'C', 'NAT2*5'],
+      ['rs1799930', 'A', 'NAT2*6'],
+      ['rs1799931', 'A', 'NAT2*7'],
+    ] as const) {
+      const marker = entriesFor(rsid)[0];
+      expect(marker.effect_allele, rsid).toBe(allele);
+      expect(marker.variant_name, rsid).toContain(star);
+      expect(marker.impact, rsid).toContain('lower NAT2 acetylation activity');
+      expect(marker.interpretation, rsid).toMatch(/slower acetylation and higher same-dose exposure/i);
+    }
   });
 
   it('does not claim the FUT2 A allele lowers vitamin B12 (GWAS: A is associated with higher B12)', () => {

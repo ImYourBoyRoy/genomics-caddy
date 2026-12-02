@@ -116,6 +116,71 @@ export interface ClinicalActionability {
   basis: string;
 }
 
+/** Source-backed, pack-owned genotype-combination rule. */
+export interface GeneticCombinationModel {
+  id: string;
+  model_type: 'haplotype_diplotype' | 'multi_variant_pattern';
+  reportability: 'reportable_population_association' | 'research_only';
+  label: string;
+  members: GeneticCombinationMember[];
+  haplotypes?: GeneticHaplotype[] | null;
+  genotype_patterns?: GeneticVariantPattern[] | null;
+  associations: GeneticCombinationAssociation[];
+  clinical_route: string;
+  limitations: string[];
+  sources: MarkerSource[];
+}
+
+export interface GeneticCombinationMember {
+  rsid: string;
+  gene: string;
+  effect_allele: string;
+}
+
+export interface GeneticHaplotype {
+  id: string;
+  label: string;
+  /** One effect-allele copy on each chromosome at each member locus. */
+  effect_allele_copies: Record<string, 0 | 1>;
+}
+
+export interface GeneticVariantPattern {
+  id: string;
+  label: string;
+  /** Exact effect-allele dosage at every member locus (0, 1, or 2 copies). */
+  effect_allele_copies: Record<string, 0 | 1 | 2>;
+}
+
+export interface GeneticCombinationAssociation {
+  id: string;
+  condition: string;
+  haplotype_id?: string | null;
+  minimum_haplotype_copies?: number | null;
+  pattern_id?: string | null;
+  direction: 'higher_population_association' | 'lower_population_association' | 'population_context';
+  summary: string;
+  effect_evidence?: GeneticCombinationEffectEvidence[] | null;
+}
+
+/** A population-study estimate for one exact multi-locus pattern. */
+export interface GeneticCombinationEffectEvidence {
+  measure: 'OR' | 'RR' | 'HR';
+  estimate: number;
+  ci_low: number;
+  ci_high: number;
+  phenotype: string;
+  comparison: string;
+  population: string;
+  covariate_adjustment?: string | null;
+  /** Exact two-haplotype selector, used only by haplotype models. */
+  haplotype_ids?: [string, string] | null;
+  /** Exact authored dosage pattern selector, used only by multi-variant models. */
+  pattern_id?: string | null;
+  source_pmid?: string | null;
+  source_doi?: string | null;
+  verification_status: 'primary_source_checked';
+}
+
 export interface MarkerSource {
   name: string;
   url?: string;
@@ -141,6 +206,20 @@ export interface ReportReferenceRecord {
   date: string;
   evidence_role: string;
   url: string | null;
+}
+
+/** Plain-language copy stored inside a marker pack so signed pack updates can
+ * correct report wording without changing scoring or requiring a rebuilt app. */
+export interface MarkerReportCopy {
+  direction: 'lower' | 'higher' | 'reduced' | 'increased' | 'sensitivity' | 'risk' | 'protective' | 'context' | 'unresolved' | 'trait' | 'unknown';
+  simple_impact: string;
+  simple_meaning: string;
+  simple_next_step?: string | null;
+  plain_title?: string | null;
+  signal?: string | null;
+  why_it_matters?: string | null;
+  review_action?: string | null;
+  evidence_label?: string | null;
 }
 
 export interface MarkerDefinition {
@@ -180,6 +259,10 @@ export interface MarkerDefinition {
   clinical_actionability?: ClinicalActionability | null;
   /** Explicit disease/inheritance semantics; never inferred from a gene name. */
   clinical_semantics?: ClinicalSemantics | null;
+  /** Optional source-backed multi-locus models; unsupported or incomplete calls fail closed. */
+  genetic_models?: GeneticCombinationModel[] | null;
+  /** Optional pack-authored plain-language report copy. */
+  report_copy?: MarkerReportCopy | null;
 }
 
 export interface SectionDefinition {
@@ -255,6 +338,7 @@ export interface VariantCategoryLink {
   impact: string;
   evidence_tier: string;
   interpretation: string;
+  report_copy?: MarkerReportCopy | null;
   effect_direction: EffectDirection;
   effect_allele: string;
   expected_plus_alleles?: string[] | null;
@@ -274,6 +358,7 @@ export interface VariantCategoryLink {
   context_tags?: string[] | null;
   interpretation_blocked_if_unverified?: boolean | null;
   clinical_semantics?: ClinicalSemantics | null;
+  genetic_models?: GeneticCombinationModel[] | null;
   sources: MarkerSource[];
   /** Stable IDs into the report-level reference registry. */
   reference_ids?: string[];
@@ -467,6 +552,7 @@ export interface DisplayMarker {
   assertion_key?: string;
   effect_evidence?: EffectEvidence[] | null;
   clinical_actionability?: ClinicalActionability | null;
+  report_copy?: MarkerReportCopy | null;
   rsid: string;
   gene: string;
   variant_name: string;
@@ -516,6 +602,7 @@ export interface DisplayMarker {
   context_tags?: string[];
   raw_dna_limitation?: string;
   clinical_semantics?: ClinicalSemantics | null;
+  genetic_models?: GeneticCombinationModel[] | null;
   pharmgkb?: PharmGkbAnnotation | null;
   pharmgkb_annotations?: PharmGkbAnnotation[];
   clingen?: ClinGenAnnotation | null;

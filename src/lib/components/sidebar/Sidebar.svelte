@@ -6,6 +6,7 @@ import { onMount, onDestroy } from 'svelte';
   import GenomeImportPanel from '../import/GenomeImportPanel.svelte';
   import SampleList from '../samples/SampleList.svelte';
   import type { GenomeSample, GeneratedReport } from '../../types/genomics';
+  import type { BiologicalSexOverride } from '../../utils/profileContext';
   import type { OfflineUpdateCheck, OfflineTierStatus, OfflineAssetStatus, OfflineSyncResult } from '../../types/research';
   import {
     getCustomDownloadDir,
@@ -73,18 +74,20 @@ import { onMount, onDestroy } from 'svelte';
     importError: string;
     importSuccess: string;
     samples: GenomeSample[];
+    profileSexOverrides: Record<number, BiologicalSexOverride>;
     selectedSample: GenomeSample | null;
     report: GeneratedReport | null;
     sweepRunning?: boolean;
     onReady?: (api: {
       syncAllMissing: () => Promise<void>;
+      openSettings: () => void;
     }) => void;
     onOfflineStatusChange?: (status: OfflineUpdateCheck | null, fresh: boolean) => void;
     onDownloadChain: () => void;
     onBrowseFile: () => void;
     onImportGenome: (e: Event) => void;
     onSelectSample: (sample: GenomeSample) => void;
-    onOpenChromosomeContext: (sample: GenomeSample) => void;
+    onOpenSexEditor: (sample: GenomeSample) => void;
     onDeleteSample: (id: number) => void;
     onOpenConnections?: () => void;
     onResourcesUpdated?: () => void | Promise<void>;
@@ -109,6 +112,7 @@ import { onMount, onDestroy } from 'svelte';
     importError,
     importSuccess,
     samples,
+    profileSexOverrides,
     selectedSample,
     report = null,
     sweepRunning = false,
@@ -118,7 +122,7 @@ import { onMount, onDestroy } from 'svelte';
     onBrowseFile,
     onImportGenome,
     onSelectSample,
-    onOpenChromosomeContext,
+    onOpenSexEditor,
     onDeleteSample,
     onOpenConnections,
     onResourcesUpdated,
@@ -184,6 +188,70 @@ import { onMount, onDestroy } from 'svelte';
   let offlineStatusFresh = $state(false);
   // Why the last whole-check failed (not a partial one), in plain words; null when it worked.
   let offlineCheckError = $state<ClassifiedUpdateError | null>(null);
+  const REFERENCE_STATUS_INTERVAL_MS = 24 * 60 * 60 * 1000;
+  const REFERENCE_STATUS_RETRY_DELAYS_MS = [15 * 60 * 1000, 60 * 60 * 1000, 6 * 60 * 60 * 1000, 24 * 60 * 60 * 1000] as const;
+  const REFERENCE_STATUS_BUSY_RETRY_MS = 5 * 60 * 1000;
+  const REFERENCE_STATUS_HIDDEN_RETRY_MS = 60 * 60 * 1000;
+  const REFERENCE_STATUS_VISIBLE_REFRESH_MS = 6 * 60 * 60 * 1000;
+  let referenceStatusTimer: ReturnType<typeof setTimeout> | null = null;
+  let packUpdateTimer: ReturnType<typeof setTimeout> | null = null;
+  let referenceStatusFailures = 0;
+  let lastReferenceStatusCheckAt = 0;
+
+  function scheduleReferenceStatusCheck(delayMs: number): void {
+    if (referenceStatusTimer) clearTimeout(referenceStatusTimer);
+    referenceStatusTimer = setTimeout(() => {
+      referenceStatusTimer = null;
+      void runScheduledReferenceStatusCheck();
+    }, delayMs);
+  }
+
+  function scheduleAfterReferenceStatusCheck(result: StatusRefreshResult): void {
+    if (result === 'stale') return;
+    lastReferenceStatusCheckAt = Date.now();
+    if (result === 'ready') {
+      referenceStatusFailures = 0;
+      scheduleReferenceStatusCheck(REFERENCE_STATUS_INTERVAL_MS);
+      return;
+    }
+    const retryIndex = Math.min(referenceStatusFailures, REFERENCE_STATUS_RETRY_DELAYS_MS.length - 1);
+    referenceStatusFailures += 1;
+    scheduleReferenceStatusCheck(REFERENCE_STATUS_RETRY_DELAYS_MS[retryIndex]);
+  }
+
+  async function runScheduledReferenceStatusCheck(): Promise<void> {
+    if (!isTauri()) return;
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      scheduleReferenceStatusCheck(REFERENCE_STATUS_RETRY_DELAYS_MS[0]);
+      return;
+    }
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+      scheduleReferenceStatusCheck(REFERENCE_STATUS_HIDDEN_RETRY_MS);
+      return;
+    }
+    if (isCheckingStatus || syncingAll || updatingAllOutdated || Object.values(syncingAsset).some(Boolean)) {
+      scheduleReferenceStatusCheck(REFERENCE_STATUS_BUSY_RETRY_MS);
+      return;
+    }
+    await loadSettingsAndStatus();
+  }
+
+  function handleReferenceNetworkOnline(): void {
+    scheduleReferenceStatusCheck(0);
+  }
+
+  function handleReferenceVisibilityChange(): void {
+    const elapsed = Date.now() - lastReferenceStatusCheckAt;
+    if (
+      document.visibilityState === 'visible'
+      && (
+        elapsed >= REFERENCE_STATUS_VISIBLE_REFRESH_MS
+        || (referenceStatusFailures > 0 && elapsed >= REFERENCE_STATUS_RETRY_DELAYS_MS[0])
+      )
+    ) {
+      scheduleReferenceStatusCheck(0);
+    }
+  }
 
   let referenceDetails = $state<ReferenceStatusDetails | null>(null);
   let gnomadReadiness = $state<GnomadReadinessStatus | null>(null);
@@ -295,17 +363,17 @@ import { onMount, onDestroy } from 'svelte';
   let unlistenImport: (() => void) | null = null;
   let unlistenPhase: (() => void) | null = null;
   let statusRefreshGeneration = 0;
-  let packUpdateTimer: ReturnType<typeof setTimeout> | null = null;
 
-  async function loadSettingsAndStatus() {
+  async function loadSettingsAndStatus(): Promise<StatusRefreshResult> {
     const generation = ++statusRefreshGeneration;
+    let result: StatusRefreshResult = 'error';
     isCheckingStatus = true;
     offlineStatusFresh = false;
     setUpdateState('checking', 'Checking local inventory and remote identities…');
     try {
       customDir = await getCustomDownloadDir();
       const status = await checkOfflineDataUpdates();
-      if (generation !== statusRefreshGeneration) return;
+      if (generation !== statusRefreshGeneration) return 'stale';
       offlineStatus = status;
       offlineCheckError = null;
       // Updates found by the sources that answered stay visible even when another source could not be reached.
@@ -316,7 +384,7 @@ import { onMount, onDestroy } from 'svelte';
           offlineStatusFailureMessage(status),
           { kind: 'status' },
         );
-        return;
+        return 'error';
       }
       const pendingCount = listOfflineUpdates(offlineStatus).length;
       setUpdateState(
@@ -325,8 +393,10 @@ import { onMount, onDestroy } from 'svelte';
           ? `${pendingCount} newer remote resource version(s) available.`
           : 'Local resources are current.',
       );
+      result = 'ready';
+      return result;
     } catch (err) {
-      if (generation !== statusRefreshGeneration) return;
+      if (generation !== statusRefreshGeneration) return 'stale';
       console.error('Failed to load custom download directory / offline status:', err);
       offlineStatus = null;
       offlineStatusFresh = false;
@@ -336,14 +406,19 @@ import { onMount, onDestroy } from 'svelte';
         offlineCheckError.message,
         { kind: 'status' },
       );
+      return 'error';
     } finally {
-      if (generation === statusRefreshGeneration) isCheckingStatus = false;
+      if (generation === statusRefreshGeneration) {
+        isCheckingStatus = false;
+        scheduleAfterReferenceStatusCheck(result);
+      }
     }
   }
 
   /** Refresh inventory asynchronously; the backend waits for an authoritative probe. */
   async function refreshStatusInBackground(): Promise<StatusRefreshResult> {
     const generation = ++statusRefreshGeneration;
+    let result: StatusRefreshResult = 'error';
     isCheckingStatus = true;
     offlineStatusFresh = false;
     setUpdateState('checking', 'Refreshing resource status…');
@@ -369,7 +444,8 @@ import { onMount, onDestroy } from 'svelte';
           ? `${pendingCount} newer remote resource version(s) available.`
           : 'Local resources are current.',
       );
-      return 'ready';
+      result = 'ready';
+      return result;
     } catch (err) {
       if (generation !== statusRefreshGeneration) return 'stale';
       console.error('Background offline status refresh failed:', err);
@@ -382,7 +458,10 @@ import { onMount, onDestroy } from 'svelte';
       );
       return 'error';
     } finally {
-      if (generation === statusRefreshGeneration) isCheckingStatus = false;
+      if (generation === statusRefreshGeneration) {
+        isCheckingStatus = false;
+        scheduleAfterReferenceStatusCheck(result);
+      }
     }
   }
 
@@ -493,6 +572,7 @@ import { onMount, onDestroy } from 'svelte';
 
     onReady?.({
       syncAllMissing: startSyncAllMissing,
+      openSettings: () => { settingsOpen = true; },
     });
 
     void loadSettingsAndStatus();
@@ -500,6 +580,9 @@ import { onMount, onDestroy } from 'svelte';
     if (runtimeAvailable) {
       packUpdateTimer = setTimeout(() => { packUpdateTimer = null; void packUpdateStore.run(); }, 4000);
     }
+
+    window.addEventListener('online', handleReferenceNetworkOnline);
+    document.addEventListener('visibilitychange', handleReferenceVisibilityChange);
 
     // Subscribe to streaming progress events from the backend.
     unlistenProgress = await listen<{
@@ -601,7 +684,10 @@ import { onMount, onDestroy } from 'svelte';
   });
 
   onDestroy(() => {
+    if (referenceStatusTimer) clearTimeout(referenceStatusTimer);
     if (packUpdateTimer) clearTimeout(packUpdateTimer);
+    window.removeEventListener('online', handleReferenceNetworkOnline);
+    document.removeEventListener('visibilitychange', handleReferenceVisibilityChange);
     unlistenProgress?.();
     unlistenImport?.();
     unlistenPhase?.();
@@ -1047,7 +1133,7 @@ import { onMount, onDestroy } from 'svelte';
 {#snippet referenceDataSetting()}
   <div class="data-updates-card">
     <div class="data-updates-heading">
-      <span class="data-updates-subtitle">Reference catalogs used for local annotations, and their status.</span>
+      <span class="data-updates-subtitle">Reference catalogs for local annotations. Freshness is checked at launch, daily, and on reconnect; downloads require your action.</span>
       {#if collapsedStatusLabel}
         <span
           class="resource-status-pill"
@@ -1554,13 +1640,14 @@ import { onMount, onDestroy } from 'svelte';
     {#if runtimeAvailable}
       <SampleList
         {samples}
+        {profileSexOverrides}
         {selectedSample}
         disabled={sweepRunning}
         disabledReason="Profile actions pause while a research sweep is running."
         selectionDisabled={!isChainDownloaded}
         selectionDisabledReason="Install the required coordinate map before viewing this profile."
         {onSelectSample}
-        {onOpenChromosomeContext}
+        {onOpenSexEditor}
         {onDeleteSample}
       />
 

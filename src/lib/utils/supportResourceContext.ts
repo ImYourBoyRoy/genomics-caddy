@@ -84,6 +84,14 @@ export function exactHairMarkerIdsFromEvidence(
   return [...matchedIds];
 }
 
+type PromptConditionIntegration = Omit<typeof conditionIntegrations.conditions[number], 'max_relative_signal'> & {
+  cross_condition_links?: Array<{
+    related_condition_ids: string[];
+    summary: string;
+    sources: string[];
+  }>;
+};
+
 export interface SupportResourceContext {
   context_routing: {
     profile_category_ids: string[];
@@ -132,7 +140,9 @@ export interface SupportResourceContext {
     safety_notes?: string[];
   };
   actionability_rules: Array<Record<string, unknown>>;
-  condition_integrations: typeof conditionIntegrations;
+  condition_integrations: Omit<typeof conditionIntegrations, 'conditions'> & {
+    conditions: PromptConditionIntegration[];
+  };
   food_safety: {
     priority_order: typeof dietaryRequirements.priority_order;
     profile_routes: typeof dietaryRequirements.profile_routes;
@@ -395,6 +405,23 @@ function selectBpdDomains(matchedGenes?: string[], matchedMarkerIds?: string[]):
   );
 }
 
+const researchConditionRequestPatterns: Record<string, RegExp> = {
+  pmdd_steroid_sensitivity: /\bpmdd\b|premenstrual dysphoric/i,
+  depression_vulnerability_research_context: /\bdepress(?:ion|ive)\b/i,
+  anxiety_stress_reactivity_research_context: /\banxiety\b|\banxious\b/i,
+  adhd_attention_research_context: /\badhd\b|attention[- ]deficit/i,
+  bipolar_spectrum_research_context: /\bbipolar\b/i,
+  bpd_symptom_research_context: /\bbpd\b|borderline\s+personality(?:\s+disorder)?/i,
+  premenstrual_symptom_gwas_research_context: /premenstrual/i,
+};
+
+function explicitlyRequestedResearchConditionIds(context?: string): Set<string> {
+  const value = context || '';
+  return new Set(Object.entries(researchConditionRequestPatterns)
+    .filter(([, pattern]) => pattern.test(value))
+    .map(([id]) => id));
+}
+
 function selectInflammationDomains(
   matchedGenes?: string[],
   matchedMarkerIds?: string[],
@@ -515,8 +542,11 @@ export function buildSupportResourceContext({
   const relevantActionabilityRules = selectActionabilityRules(selectedPackIds, matchedGenes, matchedMarkerIds);
   const relevantAllergyDnaContexts = selectAllergyDnaContexts(selectedPackIds, matchedMarkerIds);
   const relevantAllergyMedicationRoutes = selectAllergyMedicationRoutes(selectedPackIds, relevantActionabilityRules);
-  const relevantBpdDomains = selectedPackIds.has('neuropsych')
-    ? selectBpdDomains(matchedGenes, matchedMarkerIds)
+  const explicitlyRequestedResearchIds = explicitlyRequestedResearchConditionIds(profileContext);
+  const explicitlyRequestedBpdContext = explicitlyRequestedResearchIds.has('bpd_symptom_research_context');
+  const relevantBpdDomains = explicitlyRequestedBpdContext && selectedPackIds.has('neuropsych')
+    ? selectBpdDomains().filter((domain) => domain.id !== 'sexual_behavior_context'
+      || /sexual/i.test(profileContext || ''))
     : [];
   const relevantInflammationDomains = selectInflammationDomains(matchedGenes, matchedMarkerIds);
   const explicitFindingScope = matchedGenes !== undefined || matchedMarkerIds !== undefined;
@@ -528,7 +558,15 @@ export function buildSupportResourceContext({
   const includeAllergySupport = !explicitFindingScope
     || relevantAllergyDnaContexts.length > 0
     || relevantAllergyMedicationRoutes.length > 0;
-  const matchedConditionIdSet = new Set(matchedConditionIds || []);
+  const matchedConditionIdSet = new Set([...(matchedConditionIds || []), ...explicitlyRequestedResearchIds]);
+  const relevantConditionDefinitions = conditionIntegrations.conditions
+    .filter((condition) => matchedConditionIdSet.has(condition.id)
+      && (condition.signal_type !== 'research_context' || explicitlyRequestedResearchIds.has(condition.id)));
+  const relevantConditionSourceIds = relevantConditionDefinitions.flatMap((condition) => [
+    ...condition.sources,
+    ...(((condition as PromptConditionIntegration).cross_condition_links || [])
+      .flatMap((link) => link.sources)),
+  ]);
   const selectedSourceRecords = selectSourceRecords([
     ...supportSourceIds(
       selectedPackIds,
@@ -542,6 +580,7 @@ export function buildSupportResourceContext({
     ...relevantCycleEvidenceLayers.flatMap((layer) => layer.sources || []),
     ...relevantPgxGenes.flatMap((gene) => gene.sources || []),
     ...(relevantBpdDomains.length > 0 ? bpdSymptomContext.sources : []),
+    ...relevantConditionSourceIds,
     ...(relevantAllergyDnaContexts.length > 0 || relevantAllergyMedicationRoutes.length > 0
       ? allergySensitivityCatalog.source_ids
       : []),
@@ -636,7 +675,10 @@ export function buildSupportResourceContext({
         ...conditionIntegrations.policy,
         coverage_gaps: [],
       },
-      conditions: conditionIntegrations.conditions.filter((condition) => matchedConditionIdSet.has(condition.id)),
+      conditions: relevantConditionDefinitions
+        .map((condition) => Object.fromEntries(
+          Object.entries(condition).filter(([key]) => key !== 'max_relative_signal'),
+        ) as PromptConditionIntegration),
     },
     food_safety: {
       priority_order: dietaryRequirements.priority_order,

@@ -111,10 +111,10 @@ describe('AI marker payload claim boundaries', () => {
       applicability_scopes: [],
     });
     expect(payload.source_names).toEqual(['Example source']);
-    expect(payload.layperson_summary?.simple_impact).toBe('Genetic research signal');
-    expect(payload.layperson_summary?.simple_meaning).toContain('biological pathway signal');
-    expect(payload.layperson_summary?.direction).toBe('Lifestyle-linked');
-    expect(payload.layperson_summary?.review_action).toBe('Review the related clinical test route.');
+    expect(payload.layperson_summary?.simple_impact).toBe('Effect direction unavailable');
+    expect(payload.layperson_summary?.simple_meaning).toContain('No marker-specific effect direction or outcome is available');
+    expect(payload.layperson_summary?.direction).toBe('Direction not established');
+    expect(payload.layperson_summary?.review_action).toContain('condition-specific confirmation');
     expect(payload.layperson_summary?.simple_meaning).not.toContain('does not predict whether you have a condition');
     expect(payload.layperson_summary?.simple_meaning).not.toContain('This is an association context.');
     expect(payload.layperson_summary?.simple_meaning).not.toContain('A consumer SNP is incomplete.');
@@ -212,7 +212,7 @@ describe('AI marker payload claim boundaries', () => {
     expect(prompt).toContain('self-reported context for this DNA profile, not genotype evidence');
   });
 
-  it('injects named condition evidence with coverage counts into the AI context', () => {
+  it('does not inject research-only condition labels into a personalized AI context', () => {
     const prompt = buildSystemPrompt({
       selectedSample: { id: 7, name: 'Example', genetic_sex: 'unknown' } as unknown as GenomeSample,
       generatedReport: {
@@ -253,11 +253,13 @@ describe('AI marker payload claim boundaries', () => {
     expect(prompt).toContain('condition_evidence');
     expect(prompt).toContain('catalog_associations');
     expect(prompt).toContain('condition_coverage');
-    expect(prompt).toContain('PMDD-related steroid sensitivity');
-    expect(prompt).toContain('coded_indicator_count');
-    expect(prompt).toContain('matched_indicator_count');
-    expect(prompt).toContain('not probabilities');
+    expect(prompt).not.toContain('PMDD-related steroid sensitivity');
+    expect(prompt).not.toContain('bpd_symptom_research_context');
+    expect(prompt).toContain('Panel counts are coverage only');
+    expect(prompt).toContain('never convert a cohort odds ratio, risk ratio, or hazard ratio into the person\'s absolute probability');
     const payload = JSON.parse(prompt.slice(prompt.indexOf('[JSON CONTEXT]') + '[JSON CONTEXT]'.length));
+    expect(payload.sample_context.condition_evidence).toEqual([]);
+    expect(payload.sample_context.condition_coverage).toEqual([]);
     expect(payload.sample_context.raw_genotypes_included).toBe(true);
     expect(payload.sample_context.catalog_associations).toEqual([]);
     expect(payload.sample_context.sections[0].findings[0]).toHaveProperty('user_genotype');

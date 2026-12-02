@@ -37,6 +37,7 @@ import {
   orientationStateForResult,
 } from './callability';
 import type { PersonalSafetyContext } from "./personalSafetyContext";
+import { formatGeneticSexLabel } from "./uiLabels";
 
 // ---------------------------------------------------------------------------
 // Shared Interfaces (re-exported for convenience)
@@ -53,6 +54,8 @@ export interface UserBiohackingProfile {
   bloodwork: string;
   diagnoses: string;
   supportiveTests: string;
+  /** Explicit profile-owner correction, included only when profile context is enabled. */
+  biologicalSexContext?: string;
   injectProfile: boolean;
 }
 
@@ -346,6 +349,7 @@ export function buildSystemPrompt(params: PromptBuildParams): string {
           userProfile.challenges,
           userProfile.relevantBodySystems,
           userProfile.reproductiveHormoneContext,
+          userProfile.biologicalSexContext,
           userProfile.bloodwork,
           userProfile.diagnoses,
           userProfile.supportiveTests,
@@ -367,7 +371,7 @@ export function buildSystemPrompt(params: PromptBuildParams): string {
       },
       sample_context: {
         sample_name: selectedSample.name,
-        chromosome_call_context: selectedSample.genetic_sex,
+        chromosome_call_context: formatGeneticSexLabel(selectedSample.genetic_sex),
         raw_genotypes_included: true,
         raw_genotype_policy: aiPromptPolicy.raw_genotype_policy,
         import_provenance: generatedReport.import_provenance ?? null,
@@ -401,12 +405,13 @@ export function buildSystemPrompt(params: PromptBuildParams): string {
       },
       sample_context: {
         sample_name: selectedSample.name,
-        chromosome_call_context: selectedSample.genetic_sex,
+        chromosome_call_context: formatGeneticSexLabel(selectedSample.genetic_sex),
         raw_genotypes_included: true,
         raw_genotype_policy: aiPromptPolicy.raw_genotype_policy,
         import_provenance: generatedReport.import_provenance ?? null,
         profile: userProfile.injectProfile ? {
           goals: userProfile.goals.trim() || undefined,
+          biologicalSexContext: userProfile.biologicalSexContext?.trim() || undefined,
           challenges: userProfile.challenges.trim() || undefined,
           relevantBodySystems: userProfile.relevantBodySystems.trim() || undefined,
           reproductiveHormoneContext: userProfile.reproductiveHormoneContext.trim() || undefined,

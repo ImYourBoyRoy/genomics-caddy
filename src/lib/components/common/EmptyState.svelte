@@ -21,6 +21,7 @@
     runtimeAvailable?: boolean;
     onImportGenome?: () => void;
     onDownloadDatabases?: () => void;
+    onOpenSettings?: () => void;
     onDownloadChain?: () => void;
     onOpenHelp?: () => void;
   }
@@ -33,6 +34,7 @@
     runtimeAvailable = true,
     onImportGenome,
     onDownloadDatabases,
+    onOpenSettings,
     onDownloadChain,
     onOpenHelp,
   }: Props = $props();
@@ -90,18 +92,32 @@
       </div>
     {/if}
 
-    <button type="button" class="welcome-cta" class:primary={isChainDownloaded && (catalogSummary === null || catalogSummary.missing > 0)} onclick={() => onDownloadDatabases?.()} disabled={!runtimeAvailable}>
+    <button
+      type="button"
+      class="welcome-cta"
+      class:primary={isChainDownloaded && (catalogSummary === null || catalogSummary.missing > 0)}
+      onclick={() => catalogSummary !== null && catalogSummary.missing === 0 ? onOpenSettings?.() : onDownloadDatabases?.()}
+      disabled={!runtimeAvailable}
+    >
       <span class="welcome-cta-kicker">Step 2</span>
-      <strong>Download all reference catalogs</strong>
+      <strong>
+        {#if catalogSummary === null || catalogSummary.missing > 0}
+          Download missing catalogs
+        {:else if catalogSummary.updates > 0}
+          Review catalog updates
+        {:else}
+          Manage reference catalogs
+        {/if}
+      </strong>
       <span class="welcome-cta-hint">
         {#if catalogSummary === null}
           ClinVar, GWAS, ClinPGx, ClinGen, MANE, and dbSNP reference files
         {:else if catalogSummary.missing > 0}
           {catalogSummary.ready}/{catalogSummary.total} catalogs ready · {catalogSummary.missing} still missing
         {:else if catalogSummary.updates > 0}
-          {catalogSummary.total}/{catalogSummary.total} ready · {catalogSummary.updates} update{catalogSummary.updates === 1 ? '' : 's'} available
+          {catalogSummary.total}/{catalogSummary.total} ready · {catalogSummary.updates} update{catalogSummary.updates === 1 ? '' : 's'} available; downloads happen only after you choose them
         {:else}
-          {catalogSummary.total}/{catalogSummary.total} catalogs ready — re-sync anytime
+          {catalogSummary.total}/{catalogSummary.total} catalogs ready
         {/if}
       </span>
     </button>

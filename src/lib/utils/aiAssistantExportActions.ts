@@ -69,7 +69,7 @@ export async function exportConsultationMarkdown({
           generatedReport,
           includeTraceInExport,
         )
-      : buildStandardMarkdown(messages, selectedSample, selectedModel, includeTraceInExport);
+      : buildStandardMarkdown(messages, selectedSample, selectedModel, includeTraceInExport, userProfile);
   const cleanName = (selectedSample ? selectedSample.name : "genome").replace(/[^a-zA-Z0-9]/g, "_");
   try {
     if (await saveReportJson(md, `${cleanName}_consultation_${type}_${Date.now()}.md`)) {

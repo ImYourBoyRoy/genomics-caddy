@@ -44,19 +44,18 @@ const FEMALE_ASSOCIATED_CONTEXTS = new Set([
 const MALE_ASSOCIATED_CONTEXTS = new Set(['androgen_reproductive']);
 
 /**
- * Group context-picker options for easier scanning in a known chromosome-
- * pattern report. This is presentation ordering only: every option remains
- * available and the result never infers anatomy, identity, fertility, or
- * hormone status.
+ * Group context-picker options for easier scanning with a known profile-sex
+ * value. This is presentation ordering only: every option remains available
+ * and the result never infers anatomy, fertility, or hormone status.
  */
-export function reproductiveContextOptionIsSuggestedForGeneticSex(
+export function reproductiveContextOptionIsSuggestedForSex(
   contextId: string,
-  geneticSex?: string | null,
+  sex?: string | null,
 ): boolean {
-  const normalizedSex = formatGeneticSexLabel(geneticSex).toLowerCase();
+  const normalizedSex = formatGeneticSexLabel(sex).toLowerCase();
   const normalizedContext = String(contextId || '').trim().toLowerCase();
-  if (normalizedSex === 'male-like') return !FEMALE_ASSOCIATED_CONTEXTS.has(normalizedContext);
-  if (normalizedSex === 'female-like') return !MALE_ASSOCIATED_CONTEXTS.has(normalizedContext);
+  if (normalizedSex === 'male') return !FEMALE_ASSOCIATED_CONTEXTS.has(normalizedContext);
+  if (normalizedSex === 'female') return !MALE_ASSOCIATED_CONTEXTS.has(normalizedContext);
   return true;
 }
 

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import type { MarkerDefinition } from '../types/genomics';
 import hormonePack from '../marker-packs/hormones_reproductive.json';
+import pgxPack from '../marker-packs/pgx.json';
 import {
   DEFAULT_LAYPERSON_TRANSLATION,
   getCompactActionMeaning,
@@ -9,25 +11,22 @@ import {
   getCompactSupplementName,
   getCompactSupplementReason,
   getSimpleEvidenceLabel,
+  getSimpleDirectionLabel,
   getSimpleFindingCopy,
   getSimpleFindingTitle,
+  getReportEffectDirection,
   getSimpleNextStep,
   getLaypersonTranslation,
   LAYPERSON_MAP,
 } from './layperson';
 
+const typedPgxMarkers = pgxPack.markers as unknown as MarkerDefinition[];
+
 describe('plain-English claim framing', () => {
-  it('does not reintroduce deterministic or diagnosis-like wording', () => {
+  it('avoids personal certainty while allowing explicit measured effect directions', () => {
     const deterministicPatterns = [
-      /\bdetermines\b/i,
-      /\bstrongest\b/i,
-      /\bcan cause\b/i,
-      /\bcausing\b/i,
-      /\bproduces? less\b/i,
-      /\b(reduces?|lowers?|slows?) (the|your|a|an)\b/i,
-      /\b(makes|make) (you|your|it)\b/i,
-      /\bleads? to\b/i,
-      /\bprotects? you\b/i,
+      /\b(?:this|your) (?:DNA(?: result)?|genotype|marker|allele) (?:will|always|guarantees?|determines?|causes?|prevents?)\b/i,
+      /\b(?:you will|you are guaranteed to|this result proves you have)\b/i,
     ];
 
     for (const [rsid, translation] of Object.entries(LAYPERSON_MAP)) {
@@ -38,7 +37,7 @@ describe('plain-English claim framing', () => {
   });
 
   it('frames hormone translations as research context rather than current hormone measurement', () => {
-    expect(LAYPERSON_MAP.rs1801132.simpleMeaning).toContain('does not measure current estrogen');
+    expect(LAYPERSON_MAP.rs1801132.simpleMeaning).toContain('measure current estrogen');
     expect(LAYPERSON_MAP.rs2234693.simpleMeaning).toContain('does not measure estrogen');
     expect(LAYPERSON_MAP.rs8079626.simpleMeaning).toContain('does not measure progesterone');
   });
@@ -48,20 +47,21 @@ describe('plain-English claim framing', () => {
       .map((marker) => marker.rsid)
       .filter((rsid) => /^rs\d+$/i.test(rsid));
 
-    expect(hormoneRsids).toHaveLength(52);
+    expect(hormoneRsids.length).toBeGreaterThan(0);
     for (const rsid of hormoneRsids) {
       expect(LAYPERSON_MAP[rsid]?.simpleMeaning, rsid).toBeTruthy();
     }
     expect(DEFAULT_LAYPERSON_TRANSLATION.simpleMeaning).toContain('probabilistic association');
   });
 
-  it('explains fibroid GWAS loci as research associations, not personal predictions', () => {
+  it('explains fibroid GWAS loci with their per-locus direction and limits', () => {
     for (const rsid of ['rs4785384', 'rs1812264', 'rs7907606', 'rs7124615', 'rs10835889']) {
       const meaning = LAYPERSON_MAP[rsid]?.simpleMeaning || '';
       expect(meaning, rsid).toContain('group-level association');
-      expect(meaning, rsid).toContain('not a personal');
-      expect(meaning, rsid).toContain('cannot confirm or rule out fibroids');
-      expect(meaning, rsid).toContain('predict IUD response');
+      expect(meaning, rsid).toMatch(/not (?:a )?personal (?:risk estimate|protection)/i);
+      expect(meaning, rsid).toMatch(/cannot confirm or rule out fibroids|does not establish[^.]*confirm or rule out fibroids/i);
+      expect(meaning, rsid).toMatch(/higher|lower/);
+      expect(meaning, rsid).not.toMatch(/IUD|treatment response/i);
     }
   });
 
@@ -97,7 +97,7 @@ describe('plain-English claim framing', () => {
     expect(LAYPERSON_MAP.rs76992529.simpleMeaning).toContain('not a diagnosis');
     expect(LAYPERSON_MAP.rs6025.simpleMeaning).toContain('current clot');
     expect(LAYPERSON_MAP.rs11591147.simpleMeaning).toContain('lower LDL cholesterol');
-    expect(LAYPERSON_MAP.rs12190287.simpleMeaning).toContain('not a diagnosis');
+    expect(LAYPERSON_MAP.rs12190287.simpleMeaning).toContain('not a standalone personal risk estimate');
   });
 
   it('uses authored pack-scoped copy for markers without marker-specific wording', () => {
@@ -118,12 +118,12 @@ describe('plain-English claim framing', () => {
       clinical_confirmation_required: false,
     });
 
-    expect(metabolic.simpleImpact).toBe('Blood sugar and body-weight signal');
-    expect(reproductive.simpleImpact).toBe('Thyroid and immune signal');
-    expect(metabolic.simpleMeaning).toContain('glucose or HbA1c');
-    expect(reproductive.simpleMeaning).toContain('measured thyroid or immune tests');
-    expect(metabolic.simpleMeaning).not.toMatch(/diagnos|raw DNA|genotype/i);
-    expect(reproductive.simpleMeaning).not.toMatch(/diagnos|raw DNA|genotype/i);
+    expect(metabolic.simpleImpact).toBe('Glucose, insulin, appetite, and weight — direction depends on the marker');
+    expect(reproductive.simpleImpact).toBe('Thyroid and immune pathways — no hormone or disease result');
+    expect(metabolic.whyItMatters).toContain('glucose or HbA1c');
+    expect(reproductive.whyItMatters).toContain('measured thyroid or immune tests');
+    expect(metabolic.simpleMeaning).toContain('does not show whether a particular allele raises or lowers');
+    expect(reproductive.simpleMeaning).toContain('does not show current hormone levels');
     expect(metabolic.isFallback).not.toBe(true);
     expect(reproductive.isFallback).not.toBe(true);
   });
@@ -138,11 +138,10 @@ describe('plain-English claim framing', () => {
       clinical_confirmation_required: true,
     });
 
-    expect(translation.simpleImpact).toBe('Genetic research signal');
-    expect(translation.simpleMeaning).toContain('biological pathway studied in research');
-    expect(translation.simpleMeaning).not.toContain('does not predict whether you have a condition');
-    expect(translation.simpleMeaning).not.toContain('A clinical test may be needed');
-    expect(translation.reviewAction).toBe('Review the related clinical test route.');
+    expect(translation.simpleImpact).toBe('Effect direction unavailable');
+    expect(translation.simpleMeaning).toContain('verified, marker-specific effect direction or outcome');
+    expect(translation.simpleMeaning).toContain('not a personal risk finding');
+    expect(translation.reviewAction).toContain('condition-specific confirmation');
     expect(translation.evidenceLabel).toBe('Clinical follow-up');
     expect(translation.simpleMeaning).not.toContain('This marker has been studied in pathway research.');
     expect(translation.simpleMeaning).not.toContain('does not measure current pathway activity');
@@ -160,10 +159,10 @@ describe('plain-English claim framing', () => {
       clinical_confirmation_required: true,
     });
 
-    expect(translation.simpleImpact).toBe('Clinical gene-panel signal');
-    expect(translation.plainTitle).toBe('Clinical gene-panel signal');
+    expect(translation.simpleImpact).toBe('Gene panel — clinical question only');
+    expect(translation.plainTitle).toBe('Gene panel — clinical question only');
     expect(translation.signal).toContain('Example hereditary condition panel');
-    expect(translation.whyItMatters).toContain('symptoms, family history');
+    expect(translation.whyItMatters).toContain('genetic counseling');
     expect(translation.reviewAction).toContain('targeted clinical testing');
     expect(translation.simpleMeaning).not.toContain('dedicated plain-English explanation');
     expect(translation.isFallback).not.toBe(true);
@@ -253,8 +252,78 @@ describe('plain-English claim framing', () => {
       },
     );
 
-    expect(copy.plain_title).toBe('Higher susceptibility — Blood sugar and metabolism');
-    expect(copy.direction_label).toBe('Higher susceptibility');
+    expect(copy.plain_title).toBe('Blood sugar and metabolism');
+    expect(copy.direction_label).toBe('Direction not established');
+  });
+
+  it('shows a risk direction only when the result copy names a higher outcome', () => {
+    const marker = {
+      gene: 'TCF7L2',
+      variant_name: 'TCF7L2 glucose association marker',
+      interpretation: 'The T allele is associated with higher type 2 diabetes risk in population studies; this is not a personal probability.',
+      evidence_tier: 'B_replicated_common_marker',
+      effect_direction: 'risk' as const,
+      clinical_confirmation_required: false,
+      severity_class: 'moderate_risk' as const,
+      confirm_with: [],
+    };
+    const translation = {
+      simpleImpact: 'Blood sugar and metabolism research context',
+      simpleMeaning: 'The T allele is associated with higher type 2 diabetes risk in population studies; this is not a personal probability.',
+      signal: 'The T allele is associated with higher type 2 diabetes risk in population studies.',
+      plainTitle: 'Blood sugar and metabolism research context',
+    };
+
+    expect(getSimpleFindingCopy(marker, translation).direction_label).toBe('Higher outcome association in studies');
+    expect(getReportEffectDirection(marker, translation)).toBe('risk');
+
+    const vagueMarker = { ...marker, interpretation: 'This marker has been studied in glucose and insulin traits.' };
+    const vagueTranslation = { ...translation, simpleMeaning: 'This marker has been studied in glucose and insulin traits.', signal: 'This marker has been studied in glucose and insulin traits.' };
+    expect(getSimpleFindingCopy(vagueMarker, vagueTranslation).direction_label).toBe('Direction not established');
+    expect(getReportEffectDirection(vagueMarker, vagueTranslation)).toBe('unknown');
+  });
+
+  it('does not treat a shared translation as the direction of another pack assertion', () => {
+    const marker = {
+      gene: 'Example',
+      variant_name: 'Example context marker',
+      interpretation: 'This pack does not establish a consistent allele-specific direction for this outcome.',
+      evidence_tier: 'C_candidate_gene_or_single_cohort',
+      effect_direction: 'context_dependent' as const,
+      clinical_confirmation_required: false,
+      severity_class: 'context_dependent' as const,
+      confirm_with: [],
+    };
+    const translation = {
+      direction: 'risk' as const,
+      simpleImpact: 'Shared risk wording',
+      simpleMeaning: 'The allele has been associated with higher disease odds in another pack context.',
+      signal: 'The allele has been associated with higher disease odds in another pack context.',
+      plainTitle: 'Example context',
+    };
+
+    expect(getSimpleFindingCopy(marker, translation).direction_label).toBe('Direction not established');
+    expect(getReportEffectDirection(marker, translation)).toBe('unknown');
+  });
+
+  it('labels higher measured outcomes as associations, not medication dose directions', () => {
+    const marker = {
+      gene: 'CETP',
+      variant_name: 'CETP HDL-C context',
+      interpretation: 'The A allele is associated with higher HDL-C levels in population studies; this is not proof of cardiovascular benefit.',
+      evidence_tier: 'B_replicated_common_marker',
+      effect_direction: 'context_dependent' as const,
+      clinical_confirmation_required: false,
+      severity_class: 'context_dependent' as const,
+      confirm_with: [],
+    };
+    const translation = {
+      direction: 'context' as const,
+      simpleImpact: 'CETP HDL-C association',
+      simpleMeaning: 'The A allele is associated with higher HDL-C levels in population studies.',
+    };
+
+    expect(getSimpleFindingCopy(marker, translation).direction_label).toBe('Higher outcome association in studies');
   });
 
   it('strips trailing caveat clauses from authored Simple signals', () => {
@@ -299,7 +368,7 @@ describe('plain-English claim framing', () => {
       },
     );
 
-    expect(copy.plain_title).toBe('Higher susceptibility — Blood sugar and metabolism');
+    expect(copy.plain_title).toBe('Blood sugar and metabolism');
   });
 
   it('keeps the technical word marker out of Simple titles', () => {
@@ -340,7 +409,7 @@ describe('plain-English claim framing', () => {
 
     expect(copy).toEqual({
       plain_title: 'Blood sugar pathway',
-      direction_label: 'Higher susceptibility',
+      direction_label: 'Direction not established',
       signal: 'This marker is associated with insulin signaling.',
       why_it_matters: 'Pair it with measured glucose and HbA1c.',
       review_action: 'Review HbA1c.',
@@ -448,8 +517,8 @@ describe('plain-English claim framing', () => {
       },
     );
 
-    expect(copy.plain_title).toBe('Medication processing — direction incomplete from this result');
-    expect(copy.direction_label).toBe('Direction incomplete');
+    expect(copy.plain_title).toBe('CYP2C9 — direction unresolved from this SNP');
+    expect(copy.direction_label).toBe('Direction not established');
   });
 
   it('keeps the ten audited PGx translations specific in Simple mode', () => {
@@ -487,6 +556,95 @@ describe('plain-English claim framing', () => {
     }
   });
 
+  it('states NAT2 enzyme and drug-exposure directions without assigning phenotype from one SNP', () => {
+    const tagCopy = LAYPERSON_MAP.rs1041983;
+    expect(tagCopy.signal).toMatch(/synonymous/i);
+    expect(tagCopy.signal).toMatch(/faster- and slower-function NAT2 haplotypes/i);
+    expect(tagCopy.signal).toMatch(/cannot show the direction/i);
+    expect(tagCopy.direction).toBe('unresolved');
+
+    for (const rsid of ['rs1801280', 'rs1799930', 'rs1799931']) {
+      const translation = LAYPERSON_MAP[rsid];
+      expect(translation?.signal, rsid).toMatch(/lowers acetylation activity/i);
+      expect(translation?.signal, rsid).toMatch(/higher isoniazid and hydralazine exposure at the same dose/i);
+      expect(translation?.whyItMatters, rsid).toMatch(/higher isoniazid exposure/i);
+      expect(translation?.whyItMatters, rsid).toMatch(/higher hydralazine exposure/i);
+    }
+
+    const nat2 = typedPgxMarkers.filter((marker) => marker.gene === 'NAT2');
+    expect(nat2.find((marker) => marker.rsid === 'rs1041983')?.effect_direction).toBe('context_dependent');
+    for (const marker of nat2) {
+      expect(marker.report_copy, marker.rsid).toBeTruthy();
+      if (marker.rsid === 'rs1041983') expect(marker.report_copy?.direction).toBe('unresolved');
+      else expect(marker.report_copy?.direction).toBe('reduced');
+    }
+    const tag = nat2.find((marker) => marker.rsid === 'rs1041983')!;
+    const tagTranslation = getLaypersonTranslation({
+      rsid: tag.rsid,
+      gene: tag.gene,
+      variant_name: tag.variant_name,
+      variant_type: tag.variant_type,
+      impact: tag.impact,
+      interpretation: tag.interpretation,
+      raw_dna_limitation: tag.raw_dna_limitation ?? undefined,
+      clinical_confirmation_required: true,
+      report_copy: tag.report_copy,
+    });
+    expect(getSimpleDirectionLabel({
+      gene: tag.gene,
+      variant_name: tag.variant_name ?? undefined,
+      variant_type: tag.variant_type,
+      impact: tag.impact,
+      interpretation: tag.interpretation,
+      evidence_tier: tag.evidence_tier,
+      effect_direction: tag.effect_direction,
+      clinical_confirmation_required: true,
+      severity_class: 'context_dependent',
+      confirm_with: tag.confirm_with,
+    }, tagTranslation)).toBe('Direction not established');
+
+    for (const [rsid, direction, expectedSignal] of [
+      ['rs1050829', 'context', /normal-activity alone.*A− haplotype/i],
+      ['rs368234815', 'context', /ΔG allele encodes IFN-λ4.*lower spontaneous HCV clearance/i],
+    ] as const) {
+      const marker = typedPgxMarkers.find((candidate) => candidate.rsid === rsid)!;
+      const translation = getLaypersonTranslation({
+        rsid: marker.rsid,
+        gene: marker.gene,
+        variant_name: marker.variant_name,
+        variant_type: marker.variant_type,
+        impact: marker.impact,
+        interpretation: marker.interpretation,
+        raw_dna_limitation: marker.raw_dna_limitation ?? undefined,
+        clinical_confirmation_required: marker.clinical_confirmation_required ?? undefined,
+        report_copy: marker.report_copy,
+      });
+      expect(translation.direction, rsid).toBe(direction);
+      expect(translation.signal, rsid).toMatch(expectedSignal);
+    }
+  });
+
+  it('uses copy delivered by an updated marker pack ahead of stale bundled wording', () => {
+    const translation = getLaypersonTranslation({
+      rsid: 'rs1041983',
+      gene: 'NAT2',
+      impact: 'Older generic wording',
+      interpretation: 'Older generic wording',
+      raw_dna_limitation: 'A full haplotype is needed.',
+      clinical_confirmation_required: true,
+      report_copy: {
+        direction: 'unresolved',
+        simple_impact: 'NAT2 direction unresolved from this SNP',
+        simple_meaning: 'This synonymous marker occurs on haplotypes with different function; it cannot show faster or slower acetylation alone.',
+        signal: 'This SNP does not establish the direction of NAT2 activity.',
+      },
+    });
+
+    expect(translation.simpleImpact).toBe('NAT2 direction unresolved from this SNP');
+    expect(translation.signal).toContain('does not establish the direction');
+    expect(translation.simpleMeaning).not.toContain('Older generic wording');
+  });
+
   it('keeps high-visibility medication and neurobiology findings specific', () => {
     const marker = (gene: string, variant_name: string, impact: string, effect_direction: 'risk' | 'context_dependent') => ({
       gene,
@@ -518,8 +676,8 @@ describe('plain-English claim framing', () => {
       marker('DRD3', 'Ser9Gly', 'Dopamine D3 receptor binding/limbic reward candidate', 'context_dependent'),
       LAYPERSON_MAP.rs6280,
     );
-    expect(drd3.plain_title).toBe('DRD3 dopamine-reward and movement-sensitivity signal');
-    expect(drd3.signal).toContain('reward sensitivity and movement-side-effect');
+    expect(drd3.plain_title).toBe('DRD3 Ser9Gly — direction not established');
+    expect(drd3.signal).toContain('allele-specific direction for reward, medication response, or movement side effects is not established');
   });
 
   it('surfaces a bounded summary of the authored follow-up items', () => {

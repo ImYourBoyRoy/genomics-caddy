@@ -2,8 +2,8 @@
  * Canonical, profile-scoped user context.
  *
  * This record is deliberately separate from the generated DNA report. It is
- * supplied by the profile owner and is only used by Connected Chat and the
- * export pipeline. The legacy per-profile keys remain readable and writable
+ * supplied by the profile owner and used for profile UI context, Connected
+ * Chat, and exports. The legacy per-profile keys remain readable and writable
  * for compatibility. The old global AI profile is never attached implicitly
  * and is removed only after the user explicitly imports or dismisses it.
  */
@@ -23,7 +23,7 @@ import {
   saveReproductiveContext,
 } from './reproductiveContext';
 
-export const PROFILE_CONTEXT_VERSION = 1;
+export const PROFILE_CONTEXT_VERSION = 3;
 
 export interface ProfileContextNotes {
   goals: string;
@@ -42,14 +42,21 @@ export interface ProfileExportPreferences {
   includeRawGenotypesInAi: boolean;
 }
 
-/** User-supplied reproductive anatomy; DNA never sets this. */
+/** Older user-supplied anatomy context retained when loading existing profiles. */
 export type ReproductiveAnatomy = '' | 'female' | 'male' | 'other';
 
 const REPRODUCTIVE_ANATOMY_VALUES: readonly ReproductiveAnatomy[] = ['female', 'male', 'other'];
 
+/** Optional user correction when the DNA-derived sex result is wrong. */
+export type BiologicalSexOverride = '' | 'female' | 'male';
+
+const BIOLOGICAL_SEX_OVERRIDE_VALUES: readonly BiologicalSexOverride[] = ['female', 'male'];
+
 export interface ProfileContext {
   version: number;
   selectedReproductiveContext: string;
+  biologicalSexOverride: BiologicalSexOverride;
+  /** @deprecated Retained for compatibility; does not determine profile sex. */
   reproductiveAnatomy: ReproductiveAnatomy;
   notes: ProfileContextNotes;
   safety: PersonalSafetyContext;
@@ -63,6 +70,7 @@ export interface LegacyAiProfileImport extends Partial<ProfileContextNotes> {
 export const EMPTY_PROFILE_CONTEXT: ProfileContext = {
   version: PROFILE_CONTEXT_VERSION,
   selectedReproductiveContext: '',
+  biologicalSexOverride: '',
   reproductiveAnatomy: '',
   notes: {
     goals: '',
@@ -109,6 +117,9 @@ export function normalizeProfileContext(value: unknown): ProfileContext {
   return {
     version: PROFILE_CONTEXT_VERSION,
     selectedReproductiveContext: clean(source.selectedReproductiveContext, 120),
+    biologicalSexOverride: BIOLOGICAL_SEX_OVERRIDE_VALUES.includes(source.biologicalSexOverride as BiologicalSexOverride)
+      ? source.biologicalSexOverride as BiologicalSexOverride
+      : '',
     reproductiveAnatomy: REPRODUCTIVE_ANATOMY_VALUES.includes(source.reproductiveAnatomy as ReproductiveAnatomy)
       ? source.reproductiveAnatomy as ReproductiveAnatomy
       : '',
@@ -300,5 +311,10 @@ export function profileContextHasContent(context: ProfileContext): boolean {
     ...structuredDietValues,
     ...reproductiveIntakeValues,
   ].some((value) => Boolean(String(value ?? '').trim()));
-  return Boolean(context.selectedReproductiveContext || notesHaveValues || safetyHaveValues);
+  return Boolean(
+    context.selectedReproductiveContext ||
+    context.biologicalSexOverride ||
+    notesHaveValues ||
+    safetyHaveValues,
+  );
 }

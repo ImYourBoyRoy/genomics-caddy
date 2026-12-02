@@ -10,10 +10,12 @@
  * probability, callability, or clinical claim boundaries.
  */
 
-import type { EvaluatedMarker } from "../types/genomics";
+import type { EffectDirection, EvaluatedMarker } from "../types/genomics";
 import laypersonTranslations from "../marker-packs/layperson_translations.json";
 
 export interface LaypersonTranslation {
+  /** Curator-authored semantic direction; when present it takes precedence over wording heuristics. */
+  direction?: FindingDirection;
   simpleImpact: string;
   simpleMeaning: string;
   /** Optional action written for the first-screen Simple queue. */
@@ -26,6 +28,10 @@ export interface LaypersonTranslation {
   evidenceLabel?: string;
   /** True when the safe generic fallback is being used instead of authored copy. */
   isFallback?: boolean;
+  /** True for a shared pathway translation rather than a marker-specific translation. */
+  isGroup?: boolean;
+  /** True for a generic variant-type template rather than a marker-specific translation. */
+  isTemplate?: boolean;
 }
 
 interface LaypersonIdentifierTemplate extends LaypersonTranslation {
@@ -54,6 +60,7 @@ type SimpleFindingMarkerContext = Pick<
 interface LaypersonTranslationGroup {
   id: string;
   rsids: string[];
+  direction?: FindingDirection;
   simpleImpact: string;
   simpleMeaning: string;
   simpleNextStep?: string;
@@ -72,6 +79,7 @@ function buildLaypersonMap(): Record<string, LaypersonTranslation> {
   const map: Record<string, LaypersonTranslation> = {};
   for (const translation of laypersonTranslations.translations as LaypersonTranslationResourceEntry[]) {
     map[translation.rsid.trim().toLowerCase()] = {
+      ...(translation.direction ? { direction: translation.direction } : {}),
       simpleImpact: translation.simpleImpact,
       simpleMeaning: translation.simpleMeaning,
       ...(translation.simpleNextStep ? { simpleNextStep: translation.simpleNextStep } : {}),
@@ -92,6 +100,7 @@ function buildLaypersonMap(): Record<string, LaypersonTranslation> {
       const key = rsid.trim().toLowerCase();
       if (!map[key]) {
         map[key] = {
+          ...(group.direction ? { direction: group.direction } : {}),
           simpleImpact: group.simpleImpact,
           simpleMeaning: group.simpleMeaning,
           ...(group.simpleNextStep ? { simpleNextStep: group.simpleNextStep } : {}),
@@ -100,6 +109,7 @@ function buildLaypersonMap(): Record<string, LaypersonTranslation> {
           ...(group.whyItMatters ? { whyItMatters: group.whyItMatters } : {}),
           ...(group.reviewAction ? { reviewAction: group.reviewAction } : {}),
           ...(group.evidenceLabel ? { evidenceLabel: group.evidenceLabel } : {}),
+          isGroup: true,
         };
       }
     }
@@ -177,6 +187,25 @@ function findingText(
     .trim();
 }
 
+function directionalCopyText(
+  marker: Partial<SimpleFindingMarkerContext>,
+  translation?: LaypersonTranslation,
+): string {
+  if (translation?.isGroup || translation?.isTemplate || translation?.isFallback) {
+    return String(marker.interpretation || '').replace(/\s+/g, ' ').trim();
+  }
+  return [
+    marker.interpretation,
+    translation?.signal,
+    translation?.simpleMeaning,
+    translation?.whyItMatters,
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function drugLabelForFinding(text: string): string | null {
   const knownDrugs: Array<[RegExp, string]> = [
     [/carbamazepine\s*(?:\/|and)\s*oxcarbazepine/i, 'Carbamazepine / oxcarbazepine'],
@@ -201,13 +230,36 @@ function drugLabelForFinding(text: string): string | null {
   return knownDrugs.find(([pattern]) => pattern.test(text))?.[1] || null;
 }
 
-type FindingDirection = 'lower' | 'higher' | 'reduced' | 'increased' | 'sensitivity' | 'risk' | 'protective' | 'context' | 'trait' | 'unknown';
+type FindingDirection = 'lower' | 'higher' | 'reduced' | 'increased' | 'sensitivity' | 'risk' | 'protective' | 'context' | 'unresolved' | 'trait' | 'unknown';
 
 function findingDirection(marker: Partial<SimpleFindingMarkerContext>, translation?: LaypersonTranslation): FindingDirection {
-  const text = findingText(marker, translation);
-  const lowerWarfarin = /(?:lower|reduced|decreased|slower|less)\s+(?:warfarin\s+)?(?:dose|requirement|metabolism)|lower\s+VKORC1\s+expression/i.test(text);
-  const higherWarfarin = /(?:higher|increased|greater)\s+(?:warfarin\s+)?(?:dose|requirement)|reduced\s+vitamin\s+K\s+oxidation/i.test(text);
-  if (/warfarin/i.test(text)) {
+  // Direction must come from this pack assertion. A shared rsID translation
+  // can describe another phenotype in another pack and must never override a
+  // marker's explicit uncertainty or effect direction.
+  const markerCopy = String(marker.interpretation || '').replace(/\s+/g, ' ').trim();
+  const text = markerCopy || directionalCopyText(marker, translation);
+  const markerContextText = findingText(marker, translation);
+  const explicitHigherOutcome = /\b(?:higher|increased|greater|elevated|raised|raises|increase)\b[^.!?]{0,100}\b(?:risk|odds|susceptib\w*|likelihood|levels?|BMI|weight|glucose|insulin|HDL(?:-C)?|LDL(?:-C)?|CRP|calcium|TSH|blood pressure|bone density|hair[- ]loss|acne|adenomyosis|endometriosis|myelosuppression|toxicity)\b|\b(?:risk|odds|susceptib\w*|likelihood)\b[^.!?]{0,60}\b(?:higher|increased|greater|elevated|raised)\b/i.test(text);
+  const explicitLowerOutcome = /\b(?:lower|reduced|decreased|less|lowered|reduces?)\b[^.!?]{0,100}\b(?:risk|odds|susceptib\w*|likelihood|levels?|BMI|weight|glucose|insulin|HDL(?:-C)?|LDL(?:-C)?|CRP|calcium|TSH|blood pressure|bone density|hair[- ]loss|acne|adenomyosis|endometriosis|myelosuppression|toxicity)\b|\b(?:risk|odds|susceptib\w*|likelihood)\b[^.!?]{0,60}\b(?:lower|reduced|decreased|less)\b/i.test(text);
+  const explicitDirectionGap = /(?:no standalone|direction (?:of [^.!?]{1,80} )?(?:is )?(?:unresolved|not established|unclear|unknown)|(?:cannot|does not|do not) (?:show|tell|assign|determine|establish)[^.!?]{0,140}direction|(?:cannot|does not|do not) (?:show|tell|assign|determine|establish) whether[^.!?]{0,140}\b(?:higher|lower|faster|slower|increas\w*|decreas\w*|rais\w*|reduc\w*)\b|(?:direction|faster|slower)[^.!?]{0,100}(?:cannot be (?:shown|assigned|determined)|is unresolved|is not established|varies by|differs by)|(?:mixed|inconsistent) (?:effect|evidence|association|result|finding|direction)|effects? (?:are|remain) (?:mixed|inconsistent)|(?:studies|evidence|results|this pack) (?:do not|does not) establish[^.!?]{0,100}(?:consistent|reliable|allele-specific)?[^.!?]{0,50}direction|no allele-specific direction[^.!?]{0,100}(?:established|assigned|known)|does not clearly change)/i.test(text);
+  if (!markerCopy) {
+    if (translation?.direction === 'risk') return explicitHigherOutcome ? 'risk' : 'unresolved';
+    if (translation?.direction === 'protective') return explicitLowerOutcome ? 'protective' : 'unresolved';
+    if (translation?.direction === 'unresolved') return 'unresolved';
+    if (translation?.direction === 'context' && explicitDirectionGap) return 'context';
+    if (translation?.direction === 'trait') return 'trait';
+    if (translation?.direction === 'higher') return 'higher';
+    if (translation?.direction === 'lower') return 'lower';
+    if (translation?.direction === 'increased') return 'increased';
+    if (translation?.direction === 'reduced') return 'reduced';
+    if (translation?.direction === 'sensitivity') return 'sensitivity';
+  }
+  if (explicitDirectionGap) {
+    return 'unresolved';
+  }
+  const lowerWarfarin = /(?:lower|reduced|decreased|slower|less)\s+(?:warfarin\s+)?(?:dose|requirement|metabolism)|(?:require|requires|need|needs)\s+(?:a\s+)?lower\s+(?:(?:initial|maintenance)\s+)?(?:warfarin\s+)?doses?|lower\s+VKORC1\s+expression/i.test(text);
+  const higherWarfarin = /(?:higher|increased|greater)\s+(?:warfarin\s+)?(?:dose|requirement)|(?:increase|increases|increased)\s+(?:the\s+)?(?:warfarin\s+)?dose\s+requirements?|reduced\s+vitamin\s+K\s+oxidation/i.test(text);
+  if (/\bwarfarin\b/i.test(markerContextText)) {
     if (lowerWarfarin) return 'lower';
     if (higherWarfarin) return 'higher';
     return 'unknown';
@@ -220,19 +272,26 @@ function findingDirection(marker: Partial<SimpleFindingMarkerContext>, translati
     return 'increased';
   }
 
-  if (/(?:myopathy|muscle symptom|toxicity|hypersensitivity|severe skin|bleeding-context|safety marker|medication safety|medication sensitivity)/i.test(text)) {
+  if (explicitHigherOutcome || explicitLowerOutcome) {
+    if (marker.effect_direction === 'context_dependent' || marker.effect_direction === 'trait') {
+      return explicitHigherOutcome ? 'higher' : 'lower';
+    }
+  }
+
+  if (/(?:myopathy|muscle symptom|toxicity|hypersensitivity|severe skin|bleeding-context|safety marker|medication safety|medication sensitivity)/i.test(markerContextText)) {
     return 'sensitivity';
   }
 
+  if (marker.effect_direction === 'risk') return explicitHigherOutcome ? 'risk' : 'unresolved';
+  if (marker.effect_direction === 'protective') return explicitLowerOutcome ? 'protective' : 'unresolved';
+
   // Medication markers without an authored functional direction must not be
-  // mislabeled as a general disease-susceptibility signal simply because the
-  // resource uses effect_direction="risk" for clinical safety routing.
+  // mislabeled as a general disease-susceptibility signal because a safety
+  // routing field happens to use effect_direction="risk".
   if (isMedicationFinding(marker, translation)) return 'unknown';
 
   switch (marker.effect_direction) {
-    case 'risk': return 'risk';
-    case 'protective': return 'protective';
-    case 'context_dependent': return 'context';
+    case 'context_dependent': return 'unresolved';
     case 'trait': return 'trait';
     default: return 'unknown';
   }
@@ -274,16 +333,36 @@ export function getSimpleDirectionLabel(
     return 'Possible sensitivity signal';
   }
   switch (direction) {
-    case 'lower': return 'Lower-dose requirement tendency';
-    case 'higher': return 'Higher-dose requirement tendency';
+    case 'lower': return /warfarin/i.test(text) ? 'Lower-dose requirement tendency' : 'Lower outcome association in studies';
+    case 'higher': return /warfarin/i.test(text) ? 'Higher-dose requirement tendency' : 'Higher outcome association in studies';
     case 'reduced': return 'Reduced-function component';
     case 'increased': return 'Increased-function component';
     case 'sensitivity': return 'Possible sensitivity signal';
-    case 'risk': return 'Higher susceptibility';
-    case 'protective': return 'Protective-leaning';
-    case 'context': return 'Lifestyle-linked';
+    case 'risk': return 'Higher outcome association in studies';
+    case 'protective': return 'Lower outcome association in studies';
+    case 'context': return 'Direction varies by context';
+    case 'unresolved': return 'Direction not established';
     case 'trait': return 'Trait-associated';
     default: return isMedicationFinding(marker, translation) ? 'Direction incomplete' : 'Direction not established';
+  }
+}
+
+/** Direction badge only reflects a direction present in marker-specific copy. */
+export function getReportEffectDirection(
+  marker: SimpleFindingMarkerContext,
+  translation: LaypersonTranslation,
+): EffectDirection {
+  switch (findingDirection(marker, translation)) {
+    case 'risk': return 'risk';
+    case 'protective': return 'protective';
+    case 'context':
+    case 'higher':
+    case 'lower':
+    case 'reduced':
+    case 'increased':
+    case 'sensitivity': return 'context_dependent';
+    case 'trait': return 'trait';
+    default: return 'unknown';
   }
 }
 
@@ -359,14 +438,15 @@ export function getTransparentSimpleFindingTitle(
   if (isMedicationFinding(marker, translation)) {
     if (direction === 'reduced') return `${drug || 'Medicine processing'} — reduced-function component`;
     if (direction === 'increased') return `${drug || 'Medicine processing'} — increased-function component`;
+    if (direction === 'unresolved') return `${marker.gene?.trim() || 'Medication processing'} — direction unresolved from this SNP`;
     return 'Medication processing — direction incomplete from this result';
   }
 
   const topic = simpleTopicTitle(marker, translation);
   switch (direction) {
-    case 'risk': return `Higher susceptibility — ${topic}`;
-    case 'protective': return `Protective-leaning — ${topic}`;
-    case 'context': return `Lifestyle-linked — ${topic}`;
+    case 'risk': return 'Higher association in studies — ' + topic;
+    case 'protective': return 'Lower association in studies — ' + topic;
+    case 'context': return `Direction varies by context — ${topic}`;
     case 'trait': return `Trait-associated — ${topic}`;
     default: return topic;
   }
@@ -795,13 +875,13 @@ export function getSimpleNextStep(
 }
 
 const SAFE_FALLBACK: LaypersonTranslation = {
-  simpleImpact: "Genetic research signal",
+  simpleImpact: "Effect direction unavailable",
   simpleMeaning:
-    "This result relates to a biological pathway studied in research; compare it with the relevant health measure, symptoms, or goal.",
-  signal: "A biological pathway signal is present.",
-  whyItMatters: "Its value is in helping you choose the relevant health measure, symptom pattern, or goal to review.",
-  reviewAction: "Review the related health context.",
-  evidenceLabel: "Research context",
+    "The app does not have a verified, marker-specific effect direction or outcome for this result. This is not a personal risk finding.",
+  signal: "No marker-specific effect direction or outcome is available to report.",
+  whyItMatters: "Do not infer a condition, trait, or medication response from this result alone.",
+  reviewAction: "No follow-up is indicated from this result alone.",
+  evidenceLabel: "Interpretation unavailable",
   isFallback: true,
 };
 
@@ -813,10 +893,25 @@ const SAFE_FALLBACK: LaypersonTranslation = {
 export function getLaypersonTranslation(
   marker: Pick<
     EvaluatedMarker,
-    "rsid" | "gene" | "impact" | "interpretation" | "raw_dna_limitation" | "clinical_confirmation_required"
+    "rsid" | "gene" | "impact" | "interpretation" | "raw_dna_limitation" | "clinical_confirmation_required" | "report_copy"
   > & IdentifierMarkerContext,
   translations: Record<string, LaypersonTranslation> = LAYPERSON_MAP,
 ): LaypersonTranslation {
+  const packCopy = marker.report_copy;
+  if (packCopy?.simple_impact?.trim() && packCopy.simple_meaning?.trim()) {
+    return {
+      direction: packCopy.direction,
+      simpleImpact: packCopy.simple_impact,
+      simpleMeaning: packCopy.simple_meaning,
+      ...(packCopy.simple_next_step?.trim() ? { simpleNextStep: packCopy.simple_next_step } : {}),
+      ...(packCopy.plain_title?.trim() ? { plainTitle: packCopy.plain_title } : {}),
+      ...(packCopy.signal?.trim() ? { signal: packCopy.signal } : {}),
+      ...(packCopy.why_it_matters?.trim() ? { whyItMatters: packCopy.why_it_matters } : {}),
+      ...(packCopy.review_action?.trim() ? { reviewAction: packCopy.review_action } : {}),
+      ...(packCopy.evidence_label?.trim() ? { evidenceLabel: packCopy.evidence_label } : {}),
+    };
+  }
+
   const explicit = translations[marker.rsid] || translations[marker.rsid.trim().toLowerCase()];
   if (explicit) return explicit;
 
@@ -832,13 +927,14 @@ export function getLaypersonTranslation(
       ...(template.whyItMatters ? { whyItMatters: renderIdentifierTemplate(template.whyItMatters, name) } : {}),
       ...(template.reviewAction ? { reviewAction: renderIdentifierTemplate(template.reviewAction, name) } : {}),
       ...(template.evidenceLabel ? { evidenceLabel: renderIdentifierTemplate(template.evidenceLabel, name) } : {}),
+      isTemplate: true,
     };
   }
 
   if (marker.clinical_confirmation_required) {
     return {
       ...SAFE_FALLBACK,
-      reviewAction: 'Review the related clinical test route.',
+      reviewAction: 'Only pursue condition-specific confirmation if symptoms, family history, or a clinician make it relevant.',
       evidenceLabel: 'Clinical follow-up',
     };
   }

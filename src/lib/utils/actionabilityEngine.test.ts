@@ -929,7 +929,7 @@ describe('actionability engine safety policy', () => {
     expect(plan.pgxGuidance.relevantGenes.map((gene) => gene.id)).toContain('CYP2C19');
     expect(plan.pgxGuidance.relevantGenes.find((gene) => gene.id === 'CYP2C19')?.clinical_next_step)
       .toContain('clinical PGx interpretation');
-    expect(plan.pgxGuidance.policy.display_rule).toContain('never assign');
+    expect(plan.pgxGuidance.policy.display_rule).toMatch(/never assign a metabolizer type/i);
     const cyp2c19Coverage = plan.pgxGuidance.componentCoverage.find((pathway) => pathway.id === 'CYP2C19');
     expect(cyp2c19Coverage?.status).toBe('incomplete');
     expect(cyp2c19Coverage?.callable_marker_ids).toContain('rs4244285');
@@ -956,14 +956,20 @@ describe('actionability engine safety policy', () => {
     expect(medicationText).not.toContain('Start clopidogrel');
     expect(medicationText).not.toContain('Change warfarin dose');
 
-    expect(plan.medicationPathways.map((pathway) => pathway.label)).toEqual(expect.arrayContaining([
-      'Clopidogrel — reduced-function component',
-      'Warfarin — lower-dose requirement tendency',
-      'Statins — direction incomplete',
-      'Codeine & tramadol — reduced-function component',
-      'Tamoxifen — reduced-function component',
-      'SSRIs & related antidepressants — reduced-function component',
-    ]));
+    const expectedIncompletePathways = [
+      'cyp2c19_clopidogrel',
+      'cyp2c9_vkorc1_warfarin',
+      'slco1b1_statin_safety',
+      'cyp2d6_opioid_context',
+      'cyp2d6_tamoxifen_context',
+      'cyp2d6_cyp2c19_ssri_context',
+    ];
+    for (const pathwayId of expectedIncompletePathways) {
+      const pathway = plan.medicationPathways.find((candidate) => candidate.id === pathwayId);
+      expect(pathway, pathwayId).toBeDefined();
+      expect(pathway?.label).toMatch(/direction incomplete|direction not established/i);
+      expect(pathway?.label).not.toMatch(/reduced-function|increased-function|lower-dose|higher-dose/i);
+    }
     expect(plan.medicationPathways.every((pathway) => !pathway.detail.toLowerCase().includes('raw dna'))).toBe(true);
   });
 

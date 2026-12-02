@@ -9,7 +9,7 @@
   import Tooltip from '../common/Tooltip.svelte';
   import { getEffectCount, getEffectAllele, isCallableGenotype } from '../../utils/genotype';
   import { getClaimFrame, getSeverityInfo } from '../../utils/evidence';
-  import { getCompactSimpleReviewAction, getLaypersonTranslation, getSimpleFindingCopy, getSimpleFindingTitle } from '../../utils/layperson';
+  import { getCompactSimpleReviewAction, getLaypersonTranslation, getSimpleFindingCopy, getSimpleFindingTitle, getReportEffectDirection } from '../../utils/layperson';
   import {
     clinicalStateLabel,
     inheritanceModelLabel,
@@ -52,6 +52,7 @@
   let severity = $derived(getSeverityInfo(marker.severity_class as SeverityClass));
   let laypersonTranslation = $derived(getLaypersonTranslation(marker));
   let simpleCopy = $derived(getSimpleFindingCopy(marker, laypersonTranslation));
+  let reportEffectDirection = $derived(getReportEffectDirection(marker, laypersonTranslation));
   let simpleFindingTitle = $derived(simpleCopy.plain_title || getSimpleFindingTitle(laypersonTranslation.simpleImpact));
   let findingSemantics = $derived(normalizeFindingSemantics(marker));
   let showSimpleDirection = $derived(
@@ -215,7 +216,7 @@
     <div class="marker-body">
       <!-- Direction badge: only when variant IS detected -->
       {#if marker.effect_direction && viewMode !== 'simple'}
-        <EffectDirectionBadge direction={marker.effect_direction} />
+        <EffectDirectionBadge direction={reportEffectDirection} />
       {/if}
 
       <!-- Reference DB enrichment chips (clinical + dual view only) -->
@@ -358,8 +359,15 @@
         <!-- Secondary catalog context remains available in compact disclosures. -->
         <div class="simple-card-disclosures">
           <details class="simple-details">
-            <summary>Details</summary>
-            <p>{laypersonTranslation.simpleImpact}</p>
+            <summary>Marker-specific interpretation</summary>
+            {#if marker.interpretation_allowed && hasCallableGenotype && marker.interpretation?.trim()}
+              <p>{marker.interpretation}</p>
+              <p class="simple-direction-note">
+                This wording comes from the marker's curated interpretation. If it does not explicitly state a higher/lower or increased/reduced effect, direction is not established here. DNA does not measure current hormone, nutrient, immune, or pathway levels.
+              </p>
+            {:else}
+              <p>A marker-specific effect was not evaluated for this DNA call, so this report cannot assign a higher or lower direction.</p>
+            {/if}
           </details>
           <details class="technical-details">
             <summary>Technical data</summary>
@@ -852,6 +860,12 @@
     border-left: 2px solid var(--border-color);
     color: var(--text-secondary);
     line-height: 1.45;
+  }
+
+  .simple-details p.simple-direction-note {
+    margin-top: 0.45rem;
+    border-left-color: var(--status-warning-border);
+    color: var(--text-secondary);
   }
 
   .technical-details {

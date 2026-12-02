@@ -21,7 +21,7 @@ import {
   type ConditionEvidenceSummary,
 } from './conditionEvidence';
 import { getLaypersonTranslation, getSimpleFindingCopy } from './layperson';
-import { formatDisplaySex } from './uiLabels';
+import { formatProfileSexLabel } from './uiLabels';
 import {
   clinicalStateLabel,
   inheritanceModelLabel,
@@ -270,6 +270,10 @@ export function personalContextLines(options: Pick<ReportExportOptions, 'profile
     `- Recent labs / clinician findings (self-reported): ${context?.labObservations.map((value) => clean(value)).join('; ') || 'None recorded'}`,
   ];
   if (profileContext) {
+    if (profileContext.biologicalSexOverride) {
+      const label = profileContext.biologicalSexOverride === 'female' ? 'Female' : 'Male';
+      lines.unshift(`- Profile sex (set by you): ${label}`);
+    }
     const notes = profileContext.notes;
     if (notes.goals) lines.push(`- Goals (self-reported): ${clean(notes.goals)}`);
     if (notes.challenges) lines.push(`- Challenges and symptoms (self-reported): ${clean(notes.challenges)}`);
@@ -316,20 +320,43 @@ function renderPersonalContext(options: ReportExportOptions): string {
   ].join('\n');
 }
 
+function conditionBasisLabel(summary: ConditionEvidenceSummary): string {
+  const basis = [summary.genes.join(', '), summary.rsids.join(', ')].filter(Boolean);
+  return basis.length > 0 ? basis.join(' · ') : 'matched marker findings in this report';
+}
+
 function renderConditionSummary(summary: ConditionEvidenceSummary, audience: ReportExportAudience): string {
+  const combinationEstimates = (summary.genetic_combination?.effect_evidence || []).map((evidence) => {
+    const measure = evidence.measure === 'OR' ? 'odds ratio'
+      : evidence.measure === 'RR' ? 'risk ratio'
+        : evidence.measure === 'HR' ? 'hazard ratio'
+          : evidence.measure;
+    const adjustment = evidence.covariate_adjustment ? ` ${evidence.covariate_adjustment}.` : '';
+    return `- Population study estimate: ${measure} ${evidence.estimate.toFixed(2)} (95% CI ${evidence.ci_low.toFixed(2)}–${evidence.ci_high.toFixed(2)}) for ${evidence.phenotype}, compared with ${evidence.comparison}. Population: ${evidence.population}.${adjustment} This is not an individual probability or lifetime risk.`;
+  });
   const lines = [
     `### ${summary.label}`,
-    `- Relative signal: ${summary.relative_signal_label}`,
-    `- Indicators: ${summary.matched_indicator_count} of ${summary.coded_indicator_count} aligned; ${summary.callable_indicator_count} callable`,
-    `- What this points toward: ${summary.plain_meaning}`,
+    ...(summary.genetic_combination
+      ? [`- Matched combination: ${summary.genetic_combination.matched_pattern_label} across ${summary.genetic_combination.locus_count} verified loci. This is a population association, not an individual probability.`]
+      : [`- Matched DNA basis: ${conditionBasisLabel(summary)}. Marker-panel membership is not an individual disease-risk estimate.`]),
+    `- Association context: ${summary.plain_meaning}`,
+    ...combinationEstimates,
     `- Look into: ${summary.clinical_route}`,
     `- Evidence: ${summary.evidence_label}; ${summary.direction_summary}`,
     `- Clinical capability: ${conditionDiagnosticCapabilityLabel(summary.diagnostic_capability)}`,
+    ...(summary.genetic_combination?.sources.length
+      ? [`- Model sources: ${summary.genetic_combination.sources.map((source) => source.url
+        ? `[${source.name}](${source.url})`
+        : source.name).join('; ')}`]
+      : []),
   ];
   if (audience !== 'personal') {
     lines.push(
       `- Genes: ${summary.genes.join(', ') || 'Not recorded'}`,
       `- Matched markers: ${summary.rsids.join(', ') || 'Not recorded'}`,
+      ...(summary.genetic_combination
+        ? [`- Combination model: ${summary.genetic_combination.model_label} (${summary.genetic_combination.model_type}: ${summary.genetic_combination.matched_component_labels.join(', ')})`]
+        : []),
       ...(summary.interpretation_classes?.length
         ? [`- Interpretation classes: ${summary.interpretation_classes.join(', ')}`]
         : []),
@@ -348,12 +375,12 @@ function renderConditionSummary(summary: ConditionEvidenceSummary, audience: Rep
 function renderConditionEvidence(report: GeneratedReport, audience: ReportExportAudience): string {
   const summaries = deriveActionablePlan(report).conditionEvidence;
   if (summaries.length === 0) {
-    return '## Potential conditions & health patterns\n\nNo named condition-level DNA signal was matched in this report.';
+    return '## Condition-linked DNA findings\n\nNo curated condition-linked marker group matched in this report. This does not rule out a condition.';
   }
   return [
-    '## Potential conditions & health patterns',
+    '## Condition-linked DNA findings',
     '',
-    'Named DNA signal groups to help prioritize personal or clinical review. Indicator counts describe coverage within this toolkit; they are not probabilities.',
+    'These groups connect matched, allele-aligned DNA findings to curated health topics. A marker match is not a diagnosis or individual disease probability. A genetic-combination result requires the full defined genotype pattern and still does not provide an individual disease probability.',
     '',
     summaries.map((summary) => renderConditionSummary(summary, audience)).join('\n\n'),
   ].join('\n');
@@ -1189,7 +1216,7 @@ export function buildReportAudienceMarkdown(options: ReportExportOptions): strin
       options.audience === 'clinician' ? '# Clinician Handoff — Genomics Report' : '# AI Review — Genomics Report',
     '',
     `- Profile: ${clean(options.sample.name)}`,
-    `- Sex (DNA): ${formatDisplaySex(options.sample.genetic_sex, '')}`,
+    `- Sex (DNA): ${formatProfileSexLabel(options.sample.genetic_sex)}`,
     `- Report generated: ${generatedAt}`,
     ...(packBundleLine(options.report, options.audience) ? [packBundleLine(options.report, options.audience)] : []),
     '- Data source: consumer DNA array, analyzed locally',

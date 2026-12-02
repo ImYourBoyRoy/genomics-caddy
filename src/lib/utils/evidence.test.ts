@@ -33,8 +33,8 @@ describe('evidence tier display', () => {
 
   it('loads direction and severity display semantics from the evidence policy resource', () => {
     expect(getDirectionInfo('context_dependent')).toEqual(expect.objectContaining({
-      label: 'Lifestyle-linked',
-      plainLabel: 'Add context to refine',
+      label: 'Context-dependent association',
+      plainLabel: 'Context-dependent',
       colorClass: 'direction-context_dependent',
     }));
     expect(getSeverityInfo('confirmation_required')).toEqual(expect.objectContaining({

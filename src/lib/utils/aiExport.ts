@@ -4,7 +4,7 @@ import { parseThinking } from "./chatParser";
 import type { PersonalSafetyContext } from "./personalSafetyContext";
 import { populatedCycleDiaryFields } from "./cycleDiary";
 import { populatedReproductiveIntake } from "./reproductiveIntake";
-import { formatDisplaySex } from "./uiLabels";
+import { formatProfileSexLabel } from "./uiLabels";
 import {
   clinicalStateLabel,
   inheritanceModelLabel,
@@ -20,11 +20,15 @@ export function buildStandardMarkdown(
   messages: any[],
   selectedSample: GenomeSample | null,
   selectedModel: string,
-  includeTrace: boolean = false
+  includeTrace: boolean = false,
+  userProfile?: { biologicalSexContext?: string; injectProfile?: boolean },
 ): string {
   let md = `# Genomics Caddy AI - Consultation Export\n`;
   md += `*Sample Name:* ${selectedSample ? selectedSample.name : "N/A"}\n`;
-  md += `*Sex (DNA):* ${formatDisplaySex(selectedSample?.genetic_sex, "")}\n`;
+  md += `*Sex (DNA):* ${formatProfileSexLabel(selectedSample?.genetic_sex)}\n`;
+  if (userProfile?.injectProfile && userProfile.biologicalSexContext) {
+    md += `*Profile sex context:* ${userProfile.biologicalSexContext}\n`;
+  }
   md += `*Date:* ${new Date().toLocaleString()}\n`;
   md += `*Model:* ${selectedModel}\n\n`;
   md += `---\n\n`;
@@ -88,7 +92,10 @@ export function buildClinicalHandoffMarkdown(
   let md = `# Genomics Caddy — Consultation Handoff\n`;
   md += `## Profile\n`;
   md += `* **Profile:** ${selectedSample ? selectedSample.name : "N/A"}\n`;
-  md += `* **Sex (DNA):** ${formatDisplaySex(selectedSample?.genetic_sex, "")}\n`;
+  md += `* **Sex (DNA):** ${formatProfileSexLabel(selectedSample?.genetic_sex)}\n`;
+  if (userProfile.injectProfile && userProfile.biologicalSexContext) {
+    md += `* **Profile sex context:** ${userProfile.biologicalSexContext}\n`;
+  }
   md += `* **Date of report:** ${new Date().toISOString().slice(0, 10)}\n`;
   md += `* **AI model used in the conversation:** ${selectedModel}\n\n`;
   md += `---\n\n`;

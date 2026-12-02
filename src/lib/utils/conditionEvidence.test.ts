@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { EvaluatedMarker, GeneratedReport } from '../types/genomics';
+import type { EvaluatedMarker, GeneratedReport, GeneticCombinationModel } from '../types/genomics';
 import {
   buildCatalogAssociationSummaries,
   buildConditionCoverageSummaries,
@@ -73,7 +73,267 @@ function report(markers: EvaluatedMarker[], secondSection = false): GeneratedRep
   };
 }
 
+const apoeModel: GeneticCombinationModel = {
+  id: 'apoe_common_diplotype_v1',
+  model_type: 'haplotype_diplotype',
+  reportability: 'reportable_population_association',
+  label: 'Common APOE ε2/ε3/ε4 diplotype',
+  members: [
+    { rsid: 'rs429358', gene: 'APOE', effect_allele: 'C' },
+    { rsid: 'rs7412', gene: 'APOE', effect_allele: 'T' },
+  ],
+  haplotypes: [
+    { id: 'e2', label: 'ε2', effect_allele_copies: { rs429358: 0, rs7412: 1 } },
+    { id: 'e3', label: 'ε3', effect_allele_copies: { rs429358: 0, rs7412: 0 } },
+    { id: 'e4', label: 'ε4', effect_allele_copies: { rs429358: 1, rs7412: 0 } },
+  ],
+  associations: [{
+    id: 'apoe_e4_late_onset_alzheimer_association',
+    condition: 'Late-onset Alzheimer disease susceptibility',
+    haplotype_id: 'e4',
+    minimum_haplotype_copies: 1,
+    direction: 'higher_population_association',
+    summary: 'A population association; no individual probability is calculated.',
+    effect_evidence: [
+      {
+        measure: 'OR',
+        estimate: 3.2,
+        ci_low: 2.8,
+        ci_high: 3.8,
+        phenotype: 'Alzheimer disease',
+        comparison: 'APOE ε3/ε4 compared with ε3/ε3',
+        population: 'Caucasian participants in the 1997 meta-analysis',
+        covariate_adjustment: 'Adjusted for age and study',
+        haplotype_ids: ['e3', 'e4'],
+        source_pmid: '9343467',
+        source_doi: '10.1001/jama.1997.03550160069041',
+        verification_status: 'primary_source_checked',
+      },
+      {
+        measure: 'OR',
+        estimate: 14.9,
+        ci_low: 10.8,
+        ci_high: 20.6,
+        phenotype: 'Alzheimer disease',
+        comparison: 'APOE ε4/ε4 compared with ε3/ε3',
+        population: 'Caucasian participants in the 1997 meta-analysis',
+        covariate_adjustment: 'Adjusted for age and study',
+        haplotype_ids: ['e4', 'e4'],
+        source_pmid: '9343467',
+        source_doi: '10.1001/jama.1997.03550160069041',
+        verification_status: 'primary_source_checked',
+      },
+    ],
+  }],
+  clinical_route: 'Clinical APOE genotyping and counseling are needed before acting.',
+  limitations: ['A consumer array result is not a diagnosis.'],
+  sources: [{
+    name: '1997 APOE meta-analysis (test fixture)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/9343467/',
+    evidence_type: 'Synthetic test citation',
+  }],
+};
+
+const f5F2Model: GeneticCombinationModel = {
+  id: 'f5_f2_double_heterozygous_vte_pattern_v1',
+  model_type: 'multi_variant_pattern',
+  reportability: 'reportable_population_association',
+  label: 'F5 and F2 double-heterozygous VTE pattern',
+  members: [
+    { rsid: 'rs6025', gene: 'F5', effect_allele: 'A' },
+    { rsid: 'rs1799963', gene: 'F2', effect_allele: 'A' },
+  ],
+  genotype_patterns: [{
+    id: 'double_heterozygous',
+    label: 'F5/F2 double heterozygous',
+    effect_allele_copies: { rs6025: 1, rs1799963: 1 },
+  }],
+  associations: [{
+    id: 'f5_f2_double_heterozygous_vte_association',
+    condition: 'Venous thromboembolism susceptibility context',
+    pattern_id: 'double_heterozygous',
+    direction: 'higher_population_association',
+    summary: 'Two-variant population association; no individual probability is calculated.',
+    effect_evidence: [{
+      measure: 'OR',
+      estimate: 5.24,
+      ci_low: 4.01,
+      ci_high: 6.84,
+      phenotype: 'Venous thromboembolism (VTE)',
+      comparison: 'Participants with neither variant',
+      population: 'FinnGen and UK Biobank combined analyses',
+      covariate_adjustment: 'Adjusted for age, sex, and ancestry',
+      pattern_id: 'double_heterozygous',
+      source_pmid: '38498041',
+      source_doi: '10.1182/blood.2023023326',
+      verification_status: 'primary_source_checked',
+    }],
+  }],
+  clinical_route: 'Confirm both variants clinically and review personal and family clot history with a clinician.',
+  limitations: ['A consumer array pattern is not a diagnosis or absolute-risk estimate.'],
+  sources: [{
+    name: 'Synthetic source for model tests',
+    url: 'https://example.test/f5-f2',
+    evidence_type: 'Synthetic test citation',
+  }],
+};
+
 describe('condition-level evidence aggregation', () => {
+  it('resolves a complete two-locus haplotype and labels the disease link as population context', () => {
+    const summary = buildConditionEvidenceSummaries(report([
+      marker({
+        rsid: 'rs429358', gene: 'APOE', effect_allele: 'C', effect_count: 1,
+        user_genotype: 'CT', normalized_genotype: 'CT', orientation_state: 'verified', genetic_models: [apoeModel],
+      }),
+      marker({
+        rsid: 'rs7412', gene: 'APOE', effect_allele: 'T', effect_count: 0,
+        user_genotype: 'CC', normalized_genotype: 'CC', orientation_state: 'verified',
+      }),
+    ])).find((item) => item.id === 'apoe_e4_late_onset_alzheimer_association');
+
+    expect(summary).toMatchObject({
+      label: 'Late-onset Alzheimer disease susceptibility',
+      relative_signal: 'insufficient',
+      relative_signal_label: 'No individualized risk estimate',
+      rsids: ['rs429358', 'rs7412'],
+      matched_indicator_count: 2,
+      genetic_combination: {
+        model_id: 'apoe_common_diplotype_v1',
+        model_type: 'haplotype_diplotype',
+        matched_pattern_label: 'ε3/ε4',
+        matched_component_labels: ['ε3', 'ε4'],
+        locus_count: 2,
+        sources: [expect.objectContaining({ name: '1997 APOE meta-analysis (test fixture)' })],
+        effect_evidence: [expect.objectContaining({
+          estimate: 3.2,
+          ci_low: 2.8,
+          ci_high: 3.8,
+          haplotype_ids: ['e3', 'e4'],
+        })],
+      },
+    });
+    expect(summary?.plain_meaning).toContain('population association');
+    expect(summary?.plain_meaning).toContain('no individual probability');
+  });
+
+  it('selects the APOE estimate for the exact matched diplotype', () => {
+    const summary = buildConditionEvidenceSummaries(report([
+      marker({
+        rsid: 'rs429358', gene: 'APOE', effect_allele: 'C', effect_count: 2,
+        user_genotype: 'CC', normalized_genotype: 'CC', orientation_state: 'verified', genetic_models: [apoeModel],
+      }),
+      marker({
+        rsid: 'rs7412', gene: 'APOE', effect_allele: 'T', effect_count: 0,
+        user_genotype: 'CC', normalized_genotype: 'CC', orientation_state: 'verified',
+      }),
+    ])).find((item) => item.id === 'apoe_e4_late_onset_alzheimer_association');
+
+    expect(summary?.genetic_combination?.matched_pattern_label).toBe('ε4/ε4');
+    expect(summary?.genetic_combination?.effect_evidence).toEqual([
+      expect.objectContaining({ estimate: 14.9, haplotype_ids: ['e4', 'e4'] }),
+    ]);
+  });
+
+  it('matches a sourced cross-gene disease pattern only when both exact genotypes agree', () => {
+    const summary = buildConditionEvidenceSummaries(report([
+      marker({
+        rsid: 'rs6025', gene: 'F5', effect_allele: 'A', effect_count: 1,
+        user_genotype: 'CT', normalized_genotype: 'CT', orientation_state: 'verified', genetic_models: [f5F2Model],
+      }),
+      marker({
+        rsid: 'rs1799963', gene: 'F2', effect_allele: 'A', effect_count: 1,
+        user_genotype: 'GA', normalized_genotype: 'GA', orientation_state: 'verified',
+      }),
+    ])).find((item) => item.id === 'f5_f2_double_heterozygous_vte_association');
+
+    expect(summary).toMatchObject({
+      label: 'Venous thromboembolism susceptibility context',
+      relative_signal: 'insufficient',
+      genes: ['F5', 'F2'],
+      rsids: ['rs6025', 'rs1799963'],
+      genetic_combination: {
+        model_type: 'multi_variant_pattern',
+        matched_pattern_label: 'F5/F2 double heterozygous',
+        locus_count: 2,
+        effect_evidence: [expect.objectContaining({
+          measure: 'OR',
+          estimate: 5.24,
+          ci_low: 4.01,
+          ci_high: 6.84,
+          source_pmid: '38498041',
+        })],
+      },
+    });
+    expect(summary?.plain_meaning).toContain('no individual probability');
+  });
+
+  it('does not promote a different dosage pattern to the double-heterozygous model', () => {
+    const summary = buildConditionEvidenceSummaries(report([
+      marker({
+        rsid: 'rs6025', gene: 'F5', effect_allele: 'A', effect_count: 2,
+        user_genotype: 'TT', normalized_genotype: 'TT', orientation_state: 'verified', genetic_models: [f5F2Model],
+      }),
+      marker({
+        rsid: 'rs1799963', gene: 'F2', effect_allele: 'A', effect_count: 1,
+        user_genotype: 'GA', normalized_genotype: 'GA', orientation_state: 'verified',
+      }),
+    ]));
+
+    expect(summary.some((item) => item.id === 'f5_f2_double_heterozygous_vte_association')).toBe(false);
+  });
+
+  it('does not evaluate a multi-locus model when a member lacks verified orientation', () => {
+    const summary = buildConditionEvidenceSummaries(report([
+      marker({
+        rsid: 'rs6025', gene: 'F5', effect_allele: 'A', effect_count: 1,
+        user_genotype: 'CT', normalized_genotype: 'CT', orientation_state: 'verified', genetic_models: [f5F2Model],
+      }),
+      marker({
+        rsid: 'rs1799963', gene: 'F2', effect_allele: 'A', effect_count: 1,
+        user_genotype: 'GA', normalized_genotype: 'GA',
+      }),
+    ]));
+
+    expect(summary.some((item) => item.id === 'f5_f2_double_heterozygous_vte_association')).toBe(false);
+  });
+
+  it('keeps research-only combination models out of the personalized condition summary', () => {
+    const researchOnlyModel: GeneticCombinationModel = { ...f5F2Model, reportability: 'research_only' };
+    const summary = buildConditionEvidenceSummaries(report([
+      marker({
+        rsid: 'rs6025', gene: 'F5', effect_allele: 'A', effect_count: 1,
+        user_genotype: 'CT', normalized_genotype: 'CT', orientation_state: 'verified', genetic_models: [researchOnlyModel],
+      }),
+      marker({
+        rsid: 'rs1799963', gene: 'F2', effect_allele: 'A', effect_count: 1,
+        user_genotype: 'GA', normalized_genotype: 'GA', orientation_state: 'verified',
+      }),
+    ]));
+
+    expect(summary.some((item) => item.id === 'f5_f2_double_heterozygous_vte_association')).toBe(false);
+  });
+
+  it('fails closed when a required combination call is missing or not orientation verified', () => {
+    const first = marker({
+      rsid: 'rs429358', gene: 'APOE', effect_allele: 'C', effect_count: 1,
+      user_genotype: 'CT', normalized_genotype: 'CT', genetic_models: [apoeModel],
+    });
+    const absentSecond = marker({
+      rsid: 'rs7412', gene: 'APOE', effect_allele: 'T', effect_count: null,
+      user_genotype: '--', normalized_genotype: null, assertion_status: 'NoData', interpretation_allowed: false,
+    });
+    const blockedSecond = marker({
+      rsid: 'rs7412', gene: 'APOE', effect_allele: 'T', effect_count: 0,
+      user_genotype: 'CC', normalized_genotype: 'CC', assertion_status: 'UnverifiedOrientation',
+      orientation_state: 'unverified', interpretation_allowed: false,
+    });
+
+    expect(buildConditionEvidenceSummaries(report([first, absentSecond]))
+      .some((item) => item.id === 'apoe_e4_late_onset_alzheimer_association')).toBe(false);
+    expect(buildConditionEvidenceSummaries(report([first, blockedSecond]))
+      .some((item) => item.id === 'apoe_e4_late_onset_alzheimer_association')).toBe(false);
+  });
+
   it('links a ClinVar condition only when the reported alternate allele is present and verifiable', () => {
     const associations = buildCatalogAssociationSummaries(report([marker({
       rsid: 'rs-clinvar-match',
@@ -246,70 +506,45 @@ describe('condition-level evidence aggregation', () => {
     )).toBe(true);
   });
 
-  it('reports PMDD-related marker coverage without turning coverage into probability', () => {
-    const ids = [
-      'rs2234693', 'rs9340799', 'rs4986938', 'rs1256049', 'rs1042838', 'rs10895068',
+  it('never turns research-locus overlap into a personalized condition signal', () => {
+    const bpdIds = [
+      'rs2143288', 'rs9970854', 'rs12466671', 'rs6549383', 'rs2135029', 'rs4727799',
+      'rs10953781', 'rs73581580', 'rs7304862', 'rs7210027', 'rs5944622',
     ];
-    const summary = buildConditionEvidenceSummaries(report(ids.map((rsid) => marker({ rsid })) ))
-      .find((item) => item.id === 'pmdd_steroid_sensitivity');
-
-    expect(summary).toMatchObject({
-      label: 'PMDD-related steroid sensitivity',
-      coded_indicator_count: 7,
-      callable_indicator_count: 6,
-      matched_indicator_count: 6,
-      available_indicator_count: 6,
-      relative_signal: 'moderate',
-    });
-    expect(summary?.plain_meaning).toContain('normal ovarian-steroid changes');
-    expect(summary?.plain_meaning).not.toContain('probability');
-  });
-
-  it('routes BPD GWAS loci through the named condition layer and its symptom resource', () => {
-    const summary = buildConditionEvidenceSummaries(report([marker({
-      rsid: 'rs2143288',
-      link_id: 'test:bpd:rs2143288',
-      gene: 'LINC00970/ATP1B1',
+    const twoOfEleven = bpdIds.slice(0, 2).map((rsid) => marker({
+      rsid,
       evidence_tier: 'D_research_only',
       effect_direction: 'context_dependent',
-    })])).find((item) => item.id === 'bpd_symptom_research_context');
+    }));
+    const eightOfEleven = bpdIds.slice(0, 8).map((rsid) => marker({
+      rsid,
+      evidence_tier: 'D_research_only',
+      effect_direction: 'context_dependent',
+    }));
+    const pmddIds = ['rs2234693', 'rs9340799', 'rs4986938', 'rs1256049', 'rs1042838', 'rs10895068'];
+    const bipolarIds = ['rs1006737', 'rs10994336'];
 
-    expect(summary).toMatchObject({
-      label: 'Borderline personality symptom-pattern research context',
-      signal_type: 'research_context',
-      diagnostic_capability: 'clinical_evaluation_required',
-      relative_signal: 'limited',
-      matched_indicator_count: 1,
-      symptom_context_resource: 'bpd_symptom_context',
-    });
-    expect(summary?.plain_meaning).toContain('may be relevant to experiencing');
-    expect(summary?.plain_meaning).not.toContain('diagnosis');
+    for (const findings of [
+      twoOfEleven,
+      eightOfEleven,
+      pmddIds.map((rsid) => marker({ rsid })),
+      bipolarIds.map((rsid) => marker({ rsid })),
+    ]) {
+      expect(buildConditionEvidenceSummaries(report(findings)).every((item) => item.signal_type !== 'research_context'))
+        .toBe(true);
+    }
+    expect(buildConditionEvidenceSummaries(report(twoOfEleven)).some((item) => item.id === 'bpd_symptom_research_context'))
+      .toBe(false);
+    expect(buildConditionEvidenceSummaries(report(eightOfEleven)).some((item) => item.id === 'bpd_symptom_research_context'))
+      .toBe(false);
   });
 
-  it('collapses duplicate pack rows before counting indicators', () => {
-    const summary = buildConditionEvidenceSummaries(report([
-      marker({ rsid: 'rs2234693', link_id: 'test:pmdd:one' }),
-      marker({ rsid: 'rs2234693', link_id: 'test:pmdd:two' }),
-    ], true)).find((item) => item.id === 'pmdd_steroid_sensitivity');
-
-    expect(summary?.matched_indicator_count).toBe(1);
-    expect(summary?.callable_indicator_count).toBe(1);
-    expect(summary?.matched_marker_link_ids).toEqual(['test:pmdd:one']);
-  });
-
-  it('keeps common connective-tissue markers as a limited EDS-spectrum signal', () => {
-    const summary = buildConditionEvidenceSummaries(report([
-      marker({ rsid: 'rs1800012', gene: 'COL1A1' }),
-    ])).find((item) => item.id === 'eds_spectrum_connective_tissue');
-
-    expect(summary).toMatchObject({
-      label: 'EDS-spectrum connective-tissue pattern',
-      coded_indicator_count: 8,
-      matched_indicator_count: 1,
-      relative_signal: 'limited',
-      diagnostic_capability: 'clinical_evaluation_required',
-    });
-    expect(summary?.plain_meaning).toContain('do not identify hEDS');
+  it('does not connect common connective-tissue markers to EDS', () => {
+    const reportWithMarker = report([marker({ rsid: 'rs1800012', gene: 'COL1A1' })]);
+    expect(buildConditionEvidenceSummaries(reportWithMarker)
+      .some((item) => item.id === 'eds_spectrum_connective_tissue')).toBe(false);
+    expect(buildConditionCoverageSummaries(reportWithMarker)
+      .some((item) => item.id === 'eds_spectrum_connective_tissue')).toBe(false);
   });
 
   it('surfaces a clinical-variant condition label without claiming the array call is confirmed', () => {
@@ -329,11 +564,12 @@ describe('condition-level evidence aggregation', () => {
 
     expect(summary).toMatchObject({
       diagnostic_capability: 'clinical_variant_can_establish_when_confirmed',
-      relative_signal: 'higher',
+      relative_signal: 'insufficient',
+      relative_signal_label: 'No individualized risk estimate',
       clinical_states: ['unknown'],
       inheritance_models: ['autosomal_dominant'],
     });
-    expect(summary?.plain_meaning).toBe('A biological pathway signal is present.');
+    expect(summary?.plain_meaning).toBe('No marker-specific effect direction or outcome is available to report.');
   });
 
   it('surfaces clinically confirmed BRCA cross-site links without merging prostate marker counts', () => {
@@ -393,7 +629,8 @@ describe('condition-level evidence aggregation', () => {
       available_indicator_count: 2,
       callable_indicator_count: 1,
       matched_indicator_count: 1,
-      relative_signal: 'moderate',
+      relative_signal: 'insufficient',
+      relative_signal_label: 'No individualized risk estimate',
     });
   });
 
@@ -420,17 +657,9 @@ describe('condition-level evidence aggregation', () => {
     const coverage = buildConditionCoverageSummaries(report([marker({
       rsid: 'rs2234693',
     })]));
-    const pmdd = coverage.find((item) => item.id === 'pmdd_steroid_sensitivity');
     const thyroid = coverage.find((item) => item.id === 'autoimmune_thyroid_context');
 
-    expect(pmdd).toMatchObject({
-      coded_indicator_count: 7,
-      available_indicator_count: 1,
-      callable_indicator_count: 1,
-      matched_indicator_count: 1,
-      missing_indicator_count: 6,
-      status: 'partial',
-    });
+    expect(coverage.some((item) => item.id === 'pmdd_steroid_sensitivity')).toBe(false);
     expect(thyroid).toMatchObject({
       available_indicator_count: 0,
       callable_indicator_count: 0,
@@ -449,13 +678,7 @@ describe('condition-level evidence aggregation', () => {
       interpretation_allowed: false,
       effect_count: null,
     })]));
-    expect(coverage.find((item) => item.id === 'pmdd_steroid_sensitivity')).toMatchObject({
-      available_indicator_count: 1,
-      callable_indicator_count: 0,
-      not_callable_indicator_count: 1,
-      missing_indicator_count: 6,
-      status: 'unavailable',
-    });
+    expect(coverage.some((item) => item.id === 'pmdd_steroid_sensitivity')).toBe(false);
   });
 
   it('does not relabel an unknown legacy callability state as not present', () => {
@@ -467,12 +690,6 @@ describe('condition-level evidence aggregation', () => {
       normalized_genotype: '--',
       effect_count: null,
     })]));
-    expect(coverage.find((item) => item.id === 'pmdd_steroid_sensitivity')).toMatchObject({
-      available_indicator_count: 1,
-      not_present_indicator_count: 0,
-      unknown_indicator_count: 1,
-      missing_indicator_count: 6,
-      status: 'unavailable',
-    });
+    expect(coverage.some((item) => item.id === 'pmdd_steroid_sensitivity')).toBe(false);
   });
 });

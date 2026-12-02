@@ -224,6 +224,11 @@ Change it from **Settings → Library folder** (sidebar footer). To wipe a porta
   personal risk finding. Unscored clinical panels, placeholder PRS modules, and
   research loci without a matched allele or calculated score remain no-claim
   context, not personal risk findings.
+- Shows, on every variant card, what published studies link it to (conditions, lab
+  measures, traits), which way the reported variant pushes each, how strongly and
+  how many copies you carry when the strand is settled; the dashboard lists traits
+  several of your genes point at the same way. Population evidence only, never a
+  score or diagnosis.
 - Keeps population-level GWAS overlap separate from personal risk. Research-only
   mood and psychiatric loci, including the selected BPD and bipolar study loci,
   do not appear as condition indicators in the personalized report, AI handoff,

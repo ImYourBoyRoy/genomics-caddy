@@ -235,6 +235,20 @@ somatic/oncogenic labels. Only copy counts are serialized, never allele bases.
 GWAS rows remain locus–trait statistics, ClinGen entries gene-level
 disease-validity context, and ClinPGx entries medication-response annotations.
 
+**What this variant is linked to.** Each variant card lists the conditions, lab
+measures and traits that published genome-wide studies tie to that variant. For
+each one it says which way the reported version of the variant pushes it
+("higher odds", "lower"), how big the effect is, how many copies of that version
+your file carries when the strand can be settled (heterozygous calls always can;
+for some homozygous calls it says the answer assumes the study and your file use
+the same strand, or that it cannot tell), and links the study. **Where your
+results line up** on the dashboard lists traits that variants in more than one of
+your genes point at the same way, counting each gene once and only carriers whose
+strand is certain. These are population findings, not a diagnosis or a personal
+probability. The direction and strength come from the GWAS Catalog download; if
+your copy was downloaded with an older version, the card says so, and Settings >
+Reference databases downloads a fresh one.
+
 Matched BRCA1/2 hereditary-cancer routes also show a sourced cross-site note
 for clinically confirmed pathogenic/likely pathogenic results. Depending on
 the specific gene and variant, age, history, and relevant tissues, counseling

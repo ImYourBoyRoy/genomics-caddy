@@ -9,6 +9,7 @@
 
 ### Added
 
+- Every variant card now has **What this variant is linked to**: the conditions, lab measures and traits published genome-wide studies tie it to, which way the reported version of the variant pushes each one ("higher odds", "lower"), how strong the effect is, how many copies this profile carries when that can be settled safely, and a PubMed link. The same panel appears on genome-wide Discovery cards, so variants beyond the curated packs get direction too. A new **Where your results line up** list on the dashboard shows traits that several of your variants in different genes point at in the same direction. Both are population evidence, never a score or a diagnosis. Direction needs a GWAS Catalog download made with this version or later; with an older download the card says so and points to Settings. Databases now keep up to 96 catalog rows per variant (was 24) so disease links are not crowded out by blood-count measurements.
 - Explicit psychiatric-genetics requests can include source-backed population
   correlation links among bipolar disorder, borderline personality disorder,
   depression, and ADHD. They stay in research context, are excluded from

@@ -233,6 +233,11 @@ SQLite sidecars, and curated marker-pack source data.
   `vm_ssh`; Windows: Server_Manager's `windows` adapter under `C:\rb-work\dna_tools\<stamp>`
   with `CARGO_HOME`, `CARGO_TARGET_DIR` and the pnpm store inside it, and the Common
   Controls manifest `RUSTFLAGS` from ci.yml), then remove the workspace and purge caches.
+- Linked conditions (`src/lib/utils/linkedConditions.ts`): direction always describes the catalog-reported allele, never
+  the person. State "your copies" only when strand is settled (heterozygous call, an allele that cannot match on either
+  strand, or the marker's `expected_plus_alleles` is not A/T or C/G); a homozygous one-strand match is "assumed" and the
+  cross-marker convergence list counts only "certain" carriers, one vote per gene. Never read direction from a bare
+  number on a lab measure or trait; only conditions get a binary odds-ratio reading. Never show these as probabilities.
 - `scripts/audit_direction_coverage.mjs` (`pnpm run audit:direction-coverage`, classifier in
   `scripts/lib/directionCoverage.mjs`) is a report-only worklist of scoreable markers that
   carry only a generic tag instead of a stated direction. Do not make it a hard gate without

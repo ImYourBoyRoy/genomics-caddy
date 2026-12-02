@@ -86,7 +86,13 @@ GWAS Catalog holds far more.
 - Feasibility (counts only, from the local catalog download): 388 of 649 curated rsIDs have genome-wide-significant
   links; 364 also give a risk allele plus an odds ratio or beta; about 9,200 distinct marker-trait links (median 4 per
   marker, 65 markers with 25 or more, one with 973). 261 curated rsIDs are not in the catalog and stay hand-written.
-- Build a generated `marker_associations` layer beside the packs (never edit pack JSON for it): trait grouped as
+- **Status 2026-12-02:** built at runtime instead of as a generated shipped file (`src/lib/utils/linkedConditions.ts`,
+  `LinkedConditionsPanel.svelte`, `ConvergencePanel.svelte`). The importer already stores risk allele, effect size and CI
+  per catalog row, so this covers every variant (not only the 649 curated) with no data to ship and no pack-schema
+  change. Local gwas.db files built before this version have no allele or effect, so the cards ask for a re-download.
+  Remaining: show the linked list in the clinician/AI exports, ClinVar-sourced links for rare high-effect variants, and
+  a per-trait explanatory glossary. The generated-file plan below is superseded.
+- (Superseded) Build a generated `marker_associations` layer- Build a generated `marker_associations` layer beside the packs (never edit pack JSON for it): trait grouped as
   disease / lab measure / physical trait, effect allele aligned to the counted allele with the existing strand rules
   (drop anything that cannot be aligned), direction from OR or beta, size with CI, p-value, PMID, ancestry.
 - Cards show the top ranked links with a "show all N" control; a cross-pack view inverts it by trait ("your markers that

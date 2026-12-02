@@ -1,6 +1,6 @@
 [package]
 name = "DNA-Tools"
-version = "0.2.12"
+version = "0.2.13"
 description = "Local-first desktop DNA explorer (Genomics Caddy) for AncestryDNA and 23andMe exports."
 authors = ["Roy Dawson IV"]
 license = "PolyForm-Noncommercial-1.0.0"
@@ -24,10 +24,10 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
 # Stay on the Tauri 2 line; do not float into a future breaking major.
-tauri-build = { version = "^2.7.4", features = [] }
+tauri-build = { version = "~2.8.0", features = [] }
 
 [dependencies]
-tauri = { version = "^2.12.5", features = ["image-png"] }
+tauri = { version = "~2.13.0", features = ["image-png"] }
 tauri-plugin-opener = "^2.5.5"
 tauri-plugin-updater = "^2.12.0"
 tauri-plugin-process = "^2.3.1"
@@ -43,7 +43,7 @@ tokio = { version = "^1.54.1", features = ["full"] }
 futures-util = "^0.3.34"
 flate2 = "^1.1.11"
 rfd = "^0.18.0"
-zip = { version = "^9.8.2", default-features = false, features = ["deflate"] }
+zip = { version = "^9.9.0", default-features = false, features = ["deflate"] }
 dotenvy = "^0.15.7"
 keyring = "^4.2.0"
 jsonwebtoken = { version = "^12.0.0", default-features = false, features = ["rust_crypto"] }
@@ -65,10 +65,10 @@ toml_datetime = "^1.1.3"
 libc = "^0.2.189"
 
 [target.'cfg(any(target_os = "linux", target_os = "dragonfly", target_os = "freebsd", target_os = "netbsd", target_os = "openbsd"))'.dependencies]
-# Match wry 0.55 / Tauri 2 webkit bindings so agent-UI viewport capture can
+# Match Tauri 2.13 / wry 0.58 GTK bindings so agent-UI viewport capture can
 # snapshot the live WebKit view on Wayland without compositor screenshot APIs.
-webkit2gtk = { version = "^2.0.2", features = ["v2_38"] }
-cairo-rs = { version = "^0.18.0", features = ["png"] }
+webkit2gtk = { version = "~3.0.0", features = ["v2_40"] }
+cairo-rs = { version = "~0.22.11", features = ["png"] }
 
 # `tauri build` enables this automatically. Keep it default so a plain
 # `cargo build --release` also embeds frontendDist. Without it the window

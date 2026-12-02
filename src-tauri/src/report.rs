@@ -122,6 +122,45 @@ pub struct MarkerSource {
     pub notes: Option<String>,
 }
 
+/// Optional plain-language copy carried by an independently updateable marker.
+/// This affects presentation only; it does not alter scoring, evidence, or claims.
+#[derive(Debug, Deserialize, Serialize, Clone)]
+#[serde(rename_all = "snake_case")]
+pub enum ReportCopyDirection {
+    Lower,
+    Higher,
+    Reduced,
+    Increased,
+    Sensitivity,
+    Risk,
+    Protective,
+    Context,
+    Unresolved,
+    Trait,
+    Unknown,
+}
+
+#[derive(Debug, Deserialize, Serialize, Clone)]
+#[serde(deny_unknown_fields)]
+pub struct MarkerReportCopy {
+    /// Curator-authored semantic direction; the UI must not infer this from prose.
+    pub direction: ReportCopyDirection,
+    pub simple_impact: String,
+    pub simple_meaning: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub simple_next_step: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub plain_title: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub signal: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub why_it_matters: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub review_action: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evidence_label: Option<String>,
+}
+
 /// A citation derived from the local reference database (ClinVar, GWAS, evidence_library).
 /// These supplement — never replace — the marker pack's own sources.
 #[derive(Debug, Serialize, Clone, Default)]
@@ -324,6 +363,94 @@ pub struct ClinicalSemantics {
     pub clinical_state: Option<FindingClinicalState>,
 }
 
+/// Pack-authored multi-locus interpretation rules. These models are evaluated
+/// only after every member call has passed the normal allele, orientation, and
+/// callability checks; they never turn marker overlap into a risk score.
+#[derive(Debug, Deserialize, Serialize, Clone)]
+#[serde(deny_unknown_fields)]
+pub struct GeneticCombinationModel {
+    pub id: String,
+    /// Supported exact models: `haplotype_diplotype` and `multi_variant_pattern`.
+    pub model_type: String,
+    /// `reportable_population_association` or `research_only`.
+    pub reportability: String,
+    pub label: String,
+    pub members: Vec<GeneticCombinationMember>,
+    pub haplotypes: Option<Vec<GeneticHaplotype>>,
+    pub genotype_patterns: Option<Vec<GeneticVariantPattern>>,
+    pub associations: Vec<GeneticCombinationAssociation>,
+    pub clinical_route: String,
+    pub limitations: Vec<String>,
+    pub sources: Vec<MarkerSource>,
+}
+
+#[derive(Debug, Deserialize, Serialize, Clone)]
+#[serde(deny_unknown_fields)]
+pub struct GeneticCombinationMember {
+    pub rsid: String,
+    pub gene: String,
+    /// Must match the effect allele of the corresponding curated assertion.
+    pub effect_allele: String,
+}
+
+#[derive(Debug, Deserialize, Serialize, Clone)]
+#[serde(deny_unknown_fields)]
+pub struct GeneticHaplotype {
+    pub id: String,
+    pub label: String,
+    /// Per-member effect-allele copy on this chromosome (0 or 1).
+    pub effect_allele_copies: std::collections::BTreeMap<String, u8>,
+}
+
+#[derive(Debug, Deserialize, Serialize, Clone)]
+#[serde(deny_unknown_fields)]
+pub struct GeneticVariantPattern {
+    pub id: String,
+    pub label: String,
+    /// Exact effect-allele dosage at every member locus (0, 1, or 2 copies).
+    pub effect_allele_copies: std::collections::BTreeMap<String, u8>,
+}
+
+#[derive(Debug, Deserialize, Serialize, Clone)]
+#[serde(deny_unknown_fields)]
+pub struct GeneticCombinationAssociation {
+    pub id: String,
+    pub condition: String,
+    pub haplotype_id: Option<String>,
+    pub minimum_haplotype_copies: Option<u8>,
+    pub pattern_id: Option<String>,
+    /// Exact direction wording, e.g. `higher_population_association`.
+    pub direction: String,
+    /// Curated population-level interpretation; never a personal probability.
+    pub summary: String,
+    /// Study estimate for the exact genotype combination, if source-checked.
+    pub effect_evidence: Option<Vec<GeneticCombinationEffectEvidence>>,
+}
+
+/// An estimate for an exact multi-locus pattern. Its comparison and population
+/// travel with the number so it cannot be mistaken for an individual risk.
+#[derive(Debug, Deserialize, Serialize, Clone)]
+#[serde(deny_unknown_fields)]
+pub struct GeneticCombinationEffectEvidence {
+    /// `OR`, `RR`, or `HR` as reported by the source.
+    pub measure: String,
+    pub estimate: f64,
+    pub ci_low: f64,
+    pub ci_high: f64,
+    pub phenotype: String,
+    pub comparison: String,
+    pub population: String,
+    pub covariate_adjustment: Option<String>,
+    /// Exact diplotype selector; used only for a haplotype model.
+    pub haplotype_ids: Option<Vec<String>>,
+    /// Exact genotype-pattern selector; used only for a multi-variant model.
+    pub pattern_id: Option<String>,
+    pub source_pmid: Option<String>,
+    pub source_doi: Option<String>,
+    /// The estimate is checked against the cited primary paper.
+    pub verification_status: String,
+}
+
 #[derive(Debug, Deserialize, Clone)]
 #[serde(deny_unknown_fields)]
 pub struct MarkerDefinition {
@@ -370,6 +497,10 @@ pub struct MarkerDefinition {
     pub clinical_actionability: Option<ClinicalActionability>,
     /// Explicit disease/inheritance semantics; never inferred from a gene name.
     pub clinical_semantics: Option<ClinicalSemantics>,
+    /// Independently updateable, source-backed multi-locus models owned by this marker pack.
+    pub genetic_models: Option<Vec<GeneticCombinationModel>>,
+    /// Optional plain-language explanation that travels with this marker pack.
+    pub report_copy: Option<MarkerReportCopy>,
 }
 
 /// One published, source-checked effect size for an assertion. Unknown magnitude stays unknown:
@@ -534,6 +665,9 @@ pub struct VariantCategoryLink {
     pub impact: String,
     pub evidence_tier: String,
     pub interpretation: String,
+    /// Optional plain-language copy carried with the pack assertion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub report_copy: Option<MarkerReportCopy>,
     pub effect_direction: EffectDirection,
     pub effect_allele: String,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -562,6 +696,8 @@ pub struct VariantCategoryLink {
     pub interpretation_blocked_if_unverified: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub clinical_semantics: Option<ClinicalSemantics>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub genetic_models: Option<Vec<GeneticCombinationModel>>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub sources: Vec<MarkerSource>,
     /// Stable IDs into the report-level reference registry.
@@ -3416,7 +3552,14 @@ where
             }
 
             let sources = m.sources.clone().unwrap_or_default();
-            let marker_reference_ids = reference_registry.register_marker_sources(&sources);
+            let mut marker_reference_ids = reference_registry.register_marker_sources(&sources);
+            for model in m.genetic_models.as_deref().unwrap_or_default() {
+                for reference_id in reference_registry.register_marker_sources(&model.sources) {
+                    if !marker_reference_ids.contains(&reference_id) {
+                        marker_reference_ids.push(reference_id);
+                    }
+                }
+            }
 
             // Populate Enrichment
             let rsid_lower = m.rsid.to_lowercase();
@@ -3669,11 +3812,13 @@ where
                 "effect_direction": m.effect_direction,
                 "impact": impact,
                 "interpretation": interpretation,
+                "report_copy": m.report_copy,
                 "evidence_tier": m.evidence_tier,
                 "source_build": m.source_build,
                 "hgvs": m.hgvs,
                 "expected_plus_alleles": expected_plus_alleles,
                 "clinical_semantics": m.clinical_semantics,
+                "genetic_models": m.genetic_models,
                 "reference_ids": reference_ids,
             })
             .to_string();
@@ -3702,6 +3847,7 @@ where
                 impact,
                 evidence_tier: m.evidence_tier.clone(),
                 interpretation,
+                report_copy: m.report_copy.clone(),
                 effect_direction: m.effect_direction.clone(),
                 effect_allele: m.effect_allele.clone(),
                 expected_plus_alleles: expected_plus_alleles.clone(),
@@ -3730,6 +3876,7 @@ where
                 context_tags: m.context_tags.clone(),
                 interpretation_blocked_if_unverified: m.interpretation_blocked_if_unverified,
                 clinical_semantics: m.clinical_semantics.clone(),
+                genetic_models: m.genetic_models.clone(),
                 sources,
                 reference_ids,
             };
@@ -4115,6 +4262,8 @@ mod tests {
             effect_evidence: None,
             clinical_actionability: None,
             clinical_semantics: None,
+            genetic_models: None,
+            report_copy: None,
         }
     }
 
@@ -5107,6 +5256,8 @@ mod tests {
             effect_evidence: None,
             clinical_actionability: None,
             clinical_semantics: None,
+            genetic_models: None,
+            report_copy: None,
         };
         let template = ReportTemplate {
             title: "Test".to_string(),
@@ -5196,6 +5347,8 @@ mod tests {
                 inheritance_model: Some(FindingInheritanceModel::AutosomalRecessive),
                 clinical_state: Some(FindingClinicalState::Unknown),
             }),
+            genetic_models: None,
+            report_copy: None,
         };
 
         let template = ReportTemplate {
@@ -5355,6 +5508,8 @@ mod tests {
                     effect_evidence: None,
                     clinical_actionability: None,
                     clinical_semantics: None,
+                    genetic_models: None,
+                    report_copy: None,
                 }],
             }],
         };
@@ -5431,6 +5586,8 @@ mod tests {
                         effect_evidence: None,
                         clinical_actionability: None,
                         clinical_semantics: None,
+                        genetic_models: None,
+                        report_copy: None,
                     }],
                 }],
             },
@@ -5553,6 +5710,8 @@ mod tests {
             effect_evidence: None,
             clinical_actionability: None,
             clinical_semantics: None,
+            genetic_models: None,
+            report_copy: None,
         };
 
         let m2 = MarkerDefinition {
@@ -5585,6 +5744,8 @@ mod tests {
             effect_evidence: None,
             clinical_actionability: None,
             clinical_semantics: None,
+            genetic_models: None,
+            report_copy: None,
         };
 
         let m_missing = MarkerDefinition {
@@ -5617,6 +5778,8 @@ mod tests {
             effect_evidence: None,
             clinical_actionability: None,
             clinical_semantics: None,
+            genetic_models: None,
+            report_copy: None,
         };
 
         let template = ReportTemplate {

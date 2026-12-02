@@ -2183,6 +2183,14 @@ pub const EMBEDDED_PACK_FILES: &[(&str, &str)] = &[
         include_str!("../../src/lib/marker-packs/longevity_aging_resilience.json"),
     ),
     (
+        "blood_groups_transfusion.json",
+        include_str!("../../src/lib/marker-packs/blood_groups_transfusion.json"),
+    ),
+    (
+        "hematology.json",
+        include_str!("../../src/lib/marker-packs/hematology.json"),
+    ),
+    (
         "research_found.json",
         include_str!("../../src/lib/marker-packs/research_found.json"),
     ),
@@ -2471,6 +2479,12 @@ pub fn get_pack_str(app_data_dir: Option<&Path>, pack_id: &str) -> Option<String
         }
         "longevity_aging_resilience" => Some(
             include_str!("../../src/lib/marker-packs/longevity_aging_resilience.json").to_string(),
+        ),
+        "blood_groups_transfusion" => Some(
+            include_str!("../../src/lib/marker-packs/blood_groups_transfusion.json").to_string(),
+        ),
+        "hematology" => Some(
+            include_str!("../../src/lib/marker-packs/hematology.json").to_string(),
         ),
         "research_found" => {
             Some(include_str!("../../src/lib/marker-packs/research_found.json").to_string())

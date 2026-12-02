@@ -172,6 +172,20 @@ fn parse_clinically_relevant_allele(title: &str) -> Option<String> {
     None
 }
 
+fn normalize_clinvar_relevant_allele(allele: Option<String>) -> Option<String> {
+    allele.map(|value| value.to_uppercase())
+}
+
+#[cfg(test)]
+mod allele_source_tests {
+    use super::normalize_clinvar_relevant_allele;
+
+    #[test]
+    fn missing_clinvar_allele_stays_unassigned() {
+        assert_eq!(normalize_clinvar_relevant_allele(None), None);
+    }
+}
+
 // ---------------------------------------------------------------------------
 // Core Variant Evidence Builder
 // ---------------------------------------------------------------------------
@@ -458,9 +472,10 @@ pub async fn get_variant_evidence_core(
         clinvar_condition = Some(cond);
         clinvar_relevant_allele = Some(rel);
     } else {
-        // Fallback to discovery catalog JSON config
+        // The discovery catalog can identify the gene, but its risk allele is
+        // a study- and phenotype-specific GWAS allele. Never use it as a
+        // ClinVar clinically relevant allele.
         let catalog_str = crate::db::get_pack_str(Some(app_data_dir), "discovery_catalog");
-        let mut catalog_risk_allele: Option<String> = None;
         let mut catalog_gene: Option<String> = None;
 
         if let Some(ref cat_json) = catalog_str
@@ -469,7 +484,6 @@ pub async fn get_variant_evidence_core(
         {
             for m in arr {
                 if m["rsid"].as_str().unwrap_or("").to_lowercase() == clean_rsid {
-                    catalog_risk_allele = m["risk_allele"].as_str().map(|s| s.to_string());
                     catalog_gene = m["gene"].as_str().map(|s| s.to_string());
                     break;
                 }
@@ -528,10 +542,9 @@ pub async fn get_variant_evidence_core(
             }
         }
 
-        // Merge with catalog overrides
-        clinvar_relevant_allele = clinvar_relevant_allele
-            .or(catalog_risk_allele)
-            .map(|s| s.to_uppercase());
+        // Only an allele from ClinVar may populate this field. If ClinVar does
+        // not provide one, leave genotype matching unassigned.
+        clinvar_relevant_allele = normalize_clinvar_relevant_allele(clinvar_relevant_allele);
         resolved_gene = resolved_gene.or(catalog_gene);
     }
 

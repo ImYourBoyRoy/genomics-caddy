@@ -8,7 +8,7 @@ showed three failure modes, all fixed here:
   2. Rows whose reference equals the alternate base match any homozygous person.
   3. Ultra-rare variants called homozygous on a consumer array are almost always assay artifacts.
 Resource: `src/lib/marker-packs/clinvar_frequency_guard.json` (built by
-`scripts/build_clinvar_frequency_guard.py` from NCBI dbSNP / gnomAD frequencies).
+`scripts/build_clinvar_frequency_guard.py` from allele-frequency fields in ClinVar's GRCh37 VCF).
 An rsID absent from the resource means the frequency was NOT checked; such a match can never be
 presented as relevant.
 */

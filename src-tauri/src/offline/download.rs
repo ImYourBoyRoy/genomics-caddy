@@ -772,6 +772,11 @@ mod tests {
                     }
                     Err(_) => break,
                 };
+                // Windows may inherit the listener's nonblocking mode on an
+                // accepted socket. The request parser assumes blocking reads.
+                stream
+                    .set_nonblocking(false)
+                    .expect("set fixture stream blocking");
                 stream
                     .set_read_timeout(Some(Duration::from_secs(2)))
                     .expect("set fixture read timeout");

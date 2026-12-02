@@ -519,6 +519,23 @@ function markerHasAction(marker, actionabilityRules) {
   return actionabilityRules.some((rule) => actionabilityMatchesMarker(rule, marker));
 }
 
+/**
+ * A deliberately unscored research row is not a personal finding and should
+ * not be padded with generic medical advice merely to satisfy the action audit.
+ * The explicit boundary text is required so a bare no_claim flag cannot hide
+ * a missing action on an otherwise user-facing result.
+ * @param {JsonObject} marker
+ */
+function isQuarantinedNoClaim(marker) {
+  if (marker?.effect_direction !== 'no_claim'
+    || !['research_gap', 'prs_panel', 'no_claim_guardrail'].includes(marker?.variant_type)
+    || marker?.clinical_confirmation_required === true) return false;
+  const boundary = [marker.impact, marker.interpretation, marker.raw_dna_limitation]
+    .filter((value) => typeof value === 'string')
+    .join(' ');
+  return /\b(?:not (?:evaluated|scored|aligned|established|verified|a personal|a validated)|does not (?:establish|diagnose|predict|estimate|calculate|align)|no (?:validated|individual|personal|marker-specific)[^.!?]{0,55}(?:score|risk|result|direction|association|evidence)|not provided)\b/i.test(boundary);
+}
+
 /** @param {string} packId @param {MarkerRow[]} rows @param {Set<string>} translatedIds @param {boolean} fallbackAvailable @param {JsonObject[]} actionabilityRules @param {JsonObject[]} identifierTemplates */
 function packSummary(packId, rows, translatedIds, fallbackAvailable, actionabilityRules, identifierTemplates = []) {
   const standardCounts = new Map();
@@ -531,6 +548,7 @@ function packSummary(packId, rows, translatedIds, fallbackAvailable, actionabili
   let fallbackPlain = 0;
   let missingPlain = 0;
   let missingAction = 0;
+  let quarantinedWithoutAction = 0;
   /** @type {CopyEntry[]} */
   const copyEntries = [];
   /** @type {CopyEntry[]} */
@@ -541,7 +559,10 @@ function packSummary(packId, rows, translatedIds, fallbackAvailable, actionabili
     else if (plainStatus === 'templated') templatedPlain += 1;
     else if (plainStatus === 'fallback') fallbackPlain += 1;
     else missingPlain += 1;
-    if (!markerHasAction(row.marker, actionabilityRules)) missingAction += 1;
+    if (!markerHasAction(row.marker, actionabilityRules)) {
+      if (isQuarantinedNoClaim(row.marker)) quarantinedWithoutAction += 1;
+      else missingAction += 1;
+    }
     collectCopyEntries(row.marker, '', `${packId}.markers[${row.index}]`, copyEntries);
     collectTopicLabels(row.marker, '', `${packId}.markers[${row.index}]`, topicEntries);
   }
@@ -559,6 +580,7 @@ function packSummary(packId, rows, translatedIds, fallbackAvailable, actionabili
       missing: missingPlain,
     },
     findings_without_action: missingAction,
+    quarantined_no_claim_without_action: quarantinedWithoutAction,
     copy_entries: copyEntries,
     topic_entries: topicEntries,
   };

@@ -78,7 +78,19 @@ for (const [rsid, expected] of Object.entries(canonical)) {
     errors.push('canonical inflammation marker missing from curated packs: ' + rsid);
     continue;
   }
-  for (const { packId, marker } of rows) {
+  // Compare strand/effect alleles only for assertions that can actually score.
+  // A research_gap/no_claim row deliberately has no aligned effect allele and
+  // must not conflict with an independently supported copy in another pack.
+  const matchableRows = rows.filter(({ marker }) =>
+    marker.variant_type !== 'research_gap'
+    && marker.effect_direction !== 'no_claim'
+    && /^[ACGT]$/i.test(String(marker.effect_allele || '').trim()),
+  );
+  if (matchableRows.length === 0) {
+    errors.push('canonical inflammation marker has no matchable curated assertion: ' + rsid);
+    continue;
+  }
+  for (const { packId, marker } of matchableRows) {
     const observed = {
       pack: packId,
       gene: normalizedGene(marker.gene),

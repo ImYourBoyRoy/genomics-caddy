@@ -60,6 +60,36 @@ const allowedClinicalSemanticsFields = new Set([
 ]);
 const errors = [];
 const warnings = [];
+const geneticModelFields = new Set([
+  'id', 'model_type', 'reportability', 'label', 'members', 'haplotypes', 'genotype_patterns',
+  'associations', 'clinical_route', 'limitations', 'sources',
+]);
+const geneticMemberFields = new Set(['rsid', 'gene', 'effect_allele']);
+const geneticPatternFields = new Set(['id', 'label', 'effect_allele_copies']);
+const geneticAssociationFields = new Set([
+  'id', 'condition', 'haplotype_id', 'minimum_haplotype_copies', 'pattern_id',
+  'direction', 'summary', 'effect_evidence',
+]);
+const geneticEffectEvidenceFields = new Set([
+  'measure', 'estimate', 'ci_low', 'ci_high', 'phenotype', 'comparison', 'population',
+  'covariate_adjustment', 'haplotype_ids', 'pattern_id', 'source_pmid', 'source_doi', 'verification_status',
+]);
+const geneticSourceFields = new Set([
+  'name', 'url', 'accessed', 'evidence_type', 'conflict_of_interest', 'notes',
+]);
+const reportCopyFields = new Set([
+  'direction', 'simple_impact', 'simple_meaning', 'simple_next_step', 'plain_title', 'signal',
+  'why_it_matters', 'review_action', 'evidence_label',
+]);
+const allowedReportCopyDirections = new Set([
+  'lower', 'higher', 'reduced', 'increased', 'sensitivity', 'risk', 'protective', 'context', 'unresolved', 'trait', 'unknown',
+]);
+
+function rejectUnknownFields(value, allowed, location) {
+  for (const key of Object.keys(value || {})) {
+    if (!allowed.has(key)) errors.push(`${location}: unknown field ${key}`);
+  }
+}
 
 function readJson(file) {
   try {
@@ -77,6 +107,19 @@ function isStringArray(value) {
 const manifestFile = path.join(sourceDir, 'manifest.json');
 const manifest = readJson(manifestFile);
 const manifestIds = new Set((manifest?.packs || []).map((pack) => pack.id));
+const allMarkersByRsid = new Map();
+for (const packId of manifestIds) {
+  const packFile = path.join(sourceDir, `${packId}.json`);
+  if (!fs.existsSync(packFile)) continue;
+  const pack = readJson(packFile);
+  for (const marker of pack?.markers || []) {
+    const rsid = String(marker.rsid || '').trim().toLowerCase();
+    if (!rsid) continue;
+    const entries = allMarkersByRsid.get(rsid) || [];
+    entries.push(marker);
+    allMarkersByRsid.set(rsid, entries);
+  }
+}
 const evidencePolicy = readJson(path.join(sourceDir, 'evidence_policy.json'));
 const contextIndicatorIds = new Set(Object.keys(evidencePolicy?.display?.context_indicators || {}));
 
@@ -89,6 +132,7 @@ let packCount = 0;
 const curatedStandardRsids = new Set();
 const nonMatchableSnpRows = [];
 const observedVariantTypes = new Set();
+const geneticModelIds = new Set();
 for (const fileName of fs.readdirSync(sourceDir).filter((name) => name.endsWith('.json')).sort()) {
   if (fileName === 'discovery_catalog.json') continue;
   const file = path.join(sourceDir, fileName);
@@ -103,9 +147,21 @@ for (const fileName of fs.readdirSync(sourceDir).filter((name) => name.endsWith(
       if (typeof marker.rsid === 'string' && /^rs\d+$/i.test(marker.rsid.trim())) {
         curatedStandardRsids.add(marker.rsid.trim().toLowerCase());
       }
+      const unscoredResearchGap = marker.variant_type === 'research_gap' && marker.effect_direction === 'no_claim';
+      if (unscoredResearchGap && marker.effect_allele !== '') {
+        errors.push(`${location} ${marker.rsid || '(unknown)'}: research_gap rows without an aligned allele must carry an explicit empty effect_allele string so the strict Rust reader can load the pack`);
+      }
       for (const field of ['rsid', 'gene', 'effect_allele', 'impact', 'evidence_tier', 'interpretation', 'effect_direction']) {
+        // An unscored research gap has no aligned effect allele by design, but
+        // the engine's strict Rust struct still requires the field to exist.
+        if (field === 'effect_allele' && unscoredResearchGap && marker[field] === '') continue;
         if (typeof marker[field] !== 'string' || marker[field].trim() === '') {
           errors.push(`${location}: missing string field ${field}`);
+        }
+      }
+      if (unscoredResearchGap) {
+        if (marker.effect_evidence !== undefined || marker.effect_magnitude !== undefined) {
+          errors.push(`${location} ${marker.rsid || '(unknown)'}: research_gap rows must not carry scored effect evidence or magnitude`);
         }
       }
       if (marker.expected_plus_alleles !== undefined) {
@@ -173,6 +229,29 @@ for (const fileName of fs.readdirSync(sourceDir).filter((name) => name.endsWith(
         if (!levels.has(actionability.level)) errors.push(`${location} ${marker.rsid || '(unknown)'}: invalid clinical_actionability level ${actionability.level}`);
         if (typeof actionability.basis !== 'string' || actionability.basis.trim().length < 20) {
           errors.push(`${location} ${marker.rsid || '(unknown)'}: clinical_actionability requires a basis naming the guideline or reasoning`);
+        }
+      }
+      if (marker.report_copy !== undefined) {
+        const where = `${location} ${marker.rsid || '(unknown)'} report_copy`;
+        if (!marker.report_copy || typeof marker.report_copy !== 'object' || Array.isArray(marker.report_copy)) {
+          errors.push(`${where}: must be an object when present`);
+        } else {
+          rejectUnknownFields(marker.report_copy, reportCopyFields, where);
+          if (!allowedReportCopyDirections.has(marker.report_copy.direction)) {
+            errors.push(`${where}: direction must be one of ${[...allowedReportCopyDirections].join(', ')}`);
+          }
+          for (const field of ['simple_impact', 'simple_meaning']) {
+            if (typeof marker.report_copy[field] !== 'string' || marker.report_copy[field].trim().length < 12) {
+              errors.push(`${where}: ${field} must be non-empty, specific plain-language text`);
+            }
+          }
+          for (const field of reportCopyFields) {
+            if (field === 'simple_impact' || field === 'simple_meaning') continue;
+            const value = marker.report_copy[field];
+            if (value !== undefined && (typeof value !== 'string' || value.trim() === '')) {
+              errors.push(`${where}: ${field} must be non-empty text when present`);
+            }
+          }
         }
       }
       if (marker.effect_magnitude === 'large') {
@@ -264,6 +343,240 @@ for (const fileName of fs.readdirSync(sourceDir).filter((name) => name.endsWith(
           }
           if (semantics.inheritance_model && semantics.inheritance_model !== 'unknown' && !semantics.condition_label) {
             errors.push(`${location} ${marker.rsid || '(unknown)'}: a non-unknown inheritance_model requires condition_label`);
+          }
+        }
+      }
+      if (marker.genetic_models !== undefined && marker.genetic_models !== null) {
+        const where = `${location} ${marker.rsid || '(unknown)'}`;
+        if (!Array.isArray(marker.genetic_models) || marker.genetic_models.length === 0) {
+          errors.push(`${where}: genetic_models must be a non-empty array when present`);
+        } else {
+          for (const [modelIndex, model] of marker.genetic_models.entries()) {
+            const at = `${where} genetic_models[${modelIndex}]`;
+            if (!model || typeof model !== 'object' || Array.isArray(model)) {
+              errors.push(`${at}: model must be an object`);
+              continue;
+            }
+            rejectUnknownFields(model, geneticModelFields, at);
+            if (typeof model.id !== 'string' || !/^[a-z0-9_]+$/.test(model.id)) {
+              errors.push(`${at}: id must be a lowercase stable identifier`);
+            } else if (geneticModelIds.has(model.id)) {
+              errors.push(`${at}: duplicate genetic model id ${model.id}`);
+            } else {
+              geneticModelIds.add(model.id);
+            }
+            if (!['haplotype_diplotype', 'multi_variant_pattern'].includes(model.model_type)) {
+              errors.push(`${at}: unsupported model_type ${model.model_type}`);
+            }
+            if (!['reportable_population_association', 'research_only'].includes(model.reportability)) {
+              errors.push(`${at}: reportability must be reportable_population_association or research_only`);
+            }
+            for (const field of ['label']) {
+              if (typeof model[field] !== 'string' || model[field].trim() === '') {
+                errors.push(`${at}: ${field} must be a non-empty string`);
+              }
+            }
+            if (typeof model.clinical_route !== 'string' || model.clinical_route.trim() === '') {
+              errors.push(`${at}: clinical_route must be a non-empty string`);
+            }
+            const members = Array.isArray(model.members) ? model.members : [];
+            const memberIds = members.map((member) => String(member?.rsid || '').trim().toLowerCase());
+            if (members.length < 2 || memberIds.some((id) => !id) || new Set(memberIds).size !== memberIds.length) {
+              errors.push(`${at}: members must contain at least two distinct rsIDs`);
+            }
+            if (!memberIds.includes(String(marker.rsid || '').trim().toLowerCase())) {
+              errors.push(`${at}: the marker that owns the model must be one of its members`);
+            }
+            for (const member of members) {
+              rejectUnknownFields(member, geneticMemberFields, `${at} member`);
+              const rsid = String(member?.rsid || '').trim().toLowerCase();
+              const allele = String(member?.effect_allele || '').trim().toUpperCase();
+              const gene = String(member?.gene || '').trim().toUpperCase();
+              if (!/^rs\d+$/i.test(rsid) || !/^[ACGT]$/.test(allele) || !gene) {
+                errors.push(`${at}: every member needs an rsID, gene, and single-base effect_allele`);
+                continue;
+              }
+              const matchesCuratedMarker = (allMarkersByRsid.get(rsid) || []).some((candidate) =>
+                String(candidate.gene || '').trim().toUpperCase() === gene
+                  && String(candidate.effect_allele || '').trim().toUpperCase() === allele
+                  && ['snp', 'pharmacogenomic_snp'].includes(String(candidate.variant_type || '').trim().toLowerCase()),
+              );
+              if (!matchesCuratedMarker) {
+                errors.push(`${at}: ${rsid} ${gene} ${allele} does not match a curated matchable SNP assertion`);
+              }
+            }
+            const haplotypeIds = new Set();
+            const patternIds = new Set();
+            const validateCopyMap = (copies, maximum, description) => {
+              if (!copies || typeof copies !== 'object' || Array.isArray(copies)) {
+                errors.push(`${at}: ${description} effect_allele_copies must be an object`);
+                return;
+              }
+              const copyIds = Object.keys(copies).map((id) => id.toLowerCase()).sort();
+              if (copyIds.join('|') !== [...memberIds].sort().join('|')) {
+                errors.push(`${at}: every ${description} must define exactly one allele state for each member`);
+              }
+              for (const [rsid, count] of Object.entries(copies)) {
+                if (!Number.isInteger(count) || count < 0 || count > maximum) {
+                  errors.push(`${at}: ${rsid} ${description} copy state must be an integer from 0 to ${maximum}`);
+                }
+              }
+            };
+            if (model.model_type === 'haplotype_diplotype') {
+              const haplotypes = Array.isArray(model.haplotypes) ? model.haplotypes : [];
+              if (haplotypes.length < 2) errors.push(`${at}: at least two haplotypes are required`);
+              if (model.genotype_patterns !== undefined && model.genotype_patterns !== null) {
+                errors.push(`${at}: haplotype_diplotype models cannot include genotype_patterns`);
+              }
+              for (const haplotype of haplotypes) {
+                rejectUnknownFields(haplotype, geneticPatternFields, `${at} haplotype`);
+                if (typeof haplotype?.id !== 'string' || !haplotype.id.trim() || haplotypeIds.has(haplotype.id)) {
+                  errors.push(`${at}: haplotypes need unique non-empty ids`);
+                } else {
+                  haplotypeIds.add(haplotype.id);
+                }
+                if (typeof haplotype?.label !== 'string' || !haplotype.label.trim()) {
+                  errors.push(`${at}: every haplotype needs a label`);
+                }
+                validateCopyMap(haplotype?.effect_allele_copies, 1, 'haplotype');
+              }
+            } else if (model.model_type === 'multi_variant_pattern') {
+              if (model.haplotypes !== undefined && model.haplotypes !== null) {
+                errors.push(`${at}: multi_variant_pattern models cannot include haplotypes`);
+              }
+              const patterns = Array.isArray(model.genotype_patterns) ? model.genotype_patterns : [];
+              if (patterns.length === 0) errors.push(`${at}: at least one exact genotype pattern is required`);
+              for (const pattern of patterns) {
+                rejectUnknownFields(pattern, geneticPatternFields, `${at} genotype pattern`);
+                if (typeof pattern?.id !== 'string' || !pattern.id.trim() || patternIds.has(pattern.id)) {
+                  errors.push(`${at}: genotype patterns need unique non-empty ids`);
+                } else {
+                  patternIds.add(pattern.id);
+                }
+                if (typeof pattern?.label !== 'string' || !pattern.label.trim()) {
+                  errors.push(`${at}: every genotype pattern needs a label`);
+                }
+                validateCopyMap(pattern?.effect_allele_copies, 2, 'genotype pattern');
+              }
+            }
+            const associations = Array.isArray(model.associations) ? model.associations : [];
+            if (associations.length === 0) errors.push(`${at}: at least one sourced association is required`);
+            const associationIds = new Set();
+            for (const association of associations) {
+              rejectUnknownFields(association, geneticAssociationFields, `${at} association`);
+              if (typeof association?.id !== 'string' || !association.id.trim() || associationIds.has(association.id)) {
+                errors.push(`${at}: associations need unique non-empty ids`);
+              } else {
+                associationIds.add(association.id);
+              }
+              for (const field of ['condition', 'summary', 'direction']) {
+                if (typeof association?.[field] !== 'string' || !association[field].trim()) {
+                  errors.push(`${at}: association ${field} must be a non-empty string`);
+                }
+              }
+              if (!['higher_population_association', 'lower_population_association', 'population_context'].includes(association?.direction)) {
+                errors.push(`${at}: association direction is invalid`);
+              }
+              if (model.model_type === 'haplotype_diplotype') {
+                if (!haplotypeIds.has(association?.haplotype_id)) {
+                  errors.push(`${at}: association references unknown haplotype ${association?.haplotype_id}`);
+                }
+                if (![1, 2].includes(association?.minimum_haplotype_copies)) {
+                  errors.push(`${at}: minimum_haplotype_copies must be 1 or 2`);
+                }
+                if (association?.pattern_id !== undefined && association.pattern_id !== null) {
+                  errors.push(`${at}: haplotype associations cannot include pattern_id`);
+                }
+              } else if (model.model_type === 'multi_variant_pattern') {
+                if (!patternIds.has(association?.pattern_id)) {
+                  errors.push(`${at}: association references unknown genotype pattern ${association?.pattern_id}`);
+                }
+                if (association?.haplotype_id !== undefined && association.haplotype_id !== null) {
+                  errors.push(`${at}: pattern associations cannot include haplotype_id`);
+                }
+                if (association?.minimum_haplotype_copies !== undefined && association.minimum_haplotype_copies !== null) {
+                  errors.push(`${at}: pattern associations cannot include minimum_haplotype_copies`);
+                }
+              }
+              if (association?.effect_evidence !== undefined && association.effect_evidence !== null) {
+                if (!Array.isArray(association.effect_evidence) || association.effect_evidence.length === 0) {
+                  errors.push(`${at}: effect_evidence must be a non-empty array when present`);
+                }
+                for (const [evidenceIndex, evidence] of (Array.isArray(association.effect_evidence) ? association.effect_evidence : []).entries()) {
+                  const evidenceAt = `${at} association ${association.id || '(unnamed)'} effect_evidence[${evidenceIndex}]`;
+                  rejectUnknownFields(evidence, geneticEffectEvidenceFields, evidenceAt);
+                  if (!['OR', 'RR', 'HR'].includes(evidence?.measure)) {
+                    errors.push(`${evidenceAt}: measure must be OR, RR, or HR`);
+                  }
+                  if (![evidence?.estimate, evidence?.ci_low, evidence?.ci_high].every(Number.isFinite)
+                    || evidence.ci_low <= 0 || evidence.estimate <= 0 || evidence.ci_high < evidence.estimate || evidence.estimate < evidence.ci_low) {
+                    errors.push(`${evidenceAt}: estimate and confidence interval must be positive and ordered`);
+                  }
+                  for (const field of ['phenotype', 'comparison', 'population', 'source_pmid', 'source_doi']) {
+                    if (['phenotype', 'comparison', 'population'].includes(field)
+                      && (typeof evidence?.[field] !== 'string' || !evidence[field].trim())) {
+                      errors.push(`${evidenceAt}: ${field} must be a non-empty string`);
+                    }
+                  }
+                  if (![evidence?.source_pmid, evidence?.source_doi].some((value) => typeof value === 'string' && value.trim())) {
+                    errors.push(`${evidenceAt}: source_pmid or source_doi is required`);
+                  }
+                  if (evidence?.source_pmid !== undefined && evidence.source_pmid !== null && !/^\d+$/.test(evidence.source_pmid)) {
+                    errors.push(`${evidenceAt}: source_pmid must contain digits only`);
+                  }
+                  if (evidence?.source_doi !== undefined && evidence.source_doi !== null
+                    && !/^10\.\d{4,9}\/\S+$/i.test(evidence.source_doi)) {
+                    errors.push(`${evidenceAt}: source_doi must be a DOI`);
+                  }
+                  if (evidence?.verification_status !== 'primary_source_checked') {
+                    errors.push(`${evidenceAt}: combination effect evidence must be primary_source_checked`);
+                  }
+                  if (typeof evidence?.covariate_adjustment !== 'undefined' && evidence.covariate_adjustment !== null
+                    && (typeof evidence.covariate_adjustment !== 'string' || !evidence.covariate_adjustment.trim())) {
+                    errors.push(`${evidenceAt}: covariate_adjustment must be a non-empty string when present`);
+                  }
+                  if (model.model_type === 'haplotype_diplotype') {
+                    const haplotypeIdsForEvidence = evidence?.haplotype_ids;
+                    if (!Array.isArray(haplotypeIdsForEvidence) || haplotypeIdsForEvidence.length !== 2
+                      || haplotypeIdsForEvidence.some((id) => !haplotypeIds.has(id))
+                      || !haplotypeIdsForEvidence.includes(association?.haplotype_id)) {
+                      errors.push(`${evidenceAt}: haplotype_ids must identify an exact diplotype containing the associated haplotype`);
+                    }
+                    if (evidence?.pattern_id !== undefined && evidence.pattern_id !== null) {
+                      errors.push(`${evidenceAt}: haplotype effect evidence cannot include pattern_id`);
+                    }
+                  } else if (model.model_type === 'multi_variant_pattern') {
+                    if (evidence?.pattern_id !== association?.pattern_id || !patternIds.has(evidence?.pattern_id)) {
+                      errors.push(`${evidenceAt}: pattern_id must match the association's exact genotype pattern`);
+                    }
+                    if (evidence?.haplotype_ids !== undefined && evidence.haplotype_ids !== null) {
+                      errors.push(`${evidenceAt}: genotype-pattern effect evidence cannot include haplotype_ids`);
+                    }
+                  }
+                  const sourceIsCited = (model.sources || []).some((source) =>
+                    typeof source?.url === 'string'
+                      && ((typeof evidence?.source_pmid === 'string' && source.url.includes(evidence.source_pmid))
+                        || (typeof evidence?.source_doi === 'string' && source.url.toLowerCase().includes(evidence.source_doi.toLowerCase()))),
+                  );
+                  if (!sourceIsCited) errors.push(`${evidenceAt}: primary effect source must also appear in model.sources`);
+                }
+              }
+              if (model.reportability === 'reportable_population_association'
+                && (!Array.isArray(association?.effect_evidence) || association.effect_evidence.length === 0)) {
+                errors.push(`${at}: reportable population associations require exact-pattern effect_evidence`);
+              }
+            }
+            if (!isStringArray(model.limitations) || model.limitations.length === 0) {
+              errors.push(`${at}: limitations must be a non-empty string array`);
+            }
+            if (!Array.isArray(model.sources) || model.sources.length === 0
+              || model.sources.some((source) => typeof source?.name !== 'string' || !source.name.trim()
+                || typeof source?.url !== 'string' || !/^https:\/\//i.test(source.url))) {
+              errors.push(`${at}: sources need non-empty names and HTTPS URLs`);
+            }
+            for (const source of Array.isArray(model.sources) ? model.sources : []) {
+              rejectUnknownFields(source, geneticSourceFields, `${at} source`);
+            }
           }
         }
       }

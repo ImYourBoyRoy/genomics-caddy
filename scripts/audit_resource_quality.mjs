@@ -140,12 +140,25 @@ if (!discoveryCatalog || !Array.isArray(discoveryCatalog.markers)) {
 } else if (fs.readFileSync(path.join(resourceDir, 'discovery_catalog.json'), 'utf8') !== fs.readFileSync(runtimeDiscoveryCatalogPath, 'utf8')) {
   warnings.push('discovery_catalog: source/runtime content differs');
 }
+const discoveryIds = new Set();
+const duplicateDiscoveryIds = [];
+for (const marker of discoveryCatalog?.markers || []) {
+  const id = String(marker?.rsid || '').trim().toLowerCase();
+  if (!id) continue;
+  if (discoveryIds.has(id)) duplicateDiscoveryIds.push(id);
+  else discoveryIds.add(id);
+}
+if (duplicateDiscoveryIds.length > 0) {
+  errors.push(`discovery_catalog.json: duplicate identifiers ${[...new Set(duplicateDiscoveryIds)].join(', ')}`);
+}
 
 const packSummaries = [];
 const allMarkers = [];
 const supportRefs = new Set();
 const markerFiles = new Set();
 const boundaryGaps = [];
+const unverifiedNoClaimMarkers = [];
+const directionalSourceGaps = [];
 const absoluteLanguageReview = [];
 const discoveryLanguageReview = [];
 const laypersonLanguageReview = [];
@@ -160,12 +173,55 @@ function isHighStakesMarker(marker) {
     || evidenceTier.includes('pharmacogenomic');
 }
 
+// Explicitly quarantined research placeholders are not personal findings and
+// do not have a clinical follow-up action. Keep them visible in audit counts,
+// but do not require a fabricated confirmatory test or recommendation.
+function hasExplicitNoClaimBoundary(marker) {
+  if (marker?.effect_direction !== 'no_claim'
+    || !['research_gap', 'prs_panel', 'no_claim_guardrail'].includes(marker?.variant_type)) return false;
+  if (marker?.clinical_confirmation_required === true) return false;
+  const text = [marker.impact, marker.interpretation, marker.raw_dna_limitation].filter(Boolean).join(' ');
+  return /\b(?:not (?:evaluated|scored|aligned|established|verified|a personal|a validated)|does not (?:establish|diagnose|predict|estimate|calculate|align)|no (?:validated|individual|personal|marker-specific)[^.!?]{0,55}(?:score|risk|result|direction|association|evidence)|not provided)\b/i.test(text);
+}
+
+// An explicitly quarantined row can omit a direct source only when it makes
+// no allele-level claim. Positive or directional assertions still need exact
+// references even if another field uses cautious language.
+function isExplicitUnverifiedNoClaim(marker) {
+  return (!Array.isArray(marker?.sources) || marker.sources.length === 0)
+    && hasExplicitNoClaimBoundary(marker);
+}
+
 function isGenericSourceUrl(value) {
   try {
     const url = new URL(String(value || '').trim());
-    return url.pathname === '/' || url.pathname === '/index.html';
+    const pathname = url.pathname.replace(/\/+$/, '').toLowerCase();
+    const query = `${url.searchParams.get('term') || ''} ${url.searchParams.get('query') || ''} ${url.searchParams.get('q') || ''}`;
+    const scopedVariantOrGeneQuery = /\brs\d+\b/i.test(query) || /\b[A-Z][A-Z0-9-]{1,19}\s*\[gene\]/i.test(query);
+    const isSearch = /(?:\/search(?:\/|$)|[?&](?:term|query|q)=)/i.test(`${url.pathname}${url.search}`)
+      && !scopedVariantOrGeneQuery;
+    const isKnownDirectory = (
+      (url.hostname === 'www.ebi.ac.uk' && ['/gwas', '/gwas/home'].includes(pathname))
+      || (url.hostname === 'www.ncbi.nlm.nih.gov' && pathname === '/clinvar' && !scopedVariantOrGeneQuery)
+      || (url.hostname === 'cpicpgx.org' && pathname === '/guidelines')
+      || (url.hostname === 'www.clinpgx.org' && pathname === '/cpic/guidelines')
+      || (url.hostname === 'clinicalgenome.org' && pathname === '/working-groups/actionability')
+      || (url.hostname === 'search.clinicalgenome.org' && pathname === '/kb/downloads')
+      || (url.hostname === 'www.clinicalgenome.org' && pathname === '/curation-activities/clinical-actionability/browse-curations')
+    );
+    return pathname === '' || pathname === '/index.html' || isSearch || isKnownDirectory;
   } catch {
     return true;
+  }
+}
+
+function isPubMedSearchCitationUrl(value) {
+  try {
+    const url = new URL(String(value || '').trim());
+    return url.hostname.toLowerCase() === 'pubmed.ncbi.nlm.nih.gov'
+      && !/^\/\d+\/?$/.test(url.pathname);
+  } catch {
+    return false;
   }
 }
 
@@ -194,6 +250,8 @@ for (const pack of manifest?.packs || []) {
   let guardrails = 0;
   let clinicalConfirmation = 0;
   let sourceBacked = 0;
+  let sourceRequired = 0;
+  let unverifiedNoClaimCount = 0;
   let explicitSemantics = 0;
   for (const marker of doc.markers) {
     allMarkers.push({ packId, marker });
@@ -202,12 +260,31 @@ for (const pack of manifest?.packs || []) {
     if (marker.sex_scope) scoped += 1;
     if (marker.variant_type === 'guardrail') guardrails += 1;
     if (marker.clinical_confirmation_required === true) clinicalConfirmation += 1;
-    if (Array.isArray(marker.sources) && marker.sources.length > 0) sourceBacked += 1;
+    const hasSources = Array.isArray(marker.sources) && marker.sources.length > 0;
+    const unverifiedNoClaim = !hasSources && isExplicitUnverifiedNoClaim(marker);
+    const isDirectionalClaim = ['risk', 'protective', 'trait'].includes(String(marker.effect_direction || '').trim());
+    const hasSpecificSource = Array.isArray(marker.sources)
+      && marker.sources.some((source) => source && typeof source.url === 'string' && !isGenericSourceUrl(source.url));
+    if (isDirectionalClaim && !hasSpecificSource) {
+      const gap = { pack: packId, rsid: marker.rsid || '(missing rsid)', effect_direction: marker.effect_direction };
+      directionalSourceGaps.push(gap);
+      errors.push(`${packId} ${gap.rsid}: ${marker.effect_direction} claim requires a specific variant/claim source, not only a general portal`);
+    }
+    if (unverifiedNoClaim) {
+      unverifiedNoClaimCount += 1;
+      unverifiedNoClaimMarkers.push({ pack: packId, rsid: marker.rsid || '(missing rsid)', variant_type: marker.variant_type, evidence_tier: marker.evidence_tier });
+    } else {
+      sourceRequired += 1;
+      if (hasSources) sourceBacked += 1;
+    }
     if (marker.clinical_semantics && typeof marker.clinical_semantics === 'object' && !Array.isArray(marker.clinical_semantics)) {
       explicitSemantics += 1;
     }
 
     for (const [sourceIndex, source] of (Array.isArray(marker.sources) ? marker.sources : []).entries()) {
+      if (isPubMedSearchCitationUrl(source?.url)) {
+        errors.push(`${packId} ${marker.rsid || '(missing rsid)'} source ${sourceIndex + 1}: PubMed citations must link to a specific PMID, not a search or home page`);
+      }
       if (isGenericSourceUrl(source?.url)) {
         sourceProvenanceReview.push({
           pack: packId,
@@ -235,8 +312,10 @@ for (const pack of manifest?.packs || []) {
         ? typeof marker[field] !== 'string' || marker[field].trim() === ''
         : field === 'evidence_tier' || field === 'effect_direction'
           ? typeof marker[field] !== 'string' || marker[field].trim() === ''
+          : field === 'confirm_with' && hasExplicitNoClaimBoundary(marker)
+            ? false
           : !isNonEmptyStringArray(marker[field]));
-    if (marker.sources === undefined || !Array.isArray(marker.sources) || marker.sources.length === 0) missing.push('sources');
+    if (!hasSources && !unverifiedNoClaim) missing.push('sources');
     if (marker.clinical_confirmation_required === true && !isNonEmptyStringArray(marker.confirm_with)) {
       missing.push('clinical_confirmation.confirm_with');
     }
@@ -256,7 +335,9 @@ packSummaries.push({
     id: packId,
     markers: doc.markers.length,
     source_backed: sourceBacked,
-    source_backed_percent: ratio(sourceBacked, doc.markers.length),
+    source_required: sourceRequired,
+    source_backed_percent: ratio(sourceBacked, sourceRequired),
+    unverified_no_claim_placeholders: unverifiedNoClaimCount,
     clinical_confirmation: clinicalConfirmation,
     guardrails,
     sex_scoped: scoped,
@@ -284,6 +365,52 @@ if (runtimeSummary?.discovery_records !== discoveryCatalog?.markers?.length) {
 const duplicateRsidCount = allMarkers.length - new Set(allMarkers.map(({ marker }) => marker.rsid)).size;
 if (runtimeSummary?.duplicate_rsids_skipped_from_discovery_catalog !== duplicateRsidCount) {
   errors.push(`runtime_validation_summary.json: duplicate_rsids_skipped_from_discovery_catalog is ${runtimeSummary?.duplicate_rsids_skipped_from_discovery_catalog ?? '(missing)'}, expected ${duplicateRsidCount}`);
+}
+
+// A discovery row is deduplicated by rsID, but it must remain reachable from
+// every curated pack that uses that rsID. Keep the evidence in the source pack;
+// this index only needs the category edges that let people find it.
+const discoveryCategoryIds = new Set(
+  (researchTaxonomy?.discovery_categories || [])
+    .map((category) => category?.id)
+    .filter((id) => typeof id === 'string' && id && id !== 'research_found')
+);
+const packCategoriesByRsid = new Map();
+for (const { packId, marker } of allMarkers) {
+  const rsid = String(marker?.rsid || '').trim().toLowerCase();
+  if (packId === 'research_found' || !discoveryCategoryIds.has(packId) || !/^rs\d+$/.test(rsid)) continue;
+  if (!packCategoriesByRsid.has(rsid)) packCategoriesByRsid.set(rsid, new Set());
+  packCategoriesByRsid.get(rsid).add(packId);
+}
+const discoveryByRsid = new Map();
+for (const marker of discoveryCatalog?.markers || []) {
+  const rsid = String(marker?.rsid || '').trim().toLowerCase();
+  if (/^rs\d+$/.test(rsid) && !discoveryByRsid.has(rsid)) discoveryByRsid.set(rsid, marker);
+}
+const missingDiscoveryRows = [];
+const missingPackCategoryLinks = [];
+let expectedPackCategoryLinks = 0;
+for (const [rsid, packCategories] of packCategoriesByRsid) {
+  expectedPackCategoryLinks += packCategories.size;
+  const catalogMarker = discoveryByRsid.get(rsid);
+  if (!catalogMarker) {
+    missingDiscoveryRows.push(rsid);
+    continue;
+  }
+  const catalogCategories = new Set([
+    ...(Array.isArray(catalogMarker.categories) ? catalogMarker.categories : []),
+    catalogMarker.category,
+  ].map((category) => String(category || '').trim()).filter(Boolean));
+  for (const category of packCategories) {
+    if (!catalogCategories.has(category)) missingPackCategoryLinks.push({ rsid, category });
+  }
+}
+const multiPackRsidCount = [...packCategoriesByRsid.values()].filter((categories) => categories.size > 1).length;
+if (missingDiscoveryRows.length > 0) {
+  errors.push(`discovery_catalog.json: missing rows for curated pack rsIDs ${missingDiscoveryRows.join(', ')}`);
+}
+if (missingPackCategoryLinks.length > 0) {
+  errors.push(`discovery_catalog.json: ${missingPackCategoryLinks.length} missing pack-category links; first: ${missingPackCategoryLinks.slice(0, 8).map(({ rsid, category }) => `${rsid}→${category}`).join(', ')}`);
 }
 
 // High-stakes duplicate markers must use one normalized clinical allele
@@ -569,26 +696,46 @@ const summary = {
   actionability_source_gaps: actionabilitySourceGaps,
   actionability_marker_reference_gaps: actionabilityMarkerReferenceGaps,
   clinical_allele_conflicts: clinicalAlleleConflicts,
+  directional_source_gaps: directionalSourceGaps,
+  discovery_catalog: {
+    rows: discoveryCatalog?.markers?.length || 0,
+    unique_ids: discoveryIds.size,
+    duplicate_ids: [...new Set(duplicateDiscoveryIds)],
+    curated_pack_rsids: packCategoriesByRsid.size,
+    multi_pack_rsids: multiPackRsidCount,
+    expected_pack_category_links: expectedPackCategoryLinks,
+    missing_rows: missingDiscoveryRows,
+    missing_pack_category_links: missingPackCategoryLinks,
+  },
   source_provenance_review: {
     generic_url_count: sourceProvenanceReview.length,
     generic_urls: sourceProvenanceReview,
     high_stakes_metadata_gaps: highStakesSourceMetadataGaps,
   },
+  unverified_no_claim_markers: unverifiedNoClaimMarkers,
   uncovered_actionability_genes: uncoveredActionabilityGenes,
   pack_summaries: packSummaries,
   errors,
   warnings,
 };
 
+const auditFailed = errors.length > 0
+  || boundaryGaps.length > 0
+  || actionabilitySourceGaps.length > 0
+  || actionabilityMarkerReferenceGaps.length > 0
+  || clinicalAlleleConflicts.length > 0;
+
 if (outputJson) {
   console.log(JSON.stringify(summary, null, 2));
-  process.exit(errors.length > 0 || boundaryGaps.length > 0 || actionabilitySourceGaps.length > 0 || actionabilityMarkerReferenceGaps.length > 0 ? 1 : 0);
+  process.exitCode = auditFailed ? 1 : 0;
 } else {
   console.log(`Audited ${summary.marker_packs} marker packs / ${summary.curated_markers} curated markers.`);
+  console.log(`Discovery index: ${summary.discovery_catalog.rows} rows / ${summary.discovery_catalog.unique_ids} unique IDs; duplicate IDs=${summary.discovery_catalog.duplicate_ids.length}.`);
+  console.log(`Discovery cross-links: ${summary.discovery_catalog.curated_pack_rsids} curated rsIDs / ${summary.discovery_catalog.multi_pack_rsids} in multiple packs; ${summary.discovery_catalog.expected_pack_category_links - summary.discovery_catalog.missing_pack_category_links.length}/${summary.discovery_catalog.expected_pack_category_links} pack-category links present.`);
   console.log(`Audited ${summary.support_resources} support resources / ${summary.registered_sources} registered sources.`);
   console.log(`Gates: probability=${summary.gates.probability.status} callability=${summary.gates.callability.status} actionability=${summary.gates.actionability.status}`);
   console.log(`Actionability coverage: ${summary.gates.actionability.marker_matches} marker matches across ${summary.gates.actionability.rules} rules.`);
-  console.log(`Claim-boundary gaps: ${boundaryGaps.length}; actionability source gaps: ${actionabilitySourceGaps.length}; actionability marker-reference gaps: ${actionabilityMarkerReferenceGaps.length}; clinical allele conflicts: ${clinicalAlleleConflicts.length}; marker wording review queue: ${absoluteLanguageReview.length}; discovery wording review queue: ${discoveryLanguageReview.length}; plain-English wording review queue: ${laypersonLanguageReview.length}.`);
+  console.log(`Claim-boundary gaps: ${boundaryGaps.length}; explicitly unverified/no-claim placeholders without sources: ${unverifiedNoClaimMarkers.length}; directional source gaps: ${directionalSourceGaps.length}; actionability source gaps: ${actionabilitySourceGaps.length}; actionability marker-reference gaps: ${actionabilityMarkerReferenceGaps.length}; clinical allele conflicts: ${clinicalAlleleConflicts.length}; marker wording review queue: ${absoluteLanguageReview.length}; discovery wording review queue: ${discoveryLanguageReview.length}; plain-English wording review queue: ${laypersonLanguageReview.length}.`);
   console.log(`Source provenance review: ${sourceProvenanceReview.length} generic URLs; ${highStakesSourceMetadataGaps.length} high-stakes metadata gaps.`);
   console.log(`Plain-English translation coverage: ${laypersonTranslationCoverage.translated}/${laypersonTranslationCoverage.total} curated standard rsIDs; fallback=${laypersonTranslationCoverage.fallback_available ? 'available' : 'missing'}.`);
   for (const pack of packSummaries) {
@@ -596,9 +743,8 @@ if (outputJson) {
   }
   for (const warning of warnings) console.log(`WARN: ${warning}`);
   for (const error of errors) console.error(`ERROR: ${error}`);
+  console.log(warnings.length > 0
+    ? 'Resource-quality audit passed; review warnings before treating coverage as complete.'
+    : 'Resource-quality audit passed; no review warnings.');
+  process.exitCode = auditFailed ? 1 : 0;
 }
-
-if (errors.length > 0 || boundaryGaps.length > 0 || actionabilitySourceGaps.length > 0 || actionabilityMarkerReferenceGaps.length > 0 || clinicalAlleleConflicts.length > 0) process.exit(1);
-console.log(warnings.length > 0
-  ? 'Resource-quality audit passed; review warnings before treating coverage as complete.'
-  : 'Resource-quality audit passed; no review warnings.');

@@ -85,6 +85,8 @@ EXPLICIT = {
 
 PACK_SUPPORT = {
     "manifest.json": "Pack catalog: ids, titles, and which JSON files load at runtime.",
+    "blood_groups_transfusion.json": "Selected ABO and red-cell antigen loci with transfusion confirmation guardrails.",
+    "hematology.json": "HbS marker plus hemoglobinopathy, bleeding, thrombophilia, and hemolytic-disorder testing limits.",
     "discovery_catalog.json": "Curated discovery targets for catalog scans and research UI.",
     "research_taxonomy.json": "Shared discovery labels, keyword routing, pack links, consultation hints.",
     "research_found.json": "Protected pack for research-found drafts only.",

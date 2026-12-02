@@ -127,12 +127,23 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--clinvar-vcf", type=Path, required=True, help="ClinVar GRCh37 VCF (clinvar.vcf.gz)")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument(
+        "--source-release",
+        help="Exact ClinVar VCF release filename used (defaults to the input filename)",
+    )
     args = parser.parse_args(argv)
 
     variants, reference_variants = build(args.clinvar_vcf)
+    source_release = args.source_release or args.clinvar_vcf.name
+    release_date_match = re.search(r"(\d{4})(\d{2})(\d{2})", source_release)
+    source_release_date = (
+        f"{release_date_match.group(1)}-{release_date_match.group(2)}-{release_date_match.group(3)}"
+        if release_date_match
+        else None
+    )
     document = {
         "name": "ClinVar population-frequency guard",
-        "version": "2.0.0",
+        "version": "2.1.0",
         "last_updated": date.today().isoformat(),
         "purpose": (
             "Global ALT allele frequencies for ClinVar single-base variants that can appear as condition "
@@ -141,6 +152,9 @@ def main(argv: list[str] | None = None) -> int:
             "frequency was not checked."
         ),
         "source": "ClinVar GRCh37 VCF INFO: largest of AF_EXAC (ExAC), AF_TGP (1000 Genomes), AF_ESP (NHLBI ESP)",
+        "source_release": source_release,
+        "source_release_date": source_release_date,
+        "source_url": f"https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh37/{source_release}",
         "entry_format": "variants: [REF, ALT, global ALT allele frequency]; reference_is_variant: [REF bases that are the variant]",
         "variants": {rsid: variants[rsid] for rsid in sorted(variants, key=lambda value: int(value[2:]))},
         "reference_is_variant": {

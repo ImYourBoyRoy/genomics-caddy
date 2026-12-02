@@ -59,7 +59,10 @@
 
   function directionWord(entry: LinkedTraitEntry): string {
     if (entry.direction === 'unclear' && entry.unclearReason === 'no_allele') return 'Version not named';
-    if (entry.strength?.kind === 'odds_ratio') return entry.direction === 'raises' ? 'Higher odds' : 'Lower odds';
+    if (entry.effectKind === 'odds_ratio') return entry.direction === 'raises' ? 'Higher odds' : 'Lower odds';
+    if (entry.group === 'condition' && (entry.direction === 'raises' || entry.direction === 'lowers')) {
+      return entry.direction === 'raises' ? 'Higher chance' : 'Lower chance';
+    }
     return DIRECTION_WORD[entry.direction];
   }
 </script>

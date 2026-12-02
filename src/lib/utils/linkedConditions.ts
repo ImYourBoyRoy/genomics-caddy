@@ -45,6 +45,8 @@ export interface LinkedTraitEntry {
   /** The catalog-reported allele this entry describes (A/C/G/T), or null when the catalog gave none. */
   allele: string | null;
   strength: LinkedStrength | null;
+  /** How the catalog measured the effect, kept even when the number itself is not shown. */
+  effectKind: 'odds_ratio' | 'per_allele' | null;
   /** Copies of `allele` in this profile (0, 1, 2) or null when it cannot be established. */
   copies: 0 | 1 | 2 | null;
   copyCertainty: CopyCertainty;
@@ -127,7 +129,7 @@ export function alignRiskAlleleCopies(
   return { copies: same ? copies : 0, certainty: 'assumed' };
 }
 
-const MEASUREMENT_WORDS = /\b(cholesterol|triglycerides?|glucose|haemoglobin|hemoglobin|corpuscular|serum|plasma|urate|creatinine|bilirubin|albumin|lipoprotein|microbiome|forced expiratory|heart rate|blood pressure|measurement|level|levels|count|concentration|ratio|index|thickness|density|volume|mass|area|score|intensity|abundance|activity|amount|proportion|percentage|fraction|clearance|rate|pressure|variability|interval|duration|latency|amplitude|response|biomarker|metabolite)\b/i;
+const MEASUREMENT_WORDS = /\b(lipids?|idl|vldl|ldl|hdl|fatty acids?|apolipoprotein|particles?|cholesterol|triglycerides?|glucose|haemoglobin|hemoglobin|corpuscular|serum|plasma|urate|creatinine|bilirubin|albumin|lipoprotein|microbiome|forced expiratory|heart rate|blood pressure|measurement|level|levels|count|concentration|ratio|index|thickness|density|volume|mass|area|score|intensity|abundance|activity|amount|proportion|percentage|fraction|clearance|rate|pressure|variability|interval|duration|latency|amplitude|response|biomarker|metabolite)\b/i;
 const TRAIT_WORDS = /\b(height|body mass index|bmi|weight|waist|hip circumference|hair|eye colou?r|skin|pigmentation|tanning|freckl|educational attainment|cognitive|intelligence|chronotype|morning person|sleep duration|smoking|alcohol|coffee|caffeine|tea intake|dietary|diet|taste|preference|handedness|menarche|menopause|longevity|lifespan|facial|balding|baldness|tooth|teeth|birth weight|physical activity|sedentary)\b/i;
 
 export function classifyLinkedTrait(label: string): LinkedTraitGroup {
@@ -184,7 +186,15 @@ export function parseCatalogEffect(association: GwasAssociation, group: LinkedTr
       direction: hasIncrease ? 'raises' : 'lowers',
       strength: magnitude == null
         ? null
-        : { kind: 'per_allele', value: magnitude, ciLow: ci.low, ciHigh: ci.high, unit: unitFromText(ciText), size: null },
+        : {
+            kind: 'per_allele',
+            value: magnitude,
+            // The catalog writes a decrease with negative bounds; the wording already carries the direction.
+            ciLow: ci.low == null || ci.high == null ? null : Math.min(Math.abs(ci.low), Math.abs(ci.high)),
+            ciHigh: ci.low == null || ci.high == null ? null : Math.max(Math.abs(ci.low), Math.abs(ci.high)),
+            unit: unitFromText(ciText),
+            size: null,
+          },
     };
   }
 
@@ -211,8 +221,37 @@ function capitalize(text: string): string {
 }
 
 function numericP(value: unknown): number | null {
+  if (value == null || value === '') return null;
   const parsed = Number(value);
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+  if (!Number.isFinite(parsed) || parsed < 0) return null;
+  // The catalog writes underflowed p-values (the strongest hits) as 0.
+  return parsed === 0 ? 1e-320 : parsed;
+}
+
+/** Reported trait names read better ("HbA1c", "LDL cholesterol") but can be study-specific; ontology labels are the fallback. */
+function usableLabel(text: string): boolean {
+  const commas = (text.match(/,/g) ?? []).length;
+  // Questionnaire-style names ("biological Father: Diabetes", "takes medication for ...?") and unnamed metabolites
+  // ("X-12707") read badly; the ontology label is used instead when there is one.
+  const awkward = /[:?"/]|\bX-\d+\b|\b(biological|father|mother|sibling|siblings|self-reported|ukb|uk biobank)\b|^takes medication/i;
+  return text.length > 0 && text.length <= 80 && commas <= 1 && !awkward.test(text);
+}
+
+function chooseLabel(association: GwasAssociation): string | null {
+  const reported = String(association.trait_name || association.trait?.trait || '')
+    // Drop study-specific tags such as "(UKB data field 23102)" or "(adjusted for BMI)"; keep meaningful ones like "(age at onset)".
+    .replace(/\s*\((?:[^)]*(?:ukb|uk biobank|data field|adjusted|unadjusted|mvp|meta-analysis|phecode)[^)]*)\)\s*$/i, '')
+    .trim();
+  const mapped = String(association.mapped_trait || '').trim();
+  // A mapped label listing three or more traits is a multi-trait analysis, not a link to any one of them.
+  if ((mapped.match(/,/g) ?? []).length >= 2) return null;
+  const picked = [reported, mapped].find(usableLabel);
+  return picked ? capitalize(picked.replace(/\s+measurement$/i, '')) : null;
+}
+
+function lowerFirst(text: string): string {
+  // Keep acronyms and names ("HbA1c", "LDL cholesterol") intact; only soften an ordinary capital.
+  return /^[A-Z][a-z]+(?![A-Za-z0-9])/.test(text) ? text.charAt(0).toLowerCase() + text.slice(1) : text;
 }
 
 function studyYear(date: string | null | undefined): string | null {
@@ -232,16 +271,16 @@ interface Candidate {
 
 function candidateFrom(association: GwasAssociation): Candidate | null {
   if (String(association.source ?? '').toLowerCase() === 'discovery_catalog_fallback') return null;
-  const label = String(association.mapped_trait || association.trait_name || association.trait?.trait || '').trim();
-  if (!label) return null;
+  const label = chooseLabel(association);
+  const keySource = String(association.mapped_trait || association.trait_name || association.trait?.trait || '');
+  if (!label || !keySource.trim()) return null; // drops unnamed metabolites and multi-trait analyses with long label lists
   const p = numericP(association.pvalue);
   if (p == null || p > GENOME_WIDE_P) return null; // only genome-wide-significant rows are shown as links
-  const group = classifyLinkedTrait(label);
+  const group = classifyLinkedTrait(`${label} ${association.mapped_trait ?? ''}`);
   return {
     association,
-    // Ontology labels end in "measurement" ("LDL cholesterol measurement"); people just say "LDL cholesterol".
-    label: capitalize(label.replace(/\s+measurement$/i, '')),
-    key: normalizeKey(label),
+    label,
+    key: normalizeKey(keySource.replace(/\s+measurement$/i, '')),
     group,
     allele: parseReportedRiskAllele(association.reported_risk_allele ?? association.effect_allele),
     effect: parseCatalogEffect(association, group),
@@ -252,8 +291,8 @@ function candidateFrom(association: GwasAssociation): Candidate | null {
 function rank(entry: LinkedTraitEntry): number {
   const directional = entry.direction === 'raises' || entry.direction === 'lowers' ? 0 : 1;
   const p = entry.bestPvalue ?? 1;
-  // Directional links first, then the strongest statistical evidence, then the most replicated.
-  return directional * 1000 + Math.log10(p) - Math.min(entry.studyCount, 50) / 100;
+  // Directional links first, then the most replicated, then the strongest statistical evidence.
+  return directional * 10000 - Math.min(entry.studyCount, 25) * 10 + Math.max(Math.log10(p), -300) / 100;
 }
 
 export function buildLinkedConditions(
@@ -279,10 +318,17 @@ export function buildLinkedConditions(
     pool.sort((a, b) => (a.p ?? 1) - (b.p ?? 1));
     const best = pool[0];
 
-    // Directions only conflict when they describe the same allele; an allele flip is a consistent finding.
-    const sameAllele = directional.filter((candidate) => candidate.allele === best.allele);
-    const raises = sameAllele.filter((candidate) => candidate.effect.direction === 'raises').length;
-    const lowers = sameAllele.filter((candidate) => candidate.effect.direction === 'lowers').length;
+    // Studies may report the other allele of the site: "T lowers" is the same finding as "C raises". Put every study in the
+    // best study's frame before comparing, treating the complement base as the same allele on the other strand.
+    const inBestFrame = (candidate: Candidate): 'raises' | 'lowers' | 'unclear' => {
+      const direction = candidate.effect.direction;
+      if (direction === 'unclear' || !candidate.allele || !best.allele) return 'unclear';
+      const sameSite = candidate.allele === best.allele || candidate.allele === COMPLEMENT[best.allele];
+      if (sameSite) return direction;
+      return direction === 'raises' ? 'lowers' : 'raises';
+    };
+    const raises = directional.filter((candidate) => inBestFrame(candidate) === 'raises').length;
+    const lowers = directional.filter((candidate) => inBestFrame(candidate) === 'lowers').length;
     const hasEffectDirection = list.some((candidate) => candidate.effect.direction !== 'unclear');
     const direction: LinkedDirection = !directional.length
       ? 'unclear'
@@ -300,8 +346,10 @@ export function buildLinkedConditions(
       direction,
       unclearReason: direction !== 'unclear' ? null : hasEffectDirection && !list.some((candidate) => candidate.allele) ? 'no_allele' : 'no_direction',
       allele: best.allele,
-      // A size only means something once we know which version it belongs to and which way it points.
-      strength: known && best.allele ? best.effect.strength : null,
+      effectKind: known && best.allele ? (best.effect.strength?.kind ?? null) : null,
+      // A size only means something once we know which version it belongs to and which way it points. A unitless beta on a
+      // condition is not a number a person can use, so it is not shown.
+      strength: known && best.allele && !(best.group === 'condition' && best.effect.strength?.kind === 'per_allele') ? best.effect.strength : null,
       copies: copy.copies,
       copyCertainty: copy.certainty,
       studyCount: new Set(list.map((candidate) => candidate.association.study_accession || candidate.association.pubmed_id || candidate.label)).size,
@@ -332,7 +380,7 @@ export function buildLinkedConditions(
 /** One sentence about what the reported allele does, in everyday words. */
 export function describeLinkedEntry(entry: LinkedTraitEntry): string {
   const allele = entry.allele ? `The ${entry.allele} version` : 'This variant';
-  const label = entry.label.toLowerCase();
+  const label = lowerFirst(entry.label);
   if (entry.direction === 'unclear') {
     return entry.unclearReason === 'no_allele'
       ? `This variant is linked to ${label}; the studies did not say which version drives it.`
@@ -340,8 +388,12 @@ export function describeLinkedEntry(entry: LinkedTraitEntry): string {
   }
   if (entry.direction === 'mixed') return `${allele} is linked to ${label}, but studies disagree on the direction.`;
   const higher = entry.direction === 'raises';
-  // "Odds of" is only honest for a real odds ratio; anything else just says higher or lower.
-  const verb = entry.strength?.kind === 'odds_ratio' ? (higher ? 'higher odds of' : 'lower odds of') : higher ? 'higher' : 'lower';
+  // "Odds of" is only honest for a real odds ratio. Other condition links say "chance"; measures and traits say higher or lower.
+  const verb = entry.effectKind === 'odds_ratio'
+    ? (higher ? 'higher odds of' : 'lower odds of')
+    : entry.group === 'condition'
+      ? (higher ? 'a higher chance of' : 'a lower chance of')
+      : higher ? 'higher' : 'lower';
   return `${allele} goes with ${verb} ${label}.`;
 }
 

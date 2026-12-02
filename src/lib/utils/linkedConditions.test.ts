@@ -113,7 +113,7 @@ describe('buildLinkedConditions', () => {
       { genotype: 'CT' },
     );
     expect(view.total).toBe(3);
-    expect(view.conditions[0]).toMatchObject({ label: 'Type 2 diabetes mellitus', direction: 'raises', studyCount: 2, copies: 1, copyCertainty: 'certain' });
+    expect(view.conditions[0]).toMatchObject({ label: 'Type 2 diabetes', direction: 'raises', studyCount: 2, copies: 1, copyCertainty: 'certain' });
     expect(view.conditions[0].bestPvalue).toBe(1e-20);
     expect(view.measurements[0]).toMatchObject({ label: 'LDL cholesterol', direction: 'raises' });
     expect(view.conditions[1].direction).toBe('unclear');
@@ -153,7 +153,7 @@ describe('plain-language description', () => {
   const view = buildLinkedConditions([row({ effect_estimate_text: '1.4', confidence_interval: '[1.2-1.6]' })], { genotype: 'TT' }, {});
   const entry = view.conditions[0];
   it('states direction, size and copies without jargon', () => {
-    expect(describeLinkedEntry(entry)).toBe('The T version goes with higher odds of type 2 diabetes mellitus.');
+    expect(describeLinkedEntry(entry)).toBe('The T version goes with higher odds of type 2 diabetes.');
     expect(describeLinkedStrength(entry.strength)).toContain('moderate effect: odds ratio 1.4 per copy');
     expect(describeYourCopies(entry)).toContain('2 copies of the T version');
   });
@@ -171,14 +171,14 @@ describe('real-catalog edge cases', () => {
       { genotype: 'AG' },
     ).measurements[0];
     expect(entry).toMatchObject({ direction: 'unclear', unclearReason: 'no_allele', strength: null, copies: null });
-    expect(describeLinkedEntry(entry)).toBe('This variant is linked to serum alanine aminotransferase amount; the studies did not say which version drives it.');
+    expect(describeLinkedEntry(entry)).toBe('This variant is linked to serum ALT; the studies did not say which version drives it.');
   });
   it('only says "odds" for a real odds ratio', () => {
     const quantitative = buildLinkedConditions(
       [row({ trait_name: 'Hypothyroidism', mapped_trait: 'hypothyroidism', effect_estimate_text: '0.0195', confidence_interval: '[0.012-0.027] unit increase' })],
       { genotype: 'CT' },
     ).conditions[0];
-    expect(describeLinkedEntry(quantitative)).toBe('The T version goes with higher hypothyroidism.');
+    expect(describeLinkedEntry(quantitative)).toBe('The T version goes with a higher chance of hypothyroidism.');
     const measure = buildLinkedConditions(
       [row({ trait_name: 'Mean corpuscular hemoglobin', mapped_trait: 'mean corpuscular hemoglobin', effect_estimate_text: '0.05', confidence_interval: '[0.03-0.06] unit decrease' })],
       { genotype: 'CT' },
@@ -187,7 +187,68 @@ describe('real-catalog edge cases', () => {
     expect(describeLinkedEntry(measure.measurements[0])).toBe('The T version goes with lower mean corpuscular hemoglobin.');
   });
   it('trims the ontology word "measurement" from labels', () => {
-    expect(buildLinkedConditions([row({ mapped_trait: 'LDL cholesterol measurement' })], { genotype: 'CT' }).measurements[0].label).toBe('LDL cholesterol');
+    expect(buildLinkedConditions([row({ trait_name: 'LDL cholesterol measurement', mapped_trait: 'LDL cholesterol measurement' })], { genotype: 'CT' }).measurements[0].label).toBe('LDL cholesterol');
+  });
+});
+
+describe('labels, ranking and frames from the real catalog', () => {
+  it('drops unnamed metabolites and multi-trait label lists, and keeps acronyms', () => {
+    const view = buildLinkedConditions(
+      [
+        row({ trait_name: 'X-24337', mapped_trait: 'x-24337' }),
+        row({ trait_name: 'Multi-trait analysis', mapped_trait: 'a, b, c, d, e' }),
+        row({ trait_name: 'HbA1c', mapped_trait: 'glycated hemoglobin measurement', effect_estimate_text: '0.06', confidence_interval: '[0.05-0.07] unit increase' }),
+      ],
+      { genotype: 'CT' },
+    );
+    expect(view.total).toBe(1);
+    expect(describeLinkedEntry(view.measurements[0])).toBe('The T version goes with higher HbA1c.');
+  });
+  it('treats an other-allele study as the same finding, not a disagreement', () => {
+    const view = buildLinkedConditions(
+      [
+        row({ study_accession: 'a', pvalue: 1e-30, reported_risk_allele: 'rs1-T' }),
+        row({ study_accession: 'b', reported_risk_allele: 'rs1-C', effect_estimate_text: '0.8', confidence_interval: '[0.7-0.9]' }),
+      ],
+      { genotype: 'CT' },
+    );
+    expect(view.conditions[0].direction).toBe('raises');
+  });
+  it('keeps a p-value of exactly zero (underflow) and ranks replicated traits first', () => {
+    const view = buildLinkedConditions(
+      [
+        row({ study_accession: 'z', pvalue: 0 }),
+        row({ study_accession: 'y', pvalue: 0 }),
+        row({ trait_name: 'Rare thing', mapped_trait: 'rare thing', study_accession: 'q', pvalue: 1e-100 }),
+      ],
+      { genotype: 'CT' },
+    );
+    expect(view.conditions.map((entry) => entry.label)).toEqual(['Type 2 diabetes', 'Rare thing']);
+  });
+  it('shows an ordered, positive range for a decrease and hides unitless betas on conditions', () => {
+    const measure = buildLinkedConditions(
+      [row({ trait_name: 'Glucose', mapped_trait: 'glucose measurement', effect_estimate_text: '-0.05', confidence_interval: '[-0.053--0.045] unit decrease' })],
+      { genotype: 'CT' },
+    ).measurements[0];
+    expect(measure.strength).toMatchObject({ ciLow: 0.045, ciHigh: 0.053 });
+    const condition = buildLinkedConditions(
+      [row({ trait_name: 'Neuropathy', mapped_trait: 'diabetic neuropathy', effect_estimate_text: '0.2', confidence_interval: '[0.19-0.21] unit decrease' })],
+      { genotype: 'CT' },
+    ).conditions[0];
+    expect(condition.strength).toBeNull();
+    expect(describeLinkedEntry(condition)).toBe('The T version goes with a lower chance of neuropathy.');
+  });
+});
+
+describe('label cleanup for catalog naming styles', () => {
+  const labelOf = (over: Partial<GwasAssociation>) => buildLinkedConditions([row(over)], { genotype: 'CT' }).conditions[0]?.label;
+  it('falls back to the ontology label for questionnaire-style names', () => {
+    expect(labelOf({ trait_name: 'biological Father: Diabetes / "Sugar"', mapped_trait: 'family history of diabetes' })).toBe('Family history of diabetes');
+  });
+  it('strips study tags but keeps meaningful parentheses', () => {
+    expect(labelOf({ trait_name: 'Diabetes mellitus (PheCode 250)', mapped_trait: 'diabetes mellitus' })).toBe('Diabetes mellitus');
+    expect(labelOf({ trait_name: 'Whole body water mass (UKB data field 23102)', mapped_trait: 'whole body water mass' })).toBeUndefined(); // a measurement, not a condition
+    expect(labelOf({ trait_name: 'Menarche (age at onset)', mapped_trait: 'age at menarche' })).toBeUndefined(); // a trait, not a condition
   });
 });
 

@@ -77,6 +77,24 @@
   compact rows for quiet and unscored markers; marker IDs for absent ones).
   Still open: a lead summary for it, and whether lifestyle items belong in it.
 
+## Linked conditions per marker (planned 2026-12-02)
+
+Goal: for each marker the user carries, show which diseases, lab measures and traits it is linked to and which way the
+allele pushes them, readable without a clinician. Cards currently say what one hand-written condition does; the local
+GWAS Catalog holds far more.
+
+- Feasibility (counts only, from the local catalog download): 388 of 649 curated rsIDs have genome-wide-significant
+  links; 364 also give a risk allele plus an odds ratio or beta; about 9,200 distinct marker-trait links (median 4 per
+  marker, 65 markers with 25 or more, one with 973). 261 curated rsIDs are not in the catalog and stay hand-written.
+- Build a generated `marker_associations` layer beside the packs (never edit pack JSON for it): trait grouped as
+  disease / lab measure / physical trait, effect allele aligned to the counted allele with the existing strand rules
+  (drop anything that cannot be aligned), direction from OR or beta, size with CI, p-value, PMID, ancestry.
+- Cards show the top ranked links with a "show all N" control; a cross-pack view inverts it by trait ("your markers that
+  point toward X"). Evidence summary only: never a probability, never a diagnosis; label as population association.
+- Needs a Rust/TS type change (packs use `deny_unknown_fields`), so it ships with an app release; read the latest catalog
+  download at build time, the local copy is from September.
+- Phase 1: build script, generated file, types, tests, audit for unalignable links. Phase 2: card and cross-pack UI.
+
 ## Findings from running the real profiles (2026-11-26)
 
 These came from generating exports for two real profiles; synthetic fixtures

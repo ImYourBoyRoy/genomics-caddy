@@ -5,10 +5,13 @@
 //! reached fresh installs. On start-up each built-in pack file is compared with its installed copy:
 //!
 //! * identical to the built-in copy: nothing to do;
-//! * identical to what the app last wrote (`.pack-state`), or to a pack shipped in an earlier release
-//!   (`shipped_pack_hashes.json`): the user never edited it, so it is replaced (after a backup);
-//! * anything else: the user edited it (or its origin is unknown), so it is kept, flagged, and the
-//!   report's pack stamp says the installed packs differ.
+//! * identical to what the app last wrote (`.pack-state`): the user never edited it, so it is replaced
+//!   (after a backup);
+//! * no record of the app ever writing it (a seed from an older or development build, or a release that
+//!   predates `.pack-state`): it is an out-of-date copy, so it is replaced after a backup. The app owns
+//!   the built-in packs; nothing here is lost because the old file is kept in `.backups`;
+//! * differs from what the app last wrote, or was put back by the user from a backup (`pinned`): the user
+//!   chose that copy, so it is kept, flagged, and the report's pack stamp says the installed packs differ.
 //!
 //! `research_found.json` is the user's own research pack and is never touched.
 //! `manifest.json` is merged rather than replaced: built-in entries come from this app version and
@@ -20,7 +23,7 @@ use crate::file_utils::atomic_write;
 use crate::pack_bundle::normalized_sha256;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, OnceLock};
@@ -86,6 +89,9 @@ struct PackState {
     /// File name to the hash of the content this app last wrote or confirmed current.
     #[serde(default)]
     files: BTreeMap<String, String>,
+    /// Files the user deliberately put back from a backup; refreshes keep these until they are reset.
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    pinned: BTreeSet<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -116,17 +122,16 @@ fn shipped_hashes() -> HashMap<String, HashSet<String>> {
         .unwrap_or_default()
 }
 
-/// Whether an installed pack still matches what the app wrote (or a shipped release), so replacing it
-/// cannot lose a user's edit. Anything else is treated as edited.
-fn untouched_given(
-    state: &PackState,
-    name: &str,
-    installed_hash: &str,
-    shipped: &HashMap<String, HashSet<String>>,
-) -> bool {
+/// Whether an installed pack is safe to replace: it still matches what the app wrote, or the app has no
+/// record of writing it (an out-of-date seed). A copy that differs from the recorded one, or that the
+/// user put back from a backup, is theirs. Replacement always backs the old file up first.
+fn untouched_given(state: &PackState, name: &str, installed_hash: &str) -> bool {
+    if state.pinned.contains(name) {
+        return false;
+    }
     match state.files.get(name) {
         Some(recorded) => recorded == installed_hash,
-        None => shipped.get(name).is_some_and(|hashes| hashes.contains(installed_hash)),
+        None => true,
     }
 }
 
@@ -137,7 +142,7 @@ pub fn is_untouched_with(
     name: &str,
     installed_text: &str,
     embedded: &[(&str, &str)],
-    shipped: &HashMap<String, HashSet<String>>,
+    _shipped: &HashMap<String, HashSet<String>>,
 ) -> bool {
     let installed_hash = normalized_sha256(installed_text);
     if embedded
@@ -146,7 +151,7 @@ pub fn is_untouched_with(
     {
         return true;
     }
-    untouched_given(&read_state(packs_dir), name, &installed_hash, shipped)
+    untouched_given(&read_state(packs_dir), name, &installed_hash)
 }
 
 /// The signed pack-update bundle last applied in this data directory, if any.
@@ -215,11 +220,12 @@ fn prune_backups(packs_dir: &Path) {
     }
 }
 
-/// The testable core. `embedded` is the built-in set, `shipped` the hashes of earlier releases.
+/// The testable core. `embedded` is the built-in set; `_shipped` (hashes of earlier releases) is kept for callers
+/// but no longer decides anything: a copy with no record is treated as an out-of-date seed.
 pub fn refresh_with(
     packs_dir: &Path,
     embedded: &[(&str, &str)],
-    shipped: &HashMap<String, HashSet<String>>,
+    _shipped: &HashMap<String, HashSet<String>>,
     app_version: &str,
     now_secs: u64,
     remote: Option<RemoteMark>,
@@ -289,7 +295,7 @@ pub fn refresh_with(
             continue;
         }
 
-        let untouched = untouched_given(&state, name, &installed_hash, shipped);
+        let untouched = untouched_given(&state, name, &installed_hash);
         if untouched && protect_remote && state.files.get(*name) == Some(&installed_hash) {
             // Installed copy came from a signed update that is newer than this app's built-in copy.
             report.kept_updated.push((*name).to_string());
@@ -353,7 +359,7 @@ pub fn refresh_installed_packs(data_dir: &Path) -> RefreshReport {
                     guard.insert(
                         id.clone(),
                         format!(
-                            "Pack '{id}' was edited, so this app version's updated copy was not applied. Reports will say the installed packs differ. To use the updated pack, delete {file} from the marker-packs folder and restart (your copy is not backed up unless you copy it first)."
+                            "You customised the '{id}' pack, so the app's updated copy was not applied and reports say the installed packs differ. Use Settings, Marker packs, Reset to built-in to take the updated pack; your version is backed up first."
                         ),
                     );
                 }
@@ -377,7 +383,8 @@ pub struct PackStatusEntry {
     pub id: String,
     pub label: String,
     /// `current` (matches the built-in copy), `updated` (from a signed pack update), `edited`
-    /// (differs from anything the app wrote), `missing`, or `user_owned` (your research pack).
+    /// (you changed it or restored your own copy), `outdated` (an old copy the app did not write; the next
+    /// start-up replaces it), `missing`, or `user_owned` (your research pack).
     pub status: String,
     pub marker_count: Option<usize>,
 }
@@ -439,6 +446,8 @@ pub fn pack_statuses_with(packs_dir: &Path, embedded: &[(&str, &str)]) -> Vec<Pa
                 "current"
             } else if state.remote.is_some() && state.files.get(&file) == Some(&installed_hash) {
                 "updated"
+            } else if untouched_given(&state, &file, &installed_hash) {
+                "outdated"
             } else {
                 "edited"
             }
@@ -479,6 +488,7 @@ pub fn reset_pack_with(
     atomic_write(&packs_dir.join(&file), built_in.as_bytes())?;
     let mut state = read_state(packs_dir);
     state.schema_version = 1;
+    state.pinned.remove(&file);
     state.files.insert(file, normalized_sha256(built_in));
     write_state(packs_dir, &state)?;
     if backup_dir.is_some() {
@@ -514,7 +524,7 @@ pub fn list_backups_in(packs_dir: &Path) -> Vec<BackupSet> {
 }
 
 /// Put one backed-up pack file back. The current copy is backed up first, and the restored copy is
-/// treated as the user's choice: later refreshes keep it unless it matches a shipped release.
+/// treated as the user's choice: later refreshes keep it until it is reset to the built-in copy.
 pub fn restore_backup_with(
     packs_dir: &Path,
     backup_name: &str,
@@ -535,6 +545,7 @@ pub fn restore_backup_with(
     atomic_write(&packs_dir.join(file), content.as_bytes())?;
     let mut state = read_state(packs_dir);
     state.files.remove(file);
+    state.pinned.insert(file.to_string());
     state.schema_version = 1;
     write_state(packs_dir, &state)?;
     if backup_dir.is_some() {
@@ -616,9 +627,14 @@ mod tests {
     fn replaces_an_untouched_old_pack_after_backing_it_up_and_keeps_an_edited_one() {
         let packs = dir("replace");
         fs::write(packs.join("manifest.json"), r#"{"packs":[{"id":"core"},{"id":"pgx"},{"id":"research_found","label":"Research"}]}"#).unwrap();
-        fs::write(packs.join("core.json"), r#"{"name":"core v1"}"#).unwrap(); // a shipped, unedited release
-        fs::write(packs.join("pgx.json"), r#"{"name":"pgx edited by the user"}"#).unwrap();
+        fs::write(packs.join("core.json"), r#"{"name":"core v1"}"#).unwrap(); // an old copy the app wrote
+        fs::write(packs.join("pgx.json"), r#"{"name":"pgx v1"}"#).unwrap();
         let history = shipped(&[("core.json", &[r#"{"name":"core v1"}"#]), ("pgx.json", &[r#"{"name":"pgx v1"}"#])]);
+        let mut state = PackState::default();
+        state.files.insert("core.json".to_string(), normalized_sha256(r#"{"name":"core v1"}"#));
+        state.files.insert("pgx.json".to_string(), normalized_sha256(r#"{"name":"pgx v1"}"#));
+        write_state(&packs, &state).unwrap();
+        fs::write(packs.join("pgx.json"), r#"{"name":"pgx edited by the user"}"#).unwrap();
 
         let report = refresh_with(&packs, &embedded(), &history, "0.3.0", 100, None).unwrap();
 
@@ -674,13 +690,32 @@ mod tests {
     }
 
     #[test]
-    fn treats_an_unknown_origin_as_edited_and_never_overwrites_it() {
+    fn replaces_a_copy_the_app_has_no_record_of_writing_and_keeps_a_backup() {
         let packs = dir("unknown");
         fs::write(packs.join("manifest.json"), MANIFEST_V2).unwrap();
         fs::write(packs.join("core.json"), r#"{"name":"from a dev build"}"#).unwrap();
         let report = refresh_with(&packs, &embedded(), &HashMap::new(), "0.3.0", 100, None).unwrap();
-        assert_eq!(report.kept_modified, vec!["core.json".to_string()]);
-        assert_eq!(fs::read_to_string(packs.join("core.json")).unwrap(), r#"{"name":"from a dev build"}"#);
+        assert!(report.kept_modified.is_empty());
+        assert_eq!(report.replaced, vec!["core.json".to_string()]);
+        assert_eq!(fs::read_to_string(packs.join("core.json")).unwrap(), r#"{"name":"core v2"}"#);
+        let backup = report.backup_dir.expect("a backup directory");
+        assert_eq!(fs::read_to_string(backup.join("core.json")).unwrap(), r#"{"name":"from a dev build"}"#);
+    }
+
+    #[test]
+    fn a_copy_restored_from_a_backup_is_kept_until_it_is_reset() {
+        let packs = dir("pinned");
+        let files = vec![("manifest.json", MANIFEST_V2), ("core.json", r#"{"name":"core v2","markers":[]}"#)];
+        fs::write(packs.join("core.json"), r#"{"name":"mine","markers":[]}"#).unwrap();
+        reset_pack_with(&packs, &files, "core", "0.3.0", 200).unwrap();
+        let sets = list_backups_in(&packs);
+        restore_backup_with(&packs, &sets[0].name, "core.json", "0.3.0", 300).unwrap();
+        let kept = refresh_with(&packs, &files, &HashMap::new(), "0.4.0", 400, None).unwrap();
+        assert_eq!(kept.kept_modified, vec!["core.json".to_string()]);
+        assert_eq!(fs::read_to_string(packs.join("core.json")).unwrap(), r#"{"name":"mine","markers":[]}"#);
+        reset_pack_with(&packs, &files, "core", "0.4.0", 500).unwrap();
+        let after = refresh_with(&packs, &files, &HashMap::new(), "0.4.0", 600, None).unwrap();
+        assert!(after.kept_modified.is_empty());
     }
 
     #[test]
@@ -732,6 +767,9 @@ mod tests {
         fs::write(packs.join("manifest.json"), MANIFEST_V2).unwrap();
         fs::write(packs.join("core.json"), r#"{"name":"core v2","markers":[]}"#).unwrap();
         fs::write(packs.join("pgx.json"), r#"{"name":"edited","markers":[{"rsid":"rs1"}]}"#).unwrap();
+        let mut recorded = PackState::default();
+        recorded.files.insert("pgx.json".to_string(), normalized_sha256(r#"{"name":"pgx v1","markers":[]}"#));
+        write_state(&packs, &recorded).unwrap();
         let files = vec![
             ("manifest.json", r#"{"packs":[{"id":"core","label":"Core"},{"id":"pgx"},{"id":"newpack"},{"id":"research_found"}]}"#),
             ("core.json", r#"{"name":"core v2","markers":[]}"#),

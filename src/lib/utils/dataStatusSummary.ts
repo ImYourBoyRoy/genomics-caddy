@@ -137,13 +137,15 @@ function packsRow(input: DataStatusInput['packs']): DataStatusRow {
     return {
       ...base,
       tone: 'attention',
-      headline: `${plural(input.editedCount, 'pack')} edited`,
-      detail: 'These differ from the built-in copy. Review or reset them in Settings.',
+      headline: `${plural(input.editedCount, 'pack')} customised by you`,
+      detail: 'Your copy is kept instead of the updated one. Review or reset it in Settings.',
       action: 'open_settings',
     };
   }
   if (input.matchesApp === false) {
-    return { ...base, tone: 'attention', headline: 'Differs from this app', detail: 'Installed packs are not the set this app version ships. Reports say so.', action: 'open_settings' };
+    // Packs the app updated itself from a signed pack release differ from the copy built into this version on
+    // purpose. That is the normal, newer state, not something to warn about.
+    return { ...base, tone: 'ok', headline: 'Newer than this app', detail: 'Installed from a signed pack update.', action: null };
   }
   if (check?.state === 'not_published') {
     return { ...base, tone: 'ok', headline: 'Using the built-in set', detail: 'No newer pack update has been published.', action: null };

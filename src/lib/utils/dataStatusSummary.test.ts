@@ -103,7 +103,7 @@ describe('data status summary', () => {
       changes: [{ id: 'core', label: 'Core', change: 'changed', markers_before: 1, markers_after: 2, added: 1, removed: 0, changed: 0, examples: [], will_apply: true }],
     };
     expect(row(buildDataStatus(input({ packs: { check } })), 'packs').headline).toBe('Update for 1 pack');
-    expect(row(buildDataStatus(input({ packs: { editedCount: 2 } })), 'packs').headline).toBe('2 packs edited');
+    expect(row(buildDataStatus(input({ packs: { editedCount: 2 } })), 'packs').headline).toBe('2 packs customised by you');
   });
 
   it('shows the app update with the new version and the one worst indicator', () => {

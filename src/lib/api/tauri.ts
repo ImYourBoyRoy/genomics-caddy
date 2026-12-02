@@ -534,7 +534,7 @@ export interface MarkerPackStatusEntry {
   label: string;
   /** current = matches the built-in copy; updated = from a signed pack update; edited = differs from
    * anything the app wrote; missing; user_owned = your own research pack. */
-  status: "current" | "updated" | "edited" | "missing" | "user_owned";
+  status: "current" | "updated" | "edited" | "outdated" | "missing" | "user_owned";
   marker_count: number | null;
 }
 

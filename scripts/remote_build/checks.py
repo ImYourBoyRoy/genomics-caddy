@@ -18,6 +18,7 @@ CHECKS: tuple[tuple[str, str], ...] = (
     ("vitest", "pnpm test"),
     ("typecheck", "pnpm run typecheck"),
     ("validate-packs", "pnpm run validate:packs"),
+    ("audit-directional-copy", "pnpm run audit:directional-copy"),
     ("audit-markers", "pnpm run audit:markers"),
     ("audit-content", "pnpm run audit:content"),
     ("audit-inflammation", "pnpm run audit:inflammation"),

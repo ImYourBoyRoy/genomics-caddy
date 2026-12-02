@@ -59,25 +59,32 @@ function envWithPnpmHome() {
   return env;
 }
 
-const lockParent = path.join(repoRoot, "node_modules");
-await mkdir(lockParent, { recursive: true });
-const lockDir = await mkdtemp(path.join(lockParent, ".pnpm-lock-"));
+const usesResolverLock = forwarded[0] === "install";
+let lockDir;
+if (usesResolverLock) {
+  const lockParent = path.join(repoRoot, "node_modules");
+  await mkdir(lockParent, { recursive: true });
+  lockDir = await mkdtemp(path.join(lockParent, ".pnpm-lock-"));
+}
 const pnpm = resolvePnpmExecutable();
 const virtualStoreDir = path.join(repoRoot, "node_modules", ".pnpm");
-let status = 1;
-console.log(`Using pnpm executable: ${pnpm}`);
-
-try {
-  const result = spawnSync(
-    pnpm,
-    [
+const commandArgs = usesResolverLock
+  ? [
       forwarded[0],
       "--lockfile-dir",
       lockDir,
       "--virtual-store-dir",
       virtualStoreDir,
       ...forwarded.slice(1),
-    ],
+    ]
+  : forwarded;
+let status = 1;
+console.log(`Using pnpm executable: ${pnpm}`);
+
+try {
+  const result = spawnSync(
+    pnpm,
+    commandArgs,
     {
       cwd: repoRoot,
       env: envWithPnpmHome(),
@@ -92,7 +99,7 @@ try {
     status = result.status ?? 1;
   }
 } finally {
-  await rm(lockDir, { recursive: true, force: true });
+  if (lockDir) await rm(lockDir, { recursive: true, force: true });
 }
 
 process.exit(status);

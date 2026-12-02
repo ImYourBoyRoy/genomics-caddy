@@ -7,7 +7,8 @@ using mingw-w64 and cargo-xwin or standard x86_64-pc-windows-gnu.
 
 Build sequence:
   1. node ./scripts/pnpm_unlocked.mjs install
-  2. cargo tauri build --target x86_64-pc-windows-gnu
+  2. pnpm run build (compile the frontend on the builder)
+  3. cargo tauri build --target x86_64-pc-windows-gnu
      Produces: .exe and NSIS under target/x86_64-pc-windows-gnu/release/
 
 Inputs:
@@ -61,6 +62,12 @@ echo "════════════════════════�
 echo "  WIN (Cross): pnpm install"
 echo "══════════════════════════════════════════"
 node ./scripts/pnpm_unlocked.mjs install 2>&1 | tail -20
+
+echo ""
+echo "══════════════════════════════════════════"
+echo "  WIN (Cross): pnpm run build"
+echo "══════════════════════════════════════════"
+pnpm run build 2>&1 | tail -30
 
 {clean_step}
 

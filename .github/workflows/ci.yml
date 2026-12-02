@@ -53,19 +53,9 @@ jobs:
       - name: Run downloader contract tests (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
-        run: |
-          $manifest = Join-Path $env:RUNNER_TEMP 'windows-test.manifest'
-          @'
-          <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
-            <dependency>
-              <dependentAssembly>
-                <assemblyIdentity type="win32" name="Microsoft.Windows.Common-Controls" version="6.0.0.0" processorArchitecture="*" publicKeyToken="6595b64144ccf1df" language="*" />
-              </dependentAssembly>
-            </dependency>
-          </assembly>
-          '@ | Set-Content -LiteralPath $manifest -NoNewline -Encoding utf8NoBOM
-          $env:RUSTFLAGS = "-C link-arg=/MANIFEST:EMBED -C link-arg=/MANIFESTINPUT:$manifest"
-          cargo test --manifest-path src-tauri/Cargo.toml --lib offline::download::tests
+        # Tauri embeds its Common Controls v6 test manifest. A second global
+        # /MANIFESTINPUT duplicates RT_MANIFEST when the library test links.
+        run: cargo test --manifest-path src-tauri/Cargo.toml --lib offline::download::tests
 
   validate:
     name: Validate
@@ -115,6 +105,9 @@ jobs:
 
       - name: Validate marker packs
         run: pnpm run validate:packs
+
+      - name: Audit directional copy and runtime pack mirror
+        run: node ./scripts/audit_directional_copy.mjs
 
       - name: Audit markers
         run: pnpm run audit:markers

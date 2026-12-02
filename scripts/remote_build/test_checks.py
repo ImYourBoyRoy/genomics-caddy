@@ -26,6 +26,7 @@ class RemoteChecksTests(unittest.TestCase):
         script = self.lane.build_script("/home/user/dna_tools")
         for label, command in self.lane.CHECKS:
             self.assertIn(f'step "{label}" {command}', script)
+        self.assertIn(("audit-directional-copy", "pnpm run audit:directional-copy"), self.lane.CHECKS)
         self.assertIn("FAILED=1", script)
         self.assertIn("REMOTE_CHECKS_STATUS=FAIL", script)
         self.assertIn("cd '/home/user/dna_tools'", script)

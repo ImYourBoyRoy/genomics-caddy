@@ -7,7 +7,8 @@ machine, so no cross-compilation is needed — we build natively.
 
 Build sequence:
   1. node ./scripts/pnpm_unlocked.mjs install (ensure deps in case node_modules was excluded from tarball)
-  2. cargo tauri build --target x86_64-unknown-linux-gnu
+  2. pnpm run build (compile the current frontend on the remote builder)
+  3. cargo tauri build --target x86_64-unknown-linux-gnu
      Produces: .AppImage under target/x86_64-unknown-linux-gnu/release/bundle/
 
 The source tree was already synced to remote_dir on the host by sync.py.
@@ -66,6 +67,12 @@ echo "  LINUX: pnpm install"
 echo "══════════════════════════════════════════"
 node ./scripts/pnpm_unlocked.mjs install 2>&1 | tail -20
 
+echo ""
+echo "══════════════════════════════════════════"
+echo "  LINUX: pnpm run build"
+echo "══════════════════════════════════════════"
+pnpm run build 2>&1 | tail -30
+
 {clean_step}
 
 echo ""
@@ -79,8 +86,12 @@ BUNDLE_DIR="$GUEST_DIR/src-tauri/target/x86_64-unknown-linux-gnu/release/bundle"
 echo "══════════════════════════════════════════"
 echo "  LINUX: bundle artifacts"
 echo "══════════════════════════════════════════"
-find "$BUNDLE_DIR" -type f \( -name '*.AppImage' -o -name '*.AppImage.sig' \) \
-    -exec ls -lh {{}} \;
+if [ -d "$BUNDLE_DIR" ]; then
+    find "$BUNDLE_DIR" -type f \( -name '*.AppImage' -o -name '*.AppImage.sig' \) \
+        -exec ls -lh {{}} \;
+else
+    echo "[LINUX] No bundle directory was created (--no-bundle)."
+fi
 
 echo "LINUX_BUILD=OK"
 """

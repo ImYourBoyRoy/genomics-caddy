@@ -31,6 +31,12 @@ describe('direction coverage classification', () => {
     expect(classify({ interpretation: 'This gene is associated with metabolism.', effect_direction: 'risk' })).toBe('generic');
   });
 
+  it('treats a trait marker that maps its allele to a named category as complete, but not a vague one', () => {
+    expect(classify({ effect_direction: 'trait', interpretation: 'KEL rs8176058 distinguishes the common K and k sequence alleles.' })).toBe('categorical_trait');
+    expect(classify({ effect_direction: 'trait', interpretation: 'ESR1 variants have candidate-study links to PMDD.' })).toBe('generic');
+    expect(classify({ effect_direction: 'risk', interpretation: 'This gene is associated with metabolism.' })).toBe('generic');
+  });
+
   it('leaves deliberate no-claim markers out of the worklist', () => {
     expect(classify({ interpretation: 'Research gap.', effect_direction: 'no_claim' })).toBe('guardrail');
   });

@@ -1701,7 +1701,7 @@
       "effect_allele": "T",
       "impact": "Estrogen receptor alpha signaling context / PMDD candidate overlap",
       "evidence_tier": "D_candidate_contextual",
-      "interpretation": "ESR1 variants have candidate-study links to PMDD and hormone-sensitive mood symptoms. This marker is included only as a steroid-sensitivity overlay and should not be scored as causal.",
+      "interpretation": "ESR1 variants have candidate-study links to PMDD and hormone-sensitive mood symptoms. This marker is included only as a steroid-sensitivity overlay and should not be scored as causal. The direction of effect is not established: candidate-study findings are limited and not consistently replicated, so this report does not say whether this allele raises or lowers hormone sensitivity.",
       "do_not_claim": [
         "PMDD diagnosis",
         "estrogen dominance",
@@ -1749,7 +1749,7 @@
       "effect_allele": "G",
       "impact": "Estrogen receptor alpha signaling context / hormone-sensitivity candidate",
       "evidence_tier": "D_candidate_contextual",
-      "interpretation": "ESR1 XbaI is a common candidate marker used in hormone-sensitivity studies. Interpret only as weak PMDD/PMS-relevant context.",
+      "interpretation": "ESR1 XbaI is a common candidate marker used in hormone-sensitivity studies. Interpret only as weak PMDD/PMS-relevant context. The direction of effect is not established: candidate-study findings are limited and not consistently replicated, so this report does not say whether this allele raises or lowers hormone sensitivity.",
       "do_not_claim": [
         "PMDD diagnosis",
         "estrogen sensitivity diagnosis",

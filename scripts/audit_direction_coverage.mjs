@@ -16,6 +16,8 @@
  *   prose_direction     the interpretation contains a specific change word (higher, lower, reduced, faster, ...).
  *                       This is a KEYWORD CHECK: it does not verify the direction is correct or that it names what changes.
  *   guardrail           effect_direction is no_claim or not_applicable on purpose
+ *   categorical_trait   a trait-tagged marker whose text maps the allele to a named category (blood-group antigen, hair
+ *                       shape, chronotype). Such a marker has no "up or down"; naming the category is the direction.
  *   generic             none of the above: only a risk/protective/trait tag or vague "associated with" wording
  *
  * Usage: node scripts/audit_direction_coverage.mjs [--list <pack|all>] [--json] [--out <file>] [--max-generic <n>]
@@ -79,7 +81,7 @@ function run() {
   return rows;
 }
 
-const ORDER = ['quantified', 'structured', 'explicit_unresolved', 'prose_direction', 'guardrail', 'generic'];
+const ORDER = ['quantified', 'structured', 'explicit_unresolved', 'prose_direction', 'categorical_trait', 'guardrail', 'generic'];
 
 function summarize(rows) {
   const scored = rows.filter((row) => row.scored);
@@ -113,7 +115,7 @@ if (printJson) {
     .sort((a, b) => b[1].generic - a[1].generic);
   const genericRows = rows.filter((row) => row.status === 'generic');
   const byTag = genericRows.reduce((acc, row) => ({ ...acc, [row.effect_direction]: (acc[row.effect_direction] || 0) + 1 }), {});
-  console.log(`  generic by tag: ${JSON.stringify(byTag)} (trait-tagged markers often describe a category such as an antigen or hair shape, so they need the phenotype each allele gives, not necessarily up/down)`);
+  console.log(`  generic by tag: ${JSON.stringify(byTag)}`);
   console.log(`Packs with generic-only markers (${worst.length}):`);
   for (const [pack, value] of worst) console.log(`  ${pack.padEnd(36)} ${String(value.generic).padStart(3)} generic of ${value.scored} scoreable`);
   if (listPack) {

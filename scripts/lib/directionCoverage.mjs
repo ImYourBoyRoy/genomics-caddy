@@ -7,6 +7,9 @@
 
 const STRUCTURED_DIRECTIONS = new Set(['higher', 'lower', 'reduced', 'increased', 'sensitivity', 'risk', 'protective', 'trait']);
 const CHANGE_WORD = /\b(higher|lower(?:s|ed|ing)?|increase[sd]?|increasing|reduce[sd]?|reducing|reduction|decrease[sd]?|decreasing|elevated|raise[sd]?|raising|lowering|faster|slower|greater|diminish(?:ed|es)?|impair(?:ed|s)?|enhanc(?:ed|es)|(?:loss|gain)[- ]of[- ]function|no[- ]function|decreased function|poor metabolizer|rapid metabolizer|intermediate metabolizer|ultrarapid)\b/i;
+// A trait-tagged marker names a category (a blood-group antigen, a hair shape, a chronotype), not a level that goes up or
+// down. It is complete when the text maps the allele to that named category.
+const CATEGORY_MAPPING = /\b(corresponds to|encodes|distinguishes|defines|(?:is|are|was|were) associated with|sequence associated with|associated antigen|lists [\s\S]{0,120}?(?:alleles?|definitions?))\b/i;
 const UNRESOLVED = /direction[^.]{0,50}(unresolved|not established|unavailable|unknown|not assigned)|(unresolved|not established)[^.]{0,30}direction/i;
 
 export function classifyDirection(marker) {
@@ -19,5 +22,6 @@ export function classifyDirection(marker) {
   if (marker.effect_direction === 'no_claim' || marker.effect_direction === 'not_applicable') return 'guardrail';
   if (CHANGE_WORD.test(text)) return 'prose_direction';
   if (UNRESOLVED.test(text) || marker.effect_direction === 'context_dependent') return 'explicit_unresolved';
+  if (marker.effect_direction === 'trait' && CATEGORY_MAPPING.test(text)) return 'categorical_trait';
   return 'generic';
 }

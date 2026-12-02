@@ -1,0 +1,1885 @@
+{
+  "name": "Source Registry",
+  "version": "2.18.10",
+  "last_updated": "2026-12-01",
+  "sources": {
+    "nci_br_ca_pdq": {
+      "name": "NCI PDQ: BRCA1 and BRCA2 Cancer Risks and Management",
+      "url": "https://www.cancer.gov/publications/pdq/information-summaries/genetics/brca-genes-hp-pdq",
+      "accessed": "2026-12-01",
+      "evidence_type": "National Cancer Institute evidence review",
+      "conflict_of_interest": "U.S. National Cancer Institute public clinical resource",
+      "notes": "Clinical overview of BRCA1/2-associated breast, ovarian, pancreatic, prostate, and other cancer risks, including risks relevant to men. Apply only to clinically classified pathogenic/likely pathogenic variants with variant-, age-, personal-history-, and family-history-specific counseling; a consumer array does not establish a BRCA result."
+    },
+    "gwas_catalog": {
+      "name": "NHGRI-EBI GWAS Catalog",
+      "url": "https://www.ebi.ac.uk/gwas/home",
+      "accessed": "2026-12-01",
+      "evidence_type": "Curated GWAS Catalog",
+      "conflict_of_interest": "Public academic/NIH-EBI resource",
+      "notes": "Current metadata checked 2026-12-01: data release 2026-11-17, GRCh38.p14, EFO v3.96.0. REST API v2 is the only supported API; v1 retired in August 2026. Catalog entries are population-level study signals, not personal risk estimates. For each association, verify study, phenotype, effect allele, ancestry, model, replication, and effect size."
+    },
+    "clinvar": {
+      "name": "NCBI ClinVar",
+      "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
+      "accessed": "2026-12-01",
+      "evidence_type": "ClinVar",
+      "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
+      "notes": "ClinVar web/API/FTP data refresh weekly. The bundled frequency guard uses the dated GRCh37 VCF snapshot recorded inside that resource; the VCF is summary-level and limited to variants with precise locations. It is not a complete set of condition-specific assertions. Check current review status, submitter conflicts, condition-level assertions, and assertion date."
+    },
+    "clingen": {
+      "name": "ClinGen Gene-Disease Validity and Actionability",
+      "url": "https://search.clinicalgenome.org/kb/downloads",
+      "accessed": "2026-12-01",
+      "evidence_type": "Clinical gene curation resource",
+      "conflict_of_interest": "NIH-funded clinical genetics resource; expert panel curation",
+      "notes": "Current ClinGen download/API directory for gene-disease validity, dosage sensitivity, variant pathogenicity, and adult/pediatric clinical actionability. Check the specific gene-condition curation and its release/status; a gene listing alone is not an individual result."
+    },
+    "genereviews": {
+      "name": "GeneReviews",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK1116/",
+      "accessed": "2026-07-01",
+      "evidence_type": "Clinical genetics review resource",
+      "conflict_of_interest": "NCBI Bookshelf clinical review resource",
+      "notes": "Use for monogenic disease clinical context, inheritance, testing limits, and management overview."
+    },
+    "gene_reviews_sickle_cell_disease": {
+      "name": "GeneReviews: Sickle Cell Disease",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK1377/",
+      "accessed": "2026-11-29",
+      "evidence_type": "NCBI Bookshelf clinical genetics review",
+      "conflict_of_interest": "NCBI Bookshelf clinical review resource",
+      "notes": "Describes hemoglobin assays, HBB-related disease, inheritance, molecular testing, and why one HbS-associated consumer-array marker cannot define a hemoglobinopathy diagnosis."
+    },
+    "isbt_blood_group_database": {
+      "name": "ISBT Blood Group Database",
+      "url": "https://blooddatabase.isbtweb.org/",
+      "accessed": "2026-11-29",
+      "evidence_type": "International blood-group nomenclature and allele database",
+      "conflict_of_interest": "Maintained by the ISBT Working Party on Red Cell Immunogenetics and Blood Group Terminology",
+      "notes": "Official ISBT nomenclature source for blood-group systems, antigens, and alleles. The November 2026 release v21 lists 49 systems, 400 antigens, and 2,075 alleles; individual common-allele tables may be older than the latest system release. Consumer SNPs remain partial clues and do not provide validated blood-bank typing."
+    },
+    "hrsa_blood_type_determination": {
+      "name": "HRSA Guidance for Addressing Blood Type Determination",
+      "url": "https://www.hrsa.gov/optn/professionals/resources/guidance/guidance-for-addressing-blood-type-determination",
+      "accessed": "2026-11-29",
+      "evidence_type": "U.S. Health Resources and Services Administration guidance",
+      "conflict_of_interest": "U.S. Health Resources and Services Administration",
+      "notes": "Describes clinical blood-type determination and limitations of molecular typing in specific clinical contexts; transfusion services use validated testing and patient history."
+    },
+    "cpic": {
+      "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC)",
+      "url": "https://www.clinpgx.org/cpic/guidelines",
+      "accessed": "2026-12-01",
+      "evidence_type": "Clinical PGx guideline",
+      "conflict_of_interest": "Professional pharmacogenomics guideline consortium",
+      "notes": "Current CPIC guideline index hosted by ClinPGx. Follow the specific drug-gene guideline and phenotype recommendation; a partial consumer SNP panel cannot establish a complete diplotype or metabolizer phenotype."
+    },
+    "pharmgkb": {
+      "name": "ClinPGx (formerly PharmGKB)",
+      "url": "https://www.clinpgx.org/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Pharmacogenomics knowledgebase",
+      "conflict_of_interest": "NIH-funded pharmacogenomics resource",
+      "notes": "PharmGKB transitioned to ClinPGx in 2025. Prefer current ClinPGx annotations and the exact drug-gene guideline; use historical PharmGKB links only when they resolve to the same record. A consumer SNP is not a complete diplotype or metabolizer phenotype."
+    },
+    "omim": {
+      "name": "OMIM",
+      "url": "https://www.omim.org/",
+      "accessed": "2026-07-01",
+      "evidence_type": "Mendelian disease catalog",
+      "conflict_of_interest": "Curated biomedical genetics database",
+      "notes": "Use for rare monogenic disorder context. Consumer raw SNP data usually cannot rule in or rule out these conditions."
+    },
+    "gnomad": {
+      "name": "gnomAD",
+      "url": "https://gnomad.broadinstitute.org/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Population variant frequency database",
+      "conflict_of_interest": "Academic consortium population database",
+      "notes": "Current release checked 2026-12-01: v4.1.2 updates gene-constraint rank/bin fields only; variant-frequency data and filtering remain v4.1.1. Use ancestry-specific frequencies where available. Frequency alone does not classify pathogenicity or predict an individual outcome."
+    },
+    "cdc_mthfr": {
+      "name": "CDC MTHFR and Folic Acid Guidance",
+      "url": "https://www.cdc.gov/folic-acid/data-research/mthfr/index.html",
+      "accessed": "2026-07-01",
+      "evidence_type": "Public health guidance",
+      "conflict_of_interest": "U.S. public health agency",
+      "notes": "Use to prevent common MTHFR overclaims; genotype does not mean folic acid cannot be processed."
+    },
+    "pmdd_review": {
+      "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Peer-reviewed review",
+      "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
+      "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate any individual marker, allele, or person-level genetic prediction; use only as background context."
+    },
+    "hpo": {
+      "name": "Human Phenotype Ontology",
+      "url": "https://hpo.jax.org/",
+      "accessed": "2026-07-01",
+      "evidence_type": "Phenotype ontology",
+      "conflict_of_interest": "Academic phenotype resource",
+      "notes": "Use to standardize symptom prompts and phenotype tags."
+    },
+    "pgs_catalog": {
+      "name": "Polygenic Score (PGS) Catalog",
+      "url": "https://www.pgscatalog.org/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Curated polygenic score model catalog",
+      "conflict_of_interest": "Public EMBL-EBI research resource",
+      "notes": "The PGS Catalog provides published score-model metadata, scoring files, and evaluation results. A listed model is not a personal result or proof of clinical utility. The app does not calculate psychiatric PGS; future use requires model-specific phenotype and ancestry review, build/effect-allele harmonization, genotype coverage, and independent validation."
+    },
+    "nimh_adhd_adults": {
+      "name": "NIMH: ADHD in Adults",
+      "url": "https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know",
+      "accessed": "2026-09-25",
+      "evidence_type": "U.S. government clinical information",
+      "conflict_of_interest": "U.S. National Institute of Mental Health public health resource",
+      "notes": "Use for symptom-history and assessment prompts, including childhood history, symptoms across settings, daily impact, and consideration of other causes. The app must not diagnose ADHD from DNA or substitute this information for clinical assessment."
+    },
+    "nimh_depression": {
+      "name": "NIMH: Depression",
+      "url": "https://www.nimh.nih.gov/health/publications/depression",
+      "accessed": "2026-09-25",
+      "evidence_type": "U.S. government clinical information",
+      "conflict_of_interest": "U.S. National Institute of Mental Health public health resource",
+      "notes": "Use for symptom duration, impact on daily functioning, care-seeking, and review of medication or medical contributors. Suicidal thoughts or immediate danger require urgent support."
+    },
+    "nimh_generalized_anxiety": {
+      "name": "NIMH: Generalized Anxiety Disorder",
+      "url": "https://www.nimh.nih.gov/health/publications/generalized-anxiety-disorder-gad",
+      "accessed": "2026-09-25",
+      "evidence_type": "U.S. government clinical information",
+      "conflict_of_interest": "U.S. National Institute of Mental Health public health resource",
+      "notes": "Use for symptom-history and care-navigation prompts about persistent, difficult-to-control worry, associated symptoms, and functional impact. This is not a DNA diagnostic rule."
+    },
+    "bpd_gwas_2026": {
+      "name": "Genome-wide association analyses of borderline personality disorder identify 11 loci and highlight shared risk with mental and somatic disorders",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42477112/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Peer-reviewed genome-wide association study",
+      "conflict_of_interest": "Peer-reviewed research publication; not a clinical validation of a consumer DNA test",
+      "notes": "Peer-reviewed 2026 Nature Genetics GWAS of 12,339 BPD cases and 1,041,717 controls of European ancestry; 11 independent loci were reported. Genetic correlations and PGS associations with other diagnoses/traits are population-level research. PGS explained 4.6% of liability-scale variance in study samples; this is not a validated consumer-array score and must not be converted into an individual prediction or a count of matching loci."
+    },
+    "bpd_neurobiology_review_2024": {
+      "name": "Neurobiology of borderline personality disorder: a 2024 review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39476273/",
+      "accessed": "2026-10-29",
+      "evidence_type": "Peer-reviewed neurobiology review",
+      "conflict_of_interest": "Peer-reviewed research review; not a clinical validation of a consumer DNA test",
+      "notes": "Use for broad frontolimbic, default-mode, emotion-regulation, and self-referential research context. Neuroimaging findings do not become consumer-SNP findings and do not establish a disorder."
+    },
+    "bpd_hormone_review_2024": {
+      "name": "Hormones and borderline personality disorder: a 2024 review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38051369/",
+      "accessed": "2026-10-29",
+      "evidence_type": "Peer-reviewed hormone and symptom-timing review",
+      "conflict_of_interest": "Peer-reviewed research review; symptom timing remains phenotype and clinical context",
+      "notes": "Use to ask about cycle or hormone-change timing when relevant. Evidence is limited and does not measure current hormone levels or make a DNA-based BPD inference."
+    },
+    "bpd_sexuality_2024": {
+      "name": "Sexuality, dissociation, and borderline personality disorder",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38500169/",
+      "accessed": "2026-10-29",
+      "evidence_type": "Peer-reviewed clinical symptom study",
+      "conflict_of_interest": "Peer-reviewed clinical research; not a genetic association study",
+      "notes": "Use only for optional self-report questions about distressing or unsafe sexual-behavior changes and dissociation. The study does not support inferring sexual behavior or orientation from DNA, and asexuality is not a symptom."
+    },
+    "bpd_impulsivity_2023": {
+      "name": "Emotion dysregulation and multidimensional impulsivity in borderline personality disorder",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37832740/",
+      "accessed": "2026-10-29",
+      "evidence_type": "Peer-reviewed clinical symptom study",
+      "conflict_of_interest": "Peer-reviewed clinical research; not a genetic association study",
+      "notes": "Use to organize self-reported urgency, sensation seeking, and emotion-linked impulsivity. It does not turn a pathway marker into a disorder or personal behavior prediction."
+    },
+    "bpd_oxytocin_review_2024": {
+      "name": "Oxytocin and borderline personality disorder: a 2024 review",
+      "url": "https://doi.org/10.3389/fpsyt.2024.1439615",
+      "accessed": "2026-10-29",
+      "evidence_type": "Peer-reviewed narrative review",
+      "conflict_of_interest": "Peer-reviewed research review; treatment and biomarker utility remain uncertain",
+      "notes": "Use for cautious social-bonding, stress, early-environment, and oxytocin-pathway context. Do not infer oxytocin levels, attachment style, empathy, or treatment response from a consumer SNP."
+    },
+    "bpd_interpersonal_affect_2010": {
+      "name": "Affect dysregulation in individuals with borderline personality disorder: persistence and interpersonal triggers",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20954051/",
+      "accessed": "2026-10-29",
+      "evidence_type": "Peer-reviewed interpersonal affect study",
+      "conflict_of_interest": "Peer-reviewed clinical research; not a genetic association study",
+      "notes": "Use to organize symptom history about negative affect that persists across interpersonal events and reactivity to perceived rejection or disapproval. It does not explain an individual event or convert pathway findings into a disorder."
+    },
+    "bpd_reactive_anger_2021": {
+      "name": "Don't Make Me Angry: Frustration-Induced Anger and Its Link to Aggression in Women With Borderline Personality Disorder",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34122197/",
+      "accessed": "2026-10-29",
+      "evidence_type": "Peer-reviewed reactive anger study",
+      "conflict_of_interest": "Peer-reviewed clinical research; not a genetic association study",
+      "notes": "Use for optional questions about frustration-triggered, reactive anger and recovery. The findings do not predict aggression from a DNA marker or justify a behavioral label."
+    },
+    "bpd_rejection_aggression_2017": {
+      "name": "Borderline personality disorder symptoms and aggression: A within-person process model",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28383936/",
+      "accessed": "2026-10-29",
+      "evidence_type": "Peer-reviewed within-person symptom process study",
+      "conflict_of_interest": "Peer-reviewed clinical research; not a genetic association study",
+      "notes": "Use to ask whether perceived rejection is followed by anger, negative affect, urges, or behavior during specific episodes. The model is not a personal risk score and does not establish why an episode occurred."
+    },
+    "bpd_cycle_premenstrual_2018": {
+      "name": "Perimenstrual exacerbation of symptoms in borderline personality disorder: evidence from multilevel models and the Carolina Premenstrual Assessment Scoring System",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29804553/",
+      "accessed": "2026-10-29",
+      "evidence_type": "Peer-reviewed prospective cycle-symptom study",
+      "conflict_of_interest": "Peer-reviewed clinical research; small sample and not a genetic association study",
+      "notes": "Use for cycle-timing questions. The small prospective study found symptom worsening around the midluteal and perimenstrual phases in many participants with BPD, while no participant met PMDD criteria; it does not measure a user's current hormones or establish a diagnosis."
+    },
+    "bpd_cycle_aggression_2020": {
+      "name": "Differential effects of the menstrual cycle on reactive and proactive aggression in borderline personality disorder",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31957896/",
+      "accessed": "2026-10-29",
+      "evidence_type": "Peer-reviewed cycle and behavior study",
+      "conflict_of_interest": "Peer-reviewed clinical research; not a genetic association study",
+      "notes": "Use only to prompt careful prospective timing of reactive anger or aggression-related symptoms. It does not turn menstrual timing or a DNA pathway into a behavior prediction."
+    },
+    "premenstrual_exacerbation_review_2022": {
+      "name": "Premenstrual exacerbation of mental health disorders: a systematic review of prospective studies",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35867164/",
+      "accessed": "2026-10-29",
+      "evidence_type": "Peer-reviewed systematic review",
+      "conflict_of_interest": "Peer-reviewed systematic review; prospective evidence is heterogeneous across conditions",
+      "notes": "Use to distinguish premenstrual exacerbation of an existing pattern from a cycle-specific syndrome and to favor prospective daily symptom tracking."
+    },
+    "premenstrual_exacerbation_review_2024": {
+      "name": "Understanding premenstrual exacerbation: navigating the intersection of the menstrual cycle and psychiatric illnesses",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39176230/",
+      "accessed": "2026-10-29",
+      "evidence_type": "Peer-reviewed clinical review",
+      "conflict_of_interest": "Peer-reviewed clinical review; premenstrual exacerbation remains underdefined",
+      "notes": "Use for symptom-history and formulation prompts about an existing psychiatric pattern that worsens premenstrually. It is not a biomarker rule and does not replace prospective assessment."
+    },
+    "cycle_informed_care_2026": {
+      "name": "Gold-standard evidence and best practice guidance for menstrual cycle-informed clinical care: An overview for clinicians",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42162940/",
+      "accessed": "2026-10-29",
+      "evidence_type": "Peer-reviewed clinical overview",
+      "conflict_of_interest": "Peer-reviewed clinical guidance overview; review current clinical guidance when using clinically",
+      "notes": "Use to support cycle-informed assessment, prospective daily tracking across at least two cycles, and explicit comparison of PMDD and premenstrual exacerbation."
+    },
+    "apa_sexual_minority_guidance": {
+      "name": "APA guidance on psychological practice with sexual minority persons",
+      "url": "https://www.apa.org/about/policy/psychological-sexual-minority-persons.pdf",
+      "accessed": "2026-10-29",
+      "evidence_type": "Professional psychology policy and practice guidance",
+      "conflict_of_interest": "Professional association guidance",
+      "notes": "Use to keep sexual orientation, including asexuality, separate from symptom interpretation and genetic inference. Orientation is not a disorder or a DNA finding."
+    },
+    "acog_premenstrual_disorders": {
+      "name": "ACOG Clinical Practice Guideline: Management of Premenstrual Disorders",
+      "url": "https://www.acog.org/clinical/clinical-guidance/clinical-practice-guideline/articles/2023/12/management-of-premenstrual-disorders",
+      "accessed": "2026-08-25",
+      "evidence_type": "Professional clinical practice guideline",
+      "conflict_of_interest": "Professional medical society guideline; review the guideline disclosures when using clinically",
+      "notes": "Use for PMS/PMDD assessment and treatment framing. The app must not turn a marker or a report into a diagnosis or treatment plan."
+    },
+    "pots_heart_rhythm_society_consensus": {
+      "name": "Heart Rhythm Society Expert Consensus on POTS, IST, and Vasovagal Syncope",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5267948/",
+      "accessed": "2026-09-24",
+      "evidence_type": "Multisociety clinical expert consensus",
+      "conflict_of_interest": "Professional society consensus; review disclosures and current guidance when using clinically",
+      "notes": "Use for symptom-context and clinical-evaluation framing only. The app does not diagnose POTS, infer it from DNA, or recommend treatment from a genotype."
+    },
+    "womenshealth_pmdd": {
+      "name": "Office on Women's Health: Premenstrual Dysphoric Disorder",
+      "url": "https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome/premenstrual-dysphoric-disorder-pmdd",
+      "accessed": "2026-08-25",
+      "evidence_type": "U.S. government health information",
+      "conflict_of_interest": "U.S. Department of Health and Human Services public health resource",
+      "notes": "Use for plain-language symptom timing, symptom diaries, and emergency mental-health safety wording."
+    },
+    "acog_premenstrual_syndrome": {
+      "name": "ACOG: Premenstrual Syndrome",
+      "url": "https://www.acog.org/womens-health/faqs/Premenstrual-Syndrome",
+      "accessed": "2026-08-26",
+      "evidence_type": "Professional patient guidance",
+      "conflict_of_interest": "Professional medical society patient guidance; review current clinical advice when using clinically",
+      "notes": "Use for practical PMS nutrition, activity, sleep, relaxation, and supplement-caution prompts. Keep recommendations individualized and do not turn them into genotype-specific treatment."
+    },
+    "womenshealth_pms": {
+      "name": "Office on Women's Health: Premenstrual Syndrome",
+      "url": "https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome",
+      "accessed": "2026-08-26",
+      "evidence_type": "U.S. government health information",
+      "conflict_of_interest": "U.S. Department of Health and Human Services public health resource",
+      "notes": "Use for plain-language food, activity, sleep, stress, and symptom-support prompts. Individual response and clinical context remain more important than a DNA association."
+    },
+    "acog_combined_contraception": {
+      "name": "ACOG: Combined Hormonal Birth Control",
+      "url": "https://www.acog.org/womens-health/faqs/combined-hormonal-birth-control-pill-patch-ring",
+      "accessed": "2026-08-25",
+      "evidence_type": "Professional patient guidance",
+      "conflict_of_interest": "Professional medical society patient guidance",
+      "notes": "Use to distinguish combined estrogen-plus-progestin methods from progestin-only methods and to require exact product identification."
+    },
+    "acog_progestin_only_contraception": {
+      "name": "ACOG: Progestin-Only Hormonal Birth Control",
+      "url": "https://www.acog.org/womens-health/faqs/progestin-only-hormonal-birth-control-pill-and-injection",
+      "accessed": "2026-08-25",
+      "evidence_type": "Professional patient guidance",
+      "conflict_of_interest": "Professional medical society patient guidance",
+      "notes": "Use the term progestin for synthetic progesterone-like contraceptive ingredients and do not infer a medication class from DNA."
+    },
+    "cdc_usmec_2024": {
+      "name": "CDC U.S. Medical Eligibility Criteria for Contraceptive Use, 2024",
+      "url": "https://www.cdc.gov/mmwr/volumes/73/rr/rr7304a1_appendix.htm",
+      "accessed": "2026-08-25",
+      "evidence_type": "U.S. public-health clinical guidance",
+      "conflict_of_interest": "U.S. Centers for Disease Control and Prevention public-health guidance",
+      "notes": "Use for thrombophilia and contraceptive-method safety context. The app must not use a raw SNP call to choose, stop, or change contraception, and routine population screening is not implied."
+    },
+    "nice_adenomyosis_heavy_bleeding": {
+      "name": "NICE NG88: Heavy Menstrual Bleeding Assessment and Management",
+      "url": "https://www.nice.org.uk/guidance/ng88/chapter/Recommendations",
+      "accessed": "2026-08-25",
+      "evidence_type": "Clinical guideline",
+      "conflict_of_interest": "UK National Institute for Health and Care Excellence guideline",
+      "notes": "Use for suspected adenomyosis symptom triage and imaging prompts; transvaginal ultrasound is preferred when clinically appropriate."
+    },
+    "medlineplus_adenomyosis": {
+      "name": "MedlinePlus Medical Encyclopedia: Adenomyosis",
+      "url": "https://medlineplus.gov/ency/article/001513.htm",
+      "accessed": "2026-08-25",
+      "evidence_type": "NIH consumer medical reference",
+      "conflict_of_interest": "U.S. National Library of Medicine public health resource",
+      "notes": "Use for symptom and diagnostic-limit language. Do not imply that a raw DNA file confirms or excludes adenomyosis."
+    },
+    "adenomyosis_2026_gwas": {
+      "name": "Multi-ancestry genome-wide association and integrated multi-omics analyses of endometriosis and its clinical manifestations",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13195585/",
+      "accessed": "2026-08-26",
+      "evidence_type": "Peer-reviewed multi-ancestry genome-wide association study",
+      "conflict_of_interest": "Research publication; review article disclosures when using clinically",
+      "notes": "Use for preliminary adenomyosis GWAS loci and research context only. Predictive performance is insufficient for diagnosis, and the adenomyosis analysis was primarily European."
+    },
+    "menstrual_cycle_physiology": {
+      "name": "NCBI Bookshelf: Physiology, Menstrual Cycle",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK500020/",
+      "accessed": "2026-08-25",
+      "evidence_type": "Medical reference chapter",
+      "conflict_of_interest": "NCBI Bookshelf medical reference; verify current clinical guidance for patient care",
+      "notes": "Use to explain that the late-luteal transition is characterized by withdrawal/fall of estradiol and progesterone in a natural cycle, not a presumed estrogen spike."
+    },
+    "acog_dysmenorrhea_painful_periods": {
+      "name": "ACOG: Dysmenorrhea and Painful Periods",
+      "url": "https://www.acog.org/womens-health/faqs/dysmenorrhea-painful-periods",
+      "accessed": "2026-08-26",
+      "evidence_type": "Professional patient guidance",
+      "conflict_of_interest": "Professional medical society patient guidance; review current clinical advice when using clinically",
+      "notes": "Use for symptom timing, primary versus secondary period pain, evaluation prompts, and general supportive options. Do not convert painful-period symptoms or DNA into a diagnosis or medication plan."
+    },
+    "acog_chronic_pelvic_pain": {
+      "name": "ACOG: Chronic Pelvic Pain",
+      "url": "https://www.acog.org/womens-health/faqs/chronic-pelvic-pain",
+      "accessed": "2026-08-26",
+      "evidence_type": "Professional patient guidance",
+      "conflict_of_interest": "Professional medical society patient guidance; review current clinical advice when using clinically",
+      "notes": "Use for escalation questions involving worsening or persistent pelvic pain, bowel/bladder symptoms, bleeding, fever, pregnancy possibility, and urgent warning signs."
+    },
+    "nice_menstrual_related_migraine": {
+      "name": "NICE CG150: Headaches and Menstrual-Related Migraine",
+      "url": "https://www.nice.org.uk/guidance/cg150/chapter/recommendations",
+      "accessed": "2026-08-26",
+      "evidence_type": "Clinical guideline",
+      "conflict_of_interest": "UK National Institute for Health and Care Excellence guideline; review current prescribing advice when using clinically",
+      "notes": "Use for headache-diary timing, menstrual-related migraine assessment, medication-overuse awareness, aura differentiation, and pregnancy/contraception safety prompts. Do not provide drug doses or select treatment from DNA."
+    },
+    "cdc_migraine_contraception_safety": {
+      "name": "CDC U.S. MEC 2024: Migraine and Contraceptive Method Classification",
+      "url": "https://www.cdc.gov/contraception/hcp/usmec/summary-contraceptive.html",
+      "accessed": "2026-08-26",
+      "evidence_type": "U.S. public-health clinical guidance",
+      "conflict_of_interest": "U.S. Centers for Disease Control and Prevention public-health guidance",
+      "notes": "Use to prompt clinician review of migraine type, especially aura, and the exact contraceptive method. The app must not infer migraine type or contraception safety from raw DNA."
+    },
+    "acog_preconception_counseling": {
+      "name": "ACOG: Prepregnancy Counseling",
+      "url": "https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2019/01/prepregnancy-counseling",
+      "accessed": "2026-08-26",
+      "evidence_type": "Professional clinical guidance",
+      "conflict_of_interest": "American College of Obstetricians and Gynecologists committee opinion developed with the American Society for Reproductive Medicine; review disclosures when using clinically",
+      "notes": "Use for explicit preconception context, medication and supplement review, chronic-condition optimization, family/genetic history, nutrition, activity, substance, and safety screening. Do not infer pregnancy intent, anatomy, identity, or fertility from DNA."
+    },
+    "cdc_planning_for_pregnancy": {
+      "name": "CDC: Planning for Pregnancy",
+      "url": "https://www.cdc.gov/pregnancy/about/index.html",
+      "accessed": "2026-08-26",
+      "evidence_type": "U.S. Centers for Disease Control and Prevention public-health guidance",
+      "conflict_of_interest": "U.S. federal public-health resource",
+      "notes": "Use for plain-language preconception prompts, including medical history and review of prescriptions, over-the-counter medicines, supplements, and vitamins."
+    },
+    "asrm_fertility_evaluation_women_2021": {
+      "name": "ASRM: Fertility Evaluation of Infertile Women",
+      "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/fertility-evaluation-of-infertile-women-a-committee-opinion-2021/",
+      "accessed": "2026-08-26",
+      "evidence_type": "American Society for Reproductive Medicine committee opinion",
+      "conflict_of_interest": "Professional medical society guidance; review the document disclosures when using clinically",
+      "notes": "Use for clinician-directed fertility evaluation. Tests must be interpreted in the full clinical context; do not convert consumer SNPs into ovarian-reserve, ovulation, or fertility predictions."
+    },
+    "aua_asrm_male_infertility_2024": {
+      "name": "AUA/ASRM: Diagnosis and Treatment of Infertility in Men",
+      "url": "https://www.auanet.org/documents/guidelines/pdf/male-infertility-guideline.pdf",
+      "accessed": "2026-08-26",
+      "evidence_type": "American Urological Association/American Society for Reproductive Medicine clinical guideline",
+      "conflict_of_interest": "Professional medical society guideline; AUA index identifies the guideline as amended in 2024; review current document disclosures",
+      "notes": "Use for concurrent partner evaluation, semen-analysis and male-factor clinical context, and fertility-preserving medication review. Do not infer sperm quality, fertility, or treatment suitability from consumer SNPs."
+    },
+    "dietary_guidelines_2025_2030": {
+      "name": "Dietary Guidelines for Americans, 2025-2030",
+      "url": "https://www.dietaryguidelines.gov/",
+      "accessed": "2026-07-06",
+      "evidence_type": "Federal dietary guidance",
+      "conflict_of_interest": "U.S. government public health guidance",
+      "notes": "Use as general dietary-pattern baseline. Individual medical, allergy, religious/cultural and lab-confirmed requirements override general guidance."
+    },
+    "usda_fooddata_central": {
+      "name": "USDA FoodData Central",
+      "url": "https://fdc.nal.usda.gov/",
+      "accessed": "2026-07-06",
+      "evidence_type": "Nutrient composition database/API",
+      "conflict_of_interest": "U.S. Department of Agriculture public data resource; data sources vary by food type",
+      "notes": "Use for exact nutrient values and food lookup. This JSON stack stores rule tags, not full nutrient composition tables."
+    },
+    "fda_major_food_allergens": {
+      "name": "FDA Food Allergies and Major Food Allergens",
+      "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+      "accessed": "2026-07-06",
+      "evidence_type": "Regulatory food allergen labeling guidance",
+      "conflict_of_interest": "U.S. Food and Drug Administration public regulatory resource",
+      "notes": "Use for U.S. major food allergen categories; sesame is included through the FASTER Act implementation. Allergy diagnosis still requires clinical context."
+    },
+    "usda_big_9_allergens": {
+      "name": "USDA FSIS Big 9 Allergens",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-allergies-big-9",
+      "accessed": "2026-07-06",
+      "evidence_type": "Food safety allergen guidance",
+      "conflict_of_interest": "U.S. government food safety resource",
+      "notes": "Use for consumer-facing Big 9 allergen wording: milk, eggs, fish, shellfish, tree nuts, peanuts, wheat, soybeans and sesame."
+    },
+    "nih_ods_omega3": {
+      "name": "NIH Office of Dietary Supplements Omega-3 Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+      "accessed": "2026-07-06",
+      "evidence_type": "NIH nutrient fact sheet",
+      "conflict_of_interest": "U.S. NIH public health resource",
+      "notes": "Use for ALA/EPA/DHA distinctions, fish/algal sources and omega-3 supplement caveats."
+    },
+    "nih_ods_selenium": {
+      "name": "NIH Office of Dietary Supplements Selenium Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Selenium-Consumer/",
+      "accessed": "2026-08-25",
+      "evidence_type": "NIH nutrient safety fact sheet",
+      "conflict_of_interest": "U.S. NIH public health resource",
+      "notes": "Use for selenium food sources, Brazil-nut variability, upper-limit and toxicity guardrails."
+    },
+    "nih_ods_magnesium": {
+      "name": "NIH Office of Dietary Supplements Magnesium Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/",
+      "accessed": "2026-08-25",
+      "evidence_type": "NIH nutrient and medication-interaction fact sheet",
+      "conflict_of_interest": "U.S. NIH public health resource",
+      "notes": "Use for food-first magnesium context, supplemental upper-limit framing, kidney caution, and medication interactions."
+    },
+    "nih_ods_iron": {
+      "name": "NIH Office of Dietary Supplements Iron Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+      "accessed": "2026-08-25",
+      "evidence_type": "NIH nutrient fact sheet",
+      "conflict_of_interest": "U.S. NIH public health resource",
+      "notes": "Use for iron food/supplement context and deficiency/excess assessment; genotype does not replace iron studies."
+    },
+    "nih_ods_folate": {
+      "name": "NIH Office of Dietary Supplements Folate Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+      "accessed": "2026-07-06",
+      "evidence_type": "NIH nutrient fact sheet",
+      "conflict_of_interest": "U.S. NIH public health resource",
+      "notes": "Use for folate/folic acid intake context and lab interpretation with one-carbon metabolism markers."
+    },
+    "cdc_mthfr_folic_acid": {
+      "name": "CDC MTHFR and Folic Acid Guidance",
+      "url": "https://www.cdc.gov/folic-acid/data-research/mthfr/index.html",
+      "accessed": "2026-08-25",
+      "evidence_type": "CDC public health guidance",
+      "conflict_of_interest": "U.S. CDC public health resource",
+      "notes": "Use to prevent MTHFR overclaims and false folic-acid avoidance recommendations."
+    },
+    "nih_ods_b12": {
+      "name": "NIH Office of Dietary Supplements Vitamin B12 Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/",
+      "accessed": "2026-07-06",
+      "evidence_type": "NIH nutrient fact sheet",
+      "conflict_of_interest": "U.S. NIH public health resource",
+      "notes": "Use for B12 food sources, deficiency risk and supplement/fortified food context."
+    },
+    "nih_ods_vitamin_b6": {
+      "name": "NIH Office of Dietary Supplements Vitamin B6 Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminB6-HealthProfessional/",
+      "accessed": "2026-08-26",
+      "evidence_type": "NIH nutrient and supplement safety fact sheet",
+      "conflict_of_interest": "U.S. NIH public health resource",
+      "notes": "Use for vitamin B6 food sources, supplement upper-limit framing, neuropathy risk from excessive intake, and medication interactions; do not convert a symptom pattern or genotype into a B6 dose."
+    },
+    "nih_ods_choline": {
+      "name": "NIH Office of Dietary Supplements Choline Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Choline-HealthProfessional/",
+      "accessed": "2026-07-06",
+      "evidence_type": "NIH nutrient fact sheet",
+      "conflict_of_interest": "U.S. NIH public health resource",
+      "notes": "Use for choline adequate intake, food sources, pregnancy context and deficiency/excess caveats."
+    },
+    "nih_ods_vitamin_d": {
+      "name": "NIH Office of Dietary Supplements Vitamin D Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+      "accessed": "2026-07-06",
+      "evidence_type": "NIH nutrient fact sheet",
+      "conflict_of_interest": "U.S. NIH public health resource",
+      "notes": "Use for vitamin D intake/lab context; genotype does not diagnose deficiency."
+    },
+    "fda_pharmacogenomic_biomarkers": {
+      "name": "FDA Table of Pharmacogenomic Biomarkers in Drug Labeling",
+      "url": "https://www.fda.gov/drugs/science-and-research-drugs/table-pharmacogenomic-biomarkers-drug-labeling/",
+      "accessed": "2026-12-01",
+      "evidence_type": "FDA drug-labeling resource",
+      "conflict_of_interest": "U.S. Food and Drug Administration regulatory resource",
+      "notes": "Checked 2026-12-01. This drug-label biomarker table is distinct from the FDA Table of Pharmacogenetic Associations and is not a complete PGx guideline. Use the current medicine label and a complete clinical genotype/phenotype; raw consumer-array calls do not justify medication changes."
+    },
+    "fda_pharmacogenetic_associations": {
+      "name": "FDA Table of Pharmacogenetic Associations",
+      "url": "https://www.fda.gov/medical-devices/precision-medicine/table-pharmacogenetic-associations",
+      "accessed": "2026-12-01",
+      "evidence_type": "FDA pharmacogenetic association table",
+      "conflict_of_interest": "U.S. Food and Drug Administration regulatory resource",
+      "notes": "FDA page last updated 2026-09-10. Directional examples relevant to covered genes include higher dextromethorphan concentrations/adverse-reaction risk for clinically confirmed CYP2D6 poor metabolizers taking bupropion/dextromethorphan, higher doxepin exposure/adverse-reaction risk in clinically confirmed CYP2D6 or CYP2C19 poor metabolizers, and higher milsaperidone exposure/QT risk for CYP2D6 poor metabolizers. These are exact drug- and phenotype-specific regulatory label contexts, not phenotype calls from consumer SNPs. FDA says the table is not comprehensive and patients should not change medicines without their prescriber."
+    },
+    "cpic_guidelines": {
+      "name": "CPIC Pharmacogenomic Guidelines",
+      "url": "https://www.clinpgx.org/cpic/guidelines",
+      "accessed": "2026-12-01",
+      "evidence_type": "Clinical pharmacogenomic guideline consortium",
+      "conflict_of_interest": "Professional guideline consortium; review individual guideline disclosures",
+      "notes": "Current CPIC guideline index hosted by ClinPGx. Follow the specific drug-gene guideline and phenotype recommendation; a partial consumer SNP panel cannot establish a complete diplotype or metabolizer phenotype."
+    },
+    "cpic_clopidogrel_2022": {
+      "name": "CPIC: CYP2C19 and Clopidogrel Guideline (2022 Update)",
+      "url": "https://files.cpicpgx.org/data/guideline/publication/clopidogrel/2022/35034351.pdf",
+      "accessed": "2026-08-26",
+      "evidence_type": "CPIC clinical pharmacogenomic guideline",
+      "conflict_of_interest": "Clinical Pharmacogenetics Implementation Consortium guideline; review current guideline disclosures",
+      "notes": "Use for validated clinical CYP2C19 phenotype interpretation when clopidogrel antiplatelet therapy is being considered. A consumer-array SNP is not a complete phenotype and must not drive self-directed medication changes."
+    },
+    "cpic_warfarin": {
+      "name": "CPIC: Warfarin Based on CYP2C9, VKORC1 and CYP4F2",
+      "url": "https://cpicpgx.org/gene/VKORC1/",
+      "accessed": "2026-08-26",
+      "evidence_type": "CPIC clinical pharmacogenomic guideline resource",
+      "conflict_of_interest": "Clinical Pharmacogenetics Implementation Consortium guideline resource; review current guideline disclosures",
+      "notes": "Use for the current CPIC warfarin guideline pathway. INR, indication, age, interacting medicines, diet, and clinical monitoring remain necessary; raw consumer-array data cannot determine a warfarin dose."
+    },
+    "cpic_statins_2022": {
+      "name": "CPIC: SLCO1B1, ABCG2 and CYP2C9 Statin Guideline (2022)",
+      "url": "https://files.cpicpgx.org/data/guideline/publication/statins/2022/publication.pdf",
+      "accessed": "2026-08-26",
+      "evidence_type": "CPIC clinical pharmacogenomic guideline",
+      "conflict_of_interest": "Clinical Pharmacogenetics Implementation Consortium guideline; review current guideline disclosures",
+      "notes": "Use for validated clinical PGx context around statin-associated musculoskeletal symptoms. It does not authorize a raw consumer-array result to stop, select, or dose a statin."
+    },
+    "cpic_opioids_2020": {
+      "name": "CPIC: CYP2D6 and Opioids Guideline",
+      "url": "https://cpicpgx.org/content/guideline/publication/opioids/2020/CPIC_opioids_PREPRINT.pdf",
+      "accessed": "2026-08-26",
+      "evidence_type": "CPIC clinical pharmacogenomic guideline",
+      "conflict_of_interest": "Clinical Pharmacogenetics Implementation Consortium guideline; review current guideline disclosures",
+      "notes": "Use for validated CYP2D6 phenotype context for codeine and tramadol pain treatment. The guideline does not make one consumer SNP a complete metabolizer result."
+    },
+    "cpic_tamoxifen_2018": {
+      "name": "CPIC: CYP2D6 and Tamoxifen Guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29385237/",
+      "accessed": "2026-12-01",
+      "evidence_type": "CPIC clinical pharmacogenomic guideline",
+      "conflict_of_interest": "Clinical Pharmacogenetics Implementation Consortium guideline; review current guideline disclosures",
+      "notes": "Primary 2018 CPIC guideline paper. CPIC's maintained CYP2D6 guideline index is https://cpicpgx.org/gene/CYP2D6/. Use for validated CYP2D6 phenotype and medication-interaction review in tamoxifen care. Oncology decisions must account for cancer context and other therapies; raw DNA cannot direct endocrine-treatment changes."
+    },
+    "cpic_cyp2d6_5ht3_2026": {
+      "name": "CPIC CYP2D6 and 5-HT3 Receptor Antagonists Guideline (2026 Update)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41979467/",
+      "accessed": "2026-12-01",
+      "evidence_type": "CPIC clinical pharmacogenomic guideline",
+      "conflict_of_interest": "The guideline authors declared no competing interests",
+      "notes": "For a confirmed CYP2D6 ultrarapid-metabolizer phenotype, increased metabolism of ondansetron and tropisetron is associated with reduced antiemetic response; CPIC recommends considering an alternative not predominantly metabolized by CYP2D6, such as granisetron. CPIC gives no recommendation for intermediate or poor metabolizers. This is a phenotype-level, medicine-specific association; one consumer SNP cannot establish it."
+    },
+    "cpic_ssri_2023": {
+      "name": "CPIC: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin-Reuptake Antidepressants (2023)",
+      "url": "https://files.cpicpgx.org/data/guideline/publication/serotonin_reuptake_inhibitor_antidepressants/2023/37032427.pdf",
+      "accessed": "2026-11-05",
+      "evidence_type": "CPIC clinical pharmacogenomic guideline",
+      "conflict_of_interest": "Clinical Pharmacogenetics Implementation Consortium guideline; review current guideline disclosures",
+      "notes": "Validated CYP2C19/CYP2B6 phenotypes can inform sertraline exposure and general side-effect discussions. CPIC provides no gene-based fluoxetine dosing recommendation, and no clinical recommendations based on SLC6A4 or HTR2A because evidence is mixed or insufficient. The guideline does not validate DNA-based prediction of individual medication response or side effects. A consumer-array finding cannot independently select, stop, or change a psychiatric medication."
+    },
+    "sertraline_emotional_blunting_2026": {
+      "name": "CYP2C19 and Emotional Blunting During Sertraline Treatment: 8-Week Observational Study (2026)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41898379/",
+      "accessed": "2026-11-05",
+      "evidence_type": "Peer-reviewed observational pharmacogenetic study",
+      "conflict_of_interest": "See publication disclosures",
+      "notes": "An 8-week observational study of 88 adolescents found no significant relationship between CYP2C19 variants or metabolizer group and emotional-blunting scores. Its small adolescent-only sample and short follow-up do not settle adult effects or rule out other contributors; it is not a clinical prediction rule."
+    },
+    "cpic_cyp2c9_nsaids_2020": {
+      "name": "CPIC: CYP2C9 and Nonsteroidal Anti-Inflammatory Drugs Guideline",
+      "url": "https://cpicpgx.org/content/guideline/publication/NSAID/2020/32189324.pdf",
+      "accessed": "2026-08-26",
+      "evidence_type": "CPIC clinical pharmacogenomic guideline",
+      "conflict_of_interest": "Clinical Pharmacogenetics Implementation Consortium guideline; review current guideline disclosures",
+      "notes": "Use for validated clinical CYP2C9 diplotype/phenotype context with selected NSAIDs. The guideline supports exposure-related clinical discussion but does not make a consumer-array result a diagnosis of intolerance or a self-directed medication instruction."
+    },
+    "cpic_cyp3a5_tacrolimus_2015": {
+      "name": "CPIC: CYP3A5 Genotype and Tacrolimus Dosing Guideline",
+      "url": "https://cpicpgx.org/content/guideline/publication/tacrolimus/2015/25801146.pdf",
+      "accessed": "2026-08-26",
+      "evidence_type": "CPIC clinical pharmacogenomic guideline",
+      "conflict_of_interest": "Clinical Pharmacogenetics Implementation Consortium guideline; review current guideline disclosures",
+      "notes": "Use only for validated clinical CYP3A5 interpretation in active tacrolimus care, with transplant-team oversight and therapeutic-drug monitoring. Consumer-array data cannot determine a tacrolimus dose."
+    },
+    "cpic_nat2_hydralazine_2025": {
+      "name": "CPIC: NAT2 Genotype and Hydralazine Therapy Guideline",
+      "url": "https://files.cpicpgx.org/data/guideline/publication/hydralazine/2025/40974042.pdf",
+      "accessed": "2026-11-30",
+      "evidence_type": "CPIC clinical pharmacogenomic guideline",
+      "conflict_of_interest": "Clinical Pharmacogenetics Implementation Consortium guideline; review current guideline disclosures",
+      "notes": "Confirmed NAT2 poor metabolizers have higher plasma hydralazine concentrations than rapid/intermediate metabolizers. Higher exposure may increase antihypertensive effect and adverse effects, including drug-induced systemic lupus erythematosus. Recommendations apply to the complete clinically interpreted NAT2 phenotype, not a single consumer-array SNP."
+    },
+    "cpic_cyp2c19_ppi_2020": {
+      "name": "CPIC: CYP2C19 and Proton Pump Inhibitor Guideline",
+      "url": "https://files.cpicpgx.org/data/guideline/publication/PPI/2020/32770672.pdf",
+      "accessed": "2026-08-26",
+      "evidence_type": "CPIC clinical pharmacogenomic guideline",
+      "conflict_of_interest": "Clinical Pharmacogenetics Implementation Consortium guideline; review current guideline disclosures",
+      "notes": "Use for first-generation PPI and dexlansoprazole exposure/response context; the guideline makes no recommendation for esomeprazole or rabeprazole and a complete CYP2C19 phenotype is required."
+    },
+    "cpic_cyp2b6_efavirenz_2019": {
+      "name": "CPIC: CYP2B6 and Efavirenz Guideline",
+      "url": "https://cpicpgx.org/content/guideline/publication/efavirenz/2019/31006110.pdf",
+      "accessed": "2026-08-26",
+      "evidence_type": "CPIC clinical pharmacogenomic guideline",
+      "conflict_of_interest": "Clinical Pharmacogenetics Implementation Consortium guideline; review current guideline disclosures",
+      "notes": "Use for CYP2B6 phenotype, efavirenz exposure, and CNS-adverse-effect context in clinical HIV care; raw single-SNP calls do not assign a complete phenotype or dose."
+    },
+    "cpic_cyp2c9_hla_phenytoin_2020": {
+      "name": "CPIC: CYP2C9/HLA-B and Phenytoin Guideline",
+      "url": "https://files.cpicpgx.org/data/guideline/publication/phenytoin/2020/32779747.pdf",
+      "accessed": "2026-08-26",
+      "evidence_type": "CPIC clinical pharmacogenomic guideline",
+      "conflict_of_interest": "Clinical Pharmacogenetics Implementation Consortium guideline; review current guideline disclosures",
+      "notes": "Use for phenytoin narrow-therapeutic-index, CYP2C9 exposure, and HLA-B*15:02 severe cutaneous-reaction context; validated clinical genotype/phenotype and monitoring are required."
+    },
+    "nih_ods_supplements": {
+      "name": "NIH Office of Dietary Supplements Fact Sheets",
+      "url": "https://ods.od.nih.gov/factsheets/list-all/",
+      "accessed": "2026-08-25",
+      "evidence_type": "NIH dietary supplement safety and nutrient resource",
+      "conflict_of_interest": "U.S. NIH public health resource",
+      "notes": "Use for nutrient forms, upper limits, medication interactions, deficiency/excess context and pregnancy/lactation cautions before presenting supplement ideas."
+    },
+    "aha_physical_activity_warning_signs": {
+      "name": "American Heart Association Physical Activity Warning Signs",
+      "url": "https://www.heart.org/en/health-topics/cardiac-rehab/getting-physically-active/develop-a-physical-activity-plan-for-you",
+      "accessed": "2026-08-25",
+      "evidence_type": "AHA patient safety guidance",
+      "conflict_of_interest": "American Heart Association public health resource",
+      "notes": "Use for stop-and-escalate symptoms during activity, including chest discomfort, dizziness, unusual shortness of breath, and fast or uneven heartbeat."
+    },
+    "cdc_prediabetes_lifestyle": {
+      "name": "CDC National Diabetes Prevention Program Lifestyle Change Program",
+      "url": "https://www.cdc.gov/diabetes-prevention/lifestyle-change-program/index.html",
+      "accessed": "2026-08-25",
+      "evidence_type": "CDC public health prevention program",
+      "conflict_of_interest": "U.S. Centers for Disease Control and Prevention public-health guidance",
+      "notes": "Use for general healthy-eating, physical-activity, sleep, stress, and weight-management support when diabetes risk is clinically relevant. Do not turn a common SNP into a diagnosis or prescribe a program from DNA alone."
+    },
+    "niddk_prediabetes_tests": {
+      "name": "NIDDK Recommended Tests for Identifying Prediabetes",
+      "url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/game-plan-preventing-type-2-diabetes/prediabetes-screening-how-why/recommended-tests-identifying-prediabetes",
+      "accessed": "2026-08-25",
+      "evidence_type": "NIDDK clinical education",
+      "conflict_of_interest": "U.S. National Institute of Diabetes and Digestive and Kidney Diseases public-health resource",
+      "notes": "Use to frame A1C, fasting plasma glucose, and oral glucose tolerance testing as clinical tests interpreted with patient context; genotype does not diagnose prediabetes or diabetes."
+    },
+    "niddk_fatty_liver_diagnosis": {
+      "name": "NIDDK Diagnosis of NAFLD/NASH",
+      "url": "https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/diagnosis",
+      "accessed": "2026-08-25",
+      "evidence_type": "NIDDK clinical education",
+      "conflict_of_interest": "U.S. National Institute of Diabetes and Digestive and Kidney Diseases public-health resource",
+      "notes": "Use for history, blood-test, imaging, and differential-diagnosis boundaries around fatty-liver evaluation; a PNPLA3 or TM6SF2 marker is not a diagnosis."
+    },
+    "niddk_crohns_diagnosis": {
+      "name": "NIDDK Diagnosis of Crohn's Disease",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/crohns-disease/diagnosis",
+      "accessed": "2026-08-26",
+      "evidence_type": "NIDDK clinical education",
+      "conflict_of_interest": "U.S. National Institute of Diabetes and Digestive and Kidney Diseases public-health resource",
+      "notes": "Use for symptom, family-history, blood-test, stool-test, endoscopy, imaging, and differential-diagnosis boundaries around Crohn's disease; an IBD susceptibility marker is not a diagnosis."
+    },
+    "niddk_ulcerative_colitis_diagnosis": {
+      "name": "NIDDK Diagnosis of Ulcerative Colitis",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/ulcerative-colitis/diagnosis",
+      "accessed": "2026-08-26",
+      "evidence_type": "NIDDK clinical education",
+      "conflict_of_interest": "U.S. National Institute of Diabetes and Digestive and Kidney Diseases public-health resource",
+      "notes": "Use for blood, stool, endoscopy, biopsy, infection, and symptom-severity boundaries around ulcerative colitis; an IBD susceptibility marker is not a diagnosis."
+    },
+    "niddk_celiac_tests": {
+      "name": "NIDDK Celiac Disease Tests",
+      "url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/digestive-diseases/celiac-disease-health-care-professionals",
+      "accessed": "2026-08-26",
+      "evidence_type": "NIDDK clinical education",
+      "conflict_of_interest": "U.S. National Institute of Diabetes and Digestive and Kidney Diseases public-health resource",
+      "notes": "Use for tTG-IgA, total IgA, confirmatory testing, gluten exposure before testing, biopsy, and HLA-DQ2/DQ8 limits; HLA permissiveness is not a celiac diagnosis."
+    },
+    "niams_bone_density_tests": {
+      "name": "NIAMS Bone Mineral Density Tests",
+      "url": "https://www.niams.nih.gov/health-topics/bone-mineral-density-tests-what-numbers-mean",
+      "accessed": "2026-08-26",
+      "evidence_type": "NIAMS clinical education",
+      "conflict_of_interest": "U.S. National Institute of Arthritis and Musculoskeletal and Skin Diseases public-health resource",
+      "notes": "Use for DXA/BMD, T-score/Z-score, fracture-risk, age, and clinical-context boundaries; common bone SNPs do not diagnose osteoporosis or determine treatment."
+    },
+    "aha_dyslipidemia_2026": {
+      "name": "AHA 2026 Guideline on the Management of Dyslipidemia",
+      "url": "https://professional.heart.org/en/science-news/2026-guideline-on-the-management-of-dyslipidemia",
+      "accessed": "2026-08-25",
+      "evidence_type": "AHA/ACC professional clinical guideline summary",
+      "conflict_of_interest": "American Heart Association professional guidance; review the guideline disclosures when using clinically",
+      "notes": "Use for measured lipid risk assessment, at-least-once-in-adulthood Lp(a) measurement, selective ApoB use, and clinician-guided treatment decisions. Do not use raw DNA to prescribe or stop therapy."
+    },
+    "gene_reviews_hemochromatosis": {
+      "name": "GeneReviews: HFE-Related Hemochromatosis",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK1440/",
+      "accessed": "2026-08-25",
+      "evidence_type": "Clinical genetics review resource",
+      "conflict_of_interest": "NCBI Bookshelf clinical review resource",
+      "notes": "Use for incomplete penetrance, sex/life-stage differences, and iron-study context. A common HFE result is not a diagnosis and does not establish iron excess."
+    },
+    "nih_caffeine_general_context": {
+      "name": "FDA Consumer Caffeine Guidance",
+      "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much",
+      "accessed": "2026-08-25",
+      "evidence_type": "FDA consumer health guidance",
+      "conflict_of_interest": "U.S. Food and Drug Administration public health resource",
+      "notes": "Use for general caffeine context and the need to account for individual sensitivity, health conditions, medicines, and pregnancy; do not convert a CYP1A2 signal into a fixed personal limit."
+    },
+    "endocrine_testosterone_hypogonadism": {
+      "name": "Endocrine Society Testosterone Therapy Guideline Resources",
+      "url": "https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy",
+      "accessed": "2026-08-25",
+      "evidence_type": "Endocrine Society clinical practice guideline",
+      "conflict_of_interest": "Professional medical society guideline; review the guideline disclosures when using clinically",
+      "notes": "Use for the boundary that suspected testosterone deficiency requires compatible symptoms plus consistently low, accurately measured testosterone, usually confirmed with repeat morning testing. Do not screen or prescribe from raw DNA."
+    },
+    "endocrine_gender_affirming_hormone_therapy": {
+      "name": "Endocrine Society: Gender Dysphoria/Gender Incongruence Guideline Resources",
+      "url": "https://www.endocrine.org/clinical-practice-guidelines/gender-dysphoria-gender-incongruence",
+      "accessed": "2026-08-26",
+      "evidence_type": "Endocrine Society clinical practice guideline",
+      "conflict_of_interest": "Professional medical society guideline; review the guideline disclosures when using clinically",
+      "notes": "Use for clinician-directed hormone therapy, regular clinical evaluation, hormone-level monitoring, fertility counseling, and long-term safety follow-up. DNA cannot determine an individual regimen or response."
+    },
+    "acog_transgender_gender_diverse_care": {
+      "name": "ACOG: Health Care for Transgender and Gender Diverse Individuals",
+      "url": "https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2021/03/health-care-for-transgender-and-gender-diverse-individuals",
+      "accessed": "2026-08-26",
+      "evidence_type": "Professional clinical guidance",
+      "conflict_of_interest": "American College of Obstetricians and Gynecologists clinical guidance; review the guidance disclosures when using clinically",
+      "notes": "Use for respectful, goal-directed hormone-care context, product-specific monitoring, and avoiding assumptions about identity, anatomy, fertility, or hormone response."
+    },
+    "acog_optimizing_postpartum_care": {
+      "name": "ACOG: Optimizing Postpartum Care",
+      "url": "https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2018/05/optimizing-postpartum-care",
+      "accessed": "2026-08-26",
+      "evidence_type": "Professional clinical guidance",
+      "conflict_of_interest": "American College of Obstetricians and Gynecologists clinical guidance; review the guidance disclosures when using clinically",
+      "notes": "Use for ongoing, individualized postpartum care, follow-up timing, recovery, contraception, mental health, and chronic-condition review."
+    },
+    "acog_breastfeeding_medication_support": {
+      "name": "ACOG: Optimizing Support for Breastfeeding as Part of Obstetric Practice",
+      "url": "https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2018/10/optimizing-support-for-breastfeeding-as-part-of-obstetric-practice",
+      "accessed": "2026-08-26",
+      "evidence_type": "Professional clinical guidance",
+      "conflict_of_interest": "American College of Obstetricians and Gynecologists clinical guidance; review the guidance disclosures when using clinically",
+      "notes": "Use for individualized feeding support and medication review; a medically indicated medication is not automatically a reason to stop breastfeeding."
+    },
+    "acog_urgent_maternal_warning_signs": {
+      "name": "ACOG: Urgent Maternal Warning Signs",
+      "url": "https://www.acog.org/giving/programs/quality-and-safety/resources",
+      "accessed": "2026-08-26",
+      "evidence_type": "Professional patient-safety resource",
+      "conflict_of_interest": "American College of Obstetricians and Gynecologists patient-safety resource",
+      "notes": "Use for urgent symptoms during or after pregnancy and the instruction to tell emergency clinicians about a current or recent pregnancy."
+    },
+    "cdc_medicine_pregnancy": {
+      "name": "CDC: Medicine and Pregnancy",
+      "url": "https://www.cdc.gov/medicine-and-pregnancy/index.html",
+      "accessed": "2026-08-26",
+      "evidence_type": "U.S. Centers for Disease Control and Prevention public-health guidance",
+      "conflict_of_interest": "U.S. federal public-health resource",
+      "notes": "Use for reviewing every medicine with a healthcare provider during pregnancy and for directing users to drug-specific FDA information."
+    },
+    "ncbi_lactmed": {
+      "name": "NCBI: Drugs and Lactation Database (LactMed)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK501922/",
+      "accessed": "2026-08-26",
+      "evidence_type": "National Library of Medicine evidence database",
+      "conflict_of_interest": "U.S. National Library of Medicine public evidence resource",
+      "notes": "Use for substance-specific information on breast-milk and infant levels, reported infant effects, and possible alternatives; review current records with a clinician."
+    },
+    "medlineplus_testicle_pain": {
+      "name": "MedlinePlus: Testicle Pain",
+      "url": "https://medlineplus.gov/ency/article/003160.htm",
+      "accessed": "2026-08-25",
+      "evidence_type": "NIH consumer medical reference",
+      "conflict_of_interest": "U.S. National Library of Medicine public health resource",
+      "notes": "Use for urgent symptom escalation: sudden severe testicle pain needs immediate medical care. This is a symptom-safety rule, not a genetic inference."
+    },
+    "niddk_thyroid_tests": {
+      "name": "NIDDK: Thyroid Tests",
+      "url": "https://www.niddk.nih.gov/health-information/diagnostic-tests/thyroid",
+      "accessed": "2026-08-25",
+      "evidence_type": "NIH diagnostic-testing reference",
+      "conflict_of_interest": "U.S. National Institute of Diabetes and Digestive and Kidney Diseases public health resource",
+      "notes": "Use for the boundary that thyroid status is evaluated with clinical blood tests such as TSH and free T4, with additional tests or imaging when indicated; do not use common SNPs to diagnose thyroid disease or direct treatment."
+    },
+    "nhlbi_sleep_apnea_diagnosis": {
+      "name": "NHLBI: Sleep Apnea Diagnosis",
+      "url": "https://www.nhlbi.nih.gov/health/sleep-apnea/diagnosis",
+      "accessed": "2026-08-25",
+      "evidence_type": "NIH clinical diagnostic reference",
+      "conflict_of_interest": "U.S. National Heart, Lung, and Blood Institute public health resource",
+      "notes": "Use for symptom prompts, sleep diaries, and sleep-study follow-up when snoring, witnessed apneas, gasping, or daytime sleepiness warrant evaluation; chronotype SNPs do not diagnose sleep apnea."
+    },
+    "aaaai_food_allergy_diagnosis": {
+      "name": "AAAAI: Food Allergy Symptoms, Diagnosis and Treatment",
+      "url": "https://www.aaaai.org/conditions-treatments/allergies/food-allergy",
+      "accessed": "2026-08-25",
+      "evidence_type": "Allergy/immunology professional-society reference",
+      "conflict_of_interest": "American Academy of Allergy, Asthma & Immunology professional education resource",
+      "notes": "Use for exposure-linked history, allergist-directed testing, and urgent anaphylaxis escalation. Do not infer food allergy from AOC1/HNMT or immune SNPs, and do not recommend unsupervised elimination or food challenges."
+    },
+    "nih_ods_iodine": {
+      "name": "NIH Office of Dietary Supplements: Iodine Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Iodine-Consumer/",
+      "accessed": "2026-08-25",
+      "evidence_type": "NIH nutrient safety reference",
+      "conflict_of_interest": "U.S. National Institutes of Health public health resource",
+      "notes": "Use for iodine food/supplement safety and the risk of excessive intake; do not convert thyroid-pathway SNPs into iodine dosing advice."
+    },
+    "nih_ods_vitamin_a": {
+      "name": "NIH Office of Dietary Supplements: Vitamin A and Carotenoids Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+      "accessed": "2026-08-26",
+      "evidence_type": "NIH nutrient safety reference",
+      "conflict_of_interest": "U.S. National Institutes of Health public health resource",
+      "notes": "Use for preformed vitamin A versus provitamin A distinctions, excess-intake risks, and medication interactions; do not convert a common marker into a vitamin-A dose."
+    },
+    "nih_ods_pregnancy_supplements": {
+      "name": "NIH Office of Dietary Supplements: Dietary Supplements and Life Stages—Pregnancy",
+      "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/",
+      "accessed": "2026-08-26",
+      "evidence_type": "NIH life-stage supplement safety reference",
+      "conflict_of_interest": "U.S. National Institutes of Health public health resource",
+      "notes": "Use for pregnancy and preconception supplement context, especially the distinction between preformed vitamin A and provitamin A carotenoids."
+    },
+    "nih_ods_zinc": {
+      "name": "NIH Office of Dietary Supplements: Zinc Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+      "accessed": "2026-08-26",
+      "evidence_type": "NIH nutrient safety reference",
+      "conflict_of_interest": "U.S. National Institutes of Health public health resource",
+      "notes": "Use for zinc upper-intake, copper-depletion, and medication-interaction context; do not use SLC30A8 or SLC39A8 markers to prescribe zinc."
+    },
+    "nih_ods_potassium": {
+      "name": "NIH Office of Dietary Supplements: Potassium Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/",
+      "accessed": "2026-08-26",
+      "evidence_type": "NIH nutrient safety reference",
+      "conflict_of_interest": "U.S. National Institutes of Health public health resource",
+      "notes": "Use for kidney function, serum potassium, salt-substitute, and ACE/ARB or potassium-sparing-diuretic safety context; do not turn a common marker into potassium advice."
+    },
+    "nih_ods_calcium": {
+      "name": "NIH Office of Dietary Supplements: Calcium Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+      "accessed": "2026-08-26",
+      "evidence_type": "NIH nutrient safety reference",
+      "conflict_of_interest": "U.S. National Institutes of Health public health resource",
+      "notes": "Use for calcium upper-intake, kidney-stone, and medication-interaction context; do not use VDR, CASR, CYP24A1, or SLC34A1 markers to prescribe calcium."
+    },
+    "nih_ods_vitamin_k": {
+      "name": "NIH Office of Dietary Supplements: Vitamin K Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/",
+      "accessed": "2026-08-26",
+      "evidence_type": "NIH nutrient and medication-interaction reference",
+      "conflict_of_interest": "U.S. National Institutes of Health public health resource",
+      "notes": "Use for consistent vitamin-K intake and warfarin interaction context; do not use VKORC1/CYP2C9/CYP4F2 raw-array data to set anticoagulant dosing."
+    },
+    "cpic_dpyd_fluoropyrimidines": {
+      "name": "CPIC: DPYD and Fluoropyrimidine Guideline",
+      "url": "https://cpicpgx.org/guidelines/guideline-for-fluoropyrimidines-and-dpyd/",
+      "accessed": "2026-08-25",
+      "evidence_type": "CPIC clinical pharmacogenomic guideline",
+      "conflict_of_interest": "Clinical Pharmacogenetics Implementation Consortium guideline; review current guideline disclosures",
+      "notes": "Use for clinical DPYD genotype-to-fluoropyrimidine interpretation. Consumer-array observations require validated clinical confirmation and oncology review."
+    },
+    "fda_dpyd_fluoropyrimidine_safety": {
+      "name": "FDA: DPD Deficiency Safety Labeling for Fluorouracil",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-safety-labeling-changes-regarding-dpd-deficiency-fluorouracil-injection-products",
+      "accessed": "2026-08-25",
+      "evidence_type": "FDA drug-safety labeling communication",
+      "conflict_of_interest": "U.S. Food and Drug Administration regulatory resource",
+      "notes": "Use for fluorouracil DPD/DPYD safety-label context; do not turn a raw SNP into a treatment or dose instruction."
+    },
+    "cpic_thiopurines_2025": {
+      "name": "CPIC: TPMT and NUDT15 Thiopurine Guideline (2025 Update)",
+      "url": "https://files.cpicpgx.org/data/guideline/publication/thiopurines/2026/41618934.pdf",
+      "accessed": "2026-08-25",
+      "evidence_type": "CPIC clinical pharmacogenomic guideline",
+      "conflict_of_interest": "Clinical Pharmacogenetics Implementation Consortium guideline; review current guideline disclosures",
+      "notes": "Use for clinical TPMT/NUDT15 phenotype and thiopurine starting-dose context. The guideline is for clinicians and does not make a consumer SNP a standalone prescription."
+    },
+    "cpic_hla_abacavir": {
+      "name": "CPIC: HLA-B*57:01 and Abacavir Guideline",
+      "url": "https://cpicpgx.org/wp-content/uploads/2016/01/CPIC_HLAB-Abacavir.pdf",
+      "accessed": "2026-08-25",
+      "evidence_type": "CPIC clinical pharmacogenomic guideline",
+      "conflict_of_interest": "Clinical Pharmacogenetics Implementation Consortium guideline; review current guideline disclosures",
+      "notes": "Use for drug-specific HLA-B*57:01 clinical testing and abacavir safety; raw SNP proxies are not equivalent to clinical HLA typing."
+    },
+    "cpic_hla_carbamazepine": {
+      "name": "CPIC: HLA-B/HLA-A and Carbamazepine/Oxcarbazepine Guideline",
+      "url": "https://files.cpicpgx.org/data/guideline/publication/carbamazepine/2017/CPIC_HLA_CBZ_OXC.pdf",
+      "accessed": "2026-08-26",
+      "evidence_type": "CPIC clinical pharmacogenomic guideline",
+      "conflict_of_interest": "Clinical Pharmacogenetics Implementation Consortium guideline; review current guideline disclosures",
+      "notes": "Use for HLA-B*15:02, HLA-A*31:01, and carbamazepine/oxcarbazepine clinical testing context, including severe cutaneous adverse-reaction boundaries."
+    },
+    "cpic_hla_allopurinol": {
+      "name": "CPIC: HLA-B*58:01 and Allopurinol Guideline",
+      "url": "https://cpicpgx.org/content/guideline/publication/allopurinol/2015/26094938.pdf",
+      "accessed": "2026-08-25",
+      "evidence_type": "CPIC clinical pharmacogenomic guideline",
+      "conflict_of_interest": "Clinical Pharmacogenetics Implementation Consortium guideline; review current guideline disclosures",
+      "notes": "Use for HLA-B*58:01 and allopurinol severe cutaneous adverse-reaction clinical context; raw SNP proxies require confirmation."
+    },
+    "cpic_g6pd": {
+      "name": "CPIC: G6PD and Medication Guideline",
+      "url": "https://files.cpicpgx.org/data/guideline/publication/G6PD/2022/36049896.pdf",
+      "accessed": "2026-08-25",
+      "evidence_type": "CPIC clinical pharmacogenomic guideline",
+      "conflict_of_interest": "Clinical Pharmacogenetics Implementation Consortium guideline; review current guideline disclosures",
+      "notes": "Use for drug-specific G6PD risk classification and the need to account for genotype, enzyme phenotype, medication, and concurrent illness."
+    },
+    "cpic_ryr1_cacna1s_anesthesia": {
+      "name": "CPIC: RYR1/CACNA1S and Volatile Anesthetics/Succinylcholine",
+      "url": "https://files.cpicpgx.org/data/guideline/publication/volatile_anesthetic_succinylcholine/2018/30499100.pdf",
+      "accessed": "2026-08-25",
+      "evidence_type": "CPIC clinical pharmacogenomic guideline",
+      "conflict_of_interest": "Clinical Pharmacogenetics Implementation Consortium guideline; review current guideline disclosures",
+      "notes": "Use for validated RYR1/CACNA1S susceptibility interpretation and anesthesia-team communication; consumer-array findings cannot independently clear risk."
+    },
+    "gene_reviews_malignant_hyperthermia": {
+      "name": "GeneReviews: Nonsyndromic Malignant Hyperthermia Susceptibility",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK1146/",
+      "accessed": "2026-08-25",
+      "evidence_type": "Clinical genetics review resource",
+      "conflict_of_interest": "NCBI Bookshelf clinical review resource",
+      "notes": "Use for RYR1/CACNA1S testing limits, inheritance, and clinical susceptibility boundaries."
+    },
+    "ncbi_pseudocholinesterase": {
+      "name": "NCBI Bookshelf: Biochemistry, Pseudocholinesterase",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK545284/",
+      "accessed": "2026-08-26",
+      "evidence_type": "NCBI Bookshelf clinical review",
+      "conflict_of_interest": "NCBI Bookshelf clinical review resource",
+      "notes": "Use for inherited and acquired pseudocholinesterase deficiency, succinylcholine/mivacurium exposure, dibucaine testing, and clinical confirmation limits."
+    },
+    "ncbi_ugt1a1_irinotecan": {
+      "name": "NCBI Bookshelf: Irinotecan Therapy and UGT1A1 Genotype",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK294473/",
+      "accessed": "2026-08-26",
+      "evidence_type": "NCBI Medical Genetics Summary",
+      "conflict_of_interest": "NCBI Bookshelf clinical genetics resource",
+      "notes": "Use for UGT1A1/irinotecan toxicity context and the distinction between a clinical UGT1A1 result and a consumer-array proxy."
+    },
+    "nidcr_oral_hygiene": {
+      "name": "NIDCR: Oral Hygiene",
+      "url": "https://www.nidcr.nih.gov/health-info/oral-hygiene",
+      "accessed": "2026-08-26",
+      "evidence_type": "NIH dental and craniofacial health guidance",
+      "conflict_of_interest": "U.S. National Institute of Dental and Craniofacial Research public-health resource",
+      "notes": "Use for symptom-aware oral-hygiene, fluoride, dental examination, tooth-decay, gum-disease, and professional follow-up prompts."
+    },
+    "nidcr_dry_mouth": {
+      "name": "NIDCR: Dry Mouth",
+      "url": "https://www.nidcr.nih.gov/health-info/dry-mouth",
+      "accessed": "2026-08-26",
+      "evidence_type": "NIH dental and craniofacial health guidance",
+      "conflict_of_interest": "U.S. National Institute of Dental and Craniofacial Research public-health resource",
+      "notes": "Use for medication-related dry-mouth prompts, oral-health risk context, and clinician or dentist evaluation; do not infer medication causality from DNA."
+    },
+    "gene_reviews_ttr_amyloidosis": {
+      "name": "GeneReviews: Hereditary Transthyretin Amyloidosis",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK1194/",
+      "accessed": "2026-08-26",
+      "evidence_type": "Clinical genetics review resource",
+      "conflict_of_interest": "NCBI Bookshelf clinical review resource",
+      "notes": "Use for TTR variant confirmation, age-dependent/incomplete penetrance, cardiac and neurologic phenotype, family history, and clinical testing boundaries."
+    },
+    "aha_ttr_amyloid_cardiomyopathy": {
+      "name": "American Heart Association: Transthyretin Amyloid Cardiomyopathy",
+      "url": "https://www.heart.org/en/health-topics/cardiomyopathy/what-is-cardiomyopathy-in-adults/transthyretin-amyloid-cardiomyopathy-attr-cm",
+      "accessed": "2026-08-26",
+      "evidence_type": "Cardiology patient and clinician education",
+      "conflict_of_interest": "American Heart Association public health resource",
+      "notes": "Use for symptom, cardiac-testing, and genetic-evaluation context; a genetic signal does not establish current amyloid cardiomyopathy."
+    },
+    "wao_hae_guideline_2025": {
+      "name": "World Allergy Organization: 2025 Hereditary Angioedema Guideline",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13184495/",
+      "accessed": "2026-08-26",
+      "evidence_type": "International clinical practice guideline",
+      "conflict_of_interest": "World Allergy Organization guideline; review published disclosures when using clinically",
+      "notes": "Use for recurrent swelling without hives, C4/C1-inhibitor evaluation, medication-trigger context, and the limits of genetic testing across HAE subtypes."
+    },
+    "hereditary_alpha_tryptasemia_review": {
+      "name": "NIH/PMC: Hereditary Alpha-Tryptasemia Genotyping and Clinical Features",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6411063/",
+      "accessed": "2026-08-26",
+      "evidence_type": "Peer-reviewed clinical genetics study",
+      "conflict_of_interest": "Peer-reviewed research publication; review article disclosures when using clinically",
+      "notes": "Use for TPSAB1 copy-number and baseline-tryptase context. Consumer SNP arrays do not establish copy number or mast-cell disease."
+    },
+    "gene_reviews_alpha1_antitrypsin": {
+      "name": "GeneReviews: Alpha-1 Antitrypsin Deficiency",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK1519/",
+      "accessed": "2026-08-26",
+      "evidence_type": "Clinical genetics review resource",
+      "conflict_of_interest": "NCBI Bookshelf clinical review resource",
+      "notes": "Use for SERPINA1 clinical phenotype, serum AAT measurement, targeted and sequence testing, and lung/liver evaluation boundaries."
+    },
+    "nih_apol1_kidney_review": {
+      "name": "NIH/PMC: APOL1 Kidney Disease Risk Variants",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4562465/",
+      "accessed": "2026-08-26",
+      "evidence_type": "Peer-reviewed NIH-supported review",
+      "conflict_of_interest": "Peer-reviewed research review; review article disclosures when using clinically",
+      "notes": "Use for the ancestry- and phenotype-dependent APOL1 G1/G2 risk model. Do not equate a risk genotype with kidney disease or use it as a stand-alone prognosis."
+    },
+    "niddk_apol1_ckd_context": {
+      "name": "NIDDK: APOL1 Kidney Disease Research Context",
+      "url": "https://www.niddk.nih.gov/about-niddk/research-areas/kidney-disease/effects-chronic-kidney-disease-adults-study-cric",
+      "accessed": "2026-08-26",
+      "evidence_type": "NIH kidney-disease research resource",
+      "conflict_of_interest": "U.S. National Institute of Diabetes and Digestive and Kidney Diseases public research resource",
+      "notes": "Use for APOL1 kidney-risk context alongside kidney phenotype and measured kidney-function evaluation; not for ancestry inference or diagnosis."
+    },
+    "ncbi_gitelman_bartter_context": {
+      "name": "NCBI Bookshelf: Gitelman Syndrome",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK459304/",
+      "accessed": "2026-08-26",
+      "evidence_type": "NCBI clinical review",
+      "conflict_of_interest": "NCBI Bookshelf clinical review resource",
+      "notes": "Use for renal salt-wasting phenotype, potassium/magnesium and acid-base context, and the danger of treating a consumer panel as a diagnosis."
+    },
+    "gene_reviews_mody": {
+      "name": "GeneReviews: Maturity-Onset Diabetes of the Young",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK500456/",
+      "accessed": "2026-08-26",
+      "evidence_type": "Clinical genetics review resource",
+      "conflict_of_interest": "NCBI Bookshelf clinical review resource",
+      "notes": "Use for early-onset non-autoimmune diabetes, family history, C-peptide/autoantibody context, and molecular confirmation of monogenic diabetes."
+    },
+    "gene_reviews_hamp_hjv_hemochromatosis": {
+      "name": "GeneReviews: HAMP- and HJV-Related Hemochromatosis",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK1170/",
+      "accessed": "2026-08-26",
+      "evidence_type": "Clinical genetics review resource",
+      "conflict_of_interest": "NCBI Bookshelf clinical review resource",
+      "notes": "Use for early-onset severe iron overload, transferrin-saturation/ferritin context, and non-HFE molecular confirmation."
+    },
+    "gene_reviews_tfr2_hemochromatosis": {
+      "name": "GeneReviews: TFR2-Related Hemochromatosis",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK1349/",
+      "accessed": "2026-08-26",
+      "evidence_type": "Clinical genetics review resource",
+      "conflict_of_interest": "NCBI Bookshelf clinical review resource",
+      "notes": "Use for biochemical iron-overload workup, TFR2 testing, liver assessment, and the distinction between a clinical diagnosis and consumer SNP coverage."
+    },
+    "gene_reviews_wilson": {
+      "name": "GeneReviews: Wilson Disease",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK1512/",
+      "accessed": "2026-08-26",
+      "evidence_type": "Clinical genetics review resource",
+      "conflict_of_interest": "NCBI Bookshelf clinical review resource",
+      "notes": "Use for ATP7B biallelic-variant interpretation, ceruloplasmin/copper and liver-neurologic assessment, and clinical confirmation boundaries."
+    },
+    "gene_reviews_riboflavin_transport": {
+      "name": "GeneReviews: Riboflavin Transporter Deficiency",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK299312/",
+      "accessed": "2026-08-26",
+      "evidence_type": "Clinical genetics review resource",
+      "conflict_of_interest": "NCBI Bookshelf clinical review resource",
+      "notes": "Use for SLC52A2/SLC52A3 biallelic disease, neurologic/hearing/respiratory phenotype, and the need for clinical sequencing rather than ordinary SNP-array inference."
+    },
+    "cdc_oral_cancer": {
+      "name": "CDC: About Oral Cancer",
+      "url": "https://www.cdc.gov/oral-health/about/about-oral-cancer.html",
+      "accessed": "2026-08-26",
+      "evidence_type": "U.S. public-health oral-cancer guidance",
+      "conflict_of_interest": "U.S. Centers for Disease Control and Prevention public-health resource",
+      "notes": "Use for persistent oral lesions, unusual bleeding or swelling, swallowing/breathing difficulty, and dental or medical evaluation prompts."
+    },
+    "nice_menopause_identification_management": {
+      "name": "NICE: Menopause: identification and management",
+      "url": "https://www.nice.org.uk/guidance/ng23/chapter/Recommendations",
+      "accessed": "2026-09-21",
+      "evidence_type": "National clinical guideline",
+      "conflict_of_interest": "National Institute for Health and Care Excellence guideline; review current disclosures when using clinically",
+      "notes": "Use for symptom- and bleeding-based identification, limits of routine hormone testing in people aged 45 or over, bone and muscle health, CBT, and clinician-directed treatment."
+    },
+    "menopause_society_hormone_therapy": {
+      "name": "The Menopause Society: Hormone Therapy",
+      "url": "https://menopause.org/patient-education/menopause-topics/hormone-therapy",
+      "accessed": "2026-09-21",
+      "evidence_type": "Professional menopause-care patient education",
+      "conflict_of_interest": "Professional medical society patient resource; review current disclosures when using clinically",
+      "notes": "Use for clinician-directed hormone-therapy discussion, benefits and risks, contraindication questions, and the boundary that product and monitoring details come from clinical care."
+    },
+    "menopause_society_nonhormone_therapy": {
+      "name": "The Menopause Society: Nonhormone Therapy Position Statement",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37252752/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Professional society position statement",
+      "conflict_of_interest": "Professional medical society position statement; review document disclosures when using clinically",
+      "notes": "Primary 2023 position statement paper; The Menopause Society still lists it in its professional position-statement index. The 2026 ACOG and VA/DoD menopause guidelines provide newer broader guidance, including sleep and mood symptoms."
+    },
+    "acog_menopause_2026": {
+      "name": "ACOG Clinical Practice Guideline: Management of Menopause-Related Vasomotor, Sleep, and Mood Symptoms (2026)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42878500/",
+      "accessed": "2026-12-01",
+      "evidence_type": "ACOG evidence-based clinical practice guideline",
+      "conflict_of_interest": "See guideline disclosures",
+      "notes": "Current 2026 ACOG clinical practice guideline covering menopause-related vasomotor, sleep, and mood symptoms. Apply as clinical context, not as a DNA-derived diagnosis or treatment selection."
+    },
+    "va_dod_menopause_2026": {
+      "name": "VA/DoD Clinical Practice Guideline for Menopause (2026)",
+      "url": "https://www.healthquality.va.gov/guidelines/WH/menopause/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Evidence-based clinical practice guideline",
+      "conflict_of_interest": "U.S. Department of Veterans Affairs and Department of Defense guideline; see guideline disclosures",
+      "notes": "Official 2026 guideline and toolkit covering menopause diagnosis, vasomotor, sleep, depressive/anxiety, cognitive, genitourinary, bone, and weight-management topics. Recommendations require individual clinical context; DNA cannot stage menopause or select therapy."
+    },
+    "nccih_menopausal_symptoms": {
+      "name": "NCCIH: Menopausal Symptoms and Complementary Health Approaches",
+      "url": "https://www.nccih.nih.gov/health/menopausal-symptoms-in-depth",
+      "accessed": "2026-09-21",
+      "evidence_type": "U.S. National Center for Complementary and Integrative Health evidence summary",
+      "conflict_of_interest": "U.S. NIH public health resource",
+      "notes": "Use for the limits and uncertainty of complementary approaches for hot flashes and other menopause symptoms; exact product and safety review remain necessary."
+    },
+    "nih_ods_black_cohosh": {
+      "name": "NIH Office of Dietary Supplements: Black Cohosh",
+      "url": "https://ods.od.nih.gov/factsheets/Blackcohosh-HealthProfessional/",
+      "accessed": "2026-09-21",
+      "evidence_type": "NIH dietary supplement fact sheet",
+      "conflict_of_interest": "U.S. NIH public health resource",
+      "notes": "Use for variable product composition, uncertain efficacy, reported liver concerns, and the need to review supplements with a clinician."
+    },
+    "reproductive_aging_gwas_2021": {
+      "name": "Genome-wide association study of age at natural menopause",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34050765/",
+      "accessed": "2026-09-21",
+      "evidence_type": "Peer-reviewed genome-wide association study",
+      "conflict_of_interest": "Review article disclosures and cohort limitations when using clinically",
+      "notes": "Use for population-level reproductive-aging association provenance only; aggregate small-effect associations do not make a personal menopause-age prediction."
+    },
+    "asrm_poi_guideline": {
+      "name": "ASRM: Evidence-based guideline: Premature Ovarian Insufficiency",
+      "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/evidence-based-guideline-premature-ovarian-insufficiency--2024/",
+      "accessed": "2026-09-21",
+      "evidence_type": "Professional clinical guideline",
+      "conflict_of_interest": "American Society for Reproductive Medicine guideline; review current disclosures when using clinically",
+      "notes": "Use for the boundary between clinical POI evaluation and consumer SNP context."
+    },
+    "user_declared_values_required": {
+      "name": "DNA Tools support policy: user-declared values required",
+      "evidence_type": "Local support-engine policy",
+      "conflict_of_interest": "Project safety contract; not an external clinical source",
+      "notes": "Used when a recommendation depends on a value the DNA file cannot provide, such as current medication, diet, allergy, pregnancy/lactation, or personal goal."
+    },
+    "clinical_confirmation_required": {
+      "name": "DNA Tools support policy: clinical confirmation required",
+      "evidence_type": "Local support-engine policy",
+      "conflict_of_interest": "Project safety contract; not an external clinical source",
+      "notes": "Used to prevent a raw-array observation from being presented as a diagnosis, treatment instruction, or medication change."
+    },
+    "phenotype_required": {
+      "name": "DNA Tools support policy: phenotype required",
+      "evidence_type": "Local support-engine policy",
+      "conflict_of_interest": "Project safety contract; not an external clinical source",
+      "notes": "Used when symptoms, timing, exposure, family history, or other observed phenotype is required to interpret a genetic signal."
+    },
+    "lab_confirmation_required": {
+      "name": "DNA Tools support policy: laboratory confirmation required",
+      "evidence_type": "Local support-engine policy",
+      "conflict_of_interest": "Project safety contract; not an external clinical source",
+      "notes": "Used when an actionable question depends on a laboratory result rather than genotype alone."
+    },
+    "safety_guardrail": {
+      "name": "DNA Tools support policy: safety guardrail",
+      "evidence_type": "Local support-engine policy",
+      "conflict_of_interest": "Project safety contract; not an external clinical source",
+      "notes": "Used for stop, avoid, escalation, interaction, and uncertainty language that must remain visible even when the genetic signal is weak or incomplete."
+    },
+    "acog_uterine_fibroids": {
+      "name": "ACOG: Uterine Fibroids",
+      "url": "https://www.acog.org/womens-health/faqs/uterine-fibroids",
+      "accessed": "2026-09-24",
+      "evidence_type": "Professional patient guidance",
+      "conflict_of_interest": "American College of Obstetricians and Gynecologists patient guidance; review current clinical advice when using clinically",
+      "notes": "Use for fibroid definitions, symptom-focused treatment choices, recurrence after myomectomy, and the distinction between reducing bleeding and treating the fibroid itself."
+    },
+    "nice_fibroids_heavy_bleeding": {
+      "name": "NICE NG88: Heavy Menstrual Bleeding Assessment and Management",
+      "url": "https://www.nice.org.uk/guidance/ng88/chapter/Recommendations",
+      "accessed": "2026-09-24",
+      "evidence_type": "National clinical guideline",
+      "conflict_of_interest": "UK National Institute for Health and Care Excellence guideline; review current recommendations when using clinically",
+      "notes": "Use for fibroid size, location, cavity-distortion, imaging, and treatment-discussion prompts. It does not turn a consumer DNA result into a fibroid or treatment decision."
+    },
+    "nci_hlrcc_fh_uterine_leiomyomas": {
+      "name": "NCI: Hereditary Leiomyomatosis and Renal Cell Cancer (HLRCC)",
+      "url": "https://www.cancer.gov/publications/pdq/information-summaries/genetics/hlrcc-syndrome-hp-pdq",
+      "accessed": "2026-09-24",
+      "evidence_type": "National Cancer Institute genetics summary",
+      "conflict_of_interest": "U.S. National Cancer Institute clinical genetics information resource",
+      "notes": "Use for the rare FH/HLRCC clinical-genetics route when fibroid history is accompanied by relevant skin, renal, pathology, age-of-onset, or family-history clues; most uterine leiomyomas are sporadic."
+    },
+    "uterine_leiomyoma_genetics_gwas_and_somatic": {
+      "name": "Uterine leiomyoma susceptibility loci and somatic driver study",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6203434/",
+      "accessed": "2026-09-24",
+      "evidence_type": "Peer-reviewed GWAS and tumor-genetics research",
+      "conflict_of_interest": "Research publication; review cohort, ancestry, and assay limitations when using clinically",
+      "notes": "Use to distinguish small-effect inherited susceptibility loci from tissue-specific somatic fibroid drivers. This is research context, not a validated consumer-array risk or treatment test."
+    },
+    "uterine_fibroid_transethnic_gwas_2019": {
+      "name": "A Trans-Ethnic Genome-Wide Association Study of Uterine Fibroids",
+      "url": "https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2019.00511/full",
+      "accessed": "2026-09-24",
+      "evidence_type": "Peer-reviewed trans-ethnic GWAS meta-analysis",
+      "conflict_of_interest": "Research publication; findings are study-level associations, not individual predictions",
+      "notes": "Table 2 reports sentinel SNPs from 13 African- and European-ancestry study strata. Use selected allele odds ratios only as cohort estimates; ancestry portability and consumer-array applicability are uncertain."
+    },
+    "uterine_fibroid_multiancestry_gwas_2025": {
+      "name": "Genome-wide meta-analysis identifies novel risk loci for uterine fibroids within and across multiple ancestry groups",
+      "url": "https://www.nature.com/articles/s41467-025-57483-5",
+      "accessed": "2026-09-24",
+      "evidence_type": "Peer-reviewed multi-ancestry GWAS meta-analysis",
+      "conflict_of_interest": "Research publication; association findings are not a consumer diagnostic or treatment test",
+      "notes": "A larger, more recent association study expands inherited-susceptibility research but does not validate a five-SNP personal risk score or treatment response."
+    },
+    "uterine_fibroid_multiancestry_prs_2024": {
+      "name": "Constructing a multi-ancestry polygenic risk score for uterine fibroids using publicly available data highlights need for inclusive genetic research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11731894/",
+      "accessed": "2026-09-24",
+      "evidence_type": "Peer-reviewed polygenic score research",
+      "conflict_of_interest": "Research publication; not a clinical validation or endorsement of a consumer test",
+      "notes": "Shows multi-variant fibroid scores are an active research area with model-performance and portability constraints; not a basis for individual diagnosis, recurrence, or treatment decisions."
+    },
+    "bipolar_gwas_2025": {
+      "name": "Genomics yields biological and phenotypic insights into bipolar disorder",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163093/",
+      "accessed": "2026-11-22",
+      "evidence_type": "Peer-reviewed multi-ancestry genome-wide association study",
+      "conflict_of_interest": "Peer-reviewed population research; not a clinically validated consumer DNA test",
+      "notes": "Analyzed up to 158,036 cases and 2,796,499 controls; identified 337 LD-independent significant variants across 298 loci and 36 credible genes. Also reported ascertainment/subtype differences, cross-disorder genetic correlations, and synaptic, calcium, dopamine, and GABA-related enrichments. Use as evidence of polygenic biology only; no personal score or diagnosis can be derived from isolated array loci."
+    },
+    "premenstrual_symptoms_gwas_2026": {
+      "name": "A Genome-Wide Association Study of Premenstrual Symptoms in Two Nordic Populations",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42633314/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Peer-reviewed genome-wide association study",
+      "conflict_of_interest": "Peer-reviewed population research; symptom phenotype is not a prospective PMDD diagnosis",
+      "notes": "Peer-reviewed 2026 GWAS of 17,511 cases and 54,786 controls of European ancestry. One locus (rs758170) reached genome-wide significance; association was not significant in LifeGene (p=.242), and the authors call for external replication. Table labels C as the risk allele while reporting OR 0.93 (95% CI .90–.95); retain no allele-level risk/protection direction until that coding is independently resolved. Premenstrual-symptom ascertainment is not prospective PMDD diagnosis and does not support a personal risk estimate."
+    },
+    "premenstrual_postpartum_shared_gwas_2026": {
+      "name": "Shared Genetic Architecture of Premenstrual Disorder and Postpartum Depression: Registry-Based and Genetic Evidence",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13484846/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Preprint; not peer reviewed",
+      "conflict_of_interest": "Research Square preprint; peer review and clinical validity have not been established.",
+      "notes": "A 2026 Research Square preprint reports population-level genetic correlation and gene-mapped loci between registry/questionnaire-defined PMD and postpartum depression. These exploratory cross-trait results are not peer-reviewed, allele-level personal evidence, a validated score, or a diagnosis."
+    },
+    "acog_morning_sickness": {
+      "name": "ACOG: Morning Sickness and Nausea and Vomiting of Pregnancy",
+      "url": "https://www.acog.org/womens-health/faqs/morning-sickness-nausea-and-vomiting-of-pregnancy",
+      "accessed": "2026-11-22",
+      "evidence_type": "Professional clinical guidance",
+      "conflict_of_interest": "Professional medical society clinical guidance.",
+      "notes": "Use for symptom history, dehydration warning signs, and obstetric assessment; not a genetic predictor."
+    },
+    "acog_gestational_diabetes": {
+      "name": "ACOG: Gestational Diabetes",
+      "url": "https://www.acog.org/womens-health/faqs/gestational-diabetes",
+      "accessed": "2026-11-22",
+      "evidence_type": "Professional clinical guidance",
+      "conflict_of_interest": "Professional medical society clinical guidance.",
+      "notes": "Use for standard prenatal glucose testing and clinical follow-up; common SNPs do not replace screening."
+    },
+    "acog_preeclampsia_hypertension": {
+      "name": "ACOG: Preeclampsia and High Blood Pressure During Pregnancy",
+      "url": "https://www.acog.org/womens-health/faqs/preeclampsia-and-high-blood-pressure-during-pregnancy",
+      "accessed": "2026-11-22",
+      "evidence_type": "Professional clinical guidance",
+      "conflict_of_interest": "Professional medical society clinical guidance.",
+      "notes": "Use measured blood pressure, symptoms, history, and clinician assessment; preeclampsia can also occur after childbirth."
+    },
+    "acog_perinatal_mental_health_screening": {
+      "name": "ACOG Clinical Practice Guideline 4: Screening and Diagnosis of Mental Health Conditions During Pregnancy and Postpartum",
+      "url": "https://www.acog.org/clinical/clinical-guidance/clinical-practice-guideline/articles/2023/06/screening-and-diagnosis-of-mental-health-conditions-during-pregnancy-and-postpartum",
+      "accessed": "2026-11-22",
+      "evidence_type": "Professional clinical practice guideline",
+      "conflict_of_interest": "Professional medical society clinical guidance.",
+      "notes": "Clinical screening/assessment includes depression, anxiety, bipolar disorder, suicidality, and acute postpartum psychosis; not inferable from common DNA."
+    },
+    "cdc_ebv_lab_testing": {
+      "name": "CDC: Laboratory Testing for Epstein-Barr Virus (EBV)",
+      "url": "https://www.cdc.gov/epstein-barr/php/laboratories/",
+      "accessed": "2026-11-22",
+      "evidence_type": "U.S. CDC diagnostic guidance",
+      "conflict_of_interest": "U.S. federal public-health guidance",
+      "notes": "Use clinically interpreted EBV antibody testing to distinguish susceptibility, primary/recent infection, and past infection. High antibody levels alone do not establish reactivation or chronic active disease."
+    },
+    "ebv_host_control_gwas_2026": {
+      "name": "Host control of persistent Epstein-Barr virus infection",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13171444/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Peer-reviewed population-scale whole-genome sequencing GWAS",
+      "conflict_of_interest": "See publication disclosures.",
+      "notes": "Nature 2026, Table 1: rs231775 A was the CTLA4 lead effect allele for EBVread+ in UK Biobank (beta -0.045 +/- 0.007, P=1.87e-10); the negative beta indicates lower odds of EBV read detection with A in that model. EBVread+ is a sequencing-derived blood viral-load proxy during persistent infection, not a test of infection status or symptomatic reactivation. The paper's whole-genome, population-level analysis does not validate a consumer-array screen or a personal risk estimate."
+    },
+    "ebv_ms_longitudinal_2022": {
+      "name": "Longitudinal analysis reveals high prevalence of Epstein-Barr virus associated with multiple sclerosis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35025605/",
+      "accessed": "2026-11-22",
+      "evidence_type": "Peer-reviewed prospective longitudinal study",
+      "conflict_of_interest": "See publication disclosures.",
+      "notes": "EBV seroconversion preceded most MS cases in a large military cohort; it establishes an epidemiologic EBV-MS link, not a personal genetic test or an MS diagnosis."
+    },
+    "cdc_genetic_testing": {
+      "name": "CDC: Genetic Testing",
+      "url": "https://www.cdc.gov/genomics-and-health/about/genetic-testing.html",
+      "accessed": "2026-11-22",
+      "evidence_type": "U.S. CDC clinical genetics information",
+      "conflict_of_interest": "U.S. federal public-health resource",
+      "notes": "Distinguishes clinical genetic testing from direct-to-consumer DNA and describes clinician-directed evaluation for rare disorders."
+    },
+    "medlineplus_dtc_results": {
+      "name": "MedlinePlus Genetics: What do the results of direct-to-consumer genetic testing mean?",
+      "url": "https://medlineplus.gov/genetics/understanding/dtcgenetictesting/dtcresults/",
+      "accessed": "2026-11-22",
+      "evidence_type": "U.S. National Library of Medicine patient information",
+      "conflict_of_interest": "NIH/NLM public health resource",
+      "notes": "Consumer tests often examine only a subset of relevant variants; results generally cannot diagnose or rule out a disease."
+    },
+    "acmg_carrier_screening_2021": {
+      "name": "ACMG practice resource: Screening for autosomal recessive and X-linked conditions during pregnancy and preconception",
+      "url": "https://www.nature.com/articles/s41436-021-01203-z",
+      "accessed": "2026-11-22",
+      "evidence_type": "Professional clinical genetics practice resource",
+      "conflict_of_interest": "See publication disclosures.",
+      "notes": "Use clinically validated carrier screening and reproductive genetic counseling; a consumer SNP file is not an expanded carrier screen."
+    },
+    "acog_carrier_screening": {
+      "name": "ACOG: Carrier Screening for Genetic Conditions",
+      "url": "https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/03/carrier-screening-for-genetic-conditions",
+      "accessed": "2026-11-22",
+      "evidence_type": "Professional obstetric clinical guidance",
+      "conflict_of_interest": "American College of Obstetricians and Gynecologists guidance",
+      "notes": "Carrier-screening results require condition-specific interpretation; partner testing and genetic counseling may be appropriate when a carrier result is identified."
+    },
+    "acog_current_prenatal_testing": {
+      "name": "ACOG: Current Guidance on Prenatal Genetic Screening and Diagnostic Testing",
+      "url": "https://www.acog.org/advocacy/policy-priorities/non-invasive-prenatal-testing/current-acog-guidance",
+      "accessed": "2026-11-22",
+      "evidence_type": "Professional obstetric clinical guidance",
+      "conflict_of_interest": "American College of Obstetricians and Gynecologists guidance",
+      "notes": "Prenatal screening and diagnostic testing are distinct choices; screening is not diagnostic and structural anomalies can occur with or without aneuploidy."
+    },
+    "hair_baldness_gwas_hagenaars_2017": {
+      "name": "Hagenaars et al. Genetic prediction of male pattern baldness",
+      "url": "https://www.nature.com/articles/s41467-017-01490-8",
+      "accessed": "2026-11-24",
+      "evidence_type": "Large genome-wide association study",
+      "conflict_of_interest": "Peer-reviewed population association study",
+      "notes": "A large, predominantly European-ancestry study of more than 70,000 men identified many independent male-pattern baldness loci. It demonstrates polygenicity; this app does not calculate the study score or a hair-loss PRS."
+    },
+    "hair_baldness_rs1160312_2008": {
+      "name": "Richards et al. Male-pattern baldness susceptibility locus at 20p11",
+      "url": "https://www.nature.com/articles/ng.255",
+      "accessed": "2026-11-24",
+      "evidence_type": "Genome-wide association with independent replication",
+      "conflict_of_interest": "Peer-reviewed population association study",
+      "notes": "The A allele at rs1160312 was associated with androgenetic alopecia in a European discovery cohort of men and replicated in three independent cohorts. The combined odds ratio was 1.60 per A in the male samples; it is not an individual probability."
+    },
+    "hair_ar_meta_2011": {
+      "name": "Zhuo et al. Androgen receptor polymorphisms and androgenetic alopecia: meta-analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21981665/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Meta-analysis of candidate-gene studies",
+      "conflict_of_interest": "Peer-reviewed meta-analysis; evidence base was small",
+      "notes": "The meta-analysis included eight studies (2,074 cases and 1,115 controls) and reported an association for rs6152-G, especially in white populations. The authors described the broader AR literature as controversial; do not treat this as a validated prediction test."
+    },
+    "hair_eda2r_haplotype_2013": {
+      "name": "Prodi et al. AR/EDA2R haplotype and male-pattern baldness",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3774421/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Population association and haplotype study",
+      "conflict_of_interest": "Peer-reviewed population association study",
+      "notes": "Reports associations at the Xq12 AR/EDA2R locus, including rs1385699-T in studied cohorts. Linkage and allele frequencies vary by population; this SNP alone does not establish androgen sensitivity or predict hair loss."
+    },
+    "hair_wnt10a_aga_2013": {
+      "name": "Androgenetic alopecia GWAS, PMID 23358095",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23358095/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Genome-wide association study",
+      "conflict_of_interest": "Peer-reviewed population association study",
+      "notes": "Reports WNT10A-region rs7349332-T in androgenetic alopecia research. This is a locus-level population association, not a treatment-response or individual-risk test."
+    },
+    "hair_aga_review_2023": {
+      "name": "Male-pattern hair loss genetics review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10842561/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Peer-reviewed genetics review",
+      "conflict_of_interest": "Peer-reviewed review; summarizes heterogeneous population studies",
+      "notes": "Reviews androgenetic alopecia loci, including the WNT10A rs7349332-T signal, and emphasizes that much of the literature is European-ancestry and that non-European studies remain limited."
+    },
+    "hair_shape_candela_2016": {
+      "name": "Adhikari et al. GWAS of scalp and facial hair features in admixed Latin Americans",
+      "url": "https://www.nature.com/articles/ncomms10815",
+      "accessed": "2026-11-24",
+      "evidence_type": "Genome-wide association study with functional follow-up for PRSS53",
+      "conflict_of_interest": "Peer-reviewed population association study",
+      "notes": "Studied 6,630 admixed Latin Americans; beard thickness, monobrow, and eyebrow thickness were assessed in the 2,922 male subset. It reported scalp hair-shape, greying, and balding associations including EDAR rs3827760-G, PRSS53 rs11150606-C, IRF4 rs12203592-T, and GRID1 rs2814331-T. These are population trait associations and do not predict an individual phenotype."
+    },
+    "hair_shape_meta_2018": {
+      "name": "Liu et al. Meta-analysis of hair-shape GWAS",
+      "url": "https://doi.org/10.1093/hmg/ddx416",
+      "accessed": "2026-11-24",
+      "evidence_type": "Multi-cohort GWAS meta-analysis",
+      "conflict_of_interest": "Peer-reviewed population association study",
+      "notes": "Meta-analysis of head-hair shape studies identified and replicated multiple loci. Effect sizes and portability differed across ancestry groups; the app does not use the study’s multi-locus model."
+    },
+    "hair_tchh_2009": {
+      "name": "Medland et al. Common TCHH variants associated with straight hair in Europeans",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2775823/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Genome-wide association and replication study",
+      "conflict_of_interest": "Peer-reviewed population association study",
+      "notes": "Reports a strong TCHH rs11803731 hair-shape association in European-ancestry cohorts; the allele effect does not classify an individual’s texture or hair health."
+    },
+    "hair_shape_european_replicate_2015": {
+      "name": "Karłowska-Pik et al. Replication of European hair-shape markers",
+      "url": "https://doi.org/10.1016/j.fsigen.2015.09.004",
+      "accessed": "2026-11-24",
+      "evidence_type": "Replication study in European populations",
+      "conflict_of_interest": "Peer-reviewed population association study",
+      "notes": "A study of 670 people across seven European populations confirmed hair-shape associations at TCHH rs11803731, WNT10A rs7349332, and FRAS1 rs1268789. Its multi-marker appearance model is not applied here."
+    },
+    "hair_edardiameter_2008": {
+      "name": "EDAR V370A and human hair morphology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18065779/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Population and functional hair-morphology study",
+      "conflict_of_interest": "Peer-reviewed population association study",
+      "notes": "EDAR rs3827760-G has been associated with hair-shaft morphology and greater cross-sectional area in Asian/East Asian samples. Shaft diameter is distinct from follicle density, and this does not establish an individual measurement."
+    },
+    "hair_edar_shape_2016": {
+      "name": "Wu et al. EDAR and hair straightness in Han Chinese and Uyghur populations",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27487801/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Genome-wide association study in East Asian populations",
+      "conflict_of_interest": "Peer-reviewed population association study",
+      "notes": "In 2,899 Han Chinese and 709 Uyghur participants, EDAR rs3827760 was strongly associated with hair straightness. The effect and allele frequencies are ancestry-dependent."
+    },
+    "hair_density_qian_2025": {
+      "name": "Qian et al. Genetic and environmental factors affecting hair density in East Asian populations",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40251992/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Hair-density GWAS and replication in East Asian cohorts",
+      "conflict_of_interest": "Peer-reviewed study; authors declared no conflicts of interest",
+      "notes": "Trichoscopic measures from 5,735 East Asian participants identified rs11940736-C with higher hairs per follicular unit and rs3771033-T with higher follicular-unit density. These are early, population-specific findings. A reported rs3771033-finasteride interaction is not validated for medication selection or response prediction."
+    },
+    "hair_grey_replication_2020": {
+      "name": "Exploring genetic prediction of human head-hair greying",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7430834/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Hair-greying follow-up association study",
+      "conflict_of_interest": "Peer-reviewed study",
+      "notes": "Follow-up work found that common variants explained only a small proportion of hair-greying variation and did not consistently reproduce the earlier IRF4 result. Do not infer age or timing of greying from rs12203592."
+    },
+    "aad_hair_loss_causes": {
+      "name": "American Academy of Dermatology: Hair-loss causes",
+      "url": "https://www.aad.org/public/diseases/hair-loss/causes/18-causes",
+      "accessed": "2026-11-24",
+      "evidence_type": "Professional dermatology guidance",
+      "conflict_of_interest": "American Academy of Dermatology patient guidance",
+      "notes": "Hair loss has many causes, including pattern loss, immune-mediated alopecia areata, medications, scalp disease, illness, and mechanical traction. Identifying the cause guides care."
+    },
+    "aad_hair_diagnosis": {
+      "name": "American Academy of Dermatology: Hair-loss diagnosis and treatment",
+      "url": "https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat",
+      "accessed": "2026-11-24",
+      "evidence_type": "Professional dermatology guidance",
+      "conflict_of_interest": "American Academy of Dermatology patient guidance",
+      "notes": "A clinician examines the scalp and hair; blood testing or scalp biopsy may be considered when history or examination suggests a relevant cause. It is not appropriate to order tests or choose treatment from these common SNPs."
+    },
+    "aad_hair_traction": {
+      "name": "American Academy of Dermatology: Hairstyles that pull can lead to hair loss",
+      "url": "https://www.aad.org/public/diseases/hair-loss/causes/hairstyles",
+      "accessed": "2026-11-24",
+      "evidence_type": "Professional dermatology guidance",
+      "conflict_of_interest": "American Academy of Dermatology patient guidance",
+      "notes": "Repeated traction can cause hair breakage and traction alopecia. Pain, stinging, crusting, or a receding hairline under tension are reasons to change the style and seek clinical advice."
+    },
+    "aad_hair_selfcare": {
+      "name": "American Academy of Dermatology: Hair-loss self-care",
+      "url": "https://www.aad.org/public/diseases/hair-loss/treatment/tips",
+      "accessed": "2026-11-24",
+      "evidence_type": "Professional dermatology guidance",
+      "conflict_of_interest": "American Academy of Dermatology patient guidance",
+      "notes": "Gentle washing and conditioning, lower heat, and limiting repeated chemical or mechanical damage can reduce breakage. Advice depends on symptoms and styling exposure, not genotype."
+    },
+    "aad_female_pattern": {
+      "name": "American Academy of Dermatology: Pattern hair loss and other causes",
+      "url": "https://www.aad.org/public/diseases/hair-loss/types/female-pattern",
+      "accessed": "2026-11-24",
+      "evidence_type": "Professional dermatology guidance",
+      "conflict_of_interest": "American Academy of Dermatology patient guidance",
+      "notes": "Pattern hair loss is hereditary, but other causes may look similar and require different care. A dermatologist can diagnose; medication decisions and pregnancy/lactation safety belong with a clinician."
+    },
+    "hair_fphl_korean_gwas_2024": {
+      "name": "Lee et al. Genetic differences between male and female pattern hair loss in a Korean population",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39202681/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Single-population exploratory GWAS",
+      "conflict_of_interest": "Several authors reported employment at commercial companies; see the article disclosure",
+      "notes": "Analyzed approximately 1,000 Korean participants (436 men and 568 women) and reported three novel loci. The authors state female-pattern genetic determinants remain unclear. These loci are not a validated, broadly replicated, or consumer-array hair-loss test and were not added as personal markers."
+    },
+    "hair_fphl_japanese_gwas_2023": {
+      "name": "Okuno et al. GWAS variant associated with hair thinning in Japanese women",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36978254/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Brief population-specific GWAS report",
+      "conflict_of_interest": "Authors affiliated with a cosmetic company and university collaboration; see article affiliations and disclosures",
+      "notes": "Reports a hair-thinning association in Japanese women. The PubMed record has no abstract, and this brief study does not establish an independently replicated, broadly portable consumer-array prediction test."
+    },
+    "hair_alopecia_areata_gwas_2015": {
+      "name": "Betz et al. Genome-wide meta-analysis in alopecia areata",
+      "url": "https://www.nature.com/articles/ncomms6966",
+      "accessed": "2026-11-24",
+      "evidence_type": "Genome-wide association meta-analysis",
+      "conflict_of_interest": "Peer-reviewed research; see article disclosures",
+      "notes": "Combined GWAS and replication evidence from 3,253 cases and 7,543 controls and resolved multiple immune-related susceptibility loci. Alopecia areata is polygenic; this research does not provide a validated consumer-array diagnosis or score."
+    },
+    "hair_ccca_padi3_2019": {
+      "name": "Malki et al. Variant PADI3 in central centrifugal cicatricial alopecia",
+      "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa1816614",
+      "accessed": "2026-11-24",
+      "evidence_type": "Rare-variant study in selected CCCA cases",
+      "conflict_of_interest": "Peer-reviewed research; see article disclosures",
+      "notes": "Reported PADI3 coding-sequence mutations in 14 of 58 selected patients, indicating that this finding applies to a subset and that CCCA is genetically heterogeneous. These rare coding variants are not represented by the common-SNP hair panel; neither a DNA match here nor its absence diagnoses or excludes CCCA. Do not infer race, ancestry, sex, or scalp disease."
+    },
+    "hair_scalp_sebderm_pilot_gwas_2017": {
+      "name": "Sanders et al. The genetics of seborrheic dermatitis: candidate genes and pilot GWAS",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29203360/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Single-cohort pilot GWAS",
+      "conflict_of_interest": "Peer-reviewed study; author affiliations include industry, see article disclosures",
+      "notes": "A pilot analysis of 4,050 older Rotterdam Study participants (609 cases) reported two genome-wide significant loci, rs58331610 at MAST4 and rs16944244 near PIRT/SHISA6. This is hypothesis-generating population research, not a validated scalp-condition or consumer-array test. No seborrheic-dermatitis genotype interpretation is made in this app."
+    },
+    "hair_facial_body_hairiness_gwas_2018": {
+      "name": "Endo et al. Genome-wide association study of skin-related traits in Japanese women",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5997657/",
+      "accessed": "2026-11-24",
+      "evidence_type": "Single-population GWAS of self-reported traits",
+      "conflict_of_interest": "Several authors reported commercial-company affiliations; see article disclosures",
+      "notes": "In 11,311 Japanese women, the study used self-reported excessive hairiness and reported loci near TBX15, GCC2/LIMS1, and BCL2. This phenotype is not equivalent to clinically diagnosed hirsutism, does not separate normal variation from a disorder, and is not a validated individual prediction test."
+    },
+    "endocrine_society_hirsutism_guideline_2018": {
+      "name": "Endocrine Society Clinical Practice Guideline: Evaluation and Treatment of Hirsutism in Premenopausal Women",
+      "url": "https://academic.oup.com/jcem/article/103/4/1233/4924418",
+      "accessed": "2026-11-24",
+      "evidence_type": "Clinical practice guideline",
+      "conflict_of_interest": "Endocrine Society guideline; see article disclosures",
+      "notes": "Clinical evaluation is guided by a person's symptoms, hair pattern, rate of change, relevant history, examination, and clinician-selected testing. Sudden or rapidly progressive symptoms and virilizing features warrant attention; this is not a common-SNP prediction guideline."
+    },
+    "pcos_international_guideline_2023": {
+      "name": "2023 International Evidence-based Guideline for PCOS assessment and management",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10477934/",
+      "accessed": "2026-11-24",
+      "evidence_type": "International clinical practice guideline",
+      "conflict_of_interest": "International guideline; see article disclosures",
+      "notes": "The guideline notes that patient-reported unwanted excess hair deserves evaluation and that new-onset severe or worsening hyperandrogenism needs further investigation. It does not support diagnosing PCOS or hirsutism from common consumer DNA markers."
+    },
+    "aad_scalp_dryness_differential": {
+      "name": "American Academy of Dermatology: Is your dry scalp something more serious?",
+      "url": "https://www.aad.org/public/everyday-care/hair-scalp-care/scalp/dry-scalp-conditions",
+      "accessed": "2026-11-24",
+      "evidence_type": "Professional dermatology patient guidance",
+      "conflict_of_interest": "American Academy of Dermatology patient guidance",
+      "notes": "Dry scalp and dandruff can overlap. The differential includes product/weather-related dryness, seborrheic dermatitis, psoriasis, eczema, and tinea capitis; scaly patches with broken hairs or hair loss may need prompt clinician assessment. Symptoms do not identify a genetic cause."
+    },
+    "aad_dandruff_guidance": {
+      "name": "American Academy of Dermatology: How to treat dandruff",
+      "url": "https://www.aad.org/public/everyday-care/hair-scalp-care/scalp/treat-dandruff",
+      "accessed": "2026-11-24",
+      "evidence_type": "Professional dermatology patient guidance",
+      "conflict_of_interest": "American Academy of Dermatology patient guidance",
+      "notes": "Dandruff can relate to medical conditions, hair-care habits, or oily skin. Shampoo ingredients and frequency should follow product directions and account for hair texture/tolerance; persistent or severe symptoms warrant dermatology assessment."
+    },
+    "aad_hair_shedding_timing": {
+      "name": "American Academy of Dermatology: Hair shedding and telogen effluvium",
+      "url": "https://www.aad.org/public/diseases/hair-loss/insider/shedding",
+      "accessed": "2026-11-24",
+      "evidence_type": "Professional dermatology patient guidance",
+      "conflict_of_interest": "American Academy of Dermatology patient guidance",
+      "notes": "Excess shedding can follow major weight loss, childbirth, fever/illness, surgery, or major stress, often with a delay. Timeline is clinical history, not DNA evidence."
+    },
+    "aad_glp1_hair_changes": {
+      "name": "American Academy of Dermatology: GLP-1 medicines and skin, hair, and nail changes",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/prevent-skin-problems/glp1-drugs-and-side-effects",
+      "accessed": "2026-11-24",
+      "evidence_type": "Professional dermatology patient guidance",
+      "conflict_of_interest": "American Academy of Dermatology patient guidance",
+      "notes": "The AAD describes reported hair thinning around GLP-1 treatment and notes dermatologists believe sudden weight loss may contribute. This does not establish a pharmacogenomic hair response or justify stopping a prescribed medicine."
+    },
+    "niddk_celiac_malabsorption": {
+      "name": "NIDDK: Celiac disease definition and facts",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/definition-facts",
+      "accessed": "2026-11-24",
+      "evidence_type": "National Institute of Diabetes and Digestive and Kidney Diseases patient guidance",
+      "conflict_of_interest": "U.S. National Institutes of Health resource",
+      "notes": "Untreated celiac disease can impair nutrient absorption. A celiac risk genotype does not establish celiac disease, malabsorption, a nutrient deficiency, or a hair-loss cause; clinical testing and history are separate."
+    },
+    "fda_biotin_lab_interference": {
+      "name": "FDA: Biotin interference with laboratory tests",
+      "url": "https://www.fda.gov/medical-devices/in-vitro-diagnostics/biotin-interference-troponin-lab-tests-assays-subject-biotin-interference",
+      "accessed": "2026-11-24",
+      "evidence_type": "Regulatory safety communication",
+      "conflict_of_interest": "U.S. Food and Drug Administration",
+      "notes": "Biotin can interfere with some laboratory assays. This is a safety note, not a reason to start, stop, or dose biotin based on DNA."
+    },
+    "nat2_snp_panel_accuracy_2012": {
+      "name": "Accuracy of various human NAT2 SNP genotyping panels to infer rapid, intermediate and slow acetylator phenotypes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3285565/",
+      "accessed": "2026-11-30",
+      "evidence_type": "Peer-reviewed primary pharmacogenetic study",
+      "conflict_of_interest": "See publication disclosures",
+      "notes": "NAT2 phenotype requires a multi-SNP genotype interpretation. rs1041983 c.282C>T is synonymous and occurs on haplotypes with different activity; a four-SNP panel was more accurate than the two-SNP rs1041983/rs1801280 panel and avoids misclassifying NAT2*13A as slow."
+    },
+    "nat2_isoniazid_pk_2007": {
+      "name": "The influence of dose and N-acetyltransferase-2 genotype and phenotype on the pharmacokinetics and pharmacodynamics of isoniazid",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17505821/",
+      "accessed": "2026-11-30",
+      "evidence_type": "Peer-reviewed clinical pharmacokinetic study",
+      "conflict_of_interest": "See publication disclosures",
+      "notes": "In tuberculosis-treatment studies, slow NAT2 acetylators reached comparable isoniazid exposure at lower doses than faster acetylators, consistent with higher exposure at the same dose. This is a phenotype-level result, not a prediction from one SNP or self-directed dosing advice."
+    },
+    "pmdd_esr1_candidate_2007": {
+      "name": "Risk for premenstrual dysphoric disorder is associated with genetic variation in ESR1, the estrogen receptor alpha gene",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2762203/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Peer-reviewed candidate-gene case-control study",
+      "conflict_of_interest": "The article reports NIMH intramural research support and no directly or indirectly related conflict of interest.",
+      "notes": "N=91 prospectively confirmed PMDD cases and 56 controls. Four ESR1 intron-4 SNPs showed group differences; results were conditional on COMT Val/Val in this sample and were described by the authors as preliminary. No validated personal score, universal allele direction, or clinical prediction follows."
+    },
+    "bipolar_gwas_transancestry_2026": {
+      "name": "Trans-ancestry genome-wide analyses of bipolar disorder in East Asian and European populations",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41291230/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Peer-reviewed multi-ancestry GWAS",
+      "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+      "notes": "2026 Nature Neuroscience study: 5,164 Han Chinese cases and 13,460 controls plus independent East Asian/European cohorts; trans-ancestry analysis identified 93 loci, 23 novel. This is population discovery, not a consumer-array diagnostic score."
+    },
+    "bipolar_gwas_transancestry_correction_2026": {
+      "name": "Author Correction: Trans-ancestry genome-wide analyses of bipolar disorder in East Asian and European populations improve genetic discovery",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43045847/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Published author correction",
+      "conflict_of_interest": "See the publication for disclosures.",
+      "notes": "PubMed records an author correction dated 17 November 2026 to the trans-ancestry bipolar GWAS. The correction record has no abstract; keep the original study population-level, cite this correction, and do not use locus counts or variant coefficients as a validated personal score."
+    },
+    "cubin_metformin_b12_2026": {
+      "name": "Identification of a genetic risk factor for metformin-induced vitamin B12 deficiency.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41537778/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Peer-reviewed pharmacogenetic association study",
+      "conflict_of_interest": "See the publication for disclosures.",
+      "notes": "2026 replicated pharmacogenetic association: rs1801222 study A allele associated with higher odds of metformin-induced B12 deficiency; non-metformin-exposed participants had similar deficiency frequencies across genotypes."
+    },
+    "vitamin_d_gwas_2010": {
+      "name": "Common genetic determinants of vitamin D insufficiency: a genome-wide association study.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20541252/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Peer-reviewed source",
+      "conflict_of_interest": "See the publication or resource for disclosures.",
+      "notes": "SUNLIGHT Consortium discovery/replication GWAS confirmed GC rs2282679, DHCR7/NADSYN1 rs12785878, and CYP2R1 rs10741657 associations with measured 25(OH)D. It supports population-level vitamin-D status associations, not a personal deficiency estimate."
+    },
+    "vitamin_d_supplement_trial_2026": {
+      "name": "Genetic determinants of response to vitamin D supplementation.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42528639/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Peer-reviewed source",
+      "conflict_of_interest": "See the publication or resource for disclosures.",
+      "notes": "Randomized dose-ranging trial of 323 healthy older adults over 12 months. GC rs2282679 genotype groups differed in post-supplementation 25(OH)D; rs10741657 and rs12785878 did not show significant baseline or supplementation-response associations. This small study does not establish individual response."
+    },
+    "vitamin_d_bone_mr_2026": {
+      "name": "Circulating serum 25-hydroxyvitamin D levels and bone mineral density and osteoporotic vertebral fractures: A Mendelian randomization study.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13509146/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Peer-reviewed source",
+      "conflict_of_interest": "See the publication or resource for disclosures.",
+      "notes": "A 2026 Chinese cohort/MR study included rs2282679, rs10741657, and rs12785878 among pathway loci. It found no causal association between genetically predicted 25(OH)D and BMD or vertebral fracture in its primary analyses; this is not evidence that clinical vitamin-D deficiency is harmless."
+    },
+    "casr_calcium_gwas_2010": {
+      "name": "Genome-wide meta-analysis for serum calcium identifies significantly associated SNPs near the calcium-sensing receptor (CASR) gene.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20661308/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Peer-reviewed source",
+      "conflict_of_interest": "See the publication or resource for disclosures.",
+      "notes": "Population GWAS meta-analysis of 12,865 adults identified rs1801725 as the strongest serum-calcium locus; the T allele is associated with a small increase in measured calcium. It does not establish a parathyroid or bone diagnosis."
+    },
+    "imerslund_grasbeck_review_2023": {
+      "name": "Imerslund-Gräsbeck syndrome: a comprehensive review of reported cases.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10500774/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Peer-reviewed source",
+      "conflict_of_interest": "See the publication or resource for disclosures.",
+      "notes": "Clinical review describes Imerslund-Gräsbeck syndrome as a rare autosomal-recessive B12-malabsorption disorder involving CUBN or AMN pathogenic variants; this gene-panel route requires clinical sequencing and laboratory confirmation."
+    },
+    "gene_review_flna_deficiency": {
+      "name": "FLNA Deficiency — GeneReviews",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK1213/",
+      "accessed": "2026-12-01",
+      "evidence_type": "NCBI Bookshelf GeneReviews clinical review",
+      "conflict_of_interest": "Public academic clinical reference; see page disclosures.",
+      "notes": "Describes FLNA-related valvular dysplasia, including mitral valve involvement. Applies to clinically classified pathogenic variants and phenotype, not common consumer SNPs."
+    },
+    "dchs1_mitral_valve_family_study": {
+      "name": "Mutations in DCHS1 cause mitral valve prolapse",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26258302/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Peer-reviewed family-segregation study",
+      "conflict_of_interest": "See publication disclosures.",
+      "notes": "Reports a rare DCHS1 missense variant segregating with mitral valve prolapse in one large family; does not support common-variant risk or a consumer-array prediction."
+    },
+    "gene_review_autosomal_dominant_med": {
+      "name": "Multiple Epiphyseal Dysplasia, Autosomal Dominant — GeneReviews",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK1123/",
+      "accessed": "2026-12-01",
+      "evidence_type": "NCBI Bookshelf GeneReviews clinical review",
+      "conflict_of_interest": "Public academic clinical reference; see page disclosures.",
+      "notes": "Reviews pathogenic variants in COMP, COL9A1, COL9A2, COL9A3, and MATN3 and clinical/radiographic diagnosis. Does not imply that common SNPs diagnose MED."
+    },
+    "gene_review_slc26a2_med": {
+      "name": "SLC26A2-Related Multiple Epiphyseal Dysplasia — GeneReviews",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK1306/",
+      "accessed": "2026-12-01",
+      "evidence_type": "NCBI Bookshelf GeneReviews clinical review",
+      "conflict_of_interest": "Public academic clinical reference; see page disclosures.",
+      "notes": "Describes the recessive SLC26A2-related MED form and confirmation by clinical molecular testing."
+    },
+    "cant1_med_2026_cohort": {
+      "name": "Similarities and Differences of Multiple Epiphyseal Dysplasias: Genetic Features and Natural Course in 22 Patients",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13115595/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Peer-reviewed clinical cohort study",
+      "conflict_of_interest": "See publication disclosures.",
+      "notes": "A 2026 clinical cohort reports genetically heterogeneous MED, including biallelic CANT1 findings. Small cohort evidence supports inclusion as a clinical panel gene, not personal risk from common SNPs."
+    },
+    "medlineplus_cutis_laxa_genetics": {
+      "name": "Cutis laxa — MedlinePlus Genetics",
+      "url": "https://medlineplus.gov/genetics/condition/cutis-laxa/",
+      "accessed": "2026-12-01",
+      "evidence_type": "National Library of Medicine genetics reference",
+      "conflict_of_interest": "Public U.S. National Library of Medicine health information.",
+      "notes": "Summarizes genetically heterogeneous inherited forms and listed genes ELN, FBLN5, EFEMP2, LTBP4, ATP6V0A2, PYCR1, and ALDH18A1; emphasizes distinct inheritance and phenotypes."
+    },
+    "gene_review_fbln5_cutis_laxa": {
+      "name": "FBLN5-Related Cutis Laxa — GeneReviews",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK5201/",
+      "accessed": "2026-12-01",
+      "evidence_type": "NCBI Bookshelf GeneReviews clinical review",
+      "conflict_of_interest": "Public academic clinical reference; see page disclosures.",
+      "notes": "Clinical review of one genetically distinct cutis-laxa subtype and differential diagnosis; not a consumer SNP screen."
+    },
+    "gene_review_efemp2_cutis_laxa": {
+      "name": "EFEMP2-Related Cutis Laxa — GeneReviews",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK54467/",
+      "accessed": "2026-12-01",
+      "evidence_type": "NCBI Bookshelf GeneReviews clinical review",
+      "conflict_of_interest": "Public academic clinical reference; see page disclosures.",
+      "notes": "Clinical review of EFEMP2-related cutis laxa, inheritance, and phenotype; applies to clinically classified pathogenic variants."
+    },
+    "gene_review_cca_fbn2": {
+      "name": "Congenital Contractural Arachnodactyly — GeneReviews",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK1386/",
+      "accessed": "2026-12-01",
+      "evidence_type": "NCBI Bookshelf GeneReviews clinical review",
+      "conflict_of_interest": "Public academic clinical reference; see page disclosures.",
+      "notes": "States that CCA is established by a suggestive phenotype plus a heterozygous pathogenic/likely pathogenic FBN2 variant; clinical diagnosis and variant interpretation are required."
+    },
+    "cca_fbn2_2025_variant_report": {
+      "name": "FBN2 pathogenic mutation in congenital contractural arachnodactyly with severe skeletal manifestations",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39911746/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Peer-reviewed case report with molecular and functional analysis",
+      "conflict_of_interest": "See publication disclosures.",
+      "notes": "Reports a clinically evaluated FBN2 variant in a patient with CCA and functional characterization; a case report does not support consumer-SNP prediction."
+    },
+    "bipolar_genetics_review_2026": {
+      "name": "Genetics of bipolar disorder: Translating discoveries to biological insights and clinical decision support",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42093104/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Peer-reviewed bipolar genetics review",
+      "conflict_of_interest": "Peer-reviewed review; see the publication disclosures.",
+      "notes": "Reviews large-scale GWAS findings, genetic correlations, tissue/pathway results, and candidate prediction approaches. The authors note that current genetic discoveries have not yet translated into clinical prediction tools; use for population-level research context only."
+    },
+    "bipolar_prs_allofus_2026": {
+      "name": "Considering social risk alongside genetic risk for bipolar disorder in the All of Us Research Program",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42642929/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Peer-reviewed population PRS and social-context study",
+      "conflict_of_interest": "Peer-reviewed research; cohort-specific results, not a validated consumer-array prediction model.",
+      "notes": "Analyzed 115,275 participants. In this cohort, the bipolar PRS explained 1.86% of liability-scale variance in European, 0.60% in African, and 1.65% in Latino/Admixed American ancestry groups; tested social-risk factors had larger associations. These model-specific cohort estimates are not an individual probability or an app score."
+    },
+    "pharmvar": {
+      "name": "PharmVar allele definitions",
+      "url": "https://www.pharmvar.org/",
+      "accessed": "2026-12-01",
+      "evidence_type": "Pharmacogene star-allele nomenclature database",
+      "conflict_of_interest": "Academic pharmacogene variation resource",
+      "notes": "Use current gene-specific allele definitions and variant coordinates. A single consumer-array component does not establish a star allele unless the required variants, structural variation, and phase are assessed."
+    }
+  }
+}

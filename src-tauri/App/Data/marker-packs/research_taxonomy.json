@@ -1,0 +1,1093 @@
+{
+  "name": "Research Trait Taxonomy",
+  "version": "1.9.0",
+  "last_updated": "2026-11-29",
+  "type": "routing_resource",
+  "purpose": "Shared keyword routing for discovery search, consultation suggestions, and marker-pack cross-links. Categories are navigation hints, not clinical diagnoses or evidence upgrades.",
+  "do_not_claim": [
+    "A taxonomy match does not establish a disease, trait, anatomy, identity, hormone level, medication response, or personal risk.",
+    "Keyword routing does not upgrade a research association or override marker callability, evidence tier, ancestry limits, or clinical confirmation requirements."
+  ],
+  "categories": [
+    {
+      "id": "bone_density",
+      "label": "Bone density",
+      "query_hint": "bone mineral density osteoporosis fracture skeletal",
+      "keywords": [
+        "bone mineral",
+        "bone density",
+        "bmd",
+        "osteoporosis",
+        "fracture",
+        "heel bone",
+        "femoral neck",
+        "lumbar spine",
+        "skeletal"
+      ],
+      "packs": [
+        "bone_growth_mineral_density",
+        "connective_tissue"
+      ],
+      "modes": [
+        "joints",
+        "general"
+      ]
+    },
+    {
+      "id": "cancer_risk",
+      "label": "Cancer risk",
+      "query_hint": "cancer carcinoma tumor malignancy hereditary",
+      "keywords": [
+        "cancer",
+        "carcinoma",
+        "tumor",
+        "tumour",
+        "melanoma",
+        "leukemia",
+        "lymphoma",
+        "malignant",
+        "neoplasm",
+        "hereditary cancer"
+      ],
+      "packs": [
+        "cancer_confirmation_only"
+      ],
+      "modes": [
+        "general"
+      ]
+    },
+    {
+      "id": "connective_tissue",
+      "label": "Connective tissue",
+      "query_hint": "collagen joint ligament tendon hypermobility",
+      "keywords": [
+        "collagen",
+        "connective tissue",
+        "joint",
+        "ligament",
+        "tendon",
+        "ehlers",
+        "mobility",
+        "hypermobility"
+      ],
+      "packs": [
+        "connective_tissue"
+      ],
+      "modes": [
+        "joints"
+      ]
+    },
+    {
+      "id": "cardiovascular",
+      "label": "Cardiovascular",
+      "query_hint": "heart stroke blood pressure cholesterol lipid thrombosis",
+      "keywords": [
+        "coronary",
+        "cardiovascular",
+        "heart",
+        "myocardial",
+        "stroke",
+        "blood pressure",
+        "hypertension",
+        "cholesterol",
+        "ldl",
+        "hdl",
+        "lipid",
+        "thrombo",
+        "venous",
+        "arrhythmia"
+      ],
+      "packs": [
+        "cardiovascular"
+      ],
+      "modes": [
+        "cardiovascular",
+        "general"
+      ]
+    },
+    {
+      "id": "autonomic_orthostatic",
+      "label": "Autonomic & orthostatic health",
+      "query_hint": "POTS dysautonomia orthostatic intolerance postural tachycardia",
+      "keywords": [
+        "POTS",
+        "postural orthostatic tachycardia",
+        "dysautonomia",
+        "autonomic dysfunction",
+        "orthostatic intolerance",
+        "orthostatic tachycardia",
+        "neurally mediated syncope"
+      ],
+      "packs": [
+        "cardiovascular"
+      ],
+      "modes": [
+        "cardiovascular",
+        "general"
+      ]
+    },
+    {
+      "id": "metabolic",
+      "label": "Metabolic",
+      "query_hint": "diabetes glucose insulin obesity triglyceride fatty liver GLP-1 GLP1 semaglutide tirzepatide",
+      "keywords": [
+        "diabetes",
+        "glucose",
+        "insulin",
+        "hba1c",
+        "metabolic",
+        "obesity",
+        "bmi",
+        "triglyceride",
+        "fatty liver",
+        "GLP-1",
+        "GLP1",
+        "semaglutide",
+        "tirzepatide",
+        "GLP1R",
+        "GIPR"
+      ],
+      "packs": [
+        "metabolic"
+      ],
+      "modes": [
+        "metabolic"
+      ]
+    },
+    {
+      "id": "neuropsych",
+      "label": "Brain & mood",
+      "query_hint": "depression anxiety mood emotion regulation impulsivity borderline personality disorder stress trauma dissociation",
+      "keywords": [
+        "depression",
+        "depressive",
+        "anxiety disorder",
+        "generalized anxiety",
+        "anxiety",
+        "bipolar",
+        "schizophrenia",
+        "mood",
+        "neuroticism",
+        "attention-deficit",
+        "attention",
+        "adhd",
+        "autism",
+        "neurodevelopment",
+        "borderline personality disorder",
+        "borderline personality",
+        "bpd",
+        "emotion regulation",
+        "emotional dysregulation",
+        "rejection sensitivity",
+        "abandonment",
+        "interpersonal sensitivity",
+        "dissociation",
+        "impulsivity",
+        "self-harm",
+        "rapid mood shifts",
+        "emotional reactivity"
+      ],
+      "packs": [
+        "neuropsych"
+      ],
+      "modes": [
+        "brain_mood"
+      ]
+    },
+    {
+      "id": "neurological_conditions",
+      "label": "Neurological & neurodegenerative research",
+      "query_hint": "neurological neurodegenerative Alzheimer dementia Parkinson ALS motor neuron multiple sclerosis epilepsy neuropathy",
+      "keywords": [
+        "neurological",
+        "neurodegenerative",
+        "Alzheimer",
+        "dementia",
+        "Parkinson",
+        "motor neuron disease",
+        "amyotrophic lateral sclerosis",
+        "multiple sclerosis",
+        "epilepsy",
+        "seizure",
+        "neuropathy",
+        "peripheral nerve",
+        "cognitive decline"
+      ],
+      "packs": [
+        "neuropsych",
+        "pain_migraine_sensory",
+        "muscle_performance_recovery",
+        "longevity_aging_resilience"
+      ],
+      "modes": [
+        "brain_mood",
+        "general"
+      ]
+    },
+    {
+      "id": "sleep",
+      "label": "Sleep",
+      "query_hint": "sleep insomnia circadian chronotype apnea",
+      "keywords": [
+        "sleep",
+        "insomnia",
+        "circadian",
+        "chronotype",
+        "apnea",
+        "daytime sleepiness",
+        "snoring"
+      ],
+      "packs": [
+        "sleep"
+      ],
+      "modes": [
+        "general"
+      ]
+    },
+    {
+      "id": "thyroid_autoimmune",
+      "label": "Thyroid & autoimmune",
+      "query_hint": "thyroid hashimoto graves autoimmune tsh antibodies",
+      "keywords": [
+        "thyroid",
+        "hashimoto",
+        "graves",
+        "autoimmune",
+        "tsh",
+        "thyro",
+        "antithyroid"
+      ],
+      "packs": [
+        "thyroid_autoimmune"
+      ],
+      "modes": [
+        "thyroid_autoimmune"
+      ]
+    },
+    {
+      "id": "nutrients",
+      "label": "Nutrients",
+      "query_hint": "vitamin folate b12 methylation iron choline omega 3 nutrient deficiency hair loss",
+      "keywords": [
+        "vitamin d",
+        "folate",
+        "b12",
+        "iron",
+        "methylation",
+        "choline",
+        "selenium",
+        "omega-3",
+        "omega 3",
+        "fatty acid",
+        "magnesium",
+        "zinc",
+        "nutrient deficiency",
+        "nutritional deficiency",
+        "iron deficiency",
+        "protein deficiency"
+      ],
+      "packs": [
+        "nutrients"
+      ],
+      "modes": [
+        "nutrients"
+      ]
+    },
+    {
+      "id": "pharmacogenomics",
+      "label": "Pharmacogenomics",
+      "query_hint": "drug warfarin clopidogrel statin cyp pharmacogenomics",
+      "keywords": [
+        "drug",
+        "warfarin",
+        "clopidogrel",
+        "statin",
+        "cyp",
+        "pharmacogen",
+        "dpyd",
+        "tpmt",
+        "nudt15",
+        "hla",
+        "allopurinol",
+        "tacrolimus"
+      ],
+      "packs": [
+        "pgx"
+      ],
+      "modes": [
+        "pgx"
+      ]
+    },
+    {
+      "id": "hormones_reproductive",
+      "label": "Hormone & reproductive",
+      "query_hint": "menstrual cycle pmdd menopause fertility estrogen progesterone testosterone prostate androgen excess hirsutism facial hair adenomyosis fibroid leiomyoma myomectomy",
+      "keywords": [
+        "menstrual",
+        "menstruation",
+        "period",
+        "pmdd",
+        "pms",
+        "endometriosis",
+        "adenomyosis",
+        "adeno myosis",
+        "fibroid",
+        "fibroids",
+        "leiomyoma",
+        "leiomyomas",
+        "myoma",
+        "myomectomy",
+        "ovarian",
+        "ovary",
+        "uterus",
+        "uterine",
+        "reproductive",
+        "fertility",
+        "preconception",
+        "pregnancy",
+        "postpartum",
+        "lactation",
+        "menopause",
+        "estrogen",
+        "estradiol",
+        "progesterone",
+        "progestin",
+        "testosterone",
+        "androgen",
+        "androgen excess",
+        "hirsutism",
+        "rapid facial hair growth",
+        "prostate",
+        "testicular",
+        "sperm",
+        "libido",
+        "hormone"
+      ],
+      "packs": [
+        "hormones_reproductive"
+      ],
+      "modes": [
+        "hormones_reproductive"
+      ]
+    },
+    {
+      "id": "allergy_atopy_mast_cell",
+      "label": "Allergy & histamine",
+      "query_hint": "allergy atopy histamine mast cell hives",
+      "keywords": [
+        "allergy",
+        "atopy",
+        "mast cell",
+        "histamine",
+        "anaphylaxis",
+        "urticaria",
+        "hives",
+        "eosinophil"
+      ],
+      "packs": [
+        "allergy_atopy_mast_cell"
+      ],
+      "modes": [
+        "general"
+      ]
+    },
+    {
+      "id": "digestive_gut_microbiome",
+      "label": "Digestive & gut",
+      "query_hint": "digestive gut microbiome malabsorption celiac crohn ulcerative colitis IBS sucrase isomaltase sucrose intolerance reflux PPI stomach acid FUT2 secretor norovirus H pylori gallstones ulcers drinking alcohol alcohol metabolism alcohol flush",
+      "keywords": [
+        "digestive",
+        "gut",
+        "malabsorption",
+        "malnutrition",
+        "microbiome",
+        "celiac",
+        "crohn",
+        "ulcerative colitis",
+        "inflammatory bowel",
+        "ibd",
+        "bowel",
+        "lactose",
+        "reflux",
+        "ibs",
+        "irritable bowel syndrome",
+        "GERD",
+        "acid reflux",
+        "sucrase",
+        "isomaltase",
+        "sucrase-isomaltase",
+        "sucrase-isomaltase deficiency",
+        "sucrose intolerance",
+        "sucrose malabsorption",
+        "sugar digestion",
+        "starch digestion",
+        "proton pump inhibitor",
+        "PPI",
+        "stomach acid",
+        "acid suppression",
+        "FUT2",
+        "secretor status",
+        "nonsecretor",
+        "norovirus",
+        "viral gastroenteritis",
+        "mucosal glycan",
+        "H. pylori",
+        "gallstone",
+        "gallbladder",
+        "duodenal ulcer",
+        "drinking alcohol",
+        "alcohol metabolism",
+        "alcohol flush",
+        "ALDH2"
+      ],
+      "packs": [
+        "digestive_gut_microbiome"
+      ],
+      "modes": [
+        "general"
+      ]
+    },
+    {
+      "id": "kidney_fluid_electrolytes",
+      "label": "Kidney & electrolytes",
+      "query_hint": "kidney renal eGFR urate gout stones electrolytes",
+      "keywords": [
+        "kidney",
+        "renal",
+        "egfr",
+        "creatinine",
+        "electrolyte",
+        "urate",
+        "gout",
+        "stone",
+        "nephro",
+        "potassium",
+        "sodium"
+      ],
+      "packs": [
+        "kidney_fluid_electrolytes"
+      ],
+      "modes": [
+        "general"
+      ]
+    },
+    {
+      "id": "respiratory_airway",
+      "label": "Respiratory & airway",
+      "query_hint": "respiratory airway lung asthma oxygen alpha 1 antitrypsin",
+      "keywords": [
+        "respiratory",
+        "airway",
+        "lung",
+        "asthma",
+        "alpha-1 antitrypsin",
+        "oxygen",
+        "bronch",
+        "sleep apnea"
+      ],
+      "packs": [
+        "respiratory_airway"
+      ],
+      "modes": [
+        "general"
+      ]
+    },
+    {
+      "id": "immune_autoimmune_general",
+      "label": "Immune & inflammation",
+      "query_hint": "immune autoimmune inflammation cytokine rheumatoid lupus",
+      "keywords": [
+        "immune",
+        "autoimmune",
+        "inflammation",
+        "inflammatory",
+        "lupus",
+        "rheumatoid",
+        "cytokine",
+        "immunodeficiency"
+      ],
+      "packs": [
+        "immune_autoimmune_general"
+      ],
+      "modes": [
+        "general"
+      ]
+    },
+    {
+      "id": "pain_migraine_sensory",
+      "label": "Pain, migraine & sensory",
+      "query_hint": "pain migraine headache neuropathy sensory analgesic",
+      "keywords": [
+        "pain",
+        "migraine",
+        "headache",
+        "sensory",
+        "neuropathic",
+        "fibromyalgia",
+        "analgesic",
+        "opioid",
+        "channelopathy"
+      ],
+      "packs": [
+        "pain_migraine_sensory"
+      ],
+      "modes": [
+        "general"
+      ]
+    },
+    {
+      "id": "skin_hair_dermatology",
+      "label": "Skin & hair",
+      "query_hint": "skin hair scalp dandruff dry scalp oily scalp flakes itch seborrheic dermatitis psoriasis eczema fungal infection irritation beard facial hair body hair hirsutism acne makeup skincare cosmetic allergy contact dermatitis rosacea product irritation alcohol based skincare melanoma alopecia pigmentation hair loss hair thinning balding pattern alopecia androgenetic alopecia female pattern hair loss FPHL hair density follicular unit hair shaft diameter thickness texture curl straight breakage shedding traction alopecia alopecia areata telogen effluvium central centrifugal cicatricial alopecia CCCA scarring alopecia grey hair greying scalp inflammation postpartum hair shedding hair care",
+      "keywords": [
+        "skin",
+        "dermatology",
+        "melanoma",
+        "pigmentation",
+        "eczema",
+        "psoriasis",
+        "alopecia",
+        "hair",
+        "mole",
+        "dermatitis",
+        "acne",
+        "acne cosmetica",
+        "makeup",
+        "make-up",
+        "cosmetic",
+        "cosmetics",
+        "skincare",
+        "skin care",
+        "rosacea",
+        "contact dermatitis",
+        "allergic contact dermatitis",
+        "cosmetic allergy",
+        "fragrance sensitivity",
+        "topical alcohol",
+        "alcohol based skincare",
+        "skin irritation",
+        "hair loss",
+        "hair-loss",
+        "hair thinning",
+        "thinning hair",
+        "balding",
+        "pattern hair loss",
+        "female pattern hair loss",
+        "female-pattern hair loss",
+        "female pattern alopecia",
+        "female-pattern alopecia",
+        "fphl",
+        "widening part",
+        "crown thinning",
+        "hairline recession",
+        "androgenetic alopecia",
+        "hair density",
+        "follicular unit density",
+        "hairs per follicular unit",
+        "hair shaft",
+        "hair diameter",
+        "hair thickness",
+        "hair texture",
+        "hair shape",
+        "hair curliness",
+        "hair straightness",
+        "hair breakage",
+        "hair shedding",
+        "traction alopecia",
+        "alopecia areata",
+        "patchy hair loss",
+        "telogen effluvium",
+        "central centrifugal cicatricial alopecia",
+        "ccca",
+        "scarring alopecia",
+        "cicatricial alopecia",
+        "grey hair",
+        "gray hair",
+        "hair greying",
+        "hair graying",
+        "scalp inflammation",
+        "hair care",
+        "postpartum hair shedding",
+        "scalp",
+        "dandruff",
+        "dry scalp",
+        "oily scalp",
+        "flaky scalp",
+        "scalp flakes",
+        "scalp itch",
+        "itchy scalp",
+        "seborrheic dermatitis",
+        "seb derm",
+        "seborrhea",
+        "scalp fungus",
+        "tinea capitis",
+        "facial hair",
+        "body hair",
+        "beard",
+        "beard thickness",
+        "beard density",
+        "eyebrow thickness",
+        "hairiness",
+        "hirsutism",
+        "excess hair",
+        "unwanted hair"
+      ],
+      "packs": [
+        "skin_hair_dermatology"
+      ],
+      "modes": [
+        "general"
+      ]
+    },
+    {
+      "id": "hair_health",
+      "label": "Hair health",
+      "query_hint": "hair loss hair thinning balding androgenetic alopecia female pattern hair loss FPHL hair density follicular unit hair shaft diameter thickness texture curl straight hair breakage shedding traction alopecia alopecia areata patchy hair loss telogen effluvium central centrifugal cicatricial alopecia CCCA scarring alopecia grey hair greying scalp dryness oiliness dandruff flakes flaking itch seborrheic dermatitis scalp irritation facial hair body hair beard eyebrow hair hirsutism postpartum hair shedding hair care",
+      "keywords": [
+        "hair",
+        "hair loss",
+        "hair-loss",
+        "alopecia",
+        "hair thinning",
+        "thinning hair",
+        "balding",
+        "pattern hair loss",
+        "female pattern hair loss",
+        "female-pattern hair loss",
+        "female pattern alopecia",
+        "female-pattern alopecia",
+        "fphl",
+        "widening part",
+        "crown thinning",
+        "hairline recession",
+        "androgenetic alopecia",
+        "hair density",
+        "follicular unit density",
+        "hairs per follicular unit",
+        "hair shaft",
+        "hair diameter",
+        "hair thickness",
+        "hair texture",
+        "hair shape",
+        "hair curliness",
+        "hair straightness",
+        "hair breakage",
+        "hair shedding",
+        "traction alopecia",
+        "alopecia areata",
+        "patchy hair loss",
+        "telogen effluvium",
+        "central centrifugal cicatricial alopecia",
+        "ccca",
+        "scarring alopecia",
+        "cicatricial alopecia",
+        "grey hair",
+        "gray hair",
+        "hair greying",
+        "hair graying",
+        "scalp inflammation",
+        "hair care",
+        "postpartum hair shedding",
+        "scalp",
+        "dandruff",
+        "dry scalp",
+        "oily scalp",
+        "flaky scalp",
+        "scalp flakes",
+        "scalp itch",
+        "itchy scalp",
+        "seborrheic dermatitis",
+        "seb derm",
+        "seborrhea",
+        "scalp fungus",
+        "tinea capitis",
+        "facial hair",
+        "body hair",
+        "beard",
+        "beard thickness",
+        "beard density",
+        "eyebrow hair",
+        "eyebrow thickness",
+        "hairiness",
+        "hirsutism",
+        "excess hair",
+        "unwanted hair"
+      ],
+      "packs": [
+        "skin_hair_dermatology"
+      ],
+      "modes": [
+        "general"
+      ]
+    },
+    {
+      "id": "dental_oral_health",
+      "label": "Dental & oral health",
+      "query_hint": "dental oral tooth caries periodontal gum",
+      "keywords": [
+        "dental",
+        "oral",
+        "tooth",
+        "teeth",
+        "caries",
+        "periodontal",
+        "gum",
+        "cavity"
+      ],
+      "packs": [
+        "dental_oral_health"
+      ],
+      "modes": [
+        "general"
+      ]
+    },
+    {
+      "id": "muscle_performance_recovery",
+      "label": "Muscle & recovery",
+      "query_hint": "muscle performance exercise recovery myopathy endurance strength",
+      "keywords": [
+        "muscle",
+        "performance",
+        "athletic",
+        "exercise",
+        "recovery",
+        "myopathy",
+        "rhabdomyolysis",
+        "endurance",
+        "strength"
+      ],
+      "packs": [
+        "muscle_performance_recovery"
+      ],
+      "modes": [
+        "general"
+      ]
+    },
+    {
+      "id": "longevity_aging_resilience",
+      "label": "Longevity & resilience",
+      "query_hint": "longevity aging lifespan healthspan frailty resilience",
+      "keywords": [
+        "longevity",
+        "aging",
+        "lifespan",
+        "healthspan",
+        "frailty",
+        "resilience"
+      ],
+      "packs": [
+        "longevity_aging_resilience"
+      ],
+      "modes": [
+        "general"
+      ]
+    },
+    {
+      "id": "infectious_host_response",
+      "label": "Infectious disease & host response",
+      "query_hint": "Epstein-Barr virus EBV mononucleosis viral load EBV serology immune response",
+      "keywords": [
+        "epstein-barr",
+        "epstein barr",
+        "ebv",
+        "mononucleosis",
+        "mono virus",
+        "ebv reactivation",
+        "persistent ebv",
+        "chronic active ebv",
+        "viral load"
+      ],
+      "packs": [
+        "immune_autoimmune_general",
+        "neuropsych"
+      ],
+      "modes": [
+        "general"
+      ]
+    },
+    {
+      "id": "congenital_conditions",
+      "label": "Congenital conditions & carrier screening",
+      "query_hint": "congenital disorder birth defect family history carrier screening prenatal genetic testing",
+      "keywords": [
+        "congenital disorder",
+        "congenital condition",
+        "birth defect",
+        "birth defects",
+        "congenital anomaly",
+        "congenital anomalies",
+        "carrier screening",
+        "carrier status",
+        "prenatal genetic testing",
+        "family history of genetic disorder",
+        "genetic disorder in family"
+      ],
+      "packs": [
+        "core"
+      ],
+      "modes": [
+        "general"
+      ]
+    },
+    {
+      "id": "hematology",
+      "label": "Hematology & blood disorders",
+      "query_hint": "blood disorders anemia hemoglobin sickle cell thalassemia hemolysis neutrophil neutropenia clotting thrombophilia bleeding platelet bone marrow transfusion",
+      "keywords": [
+        "hematology",
+        "haematology",
+        "blood disorder",
+        "blood disease",
+        "anemia",
+        "anaemia",
+        "hemoglobin",
+        "haemoglobin",
+        "hemoglobinopathy",
+        "haemoglobinopathy",
+        "sickle cell",
+        "sickle-cell",
+        "thalassemia",
+        "thalassaemia",
+        "hemolysis",
+        "haemolysis",
+        "G6PD",
+        "neutropenia",
+        "neutrophil count",
+        "leukopenia",
+        "white blood cell",
+        "blood count",
+        "thrombophilia",
+        "venous thrombosis",
+        "blood clot",
+        "coagulation",
+        "bleeding disorder",
+        "hemophilia",
+        "haemophilia",
+        "platelet disorder",
+        "bone marrow",
+        "transfusion",
+        "blood cancer",
+        "hematologic malignancy",
+        "haematological malignancy"
+      ],
+      "packs": [
+        "hematology",
+        "blood_groups_transfusion",
+        "cardiovascular",
+        "pgx",
+        "nutrients",
+        "cancer_confirmation_only",
+        "hormones_reproductive"
+      ],
+      "modes": [
+        "general",
+        "cardiovascular"
+      ]
+    },
+    {
+      "id": "blood_groups_transfusion",
+      "label": "Blood groups & transfusion",
+      "query_hint": "ABO A B AB O blood type RhD rhesus Duffy Duffy-null vivax malaria Kell Kidd MNS red cell antigen antibody screen crossmatch transfusion",
+      "keywords": [
+        "blood type",
+        "blood group",
+        "ABO",
+        "type A blood",
+        "type B blood",
+        "type AB blood",
+        "type O blood",
+        "Rh",
+        "RhD",
+        "rhesus",
+        "Duffy",
+        "Duffy-null",
+        "Plasmodium vivax",
+        "vivax malaria",
+        "Fy(a)",
+        "Fy(b)",
+        "Kell",
+        "K antigen",
+        "Kidd",
+        "Jk(a)",
+        "Jk(b)",
+        "MNS",
+        "S antigen",
+        "s antigen",
+        "red-cell antigen",
+        "red cell antigen",
+        "erythrocyte antigen",
+        "alloantibody",
+        "alloimmunization",
+        "alloimmunisation",
+        "antibody screen",
+        "crossmatch",
+        "blood transfusion",
+        "transfusion compatibility",
+        "blood donation"
+      ],
+      "packs": [
+        "blood_groups_transfusion",
+        "hematology",
+        "cardiovascular",
+        "digestive_gut_microbiome",
+        "pgx",
+        "nutrients"
+      ],
+      "modes": [
+        "general"
+      ]
+    }
+  ],
+  "discovery_categories": [
+    {
+      "id": "core",
+      "label": "🧬 Core Traits",
+      "order": 0,
+      "default_selected": true
+    },
+    {
+      "id": "pgx",
+      "label": "💊 Drug Metabolism",
+      "order": 1,
+      "default_selected": true
+    },
+    {
+      "id": "metabolic",
+      "label": "🥗 Metabolic",
+      "order": 2,
+      "default_selected": true
+    },
+    {
+      "id": "nutrients",
+      "label": "🍽️ Nutrients",
+      "order": 3,
+      "default_selected": true
+    },
+    {
+      "id": "neuropsych",
+      "label": "🧠 Neurotype & Mood",
+      "order": 4,
+      "default_selected": true
+    },
+    {
+      "id": "sleep",
+      "label": "🌙 Sleep",
+      "order": 5,
+      "default_selected": false
+    },
+    {
+      "id": "connective_tissue",
+      "label": "🧵 Connective Tissue",
+      "order": 6,
+      "default_selected": false
+    },
+    {
+      "id": "thyroid_autoimmune",
+      "label": "🦋 Thyroid & Autoimmune",
+      "order": 7,
+      "default_selected": false
+    },
+    {
+      "id": "cardiovascular",
+      "label": "🫀 Cardiovascular",
+      "order": 8,
+      "default_selected": true
+    },
+    {
+      "id": "cancer_confirmation_only",
+      "label": "🎗️ Cancer Risk",
+      "order": 9,
+      "default_selected": true
+    },
+    {
+      "id": "allergy_atopy_mast_cell",
+      "label": "🌿 Allergy & Mast Cell",
+      "order": 10,
+      "default_selected": false
+    },
+    {
+      "id": "digestive_gut_microbiome",
+      "label": "🫃 Digestive & Gut",
+      "order": 11,
+      "default_selected": false
+    },
+    {
+      "id": "muscle_performance_recovery",
+      "label": "💪 Muscle & Recovery",
+      "order": 12,
+      "default_selected": false
+    },
+    {
+      "id": "hormones_reproductive",
+      "label": "🌙 Hormones & Reproductive",
+      "order": 13,
+      "default_selected": true
+    },
+    {
+      "id": "skin_hair_dermatology",
+      "label": "🧴 Skin, Hair & Dermatology",
+      "order": 14,
+      "default_selected": false
+    },
+    {
+      "id": "bone_growth_mineral_density",
+      "label": "🦴 Bone & Mineral Density",
+      "order": 15,
+      "default_selected": false
+    },
+    {
+      "id": "kidney_fluid_electrolytes",
+      "label": "💧 Kidney & Electrolytes",
+      "order": 16,
+      "default_selected": false
+    },
+    {
+      "id": "respiratory_airway",
+      "label": "🫁 Respiratory & Airway",
+      "order": 17,
+      "default_selected": false
+    },
+    {
+      "id": "immune_autoimmune_general",
+      "label": "🛡️ Immune & Autoimmune",
+      "order": 18,
+      "default_selected": false
+    },
+    {
+      "id": "pain_migraine_sensory",
+      "label": "🩹 Pain & Sensory",
+      "order": 19,
+      "default_selected": false
+    },
+    {
+      "id": "dental_oral_health",
+      "label": "🦷 Dental & Oral Health",
+      "order": 20,
+      "default_selected": false
+    },
+    {
+      "id": "longevity_aging_resilience",
+      "label": "⌛ Longevity & Resilience",
+      "order": 21,
+      "default_selected": false
+    },
+    {
+      "id": "research_found",
+      "label": "🧪 Research Found",
+      "order": 99,
+      "default_selected": false
+    },
+    {
+      "id": "blood_groups_transfusion",
+      "label": "🩸 Blood Groups & Transfusion",
+      "order": 22,
+      "default_selected": false
+    },
+    {
+      "id": "hematology",
+      "label": "🩸 Hematology & Blood Disorders",
+      "order": 23,
+      "default_selected": false
+    }
+  ]
+}

@@ -28,20 +28,12 @@
       "variant_type": "guardrail",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
-        },
-        {
-          "name": "Human Phenotype Ontology",
-          "url": "https://hpo.jax.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Phenotype ontology",
-          "conflict_of_interest": "Academic phenotype resource",
-          "notes": "Use to standardize symptom prompts and phenotype tags."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         }
       ]
     },
@@ -70,12 +62,12 @@
       "variant_type": "polygenic_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -104,12 +96,12 @@
       "variant_type": "gene_panel",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         },
         {
           "name": "GeneReviews",
@@ -126,9 +118,9 @@
       "gene": "IL4R",
       "variant_name": "Ile50Val / IL4R alpha variant",
       "effect_allele": "T",
-      "impact": "Th2 allergic inflammation signaling modifier",
+      "impact": "IL4R rs61816761: allele-specific direction for allergic sensitization, asthma, or atopy is unresolved.",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL4R regulates IL-4 and IL-13 signaling, central to allergic inflammation and IgE class switching. This variant is a context marker for atopy/asthma tendency, not an allergy test.",
+      "interpretation": "Ile50Val / IL4R alpha variant is included for il4r rs61816761: allele-specific direction for allergic sensitization, asthma, or atopy is unresolved. research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "allergy diagnosis",
         "asthma diagnosis"
@@ -152,11 +144,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs61816761",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs61816761; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -165,9 +157,9 @@
       "gene": "IL4R",
       "variant_name": "Gln576Arg",
       "effect_allele": "G",
-      "impact": "IL-4/IL-13 receptor signaling modifier",
+      "impact": "IL4R Gln576Arg: direction for allergy or asthma outcomes is not established in this pack.",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL4R Gln576Arg has been studied in atopy and asthma phenotypes. Treat as a pathway marker for Th2 tone and airway/allergy context.",
+      "interpretation": "Gln576Arg is included for il4r gln576arg: direction for allergy or asthma outcomes is not established in this pack. research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "asthma diagnosis",
         "food allergy prediction"
@@ -191,11 +183,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1801275",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1801275; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -206,7 +198,7 @@
       "effect_allele": "A",
       "impact": "IL-13 allergic inflammation / IgE tendency",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "IL13 is a key Th2 cytokine. rs20541 has been repeatedly studied for asthma, IgE, and atopy-related phenotypes, but effect sizes are modest.",
+      "interpretation": "Arg130Gln is included for il-13 allergic inflammation / ige tendency research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "asthma diagnosis",
         "eczema diagnosis"
@@ -230,11 +222,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs20541",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs20541; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -245,7 +237,7 @@
       "effect_allele": "T",
       "impact": "IL-4 expression / IgE class switching context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL4 promoter variation can modify Th2 cytokine expression and IgE tendency in some cohorts. Use as a weak context marker only.",
+      "interpretation": "-590C>T promoter is included for il-4 expression / ige class switching context research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "allergy diagnosis"
       ],
@@ -267,11 +259,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2243250",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2243250; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -282,7 +274,7 @@
       "effect_allele": "T",
       "impact": "Childhood asthma / airway inflammation locus",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "The 17q21 ORMDL3/GSDMB region is a robust asthma susceptibility locus. It is not specific to allergy and should be interpreted with respiratory symptoms.",
+      "interpretation": "The 17q21 ORMDL3/GSDMB region is a replicated childhood-asthma locus. This pack does not establish the direction of rs7216389 for an individual’s asthma or allergy risk; it is not an asthma diagnosis or personal risk estimate.",
       "do_not_claim": [
         "asthma diagnosis",
         "inhaler need prediction"
@@ -306,11 +298,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs7216389",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs7216389; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -321,7 +313,7 @@
       "effect_allele": "T",
       "impact": "Epithelial barrier allergic inflammation signal",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TSLP is an epithelial cytokine involved in initiating allergic inflammation. Common variants are useful as atopy/asthma context markers.",
+      "interpretation": "TSLP epithelial alarmin locus is included for epithelial barrier allergic inflammation signal research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "allergy diagnosis",
         "asthma diagnosis"
@@ -344,11 +336,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1837253",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1837253; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -359,7 +351,7 @@
       "effect_allele": "T",
       "impact": "IgE receptor expression / atopy context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "FCER1A encodes a component of the high-affinity IgE receptor. Variation can modify total IgE and allergic sensitization tendency.",
+      "interpretation": "FCER1A variation has been studied for total IgE and allergic sensitization. This pack does not establish whether the counted rs2251746 allele raises or lowers either outcome; symptoms and allergy testing assess actual sensitization.",
       "do_not_claim": [
         "food allergy diagnosis",
         "anaphylaxis risk"
@@ -383,11 +375,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2251746",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2251746; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -398,7 +390,7 @@
       "effect_allele": "ANY_CONFIRMED_LOF",
       "impact": "Skin barrier disruption / eczema and food sensitization risk",
       "evidence_tier": "A_rare_high_effect_when_confirmed",
-      "interpretation": "Filaggrin loss-of-function variants can strongly influence atopic dermatitis and skin barrier dysfunction. Consumer SNP files may include only selected FLG variants and cannot rule out FLG loss-of-function.",
+      "interpretation": "FLG loss-of-function variants reduce filaggrin and skin-barrier function and can raise atopic dermatitis risk. Consumer SNP files may include only selected FLG variants and cannot rule out loss-of-function; this panel does not diagnose eczema.",
       "do_not_claim": [
         "eczema diagnosis",
         "food allergy certainty"
@@ -416,11 +408,11 @@
       "sources": [
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=FLG%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to the FLG gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         },
         {
           "name": "GeneReviews",
@@ -461,11 +453,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs61839660",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs61839660; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -476,7 +468,7 @@
       "effect_allele": "T",
       "impact": "IL-33 receptor pathway susceptibility",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "IL1RL1 participates in IL-33 signaling, an epithelial alarmin pathway involved in asthma and allergic inflammation.",
+      "interpretation": "IL1RL1 participates in IL-33 signaling and is studied in asthma and allergy research. This pack does not establish whether the counted rs3771166 allele increases or decreases airway-disease or allergy risk; this is not a personal diagnosis or risk estimate.",
       "do_not_claim": [
         "asthma diagnosis"
       ],
@@ -498,11 +490,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs3771166",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs3771166; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -536,11 +528,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs3939286",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs3939286; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -551,7 +543,7 @@
       "effect_allele": "A",
       "impact": "Airway inflammation and asthma susceptibility locus",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "GSDMB is part of the 17q21 asthma locus. Treat as a small-effect respiratory/allergy context marker.",
+      "interpretation": "GSDMB is part of the 17q21 asthma locus. This pack does not establish whether the counted rs4794820 allele raises or lowers asthma risk; it is a population research association, not a personal asthma-risk estimate.",
       "do_not_claim": [
         "asthma diagnosis"
       ],
@@ -573,11 +565,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4794820",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4794820; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -588,7 +580,7 @@
       "effect_allele": "T",
       "impact": "Gasdermin airway inflammation context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "Gasdermin loci are associated with asthma and inflammatory airway traits. Individual interpretation requires phenotype.",
+      "interpretation": "GSDMA asthma/allergy locus is included for gasdermin airway inflammation context research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "asthma diagnosis"
       ],
@@ -603,11 +595,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs7212938",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs7212938; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -633,11 +625,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs17513503",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs17513503; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -648,7 +640,7 @@
       "effect_allele": "N/A",
       "impact": "HLA-mediated food and immune reaction context",
       "evidence_tier": "C_research_only",
-      "interpretation": "HLA alleles contribute to many immune reactions, but tagging SNPs are unreliable. Use this only as a prompt to require true HLA typing for celiac, drug, or allergy-related questions.",
+      "interpretation": "HLA food/immune sensitivity context is included for hla-mediated food and immune reaction context research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "celiac diagnosis",
         "food allergy diagnosis"
@@ -665,19 +657,11 @@
       "sources": [
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs7775228%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
-        },
-        {
-          "name": "ClinGen Gene-Disease Validity and Actionability",
-          "url": "https://clinicalgenome.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Clinical gene curation resource",
-          "conflict_of_interest": "NIH-funded clinical genetics resource; expert panel curation",
-          "notes": "Use for clinical gene-disease validity, actionability, and expert-panel interpretation frameworks."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs7775228; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -704,12 +688,12 @@
       "variant_type": "gene_panel",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         },
         {
           "name": "GeneReviews",
@@ -728,7 +712,7 @@
       "effect_allele": "C",
       "impact": "Leukotriene pathway / aspirin-sensitive airway context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "LTC4S is involved in leukotriene synthesis and has been studied in aspirin-exacerbated respiratory disease and asthma medication response.",
+      "interpretation": "Leukotriene C4 synthase promoter is included for leukotriene pathway / aspirin-sensitive airway context research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "aspirin allergy diagnosis",
         "asthma diagnosis"
@@ -751,11 +735,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs730012",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs730012; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -766,7 +750,7 @@
       "effect_allele": "G",
       "impact": "Anti-inflammatory cytokine expression context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL10 promoter variation can modify anti-inflammatory cytokine tone. Use as a weak inflammation/allergy context marker.",
+      "interpretation": "IL10 promoter anti-inflammatory tone is included for anti-inflammatory cytokine expression context research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "immune diagnosis"
       ],
@@ -788,11 +772,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800896",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800896; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -803,7 +787,7 @@
       "effect_allele": "T",
       "impact": "Inflammatory cytokine tendency context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL1B variants can influence inflammatory response patterns. Use only as broad inflammatory context with symptoms/labs.",
+      "interpretation": "IL1B inflammatory cytokine variant is included for inflammatory cytokine tendency context research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "allergy diagnosis",
         "autoimmune diagnosis"
@@ -826,11 +810,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1143634",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1143634; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -841,7 +825,7 @@
       "effect_allele": "A",
       "impact": "IgE receptor and asthma controller response context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "FCER2 has been studied in IgE regulation and asthma controller response. Not useful without asthma phenotype and medication history.",
+      "interpretation": "Low-affinity IgE receptor / asthma medication context is included for ige receptor and asthma controller response context research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "asthma medication guidance"
       ],
@@ -863,11 +847,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2289276",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2289276; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -878,7 +862,7 @@
       "effect_allele": "G",
       "impact": "Bronchodilator response and airway tone context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "ADRB2 variants can modify beta-agonist response in some asthma cohorts, but effects are inconsistent and not sufficient for medication decisions.",
+      "interpretation": "ADRB2 variants have been studied for beta-agonist response in asthma, but results do not establish a consistent allele-specific direction for bronchodilator benefit or adverse response. This marker is not a medication-selection or dosing rule.",
       "do_not_claim": [
         "inhaler response prediction",
         "asthma diagnosis"
@@ -900,20 +884,12 @@
       "orientation_source": "NCBI dbSNP rs1042713 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
-        },
-        {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1042713",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1042713; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -924,7 +900,7 @@
       "effect_allele": "C",
       "impact": "Airway tone and beta-agonist response context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "ADRB2 Gln27Glu is a context marker for airway and bronchodilator-response studies, not a prescribing rule.",
+      "interpretation": "ADRB2 Gln27Glu has been studied for airway tone and beta-agonist response. This pack does not establish whether the counted allele improves or reduces bronchodilator response; it is not a prescribing rule.",
       "do_not_claim": [
         "medication selection"
       ],
@@ -947,20 +923,12 @@
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward C encodes Gln, alternative Glu; matches the named amino-acid change",
       "sources": [
         {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
-        },
-        {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1042714",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1042714; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -971,7 +939,7 @@
       "effect_allele": "study_reported_risk_allele",
       "impact": "T-cell activation / autoimmunity-allergy overlap",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "CD226 variation is included as an allergy/immune pathway context marker. Treat as a weak modifier unless supported by phenotype and testing.",
+      "interpretation": "CD226 Gly307Ser immune activation marker is included for t-cell activation / autoimmunity-allergy overlap research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "diagnosis",
         "treatment selection from genotype"
@@ -988,11 +956,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs763361",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs763361; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1003,7 +971,7 @@
       "effect_allele": "study_reported_risk_allele",
       "impact": "Th17 inflammatory disease overlap",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL23R variation is included as an allergy/immune pathway context marker. Treat as a weak modifier unless supported by phenotype and testing.",
+      "interpretation": "IL23R immune-inflammatory locus is included for th17 inflammatory disease overlap research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "diagnosis",
         "treatment selection from genotype"
@@ -1020,11 +988,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2201841",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2201841; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1035,7 +1003,7 @@
       "effect_allele": "study_reported_risk_allele",
       "impact": "Immune regulation / inflammatory sensitivity",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL10 variation is included as an allergy/immune pathway context marker. Treat as a weak modifier unless supported by phenotype and testing.",
+      "interpretation": "IL10 regulatory cytokine locus is included for immune regulation / inflammatory sensitivity research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "diagnosis",
         "treatment selection from genotype"
@@ -1052,11 +1020,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs3024505",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs3024505; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1067,7 +1035,7 @@
       "effect_allele": "study_reported_risk_allele",
       "impact": "Airway immune signaling context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "DENND1B variation is included as an allergy/immune pathway context marker. Treat as a weak modifier unless supported by phenotype and testing.",
+      "interpretation": "Asthma susceptibility locus is included for airway immune signaling context research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "diagnosis",
         "treatment selection from genotype"
@@ -1084,11 +1052,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs10760117",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs10760117; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1099,7 +1067,7 @@
       "effect_allele": "study_reported_risk_allele",
       "impact": "HLA immune context, true HLA typing preferred",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "HLA-DQA1 variation is included as an allergy/immune pathway context marker. Treat as a weak modifier unless supported by phenotype and testing.",
+      "interpretation": "HLA allergy/immune marker is included for hla immune context, true hla typing preferred research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "diagnosis",
         "treatment selection from genotype"
@@ -1116,11 +1084,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs9500927",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs9500927; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1131,7 +1099,7 @@
       "effect_allele": "study_reported_risk_allele",
       "impact": "Airway inflammation context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "GSDMB variation is included as an allergy/immune pathway context marker. Treat as a weak modifier unless supported by phenotype and testing.",
+      "interpretation": "Gasdermin asthma locus is included for airway inflammation context research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "diagnosis",
         "treatment selection from genotype"
@@ -1148,11 +1116,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2305480",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2305480; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1163,7 +1131,7 @@
       "effect_allele": "study_reported_risk_allele",
       "impact": "HLA immune context, not diagnostic",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "HLA-DQB1 variation is included as an allergy/immune pathway context marker. Treat as a weak modifier unless supported by phenotype and testing.",
+      "interpretation": "HLA immune-sensitization marker is included for hla immune context, not diagnostic research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "diagnosis",
         "treatment selection from genotype"
@@ -1180,11 +1148,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs9273349",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs9273349; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1195,7 +1163,7 @@
       "effect_allele": "study_reported_risk_allele",
       "impact": "Th2 cytokine allergic tendency context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL13 variation is included as an allergy/immune pathway context marker. Treat as a weak modifier unless supported by phenotype and testing.",
+      "interpretation": "IL13 locus marker is included for th2 cytokine allergic tendency context research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "diagnosis",
         "treatment selection from genotype"
@@ -1212,11 +1180,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1295686",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1295686; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1227,7 +1195,7 @@
       "effect_allele": "study_reported_risk_allele",
       "impact": "Th2 cytokine expression context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL4 variation is included as an allergy/immune pathway context marker. Treat as a weak modifier unless supported by phenotype and testing.",
+      "interpretation": "IL4 promoter marker is included for th2 cytokine expression context research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "diagnosis",
         "treatment selection from genotype"
@@ -1244,11 +1212,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2070874",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2070874; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1259,7 +1227,7 @@
       "effect_allele": "study_reported_risk_allele",
       "impact": "IL-4 receptor signaling context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL4R variation is included as an allergy/immune pathway context marker. Treat as a weak modifier unless supported by phenotype and testing.",
+      "interpretation": "IL4R Ile75Val is included for il-4 receptor signaling context research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "diagnosis",
         "treatment selection from genotype"
@@ -1276,11 +1244,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1805010",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1805010; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1291,7 +1259,7 @@
       "effect_allele": "study_reported_risk_allele",
       "impact": "Steroid/inflammation response context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "NR3C1 variation is included as an allergy/immune pathway context marker. Treat as a weak modifier unless supported by phenotype and testing.",
+      "interpretation": "Glucocorticoid receptor BclI is included for steroid/inflammation response context research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "diagnosis",
         "treatment selection from genotype"
@@ -1308,11 +1276,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs41423247",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs41423247; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1323,7 +1291,7 @@
       "effect_allele": "study_reported_risk_allele",
       "impact": "IL-6 signaling and inflammatory tone context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL6R variation is included as an allergy/immune pathway context marker. Treat as a weak modifier unless supported by phenotype and testing.",
+      "interpretation": "IL6 receptor Asp358Ala is included for il-6 signaling and inflammatory tone context research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "diagnosis",
         "treatment selection from genotype"
@@ -1340,11 +1308,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2228145",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2228145; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1355,7 +1323,7 @@
       "effect_allele": "study_reported_risk_allele",
       "impact": "Macrophage migration inhibitory factor context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "MIF variation is included as an allergy/immune pathway context marker. Treat as a weak modifier unless supported by phenotype and testing.",
+      "interpretation": "MIF promoter inflammatory marker is included for macrophage migration inhibitory factor context research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "diagnosis",
         "treatment selection from genotype"
@@ -1372,11 +1340,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs755622",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs755622; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1387,7 +1355,7 @@
       "effect_allele": "study_reported_risk_allele",
       "impact": "Leukotriene synthesis context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "ALOX5 variation is included as an allergy/immune pathway context marker. Treat as a weak modifier unless supported by phenotype and testing.",
+      "interpretation": "Arachidonate 5-lipoxygenase marker is included for leukotriene synthesis context research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
       "do_not_claim": [
         "diagnosis",
         "treatment selection from genotype"
@@ -1404,11 +1372,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1051931",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1051931; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1436,12 +1404,12 @@
       "variant_type": "polygenic_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -1468,12 +1436,12 @@
       "variant_type": "polygenic_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -1500,12 +1468,12 @@
       "variant_type": "polygenic_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -1531,12 +1499,12 @@
       "variant_type": "polygenic_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     }

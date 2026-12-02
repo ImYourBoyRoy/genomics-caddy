@@ -1,7 +1,7 @@
 {
   "name": "Phenotype Prompt Library",
-  "version": "1.5.0",
-  "last_updated": "2026-11-22",
+  "version": "1.6.0",
+  "last_updated": "2026-11-29",
   "domains": [
     {
       "id": "allergy_atopy_mast_cell",
@@ -92,7 +92,6 @@
       ],
       "sources": [
         "aha_physical_activity_warning_signs",
-        "cdc_activity_stop_signs",
         "phenotype_required"
       ]
     },
@@ -479,14 +478,13 @@
         "mood or stress-response markers",
         "sensory or neurodevelopmental context",
         "emotion regulation, rejection sensitivity, or impulsivity context",
-        "dissociation or BPD-adjacent symptom context"
+        "dissociation or emotion-regulation symptom context"
       ],
       "questions": [
         "Which attention, mood, anxiety, sleep, or sensory concerns are present; when did they begin; how often do they occur; and how do they affect daily life?",
         "For attention concerns, were similar patterns present earlier in life and across settings such as school, home, work, or relationships? Records or observations from someone who knew you earlier can help a clinician assess the history.",
         "For emotion-regulation concerns, are there rapid or intense shifts, rejection or abandonment triggers, impulsive urges, emptiness, shutdown, depersonalization, or derealization? Record duration, triggers, relationship and functional impact rather than treating a DNA marker as an explanation.",
         "For mood or anxiety concerns, what is the duration and pattern, what changes the symptoms, and are there distinct episodes of unusually high energy or reduced need for sleep?",
-        "If relevant and wanted, have there been distressing or unsafe changes in sexual desire, sexual behavior, boundaries, or dissociation during sex? Treat this as self-reported clinical context only; sexual orientation, including asexuality, is not a symptom or DNA finding.",
         "How do sleep quality, stress or trauma context, pain, medications, supplements, caffeine or other substances, cycle or hormone changes, and current medical conditions affect the symptoms?",
         "What supports or treatments have helped or caused problems, and what goals would you like help with?"
       ],
@@ -497,7 +495,7 @@
         "rapidly worsening symptoms after starting or stopping a medication"
       ],
       "confirmations": [
-        "clinician-led history and appropriate standardized assessments; DNA markers do not establish ADHD, depression, anxiety, BPD, or another psychiatric condition",
+        "clinician-led history and appropriate standardized assessments; DNA markers do not establish psychiatric diagnoses",
         "developmental, educational, work, and relationship context for attention concerns, including symptoms across settings",
         "review of sleep, trauma or relationship context, thyroid and other relevant medical factors, medication effects, hormone or cycle timing, and substance use when indicated",
         "shared treatment planning based on symptoms, history, preferences, and safety rather than a common SNP or inferred neurotransmitter or hormone level",
@@ -506,13 +504,6 @@
       "sources": [
         "gwas_catalog",
         "pgs_catalog",
-        "bpd_gwas_2026",
-        "bpd_neurobiology_review_2024",
-        "bpd_hormone_review_2024",
-        "bpd_sexuality_2024",
-        "bpd_impulsivity_2023",
-        "bpd_oxytocin_review_2024",
-        "apa_sexual_minority_guidance",
         "nimh_adhd_adults",
         "nimh_depression",
         "nimh_generalized_anxiety",
@@ -829,6 +820,64 @@
         "acmg_carrier_screening_2021",
         "acog_carrier_screening",
         "acog_current_prenatal_testing",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "blood_groups_transfusion",
+      "trigger": [
+        "blood group marker context",
+        "known red-cell antigen or antibody result",
+        "transfusion history or compatibility question",
+        "pregnancy-related red-cell antibody question"
+      ],
+      "questions": [
+        "Is the question about a laboratory-confirmed blood group, a prior transfusion, a known red-cell antibody, a transfusion reaction, or another clinical concern? Consumer-array markers do not establish blood type or transfusion compatibility.",
+        "If transfusions are relevant, has a blood bank documented prior red-cell antibodies, reactions, or special matching needs? Use the actual blood-bank record rather than inferring these from DNA.",
+        "If pregnancy is relevant and the person wants to discuss it, were routine red-cell antibody screens or clinically significant antibodies documented? Do not infer pregnancy, anatomy, or pregnancy history from genotype."
+      ],
+      "red_flags": [
+        "shortness of breath, chest or back pain, fever, chills, fainting, hives, or dark urine during or soon after a transfusion",
+        "severe bleeding or a clinician-reported serious transfusion reaction"
+      ],
+      "confirmations": [
+        "clinical ABO and RhD typing with the laboratory's required confirmation",
+        "blood-bank antibody screen and compatibility testing before transfusion",
+        "review of documented red-cell antibodies and prior transfusion reactions",
+        "validated blood-group genotyping only when selected and interpreted by a transfusion service"
+      ],
+      "sources": [
+        "isbt_blood_group_database",
+        "hrsa_blood_type_determination",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "hematology",
+      "trigger": [
+        "hemoglobinopathy or inherited blood-disorder marker context",
+        "anemia, abnormal blood counts, bleeding, or clotting question",
+        "known hematology diagnosis or family history"
+      ],
+      "questions": [
+        "Is there a diagnosed blood condition or a measured abnormality such as anemia, hemolysis, low platelets, unusual bleeding, or a blood clot? What did the actual laboratory or clinical report say and when?",
+        "If hemoglobinopathy is relevant, has hemoglobin analysis (such as HPLC or electrophoresis) or clinical genetic testing been performed? One consumer-array variant cannot define the complete hemoglobin genotype.",
+        "Are iron studies, medications, recent illness, pregnancy, bleeding history, or family history relevant to interpreting a blood-count result? Do not assume iron deficiency or iron overload from a common SNP."
+      ],
+      "red_flags": [
+        "uncontrolled bleeding, fainting, severe shortness of breath, or chest pain",
+        "new one-sided weakness, trouble speaking, sudden severe headache, or another possible acute clot or stroke symptom",
+        "rapidly worsening pallor, jaundice, dark urine, or severe weakness with a known blood disorder"
+      ],
+      "confirmations": [
+        "clinician review of the actual CBC and relevant reticulocyte, hemolysis, iron, or coagulation studies",
+        "hemoglobin analysis and condition-specific clinical sequencing or copy-number testing when indicated",
+        "hematology or genetic-counselor review guided by the confirmed phenotype and family history"
+      ],
+      "sources": [
+        "gene_reviews_sickle_cell_disease",
+        "nih_ods_iron",
+        "clinical_confirmation_required",
         "phenotype_required"
       ]
     }

@@ -1,0 +1,885 @@
+{
+  "name": "Phenotype Prompt Library",
+  "version": "1.6.0",
+  "last_updated": "2026-11-29",
+  "domains": [
+    {
+      "id": "allergy_atopy_mast_cell",
+      "trigger": [
+        "allergy markers",
+        "histamine markers",
+        "mast cell guardrail"
+      ],
+      "questions": [
+        "Do symptoms follow specific exposures like foods, pollen, dust, mold, animals, NSAIDs, or alcohol?",
+        "Any hives, flushing, wheeze, swelling, throat tightness, or anaphylaxis history?",
+        "Any eczema, asthma, chronic congestion, or seasonal rhinitis?"
+      ],
+      "red_flags": [
+        "throat swelling",
+        "wheezing after exposure",
+        "fainting with allergic symptoms",
+        "recurrent angioedema without hives"
+      ],
+      "confirmations": [
+        "specific IgE",
+        "skin-prick testing",
+        "tryptase when indicated",
+        "allergist review"
+      ],
+      "sources": [
+        "aaaai_food_allergy_diagnosis",
+        "fda_major_food_allergens",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "digestive_gut_microbiome",
+      "trigger": [
+        "digestive markers",
+        "celiac HLA",
+        "IBD loci"
+      ],
+      "questions": [
+        "Which foods trigger symptoms, and how quickly?",
+        "Constipation, diarrhea, reflux, bloating, pain, blood, weight loss, or nocturnal symptoms?",
+        "Any family history of celiac, IBD, gallstones, or liver disease?"
+      ],
+      "red_flags": [
+        "blood in stool",
+        "unintentional weight loss",
+        "persistent vomiting",
+        "nocturnal diarrhea",
+        "iron deficiency anemia"
+      ],
+      "confirmations": [
+        "celiac serology",
+        "fecal calprotectin",
+        "breath tests",
+        "liver enzymes",
+        "GI review"
+      ],
+      "sources": [
+        "gwas_catalog",
+        "clinical_confirmation_required",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "muscle_performance_recovery",
+      "trigger": [
+        "ACTN3",
+        "AMPD1",
+        "myopathy panel",
+        "recovery panel"
+      ],
+      "questions": [
+        "Power, endurance, or mixed training response history?",
+        "Any recurrent cramps, rhabdomyolysis, dark urine, or severe exercise intolerance?",
+        "How quickly do soreness, sleep, HRV, and performance recover after hard training?"
+      ],
+      "red_flags": [
+        "dark urine after exercise",
+        "recurrent rhabdomyolysis",
+        "exercise syncope",
+        "unexplained severe weakness"
+      ],
+      "confirmations": [
+        "CK during symptoms",
+        "training log",
+        "DXA/body composition",
+        "sports medicine review"
+      ],
+      "sources": [
+        "aha_physical_activity_warning_signs",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "hormones_reproductive",
+      "trigger": [
+        "PMDD panel",
+        "ESR/PGR markers",
+        "androgen/SHBG markers",
+        "menstrual cycle symptoms",
+        "hormonal contraception",
+        "progestin",
+        "adenomyosis",
+        "heavy menstrual bleeding"
+      ],
+      "questions": [
+        "Are symptoms cyclic and strongest in the luteal phase?",
+        "Do symptoms improve within a few days after bleeding starts?",
+        "What is the first day of bleeding, and on which cycle days do irritability, avoidance, anxiety, depression, pain, or physical symptoms begin and end?",
+        "Has this pattern been recorded prospectively every day across at least two cycles, including symptom-free days?",
+        "What is the exact contraceptive product, active ingredient(s), dose, schedule, and start date? Is it progestin-only or combined estrogen-plus-progestin?",
+        "Cycle regularity, acne, hair changes, cramps, pelvic pain, pain with sex, unusually heavy/prolonged bleeding, or fertility concerns?"
+      ],
+      "red_flags": [
+        "suicidal ideation premenstrually",
+        "severe or sudden pelvic pain",
+        "very heavy bleeding with dizziness, fainting, or weakness",
+        "possible pregnancy with pain or bleeding",
+        "amenorrhea with concerning symptoms"
+      ],
+      "confirmations": [
+        "daily symptom tracking across at least 2 cycles",
+        "exact medication label or prescribing record",
+        "CBC and ferritin when bleeding is heavy or prolonged",
+        "TSH and other targeted tests when clinically indicated",
+        "transvaginal ultrasound or MRI when adenomyosis is suspected",
+        "gynecology and mental-health review when indicated"
+      ],
+      "sources": [
+        "acog_premenstrual_disorders",
+        "acog_premenstrual_syndrome",
+        "menstrual_cycle_physiology",
+        "medlineplus_adenomyosis",
+        "clinical_confirmation_required"
+      ]
+    },
+    {
+      "id": "skin_hair_dermatology",
+      "trigger": [
+        "MC1R",
+        "FLG panel",
+        "psoriasis loci",
+        "acne and skin-barrier markers"
+      ],
+      "questions": [
+        "Sunburn tendency, freckling, mole history, eczema, psoriasis, acne, or scarring?",
+        "Which skin exposures, products, infections, or symptoms are relevant to your question?"
+      ],
+      "red_flags": [
+        "changing mole",
+        "non-healing lesion",
+        "infected or rapidly worsening skin inflammation"
+      ],
+      "confirmations": [
+        "dermatology exam",
+        "skin checks",
+        "photos over time",
+        "clinician-directed testing when symptoms or history support it"
+      ],
+      "sources": [
+        "hpo",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "bone_growth_mineral_density",
+      "trigger": [
+        "BMD loci",
+        "VDR/GC/CYP2R1",
+        "bone disorder panel"
+      ],
+      "questions": [
+        "Fractures from low trauma, height loss, bone pain, delayed healing, family history of osteoporosis?",
+        "Dietary calcium/protein, vitamin D, resistance training, steroid use?"
+      ],
+      "red_flags": [
+        "multiple low-trauma fractures",
+        "bone pain with low ALP",
+        "childhood recurrent fractures"
+      ],
+      "confirmations": [
+        "DXA",
+        "25(OH)D",
+        "calcium/phosphate/PTH",
+        "alkaline phosphatase"
+      ],
+      "sources": [
+        "nih_ods_calcium",
+        "nih_ods_vitamin_d",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "kidney_fluid_electrolytes",
+      "trigger": [
+        "urate loci",
+        "stone loci",
+        "salt sensitivity markers"
+      ],
+      "questions": [
+        "Kidney stones, gout attacks, blood pressure salt sensitivity, cramps, unusual thirst/urination?",
+        "Any abnormal creatinine, electrolytes, urinalysis, or family kidney disease?"
+      ],
+      "red_flags": [
+        "blood in urine",
+        "severe flank pain",
+        "very high blood pressure",
+        "recurrent stones"
+      ],
+      "confirmations": [
+        "eGFR",
+        "urinalysis",
+        "uric acid",
+        "electrolytes",
+        "24-hour urine if stones"
+      ],
+      "sources": [
+        "lab_confirmation_required",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "respiratory_airway",
+      "trigger": [
+        "SERPINA1",
+        "asthma loci",
+        "sleep apnea airway panel"
+      ],
+      "questions": [
+        "Wheeze, cough, exercise shortness of breath, snoring, witnessed apneas, daytime sleepiness?",
+        "Smoke/vape, occupational exposures, allergies, recurrent infections?"
+      ],
+      "red_flags": [
+        "resting shortness of breath",
+        "low oxygen",
+        "witnessed apneas",
+        "hemoptysis"
+      ],
+      "confirmations": [
+        "spirometry",
+        "sleep study",
+        "serum AAT if indicated",
+        "pulmonology review"
+      ],
+      "sources": [
+        "nhlbi_sleep_apnea_diagnosis",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "immune_autoimmune_general",
+      "trigger": [
+        "HLA tags",
+        "PTPN22",
+        "CTLA4",
+        "autoimmune panels"
+      ],
+      "questions": [
+        "Joint swelling, rashes, mouth ulcers, fevers, gut inflammation, thyroid symptoms, neurologic episodes?",
+        "Family history of autoimmune disease?"
+      ],
+      "red_flags": [
+        "neurologic deficits",
+        "severe joint swelling",
+        "persistent fever",
+        "organ-specific symptoms"
+      ],
+      "confirmations": [
+        "autoantibodies",
+        "CRP/ESR",
+        "organ-specific labs",
+        "specialist review"
+      ],
+      "sources": [
+        "clingen",
+        "hpo",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "pain_migraine_sensory",
+      "trigger": [
+        "migraine loci",
+        "pain channelopathy panel",
+        "COMT/OPRM1/FAAH"
+      ],
+      "questions": [
+        "Migraine pattern, aura, photophobia, nausea, triggers, pain sensitivity, medication response?",
+        "Taste/smell/sensory sensitivities or neuropathic pain?"
+      ],
+      "red_flags": [
+        "worst headache of life",
+        "new neurologic deficit",
+        "headache with fever/neck stiffness"
+      ],
+      "confirmations": [
+        "headache diary",
+        "neurology review if red flags",
+        "medication history"
+      ],
+      "sources": [
+        "nice_menstrual_related_migraine",
+        "cdc_migraine_contraception_safety",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "metabolic",
+      "trigger": [
+        "metabolic markers",
+        "glucose/insulin markers",
+        "triglyceride/liver markers",
+        "appetite or body-composition markers"
+      ],
+      "questions": [
+        "What are the most recent A1C, fasting glucose, triglyceride, blood-pressure, and liver-test results, and when were they measured?",
+        "Any increased thirst or urination, unusual fatigue, post-meal symptoms, fatty-liver history, or prior gestational diabetes?",
+        "What do sleep, activity, meal timing, alcohol, and medication patterns look like around the symptoms or lab changes?",
+        "Is there a family history of diabetes, severe triglycerides, fatty liver, or early cardiovascular disease?"
+      ],
+      "red_flags": [
+        "confusion or fainting with suspected glucose symptoms",
+        "persistent vomiting or dehydration",
+        "severe abdominal pain with jaundice",
+        "rapidly worsening symptoms with very abnormal laboratory results"
+      ],
+      "confirmations": [
+        "A1C and/or fasting plasma glucose",
+        "2-hour oral glucose tolerance test when clinically indicated",
+        "fasting lipid panel and targeted liver tests",
+        "clinician review of blood pressure, medications, and overall risk"
+      ],
+      "sources": [
+        "niddk_prediabetes_tests",
+        "cdc_prediabetes_lifestyle",
+        "niddk_fatty_liver_diagnosis",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "cardiovascular",
+      "trigger": [
+        "cardiovascular markers",
+        "lipoprotein(a) or ApoB markers",
+        "blood-pressure markers",
+        "vascular or thrombosis context"
+      ],
+      "questions": [
+        "What are the recent home or clinic blood-pressure readings and the full lipid panel, including LDL-C, HDL-C, triglycerides, and non-HDL-C?",
+        "Has Lp(a) or ApoB ever been measured, and is there a family history of early heart attack, stroke, aortic disease, or very high cholesterol?",
+        "Any exertional chest pressure, unusual shortness of breath, palpitations, fainting, leg swelling, or neurologic episodes?",
+        "What medications, nicotine exposure, sleep pattern, activity, and pregnancy-related or inflammatory conditions are clinically relevant?"
+      ],
+      "red_flags": [
+        "new or severe chest pressure",
+        "fainting or near-fainting during exertion",
+        "sudden shortness of breath",
+        "new one-sided weakness, facial droop, or trouble speaking"
+      ],
+      "confirmations": [
+        "repeat blood-pressure assessment when appropriate",
+        "standard lipid panel",
+        "one-time Lp(a) measurement and selective ApoB discussion when clinically appropriate",
+        "clinician-guided cardiovascular risk assessment rather than a SNP score"
+      ],
+      "sources": [
+        "aha_dyslipidemia_2026",
+        "aha_physical_activity_warning_signs",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "thyroid_autoimmune",
+      "trigger": [
+        "thyroid pathway markers",
+        "thyroid autoimmunity markers",
+        "DIO1/DIO2 context",
+        "thyroid symptoms or abnormal labs"
+      ],
+      "questions": [
+        "Have TSH, free T4, or thyroid-antibody results been measured, and what were the dates, units, and laboratory ranges?",
+        "Any persistent cold or heat intolerance, palpitations, tremor, bowel or weight change, neck swelling, hair/skin change, or menstrual change?",
+        "Are thyroid medication, biotin, iodine, selenium, or other supplements being used, and what are the exact products and timing?",
+        "Any personal or family history of autoimmune thyroid disease, thyroid nodules, radiation exposure, or postpartum thyroid symptoms?"
+      ],
+      "red_flags": [
+        "chest pain, fainting, or sustained rapid heartbeat",
+        "severe confusion or marked drowsiness",
+        "rapidly enlarging neck swelling or trouble breathing/swallowing",
+        "new severe symptoms during pregnancy or shortly after delivery"
+      ],
+      "confirmations": [
+        "TSH and free T4 interpreted by a clinician",
+        "thyroid antibodies or ultrasound when clinically indicated",
+        "medication and supplement timing review before interpreting discordant results",
+        "repeat or specialist evaluation when symptoms and labs do not agree"
+      ],
+      "sources": [
+        "niddk_thyroid_tests",
+        "lab_confirmation_required",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "sleep",
+      "trigger": [
+        "sleep or circadian markers",
+        "chronotype markers",
+        "sleep apnea airway panel",
+        "sleep-recovery concerns"
+      ],
+      "questions": [
+        "What are the usual sleep and wake times on workdays and free days, and how long does falling asleep or staying asleep take?",
+        "Any loud snoring, witnessed breathing pauses, gasping, morning headaches, unrefreshing sleep, or daytime sleepiness?",
+        "How do shift work, light exposure, caffeine, alcohol, medications, stress, pain, and cycle or hormone timing affect sleep?",
+        "Does sleepiness affect driving, operating equipment, school, work, or safety?"
+      ],
+      "red_flags": [
+        "near-miss or crash caused by sleepiness",
+        "repeated witnessed breathing pauses or choking during sleep",
+        "severe sleep loss with confusion or inability to function safely",
+        "chest pain or fainting associated with nighttime breathing symptoms"
+      ],
+      "confirmations": [
+        "sleep diary or wearable record used as context rather than diagnosis",
+        "validated sleep-apnea screening followed by clinician review",
+        "home sleep-apnea test or polysomnography when indicated",
+        "medication, substance, mood, pain, and thyroid review when sleep is persistently impaired"
+      ],
+      "sources": [
+        "nhlbi_sleep_apnea_diagnosis",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "pgx",
+      "trigger": [
+        "pharmacogenomics",
+        "CYP2D6/CYP2C19/CYP2C9 markers",
+        "HLA drug-safety markers",
+        "drug-response or adverse-effect question"
+      ],
+      "questions": [
+        "What exact medication, active ingredient, formulation, dose, indication, start date, and schedule are being considered or taken?",
+        "What benefit, side effect, allergy, treatment failure, or unusual sensitivity occurred, and when did it begin relative to the dose?",
+        "Which other prescriptions, over-the-counter products, supplements, alcohol, or smoking exposures could affect the medication?",
+        "Is there a complete clinical PGx result with a diplotype or phenotype, or only one or a few consumer-array SNPs?"
+      ],
+      "red_flags": [
+        "trouble breathing, facial swelling, or widespread blistering rash after a medication",
+        "unusual bleeding, severe sedation, confusion, or fainting",
+        "high fever or severe muscle symptoms after a medication",
+        "suspected overdose or rapidly worsening adverse effect"
+      ],
+      "confirmations": [
+        "clinical-grade PGx testing when a prescriber considers it relevant",
+        "complete diplotype, copy-number, and phenotype assessment where required",
+        "current drug label plus CPIC, FDA, or pharmacist review",
+        "do not start, stop, or change a medication from a consumer SNP result alone"
+      ],
+      "sources": [
+        "fda_pharmacogenetic_associations",
+        "fda_pharmacogenomic_biomarkers",
+        "cpic_guidelines",
+        "pharmgkb",
+        "clinical_confirmation_required"
+      ]
+    },
+    {
+      "id": "neuropsych",
+      "trigger": [
+        "neuropsych markers",
+        "attention or executive-function markers",
+        "mood or stress-response markers",
+        "sensory or neurodevelopmental context",
+        "emotion regulation, rejection sensitivity, or impulsivity context",
+        "dissociation or emotion-regulation symptom context"
+      ],
+      "questions": [
+        "Which attention, mood, anxiety, sleep, or sensory concerns are present; when did they begin; how often do they occur; and how do they affect daily life?",
+        "For attention concerns, were similar patterns present earlier in life and across settings such as school, home, work, or relationships? Records or observations from someone who knew you earlier can help a clinician assess the history.",
+        "For emotion-regulation concerns, are there rapid or intense shifts, rejection or abandonment triggers, impulsive urges, emptiness, shutdown, depersonalization, or derealization? Record duration, triggers, relationship and functional impact rather than treating a DNA marker as an explanation.",
+        "For mood or anxiety concerns, what is the duration and pattern, what changes the symptoms, and are there distinct episodes of unusually high energy or reduced need for sleep?",
+        "How do sleep quality, stress or trauma context, pain, medications, supplements, caffeine or other substances, cycle or hormone changes, and current medical conditions affect the symptoms?",
+        "What supports or treatments have helped or caused problems, and what goals would you like help with?"
+      ],
+      "red_flags": [
+        "suicidal thoughts or immediate safety concerns",
+        "new confusion, weakness, seizure, or severe neurologic change",
+        "several nights with little sleep plus unsafe behavior or loss of reality testing",
+        "rapidly worsening symptoms after starting or stopping a medication"
+      ],
+      "confirmations": [
+        "clinician-led history and appropriate standardized assessments; DNA markers do not establish psychiatric diagnoses",
+        "developmental, educational, work, and relationship context for attention concerns, including symptoms across settings",
+        "review of sleep, trauma or relationship context, thyroid and other relevant medical factors, medication effects, hormone or cycle timing, and substance use when indicated",
+        "shared treatment planning based on symptoms, history, preferences, and safety rather than a common SNP or inferred neurotransmitter or hormone level",
+        "urgent mental-health or neurologic care when red flags are present"
+      ],
+      "sources": [
+        "gwas_catalog",
+        "pgs_catalog",
+        "nimh_adhd_adults",
+        "nimh_depression",
+        "nimh_generalized_anxiety",
+        "hpo",
+        "phenotype_required",
+        "clinical_confirmation_required"
+      ]
+    },
+    {
+      "id": "connective_tissue",
+      "trigger": [
+        "connective-tissue markers",
+        "collagen or extracellular-matrix markers",
+        "joint hypermobility or injury history",
+        "aortic or skeletal family history"
+      ],
+      "questions": [
+        "Any joint hypermobility, recurrent sprains, dislocations, instability, chronic pain, or unusual recovery after injury?",
+        "Any unusually stretchy or fragile skin, abnormal scarring, easy bruising, hernias, pelvic-organ prolapse, or dental/bone fragility?",
+        "Any family history of aortic aneurysm/dissection, sudden unexplained death, severe eye findings, or a diagnosed connective-tissue disorder?",
+        "Which findings are clinician-observed versus self-described, and have imaging or prior genetic reports been reviewed?"
+      ],
+      "red_flags": [
+        "sudden severe chest, back, or abdominal pain",
+        "fainting with exertion or new neurologic symptoms",
+        "acute limb numbness or loss of circulation after a dislocation",
+        "rapidly progressive weakness or breathing difficulty"
+      ],
+      "confirmations": [
+        "physical examination using an appropriate hypermobility or connective-tissue assessment",
+        "echocardiography or vascular imaging when clinically indicated",
+        "clinical genetics review for syndromic features or family history",
+        "targeted clinical sequencing rather than common SNP interpretation when a disorder is suspected"
+      ],
+      "sources": [
+        "clingen",
+        "genereviews",
+        "hpo",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "core",
+      "trigger": [
+        "core markers",
+        "caffeine or alcohol response markers",
+        "HFE iron markers",
+        "MTHFR or folate context"
+      ],
+      "questions": [
+        "Which observed traits or symptoms are you trying to understand: caffeine response, alcohol flushing, lactose digestion, iron-related symptoms, folate use, or something else?",
+        "What are the exact exposures, amounts, timing, and repeatable responses, and do they occur every time or only under certain conditions?",
+        "Any family history of iron overload, liver disease, unusual alcohol reactions, anemia, or a clinician-documented nutrient problem?",
+        "What medications, supplements, diet pattern, pregnancy possibility, or medical conditions could change the interpretation?"
+      ],
+      "red_flags": [
+        "jaundice, dark urine, or severe abdominal swelling",
+        "fainting, trouble breathing, or swelling after a food or medication exposure",
+        "severe confusion or loss of coordination after alcohol or another exposure",
+        "rapidly worsening symptoms with abnormal laboratory results"
+      ],
+      "confirmations": [
+        "ferritin and transferrin saturation when iron overload is a concern",
+        "CBC, targeted nutrient testing, or clinician review when symptoms warrant",
+        "exposure and symptom log with amount and timing",
+        "food, supplement, and medication label review rather than genotype-only avoidance"
+      ],
+      "sources": [
+        "gene_reviews_hemochromatosis",
+        "nih_caffeine_general_context",
+        "cdc_mthfr_folic_acid",
+        "phenotype_required",
+        "lab_confirmation_required"
+      ]
+    },
+    {
+      "id": "nutrients",
+      "trigger": [
+        "nutrient or methylation markers",
+        "MTHFR/folate context",
+        "B12, iron, vitamin D, or mineral markers",
+        "supplement question"
+      ],
+      "questions": [
+        "What is the current diet pattern, restriction, appetite, absorption history, and reason for considering a nutrient or supplement?",
+        "Which recent lab results are available, with dates, units, reference ranges, and relevant symptoms?",
+        "What exact supplement or fortified product, active ingredient, dose, serving size, and schedule is being used or considered?",
+        "Any kidney or liver disease, pregnancy or lactation, thyroid treatment, anticoagulant, neurologic symptom, allergy, or medication interaction concern?"
+      ],
+      "red_flags": [
+        "severe weakness, fainting, confusion, or shortness of breath",
+        "persistent vomiting, dehydration, or inability to keep food or medication down",
+        "new neurologic symptoms or rapidly worsening neuropathy",
+        "suspected supplement toxicity or a serious allergic reaction"
+      ],
+      "confirmations": [
+        "clinician-ordered laboratory testing matched to the symptom or question",
+        "dietitian or clinician review of diet, absorption, life stage, and medical history",
+        "exact product label and total intake from all sources",
+        "food-first and reversible changes; do not use a common SNP to choose a megadose or restrictive diet"
+      ],
+      "sources": [
+        "nih_ods_supplements",
+        "user_declared_values_required",
+        "lab_confirmation_required",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "cancer_confirmation_only",
+      "trigger": [
+        "cancer-confirmation markers",
+        "BRCA or Lynch context",
+        "pathogenic or likely-pathogenic report",
+        "personal or family cancer history"
+      ],
+      "questions": [
+        "What exact clinical report, laboratory, genome build, variant nomenclature, and classification are available, and was the result from a validated clinical test?",
+        "What personal cancer history, diagnosis age, tumor pathology, prior treatments, and screening history are relevant?",
+        "Which relatives had cancer, at what ages, and on which side of the family?",
+        "Has a genetic counselor or specialist reviewed whether the test covered deletions, duplications, phasing, and other clinically important variants?"
+      ],
+      "red_flags": [
+        "new unexplained lump or mass",
+        "persistent unusual bleeding or a non-healing lesion",
+        "unintentional weight loss with progressive symptoms",
+        "urgent symptoms related to a known cancer or treatment complication"
+      ],
+      "confirmations": [
+        "clinical-grade germline testing or confirmatory laboratory testing",
+        "genetic-counselor review of the full report, coverage, and family history",
+        "pathology or tumor-testing review when relevant",
+        "screening and preventive-care plan from the appropriate clinician"
+      ],
+      "sources": [
+        "clingen",
+        "clinvar",
+        "genereviews",
+        "clinical_confirmation_required",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "dental_oral_health",
+      "trigger": [
+        "dental or oral-health markers",
+        "enamel or dentin markers",
+        "periodontal markers",
+        "dry mouth or oral-lesion concern"
+      ],
+      "questions": [
+        "How often do cavities, enamel or dentin problems, gum bleeding, infections, tooth sensitivity, jaw symptoms, or tooth loss occur?",
+        "Any persistent dry mouth, mouth sores, altered taste, medication-related dryness, tobacco or vaping, alcohol, or frequent sugar/acid exposure?",
+        "What did the last dental examination, periodontal measurements, radiographs, or treatment plan show?",
+        "Any family history of unusual tooth development, severe early periodontal disease, oral cancer, or craniofacial disorder?"
+      ],
+      "red_flags": [
+        "facial or neck swelling with fever",
+        "trouble breathing, swallowing, or opening the mouth",
+        "uncontrolled oral bleeding",
+        "a mouth sore, lump, or area of unusual bleeding that does not heal"
+      ],
+      "confirmations": [
+        "routine dental examination and radiographs when indicated",
+        "periodontal examination and professional cleaning when appropriate",
+        "medication and dry-mouth review with a dentist or clinician",
+        "oral-lesion evaluation rather than a DNA-based cancer conclusion"
+      ],
+      "sources": [
+        "nidcr_oral_hygiene",
+        "nidcr_dry_mouth",
+        "cdc_oral_cancer",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "longevity_aging_resilience",
+      "trigger": [
+        "longevity or aging markers",
+        "resilience or recovery markers",
+        "inflammation or frailty context",
+        "healthy-aging question"
+      ],
+      "questions": [
+        "What is the practical goal: maintaining mobility, cognitive function, cardiovascular health, metabolic health, independence, or recovery?",
+        "What are the current activity, sleep, nutrition, tobacco/alcohol, blood-pressure, glucose, lipid, and preventive-care patterns?",
+        "Any falls, frailty, loss of strength, memory change, persistent fatigue, mood change, or reduced ability to perform daily activities?",
+        "What family history, medications, chronic conditions, or social factors should shape a realistic and accessible plan?"
+      ],
+      "red_flags": [
+        "new chest pain, fainting, or severe shortness of breath",
+        "rapid unexplained loss of strength, weight, or function",
+        "new confusion, one-sided weakness, or repeated falls",
+        "inability to safely complete essential daily activities"
+      ],
+      "confirmations": [
+        "routine preventive-care and age-appropriate screening review",
+        "blood pressure, glucose, lipid, kidney, and other targeted labs when indicated",
+        "functional assessment, strength or mobility evaluation, and fall-risk review",
+        "clinician-guided goals; no lifespan or biological-age estimate from common SNPs alone"
+      ],
+      "sources": [
+        "gwas_catalog",
+        "hpo",
+        "phenotype_required",
+        "clinical_confirmation_required"
+      ]
+    },
+    {
+      "id": "pregnancy_response_history",
+      "trigger": [
+        "pregnancy response",
+        "pregnancy nausea",
+        "hyperemesis",
+        "gestational diabetes",
+        "preeclampsia",
+        "gestational hypertension",
+        "postpartum depression",
+        "perinatal mood",
+        "postpartum psychosis"
+      ],
+      "questions": [
+        "Only if the person wants to share: what happened in each prior pregnancy, and at what gestational or postpartum timing? Keep each pregnancy separate; absence of a recorded symptom is not a negative history.",
+        "Was nausea/vomiting mild, persistent, or diagnosed as hyperemesis? Were fluids or food hard to keep down, was there weight loss/dehydration, urgent care, IV fluids, or hospitalization?",
+        "Was gestational diabetes diagnosed by prenatal testing? What were the screening/diagnostic results, treatment, and postpartum glucose follow-up?",
+        "Was gestational hypertension or preeclampsia diagnosed? Include onset, blood-pressure readings, urine/protein or other labs, severity, delivery timing, and postpartum blood pressure follow-up if known.",
+        "Were depression, anxiety, panic, intrusive thoughts, mania/hypomania, psychosis, or severe sleep disruption present during pregnancy or after birth? What screening and clinician assessment occurred, and what support felt helpful?",
+        "Which current medications, supplements, sleep changes, medical conditions, pregnancy stage, postpartum timing, feeding context, or care barriers may affect symptoms? Do not infer medication safety from DNA."
+      ],
+      "red_flags": [
+        "inability to keep fluids down, very little or dark urine, fainting, confusion, or persistent vomiting",
+        "severe or persistent headache, vision changes, upper abdominal/shoulder pain, shortness of breath, sudden face/hand swelling, or severe blood pressure elevation during or after pregnancy",
+        "suicidal thoughts, thoughts of harming someone, hallucinations, delusions, severe confusion, or markedly reduced need for sleep with escalating energy after birth"
+      ],
+      "confirmations": [
+        "obstetric assessment and measured hydration/weight/laboratory findings when vomiting is severe",
+        "standard prenatal glucose screening and follow-up after gestational diabetes",
+        "measured blood pressure and clinician-directed urine/blood tests for hypertensive symptoms",
+        "validated perinatal depression/anxiety screening plus clinical bipolar/psychosis assessment when indicated",
+        "review of prior pregnancy and postpartum medical records if the person consents"
+      ],
+      "sources": [
+        "acog_morning_sickness",
+        "acog_gestational_diabetes",
+        "acog_preeclampsia_hypertension",
+        "acog_perinatal_mental_health_screening",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "infectious_host_response",
+      "trigger": [
+        "Epstein-Barr virus (EBV)",
+        "mononucleosis",
+        "suspected EBV reactivation",
+        "unusually severe or persistent viral illness"
+      ],
+      "questions": [
+        "What was the clinical question: possible recent EBV infection, past exposure, persistent symptoms, a high viral-load result, or a diagnosed EBV-associated complication? These are different questions.",
+        "If available, what did the exact EBV laboratory report show for VCA IgM, VCA IgG, EBNA, EA, or quantitative PCR, and when was it collected relative to symptoms? High antibody levels alone do not prove active infection or reactivation.",
+        "Were symptoms and diagnosis confirmed by a clinician? Include duration, fever, swollen lymph nodes, sore throat, fatigue, liver/spleen findings, blood counts, and liver tests when known.",
+        "Has there been transplant or immunosuppressive treatment, known immune deficiency, recurrent severe infections, unusual lymphoproliferation, or a family history of severe infection? Share only if relevant and comfortable.",
+        "Any neurologic symptoms or clinician-diagnosed autoimmune condition? EBV association with MS and other diseases does not mean EBV or a human genetic marker diagnoses them."
+      ],
+      "red_flags": [
+        "difficulty breathing or swallowing, inability to maintain hydration, fainting, severe abdominal pain, jaundice, or rapidly worsening illness",
+        "persistent high fever, unusual bruising/bleeding, confusion, severe weakness, or worsening symptoms in an immunocompromised person",
+        "new vision loss, focal weakness, loss of coordination, or other acute neurologic changes"
+      ],
+      "confirmations": [
+        "clinician-directed EBV serology interpreted by illness timing",
+        "CBC and liver tests when clinically indicated",
+        "quantitative EBV PCR only when the clinical context warrants it, interpreted by the treating team",
+        "infectious-disease, hematology, immunology, or neurology review for severe, persistent, or complicated presentations",
+        "clinical-grade sequencing and genetic counseling only when phenotype/family history suggests an inborn error of immunity"
+      ],
+      "sources": [
+        "cdc_ebv_lab_testing",
+        "ebv_host_control_gwas_2026",
+        "ebv_ms_longitudinal_2022",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "congenital_conditions",
+      "trigger": [
+        "congenital disorder or anomaly",
+        "birth defect",
+        "family history of genetic condition",
+        "carrier screening",
+        "prenatal genetic screening or diagnosis"
+      ],
+      "questions": [
+        "Is the question about a condition diagnosed in the person, a family member, a known carrier result, a current pregnancy, or general family planning? Do not infer any of these from DNA.",
+        "What exact diagnosis and clinical laboratory report exist, including variant nomenclature, genome build, classification, test method, and whether deletions/duplications or chromosome changes were assessed?",
+        "What relevant family history is known across both sides of the family: affected relatives, specific diagnosis, age at onset, pregnancy losses, congenital anomalies, developmental differences, or known familial variants? Share only what is relevant and consented.",
+        "For pregnancy planning, has clinical carrier screening been offered and, if a carrier variant is found, has partner testing/genetic counseling been discussed? A consumer SNP file is not a comprehensive carrier screen.",
+        "If a pregnancy is current, which clinician-directed screening or diagnostic tests were offered or completed? Screening estimates chance; diagnostic testing and fetal imaging answer different questions."
+      ],
+      "red_flags": [
+        "a clinician-identified fetal structural anomaly or abnormal prenatal screening result awaiting follow-up",
+        "a child with multiple congenital anomalies, unexplained developmental delay/intellectual disability, or a suspected rare genetic syndrome",
+        "a confirmed pathogenic/likely pathogenic result or strong family history needing clinical confirmation or time-sensitive reproductive counseling"
+      ],
+      "confirmations": [
+        "review of the original medical and laboratory records",
+        "clinical genetics or genetic-counselor assessment of personal and three-generation family history",
+        "condition-specific clinical testing selected by the genetics/obstetric team (for example, carrier testing, chromosomal testing, targeted sequencing, microarray, or exome/genome sequencing)",
+        "standard prenatal screening, diagnostic testing, ultrasound, and newborn screening as clinically appropriate"
+      ],
+      "sources": [
+        "cdc_genetic_testing",
+        "medlineplus_dtc_results",
+        "acmg_carrier_screening_2021",
+        "acog_carrier_screening",
+        "acog_current_prenatal_testing",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "blood_groups_transfusion",
+      "trigger": [
+        "blood group marker context",
+        "known red-cell antigen or antibody result",
+        "transfusion history or compatibility question",
+        "pregnancy-related red-cell antibody question"
+      ],
+      "questions": [
+        "Is the question about a laboratory-confirmed blood group, a prior transfusion, a known red-cell antibody, a transfusion reaction, or another clinical concern? Consumer-array markers do not establish blood type or transfusion compatibility.",
+        "If transfusions are relevant, has a blood bank documented prior red-cell antibodies, reactions, or special matching needs? Use the actual blood-bank record rather than inferring these from DNA.",
+        "If pregnancy is relevant and the person wants to discuss it, were routine red-cell antibody screens or clinically significant antibodies documented? Do not infer pregnancy, anatomy, or pregnancy history from genotype."
+      ],
+      "red_flags": [
+        "shortness of breath, chest or back pain, fever, chills, fainting, hives, or dark urine during or soon after a transfusion",
+        "severe bleeding or a clinician-reported serious transfusion reaction"
+      ],
+      "confirmations": [
+        "clinical ABO and RhD typing with the laboratory's required confirmation",
+        "blood-bank antibody screen and compatibility testing before transfusion",
+        "review of documented red-cell antibodies and prior transfusion reactions",
+        "validated blood-group genotyping only when selected and interpreted by a transfusion service"
+      ],
+      "sources": [
+        "isbt_blood_group_database",
+        "hrsa_blood_type_determination",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "hematology",
+      "trigger": [
+        "hemoglobinopathy or inherited blood-disorder marker context",
+        "anemia, abnormal blood counts, bleeding, or clotting question",
+        "known hematology diagnosis or family history"
+      ],
+      "questions": [
+        "Is there a diagnosed blood condition or a measured abnormality such as anemia, hemolysis, low platelets, unusual bleeding, or a blood clot? What did the actual laboratory or clinical report say and when?",
+        "If hemoglobinopathy is relevant, has hemoglobin analysis (such as HPLC or electrophoresis) or clinical genetic testing been performed? One consumer-array variant cannot define the complete hemoglobin genotype.",
+        "Are iron studies, medications, recent illness, pregnancy, bleeding history, or family history relevant to interpreting a blood-count result? Do not assume iron deficiency or iron overload from a common SNP."
+      ],
+      "red_flags": [
+        "uncontrolled bleeding, fainting, severe shortness of breath, or chest pain",
+        "new one-sided weakness, trouble speaking, sudden severe headache, or another possible acute clot or stroke symptom",
+        "rapidly worsening pallor, jaundice, dark urine, or severe weakness with a known blood disorder"
+      ],
+      "confirmations": [
+        "clinician review of the actual CBC and relevant reticulocyte, hemolysis, iron, or coagulation studies",
+        "hemoglobin analysis and condition-specific clinical sequencing or copy-number testing when indicated",
+        "hematology or genetic-counselor review guided by the confirmed phenotype and family history"
+      ],
+      "sources": [
+        "gene_reviews_sickle_cell_disease",
+        "nih_ods_iron",
+        "clinical_confirmation_required",
+        "phenotype_required"
+      ]
+    }
+  ]
+}

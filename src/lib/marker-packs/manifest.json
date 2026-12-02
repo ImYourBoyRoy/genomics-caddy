@@ -155,6 +155,20 @@
       "requires_clinical_confirmation": false
     },
     {
+      "id": "blood_groups_transfusion",
+      "label": "Blood Groups & Transfusion",
+      "description": "Selected B-associated ABO exon-7 SNPs, A2/O2-associated sequence components, and O1/A2 deletion loci (the indels are listed but not scoreable), plus Duffy, Kell, Kidd, three GYPA M/N-family sequence components, GYPB S/s, one RHCE E/e-associated SNP clue, and a listed but unevaluated RHCE C/c site. It does not infer a complete ABO/RhD type or clinical RhCE phenotype, and no marker establishes transfusion compatibility. The ISBT catalogue contains 49 systems; this pack covers a selected subset. Related markers remain canonical in Hematology, Cardiovascular, PGx, Nutrients, and Digestive/Gut packs.",
+      "default_enabled": true,
+      "requires_clinical_confirmation": true
+    },
+    {
+      "id": "hematology",
+      "label": "Hematology & Blood Disorders",
+      "description": "Selected HBB HbS/HbC/HbE sequence clues and clinical hemoglobinopathy testing limits, cross-linked to blood-group, thrombosis, G6PD, iron, nutrient, reproductive, and hereditary-cancer content in their existing packs. Consumer arrays do not screen for or rule out blood disorders.",
+      "default_enabled": true,
+      "requires_clinical_confirmation": true
+    },
+    {
       "id": "research_found",
       "label": "Research Found (Vector Discoveries)",
       "description": "Auto-grown from vector research drafts. Hypothesis-grade candidates only — review alleles and evidence before treating as curated. Never merges into other packs.",

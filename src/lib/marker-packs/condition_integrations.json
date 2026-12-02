@@ -1,15 +1,15 @@
 {
   "name": "condition_integrations",
-  "version": "1.5.0",
-  "last_updated": "2026-11-22",
-  "purpose": "Condition-level evidence groupings for displaying matched DNA indicators as potential health patterns without converting marker counts into probabilities or diagnoses.",
+  "version": "1.7.3",
+  "last_updated": "2026-12-01",
+  "purpose": "Curated condition-related groupings that connect matched findings to clinical routes. Panel counts are coverage metadata only, not calibrated disease-risk estimates or diagnoses.",
   "policy": {
     "counting": "Count unique curated marker IDs with a verified call and a non-zero reported effect. Cross-pack copies of one rsID count once within a condition.",
     "denominator": "The denominator is the number of indicator IDs curated for the condition, not a disease probability denominator.",
     "prs": "This app does not calculate PRS values. GWAS Catalog rows are population locus–trait associations, and PGS Catalog entries are model metadata rather than personal results. Any future score requires model-specific validation, ancestry-aware performance review, source-build and allele harmonization, and adequate genotype coverage.",
     "diagnostic_language": "A clinical-variant route may be shown when a marker is explicitly authored as clinically actionable, but a consumer-array call remains unconfirmed until an appropriate clinical test verifies it.",
     "symptom_context": "A condition may link a separate symptom_context_resource for named potential symptom patterns and comparison prompts. Those patterns are phenotype context to compare with lived experience, not evidence that current symptoms are present.",
-    "cross_condition_links": "A cross_condition_link is sourced clinical navigation context attached to a matched condition route. It does not add marker IDs, alter condition counts, transfer risk to another condition, or establish any related diagnosis; follow its explicit clinical-confirmation and applicability language.",
+    "cross_condition_links": "A cross_condition_link is sourced context, not evidence of a match in a related condition. On research_context routes, links describe population-level genetic correlations and may be included only when the user explicitly asks for general information; they must remain non-personal. On other routes, links are clinical navigation only. Links do not add marker IDs, change counts, transfer risk, or establish another diagnosis; preserve the source-specific phenotype, population, and confirmation limits.",
     "coverage_gaps": [
       {
         "id": "pots",
@@ -46,53 +46,23 @@
   "conditions": [
     {
       "id": "pmdd_steroid_sensitivity",
-      "label": "PMDD-related steroid sensitivity",
+      "label": "PMDD candidate-locus research context",
       "category": "reproductive_and_hormone",
       "signal_type": "research_context",
       "diagnostic_capability": "clinical_evaluation_required",
-      "max_relative_signal": "moderate",
+      "max_relative_signal": "limited",
       "marker_ids": [
-        "rs2234693",
-        "rs9340799",
-        "rs4986938",
-        "rs1256049",
-        "rs1042838",
-        "rs10895068",
-        "rs8079626"
+        "rs3003917",
+        "rs3020314",
+        "rs3020377",
+        "rs1884051"
       ],
-      "plain_meaning": "This group reflects research on how the brain and body respond to normal ovarian-steroid changes, together with emerging population research on premenstrual symptoms and shared PMD/postpartum-depression loci. The recent premenstrual-symptom GWAS phenotype is not equivalent to prospectively diagnosed PMDD. These markers do not indicate current hormone levels or individual PMDD/postpartum-depression risk.",
+      "plain_meaning": "A small prospective case-control candidate-gene study (91 PMDD cases and 56 controls) reported preliminary group differences at four ESR1 intron-4 loci, conditional on COMT genotype. These loci do not form a validated personal PMDD score, do not measure hormone levels, and cannot establish a diagnosis or symptom direction. This is population research context only, not an individual diagnosis or prediction.",
       "clinical_route": "Compare daily symptoms across at least two cycles with a clinician's PMDD evaluation.",
       "sources": [
+        "pmdd_esr1_candidate_2007",
         "pmdd_review",
-        "premenstrual_symptoms_gwas_2026",
-        "premenstrual_postpartum_shared_gwas_2026",
-        "acog_premenstrual_disorders",
-        "womenshealth_pmdd"
-      ]
-    },
-    {
-      "id": "eds_spectrum_connective_tissue",
-      "label": "EDS-spectrum connective-tissue pattern",
-      "category": "connective_tissue",
-      "signal_type": "susceptibility_context",
-      "diagnostic_capability": "clinical_evaluation_required",
-      "max_relative_signal": "moderate",
-      "marker_ids": [
-        "rs1800012",
-        "rs12722",
-        "rs1800255",
-        "rs143383",
-        "rs3025058",
-        "rs970547",
-        "rs13946",
-        "rs2104772"
-      ],
-      "plain_meaning": "Several common collagen, tendon, and connective-tissue markers align with a hypermobility or tissue-laxity discussion; common markers do not identify hEDS or an EDS subtype.",
-      "clinical_route": "If symptoms fit, review Beighton score, instability, skin features, injury history, and family history with a clinician.",
-      "sources": [
-        "genereviews",
-        "clingen",
-        "hpo"
+        "acog_premenstrual_disorders"
       ]
     },
     {
@@ -114,7 +84,7 @@
         "rs11708067",
         "rs340874"
       ],
-      "plain_meaning": "Multiple common glucose and insulin markers align with research on type 2 diabetes susceptibility; fasting glucose and HbA1c show what is happening now.",
+      "plain_meaning": "Each matched glucose or insulin marker is shown with its study direction when established. This unweighted group is not a personal type 2 diabetes risk estimate; fasting glucose and HbA1c measure current glycemia.",
       "clinical_route": "Review HbA1c, fasting glucose, blood pressure, waist or weight trend, and family history.",
       "sources": [
         "gwas_catalog",
@@ -136,7 +106,7 @@
         "rs7498665",
         "rs10913469"
       ],
-      "plain_meaning": "This pattern points to research on appetite, satiety, and energy regulation; it can help tailor experiments around meals, sleep, and activity without defining body size or behavior.",
+      "plain_meaning": "Each matched appetite or energy-regulation marker is shown with its measured outcome and direction when established. This group does not measure hunger or predict an individual's weight; use observed appetite, sleep, medicines, and weight history to guide care.",
       "clinical_route": "Use current appetite, sleep, weight trend, medications, and eating-pattern context to choose practical experiments.",
       "sources": [
         "gwas_catalog"
@@ -160,7 +130,7 @@
         "rs3771166",
         "rs3939286"
       ],
-      "plain_meaning": "These immune and airway markers can raise the plausibility of allergic rhinitis, eczema, asthma, or IgE-related sensitivity when the symptoms and exposures fit.",
+      "plain_meaning": "Allergy-related directions are specific to the matched variant and studied outcome and are shown on each marker finding when established. This group does not show current IgE or diagnose allergic rhinitis, eczema, or asthma; symptoms and exposures determine clinical relevance.",
       "clinical_route": "Match the pattern to repeatable symptoms and exposures; allergy or asthma testing can clarify a real-world trigger.",
       "sources": [
         "gwas_catalog",
@@ -180,7 +150,7 @@
         "rs2066847",
         "rs2241880"
       ],
-      "plain_meaning": "These immune and barrier markers are associated with Crohn disease or ulcerative-colitis research; they matter most when persistent bowel symptoms or inflammation are present.",
+      "plain_meaning": "Crohn and ulcerative-colitis associations are variant- and disease-specific; each matched marker finding states its study direction when established. This group does not combine loci into a personal risk estimate or diagnose inflammatory bowel disease; persistent symptoms need clinical evaluation.",
       "clinical_route": "If symptoms fit, discuss CBC, CRP, fecal calprotectin, and gastroenterology evaluation.",
       "sources": [
         "gwas_catalog",
@@ -204,7 +174,7 @@
         "rs4379368",
         "rs13208321"
       ],
-      "plain_meaning": "This pattern points to migraine and sensory-processing research, especially around trigger sensitivity; it does not predict when a migraine will occur.",
+      "plain_meaning": "Each matched migraine or sensory marker is shown with its studied outcome and direction when established. This group does not estimate personal migraine risk or predict attack timing or severity.",
       "clinical_route": "Track headache timing, sleep, meals, hydration, cycle timing, sensory triggers, and medication response.",
       "sources": [
         "gwas_catalog",
@@ -223,7 +193,7 @@
         "rs1990760",
         "rs965513"
       ],
-      "plain_meaning": "These immune and thyroid-region markers can support a family-history or symptom-based discussion of autoimmune thyroid disease; they do not show current thyroid function.",
+      "plain_meaning": "Direction and evidence for each matched immune or thyroid-region variant appear on its individual finding when established. This group does not diagnose autoimmune thyroid disease or show current thyroid function; TSH, free T4, antibodies, symptoms, and clinical history assess current status.",
       "clinical_route": "Review TSH, free T4, and thyroid antibodies when symptoms or family history make it relevant.",
       "sources": [
         "gwas_catalog",
@@ -247,6 +217,23 @@
         "pgs_catalog",
         "nimh_depression",
         "hpo"
+      ],
+      "cross_condition_links": [
+        {
+          "id": "depression_population_genetic_overlap_2026",
+          "label": "Population genetic overlap with bipolar disorder, borderline personality disorder, and ADHD",
+          "summary": "Large psychiatric GWASs report genetic correlations among depression, bipolar disorder, borderline personality disorder, and ADHD, with results depending on cohort, phenotype definition, and ascertainment. A shared population correlation is not a personal disease result, does not imply that one person has multiple conditions, and is not calculated from isolated consumer-array loci.",
+          "related_condition_ids": [
+            "bipolar_spectrum_research_context",
+            "bpd_symptom_research_context",
+            "adhd_attention_research_context"
+          ],
+          "sources": [
+            "bpd_gwas_2026",
+            "bipolar_gwas_2025",
+            "bipolar_genetics_review_2026"
+          ]
+        }
       ]
     },
     {
@@ -285,6 +272,23 @@
         "pgs_catalog",
         "nimh_adhd_adults",
         "hpo"
+      ],
+      "cross_condition_links": [
+        {
+          "id": "adhd_population_genetic_overlap_2026",
+          "label": "Population genetic overlap with bipolar disorder, borderline personality disorder, and depression",
+          "summary": "Large psychiatric GWASs report genetic correlations among ADHD, bipolar disorder, borderline personality disorder, and depression, with results depending on cohort, phenotype definition, and ascertainment. A shared population correlation is not a personal disease result, does not imply that one person has multiple conditions, and is not calculated from isolated consumer-array loci.",
+          "related_condition_ids": [
+            "bipolar_spectrum_research_context",
+            "bpd_symptom_research_context",
+            "depression_vulnerability_research_context"
+          ],
+          "sources": [
+            "bpd_gwas_2026",
+            "bipolar_gwas_2025",
+            "bipolar_genetics_review_2026"
+          ]
+        }
       ]
     },
     {
@@ -298,13 +302,33 @@
         "rs1006737",
         "rs10994336"
       ],
-      "plain_meaning": "Bipolar disorder is highly polygenic. Large 2025 multi-ancestry research identified hundreds of associated loci and synaptic, calcium, dopamine, and GABA-related biology, while genetic correlations vary by case ascertainment and subtype. The few common loci displayed here are selected research examples only; they do not form a validated personal score or identify bipolar disorder.",
+      "plain_meaning": "Bipolar disorder is highly polygenic. Large genome-wide association studies (GWAS) identify many population-level loci, but the common examples retained here are not a validated personal risk model and cannot diagnose bipolar disorder or predict an individual’s symptoms. A 2026 All of Us analysis found modest, ancestry-dependent PRS performance in its cohort; those study estimates are not an individual probability or a score this app calculates.",
       "clinical_route": "Use longitudinal mood episodes, sleep and energy changes, duration, functioning, medication/substance history, and medical context in a clinician-led evaluation. Do not infer mania, bipolar subtype, or treatment from DNA.",
       "sources": [
         "bipolar_gwas_2025",
+        "bipolar_gwas_transancestry_2026",
+        "bipolar_gwas_transancestry_correction_2026",
         "gwas_catalog",
         "pgs_catalog",
-        "hpo"
+        "hpo",
+        "bipolar_genetics_review_2026",
+        "bipolar_prs_allofus_2026"
+      ],
+      "cross_condition_links": [
+        {
+          "id": "bipolar_population_genetic_correlations_2025",
+          "label": "Population genetic overlap with borderline personality disorder, depression, and ADHD",
+          "summary": "A multi-ancestry bipolar GWAS reported genome-wide genetic correlations with major depression, PTSD, ADHD, and borderline personality disorder; correlation patterns differed by bipolar subtype and how cases were ascertained. These are population-level relationships, not evidence of comorbidity or an individual risk estimate from the common loci shown here.",
+          "related_condition_ids": [
+            "bpd_symptom_research_context",
+            "depression_vulnerability_research_context",
+            "adhd_attention_research_context"
+          ],
+          "sources": [
+            "bipolar_gwas_2025",
+            "bipolar_genetics_review_2026"
+          ]
+        }
       ]
     },
     {
@@ -328,7 +352,7 @@
         "rs5944622"
       ],
       "symptom_context_resource": "bpd_symptom_context",
-      "plain_meaning": "Your matched loci and pathway context may be relevant to experiencing symptom patterns studied in BPD research, but the 2026 BPD GWAS is population-level evidence in a highly complex research literature. These findings do not predict anger, reactivity, personality, current neurochemistry, or BPD and do not create a BPD score.",
+      "plain_meaning": "The 2026 European-ancestry GWAS included 12,339 BPD cases and 1,041,717 controls and reported 11 population-level loci. Its strongest positive genetic correlations were with PTSD, depression, ADHD, antisocial behavior, and measures of suicide/self-harm. These are population findings, not evidence that a person has BPD or a related condition. Lead-locus overlap is not an individual score and cannot predict anger, reactivity, personality, neurochemistry, or behavior.",
       "clinical_route": "Use the person’s own account of symptom onset, duration, triggers, relationships, sleep, stress or trauma, medications/substances, cycle timing, and functional impact. Consider overlapping and medical explanations with a clinician; seek urgent local help for immediate danger, self-harm or suicidal thoughts, or loss of reality testing.",
       "sources": [
         "bpd_gwas_2026",
@@ -338,6 +362,21 @@
         "bpd_sexuality_2024",
         "bpd_oxytocin_review_2024",
         "apa_sexual_minority_guidance"
+      ],
+      "cross_condition_links": [
+        {
+          "id": "bpd_population_genetic_correlations_2026",
+          "label": "Population genetic correlations with bipolar disorder, depression, and ADHD",
+          "summary": "A 2026 European-ancestry BPD GWAS reported positive genome-wide genetic correlations with bipolar disorder, major depression, and ADHD, alongside other traits. This is correlation across populations, not evidence that a person has any related diagnosis; it does not link an individual DNA match or predict symptoms, and the app does not calculate a BPD polygenic score.",
+          "related_condition_ids": [
+            "bipolar_spectrum_research_context",
+            "depression_vulnerability_research_context",
+            "adhd_attention_research_context"
+          ],
+          "sources": [
+            "bpd_gwas_2026"
+          ]
+        }
       ]
     },
     {
@@ -356,7 +395,7 @@
         "rs80359550",
         "rs28897696"
       ],
-      "plain_meaning": "This route covers clinically important BRCA1, BRCA2, and PALB2 findings. A confirmed pathogenic or likely pathogenic clinical result can establish an inherited cancer-predisposition finding; a consumer-array observation cannot confirm it. Cancer implications depend on the specific gene and variant, age, personal and family history, and relevant tissues.",
+      "plain_meaning": "A clinically confirmed pathogenic BRCA1, BRCA2, or PALB2 variant indicates increased inherited cancer predisposition. A consumer-array observation cannot confirm the variant, and the specific gene, variant, age, personal and family history, and relevant tissues determine the implications.",
       "clinical_route": "Discuss validated clinical genetic testing and genetic counseling, especially with a personal or family history of breast, ovarian, pancreatic, or prostate cancer.",
       "cross_condition_links": [
         {
@@ -391,7 +430,7 @@
         "PANEL_MSH6_PATHOGENIC_VARIANTS",
         "PANEL_PMS2_PATHOGENIC_VARIANTS"
       ],
-      "plain_meaning": "This route covers the main Lynch-syndrome mismatch-repair genes. A confirmed pathogenic or likely pathogenic clinical result can establish the inherited syndrome; a consumer-array observation cannot confirm it.",
+      "plain_meaning": "A clinically confirmed pathogenic mismatch-repair variant indicates increased inherited Lynch-syndrome cancer predisposition. A consumer-array observation cannot confirm the variant; the exact gene, variant, personal and family history, and clinical findings determine care.",
       "clinical_route": "Discuss validated clinical genetic testing and genetic counseling when personal or family history suggests colorectal, endometrial, ovarian, urinary-tract, or related cancers.",
       "sources": [
         "clinvar",
@@ -412,7 +451,7 @@
         "rs3803662",
         "rs889312"
       ],
-      "plain_meaning": "These common variants are part of breast-cancer association research, but this is not a complete or calibrated risk score and does not replace routine screening or family-history assessment.",
+      "plain_meaning": "Each matched breast-cancer variant is shown with its study-specific direction when established. This small, unweighted set is not a complete or calibrated personal risk score and does not replace screening or family-history assessment.",
       "clinical_route": "Review age, family history, ancestry, prior biopsies, and the screening plan with a clinician; use a validated risk model when appropriate.",
       "sources": [
         "gwas_catalog",
@@ -431,7 +470,7 @@
         "rs138213197",
         "rs10993994"
       ],
-      "plain_meaning": "These markers are associated with prostate-cancer susceptibility research. They do not diagnose cancer or determine whether screening or treatment is needed on their own.",
+      "plain_meaning": "Each matched prostate-cancer marker is shown with its variant-specific direction and evidence when established. The listed common locus, rare variant, and unscored polygenic placeholder are not combined into a calibrated personal risk estimate and do not diagnose cancer or set screening or treatment.",
       "clinical_route": "Review age, family history, ancestry, urinary symptoms, and the appropriate screening discussion with a clinician.",
       "sources": [
         "gwas_catalog",
@@ -449,7 +488,7 @@
         "PRS_COLORECTAL_CANCER_MULTI_VARIANT",
         "rs6983267"
       ],
-      "plain_meaning": "These common variants are part of colorectal-cancer association research. The small set shown here is not a complete or calibrated risk score and does not replace screening.",
+      "plain_meaning": "Each matched colorectal-cancer variant is shown with its study-specific direction when established. This small, unweighted set is not a complete or calibrated personal risk score and does not replace screening.",
       "clinical_route": "Review age, family history, bowel symptoms, prior polyps, and the screening plan with a clinician.",
       "sources": [
         "gwas_catalog",
@@ -457,25 +496,19 @@
       ]
     },
     {
-      "id": "premenstrual_postpartum_mood_research_context",
-      "label": "Premenstrual and postpartum mood cross-trait research context",
+      "id": "premenstrual_symptom_gwas_research_context",
+      "label": "Premenstrual-symptom GWAS locus research context",
       "category": "mood_and_stress",
       "signal_type": "research_context",
       "diagnostic_capability": "clinical_evaluation_required",
       "max_relative_signal": "limited",
       "marker_ids": [
-        "rs758170",
-        "rs358651",
-        "rs7338841",
-        "rs358673",
-        "rs9540745",
-        "rs4884671"
+        "rs758170"
       ],
-      "plain_meaning": "These are loci reported in premenstrual-symptom or PMD/postpartum-depression population studies. The symptom and register phenotypes are not interchangeable with prospective PMDD diagnosis, and the loci do not predict an individual’s symptoms, postpartum course, hormones, or treatment response.",
+      "plain_meaning": "A 2026 two-cohort GWAS reported one locus for premenstrual symptoms, but the association was not significant in one cohort, needs external replication, and the paper’s risk-allele label conflicts with its odds-ratio direction. Premenstrual symptoms are not the same phenotype as prospectively confirmed PMDD. This is population research only; it is not an individual diagnosis or prediction. DNA does not diagnose or predict whether an individual has PMDD or postpartum depression.",
       "clinical_route": "When relevant, compare daily symptoms with cycle or postpartum timing and assess sleep, function, medications, and other clinical context with a qualified clinician. DNA cannot establish the condition or measure hormone levels.",
       "sources": [
         "premenstrual_symptoms_gwas_2026",
-        "premenstrual_postpartum_shared_gwas_2026",
         "acog_premenstrual_disorders",
         "womenshealth_pmdd"
       ]

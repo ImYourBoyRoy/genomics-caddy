@@ -1,0 +1,356 @@
+{
+  "name": "Evidence Policy",
+  "version": "1.4.1",
+  "last_updated": "2026-11-29",
+  "tiers": {
+    "A_clinical_guideline": "Clinical guideline or guideline-backed marker. Display with clinical confirmation and clinician action warning.",
+    "A_clinically_actionable_gene_panel": "Clinically meaningful when confirmed by validated sequencing or assay. Raw DNA is not sufficient.",
+    "A_clinical_guardrail": "Safety rule. Always display/execute before marker interpretation when relevant.",
+    "A_rare_high_effect_when_confirmed": "Rare variant can be high effect if clinically confirmed. Consumer array false positives/missingness are major concerns.",
+    "B_replicated_common_marker": "Replicated common SNP/locus with modest effect. Show as context, not diagnosis.",
+    "B_polygenic_trait": "Trait is polygenic. Requires weighted model, ancestry/platform calibration, and phenotype.",
+    "C_candidate_OR_mechanistic": "Mechanistically plausible or candidate evidence. Use as weak context only.",
+    "D_research_only": "Research-only. Do not score as actionable.",
+    "E_negative_evidence_or_gap": "Included to block unsupported claims."
+  },
+  "display_policy": [
+    {
+      "tier_prefix": "A_",
+      "display": "show_with_strong_warning_and_confirmation_requirements"
+    },
+    {
+      "tier_prefix": "B_",
+      "display": "show_as_context_with_confirm_with"
+    },
+    {
+      "tier_prefix": "C_",
+      "display": "show_low_confidence_context_only"
+    },
+    {
+      "tier_prefix": "D_",
+      "display": "hide_by_default_or_show_research_mode"
+    },
+    {
+      "tier_prefix": "E_",
+      "display": "guardrail_only"
+    }
+  ],
+  "claim_policy": {
+    "never_claim": [
+      "diagnosis from raw DNA",
+      "absence of risk from missing marker",
+      "medication change from raw DNA",
+      "psychiatric diagnosis from SNPs",
+      "cancer predisposition confirmation from array",
+      "allergy diagnosis from genotype"
+    ],
+    "prefer_language": [
+      "may modify plausibility",
+      "context marker",
+      "confirm with",
+      "not diagnostic",
+      "requires phenotype",
+      "requires clinical confirmation if high stakes"
+    ]
+  },
+  "display": {
+    "unknown_tier": {
+      "label": "Evidence tier not classified",
+      "description": "The pack uses an unrecognized evidence label. Treat it as unvalidated until the pack is reviewed.",
+      "color_class": "tier-unknown",
+      "confidence_label": "Unclassified; do not act"
+    },
+    "tiers": {
+      "A": {
+        "label": "Tier A — Clinical / high evidence",
+        "description": "Strongest evidence band in this app, but a raw consumer genotype still may require clinical confirmation and does not establish personal disease probability.",
+        "color_class": "tier-a",
+        "confidence_label": "Higher evidence; personal impact still needs context"
+      },
+      "B": {
+        "label": "Tier B — Replicated context",
+        "description": "Replicated or clinically relevant context with modest or conditional effects. This is not a diagnosis or a personal probability estimate.",
+        "color_class": "tier-b",
+        "confidence_label": "Moderate evidence; context-dependent"
+      },
+      "C": {
+        "label": "Tier C — Preliminary",
+        "description": "Limited, mechanistic, or biohacker-hypothesis evidence. Treat as a testable idea, not a fact or treatment instruction.",
+        "color_class": "tier-c",
+        "confidence_label": "Limited evidence; hypothesis only"
+      },
+      "D": {
+        "label": "Tier D — Research Only",
+        "description": "Early research. Not validated for clinical use.",
+        "color_class": "tier-d",
+        "confidence_label": "Research only; no actionability"
+      },
+      "E": {
+        "label": "Tier E — Guardrail / evidence gap",
+        "description": "This entry exists to prevent an unsupported claim or to mark a known evidence gap. It should not be interpreted as a positive finding.",
+        "color_class": "tier-e",
+        "confidence_label": "No health claim; safety boundary"
+      }
+    },
+    "claim_frames": {
+      "interpretation_blocked": "Interpretation is blocked until the call and its evidence are verified.",
+      "clinical_confirmation": "Clinical confirmation required: this raw consumer result is not a diagnosis, prognosis, dose, or treatment instruction.",
+      "B": "Association context: replicated evidence can still have modest or conditional effects and is not a personal disease probability.",
+      "C": "Preliminary context: hypothesis-level evidence; do not act on this marker alone.",
+      "D": "Research context only: this marker is not validated for individual clinical use.",
+      "E": "Guardrail: this entry marks an evidence gap or safety boundary, not a positive health finding.",
+      "unknown": "Claim status is unclassified; do not act until the marker is reviewed."
+    },
+    "directions": {
+      "risk": {
+        "label": "Higher outcome association",
+        "plain_label": "Higher association in studies",
+        "description": "The pack reports a higher association with the named outcome in the cited population evidence. This label does not estimate your personal risk; read the marker-specific copy for the exact outcome and limits.",
+        "color_class": "direction-risk"
+      },
+      "protective": {
+        "label": "Lower outcome association",
+        "plain_label": "Lower association in studies",
+        "description": "The pack reports a lower association with the named outcome in the cited population evidence. This does not guarantee protection or describe your individual health.",
+        "color_class": "direction-protective"
+      },
+      "context_dependent": {
+        "label": "Context-dependent association",
+        "plain_label": "Context-dependent",
+        "description": "The association may vary with other genetic, environmental, or clinical factors. This label does not by itself say whether a biological pathway is higher or lower.",
+        "color_class": "direction-context_dependent"
+      },
+      "trait": {
+        "label": "Trait Marker",
+        "plain_label": "Describes a trait",
+        "description": "Trait findings describe a measured characteristic and its marker-specific direction; they do not imply disease risk.",
+        "color_class": "direction-trait"
+      },
+      "not_applicable": {
+        "label": "Not Applicable",
+        "plain_label": "Not applicable",
+        "description": "An effect direction is not applicable to this marker.",
+        "color_class": "direction-unknown"
+      },
+      "no_claim": {
+        "label": "No Claim",
+        "plain_label": "No clinical claim",
+        "description": "This category makes no clinical or health claim from the variant's direction.",
+        "color_class": "direction-unknown"
+      },
+      "unknown": {
+        "label": "Not Yet Classified",
+        "plain_label": "Direction unresolved",
+        "description": "This pack does not establish the direction of the marker's effect on the named outcome. Do not infer a higher or lower personal risk.",
+        "color_class": "direction-unknown"
+      }
+    },
+    "severity": {
+      "high_risk": {
+        "css_class": "signal-high-risk",
+        "emoji": "🔴",
+        "glyph": "!",
+        "label": "Two association alleles detected",
+        "plain_label": "Stronger association detected",
+        "legend_label": "Stronger association (2 copies)",
+        "legend_description": "Both copies match the researched association allele. Discuss with a healthcare provider if relevant.",
+        "description": "Both copies match the allele used by this pack's association rule."
+      },
+      "moderate_risk": {
+        "css_class": "signal-moderate-risk",
+        "emoji": "🟡",
+        "glyph": "?",
+        "label": "One association allele detected",
+        "plain_label": "Possible association detected",
+        "legend_label": "Possible association (1 copy)",
+        "legend_description": "One copy matches the association allele. Effect is usually smaller.",
+        "description": "One copy matches the allele used by this pack's association rule. Effects are usually smaller than with two copies."
+      },
+      "low_risk": {
+        "css_class": "signal-low-risk",
+        "emoji": "🟠",
+        "glyph": "?",
+        "label": "Preliminary risk signal",
+        "plain_label": "Preliminary association",
+        "legend_label": "Preliminary association",
+        "legend_description": "Limited evidence should be treated as an early hypothesis, not a confirmed finding.",
+        "description": "Limited evidence (Tier D/E research). Treat this as an early hypothesis — not a confirmed finding. Consider discussing with your healthcare provider."
+      },
+      "protective": {
+        "css_class": "signal-protective",
+        "emoji": "🟢",
+        "glyph": "+",
+        "label": "Protective association detected",
+        "plain_label": "Protective association detected",
+        "legend_label": "Protective",
+        "legend_description": "This variant may be linked to a beneficial or lower-association effect; protection is not guaranteed.",
+        "description": "This variant is associated with a potentially beneficial or lower-risk direction; it does not guarantee protection."
+      },
+      "trait": {
+        "css_class": "signal-trait",
+        "emoji": "🔵",
+        "glyph": "T",
+        "label": "Trait variant detected",
+        "plain_label": "Trait association detected",
+        "legend_label": "Trait",
+        "legend_description": "Describes a personal characteristic, not a disease.",
+        "description": "This variant describes a characteristic, not a health risk."
+      },
+      "context_dependent": {
+        "css_class": "signal-context",
+        "emoji": "🟣",
+        "glyph": "~",
+        "label": "Context-dependent association",
+        "plain_label": "Context-dependent",
+        "legend_label": "Context-dependent",
+        "legend_description": "Association strength or relevance may vary with genetic, environmental, or clinical context; this label alone does not establish a higher or lower biological activity.",
+        "description": "Association strength or relevance may vary with genetic, environmental, or clinical context; this label alone does not establish a higher or lower biological activity."
+      },
+      "confirmation_required": {
+        "css_class": "signal-confirm",
+        "emoji": "⚠️",
+        "glyph": "C",
+        "label": "Clinical confirmation needed",
+        "plain_label": "Confirm with a clinical test",
+        "legend_label": "Needs Confirmation",
+        "legend_description": "Consumer DNA chips can report false positives. A clinical lab test is required.",
+        "description": "Consumer DNA tests can produce false positives on rare variants. A clinical lab test is needed to confirm."
+      },
+      "no_data": {
+        "css_class": "signal-nodata",
+        "emoji": "⚪",
+        "glyph": "·",
+        "label": "No data available",
+        "plain_label": "No data available",
+        "legend_label": "Not Tested",
+        "legend_description": "Your DNA file did not include data for this position.",
+        "description": "Your DNA test did not include or could not read this position."
+      },
+      "not_evaluated": {
+        "css_class": "signal-nodata",
+        "emoji": "🛈",
+        "glyph": "~",
+        "label": "Not evaluated",
+        "plain_label": "Needs an assay-specific rule",
+        "legend_label": "Not Evaluated",
+        "legend_description": "The raw call may be present, but this assertion does not define a matchable rule for this report.",
+        "description": "This assertion was not scored because its allele or assay requirement is not represented by the current evaluator."
+      },
+      "benign": {
+        "css_class": "signal-benign",
+        "emoji": "○",
+        "glyph": "·",
+        "label": "Variant not detected",
+        "plain_label": "Normal / Benign",
+        "legend_label": "Not Detected",
+        "legend_description": "The effect allele was not found at this position; the card is collapsed since no action is needed.",
+        "description": "Your genotype at this position matches the standard reference. The effect allele being tested was not found."
+      }
+    },
+    "scope_labels": {
+      "xx_reproductive": "XX reproductive context",
+      "xy_reproductive": "XY reproductive context",
+      "x_linked": "X-linked context",
+      "y_linked": "Y-linked context",
+      "menstrual_cycle_context": "Menstrual-cycle context",
+      "ovarian_context": "Ovarian context",
+      "uterine_context": "Uterine context",
+      "androgen_reproductive_context": "Androgen-reproductive context",
+      "all_bodies_preconception_fertility_context": "All-bodies preconception/fertility context",
+      "all_bodies_hormone_therapy_context": "All-bodies hormone-therapy context",
+      "all_bodies_pregnancy_lactation_context": "All-bodies pregnancy/lactation context"
+    },
+    "context_indicators": {
+      "pregnancy": {
+        "label": "Pregnancy-related",
+        "short_label": "Pregnancy",
+        "group": "Reproductive stage",
+        "description": "This marker or association has explicit pregnancy-related evidence or safety relevance. It does not establish pregnancy."
+      },
+      "postpartum": {
+        "label": "Postpartum-related",
+        "short_label": "Postpartum",
+        "group": "Reproductive stage",
+        "description": "This marker or association has explicit postpartum-related evidence or safety relevance. It does not establish postpartum timing."
+      },
+      "lactation": {
+        "label": "Lactation-related",
+        "short_label": "Lactation",
+        "group": "Reproductive stage",
+        "description": "This marker or association has explicit lactation or feeding-related evidence or safety relevance. It does not establish feeding status."
+      },
+      "preconception": {
+        "label": "Preconception-related",
+        "short_label": "Preconception",
+        "group": "Reproductive stage",
+        "description": "This marker or association is relevant to preconception planning or review. It does not establish fertility or reproductive goals."
+      },
+      "fertility": {
+        "label": "Fertility-related",
+        "short_label": "Fertility",
+        "group": "Reproductive stage",
+        "description": "This marker or association has explicit fertility-related context. It does not diagnose infertility or predict an individual outcome."
+      },
+      "menstrual_cycle": {
+        "label": "Menstrual-cycle-related",
+        "short_label": "Menstrual cycle",
+        "group": "Reproductive stage",
+        "description": "This marker or association is relevant to menstrual-cycle timing or cycle-linked symptoms. It does not establish cycle phase."
+      },
+      "perimenopause": {
+        "label": "Perimenopause-related",
+        "short_label": "Perimenopause",
+        "group": "Reproductive aging",
+        "description": "This marker or association is relevant to perimenopause context. It does not establish perimenopause status or current hormone levels."
+      },
+      "menopause": {
+        "label": "Menopause-related",
+        "short_label": "Menopause",
+        "group": "Reproductive aging",
+        "description": "This marker or association is relevant to menopause or reproductive-aging context. It does not establish menopause status."
+      },
+      "postmenopause": {
+        "label": "Postmenopause-related",
+        "short_label": "Postmenopause",
+        "group": "Reproductive aging",
+        "description": "This marker or association is relevant to postmenopause context. It does not establish a person's life stage."
+      },
+      "age_sensitive": {
+        "label": "Age-sensitive evidence",
+        "short_label": "Age-sensitive",
+        "group": "Age",
+        "description": "The evidence or interpretation changes with age or an age-defined life stage."
+      },
+      "hormone_sensitive": {
+        "label": "Hormone-sensitive evidence",
+        "short_label": "Hormone-sensitive",
+        "group": "Hormonal context",
+        "description": "The evidence may depend on hormone exposure, hormone transitions, or measured clinical context. DNA does not measure current hormone levels."
+      },
+      "hormone_therapy": {
+        "label": "Hormone-therapy-related",
+        "short_label": "Hormone therapy",
+        "group": "Hormonal context",
+        "description": "This marker or association is relevant to review of an exact hormone-therapy product or clinical monitoring. DNA does not identify the product or dose."
+      },
+      "ovarian": {
+        "label": "Ovarian biological context",
+        "short_label": "Ovarian",
+        "group": "Biological scope",
+        "description": "This marker or association is explicitly scoped to ovarian biology. It does not establish anatomy or current ovarian function."
+      },
+      "uterine": {
+        "label": "Uterine biological context",
+        "short_label": "Uterine",
+        "group": "Biological scope",
+        "description": "This marker or association is explicitly scoped to uterine biology. It does not establish anatomy or a clinical condition."
+      },
+      "androgen_reproductive": {
+        "label": "Androgen-reproductive context",
+        "short_label": "Androgen / reproductive",
+        "group": "Biological scope",
+        "description": "This marker or association is relevant to androgen-reproductive biology. It does not establish hormone levels or treatment response."
+      }
+    }
+  }
+}

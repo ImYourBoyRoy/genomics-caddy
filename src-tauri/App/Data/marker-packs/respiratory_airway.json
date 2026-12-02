@@ -26,20 +26,20 @@
       "variant_type": "guardrail",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         },
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -50,7 +50,7 @@
       "effect_allele": "A",
       "impact": "Alpha-1 antitrypsin deficiency risk variant",
       "evidence_tier": "A_clinical_guideline",
-      "interpretation": "SERPINA1 is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -75,19 +75,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs28929474",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs28929474; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs28929474%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs28929474; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -96,9 +96,9 @@
       "gene": "SERPINA1",
       "variant_name": "PI*S / Glu264Val",
       "effect_allele": "A",
-      "impact": "Alpha-1 antitrypsin deficiency modifier",
+      "impact": "SERPINA1 rs17580: this cross-reference does not establish lower alpha-1-antitrypsin levels or higher lung-disease risk for the counted allele.",
       "evidence_tier": "A_clinical_guideline",
-      "interpretation": "SERPINA1 is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -125,19 +125,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs17580",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs17580; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs17580%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs17580; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -148,7 +148,7 @@
       "effect_allele": "T",
       "impact": "Asthma/airway inflammation context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "ORMDL3/GSDMB is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -173,19 +173,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs7216389",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs7216389; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs7216389%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs7216389; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -196,7 +196,7 @@
       "effect_allele": "A",
       "impact": "Airway inflammation context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "GSDMB is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -221,19 +221,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4794820",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4794820; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs4794820%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs4794820; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -244,7 +244,7 @@
       "effect_allele": "G",
       "impact": "Asthma locus context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "GSDMB is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -269,19 +269,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2305480",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2305480; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs2305480%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs2305480; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -292,7 +292,7 @@
       "effect_allele": "T",
       "impact": "Asthma/allergic airway context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TSLP is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -317,19 +317,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1837253",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1837253; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1837253%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1837253; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -340,7 +340,7 @@
       "effect_allele": "T",
       "impact": "Airway inflammation context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "IL1RL1 is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -365,19 +365,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs3771166",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs3771166; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs3771166%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs3771166; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -388,7 +388,7 @@
       "effect_allele": "A",
       "impact": "Epithelial alarmin airway context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "IL33 is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -413,19 +413,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs3939286",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs3939286; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs3939286%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs3939286; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -436,7 +436,7 @@
       "effect_allele": "A",
       "impact": "Allergic asthma/IgE context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "IL13 is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -461,19 +461,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs20541",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs20541; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs20541%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs20541; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -484,7 +484,7 @@
       "effect_allele": "G",
       "impact": "Allergic asthma context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL4R is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -509,19 +509,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1801275",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1801275; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1801275%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1801275; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -532,7 +532,7 @@
       "effect_allele": "G",
       "impact": "Bronchodilator response context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "ADRB2 is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -557,19 +557,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1042713",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1042713; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1042713%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1042713; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -580,7 +580,7 @@
       "effect_allele": "C",
       "impact": "Bronchodilator and airway tone context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "ADRB2 is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -607,19 +607,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1042714",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1042714; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1042714%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1042714; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -630,7 +630,7 @@
       "effect_allele": "T",
       "impact": "Smoking behavior/COPD/lung-risk context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "CHRNA3 is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -655,19 +655,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1051730",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1051730; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1051730%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1051730; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -678,7 +678,7 @@
       "effect_allele": "A",
       "impact": "Nicotine dependence and lung exposure context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "CHRNA5 is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -703,19 +703,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs16969968",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs16969968; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs16969968%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs16969968; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -726,7 +726,7 @@
       "effect_allele": "C",
       "impact": "Smoking/lung disease susceptibility context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "CHRNA5/A3/B4 is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -751,19 +751,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs8034191",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs8034191; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs8034191%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs8034191; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -774,7 +774,7 @@
       "effect_allele": "T",
       "impact": "Lung function/COPD context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "HHIP is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -792,19 +792,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs10516526",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs10516526; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs10516526%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs10516526; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -815,7 +815,7 @@
       "effect_allele": "C",
       "impact": "Pulmonary function context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "HHIP is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -840,19 +840,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs13118928",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs13118928; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs13118928%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs13118928; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -863,7 +863,7 @@
       "effect_allele": "T",
       "impact": "Inflammation/lung function context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "AGER is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -888,19 +888,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2070600",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2070600; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs2070600%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs2070600; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -911,7 +911,7 @@
       "effect_allele": "T",
       "impact": "COPD/lung-function context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "FAM13A is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -929,19 +929,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2284746",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2284746; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs2284746%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs2284746; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -952,7 +952,7 @@
       "effect_allele": "C",
       "impact": "Lung function context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "FAM13A is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -977,19 +977,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs7671167",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs7671167; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs7671167%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs7671167; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1000,7 +1000,7 @@
       "effect_allele": "A",
       "impact": "Matrix remodeling/COPD context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "MMP12 is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -1018,19 +1018,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2276109",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2276109; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs2276109%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs2276109; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1041,7 +1041,7 @@
       "effect_allele": "A",
       "impact": "Airway inflammatory context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "TNF is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -1066,19 +1066,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800629",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800629; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1800629%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1800629; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1089,7 +1089,7 @@
       "effect_allele": "G",
       "impact": "Oxidative lung stress context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "SOD2 is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -1114,19 +1114,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4880",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4880; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs4880%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs4880; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1137,7 +1137,7 @@
       "effect_allele": "G",
       "impact": "Detox/oxidative airway context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "GSTP1 is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -1162,19 +1162,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1695",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1695; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1695%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1695; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1185,7 +1185,7 @@
       "effect_allele": "NULL",
       "impact": "Detox deletion context, CNV required",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "GSTM1 is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -1202,20 +1202,20 @@
       "variant_type": "snp",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=GSTM1%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to the GSTM1 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -1226,7 +1226,7 @@
       "effect_allele": "NULL",
       "impact": "Detox deletion context, CNV required",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "GSTT1 is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing.",
+      "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",
         "COPD diagnosis",
@@ -1243,20 +1243,20 @@
       "variant_type": "snp",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=GSTT1%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to the GSTT1 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -1267,7 +1267,7 @@
       "effect_allele": "PI_Z_PI_S_OR_OTHER_PLP",
       "impact": "Alpha-1 antitrypsin deficiency lung/liver risk",
       "evidence_tier": "A_clinically_actionable_gene_panel",
-      "interpretation": "SERPINA1 variants require clinical interpretation and serum AAT levels. Smoking dramatically modifies risk.",
+      "interpretation": "SERPINA1 variants require clinical interpretation and serum AAT measurement. Smoking increases lung-disease risk and can accelerate lung damage in people with AAT deficiency; this panel is not a diagnosis.",
       "do_not_claim": [
         "COPD diagnosis",
         "liver disease diagnosis"
@@ -1284,11 +1284,11 @@
       "sources": [
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=SERPINA1%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to the SERPINA1 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         },
         {
           "name": "GeneReviews",
@@ -1323,12 +1323,12 @@
       "variant_type": "polygenic_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -1353,12 +1353,12 @@
       "variant_type": "polygenic_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     }

@@ -1,0 +1,1838 @@
+{
+  "name": "Menopause, Menstrual Cycle, Hormone and Pelvic-Symptom Support Guidance",
+  "version": "1.18.0",
+  "last_updated": "2026-09-24",
+  "type": "support_engine",
+  "purpose": "Provide cycle-, hormone-, androgen-, pelvic-, and fertility-context questions, local symptom tracking, low-risk support options, safety escalation, and clinical follow-up prompts when explicitly relevant. This is not a diagnostic or treatment engine.",
+  "context_keywords": [
+    "menstrual",
+    "hormone",
+    "menopause",
+    "perimenopause",
+    "postmenopause",
+    "hot flash",
+    "hot flashes",
+    "night sweats",
+    "postpartum",
+    "lactation",
+    "breastfeeding",
+    "reproductive",
+    "pmdd",
+    "ovarian",
+    "uterine",
+    "fibroid",
+    "fibroids",
+    "leiomyoma",
+    "leiomyomas",
+    "myoma",
+    "myomectomy",
+    "contracept",
+    "estrogen",
+    "progesterone",
+    "fertility",
+    "preconception",
+    "conception",
+    "semen",
+    "migraine",
+    "headache",
+    "aura",
+    "dysmenorrhea",
+    "cramps",
+    "pelvic pain",
+    "esr1",
+    "esr2",
+    "pgr"
+  ],
+  "evidence_layers": [
+    {
+      "id": "current_hormone_state",
+      "title": "Current hormone levels are a clinical-measurement question",
+      "context_ids": [
+        "menstrual_cycle",
+        "cycle_linked_pain_headache",
+        "cyclic_mood_symptoms",
+        "ovarian_reproductive",
+        "uterine_pelvic",
+        "suspected_adenomyosis",
+        "uterine_fibroid",
+        "androgen_reproductive",
+        "menopause_hormone_therapy",
+        "hormone_therapy_context",
+        "pregnancy_postpartum",
+        "preconception_fertility"
+      ],
+      "summary": "The DNA report can show research associations in hormone-related pathways, but it cannot measure current estrogen, progesterone, progestin, allopregnanolone, ovulation, pregnancy, or medication response.",
+      "next_step": "Use the exact laboratory report, cycle or bleeding timing, treatment timing, product label, and clinician interpretation when the question is about a current hormone level or treatment effect.",
+      "do_not_claim": [
+        "A current hormone level from a consumer genotype",
+        "A current medication response from a pathway marker",
+        "A hormone deficiency, excess, or intolerance from symptoms alone"
+      ],
+      "sources": [
+        "menstrual_cycle_physiology",
+        "acog_premenstrual_disorders",
+        "lab_confirmation_required",
+        "clinical_confirmation_required"
+      ]
+    },
+    {
+      "id": "natural_cycle_timing",
+      "title": "Late-luteal timing is usually a hormone drop, not an estrogen spike",
+      "context_ids": [
+        "menstrual_cycle",
+        "cycle_linked_pain_headache",
+        "cyclic_mood_symptoms",
+        "ovarian_reproductive",
+        "uterine_pelvic",
+        "suspected_adenomyosis"
+      ],
+      "summary": "In a natural ovulatory cycle, estradiol and progesterone generally decline during the late luteal transition before bleeding. A person's symptoms can still peak then because sensitivity to hormonal change, nervous-system signaling, sleep, pain, stress, or treatment timing may matter more than a single hormone level.",
+      "next_step": "Record symptom onset, symptom-free days, bleeding, sleep, stress, missed doses, and product changes prospectively across at least two cycles; do not use the timing alone to label an estrogen spike.",
+      "do_not_claim": [
+        "The start of menstruation proves an estrogen spike",
+        "A cyclic request for space reveals personality, intent, or relationship meaning",
+        "A DNA result identifies which hormone caused a symptom day"
+      ],
+      "sources": [
+        "menstrual_cycle_physiology",
+        "womenshealth_pms",
+        "acog_premenstrual_disorders",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "genetic_pathway_context",
+      "title": "What the reproductive marker pack can and cannot add",
+      "context_ids": [
+        "menstrual_cycle",
+        "cycle_linked_pain_headache",
+        "cyclic_mood_symptoms",
+        "ovarian_reproductive",
+        "uterine_pelvic",
+        "suspected_adenomyosis",
+        "uterine_fibroid",
+        "androgen_reproductive",
+        "menopause_hormone_therapy",
+        "hormone_therapy_context",
+        "pregnancy_postpartum",
+        "preconception_fertility"
+      ],
+      "marker_pack_ids": [
+        "hormones_reproductive"
+      ],
+      "summary": "The hormones and reproductive pack provides probabilistic context for receptors, steroid metabolism, pain or mood pathways, and selected research loci. A present marker is not a hormone measurement, a diagnosis, a fertility prediction, or proof that a symptom is caused by that pathway; an absent or uncalled marker does not rule out a condition.",
+      "next_step": "Read the pack's evidence tier, callability status, and limitation for each finding, then pair the result with the person's observed pattern and clinically appropriate evaluation.",
+      "do_not_claim": [
+        "PMDD, PCOS, endometriosis, adenomyosis, infertility, or a psychiatric diagnosis from a common SNP",
+        "fibroid diagnosis, recurrence, subtype, or treatment response from consumer DNA",
+        "A positive or negative research association as an individual risk percentage",
+        "A missing or uncalled marker as evidence that a condition is absent"
+      ],
+      "sources": [
+        "clinical_confirmation_required",
+        "adenomyosis_2026_gwas",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "hormone_product_label",
+      "title": "Birth-control and hormone composition come from the product label",
+      "context_ids": [
+        "menstrual_cycle",
+        "cycle_linked_pain_headache",
+        "cyclic_mood_symptoms",
+        "ovarian_reproductive",
+        "menopause_hormone_therapy",
+        "hormone_therapy_context",
+        "pregnancy_postpartum",
+        "preconception_fertility"
+      ],
+      "summary": "DNA cannot identify the product, active ingredient, dose, route, schedule, ovulation suppression, or whether the method contains estrogen, a progestin, micronized progesterone, or another agent. Having no noticeable adverse effects is useful self-reported information, but it does not identify the product or prove future safety.",
+      "next_step": "Enter or bring the exact package or pharmacy label and prescribing instructions; have a clinician or pharmacist review benefits, risks, interactions, and any change in bleeding, mood, pain, or headache after starting or switching.",
+      "do_not_claim": [
+        "A DNA marker identifies a birth-control product",
+        "A symptom pattern identifies progestin-only or combined contraception",
+        "A DNA result justifies starting, stopping, skipping, or changing a hormone treatment"
+      ],
+      "sources": [
+        "acog_combined_contraception",
+        "acog_progestin_only_contraception",
+        "cdc_usmec_2024",
+        "user_declared_values_required",
+        "clinical_confirmation_required"
+      ]
+    },
+    {
+      "id": "thrombophilia_contraception_context",
+      "title": "Inherited clotting markers change the contraception review",
+      "context_ids": [
+        "menstrual_cycle",
+        "cycle_linked_pain_headache",
+        "cyclic_mood_symptoms",
+        "ovarian_reproductive",
+        "menopause_hormone_therapy"
+      ],
+      "marker_pack_ids": [
+        "cardiovascular"
+      ],
+      "summary": "The cardiovascular pack includes common Factor V Leiden and prothrombin mutation markers that may matter when an exact hormone product contains estrogen. A consumer-array call is not a complete clinical result, does not diagnose thrombophilia or a current clot, and does not choose a contraceptive or hormone treatment.",
+      "next_step": "If a report flags one of these markers, bring the report, exact product label, and personal/family clot history to the prescriber or pharmacist for confirmation and method-specific review. Routine population thrombophilia screening is not implied.",
+      "do_not_claim": [
+        "A raw-array call confirms thrombophilia",
+        "A DNA finding identifies a contraceptive product or current estrogen exposure",
+        "A DNA result justifies starting, stopping, or changing contraception or hormone treatment"
+      ],
+      "sources": [
+        "cdc_usmec_2024",
+        "acog_combined_contraception",
+        "acog_progestin_only_contraception",
+        "clinical_confirmation_required",
+        "user_declared_values_required"
+      ]
+    },
+    {
+      "id": "adenomyosis_structural_workup",
+      "title": "Adenomyosis requires symptom review and imaging, not a DNA call",
+      "context_ids": [
+        "menstrual_cycle",
+        "cycle_linked_pain_headache",
+        "uterine_pelvic",
+        "suspected_adenomyosis"
+      ],
+      "marker_pack_ids": [
+        "hormones_reproductive"
+      ],
+      "summary": "Adenomyosis is a uterine structural condition. The reproductive pack can document research loci and the limits of current evidence, but a blood or saliva consumer SNP file cannot diagnose or exclude adenomyosis, explain an individual's pain or bleeding, or choose treatment.",
+      "next_step": "For heavy bleeding, worsening pelvic pain, pain with sex, or related functional impact, discuss examination and clinically indicated transvaginal ultrasound or MRI with a gynecology clinician; consider CBC and ferritin when bleeding is heavy or prolonged.",
+      "do_not_claim": [
+        "A research locus confirms or rules out adenomyosis",
+        "A DNA finding explains uterine pain or heavy bleeding",
+        "The absence of a listed research locus excludes adenomyosis"
+      ],
+      "sources": [
+        "nice_adenomyosis_heavy_bleeding",
+        "medlineplus_adenomyosis",
+        "adenomyosis_2026_gwas",
+        "clinical_confirmation_required",
+        "lab_confirmation_required"
+      ]
+    }
+  ],
+  "intake_schema": {
+    "id": "reproductive_context_intake",
+    "title": "Optional cycle and hormone context",
+    "description": "Use this small, private, self-reported context record to organize cycle timing, symptoms, and exact hormone or contraceptive product details. Leave any field blank when it is not relevant.",
+    "privacy_note": "Stored locally per DNA profile. These values are phenotype and medication context, not genetic evidence, and they do not establish anatomy, identity, pregnancy, hormone levels, a diagnosis, or treatment response.",
+    "groups": [
+      {
+        "id": "cycle_timing_symptoms",
+        "title": "Cycle timing and symptoms",
+        "description": "Prospective timing is more useful than a single retrospective impression. Record symptom-free days as well as difficult days when possible.",
+        "context_ids": [
+          "menstrual_cycle",
+          "cycle_linked_pain_headache",
+          "cyclic_mood_symptoms",
+          "ovarian_reproductive",
+          "uterine_pelvic",
+          "suspected_adenomyosis"
+        ],
+        "field_ids": [
+          "most_recent_bleeding_start",
+          "typical_cycle_length_days",
+          "typical_bleeding_length_days",
+          "symptom_onset_timing",
+          "symptom_resolution_timing",
+          "mood_behavior_symptoms",
+          "need_for_space_communication_pattern",
+          "pain_bleeding_headache_symptoms"
+        ]
+      },
+      {
+        "id": "menopause_postpartum_body_support",
+        "title": "Menopause or postpartum body-support context",
+        "description": "Use only for self-reported life-stage or recovery context. Record symptoms, food, products, measurements, and support needs without asking DNA to establish menopause, postpartum status, or current hormone levels.",
+        "context_ids": [
+          "menopause_hormone_therapy",
+          "pregnancy_postpartum"
+        ],
+        "field_ids": [
+          "life_stage_or_recovery_context",
+          "hot_flash_sleep_body_symptoms",
+          "postpartum_feeding_recovery_context",
+          "postpartum_mood_support_context",
+          "nutrition_digestive_support_context",
+          "bone_cardiometabolic_thyroid_context"
+        ]
+      },
+      {
+        "id": "measured_hormone_context",
+        "title": "Measured hormones and treatment timing",
+        "description": "Use when a person already has hormone or related laboratory results. Record the test date, units, reference range, cycle or bleeding timing, exact product timing, and clinician interpretation instead of asking DNA to estimate a current level.",
+        "context_ids": [
+          "menstrual_cycle",
+          "cyclic_mood_symptoms",
+          "ovarian_reproductive",
+          "menopause_hormone_therapy",
+          "hormone_therapy_context",
+          "preconception_fertility"
+        ],
+        "field_ids": [
+          "hormone_lab_results",
+          "hormone_lab_timing_context"
+        ]
+      },
+      {
+        "id": "androgen_body_context",
+        "title": "Androgen, prostate, testicular, and measured-lab context",
+        "description": "Use only when relevant to the selected body or care goal. Record symptoms and measured findings without turning them into a DNA diagnosis.",
+        "context_ids": [
+          "androgen_reproductive",
+          "hormone_therapy_context",
+          "preconception_fertility"
+        ],
+        "field_ids": [
+          "androgen_prostate_testicular_symptoms",
+          "hormone_lab_results",
+          "fertility_family_building_context"
+        ]
+      },
+      {
+        "id": "hormone_product_review",
+        "title": "Hormone or contraceptive product review",
+        "description": "Use the package, pharmacy, or prescribing label. Do not guess whether a product contains estrogen, progestin, progesterone, or another active ingredient.",
+        "field_ids": [
+          "hormone_product_name",
+          "active_ingredients",
+          "route_dose_schedule",
+          "treatment_start_date",
+          "treatment_goal",
+          "benefits_noted",
+          "adverse_effects_or_none",
+          "question_or_belief_to_verify"
+        ]
+      },
+      {
+        "id": "clinical_follow_up",
+        "title": "Clinical questions and follow-up",
+        "description": "Capture what should be discussed with a clinician; do not turn a suspected condition into a confirmed diagnosis.",
+        "field_ids": [
+          "clinical_questions_or_findings"
+        ]
+      },
+      {
+        "id": "fibroid_workup",
+        "title": "Fibroid history, imaging, and treatment goals",
+        "description": "Record self-reported fibroid history and clinician-provided findings so the care discussion stays anchored to symptoms, anatomy, prior procedures, and goals. DNA is a research-context prompt only and cannot diagnose a fibroid or choose an IUD.",
+        "context_ids": [
+          "uterine_fibroid"
+        ],
+        "field_ids": [
+          "fibroid_history_and_prior_treatment",
+          "fibroid_imaging_findings",
+          "fibroid_symptom_pattern",
+          "fibroid_treatment_goal",
+          "fibroid_pathology_family_history"
+        ]
+      }
+    ],
+    "fields": [
+      {
+        "id": "most_recent_bleeding_start",
+        "label": "First day of most recent bleeding",
+        "input_type": "date",
+        "placeholder": "YYYY-MM-DD",
+        "help": "Optional. Day 1 means the first day of menstrual bleeding when that definition is relevant to the person."
+      },
+      {
+        "id": "typical_cycle_length_days",
+        "label": "Typical cycle length (days)",
+        "input_type": "number",
+        "placeholder": "e.g. 28",
+        "help": "Optional; record an approximate value if cycles are regular enough to estimate."
+      },
+      {
+        "id": "typical_bleeding_length_days",
+        "label": "Typical bleeding length (days)",
+        "input_type": "number",
+        "placeholder": "e.g. 5",
+        "help": "Optional; also note unusual or changing bleeding in the symptom field."
+      },
+      {
+        "id": "symptom_onset_timing",
+        "label": "When symptoms usually begin",
+        "input_type": "text",
+        "placeholder": "e.g. about 5 days before bleeding",
+        "help": "Describe timing relative to bleeding or another event; do not label the cause from DNA."
+      },
+      {
+        "id": "symptom_resolution_timing",
+        "label": "When symptoms usually ease",
+        "input_type": "text",
+        "placeholder": "e.g. within 2 days after bleeding starts",
+        "help": "Include symptom-free days when known."
+      },
+      {
+        "id": "mood_behavior_symptoms",
+        "label": "Mood, behavior, or need-for-space symptoms",
+        "input_type": "textarea",
+        "placeholder": "e.g. irritability, anger, avoidance, need for quiet, anxiety, depression, relationship or work impact",
+        "help": "Describe what is observed and its impact without using the field to diagnose PMDD or a psychiatric condition."
+      },
+      {
+        "id": "need_for_space_communication_pattern",
+        "label": "Need-for-space or communication pattern",
+        "input_type": "textarea",
+        "placeholder": "e.g. asks to be left alone, avoids contact, prefers a check-in later, or support that helps",
+        "help": "Record the person's words, timing, boundaries, and support preferences without treating avoidance as a character judgment or assigning a hormone cause."
+      },
+      {
+        "id": "pain_bleeding_headache_symptoms",
+        "label": "Pain, bleeding, or headache symptoms",
+        "input_type": "textarea",
+        "placeholder": "e.g. cramps, pelvic pain, heavy bleeding, headache, possible aura, faintness",
+        "help": "Record severity and functional impact when useful; urgent symptoms still need timely care."
+      },
+      {
+        "id": "life_stage_or_recovery_context",
+        "label": "Life-stage or recovery context",
+        "input_type": "textarea",
+        "placeholder": "e.g. perimenopause symptoms, postmenopause, weeks or months postpartum, recent delivery or procedure, or leave blank",
+        "help": "Optional self-reported context. This does not diagnose menopause, postpartum status, or current hormone levels."
+      },
+      {
+        "id": "hot_flash_sleep_body_symptoms",
+        "label": "Hot flashes, sleep, and body symptoms",
+        "input_type": "textarea",
+        "placeholder": "e.g. hot flashes, night sweats, sleep changes, mood, concentration, pain, vaginal or urinary symptoms, energy",
+        "help": "Record timing, severity, and functional impact; do not attribute the cause to a DNA marker."
+      },
+      {
+        "id": "postpartum_feeding_recovery_context",
+        "label": "Postpartum feeding and recovery context",
+        "input_type": "textarea",
+        "placeholder": "e.g. postpartum timing, lactating/chestfeeding, formula or mixed feeding, bleeding, incision, pelvic-floor, urinary, bowel, breast, or pain concerns",
+        "help": "Use only what is relevant and comfortable to share. Feeding and recovery are clinical context, not genetic evidence."
+      },
+      {
+        "id": "postpartum_mood_support_context",
+        "label": "Mood, sleep, support, or safety context",
+        "input_type": "textarea",
+        "placeholder": "e.g. sleep loss, anxiety, depression, intrusive thoughts, practical support, or a safety concern",
+        "help": "Record concrete support needs. Suicidal thoughts, thoughts of harming a baby, or inability to remain safe need urgent local help."
+      },
+      {
+        "id": "nutrition_digestive_support_context",
+        "label": "Food, gut, and nutrient-support context",
+        "input_type": "textarea",
+        "placeholder": "e.g. appetite, constipation/diarrhea, food restrictions, allergies, iron-rich foods, protein, fiber, fluids, or supplement questions",
+        "help": "Use food and symptom context to guide questions; do not use DNA to prescribe an elimination diet, cleanse, probiotic, or supplement dose."
+      },
+      {
+        "id": "bone_cardiometabolic_thyroid_context",
+        "label": "Bone, cardiometabolic, or thyroid context",
+        "input_type": "textarea",
+        "placeholder": "e.g. fractures, blood pressure, lipids, glucose, thyroid history, measured labs, or clinician questions",
+        "help": "Measured history and clinician-directed testing matter more than common SNPs for these questions."
+      },
+      {
+        "id": "androgen_prostate_testicular_symptoms",
+        "label": "Androgen, prostate, testicular, or urinary symptoms",
+        "input_type": "textarea",
+        "placeholder": "e.g. libido, erectile function, energy, urinary changes, testicular pain/swelling, or another concern",
+        "help": "Optional and body-context neutral. Sudden severe testicular pain, a new lump, acute urinary retention, or severe symptoms need timely medical care."
+      },
+      {
+        "id": "hormone_lab_results",
+        "label": "Measured hormone or related lab results",
+        "input_type": "textarea",
+        "placeholder": "e.g. test name, date, value, units, reference range, and clinician interpretation",
+        "help": "Measured results are clinical context; a DNA marker does not replace testing or establish current hormone levels."
+      },
+      {
+        "id": "hormone_lab_timing_context",
+        "label": "Cycle or treatment timing for labs",
+        "input_type": "textarea",
+        "placeholder": "e.g. cycle day or bleeding status, time of day, time since last dose, and current product",
+        "help": "Timing can affect interpretation. Use the laboratory report and clinician guidance; do not infer a level or treatment response from DNA."
+      },
+      {
+        "id": "fertility_family_building_context",
+        "label": "Fertility or family-building context",
+        "input_type": "textarea",
+        "placeholder": "e.g. planning, evaluation, preservation, partner factors, or leave blank",
+        "help": "Optional user-supplied context. DNA cannot diagnose infertility or predict fertility outcomes."
+      },
+      {
+        "id": "hormone_product_name",
+        "label": "Exact product name",
+        "input_type": "text",
+        "placeholder": "e.g. product name from package or pharmacy record",
+        "help": "A DNA file cannot identify a medication product."
+      },
+      {
+        "id": "active_ingredients",
+        "label": "Active ingredient(s) exactly as labeled",
+        "input_type": "text",
+        "placeholder": "e.g. norethindrone 0.35 mg; or estradiol / progestin",
+        "help": "This is the key field for distinguishing a product label from a belief about estrogen or progesterone exposure."
+      },
+      {
+        "id": "route_dose_schedule",
+        "label": "Route, dose, and schedule",
+        "input_type": "text",
+        "placeholder": "e.g. oral, one tablet daily; or patch changed weekly",
+        "help": "Include the prescribed schedule; do not change it from a DNA result."
+      },
+      {
+        "id": "treatment_start_date",
+        "label": "Started or changed on",
+        "input_type": "date",
+        "placeholder": "YYYY-MM-DD",
+        "help": "Useful for comparing symptom or bleeding changes before and after a product change."
+      },
+      {
+        "id": "treatment_goal",
+        "label": "Goal for the product",
+        "input_type": "textarea",
+        "placeholder": "e.g. contraception, fewer or lighter periods, pain control, hormone therapy, another clinician-defined goal",
+        "help": "A product can have more than one goal; the goal is user-supplied context."
+      },
+      {
+        "id": "benefits_noted",
+        "label": "Benefits noticed",
+        "input_type": "textarea",
+        "placeholder": "e.g. less bleeding, fewer painful days, no new adverse effects",
+        "help": "Record observed benefits separately from genetic interpretation."
+      },
+      {
+        "id": "adverse_effects_or_none",
+        "label": "Adverse effects or none noticed",
+        "input_type": "textarea",
+        "placeholder": "e.g. headache, spotting, mood change, or none noticed",
+        "help": "No new adverse effects is useful information, but it does not identify the product composition or prove future safety."
+      },
+      {
+        "id": "question_or_belief_to_verify",
+        "label": "Question or belief to verify",
+        "input_type": "textarea",
+        "placeholder": "e.g. I think this is progesterone-only; please verify against the label",
+        "help": "Keep uncertainty visible. The tool should compare this statement with the exact label, not treat it as established fact."
+      },
+      {
+        "id": "fibroid_history_and_prior_treatment",
+        "label": "Fibroid history and prior treatment",
+        "input_type": "textarea",
+        "placeholder": "e.g. prior fibroids, myomectomy or other procedure, when symptoms returned, and what the clinician has said",
+        "help": "Use the person's or clinician's words. Recurrence after a procedure is clinical history, not something a consumer DNA file can explain."
+      },
+      {
+        "id": "fibroid_imaging_findings",
+        "label": "Fibroid imaging findings",
+        "input_type": "textarea",
+        "placeholder": "e.g. ultrasound or MRI date; number, size, location, submucosal/intramural/subserosal description, and whether the uterine cavity is distorted",
+        "help": "Copy the report rather than guessing. Size, location, number, and cavity distortion can affect treatment discussions."
+      },
+      {
+        "id": "fibroid_symptom_pattern",
+        "label": "Fibroid-related symptoms and impact",
+        "input_type": "textarea",
+        "placeholder": "e.g. bleeding days, clots, pain, pressure, urinary or bowel symptoms, fatigue, dizziness, or pain with sex",
+        "help": "Record timing, severity, and effect on daily life; heavy bleeding may warrant clinician-directed CBC and ferritin review."
+      },
+      {
+        "id": "fibroid_treatment_goal",
+        "label": "Fibroid treatment goal",
+        "input_type": "textarea",
+        "placeholder": "e.g. reduce bleeding, pain or pressure relief, preserve fertility, contraception, avoid another procedure, or clarify options",
+        "help": "A goal is personal clinical context. The DNA report cannot select an IUD, medication, or procedure."
+      },
+      {
+        "id": "fibroid_pathology_family_history",
+        "label": "Pathology, skin, kidney, or family-history clues",
+        "input_type": "textarea",
+        "placeholder": "e.g. pathology wording, multiple painful skin leiomyomas, kidney cancer history, unusually early or severe fibroids, or relevant family history",
+        "help": "Use this only to prepare a clinical-genetics question. It does not diagnose HLRCC or another syndrome."
+      },
+      {
+        "id": "clinical_questions_or_findings",
+        "label": "Clinical questions or findings to discuss",
+        "input_type": "textarea",
+        "placeholder": "e.g. heavy bleeding, fibroid size/location, cavity distortion, CBC/ferritin, ultrasound/MRI, suspected adenomyosis",
+        "help": "Use this to prepare for clinical care; a consumer DNA file cannot diagnose or exclude fibroids or adenomyosis."
+      }
+    ],
+    "do_not_infer": [
+      "Do not infer current estrogen, progesterone, progestin, allopregnanolone, ovulation, pregnancy, or medication response from DNA or from a symptom pattern.",
+      "Do not infer menopause stage, postpartum recovery, feeding status, infant exposure, or hormone level from DNA or from a symptom pattern.",
+      "Do not infer that a product is contraceptive, estrogen-containing, or progestin-only without the exact label or prescribing record.",
+      "Do not infer PMDD, adenomyosis, endometriosis, PCOS, infertility, or a psychiatric diagnosis from these fields or from a DNA marker.",
+      "Do not infer a fibroid diagnosis, recurrence cause, fibroid subtype, cavity distortion, IUD suitability, or treatment response from a DNA marker.",
+      "Do not infer hypogonadism, prostate disease, testicular disease, fertility, or anatomy from a DNA marker or from a selected context.",
+      "Do not infer personality, intent, relationship meaning, or a fixed character trait from cyclic withdrawal, avoidance, irritability, or a request for space."
+    ]
+  },
+  "diary_schema": {
+    "id": "cycle_symptom_diary",
+    "title": "Optional daily reproductive-health symptom diary",
+    "description": "Use this local diary to compare bleeding when relevant, menopause or postpartum symptoms, functioning, sleep, stress, and treatment timing over time. Include lower-symptom days as well as difficult days.",
+    "privacy_note": "Stored locally per DNA profile with a bounded history. Diary entries are self-reported observations, not genotype evidence, hormone measurements, or a diagnosis.",
+    "retention_limit": 180,
+    "context_ids": [
+      "menstrual_cycle",
+      "cycle_linked_pain_headache",
+      "cyclic_mood_symptoms",
+      "ovarian_reproductive",
+      "uterine_pelvic",
+      "suspected_adenomyosis",
+      "uterine_fibroid",
+      "menopause_hormone_therapy",
+      "pregnancy_postpartum"
+    ],
+    "fields": [
+      {
+        "id": "entry_date",
+        "label": "Date",
+        "input_type": "date",
+        "placeholder": "YYYY-MM-DD",
+        "help": "Required. Use the local calendar date for the observation."
+      },
+      {
+        "id": "cycle_day",
+        "label": "Cycle day (optional)",
+        "input_type": "number",
+        "min": 1,
+        "max": 120,
+        "step": 1,
+        "placeholder": "e.g. 24",
+        "help": "Optional and approximate; do not use it to infer ovulation or hormone levels."
+      },
+      {
+        "id": "bleeding_level",
+        "label": "Bleeding or spotting level (0–4)",
+        "input_type": "number",
+        "min": 0,
+        "max": 4,
+        "step": 1,
+        "placeholder": "0 none · 4 heavy",
+        "help": "0 none, 1 spotting, 2 light, 3 moderate, 4 heavy by the person’s own consistent description."
+      },
+      {
+        "id": "mood_behavior_score",
+        "label": "Mood or behavior impact (0–4)",
+        "input_type": "number",
+        "min": 0,
+        "max": 4,
+        "step": 1,
+        "placeholder": "0 baseline · 4 severe impact",
+        "help": "Use the same personal scale over time; describe the actual experience in the notes and seek timely help for safety concerns."
+      },
+      {
+        "id": "pain_headache_score",
+        "label": "Pain or headache impact (0–4)",
+        "input_type": "number",
+        "min": 0,
+        "max": 4,
+        "step": 1,
+        "placeholder": "0 none · 4 severe impact",
+        "help": "Use the same personal scale over time; sudden severe pain or neurologic symptoms need timely care."
+      },
+      {
+        "id": "mood_behavior_notes",
+        "label": "Mood, behavior, or need-for-space notes",
+        "input_type": "textarea",
+        "placeholder": "e.g. more irritable, wants quiet, avoidant, relationship/work impact, or baseline day",
+        "help": "Record observations and impact without labeling PMDD, a psychiatric condition, or a hormone cause."
+      },
+      {
+        "id": "pain_bleeding_headache_notes",
+        "label": "Pain, bleeding, or headache notes",
+        "input_type": "textarea",
+        "placeholder": "e.g. cramps, pelvic pain, clots, migraine features, faintness, or no symptoms",
+        "help": "Record details that may help a clinician assess bleeding, pelvic pain, or headache patterns."
+      },
+      {
+        "id": "sleep_stress_medication_context",
+        "label": "Sleep, stress, food, activity, or medication context",
+        "input_type": "textarea",
+        "placeholder": "e.g. sleep change, major stress, missed dose, supplement, meal, alcohol, or unusual activity",
+        "help": "Context can change symptoms; record exact products and timing when relevant rather than attributing the change to DNA."
+      },
+      {
+        "id": "functioning_safety_notes",
+        "label": "Functioning, support, or safety notes",
+        "input_type": "textarea",
+        "placeholder": "e.g. missed work, requested space, support that helped, or safety concern requiring care",
+        "help": "Use concrete impact and support needs. Immediate danger or self-harm risk requires local emergency or crisis support."
+      }
+    ],
+    "do_not_infer": [
+      "Do not infer estrogen, progesterone, ovulation, PMDD, adenomyosis, endometriosis, or medication response from diary scores or timing.",
+      "Do not infer menopause stage, postpartum recovery, feeding status, infant exposure, or current hormone level from diary scores or timing.",
+      "Do not treat a missing diary entry as a symptom-free day or a normal result.",
+      "Do not use diary patterns to start, stop, dose, or switch medication or supplements.",
+      "Do not infer personality, intent, relationship meaning, or a fixed character trait from cyclic withdrawal, avoidance, irritability, or a request for space."
+    ]
+  },
+  "review_schema": {
+    "id": "cycle_diary_review",
+    "title": "Observed pattern review",
+    "description": "Summarize only the observations that were entered. This review does not fill gaps, identify a hormone phase, or diagnose a condition.",
+    "metric_thresholds": {
+      "meaningful_impact_score": 2,
+      "heavy_bleeding_score": 3
+    },
+    "minimum_observations_for_cycle_day_comparison": 2,
+    "metrics": [
+      {
+        "id": "mood_behavior_impact",
+        "field_id": "mood_behavior_score",
+        "label": "mood or behavior impact",
+        "threshold_key": "meaningful_impact_score"
+      },
+      {
+        "id": "pain_headache_impact",
+        "field_id": "pain_headache_score",
+        "label": "pain or headache impact",
+        "threshold_key": "meaningful_impact_score"
+      },
+      {
+        "id": "heavy_bleeding",
+        "field_id": "bleeding_level",
+        "label": "heavy bleeding or spotting",
+        "threshold_key": "heavy_bleeding_score"
+      }
+    ],
+    "review_notes": [
+      "Compare observed high-impact days with observed bleeding and user-entered cycle days; co-occurrence is not proof of a hormone cause.",
+      "A cycle-day comparison is a descriptive share among the entries that were recorded with that user-entered cycle day; it is not a population probability, hormone measurement, diagnosis, or medication-response estimate.",
+      "Missing entries are unknown, not symptom-free days. Keep recording lower-symptom days as well as difficult days.",
+      "Use the review to prepare a clinician conversation. Do not use it to start, stop, skip, dose, or switch medication or supplements.",
+      "A request for space, withdrawal, or irritability is an observed experience and support need, not a personality, intent, relationship, or psychiatric conclusion."
+    ]
+  },
+  "context_options": [
+    {
+      "id": "menstrual_cycle",
+      "label": "Menstrual cycle / PMS / PMDD symptoms",
+      "description": "Use when the person reports an ongoing menstrual cycle or recurring cycle-linked symptoms.",
+      "profile_keywords": [
+        "menstrual",
+        "menstruation",
+        "period",
+        "pms",
+        "pmdd",
+        "late luteal",
+        "luteal phase",
+        "cycle day",
+        "cycle timing"
+      ],
+      "domain_ids": [
+        "cycle_phase_and_symptom_timing",
+        "measured_hormone_context",
+        "pmdd_like_mood_symptoms",
+        "contraceptive_product_context",
+        "contraception_thrombophilia_context",
+        "heavy_bleeding_pelvic_pain",
+        "cycle_linked_pain_headache_context",
+        "cycle_nutrition_activity_context",
+        "general_symptom_day_support"
+      ],
+      "medication_rule_ids": [
+        "CONTRACEPTIVE_COMPOSITION_NOT_IN_DNA"
+      ]
+    },
+    {
+      "id": "cycle_linked_pain_headache",
+      "label": "Cycle-linked pain or migraine",
+      "description": "Use only when a person reports recurring pelvic pain, headache, or migraine around a user-supplied bleeding or cycle pattern. This route does not infer menstruation, anatomy, migraine, or contraceptive safety from DNA.",
+      "profile_keywords": [
+        "menstrual migraine",
+        "period migraine",
+        "cycle-linked migraine",
+        "cycle linked migraine",
+        "period pain",
+        "menstrual pain",
+        "dysmenorrhea",
+        "pelvic pain around",
+        "cramps around"
+      ],
+      "domain_ids": [
+        "cycle_linked_pain_headache_context",
+        "heavy_bleeding_pelvic_pain",
+        "contraception_thrombophilia_context",
+        "cycle_nutrition_activity_context",
+        "general_symptom_day_support"
+      ],
+      "medication_rule_ids": [
+        "CONTRACEPTIVE_COMPOSITION_NOT_IN_DNA"
+      ]
+    },
+    {
+      "id": "cyclic_mood_symptoms",
+      "label": "Cyclic mood, irritability or need-for-space symptoms",
+      "description": "Use when the person reports recurring irritability, anger, avoidance, anxiety, depression, or a need for more space around a suspected cycle window. This is a symptom-timing route, not a PMDD diagnosis or a hormone-level inference.",
+      "profile_keywords": [
+        "cyclic mood",
+        "cyclical mood",
+        "premenstrual mood",
+        "premenstrual irritability",
+        "premenstrual anxiety",
+        "premenstrual depression",
+        "premenstrual avoidance",
+        "need for space before period",
+        "late luteal mood"
+      ],
+      "domain_ids": [
+        "cycle_phase_and_symptom_timing",
+        "measured_hormone_context",
+        "pmdd_like_mood_symptoms",
+        "contraceptive_product_context",
+        "contraception_thrombophilia_context",
+        "general_symptom_day_support"
+      ],
+      "medication_rule_ids": [
+        "CONTRACEPTIVE_COMPOSITION_NOT_IN_DNA"
+      ]
+    },
+    {
+      "id": "ovarian_reproductive",
+      "label": "Ovarian / reproductive care",
+      "description": "Use when ovarian or reproductive care is relevant, without assuming a cycle, anatomy, fertility, or pregnancy status.",
+      "profile_keywords": [
+        "ovarian",
+        "ovary",
+        "ovulation",
+        "egg retrieval",
+        "ovarian reserve"
+      ],
+      "domain_ids": [
+        "measured_hormone_context",
+        "contraceptive_product_context",
+        "contraception_thrombophilia_context",
+        "general_symptom_day_support"
+      ],
+      "medication_rule_ids": [
+        "CONTRACEPTIVE_COMPOSITION_NOT_IN_DNA"
+      ]
+    },
+    {
+      "id": "uterine_pelvic",
+      "label": "Uterine / pelvic symptoms",
+      "description": "Use when bleeding, pelvic pain, or a uterine evaluation is relevant.",
+      "profile_keywords": [
+        "uterine",
+        "uterus",
+        "pelvic pain",
+        "heavy bleeding",
+        "abnormal bleeding",
+        "pain with sex",
+        "painful periods"
+      ],
+      "domain_ids": [
+        "heavy_bleeding_pelvic_pain",
+        "general_symptom_day_support"
+      ],
+      "medication_rule_ids": []
+    },
+    {
+      "id": "uterine_fibroid",
+      "label": "Uterine fibroid / leiomyoma workup",
+      "description": "Use when a person reports known or suspected fibroids, prior myomectomy, recurrent symptoms, or a clinician discussion about an IUD or another fibroid treatment. Keep imaging, pathology, symptoms, and goals separate from DNA research context.",
+      "profile_keywords": [
+        "fibroid",
+        "fibroids",
+        "leiomyoma",
+        "leiomyomas",
+        "myoma",
+        "myomas",
+        "myomectomy",
+        "uterine fibroid",
+        "uterine leiomyoma"
+      ],
+      "domain_ids": [
+        "fibroid_workup_context",
+        "heavy_bleeding_pelvic_pain",
+        "general_symptom_day_support"
+      ],
+      "medication_rule_ids": []
+    },
+    {
+      "id": "suspected_adenomyosis",
+      "label": "Suspected adenomyosis / heavy-bleeding workup",
+      "description": "Use when the person reports a concern about adenomyosis or symptoms that warrant a uterine/pelvic workup. Consumer DNA cannot diagnose or exclude adenomyosis; route to symptom history, examination, and clinically indicated imaging.",
+      "profile_keywords": [
+        "adenomyosis",
+        "adeno myosis",
+        "suspected adenomyosis"
+      ],
+      "domain_ids": [
+        "heavy_bleeding_pelvic_pain",
+        "general_symptom_day_support"
+      ],
+      "medication_rule_ids": []
+    },
+    {
+      "id": "androgen_reproductive",
+      "label": "Androgen / prostate / testicular context",
+      "description": "Use when androgen, prostate, testicular, or related reproductive context is relevant.",
+      "profile_keywords": [
+        "testosterone",
+        "androgen",
+        "prostate",
+        "prostatic",
+        "testicular",
+        "testicle",
+        "testes",
+        "sperm",
+        "semen",
+        "male fertility",
+        "erectile",
+        "libido",
+        "urinary symptoms"
+      ],
+      "domain_ids": [
+        "androgen_reproductive_context"
+      ],
+      "medication_rule_ids": []
+    },
+    {
+      "id": "menopause_hormone_therapy",
+      "label": "Menopause / hormone therapy",
+      "description": "Use when menopause or hormone-therapy context is relevant; record the exact product and ingredients.",
+      "profile_keywords": [
+        "menopause",
+        "perimenopause",
+        "postmenopause",
+        "hot flashes",
+        "hot flash",
+        "night sweats",
+        "menopause transition",
+        "hormone replacement"
+      ],
+      "domain_ids": [
+        "exogenous_hormone_medication_context",
+        "measured_hormone_context",
+        "contraception_thrombophilia_context",
+        "menopause_transition_support",
+        "general_symptom_day_support"
+      ],
+      "medication_rule_ids": [
+        "HORMONE_THERAPY_COMPOSITION_NOT_IN_DNA"
+      ]
+    },
+    {
+      "id": "hormone_therapy_context",
+      "label": "Exogenous hormone therapy / gender-affirming care",
+      "description": "Use when estrogen, testosterone, progesterone/progestin, an antiandrogen, puberty suppression, or another prescribed hormone treatment is relevant. Record the exact product and monitoring context without assuming identity, anatomy, or goals.",
+      "profile_keywords": [
+        "hormone therapy",
+        "gender affirming",
+        "gender-affirming",
+        "estrogen therapy",
+        "testosterone therapy",
+        "antiandrogen",
+        "anti-androgen",
+        "puberty suppression",
+        "puberty blocker"
+      ],
+      "domain_ids": [
+        "exogenous_hormone_medication_context",
+        "measured_hormone_context",
+        "general_symptom_day_support"
+      ],
+      "medication_rule_ids": [
+        "HORMONE_THERAPY_COMPOSITION_NOT_IN_DNA"
+      ]
+    },
+    {
+      "id": "pregnancy_postpartum",
+      "label": "Pregnancy / postpartum / lactation context",
+      "description": "Use only when the person supplies this context; DNA does not establish pregnancy, postpartum timing, lactation, feeding goals, or medication safety.",
+      "profile_keywords": [
+        "pregnancy",
+        "pregnant",
+        "postpartum",
+        "post-partum",
+        "lactation",
+        "breastfeeding",
+        "chestfeeding",
+        "feeding an infant"
+      ],
+      "domain_ids": [
+        "pregnancy_postpartum_lactation_context",
+        "postpartum_recovery_support",
+        "general_symptom_day_support"
+      ],
+      "medication_rule_ids": [
+        "PREGNANCY_LACTATION_MEDICATION_REVIEW_NOT_IN_DNA"
+      ]
+    },
+    {
+      "id": "preconception_fertility",
+      "label": "Preconception / fertility evaluation",
+      "description": "Use only when the person supplies a pregnancy-planning or fertility-evaluation goal. This route supports people with different bodies, partners, and family-building paths without inferring anatomy, identity, fertility, or pregnancy from DNA.",
+      "profile_keywords": [
+        "preconception",
+        "trying to conceive",
+        "trying to get pregnant",
+        "fertility",
+        "infertility",
+        "ivf",
+        "assisted reproduction",
+        "egg freezing",
+        "sperm analysis",
+        "semen analysis",
+        "family building"
+      ],
+      "domain_ids": [
+        "preconception_fertility_context",
+        "measured_hormone_context",
+        "general_symptom_day_support"
+      ],
+      "medication_rule_ids": [
+        "PRECONCEPTION_MEDICATION_REVIEW_NOT_IN_DNA"
+      ]
+    },
+    {
+      "id": "none_or_unknown",
+      "label": "Not relevant / keep reproductive guidance hidden",
+      "description": "Keep cycle and reproductive support hidden until relevant context is supplied.",
+      "domain_ids": [],
+      "medication_rule_ids": []
+    }
+  ],
+  "marker_contexts": {
+    "shared_reproductive": [
+      "GUARDRAIL_HORMONE_GENOTYPE_NOT_DIAGNOSIS",
+      "GUARDRAIL_CONTRACEPTIVE_PRODUCT_MUST_BE_IDENTIFIED",
+      "rs2234693",
+      "rs9340799",
+      "rs1801132",
+      "rs4986938",
+      "rs1256049",
+      "rs1042838",
+      "rs10895068",
+      "rs8079626",
+      "rs4680",
+      "rs10046",
+      "rs700519",
+      "rs743572",
+      "rs6259",
+      "rs1799941",
+      "rs4646903",
+      "rs1056836",
+      "rs1800440",
+      "rs1048943",
+      "rs887829",
+      "rs4148323",
+      "rs9282861",
+      "rs6258",
+      "rs10830963",
+      "rs6265",
+      "rs1360780",
+      "rs6269",
+      "rs4633"
+    ],
+    "menstrual_cycle": [
+      "rs6166",
+      "rs6165",
+      "rs2293275",
+      "rs1799971",
+      "rs324420",
+      "rs4757144",
+      "rs114741500",
+      "PANEL_PMDD_OVARIAN_STEROID_SENSITIVITY",
+      "PANEL_PCOS_REPRODUCTIVE_METABOLIC_CONTEXT",
+      "PANEL_ENDOMETRIOSIS_CONTEXT",
+      "GUARDRAIL_MENSTRUAL_PHASE_HORMONE_DIRECTION",
+      "GUARDRAIL_PMDD_STEROID_SENSITIVITY_NOT_LEVELS",
+      "GUARDRAIL_CYCLIC_BEHAVIOR_IS_PHENOTYPE",
+      "GUARDRAIL_ADENOMYOSIS_NOT_CALLABLE_FROM_CONSUMER_SNP",
+      "PANEL_ADENOMYOSIS_RESEARCH_GAP",
+      "rs7521902",
+      "rs12700667",
+      "rs13394619",
+      "rs4141819",
+      "rs7739264",
+      "rs1537377",
+      "rs10859871",
+      "rs184700"
+    ],
+    "cyclic_mood_symptoms": [
+      "GUARDRAIL_CYCLIC_BEHAVIOR_IS_PHENOTYPE",
+      "GUARDRAIL_PMDD_STEROID_SENSITIVITY_NOT_LEVELS",
+      "GUARDRAIL_MENSTRUAL_PHASE_HORMONE_DIRECTION",
+      "PANEL_PMDD_OVARIAN_STEROID_SENSITIVITY",
+      "rs4757144",
+      "rs114741500",
+      "rs8079626",
+      "rs4680",
+      "rs6265",
+      "rs1360780"
+    ],
+    "ovarian_reproductive": [
+      "rs6166",
+      "rs6165",
+      "rs2293275",
+      "PANEL_PCOS_REPRODUCTIVE_METABOLIC_CONTEXT",
+      "PANEL_ENDOMETRIOSIS_CONTEXT",
+      "rs7521902"
+    ],
+    "uterine_pelvic": [
+      "PANEL_ENDOMETRIOSIS_CONTEXT",
+      "GUARDRAIL_MENSTRUAL_PHASE_HORMONE_DIRECTION",
+      "GUARDRAIL_PMDD_STEROID_SENSITIVITY_NOT_LEVELS",
+      "GUARDRAIL_ADENOMYOSIS_NOT_CALLABLE_FROM_CONSUMER_SNP",
+      "PANEL_ADENOMYOSIS_RESEARCH_GAP",
+      "rs7521902",
+      "rs12700667",
+      "rs13394619",
+      "rs4141819",
+      "rs7739264",
+      "rs1537377",
+      "rs10859871",
+      "rs184700"
+    ],
+    "uterine_fibroid": [
+      "GUARDRAIL_UTERINE_FIBROIDS_NOT_CALLABLE_FROM_CONSUMER_SNP",
+      "PANEL_UTERINE_FIBROID_RESEARCH_GAP",
+      "rs4785384",
+      "rs1812264",
+      "rs7907606",
+      "rs7124615",
+      "rs10835889"
+    ],
+    "suspected_adenomyosis": [
+      "GUARDRAIL_ADENOMYOSIS_NOT_CALLABLE_FROM_CONSUMER_SNP",
+      "PANEL_ADENOMYOSIS_RESEARCH_GAP",
+      "GUARDRAIL_MENSTRUAL_PHASE_HORMONE_DIRECTION",
+      "PANEL_ENDOMETRIOSIS_CONTEXT",
+      "rs7521902",
+      "rs12700667",
+      "rs13394619",
+      "rs4141819",
+      "rs7739264",
+      "rs1537377",
+      "rs10859871",
+      "rs184700"
+    ],
+    "androgen_reproductive": [
+      "rs523349",
+      "rs9282858",
+      "rs523349_AR_CONTEXT",
+      "PANEL_AR_CAG_REPEAT_CALLOUT"
+    ],
+    "menopause_hormone_therapy": [
+      "GUARDRAIL_EXOGENOUS_HORMONE_REGIMEN_NOT_IN_DNA",
+      "GUARDRAIL_MENOPAUSE_STATUS_NOT_IN_DNA",
+      "PANEL_AGE_AT_NATURAL_MENOPAUSE_RESEARCH",
+      "PANEL_POI_CLINICAL_EVALUATION_GAP",
+      "rs1799971",
+      "rs324420"
+    ],
+    "hormone_therapy_context": [
+      "GUARDRAIL_EXOGENOUS_HORMONE_REGIMEN_NOT_IN_DNA"
+    ],
+    "pregnancy_postpartum": [
+      "GUARDRAIL_PREGNANCY_LACTATION_CONTEXT_NOT_IN_DNA"
+    ],
+    "preconception_fertility": [
+      "GUARDRAIL_FERTILITY_NOT_PREDICTABLE_FROM_CONSUMER_DNA"
+    ],
+    "cycle_linked_pain_headache": [
+      "GUARDRAIL_MENSTRUAL_PHASE_HORMONE_DIRECTION",
+      "GUARDRAIL_PMDD_STEROID_SENSITIVITY_NOT_LEVELS"
+    ]
+  },
+  "marker_context_packs": {
+    "menstrual_cycle": {
+      "cardiovascular": [
+        "rs6025",
+        "rs1799963"
+      ]
+    },
+    "cyclic_mood_symptoms": {
+      "cardiovascular": [
+        "rs6025",
+        "rs1799963"
+      ]
+    },
+    "cycle_linked_pain_headache": {
+      "cardiovascular": [
+        "rs6025",
+        "rs1799963"
+      ]
+    },
+    "ovarian_reproductive": {
+      "cardiovascular": [
+        "rs6025",
+        "rs1799963"
+      ]
+    },
+    "menopause_hormone_therapy": {
+      "cardiovascular": [
+        "rs6025",
+        "rs1799963"
+      ]
+    },
+    "uterine_fibroid": {
+      "cancer_confirmation_only": [
+        "PANEL_FH_PATHOGENIC_VARIANTS"
+      ]
+    }
+  },
+  "principles": [
+    "Cycle timing is phenotype information that must be recorded; a consumer DNA file cannot measure current estrogen, progesterone, allopregnanolone, ovulation, or uterine tissue.",
+    "In a natural ovulatory cycle, estradiol and progesterone generally fall during the late-luteal transition before bleeding. Symptoms can reflect sensitivity to hormone change rather than an estrogen spike.",
+    "Hormonal contraception can change bleeding and hormone patterns. Identify the exact product and active ingredients before discussing cycle effects; progestin is not the same chemical as endogenous progesterone.",
+    "Cyclic irritability, avoidance, anxiety, depression, pain, or bleeding are reasons to organize timing and clinical questions, not reasons to infer PMDD, adenomyosis, endometriosis, or a medication problem from DNA.",
+    "Cycle-linked pelvic pain, headache, or migraine should be tracked against bleeding and other symptoms; timing can guide clinical questions, but DNA cannot diagnose dysmenorrhea, menstrual-related migraine, or the cause of pelvic pain.",
+    "Fibroids are structural uterine findings. A few specific common variants have study-level associations and may be reported individually as research context, but they are not a personal score; DNA cannot diagnose fibroids, explain recurrence, characterize the lesion, or choose an IUD.",
+    "Food, supplement, sleep, and activity changes should be treated as small, reversible experiments based on the person's symptoms, diet, medications, allergies, labs, and goals; DNA does not establish a nutrient deficiency or a universal menstrual trigger.",
+    "When symptoms are present, use sleep, regular meals, hydration, and activity scaled to symptoms as general supportive options; do not present them as genotype-specific treatment."
+  ],
+  "domains": [
+    {
+      "id": "cycle_phase_and_symptom_timing",
+      "relevant_pack_signals": [
+        "hormones_reproductive",
+        "neuropsych",
+        "thyroid_autoimmune"
+      ],
+      "title": "Cycle phase and symptom timing",
+      "context": "Map the first day of bleeding, symptom onset, symptom offset, and symptom-free days before assigning meaning to a cyclic pattern.",
+      "questions": [
+        "What is day 1 of bleeding, and on which cycle days do irritability, avoidance, anxiety, depression, pain, or physical symptoms begin and end?",
+        "Do symptoms improve within a few days after bleeding starts, and are there symptom-free days in the follicular phase?",
+        "Has the pattern been recorded prospectively every day across at least two cycles, including symptom-free days?"
+      ],
+      "support_options": [
+        "Use a simple daily symptom score and bleeding log for at least two cycles; include sleep, major stressors, medication changes, and missed doses as context.",
+        "Do not label the late-luteal or menstrual transition an estrogen spike without clinician-directed hormone assessment; the natural-cycle direction is usually a fall in estradiol and progesterone before bleeding."
+      ],
+      "confirm_with": [
+        "daily symptom tracking across at least two cycles",
+        "cycle and bleeding history",
+        "clinician review when symptoms impair relationships, work, safety, or daily function"
+      ],
+      "red_flags": [
+        "suicidal thoughts or feeling unsafe",
+        "severe mood symptoms with loss of functioning",
+        "new severe or sudden pelvic pain"
+      ],
+      "sources": [
+        "menstrual_cycle_physiology",
+        "acog_premenstrual_disorders",
+        "womenshealth_pmdd",
+        "phenotype_required",
+        "clinical_confirmation_required"
+      ]
+    },
+    {
+      "id": "measured_hormone_context",
+      "relevant_pack_signals": [
+        "hormones_reproductive",
+        "thyroid_autoimmune",
+        "metabolic"
+      ],
+      "title": "Measured hormones and treatment timing",
+      "context": "Current hormone levels and treatment response require clinical measurements interpreted with cycle or bleeding timing, exact product timing, age, relevant conditions, and the laboratory reference range.",
+      "questions": [
+        "What exact test was measured, on what date, in what units, and with what laboratory reference range and clinician interpretation?",
+        "What was the cycle day or bleeding status, time of day, pregnancy possibility, and time since the last medication dose when the sample was taken?",
+        "What exact hormone or contraceptive product, dose, route, and schedule were in use, and what question should the result help answer?"
+      ],
+      "support_options": [
+        "Bring the laboratory report, medication or product label, cycle diary, and symptom timeline to the clinician; a DNA marker cannot substitute for a current hormone measurement.",
+        "Treat a single result as time- and context-dependent rather than as a permanent baseline. Ask the clinician whether repeat testing, a different cycle or treatment time, or another test is appropriate.",
+        "Do not start, stop, skip, or change hormone or contraceptive treatment based on a DNA result, a symptom theory, or an isolated lab value."
+      ],
+      "confirm_with": [
+        "laboratory report with date, units, and reference range",
+        "cycle, bleeding, pregnancy, and treatment timing",
+        "clinician interpretation of the person's goal and symptoms"
+      ],
+      "red_flags": [
+        "severe or rapidly worsening symptoms",
+        "chest pain, fainting, severe shortness of breath, or one-sided leg swelling",
+        "suicidal thoughts or inability to remain safe"
+      ],
+      "sources": [
+        "menstrual_cycle_physiology",
+        "acog_premenstrual_disorders",
+        "user_declared_values_required",
+        "lab_confirmation_required",
+        "clinical_confirmation_required"
+      ]
+    },
+    {
+      "id": "pmdd_like_mood_symptoms",
+      "relevant_pack_signals": [
+        "hormones_reproductive",
+        "neuropsych"
+      ],
+      "title": "Premenstrual mood-symptom support",
+      "context": "PMDD is assessed from a recurring symptom pattern and functional impact, not from one hormone level or SNP.",
+      "questions": [
+        "Which symptoms recur before menses, how intense are they, and do they remit after bleeding begins?",
+        "Are symptoms present outside the premenstrual window, or do they represent worsening of an existing mood or anxiety condition?",
+        "Do anger, avoidance, depression, or anxiety create safety concerns or major impairment?",
+        "When irritability or avoidance peaks, what communication boundary or amount of space helps, and can the person still make safe decisions and meet essential responsibilities?"
+      ],
+      "support_options": [
+        "Bring the prospective symptom log to a clinician; it can help separate cyclic symptoms from persistent or overlapping conditions.",
+        "Keep supportive routines practical and non-punitive: regular sleep opportunity, regular meals, hydration, and symptom-scaled movement if tolerated.",
+        "During a lower-symptom period, agree on a simple communication plan: how to request space, when to check in, what practical support is welcome, and what to do if safety or functioning changes. This is a communication aid, not a diagnosis.",
+        "If the pattern causes meaningful impairment, ask a clinician about evidence-based options such as an SSRI, psychotherapy/CBT, or a carefully selected hormonal approach; the choice depends on medical history, goals, interactions, contraindications, and the exact product—not on a DNA marker.",
+        "If thoughts of self-harm or immediate danger occur, use local emergency or crisis support rather than waiting for a DNA interpretation."
+      ],
+      "confirm_with": [
+        "prospective daily symptom ratings across at least two cycles",
+        "mental-health and primary-care review",
+        "clinician-directed treatment discussion, including medication interactions and contraindications"
+      ],
+      "red_flags": [
+        "suicidal ideation",
+        "self-harm risk",
+        "inability to remain safe"
+      ],
+      "sources": [
+        "acog_premenstrual_disorders",
+        "womenshealth_pmdd",
+        "clinical_confirmation_required",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "contraceptive_product_context",
+      "relevant_pack_signals": [
+        "hormones_reproductive",
+        "pgx"
+      ],
+      "title": "Contraceptive and hormone-medication context",
+      "context": "A DNA file cannot identify a birth-control product, its dose, whether ovulation is suppressed, or whether a person is exposed to estrogen or progestin.",
+      "questions": [
+        "What is the exact product name, active ingredient or ingredients, dose, schedule, and start date?",
+        "Is it progestin-only, combined estrogen-plus-progestin, an implant, an injection, an IUD, or another method?",
+        "Did the mood, bleeding, pain, or avoidance pattern change after starting, stopping, missing, or switching the product?"
+      ],
+      "support_options": [
+        "Use the package label or prescribing record when documenting the medication; do not infer its composition from the DNA report.",
+        "Record both benefits and unwanted effects—including no new adverse effects—after starting or changing the product; feeling well does not identify whether the method contains estrogen or progestin and does not replace routine follow-up.",
+        "Discuss benefits, risks, and alternatives with the prescriber or pharmacist; do not start, stop, or change dose from raw DNA or a symptom theory alone."
+      ],
+      "confirm_with": [
+        "exact product label or prescribing record",
+        "active ingredients and dose",
+        "prescriber or pharmacist review"
+      ],
+      "red_flags": [
+        "possible pregnancy with pain or bleeding",
+        "severe new headache, chest pain, shortness of breath, or leg swelling while using a hormonal method",
+        "heavy bleeding with dizziness, fainting, or weakness"
+      ],
+      "sources": [
+        "acog_combined_contraception",
+        "acog_progestin_only_contraception",
+        "cdc_usmec_2024",
+        "user_declared_values_required",
+        "clinical_confirmation_required"
+      ]
+    },
+    {
+      "id": "contraception_thrombophilia_context",
+      "relevant_pack_signals": [
+        "hormones_reproductive",
+        "cardiovascular",
+        "pgx"
+      ],
+      "title": "Contraception, estrogen exposure and inherited clotting context",
+      "context": "A consumer array may contain a small number of inherited clotting markers, but it is not a complete thrombophilia evaluation. The medication conversation depends on the exact product, personal and family history, and clinician-confirmed results.",
+      "questions": [
+        "What exact product, active ingredient or ingredients, dose, route, schedule, and start date are recorded on the package or prescribing label?",
+        "Has the person ever had a deep-vein thrombosis or pulmonary embolism, an estrogen- or pregnancy-associated clot, or a first-degree relative with an early or unexplained clot?",
+        "Is there a clinician-confirmed Factor V Leiden, prothrombin mutation, antiphospholipid syndrome, or another thrombophilia result? Are migraine with aura, smoking, recent surgery, immobilization, postpartum timing, or other risk factors relevant?"
+      ],
+      "support_options": [
+        "If the report contains a Factor V Leiden or prothrombin-pathway finding, treat it as a prompt for clinical confirmation and medication review—not as proof of thrombophilia, a current clot, or a reason to change contraception.",
+        "Use current contraceptive guidance to compare the exact method with the person's confirmed history and risk factors. Routine population thrombophilia screening is not implied by choosing contraception or by this DNA report.",
+        "Do not start, stop, skip, or substitute a contraceptive or hormone treatment from a raw-array result. A clinician or pharmacist should review the label, alternatives, benefits, risks, and the person's goals."
+      ],
+      "confirm_with": [
+        "exact product label and active ingredients",
+        "personal and first-degree family history of venous thromboembolism",
+        "clinician-directed Factor V Leiden/prothrombin or broader thrombophilia confirmation when indicated",
+        "prescriber or pharmacist review"
+      ],
+      "red_flags": [
+        "new one-sided leg swelling or pain",
+        "sudden shortness of breath, chest pain, coughing blood, fainting, or a new neurologic deficit",
+        "severe new headache or visual symptoms while using a hormone-containing product"
+      ],
+      "sources": [
+        "cdc_usmec_2024",
+        "acog_combined_contraception",
+        "acog_progestin_only_contraception",
+        "clinical_confirmation_required",
+        "user_declared_values_required"
+      ]
+    },
+    {
+      "id": "heavy_bleeding_pelvic_pain",
+      "relevant_pack_signals": [
+        "hormones_reproductive"
+      ],
+      "title": "Heavy bleeding, pelvic pain and suspected adenomyosis",
+      "context": "Adenomyosis is a uterine tissue condition and is not diagnosed or excluded by a consumer SNP file.",
+      "questions": [
+        "How many days does bleeding last, how heavy is it, and are there clots, dizziness, fatigue, or reduced exercise tolerance?",
+        "Is pelvic pain worsening, present between periods, or associated with pain during sex or bowel movements?",
+        "Has a clinician performed a pelvic examination or ordered imaging?"
+      ],
+      "support_options": [
+        "Record bleeding duration, approximate severity, pain score, and impact on work or daily activity for the clinical visit.",
+        "Ask about CBC and ferritin when bleeding is heavy or prolonged; do not begin iron solely because an HFE or other SNP was found.",
+        "Ask whether transvaginal ultrasound is appropriate; MRI may be considered when ultrasound is insufficient or a specialist recommends it."
+      ],
+      "confirm_with": [
+        "CBC and ferritin when bleeding is heavy or prolonged",
+        "pelvic examination when appropriate",
+        "transvaginal ultrasound or MRI when clinically indicated",
+        "gynecology review"
+      ],
+      "red_flags": [
+        "very heavy bleeding with fainting, dizziness, weakness, or shortness of breath",
+        "severe or sudden pelvic pain",
+        "possible pregnancy with pain or bleeding"
+      ],
+      "sources": [
+        "nice_adenomyosis_heavy_bleeding",
+        "medlineplus_adenomyosis",
+        "adenomyosis_2026_gwas",
+        "clinical_confirmation_required",
+        "lab_confirmation_required"
+      ]
+    },
+    {
+      "id": "fibroid_workup_context",
+      "relevant_pack_signals": [
+        "hormones_reproductive",
+        "cancer_confirmation_only"
+      ],
+      "title": "Uterine fibroid / leiomyoma workup",
+      "context": "Fibroids are structural uterine findings. The DNA layer can list five selected common GWAS associations as single-locus research context and preserve a separate rare FH/HLRCC clinical-genetics prompt. The five associations are not added into a risk score; consumer DNA cannot diagnose a fibroid, explain recurrence, characterize a lesion, or choose treatment.",
+      "questions": [
+        "What do the latest ultrasound or MRI report say about the number, size, location, type, growth, and whether the uterine cavity is distorted?",
+        "What is the main goal right now: reduce bleeding, relieve pain or pressure, preserve fertility, provide contraception, avoid another procedure, or clarify alternatives?",
+        "If an IUD is being discussed, what exact product is it, is the goal bleeding control or contraception or both, and has the clinician assessed whether the cavity is suitable?",
+        "Are there unusually early or severe fibroids, multiple painful skin leiomyomas, kidney cancer history, suggestive pathology, or a family history that should prompt clinical-genetics discussion?"
+      ],
+      "support_options": [
+        "Bring the imaging report, prior operative or pathology report, bleeding and pain timeline, medication list, and fertility goals to gynecology; the DNA result should remain a secondary research-context note.",
+        "Ask whether CBC and ferritin are appropriate when bleeding is heavy or prolonged, and discuss symptom changes or anemia concerns rather than treating an SNP as the cause.",
+        "A levonorgestrel-releasing IUD may reduce heavy bleeding for some people but does not remove fibroids; suitability depends on the cavity, fibroid anatomy, symptoms, goals, and clinician assessment. Do not use DNA to choose or reject it.",
+        "Ask about alternatives when fibroids are large, numerous, recurrent, or cavity-distorting; treatment choice depends on anatomy, symptoms, fertility goals, and the person's preferences."
+      ],
+      "confirm_with": [
+        "pelvic ultrasound or MRI when clinically indicated",
+        "gynecology review of fibroid size, location, number, and cavity distortion",
+        "CBC and ferritin when heavy bleeding or iron deficiency is a concern",
+        "prior pathology and operative reports when available",
+        "clinical genetics and validated germline testing when FH/HLRCC features or family history warrant it"
+      ],
+      "red_flags": [
+        "very heavy bleeding with dizziness, fainting, weakness, or shortness of breath",
+        "severe or sudden pelvic pain",
+        "postmenopausal bleeding or rapidly worsening symptoms"
+      ],
+      "sources": [
+        "acog_uterine_fibroids",
+        "nice_fibroids_heavy_bleeding",
+        "cdc_usmec_2024",
+        "nci_hlrcc_fh_uterine_leiomyomas",
+        "uterine_leiomyoma_genetics_gwas_and_somatic",
+        "uterine_fibroid_transethnic_gwas_2019",
+        "uterine_fibroid_multiancestry_gwas_2025",
+        "uterine_fibroid_multiancestry_prs_2024",
+        "clinical_confirmation_required",
+        "lab_confirmation_required",
+        "phenotype_required",
+        "user_declared_values_required"
+      ]
+    },
+    {
+      "id": "cycle_nutrition_activity_context",
+      "relevant_pack_signals": [
+        "hormones_reproductive",
+        "nutrients",
+        "metabolic",
+        "pain_migraine_sensory"
+      ],
+      "title": "Cycle-linked food, supplement, sleep and activity support",
+      "context": "Food, supplement, sleep, and activity patterns may influence how a person feels around a cycle, but a consumer DNA file cannot establish a deficiency, a food trigger, a supplement need, or a safe medication or exercise prescription.",
+      "questions": [
+        "What food, caffeine, alcohol, salt, sugar, missed meals, hydration, sleep, or activity patterns change symptoms for this person, and which observations are repeated rather than assumed?",
+        "Are there heavy or prolonged periods, fatigue, dizziness, restricted eating, gastrointestinal symptoms, kidney or liver conditions, thyroid history, pregnancy possibility, allergies, or other factors that change nutrition and supplement safety?",
+        "What are the exact supplement, OTC, medication, and fortified-food labels, including iron, magnesium, calcium, vitamin D, vitamin A, vitamin B6, omega-3, iodine, and caffeine products?",
+        "What activity is realistic during symptomatic days, and are there pain, migraine, faintness, chest symptoms, unusual breathlessness, or recovery changes that should stop exercise and prompt care?"
+      ],
+      "support_options": [
+        "Start with ordinary balanced meals, regular meal timing, adequate fluids, sleep opportunity, and movement scaled to symptoms. Keep changes practical and reversible rather than using a restrictive hormone-detox or elimination plan.",
+        "For heavy bleeding or fatigue, ask whether CBC and ferritin are appropriate before taking iron; an HFE or other SNP is not proof of deficiency, and iron can be harmful when the problem is not deficiency.",
+        "Food sources of calcium and magnesium may fit some people's goals, but supplement trials should account for total intake, kidney function, pregnancy/lactation, and medication interactions. Do not use a DNA marker to justify a megadose.",
+        "If caffeine, alcohol, salt, sugar, or a specific food appears related to symptoms, test one modest change at a time while preserving adequate nutrition and tracking the result; do not assume the same trigger applies to everyone or infer an allergy from a symptom diary.",
+        "Regular activity may help some premenstrual symptoms, while symptomatic days may call for lower intensity or recovery. Stop for red flags and do not use genotype to clear maximal training."
+      ],
+      "confirm_with": [
+        "food, symptom, sleep, activity, and medication-use diary",
+        "exact supplement and medication labels with total nutrient and caffeine exposure",
+        "CBC, ferritin, thyroid, kidney, or other labs only when clinically indicated",
+        "dietitian, primary-care, gynecology, neurology, or sports-medicine review as appropriate"
+      ],
+      "red_flags": [
+        "heavy bleeding with dizziness, fainting, weakness, or shortness of breath",
+        "chest pain, fainting, severe breathlessness, new neurologic symptoms, or a first or worst sudden headache during activity",
+        "rapid weight loss, severe food restriction, repeated vomiting, dehydration, or symptoms of an eating disorder"
+      ],
+      "sources": [
+        "acog_premenstrual_disorders",
+        "acog_premenstrual_syndrome",
+        "womenshealth_pms",
+        "nih_ods_iron",
+        "nih_ods_magnesium",
+        "clinical_confirmation_required",
+        "user_declared_values_required"
+      ]
+    },
+    {
+      "id": "cycle_linked_pain_headache_context",
+      "relevant_pack_signals": [
+        "hormones_reproductive",
+        "pain_migraine_sensory"
+      ],
+      "title": "Cycle-linked pelvic pain, headache and migraine context",
+      "context": "A recurring relationship between bleeding or a user-supplied cycle and pain or headache is clinical context. A consumer DNA file cannot diagnose dysmenorrhea, menstrual-related migraine, migraine with aura, endometriosis, adenomyosis, or medication-overuse headache.",
+      "questions": [
+        "On which days relative to bleeding or another cycle event do pelvic pain, cramps, headache, or migraine begin and end, and does the pattern repeat across at least two or three cycles?",
+        "For headaches, are there features such as throbbing pain, nausea, light or sound sensitivity, or aura symptoms such as flashing lights, blind spots, numbness, or speech difficulty? Has a clinician assessed the headache type?",
+        "Is pelvic pain worsening, lasting beyond the first days of bleeding, occurring between periods, or associated with pain during sex, bowel movements, urination, heavy bleeding, fever, or faintness?",
+        "How often are pain medicines, triptans, opioids, caffeine products, or other remedies used, and did symptoms change after starting, stopping, missing, or switching a medication or contraceptive?"
+      ],
+      "support_options": [
+        "Keep a daily headache, pain, bleeding, medication-use, and functional-impact diary for at least two cycles; prospective timing is more useful than relying on memory alone.",
+        "Use symptom-scaled movement, sleep opportunity, regular meals, hydration, and heat for cramps when tolerated; these are general supportive options, not genotype-specific treatment or a substitute for evaluation.",
+        "Ask a clinician about evidence-based acute or preventive treatment when symptoms impair life or recur predictably. Do not self-select NSAIDs, triptans, opioids, hormonal treatment, or supplements from a DNA result; pregnancy, kidney/liver disease, bleeding risk, interactions, and the exact product matter.",
+        "If migraine with aura is possible, document that distinction before discussing combined hormonal contraception; the exact method and medical history require clinician review, and DNA cannot clear or contraindicate a contraceptive method."
+      ],
+      "confirm_with": [
+        "prospective headache, pain, bleeding, and medication-use diary across at least two cycles",
+        "clinical assessment of migraine with or without aura when relevant",
+        "exact medication and contraceptive product label with active ingredients",
+        "gynecology, primary-care, neurology, or pain review as appropriate"
+      ],
+      "red_flags": [
+        "first or worst sudden headache, new neurologic deficit, confusion, fainting, seizure, or severe vision or speech change",
+        "new or changing aura, severe headache during pregnancy or postpartum, or headache with markedly elevated blood pressure",
+        "severe or sudden pelvic pain, fever, possible pregnancy with pain or bleeding, or heavy bleeding with dizziness, fainting, weakness, or shortness of breath"
+      ],
+      "sources": [
+        "acog_dysmenorrhea_painful_periods",
+        "nice_menstrual_related_migraine",
+        "cdc_migraine_contraception_safety",
+        "acog_chronic_pelvic_pain",
+        "clinical_confirmation_required",
+        "user_declared_values_required"
+      ]
+    },
+    {
+      "id": "general_symptom_day_support",
+      "relevant_pack_signals": [
+        "hormones_reproductive"
+      ],
+      "title": "General symptom-day support",
+      "context": "These are non-genotype-specific options to discuss or try safely while tracking symptoms; they are not a PMDD or adenomyosis treatment plan.",
+      "questions": [
+        "Which basics are realistic during the symptomatic days: sleep opportunity, regular meals, hydration, gentle movement, or a quieter environment?",
+        "Are pain medicines, supplements, alcohol, caffeine, or other substances affecting symptoms or interacting with current medicines?",
+        "What support does the person want from others when symptoms are intense, and what communication boundary is safe and respectful?"
+      ],
+      "support_options": [
+        "Scale activity to symptoms and stop for concerning symptoms; DNA does not clear strenuous exercise during bleeding, pain, dizziness, or illness.",
+        "Use regular meals and hydration as practical supportive basics rather than restrictive elimination diets or hormone-detox claims.",
+        "Write a pre-agreed communication plan for difficult days, while treating safety, coercion, and interpersonal harm as separate concerns from genetics."
+      ],
+      "confirm_with": [
+        "medication and supplement list",
+        "symptom and activity log",
+        "clinician review when symptoms are severe or worsening"
+      ],
+      "red_flags": [
+        "chest pain, fainting, severe shortness of breath, or new neurologic symptoms",
+        "suicidal thoughts or inability to remain safe",
+        "rapidly worsening pain or bleeding"
+      ],
+      "sources": [
+        "acog_premenstrual_disorders",
+        "womenshealth_pmdd",
+        "aha_physical_activity_warning_signs",
+        "safety_guardrail",
+        "user_declared_values_required"
+      ]
+    },
+    {
+      "id": "androgen_reproductive_context",
+      "relevant_pack_signals": [
+        "hormones_reproductive"
+      ],
+      "title": "Androgen, prostate and testicular context",
+      "context": "A DNA report cannot measure testosterone, diagnose hypogonadism, determine fertility, or diagnose prostate or testicular disease.",
+      "questions": [
+        "Is there current testosterone, androgen, prostate, fertility, or other hormone treatment? Record the exact product, active ingredients, dose, schedule, and start date.",
+        "Which symptoms or goals are relevant: libido, erectile function, energy, mood, fertility, urinary symptoms, testicular pain/swelling, or another concern?",
+        "Has a clinician evaluated symptoms with appropriate examination, laboratory testing, or imaging?"
+      ],
+      "support_options": [
+        "Track symptoms, sleep, training load, illness, medications, and treatment timing before attributing a change to DNA or hormones.",
+        "Discuss hormone or prostate concerns with the appropriate clinician; do not start, stop, or change hormone treatment from raw DNA or an online interpretation."
+      ],
+      "confirm_with": [
+        "exact medication label and active ingredients",
+        "clinician assessment with laboratory testing or imaging when indicated",
+        "repeated early-morning testosterone testing only when a clinician is evaluating suspected deficiency"
+      ],
+      "red_flags": [
+        "sudden severe testicular or scrotal pain, especially with nausea or vomiting",
+        "new testicular lump, marked swelling, fever, or redness",
+        "acute urinary retention, blood in urine, or severe pelvic pain"
+      ],
+      "sources": [
+        "endocrine_testosterone_hypogonadism",
+        "medlineplus_testicle_pain",
+        "user_declared_values_required",
+        "clinical_confirmation_required",
+        "phenotype_required"
+      ]
+    },
+    {
+      "id": "exogenous_hormone_medication_context",
+      "relevant_pack_signals": [
+        "hormones_reproductive",
+        "pgx"
+      ],
+      "title": "Exogenous hormone therapy and monitoring",
+      "context": "People with different bodies and goals may use estrogen, testosterone, progesterone/progestin, antiandrogens, puberty suppression, or other hormone therapy. DNA cannot measure current hormone levels, determine the right product or dose, or predict an individual response.",
+      "questions": [
+        "What is the exact product name, active ingredient or ingredients, route, dose, schedule, indication or goal, and start date?",
+        "What clinician-directed monitoring is already being used, such as hormone levels, CBC/hematocrit, lipids, potassium/creatinine, prolactin, liver tests, or bone-health assessment when appropriate?",
+        "Did symptoms, bleeding, mood, pain, blood pressure, or other changes follow starting, stopping, missing, or switching the product?"
+      ],
+      "support_options": [
+        "Use the prescription label and treating clinician’s plan to identify composition and monitoring; do not infer hormone exposure from DNA, chromosome calls, or a symptom theory.",
+        "Track treatment timing, symptoms, and measured results to support shared decision-making; do not self-adjust, stop, or add hormone medication from this report.",
+        "Keep preventive screening, fertility-preservation, and anatomy-relevant care discussions with the appropriate clinician without assuming identity or anatomy from the genetic report."
+      ],
+      "confirm_with": [
+        "exact medication label, active ingredients, route, dose, and schedule",
+        "clinician-directed hormone and safety-laboratory monitoring",
+        "treatment goals, symptoms, and adverse-effect review"
+      ],
+      "red_flags": [
+        "chest pain, sudden severe shortness of breath, fainting, or one-sided leg swelling",
+        "severe new headache, neurologic symptoms, or markedly elevated blood pressure",
+        "suicidal thoughts or inability to remain safe"
+      ],
+      "sources": [
+        "endocrine_gender_affirming_hormone_therapy",
+        "acog_transgender_gender_diverse_care",
+        "user_declared_values_required",
+        "clinical_confirmation_required"
+      ]
+    },
+    {
+      "id": "menopause_transition_support",
+      "relevant_pack_signals": [
+        "hormones_reproductive",
+        "bone_growth_mineral_density",
+        "thyroid_autoimmune",
+        "cardiovascular",
+        "metabolic",
+        "sleep",
+        "neuropsych",
+        "digestive_gut_microbiome",
+        "nutrients"
+      ],
+      "title": "Menopause transition and body-support context",
+      "context": "Perimenopause and menopause are user-supplied clinical life-stage contexts. DNA cannot stage the transition, measure current hormones, identify the cause of a symptom, or select hormone therapy.",
+      "questions": [
+        "What has changed in bleeding or periods, if relevant, and when did it change? Include surgery, contraception, or hormone treatment only when relevant to the person's care.",
+        "Which symptoms matter most: hot flashes or night sweats, sleep, mood, concentration, headaches, pain, vaginal or urinary symptoms, libido, energy, or changes in function?",
+        "What are the exact prescription, OTC, supplement, herbal, and topical-product names, active ingredients, dose, route, schedule, and treatment goals?",
+        "Are there personal or family factors that affect clinical review, such as clotting events, migraine with aura, breast or uterine cancer, liver disease, thyroid disease, fractures, osteoporosis, or pregnancy possibility?"
+      ],
+      "support_options": [
+        "Track symptoms, bleeding when relevant, sleep, activity, food, and treatment timing. Use regular meals, hydration, adequate protein and fiber, and calcium-rich or fortified foods as they fit the person's diet and medical context.",
+        "When safe, build gradual resistance, weight-bearing, balance, and aerobic activity around the person's symptoms and clinician guidance; consider menopause-specific CBT or clinician-directed nonhormonal and hormone-therapy discussions.",
+        "Use the exact product label and clinician or pharmacist review for hormone therapy and natural products. Do not use DNA to start, stop, dose, or substitute a hormone, supplement, or medication, and avoid detox or unregulated hormone claims."
+      ],
+      "confirm_with": [
+        "age, bleeding, surgical, contraceptive, medication, and symptom context",
+        "CBC and ferritin when bleeding or iron deficiency is a concern; TSH when symptoms or cycle changes warrant it",
+        "blood pressure, lipids, A1c, 25(OH)D, calcium, PTH, or DXA only when risk or clinical indications support them",
+        "clinician-directed evaluation rather than routine hormone testing for every typical menopause question"
+      ],
+      "red_flags": [
+        "postmenopausal bleeding, very heavy or prolonged bleeding, fainting, or rapidly worsening pelvic pain",
+        "chest pain, sudden shortness of breath, one-sided leg swelling, or new neurologic symptoms",
+        "suicidal thoughts or inability to remain safe"
+      ],
+      "sources": [
+        "nice_menopause_identification_management",
+        "menopause_society_hormone_therapy",
+        "menopause_society_nonhormone_therapy",
+        "acog_menopause_2026",
+        "va_dod_menopause_2026",
+        "phenotype_required",
+        "clinical_confirmation_required",
+        "user_declared_values_required",
+        "safety_guardrail"
+      ]
+    },
+    {
+      "id": "postpartum_recovery_support",
+      "relevant_pack_signals": [
+        "hormones_reproductive",
+        "nutrients",
+        "thyroid_autoimmune",
+        "metabolic",
+        "cardiovascular",
+        "digestive_gut_microbiome",
+        "sleep",
+        "neuropsych",
+        "connective_tissue"
+      ],
+      "title": "Postpartum body, gut, feeding and recovery support",
+      "context": "Postpartum recovery and feeding are time-sensitive, user-supplied clinical contexts. DNA cannot establish postpartum timing, infant exposure, recovery status, or the safety of a medication, supplement, or herb.",
+      "questions": [
+        "What is the recovery timing, and what feeding context applies now: lactating or chestfeeding, formula feeding, mixed feeding, recently stopped, or not relevant?",
+        "Are there bleeding, incision, pelvic-floor, urinary, bowel, breast, pain, sleep, fatigue, mood, anxiety, or intrusive-thought concerns?",
+        "What exact medicines, OTC products, supplements, teas, herbs, topical products, and foods are being used, and has a clinician, pharmacist, or lactation professional reviewed them?"
+      ],
+      "support_options": [
+        "Use regular meals, fluids, protein, fiber, and iron- or nutrient-rich foods as tolerated and compatible with the person's diet; address constipation or diarrhea with the treating clinician rather than a cleanse or restrictive diet.",
+        "Scale movement and pelvic-floor or other rehabilitation to the delivery or procedure and clinician guidance. Protect sleep and practical support where possible, and preserve the person's feeding goals without treating DNA as an infant-safety test.",
+        "For lactation or infant-exposure questions, review the exact substance with a clinician, pharmacist, pediatric clinician, and current LactMed information when appropriate; natural does not mean risk-free."
+      ],
+      "confirm_with": [
+        "user-supplied postpartum timing, delivery or procedure history, feeding context, symptoms, and medication list",
+        "CBC and ferritin when blood loss, fatigue, or iron deficiency is a concern",
+        "TSH/free T4 and thyroid antibodies when symptoms or history warrant it; glucose or A1c when gestational diabetes or metabolic risk is relevant",
+        "obstetric, primary-care, pediatric, pelvic-floor, lactation, or dietitian review as appropriate"
+      ],
+      "red_flags": [
+        "heavy bleeding, fainting, severe shortness of breath, chest pain, or one-sided leg swelling",
+        "severe headache, vision changes, seizure, severe upper-abdominal pain, fever with severe pelvic or abdominal pain, or rapidly worsening illness",
+        "suicidal thoughts, thoughts of harming the baby, or inability to remain safe"
+      ],
+      "sources": [
+        "acog_optimizing_postpartum_care",
+        "acog_breastfeeding_medication_support",
+        "acog_urgent_maternal_warning_signs",
+        "ncbi_lactmed",
+        "user_declared_values_required",
+        "clinical_confirmation_required",
+        "safety_guardrail"
+      ]
+    },
+    {
+      "id": "pregnancy_postpartum_lactation_context",
+      "relevant_pack_signals": [
+        "hormones_reproductive",
+        "pgx",
+        "nutrients",
+        "thyroid_autoimmune"
+      ],
+      "title": "Pregnancy, postpartum and lactation safety context",
+      "context": "Pregnancy, postpartum recovery, lactation, chestfeeding, and feeding choices are user-supplied clinical contexts. DNA cannot establish pregnancy or postpartum status and cannot determine whether a medication or supplement is safe for a pregnant person, lactating person, or infant.",
+      "questions": [
+        "What context applies now: trying to conceive, pregnant, postpartum, lactating/feeding, recently stopped feeding, or none of these? If relevant, what is the gestational or postpartum timing?",
+        "What are the exact medication, OTC, supplement, herbal, and topical-product names, active ingredients, dose, route, schedule, and prescriber instructions?",
+        "Has a clinician or pharmacist reviewed the medication list for pregnancy, postpartum, or infant-exposure considerations? If lactating/feeding, what infant age, prematurity, medical conditions, or feeding goals affect the review?"
+      ],
+      "support_options": [
+        "Use the exact product label and clinician/pharmacist review for pregnancy or lactation medication decisions; do not start, stop, skip, or substitute a medicine from genotype.",
+        "For lactation/feeding questions, look up the exact substance in a current medication-and-lactation reference such as LactMed and review the result with the treating clinician; do not assume that natural, topical, or prescribed means risk-free.",
+        "Keep prenatal, postpartum, and feeding care individualized: review supplements and total nutrient intake, monitor symptoms and measured labs when ordered, and preserve the person's feeding goals without treating DNA as a pregnancy or infant-safety test."
+      ],
+      "confirm_with": [
+        "user-supplied pregnancy, postpartum, lactation/feeding, and conception context",
+        "exact medication, supplement, OTC, herbal, and topical-product labels",
+        "obstetric, primary-care, pediatric, lactation, or pharmacist review as appropriate"
+      ],
+      "red_flags": [
+        "heavy bleeding, fainting, severe shortness of breath, chest pain, or one-sided leg swelling during or after pregnancy",
+        "severe or worsening headache, vision changes, seizure, severe upper-abdominal pain, or markedly elevated blood pressure",
+        "fever with severe pelvic/abdominal pain, rapidly worsening illness, or suicidal thoughts"
+      ],
+      "sources": [
+        "acog_optimizing_postpartum_care",
+        "acog_breastfeeding_medication_support",
+        "acog_urgent_maternal_warning_signs",
+        "cdc_medicine_pregnancy",
+        "ncbi_lactmed",
+        "user_declared_values_required",
+        "clinical_confirmation_required"
+      ]
+    },
+    {
+      "id": "preconception_fertility_context",
+      "relevant_pack_signals": [
+        "hormones_reproductive",
+        "pgx",
+        "nutrients",
+        "thyroid_autoimmune",
+        "metabolic"
+      ],
+      "title": "Preconception and fertility-care context",
+      "context": "A fertility or preconception goal is a user-supplied care context. Consumer DNA may organize questions about known variants or family history, but it cannot measure ovarian reserve, ovulation, sperm quality, embryo health, pregnancy ability, or the safety of a medication or supplement.",
+      "questions": [
+        "What is the goal and time horizon: preparing for a possible pregnancy, trying to conceive, fertility preservation, donor or assisted reproduction, or evaluation after difficulty conceiving?",
+        "Which body functions or partner factors are relevant to the person's goal, such as cycle/ovulation history, pelvic symptoms, semen or testicular history, prior pregnancies, or prior fertility treatment? Ask only what is relevant and do not assume anatomy, partner configuration, or family-building route.",
+        "What are the exact prescription, OTC, supplement, herbal, topical, nicotine, alcohol, and other exposure details, and what medical, surgical, psychiatric, family, or genetic history should the clinician know?"
+      ],
+      "support_options": [
+        "Arrange preconception or fertility counseling when the person wants it; bring the complete medication and supplement list, because products that seem unrelated to reproduction can still require review.",
+        "When infertility is being evaluated, ask how the relevant partners will be assessed concurrently and which least-invasive tests fit the person's history; the appropriate workup is not a consumer SNP panel.",
+        "Use the DNA report only to prompt questions about confirmed variants, family history, or clinically indicated carrier testing. Do not use common SNPs to predict fertility, ovarian reserve, sperm quality, miscarriage, embryo health, or pregnancy outcome.",
+        "Discuss nutrition, folic-acid/prenatal supplementation, activity, chronic-condition control, immunizations, and substance or environmental exposures with the clinician; do not let a common MTHFR or hormone marker override current public-health guidance."
+      ],
+      "confirm_with": [
+        "preconception clinician or reproductive-endocrinology review",
+        "exact medication, supplement, herbal, and topical-product list",
+        "cycle/ovulation evaluation, semen analysis, or other testing only when clinically indicated",
+        "genetic counseling or validated clinical carrier testing when indicated"
+      ],
+      "red_flags": [
+        "severe or sudden pelvic, abdominal, testicular, or scrotal pain",
+        "heavy bleeding, fainting, or severe shortness of breath",
+        "suicidal thoughts, coercion, or inability to remain safe"
+      ],
+      "sources": [
+        "acog_preconception_counseling",
+        "cdc_planning_for_pregnancy",
+        "asrm_fertility_evaluation_women_2021",
+        "aua_asrm_male_infertility_2024",
+        "user_declared_values_required",
+        "clinical_confirmation_required",
+        "phenotype_required"
+      ]
+    }
+  ],
+  "do_not_do": [
+    "Do not infer menstruation, reproductive anatomy, pregnancy, menopause, or contraceptive use from sex chromosomes or autosomal DNA.",
+    "Do not call an estrogen spike, progesterone intolerance, PMDD, adenomyosis, endometriosis, PCOS, infertility, ovarian reserve, sperm quality, or a psychiatric condition from consumer DNA.",
+    "Do not recommend a medication start, stop, or dose change from raw DNA, a reported hormone theory, or a symptom-day communication problem.",
+    "Do not use a negative or missing SNP call to rule out adenomyosis or another clinical condition.",
+    "Do not infer migraine with aura, dysmenorrhea, medication-overuse headache, or contraceptive safety from DNA.",
+    "Do not present symptom-day support options as cures, genotype-specific prescriptions, or substitutes for urgent care."
+  ]
+}

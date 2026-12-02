@@ -5,10 +5,10 @@
       "rsid": "rs225014",
       "gene": "DIO2",
       "variant_name": "Thr92Ala",
-      "effect_allele": "G",
-      "impact": "Reduced intracellular T4-to-T3 thyroid hormone conversion",
+      "effect_allele": "C",
+      "impact": "Ala92: lower T4-to-T3 conversion reported in a thyroid-deficient study; general clinical direction unresolved",
       "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "DIO2 converts inactive T4 into active T3 inside cells. The G (Ala) allele is linked to reduced conversion efficiency, which may contribute to localized tissue hypothyroid symptoms (fatigue, brain fog) despite normal serum TSH levels.",
+      "interpretation": "Forward C encodes DIO2 Ala92. In thyroid-deficient and experimental models, Ala92 has been associated with lower D2-mediated T4-to-T3 conversion and lower T3. Human population and treatment-response findings are inconsistent, so this SNP does not establish low tissue T3, explain symptoms, diagnose hypothyroidism, or predict benefit from T3 treatment. Use measured thyroid labs and clinical assessment.",
       "do_not_claim": [
         "hypothyroidism diagnosis",
         "Hashimoto's disease diagnosis"
@@ -20,7 +20,7 @@
         "body temperature patterns",
         "unexplained fatigue"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Serum thyroid measurements do not measure intracellular levels directly. Cellular T3 depends on nutrient cofactors (selenium, zinc, iron) as well.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -30,15 +30,23 @@
         "C"
       ],
       "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs225014 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the opposite strand, so the forward-strand allele counted is C",
+      "orientation_source": "NCBI dbSNP rs225014 GRCh38.p14 forward alleles (global frequency >= 0.001); forward C encodes Ala92 (NM_000793.6:c.274A>G is G on the gene strand, C on the forward strand).",
       "sources": [
         {
-          "name": "DIO2 Thr92Ala and Thyroid Hormone Replacement Response",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19126635/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Identifies that carriers of the Ala92 allele show preference for combination T4/T3 therapy."
+          "name": "DIO2 Thr92Ala and thyroid-hormone traits",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28324063/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Human thyroid-hormone findings are mixed; this does not predict response for an individual."
+        },
+        {
+          "name": "DIO2 Thr92Ala and levothyroxine-treated patients",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27786042/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Treatment-response evidence is mixed and should not be used for prescribing from one consumer SNP."
         }
       ]
     },
@@ -47,9 +55,9 @@
       "gene": "GPX1",
       "variant_name": "Pro198Leu / Pro200Leu",
       "effect_allele": "T",
-      "impact": "Reduced selenium-dependent glutathione peroxidase activity",
+      "impact": "GPX1 Leu198 activity findings vary by cohort and selenium status; this does not indicate thyroid disease.",
       "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "GPX1 is a key antioxidant enzyme that protects the thyroid gland from hydrogen peroxide during hormone synthesis. The T (Leu) allele reduces enzyme activity, increasing thyroid oxidative stress vulnerability, particularly if selenium status is low.",
+      "interpretation": "GPX1 helps control peroxide during thyroid-hormone synthesis. Some cohorts reported lower activity with Leu198, but a human study found no mean activity difference by genotype and selenium-related differences depended on genotype. This marker does not establish thyroid oxidative stress, selenium deficiency, or disease.",
       "do_not_claim": [
         "thyroiditis diagnosis",
         "selenium deficiency diagnosis"
@@ -87,7 +95,7 @@
       "gene": "CTLA4",
       "variant_name": "Thr17Ala",
       "effect_allele": "G",
-      "impact": "Altered T-cell activation regulation / autoimmune susceptibility",
+      "impact": "CTLA4 G lowers cell-surface CTLA-4 and is associated with higher autoimmune susceptibility in population studies.",
       "evidence_tier": "C_biohacker_hypothesis",
       "interpretation": "CTLA-4 is an immune checkpoint receptor. The G (Ala) allele reduces CTLA-4 cell surface expression, leading to elevated T-cell activation and increased baseline predisposition to autoimmune conditions including thyroiditis.",
       "do_not_claim": [
@@ -111,12 +119,20 @@
       "orientation_source": "NCBI dbSNP rs231775 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
-          "name": "CTLA4 polymorphisms and autoimmune thyroid disease",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/12717434/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None",
-          "notes": "Large association study establishing CTLA4 as a primary autoimmune thyroid locus."
+          "name": "CTLA4 rs231775 and autoimmune thyroid disease: meta-analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29299173/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Population association with Graves disease; ancestry differs. Do not infer reduced CTLA-4 surface expression from this source."
+        },
+        {
+          "name": "CTLA4 rs231775 and pediatric autoimmune thyroid disease meta-analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37128592/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Pediatric meta-analysis; population and phenotype limits apply."
         }
       ]
     },
@@ -126,9 +142,9 @@
       "gene": "PTPN22",
       "variant_name": "Arg620Trp",
       "effect_allele": "T",
-      "impact": "Impaired lymphoid phosphatase regulation / autoimmune risk modifier",
+      "impact": "PTPN22 R620W (forward T) is associated with higher odds of rheumatoid-factor-positive rheumatoid arthritis; other disease directions vary.",
       "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "The R620W allele is one of the stronger common autoimmune susceptibility variants in European ancestry populations. The primary quantified estimate is disease-specific: two copies carried about 4.6-fold odds of rheumatoid-factor-positive rheumatoid arthritis (OR 4.57, 95% CI 2.35-8.89; Lee 2005, PMID 15674368), with a smaller per-copy effect (OR 1.75) and no clear effect on rheumatoid-factor-negative disease. It is not a general autoimmune risk multiplier. It is also associated with systemic lupus, type 1 diabetes and autoimmune thyroiditis in population studies.",
+      "interpretation": "PTPN22 R620W (forward-strand T) is associated with higher odds of rheumatoid-factor-positive rheumatoid arthritis in population studies. In one European-ancestry study, two copies had about 4.6-fold higher odds than no copies; the estimate is disease-specific, and results do not establish risk for other autoimmune conditions or diagnose rheumatoid arthritis.",
       "do_not_claim": [
         "lupus diagnosis",
         "rheumatoid arthritis diagnosis"
@@ -194,12 +210,12 @@
       ],
       "sources": [
         {
-          "name": "PTPN22 and autoimmune diseases",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/15208626/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None",
-          "notes": "Seminal study mapping PTPN22 to multiple autoimmune syndromes."
+          "name": "PTPN22 R620W and Graves/Hashimoto disease: meta-analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33103521/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "T allele associations were reported for Graves and Hashimoto disease in Caucasian but not Asian subgroup analyses. This is not a thyroid diagnosis or calibrated personal risk."
         }
       ]
     },
@@ -207,10 +223,10 @@
       "rsid": "rs1883832",
       "gene": "CD40",
       "variant_name": "-1C>T",
-      "effect_allele": "C",
-      "impact": "Altered CD40 translation / thyroid antibody production",
-      "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "The C allele of the CD40 -1C>T translation start site variant increases translation efficiency, promoting B-cell activation and elevating baseline levels of thyroid antibodies in susceptible individuals.",
+      "effect_allele": "",
+      "impact": "No validated genotype-specific health interpretation in this pack.",
+      "evidence_tier": "E_negative_evidence_or_gap",
+      "interpretation": "The cited PMID resolves to a bacterial nisin-immunity paper. A CD40 rs1883832 thyroid association was not verified here; this result is not scored.",
       "do_not_claim": [
         "Graves' disease diagnosis"
       ],
@@ -218,36 +234,20 @@
         "anti-TPO antibodies",
         "anti-Tg antibodies"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Highly polygenic modifier; thyroid antibodies must be directly checked in serum.",
       "clinical_confirmation_required": false,
-      "variant_type": "snp",
-      "source_build": "GRCh38",
-      "expected_plus_alleles": [
-        "T",
-        "C"
-      ],
-      "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs1883832 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
-      "sources": [
-        {
-          "name": "CD40 gene variants in thyroid autoimmunity",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/12379654/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None",
-          "notes": "Associates CD40 promoter mutations with increased antibody production."
-        }
-      ]
+      "variant_type": "research_gap",
+      "source_build": "GRCh38"
     },
     {
       "rsid": "rs179247",
       "gene": "TSHR",
       "variant_name": "TSHR intron variant",
       "effect_allele": "A",
-      "impact": "Altered thyroid stimulating hormone receptor expression",
+      "impact": "TSHR A is associated with higher autoimmune-thyroid-disease odds, especially Graves disease, in population studies.",
       "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "The TSHR rs179247 A allele is a replicated risk modifier associated with autoimmune thyroid diseases (such as Graves' disease and Hashimoto's), affecting receptor signaling sensitivity.",
+      "interpretation": "The TSHR rs179247 A allele has been associated with higher odds of autoimmune thyroid disease, especially Graves disease, in population studies. It does not measure TSH-receptor activity or diagnose thyroid autoimmunity; antibody and thyroid tests assess current status.",
       "do_not_claim": [
         "Graves' disease diagnosis",
         "hypothyroidism"
@@ -269,12 +269,12 @@
       "orientation_source": "NCBI dbSNP rs179247 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
-          "name": "TSHR variants and thyroid dysfunction",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19401718/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None",
-          "notes": "Details the TSHR locus contribution to genetic thyroid risks."
+          "name": "TSHR rs179247 and Graves disease: meta-analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27465319/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "A allele associated with higher Graves odds across pooled studies; no single-marker diagnosis."
         }
       ]
     },
@@ -283,9 +283,9 @@
       "gene": "DIO1",
       "variant_name": "rs2235544 intron variant",
       "effect_allele": "C",
-      "impact": "Altered T4-to-T3 deiodination in liver/kidneys",
+      "impact": "DIO1 rs2235544 C: consistent direction for T4/T3 measures or thyroid outcomes is not established.",
       "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "DIO1 contributes to peripheral deiodination. The C allele has been linked to small shifts in Free T4/Free T3 ratios in some studies, reflecting a possible difference in conversion context rather than a thyroid diagnosis.",
+      "interpretation": "DIO1 participates in peripheral thyroid-hormone conversion. C has been linked to small free T4/free T3 ratio differences in some studies, but this pack does not establish whether the ratio is higher or lower or whether it has clinical meaning; it does not diagnose thyroid dysfunction.",
       "do_not_claim": [
         "hypothyroidism diagnosis"
       ],
@@ -307,12 +307,12 @@
       "orientation_source": "NCBI dbSNP rs2235544 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
-          "name": "DIO1 polymorphisms and thyroid hormone levels",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19088166/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None",
-          "notes": "Confirms DIO1 variants modulate circulating thyroid hormone concentrations."
+          "name": "DIO1 rs2235544 and thyroid-hormone conversion traits",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18492748/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "C was associated with a higher free-T3/free-T4 ratio and related measured hormone traits; no TSH effect was reported. This is a biochemical trait, not thyroid disease risk."
         }
       ]
     },
@@ -393,7 +393,7 @@
       "variant_type": "clinical_overlay",
       "sources": [
         {
-          "name": "Towards Understanding the Biology of Premenstrual Dysphoric Disorder",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
           "accessed": "2026-07-01",
           "evidence_type": "Peer-reviewed Review",
@@ -475,9 +475,9 @@
       "gene": "HLA/CTLA4/PTPN22/TSHR/CD40/IL2RA/IL21",
       "variant_name": "Autoimmune thyroid disease polygenic susceptibility panel",
       "effect_allele": "MODEL_DEPENDENT",
-      "impact": "Polygenic susceptibility to Hashimoto/Graves-spectrum thyroid autoimmunity",
+      "impact": "Population research: autoimmune thyroid disease is polygenic; no personal score calculated",
       "evidence_tier": "B_polygenic_trait",
-      "interpretation": "Autoimmune thyroid disease has a polygenic architecture involving HLA class II, immune checkpoint, cytokine, B-cell, and thyroid-antigen pathways. Use only as a population-calibrated risk module, never as a diagnosis.",
+      "interpretation": "Autoimmune thyroid disease has a polygenic architecture involving HLA class II, immune checkpoint, cytokine, B-cell, and thyroid-antigen pathways. This pack does not calculate a validated, population-calibrated personal score and cannot diagnose thyroid disease.",
       "do_not_claim": [
         "Hashimoto diagnosis",
         "Graves diagnosis",
@@ -492,7 +492,7 @@
         "family history",
         "validated PRS model"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "PRS performance depends on ancestry, genotyping platform, imputation, phenotype definition, and model calibration.",
       "clinical_confirmation_required": false,
       "variant_type": "polygenic_panel",
@@ -621,7 +621,7 @@
         "celiac serology if symptomatic",
         "family autoimmune history"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Consumer SNP files often have poor HLA resolution; imputation can be inaccurate.",
       "clinical_confirmation_required": true,
       "variant_type": "hla_panel",
@@ -649,9 +649,9 @@
       "gene": "PDE8B/FOXE1/DIO1/DIO2/TSHR/GLIS3/CAPZB",
       "variant_name": "TSH/Free T4/Free T3 thyroid function polygenic panel",
       "effect_allele": "MODEL_DEPENDENT",
-      "impact": "Common genetic variation affecting thyroid hormone set point",
+      "impact": "Population research: thyroid-function set point is polygenic; no personal score calculated",
       "evidence_tier": "B_polygenic_trait",
-      "interpretation": "Normal-range TSH and FT4 variation is polygenic. A thyroid-function PRS may help explain a person's baseline set point, but it cannot diagnose hypo- or hyperthyroidism.",
+      "interpretation": "Normal-range TSH and FT4 vary polygenically. This pack does not calculate an individualized thyroid-function score; laboratory results are needed and this panel cannot diagnose hypo- or hyperthyroidism.",
       "do_not_claim": [
         "thyroid disease diagnosis",
         "optimal TSH target",
@@ -692,7 +692,7 @@
       "gene": "TSHR/PAX8/NKX2-1/FOXE1/NKX2-5/GLIS3",
       "variant_name": "Congenital thyroid dysgenesis gene panel",
       "effect_allele": "ANY_CLINICALLY_CONFIRMED_PLP",
-      "impact": "Rare high-impact congenital hypothyroidism predisposition",
+      "impact": "Rare-gene congenital hypothyroidism panel; clinical confirmation required",
       "evidence_tier": "A_clinically_actionable_gene_panel",
       "interpretation": "Pathogenic variants in thyroid development genes can cause congenital hypothyroidism or syndromic thyroid dysfunction. This is a clinical sequencing domain, not a consumer-SNP interpretation.",
       "do_not_claim": [
@@ -706,7 +706,7 @@
         "TSH/Free T4",
         "endocrinologist review"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Most pathogenic variants are rare, structural, or absent from SNP arrays.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -741,7 +741,7 @@
         "iodine status if indicated",
         "clinical sequencing"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Consumer raw DNA is not a full thyroid dyshormonogenesis panel.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -804,7 +804,7 @@
       "effect_allele": "MODEL_DEPENDENT",
       "impact": "Thyroid oxidative-stress buffering and deiodinase cofactor demand",
       "evidence_tier": "C_mechanistic_pathway",
-      "interpretation": "The thyroid produces hydrogen peroxide during hormone synthesis and depends heavily on selenium-dependent antioxidant systems and deiodinases. This pathway is useful for hypothesis generation but should be confirmed with diet/labs.",
+      "interpretation": "The thyroid uses hydrogen peroxide during hormone synthesis and selenium-dependent enzymes in antioxidant defense and hormone conversion. This is general pathway context, not an allele-specific finding or a personal selenium requirement; use diet and laboratory context.",
       "do_not_claim": [
         "selenium deficiency diagnosis",
         "thyroiditis diagnosis",
@@ -978,9 +978,9 @@
       "gene": "CAPZB",
       "variant_name": "CAPZB upstream TSH locus",
       "effect_allele": "study_reported_TSH_allele",
-      "impact": "Minor modulation of circulating TSH",
+      "impact": "CAPZB-region TSH locus: direction of the reported TSH-level association is not established here.",
       "evidence_tier": "B_replicated_locus",
-      "interpretation": "This locus upstream of CAPZB has been associated with population variation in TSH. It should be interpreted as a small-effect thyroid set-point marker.",
+      "interpretation": "This locus upstream of CAPZB has been associated with population variation in TSH, but this pack does not establish whether the study allele raises or lowers TSH. It is not an individual thyroid-function result or diagnosis.",
       "do_not_claim": [
         "thyroid disease diagnosis",
         "medication need",
@@ -1019,9 +1019,9 @@
       "gene": "CAPZB",
       "variant_name": "CAPZB-region thyroid-function marker",
       "effect_allele": "study_reported_TSH_allele",
-      "impact": "Population-level TSH variation signal",
+      "impact": "CAPZB-region TSH association; allele-specific direction unresolved",
       "evidence_tier": "C_replicated_in_specific_populations",
-      "interpretation": "CAPZB-region variants have been reported in thyroid-function association studies. Use as a weak TSH set-point modifier only.",
+      "interpretation": "CAPZB-region variants have been reported in thyroid-function studies, but this pack does not establish whether rs12045440 raises or lowers TSH. It is not an individual thyroid-function result or diagnosis.",
       "do_not_claim": [
         "thyroid diagnosis",
         "thyroid medication prediction"
@@ -1051,9 +1051,9 @@
       "gene": "CTLA4",
       "variant_name": "CTLA4 CT60 variant",
       "effect_allele": "G",
-      "impact": "Altered immune checkpoint signaling / autoimmune thyroid susceptibility",
+      "impact": "CTLA4 CT60 G: direction for Graves or Hashimoto disease risk is unresolved in this pack.",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "CTLA4 CT60 has been associated with autoimmune thyroid disease in multiple cohorts. It is an immune-susceptibility marker, not evidence of active thyroid autoimmunity.",
+      "interpretation": "CTLA4 CT60 has been studied in autoimmune thyroid disease, but this pack does not establish whether the counted G allele raises or lowers risk for Graves disease or Hashimoto thyroiditis. It is not evidence of active thyroid autoimmunity or a personal disease-risk estimate.",
       "do_not_claim": [
         "Hashimoto diagnosis",
         "Graves diagnosis",
@@ -1065,7 +1065,7 @@
         "TRAb/TSI",
         "family autoimmune history"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Effect size is modest and cohort-dependent.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -1092,9 +1092,9 @@
       "gene": "CTLA4",
       "variant_name": "CTLA4 promoter -318C>T",
       "effect_allele": "T",
-      "impact": "Altered CTLA4 transcription / autoimmune susceptibility",
+      "impact": "CTLA4 -318T: direction for thyroid-disease risk is not established in this pack.",
       "evidence_tier": "D_research_only",
-      "interpretation": "The CTLA4 -318T allele has been studied for altered immune checkpoint expression and autoimmune thyroid susceptibility. Treat as research-only unless replicated in the target ancestry.",
+      "interpretation": "The CTLA4 -318T variant has been studied for immune-checkpoint expression and thyroid autoimmunity. The allele-specific direction and size of thyroid-disease risk are not established in this pack; it is not a personal thyroid-risk result.",
       "do_not_claim": [
         "autoimmune disease diagnosis",
         "thyroid antibody prediction"
@@ -1104,7 +1104,7 @@
         "anti-Tg",
         "TRAb/TSI"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Candidate-gene results are heterogeneous across populations.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -1133,7 +1133,7 @@
       "effect_allele": "study_reported_autoimmune_allele",
       "impact": "T-cell regulatory signaling / autoimmune clustering",
       "evidence_tier": "C_replicated_autoimmune_locus",
-      "interpretation": "IL2RA/CD25 contributes to regulatory T-cell biology and appears across autoimmune disease studies. In thyroid contexts, treat it as an autoimmune-clustering marker.",
+      "interpretation": "IL2RA/CD25 participates in regulatory T-cell biology and appears in studies of several autoimmune diseases. This pack does not establish whether the counted allele raises or lowers risk for any named autoimmune disease; it is immune-pathway context, not a thyroid-disease result.",
       "do_not_claim": [
         "Hashimoto diagnosis",
         "Graves diagnosis",
@@ -1144,7 +1144,7 @@
         "family autoimmune history",
         "glucose/autoimmune labs if clinically indicated"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "IL2RA is not thyroid-specific and should not be interpreted without phenotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -1174,7 +1174,7 @@
       "effect_allele": "study_reported_autoimmune_allele",
       "impact": "Regulatory T-cell signaling / autoimmune susceptibility",
       "evidence_tier": "C_replicated_autoimmune_locus",
-      "interpretation": "IL2RA variants may contribute to autoimmune disease overlap. Use as a broad immune susceptibility marker, not a thyroid-specific finding.",
+      "interpretation": "IL2RA has been studied across autoimmune diseases, but this pack does not align a validated disease-specific effect to the counted allele or establish whether it raises or lowers thyroid-disease risk. This is research context, not a personal autoimmune-risk estimate.",
       "do_not_claim": [
         "specific autoimmune disease diagnosis",
         "thyroid antibody status"
@@ -1184,7 +1184,7 @@
         "family history",
         "clinical autoimmune review"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Autoimmune loci are pleiotropic and not disease-specific.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -1214,7 +1214,7 @@
       "effect_allele": "study_reported_autoimmune_allele",
       "impact": "T-helper/B-cell cytokine signaling / Graves-AITD susceptibility",
       "evidence_tier": "D_research_only",
-      "interpretation": "IL21 is a cytokine locus implicated in immune activation and some autoimmune thyroid studies, especially Graves disease susceptibility. Treat as research-only.",
+      "interpretation": "IL21 participates in immune signaling and has been studied in Graves disease. This pack does not establish whether the counted rs907715 allele raises or lowers Graves-disease odds; it is not a personal thyroid-risk result.",
       "do_not_claim": [
         "Graves diagnosis",
         "Hashimoto diagnosis",
@@ -1225,7 +1225,7 @@
         "anti-TPO",
         "anti-Tg"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Candidate locus with heterogeneous replication and small effects.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -1255,7 +1255,7 @@
       "effect_allele": "A",
       "impact": "Regulatory T-cell transcription factor variation / autoimmune tolerance context",
       "evidence_tier": "D_research_only",
-      "interpretation": "FOXP3 controls regulatory T-cell function. The promoter A allele has been investigated in autoimmune disease and thyroid autoimmunity cohorts, but it is not clinically actionable from raw DNA.",
+      "interpretation": "FOXP3 promoter variation has been studied in autoimmune and thyroid-autoimmunity cohorts, but the direction and size of the association vary by population and sex. This raw marker does not establish personal autoimmune risk or active disease.",
       "do_not_claim": [
         "autoimmune disease diagnosis",
         "T-reg deficiency",
@@ -1265,7 +1265,7 @@
         "autoimmune antibody panels",
         "clinical immune history"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "FOXP3 biology is sex-linked and expression-regulated; common SNPs are weak predictors.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -1295,7 +1295,7 @@
       "effect_allele": "C",
       "impact": "B-cell receptor regulation / autoimmune susceptibility",
       "evidence_tier": "D_research_only",
-      "interpretation": "FCRL3 is involved in B-cell regulation and autoantibody-prone immune states. Use as a research-level autoimmune-thyroid overlap marker.",
+      "interpretation": "The FCRL3 allele scored by this pack has been associated with higher autoimmune-thyroid-disease odds in some population studies. Evidence varies across populations; this marker does not diagnose thyroid autoimmunity or show antibody status.",
       "do_not_claim": [
         "thyroid antibody prediction",
         "autoimmune diagnosis"
@@ -1334,7 +1334,7 @@
       "effect_allele": "T",
       "impact": "Innate antiviral immune sensing / autoimmune clustering",
       "evidence_tier": "C_replicated_autoimmune_locus",
-      "interpretation": "IFIH1 affects viral RNA sensing and is linked to autoimmune clustering, especially type 1 diabetes and related autoimmunity. It can be used as a broad autoimmune-context marker for thyroid autoimmunity.",
+      "interpretation": "IFIH1 participates in viral-RNA sensing. Some variants have been studied in autoimmune disease, but this common marker's direction and size for immune function or disease risk are unresolved here; it does not establish an individual's autoimmune status.",
       "do_not_claim": [
         "viral trigger certainty",
         "autoimmune disease diagnosis"
@@ -1344,7 +1344,7 @@
         "thyroid antibodies",
         "T1D antibodies if clinically warranted"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Not thyroid-specific; environmental and infectious context dominates.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -1373,7 +1373,7 @@
       "effect_allele": "T",
       "impact": "Th1/Th17 immune signaling / autoimmune susceptibility",
       "evidence_tier": "C_replicated_autoimmune_locus",
-      "interpretation": "STAT4 is a shared autoimmune susceptibility locus involved in cytokine signaling. Use only as a general immune-inflammatory context marker.",
+      "interpretation": "STAT4 is a shared immune-signaling locus studied across autoimmune conditions. This pack does not establish whether rs7574865 T raises or lowers the odds of any named thyroid disease; no general autoimmune-risk direction is assigned.",
       "do_not_claim": [
         "specific autoimmune diagnosis",
         "thyroid autoimmunity certainty"
@@ -1383,7 +1383,7 @@
         "thyroid antibodies",
         "hs-CRP"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Pleiotropic autoimmune locus; not disease-specific.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -1412,7 +1412,7 @@
       "effect_allele": "A",
       "impact": "Anti-inflammatory cytokine regulation / immune balance",
       "evidence_tier": "D_research_only",
-      "interpretation": "IL10 promoter variants may shift anti-inflammatory cytokine tone and have been examined across autoimmune conditions. Use only as weak immune-modulation context.",
+      "interpretation": "IL10 promoter variants have been studied for cytokine levels and autoimmune conditions. This pack does not establish whether the counted allele raises or lowers IL-10, thyroid-autoimmune risk, or inflammatory symptoms; no personal autoimmune risk is inferred.",
       "do_not_claim": [
         "autoimmune disease diagnosis",
         "inflammation diagnosis"
@@ -1451,7 +1451,7 @@
       "effect_allele": "G",
       "impact": "Anti-inflammatory cytokine expression variation",
       "evidence_tier": "D_research_only",
-      "interpretation": "IL10 -1082G has been studied for altered IL-10 production and autoimmune susceptibility. This is a low-confidence modifier.",
+      "interpretation": "IL10 -1082G has been studied for IL-10 production. Studies do not establish whether this allele raises or lowers thyroid-autoimmune risk; it is not a thyroid-disease result.",
       "do_not_claim": [
         "autoimmune protection",
         "autoimmune disease diagnosis"
@@ -1490,7 +1490,7 @@
       "effect_allele": "T",
       "impact": "Inflammasome cytokine tone / inflammatory symptom context",
       "evidence_tier": "D_research_only",
-      "interpretation": "IL1B variants have been studied across inflammatory and autoimmune phenotypes. In thyroid interpretation, this is only a general inflammatory reactivity overlay.",
+      "interpretation": "IL1B variants have been studied for inflammatory and autoimmune phenotypes. This pack does not establish whether the counted allele raises or lowers IL-1beta levels, thyroid autoimmunity, or inflammatory symptoms; no personal disease-risk result is inferred.",
       "do_not_claim": [
         "thyroiditis diagnosis",
         "cytokine storm",
@@ -1569,7 +1569,7 @@
       "effect_allele": "MODEL_DEPENDENT",
       "impact": "Research-level sensitivity to estrogen/progesterone/allopregnanolone fluctuations",
       "evidence_tier": "D_polygenic_research_only",
-      "interpretation": "PMDD-relevant biology is better described as abnormal cellular and CNS response to normal ovarian steroid changes, not abnormal hormone levels. This panel is a research overlay and should not drive scoring without prospective symptom tracking.",
+      "interpretation": "PMDD research examines cellular and nervous-system responses to ordinary ovarian-steroid fluctuations, not simply excess hormone levels. This is a research overlay with no personal genotype score; prospective symptom tracking and clinical assessment are needed.",
       "do_not_claim": [
         "PMDD diagnosis",
         "progesterone intolerance diagnosis",
@@ -1588,7 +1588,7 @@
       "variant_type": "research_panel",
       "sources": [
         {
-          "name": "Towards Understanding the Biology of Premenstrual Dysphoric Disorder",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
           "accessed": "2026-07-01",
           "evidence_type": "Peer-reviewed Review",
@@ -1620,7 +1620,7 @@
       "effect_allele": "N/A",
       "impact": "PMDD-associated cellular response pathway, not SNP-scored",
       "evidence_tier": "D_research_only",
-      "interpretation": "Cell-line studies suggest PMDD may involve altered ESC/E(Z) complex expression and response to estradiol/progesterone. This is not currently a consumer-DNA scoring module.",
+      "interpretation": "Cell-line studies report differences in ESC/E(Z) expression and response to estradiol or progesterone in PMDD research, but this pack does not establish whether cellular or symptom responses are higher or lower in a person. This is not a consumer-DNA scoring module.",
       "do_not_claim": [
         "PMDD diagnosis",
         "variant-level interpretation",
@@ -1660,7 +1660,7 @@
       "effect_allele": "N/A",
       "impact": "Neuroactive steroid receptor sensitivity hypothesis",
       "evidence_tier": "D_research_only",
-      "interpretation": "Allopregnanolone modulation of GABA-A receptors is a leading PMDD mechanism. Current evidence supports biology-level interpretation, not individual raw-DNA prediction.",
+      "interpretation": "PMDD research has examined brain response to allopregnanolone/GABA-A signaling across the cycle. The direction and role of any specific common allele remain unresolved; this is general research context, not a DNA result or diagnostic test.",
       "do_not_claim": [
         "PMDD diagnosis",
         "benzodiazepine or neurosteroid response prediction",
@@ -1685,7 +1685,7 @@
           "notes": "Reviews allopregnanolone/GABA-A receptor sensitivity as a PMDD mechanism."
         },
         {
-          "name": "Towards Understanding the Biology of Premenstrual Dysphoric Disorder",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
           "accessed": "2026-07-01",
           "evidence_type": "Peer-reviewed Review",
@@ -1733,7 +1733,7 @@
           "notes": "Reports ESR1 candidate-gene association with PMDD risk; candidate evidence, not diagnostic."
         },
         {
-          "name": "Towards Understanding the Biology of Premenstrual Dysphoric Disorder",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
           "accessed": "2026-07-01",
           "evidence_type": "Peer-reviewed Review",
@@ -1780,7 +1780,7 @@
           "notes": "Reports ESR1 candidate-gene association with PMDD risk; candidate evidence, not diagnostic."
         },
         {
-          "name": "Towards Understanding the Biology of Premenstrual Dysphoric Disorder",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
           "accessed": "2026-07-01",
           "evidence_type": "Peer-reviewed Review",
@@ -1796,7 +1796,7 @@
       "effect_allele": "T",
       "impact": "Progesterone receptor signaling context / luteal symptom overlay",
       "evidence_tier": "D_candidate_contextual",
-      "interpretation": "PGR PROGINS-related variation has been studied in reproductive hormone sensitivity. It is included as a weak luteal-phase symptom overlay, not as a PMDD marker.",
+      "interpretation": "PGR PROGINS-related variation has been studied in reproductive hormone sensitivity. It is included as a weak luteal-phase symptom overlay, not as a PMDD marker; The direction and size of the associated population trait are not established here; this is not an individual prediction.",
       "do_not_claim": [
         "progesterone intolerance diagnosis",
         "PMDD diagnosis",
@@ -1819,7 +1819,7 @@
       "orientation_source": "NCBI dbSNP rs1042838 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
-          "name": "Towards Understanding the Biology of Premenstrual Dysphoric Disorder",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
           "accessed": "2026-07-01",
           "evidence_type": "Peer-reviewed Review",
@@ -1841,9 +1841,9 @@
       "gene": "COMT",
       "variant_name": "COMT Val158Met PMDD/estrogen-catecholamine overlay",
       "effect_allele": "A",
-      "impact": "Slower catecholamine clearance; estrogen-sensitive dopamine/norepinephrine tone",
+      "impact": "COMT rs4680 is a cross-reference only; no thyroid-outcome direction is assigned.",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "COMT activity is inhibited by estrogen and affects dopamine/norepinephrine clearance. In this thyroid-autoimmune pack, include it only as a cross-pack menstrual mood sensitivity overlay.",
+      "interpretation": "COMT activity can vary with rs4680 and estrogen context, and this marker is cross-referenced to menstrual-mood research. This thyroid-pack entry does not establish a higher or lower thyroid-disease risk, current hormone level, or mood effect.",
       "do_not_claim": [
         "PMDD diagnosis",
         "ADHD diagnosis",
@@ -1868,7 +1868,7 @@
       "orientation_source": "NCBI dbSNP rs4680 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
-          "name": "Towards Understanding the Biology of Premenstrual Dysphoric Disorder",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
           "accessed": "2026-07-01",
           "evidence_type": "Peer-reviewed Review",
@@ -1884,7 +1884,7 @@
       "effect_allele": "A",
       "impact": "Activity-dependent BDNF secretion / stress-plasticity context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "BDNF Val66Met may affect stress learning and neuroplasticity. In PMDD contexts, treat it as a background stress-plasticity overlay, not a cycle disorder marker.",
+      "interpretation": "BDNF Val66Met has been studied in stress learning and neuroplasticity. This pack does not establish whether the counted allele increases or decreases either outcome, and this marker does not diagnose or predict PMDD.",
       "do_not_claim": [
         "PMDD diagnosis",
         "depression diagnosis",
@@ -1908,7 +1908,7 @@
       "orientation_source": "NCBI dbSNP rs6265 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
-          "name": "Towards Understanding the Biology of Premenstrual Dysphoric Disorder",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
           "accessed": "2026-07-01",
           "evidence_type": "Peer-reviewed Review",
@@ -1963,9 +1963,9 @@
       "gene": "HLA-DQ2/HLA-DQ8/CTLA4/PTPN22",
       "variant_name": "Celiac-thyroid autoimmune clustering panel",
       "effect_allele": "HLA_HAPLOTYPE",
-      "impact": "Shared autoimmune clustering affecting thyroid and gut/nutrient status",
+      "impact": "Clinical context: celiac disease, thyroid autoimmunity, and nutrient issues can co-occur",
       "evidence_tier": "B_clinical_context",
-      "interpretation": "Celiac disease and autoimmune thyroid disease cluster partly through HLA and immune genetics. This matters because malabsorption can affect thyroid medication, iron, B12, folate, and mood symptoms.",
+      "interpretation": "Celiac disease, thyroid autoimmunity, and nutrient abnormalities can co-occur in clinical care. This is a follow-up route only; the panel does not infer a combined genetic risk or diagnose any of these conditions.",
       "do_not_claim": [
         "celiac diagnosis",
         "gluten sensitivity diagnosis",
@@ -2011,7 +2011,7 @@
         "thyroid antibodies",
         "T1D autoantibodies if clinically indicated"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Shared immune loci do not identify which autoimmune disease, if any, will occur.",
       "clinical_confirmation_required": true,
       "variant_type": "clinical_overlay",
@@ -2041,7 +2041,7 @@
       "effect_allele": "MODEL_DEPENDENT",
       "impact": "Hypothesis layer for persistent symptoms on thyroid replacement",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "DIO2/DIO1 and transport/metabolism biology can be used to contextualize persistent symptoms on levothyroxine, but medication changes require labs and clinician management.",
+      "interpretation": "Thyroid-hormone conversion and transport have been studied in relation to levothyroxine response, but this pack does not establish whether a person needs a higher or lower dose or explain persistent symptoms. Medication changes require laboratory results and clinician management.",
       "do_not_claim": [
         "T3/T4 therapy recommendation",
         "levothyroxine failure diagnosis",
@@ -2077,7 +2077,7 @@
       "effect_allele": "N/A",
       "impact": "Iodine-sensitive thyroid hormone synthesis and autoimmunity context",
       "evidence_tier": "C_mechanistic_pathway",
-      "interpretation": "Iodine deficiency and excess can both affect thyroid function and autoimmunity. Genetic thyroid synthesis pathways can add context, but iodine recommendations require diet/lab/geography context.",
+      "interpretation": "Iodine deficiency can limit thyroid-hormone synthesis; excessive iodine can also disrupt thyroid function in susceptible people. This pack does not measure iodine status or establish a dietary deficiency or excess; use diet, geography, and clinical testing.",
       "do_not_claim": [
         "iodine deficiency diagnosis",
         "iodine supplementation recommendation",
@@ -2188,7 +2188,7 @@
       "effect_allele": "MODEL_DEPENDENT",
       "impact": "Estrogen effects on thyroid-binding globulin and symptom interpretation",
       "evidence_tier": "C_mechanistic_pathway",
-      "interpretation": "Estrogen status can change thyroid-binding globulin and total thyroid hormone levels. This matters for cycle, pregnancy, oral estrogen, and hormone therapy interpretation but is not a genotype-only trait.",
+      "interpretation": "Estrogen exposure, including pregnancy and oral estrogen, raises thyroid-binding globulin and usually raises total T4/T3; free-hormone results are interpreted separately. This is general physiology, not a genotype-only trait.",
       "do_not_claim": [
         "thyroid disease diagnosis",
         "estrogen dominance",
@@ -2207,7 +2207,7 @@
       "variant_type": "clinical_overlay",
       "sources": [
         {
-          "name": "Towards Understanding the Biology of Premenstrual Dysphoric Disorder",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
           "accessed": "2026-07-01",
           "evidence_type": "Peer-reviewed Review",
@@ -2231,7 +2231,7 @@
       "effect_allele": "MODEL_DEPENDENT",
       "impact": "Stress/cortisol effects on deiodination and thyroid-like symptoms",
       "evidence_tier": "D_research_only",
-      "interpretation": "Stress physiology can alter perceived thyroid symptoms and peripheral thyroid hormone conversion. This is a cross-domain context panel, not a thyroid diagnosis module.",
+      "interpretation": "Stress can change perceived symptoms and thyroid-test results, but the direction depends on timing, severity, and health context. This is general clinical context, not a thyroid diagnosis or DNA-derived hormone result.",
       "do_not_claim": [
         "adrenal fatigue diagnosis",
         "thyroid disease diagnosis",
@@ -2264,7 +2264,7 @@
       "effect_allele": "G",
       "impact": "Inflammatory cytokine tone / thyroid-autoimmune symptom context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL6 promoter variation can be used as a weak systemic inflammatory context marker in autoimmune-thyroid interpretation.",
+      "interpretation": "IL6 promoter variation has been studied in inflammatory-marker and thyroid-disease research. This pack does not establish whether the counted allele raises or lowers IL-6, CRP, inflammatory symptoms, or autoimmune-thyroid risk; no personal disease inference is made.",
       "do_not_claim": [
         "Hashimoto diagnosis",
         "cytokine elevation",
@@ -2347,7 +2347,7 @@
       "effect_allele": "T",
       "impact": "Selenium-dependent antioxidant response context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "GPX4 is a selenium-dependent antioxidant enzyme. This variant has been studied for selenium response and oxidative stress; in thyroid interpretation it is a low-confidence antioxidant-context marker.",
+      "interpretation": "GPX4 is a selenium-dependent antioxidant enzyme. Studies have examined rs713041 for selenium response and oxidative stress, but this pack does not establish whether the counted allele raises or lowers GPX4 activity, selenium response, thyroid function, or disease risk.",
       "do_not_claim": [
         "selenium deficiency",
         "thyroiditis diagnosis",
@@ -2492,7 +2492,7 @@
       "effect_allele": "study_reported_autoimmune_allele",
       "impact": "Thyroid antigen / autoimmune susceptibility context",
       "evidence_tier": "D_research_only",
-      "interpretation": "TG encodes thyroglobulin, a major thyroid autoantigen. Common TG variants have been studied in autoimmune thyroid disease, but antibody testing is the actual phenotype.",
+      "interpretation": "TG encodes thyroglobulin, a thyroid autoantigen. This region has been studied in autoimmune-thyroid research, but the study allele is not aligned to this personal result and no individual disease direction is assigned. Antibody testing measures current status.",
       "do_not_claim": [
         "thyroglobulin antibody status",
         "Hashimoto diagnosis",
@@ -2503,7 +2503,7 @@
         "anti-TPO",
         "TSH"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "TG variants are weak compared with direct anti-Tg testing.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -2525,7 +2525,7 @@
       "effect_allele": "study_reported_autoimmune_allele",
       "impact": "Thyroid antigen / autoantibody susceptibility context",
       "evidence_tier": "D_research_only",
-      "interpretation": "This TG-region marker is included only as research-level autoimmune thyroid context.",
+      "interpretation": "This TG-region marker appears in autoimmune-thyroid research, but its study allele is not aligned to a verified personal allele here. The thyroid-disease risk direction is not established for this result; thyroid antibodies, TSH, symptoms, and clinical assessment are separate.",
       "do_not_claim": [
         "Hashimoto diagnosis",
         "anti-Tg positivity prediction"
@@ -2535,7 +2535,7 @@
         "anti-TPO",
         "thyroid labs"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Candidate-gene evidence; direct antibodies are superior.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -2598,7 +2598,7 @@
       "effect_allele": "study_reported_allele",
       "impact": "TPO pathway context",
       "evidence_tier": "D_research_only",
-      "interpretation": "TPO-region variation can be used only as thyroid autoantigen/synthesis pathway context.",
+      "interpretation": "TPO-region variation has been studied in thyroid-antigen and hormone-synthesis research. This pack does not establish whether the counted allele changes thyroid-hormone production, TPO antibodies, or thyroid-disease risk; it is not a personal result.",
       "do_not_claim": [
         "thyroiditis diagnosis",
         "thyroid hormone synthesis defect"
@@ -2638,7 +2638,7 @@
       "effect_allele": "T",
       "impact": "Metabolic-liver substrate partitioning / thyroid symptom overlap",
       "evidence_tier": "C_clinical_context",
-      "interpretation": "GCKR affects glucose-triglyceride partitioning and can contribute to metabolic symptoms that overlap with thyroid complaints. It is included as a metabolic-thyroid bridge, not a thyroid locus.",
+      "interpretation": "GCKR participates in glucose-triglyceride regulation and can overlap with nonspecific symptoms. This pack does not establish whether rs780094 T raises or lowers thyroid symptoms or thyroid-disease risk; it is a metabolic context marker, not a thyroid locus.",
       "do_not_claim": [
         "thyroid disease diagnosis",
         "fatty liver diagnosis"
@@ -2678,7 +2678,7 @@
       "effect_allele": "G",
       "impact": "Fatty liver susceptibility / fatigue-metabolic overlap",
       "evidence_tier": "C_clinical_context",
-      "interpretation": "PNPLA3 I148M is a strong fatty-liver modifier. In thyroid interpretation it is useful only because liver health can affect metabolism, fatigue, and thyroid hormone handling context.",
+      "interpretation": "PNPLA3 I148M G is associated with higher hepatic fat in population studies. This is a liver-fat association, not a thyroid-disease risk marker or a diagnosis of fatty-liver disease.",
       "do_not_claim": [
         "thyroid disease diagnosis",
         "fatty liver diagnosis"
@@ -2690,7 +2690,7 @@
         "liver ultrasound/FibroScan if indicated",
         "thyroid labs"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "This is not a thyroid gene; it belongs primarily in metabolic interpretation.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",

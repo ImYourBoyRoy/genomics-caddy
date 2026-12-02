@@ -27,20 +27,20 @@
       "variant_type": "guardrail",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         },
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -51,7 +51,7 @@
       "effect_allele": "T",
       "impact": "Reduced urate export / gout and drug transport context",
       "evidence_tier": "A_clinically_relevant_but_not_diagnostic",
-      "interpretation": "ABCG2 is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -77,16 +77,16 @@
       "orientation_source": "NCBI dbSNP rs2231142 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using ABCG2 genotype to adjust prescribing: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2231142",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2231142; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -97,7 +97,7 @@
       "effect_allele": "T",
       "impact": "Serum uric acid and gout context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "SLC2A9 is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -139,11 +139,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs16890979",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs16890979; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -154,7 +154,7 @@
       "effect_allele": "G",
       "impact": "Uric acid handling context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "SLC2A9 is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -181,11 +181,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs12498742",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs12498742; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -196,7 +196,7 @@
       "effect_allele": "C",
       "impact": "Renal vascular/lipid context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "APOE is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -215,12 +215,12 @@
       "variant_type": "snp",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -231,7 +231,7 @@
       "effect_allele": "T",
       "impact": "eGFR, urate, and kidney function context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "UMOD is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -258,11 +258,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs12917707",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs12917707; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -273,7 +273,7 @@
       "effect_allele": "A",
       "impact": "Uromodulin expression and kidney function context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "UMOD is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -300,11 +300,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4293393",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4293393; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -315,7 +315,7 @@
       "effect_allele": "T",
       "impact": "Phosphate handling and stone context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "SLC34A1 is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -342,11 +342,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs219780",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs219780; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -357,7 +357,7 @@
       "effect_allele": "G",
       "impact": "Serum calcium and stone context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "CASR is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -384,11 +384,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs17251221",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs17251221; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -399,7 +399,7 @@
       "effect_allele": "C",
       "impact": "Calcium stone susceptibility context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "CLDN14 is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -426,11 +426,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs219778",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs219778; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -441,7 +441,7 @@
       "effect_allele": "T",
       "impact": "Kidney stone context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "CLDN14 is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -468,11 +468,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs3752472",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs3752472; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -483,7 +483,7 @@
       "effect_allele": "G",
       "impact": "RAAS blood pressure / salt sensitivity context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "AGT is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -510,11 +510,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs699",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs699; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -525,7 +525,7 @@
       "effect_allele": "G",
       "impact": "RAAS blood pressure/salt response context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "ACE is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -552,11 +552,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4343",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4343; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -567,7 +567,7 @@
       "effect_allele": "T",
       "impact": "Sodium handling / salt-sensitive blood pressure context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "ADD1 is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -594,11 +594,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4961",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4961; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -609,7 +609,7 @@
       "effect_allele": "T",
       "impact": "Aldosterone/sodium-retention context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "CYP11B2 is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -636,11 +636,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1799998",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1799998; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -651,7 +651,7 @@
       "effect_allele": "C",
       "impact": "Angiotensin II receptor blood pressure context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "AGTR1 is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -678,11 +678,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs5186",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs5186; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -693,7 +693,7 @@
       "effect_allele": "T",
       "impact": "Sodium channel / salt response context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "SCNN1G is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -720,11 +720,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs880054",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs880054; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -735,7 +735,7 @@
       "effect_allele": "T",
       "impact": "Endothelial nitric oxide / blood pressure context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "NOS3 is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -762,11 +762,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1799983",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1799983; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -777,7 +777,7 @@
       "effect_allele": "C",
       "impact": "Nitric oxide and blood-pressure context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "NOS3 is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -804,11 +804,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2070744",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2070744; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -819,7 +819,7 @@
       "effect_allele": "A",
       "impact": "Calcium transport and blood pressure context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "ATP2B1 is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -846,11 +846,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2681472",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2681472; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -861,7 +861,7 @@
       "effect_allele": "T",
       "impact": "Manganese/zinc transporter and BP/metabolic context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "SLC39A8 is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -888,11 +888,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs13107325",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs13107325; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -903,7 +903,7 @@
       "effect_allele": "T",
       "impact": "Uric acid, triglyceride and glucose context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "GCKR is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -930,11 +930,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs780094",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs780094; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -945,7 +945,7 @@
       "effect_allele": "T",
       "impact": "Glucose-triglyceride-urate partitioning context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "GCKR is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -972,11 +972,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1260326",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1260326; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -987,7 +987,7 @@
       "effect_allele": "A",
       "impact": "Nitric oxide/urea cycle context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "CPS1 is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -1014,11 +1014,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1047891",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1047891; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1029,7 +1029,7 @@
       "effect_allele": "A",
       "impact": "eGFR/kidney function context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "DAB2 is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -1056,11 +1056,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs17300741",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs17300741; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1071,7 +1071,7 @@
       "effect_allele": "T",
       "impact": "BP, kidney and immune-metabolic context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "SH2B3/ATXN2 is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -1098,11 +1098,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs653178",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs653178; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1113,7 +1113,7 @@
       "effect_allele": "T",
       "impact": "Creatinine/eGFR biomarker context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "DCDC2 is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -1140,11 +1140,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs13038305",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs13038305; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1155,7 +1155,7 @@
       "effect_allele": "T",
       "impact": "Renal drug transport context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "SLC22A2 is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -1182,11 +1182,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs837763",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs837763; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1197,7 +1197,7 @@
       "effect_allele": "T",
       "impact": "Renal drug/metformin transport context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "SLC22A2 is included as kidney/fluid/electrolyte context. Interpret with renal labs, uric acid, blood pressure, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for kidney function, urate, blood pressure, or medicine handling: This pack does not establish whether the counted allele raises or lowers those measures or changes response to a particular medicine. This cross-reference is research context, not a personal risk estimate. Use measured kidney tests, uric acid, blood pressure, and drug-specific clinical guidance.",
       "do_not_claim": [
         "kidney disease diagnosis",
         "gout diagnosis",
@@ -1224,11 +1224,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs316019",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs316019; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1257,19 +1257,19 @@
       "sources": [
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=APOL1%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to the APOL1 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         },
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -1295,12 +1295,12 @@
       "variant_type": "polygenic_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -1327,12 +1327,12 @@
       "variant_type": "gene_panel",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         },
         {
           "name": "GeneReviews",

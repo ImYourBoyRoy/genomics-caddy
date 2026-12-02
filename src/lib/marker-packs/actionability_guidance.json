@@ -22,67 +22,130 @@
       "id": "clinical_confirmation",
       "label": "Clinical confirmation",
       "order": 0,
-      "keywords": ["brca", "lynch", "ngs", "confirmation", "counselor", "mammograph", "colonoscop"]
+      "keywords": [
+        "brca",
+        "lynch",
+        "ngs",
+        "confirmation",
+        "counselor",
+        "mammograph",
+        "colonoscop"
+      ]
     },
     {
       "id": "heart_lipids",
       "label": "Heart & lipids",
       "order": 1,
-      "keywords": ["apob", "lipo(a)", "lipid", "lipoprotein", "crp", "cholesterol", "cardiovascular", "blood pressure", "omega-3"]
+      "keywords": [
+        "apob",
+        "lipo(a)",
+        "lipid",
+        "lipoprotein",
+        "crp",
+        "cholesterol",
+        "cardiovascular",
+        "blood pressure",
+        "omega-3"
+      ]
     },
     {
       "id": "nutrients_methylation",
       "label": "Nutrients & methylation",
       "order": 2,
-      "keywords": ["homocysteine", "folate", "b12", "vitamin d", "25(oh)", "selenium", "methyl"]
+      "keywords": [
+        "homocysteine",
+        "folate",
+        "b12",
+        "vitamin d",
+        "25(oh)",
+        "selenium",
+        "methyl"
+      ]
     },
     {
       "id": "iron_studies",
       "label": "Iron studies",
       "order": 3,
-      "keywords": ["ferritin", "iron", "tibc", "transferrin"]
+      "keywords": [
+        "ferritin",
+        "iron",
+        "tibc",
+        "transferrin"
+      ]
     },
     {
       "id": "metabolic",
       "label": "Metabolic",
       "order": 4,
-      "keywords": ["uric acid", "glucose", "insulin", "metabolic"]
+      "keywords": [
+        "uric acid",
+        "glucose",
+        "insulin",
+        "metabolic"
+      ]
     },
     {
       "id": "liver",
       "label": "Liver",
       "order": 5,
-      "keywords": ["liver", "alt", "ast", "hepatic"]
+      "keywords": [
+        "liver",
+        "alt",
+        "ast",
+        "hepatic"
+      ]
     },
     {
       "id": "kidney_fluids",
       "label": "Kidney & fluids",
       "order": 6,
-      "keywords": ["kidney", "egfr", "creatinine", "urinalysis", "electrolyte"]
+      "keywords": [
+        "kidney",
+        "egfr",
+        "creatinine",
+        "urinalysis",
+        "electrolyte"
+      ]
     },
     {
       "id": "thyroid_immune",
       "label": "Thyroid & immune",
       "order": 7,
-      "keywords": ["thyroid", "tsh", "autoantibod"]
+      "keywords": [
+        "thyroid",
+        "tsh",
+        "autoantibod"
+      ]
     },
     {
       "id": "respiratory_sleep",
       "label": "Respiratory & sleep",
       "order": 8,
-      "keywords": ["spirometry", "sleep", "oxygen"]
+      "keywords": [
+        "spirometry",
+        "sleep",
+        "oxygen"
+      ]
     },
     {
       "id": "bone_minerals",
       "label": "Bone & minerals",
       "order": 9,
-      "keywords": ["dxa", "bone", "calcium", "pth"]
+      "keywords": [
+        "dxa",
+        "bone",
+        "calcium",
+        "pth"
+      ]
     },
     {
       "id": "pharmacogenomics",
       "label": "Pharmacogenomics",
       "order": 10,
-      "keywords": ["pgx", "pharmacogen"]
+      "keywords": [
+        "pgx",
+        "pharmacogen"
+      ]
     },
     {
       "id": "other_follow_up",
@@ -97,140 +160,213 @@
       "id": "hba1c",
       "name": "HbA1c",
       "category": "Metabolic",
-      "aliases": ["A1c", "hemoglobin A1c", "glycated hemoglobin"],
+      "aliases": [
+        "A1c",
+        "hemoglobin A1c",
+        "glycated hemoglobin"
+      ],
       "purpose": "Average blood-glucose context over the previous 2–3 months."
     },
     {
       "id": "fasting_glucose",
       "name": "Fasting plasma glucose",
       "category": "Metabolic",
-      "aliases": ["fasting glucose", "plasma glucose"],
+      "aliases": [
+        "fasting glucose",
+        "plasma glucose"
+      ],
       "purpose": "Current glucose context after an appropriate fast."
     },
     {
       "id": "apob",
       "name": "ApoB (Apolipoprotein B)",
       "category": "Heart & lipids",
-      "aliases": ["ApoB", "apolipoprotein B"],
+      "aliases": [
+        "ApoB",
+        "apolipoprotein B"
+      ],
       "purpose": "A count of atherogenic lipoprotein particles."
     },
     {
       "id": "lipoprotein_a",
       "name": "Lipoprotein(a) [Lp(a)] blood test",
       "category": "Heart & lipids",
-      "aliases": ["Lp(a)", "LPA", "lipoprotein(a)", "lipoprotein a"],
+      "aliases": [
+        "Lp(a)",
+        "LPA",
+        "lipoprotein(a)",
+        "lipoprotein a"
+      ],
       "purpose": "Inherited lipid-risk context; commonly checked at least once."
     },
     {
       "id": "standard_lipid_panel",
       "name": "Standard lipid panel (LDL-C, HDL-C, triglycerides)",
       "category": "Heart & lipids",
-      "aliases": ["lipid panel", "standard lipid panel", "fasting lipid panel including triglycerides"],
+      "aliases": [
+        "lipid panel",
+        "standard lipid panel",
+        "fasting lipid panel including triglycerides"
+      ],
       "purpose": "Measured cholesterol and triglyceride context."
     },
     {
       "id": "ferritin_transferrin_saturation",
       "name": "Ferritin and transferrin saturation",
       "category": "Iron studies",
-      "aliases": ["ferritin & transferrin saturation", "ferritin and transferrin saturation"],
+      "aliases": [
+        "ferritin & transferrin saturation",
+        "ferritin and transferrin saturation"
+      ],
       "purpose": "Iron-storage and iron-transport context."
     },
     {
       "id": "cbc",
       "name": "Complete blood count (CBC)",
       "category": "Iron studies",
-      "aliases": ["CBC", "complete blood count"],
+      "aliases": [
+        "CBC",
+        "complete blood count"
+      ],
       "purpose": "Blood-count and anemia context."
     },
     {
       "id": "serum_b12",
       "name": "Serum or plasma vitamin B12",
       "category": "Nutrients & methylation",
-      "aliases": ["vitamin B12", "serum vitamin B12", "plasma vitamin B12", "B12"],
+      "aliases": [
+        "vitamin B12",
+        "serum vitamin B12",
+        "plasma vitamin B12",
+        "B12"
+      ],
       "purpose": "Measured vitamin B12 status."
     },
     {
       "id": "methylmalonic_acid",
       "name": "Methylmalonic acid (MMA)",
       "category": "Nutrients & methylation",
-      "aliases": ["MMA", "methylmalonic acid"],
+      "aliases": [
+        "MMA",
+        "methylmalonic acid"
+      ],
       "purpose": "A follow-up marker when B12 status is borderline or uncertain."
     },
     {
       "id": "homocysteine",
       "name": "Homocysteine (plasma)",
       "category": "Nutrients & methylation",
-      "aliases": ["homocysteine"],
+      "aliases": [
+        "homocysteine"
+      ],
       "purpose": "One-carbon, B12/folate, kidney, and medication context."
     },
     {
       "id": "vitamin_d",
       "name": "25-hydroxyvitamin D [25(OH)D]",
       "category": "Bone & minerals",
-      "aliases": ["25(OH)D", "25 hydroxyvitamin D", "vitamin D level"],
+      "aliases": [
+        "25(OH)D",
+        "25 hydroxyvitamin D",
+        "vitamin D level"
+      ],
       "purpose": "Measured vitamin D status when clinically relevant."
     },
     {
       "id": "tsh",
       "name": "TSH",
       "category": "Thyroid & immune",
-      "aliases": ["thyroid stimulating hormone", "thyroid-stimulating hormone"],
+      "aliases": [
+        "thyroid stimulating hormone",
+        "thyroid-stimulating hormone"
+      ],
       "purpose": "A first-line thyroid-function marker."
     },
     {
       "id": "free_t4",
       "name": "Free T4",
       "category": "Thyroid & immune",
-      "aliases": ["free thyroxine", "FT4"],
+      "aliases": [
+        "free thyroxine",
+        "FT4"
+      ],
       "purpose": "Thyroid-hormone context interpreted with TSH and symptoms."
     },
     {
       "id": "liver_enzymes",
       "name": "Liver Enzyme Panel (ALT/AST)",
       "category": "Liver",
-      "aliases": ["ALT/AST", "ALT AST", "liver enzymes", "liver function tests"],
+      "aliases": [
+        "ALT/AST",
+        "ALT AST",
+        "liver enzymes",
+        "liver function tests"
+      ],
       "purpose": "Measured liver-enzyme context."
     },
     {
       "id": "kidney_function",
       "name": "Kidney function/eGFR",
       "category": "Kidney & fluids",
-      "aliases": ["eGFR", "creatinine/eGFR", "kidney function"],
+      "aliases": [
+        "eGFR",
+        "creatinine/eGFR",
+        "kidney function"
+      ],
       "purpose": "Measured kidney-function context."
     },
     {
       "id": "blood_pressure",
       "name": "Blood pressure measurement",
       "category": "Heart & lipids",
-      "aliases": ["blood pressure", "blood-pressure measurement"],
+      "aliases": [
+        "blood pressure",
+        "blood-pressure measurement"
+      ],
       "purpose": "Measured blood-pressure context."
     },
     {
       "id": "hs_crp",
       "name": "High-sensitivity C-reactive protein (hs-CRP)",
       "category": "Inflammation & immune",
-      "aliases": ["hs-CRP", "high sensitivity CRP", "high-sensitivity CRP", "hs-CRP (Inflammation marker)"],
+      "aliases": [
+        "hs-CRP",
+        "high sensitivity CRP",
+        "high-sensitivity CRP",
+        "hs-CRP (Inflammation marker)"
+      ],
       "purpose": "Measured low-grade inflammatory context when a clinician considers it relevant."
     },
     {
       "id": "crp",
       "name": "C-reactive protein (CRP)",
       "category": "Inflammation & immune",
-      "aliases": ["CRP", "C reactive protein", "C-reactive protein"],
+      "aliases": [
+        "CRP",
+        "C reactive protein",
+        "C-reactive protein"
+      ],
       "purpose": "Measured inflammation context used with symptoms, timing, and the clinical question."
     },
     {
       "id": "esr",
       "name": "Erythrocyte sedimentation rate (ESR)",
       "category": "Inflammation & immune",
-      "aliases": ["ESR", "sedimentation rate", "erythrocyte sedimentation rate"],
+      "aliases": [
+        "ESR",
+        "sedimentation rate",
+        "erythrocyte sedimentation rate"
+      ],
       "purpose": "A nonspecific measured inflammatory signal interpreted with symptoms and other findings."
     },
     {
       "id": "fecal_calprotectin",
       "name": "Fecal calprotectin",
       "category": "Digestive & immune",
-      "aliases": ["fecal calprotectin", "stool calprotectin"],
+      "aliases": [
+        "fecal calprotectin",
+        "stool calprotectin"
+      ],
       "purpose": "Stool inflammatory context when persistent bowel symptoms make inflammatory bowel disease part of the clinical question."
     }
   ],
@@ -376,7 +512,7 @@
       ],
       "actionability_class": "symptom_or_lab_conditioned",
       "interpretation_contains": [
-        "\u03b54",
+        "ε4",
         "e4",
         "APOE4"
       ],
@@ -729,7 +865,7 @@
           "urgency": "consider"
         }
       ],
-      "notes": "Some ALDH2-associated patterns are linked to slower acetaldehyde clearance after alcohol exposure. Use personal symptoms, exposure history, and clinician guidance; this is not a cancer diagnosis or a fixed personal threshold.",
+      "notes": "The ALDH2 rs671 A (*2) allele markedly reduces ALDH2 activity. After alcohol exposure, acetaldehyde is cleared more slowly and can build up, causing flushing and other acute reactions. This result does not set a safe drinking threshold or diagnose alcohol-related disease; actual exposure, symptoms, and clinical context matter.",
       "sources": [
         "gwas_catalog",
         "dietary_guidelines_2025_2030"
@@ -762,7 +898,7 @@
         "Alcohol when it causes adverse symptoms"
       ],
       "supplements": [],
-      "notes": "ADH1B rs1229984 can alter ethanol-to-acetaldehyde conversion and may be associated with drinking-pattern phenotypes, but the result is not an alcohol-use-disorder prediction or a safe-drinking threshold. Interpret with ALDH2, actual exposure, symptoms, medications, liver status, body size, and personal or cultural context.",
+      "notes": "The rs1229984 T (*2/His48) allele speeds ethanol-to-acetaldehyde conversion and has been associated with lower alcohol consumption in population studies. If ALDH2 activity is also reduced, faster acetaldehyde production can add to acetaldehyde buildup. These associations do not predict an individual's alcohol use or set a safe drinking threshold; consider the complete ALDH2 context, exposure, symptoms, and health history.",
       "sources": [
         "gwas_catalog",
         "dietary_guidelines_2025_2030"
@@ -1016,7 +1152,7 @@
         "High-dose or late-day caffeine when symptoms worsen"
       ],
       "supplements": [],
-      "notes": "ADORA2A rs5751876 may modify caffeine-related arousal, anxiety, or sleep response, especially under caffeine exposure. Combine it with CYP1A2, timing, dose, smoking, medications, pregnancy status when relevant, and observed response; no genotype establishes a universal cutoff.",
+      "notes": "In one controlled challenge study, rs5751876 T/T participants who habitually used little or no caffeine had a larger anxiety increase after 100 mg caffeine than C/C or C/T participants; the effect depended on dose and habitual intake. Separate sleep studies reported greater caffeine-related sleep disruption in some C/C groups. These endpoint-specific findings do not show baseline anxiety or predict an individual reaction; consider dose, timing, CYP1A2, sleep, medicines, and observed response.",
       "sources": [
         "nih_caffeine_general_context",
         "user_declared_values_required"
@@ -1407,7 +1543,7 @@
         "Using a satiety marker to justify extreme restriction or unmonitored weight-loss medication use"
       ],
       "supplements": [],
-      "notes": "MC4R rs17782313 is associated with modest appetite/adiposity differences in some studies. Personal hunger, sleep, medications, environment, body-composition trajectory, and many other genes are more informative; the marker does not diagnose obesity or select a diet or medication.",
+      "notes": "The MC4R-near rs17782313 C allele has been associated with modestly higher BMI in population studies. This does not establish increased hunger, diagnose obesity, forecast an individual's weight, or select a diet or medicine; current appetite, sleep, medicines, environment, and body-composition history are more useful for care decisions.",
       "sources": [
         "gwas_catalog",
         "dietary_guidelines_2025_2030",
@@ -1632,7 +1768,7 @@
       "medication_context": [
         "If clopidogrel is being considered or already used, show this report to the prescriber or pharmacist; a validated clinical CYP2C19 phenotype may inform antiplatelet selection, but a consumer-array call cannot select, stop, or switch therapy."
       ],
-      "notes": "Clopidogrel decisions require a complete clinical CYP2C19 interpretation plus the cardiovascular indication, other medicines, and clinician judgment.",
+      "notes": "With a confirmed CYP2C19 intermediate or poor-metabolizer phenotype, less clopidogrel active metabolite is formed, platelet reactivity is higher, and the risk of adverse cardiac or cerebrovascular events is higher than in normal metabolizers. CPIC recommendations depend on the clinical indication and contraindications. A consumer SNP cannot assign the clinical phenotype or the direction of its clopidogrel effect. Do not change antiplatelet treatment from this result.",
       "sources": [
         "cpic_clopidogrel_2022",
         "fda_pharmacogenomic_biomarkers",
@@ -1718,7 +1854,7 @@
       "medication_context": [
         "If codeine or tramadol is being considered or already used, a complete clinical CYP2D6 phenotype may identify situations where an alternative is preferred; do not select, avoid, or change an opioid from raw SNP data."
       ],
-      "notes": "Opioid recommendations are drug-specific and phenotype-specific; pain indication, age, other medicines, and safer non-opioid options also matter.",
+      "notes": "For codeine, a confirmed CYP2D6 poor-metabolizer phenotype forms much less morphine and may provide less analgesia; an ultrarapid-metabolizer phenotype forms more morphine and has higher toxicity risk. For tramadol, poor metabolizers form less active metabolite and may have reduced analgesia, while ultrarapid metabolizers have higher active-metabolite exposure and toxicity risk. These directions require a complete clinical phenotype and apply only to those medicines.",
       "sources": [
         "cpic_opioids_2020",
         "fda_pharmacogenomic_biomarkers",
@@ -1746,7 +1882,7 @@
       "medication_context": [
         "If tamoxifen is being considered or already used, bring this report and the complete medication list to the oncology team; do not alter endocrine therapy or stop another medicine because of raw DNA."
       ],
-      "notes": "Tamoxifen decisions require oncology context, complete CYP2D6 interpretation, and review of CYP2D6-inhibiting medicines; a consumer-array result is not sufficient.",
+      "notes": "A confirmed CYP2D6 poor-metabolizer phenotype is associated with lower endoxifen concentrations during tamoxifen treatment. CPIC's 2018 guideline discusses alternative endocrine therapy for this phenotype, but treatment and clinical-outcome interpretation remain oncology decisions because the outcome evidence is debated. Consumer-array markers cannot establish the phenotype or justify changing therapy.",
       "sources": [
         "cpic_tamoxifen_2018",
         "fda_pharmacogenomic_biomarkers",
@@ -2074,7 +2210,7 @@
       "medication_context": [
         "If an NSAID is being considered for menstrual or other pain, a complete clinical CYP2C9 phenotype may inform a drug-specific discussion; kidney, gastrointestinal, cardiovascular, bleeding-risk, pregnancy, and interacting-medication context still matter. Do not start, stop, select, or dose an NSAID from raw-array data."
       ],
-      "notes": "CPIC reports moderate-to-high evidence linking CYP2C9 genotype with exposure to several NSAIDs, but evidence for many direct treatment-response or adverse-event outcomes is weaker. This does not diagnose NSAID intolerance or make an NSAID unsafe for everyone.",
+      "notes": "For several NSAIDs, a clinically confirmed CYP2C9 intermediate or poor metabolizer clears the drug more slowly and may have higher exposure than a normal metabolizer. The size and prescribing recommendation depend on the exact NSAID; evidence for treatment response and adverse events is weaker. A consumer SNP cannot assign the phenotype, diagnose NSAID intolerance, or make every NSAID unsafe.",
       "sources": [
         "cpic_cyp2c9_nsaids_2020",
         "clinical_confirmation_required",
@@ -2105,7 +2241,7 @@
       "medication_context": [
         "If tacrolimus is being considered or already used in transplant care, bring the complete clinical CYP3A5 result, transplant details, interacting medicines, organ function, and trough-monitoring plan to the transplant team. A consumer-array call cannot determine a tacrolimus dose or justify a medication change."
       ],
-      "notes": "CPIC links CYP3A5 genotype to tacrolimus exposure and target-trough achievement, while noting that genotype-guided dosing has not established improved long-term clinical outcomes. This pathway is not a general kidney-health or wellness finding and is relevant only to active clinical tacrolimus care.",
+      "notes": "CYP3A5 expressers metabolize tacrolimus faster and tend to have lower dose-adjusted trough concentrations than non-expressers; they often need a higher starting dose to reach the target trough. The complete clinical genotype and measured trough guide transplant care, and genotype-guided dosing has not established improved long-term outcomes. This pathway is relevant only to active clinical tacrolimus treatment.",
       "sources": [
         "cpic_cyp3a5_tacrolimus_2015",
         "clinical_confirmation_required",
@@ -2162,7 +2298,7 @@
       "medication_context": [
         "If irinotecan is being considered or used, the oncology team should review the complete clinical UGT1A1 result, including promoter-repeat testing when relevant, the regimen, liver function, blood counts, and monitoring plan. A raw-array proxy cannot select or change an irinotecan dose."
       ],
-      "notes": "UGT1A1*28 and *6 context can contribute to irinotecan toxicity risk, but clinical significance depends on complete variant/haplotype testing, regimen, dose, ancestry, and patient factors. These markers do not diagnose Gilbert syndrome or predict toxicity from a proxy alone.",
+      "notes": "Confirmed reduced-function UGT1A1*28 or *6 poor-metabolizer diplotypes reduce inactivation of irinotecan's active metabolite SN-38, increasing SN-38 exposure and the risk of severe neutropenia and diarrhea during irinotecan treatment. A single array marker cannot establish the diplotype, metabolizer phenotype, personal toxicity risk, or dose; the oncology team must use validated clinical results and regimen-specific guidance.",
       "sources": [
         "fda_pharmacogenomic_biomarkers",
         "ncbi_ugt1a1_irinotecan",
@@ -2192,9 +2328,11 @@
         }
       ],
       "medication_context": [
-        "If hydralazine is being considered or already used for resistant hypertension, heart failure, or another clinical indication, a complete NAT2 phenotype may inform the prescriber’s review of exposure, response, adverse effects, and follow-up. Do not start, stop, or change hydralazine from raw-array data."
+        "At the same dose, confirmed NAT2 poor metabolizers acetylate hydralazine more slowly and have higher plasma hydralazine concentrations than rapid or intermediate metabolizers. Higher exposure can strengthen blood-pressure lowering and may increase adverse effects, including drug-induced systemic lupus erythematosus. A prescriber uses the complete clinical phenotype, indication, current response, and monitoring for any treatment decision.",
+        "At the same dose, confirmed slow NAT2 acetylators clear isoniazid more slowly and have higher plasma exposure than rapid acetylators. That difference can affect efficacy and toxicity, including liver-injury risk. Apply it only with a complete clinical genotype, the tuberculosis regimen, liver monitoring, and the prescriber's treatment plan.",
+        "Do not start, stop, or change either medicine from a consumer-array marker."
       ],
-      "notes": "The 2025 CPIC guideline links NAT2 phenotype with hydralazine exposure and response, while emphasizing complete diplotype interpretation and clinical monitoring. Consumer SNPs cannot assign rapid, intermediate, poor, or indeterminate NAT2 phenotype by themselves.",
+      "notes": "The 2025 CPIC guideline gives a directional hydralazine result for a complete clinical NAT2 phenotype: poor metabolizers have higher plasma exposure and may have stronger blood-pressure effects and more adverse effects than rapid or intermediate metabolizers. Primary isoniazid pharmacokinetic evidence likewise finds higher same-dose exposure in slow acetylators. A single SNP, including synonymous rs1041983, cannot assign either phenotype or guide a dose.",
       "sources": [
         "cpic_nat2_hydralazine_2025",
         "clinical_confirmation_required",
@@ -2222,7 +2360,7 @@
       "medication_context": [
         "If a first-generation proton-pump inhibitor or dexlansoprazole is being considered or used, a complete clinical CYP2C19 phenotype may inform the prescriber’s discussion of exposure and treatment response; indication, duration, interactions, and measured symptoms still matter. Do not start, stop, select, or dose a PPI from raw-array data."
       ],
-      "notes": "CPIC reports stronger CYP2C19 evidence for omeprazole, lansoprazole, pantoprazole, and dexlansoprazole than for esomeprazole or rabeprazole, for which the guideline makes no recommendation. A single SNP cannot establish a CYP2C19 phenotype or a treatment decision.",
+      "notes": "For omeprazole, lansoprazole, pantoprazole, and dexlansoprazole, confirmed CYP2C19 intermediate or poor metabolizers clear the drug more slowly and have higher exposure than normal metabolizers; rapid or ultrarapid metabolizers clear it faster and have lower exposure, which may reduce treatment success for some indications. Evidence is weaker and CPIC makes no recommendation for esomeprazole or rabeprazole. A single SNP cannot establish a phenotype or treatment decision.",
       "sources": [
         "cpic_cyp2c19_ppi_2020",
         "clinical_confirmation_required",
@@ -2249,7 +2387,7 @@
       "medication_context": [
         "If efavirenz is being considered or used, the HIV prescriber should review a complete clinical CYP2B6 phenotype, current HIV guidance, treatment history, and adverse effects; do not start, stop, or change an efavirenz regimen or dose from raw-array data."
       ],
-      "notes": "CPIC links CYP2B6 phenotype with efavirenz exposure and CNS-adverse-effect context, but the CYP2B6*6 component alone cannot assign a complete phenotype or prescribe a dose. This pathway is limited to clinical efavirenz care.",
+      "notes": "In a complete clinical result, CYP2B6 intermediate and poor metabolizers have higher dose-adjusted efavirenz trough concentrations than normal metabolizers; CPIC reports increased CNS adverse-event risk for intermediate metabolizers and significantly increased CNS adverse-event and treatment-discontinuation risk for poor metabolizers. This is phenotype-level, drug-specific evidence; a CYP2B6*6 component alone cannot assign the phenotype or prescribe a dose. This pathway is limited to clinical efavirenz care.",
       "sources": [
         "cpic_cyp2b6_efavirenz_2019",
         "clinical_confirmation_required",
@@ -2284,7 +2422,7 @@
       "medication_context": [
         "If phenytoin is being considered or used, the prescriber should review a validated CYP2C9 phenotype, relevant HLA-B*15:02 status, serum-level monitoring, interactions, and clinical response because phenytoin has a narrow therapeutic index. Do not start, stop, or dose phenytoin from raw-array data."
       ],
-      "notes": "CPIC links CYP2C9 genotype with phenytoin exposure and includes HLA-B*15:02 severe cutaneous adverse-reaction context. A limited consumer-array result cannot establish the complete phenotype, clear HLA risk, or determine a phenytoin dose.",
+      "notes": "A clinically confirmed CYP2C9 intermediate or poor metabolizer clears phenytoin more slowly and has higher phenytoin exposure and exposure-related toxicity risk; CPIC recommends phenotype-specific dose reduction with therapeutic drug monitoring. HLA-B*15:02 is a separate severe cutaneous-reaction risk. Consumer-array results cannot establish the CYP2C9 phenotype, clear HLA risk, or determine a dose.",
       "sources": [
         "cpic_cyp2c9_hla_phenytoin_2020",
         "clinical_confirmation_required",
@@ -2335,7 +2473,6 @@
         "GC",
         "CYP2R1",
         "DHCR7",
-        "NADSYN1",
         "CASR",
         "SP7",
         "CPED1",
@@ -2405,7 +2542,6 @@
         "nih_ods_calcium",
         "nih_ods_vitamin_d",
         "dietary_guidelines_2025_2030",
-        "cdc_activity_stop_signs",
         "phenotype_required",
         "lab_confirmation_required",
         "user_declared_values_required",

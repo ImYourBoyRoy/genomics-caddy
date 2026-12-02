@@ -9,24 +9,26 @@
     "connective_tissue": 82,
     "thyroid_autoimmune": 66,
     "cardiovascular": 79,
-    "cancer_confirmation_only": 97,
+    "cancer_confirmation_only": 96,
     "allergy_atopy_mast_cell": 43,
     "digestive_gut_microbiome": 47,
     "muscle_performance_recovery": 47,
-    "hormones_reproductive": 72,
+    "hormones_reproductive": 77,
     "skin_hair_dermatology": 46,
-    "bone_growth_mineral_density": 32,
+    "bone_growth_mineral_density": 29,
     "kidney_fluid_electrolytes": 32,
     "respiratory_airway": 30,
     "immune_autoimmune_general": 39,
     "pain_migraine_sensory": 31,
     "dental_oral_health": 25,
     "longevity_aging_resilience": 35,
+    "blood_groups_transfusion": 20,
+    "hematology": 7,
     "research_found": 0
   },
-  "discovery_records": 882,
-  "manifest_packs": 23,
-  "duplicate_rsids_skipped_from_discovery_catalog": 271,
+  "discovery_records": 931,
+  "manifest_packs": 25,
+  "duplicate_rsids_skipped_from_discovery_catalog": 269,
   "validation_errors": [],
   "support_files": [
     "actionability_guidance.json",
@@ -132,8 +134,8 @@
     "new_support_files": [
       "research_taxonomy.json"
     ],
-    "categories_count": 26,
-    "discovery_categories_count": 23,
+    "categories_count": 28,
+    "discovery_categories_count": 25,
     "note": "Discovery keyword routing is shared by the Svelte UI and Rust enrichment path; taxonomy matches are navigation hints and do not upgrade evidence or imply a diagnosis. Hair-health support is separately routed only by matched hair markers or explicit hair-related user context."
   },
   "inflammation_support_layer": {

@@ -1,0 +1,380 @@
+{
+  "name": "Hematology & Blood Disorders",
+  "markers": [
+    {
+      "rsid": "rs334",
+      "gene": "HBB",
+      "variant_name": "HbS / HBB p.Glu6Val (rs334)",
+      "effect_allele": "A",
+      "impact": "HbS-associated HBB pathogenic variant; consequences depend on both HBB alleles",
+      "evidence_tier": "A_rare_high_effect_when_confirmed",
+      "interpretation": "HBB rs334 forward A encodes HbS. One confirmed copy is usually a carrier finding; sickle-cell disease requires a compatible second pathogenic HBB allele. This single array call cannot distinguish trait from disease, assess the other allele, or exclude other hemoglobin disorders; confirm clinically.",
+      "clinical_semantics": {
+        "condition_label": "HBB p.Glu6Val (HbS; full hemoglobin genotype unknown)",
+        "interpretation_class": "clinically_actionable_variant",
+        "inheritance_model": "autosomal_recessive",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "sickle-cell disease from one variant",
+        "sickle trait without complete hemoglobin assessment",
+        "normal HBB status if rs334 is absent or uncalled",
+        "malaria immunity or a personal protective effect"
+      ],
+      "confirm_with": [
+        "hemoglobin fractionation by HPLC, capillary electrophoresis, or equivalent clinical assay",
+        "clinical HBB sequencing and deletion/duplication analysis when indicated",
+        "genetic counseling and hematology review for a confirmed result"
+      ],
+      "effect_direction": "context_dependent",
+      "raw_dna_limitation": "HBB is clinically high-stakes. Rare consumer-array calls are prone to assay error; a single array marker cannot distinguish HbAS, HbSS, HbS/beta-thalassemia, HbSC, or other compound genotypes.",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs334 GRCh38.p14 forward alleles [T,A]; NCBI GeneReviews NM_000518.5:c.20A>T on reverse-strand HBB corresponds to forward A, the HbS variant allele",
+      "effect_allele_strand_basis": "primary_source",
+      "effect_allele_strand_evidence": "GeneReviews identifies HbS as HBB NM_000518.5:c.20A>T (p.Glu6Val); HBB is on the reverse genomic strand, so the variant is GRCh38 forward A. The A/T site is palindromic and is therefore explicitly resolved from the primary coding consequence.",
+      "sources": [
+        {
+          "name": "NCBI dbSNP rs334",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs334",
+          "accessed": "2026-11-29",
+          "evidence_type": "Reference database",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "Used to verify the GRCh38 forward-strand allele representation. dbSNP allele presence alone does not establish a clinical blood-group phenotype."
+        },
+        {
+          "name": "GeneReviews: Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK1377/",
+          "accessed": "2026-11-29",
+          "evidence_type": "NCBI Bookshelf clinical genetics review",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Defines HBB p.Glu6Val (HbS), explains that disease diagnosis requires hemoglobin testing and/or biallelic pathogenic HBB variants, and notes other HBB variants and deletions require broader analysis."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "A clinically confirmed HBB result can guide counseling and care, but a single consumer-array call cannot establish hemoglobin genotype or disease."
+      }
+    },
+    {
+      "rsid": "rs33930165",
+      "gene": "HBB",
+      "variant_name": "HbC / HBB p.Glu7Lys (traditional Hb nomenclature p.Glu6Lys)",
+      "effect_allele": "T",
+      "impact": "HbC-associated HBB pathogenic variant; consequences depend on the other HBB allele",
+      "evidence_tier": "A_rare_high_effect_when_confirmed",
+      "interpretation": "HBB rs33930165 forward T encodes HbC. One confirmed copy is usually a carrier finding; HbC disease or HbSC disease depends on the other HBB allele. This array call cannot establish the full genotype or exclude other hemoglobin disorders; confirm clinically.",
+      "clinical_semantics": {
+        "condition_label": "HBB p.Glu7Lys (HbC; full hemoglobin genotype unknown)",
+        "interpretation_class": "clinically_actionable_variant",
+        "inheritance_model": "autosomal_recessive",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "hemoglobin C disease from one copy",
+        "HbSC disease from this marker alone or without full HBB assessment",
+        "normal HBB status if rs33930165 is absent or uncalled",
+        "a normal hemoglobin result or absence of other hemoglobin variants"
+      ],
+      "confirm_with": [
+        "hemoglobin fractionation by HPLC, capillary electrophoresis, or equivalent clinical assay",
+        "clinical HBB sequencing and deletion/duplication analysis when indicated",
+        "genetic counseling and hematology review for a confirmed result"
+      ],
+      "effect_direction": "context_dependent",
+      "raw_dna_limitation": "A single consumer-array call cannot determine whether HbC is paired with HbA, HbS, beta-thalassemia, or another HBB variant, and it cannot detect the full range of HBB sequence and structural changes.",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs33930165 GRCh38 forward representation NC_000011.10:5227002:C>T (1-based position 5,227,003); NCBI ClinVar HBB NM_000518.5:c.19G>A on reverse-strand HBB complements to forward T, the HbC variant. dbSNP population-frequency records include T above 0.1% and C is the reference allele.",
+      "sources": [
+        {
+          "name": "NCBI dbSNP rs33930165",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs33930165",
+          "accessed": "2026-11-29",
+          "evidence_type": "Reference database",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "Verified the GRCh38 forward C>T representation and population allele records. The rsID alone is not a clinical phenotype result."
+        },
+        {
+          "name": "NCBI ClinVar variation 15126 (HBB c.19G>A; HbC)",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/15126/",
+          "accessed": "2026-11-29",
+          "evidence_type": "NCBI ClinVar variant archive",
+          "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
+          "notes": "Identifies HBB c.19G>A as HbC and describes hemoglobin C disease when homozygous and HbSC disease when in trans with HbS; review current submitter evidence for clinical use."
+        },
+        {
+          "name": "GeneReviews: Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK1377/",
+          "accessed": "2026-11-29",
+          "evidence_type": "NCBI Bookshelf clinical genetics review",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Lists HbC among clinically important HBB variants and describes the need for hemoglobin testing and assessment of the full HBB genotype."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "A clinically confirmed HBB genotype may guide counseling and care; this consumer-array marker alone cannot establish HbC disease, HbSC disease, or carrier status."
+      }
+    },
+    {
+      "rsid": "rs33950507",
+      "gene": "HBB",
+      "variant_name": "HbE / HBB p.Glu27Lys (traditional Hb nomenclature p.Glu26Lys)",
+      "effect_allele": "T",
+      "impact": "HbE-associated HBB variant; compound inheritance with beta-thalassemia can cause clinically significant disease",
+      "evidence_tier": "A_rare_high_effect_when_confirmed",
+      "interpretation": "On GRCh38 forward-strand data, rs33950507 T corresponds to reverse-strand HBB NM_000518.5:c.79G>A, p.Glu27Lys (traditionally p.Glu26Lys), the HbE variant. Heterozygous HbE is usually clinically benign, but co-inheritance with an HBB beta-thalassemia variant can cause clinically significant disease. This one consumer-array marker cannot determine the complete HBB genotype; a missing or uncalled call does not exclude hemoglobinopathy.",
+      "clinical_semantics": {
+        "condition_label": "HBB p.Glu27Lys (HbE; full hemoglobin genotype unknown)",
+        "interpretation_class": "clinically_actionable_variant",
+        "inheritance_model": "autosomal_recessive",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "beta-thalassemia disease from one HbE copy",
+        "a normal HBB status if rs33950507 is absent or uncalled",
+        "the absence of other hemoglobin variants or structural changes"
+      ],
+      "confirm_with": [
+        "hemoglobin fractionation by HPLC, capillary electrophoresis, or equivalent clinical assay",
+        "clinical HBB sequencing and deletion/duplication analysis when indicated",
+        "genetic counseling and hematology review for a confirmed result"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "This marker identifies only the common HbE-associated sequence change. It does not establish the second HBB allele, beta-thalassemia status, hemoglobin proportions, or a clinical phenotype.",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs33950507 GRCh38 forward representation NC_000011.10:5226942:C>T (1-based position 5,226,943); NCBI ClinVar HBB NM_000518.5:c.79G>A on reverse-strand HBB complements to forward T, the HbE variant. dbSNP population-frequency records include T above 0.1% and C is the reference allele.",
+      "sources": [
+        {
+          "name": "NCBI dbSNP rs33950507",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs33950507",
+          "accessed": "2026-11-29",
+          "evidence_type": "Reference database",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "Verified the GRCh38 forward C>T representation and population allele records. The rsID alone is not a clinical phenotype result."
+        },
+        {
+          "name": "NCBI ClinVar variation 15161 (HBB c.79G>A; HbE)",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/15161/",
+          "accessed": "2026-11-29",
+          "evidence_type": "NCBI ClinVar variant archive",
+          "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
+          "notes": "Identifies c.79G>A as HbE and describes the interaction with beta-thalassemia. Heterozygous HbE alone is usually clinically benign; review current submitter evidence for clinical use."
+        },
+        {
+          "name": "GeneReviews: Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK1377/",
+          "accessed": "2026-11-29",
+          "evidence_type": "NCBI Bookshelf clinical genetics review",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Lists HbE among notable HBB pathogenic variants and explains that a single HBB variant does not define the full hemoglobin genotype."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "The HbE allele itself often causes no disease in heterozygous carriers; clinical hemoglobin testing and full HBB assessment are needed to evaluate compound hemoglobinopathy."
+      }
+    },
+    {
+      "rsid": "PANEL_HEMOGLOBINOPATHY_SEQUENCE_AND_CNV",
+      "gene": "HBB/HBA1/HBA2",
+      "variant_name": "Clinical hemoglobinopathy sequencing and deletion/duplication testing",
+      "effect_allele": "ANY_CLINICALLY_CLASSIFIED_PATHOGENIC_VARIANT",
+      "impact": "Sickle-cell disease and thalassemias require complete hemoglobin and gene-level assessment",
+      "evidence_tier": "A_clinically_actionable_gene_panel",
+      "interpretation": "Clinical evaluation may combine hemoglobin fractionation with HBB sequencing and deletion/duplication analysis, plus HBA1/HBA2 testing when alpha-thalassemia is suspected. The assay must cover variants and copy-number status relevant to phenotype and family history. This panel reminder is not a personal diagnosis or a claim that testing was performed.",
+      "do_not_claim": [
+        "a negative hemoglobinopathy screen from this consumer-array pack",
+        "complete HBB/HBA coverage from rs334, rs33930165, and rs33950507",
+        "carrier or disease status without validated testing"
+      ],
+      "confirm_with": [
+        "hemoglobin fractionation",
+        "clinical HBB/HBA1/HBA2 sequencing and deletion/duplication analysis as indicated",
+        "genetic counseling and clinician interpretation"
+      ],
+      "effect_direction": "no_claim",
+      "raw_dna_limitation": "Consumer genotyping arrays sample a small set of loci and usually do not provide the sequencing, copy-number, haplotype, or hemoglobin-protein coverage used for hemoglobinopathy diagnosis.",
+      "clinical_confirmation_required": true,
+      "variant_type": "gene_panel",
+      "sources": [
+        {
+          "name": "GeneReviews: Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK1377/",
+          "accessed": "2026-11-29",
+          "evidence_type": "NCBI Bookshelf clinical genetics review",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Defines HBB p.Glu6Val (HbS), explains that disease diagnosis requires hemoglobin testing and/or biallelic pathogenic HBB variants, and notes other HBB variants and deletions require broader analysis."
+        },
+        {
+          "name": "GeneReviews: Alpha-Thalassemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK1435/",
+          "accessed": "2026-11-29",
+          "evidence_type": "NCBI Bookshelf clinical genetics review",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Describes alpha-globin gene deletion/duplication and sequence testing needed for alpha-thalassemia; a consumer SNP panel cannot rule it out."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "Clinical hemoglobin and gene testing are phenotype-led; this unmatchable panel entry only describes coverage needed for confirmation."
+      }
+    },
+    {
+      "rsid": "PANEL_INHERITED_BLEEDING_DISORDER_TESTING",
+      "gene": "VWF/F8/F9/phenotype-directed platelet and coagulation genes",
+      "variant_name": "Clinical evaluation for inherited bleeding disorders",
+      "effect_allele": "ANY_CLINICALLY_CLASSIFIED_PATHOGENIC_VARIANT",
+      "impact": "Von Willebrand, coagulation-factor, and platelet disorders require clinical hemostasis evaluation",
+      "evidence_tier": "A_clinically_actionable_gene_panel",
+      "interpretation": "Inherited bleeding disorders are genetically and clinically heterogeneous. Evaluation may use bleeding and family history, von Willebrand factor antigen and activity, factor VIII/IX activity, platelet testing, and phenotype-directed molecular analysis. Some variants require structural-variant, inversion, or deletion/duplication methods. Consumer SNP arrays do not measure clotting-factor activity or rule out a bleeding disorder. This panel reminder is not a personal diagnosis or a claim that testing was performed.",
+      "do_not_claim": [
+        "a bleeding-disorder diagnosis from this consumer-array pack",
+        "a negative bleeding-disorder screen when no array marker matches",
+        "bleeding severity or procedure safety from one variant"
+      ],
+      "confirm_with": [
+        "hematology or bleeding-disorders specialist evaluation when personal or family history warrants it",
+        "von Willebrand factor antigen/activity, factor assays, and platelet testing selected by a clinician",
+        "phenotype-directed sequencing with structural-variant and copy-number coverage when indicated"
+      ],
+      "effect_direction": "no_claim",
+      "raw_dna_limitation": "Common genotyping arrays do not comprehensively test VWF, F8, F9, or platelet-disorder genes and cannot measure the protein activity required for diagnosis.",
+      "clinical_confirmation_required": true,
+      "variant_type": "gene_panel",
+      "sources": [
+        {
+          "name": "ASH/ISTH/NHF/WFH 2021 guidelines on diagnosis of von Willebrand disease",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7805340/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Multisociety clinical practice guideline",
+          "conflict_of_interest": "Guideline panel disclosures are reported in the publication",
+          "notes": "Provides a phenotype-led diagnostic pathway using specific VWF antigen/activity and factor VIII blood tests; molecular testing has a selected role."
+        },
+        {
+          "name": "GeneReviews: Hemophilia A",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK1404/",
+          "accessed": "2026-11-29",
+          "evidence_type": "NCBI Bookshelf clinical genetics review",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Diagnosis uses factor VIII activity and molecular analysis; testing needs to account for relevant F8 structural variants."
+        },
+        {
+          "name": "GeneReviews: Hemophilia B",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK1495/",
+          "accessed": "2026-11-29",
+          "evidence_type": "NCBI Bookshelf clinical genetics review",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Diagnosis uses factor IX activity and/or a pathogenic F9 variant identified with clinical molecular testing."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "Clinical hemostasis testing and phenotype-directed genetics are appropriate only when history, examination, or laboratory findings warrant evaluation."
+      }
+    },
+    {
+      "rsid": "PANEL_RARE_INHERITED_THROMBOPHILIA_TESTING",
+      "gene": "SERPINC1/PROC/PROS1",
+      "variant_name": "Clinical evaluation for rare inherited thrombophilia",
+      "effect_allele": "ANY_CLINICALLY_CLASSIFIED_PATHOGENIC_VARIANT",
+      "impact": "Antithrombin, protein C, and protein S deficiencies need selected clinical evaluation",
+      "evidence_tier": "A_clinically_actionable_gene_panel",
+      "interpretation": "Rare inherited antithrombin, protein C, or protein S deficiencies are distinct from the common F5 Factor V Leiden and F2 prothrombin variants kept in the Cardiovascular pack. Evaluation is selected for particular personal or family histories and relies on clinical assays; a clinician may use molecular testing for a known familial variant or to resolve a phenotype. ASH guidance does not support indiscriminate thrombophilia testing of the general population. This panel reminder is not a personal diagnosis or a claim that testing was performed.",
+      "do_not_claim": [
+        "an inherited clotting disorder from this unmatchable panel entry",
+        "that absence of F5/F2 consumer-array calls rules out every thrombophilia",
+        "that everyone should undergo thrombophilia testing",
+        "anticoagulation or other treatment decisions from raw DNA"
+      ],
+      "confirm_with": [
+        "clinician review of personal and family venous-thrombosis history and provoking factors",
+        "antithrombin, protein C, and protein S clinical testing when indicated and timed by a clinician",
+        "targeted molecular testing when a high-risk familial deficiency or unresolved phenotype warrants it"
+      ],
+      "effect_direction": "no_claim",
+      "raw_dna_limitation": "Consumer arrays do not measure antithrombin or protein C/S activity and usually miss the rare variants that cause these deficiencies. Acute thrombosis, illness, pregnancy, and medications can affect clinical test interpretation.",
+      "clinical_confirmation_required": true,
+      "variant_type": "gene_panel",
+      "sources": [
+        {
+          "name": "American Society of Hematology 2023 guidelines: thrombophilia testing",
+          "url": "https://www.hematology.org/resources/clinical-practice-guidelines/venous-thromboembolism-guidelines/thrombophilia",
+          "accessed": "2026-11-29",
+          "evidence_type": "Clinical practice guideline",
+          "conflict_of_interest": "Guideline panel disclosures are reported in the publication",
+          "notes": "Describes antithrombin, protein C, and protein S deficiencies among hereditary thrombophilias and recommends testing decisions be limited to selected clinical situations."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "ASH recommends thrombophilia testing only in selected clinical situations; assay choice and treatment implications require clinician interpretation."
+      }
+    },
+    {
+      "rsid": "PANEL_INHERITED_HEMOLYTIC_ANEMIA_TESTING",
+      "gene": "ANK1/SPTA1/SPTB/SLC4A1/EPB42/PKLR/other phenotype-directed red-cell genes",
+      "variant_name": "Clinical evaluation for inherited red-cell membrane and enzyme disorders",
+      "effect_allele": "ANY_CLINICALLY_CLASSIFIED_PATHOGENIC_VARIANT",
+      "impact": "Inherited hemolytic anemias need phenotype-led blood testing and targeted molecular analysis",
+      "evidence_tier": "A_clinically_actionable_gene_panel",
+      "interpretation": "Inherited red-cell membrane and enzyme disorders can cause hemolytic anemia but need different diagnoses and management. Clinical evaluation may include a blood count, reticulocytes, smear, hemolysis labs, specialized membrane or enzyme assays, and phenotype-directed sequencing or copy-number testing. G6PD markers remain in PGx; this panel does not duplicate them. Consumer SNP arrays cannot rule out these disorders. This panel reminder is not a personal diagnosis or a claim that testing was performed.",
+      "do_not_claim": [
+        "hemolytic anemia from this unmatchable panel entry",
+        "a negative red-cell disorder screen from absent consumer-array calls",
+        "a specific anemia subtype from a blood-group antigen marker"
+      ],
+      "confirm_with": [
+        "CBC, reticulocyte count, blood smear, and hemolysis testing selected by a clinician",
+        "specialized red-cell membrane or enzyme testing when indicated",
+        "phenotype-directed molecular testing with copy-number and structural-variant coverage when indicated"
+      ],
+      "effect_direction": "no_claim",
+      "raw_dna_limitation": "Rare and diverse membrane/enzyme variants, structural changes, and copy-number variants are not comprehensively represented on consumer SNP arrays; biochemical testing is often necessary to establish the phenotype.",
+      "clinical_confirmation_required": true,
+      "variant_type": "gene_panel",
+      "sources": [
+        {
+          "name": "ASH Education Program: Diagnosis and clinical management of red cell membrane disorders",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8791164/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Peer-reviewed clinical review",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Describes phenotype-led diagnosis of hereditary red-cell membrane disorders and the role and interpretation limits of genetic testing."
+        },
+        {
+          "name": "ASH Education Program: Inherited red cell disorders beyond hemoglobinopathies",
+          "url": "https://ashpublications.org/hematology/article-pdf/2021/1/341/1851446/341luzzatto.pdf",
+          "accessed": "2026-11-29",
+          "evidence_type": "Peer-reviewed clinical review",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Outlines clinical steps for diagnosing inherited red-cell enzyme disorders, including recognition of hemolysis and specific enzyme testing."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "Clinical and biochemical findings should guide any specialist or genetic evaluation for inherited hemolytic anemia."
+      }
+    }
+  ]
+}

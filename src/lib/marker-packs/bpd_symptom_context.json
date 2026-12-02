@@ -1,23 +1,23 @@
 {
-  "name": "BPD-adjacent symptom context",
+  "name": "BPD symptom research context",
   "version": "1.2.0",
   "last_updated": "2026-11-22",
   "type": "symptom_context_resource",
-  "purpose": "Connect matched neuropsych and hormone-pathway context to user-reported mood and emotion-regulation symptom domains studied across BPD, bipolar-spectrum, and reproductive-mood research without inferring a disorder, current chemistry, behavior, or identity.",
+  "purpose": "Provide general, on-request context about mood and emotion-regulation symptoms studied across BPD, bipolar-spectrum, and reproductive-mood research. This resource is not selected or personalized from genetic matches.",
   "display": {
-    "kicker": "Potential symptom patterns",
-    "title": "Potential BPD-adjacent symptom patterns",
-    "pathway_kicker": "Transdiagnostic pathway context",
-    "pathway_title": "Potential emotion-regulation and mood symptom patterns",
-    "summary": "Your matched DNA findings may be relevant to experiencing specific patterns studied across mood and BPD research, such as emotion intensity, rapid shifts, rejection sensitivity, impulsivity or reward urgency, depressive or empty states, dissociation, and—when relevant—cycle-linked changes. Use these only as prompts to compare against lived experience, timing, sleep and energy, and function; the same patterns occur with many psychiatric, medical, medication-related, sleep, and environmental factors. DNA findings do not explain an individual event or predict that a woman will become angry or lose control.",
-    "boundary": "This is a research context and symptom-history aid, not a BPD, bipolar, PMDD, or postpartum-depression result. DNA does not establish a diagnosis, predict anger or behavior, or measure current hormones, neurotransmitters, inflammation, or microbiome state. Asexuality, low desire, and other orientations are not symptoms to explain away.",
+    "kicker": "General research context",
+    "title": "BPD-related symptom research context",
+    "pathway_kicker": "General mood research context",
+    "pathway_title": "Mood and emotion-regulation research context",
+    "summary": "Research studies examine topics such as emotion intensity, rapid shifts, rejection sensitivity, impulsivity, depressive or empty states, dissociation, and cycle-linked changes across several psychiatric and medical conditions. These symptom patterns are not specific to BPD and are not inferred from DNA matches. Compare them with the person's own history, timing, sleep, energy, and functioning only when they ask to explore the topic.",
+    "boundary": "This is general research and symptom-history education, not a BPD, bipolar, PMDD, or postpartum-depression result. DNA does not establish a diagnosis, predict anger or behavior, or measure current hormones, neurotransmitters, inflammation, or microbiome state. Asexuality, low desire, and other orientations are not symptoms to explain away.",
     "compare_intro": "If any pattern fits your experience, record onset, duration, triggers, functional impact, sleep and energy, cycle or postpartum timing when relevant, medication or substance changes, physical or gut symptoms, and recovery. These observations are more useful for care than a DNA marker alone."
   },
   "domains": [
     {
       "id": "emotion_regulation",
       "label": "Emotion intensity and rapid shifts",
-      "summary": "Your matched serotonin, catecholamine, stress-response, neuroplasticity, or steroid-receptor findings may be relevant to experiencing intense or rapidly shifting emotions or difficulty settling after stress. This is a potential symptom pattern to compare, not a prediction.",
+      "summary": "Research has examined serotonin, catecholamine, stress-response, neuroplasticity, and steroid-receptor pathways in relation to emotional intensity and responses to stress. These studies do not establish that a person's DNA causes a symptom pattern.",
       "prompts": [
         "Have emotions become unusually intense, rapidly shifting, or hard to settle after interpersonal stress?",
         "How long do the shifts last, what tends to trigger them, and what helps them settle?"
@@ -39,7 +39,7 @@
     {
       "id": "social_threat_attachment",
       "label": "Rejection sensitivity and social stress",
-      "summary": "Your matched oxytocin, vasopressin, HPA-axis, or serotonin findings may be relevant to experiencing heightened rejection or abandonment sensitivity, relationship-uncertainty distress, anger, or shutdown. Compare this across relationships and settings rather than treating it as a fixed trait.",
+      "summary": "Research has examined oxytocin, vasopressin, HPA-axis, and serotonin pathways in relation to social stress and attachment. Rejection sensitivity and relationship distress have many possible explanations and should not be treated as fixed traits.",
       "prompts": [
         "Do perceived rejection, abandonment, or relationship uncertainty trigger disproportionate distress, anger, shutdown, or rapid changes in closeness?",
         "Are these reactions specific to certain relationships or situations, or present across settings?"
@@ -56,7 +56,7 @@
     {
       "id": "interpersonal_anger_recovery",
       "label": "Interpersonal anger escalation and recovery",
-      "summary": "Your matched social-threat, stress-response, and emotion-regulation pathway findings may be relevant to experiencing rapid anger escalation after conflict, perceived criticism or rejection, repeated re-engagement, and later remorse or a return toward baseline. The same pattern has many possible causes, and DNA cannot explain a particular event.",
+      "summary": "Clinical research has studied anger escalation, perceived rejection, and recovery after conflict in several psychiatric contexts. These behaviors have many possible causes; genetic associations do not explain a particular event or predict how someone will act.",
       "prompts": [
         "During conflict, does anger escalate into shouting, repeated re-engagement, or difficulty disengaging, then settle within hours or days?",
         "Afterward, is there remorse or recognition of the other person's perspective, and does this recur with particular relationships, sleep loss, cycle phases, medication or substance changes, or other stressors?"
@@ -79,7 +79,7 @@
     {
       "id": "impulsivity_reward",
       "label": "Impulsivity, reward, and urgency",
-      "summary": "Your matched dopamine, norepinephrine, opioid, adenosine, or GABA pathway findings may be relevant to experiencing reward urgency or acting before thinking during distress or activation. They do not identify spending, substance use, sex, aggression, or any other specific behavior.",
+      "summary": "Research has studied dopamine, norepinephrine, opioid, adenosine, and GABA pathways in relation to reward and impulse control. These associations do not identify or predict any person's specific behavior.",
       "prompts": [
         "When distressed or highly activated, do you act before thinking, chase stimulation or reward, spend, use substances, drive unsafely, or take other risks?",
         "Does the behavior follow negative emotion, unusually elevated energy, sleep loss, social pressure, or a medication or substance change?"
@@ -101,7 +101,7 @@
     {
       "id": "dissociation_mood_overlap",
       "label": "Depressive, empty, or unreal-feeling states",
-      "summary": "Your matched neuroplasticity, monoamine, inflammation, calcium-signaling, or stress findings may be relevant to experiencing low mood, emptiness, shutdown, depersonalization, or derealization. These patterns are nonspecific and need symptom history, sleep review, and medical context rather than DNA interpretation alone.",
+      "summary": "Low mood, emptiness, shutdown, and dissociative experiences are nonspecific and can occur in many psychiatric, medical, medication-related, sleep, and environmental contexts. Symptom history and clinical assessment matter more than a pathway association.",
       "prompts": [
         "Do you experience persistent low mood, emptiness, shutdown, depersonalization, derealization, or feeling unreal or disconnected?",
         "Are there distinct episodes with very little need for sleep, unusually elevated energy, or loss of reality testing?"
@@ -121,7 +121,7 @@
     {
       "id": "hormone_cycle_context",
       "label": "Cycle- or hormone-linked symptom shifts",
-      "summary": "Your matched steroid-receptor and related pathway findings may be relevant to noticing cycle- or hormone-timed symptom shifts in some people. Clinicians compare premenstrual exacerbation (a baseline symptom pattern that worsens before bleeding) with a mostly cycle-specific pattern that improves after bleeding begins, such as a PMDD assessment route. DNA cannot measure current estrogen, progesterone, testosterone, cortisol, or other hormone levels or distinguish these patterns.",
+      "summary": "Mood changes can sometimes track menstrual-cycle or hormone-treatment timing. Clinicians compare premenstrual exacerbation with mostly cycle-specific symptoms such as PMDD; daily symptom history is more informative than DNA. DNA cannot measure current hormone levels or distinguish these patterns.",
       "prompts": [
         "If relevant to your body and treatment, do mood, irritability, anger, impulsivity, sleep, or dissociation changes track a cycle phase, hormone medication change, or other endocrine event?",
         "Record daily mood, irritability, anger, impulsivity, sleep, and function across at least two or three cycles, marking bleeding start and return toward baseline.",
@@ -148,7 +148,7 @@
     {
       "id": "recent_bpd_gwas_loci",
       "label": "Recent BPD GWAS loci (research only)",
-      "summary": "A match to one of the 2026 BPD GWAS loci may provide a research link to the broader symptom patterns above. The study emphasized polygenic, transdiagnostic biology: no single variant predicts which symptoms you will experience, and the app calculates no BPD polygenic score.",
+      "summary": "A 2026 population GWAS reported 11 BPD-associated loci and a separate weighted polygenic score. Counting whether a consumer DNA file contains some lead loci is not that score and does not estimate an individual's BPD risk.",
       "prompts": [
         "Treat this as a research link only; compare symptoms, history, sleep, stress, medication or substance context, and functional impact separately."
       ],

@@ -1,0 +1,150 @@
+{
+  "pack_counts": {
+    "core": 36,
+    "pgx": 76,
+    "metabolic": 65,
+    "nutrients": 65,
+    "neuropsych": 95,
+    "sleep": 48,
+    "connective_tissue": 82,
+    "thyroid_autoimmune": 66,
+    "cardiovascular": 79,
+    "cancer_confirmation_only": 96,
+    "allergy_atopy_mast_cell": 43,
+    "digestive_gut_microbiome": 47,
+    "muscle_performance_recovery": 47,
+    "hormones_reproductive": 77,
+    "skin_hair_dermatology": 46,
+    "bone_growth_mineral_density": 29,
+    "kidney_fluid_electrolytes": 32,
+    "respiratory_airway": 30,
+    "immune_autoimmune_general": 39,
+    "pain_migraine_sensory": 31,
+    "dental_oral_health": 25,
+    "longevity_aging_resilience": 35,
+    "blood_groups_transfusion": 20,
+    "hematology": 7,
+    "research_found": 0
+  },
+  "discovery_records": 931,
+  "manifest_packs": 25,
+  "duplicate_rsids_skipped_from_discovery_catalog": 269,
+  "validation_errors": [],
+  "support_files": [
+    "actionability_guidance.json",
+    "agent_research_prompts.json",
+    "activity_guardrails.json",
+    "allergy_sensitivity_catalog.json",
+    "ai_prompt_helpers.json",
+    "ai_prompt_policy.json",
+    "callability_rules.json",
+    "condition_integrations.json",
+    "consultation_modes.json",
+    "phenotype_prompts.json",
+    "bpd_symptom_context.json",
+    "lab_overlays.json",
+    "evidence_policy.json",
+    "source_registry.json",
+    "safety_guardrails.json",
+    "prs_registry.json",
+    "dietary_requirements.json",
+    "food_nutrient_matrix.json",
+    "diet_pattern_profiles.json",
+    "meal_planning_rules.json",
+    "food_requirement_prompts.json",
+    "layperson_translations.json",
+    "supplement_safety.json",
+    "inflammation_support_guidance.json",
+    "cycle_support_guidance.json",
+    "pgx_diplotype_guidance.json",
+    "user_diet_profile_schema.json",
+    "research_taxonomy.json",
+    "hair_health_guidance.json"
+  ],
+  "food_decision_layer": {
+    "added": true,
+    "new_support_files": [
+      "actionability_guidance.json",
+      "activity_guardrails.json",
+      "dietary_requirements.json",
+      "food_nutrient_matrix.json",
+      "diet_pattern_profiles.json",
+      "meal_planning_rules.json",
+      "food_requirement_prompts.json",
+      "user_diet_profile_schema.json"
+    ],
+    "rules_count": 30,
+    "food_groups_count": 33,
+    "diet_profiles_count": 16,
+    "note": "Food requirement logic is a support layer, not a genetic marker pack; manifest pack count is unchanged."
+  },
+  "supplement_safety_layer": {
+    "added": true,
+    "new_support_files": [
+      "supplement_safety.json"
+    ],
+    "rules_count": 18,
+    "note": "Supplement guidance is a food-first, medication-aware safety layer; genotype can prompt a question but cannot establish need, dose, or safety."
+  },
+  "cycle_support_layer": {
+    "added": true,
+    "new_support_files": [
+      "cycle_support_guidance.json"
+    ],
+    "domains_count": 16,
+    "context_options_count": 13,
+    "evidence_layers_count": 6,
+    "marker_context_pack_routes_count": 6,
+    "review_metrics_count": 3,
+    "cycle_day_comparison_min_observations": 2,
+    "note": "Cycle support separates phase physiology, measured hormone timing, symptom timing, menopause-transition and postpartum-recovery body support, medication composition, inherited clotting/contraception review, hormone therapy, pregnancy/postpartum/lactation context, fibroid workup, symptom-day support, cycle-linked pain/headache context, cycle-linked nutrition/activity support, and gynecologic escalation from genetic interpretation. Explicit selections take precedence; otherwise populated resource-declared intake/diary context or explicitly supplied profile goals can activate only their resource-mapped domains; profile routing is a relevance hint and does not infer anatomy, identity, hormones, or diagnosis. Cross-pack marker routes connect selected hormone contexts to the cardiovascular thrombophilia markers and fibroid context to the confirmation-only FH route without duplicating or reclassifying those markers."
+  },
+  "pgx_diplotype_layer": {
+    "added": true,
+    "gene_groups_count": 12,
+    "new_support_files": [
+      "pgx_diplotype_guidance.json"
+    ],
+    "note": "PGx component markers are paired with gene-level readiness guidance. The resource identifies missing diplotype, phase, CNV, repeat, HLA, enzyme-activity, drug, and clinical inputs without assigning a phenotype, dose, or medication change from raw consumer DNA."
+  },
+  "phenotype_prompt_layer": {
+    "version": "1.5.0",
+    "domains_count": 25,
+    "new_domains": [
+      "metabolic",
+      "cardiovascular",
+      "thyroid_autoimmune",
+      "sleep",
+      "pgx",
+      "neuropsych",
+      "connective_tissue",
+      "core",
+      "nutrients",
+      "cancer_confirmation_only",
+      "dental_oral_health",
+      "longevity_aging_resilience",
+      "pregnancy_response_history",
+      "infectious_host_response",
+      "congenital_conditions"
+    ],
+    "note": "Phenotype prompts are selected by manifest pack ID, explicit reproductive context, or matching shared-taxonomy category and carry registered source records into the support payload. EBV and congenital routes ask for clinical history and confirmation; neither infection nor congenital/carrier status is diagnosed or ruled out from common SNPs."
+  },
+  "research_taxonomy_layer": {
+    "added": true,
+    "new_support_files": [
+      "research_taxonomy.json"
+    ],
+    "categories_count": 28,
+    "discovery_categories_count": 25,
+    "note": "Discovery keyword routing is shared by the Svelte UI and Rust enrichment path; taxonomy matches are navigation hints and do not upgrade evidence or imply a diagnosis. Hair-health support is separately routed only by matched hair markers or explicit hair-related user context."
+  },
+  "inflammation_support_layer": {
+    "added": true,
+    "new_support_files": [
+      "inflammation_support_guidance.json"
+    ],
+    "domains_count": 5,
+    "lab_ids_count": 6,
+    "note": "Inflammatory markers receive one concise marker-linked foundational route for IL6/TNF/CRP and explicit no-lifestyle routes or fallback coverage for other immune, allergic, digestive, redox, tissue, and research contexts. DNA remains context, not a measure of current inflammation or a diagnosis."
+  }
+}

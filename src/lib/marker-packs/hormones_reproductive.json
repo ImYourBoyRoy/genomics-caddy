@@ -27,20 +27,12 @@
       "variant_type": "guardrail",
       "sources": [
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
-        },
-        {
-          "name": "Human Phenotype Ontology",
-          "url": "https://hpo.jax.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Phenotype ontology",
-          "conflict_of_interest": "Academic phenotype resource",
-          "notes": "Use to standardize symptom prompts and phenotype tags."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -51,7 +43,7 @@
       "effect_allele": "T",
       "impact": "Estrogen receptor signaling and hormone-sensitivity context",
       "evidence_tier": "D_research_only",
-      "interpretation": "ESR1 is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -77,19 +69,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2234693",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2234693; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -143,7 +135,7 @@
       "effect_allele": "G",
       "impact": "Estrogen receptor signaling context",
       "evidence_tier": "D_research_only",
-      "interpretation": "ESR1 is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -169,19 +161,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs9340799",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs9340799; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -189,10 +181,10 @@
       "rsid": "rs1801132",
       "gene": "ESR1",
       "variant_name": "ESR1 c.975C>G (p.Pro325=)",
-      "effect_allele": "G",
-      "impact": "Estrogen receptor alpha transcription sensitivity context",
-      "evidence_tier": "D_research_only",
-      "interpretation": "ESR1 is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "effect_allele": "",
+      "impact": "No validated single-marker health interpretation",
+      "evidence_tier": "E_negative_evidence_or_gap",
+      "interpretation": "ESR1 rs1801132 was evaluated as a nearby haplotype tag in a small PMDD case-control study, but was not one of the four significant single-locus findings. No individual PMDD or hormone-sensitivity inference is supported.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -204,35 +196,19 @@
         "reproductive hormone labs if indicated",
         "clinician review"
       ],
-      "effect_direction": "context_dependent",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
-      "variant_type": "snp",
+      "variant_type": "research_gap",
       "source_build": "GRCh38",
-      "expected_plus_alleles": [
-        "G",
-        "C"
-      ],
-      "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs1801132 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
-      "effect_allele_strand_basis": "gene_strand_nomenclature",
-      "effect_allele_strand_evidence": "ESR1 lies on the forward (+) strand (Ensembl), so the published gene-strand letters in c.975C>G equal the forward-strand letters",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Curated GWAS Catalog",
-          "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PMDD neuroactive steroid sensitivity review",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed review",
-          "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "name": "ESR1 genetic variation and prospectively confirmed PMDD",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2762203/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary study",
+          "conflict_of_interest": "Review the paper’s study design and disclosed funding.",
+          "notes": "The study reports four other significant intron-4 SNPs; rs1801132 was a nearby non-significant tag."
         }
       ]
     },
@@ -243,7 +219,7 @@
       "effect_allele": "A",
       "impact": "Estrogen receptor beta signaling context",
       "evidence_tier": "D_research_only",
-      "interpretation": "ESR2 is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -269,19 +245,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4986938",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4986938; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -292,7 +268,7 @@
       "effect_allele": "A",
       "impact": "Estrogen receptor beta sensitivity context",
       "evidence_tier": "D_research_only",
-      "interpretation": "ESR2 is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -318,19 +294,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1256049",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1256049; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -341,7 +317,7 @@
       "effect_allele": "T",
       "impact": "Progesterone receptor signaling context",
       "evidence_tier": "D_research_only",
-      "interpretation": "PGR is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -367,19 +343,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1042838",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1042838; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -390,7 +366,7 @@
       "effect_allele": "A",
       "impact": "Progesterone receptor expression context",
       "evidence_tier": "D_research_only",
-      "interpretation": "PGR is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -416,19 +392,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs10895068",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs10895068; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -436,10 +412,10 @@
       "rsid": "rs8079626",
       "gene": "PGR",
       "variant_name": "Progesterone receptor mood-sensitivity marker",
-      "effect_allele": "A",
-      "impact": "Progesterone receptor expression and luteal sensitivity context",
-      "evidence_tier": "D_research_only",
-      "interpretation": "PGR is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "effect_allele": "",
+      "impact": "No validated single-marker health interpretation",
+      "evidence_tier": "E_negative_evidence_or_gap",
+      "interpretation": "No exact primary-source association for PGR rs8079626 with PMDD or luteal mood symptoms was verified. It is not evaluated for a personal reproductive or mental-health interpretation.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -451,35 +427,12 @@
         "reproductive hormone labs if indicated",
         "clinician review"
       ],
-      "effect_direction": "context_dependent",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
-      "variant_type": "snp",
+      "variant_type": "research_gap",
       "source_build": "GRCh38",
-      "expected_plus_alleles": [
-        "A",
-        "G"
-      ],
-      "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs8079626 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
-      "sources": [
-        {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Curated GWAS Catalog",
-          "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PMDD neuroactive steroid sensitivity review",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed review",
-          "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
-        }
-      ]
+      "sources": []
     },
     {
       "rsid": "rs4680",
@@ -488,7 +441,7 @@
       "effect_allele": "A",
       "impact": "Catechol estrogen and dopamine clearance context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "COMT is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -514,19 +467,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4680",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4680; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -537,7 +490,7 @@
       "effect_allele": "T",
       "impact": "Aromatase/estrogen synthesis context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "CYP19A1 is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -563,19 +516,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs10046",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs10046; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -586,7 +539,7 @@
       "effect_allele": "T",
       "impact": "Estrogen synthesis context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "CYP19A1 is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -612,19 +565,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs700519",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs700519; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -635,7 +588,7 @@
       "effect_allele": "C",
       "impact": "Steroidogenesis/androgen-estrogen precursor context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "CYP17A1 is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -661,19 +614,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs743572",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs743572; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -684,7 +637,7 @@
       "effect_allele": "A",
       "impact": "Sex hormone-binding globulin and free hormone context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "SHBG is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -710,19 +663,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs6259",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs6259; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -733,7 +686,7 @@
       "effect_allele": "A",
       "impact": "SHBG/free testosterone/free estrogen context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "SHBG is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -759,19 +712,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1799941",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1799941; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -782,7 +735,7 @@
       "effect_allele": "G",
       "impact": "FSH receptor ovarian response context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "FSHR is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -808,19 +761,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs6166",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs6166; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -831,7 +784,7 @@
       "effect_allele": "G",
       "impact": "FSH receptor response context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "FSHR is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -857,19 +810,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs6165",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs6165; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -880,7 +833,7 @@
       "effect_allele": "G",
       "impact": "LH receptor ovarian/testicular signaling context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "LHCGR is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -906,19 +859,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2293275",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2293275; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -929,7 +882,7 @@
       "effect_allele": "G",
       "impact": "DHT conversion/androgen context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "SRD5A2 is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -957,19 +910,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs523349",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs523349; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -980,7 +933,7 @@
       "effect_allele": "T",
       "impact": "Androgen/DHT conversion context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "SRD5A2 is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -1006,19 +959,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs9282858",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs9282858; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -1029,7 +982,7 @@
       "effect_allele": "study_reported_allele",
       "impact": "Androgen signaling context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "AR/SRD5A2 is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -1047,20 +1000,20 @@
       "variant_type": "snp",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -1071,7 +1024,7 @@
       "effect_allele": "C",
       "impact": "Phase I estrogen/xenobiotic metabolism context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "CYP1A1 is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -1097,19 +1050,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4646903",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4646903; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -1120,7 +1073,7 @@
       "effect_allele": "C",
       "impact": "Catechol estrogen and oxidative estrogen metabolite context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "CYP1B1 is included for hormone/reproductive context. The C allele on the forward strand encodes Val432 (Leu432Val; CYP1B1 is read from the opposite strand, where this is G). Val432 alone does not clearly change enzyme kinetics. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "CYP1B1 is included for hormone/reproductive research context. The forward C allele encodes Val432; Val432 alone does not establish a clear increase or decrease in enzyme kinetics, hormone levels, cycle symptoms, or disease risk. Use symptoms, clinical history, and relevant measurements to assess those outcomes.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -1148,19 +1101,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1056836",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1056836; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -1171,7 +1124,7 @@
       "effect_allele": "C",
       "impact": "Estrogen metabolite pathway context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "CYP1B1 is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -1197,19 +1150,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800440",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800440; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -1220,7 +1173,7 @@
       "effect_allele": "G",
       "impact": "Estrogen/xenobiotic metabolism context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "CYP1A1 is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -1246,19 +1199,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1048943",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1048943; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -1269,7 +1222,7 @@
       "effect_allele": "T",
       "impact": "Glucuronidation and bilirubin/estrogen clearance context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "UGT1A1 is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -1294,24 +1247,24 @@
       "orientation_source": "NCBI dbSNP rs887829 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using UGT1A1 genotype to adjust prescribing: UGT1A1 and Atazanavir (PMID 26417955, 2015). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: UGT1A1 and Atazanavir (PMID 26417955, 2015). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs887829",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs887829; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -1322,7 +1275,7 @@
       "effect_allele": "A",
       "impact": "UGT1A1 glucuronidation context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "UGT1A1 is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -1347,24 +1300,24 @@
       "orientation_source": "NCBI dbSNP rs4148323 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using UGT1A1 genotype to adjust prescribing: UGT1A1 and Atazanavir (PMID 26417955, 2015). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: UGT1A1 and Atazanavir (PMID 26417955, 2015). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4148323",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4148323; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -1375,7 +1328,7 @@
       "effect_allele": "T",
       "impact": "Phenol/estrogen sulfation context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "SULT1A1 is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -1394,19 +1347,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs9282861",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs9282861; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -1417,7 +1370,7 @@
       "effect_allele": "A",
       "impact": "Free sex-hormone fraction context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "SHBG is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -1443,19 +1396,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs6258",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs6258; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -1466,7 +1419,7 @@
       "effect_allele": "G",
       "impact": "Circadian glucose context with gestational-diabetes and pregnancy-glycaemia cross-association",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "MTNR1B rs10830963 G is associated with fasting-glucose and insulin-secretion traits. A 2026 multi-ancestry gestational-diabetes study found pregnancy-amplified effects at MTNR1B, while most GDM-associated loci overlapped non-pregnancy glycaemic traits. This is a research cross-association only: it does not diagnose or predict gestational diabetes, replace prenatal glucose testing, or indicate a diet or medication change.",
+      "interpretation": "The MTNR1B rs10830963 G allele is associated in population studies with higher fasting glucose and reduced early insulin secretion; some studies also report higher gestational-diabetes odds. This is a research association, not a current glucose result or an individual pregnancy prediction. Prenatal glucose testing and clinical history determine care.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -1514,19 +1467,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs10830963",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs10830963; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         },
         {
           "name": "Multi-ancestry, trans-generational GWAS meta-analysis of gestational diabetes and glycaemic traits during pregnancy",
@@ -1545,7 +1498,7 @@
       "effect_allele": "G",
       "impact": "Pain/reward/attachment hormone-context overlay",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "OPRM1 is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -1571,19 +1524,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1799971",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1799971; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -1594,7 +1547,7 @@
       "effect_allele": "A",
       "impact": "Endocannabinoid stress/pain/reproductive context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "FAAH is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -1620,19 +1573,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs324420",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs324420; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -1643,7 +1596,7 @@
       "effect_allele": "A",
       "impact": "Neuroplasticity and hormone mood sensitivity context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "BDNF is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -1669,19 +1622,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs6265",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs6265; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -1692,7 +1645,7 @@
       "effect_allele": "T",
       "impact": "HPA-axis stress-hormone sensitivity context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "FKBP5 is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -1718,19 +1671,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1360780",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1360780; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -1741,7 +1694,7 @@
       "effect_allele": "study_reported_allele",
       "impact": "GABA/neurosteroid pathway research context",
       "evidence_tier": "D_research_only",
-      "interpretation": "RGS7 is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -1760,19 +1713,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4757144",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4757144; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -1783,7 +1736,7 @@
       "effect_allele": "N/A",
       "impact": "PMDD cellular hormone-response research context",
       "evidence_tier": "D_research_only",
-      "interpretation": "ESC_EZ_COMPLEX is included for hormone/reproductive context. Use with cycle timing, labs, symptoms, and clinical history. It is not diagnostic.",
+      "interpretation": "Allele-specific direction unresolved for a cycle, reproductive, or hormone-related clinical outcome: This pack does not establish whether the counted allele raises or lowers hormone levels, cycle symptoms, fertility, or disease risk. DNA does not measure current hormone levels. This cross-reference is research context, not a personal risk estimate. Compare symptom timing with measured labs and clinical history.",
       "do_not_claim": [
         "PMDD diagnosis",
         "PCOS diagnosis",
@@ -1802,19 +1755,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs114741500",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs114741500; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         }
       ]
     },
@@ -1843,20 +1796,20 @@
       "variant_type": "polygenic_panel",
       "sources": [
         {
-          "name": "PMDD neuroactive steroid sensitivity review",
+          "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176022/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed review",
           "conflict_of_interest": "None declared in accessible article metadata; verify article disclosures when using clinically",
-          "notes": "Use for PMDD framing as hormone-sensitivity/neurosteroid/GABA-related biology, not as a single-SNP diagnosis."
+          "notes": "General review of PMDD neurosteroid/GABA biology. It does not validate this marker, allele, or a person-level genetic prediction; use only as background context."
         },
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -1885,12 +1838,12 @@
       "variant_type": "polygenic_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -1917,12 +1870,12 @@
       "variant_type": "polygenic_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -1933,7 +1886,7 @@
       "effect_allele": "CAG_REPEAT",
       "impact": "Androgen receptor repeat-length sensitivity context",
       "evidence_tier": "C_research_only",
-      "interpretation": "AR CAG repeat length affects androgen receptor transactivation but is not usually available in consumer SNP files. Requires repeat-aware testing.",
+      "interpretation": "Longer androgen-receptor CAG repeats generally reduce receptor transactivation in functional studies. Consumer SNP files do not measure this repeat, so this pack cannot determine a person’s repeat length or receptor activity; repeat-aware testing is required.",
       "do_not_claim": [
         "androgen sensitivity certainty"
       ],
@@ -1948,12 +1901,12 @@
       "variant_type": "str_repeat",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -1964,7 +1917,7 @@
       "effect_allele": "N/A",
       "impact": "Corrects late-luteal and menstrual hormone-direction assumptions",
       "evidence_tier": "A_clinical_guardrail",
-      "interpretation": "In a natural ovulatory cycle, estradiol is typically highest around the pre-ovulatory phase and progesterone peaks mid-luteal; both generally decline at the end of the luteal phase before bleeding. Symptoms during this transition can reflect sensitivity to hormone change rather than an estrogen spike.",
+      "interpretation": "In a natural ovulatory cycle, estradiol is typically highest around the pre-ovulatory phase and progesterone peaks mid-luteal; both usually fall near the end of the luteal phase before bleeding. Symptoms at that time can reflect sensitivity to normal hormone fluctuations rather than an estrogen spike.",
       "do_not_claim": [
         "estrogen spike at the start of menstruation",
         "progesterone level from raw DNA",
@@ -1998,7 +1951,7 @@
       "effect_allele": "N/A",
       "impact": "PMDD/PMS symptom-timing and ovarian-steroid sensitivity context",
       "evidence_tier": "A_clinical_guardrail",
-      "interpretation": "PMDD research often supports abnormal sensitivity to normal ovarian-steroid changes rather than a simple excess of estrogen or progesterone. Cyclic irritability, anger, avoidance, anxiety, depression, or physical symptoms deserve symptom-timing review, but a DNA panel cannot establish PMDD or identify which hormone is responsible.",
+      "interpretation": "PMDD can involve increased sensitivity to normal ovarian-steroid fluctuations rather than excess estrogen or progesterone. Cyclic irritability, anger, avoidance, anxiety, depression, or physical symptoms deserve symptom-timing review, but a DNA panel cannot diagnose PMDD or identify the responsible hormone.",
       "do_not_claim": [
         "PMDD diagnosis",
         "progesterone intolerance diagnosis",
@@ -2161,7 +2114,7 @@
       "effect_allele": "T",
       "impact": "Preliminary adenomyosis susceptibility research context",
       "evidence_tier": "D_research_only",
-      "interpretation": "The T allele at HRH1 rs184700 was associated with adenomyosis in a 2026 GWAS and the signal was not a validated clinical test. It is a cohort-level research association that may differ by ancestry, phenotype definition, and replication; it cannot diagnose or exclude adenomyosis or explain an individual's pain or bleeding.",
+      "interpretation": "In a 2026 multi-ancestry GWAS, HRH1 rs184700 T showed opposite associations: higher adenomyosis odds but lower endometriosis odds. The direction depends on the condition, and this preliminary population result does not diagnose either condition or explain an individual’s symptoms.",
       "do_not_claim": [
         "adenomyosis diagnosis",
         "adenomyosis exclusion",
@@ -2204,7 +2157,7 @@
       "effect_allele": "A",
       "impact": "Endometriosis/uterine-development hormone context",
       "evidence_tier": "D_research_only",
-      "interpretation": "WNT4 rs7521902 has been reported in endometriosis susceptibility research in some populations. It is not an adenomyosis test and cannot explain pelvic pain, bleeding, or menstrual mood changes in an individual.",
+      "interpretation": "WNT4 rs7521902 is included because the locus has been studied in endometriosis GWAS. This pack does not establish whether the counted allele raises or lowers endometriosis odds or any adenomyosis outcome; it is research context, not a personal disease-risk estimate.",
       "do_not_claim": [
         "endometriosis diagnosis",
         "adenomyosis diagnosis",
@@ -2229,11 +2182,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-08-25",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs7521902",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for locus provenance and study details; do not convert a GWAS association into a personal diagnosis."
+          "notes": "Use for locus provenance and study details; do not convert a GWAS association into a personal diagnosis. Variant-scoped GWAS Catalog page for rs7521902; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -2244,7 +2197,7 @@
       "effect_allele": "A",
       "impact": "Endometriosis susceptibility research context",
       "evidence_tier": "D_research_only",
-      "interpretation": "The rs12700667 A allele is an endometriosis-associated research signal reported near NFE2L3/HOXA10. It is not a test for endometriosis, adenomyosis, pelvic pain, fertility, or current hormone levels, and it should not be used to estimate an individual risk percentage.",
+      "interpretation": "The rs12700667 A allele near NFE2L3/HOXA10 was reported in endometriosis GWAS. This pack does not establish a reliable allele-specific effect size or personal direction for endometriosis or adenomyosis; it cannot explain pelvic pain, fertility, or current hormone levels.",
       "do_not_claim": [
         "endometriosis diagnosis",
         "adenomyosis diagnosis",
@@ -2286,7 +2239,7 @@
       "effect_allele": "G",
       "impact": "Endometriosis susceptibility research context",
       "evidence_tier": "D_research_only",
-      "interpretation": "The rs13394619 G allele was reported in endometriosis GWAS meta-analysis near GREB1. It is research context only and cannot diagnose endometriosis or adenomyosis, explain an individual's symptoms, or predict fertility or treatment response.",
+      "interpretation": "The rs13394619 G allele near GREB1 was reported in endometriosis GWAS. The allele-specific effect direction and size are not established in this pack; this is population research, not a personal endometriosis or adenomyosis risk estimate, and it cannot explain symptoms or fertility.",
       "do_not_claim": [
         "endometriosis diagnosis",
         "adenomyosis diagnosis",
@@ -2454,7 +2407,7 @@
       "effect_allele": "C",
       "impact": "Endometriosis susceptibility research context",
       "evidence_tier": "D_research_only",
-      "interpretation": "The rs10859871 C allele near VEZT was reported in endometriosis GWAS meta-analysis. It is research context only and cannot diagnose endometriosis or adenomyosis, explain symptoms, or predict fertility or treatment response.",
+      "interpretation": "The rs10859871 C allele near VEZT was reported in endometriosis GWAS. This pack does not establish a reliable individual risk direction or estimate for endometriosis or adenomyosis; diagnosis and symptom assessment require clinical evaluation.",
       "do_not_claim": [
         "endometriosis diagnosis",
         "adenomyosis diagnosis",
@@ -2496,7 +2449,7 @@
       "effect_allele": "G",
       "impact": "Catecholamine and catechol-estrogen clearance haplotype context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "COMT rs6269 can contribute to a COMT haplotype with rs4680 and nearby variants. It is included as a weak mechanistic context marker, not as a predictor of menstrual mood, estrogen level, or medication response.",
+      "interpretation": "COMT rs6269 is one component of multi-variant COMT haplotypes. This SNP alone does not establish COMT activity, estrogen metabolism, hormone levels, or a mood/cycle effect; the direction and phenotype require the complete haplotype and clinical context.",
       "do_not_claim": [
         "estrogen dominance",
         "PMDD diagnosis",
@@ -2522,11 +2475,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-08-25",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs6269",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for association provenance, not single-SNP prediction."
+          "notes": "Use for association provenance, not single-SNP prediction. Variant-scoped GWAS Catalog page for rs6269; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -2562,11 +2515,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-08-25",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4633",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for association provenance, not single-SNP prediction."
+          "notes": "Use for association provenance, not single-SNP prediction. Variant-scoped GWAS Catalog page for rs4633; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -2649,12 +2602,12 @@
           "notes": "Use for research provenance only; the study's aggregate associations do not make a personal clinical prediction."
         },
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-09-21",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for association provenance and trait/locus validation; GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -2665,7 +2618,7 @@
       "effect_allele": "N/A",
       "impact": "Prevents common-SNP data from substituting for POI or ovarian-reserve assessment",
       "evidence_tier": "E_negative_evidence_or_gap",
-      "interpretation": "Common consumer SNP data cannot diagnose or exclude premature ovarian insufficiency, ovarian reserve changes, or an underlying chromosomal or monogenic cause. Unexpectedly absent or changing periods, vasomotor symptoms at a young age, or fertility concerns require clinical assessment rather than a polygenic interpretation.",
+      "interpretation": "Common consumer SNP data cannot diagnose or exclude premature ovarian insufficiency, ovarian reserve changes, or an underlying chromosomal or monogenic cause. Unexpectedly absent periods, new irregularity, vasomotor symptoms at a young age, or fertility concerns require clinical assessment rather than a polygenic interpretation.",
       "do_not_claim": [
         "premature ovarian insufficiency diagnosis or exclusion",
         "ovarian-reserve result",
@@ -2901,14 +2854,14 @@
       "gene": "HEATR3 locus",
       "variant_name": "Uterine leiomyoma GWAS locus near HEATR3",
       "effect_allele": "T",
-      "impact": "Study-level association: OR 1.08 (95% CI 1.05-1.10); not an individual risk estimate",
+      "impact": "HEATR3-region T — higher fibroid odds in the trans-ethnic GWAS",
       "evidence_tier": "D_research_only",
-      "interpretation": "In a 2019 trans-ethnic GWAS meta-analysis, the T allele (compared with C) was associated with higher odds of uterine fibroids (OR 1.08, 95% CI 1.05-1.10). This is a study-group estimate, not a personal risk calculation. It cannot diagnose or exclude fibroids, explain recurrence, describe a lesion, or predict IUD response; ancestry portability is uncertain.",
+      "interpretation": "In the 2019 trans-ethnic GWAS, T was associated with higher uterine-fibroid odds than C. This study-group result is not a personal risk calculation; it cannot diagnose or exclude fibroids, explain recurrence, describe a lesion, or guide treatment choices. Ancestry portability is uncertain.",
       "do_not_claim": [
         "fibroid diagnosis or exclusion",
         "a personal risk percentage or combined genetic score",
         "fibroid recurrence, growth, number, size, location, or subtype",
-        "IUD suitability, response, or treatment selection"
+        "fibroid treatment suitability, response, or selection"
       ],
       "confirm_with": [
         "Fibroid history and clinician-directed imaging when evaluating the condition; neither confirms this SNP nor validates its study association"
@@ -2954,14 +2907,14 @@
       "gene": "LOC105375949 locus",
       "variant_name": "Uterine leiomyoma GWAS locus near LOC105375949",
       "effect_allele": "T",
-      "impact": "Study-level association: OR 0.91 (95% CI 0.89-0.93); not an individual risk estimate",
+      "impact": "LOC105375949-region T — lower fibroid odds in the trans-ethnic GWAS",
       "evidence_tier": "D_research_only",
-      "interpretation": "In a 2019 trans-ethnic GWAS meta-analysis, the T allele (compared with G) was associated with lower odds of uterine fibroids (OR 0.91, 95% CI 0.89-0.93). This is a study-group estimate, not a personal protective effect or risk calculation. It cannot diagnose or exclude fibroids, explain recurrence, describe a lesion, or predict IUD response; ancestry portability is uncertain.",
+      "interpretation": "In the 2019 trans-ethnic GWAS, T was associated with lower uterine-fibroid odds than G. This study-group result is not personal protection and cannot diagnose or exclude fibroids, explain recurrence, describe a lesion, or guide treatment choices. Ancestry portability is uncertain.",
       "do_not_claim": [
         "fibroid diagnosis or exclusion",
         "a personal risk percentage or combined genetic score",
         "fibroid recurrence, growth, number, size, location, or subtype",
-        "IUD suitability, response, or treatment selection"
+        "fibroid treatment suitability, response, or selection"
       ],
       "confirm_with": [
         "Fibroid history and clinician-directed imaging when evaluating the condition; neither confirms this SNP nor validates its study association"
@@ -3007,14 +2960,14 @@
       "gene": "OBFC1 locus",
       "variant_name": "Uterine leiomyoma GWAS locus near OBFC1",
       "effect_allele": "T",
-      "impact": "Study-level association: OR 0.89 (95% CI 0.87-0.92); not an individual risk estimate",
+      "impact": "OBFC1-region T — lower fibroid odds in the trans-ethnic GWAS",
       "evidence_tier": "D_research_only",
-      "interpretation": "In a 2019 trans-ethnic GWAS meta-analysis, the T allele (compared with G) was associated with lower odds of uterine fibroids (OR 0.89, 95% CI 0.87-0.92). This is a study-group estimate, not a personal protective effect or risk calculation. It cannot diagnose or exclude fibroids, explain recurrence, describe a lesion, or predict IUD response; ancestry portability is uncertain.",
+      "interpretation": "In the 2019 trans-ethnic GWAS, T was associated with lower uterine-fibroid odds than G. This study-group result is not personal protection and cannot diagnose or exclude fibroids, explain recurrence, describe a lesion, or guide treatment choices. Ancestry portability is uncertain.",
       "do_not_claim": [
         "fibroid diagnosis or exclusion",
         "a personal risk percentage or combined genetic score",
         "fibroid recurrence, growth, number, size, location, or subtype",
-        "IUD suitability, response, or treatment selection"
+        "fibroid treatment suitability, response, or selection"
       ],
       "confirm_with": [
         "Fibroid history and clinician-directed imaging when evaluating the condition; neither confirms this SNP nor validates its study association"
@@ -3060,14 +3013,14 @@
       "gene": "SCGB1C1 / BET1L locus",
       "variant_name": "Uterine leiomyoma GWAS locus near SCGB1C1/BET1L",
       "effect_allele": "T",
-      "impact": "Study-level association: OR 0.86 (95% CI 0.83-0.89); not an individual risk estimate",
+      "impact": "SCGB1C1/BET1L-region T — lower fibroid odds in the trans-ethnic GWAS",
       "evidence_tier": "D_research_only",
-      "interpretation": "In a 2019 trans-ethnic GWAS meta-analysis, the T allele (compared with C) was associated with lower odds of uterine fibroids (OR 0.86, 95% CI 0.83-0.89). This is a study-group estimate, not a personal protective effect or risk calculation. It cannot diagnose or exclude fibroids, explain recurrence, describe a lesion, or predict IUD response; ancestry portability is uncertain.",
+      "interpretation": "In the 2019 trans-ethnic GWAS, T was associated with lower uterine-fibroid odds than C. This study-group result is not personal protection and cannot diagnose or exclude fibroids, explain recurrence, describe a lesion, or guide treatment choices. Ancestry portability is uncertain.",
       "do_not_claim": [
         "fibroid diagnosis or exclusion",
         "a personal risk percentage or combined genetic score",
         "fibroid recurrence, growth, number, size, location, or subtype",
-        "IUD suitability, response, or treatment selection"
+        "fibroid treatment suitability, response, or selection"
       ],
       "confirm_with": [
         "Fibroid history and clinician-directed imaging when evaluating the condition; neither confirms this SNP nor validates its study association"
@@ -3113,14 +3066,14 @@
       "gene": "WT1 locus",
       "variant_name": "Uterine leiomyoma GWAS locus near WT1",
       "effect_allele": "A",
-      "impact": "Study-level association: OR 1.16 (95% CI 1.13-1.19); not an individual risk estimate",
+      "impact": "WT1-region A — higher fibroid odds in the trans-ethnic GWAS",
       "evidence_tier": "D_research_only",
-      "interpretation": "In a 2019 trans-ethnic GWAS meta-analysis, the A allele (compared with G) was associated with higher odds of uterine fibroids (OR 1.16, 95% CI 1.13-1.19). This is a study-group estimate, not a personal risk calculation or proof that WT1 is causal. It cannot diagnose or exclude fibroids, explain recurrence, describe a lesion, or predict IUD response; ancestry portability is uncertain.",
+      "interpretation": "In the 2019 trans-ethnic GWAS, A was associated with higher uterine-fibroid odds than G. This study-group result is not a personal risk calculation or proof that WT1 is causal; it cannot diagnose or exclude fibroids, explain recurrence, describe a lesion, or guide treatment choices. Ancestry portability is uncertain.",
       "do_not_claim": [
         "fibroid diagnosis or exclusion",
         "a personal risk percentage or combined genetic score",
         "fibroid recurrence, growth, number, size, location, or subtype",
-        "IUD suitability, response, or treatment selection"
+        "fibroid treatment suitability, response, or selection"
       ],
       "confirm_with": [
         "Fibroid history and clinician-directed imaging when evaluating the condition; neither confirms this SNP nor validates its study association"
@@ -3173,7 +3126,7 @@
         "uterine fibroid diagnosis or exclusion",
         "an explanation for recurrence after myomectomy",
         "fibroid size, number, location, or cavity distortion from DNA",
-        "IUD suitability, response, or treatment selection from DNA",
+        "fibroid treatment suitability, response, or selection from DNA",
         "a fibroid-related cancer diagnosis from a consumer array"
       ],
       "confirm_with": [
@@ -3215,7 +3168,7 @@
       "rsid": "PANEL_UTERINE_FIBROID_RESEARCH_GAP",
       "gene": "MED12/HMGA2/FH/COL4A5/COL4A6/WNT4/ESR1/TERT/MULTI_GENE",
       "variant_name": "Uterine fibroid inherited GWAS loci—not a consumer risk score",
-      "effect_allele": "N/A",
+      "effect_allele": "",
       "impact": "Research context for fibroid biology and inherited susceptibility",
       "evidence_tier": "E_negative_evidence_or_gap",
       "interpretation": "Uterine fibroid research describes tissue-level somatic drivers such as MED12, HMGA2, and FH-related pathways alongside many inherited GWAS loci. The five listed common SNPs are individual study associations only; they are not combined into a score. Research polygenic scores also exist, but this app does not compute a clinically validated consumer-array score. Raw array data cannot test the fibroid tissue, establish personal risk, predict recurrence, identify fibroid subtype, or predict response to an IUD.",
@@ -3224,7 +3177,7 @@
         "fibroid diagnosis or exclusion",
         "fibroid subtype from blood or saliva DNA",
         "recurrence prediction after surgery",
-        "IUD or other treatment response from common SNPs"
+        "treatment response from common SNPs"
       ],
       "confirm_with": [
         "clinically indicated ultrasound or MRI",
@@ -3293,7 +3246,7 @@
       ]
     },
     {
-      "evidence_tier": "D_research_only",
+      "evidence_tier": "E_negative_evidence_or_gap",
       "do_not_claim": [
         "pregnancy or pregnancy status",
         "individual hyperemesis, gestational diabetes, preeclampsia, or gestational-hypertension prediction",
@@ -3301,54 +3254,42 @@
         "fertility, hormone levels, or treatment response",
         "medication, supplement, or obstetric-care recommendations from genotype"
       ],
-      "confirm_with": [
-        "user-reported prior pregnancy symptoms and outcomes, if relevant",
-        "standard prenatal screening and measured clinical findings",
-        "obstetric or maternal-fetal medicine review when indicated"
-      ],
-      "effect_direction": "context_dependent",
-      "clinical_confirmation_required": true,
-      "variant_type": "snp",
+      "confirm_with": [],
+      "effect_direction": "no_claim",
+      "clinical_confirmation_required": false,
+      "variant_type": "research_gap",
       "source_build": "GRCh38",
-      "expected_plus_alleles": [
-        "C",
-        "G"
-      ],
-      "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs1058587 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
-      "effect_allele_strand_basis": "protein_consequence",
-      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward C encodes His, alternative Asp; matches the named amino-acid change",
       "rsid": "rs1058587",
       "gene": "GDF15",
       "variant_name": "GDF15 H202D / H6D protein variant",
-      "effect_allele": "C",
-      "impact": "Hyperemesis gravidarum population-association context; not a pregnancy forecast",
-      "interpretation": "The C allele has been associated with hyperemesis gravidarum (HG) in published studies. Large multi-ancestry GWAS further support GDF15 as a major HG-associated locus and report opposing maternal-versus-fetal genetic contributions at GDF15. A consumer-array match does not establish the pregnant person’s or fetus’s full genotype, hormone exposure, HG diagnosis, severity, or recurrence risk. Do not score this SNP alone or combine it with partner genotype to predict a pregnancy.",
-      "raw_dna_limitation": "The GDF15 pathway depends on maternal sensitivity and pregnancy-related signals that include fetal/placental contribution; reported effects are population-level and do not establish individual risk. Array strand/build and site coverage must be checked. The 2026 multi-ancestry study identifies additional loci, but this pack does not implement or validate a polygenic model.",
+      "effect_allele": "",
+      "impact": "GDF15 pregnancy nausea research context; not personally evaluated",
+      "interpretation": "A 2018 study reported a population association between rs1058587 C and hyperemesis gravidarum. The 2026 multi-ancestry GWAS identified GDF15 at the locus level, but did not validate this SNP as a personal risk model. Peer-reviewed mechanistic research shows maternal sensitivity and fetal/placental GDF15 exposure both matter and may have opposing effects. This row is not scored and does not estimate pregnancy status, individual risk, severity, or recurrence.",
+      "raw_dna_limitation": "Published GDF15 findings are population-level and pregnancy-dependent. The marker is not scored for a personal interpretation: it cannot determine maternal sensitivity, fetal genotype, combined exposure, pregnancy status, individual risk, severity, or recurrence; the app does not calculate a validated hyperemesis gravidarum polygenic score.",
       "sources": [
         {
           "name": "Multi-ancestry genome-wide association study of severe pregnancy nausea and vomiting",
           "url": "https://pubmed.ncbi.nlm.nih.gov/41981316/",
-          "accessed": "2026-11-22",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed multi-ancestry GWAS",
           "conflict_of_interest": "See publication disclosures.",
-          "notes": "Nature Genetics 2026; 10,974 HG cases and 461,461 controls. Reported GDF15, GFRAL, IGFBP7, PGR and six additional loci; maternal and fetal effects at GDF15 can oppose one another. The locus list is research context, not a validated consumer-array prediction model."
+          "notes": "The 2026 multi-ancestry GWAS included 10,974 HG cases and 461,461 controls and identified GDF15 among associated loci; maternal and fetal GDF15 effects can oppose one another. This locus-level result does not validate rs1058587 as a personal risk model."
         },
         {
-          "name": "Fetally-encoded GDF15 and maternal GDF15 sensitivity are major determinants of nausea and vomiting in human pregnancy",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10312505/",
-          "accessed": "2026-11-22",
-          "evidence_type": "Peer-reviewed primary study",
+          "name": "GDF15 linked to maternal risk of nausea and vomiting during pregnancy",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10808057/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
           "conflict_of_interest": "See publication disclosures.",
-          "notes": "Supports distinct fetal/placental GDF15 exposure and maternal sensitivity; do not infer either from one common SNP."
+          "notes": "Peer-reviewed mechanistic study; fetal/placental GDF15 exposure and maternal sensitivity both contribute to nausea and vomiting. It does not establish a personal SNP-based pregnancy forecast."
         },
         {
           "name": "Placenta and appetite genes GDF15 and IGFBP7 are associated with hyperemesis gravidarum",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5862842/",
-          "accessed": "2026-11-22",
-          "evidence_type": "Peer-reviewed GWAS",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed genome-wide association study",
           "conflict_of_interest": "See publication disclosures.",
-          "notes": "Reports rs1058587 C association with HG in population data; allele match is not an individual prognosis."
+          "notes": "The 2018 study reported an association between rs1058587 C and hyperemesis gravidarum in population data. The result does not predict an individual’s pregnancy, severity, recurrence, or fetal genotype."
         }
       ]
     },
@@ -3453,6 +3394,172 @@
           "notes": "Use measured blood pressure, symptoms, prior pregnancy history, and clinician assessment."
         }
       ]
+    },
+    {
+      "rsid": "rs3003917",
+      "gene": "ESR1",
+      "variant_name": "ESR1 intron-4 candidate locus",
+      "effect_allele": "",
+      "impact": "Preliminary group-level PMDD candidate association; not evaluated for personal risk",
+      "evidence_tier": "E_negative_evidence_or_gap",
+      "interpretation": "This locus was reported in one small PMDD candidate-gene study. The result is preliminary and conditional on COMT genotype in that sample; allele-specific direction, independent replication, and individual predictive value are not established. This is not a personal PMDD result.",
+      "do_not_claim": [
+        "PMDD diagnosis",
+        "individual PMDD risk",
+        "current estrogen level",
+        "cycle symptom direction"
+      ],
+      "effect_direction": "no_claim",
+      "clinical_confirmation_required": false,
+      "variant_type": "research_gap",
+      "sources": [
+        {
+          "name": "ESR1 intron-4 candidate-gene study of prospectively confirmed PMDD",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2762203/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary study",
+          "conflict_of_interest": "Review the paper’s study design and disclosed funding.",
+          "notes": "The study associated four intron-4 loci at the group level in a small cohort; the reported association is preliminary and does not establish an allele-specific personal risk."
+        }
+      ],
+      "confirm_with": [
+        "daily symptom tracking across at least two cycles",
+        "clinician-led assessment when symptoms cause distress or impairment"
+      ],
+      "raw_dna_limitation": "This research result is not a validated individual PMDD or premenstrual-symptom score; raw DNA cannot diagnose these conditions, measure current hormone levels, or predict postpartum depression."
+    },
+    {
+      "rsid": "rs3020314",
+      "gene": "ESR1",
+      "variant_name": "ESR1 intron-4 candidate locus",
+      "effect_allele": "",
+      "impact": "Preliminary group-level PMDD candidate association; not evaluated for personal risk",
+      "evidence_tier": "E_negative_evidence_or_gap",
+      "interpretation": "This locus was reported in one small PMDD candidate-gene study. The result is preliminary and conditional on COMT genotype in that sample; allele-specific direction, independent replication, and individual predictive value are not established. This is not a personal PMDD result.",
+      "do_not_claim": [
+        "PMDD diagnosis",
+        "individual PMDD risk",
+        "current estrogen level",
+        "cycle symptom direction"
+      ],
+      "effect_direction": "no_claim",
+      "clinical_confirmation_required": false,
+      "variant_type": "research_gap",
+      "sources": [
+        {
+          "name": "ESR1 intron-4 candidate-gene study of prospectively confirmed PMDD",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2762203/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary study",
+          "conflict_of_interest": "Review the paper’s study design and disclosed funding.",
+          "notes": "The study associated four intron-4 loci at the group level in a small cohort; the reported association is preliminary and does not establish an allele-specific personal risk."
+        }
+      ],
+      "confirm_with": [
+        "daily symptom tracking across at least two cycles",
+        "clinician-led assessment when symptoms cause distress or impairment"
+      ],
+      "raw_dna_limitation": "This research result is not a validated individual PMDD or premenstrual-symptom score; raw DNA cannot diagnose these conditions, measure current hormone levels, or predict postpartum depression."
+    },
+    {
+      "rsid": "rs3020377",
+      "gene": "ESR1",
+      "variant_name": "ESR1 intron-4 candidate locus",
+      "effect_allele": "",
+      "impact": "Preliminary group-level PMDD candidate association; not evaluated for personal risk",
+      "evidence_tier": "E_negative_evidence_or_gap",
+      "interpretation": "This locus was reported in one small PMDD candidate-gene study. The result is preliminary and conditional on COMT genotype in that sample; allele-specific direction, independent replication, and individual predictive value are not established. This is not a personal PMDD result.",
+      "do_not_claim": [
+        "PMDD diagnosis",
+        "individual PMDD risk",
+        "current estrogen level",
+        "cycle symptom direction"
+      ],
+      "effect_direction": "no_claim",
+      "clinical_confirmation_required": false,
+      "variant_type": "research_gap",
+      "sources": [
+        {
+          "name": "ESR1 intron-4 candidate-gene study of prospectively confirmed PMDD",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2762203/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary study",
+          "conflict_of_interest": "Review the paper’s study design and disclosed funding.",
+          "notes": "The study associated four intron-4 loci at the group level in a small cohort; the reported association is preliminary and does not establish an allele-specific personal risk."
+        }
+      ],
+      "confirm_with": [
+        "daily symptom tracking across at least two cycles",
+        "clinician-led assessment when symptoms cause distress or impairment"
+      ],
+      "raw_dna_limitation": "This research result is not a validated individual PMDD or premenstrual-symptom score; raw DNA cannot diagnose these conditions, measure current hormone levels, or predict postpartum depression."
+    },
+    {
+      "rsid": "rs1884051",
+      "gene": "ESR1",
+      "variant_name": "ESR1 intron-4 candidate locus",
+      "effect_allele": "",
+      "impact": "Preliminary group-level PMDD candidate association; not evaluated for personal risk",
+      "evidence_tier": "E_negative_evidence_or_gap",
+      "interpretation": "This locus was reported in one small PMDD candidate-gene study. The result is preliminary and conditional on COMT genotype in that sample; allele-specific direction, independent replication, and individual predictive value are not established. This is not a personal PMDD result.",
+      "do_not_claim": [
+        "PMDD diagnosis",
+        "individual PMDD risk",
+        "current estrogen level",
+        "cycle symptom direction"
+      ],
+      "effect_direction": "no_claim",
+      "clinical_confirmation_required": false,
+      "variant_type": "research_gap",
+      "sources": [
+        {
+          "name": "ESR1 intron-4 candidate-gene study of prospectively confirmed PMDD",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2762203/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary study",
+          "conflict_of_interest": "Review the paper’s study design and disclosed funding.",
+          "notes": "The study associated four intron-4 loci at the group level in a small cohort; the reported association is preliminary and does not establish an allele-specific personal risk."
+        }
+      ],
+      "confirm_with": [
+        "daily symptom tracking across at least two cycles",
+        "clinician-led assessment when symptoms cause distress or impairment"
+      ],
+      "raw_dna_limitation": "This research result is not a validated individual PMDD or premenstrual-symptom score; raw DNA cannot diagnose these conditions, measure current hormone levels, or predict postpartum depression."
+    },
+    {
+      "rsid": "rs758170",
+      "gene": "CACNA1C",
+      "variant_name": "CACNA1C intronic premenstrual-symptom GWAS locus",
+      "effect_allele": "",
+      "impact": "One population-level premenstrual-symptom association; no individual risk estimate",
+      "evidence_tier": "E_negative_evidence_or_gap",
+      "interpretation": "A 2026 GWAS meta-analysis in 72,297 European women reported rs758170 for questionnaire/register-defined premenstrual symptoms (OR 0.93, 95% CI 0.90–0.95). The study labels C as the risk allele although the reported OR is below 1, and the association was not significant in LifeGene. This is not a prospectively confirmed PMDD diagnosis; no allele-specific direction or personal PMDD, postpartum, bipolar, or BPD risk is inferred.",
+      "do_not_claim": [
+        "PMDD diagnosis",
+        "postpartum depression prediction",
+        "individual risk estimate",
+        "hormone level",
+        "mood direction"
+      ],
+      "effect_direction": "no_claim",
+      "clinical_confirmation_required": false,
+      "variant_type": "research_gap",
+      "sources": [
+        {
+          "name": "A Genome-Wide Association Study of Premenstrual Symptoms in Two Nordic Populations",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42633314/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed genome-wide association study",
+          "conflict_of_interest": "Peer-reviewed publication; not a clinical validation of consumer DNA",
+          "notes": "Meta-analysis of 72,297 European women; rs758170 was associated with questionnaire/register-defined premenstrual symptoms (OR 0.93, 95% CI 0.90–0.95). C is labeled risk allele despite OR<1 and LifeGene was non-significant. Not a prospective PMDD diagnosis; no allele direction used here."
+        }
+      ],
+      "confirm_with": [
+        "daily symptom tracking across at least two cycles",
+        "clinician-led assessment when symptoms cause distress or impairment"
+      ],
+      "raw_dna_limitation": "One preliminary European-ancestry GWAS result; the reported risk-allele label and OR direction are inconsistent, one cohort was non-significant, and this phenotype is not equivalent to prospectively diagnosed PMDD."
     }
   ]
 }

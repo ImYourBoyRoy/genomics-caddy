@@ -8,7 +8,7 @@
       "effect_allele": "C",
       "impact": "APOE e4 isoform structural driver / LDL cholesterol elevations",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "APOE rs429358 C is one of the two alleles used to assign an APOE e2/e3/e4 haplotype; rs7412 must be interpreted with it. An e4 haplotype is associated with higher LDL cholesterol and higher cardiovascular and late-onset Alzheimer’s disease risk in population studies, with effects varying by copy number, ancestry, age, and other factors.",
+      "interpretation": "APOE rs429358 C is one of two variants needed to assign an epsilon haplotype; rs7412 must be interpreted with it. The complete epsilon-4 haplotype is associated with higher LDL cholesterol/coronary risk and higher population-level Alzheimer disease risk, with effects varying by copy number, ancestry, age, and other factors. This single marker does not identify the haplotype or predict an individual outcome.",
       "do_not_claim": [
         "Alzheimer's disease diagnosis",
         "inevitable cognitive decline",
@@ -62,12 +62,162 @@
       ],
       "sources": [
         {
-          "name": "APOE Haplotypes and Alzheimer's Risk Consensus",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/9215680/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Documents the highly robust risk increase in APOE e4/e4 homozygotes."
+          "name": "Association of apolipoprotein E genotypes with lipid levels and coronary risk.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17878422/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed source",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "Meta-analysis reports APOE epsilon-genotype gradients in LDL cholesterol and coronary risk; rs429358 alone is insufficient to infer an epsilon haplotype."
+        },
+        {
+          "name": "A meta-analysis of Alzheimer's disease's relationship with human ApoE gene variants.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34650676/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed source",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "Meta-analysis reports population-level APOE epsilon-4 association with Alzheimer disease; not an individual prediction and requires full APOE genotype context."
+        }
+      ],
+      "genetic_models": [
+        {
+          "id": "apoe_common_diplotype_v1",
+          "model_type": "haplotype_diplotype",
+          "reportability": "reportable_population_association",
+          "label": "Common APOE ε2/ε3/ε4 diplotype",
+          "members": [
+            {
+              "rsid": "rs429358",
+              "gene": "APOE",
+              "effect_allele": "C"
+            },
+            {
+              "rsid": "rs7412",
+              "gene": "APOE",
+              "effect_allele": "T"
+            }
+          ],
+          "haplotypes": [
+            {
+              "id": "e2",
+              "label": "ε2",
+              "effect_allele_copies": {
+                "rs429358": 0,
+                "rs7412": 1
+              }
+            },
+            {
+              "id": "e3",
+              "label": "ε3",
+              "effect_allele_copies": {
+                "rs429358": 0,
+                "rs7412": 0
+              }
+            },
+            {
+              "id": "e4",
+              "label": "ε4",
+              "effect_allele_copies": {
+                "rs429358": 1,
+                "rs7412": 0
+              }
+            }
+          ],
+          "associations": [
+            {
+              "id": "apoe_e4_late_onset_alzheimer_association",
+              "condition": "Late-onset Alzheimer disease susceptibility",
+              "haplotype_id": "e4",
+              "minimum_haplotype_copies": 1,
+              "direction": "higher_population_association",
+              "summary": "APOE ε4-containing diplotypes were associated with higher Alzheimer disease odds than ε3/ε3 in a large 1997 meta-analysis. The estimate varies with age, sex, and ancestry; the displayed study estimate is not a current, personalized, or absolute-risk prediction.",
+              "effect_evidence": [
+                {
+                  "measure": "OR",
+                  "estimate": 2.6,
+                  "ci_low": 1.6,
+                  "ci_high": 4,
+                  "phenotype": "Alzheimer disease",
+                  "comparison": "APOE ε2/ε4 compared with ε3/ε3",
+                  "population": "Caucasian participants in clinic- or autopsy-based studies; the meta-analysis pooled 40 teams (5,930 cases and 8,607 controls overall)",
+                  "covariate_adjustment": "Adjusted for age and study; effect estimates differed across ethnic groups and by age and sex",
+                  "haplotype_ids": [
+                    "e2",
+                    "e4"
+                  ],
+                  "source_pmid": "9343467",
+                  "source_doi": "10.1001/jama.1997.03550160069041",
+                  "verification_status": "primary_source_checked"
+                },
+                {
+                  "measure": "OR",
+                  "estimate": 3.2,
+                  "ci_low": 2.8,
+                  "ci_high": 3.8,
+                  "phenotype": "Alzheimer disease",
+                  "comparison": "APOE ε3/ε4 compared with ε3/ε3",
+                  "population": "Caucasian participants in clinic- or autopsy-based studies; the meta-analysis pooled 40 teams (5,930 cases and 8,607 controls overall)",
+                  "covariate_adjustment": "Adjusted for age and study; effect estimates differed across ethnic groups and by age and sex",
+                  "haplotype_ids": [
+                    "e3",
+                    "e4"
+                  ],
+                  "source_pmid": "9343467",
+                  "source_doi": "10.1001/jama.1997.03550160069041",
+                  "verification_status": "primary_source_checked"
+                },
+                {
+                  "measure": "OR",
+                  "estimate": 14.9,
+                  "ci_low": 10.8,
+                  "ci_high": 20.6,
+                  "phenotype": "Alzheimer disease",
+                  "comparison": "APOE ε4/ε4 compared with ε3/ε3",
+                  "population": "Caucasian participants in clinic- or autopsy-based studies; the meta-analysis pooled 40 teams (5,930 cases and 8,607 controls overall)",
+                  "covariate_adjustment": "Adjusted for age and study; effect estimates differed across ethnic groups and by age and sex",
+                  "haplotype_ids": [
+                    "e4",
+                    "e4"
+                  ],
+                  "source_pmid": "9343467",
+                  "source_doi": "10.1001/jama.1997.03550160069041",
+                  "verification_status": "primary_source_checked"
+                }
+              ]
+            }
+          ],
+          "clinical_route": "APOE is a probabilistic susceptibility marker, not a diagnostic test. If this result would affect a health decision, use clinical genotyping and discuss it with a genetic counselor; current cognitive symptoms require ordinary clinical assessment.",
+          "limitations": [
+            "This model assigns only the three common APOE ε2, ε3, and ε4 haplotypes; uncommon APOE alleles are not represented.",
+            "Both SNP calls must be present, callable, and strand verified. Missing, blocked, mismatched, or unsupported calls produce no diplotype result.",
+            "The association is population-level context. It is not a diagnosis, a forecast of symptoms, or an individualized probability.",
+            "Clinical APOE genotyping and counseling are needed before a result is used in a health decision."
+          ],
+          "sources": [
+            {
+              "name": "FDA decision summary: APOE genotyping at rs429358 and rs7412",
+              "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf19/K192073.pdf",
+              "accessed": "2026-11-29",
+              "evidence_type": "FDA 510(k) decision summary",
+              "conflict_of_interest": "U.S. Food and Drug Administration",
+              "notes": "Defines the common ε2/ε3/ε4 alleles from these two variants and distinguishes probabilistic APOE risk from diagnosis."
+            },
+            {
+              "name": "Alzheimer's Association genetic testing statement",
+              "url": "https://www.alz.org/media/Documents/genetic-testing-statement.pdf",
+              "accessed": "2026-11-29",
+              "evidence_type": "Professional association statement",
+              "conflict_of_interest": "Alzheimer's Association",
+              "notes": "Cautions against routine predictive testing of healthy people and recommends informed counseling for APOE testing."
+            },
+            {
+              "name": "Farrer et al. 1997 APOE genotype meta-analysis",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/9343467/",
+              "accessed": "2026-11-29",
+              "evidence_type": "Peer-reviewed meta-analysis",
+              "conflict_of_interest": "None declared",
+              "notes": "Genotype-specific Alzheimer disease odds ratios versus ε3/ε3; the reported estimates vary across ethnicity, age, and sex strata."
+            }
+          ]
         }
       ]
     },
@@ -133,9 +283,9 @@
       "gene": "9p21",
       "variant_name": "Heart Attack Gene marker",
       "effect_allele": "G",
-      "impact": "Altered cell cycle regulation in vascular walls",
+      "impact": "9p21 G is associated with higher coronary-artery-disease and myocardial-infarction odds in population studies.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "The 9p21 non-coding region regulates vascular smooth muscle. The rs10757278 G allele is one of the most replicated risk markers for early-onset coronary artery disease and myocardial infarction, independent of lipid levels.",
+      "interpretation": "The 9p21 G allele is associated with higher coronary artery disease and myocardial-infarction odds in population studies. This common locus is not a personal event prediction; measured risk factors and a calibrated model are needed for individual risk.",
       "do_not_claim": [
         "heart attack prediction",
         "coronary artery calcification diagnosis"
@@ -158,12 +308,12 @@
       "orientation_source": "NCBI dbSNP rs10757278 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
-          "name": "9p21 locus association with coronary artery disease",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/17540902/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Large GWAS identification of 9p21 non-coding risk variants for cardiovascular events."
+          "name": "9p21 rs10757278 and myocardial infarction",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21511257/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "European cohort: the rs10757278 G allele was associated with higher MI odds (OR 1.45, 95% CI 1.32–1.59); population estimate, not individual prediction."
         }
       ]
     },
@@ -172,9 +322,9 @@
       "gene": "NOS3",
       "variant_name": "Glu298Asp",
       "effect_allele": "T",
-      "impact": "Altered nitric oxide synthesis / vascular recovery",
+      "impact": "NOS3 rs1799983 T has functional differences in some studies; clinical direction for blood pressure, vascular disease, or recovery is inconsistent.",
       "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "NOS3 synthesizes nitric oxide, which regulates vasodilation and blood flow. The T (Asp) allele reduces enzyme function, potentially impairing endothelial nitric oxide production, athletic recovery, and arterial dilation under stress.",
+      "interpretation": "NOS3 produces nitric oxide, which relaxes blood vessels. Although rs1799983 has shown functional differences in some studies, this pack does not establish whether the counted T allele raises or lowers nitric-oxide production, blood pressure, or cardiovascular-disease risk; it is not a personal vascular-risk result.",
       "do_not_claim": [
         "coronary artery disease diagnosis",
         "hypertension diagnosis"
@@ -184,7 +334,7 @@
         "muscle soreness recovery times",
         "endothelial function tests"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Nitric oxide levels are highly modifiable by dietary inorganic nitrates (beets, leafy greens) and UV sunlight exposure.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -198,11 +348,11 @@
       "sources": [
         {
           "name": "NOS3 Glu298Asp and vascular function",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/12480641/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Shows reduction in endothelial nitric oxide synthase enzyme stability in T-carriers."
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17919260/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Primary human vascular-function study; retain only the measured endothelial-function result and its study limits."
         }
       ]
     },
@@ -210,10 +360,10 @@
       "rsid": "rs2070744",
       "gene": "NOS3",
       "variant_name": "-786T>C promoter",
-      "effect_allele": "C",
-      "impact": "Reduced nitric oxide synthase promoter transcription",
-      "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "The C allele of rs2070744 is located in the NOS3 promoter, decreasing transcription rate. Associated with reduced basal nitric oxide production. Works synergistically with rs1799983 to affect vascular tone.",
+      "effect_allele": "",
+      "impact": "No validated genotype-specific health interpretation in this pack.",
+      "evidence_tier": "E_negative_evidence_or_gap",
+      "interpretation": "A promoter-function claim was present, but the cited PMID resolves to an unrelated article and no allele-specific replacement was verified in this pass. This result is not scored as a vascular or nitric-oxide risk.",
       "do_not_claim": [
         "atherosclerosis diagnosis",
         "heart disease"
@@ -222,27 +372,11 @@
         "resting blood pressure",
         "cardiovascular fitness (VO2 max)"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Exercise training induces NOS3 transcription and can overcome genetic promoter reductions.",
       "clinical_confirmation_required": false,
-      "variant_type": "snp",
-      "source_build": "GRCh38",
-      "expected_plus_alleles": [
-        "C",
-        "T"
-      ],
-      "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs2070744 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
-      "sources": [
-        {
-          "name": "NOS3 promoter polymorphism and coronary spasm",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/10700140/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Demonstrates reduction in reporter gene transcription driven by the -786C variant."
-        }
-      ]
+      "variant_type": "research_gap",
+      "source_build": "GRCh38"
     },
     {
       "rsid": "rs10455872",
@@ -277,20 +411,20 @@
       "orientation_source": "NCBI dbSNP rs10455872 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
-          "name": "Genetic variants associated with Lp(a) lipoprotein level and coronary disease",
+          "name": "LPA variants and lipoprotein(a)/coronary disease",
           "url": "https://pubmed.ncbi.nlm.nih.gov/20032323/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Identified rs10455872 as a strong LPA locus marker associated with Lp(a) level and coronary disease."
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Exact LPA variant association with Lp(a) and coronary disease."
         },
         {
-          "name": "Clinical Feature: The ABCs of Lipoprotein(a)",
-          "url": "https://www.lipid.org/lipid-spin/summer-2023/clinical-feature-abcs-lipoproteina",
-          "accessed": "2026-06-30",
-          "evidence_type": "Clinical Review",
-          "conflict_of_interest": "National Lipid Association educational content",
-          "notes": "Summarizes LPA SNPs rs10455872 and rs3798220 as markers of higher Lp(a) and cardiovascular risk."
+          "name": "The Lipoprotein(a) rs3798220 and rs10455872 polymorphisms and coronary heart disease: a meta-analysis of 55,647 participants.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41354347/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Recent meta-analysis; measured Lp(a) remains more informative than a single tag SNP."
         }
       ]
     },
@@ -326,20 +460,20 @@
       "orientation_source": "NCBI dbSNP rs3798220 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
-          "name": "Genetic variants associated with Lp(a) lipoprotein level and coronary disease",
+          "name": "LPA variants and lipoprotein(a)/coronary disease",
           "url": "https://pubmed.ncbi.nlm.nih.gov/20032323/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Reports rs3798220 and rs10455872 as independent LPA variants associated with Lp(a) and coronary disease."
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Exact LPA variant association with Lp(a) and coronary disease."
         },
         {
-          "name": "Lipoprotein(a) Genetic Testing Policy Review",
-          "url": "https://www.southcarolinablues.com/web/public/brands/medicalpolicyhb/external-policies/genetic-testing-for-lipoprotein-a-variant-as-a-decision-aid-for-aspirin-treatment-andor-cvd-risk-assessment/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Medical Policy Review",
-          "conflict_of_interest": "Insurer policy; not a clinical guideline",
-          "notes": "Summarizes rs3798220 as a proposed decision-aid marker but emphasizes limitations."
+          "name": "The Lipoprotein(a) rs3798220 and rs10455872 polymorphisms and coronary heart disease: a meta-analysis of 55,647 participants.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41354347/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Recent meta-analysis; measured Lp(a) remains more informative than a single tag SNP."
         }
       ]
     },
@@ -350,7 +484,7 @@
       "effect_allele": "T",
       "impact": "Reduced PCSK9 activity / lower LDL cholesterol / lower CAD risk",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "The PCSK9 rs11591147 T allele encodes the R46L loss-of-function variant. Carriers tend to have lower LDL-C and lower coronary disease risk, modeling the biology targeted by PCSK9 inhibitors.",
+      "interpretation": "The PCSK9 rs11591147 T allele encodes the R46L loss-of-function variant. This allele is associated with lower LDL-C and lower coronary-disease risk in population studies; those associations do not determine an individual’s current cholesterol or cardiovascular status.",
       "do_not_claim": [
         "no need for lipid monitoring",
         "guaranteed protection from heart disease",
@@ -400,7 +534,7 @@
       "effect_allele": "T",
       "impact": "Increased LDL receptor pathway efficiency / lower LDL cholesterol",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "The LDLR rs6511720 T allele has been repeatedly associated with lower LDL-C. It is a common regulatory-marker proxy, not the same thing as a pathogenic familial hypercholesterolemia variant.",
+      "interpretation": "The LDLR T allele is associated with lower LDL cholesterol in population studies. This common regulatory marker is not a pathogenic familial-hypercholesterolemia variant and does not replace a lipid panel.",
       "do_not_claim": [
         "familial hypercholesterolemia exclusion",
         "statin non-need",
@@ -447,13 +581,14 @@
       "gene": "CELSR2/PSRC1/SORT1",
       "variant_name": "1p13.3 LDL cholesterol locus",
       "effect_allele": "G",
-      "impact": "Altered hepatic VLDL/LDL handling / lower LDL cholesterol tendency",
+      "impact": "1p13.3 G allele is associated with lower LDL-C and coronary risk in population cohorts",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "The rs599839 G allele at the CELSR2-PSRC1-SORT1 locus has been associated with lower LDL-C and lower atherosclerotic burden in several cohorts. The locus is mechanistically linked to hepatic sortilin regulation of lipoprotein secretion.",
+      "interpretation": "The rs599839 G allele at the CELSR2-PSRC1-SORT1 locus is associated with lower LDL-C and lower coronary-artery-disease risk in population studies. The effect is modest and ancestry/LD-sensitive, so it is not a personal risk estimate. A separate study reported higher hepatocellular-carcinoma risk for G in a cohort already diagnosed with NAFLD; that finding does not establish general liver-cancer risk or support an individual prediction. SORT1 participates in hepatic lipoprotein handling; measured lipids and clinical factors determine current status.",
       "do_not_claim": [
         "heart disease diagnosis",
         "statin response prediction",
-        "single-gene LDL explanation"
+        "single-gene LDL explanation",
+        "hepatocellular carcinoma or general cancer risk"
       ],
       "confirm_with": [
         "LDL-C",
@@ -475,20 +610,20 @@
       "orientation_source": "NCBI dbSNP rs599839 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
-          "name": "The rs599839 A>G variant and cardiovascular risk traits",
+          "name": "The rs599839 A>G Variant Disentangles Cardiovascular Risk and Hepatocellular Carcinoma in NAFLD Patients",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8068289/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed cohort study",
           "conflict_of_interest": "None declared",
-          "notes": "Reports rs599839 association with LDL and vascular traits."
+          "notes": "In a cohort of 1,426 people with NAFLD, rs599839 G was associated with HCC within that selected population. This does not establish general HCC risk or support a cancer prediction for people without known NAFLD; it is not the source for the LDL-C direction."
         },
         {
-          "name": "Genetic variation at chromosome 1p13.3 affects sortilin and LDL-C",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3011211/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
+          "name": "Genetic variation at chromosome 1p13.3 affects sortilin mRNA expression, cellular LDL-uptake and serum LDL levels which translates to the risk of coronary artery disease",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19660754/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
           "conflict_of_interest": "None declared",
-          "notes": "Functional SORT1 locus work tying 1p13 variation to lipoprotein metabolism."
+          "notes": "This primary study linked the 1p13.3 locus to SORT1 expression, cellular LDL uptake, serum LDL levels, and coronary artery disease in population cohorts. The association is population-level and does not produce a personal risk estimate."
         }
       ]
     },
@@ -573,20 +708,20 @@
       "orientation_source": "NCBI dbSNP rs662799 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
-          "name": "APOA5 rs662799 and triglyceride levels",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9231022/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Studies rs662799 in triglyceride response and lipid phenotype."
+          "name": "APOA5 rs662799 and triglycerides: meta-analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23468858/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Meta-analysis of the triglyceride association; do not infer a lipid disorder from genotype."
         },
         {
-          "name": "APOA5 rs662799 and plasma triglyceride levels",
-          "url": "https://bmjopen.bmj.com/content/8/6/e020016",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Reports higher TG in carriers of rs662799 C allele."
+          "name": "Triglyceride-associated variants in population cohorts",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42448503/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Recent meta-analysis; rs662799 is associated with higher triglycerides in population data."
         }
       ]
     },
@@ -595,13 +730,14 @@
       "gene": "LPL",
       "variant_name": "LPL S447X / Ser447Ter marker",
       "effect_allele": "G",
-      "impact": "Higher lipoprotein lipase efficiency / lower triglycerides and higher HDL tendency",
+      "impact": "LPL S447X G — lower fasting triglycerides; HDL effects vary by cohort",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "The LPL rs328 G allele encodes S447X and is generally associated with more favorable triglyceride-rich lipoprotein handling, lower TG, and modestly lower coronary risk.",
+      "interpretation": "The forward-strand G allele encodes LPL p.Ser447Ter (S447X). Studied cohorts associate it with higher LPL activity and lower fasting triglycerides; HDL associations vary by cohort. A three-cohort coronary study found the pooled association was borderline and not uniformly significant, so this marker does not establish lower coronary risk. A lipid panel measures current levels.",
       "do_not_claim": [
         "guaranteed low triglycerides",
         "no pancreatitis risk",
-        "ASCVD immunity"
+        "ASCVD immunity",
+        "general coronary protection"
       ],
       "confirm_with": [
         "fasting triglycerides",
@@ -609,7 +745,7 @@
         "ApoB",
         "HDL-C"
       ],
-      "effect_direction": "protective",
+      "effect_direction": "trait",
       "raw_dna_limitation": "Effect sizes are modest and can be overwhelmed by insulin resistance, alcohol, hypothyroidism, high refined carbohydrate intake, or medications.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -624,20 +760,20 @@
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Ter, alternative Ser; matches the named amino-acid change",
       "sources": [
         {
-          "name": "The lipoprotein lipase gene in combined hyperlipidemia",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1559638/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Describes LPL S447X as associated with anti-atherogenic lipid profiles."
+          "name": "S447X variant of the lipoprotein lipase gene, lipids, and risk of coronary heart disease in 3 prospective cohort studies",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19185650/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Three prospective cohort studies evaluated LPL S447X, lipid traits, and coronary heart disease. Lipid associations are clearer than the pooled coronary outcome; the pooled coronary estimate was borderline (RR 0.74, 95% CI 0.56–1.00), so do not describe this as established general coronary protection."
         },
         {
-          "name": "Associations of LPL polymorphisms with lipid levels",
-          "url": "https://www.ahajournals.org/doi/10.1161/CIRCGENETICS.109.913426",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Reports LPL variants associated with triglyceride and HDL traits."
+          "name": "Genetic variants associated with triglyceride metabolism and fasting triglyceride concentrations: a systematic review and a meta-analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42448503/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed systematic review and meta-analysis",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "The 2026 review/meta-analysis reports rs328 associated with lower fasting triglycerides among European adults. It supports this measured lipid-trait direction, not a personal cardiovascular-risk estimate."
         }
       ]
     },
@@ -674,20 +810,12 @@
       "orientation_source": "NCBI dbSNP rs1260326 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
-          "name": "Common P446L polymorphism in GCKR modulates fasting glucose and triglycerides",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/18556336/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Reports rs1260326 T allele association with lower fasting glucose and higher triglycerides."
-        },
-        {
-          "name": "GCKR P446L functional mechanism",
-          "url": "https://academic.oup.com/hmg/article/18/21/4081/2527152",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Functional work on GCKR P446L effect through hepatic glucokinase activity."
+          "name": "GCKR P446L and fasting glucose/triglycerides",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18678614/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Exact coding variant; T is associated with higher triglycerides and lower fasting glucose in population studies."
         }
       ]
     },
@@ -724,20 +852,12 @@
       "orientation_source": "NCBI dbSNP rs708272 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
-          "name": "Common variation in CETP and HDL cholesterol",
+          "name": "CETP TaqIB and HDL cholesterol",
           "url": "https://pubmed.ncbi.nlm.nih.gov/18518852/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Discusses rs708272/TaqIB and implications for HDL and cardiovascular risk."
-        },
-        {
-          "name": "CETP rs708272 nutrigenetic review",
-          "url": "https://link.springer.com/article/10.1007/s11883-022-00987-y",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "None declared",
-          "notes": "Reviews CETP rs708272, HDL, triglycerides, and diet interactions."
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Association is with HDL-C; higher HDL-C is not itself proof of cardiovascular protection."
         }
       ]
     },
@@ -775,18 +895,26 @@
         {
           "name": "ANGPTL4 loss-of-function and coronary disease",
           "url": "https://pubmed.ncbi.nlm.nih.gov/26933753/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Reports loss-of-function variants in ANGPTL4 associated with triglycerides and coronary disease risk."
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Rare ANGPTL4 coding variation, including E40K, was associated with lower triglycerides and coronary disease odds."
         },
         {
-          "name": "Rare coding variation in ANGPTL4 and triglycerides",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/26933752/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Independent evidence of ANGPTL4 coding variants influencing triglyceride metabolism."
+          "name": "Impact of loss-of-function in angiopoietin-like 4 on the human phenome.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38703417/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Recent population-scale phenotype analysis; measured lipid and disease associations remain probabilistic."
+        },
+        {
+          "name": "ANGPTL4 E40K and lipid traits",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26934567/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Population association evidence for the E40K coding variant."
         }
       ]
     },
@@ -809,7 +937,7 @@
         "remnant cholesterol",
         "family history"
       ],
-      "effect_direction": "protective",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Consumer arrays usually miss rare coding or splice variants. Requires sequencing or a curated clinical/genome-grade variant callset.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -839,7 +967,7 @@
       "effect_allele": "multi_variant_score",
       "impact": "Polygenic LDL cholesterol burden / lifelong ApoB exposure tendency",
       "evidence_tier": "B_polygenic_module",
-      "interpretation": "LDL-C is strongly polygenic. Use this module to aggregate many small-effect alleles across LDL receptor, ApoB production, intestinal sterol absorption, hepatic secretion, and statin-target pathways. The output should be a percentile or burden estimate, never a diagnosis.",
+      "interpretation": "LDL-C is polygenic, and research scores aggregate many small-effect variants. This pack and app do not calculate or output an LDL-C polygenic score, percentile, or personal burden estimate. Use measured LDL-C, ApoB, Lp(a), family history, and clinical assessment.",
       "do_not_claim": [
         "familial hypercholesterolemia diagnosis",
         "statin decision without clinician",
@@ -853,26 +981,18 @@
         "family history",
         "CAC if clinically indicated"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "PRS portability varies by ancestry and genotyping platform. Clinical biomarkers outperform raw genotype for near-term decisions.",
       "clinical_confirmation_required": false,
       "variant_type": "prs_module",
       "sources": [
         {
-          "name": "Refinement of LDL-C genetic risk score for polygenic hypercholesterolemia",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9812717/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Discusses LDL-C genetic risk scoring and FH differential diagnosis."
-        },
-        {
-          "name": "A polygenic biomarker for severe hypercholesterolemia",
+          "name": "A polygenic biomarker to identify patients with severe hypercholesterolemia of polygenic origin",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7284038/",
-          "accessed": "2026-06-30",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed Paper",
           "conflict_of_interest": "None declared",
-          "notes": "PRS explained more LDL-C variability and helped identify polygenic hypercholesterolemia."
+          "notes": "This study developed a polygenic biomarker for severe hypercholesterolemia of polygenic origin. It demonstrates research utility of a defined model; this app does not implement or calculate that model or provide a percentile/personal estimate."
         }
       ]
     },
@@ -883,7 +1003,7 @@
       "effect_allele": "multi_variant_score",
       "impact": "Polygenic triglyceride and remnant-cholesterol handling tendency",
       "evidence_tier": "B_polygenic_module",
-      "interpretation": "Triglyceride levels reflect both polygenic lipoprotein handling and metabolic state. Aggregate TG-risk variants across APOA5, LPL, APOC3, ANGPTL4, GCKR, MLXIPL, and TRIB1 rather than over-weighting any single SNP.",
+      "interpretation": "Triglycerides reflect many genetic and non-genetic factors. This pack and app do not calculate a triglyceride polygenic score or personal burden estimate. Fasting triglycerides, non-HDL-C, ApoB, metabolic status, thyroid function, alcohol, and medications provide current clinical context.",
       "do_not_claim": [
         "pancreatitis prediction",
         "dietary diagnosis",
@@ -898,7 +1018,7 @@
         "thyroid status",
         "alcohol intake"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "TG is labile and highly affected by recent diet, alcohol, insulin resistance, hypothyroidism, and medications.",
       "clinical_confirmation_required": false,
       "variant_type": "prs_module",
@@ -928,7 +1048,7 @@
       "effect_allele": "multi_variant_score",
       "impact": "HDL-C level genetics / HDL function uncertainty",
       "evidence_tier": "D_research_only",
-      "interpretation": "HDL-C-associated variants can change measured HDL-C without proving improved reverse cholesterol transport or lower event risk. This module should report HDL-C genetic tendency but explicitly avoid claiming cardiovascular protection from high HDL alone.",
+      "interpretation": "HDL-C-associated variants can change measured HDL-C without proving improved reverse cholesterol transport or lower event risk. This pack and app do not calculate an HDL-C genetic tendency score. HDL-C concentration alone does not establish cardiovascular protection.",
       "do_not_claim": [
         "high HDL equals heart protection",
         "low HDL equals inevitable disease",
@@ -947,20 +1067,12 @@
       "variant_type": "prs_module",
       "sources": [
         {
-          "name": "Common variation in CETP and implications for cardiovascular risk",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/18518852/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Highlights complexity of CETP/HDL associations."
-        },
-        {
-          "name": "CETP inhibitors and HDL-C causality problem",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/29249223/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "None declared",
-          "notes": "Reviews why raising HDL-C pharmacologically has not reliably translated to lower events."
+          "name": "Plasma HDL cholesterol and risk of myocardial infarction: a mendelian randomisation study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22607825/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed source",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "Mendelian-randomization study found that HDL-C-raising genetic mechanisms do not uniformly reduce myocardial-infarction risk; HDL-C concentration alone is not a treatment target."
         }
       ]
     },
@@ -971,7 +1083,7 @@
       "effect_allele": "multi_variant_score",
       "impact": "Genome-wide CAD susceptibility / atherosclerosis burden tendency",
       "evidence_tier": "B_polygenic_module",
-      "interpretation": "CAD risk is polygenic and pathway-diverse: lipid biology, vascular wall remodeling, inflammation, thrombosis, blood pressure, and smooth-muscle behavior. A PRS module is more honest than single-SNP scoring for most people.",
+      "interpretation": "CAD is polygenic and involves lipid biology, vascular remodeling, inflammation, thrombosis, blood pressure, and other pathways. This pack and app do not calculate a CAD polygenic score or personal event-risk estimate. Clinical assessment uses measured risk factors and history.",
       "do_not_claim": [
         "heart attack prediction",
         "coronary plaque diagnosis",
@@ -988,7 +1100,7 @@
         "CAC scan if clinically indicated",
         "family history"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "CAD PRS improves risk stratification in some settings but is ancestry-sensitive and should not override direct phenotyping such as ApoB, BP, diabetes status, smoking, and CAC.",
       "clinical_confirmation_required": false,
       "variant_type": "prs_module",
@@ -1032,7 +1144,7 @@
         "clinical FH criteria",
         "confirmatory clinical sequencing"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Most FH-causing variants are rare, private, structural, splice, or coding variants not reliably captured by consumer arrays.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -1075,7 +1187,7 @@
         "family cascade testing",
         "xanthomas/premature ASCVD history"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Raw DNA genotyping is poor for rare LDLR variants and copy-number changes. Use clinical testing if phenotype suggests FH.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -1118,7 +1230,7 @@
         "family history",
         "clinical FH criteria"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Common APOB SNPs are not equivalent to pathogenic familial defective ApoB variants. Clinical sequencing is required if suspected.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -1146,9 +1258,9 @@
       "gene": "PCSK9",
       "variant_name": "PCSK9 gain/loss-of-function clinical lipid panel",
       "effect_allele": "gain_or_loss_of_function_variant",
-      "impact": "LDL receptor degradation pathway modulation / LDL-C high or low",
+      "impact": "PCSK9 gain-of-function raises LDL-C; loss-of-function lowers LDL-C and coronary risk",
       "evidence_tier": "A_clinically_relevant_rare_variant",
-      "interpretation": "PCSK9 gain-of-function variants can cause high LDL-C/FH-like phenotypes, while loss-of-function variants lower LDL-C and CAD risk. Direction depends on the specific variant.",
+      "interpretation": "PCSK9 gain-of-function variants can raise LDL-C and cause familial-hypercholesterolemia-like phenotypes; loss-of-function variants lower LDL-C and coronary-disease risk. Direction depends on the specific variant, and this panel is for clinical sequencing rather than raw-SNP scoring.",
       "do_not_claim": [
         "all PCSK9 variants are protective",
         "PCSK9 inhibitor need",
@@ -1190,7 +1302,7 @@
       "effect_allele": "C",
       "impact": "Vascular smooth muscle / fibroblast lineage remodeling signal",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TCF21 rs12190287 is a replicated CAD locus marker pointing toward vascular wall remodeling rather than lipid levels alone. Useful as a CAD-pathway marker in PRS context.",
+      "interpretation": "The TCF21 allele scored by this pack has been associated with higher coronary artery disease odds in population studies. It is a small-effect PRS/pathway input, not a standalone cardiovascular risk estimate.",
       "do_not_claim": [
         "plaque diagnosis",
         "heart attack prediction",
@@ -1225,9 +1337,9 @@
           "notes": "Discusses CAD loci and mechanisms including vascular wall genes."
         },
         {
-          "name": "CARDIoGRAMplusC4D CAD GWAS",
+          "name": "Large-scale association analysis identifies new risk loci for coronary artery disease.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/23202125/",
-          "accessed": "2026-06-30",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed GWAS",
           "conflict_of_interest": "None declared",
           "notes": "Large CAD GWAS identifying multiple loci."
@@ -1241,7 +1353,7 @@
       "effect_allele": "G",
       "impact": "Vascular tone/remodeling / CAD, migraine, SCAD/FMD pleiotropy signal",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "PHACTR1 rs9349379 is a pleiotropic vascular locus associated with coronary artery disease and other arterial phenotypes. It is useful but direction and phenotype context can differ by disease.",
+      "interpretation": "PHACTR1 rs9349379 is a pleiotropic vascular locus studied across coronary and other arterial phenotypes. The direction differs by the specific artery outcome, so a risk direction for one condition cannot be transferred to another. This pack assigns no single cardiovascular-risk direction from this locus alone.",
       "do_not_claim": [
         "spontaneous coronary artery dissection prediction",
         "fibromuscular dysplasia diagnosis",
@@ -1266,20 +1378,20 @@
       "orientation_source": "NCBI dbSNP rs9349379 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
-          "name": "CAD genetics review: PHACTR1 locus",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8326228/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "None declared",
-          "notes": "Reviews CAD loci including PHACTR1."
+          "name": "PHACTR1 rs9349379 and vascular phenotypes",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28753427/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Pleiotropic locus: direction depends on the artery-specific outcome."
         },
         {
-          "name": "PHACTR1 locus and endothelin-1 expression",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/28067910/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Functional/association work connecting rs9349379 to vascular biology."
+          "name": "PHACTR1 rs9349379 and cervical artery dissection",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25420145/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "The G allele was associated with lower cervical-artery-dissection odds in this study; do not generalize that direction to other vascular phenotypes."
         }
       ]
     },
@@ -1290,7 +1402,7 @@
       "effect_allele": "T",
       "impact": "Ras signaling / coronary artery disease susceptibility",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "MRAS rs9818870 is a replicated CAD GWAS marker. Its value is primarily as part of a CAD PRS, not as a standalone interpretation.",
+      "interpretation": "The MRAS T allele has been associated with higher coronary artery disease odds in population studies. This common marker is useful only as one possible component of a validated risk model, not a personal CAD prediction.",
       "do_not_claim": [
         "heart attack prediction",
         "plaque burden estimate",
@@ -1354,7 +1466,7 @@
       "effect_allele": "T",
       "impact": "Chemokine signaling / vascular repair and CAD susceptibility",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "CXCL12 rs501120 is a replicated CAD-associated locus with immune/vascular repair biology. It belongs in PRS or pathway interpretation, not standalone risk calling.",
+      "interpretation": "The CXCL12 T allele has been associated with higher coronary artery disease odds in population studies. It is a small-effect research signal and does not establish an individual cardiovascular risk.",
       "do_not_claim": [
         "immune disease diagnosis",
         "CAD diagnosis",
@@ -1379,20 +1491,12 @@
       "orientation_source": "NCBI dbSNP rs501120 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
-          "name": "Genome-wide association study of coronary artery disease identifies CXCL12",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19098910/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed GWAS",
-          "conflict_of_interest": "None declared",
-          "notes": "Reports CXCL12 locus association with CAD."
-        },
-        {
-          "name": "CAD genetics review",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8326228/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "None declared",
-          "notes": "Reviews CAD loci and mechanisms."
+          "name": "CXCL12 locus and coronary artery disease",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21415067/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Exact rs501120/CXCL12 association; retain the population CAD association and small-effect limitations."
         }
       ]
     },
@@ -1403,7 +1507,7 @@
       "effect_allele": "C",
       "impact": "Higher von Willebrand factor / thrombosis and CAD tendency by ABO biology",
       "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "ABO locus variants influence circulating von Willebrand factor and factor VIII. Non-O blood-group genetics can modestly affect thrombotic and coronary risk, but ABO tagging from raw SNPs can be ambiguous.",
+      "interpretation": "ABO blood-group haplotypes can be associated with higher circulating von Willebrand factor and factor VIII, but rs579459 alone does not establish ABO type or which haplotype is present. Do not infer thrombosis or coronary risk from this single ambiguous tag.",
       "do_not_claim": [
         "blood type determination from this SNP alone",
         "VTE diagnosis",
@@ -1415,7 +1519,7 @@
         "personal/family clot history",
         "standard ASCVD risk markers"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "ABO haplotypes are not always cleanly inferred from one SNP and effect sizes are modest.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -1428,20 +1532,12 @@
       "orientation_source": "NCBI dbSNP rs579459 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
-          "name": "ABO blood group and cardiovascular/thrombotic disease genetics",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/20308649/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Links ABO locus to vWF and cardiovascular traits."
-        },
-        {
-          "name": "GWAS Catalog ABO cardiovascular traits",
-          "url": "https://www.ebi.ac.uk/gwas/genes/ABO",
-          "accessed": "2026-06-30",
-          "evidence_type": "GWAS Catalog",
-          "conflict_of_interest": "Public database",
-          "notes": "ABO appears across thrombotic/cardiovascular GWAS associations."
+          "name": "Influence of 23 coronary artery disease variants on recurrent myocardial infarction or cardiac death: the GRACE Genetics Study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23161703/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Association was studied among patients with acute coronary syndrome; it does not determine ABO type or general thrombosis risk."
         }
       ]
     },
@@ -1452,7 +1548,7 @@
       "effect_allele": "multi_variant_score",
       "impact": "Polygenic systolic/diastolic blood pressure burden",
       "evidence_tier": "B_polygenic_module",
-      "interpretation": "Blood pressure genetics is highly polygenic, with many small-effect loci affecting kidney sodium handling, vascular tone, endocrine signaling, and smooth muscle calcium handling. Use PRS-style scoring, not single-SNP diagnosis.",
+      "interpretation": "Blood pressure is highly polygenic, with small-effect loci related to kidney sodium handling, vascular tone, endocrine signaling, and smooth-muscle function. This pack does not calculate a validated personal blood-pressure score; use measured blood pressure.",
       "do_not_claim": [
         "hypertension diagnosis",
         "salt-sensitivity diagnosis",
@@ -1466,7 +1562,7 @@
         "sleep apnea screening",
         "body composition"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "BP is heavily environmentally modifiable and measurement-quality sensitive. Genetic risk cannot replace measured BP.",
       "clinical_confirmation_required": false,
       "variant_type": "prs_module",
@@ -1546,7 +1642,7 @@
       "effect_allele": "reported_trait_allele_varies_by_study",
       "impact": "ATP2B1 blood-pressure association marker / vascular smooth muscle calcium-handling biology",
       "evidence_tier": "C_replicated_locus_direction_sensitive",
-      "interpretation": "ATP2B1 rs2681472 sits in a replicated blood-pressure locus affecting calcium transport biology. Published direction can vary by ancestry, LD structure, and phenotype definition, so this should be used as a locus/pathway marker or PRS input rather than a standalone risk-allele call.",
+      "interpretation": "ATP2B1 rs2681472 is in a replicated blood-pressure locus. Reported allele direction varies by ancestry, linkage-disequilibrium pattern, and the blood-pressure measure studied; this result does not identify a higher- or lower-pressure allele for this person and is not a standalone risk finding.",
       "do_not_claim": [
         "hypertension diagnosis",
         "vascular stiffness diagnosis",
@@ -1614,20 +1710,12 @@
       "orientation_source": "NCBI dbSNP rs13333226 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
-          "name": "UMOD variant and hypertension association",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/21311043/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Reports UMOD variant association with hypertension and renal biology."
-        },
-        {
-          "name": "Hypertension genetics update",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11062952/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "None declared",
-          "notes": "Reviews genetic contributors to hypertension."
+          "name": "UMOD rs13333226 and hypertension",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21082022/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "The G allele was associated with lower hypertension odds and lower urinary uromodulin in the studied population."
         }
       ]
     },
@@ -1636,9 +1724,9 @@
       "gene": "AGT",
       "variant_name": "Angiotensinogen M235T salt/BP marker",
       "effect_allele": "C",
-      "impact": "Renin-angiotensin system / salt-sensitive blood pressure hypothesis",
+      "impact": "AGT rs699 C — blood-pressure and hypertension direction unresolved",
       "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "AGT rs699 C allele has been associated with angiotensinogen levels and hypertension in some studies, but results are population- and environment-dependent. Treat as a low-confidence salt/BP hypothesis marker.",
+      "interpretation": "AGT rs699 C has been studied for angiotensinogen levels and hypertension, but study results vary by population and environment. This pack does not establish whether C raises or lowers blood pressure or hypertension risk; use measured blood pressure and clinical context.",
       "do_not_claim": [
         "hypertension diagnosis",
         "ACE inhibitor response prediction",
@@ -1650,7 +1738,7 @@
         "electrolytes",
         "kidney function"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Candidate-gene evidence is weaker than modern BP PRS. Replication varies by ancestry and sodium exposure.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -1663,20 +1751,12 @@
       "orientation_source": "NCBI dbSNP rs699 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
-          "name": "AGT M235T and hypertension meta-analysis",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/15699414/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Meta-analysis",
-          "conflict_of_interest": "None declared",
-          "notes": "Reviews AGT rs699/M235T association with hypertension."
-        },
-        {
-          "name": "Genome-wide analysis in over 1 million individuals of BP traits",
-          "url": "https://www.nature.com/articles/s41588-024-01714-w",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed GWAS",
-          "conflict_of_interest": "None declared",
-          "notes": "Modern BP GWAS context showing polygenic nature."
+          "name": "AGT M235T and angiotensinogen levels",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10097233/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Measured angiotensinogen association in a defined cohort; do not infer a universal blood-pressure direction without verified allele harmonization."
         }
       ]
     },
@@ -1684,10 +1764,10 @@
       "rsid": "rs4343",
       "gene": "ACE",
       "variant_name": "ACE I/D proxy / ACE activity marker",
-      "effect_allele": "G",
-      "impact": "ACE activity tendency / vascular tone and endurance-response hypothesis",
-      "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "ACE rs4343 is often used as a proxy for ACE insertion/deletion biology. It may relate to ACE activity, blood pressure, and endurance/power phenotypes, but the clinical cardiovascular effect is inconsistent.",
+      "effect_allele": "",
+      "impact": "No validated genotype-specific health interpretation in this pack.",
+      "evidence_tier": "E_negative_evidence_or_gap",
+      "interpretation": "The cited PMID resolves to an unrelated article. ACE rs4343 has not been verified here as a direct individual cardiovascular risk marker; this result is not scored.",
       "do_not_claim": [
         "hypertension diagnosis",
         "athletic performance prediction",
@@ -1699,35 +1779,11 @@
         "VO2 max if measured",
         "medication response only under clinician"
       ],
-      "effect_direction": "context_dependent",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "ACE I/D proxying from rs4343 is imperfect and phenotype effects are small/inconsistent.",
       "clinical_confirmation_required": false,
-      "variant_type": "snp",
-      "source_build": "GRCh38",
-      "expected_plus_alleles": [
-        "G",
-        "A"
-      ],
-      "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs4343 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
-      "sources": [
-        {
-          "name": "ACE polymorphism and cardiovascular traits review",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/15302760/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "None declared",
-          "notes": "Reviews ACE polymorphism associations and limitations."
-        },
-        {
-          "name": "Hypertension genetics update",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11062952/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "None declared",
-          "notes": "Modern context for hypertension genetics."
-        }
-      ]
+      "variant_type": "research_gap",
+      "source_build": "GRCh38"
     },
     {
       "rsid": "rs6025",
@@ -1815,6 +1871,78 @@
           "conflict_of_interest": "Insurer policy; not a guideline",
           "notes": "Discusses F5 rs6025 and F2 rs1799963 direct-to-consumer testing context."
         }
+      ],
+      "genetic_models": [
+        {
+          "id": "f5_f2_double_heterozygous_vte_v1",
+          "model_type": "multi_variant_pattern",
+          "reportability": "reportable_population_association",
+          "label": "F5 Factor V Leiden and F2 prothrombin double-heterozygous pattern",
+          "members": [
+            {
+              "rsid": "rs6025",
+              "gene": "F5",
+              "effect_allele": "A"
+            },
+            {
+              "rsid": "rs1799963",
+              "gene": "F2",
+              "effect_allele": "A"
+            }
+          ],
+          "genotype_patterns": [
+            {
+              "id": "double_heterozygous",
+              "label": "One Factor V Leiden copy and one prothrombin G20210A copy",
+              "effect_allele_copies": {
+                "rs6025": 1,
+                "rs1799963": 1
+              }
+            }
+          ],
+          "associations": [
+            {
+              "id": "f5_f2_double_heterozygous_vte_association",
+              "condition": "Venous thromboembolism (VTE) susceptibility context",
+              "pattern_id": "double_heterozygous",
+              "direction": "higher_population_association",
+              "summary": "This exact double-heterozygous genotype was associated with higher VTE odds than carrying neither variant in the cited population study. The cohort estimate is not an individual's probability or lifetime risk; consumer-array calls require clinical confirmation.",
+              "effect_evidence": [
+                {
+                  "measure": "OR",
+                  "estimate": 5.24,
+                  "ci_low": 4.01,
+                  "ci_high": 6.84,
+                  "phenotype": "Venous thromboembolism (VTE)",
+                  "comparison": "Participants with neither F5 Factor V Leiden nor F2 prothrombin G20210A variant",
+                  "population": "FinnGen and UK Biobank combined analyses (937,939 participants; 662 double heterozygotes)",
+                  "covariate_adjustment": "Adjusted for age, sex, and ancestry",
+                  "pattern_id": "double_heterozygous",
+                  "source_pmid": "38498041",
+                  "source_doi": "10.1182/blood.2023023326",
+                  "verification_status": "primary_source_checked"
+                }
+              ]
+            }
+          ],
+          "clinical_route": "If both calls match, confirm them with a clinical assay and discuss them with a clinician in the context of personal and family clot history and relevant exposures such as pregnancy or estrogen-containing medication. Do not change medication or start anticoagulation based on this report.",
+          "limitations": [
+            "Both effect-allele counts must be exactly one, with callable and strand-verified SNP results; missing or uncertain calls produce no pattern result.",
+            "The published odds ratio describes a study population compared with participants carrying neither variant; it is not an absolute probability, personal forecast, or treatment threshold.",
+            "The source biobanks do not establish calibration for every ancestry, age, assay, or clinical setting.",
+            "This two-locus model does not include current pregnancy, estrogen exposure, personal or family history, or other acquired clot risks unless the user supplies that context."
+          ],
+          "sources": [
+            {
+              "name": "Thrombosis risk in single- and double-heterozygous carriers of factor V Leiden and prothrombin G20210A in FinnGen and the UK Biobank",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/38498041/",
+              "accessed": "2026-11-29",
+              "evidence_type": "Peer-reviewed primary study",
+              "conflict_of_interest": "None declared",
+              "notes": "Reports the exact F5/F2 double-heterozygous pattern, VTE phenotype, comparison group, cohort estimate, and confidence interval."
+            }
+          ]
+        }
       ]
     },
     {
@@ -1824,7 +1952,7 @@
       "effect_allele": "A",
       "impact": "Higher prothrombin levels / increased venous thromboembolism risk",
       "evidence_tier": "A_clinically_actionable_common_variant",
-      "interpretation": "F2 rs1799963 A is the prothrombin G20210A variant, a well-established inherited thrombophilia marker. It is weaker than many monogenic disorders but clinically relevant in VTE risk contexts.",
+      "interpretation": "F2 rs1799963 A is the prothrombin G20210A variant and is associated with higher prothrombin levels and higher venous-thromboembolism risk. Risk depends on clinical confirmation, age, family history, pregnancy, estrogen exposure, surgery, immobility, and other factors; this is not a diagnosis.",
       "clinical_semantics": {
         "condition_label": "Prothrombin G20210A (venous clot risk factor)",
         "interpretation_class": "susceptibility_context",
@@ -1930,20 +2058,20 @@
       "variant_type": "indel_or_promoter_variant",
       "sources": [
         {
-          "name": "PAI-1 4G/5G polymorphism and thrombosis meta-analysis",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/18445968/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Meta-analysis",
-          "conflict_of_interest": "None declared",
-          "notes": "Reviews SERPINE1 4G/5G association with VTE risk."
+          "name": "SERPINE1 4G/5G and venous thromboembolism",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31920171/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Meta-analysis supports a modest, heterogeneous association; this promoter polymorphism is not a clinical thrombophilia test."
         },
         {
-          "name": "SERPINE1 genetics and fibrinolysis review",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/26704564/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "None declared",
-          "notes": "Contextualizes PAI-1 biology and clinical limitations."
+          "name": "Association between the plasminogen activator inhibitor-1 4G/5G polymorphism and risk of venous thromboembolism: a meta-analysis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25450536/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Meta-analysis with phenotype-specific estimates and heterogeneity; no individual thrombosis prediction."
         }
       ]
     },
@@ -2004,9 +2132,9 @@
       "gene": "MTHFR",
       "variant_name": "A1298C / Glu429Ala",
       "effect_allele": "G",
-      "impact": "Mild MTHFR activity change / homocysteine context marker",
+      "impact": "MTHFR A1298C: the G allele’s direction for homocysteine and cardiovascular outcomes is unresolved.",
       "evidence_tier": "D_research_only_WITH_STRONG_GUARDRAIL",
-      "interpretation": "MTHFR A1298C G allele is often over-marketed. Alone it usually has weaker effect than C677T and should not be used as a cardiovascular or clot-risk claim.",
+      "interpretation": "MTHFR A1298C rs1801131 G has a smaller, less consistent activity association than C677T. This marker does not establish whether homocysteine or cardiovascular risk is higher or lower; measured homocysteine and folate/B12 status are more informative, and the SNP alone is not a clot-risk result.",
       "do_not_claim": [
         "MTHFR disease",
         "clot diagnosis",
@@ -2056,7 +2184,7 @@
       "effect_allele": "multi_variant_score",
       "impact": "Polygenic clotting burden / venous thrombosis susceptibility",
       "evidence_tier": "B_polygenic_module",
-      "interpretation": "VTE genetics combines a few high-impact common variants, especially F5 Leiden and F2 G20210A, with many smaller-effect clotting, fibrinolysis, and ABO-related variants. Report as risk-context, not diagnosis.",
+      "interpretation": "Factor V Leiden and prothrombin G20210A increase venous-thrombosis susceptibility; many other loci have smaller effects. This pack does not calculate a validated personal VTE score, and it does not diagnose a clotting disorder.",
       "do_not_claim": [
         "current clot diagnosis",
         "anticoagulation decision",
@@ -2068,7 +2196,7 @@
         "provoking factors",
         "D-dimer/imaging only if symptomatic"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "VTE risk is acute-context dependent: surgery, trauma, immobility, estrogen, pregnancy, malignancy, inflammation, and age can dominate genotype.",
       "clinical_confirmation_required": true,
       "variant_type": "prs_module",
@@ -2095,10 +2223,10 @@
       "rsid": "AF_PRS_MODULE",
       "gene": "PITX2/ZFHX3/KCNN3/PRRX1/CAV1/SCN10A/SYNPO2L",
       "variant_name": "Atrial fibrillation polygenic score module",
-      "effect_allele": "multi_variant_score",
-      "impact": "Polygenic atrial electrical/remodeling susceptibility",
-      "evidence_tier": "B_polygenic_module",
-      "interpretation": "Atrial fibrillation has a strong polygenic component involving atrial development, ion channels, conduction, and structural remodeling. Single SNPs are weak; a PRS module plus ECG/history is the correct framing.",
+      "effect_allele": "",
+      "impact": "No validated genotype-specific health interpretation in this pack.",
+      "evidence_tier": "E_negative_evidence_or_gap",
+      "interpretation": "This is a population polygenic-research placeholder. The app does not calculate a validated atrial-fibrillation score, and a marker count is not personal risk.",
       "do_not_claim": [
         "AF diagnosis",
         "stroke risk score replacement",
@@ -2112,28 +2240,10 @@
         "thyroid labs",
         "left atrial size if imaged"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "AF can be paroxysmal and environment-triggered. Genetics does not replace rhythm documentation or CHA2DS2-VASc clinical scoring.",
       "clinical_confirmation_required": false,
-      "variant_type": "prs_module",
-      "sources": [
-        {
-          "name": "Large-scale analyses of common and rare variants identify AF loci",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/28416818/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed GWAS",
-          "conflict_of_interest": "None declared",
-          "notes": "Identifies multiple AF loci."
-        },
-        {
-          "name": "Atrial fibrillation genetics review",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32145460/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "None declared",
-          "notes": "Reviews AF genetic architecture and clinical translation."
-        }
-      ]
+      "variant_type": "research_gap"
     },
     {
       "rsid": "rs2200733",
@@ -2142,7 +2252,7 @@
       "effect_allele": "T",
       "impact": "Atrial development/electrical remodeling / AF susceptibility",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "PITX2/4q25 rs2200733 T is one of the most replicated atrial fibrillation risk alleles. It should be used as an AF susceptibility flag, not a rhythm diagnosis.",
+      "interpretation": "The PITX2-region rs2200733 T allele is associated with higher atrial-fibrillation odds in population studies. This is a common susceptibility association, not a rhythm diagnosis or an estimate of an individual’s lifetime risk; symptoms and clinical testing determine whether atrial fibrillation is present.",
       "do_not_claim": [
         "AF diagnosis",
         "stroke diagnosis",
@@ -2155,7 +2265,7 @@
         "blood pressure",
         "sleep apnea risk"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "AF requires rhythm evidence. A risk allele only changes prior probability.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -2207,7 +2317,7 @@
       "effect_allele": "T",
       "impact": "Atrial remodeling / AF susceptibility",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "ZFHX3 rs2106261 T is a replicated AF-associated marker. It has no standalone diagnostic meaning but is useful in AF PRS/pathway interpretation.",
+      "interpretation": "The ZFHX3 T allele has been associated with higher atrial-fibrillation odds in population studies. It is not an AF diagnosis or a personal probability estimate.",
       "do_not_claim": [
         "AF diagnosis",
         "stroke risk estimate",
@@ -2233,20 +2343,20 @@
       "orientation_source": "NCBI dbSNP rs2106261 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
-          "name": "ZFHX3 variants and atrial fibrillation",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19684604/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed GWAS",
-          "conflict_of_interest": "None declared",
-          "notes": "Reports ZFHX3 association with AF."
+          "name": "ZFHX3 rs2106261 and atrial fibrillation in Chinese Han participants",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21107608/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Exact SNP association, with ancestry-specific results and population study design."
         },
         {
-          "name": "Large-scale AF variants",
+          "name": "Large-scale atrial-fibrillation loci",
           "url": "https://pubmed.ncbi.nlm.nih.gov/28416818/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed GWAS",
-          "conflict_of_interest": "None declared",
-          "notes": "Large AF GWAS context."
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Multi-cohort GWAS context; common-locus signal is not an AF diagnosis."
         }
       ]
     },
@@ -2257,7 +2367,7 @@
       "effect_allele": "T",
       "impact": "Calcium-activated potassium channel biology / AF susceptibility",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "KCNN3 rs13376333 T is associated with AF risk in multiple studies and points toward potassium-channel/atrial repolarization biology.",
+      "interpretation": "The KCNN3 T allele has been associated with higher atrial-fibrillation odds in population studies. This common locus does not diagnose arrhythmia or predict an individual event.",
       "do_not_claim": [
         "AF diagnosis",
         "antiarrhythmic response prediction",
@@ -2298,20 +2408,20 @@
       ],
       "sources": [
         {
-          "name": "KCNN3 and atrial fibrillation association",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/20953188/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed GWAS",
-          "conflict_of_interest": "None declared",
-          "notes": "Identifies KCNN3 variant associated with AF."
+          "name": "KCNN3 rs13376333 and atrial fibrillation",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20173747/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Exact GWAS locus association; population-level evidence."
         },
         {
-          "name": "Large-scale AF variants",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/28416818/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed GWAS",
-          "conflict_of_interest": "None declared",
-          "notes": "Large AF GWAS context."
+          "name": "KCNN3 and atrial-fibrillation association meta-analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26370375/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Meta-analysis; effect depends on population and study model."
         }
       ]
     },
@@ -2322,7 +2432,7 @@
       "effect_allele": "A",
       "impact": "Cardiac conduction interval variation / PR and QRS trait signal",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "SCN10A rs6795970 is associated with cardiac conduction traits such as PR interval and QRS duration. It can flag conduction biology, but not arrhythmia diagnosis.",
+      "interpretation": "SCN10A rs6795970 has been studied for PR-interval and QRS-duration traits. This pack does not establish whether the counted allele lengthens or shortens either interval, and it cannot diagnose or predict an arrhythmia.",
       "do_not_claim": [
         "heart block diagnosis",
         "Brugada diagnosis",
@@ -2369,9 +2479,9 @@
       "gene": "NOS1AP",
       "variant_name": "QT interval marker",
       "effect_allele": "G",
-      "impact": "QT interval prolongation susceptibility / repolarization biology",
+      "impact": "NOS1AP G — associated with a longer QTc interval in population studies",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "NOS1AP rs10494366 G is associated with a longer QT interval in population studies (about 3.8 ms per copy in one large cohort) and is carried by roughly a third of Europeans. It is useful for drug-QT caution context, not for diagnosing congenital long QT syndrome.",
+      "interpretation": "The NOS1AP rs10494366 G allele is associated with a slightly longer QTc interval in population studies. This small average shift does not diagnose long-QT syndrome or establish arrhythmia risk; QTc also depends on medicines and clinical factors.",
       "do_not_claim": [
         "long QT syndrome diagnosis",
         "sudden death prediction",
@@ -2383,7 +2493,7 @@
         "medication list for QT-prolonging drugs",
         "syncope/family sudden death history"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "QTc is a measured phenotype and can be changed by drugs, electrolytes, illness, heart rate, and measurement method.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -2396,20 +2506,12 @@
       "orientation_source": "NCBI dbSNP rs10494366 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the QT-lengthening effect allele (Aarnoudse 2007; Newton-Cheh 2009). Corrected from T on 2026-11-28",
       "sources": [
         {
-          "name": "NOS1AP variants and QT interval",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16403929/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed GWAS",
-          "conflict_of_interest": "None declared",
-          "notes": "Identifies NOS1AP variants associated with QT interval."
-        },
-        {
-          "name": "QT interval GWAS",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/20062060/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed GWAS",
-          "conflict_of_interest": "None declared",
-          "notes": "Confirms QT interval loci including NOS1AP."
+          "name": "NOS1AP rs10494366 and QTc in the Rotterdam Study",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17576865/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Each G copy was associated with about 3.8 ms longer QTc in an older European cohort; no significant sudden-cardiac-death association was observed."
         }
       ]
     },
@@ -2420,7 +2522,7 @@
       "effect_allele": "multi_variant_score",
       "impact": "Polygenic cardiac conduction and repolarization timing",
       "evidence_tier": "B_polygenic_module",
-      "interpretation": "ECG intervals are heritable and polygenic. Use this module to annotate PR, QRS, and QT trait tendencies, especially when reviewing arrhythmia susceptibility and medication-QT context.",
+      "interpretation": "ECG intervals are heritable and polygenic, but this pack and app do not calculate a PR, QRS, or QT genetic score or predict an individual interval. Measured ECG values, electrolytes, symptoms, and medication context are the relevant clinical evidence.",
       "do_not_claim": [
         "arrhythmia diagnosis",
         "pacemaker need",
@@ -2463,7 +2565,7 @@
       "effect_allele": "pathogenic_or_likely_pathogenic_variant",
       "impact": "Congenital repolarization disorder / syncope and malignant arrhythmia susceptibility",
       "evidence_tier": "A_clinically_actionable_gene_panel",
-      "interpretation": "Pathogenic variants in KCNQ1, KCNH2, and SCN5A account for most molecularly explained congenital long QT syndrome, with additional high-impact rare genes. This belongs in a clinical sequencing track, not raw SNP scoring.",
+      "interpretation": "Pathogenic variants in KCNQ1, KCNH2, and SCN5A can cause congenital long-QT syndrome and increase arrhythmia risk. This requires clinical sequencing, ECG findings, and specialist review; it is not raw-SNP scoring.",
       "do_not_claim": [
         "LQTS diagnosis from raw DNA",
         "sudden death prediction",
@@ -2476,7 +2578,7 @@
         "clinical arrhythmia genetic test",
         "cardiology/electrophysiology review"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Consumer DNA may miss pathogenic variants and cannot classify VUS. Requires phenotype and clinical-grade variant interpretation.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -2519,7 +2621,7 @@
         "family sudden death history",
         "clinical SCN5A sequencing"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Brugada diagnosis is ECG/clinical. Many SCN5A variants are VUS; raw DNA cannot safely classify them.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -2562,7 +2664,7 @@
         "family sudden death history",
         "clinical arrhythmia panel"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Requires electrophysiology-grade phenotype and clinical variant classification. Many rare variants are not interpretable without expert review.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -2605,7 +2707,7 @@
         "clinical cardiomyopathy sequencing",
         "cardiology review"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Penetrance and expression vary. Raw DNA usually misses rare pathogenic variants and cannot classify VUS.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -2648,7 +2750,7 @@
         "family history",
         "clinical cardiomyopathy sequencing"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "DCM genetics is rare-variant dominated; consumer raw DNA is inadequate. Some variants have incomplete penetrance and environment interactions such as alcohol, myocarditis, chemo, or hypertension.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -2678,7 +2780,7 @@
       "effect_allele": "pathogenic_or_likely_pathogenic_variant",
       "impact": "Ventricular arrhythmia and fibro-fatty myocardial remodeling susceptibility",
       "evidence_tier": "A_clinically_actionable_gene_panel",
-      "interpretation": "Arrhythmogenic cardiomyopathy is often rare-variant driven, especially desmosomal genes such as PKP2, DSP, DSG2, DSC2, and JUP. Exercise exposure can modify penetrance in some genotypes.",
+      "interpretation": "Pathogenic variants in desmosomal genes such as PKP2, DSP, DSG2, DSC2, and JUP can cause arrhythmogenic cardiomyopathy. High-intensity exercise can increase disease expression in some genotype carriers; clinical assessment is required.",
       "do_not_claim": [
         "ARVC diagnosis from raw DNA",
         "safe endurance exercise clearance",
@@ -2692,7 +2794,7 @@
         "family history",
         "clinical cardiomyopathy panel"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Phenotype, imaging, rhythm monitoring, and expert variant classification are required. Consumer SNPs are not enough.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -2722,7 +2824,7 @@
       "effect_allele": "A",
       "impact": "Destabilized transthyretin tetramer / late-onset ATTR cardiomyopathy susceptibility",
       "evidence_tier": "A_clinically_actionable_ancestry_enriched_variant",
-      "interpretation": "TTR rs76992529 A encodes p.Val142Ile, a pathogenic variant associated with late-onset hereditary transthyretin amyloid cardiomyopathy, especially but not exclusively in people with African ancestry. Penetrance is age-dependent and incomplete.",
+      "interpretation": "TTR Val142Ile is associated with higher susceptibility to late-onset hereditary transthyretin amyloid cardiomyopathy, especially but not exclusively in people with African ancestry. Penetrance is age-dependent and incomplete; this raw call requires clinical confirmation and does not establish disease.",
       "do_not_claim": [
         "current amyloidosis diagnosis",
         "heart failure diagnosis",
@@ -2791,7 +2893,7 @@
         "syndromic features",
         "clinical aortopathy sequencing"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Consumer arrays cannot rule out HTAAD. Imaging phenotype and family history drive actionability.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -2833,7 +2935,7 @@
         "skin/joint/organ fragility features",
         "vascular genetics consult"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Variant interpretation is complex and consequences are high. Raw DNA false negatives and VUS misinterpretation are dangerous.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -2860,10 +2962,10 @@
       "rsid": "AORTIC_ANEURYSM_PRS_MODULE",
       "gene": "9p21/LRP1/IL6R/SMAD3/LDLR/SORT1/DAB2IP",
       "variant_name": "Aortic aneurysm polygenic susceptibility module",
-      "effect_allele": "multi_variant_score",
-      "impact": "Polygenic aneurysm susceptibility / vascular wall remodeling tendency",
-      "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "Abdominal and thoracic aneurysm risk has common-variant components, but imaging and family history dominate. This module should be separate from monogenic HTAAD genes.",
+      "effect_allele": "",
+      "impact": "No validated genotype-specific health interpretation in this pack.",
+      "evidence_tier": "E_negative_evidence_or_gap",
+      "interpretation": "This is a research placeholder, not an observed genotype or validated aortic-aneurysm score. It is not scored for personal risk.",
       "do_not_claim": [
         "aneurysm diagnosis",
         "dissection prediction",
@@ -2876,37 +2978,19 @@
         "family history",
         "body size"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "PRS for aneurysm is not mature enough for standalone clinical action. Do not combine casually with monogenic aortopathy flags.",
       "clinical_confirmation_required": false,
-      "variant_type": "prs_module",
-      "sources": [
-        {
-          "name": "Genetics of abdominal aortic aneurysm review",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/35062956/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "None declared",
-          "notes": "Reviews common and rare genetic architecture of AAA."
-        },
-        {
-          "name": "HTAAD gene validity paper",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6378369/",
-          "accessed": "2026-06-30",
-          "evidence_type": "ClinGen Gene Validity Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Contrasts monogenic aortopathy gene validity with broader aneurysm genetics."
-        }
-      ]
+      "variant_type": "research_gap"
     },
     {
       "rsid": "CALCIFIC_AORTIC_VALVE_LPA_MODULE",
       "gene": "LPA/PCSK9/LDLR/APOB",
       "variant_name": "Calcific aortic valve disease lipid-genetic module",
       "effect_allele": "multi_variant_score",
-      "impact": "Lp(a)/LDL pathway contribution to aortic valve calcification and stenosis",
+      "impact": "Higher Lp(a)/LDL levels are associated with increased calcific aortic-valve disease risk; no personal score is calculated",
       "evidence_tier": "B_polygenic_module",
-      "interpretation": "Calcific aortic valve disease has a strong lipid-genetic component, especially LPA/Lp(a). Use LPA variants plus measured Lp(a) and valve imaging when clinically relevant.",
+      "interpretation": "Higher Lp(a) and LDL levels are associated with increased calcific aortic-valve disease risk. This pack does not calculate a personal score; measured Lp(a), lipid results, and valve imaging assess current status.",
       "do_not_claim": [
         "aortic stenosis diagnosis",
         "valve replacement prediction",
@@ -2919,7 +3003,7 @@
         "echocardiogram if murmur/symptoms",
         "aortic valve calcium if clinically used"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Valve disease is diagnosed by imaging. Genotype flags pathway risk but cannot measure stenosis severity.",
       "clinical_confirmation_required": false,
       "variant_type": "prs_module",
@@ -2946,42 +3030,20 @@
       "rsid": "BICUSPID_AORTIC_VALVE_PANEL",
       "gene": "NOTCH1/SMAD6/ROBO4/GATA5/ACTA2",
       "variant_name": "Bicuspid aortic valve / congenital valve-aorta panel",
-      "effect_allele": "pathogenic_or_likely_pathogenic_variant",
-      "impact": "Congenital valve morphology and aortopathy susceptibility",
-      "evidence_tier": "A_clinically_relevant_gene_panel",
-      "interpretation": "Bicuspid aortic valve and related aortopathy can have familial genetic contributors, including NOTCH1 and SMAD6, but penetrance is variable and echo is the relevant phenotype.",
+      "effect_allele": "",
+      "impact": "No validated genotype-specific health interpretation in this pack.",
+      "evidence_tier": "E_negative_evidence_or_gap",
+      "interpretation": "This is a research panel placeholder, not an observed genotype or validated bicuspid-valve score. It is not scored for personal risk.",
       "do_not_claim": [
         "bicuspid valve diagnosis from DNA",
         "aortic aneurysm diagnosis",
         "surgical timing"
       ],
-      "confirm_with": [
-        "echocardiogram",
-        "family history of BAV/aortic aneurysm",
-        "clinical congenital heart/aortopathy panel if indicated"
-      ],
-      "effect_direction": "risk",
+      "confirm_with": [],
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Valve morphology is structural and must be imaged. Gene panels are incomplete and many cases are multifactorial.",
-      "clinical_confirmation_required": true,
-      "variant_type": "gene_panel",
-      "sources": [
-        {
-          "name": "Bicuspid aortic valve genetics review",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/34356805/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "None declared",
-          "notes": "Reviews genetic contributors to bicuspid aortic valve."
-        },
-        {
-          "name": "NOTCH1 and calcific aortic valve disease/BAV",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16025100/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Classic NOTCH1 valve disease genetics evidence."
-        }
-      ]
+      "clinical_confirmation_required": false,
+      "variant_type": "research_gap"
     },
     {
       "rsid": "STROKE_PRS_MODULE",
@@ -2990,7 +3052,7 @@
       "effect_allele": "multi_variant_score",
       "impact": "Polygenic ischemic stroke susceptibility by subtype: large artery, cardioembolic, small vessel",
       "evidence_tier": "B_polygenic_module",
-      "interpretation": "Stroke genetics is subtype-specific. AF loci influence cardioembolic risk, 9p21/HDAC9 large-artery risk, and COL4A1/2 rare variants small-vessel disease. Do not produce one generic stroke score without subtype caveats.",
+      "interpretation": "Stroke genetics is subtype-specific. Atrial fibrillation increases cardioembolic stroke risk; other loci have been studied for large-artery or small-vessel stroke. This pack does not calculate a validated subtype-specific personal score or one general stroke-risk estimate.",
       "do_not_claim": [
         "stroke prediction",
         "TIA diagnosis",
@@ -3004,26 +3066,18 @@
         "brain/vascular imaging if clinically indicated",
         "family history"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Stroke is heterogeneous. A generic PRS can mislead unless separated by subtype and clinical risk factors.",
       "clinical_confirmation_required": false,
       "variant_type": "prs_module",
       "sources": [
         {
-          "name": "MEGASTROKE consortium stroke genetics",
+          "name": "Multi-ancestry stroke GWAS",
           "url": "https://pubmed.ncbi.nlm.nih.gov/29531354/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed GWAS",
-          "conflict_of_interest": "None declared",
-          "notes": "Large stroke GWAS identifying subtype-specific loci."
-        },
-        {
-          "name": "Stroke genetics review",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/33275876/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "None declared",
-          "notes": "Reviews stroke genetic architecture and subtype issues."
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Population-level loci only; this pack does not calculate an individual stroke score."
         }
       ]
     },
@@ -3034,7 +3088,7 @@
       "effect_allele": "A",
       "impact": "Large-artery atherosclerotic stroke susceptibility",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "HDAC9 rs2107595 A is a replicated ischemic stroke marker, especially for large-artery stroke. It belongs in a stroke-subtype module, not a generic cardiovascular result.",
+      "interpretation": "The HDAC9 A allele is associated with higher risk of large-artery ischemic stroke in population studies. The association is subtype-specific and does not provide a personal stroke probability or replace clinical risk assessment.",
       "do_not_claim": [
         "stroke prediction",
         "TIA diagnosis",
@@ -3060,20 +3114,20 @@
       "orientation_source": "NCBI dbSNP rs2107595 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
-          "name": "HDAC9 and large-vessel ischemic stroke",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/21804540/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed GWAS",
-          "conflict_of_interest": "None declared",
-          "notes": "Identifies HDAC9 locus association with large-vessel ischemic stroke."
+          "name": "HDAC9 and large-artery ischemic stroke",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29531354/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Large multi-ancestry stroke GWAS; association is subtype-specific."
         },
         {
-          "name": "MEGASTROKE consortium",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/29531354/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed GWAS",
-          "conflict_of_interest": "None declared",
-          "notes": "Large stroke subtype GWAS context."
+          "name": "HDAC9 rs2107595 and stroke subtypes",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28145521/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Population meta-analysis; ancestry and stroke subtype matter."
         }
       ]
     },
@@ -3084,7 +3138,7 @@
       "effect_allele": "multi_variant_score",
       "impact": "Mixed inherited cardiomyopathy, CAD, BP, metabolic, and myocardial-stress burden",
       "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "Heart failure is not one genetic disease. Separate rare cardiomyopathy genes from common CAD/BP/metabolic PRS and from measured cardiac function.",
+      "interpretation": "Heart failure has multiple causes. This pack and app do not calculate a heart-failure polygenic score or personal risk estimate. Distinguish clinically confirmed rare cardiomyopathy variants from measured cardiac function and acquired CAD, blood-pressure, and metabolic factors.",
       "do_not_claim": [
         "heart failure diagnosis",
         "ejection fraction estimate",
@@ -3099,7 +3153,7 @@
         "ECG",
         "family history"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Heart failure is a final common pathway. Genetic modules must distinguish DCM/HCM/amyloid/ischemic/hypertensive/metabolic causes.",
       "clinical_confirmation_required": true,
       "variant_type": "prs_module",
@@ -3129,7 +3183,7 @@
       "effect_allele": "A",
       "impact": "Hereditary hemochromatosis susceptibility / iron-overload cardiomyopathy context",
       "evidence_tier": "A_clinically_relevant_common_variant",
-      "interpretation": "HFE rs1800562 A encodes C282Y. Homozygosity can cause hereditary hemochromatosis with potential cardiomyopathy/arrhythmia from iron overload, but penetrance is incomplete and labs are decisive.",
+      "interpretation": "HFE C282Y is associated with higher iron-overload disease risk primarily when two copies are present. Iron-overload cardiomyopathy is a possible downstream complication, not a direct effect established by this SNP; penetrance is incomplete and iron studies are decisive.",
       "clinical_semantics": {
         "condition_label": "HFE-related hemochromatosis",
         "interpretation_class": "susceptibility_context",
@@ -3167,7 +3221,7 @@
         {
           "measure": "OR",
           "estimate": 411.1,
-          "ci_low": 299.0,
+          "ci_low": 299,
           "ci_high": 565.3,
           "contrast": "two_copies_vs_none",
           "phenotype": "Diagnosed haemochromatosis, men",
@@ -3284,7 +3338,7 @@
       "orientation_source": "NCBI dbSNP rs4149056 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using SLCO1B1 genotype to adjust prescribing: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "sources": [
         {
@@ -3312,7 +3366,7 @@
       "effect_allele": "T",
       "impact": "Reduced efflux transporter function / higher rosuvastatin exposure and myopathy risk context",
       "evidence_tier": "A_pharmacogenomic_actionable",
-      "interpretation": "ABCG2 rs2231142 T can increase rosuvastatin exposure and contributes to statin-associated muscle symptom guidance in CPIC's statin PGx framework.",
+      "interpretation": "ABCG2 rs2231142 T reduces transporter function and can raise rosuvastatin exposure. This exposure direction is why the variant is included in statin pharmacogenomic guidance; a single SNP does not determine an individual’s muscle-symptom risk or statin dose.",
       "do_not_claim": [
         "statin intolerance diagnosis",
         "avoid all statins",
@@ -3338,7 +3392,7 @@
       "orientation_source": "NCBI dbSNP rs2231142 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using ABCG2 genotype to adjust prescribing: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "sources": [
         {
@@ -3392,7 +3446,7 @@
       "orientation_source": "NCBI dbSNP rs4244285 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using CYP2C19 genotype to adjust prescribing: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023); CYP2C19 and Clopidogrel (PMID 35034351, 2022); CYP2C19 and Proton Pump Inhibitors (PMID 32770672, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023) (+4 more CPIC guidelines for CYP2C19). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "sources": [
         {
@@ -3445,7 +3499,7 @@
       "orientation_source": "NCBI dbSNP rs4986893 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using CYP2C19 genotype to adjust prescribing: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023); CYP2C19 and Clopidogrel (PMID 35034351, 2022); CYP2C19 and Proton Pump Inhibitors (PMID 32770672, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023) (+4 more CPIC guidelines for CYP2C19). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "sources": [
         {
@@ -3457,12 +3511,12 @@
           "notes": "Guideline resources for CYP2C19 and clopidogrel."
         },
         {
-          "name": "PharmGKB CYP2C19-clopidogrel annotations",
-          "url": "https://www.pharmgkb.org/gene/PA124",
-          "accessed": "2026-06-30",
-          "evidence_type": "PharmGKB",
+          "name": "ClinPGx CYP2C19 gene page",
+          "url": "https://www.clinpgx.org/gene/PA124",
+          "accessed": "2026-12-01",
+          "evidence_type": "ClinPGx gene and variant annotation",
           "conflict_of_interest": "Pharmacogenomics knowledgebase",
-          "notes": "CYP2C19 pharmacogenomics context."
+          "notes": "Current ClinPGx page for CYP2C19 (the prior PharmGKB URL redirects here); use the exact drug-specific guideline and complete phenotype. One consumer SNP does not establish a metabolizer phenotype."
         }
       ]
     },
@@ -3473,7 +3527,7 @@
       "effect_allele": "T",
       "impact": "Increased CYP2C19 transcription / faster clopidogrel activation and bleeding-context signal",
       "evidence_tier": "A_pharmacogenomic_actionable",
-      "interpretation": "CYP2C19 rs12248560 T defines the *17 increased-function allele. It can contribute to rapid/ultrarapid metabolizer phenotype, but interpretation requires knowing whether no-function alleles are also present.",
+      "interpretation": "CYP2C19 rs12248560 T defines the *17 increased-function allele and can increase clopidogrel activation when no-function alleles are absent. A full diplotype is required to establish the metabolizer phenotype; this SNP alone is not a dosing instruction.",
       "do_not_claim": [
         "bleeding prediction",
         "antiplatelet dose change",
@@ -3498,7 +3552,7 @@
       "orientation_source": "NCBI dbSNP rs12248560 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using CYP2C19 genotype to adjust prescribing: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023); CYP2C19 and Clopidogrel (PMID 35034351, 2022); CYP2C19 and Proton Pump Inhibitors (PMID 32770672, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023) (+4 more CPIC guidelines for CYP2C19). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "sources": [
         {
@@ -3510,12 +3564,12 @@
           "notes": "Current CPIC resources for CYP2C19-clopidogrel."
         },
         {
-          "name": "PharmGKB CYP2C19-clopidogrel annotations",
-          "url": "https://www.pharmgkb.org/gene/PA124",
-          "accessed": "2026-06-30",
-          "evidence_type": "PharmGKB",
+          "name": "ClinPGx CYP2C19 gene page",
+          "url": "https://www.clinpgx.org/gene/PA124",
+          "accessed": "2026-12-01",
+          "evidence_type": "ClinPGx gene and variant annotation",
           "conflict_of_interest": "Pharmacogenomics knowledgebase",
-          "notes": "CYP2C19 pharmacogenomic annotations."
+          "notes": "Current ClinPGx page for CYP2C19 (the prior PharmGKB URL redirects here); use the exact drug-specific guideline and complete phenotype. One consumer SNP does not establish a metabolizer phenotype."
         }
       ]
     },
@@ -3526,7 +3580,7 @@
       "effect_allele": "T",
       "impact": "Lower VKORC1 expression / lower warfarin dose requirement",
       "evidence_tier": "A_pharmacogenomic_actionable",
-      "interpretation": "VKORC1 rs9923231 T (c.-1639A on the gene strand) is a major warfarin sensitivity allele. T-carriers generally require lower initial/maintenance doses, but dosing algorithms require age, body size, interacting drugs, ancestry, INR target, and CYP2C9/CYP4F2 genotype.",
+      "interpretation": "VKORC1 rs9923231 T (c.-1639A on the gene strand) is associated with lower warfarin dose requirements in genotype-guided dosing. The dose depends on INR response, CYP2C9/CYP4F2 results, age, body size, interacting drugs, ancestry, and target INR; this marker alone is not a dose recommendation.",
       "do_not_claim": [
         "warfarin dose by genotype alone",
         "bleeding prediction",
@@ -3553,7 +3607,7 @@
       "orientation_source": "CPIC and ClinVar GRCh38 plus strand: C (reference) and T (variant) at chr16:31096368, which is c.-1639G>A on the VKORC1 gene strand. The variant allele counted is T. Set corrected from A/G on 2026-11-28",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using VKORC1 genotype to adjust prescribing: CYP2C9, VKORC1, CYP4F2 and Warfarin (PMID 28198005, 2017). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: CYP2C9, VKORC1, CYP4F2 and Warfarin (PMID 28198005, 2017). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
       "sources": [
@@ -3608,7 +3662,7 @@
       "orientation_source": "NCBI dbSNP rs1799853 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using CYP2C9 genotype to adjust prescribing: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022); CYP2C9 and NSAIDs (PMID 32189324, 2020); CYP2C9, HLA-B and Phenytoin (PMID 32779747, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022) (+3 more CPIC guidelines for CYP2C9). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "sources": [
         {
@@ -3662,7 +3716,7 @@
       "orientation_source": "NCBI dbSNP rs1057910 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using CYP2C9 genotype to adjust prescribing: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022); CYP2C9 and NSAIDs (PMID 32189324, 2020); CYP2C9, HLA-B and Phenytoin (PMID 32779747, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022) (+3 more CPIC guidelines for CYP2C9). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "sources": [
         {
@@ -3716,7 +3770,7 @@
       "orientation_source": "NCBI dbSNP rs2108622 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using CYP4F2 genotype to adjust prescribing: CYP2C9, VKORC1, CYP4F2 and Warfarin (PMID 28198005, 2017). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: CYP2C9, VKORC1, CYP4F2 and Warfarin (PMID 28198005, 2017). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "sources": [
         {
@@ -3744,7 +3798,7 @@
       "effect_allele": "G",
       "impact": "Inflammatory signaling tendency / CRP and vascular inflammation hypothesis",
       "evidence_tier": "D_research_only",
-      "interpretation": "IL6 rs1800795 has been associated with inflammatory markers and cardiovascular traits in some candidate-gene studies, but clinical utility is weak. Use only as a low-confidence inflammation annotation.",
+      "interpretation": "IL6 rs1800795 has been examined in candidate-gene studies of inflammatory markers and cardiovascular traits, but results do not establish whether the counted allele raises or lowers CRP, inflammation, or cardiovascular risk. This is not a personal risk estimate.",
       "do_not_claim": [
         "inflammation diagnosis",
         "heart disease diagnosis",
@@ -3773,20 +3827,12 @@
       "effect_allele_strand_evidence": "IL6 lies on the forward (+) strand (Ensembl), so the published gene-strand letters in -174G>C equal the forward-strand letters",
       "sources": [
         {
-          "name": "IL6 -174G>C and cardiovascular disease meta-analysis",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/18926355/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Meta-analysis",
-          "conflict_of_interest": "None declared",
-          "notes": "Reviews IL6 promoter polymorphism and CAD associations."
-        },
-        {
-          "name": "CANTOS inflammatory pathway cardiovascular evidence",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/28845751/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Clinical Trial",
-          "conflict_of_interest": "Industry-funded trial; check original COI",
-          "notes": "Shows inflammation can be causal/actionable at pathway level, but not genotype-specific for IL6 rs1800795."
+          "name": "IL-6 polymorphisms: a useful genetic tool for inflammation research?",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23543063/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Review of heterogeneous promoter-marker evidence; no universal disease direction is established."
         }
       ]
     },
@@ -3795,9 +3841,9 @@
       "gene": "CRP",
       "variant_name": "CRP level marker",
       "effect_allele": "T",
-      "impact": "Lower CRP tendency / inflammation biomarker genetics",
+      "impact": "CRP rs1205 T — lower circulating CRP association; cardiovascular direction unresolved",
       "evidence_tier": "D_research_only",
-      "interpretation": "CRP rs1205 can influence measured CRP level, but CRP-lowering genetics does not automatically imply lower cardiovascular risk. Use to interpret baseline CRP tendency, not disease risk.",
+      "interpretation": "The T allele has been associated with lower circulating CRP levels in some cohorts. Lower CRP caused by this marker does not itself establish lower coronary risk or less inflammation; use measured CRP with the full cardiovascular and clinical picture.",
       "do_not_claim": [
         "low inflammation guarantee",
         "cardiovascular protection",
@@ -3823,20 +3869,20 @@
       "orientation_source": "NCBI dbSNP rs1205 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
-          "name": "CRP genetics and cardiovascular disease Mendelian randomization",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19567438/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Mendelian Randomization",
-          "conflict_of_interest": "None declared",
-          "notes": "Questions causal role of CRP itself in CHD."
+          "name": "DNA variants, plasma levels and variability of C-reactive protein in myocardial infarction survivors: results from the AIRGENE study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17956875/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Exact CRP-level marker evidence; circulating CRP is a biomarker, not an equivalent disease effect."
         },
         {
-          "name": "CRP gene variants and CRP levels",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/17502555/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Associates CRP variants with circulating CRP levels."
+          "name": "Relation of genetic variation in the gene coding for C-reactive protein with its plasma protein concentrations: findings from the Women's Health Initiative Observational Cohort.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19095725/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Genetic epidemiology distinguishes CRP-level effects from causal coronary risk."
         }
       ]
     },
@@ -3847,7 +3893,7 @@
       "effect_allele": "A",
       "impact": "Acetaldehyde accumulation / alcohol flushing, BP and CAD interaction context",
       "evidence_tier": "B_replicated_ancestry_specific_marker",
-      "interpretation": "ALDH2 rs671 A reduces aldehyde dehydrogenase activity and is common in East Asian ancestry. It modifies alcohol response and can interact with blood pressure, endothelial stress, and cardiovascular risk under alcohol exposure.",
+      "interpretation": "ALDH2 rs671 A reduces aldehyde-dehydrogenase activity, so acetaldehyde can accumulate after alcohol exposure, especially when clearance is low. The associated flushing and other responses do not establish a safe amount to drink or an individual cardiovascular outcome.",
       "do_not_claim": [
         "cardiovascular disease diagnosis",
         "safe alcohol threshold",
@@ -3873,20 +3919,12 @@
       "orientation_source": "NCBI dbSNP rs671 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
-          "name": "ALDH2 polymorphism and cardiovascular disease review",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/28784246/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "None declared",
-          "notes": "Reviews ALDH2 cardiovascular biology and alcohol interaction."
-        },
-        {
-          "name": "ALDH2 rs671 and blood pressure/alcohol interaction",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/21947855/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Example evidence for ALDH2 and alcohol/BP interaction."
+          "name": "ALDH2 rs671 and acetaldehyde response to alcohol exposure",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39075523/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Variant-specific acetaldehyde/ALDH2 activity evidence; interpretation applies only after alcohol exposure and does not predict behavior or intake."
         }
       ]
     },
@@ -3927,14 +3965,6 @@
           "evidence_type": "ACMG Guidance",
           "conflict_of_interest": "Professional society guideline",
           "notes": "Cardiovascular genes appear in medically actionable secondary findings; requires clinical-grade interpretation."
-        },
-        {
-          "name": "ClinGen clinical validity resources",
-          "url": "https://clinicalgenome.org/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Clinical Genomics Resource",
-          "conflict_of_interest": "ClinGen; evidence curation body",
-          "notes": "Evidence curation resource for gene-disease validity and actionability."
         }
       ]
     },

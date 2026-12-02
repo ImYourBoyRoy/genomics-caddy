@@ -27,20 +27,20 @@
       "variant_type": "guardrail",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         },
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -51,7 +51,7 @@
       "effect_allele": "T",
       "impact": "Wnt/LRP5 bone formation and BMD context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "LRP5 is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -77,11 +77,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs3736228",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs3736228; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -92,7 +92,7 @@
       "effect_allele": "T",
       "impact": "Bone mineral density context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "LRP5 is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -118,11 +118,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs599083",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs599083; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -133,7 +133,7 @@
       "effect_allele": "G",
       "impact": "Cortical BMD and fracture context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "WNT16 is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -161,11 +161,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs6426749",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs6426749; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -176,7 +176,7 @@
       "effect_allele": "A",
       "impact": "Bone density context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "WNT16 is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -202,11 +202,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs3801387",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs3801387; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -217,7 +217,7 @@
       "effect_allele": "G",
       "impact": "Wnt inhibition and BMD context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "SOST is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -243,11 +243,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4792909",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4792909; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -258,7 +258,7 @@
       "effect_allele": "A",
       "impact": "Bone resorption signaling context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TNFRSF11B is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -277,11 +277,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs851056",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs851056; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -292,7 +292,7 @@
       "effect_allele": "T",
       "impact": "Osteoclast activation context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "RANKL/TNFSF11 is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -318,11 +318,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs9594738",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs9594738; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -331,9 +331,9 @@
       "gene": "COL1A1",
       "variant_name": "Sp1 collagen I marker",
       "effect_allele": "T",
-      "impact": "Collagen I bone matrix and fracture context",
+      "impact": "COL1A1 study T (curated opposite-strand T; forward A) was associated with lower spine/hip BMD and higher fracture occurrence in some population analyses; no EDS or generalized soft-tissue inference.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "COL1A1 is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "The curated effect allele T corresponds to forward-strand A and the study-reported opposite-strand T. Meta-analysis associated two study T copies with lower spine/hip bone mineral density and more clinical fractures in the studied populations; estimates vary and do not yield an individual fracture probability. This marker does not diagnose osteoporosis, Ehlers-Danlos syndrome, or generalized soft-tissue fragility.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -358,12 +358,28 @@
       "orientation_source": "NCBI dbSNP rs1800012 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Curated GWAS Catalog",
-          "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "name": "Polymorphisms in the 5' flank of COL1A1 gene and osteoporosis: meta-analysis of published studies.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20798928/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed source",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "Meta-analysis of COL1A1 5-prime variants and osteoporosis; the study-reported T form was associated with modestly lower BMD/higher fracture outcomes in some contrasts."
+        },
+        {
+          "name": "Association between the Sp1-binding-site polymorphism in the collagen type I alpha 1 (COLIA1) gene and bone phenotypes: the Dubbo Osteoporosis Epidemiology Study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39505754/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed source",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "Dubbo Osteoporosis Epidemiology Study examined COL1A1 Sp1 variation and bone phenotypes; this is a population association, not a personal fracture estimate."
+        },
+        {
+          "name": "Associations of collagen type 1 α1 gene polymorphisms and musculoskeletal soft tissue injuries: a meta-analysis with trial sequential analysis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38787354/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed source",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "Meta-analysis of collagen type-I variants in musculoskeletal soft-tissue injuries; distinct phenotype from bone density/fracture and not EDS."
         }
       ]
     },
@@ -374,7 +390,7 @@
       "effect_allele": "T",
       "impact": "Vitamin D receptor bone context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "VDR is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -400,11 +416,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2228570",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2228570; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -415,7 +431,7 @@
       "effect_allele": "A",
       "impact": "Vitamin D receptor bone context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "VDR is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -441,11 +457,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1544410",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1544410; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -456,7 +472,7 @@
       "effect_allele": "C",
       "impact": "Vitamin D receptor bone context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "VDR is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -482,11 +498,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs731236",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs731236; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -497,7 +513,7 @@
       "effect_allele": "A",
       "impact": "Vitamin D receptor bone context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "VDR is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -523,134 +539,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs7975232",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        }
-      ]
-    },
-    {
-      "rsid": "rs2282679",
-      "gene": "GC",
-      "variant_name": "Vitamin D binding protein marker",
-      "effect_allele": "C",
-      "impact": "Circulating vitamin D context",
-      "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "GC is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
-      "do_not_claim": [
-        "osteoporosis diagnosis",
-        "fracture certainty",
-        "height prediction certainty"
-      ],
-      "confirm_with": [
-        "DXA if indicated",
-        "fracture history",
-        "vitamin D/calcium/PTH",
-        "clinical review"
-      ],
-      "effect_direction": "context_dependent",
-      "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
-      "clinical_confirmation_required": false,
-      "variant_type": "snp",
-      "source_build": "GRCh38",
-      "expected_plus_alleles": [
-        "T",
-        "G"
-      ],
-      "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs2282679 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
-      "sources": [
-        {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Curated GWAS Catalog",
-          "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        }
-      ]
-    },
-    {
-      "rsid": "rs10741657",
-      "gene": "CYP2R1",
-      "variant_name": "Vitamin D 25-hydroxylation marker",
-      "effect_allele": "G",
-      "impact": "Vitamin D conversion context",
-      "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "CYP2R1 is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
-      "do_not_claim": [
-        "osteoporosis diagnosis",
-        "fracture certainty",
-        "height prediction certainty"
-      ],
-      "confirm_with": [
-        "DXA if indicated",
-        "fracture history",
-        "vitamin D/calcium/PTH",
-        "clinical review"
-      ],
-      "effect_direction": "context_dependent",
-      "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
-      "clinical_confirmation_required": false,
-      "variant_type": "snp",
-      "source_build": "GRCh38",
-      "expected_plus_alleles": [
-        "A",
-        "G"
-      ],
-      "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs10741657 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the 25(OH)D-lowering allele (Jiang 2018 Nat Commun; Wang 2010 Lancet). Corrected from A on 2026-11-28",
-      "sources": [
-        {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Curated GWAS Catalog",
-          "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        }
-      ]
-    },
-    {
-      "rsid": "rs12785878",
-      "gene": "DHCR7/NADSYN1",
-      "variant_name": "Vitamin D synthesis locus",
-      "effect_allele": "G",
-      "impact": "Vitamin D status context",
-      "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "DHCR7/NADSYN1 is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
-      "do_not_claim": [
-        "osteoporosis diagnosis",
-        "fracture certainty",
-        "height prediction certainty"
-      ],
-      "confirm_with": [
-        "DXA if indicated",
-        "fracture history",
-        "vitamin D/calcium/PTH",
-        "clinical review"
-      ],
-      "effect_direction": "context_dependent",
-      "raw_dna_limitation": "Bone phenotypes are strongly modified by loading, hormones, vitamin D, calcium/protein intake, kidney function, medications, and age.",
-      "clinical_confirmation_required": false,
-      "variant_type": "snp",
-      "source_build": "GRCh38",
-      "expected_plus_alleles": [
-        "G",
-        "T"
-      ],
-      "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs12785878 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
-      "sources": [
-        {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Curated GWAS Catalog",
-          "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs7975232; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -659,9 +552,9 @@
       "gene": "CASR",
       "variant_name": "Calcium-sensing receptor A986S",
       "effect_allele": "T",
-      "impact": "Serum calcium/PTH context",
+      "impact": "CASR rs1801725 T — slightly higher serum calcium association; no demonstrated personal bone-disease result.",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "CASR is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "In population GWAS, the forward T allele is associated with a small increase in measured serum calcium. The SNP does not establish high calcium, abnormal PTH, reduced bone density, fracture risk, or a calcium disorder. Current status requires clinical measurements; PTH is used when evaluating an abnormal calcium result.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -686,12 +579,12 @@
       "orientation_source": "NCBI dbSNP rs1801725 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Curated GWAS Catalog",
-          "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "name": "Genome-wide meta-analysis for serum calcium identifies significantly associated SNPs near the calcium-sensing receptor (CASR) gene.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20661308/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed source",
+          "conflict_of_interest": "See the publication or resource for disclosures.",
+          "notes": "Population GWAS meta-analysis of 12,865 adults identified rs1801725 as the strongest serum-calcium locus; the T allele is associated with a small increase in measured calcium. It does not establish a parathyroid or bone diagnosis."
         }
       ]
     },
@@ -702,7 +595,7 @@
       "effect_allele": "G",
       "impact": "Calcium-sensing receptor context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "CASR is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -728,11 +621,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1042636",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1042636; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -743,7 +636,7 @@
       "effect_allele": "T",
       "impact": "Osteoblast differentiation context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "SP7/OSX is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -769,11 +662,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2016266",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2016266; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -784,7 +677,7 @@
       "effect_allele": "C",
       "impact": "Bone density context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "CPED1/WNT16 is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -810,11 +703,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs13245690",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs13245690; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -825,7 +718,7 @@
       "effect_allele": "A",
       "impact": "Skeletal development context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "SOX6 is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -851,11 +744,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs7117858",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs7117858; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -866,7 +759,7 @@
       "effect_allele": "G",
       "impact": "Bone density context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "CRHR2 is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -892,11 +785,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4727338",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4727338; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -907,7 +800,7 @@
       "effect_allele": "A",
       "impact": "Estrogen-bone signaling context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "ESR1 is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -933,11 +826,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs13204965",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs13204965; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -948,7 +841,7 @@
       "effect_allele": "T",
       "impact": "Estrogen receptor bone context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "ESR1 is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -974,11 +867,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2234693",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2234693; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -989,7 +882,7 @@
       "effect_allele": "G",
       "impact": "Estrogen receptor bone context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "ESR1 is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -1015,11 +908,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs9340799",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs9340799; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1030,7 +923,7 @@
       "effect_allele": "T",
       "impact": "Bone development context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "MEF2C is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -1056,11 +949,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs16945612",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs16945612; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1071,7 +964,7 @@
       "effect_allele": "T",
       "impact": "Bone formation signaling context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "CTNNB1 is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -1097,11 +990,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs430727",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs430727; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1112,7 +1005,7 @@
       "effect_allele": "A",
       "impact": "Skeletal growth context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "FOXL1 is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -1138,11 +1031,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs17724206",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs17724206; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1153,7 +1046,7 @@
       "effect_allele": "A",
       "impact": "Bone Wnt signaling context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "AXIN1 is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs.",
+      "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",
         "fracture certainty",
@@ -1179,11 +1072,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1107748",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1107748; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1210,12 +1103,12 @@
       "variant_type": "gene_panel",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         },
         {
           "name": "GeneReviews",
@@ -1250,11 +1143,11 @@
       "sources": [
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=ALPL%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to the ALPL gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         },
         {
           "name": "GeneReviews",
@@ -1288,12 +1181,12 @@
       "variant_type": "polygenic_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     }

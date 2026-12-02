@@ -1,0 +1,1392 @@
+{
+  "name": "Blood Groups & Transfusion",
+  "markers": [
+    {
+      "rsid": "rs8176719",
+      "gene": "ABO",
+      "variant_name": "ABO c.261delG (common O1-associated frameshift)",
+      "effect_allele": "delG",
+      "impact": "A common O1-associated ABO deletion; one component of ABO haplotype interpretation",
+      "evidence_tier": "A_clinical_guideline",
+      "interpretation": "ABO rs8176719 is the common c.261delG frameshift included in many O1 haplotypes. This indel is not evaluated by the app’s SNP allele-count engine and is not the only O allele; its presence or absence cannot determine an A, B, AB, or O serotype.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "ABO blood type from this indel alone",
+        "transfusion compatibility",
+        "that absence of c.261delG excludes every O allele"
+      ],
+      "confirm_with": [
+        "clinical ABO forward/reverse serology",
+        "blood-bank antibody screen and crossmatch before transfusion",
+        "validated full ABO genotyping when clinically indicated"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "This is an indel, not a single-base SNP. Consumer arrays may omit it or encode it incompatibly; common and rare O alleles, subgroups, and phase are not resolved by this marker.",
+      "clinical_confirmation_required": true,
+      "variant_type": "indel",
+      "source_build": "GRCh38",
+      "sources": [
+        {
+          "name": "NCBI dbSNP rs8176719",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs8176719",
+          "accessed": "2026-11-29",
+          "evidence_type": "Reference database",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "Used to verify the GRCh38 forward-strand allele representation. dbSNP allele presence alone does not establish a clinical blood-group phenotype."
+        },
+        {
+          "name": "ISBT Blood Group Database: ABO",
+          "url": "https://blooddatabase.isbtweb.org/system/ABO",
+          "accessed": "2026-11-29",
+          "evidence_type": "International Society of Blood Transfusion allele nomenclature",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Authoritative nomenclature and allele-level records for ABO variants; rare alleles and subgroups extend beyond the few common consumer-array loci."
+        },
+        {
+          "name": "Characterisation of ABO blood-group phenotypes using third-generation sequencing",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12192586/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Peer-reviewed molecular blood-group study",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Describes rs8176719, rs8176746, and rs8176747 as common ABO markers while documenting uncommon alleles and limits of simplified phenotype assignment."
+        },
+        {
+          "name": "HRSA guidance for addressing blood type determination",
+          "url": "https://www.hrsa.gov/optn/professionals/resources/guidance/guidance-for-addressing-blood-type-determination",
+          "accessed": "2026-11-29",
+          "evidence_type": "U.S. Health Resources and Services Administration guidance",
+          "conflict_of_interest": "U.S. Health Resources and Services Administration",
+          "notes": "Describes clinical blood-type determination and the limits and clinical context of molecular ABO typing."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "A consumer-array indel call cannot establish serotype or compatibility; blood-bank serology and crossmatch are the clinical standard."
+      }
+    },
+    {
+      "rsid": "rs8176746",
+      "gene": "ABO",
+      "variant_name": "ABO exon-7 c.796C>A (B-associated sequence marker)",
+      "effect_allele": "T",
+      "impact": "B-associated ABO sequence at one of two adjacent exon-7 markers",
+      "evidence_tier": "A_clinical_guideline",
+      "interpretation": "On GRCh38 forward-strand data, T corresponds to the ABO coding c.796A base associated with common B haplotypes. This is one locus, not an ABO phenotype call. Phase with other ABO variants, rare subgroups, and clinical serology matter; The direction and size of the associated population trait are not established here; this is not an individual prediction.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "ABO type B or AB from this SNP",
+        "transfusion compatibility",
+        "a disease or thrombotic-risk estimate"
+      ],
+      "confirm_with": [
+        "clinical ABO serology",
+        "blood-bank antibody screen and crossmatch before transfusion",
+        "validated ABO genotyping if serology is discordant"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "This B-associated base is part of a linked ABO exon-7 haplotype. A SNP array does not phase the ABO locus or reliably capture rare A, B, and O subgroups.",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs8176746 GRCh38.p14 forward alleles [G,T]; primary blood-group nomenclature maps forward T to ABO coding c.796A, a B-associated base",
+      "sources": [
+        {
+          "name": "NCBI dbSNP rs8176746",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs8176746",
+          "accessed": "2026-11-29",
+          "evidence_type": "Reference database",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "Used to verify the GRCh38 forward-strand allele representation. dbSNP allele presence alone does not establish a clinical blood-group phenotype."
+        },
+        {
+          "name": "ISBT Blood Group Database: ABO",
+          "url": "https://blooddatabase.isbtweb.org/system/ABO",
+          "accessed": "2026-11-29",
+          "evidence_type": "International Society of Blood Transfusion allele nomenclature",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Authoritative nomenclature and allele-level records for ABO variants; rare alleles and subgroups extend beyond the few common consumer-array loci."
+        },
+        {
+          "name": "Characterisation of ABO blood-group phenotypes using third-generation sequencing",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12192586/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Peer-reviewed molecular blood-group study",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Describes rs8176719, rs8176746, and rs8176747 as common ABO markers while documenting uncommon alleles and limits of simplified phenotype assignment."
+        },
+        {
+          "name": "Trans-ancestry analysis and genetic blood-group assignment",
+          "url": "https://www.nature.com/articles/s41588-021-00854-7",
+          "accessed": "2026-11-29",
+          "evidence_type": "Peer-reviewed research study",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Uses rs8176719 plus ABO exon-7 variants for common-haplotype assignment, while explicitly noting that the method is incomplete for rare ABO variants."
+        },
+        {
+          "name": "HRSA guidance for addressing blood type determination",
+          "url": "https://www.hrsa.gov/optn/professionals/resources/guidance/guidance-for-addressing-blood-type-determination",
+          "accessed": "2026-11-29",
+          "evidence_type": "U.S. Health Resources and Services Administration guidance",
+          "conflict_of_interest": "U.S. Health Resources and Services Administration",
+          "notes": "Describes clinical blood-type determination and the limits and clinical context of molecular ABO typing."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "This component marker cannot determine ABO serotype; validated serology and transfusion-service interpretation are required for clinical use."
+      }
+    },
+    {
+      "rsid": "rs8176747",
+      "gene": "ABO",
+      "variant_name": "ABO exon-7 c.803G>C (B-associated sequence marker)",
+      "effect_allele": "G",
+      "impact": "B-associated ABO sequence at a second adjacent exon-7 marker",
+      "evidence_tier": "A_clinical_guideline",
+      "interpretation": "On GRCh38 forward-strand data, G corresponds to ABO coding c.803C and supports the common B-associated exon-7 haplotype. This is a second, very close marker rather than an independent blood-type test. It cannot establish a serotype.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "ABO type B or AB from this SNP",
+        "transfusion compatibility",
+        "a disease or thrombotic-risk estimate"
+      ],
+      "confirm_with": [
+        "clinical ABO serology",
+        "blood-bank antibody screen and crossmatch before transfusion",
+        "validated ABO genotyping if serology is discordant"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "This site is only seven bases from rs8176746 and is palindromic on the forward strand. Allele orientation is explicitly tied to ABO coding nomenclature; phase, rare subgroups, and serology are still required.",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs8176747 GRCh38.p14 forward alleles [C,G]; primary blood-group nomenclature maps forward G to ABO coding c.803C, the B-associated base",
+      "effect_allele_strand_basis": "primary_source",
+      "effect_allele_strand_evidence": "ISBT ABO allele nomenclature and sequencing studies identify coding c.803C on the B-associated haplotype; because this is a palindromic C/G site, that primary coding consequence establishes that the counted GRCh38 forward base is G.",
+      "sources": [
+        {
+          "name": "NCBI dbSNP rs8176747",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs8176747",
+          "accessed": "2026-11-29",
+          "evidence_type": "Reference database",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "Used to verify the GRCh38 forward-strand allele representation. dbSNP allele presence alone does not establish a clinical blood-group phenotype."
+        },
+        {
+          "name": "ISBT Blood Group Database: ABO",
+          "url": "https://blooddatabase.isbtweb.org/system/ABO",
+          "accessed": "2026-11-29",
+          "evidence_type": "International Society of Blood Transfusion allele nomenclature",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Authoritative nomenclature and allele-level records for ABO variants; rare alleles and subgroups extend beyond the few common consumer-array loci."
+        },
+        {
+          "name": "Characterisation of ABO blood-group phenotypes using third-generation sequencing",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12192586/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Peer-reviewed molecular blood-group study",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Describes rs8176719, rs8176746, and rs8176747 as common ABO markers while documenting uncommon alleles and limits of simplified phenotype assignment."
+        },
+        {
+          "name": "Trans-ancestry analysis and genetic blood-group assignment",
+          "url": "https://www.nature.com/articles/s41588-021-00854-7",
+          "accessed": "2026-11-29",
+          "evidence_type": "Peer-reviewed research study",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Uses rs8176719 plus ABO exon-7 variants for common-haplotype assignment, while explicitly noting that the method is incomplete for rare ABO variants."
+        },
+        {
+          "name": "HRSA guidance for addressing blood type determination",
+          "url": "https://www.hrsa.gov/optn/professionals/resources/guidance/guidance-for-addressing-blood-type-determination",
+          "accessed": "2026-11-29",
+          "evidence_type": "U.S. Health Resources and Services Administration guidance",
+          "conflict_of_interest": "U.S. Health Resources and Services Administration",
+          "notes": "Describes clinical blood-type determination and the limits and clinical context of molecular ABO typing."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "This component marker cannot determine ABO serotype; validated serology and transfusion-service interpretation are required for clinical use."
+      }
+    },
+    {
+      "rsid": "rs7853989",
+      "gene": "ABO",
+      "variant_name": "ABO exon-7 c.526C>G (B-associated sequence marker)",
+      "effect_allele": "C",
+      "impact": "Common B-associated ABO exon-7 haplotype component",
+      "evidence_tier": "A_clinical_guideline",
+      "interpretation": "On GRCh38 forward-strand data, C corresponds to ABO NM_020469.4:c.526G, the complement of transcript variant c.526C>G (p.Arg176Gly) and one component of the common B-associated haplotype. This single site cannot determine an ABO phenotype; phase, other linked variants, rare subgroups, and clinical serology matter.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "ABO type B or AB from this SNP",
+        "transfusion compatibility",
+        "a disease or thrombotic-risk estimate"
+      ],
+      "confirm_with": [
+        "clinical ABO forward/reverse serology",
+        "blood-bank antibody screen and crossmatch before transfusion",
+        "validated ABO genotyping if serology is discordant"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "This is a palindromic C/G site and one component of a multi-variant ABO haplotype. Strand interpretation depends on the documented ABO coding change; a consumer array does not phase the locus or reliably capture rare A, B, and O subgroups.",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7853989 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_strand_basis": "primary_source",
+      "effect_allele_strand_evidence": "NCBI ClinVar NM_020469.4(ABO):c.526C>G (p.Arg176Gly), rs7853989, maps to GRCh38 NC_000009.12:g.133256205G>C. On the reverse-strand ABO transcript, the B-associated coding G is therefore the forward-strand C allele.",
+      "sources": [
+        {
+          "name": "NCBI dbSNP rs7853989",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs7853989",
+          "accessed": "2026-11-29",
+          "evidence_type": "Reference database",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "Used to verify the GRCh38 forward-strand alleles and population frequencies. dbSNP allele presence alone does not establish a clinical blood-group phenotype."
+        },
+        {
+          "name": "NCBI ClinVar ABO variant 1696779",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/1696779/",
+          "accessed": "2026-11-29",
+          "evidence_type": "NCBI variant and haplotype record",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "Identifies NM_020469.4:c.526C>G (p.Arg176Gly) as an ABO*B haplotype component and gives the GRCh38 forward-strand substitution NC_000009.12:g.133256205G>C. This single site is not a blood type call."
+        },
+        {
+          "name": "ISBT Blood Group Database: ABO",
+          "url": "https://blooddatabase.isbtweb.org/system/ABO",
+          "accessed": "2026-11-29",
+          "evidence_type": "International Society of Blood Transfusion allele nomenclature",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Authoritative ABO allele nomenclature; common sequence markers do not cover the full range of ABO alleles or subgroups."
+        },
+        {
+          "name": "HRSA guidance for addressing blood type determination",
+          "url": "https://www.hrsa.gov/optn/professionals/resources/guidance/guidance-for-addressing-blood-type-determination",
+          "accessed": "2026-11-29",
+          "evidence_type": "U.S. Health Resources and Services Administration guidance",
+          "conflict_of_interest": "U.S. Health Resources and Services Administration",
+          "notes": "Supports clinical typing guardrails and the need to interpret DNA-based ABO testing within a validated clinical workflow."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "This component marker cannot determine ABO serotype; validated serology and transfusion-service interpretation are required for clinical use."
+      }
+    },
+    {
+      "rsid": "rs8176743",
+      "gene": "ABO",
+      "variant_name": "ABO exon-7 c.703G>A (B-associated sequence marker)",
+      "effect_allele": "T",
+      "impact": "Common B-associated ABO exon-7 haplotype component",
+      "evidence_tier": "A_clinical_guideline",
+      "interpretation": "On GRCh38 forward-strand data, T corresponds to ABO NM_020469.4:c.703A, the complement of transcript variant c.703G>A (p.Gly235Ser) and one component of the common B-associated haplotype. This single site cannot determine an ABO phenotype; phase, other linked variants, rare subgroups, and clinical serology matter.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "ABO type B or AB from this SNP",
+        "transfusion compatibility",
+        "a disease or thrombotic-risk estimate"
+      ],
+      "confirm_with": [
+        "clinical ABO forward/reverse serology",
+        "blood-bank antibody screen and crossmatch before transfusion",
+        "validated ABO genotyping if serology is discordant"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "This is one component of a multi-variant ABO haplotype. A consumer array does not phase the locus or reliably capture rare A, B, and O subgroups.",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs8176743 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "sources": [
+        {
+          "name": "NCBI dbSNP rs8176743",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs8176743",
+          "accessed": "2026-11-29",
+          "evidence_type": "Reference database",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "Used to verify the GRCh38 forward-strand alleles and population frequencies. dbSNP allele presence alone does not establish a clinical blood-group phenotype."
+        },
+        {
+          "name": "NCBI ClinVar ABO variant 1696781",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/1696781/",
+          "accessed": "2026-11-29",
+          "evidence_type": "NCBI variant and haplotype record",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "Identifies NM_020469.4:c.703G>A (p.Gly235Ser) as an ABO*B haplotype component and gives the GRCh38 forward-strand substitution NC_000009.12:g.133256028C>T. This single site is not a blood type call."
+        },
+        {
+          "name": "ISBT Blood Group Database: ABO",
+          "url": "https://blooddatabase.isbtweb.org/system/ABO",
+          "accessed": "2026-11-29",
+          "evidence_type": "International Society of Blood Transfusion allele nomenclature",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Authoritative ABO allele nomenclature; common sequence markers do not cover the full range of ABO alleles or subgroups."
+        },
+        {
+          "name": "HRSA guidance for addressing blood type determination",
+          "url": "https://www.hrsa.gov/optn/professionals/resources/guidance/guidance-for-addressing-blood-type-determination",
+          "accessed": "2026-11-29",
+          "evidence_type": "U.S. Health Resources and Services Administration guidance",
+          "conflict_of_interest": "U.S. Health Resources and Services Administration",
+          "notes": "Supports clinical typing guardrails and the need to interpret DNA-based ABO testing within a validated clinical workflow."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "This component marker cannot determine ABO serotype; validated serology and transfusion-service interpretation are required for clinical use."
+      }
+    },
+    {
+      "rsid": "rs12075",
+      "gene": "ACKR1",
+      "variant_name": "Duffy FY*A/FY*B coding polymorphism",
+      "effect_allele": "G",
+      "impact": "Forward G encodes the Fy(a)-associated ACKR1 form on a common FY*A haplotype; one SNP does not confirm the red-cell phenotype.",
+      "evidence_tier": "A_clinical_guideline",
+      "interpretation": "ACKR1 rs12075 distinguishes the common FY*A (c.125G; Fy(a)) and FY*B (c.125A; Fy(b)) coding alleles. A single site does not establish the full Duffy phenotype: the red-cell promoter variant rs2814778, rare coding/null variants, and clinical testing also matter.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "full Duffy phenotype from rs12075 alone",
+        "ancestry or race",
+        "transfusion compatibility"
+      ],
+      "confirm_with": [
+        "clinical Duffy antigen typing or validated red-cell genotyping",
+        "blood-bank antibody screen and crossmatch before transfusion"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "The SNP reports one common coding difference only. It does not detect every weak, null, hybrid, or regulatory ACKR1 allele.",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs12075 GRCh38.p14 forward alleles [G,A]; primary ACKR1 nomenclature identifies coding c.125G as FY*A/Fy(a)",
+      "sources": [
+        {
+          "name": "NCBI dbSNP rs12075",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs12075",
+          "accessed": "2026-11-29",
+          "evidence_type": "Reference database",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "Used to verify the GRCh38 forward-strand allele representation. dbSNP allele presence alone does not establish a clinical blood-group phenotype."
+        },
+        {
+          "name": "Molecular basis of the Duffy blood-group system",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28151395/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Peer-reviewed review of blood-group molecular genetics",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Describes ACKR1 rs12075 as the FY*A/FY*B coding polymorphism and rs2814778 as a red-cell expression regulator."
+        },
+        {
+          "name": "NHS Blood and Transplant: red-cell genotyping",
+          "url": "https://www.nhsbt.nhs.uk/ibgrl/services/molecular-diagnostics/red-cell-genotyping/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Accredited transfusion laboratory service",
+          "conflict_of_interest": "UKAS-accredited NHS Blood and Transplant laboratory",
+          "notes": "Describes validated blood-group genotyping for RhD, RhCE, Kell, Duffy, Kidd, MNS, and other systems; clinical decisions should not rest solely on genotyping."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "An array marker covers one common Duffy coding polymorphism, not the full antigen profile used for transfusion decisions."
+      }
+    },
+    {
+      "rsid": "rs2814778",
+      "gene": "ACKR1",
+      "variant_name": "Duffy-null red-cell promoter variant",
+      "effect_allele": "C",
+      "impact": "Homozygous C can silence red-cell Duffy expression, lower average neutrophil counts, and reduce P. vivax malaria susceptibility",
+      "evidence_tier": "A_clinical_guideline",
+      "interpretation": "ACKR1 rs2814778 C is the promoter variant associated with reduced ACKR1/Duffy expression on red blood cells. The common Duffy-null phenotype usually involves homozygous promoter C; this phenotype is associated with lower average neutrophil counts and reduced susceptibility to Plasmodium vivax malaria. Duffy-negative infections have been documented in some regions, so this is not immunity. Studies have not found a corresponding general increase in bacterial or viral infection outcomes. A single C allele does not establish the Duffy-null phenotype, diagnose neutropenia, or set a person's safe blood-count range.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "neutropenia or another blood disorder diagnosis",
+        "Duffy-null phenotype from a single C allele",
+        "African, Middle Eastern, or other ancestry/race",
+        "immunity to malaria or other infection",
+        "increased infection risk",
+        "a personal CBC reference range"
+      ],
+      "confirm_with": [
+        "CBC with differential and the person's prior counts if low neutrophils are a concern",
+        "clinical Duffy phenotype or validated red-cell genotyping",
+        "clinician review before changing medication or blood-count thresholds"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Array coverage is not a Duffy typing assay. Other ACKR1 null variants exist; genotype does not replace symptoms, serial blood counts, medication review, or laboratory reference ranges.",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2814778 GRCh38.p14 forward alleles [T,C]; forward C is the primary-source promoter variant c.-67T>C",
+      "sources": [
+        {
+          "name": "NCBI dbSNP rs2814778",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs2814778",
+          "accessed": "2026-11-29",
+          "evidence_type": "Reference database",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "Used to verify the GRCh38 forward-strand allele representation. dbSNP allele presence alone does not establish a clinical blood-group phenotype."
+        },
+        {
+          "name": "Molecular basis of the Duffy blood-group system",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28151395/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Peer-reviewed review of blood-group molecular genetics",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Describes ACKR1 rs12075 as the FY*A/FY*B coding polymorphism and rs2814778 as a red-cell expression regulator."
+        },
+        {
+          "name": "Characterization of the phenotypic consequences of the Duffy-null genotype",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39825822/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Peer-reviewed multi-cohort study",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Reports reproducible association with lower white-cell/neutrophil counts, no reproducible disease outcomes in its analyses, and that race is not an accurate proxy for Duffy-null status."
+        },
+        {
+          "name": "The Duffy-null genotype and risk of infection",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32959868/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Peer-reviewed population study",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Found lower neutrophil counts without increased bacterial or viral infection risk in the studied cohorts; does not set an individual clinical reference range."
+        },
+        {
+          "name": "Duffy-null variant and practical implications for patient care: a scoping review",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41263834/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Peer-reviewed scoping review",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Summarizes the association of Duffy-null status with resistance to P. vivax malaria while noting documented Duffy-negative infections and limited evidence for using this finding in routine clinical care."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "monitoring_context",
+        "basis": "If a low neutrophil count is observed, clinicians may consider ACKR1/Duffy status alongside serial CBCs and the full clinical picture; genotype alone does not change care."
+      }
+    },
+    {
+      "rsid": "rs8176058",
+      "gene": "KEL",
+      "variant_name": "Kell K/k coding polymorphism (KEL:1/KEL:2)",
+      "effect_allele": "A",
+      "impact": "Forward A corresponds to KEL c.578T and the common K-positive sequence allele",
+      "evidence_tier": "A_clinical_guideline",
+      "interpretation": "KEL rs8176058 c.578C>T (p.Thr193Met) distinguishes the common KEL:1 (K) and KEL:2 (k) sequence alleles. A is the GRCh38 forward base corresponding to coding c.578T. Weak, null, and other Kell variants are not captured by this single SNP.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "a complete Kell antigen profile",
+        "transfusion compatibility",
+        "absence of other clinically significant Kell antibodies"
+      ],
+      "confirm_with": [
+        "clinical Kell antigen typing or validated red-cell genotyping",
+        "blood-bank antibody screen and crossmatch before transfusion",
+        "transfusion-service review if pregnant or previously transfused"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "The gene is on the reverse strand, so coding c.578T is forward A. A SNP array cannot detect all weak, null, or rare Kell alleles or a clinically significant antibody.",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs8176058 GRCh38.p14 forward alleles [G,A]; ISBT KEL nomenclature maps forward A (coding c.578T) to KEL:1/K antigen",
+      "sources": [
+        {
+          "name": "NCBI dbSNP rs8176058",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs8176058",
+          "accessed": "2026-11-29",
+          "evidence_type": "Reference database",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "Used to verify the GRCh38 forward-strand allele representation. dbSNP allele presence alone does not establish a clinical blood-group phenotype."
+        },
+        {
+          "name": "ISBT Blood Group Database: Kell (KEL)",
+          "url": "https://blooddatabase.isbtweb.org/system/KEL",
+          "accessed": "2026-11-29",
+          "evidence_type": "International Society of Blood Transfusion allele nomenclature",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Lists rs8176058 and the KEL:1 (K) versus KEL:2 (k) sequence difference; weak and null alleles are outside a single SNP."
+        },
+        {
+          "name": "NHS Blood and Transplant: red-cell genotyping",
+          "url": "https://www.nhsbt.nhs.uk/ibgrl/services/molecular-diagnostics/red-cell-genotyping/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Accredited transfusion laboratory service",
+          "conflict_of_interest": "UKAS-accredited NHS Blood and Transplant laboratory",
+          "notes": "Describes validated blood-group genotyping for RhD, RhCE, Kell, Duffy, Kidd, MNS, and other systems; clinical decisions should not rest solely on genotyping."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "K antigen status can matter in transfusion and pregnancy care, but an array genotype is not a validated clinical antigen or antibody result."
+      }
+    },
+    {
+      "rsid": "rs1058396",
+      "gene": "SLC14A1",
+      "variant_name": "Kidd Jk(a)/Jk(b) coding polymorphism",
+      "effect_allele": "G",
+      "impact": "G is the common coding allele associated with Jk(a); A encodes the Jk(b) difference",
+      "evidence_tier": "A_clinical_guideline",
+      "interpretation": "SLC14A1 rs1058396 c.838G>A distinguishes common JK*01/Jk(a) and JK*02/Jk(b) coding alleles. Weak and null Kidd variants also occur, and a single SNP does not establish the full Kidd phenotype or compatibility.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "complete Kidd antigen profile",
+        "transfusion compatibility",
+        "absence of clinically significant Kidd antibodies"
+      ],
+      "confirm_with": [
+        "clinical Kidd antigen typing or validated red-cell genotyping",
+        "blood-bank antibody screen and crossmatch before transfusion"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "A common antigen-defining SNP does not capture all weak/null alleles, altered expression, or antibodies. Kidd antibodies can be clinically important in delayed transfusion reactions.",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1058396 GRCh38.p14 forward alleles [G,A]; ISBT JK nomenclature identifies c.838G as JK*01/Jk(a) and c.838G>A as JK*02/Jk(b)",
+      "sources": [
+        {
+          "name": "NCBI dbSNP rs1058396",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs1058396",
+          "accessed": "2026-11-29",
+          "evidence_type": "Reference database",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "Used to verify the GRCh38 forward-strand allele representation. dbSNP allele presence alone does not establish a clinical blood-group phenotype."
+        },
+        {
+          "name": "ISBT Kidd blood-group alleles v8.3",
+          "url": "https://www.isbtweb.org/static/a007c28a-ca27-4ada-91ff98d66aab440a/63424276-a674-42cc-8653d2d065375f26/ISBT009JK.pdf",
+          "accessed": "2026-11-29",
+          "evidence_type": "International Society of Blood Transfusion allele nomenclature",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Lists c.838G as JK*01/Jk(a+) and rs1058396 c.838G>A as JK*02/Jk(b+); null and weak alleles also exist."
+        },
+        {
+          "name": "NHS Blood and Transplant: red-cell genotyping",
+          "url": "https://www.nhsbt.nhs.uk/ibgrl/services/molecular-diagnostics/red-cell-genotyping/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Accredited transfusion laboratory service",
+          "conflict_of_interest": "UKAS-accredited NHS Blood and Transplant laboratory",
+          "notes": "Describes validated blood-group genotyping for RhD, RhCE, Kell, Duffy, Kidd, MNS, and other systems; clinical decisions should not rest solely on genotyping."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "Kidd antigen and antibody results used for transfusion decisions require validated laboratory testing, not a consumer-array call."
+      }
+    },
+    {
+      "rsid": "rs7683365",
+      "gene": "GYPB",
+      "variant_name": "MNS S/s antigen-associated coding polymorphism",
+      "effect_allele": "A",
+      "impact": "Forward A corresponds to GYPB c.143T, associated with the S antigen sequence",
+      "evidence_tier": "A_clinical_guideline",
+      "interpretation": "GYPB rs7683365 is the common c.143C>T S/s polymorphism. The coding T allele corresponds to forward-strand A. It is a single MNS antigen component; glycophorin gene rearrangements, probe interference, weak expression, and other MNS variants require validated blood-group testing.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "complete MNS profile",
+        "transfusion compatibility",
+        "absence of other clinically significant red-cell antibodies"
+      ],
+      "confirm_with": [
+        "clinical S/s antigen typing or validated extended red-cell genotyping",
+        "blood-bank antibody screen and crossmatch before transfusion"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "GYP genes are homologous and structurally variable. Assay-specific probe interference can cause indeterminate calls; one SNP cannot type the MNS system.",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7683365 GRCh38.p14 forward alleles [G,A]; primary GYPB nomenclature maps forward A to coding c.143T and the S-associated sequence",
+      "sources": [
+        {
+          "name": "NCBI dbSNP rs7683365",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs7683365",
+          "accessed": "2026-11-29",
+          "evidence_type": "Reference database",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "Used to verify the GRCh38 forward-strand allele representation. dbSNP allele presence alone does not establish a clinical blood-group phenotype."
+        },
+        {
+          "name": "ISBT MNS blood-group alleles",
+          "url": "https://www.isbtweb.org/static/05b604ff-2571-4b22-a62191a1c1b04e1a/002MNSAlleles.pdf",
+          "accessed": "2026-11-29",
+          "evidence_type": "International Society of Blood Transfusion allele nomenclature",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Lists GYPB rs7683365 c.143C>T as the S/s antigen polymorphism; glycophorin gene rearrangements and other variants are not represented by this SNP."
+        },
+        {
+          "name": "GYPB rs7683365 and an indeterminate blood-group array call",
+          "url": "https://www.bloodtransfusion.it/bt/article/view/807",
+          "accessed": "2026-11-29",
+          "evidence_type": "Peer-reviewed transfusion-medicine case report",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Shows that probe-region variation can cause an indeterminate blood-group-array call despite the expected rs7683365 sequence, illustrating assay-specific limitations."
+        },
+        {
+          "name": "NHS Blood and Transplant: red-cell genotyping",
+          "url": "https://www.nhsbt.nhs.uk/ibgrl/services/molecular-diagnostics/red-cell-genotyping/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Accredited transfusion laboratory service",
+          "conflict_of_interest": "UKAS-accredited NHS Blood and Transplant laboratory",
+          "notes": "Describes validated blood-group genotyping for RhD, RhCE, Kell, Duffy, Kidd, MNS, and other systems; clinical decisions should not rest solely on genotyping."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "A single GYPB SNP does not provide a validated MNS antigen profile for transfusion selection."
+      }
+    },
+    {
+      "rsid": "rs7682260",
+      "gene": "GYPA",
+      "variant_name": "MNS M/N-associated c.59 sequence component",
+      "effect_allele": "A",
+      "impact": "Forward A corresponds to an N-associated GYPA coding component; this one site does not establish M/N antigen status.",
+      "evidence_tier": "A_clinical_guideline",
+      "interpretation": "GYPA rs7682260 is the c.59C>T (p.Ser20Leu) coding difference listed in ISBT MNS allele nomenclature. GYPA is on the reverse genomic strand, so GRCh38 forward A corresponds to coding c.59T, an N-associated sequence component. This one site does not establish M or N antigen status: the allele pattern, other linked sequence, glycophorin rearrangements, and clinical typing matter.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "M-positive or N-positive phenotype from this SNP alone",
+        "transfusion compatibility",
+        "absence of other clinically significant red-cell antibodies"
+      ],
+      "confirm_with": [
+        "clinical M/N antigen typing or validated extended red-cell genotyping",
+        "blood-bank antibody screen and crossmatch before transfusion"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "GYPA is highly homologous to neighboring glycophorin genes and the region has structural variation. A consumer-array call at one site does not resolve the GYPA allele or M/N phenotype.",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7682260 GRCh38.p14 forward alleles [A,G]; AABB's 2024 public-comment draft maps GYPA:c.59C>T to GRCh38 4:g.144120567G>A, so forward A is the coding change; ISBT lists the site in the relevant MNS allele definitions.",
+      "sources": [
+        {
+          "name": "NCBI dbSNP rs7682260",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs7682260",
+          "accessed": "2026-11-29",
+          "evidence_type": "Reference database",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "Used to verify the GRCh38.p14 forward-strand representation and common allele set [A,G]. dbSNP sequence data do not establish a blood-group phenotype."
+        },
+        {
+          "name": "ISBT MNS blood-group alleles",
+          "url": "https://www.isbtweb.org/static/05b604ff-2571-4b22-a62191a1c1b04e1a/3da8b868-bf1a-4099-aa0c4201b10efd73/002MNSAlleles.pdf",
+          "accessed": "2026-11-29",
+          "evidence_type": "International Society of Blood Transfusion allele nomenclature",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Lists GYPA*02/N-associated c.59C>T and rs7682260. The marker is one coding component; it does not type the complete antigen pattern."
+        },
+        {
+          "name": "NHS Blood and Transplant: red-cell genotyping",
+          "url": "https://www.nhsbt.nhs.uk/ibgrl/services/molecular-diagnostics/red-cell-genotyping/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Accredited transfusion laboratory service",
+          "conflict_of_interest": "UKAS-accredited NHS Blood and Transplant laboratory",
+          "notes": "Describes validated molecular red-cell typing including MNS; clinical blood-group results require a validated assay and transfusion-service interpretation."
+        },
+        {
+          "name": "AABB proposed 7th edition table for MNS molecular testing (public-comment draft)",
+          "url": "https://www.aabb.org/docs/default-source/default-document-library/standards/proposed-7th-edition-of-standards-for-molecular-testing-for-red-cell-platelet-and-neutrophil-antigens.pdf",
+          "accessed": "2026-11-29",
+          "evidence_type": "Professional molecular-testing standard proposal",
+          "conflict_of_interest": "AABB standards document; public-comment draft",
+          "notes": "The 2024 public-comment table maps GYPA:c.59C>T to 4:g.144120567G>A; this is used only to anchor coding-to-genomic strand. The forward allele is cross-checked against NCBI dbSNP, and ISBT supplies the allele nomenclature. The draft is not treated as the current clinical testing standard."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "M/N antigen status can matter in selected transfusion settings, but a single consumer-array sequence component is not a validated phenotype."
+      }
+    },
+    {
+      "rsid": "rs7687256",
+      "gene": "GYPA",
+      "variant_name": "MNS M/N allele-associated c.71 sequence component",
+      "effect_allele": "T",
+      "impact": "One GYPA sequence component shared by common N and M^c alleles",
+      "evidence_tier": "A_clinical_guideline",
+      "interpretation": "ISBT lists the same sequence variant in both GYPA*02/N and GYPA*08/M^c alleles, so this site is not N-specific. A single consumer-array marker cannot determine the complete MNS antigen phenotype.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "M-positive or N-positive phenotype from this SNP alone",
+        "transfusion compatibility",
+        "absence of other clinically significant red-cell antibodies"
+      ],
+      "confirm_with": [
+        "clinical M/N antigen typing or validated extended red-cell genotyping",
+        "blood-bank antibody screen and crossmatch before transfusion"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "GYPA is highly homologous to neighboring glycophorin genes and the region has structural variation. This one site does not establish a GYPA haplotype or antigen expression.",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7687256 GRCh38.p14 forward alleles [T,C]; AABB's 2024 public-comment draft maps GYPA:c.71G>A to GRCh38 4:g.144120555C>T, so forward T is the coding change; ISBT lists the site in the relevant MNS allele definitions.",
+      "sources": [
+        {
+          "name": "NCBI dbSNP rs7687256",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs7687256",
+          "accessed": "2026-11-29",
+          "evidence_type": "Reference database",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "Used to verify the GRCh38.p14 forward-strand representation and common allele set [T,C]. dbSNP sequence data do not establish a blood-group phenotype."
+        },
+        {
+          "name": "ISBT MNS blood-group alleles",
+          "url": "https://www.isbtweb.org/static/05b604ff-2571-4b22-a62191a1c1b04e1a/3da8b868-bf1a-4099-aa0c4201b10efd73/002MNSAlleles.pdf",
+          "accessed": "2026-11-29",
+          "evidence_type": "International Society of Blood Transfusion allele nomenclature",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Lists rs7687256/c.71G>A in both GYPA*02/N and GYPA*08/M^c; the site is not N-specific. The nearby c.72T>G is synonymous. These are allele components, not a standalone M/N phenotype test."
+        },
+        {
+          "name": "NHS Blood and Transplant: red-cell genotyping",
+          "url": "https://www.nhsbt.nhs.uk/ibgrl/services/molecular-diagnostics/red-cell-genotyping/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Accredited transfusion laboratory service",
+          "conflict_of_interest": "UKAS-accredited NHS Blood and Transplant laboratory",
+          "notes": "Describes validated molecular red-cell typing including MNS; clinical blood-group results require a validated assay and transfusion-service interpretation."
+        },
+        {
+          "name": "AABB proposed 7th edition table for MNS molecular testing (public-comment draft)",
+          "url": "https://www.aabb.org/docs/default-source/default-document-library/standards/proposed-7th-edition-of-standards-for-molecular-testing-for-red-cell-platelet-and-neutrophil-antigens.pdf",
+          "accessed": "2026-11-29",
+          "evidence_type": "Professional molecular-testing standard proposal",
+          "conflict_of_interest": "AABB standards document; public-comment draft",
+          "notes": "The 2024 public-comment table maps GYPA:c.71G>A to 4:g.144120555C>T; this is used only to anchor coding-to-genomic strand. The forward allele is cross-checked against NCBI dbSNP, and ISBT supplies the allele nomenclature. The draft is not treated as the current clinical testing standard."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "M/N antigen status can matter in selected transfusion settings, but a single consumer-array sequence component is not a validated phenotype."
+      }
+    },
+    {
+      "rsid": "rs7658293",
+      "gene": "GYPA",
+      "variant_name": "MNS GYPA c.72 synonymous M/N-allele sequence component",
+      "effect_allele": "C",
+      "impact": "One synonymous GYPA sequence component in listed M/N-family allele definitions",
+      "evidence_tier": "A_clinical_guideline",
+      "interpretation": "ISBT MNS allele nomenclature lists rs7658293 at the synonymous c.72 site in GYPA*02/N and GYPA*08/Mc definitions. Current NCBI RefSeq NM_002099.8 annotates c.72G as the reference base, which maps to GRCh38 forward C; the ISBT table uses a different sequence reference for the c.72T>G notation. dbSNP represents this as a multi-allelic locus. This is a haplotype clue only: it does not establish M, N, or Mc antigen expression or transfusion compatibility. Glycophorin structural variation and complete allele typing matter.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "M-positive, N-positive, or Mc-positive antigen phenotype from this site alone",
+        "transfusion compatibility",
+        "absence of other clinically significant red-cell antibodies"
+      ],
+      "confirm_with": [
+        "clinical M/N antigen typing or validated extended red-cell genotyping",
+        "blood-bank antibody screen and crossmatch before transfusion"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "GYPA is highly homologous to neighboring glycophorin genes and the region has structural variation. This multi-allelic synonymous site is only one MNS haplotype component and does not resolve antigen expression or clinical phenotype.",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7658293 GRCh38.p14 common forward alleles [C,A] (global frequency >= 0.001); current NCBI RefSeq NM_002099.8:c.72G maps to forward C, and ISBT lists the c.72 site in GYPA*02/N and GYPA*08/Mc definitions.",
+      "sources": [
+        {
+          "name": "NCBI dbSNP rs7658293",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs7658293",
+          "accessed": "2026-11-29",
+          "evidence_type": "Reference database",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "NCBI Variation data map the current NM_002099.8:c.72G reference to GRCh38 forward C at NC_000004.12:g.144120554 and list multiple alleles; the common forward allele set used here is [C,A]."
+        },
+        {
+          "name": "ISBT MNS blood-group alleles, version 5.7",
+          "url": "https://www.isbtweb.org/static/05b604ff-2571-4b22-a62191a1c1b04e1a/3da8b868-bf1a-4099-aa0c4201b10efd73/002MNSAlleles.pdf",
+          "accessed": "2026-11-29",
+          "evidence_type": "International Society of Blood Transfusion allele nomenclature",
+          "conflict_of_interest": "Maintained by the ISBT Working Party on Red Cell Immunogenetics and Blood Group Terminology",
+          "notes": "Lists rs7658293 at the synonymous c.72 site in GYPA*02/N and GYPA*08/Mc alleles. Its transcript sequence reference differs from the current NCBI NM_002099.8 notation; the marker is retained only as a context component."
+        },
+        {
+          "name": "NHS Blood and Transplant: red-cell genotyping",
+          "url": "https://www.nhsbt.nhs.uk/ibgrl/services/molecular-diagnostics/red-cell-genotyping/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Accredited transfusion laboratory service",
+          "conflict_of_interest": "UKAS-accredited NHS Blood and Transplant laboratory",
+          "notes": "Supports validated MNS genotyping and the need for clinical interpretation rather than a consumer-array antigen call."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "MNS antigen status may matter in selected transfusion contexts, but this synonymous component is not a validated antigen phenotype or compatibility result."
+      }
+    },
+    {
+      "rsid": "rs609320",
+      "gene": "RHCE",
+      "variant_name": "Rh E/e-associated c.676 coding polymorphism",
+      "effect_allele": "G",
+      "impact": "One RHCE E-associated coding-sequence component",
+      "evidence_tier": "A_clinical_guideline",
+      "interpretation": "At the reverse-strand RHCE gene, forward G corresponds to coding c.676C (Pro226), the sequence associated with the common E antigen; forward C corresponds to c.676G (Ala226), the sequence associated with e antigen. This single site cannot determine a complete Rh phenotype or transfusion compatibility.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "E-positive or e-positive antigen phenotype from rs609320 alone",
+        "RhD status",
+        "a complete RhCE antigen profile",
+        "transfusion compatibility"
+      ],
+      "confirm_with": [
+        "clinical E/e antigen typing or validated RHCE genotyping",
+        "transfusion-service review for weak/partial or discrepant Rh results",
+        "blood-bank antibody screen and crossmatch before transfusion"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "The C/G alleles are palindromic and require explicit strand evidence. RHD and RHCE are highly homologous, and the locus can be affected by copy-number, hybrid, weak, or partial alleles. A consumer array may not assay this site or distinguish all relevant structures.",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs609320 GRCh38.p14 forward alleles [C,G]; AABB molecular-testing standards map genomic 1:25390874 C>G to RHCE c.676G>C; ISBT identifies c.676C in RHCE*cE (E-associated).",
+      "effect_allele_strand_basis": "primary_source",
+      "effect_allele_strand_evidence": "AABB maps GRCh38 1:25390874 C>G at rs609320 to RHCE:c.676G>C; ISBT RHCE allele nomenclature identifies the c.676C (Pro226) sequence in RHCE*03/cE (E-associated), while c.676G is the common ce/e sequence. The dbSNP C/G pair is palindromic, so orientation is anchored to the genomic-to-cDNA mapping.",
+      "sources": [
+        {
+          "name": "NCBI dbSNP rs609320",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs609320",
+          "accessed": "2026-11-29",
+          "evidence_type": "Reference database",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "Used to verify the GRCh38.p14 forward-strand representation and common allele set [C,G]. dbSNP sequence data do not establish a blood-group phenotype."
+        },
+        {
+          "name": "ISBT RHCE blood-group alleles",
+          "url": "https://www.isbtweb.org/static/9c8606b3-5a63-4ff7-89ac523e33366dd1/ISBT004.pdf",
+          "accessed": "2026-11-29",
+          "evidence_type": "International Society of Blood Transfusion allele nomenclature",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Lists RHCE*03/cE with c.676G>C (p.Ala226Pro) and identifies E-associated allele nomenclature; other RHCE variants and structural alleles are outside this single SNP."
+        },
+        {
+          "name": "AABB proposed 7th edition table for molecular red-cell antigen testing",
+          "url": "https://www.aabb.org/docs/default-source/default-document-library/standards/proposed-7th-edition-of-standards-for-molecular-testing-for-red-cell-platelet-and-neutrophil-antigens.pdf",
+          "accessed": "2026-11-29",
+          "evidence_type": "Professional molecular-testing standard proposal",
+          "conflict_of_interest": "AABB standards document; public-comment draft",
+          "notes": "The May–July 2024 public-comment draft maps RHCE:c.676G>C and rs609320 to GRCh38 1:g.25390874C>G and the e/E polymorphism. Used only to verify this locus orientation; it is not treated as the current clinical standard."
+        },
+        {
+          "name": "AABB Standards for Molecular Testing for Red Cell, Platelet, and Neutrophil Antigens (7th edition)",
+          "url": "https://www.aabb.org/standards-accreditation/standards/molecular-testing-for-red-cell-platelet-and-neutrophil-antigens",
+          "accessed": "2026-11-29",
+          "evidence_type": "Professional molecular-testing standard",
+          "conflict_of_interest": "Association for the Advancement of Blood & Biotherapies (AABB) standards program",
+          "notes": "The 7th edition is the current edition in November 2026 and took effect January 1, 2025; the 8th edition takes effect January 1, 2027. This source establishes the clinical laboratory standards context, not validation of a consumer-array marker."
+        },
+        {
+          "name": "NHS Blood and Transplant: red-cell genotyping",
+          "url": "https://www.nhsbt.nhs.uk/ibgrl/services/molecular-diagnostics/red-cell-genotyping/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Accredited transfusion laboratory service",
+          "conflict_of_interest": "UKAS-accredited NHS Blood and Transplant laboratory",
+          "notes": "Provides accredited red-cell genotyping and notes that clinical red-cell decisions require validated testing; a consumer SNP is not a substitute for RhCE serology/genotyping."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "E/e antigen status may be clinically relevant, but one consumer-array site is not validated RhCE typing and cannot guide transfusion decisions."
+      }
+    },
+    {
+      "rsid": "rs676785",
+      "gene": "RHCE",
+      "variant_name": "RHCE C/c-associated c.307 sequence site (not evaluated)",
+      "effect_allele": "A",
+      "impact": "Known RHCE C/c-associated sequence locus; not scored by this app",
+      "evidence_tier": "A_clinical_guideline",
+      "interpretation": "NCBI current RefSeq NM_020485.8 annotates rs676785 as RHCE c.307C>T (p.Pro103Ser), mapping to GRCh38 forward g.25408711G>A. A 2024 transfusion-medicine study used c.307/rs676785 to distinguish RHCE*c from RHCE*C during gene-specific haplotype sequencing. This pack lists the locus for transparency but leaves it not evaluated because the available dbSNP population-frequency annotation does not produce a usable common forward-allele set under the app scoring rules. A consumer-array call also cannot resolve RHD/RHCE homology, copy number, hybrid alleles, or full antigen expression. Use validated clinical testing.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "C-positive or c-positive antigen phenotype from rs676785 alone",
+        "RhD status",
+        "a complete RhCE antigen profile",
+        "transfusion compatibility"
+      ],
+      "confirm_with": [
+        "clinical C/c antigen typing or validated variant-aware RHCE genotyping",
+        "transfusion-service review for weak, partial, or discrepant Rh results",
+        "blood-bank antibody screen and crossmatch before transfusion"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "This site is intentionally not scored because no frequency-verified expected_plus_alleles set is available under the app rules. RHD and RHCE homology, copy-number changes, hybrid alleles, and haplotypes require validated blood-group testing; a single consumer-array genotype cannot establish C/c antigen expression.",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI current RefSeq NM_020485.8:c.307C>T and GRCh38 NC_000001.11:g.25408711G>A; the 2024 RHCE haplotype study identifies c.307T with RHCE*C and c.307C with RHCE*c. Effect orientation is documented, but no scoreable common allele set is available.",
+      "sources": [
+        {
+          "name": "NCBI dbSNP rs676785",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs676785",
+          "accessed": "2026-11-29",
+          "evidence_type": "Reference database",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "NCBI Variation maps the locus to GRCh38 NC_000001.11:g.25408711G>A and NM_020485.8:c.307C>T. The preferred database frequency representation does not yield an allele set meeting the app’s minimum-frequency gate, so this marker is not evaluated."
+        },
+        {
+          "name": "Resolution of RHCE Haplotype Ambiguities in Transfusion Settings",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11172784/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Peer-reviewed transfusion-medicine study",
+          "conflict_of_interest": "The authors declare no conflicts of interest",
+          "notes": "Table 3 identifies rs676785 at c.307 as a discriminator between RHCE*c and RHCE*C in gene-specific haplotype sequencing. The study emphasizes complete RHCE haplotype analysis for ambiguous clinical cases; it does not validate consumer-array typing."
+        },
+        {
+          "name": "NHS Blood and Transplant: red-cell genotyping",
+          "url": "https://www.nhsbt.nhs.uk/ibgrl/services/molecular-diagnostics/red-cell-genotyping/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Accredited transfusion laboratory service",
+          "conflict_of_interest": "UKAS-accredited NHS Blood and Transplant laboratory",
+          "notes": "Supports validated RhCE genotyping and clinical transfusion-service interpretation."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "C/c status is a clinical blood-group result; this consumer-array locus is explicitly not evaluated and must not guide transfusion decisions."
+      }
+    },
+    {
+      "rsid": "rs1053878",
+      "gene": "ABO",
+      "variant_name": "ABO A2-associated c.467 sequence component",
+      "effect_allele": "A",
+      "impact": "One ABO sequence component included in several A2-associated alleles",
+      "evidence_tier": "A_clinical_guideline",
+      "interpretation": "ABO rs1053878 is the c.467C>T (p.Pro156Leu) sequence change included in several A2-associated ABO alleles. On the reverse-strand ABO gene, GRCh38 forward A corresponds to coding c.467T. This change also occurs in A1.02 and other ABO subgroup alleles, so it is not specific to A2 and cannot establish A1/A2 or ABO type. The additional defining variants, allele phase, rare subgroups, and clinical serology matter.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "A2 phenotype from rs1053878 alone",
+        "A, B, AB, or O blood type from this single site",
+        "transfusion compatibility"
+      ],
+      "confirm_with": [
+        "clinical ABO forward/reverse serology",
+        "validated ABO sequencing or genotyping when clinically indicated",
+        "blood-bank antibody screen and crossmatch before transfusion"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "ABO alleles are haplotypes. c.467C>T is not A2-specific and does not resolve the c.1061delC frameshift, other A2/A1 subgroup variants, phase, or red-cell antigen expression.",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1053878 GRCh38.p14 forward alleles [G,A]; current ISBT ABO nomenclature maps c.467C>T to GRCh38 chr9:133256264G>A. Forward A is the c.467T allele found in several A2-associated variants, but is not A2-specific.",
+      "sources": [
+        {
+          "name": "NCBI dbSNP rs1053878",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs1053878",
+          "accessed": "2026-11-29",
+          "evidence_type": "Reference database",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "Used to verify GRCh38 forward alleles [G,A]. dbSNP sequence data do not establish an ABO phenotype."
+        },
+        {
+          "name": "ISBT Blood Group Database: ABO",
+          "url": "https://blooddatabase.isbtweb.org/system/ABO",
+          "accessed": "2026-11-29",
+          "evidence_type": "International Society of Blood Transfusion allele nomenclature",
+          "conflict_of_interest": "Maintained by the ISBT Working Party on Red Cell Immunogenetics and Blood Group Terminology",
+          "notes": "Current ABO allele nomenclature lists c.467C>T (p.Pro156Leu; rs1053878) in ABO*A2.01, A2.05, and other subgroup alleles; it is not unique to A2."
+        },
+        {
+          "name": "Polymorphisms at the ABO locus in subgroup A individuals",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8623129/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Peer-reviewed blood-group variant study",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Reports that c.467C>T is not restricted to A2 and cis-AB individuals and occurs in some other A subgroups."
+        },
+        {
+          "name": "Characterisation of ABO blood-group phenotypes using third-generation sequencing",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12192586/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Peer-reviewed molecular blood-group study",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Demonstrates why phenotype assignment uses combinations of ABO variants and sequencing rather than one marker."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "ABO subgroup sequences can matter in serologic discrepancies, but this non-specific single consumer-array marker cannot type ABO."
+      }
+    },
+    {
+      "rsid": "rs41302905",
+      "gene": "ABO",
+      "variant_name": "ABO O2-associated c.802 sequence component",
+      "effect_allele": "T",
+      "impact": "One O2-associated ABO coding-sequence component",
+      "evidence_tier": "A_clinical_guideline",
+      "interpretation": "ABO rs41302905 is the c.802G>A (p.Gly268Arg) missense variant associated with the O2 allele. ABO is on the reverse genomic strand, so GRCh38 forward T corresponds to coding c.802A. This is one O2-associated sequence component, not a complete O2, A, B, AB, or O serotype call: other ABO alleles, phase, population frequency, subgroups, and clinical serology matter. The O2-associated allele is uncommon and varies substantially across populations.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "O2 allele or O phenotype from rs41302905 alone",
+        "A, B, AB, or O blood type from this single site",
+        "transfusion compatibility"
+      ],
+      "confirm_with": [
+        "clinical ABO forward/reverse serology",
+        "validated ABO sequencing or genotyping when clinically indicated",
+        "blood-bank antibody screen and crossmatch before transfusion"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "A single SNP cannot resolve ABO haplotypes or rare alleles. The O2-associated allele is population-variable and may be absent from a given consumer array; missing data are not evidence of absence.",
+      "clinical_confirmation_required": true,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs41302905 GRCh38.p14 forward alleles [C,T]; current ISBT ABO nomenclature maps c.802G>A (p.Gly268Arg) to GRCh38 chr9:133255929C>T. Forward T is the O2-associated coding c.802A allele.",
+      "sources": [
+        {
+          "name": "NCBI dbSNP rs41302905",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs41302905",
+          "accessed": "2026-11-29",
+          "evidence_type": "Reference database",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "Used to verify GRCh38 forward alleles [C,T] and reference placement. dbSNP allele presence alone does not type ABO."
+        },
+        {
+          "name": "ISBT Blood Group Database: ABO",
+          "url": "https://blooddatabase.isbtweb.org/system/ABO",
+          "accessed": "2026-11-29",
+          "evidence_type": "International Society of Blood Transfusion allele nomenclature",
+          "conflict_of_interest": "Maintained by the ISBT Working Party on Red Cell Immunogenetics and Blood Group Terminology",
+          "notes": "Current ABO allele nomenclature describes ABO subgroup variation; c.802G>A/rs41302905 is used as an O2-associated component in molecular blood-group literature."
+        },
+        {
+          "name": "Characterisation of ABO blood-group phenotypes using third-generation sequencing",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12192586/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Peer-reviewed molecular blood-group study",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Identifies c.802G>A (rs41302905) as an O2-associated missense change and discusses multivariant ABO phenotype assignment."
+        },
+        {
+          "name": "Population-specific ABO haplotypes reveal distinct venous thromboembolism risk in East Asians",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12796525/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Peer-reviewed population-specific genetic study",
+          "conflict_of_interest": "Public clinical or academic resource; no commercial product claim",
+          "notes": "Reports very low rs41302905-T frequency in one East Asian cohort, underscoring that frequency varies by ancestry and should not be generalized across populations."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "O2-associated coding variation may help characterize ABO alleles in validated genotyping, but a single consumer-array site cannot type blood."
+      }
+    },
+    {
+      "rsid": "rs56392308",
+      "gene": "ABO",
+      "variant_name": "ABO c.1061delC (A2-associated frameshift)",
+      "effect_allele": "delC",
+      "impact": "An A2-associated ABO deletion component; not evaluated by the SNP engine",
+      "evidence_tier": "A_clinical_guideline",
+      "interpretation": "ABO rs56392308 is the c.1061delC frameshift found in ABO*A2.01 and additional A2-associated alleles. It is an indel and is not evaluated by the app's SNP allele-count engine. Even a supported indel call would be one allele component, not an A2 phenotype or complete ABO type; other A2 variants, phase, rare subgroups, and clinical serology matter.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "A2 phenotype from this indel alone",
+        "A, B, AB, or O blood type from this indel alone",
+        "transfusion compatibility"
+      ],
+      "confirm_with": [
+        "clinical ABO forward/reverse serology",
+        "validated ABO sequencing or genotyping when clinically indicated",
+        "blood-bank antibody screen and crossmatch before transfusion"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "This c.1061delC indel is not scored by the SNP engine. Consumer arrays may omit it or encode it incompatibly; additional ABO sequence, haplotype phase, and serology are needed.",
+      "clinical_confirmation_required": true,
+      "variant_type": "indel",
+      "source_build": "GRCh38",
+      "sources": [
+        {
+          "name": "NCBI dbSNP rs56392308",
+          "url": "https://www.ncbi.nlm.nih.gov/snp/rs56392308",
+          "accessed": "2026-11-29",
+          "evidence_type": "Reference database",
+          "conflict_of_interest": "U.S. National Library of Medicine reference database",
+          "notes": "Used to identify the rsID and indel representation. This app does not score the indel."
+        },
+        {
+          "name": "ISBT Blood Group Database: ABO",
+          "url": "https://blooddatabase.isbtweb.org/system/ABO",
+          "accessed": "2026-11-29",
+          "evidence_type": "International Society of Blood Transfusion allele nomenclature",
+          "conflict_of_interest": "Maintained by the ISBT Working Party on Red Cell Immunogenetics and Blood Group Terminology",
+          "notes": "Current ABO allele nomenclature lists c.1061delC/rs56392308 in ABO*A2.01 and A2.06; other A2-associated variants exist."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "ABO subgroup determination requires validated blood-bank serology and, in selected cases, complete molecular testing."
+      }
+    },
+    {
+      "rsid": "PANEL_RHD_STRUCTURAL_VARIANT_TYPING",
+      "gene": "RHD/RHCE",
+      "variant_name": "RhD and RhCE structural-variant-aware typing",
+      "effect_allele": "CLINICAL_COPY_NUMBER_AND_HAPLOTYPE_RESULT",
+      "impact": "RHD status requires structural-variant-aware clinical testing",
+      "evidence_tier": "A_clinically_actionable_gene_panel",
+      "interpretation": "RHD and RHCE can contain deletions, copy-number differences, pseudogenes, hybrid alleles, and weak or partial antigen variants. The pack includes rs609320 only as one E/e-associated sequence clue and lists rs676785 as a C/c-associated locus that is not evaluated because it lacks a frequency-verified allele set. Neither establishes an antigen phenotype or RhD status; blood-bank serology and, when indicated, validated RHD/RHCE genotyping are required.",
+      "do_not_claim": [
+        "RhD status from the presence or absence of a consumer SNP",
+        "Rh C/c or E/e antigen phenotype from an individual consumer SNP",
+        "Rh compatibility or transfusion suitability",
+        "weak/partial D or RhCE status"
+      ],
+      "confirm_with": [
+        "clinical RhD serology",
+        "transfusion-service-directed RHD/RHCE copy-number and variant-aware testing when indicated",
+        "antibody screen and crossmatch"
+      ],
+      "effect_direction": "not_applicable",
+      "raw_dna_limitation": "This panel record is a coverage guardrail, not a genotype result. A consumer SNP array lacks the structural, haplotype, paralog-discrimination, and assay coverage required for clinical RHD/RHCE typing. rs609320 is only an E/e-associated sequence component, and rs676785 is not evaluated.",
+      "clinical_confirmation_required": true,
+      "variant_type": "copy_number_variant_panel",
+      "sources": [
+        {
+          "name": "NHS Blood and Transplant: red-cell genotyping",
+          "url": "https://www.nhsbt.nhs.uk/ibgrl/services/molecular-diagnostics/red-cell-genotyping/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Accredited transfusion laboratory service",
+          "conflict_of_interest": "UKAS-accredited NHS Blood and Transplant laboratory",
+          "notes": "Describes validated blood-group genotyping for RhD, RhCE, Kell, Duffy, Kidd, MNS, and other systems; clinical decisions should not rest solely on genotyping."
+        },
+        {
+          "name": "HRSA guidance for addressing blood type determination",
+          "url": "https://www.hrsa.gov/optn/professionals/resources/guidance/guidance-for-addressing-blood-type-determination",
+          "accessed": "2026-11-29",
+          "evidence_type": "U.S. Health Resources and Services Administration guidance",
+          "conflict_of_interest": "U.S. Health Resources and Services Administration",
+          "notes": "Describes clinical blood-type determination and the limits and clinical context of molecular ABO typing."
+        },
+        {
+          "name": "Resolution of RHCE Haplotype Ambiguities in Transfusion Settings",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11172784/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Peer-reviewed transfusion-medicine study",
+          "conflict_of_interest": "The authors declare no conflicts of interest",
+          "notes": "Documents rs676785 c.307 and rs609320 c.676 as C/c and E/e-associated sites and shows why clinical RHCE haplotype sequencing is used to resolve ambiguous transfusion results."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "RhD and RhCE clinical decisions require blood-bank serology and variant-aware testing for selected cases."
+      }
+    },
+    {
+      "rsid": "PANEL_CLINICAL_TRANSFUSION_COMPATIBILITY",
+      "gene": "ABO/RHD/RBC antigen systems",
+      "variant_name": "Clinical pre-transfusion compatibility testing",
+      "effect_allele": "NOT_A_GENOTYPE_RESULT",
+      "impact": "Transfusion compatibility is established by laboratory testing and crossmatch",
+      "evidence_tier": "A_clinical_guardrail",
+      "interpretation": "This pack does not generate an ABO/RhD blood-type estimate: its ABO markers are selected B-associated SNPs, A2/O2-associated sequence components, and O1/A2 deletion loci that the SNP engine cannot score; other common/rare ABO alleles and phase are unresolved. The selected red-cell antigen SNPs also do not provide a complete phenotype; the RHCE C/c-associated rs676785 locus is intentionally not evaluated, while rs609320 is only an E/e sequence clue. Clinical transfusion safety requires ABO/RhD serology, red-cell antibody screening, and a compatibility crossmatch; additional validated antigen typing/genotyping is selected by the transfusion service and clinical history.",
+      "do_not_claim": [
+        "a complete ABO or RhD blood-type call from this pack",
+        "that any donor unit is safe to transfuse based on consumer DNA",
+        "absence of clinically significant red-cell antibodies",
+        "a complete extended red-cell antigen profile across ISBT blood-group systems"
+      ],
+      "confirm_with": [
+        "hospital or blood-bank ABO/RhD type",
+        "red-cell antibody screen",
+        "crossmatch and transfusion-service review"
+      ],
+      "effect_direction": "not_applicable",
+      "raw_dna_limitation": "Selected consumer-array SNPs do not resolve ABO haplotypes, the unscored O1 and A2 deletion loci, RhD/RHCE structural variation, all clinically significant red-cell antigen systems, or acquired red-cell antibodies.",
+      "clinical_confirmation_required": true,
+      "variant_type": "clinical_overlay",
+      "sources": [
+        {
+          "name": "HRSA guidance for addressing blood type determination",
+          "url": "https://www.hrsa.gov/optn/professionals/resources/guidance/guidance-for-addressing-blood-type-determination",
+          "accessed": "2026-11-29",
+          "evidence_type": "U.S. Health Resources and Services Administration guidance",
+          "conflict_of_interest": "U.S. Health Resources and Services Administration",
+          "notes": "Describes clinical blood-type determination and the limits and clinical context of molecular ABO typing."
+        },
+        {
+          "name": "NHS Blood and Transplant: red-cell genotyping",
+          "url": "https://www.nhsbt.nhs.uk/ibgrl/services/molecular-diagnostics/red-cell-genotyping/",
+          "accessed": "2026-11-29",
+          "evidence_type": "Accredited transfusion laboratory service",
+          "conflict_of_interest": "UKAS-accredited NHS Blood and Transplant laboratory",
+          "notes": "Describes validated blood-group genotyping for RhD, RhCE, Kell, Duffy, Kidd, MNS, and other systems; clinical decisions should not rest solely on genotyping."
+        },
+        {
+          "name": "ISBT Blood Group Database, November 2026 release v21",
+          "url": "https://blooddatabase.isbtweb.org/release",
+          "accessed": "2026-11-29",
+          "evidence_type": "Official international blood-group nomenclature and release registry",
+          "conflict_of_interest": "Maintained by the ISBT Working Party on Red Cell Immunogenetics and Blood Group Terminology",
+          "notes": "The November 2026 release lists 49 blood-group systems, 400 antigens, and 2,075 alleles. This pack covers selected common sequence components only; it is not a comprehensive red-cell antigen catalogue or profile."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "confirm_then_discuss",
+        "basis": "Validated laboratory compatibility testing is required before transfusion; consumer DNA is not an operational transfusion record."
+      }
+    }
+  ]
+}

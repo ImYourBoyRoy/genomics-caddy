@@ -28,20 +28,12 @@
       "variant_type": "guardrail",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
-        },
-        {
-          "name": "Human Phenotype Ontology",
-          "url": "https://hpo.jax.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Phenotype ontology",
-          "conflict_of_interest": "Academic phenotype resource",
-          "notes": "Use to standardize symptom prompts and phenotype tags."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         }
       ]
     },
@@ -71,12 +63,12 @@
       "variant_type": "hla_panel",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         },
         {
           "name": "GeneReviews",
@@ -112,12 +104,12 @@
       "variant_type": "polygenic_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -126,9 +118,9 @@
       "gene": "NOD2",
       "variant_name": "Arg702Trp",
       "effect_allele": "T",
-      "impact": "Crohn disease innate immune risk modifier",
+      "impact": "NOD2 R702W is associated with higher Crohn-disease odds in some populations, particularly European-ancestry cohorts.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "NOD2 variants are among the best-known Crohn disease susceptibility markers, especially in European ancestry. They are not diagnostic without GI phenotype.",
+      "interpretation": "NOD2 R702W is a Crohn-disease-associated variant linked to higher Crohn-disease odds in some populations, especially people with European ancestry. The effect is probabilistic and does not diagnose Crohn disease or inflammatory bowel disease.",
       "do_not_claim": [
         "Crohn disease diagnosis"
       ],
@@ -152,11 +144,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2066844",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2066844; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -165,9 +157,9 @@
       "gene": "NOD2",
       "variant_name": "Gly908Arg",
       "effect_allele": "C",
-      "impact": "Crohn disease innate immune risk modifier",
+      "impact": "NOD2 G908R is associated with higher Crohn-disease odds in population studies; the size varies by ancestry.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "NOD2 Gly908Arg is a Crohn disease susceptibility marker. Interpret only with ancestry and GI/inflammatory phenotype.",
+      "interpretation": "NOD2 G908R has been associated with higher Crohn-disease odds in population studies, with effect size varying by ancestry. It is not a diagnosis of Crohn disease or a prediction of an individual’s symptoms.",
       "do_not_claim": [
         "Crohn disease diagnosis"
       ],
@@ -192,11 +184,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2066845",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2066845; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -207,7 +199,7 @@
       "effect_allele": "C",
       "impact": "Crohn disease frameshift risk marker",
       "evidence_tier": "A_clinically_relevant_but_not_diagnostic",
-      "interpretation": "NOD2 Leu1007fs is a high-priority Crohn susceptibility variant but still cannot diagnose IBD from raw DNA alone.",
+      "interpretation": "NOD2 Leu1007fs is a Crohn-disease-associated frameshift linked to higher disease odds in population studies. The effect remains probabilistic and ancestry-dependent; a raw-DNA match does not diagnose Crohn disease or IBD.",
       "do_not_claim": [
         "Crohn disease diagnosis"
       ],
@@ -223,19 +215,19 @@
       "sources": [
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs2066847%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs2066847; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         },
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2066847",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2066847; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -244,9 +236,9 @@
       "gene": "ATG16L1",
       "variant_name": "Thr300Ala",
       "effect_allele": "G",
-      "impact": "Autophagy and Crohn disease susceptibility",
+      "impact": "G allele associated with modestly higher Crohn disease susceptibility",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "ATG16L1 is involved in autophagy and intestinal immune handling. rs2241880 is a replicated Crohn disease locus with modest effect.",
+      "interpretation": "The rs2241880 G allele (ATG16L1 T300A) is associated with modestly increased Crohn disease susceptibility in population studies; effect estimates vary by ancestry and study. This is not a diagnosis and does not establish general autoimmune risk.",
       "do_not_claim": [
         "Crohn disease diagnosis"
       ],
@@ -268,11 +260,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2241880",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2241880; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -283,7 +275,7 @@
       "effect_allele": "A",
       "impact": "IL-23/Th17 pathway IBD protection/risk context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "IL23R variation modifies IBD susceptibility through Th17 immune signaling. Direction and effect should be checked against ancestry and model.",
+      "interpretation": "IL23R participates in Th17 immune signaling, and rs11209026 has been studied in IBD. This pack does not verify a consistent direction for the counted allele across ancestries; it does not make a personal Crohn-disease or IBD risk estimate.",
       "do_not_claim": [
         "IBD diagnosis"
       ],
@@ -305,11 +297,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs11209026",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs11209026; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -320,7 +312,7 @@
       "effect_allele": "A",
       "impact": "Mucosal secretor status / gut microbial and norovirus context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "FUT2 rs601338-A is one loss-of-function allele, common in several ancestry groups. Two A copies often correspond to non-secretor status in those groups, but other FUT2 variants are common in East and Southeast Asian populations. FUT2 is linked to some virus-specific infection and microbiome findings; this marker cannot show infection, individual protection, H. pylori status, microbiome composition, or a digestive diagnosis.",
+      "interpretation": "FUT2 secretor status has been studied in virus-specific infection and microbiome research. Different pathogens can show different associations, and this pack does not establish a universal higher or lower infection risk; rs601338 alone does not prove a person's secretor status or microbiome composition.",
       "do_not_claim": [
         "microbiome diagnosis",
         "B12 deficiency diagnosis",
@@ -393,11 +385,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4988235",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4988235; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -423,12 +415,12 @@
       "variant_type": "variant_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -456,7 +448,10 @@
       "clinical_confirmation_required": true,
       "variant_type": "snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["C", "A"],
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs9290264 forward alleles on GRCh38; SI transcript c.43G>T complements to genomic C>A",
       "sources": [
@@ -493,7 +488,7 @@
       "effect_allele": "C",
       "impact": "Gallstone and sterol transport context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "ABCG8 D19H is associated with gallstone susceptibility and sterol transport differences. Confirm with symptoms and imaging, not DNA alone.",
+      "interpretation": "ABCG8 D19H is a sterol-transporter variant studied in gallstone disease. This pack does not establish whether the counted C allele raises or lowers gallstone risk; symptoms and imaging, not this marker, assess gallstones.",
       "do_not_claim": [
         "gallstone diagnosis"
       ],
@@ -518,11 +513,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs11887534",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs11887534; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -533,7 +528,7 @@
       "effect_allele": "G",
       "impact": "Biliary sterol and gallstone context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "ABCG5/ABCG8 loci affect sterol transport and gallstone risk. Use as lipid/bile context.",
+      "interpretation": "ABCG5/ABCG8 variants are studied in sterol transport and gallstone research. This pack does not establish whether the counted rs6756629 allele raises or lowers circulating sterols or gallstone risk; it is not a personal gallstone or lipid prediction.",
       "do_not_claim": [
         "gallstone diagnosis"
       ],
@@ -548,11 +543,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs6756629",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs6756629; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -603,11 +598,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs738409",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs738409; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -618,7 +613,7 @@
       "effect_allele": "T",
       "impact": "Hepatic lipid export / fatty liver context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TM6SF2 E167K modifies hepatic lipid export and fatty liver susceptibility. Interpret with lipids and liver labs.",
+      "interpretation": "TM6SF2 E167K reduces hepatic VLDL export in functional studies, which is associated with higher liver fat and often lower circulating LDL and triglycerides. These are population-level trait associations; they do not diagnose fatty-liver disease or determine an individual’s lipid levels.",
       "do_not_claim": [
         "NASH diagnosis"
       ],
@@ -641,11 +636,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs58542926",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs58542926; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -654,9 +649,9 @@
       "gene": "MBOAT7",
       "variant_name": "MBOAT7 liver fat locus",
       "effect_allele": "T",
-      "impact": "Hepatic phospholipid remodeling / fatty liver context",
+      "impact": "MBOAT7 T — higher liver-fat association in some populations; no gut-risk inference",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "MBOAT7 variation is a fatty-liver context marker with modest effect. It is not a liver diagnosis.",
+      "interpretation": "The rs641738 T allele is associated with slightly higher hepatic fat and lower MBOAT7 expression in some population studies, especially European-ancestry cohorts. This is a small liver-trait association, not a gut-disease or individual fatty-liver diagnosis.",
       "do_not_claim": [
         "fatty liver diagnosis"
       ],
@@ -678,11 +673,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs641738",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs641738; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -708,11 +703,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs72613567",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs72613567; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -748,11 +743,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs671",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs671; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "Rwere et al. ALDH2 variants and acetaldehyde accumulation after alcohol challenge",
@@ -771,7 +766,7 @@
       "effect_allele": "T",
       "impact": "Rapid acetaldehyde production context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "ADH1B*2 changes alcohol metabolism and can intensify acetaldehyde burden depending on ALDH2 clearance.",
+      "interpretation": "ADH1B*2 (T) speeds the first step of alcohol breakdown, converting ethanol to acetaldehyde faster. It is often associated with lower alcohol consumption, but acetaldehyde can accumulate when ALDH2 activity is reduced; this does not make alcohol safe or predict digestive disease.",
       "do_not_claim": [
         "alcohol safety guarantee"
       ],
@@ -792,11 +787,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1229984",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1229984; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -805,9 +800,9 @@
       "gene": "FCGR2A",
       "variant_name": "Immune complex handling marker",
       "effect_allele": "study_reported_allele",
-      "impact": "Gut immune/inflammation context",
+      "impact": "FCGR2A — gut-disease direction not established",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "FCGR2A is included as a digestive/metabolic context marker. Use it only with symptoms, labs, diet history, and objective testing.",
+      "interpretation": "FCGR2A is included as an immune-pathway cross-reference. This pack does not identify a verified effect allele or establish whether the matched result raises or lowers gut inflammation or disease risk; symptoms and clinical testing define the relevant phenotype.",
       "do_not_claim": [
         "GI diagnosis",
         "treatment plan from genotype"
@@ -824,11 +819,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1801274",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1801274; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -837,9 +832,9 @@
       "gene": "IL10",
       "variant_name": "IL10 regulatory cytokine locus",
       "effect_allele": "study_reported_allele",
-      "impact": "IBD regulatory immune context",
+      "impact": "IL10 rs3024505 — allele direction not scored in this gut cross-reference",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL10 is included as a digestive/metabolic context marker. Use it only with symptoms, labs, diet history, and objective testing.",
+      "interpretation": "IL10 rs3024505 has population associations with inflammatory bowel disease, but this digestive cross-reference does not specify a verified forward-strand effect allele or establish which allele carries the reported higher odds. It is not a personal IBD-risk finding; diagnosis depends on clinical assessment.",
       "do_not_claim": [
         "GI diagnosis",
         "treatment plan from genotype"
@@ -856,11 +851,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs3024505",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs3024505; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -869,9 +864,9 @@
       "gene": "LIPC",
       "variant_name": "Hepatic lipase locus",
       "effect_allele": "study_reported_allele",
-      "impact": "Lipid digestion and hepatic lipid context",
+      "impact": "LIPC — digestive/lipid direction not established",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "LIPC is included as a digestive/metabolic context marker. Use it only with symptoms, labs, diet history, and objective testing.",
+      "interpretation": "LIPC rs713875 is included as a lipid-metabolism cross-reference. This pack does not establish whether the matched allele raises or lowers a lipid measure or digestive outcome; use measured lipid tests and symptoms, not this row as a personal disease risk.",
       "do_not_claim": [
         "GI diagnosis",
         "treatment plan from genotype"
@@ -888,11 +883,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs713875",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs713875; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -901,9 +896,9 @@
       "gene": "GCKR",
       "variant_name": "Liver glucose-triglyceride partition marker",
       "effect_allele": "study_reported_allele",
-      "impact": "Triglyceride/glucose/liver context",
+      "impact": "GCKR T — higher triglycerides and lower fasting glucose; no gut-disease inference",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "GCKR is included as a digestive/metabolic context marker. Use it only with symptoms, labs, diet history, and objective testing.",
+      "interpretation": "In metabolic studies, GCKR rs1260326 T is associated with higher fasting triglycerides and lower fasting glucose. This digestive cross-reference does not predict a gastrointestinal or liver disorder, and this row does not independently score a digestive-disease effect.",
       "do_not_claim": [
         "GI diagnosis",
         "treatment plan from genotype"
@@ -920,11 +915,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1260326",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1260326; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -933,9 +928,9 @@
       "gene": "GCKR",
       "variant_name": "GCKR locus marker",
       "effect_allele": "study_reported_allele",
-      "impact": "Liver substrate partitioning context",
+      "impact": "GCKR rs780094 A — higher triglycerides and lower glucose in studied cohorts; digestive direction unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "GCKR is included as a digestive/metabolic context marker. Use it only with symptoms, labs, diet history, and objective testing.",
+      "interpretation": "The rs780094 A allele has been associated with higher fasting triglycerides and lower fasting glucose in studied cohorts. This cross-reference does not establish a digestive-disease effect or score a personal gut risk; use measured lipids and glucose.",
       "do_not_claim": [
         "GI diagnosis",
         "treatment plan from genotype"
@@ -952,11 +947,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs780094",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs780094; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -965,9 +960,9 @@
       "gene": "GSTP1",
       "variant_name": "Glutathione S-transferase P1",
       "effect_allele": "study_reported_allele",
-      "impact": "Detoxification and gut oxidative stress context",
+      "impact": "GSTP1 Val105 — substrate-specific enzyme effect; gut outcome unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "GSTP1 is included as a digestive/metabolic context marker. Use it only with symptoms, labs, diet history, and objective testing.",
+      "interpretation": "The G allele encodes GSTP1 Val105 and functional studies report substrate-specific activity differences. This pack does not establish a uniform increase or reduction in gut oxidative stress, symptoms, or digestive-disease risk.",
       "do_not_claim": [
         "GI diagnosis",
         "treatment plan from genotype"
@@ -984,11 +979,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1695",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1695; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -997,9 +992,9 @@
       "gene": "GPX1",
       "variant_name": "Glutathione peroxidase marker",
       "effect_allele": "study_reported_allele",
-      "impact": "Selenium-dependent gut/oxidative context",
+      "impact": "GPX1 T — lower enzyme activity reported in some studies; gut outcome unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "GPX1 is included as a digestive/metabolic context marker. Use it only with symptoms, labs, diet history, and objective testing.",
+      "interpretation": "The rs1050450 T allele encodes GPX1 Leu198 and has been associated with lower enzyme activity in some studies. This does not establish a gut disorder or an individual need for selenium; assess diet and clinical findings.",
       "do_not_claim": [
         "GI diagnosis",
         "treatment plan from genotype"
@@ -1016,11 +1011,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1050450",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1050450; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1029,9 +1024,9 @@
       "gene": "MTHFR",
       "variant_name": "C677T folate context",
       "effect_allele": "study_reported_allele",
-      "impact": "Folate/homocysteine gut-nutrient context",
+      "impact": "MTHFR T — reduced enzyme activity; no gut-disease direction established",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "MTHFR is included as a digestive/metabolic context marker. Use it only with symptoms, labs, diet history, and objective testing.",
+      "interpretation": "The MTHFR C677T T allele reduces enzyme activity, especially with two copies; low folate or related B-vitamin status can be accompanied by higher homocysteine. This pack does not establish a gut-disease direction or diagnose deficiency.",
       "do_not_claim": [
         "GI diagnosis",
         "treatment plan from genotype"
@@ -1048,11 +1043,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1801133",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1801133; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1061,9 +1056,9 @@
       "gene": "MTHFR",
       "variant_name": "A1298C folate context",
       "effect_allele": "study_reported_allele",
-      "impact": "One-carbon gut-nutrient context",
+      "impact": "MTHFR A1298C — small activity effect; gut direction unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "MTHFR is included as a digestive/metabolic context marker. Use it only with symptoms, labs, diet history, and objective testing.",
+      "interpretation": "The rs1801131 G allele has a smaller and less consistent activity association than MTHFR C677T. This pack does not establish a gut-disease effect or an individual nutrient requirement.",
       "do_not_claim": [
         "GI diagnosis",
         "treatment plan from genotype"
@@ -1080,11 +1075,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1801131",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1801131; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1093,9 +1088,9 @@
       "gene": "FADS1",
       "variant_name": "PUFA desaturase marker",
       "effect_allele": "study_reported_allele",
-      "impact": "Inflammatory lipid mediator context",
+      "impact": "FADS1 rs174547 — PUFA direction unresolved in this pack",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "FADS1 is included as a digestive/metabolic context marker. Use it only with symptoms, labs, diet history, and objective testing.",
+      "interpretation": "The rs174547 C allele has been associated with lower delta-5/delta-6 desaturase activity and lower conversion of some fatty-acid precursors in population studies. This pack does not establish a gut-disease effect, current fatty-acid status, or an individual nutrient requirement.",
       "do_not_claim": [
         "GI diagnosis",
         "treatment plan from genotype"
@@ -1112,11 +1107,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs174547",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs174547; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1125,9 +1120,9 @@
       "gene": "PEMT",
       "variant_name": "Choline phosphatidylcholine marker",
       "effect_allele": "study_reported_allele",
-      "impact": "Bile, liver and choline context",
+      "impact": "PEMT rs7946 — choline requirement and gut direction unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "PEMT is included as a digestive/metabolic context marker. Use it only with symptoms, labs, diet history, and objective testing.",
+      "interpretation": "PEMT rs7946 has been studied in phosphatidylcholine synthesis and choline-requirement research. This digestive cross-reference does not establish that the allele raises choline need or causes a gut or liver condition; diet, sex hormones, and clinical measures matter.",
       "do_not_claim": [
         "GI diagnosis",
         "treatment plan from genotype"
@@ -1144,11 +1139,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs7946",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs7946; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1157,9 +1152,9 @@
       "gene": "TCN2",
       "variant_name": "Transcobalamin marker",
       "effect_allele": "study_reported_allele",
-      "impact": "B12 absorption/transport context",
+      "impact": "TCN2 G/Arg259 — reduced active-B12 transport reported; no digestive diagnosis",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "TCN2 is included as a digestive/metabolic context marker. Use it only with symptoms, labs, diet history, and objective testing.",
+      "interpretation": "Functional work reports lower active vitamin-B12 transport capacity for the TCN2 Arg259 form encoded by G, while circulating-B12 results vary. This is not a diagnosis of malabsorption or B12 deficiency; use measured B12, methylmalonic acid, and homocysteine.",
       "do_not_claim": [
         "GI diagnosis",
         "treatment plan from genotype"
@@ -1176,11 +1171,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1801198",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1801198; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1189,9 +1184,9 @@
       "gene": "COMT",
       "variant_name": "COMT methylation overlay",
       "effect_allele": "study_reported_allele",
-      "impact": "Methyl donor and catechol sensitivity context",
+      "impact": "COMT rs4633 — haplotype direction unresolved from one SNP",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "COMT is included as a digestive/metabolic context marker. Use it only with symptoms, labs, diet history, and objective testing.",
+      "interpretation": "COMT rs4633 is a synonymous marker used in haplotype research. One SNP does not establish COMT enzyme activity or a direction for digestive symptoms; haplotype, other COMT variants, and clinical context are needed.",
       "do_not_claim": [
         "GI diagnosis",
         "treatment plan from genotype"
@@ -1208,11 +1203,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4633",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4633; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1221,9 +1216,9 @@
       "gene": "CYP1A2",
       "variant_name": "Caffeine and hepatic enzyme context",
       "effect_allele": "study_reported_allele",
-      "impact": "Caffeine, liver induction, and reflux/sleep context",
+      "impact": "CYP1A2 A/A — faster caffeine clearance; C carriers often slower",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "CYP1A2 is included as a digestive/metabolic context marker. Use it only with symptoms, labs, diet history, and objective testing.",
+      "interpretation": "In many models, CYP1A2 rs762551 A/A is the faster caffeine-clearance pattern, while C carriers clear caffeine more slowly. Smoking, hormones, liver function, medicines, and habitual caffeine intake are non-genetic factors to consider when interpreting caffeine clearance; this marker does not predict reflux or a digestive disorder.",
       "do_not_claim": [
         "GI diagnosis",
         "treatment plan from genotype"
@@ -1240,11 +1235,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs762551",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs762551; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1255,7 +1250,7 @@
       "effect_allele": "A",
       "impact": "One CYP2C19 allele component relevant to exposure to selected proton-pump inhibitors",
       "evidence_tier": "A_clinical_guideline",
-      "interpretation": "The A allele marks the CYP2C19*2 no-function component. It contributes to drug-metabolizer phenotype only with the other inherited allele and relevant variants. This single marker does not measure natural stomach-acid production or determine PPI treatment.",
+      "interpretation": "The CYP2C19*2 A allele is a no-function allele that reduces CYP2C19 enzyme activity when confirmed as part of a clinical diplotype. A lower-metabolism phenotype can raise exposure to some active parent medicines but can lower activation of prodrugs such as clopidogrel; the direction depends on the medicine.",
       "do_not_claim": [
         "PPI response or dose from one SNP",
         "low or high natural stomach-acid production",
@@ -1272,12 +1267,15 @@
       "clinical_confirmation_required": true,
       "variant_type": "snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["G", "A"],
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4244285 GRCh38.p14 forward alleles; A is the CYP2C19*2 defining allele",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using CYP2C19 genotype to adjust prescribing: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023); CYP2C19 and Clopidogrel (PMID 35034351, 2022); CYP2C19 and Proton Pump Inhibitors (PMID 32770672, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023) (+4 more CPIC guidelines for CYP2C19). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "sources": [
         {
@@ -1305,7 +1303,7 @@
       "effect_allele": "A",
       "impact": "One CYP2C19 allele component relevant to exposure to selected proton-pump inhibitors",
       "evidence_tier": "A_clinical_guideline",
-      "interpretation": "The A allele marks the CYP2C19*3 no-function component, which is more frequent in some East Asian and Oceanian populations than in many European cohorts. It contributes to phenotype only with the other inherited allele and relevant variants. This single marker does not measure natural stomach-acid production or determine PPI treatment.",
+      "interpretation": "The CYP2C19*3 A allele introduces a stop codon and is a no-function allele that reduces CYP2C19 activity when confirmed in a clinical diplotype. Medicine effects differ: exposure may rise for active parent drugs but fall for prodrugs requiring CYP2C19 activation.",
       "do_not_claim": [
         "PPI response or dose from one SNP",
         "low or high natural stomach-acid production",
@@ -1322,12 +1320,15 @@
       "clinical_confirmation_required": true,
       "variant_type": "snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["G", "A"],
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "CYP2C19 c.636G>A allele nomenclature and GRCh38 forward orientation",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using CYP2C19 genotype to adjust prescribing: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023); CYP2C19 and Clopidogrel (PMID 35034351, 2022); CYP2C19 and Proton Pump Inhibitors (PMID 32770672, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023) (+4 more CPIC guidelines for CYP2C19). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "sources": [
         {
@@ -1372,12 +1373,15 @@
       "clinical_confirmation_required": true,
       "variant_type": "snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["C", "T"],
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs12248560 GRCh38.p14 forward alleles; T is the CYP2C19*17 defining allele",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using CYP2C19 genotype to adjust prescribing: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023); CYP2C19 and Clopidogrel (PMID 35034351, 2022); CYP2C19 and Proton Pump Inhibitors (PMID 32770672, 2020). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023) (+4 more CPIC guidelines for CYP2C19). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "sources": [
         {
@@ -1405,7 +1409,7 @@
       "effect_allele": "study_reported_allele",
       "impact": "Digestive disease susceptibility context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "RABEP1 is included as a digestive/metabolic context marker. Use it only with symptoms, labs, diet history, and objective testing.",
+      "interpretation": "RABEP1 rs281379 is included as a digestive/metabolic research marker. This pack does not establish whether the counted allele raises or lowers a named digestive-disease risk or clinical measure; symptoms, history, laboratory results, and validated clinical testing are more useful.",
       "do_not_claim": [
         "GI diagnosis",
         "treatment plan from genotype"
@@ -1422,11 +1426,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs281379",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs281379; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1435,9 +1439,9 @@
       "gene": "ATP2B1",
       "variant_name": "Smooth muscle/calcium handling locus",
       "effect_allele": "study_reported_allele",
-      "impact": "GI motility/blood-pressure overlap context",
+      "impact": "ATP2B1 — blood-pressure locus; digestive direction unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "ATP2B1 is included as a digestive/metabolic context marker. Use it only with symptoms, labs, diet history, and objective testing.",
+      "interpretation": "ATP2B1 rs2681472 has been studied in blood-pressure and calcium-transport research, but reported allelic direction varies by ancestry and linkage pattern. This pack does not establish a GI-motility or digestive-disease effect.",
       "do_not_claim": [
         "GI diagnosis",
         "treatment plan from genotype"
@@ -1454,11 +1458,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2681472",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2681472; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1467,9 +1471,9 @@
       "gene": "ADRB2",
       "variant_name": "Beta-2 receptor marker",
       "effect_allele": "study_reported_allele",
-      "impact": "Smooth muscle tone context",
+      "impact": "ADRB2 — receptor variant; gut smooth-muscle direction unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "ADRB2 is included as a digestive/metabolic context marker. Use it only with symptoms, labs, diet history, and objective testing.",
+      "interpretation": "ADRB2 rs1042713 can alter beta-2 receptor regulation in functional studies, but this pack does not establish whether the matched allele speeds or slows gastrointestinal smooth-muscle activity or predicts digestive symptoms.",
       "do_not_claim": [
         "GI diagnosis",
         "treatment plan from genotype"
@@ -1486,11 +1490,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1042713",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1042713; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1499,9 +1503,9 @@
       "gene": "TNF",
       "variant_name": "TNF inflammatory cytokine",
       "effect_allele": "A",
-      "impact": "Gut inflammatory tone context",
+      "impact": "TNF A — higher transcription in some assays; gut-disease direction unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "TNF is included as a digestive/metabolic context marker. Use it only with symptoms, labs, diet history, and objective testing.",
+      "interpretation": "The rs1800629 A promoter allele increases TNF transcription in some reporter assays. This does not establish persistent systemic inflammation or higher gut-disease risk in an individual; clinical associations are inconsistent.",
       "do_not_claim": [
         "GI diagnosis",
         "treatment plan from genotype"
@@ -1525,11 +1529,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800629",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800629; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1538,9 +1542,9 @@
       "gene": "IL6",
       "variant_name": "IL6 promoter marker",
       "effect_allele": "G",
-      "impact": "Gut inflammatory tone context",
+      "impact": "IL6 G — higher expression reported in some studies; gut-disease direction unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL6 is included as a digestive/metabolic context marker. Use it only with symptoms, labs, diet history, and objective testing.",
+      "interpretation": "The rs1800795 G promoter allele has been associated with higher IL-6 expression or levels in some studies, but this does not establish a directional effect on gut symptoms or disease. Use clinical findings, not this cross-reference as a personal risk result.",
       "do_not_claim": [
         "GI diagnosis",
         "treatment plan from genotype"
@@ -1566,11 +1570,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800795",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800795; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1598,12 +1602,12 @@
       "variant_type": "guardrail",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -1629,12 +1633,12 @@
       "variant_type": "polygenic_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -1660,11 +1664,11 @@
       "sources": [
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=ALDOB%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to the ALDOB gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         },
         {
           "name": "GeneReviews",
@@ -1699,12 +1703,12 @@
       "variant_type": "polygenic_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -1715,7 +1719,7 @@
       "effect_allele": "N/A",
       "impact": "Mucosal glycan and microbiome-host context",
       "evidence_tier": "C_research_only",
-      "interpretation": "Host genetics can shape mucosal glycans and may influence microbiome niches, but raw DNA cannot tell someone their microbiome composition. FUT2 has ancestry-specific reduced-function variants, including rs601338 and rs1047781. Associations with infection and digestive conditions vary by population and pathogen; they do not diagnose H. pylori, ulcers, gallstones, or an active infection. Use stool testing only when clinically indicated.",
+      "interpretation": "Host genes help determine mucosal glycan patterns, which can shape which microbes are able to use them. This panel does not measure an individual's microbiome or establish whether a specific variant raises or lowers a disease risk.",
       "do_not_claim": [
         "microbiome diagnosis",
         "secretor status from a single marker",

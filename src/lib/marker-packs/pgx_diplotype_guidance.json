@@ -1,12 +1,12 @@
 {
   "name": "Pharmacogenomics Clinical Interpretation Readiness",
-  "version": "1.0.2",
-  "last_updated": "2026-11-24",
+  "version": "1.0.4",
+  "last_updated": "2026-12-01",
   "type": "support_engine",
   "purpose": "Explain when the curated PGx marker components are incomplete and identify the clinical inputs required before a drug-specific phenotype or prescribing decision can be considered.",
   "policy": {
-    "summary": "The report may show individual PGx marker components, but a consumer DNA array is not a complete clinical result. CPIC's antidepressant guidance depends on the medicine: CYP2C19 for citalopram, escitalopram, and sertraline; CYP2B6 also for sertraline; and CYP2D6 for paroxetine, fluvoxamine, venlafaxine, and vortioxetine. Advice varies by medicine and complete clinical result. CPIC gives no gene-based fluoxetine dosing advice, and SLC6A4 or HTR2A results are not supported for antidepressant prescribing. A complete clinical result may help explain medicine levels and general side-effect risk; DNA is not validated to predict emotional numbness. This report does not check combinations of medicines.",
-    "display_rule": "Describe which DNA components are present and what is missing; never assign a metabolizer type, dose, medicine choice, toxicity diagnosis, or treatment change from a single raw-DNA marker. Do not present DNA as predicting emotional numbness. This report is not a medicine-interaction checker; for fluoxetine, CPIC gives no gene-based dosing advice, and SLC6A4 or HTR2A results are not supported for antidepressant prescribing.",
+    "summary": "The report may show individual PGx marker components, but a consumer DNA array is not a complete clinical result. CPIC antidepressant guidance is medicine-specific: CYP2C19 for citalopram, escitalopram, and sertraline; CYP2B6 also for sertraline; and CYP2D6 for paroxetine, fluvoxamine, venlafaxine, and vortioxetine. For a clinically assigned sertraline phenotype, reduced CYP2C19 metabolism of less-active compounds can mean higher exposure; poor CYP2C19 metabolizers have higher sertraline concentrations, which may raise adverse-effect probability. Poor CYP2B6 metabolizers also have greatly reduced sertraline metabolism and higher concentrations, but that recommendation is optional and based mainly on pharmacokinetic evidence. These directions require complete clinical phenotypes and do not predict an individual's exact medication response. For 5-HT3 antiemetics, the 2026 CPIC update reports increased metabolism and reduced ondansetron/tropisetron response in confirmed CYP2D6 ultrarapid metabolizers and recommends considering granisetron; it makes no recommendation for intermediate or poor metabolizers. CPIC gives no gene-based fluoxetine dosing advice, SLC6A4 or HTR2A results are not supported for antidepressant prescribing, and this report does not check combinations of medicines. The FDA pharmacogenetic table updated 2026-09-10 also lists higher dextromethorphan exposure and possible adverse-reaction risk with bupropion/dextromethorphan in confirmed CYP2D6 poor metabolizers, higher doxepin exposure/adverse-reaction risk for confirmed CYP2D6 or CYP2C19 poor metabolizers, and higher milsaperidone exposure/QT risk for CYP2D6 poor metabolizers. These are exact drug/clinical-phenotype associations; this app does not infer those phenotypes from a consumer SNP.",
+    "display_rule": "For every drug-effect statement, name the medicine, clinically assigned phenotype, measured endpoint, and supported direction; identify uncertainty where the direction or outcome is unresolved. Never assign a metabolizer type, dose, medicine choice, toxicity diagnosis, or treatment change from a single raw-DNA marker. Do not present DNA as predicting an individual's exact medication response. This report is not a medicine-interaction checker; for fluoxetine, CPIC gives no gene-based dosing advice, and SLC6A4 or HTR2A results are not supported for antidepressant prescribing.",
     "required_inputs": [
       "Exact drug name, indication, formulation, and current dose when relevant",
       "Complete clinical PGx result or validated laboratory assay method",
@@ -24,7 +24,7 @@
   "genes": [
     {
       "id": "CYP2D6",
-      "label": "CYP2D6 result and antidepressant context",
+      "label": "CYP2D6 result and medicine-specific context",
       "gene_symbols": [
         "CYP2D6"
       ],
@@ -39,20 +39,22 @@
         "CYP2D6_GENE_DELETION",
         "CYP2D6_GENE_DUPLICATION"
       ],
-      "limitation": "CYP2D6 phenotype requires both star alleles plus copy-number, hybrid, and additional-variant assessment; consumer arrays may not capture structural variation or phase. CPIC has drug-specific CYP2D6 guidance for some medicines, including paroxetine and fluvoxamine; for fluoxetine, it finds the overall active drug level and clinical impact unclear and gives no gene-based dosing recommendation. No clinically validated DNA prediction of emotional numbness is established here.",
+      "limitation": "CYP2D6 phenotype requires both star alleles plus copy-number, hybrid, and additional-variant assessment; consumer arrays may not capture structural variation or phase. CPIC has drug-specific CYP2D6 guidance for some medicines, including paroxetine and fluvoxamine. For fluoxetine, CYP2D6 poor and ultrarapid metabolizers can have different parent-to-metabolite ratios, but the direction of change in total active fluoxetine plus norfluoxetine exposure and clinical outcome remains unresolved; CPIC gives no gene-based dosing recommendation. For 5-HT3 antiemetics, the 2026 CPIC update reports increased metabolism and reduced response to ondansetron/tropisetron in confirmed ultrarapid metabolizers; it recommends considering an alternative such as granisetron and gives no recommendation for intermediate or poor metabolizers. A single SNP cannot establish these phenotypes. No clinically validated DNA-based prediction of an individual's medication response is established here. The FDA table also reports higher dextromethorphan concentrations and possible adverse reactions for confirmed poor metabolizers taking the bupropion/dextromethorphan product, higher doxepin concentrations/adverse-reaction risk in poor metabolizers, and higher milsaperidone concentrations/QT risk in poor metabolizers. These label contexts require the exact clinical phenotype and drug; array components cannot establish either.",
       "required_inputs": [
         "Complete CYP2D6 star-allele diplotype",
         "Copy-number and hybrid-allele assessment",
         "Exact drug and indication",
         "Prior medicine-specific response or side effects, dose, timing, and interaction review"
       ],
-      "clinical_next_step": "If fluoxetine caused emotional numbness or another unwanted effect, share the medicine, dose, timing, and what happened with the prescriber. CYP2D6 consumer markers cannot confirm the cause or predict the same effect, and CPIC gives no gene-based fluoxetine dosing recommendation.",
+      "clinical_next_step": "If fluoxetine caused an unwanted side effect, share the medicine, dose, timing, and what happened with the prescriber. CYP2D6 consumer markers cannot confirm the cause or predict the same effect. For ondansetron or tropisetron, only a confirmed CYP2D6 ultrarapid-metabolizer phenotype has a CPIC recommendation: consider an alternative such as granisetron because faster metabolism is associated with reduced response; CPIC makes no recommendation for intermediate or poor metabolizers. FDA also describes increased exposure/adverse-reaction or QT-risk contexts for specific drugs in confirmed CYP2D6 poor metabolizers, including bupropion/dextromethorphan, doxepin, and milsaperidone. A consumer SNP cannot establish phenotype or justify a medication change; CPIC gives no gene-based fluoxetine dosing recommendation.",
       "sources": [
         "cpic_guidelines",
         "cpic_opioids_2020",
         "cpic_tamoxifen_2018",
         "cpic_ssri_2023",
-        "clinical_confirmation_required"
+        "cpic_cyp2d6_5ht3_2026",
+        "clinical_confirmation_required",
+        "fda_pharmacogenetic_associations"
       ]
     },
     {
@@ -71,21 +73,22 @@
         "rs72558186",
         "rs41291556"
       ],
-      "limitation": "The covered markers include CYP2C19*2 through selected rare no-function components, *8, and *17, but a consumer array can miss relevant alleles and cannot assign phase or a complete clinical phenotype. A clinical CYP2C19 phenotype can inform sertraline exposure and general side-effect discussion; it does not predict emotional numbness.",
+      "limitation": "The covered markers include CYP2C19*2 through selected rare no-function components, *8, and *17, but a consumer array can miss relevant alleles and cannot assign phase or a complete clinical phenotype. For sertraline, a confirmed CYP2C19 intermediate phenotype has reduced metabolism of less-active compounds; a confirmed poor-metabolizer phenotype has greatly reduced metabolism and higher sertraline concentrations, which may increase adverse-effect probability. These phenotype-level directions do not predict an individual's exact medication response and cannot be assigned from one array marker. The FDA table reports higher doxepin concentrations and adverse-reaction risk in confirmed CYP2C19 poor metabolizers; the exact drug label and full clinical phenotype are required, and this consumer array cannot establish that phenotype.",
       "required_inputs": [
         "Complete CYP2C19 diplotype or phenotype",
         "Exact drug and indication",
         "Prior medicine-specific response or side effects, dose, and timing",
         "Interactions and prescriber or pharmacist context"
       ],
-      "clinical_next_step": "If sertraline caused emotional numbness, tell the prescriber what you took, the dose, when it began, and how it changed. Ask whether clinical PGx interpretation could help explain how your body processes sertraline; current evidence cannot reliably predict that specific effect from DNA.",
+      "clinical_next_step": "If sertraline is relevant or has caused an unwanted effect, share the medicine, dose, timing, and symptoms with the prescriber. A clinically confirmed CYP2C19 poor-metabolizer phenotype is associated with higher sertraline concentrations, but this single marker cannot assign that phenotype or predict an individual's response. Discuss a clinical PGx interpretation; do not change treatment from raw DNA.",
       "sources": [
         "cpic_clopidogrel_2022",
         "cpic_ssri_2023",
         "sertraline_emotional_blunting_2026",
         "cpic_cyp2c19_ppi_2020",
         "cpic_guidelines",
-        "clinical_confirmation_required"
+        "clinical_confirmation_required",
+        "fda_pharmacogenetic_associations"
       ]
     },
     {
@@ -98,14 +101,14 @@
         "rs3745274",
         "rs2279343"
       ],
-      "limitation": "rs3745274 and rs2279343 are the two core CYP2B6*6 components, which must be on the same haplotype; rs3745274 alone also represents a *9 component, and rs2279343 alone represents *4. These consumer-array calls cannot establish phase or a full phenotype. CPIC sertraline recommendations for CYP2B6 intermediate or poor phenotypes are optional and based mainly on pharmacokinetic evidence; they do not predict emotional numbness.",
+      "limitation": "rs3745274 and rs2279343 are the two core CYP2B6*6 components, which must be on the same haplotype; rs3745274 alone also represents a *9 component, and rs2279343 alone represents *4. These consumer-array calls cannot establish phase or a full phenotype. For confirmed CYP2B6 intermediate or poor metabolizers, sertraline metabolism to less-active compounds is reduced; poor metabolizers have higher plasma concentrations. CPIC's guidance is optional because the evidence is mainly pharmacokinetic and clinical outcome data are limited. These directions do not predict an individual's exact medication response.",
       "required_inputs": [
         "Validated CYP2B6 genotype or phenotype with adequate allele coverage",
         "Exact drug and indication",
         "CYP2C19 result and interaction review when sertraline is relevant",
         "Prior medicine-specific response or side effects and clinician or pharmacist interpretation"
       ],
-      "clinical_next_step": "If sertraline caused emotional numbness, share that history and its dose and timing with the prescriber. This single CYP2B6 marker cannot establish the clinical phenotype or predict the effect; do not change treatment from raw DNA.",
+      "clinical_next_step": "If sertraline is relevant or has caused an unwanted effect, share the medicine, dose, timing, and symptoms with the prescriber. A clinically confirmed CYP2B6 poor-metabolizer phenotype is associated with higher sertraline concentrations, but this single marker cannot assign that phenotype or predict an individual's response. Discuss clinical PGx interpretation; do not change treatment from raw DNA.",
       "sources": [
         "cpic_ssri_2023",
         "clinical_confirmation_required"
@@ -301,7 +304,8 @@
         "cpic_hla_carbamazepine",
         "cpic_hla_allopurinol",
         "cpic_cyp2c9_hla_phenytoin_2020",
-        "clinical_confirmation_required"
+        "clinical_confirmation_required",
+        "fda_pharmacogenetic_associations"
       ]
     },
     {
@@ -315,14 +319,14 @@
         "rs1050829",
         "PANEL_G6PD_DEFICIENCY"
       ],
-      "limitation": "Selected G6PD variants do not measure current enzyme activity, capture every clinically relevant allele, or account for transfusion, hemolysis, sex-chromosome context, or treatment circumstances.",
+      "limitation": "rs1050829 c.376A>G alone is generally the normal-activity G6PD A+ variant; the common reduced-activity A− haplotype also requires c.202G>A on the same X chromosome. Selected SNPs do not establish phase, exclude other deficient alleles, or measure current activity. In heterozygous women, X-inactivation can leave a mix of red cells with reduced and normal enzyme activity, so this DNA call does not establish a woman's overall current G6PD activity.",
       "required_inputs": [
         "Quantitative or validated clinical G6PD testing",
         "Exact drug or exposure",
         "Hemolysis symptoms and blood-count context",
         "Clinician review before a high-risk exposure"
       ],
-      "clinical_next_step": "Ask a clinician about confirmatory enzyme or molecular testing when medication or exposure risk is relevant; do not treat an uncalled marker as proof of normal G6PD activity.",
+      "clinical_next_step": "When an oxidant medicine or exposure is relevant, use quantitative G6PD enzyme testing and validated clinical genotype review; a single rs1050829 result neither diagnoses deficiency nor clears someone as normal.",
       "sources": [
         "cpic_g6pd",
         "cpic_guidelines",
@@ -354,7 +358,7 @@
     },
     {
       "id": "NAT2",
-      "label": "NAT2 acetylator-component context",
+      "label": "NAT2 activity and drug-exposure context",
       "gene_symbols": [
         "NAT2"
       ],
@@ -364,18 +368,20 @@
         "rs1799930",
         "rs1799931"
       ],
-      "limitation": "NAT2 acetylator status is a haplotype or diplotype interpretation, not a single-SNP result, and its clinical relevance depends on the exact drug and indication.",
+      "limitation": "NAT2 phenotype requires a complete diplotype, not one SNP. rs1041983 is synonymous and occurs on haplotypes with different function, so it has no standalone faster-or-slower direction. The *5, *6, and *7 components lower acetylation; confirmed poor metabolizers have higher same-dose exposure to isoniazid and hydralazine. Drug effects still depend on the exact medicine and indication.",
       "required_inputs": [
         "Complete NAT2 haplotype or diplotype",
         "Exact drug and indication",
         "Clinical response, interactions, and monitoring",
         "Prescriber or pharmacist review"
       ],
-      "clinical_next_step": "Use the components to prompt drug-specific clinical review only; do not call someone a rapid or slow acetylator from one marker.",
+      "clinical_next_step": "If isoniazid or hydralazine is relevant, use a validated clinical NAT2 diplotype and medicine-specific review. Poor metabolizers have higher same-dose drug exposure; only a prescriber or pharmacist should apply the guideline or make treatment decisions.",
       "sources": [
         "cpic_nat2_hydralazine_2025",
         "cpic_guidelines",
-        "clinical_confirmation_required"
+        "clinical_confirmation_required",
+        "nat2_snp_panel_accuracy_2012",
+        "nat2_isoniazid_pk_2007"
       ]
     }
   ],

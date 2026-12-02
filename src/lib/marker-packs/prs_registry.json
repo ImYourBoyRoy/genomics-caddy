@@ -1,7 +1,7 @@
 {
   "name": "PRS Registry",
-  "version": "1.0.0",
-  "last_updated": "2026-07-01",
+  "version": "1.0.1",
+  "last_updated": "2026-12-01",
   "principle": "PRS modules are registries, not scored markers. Do not compute unless weight file, SNP coverage, ancestry calibration, and validation metadata are present.",
   "prs_modules": [
     {

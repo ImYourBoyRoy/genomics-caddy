@@ -1,7 +1,7 @@
 {
   "name": "Research Trait Taxonomy",
-  "version": "1.8.0",
-  "last_updated": "2026-11-24",
+  "version": "1.9.0",
+  "last_updated": "2026-11-29",
   "type": "routing_resource",
   "purpose": "Shared keyword routing for discovery search, consultation suggestions, and marker-pack cross-links. Categories are navigation hints, not clinical diagnoses or evidence upgrades.",
   "do_not_claim": [
@@ -828,6 +828,114 @@
       "modes": [
         "general"
       ]
+    },
+    {
+      "id": "hematology",
+      "label": "Hematology & blood disorders",
+      "query_hint": "blood disorders anemia hemoglobin sickle cell thalassemia hemolysis neutrophil neutropenia clotting thrombophilia bleeding platelet bone marrow transfusion",
+      "keywords": [
+        "hematology",
+        "haematology",
+        "blood disorder",
+        "blood disease",
+        "anemia",
+        "anaemia",
+        "hemoglobin",
+        "haemoglobin",
+        "hemoglobinopathy",
+        "haemoglobinopathy",
+        "sickle cell",
+        "sickle-cell",
+        "thalassemia",
+        "thalassaemia",
+        "hemolysis",
+        "haemolysis",
+        "G6PD",
+        "neutropenia",
+        "neutrophil count",
+        "leukopenia",
+        "white blood cell",
+        "blood count",
+        "thrombophilia",
+        "venous thrombosis",
+        "blood clot",
+        "coagulation",
+        "bleeding disorder",
+        "hemophilia",
+        "haemophilia",
+        "platelet disorder",
+        "bone marrow",
+        "transfusion",
+        "blood cancer",
+        "hematologic malignancy",
+        "haematological malignancy"
+      ],
+      "packs": [
+        "hematology",
+        "blood_groups_transfusion",
+        "cardiovascular",
+        "pgx",
+        "nutrients",
+        "cancer_confirmation_only",
+        "hormones_reproductive"
+      ],
+      "modes": [
+        "general",
+        "cardiovascular"
+      ]
+    },
+    {
+      "id": "blood_groups_transfusion",
+      "label": "Blood groups & transfusion",
+      "query_hint": "ABO A B AB O blood type RhD rhesus Duffy Duffy-null vivax malaria Kell Kidd MNS red cell antigen antibody screen crossmatch transfusion",
+      "keywords": [
+        "blood type",
+        "blood group",
+        "ABO",
+        "type A blood",
+        "type B blood",
+        "type AB blood",
+        "type O blood",
+        "Rh",
+        "RhD",
+        "rhesus",
+        "Duffy",
+        "Duffy-null",
+        "Plasmodium vivax",
+        "vivax malaria",
+        "Fy(a)",
+        "Fy(b)",
+        "Kell",
+        "K antigen",
+        "Kidd",
+        "Jk(a)",
+        "Jk(b)",
+        "MNS",
+        "S antigen",
+        "s antigen",
+        "red-cell antigen",
+        "red cell antigen",
+        "erythrocyte antigen",
+        "alloantibody",
+        "alloimmunization",
+        "alloimmunisation",
+        "antibody screen",
+        "crossmatch",
+        "blood transfusion",
+        "transfusion compatibility",
+        "blood donation"
+      ],
+      "packs": [
+        "blood_groups_transfusion",
+        "hematology",
+        "cardiovascular",
+        "digestive_gut_microbiome",
+        "pgx",
+        "nutrients"
+      ],
+      "modes": [
+        "general"
+      ]
     }
   ],
   "discovery_categories": [
@@ -967,6 +1075,18 @@
       "id": "research_found",
       "label": "🧪 Research Found",
       "order": 99,
+      "default_selected": false
+    },
+    {
+      "id": "blood_groups_transfusion",
+      "label": "🩸 Blood Groups & Transfusion",
+      "order": 22,
+      "default_selected": false
+    },
+    {
+      "id": "hematology",
+      "label": "🩸 Hematology & Blood Disorders",
+      "order": 23,
       "default_selected": false
     }
   ]

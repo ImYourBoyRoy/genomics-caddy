@@ -26,20 +26,20 @@
       "variant_type": "guardrail",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         },
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -50,7 +50,7 @@
       "effect_allele": "A",
       "impact": "Enamel formation and caries context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "ENAM is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context.",
+      "interpretation": "Allele-specific direction unresolved for enamel or tooth traits, cavities, gum disease, or taste sensitivity: These are different outcomes; this pack does not establish whether the counted allele improves or worsens any one of them. This cross-reference is research context, not a personal risk estimate. A dental exam and oral-health history assess actual findings.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -75,11 +75,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs12640848",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs12640848; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -90,7 +90,7 @@
       "effect_allele": "T",
       "impact": "Enamel development context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "AMELX is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context.",
+      "interpretation": "Allele-specific direction unresolved for enamel or tooth traits, cavities, gum disease, or taste sensitivity: These are different outcomes; this pack does not establish whether the counted allele improves or worsens any one of them. This cross-reference is research context, not a personal risk estimate. A dental exam and oral-health history assess actual findings.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -115,11 +115,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs3796704",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs3796704; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -130,7 +130,7 @@
       "effect_allele": "T",
       "impact": "Oral antimicrobial peptide context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "DEFB1 is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context.",
+      "interpretation": "Allele-specific direction unresolved for enamel or tooth traits, cavities, gum disease, or taste sensitivity: These are different outcomes; this pack does not establish whether the counted allele improves or worsens any one of them. This cross-reference is research context, not a personal risk estimate. A dental exam and oral-health history assess actual findings.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -155,11 +155,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs17878486",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs17878486; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -170,7 +170,7 @@
       "effect_allele": "A",
       "impact": "Oral innate immunity/caries context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "DEFB1 is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context.",
+      "interpretation": "Allele-specific direction unresolved for enamel or tooth traits, cavities, gum disease, or taste sensitivity: These are different outcomes; this pack does not establish whether the counted allele improves or worsens any one of them. This cross-reference is research context, not a personal risk estimate. A dental exam and oral-health history assess actual findings.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -195,11 +195,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs11362",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs11362; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -210,7 +210,7 @@
       "effect_allele": "T",
       "impact": "Periodontal inflammation context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL1A is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context.",
+      "interpretation": "Allele-specific direction unresolved for enamel or tooth traits, cavities, gum disease, or taste sensitivity: These are different outcomes; this pack does not establish whether the counted allele improves or worsens any one of them. This cross-reference is research context, not a personal risk estimate. A dental exam and oral-health history assess actual findings.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -235,11 +235,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800587",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800587; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -250,7 +250,7 @@
       "effect_allele": "T",
       "impact": "Periodontal inflammation context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL1B is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context.",
+      "interpretation": "Allele-specific direction unresolved for enamel or tooth traits, cavities, gum disease, or taste sensitivity: These are different outcomes; this pack does not establish whether the counted allele improves or worsens any one of them. This cross-reference is research context, not a personal risk estimate. A dental exam and oral-health history assess actual findings.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -275,11 +275,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1143634",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1143634; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -290,7 +290,7 @@
       "effect_allele": "G",
       "impact": "Gum inflammation context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL6 is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context.",
+      "interpretation": "Allele-specific direction unresolved for enamel or tooth traits, cavities, gum disease, or taste sensitivity: These are different outcomes; this pack does not establish whether the counted allele improves or worsens any one of them. This cross-reference is research context, not a personal risk estimate. A dental exam and oral-health history assess actual findings.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -317,11 +317,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800795",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800795; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -332,7 +332,7 @@
       "effect_allele": "A",
       "impact": "Periodontal inflammatory context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "TNF is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context.",
+      "interpretation": "Allele-specific direction unresolved for enamel or tooth traits, cavities, gum disease, or taste sensitivity: These are different outcomes; this pack does not establish whether the counted allele improves or worsens any one of them. This cross-reference is research context, not a personal risk estimate. A dental exam and oral-health history assess actual findings.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -357,11 +357,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800629",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800629; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -372,7 +372,7 @@
       "effect_allele": "A",
       "impact": "Periodontal matrix remodeling context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "MMP3 is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context.",
+      "interpretation": "Allele-specific direction unresolved for enamel or tooth traits, cavities, gum disease, or taste sensitivity: These are different outcomes; this pack does not establish whether the counted allele improves or worsens any one of them. This cross-reference is research context, not a personal risk estimate. A dental exam and oral-health history assess actual findings.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -390,11 +390,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs3025058",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs3025058; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -405,7 +405,7 @@
       "effect_allele": "T",
       "impact": "Periodontal remodeling context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "MMP9 is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context.",
+      "interpretation": "Allele-specific direction unresolved for enamel or tooth traits, cavities, gum disease, or taste sensitivity: These are different outcomes; this pack does not establish whether the counted allele improves or worsens any one of them. This cross-reference is research context, not a personal risk estimate. A dental exam and oral-health history assess actual findings.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -430,11 +430,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs3918242",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs3918242; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -445,7 +445,7 @@
       "effect_allele": "T",
       "impact": "Collagen breakdown/periodontal context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "MMP8 is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context.",
+      "interpretation": "Allele-specific direction unresolved for enamel or tooth traits, cavities, gum disease, or taste sensitivity: These are different outcomes; this pack does not establish whether the counted allele improves or worsens any one of them. This cross-reference is research context, not a personal risk estimate. A dental exam and oral-health history assess actual findings.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -470,11 +470,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs11225395",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs11225395; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -485,7 +485,7 @@
       "effect_allele": "T",
       "impact": "Vitamin D dental/bone context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "VDR is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context.",
+      "interpretation": "Allele-specific direction unresolved for enamel or tooth traits, cavities, gum disease, or taste sensitivity: These are different outcomes; this pack does not establish whether the counted allele improves or worsens any one of them. This cross-reference is research context, not a personal risk estimate. A dental exam and oral-health history assess actual findings.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -510,11 +510,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2228570",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2228570; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -525,7 +525,7 @@
       "effect_allele": "A",
       "impact": "Vitamin D periodontal/bone context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "VDR is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context.",
+      "interpretation": "Allele-specific direction unresolved for enamel or tooth traits, cavities, gum disease, or taste sensitivity: These are different outcomes; this pack does not establish whether the counted allele improves or worsens any one of them. This cross-reference is research context, not a personal risk estimate. A dental exam and oral-health history assess actual findings.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -550,11 +550,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1544410",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1544410; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -565,7 +565,7 @@
       "effect_allele": "A",
       "impact": "Oral/mucosal microbiome context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "FUT2 is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context.",
+      "interpretation": "Allele-specific direction unresolved for enamel or tooth traits, cavities, gum disease, or taste sensitivity: These are different outcomes; this pack does not establish whether the counted allele improves or worsens any one of them. This cross-reference is research context, not a personal risk estimate. A dental exam and oral-health history assess actual findings.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -590,11 +590,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs601338",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs601338; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -605,7 +605,7 @@
       "effect_allele": "G",
       "impact": "Bitter taste and food preference context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TAS2R38 is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context.",
+      "interpretation": "Allele-specific direction unresolved for enamel or tooth traits, cavities, gum disease, or taste sensitivity: These are different outcomes; this pack does not establish whether the counted allele improves or worsens any one of them. This cross-reference is research context, not a personal risk estimate. A dental exam and oral-health history assess actual findings.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -632,11 +632,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs713598",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs713598; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -647,7 +647,7 @@
       "effect_allele": "T",
       "impact": "Taste and diet context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TAS2R38 is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context.",
+      "interpretation": "Allele-specific direction unresolved for enamel or tooth traits, cavities, gum disease, or taste sensitivity: These are different outcomes; this pack does not establish whether the counted allele improves or worsens any one of them. This cross-reference is research context, not a personal risk estimate. A dental exam and oral-health history assess actual findings.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -672,11 +672,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1726866",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1726866; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -687,7 +687,7 @@
       "effect_allele": "T",
       "impact": "Taste and diet context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TAS2R38 is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context.",
+      "interpretation": "Allele-specific direction unresolved for enamel or tooth traits, cavities, gum disease, or taste sensitivity: These are different outcomes; this pack does not establish whether the counted allele improves or worsens any one of them. This cross-reference is research context, not a personal risk estimate. A dental exam and oral-health history assess actual findings.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -712,11 +712,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs10246939",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs10246939; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -727,7 +727,7 @@
       "effect_allele": "T",
       "impact": "Sweet taste preference context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "TAS1R2 is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context.",
+      "interpretation": "Allele-specific direction unresolved for enamel or tooth traits, cavities, gum disease, or taste sensitivity: These are different outcomes; this pack does not establish whether the counted allele improves or worsens any one of them. This cross-reference is research context, not a personal risk estimate. A dental exam and oral-health history assess actual findings.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -752,11 +752,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs35874116",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs35874116; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -767,7 +767,7 @@
       "effect_allele": "T",
       "impact": "Sweet preference context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "TAS1R3 is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context.",
+      "interpretation": "Allele-specific direction unresolved for enamel or tooth traits, cavities, gum disease, or taste sensitivity: These are different outcomes; this pack does not establish whether the counted allele improves or worsens any one of them. This cross-reference is research context, not a personal risk estimate. A dental exam and oral-health history assess actual findings.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -792,11 +792,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs307355",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs307355; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -807,7 +807,7 @@
       "effect_allele": "T",
       "impact": "Tooth morphology/ectodermal context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "WNT10A is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context.",
+      "interpretation": "Allele-specific direction unresolved for enamel or tooth traits, cavities, gum disease, or taste sensitivity: These are different outcomes; this pack does not establish whether the counted allele improves or worsens any one of them. This cross-reference is research context, not a personal risk estimate. A dental exam and oral-health history assess actual findings.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -832,11 +832,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs7349332",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs7349332; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -847,7 +847,7 @@
       "effect_allele": "G",
       "impact": "Tooth morphology and hair-shaft shape/thickness context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "EDAR rs3827760-G is associated with hair-shaft shape and thickness in some East Asian populations and also appears in tooth-morphology research. These are normal trait associations, not dental disease, hair loss, or measured hair density.",
+      "interpretation": "EDAR rs3827760-G is associated with straighter hair and larger hair-shaft cross-section in some East Asian populations. Although the locus has also been studied for tooth morphology, this pack does not establish a consistent direction for any dental phenotype or a dental-disease risk; the hair association is a normal trait, not hair loss.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -904,7 +904,7 @@
       "effect_allele": "T",
       "impact": "Periodontal connective tissue/bone context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "COL1A1 is included as oral/dental context. Interpret with dental exam, hygiene, diet, saliva, and microbial context.",
+      "interpretation": "Allele-specific direction unresolved for enamel or tooth traits, cavities, gum disease, or taste sensitivity: These are different outcomes; this pack does not establish whether the counted allele improves or worsens any one of them. This cross-reference is research context, not a personal risk estimate. A dental exam and oral-health history assess actual findings.",
       "do_not_claim": [
         "dental disease diagnosis",
         "cavity prediction",
@@ -929,11 +929,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800012",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800012; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -959,12 +959,12 @@
       "variant_type": "gene_panel",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         },
         {
           "name": "GeneReviews",
@@ -998,12 +998,12 @@
       "variant_type": "guardrail",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     }

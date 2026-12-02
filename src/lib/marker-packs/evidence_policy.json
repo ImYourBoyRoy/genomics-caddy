@@ -1,7 +1,7 @@
 {
   "name": "Evidence Policy",
-  "version": "1.4.0",
-  "last_updated": "2026-09-22",
+  "version": "1.4.1",
+  "last_updated": "2026-11-29",
   "tiers": {
     "A_clinical_guideline": "Clinical guideline or guideline-backed marker. Display with clinical confirmation and clinician action warning.",
     "A_clinically_actionable_gene_panel": "Clinically meaningful when confirmed by validated sequencing or assay. Raw DNA is not sufficient.",
@@ -103,27 +103,27 @@
     },
     "directions": {
       "risk": {
-        "label": "Risk Modifier",
-        "plain_label": "May increase risk",
-        "description": "This variant is associated with a higher likelihood of the described trait or condition.",
+        "label": "Higher outcome association",
+        "plain_label": "Higher association in studies",
+        "description": "The pack reports a higher association with the named outcome in the cited population evidence. This label does not estimate your personal risk; read the marker-specific copy for the exact outcome and limits.",
         "color_class": "direction-risk"
       },
       "protective": {
-        "label": "Protective Modifier",
-        "plain_label": "May be beneficial",
-        "description": "This variant is associated with reduced risk or improved function.",
+        "label": "Lower outcome association",
+        "plain_label": "Lower association in studies",
+        "description": "The pack reports a lower association with the named outcome in the cited population evidence. This does not guarantee protection or describe your individual health.",
         "color_class": "direction-protective"
       },
       "context_dependent": {
-        "label": "Lifestyle-linked",
-        "plain_label": "Add context to refine",
-        "description": "The effect changes with diet, medications, or other genes. Add those in the Context tab to refine this result.",
+        "label": "Context-dependent association",
+        "plain_label": "Context-dependent",
+        "description": "The association may vary with other genetic, environmental, or clinical factors. This label does not by itself say whether a biological pathway is higher or lower.",
         "color_class": "direction-context_dependent"
       },
       "trait": {
         "label": "Trait Marker",
         "plain_label": "Describes a trait",
-        "description": "This variant is linked to a physical or behavioral characteristic, not a disease risk.",
+        "description": "Trait findings describe a measured characteristic and its marker-specific direction; they do not imply disease risk.",
         "color_class": "direction-trait"
       },
       "not_applicable": {
@@ -135,13 +135,13 @@
       "no_claim": {
         "label": "No Claim",
         "plain_label": "No clinical claim",
-        "description": "There is no clinical or health claim associated with this variant's direction.",
+        "description": "This category makes no clinical or health claim from the variant's direction.",
         "color_class": "direction-unknown"
       },
       "unknown": {
         "label": "Not Yet Classified",
-        "plain_label": "Effect unclear",
-        "description": "The direction of this variant's effect has not been definitively established.",
+        "plain_label": "Direction unresolved",
+        "description": "This pack does not establish the direction of the marker's effect on the named outcome. Do not infer a higher or lower personal risk.",
         "color_class": "direction-unknown"
       }
     },
@@ -200,11 +200,11 @@
         "css_class": "signal-context",
         "emoji": "🟣",
         "glyph": "~",
-        "label": "Lifestyle-linked variant",
-        "plain_label": "Add context to refine",
-        "legend_label": "Lifestyle-linked",
-        "legend_description": "The effect changes with diet, medications, or habits. Add them in the Context tab to refine the report.",
-        "description": "The effect changes with diet, medications, or habits. Add them in the Context tab to refine this result."
+        "label": "Context-dependent association",
+        "plain_label": "Context-dependent",
+        "legend_label": "Context-dependent",
+        "legend_description": "Association strength or relevance may vary with genetic, environmental, or clinical context; this label alone does not establish a higher or lower biological activity.",
+        "description": "Association strength or relevance may vary with genetic, environmental, or clinical context; this label alone does not establish a higher or lower biological activity."
       },
       "confirmation_required": {
         "css_class": "signal-confirm",

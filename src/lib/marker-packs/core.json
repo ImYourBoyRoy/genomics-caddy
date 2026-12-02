@@ -6,9 +6,9 @@
       "gene": "AOC1",
       "variant_name": "DAO promoter",
       "effect_allele": "T",
-      "impact": "Reduced Diamine Oxidase (DAO) activity",
+      "impact": "Lower DAO activity and mRNA association in one German cohort; not a histamine-intolerance symptom association.",
       "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "The AOC1 rs10156191 T allele is associated with lower DAO enzyme production. DAO is a major enzyme that helps break down ingested histamine in the gut. T-carriers may experience elevated sensitivity to high-histamine foods, but symptoms and food tolerance vary.",
+      "interpretation": "The minor rs10156191 allele was associated with lower DAO activity and lower DAO mRNA among homozygotes in a German case-control study. DAO variants were not associated with histamine-intolerance symptoms per se. A consumer result cannot diagnose histamine intolerance or predict food reactions.",
       "do_not_claim": [
         "histamine intolerance diagnosis",
         "mast cell activation syndrome (MCAS) diagnosis"
@@ -31,12 +31,12 @@
       "orientation_source": "NCBI dbSNP rs10156191 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
-          "name": "AOC1 gene variants and diamine oxidase activity",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/22428537/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Identifies promoter SNPs associated with decreased DAO expression."
+          "name": "AOC1 rs10156191 and diamine oxidase activity",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21488903/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "The minor allele was associated with lower DAO activity and lower DAO mRNA in homozygotes; DAO variants were not associated with histamine-intolerance symptoms per se."
         }
       ]
     },
@@ -45,9 +45,9 @@
       "gene": "HNMT",
       "variant_name": "Thr105Ile",
       "effect_allele": "T",
-      "impact": "Reduced Histamine N-Methyltransferase activity",
+      "impact": "HNMT Ile105 had lower specific enzyme activity than Thr105 in recombinant in-vitro assays; brain histamine effects are unproven.",
       "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "HNMT helps break down intracellular histamine, particularly in the brain. The Thr105Ile T allele is associated with lower enzyme activity in some studies and may prolong intracellular histamine signaling; phenotype and exposures still matter.",
+      "interpretation": "The HNMT Ile105 form had lower specific enzyme activity than Thr105 in recombinant in-vitro assays. This molecular result does not measure brain histamine levels or establish mood, behavior, or disease risk.",
       "do_not_claim": [
         "allergy diagnosis",
         "sleep disorder diagnosis"
@@ -56,7 +56,7 @@
         "symptoms of central histamine sensitivity (congestion, headaches)",
         "allergen responses"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Overall histamine load (including DAO status and mast cell degranulation) dictates central nervous system symptoms.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -69,12 +69,12 @@
       "orientation_source": "NCBI dbSNP rs11558538 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
-          "name": "HNMT Thr105Ile polymorphism impact on enzyme function",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/11265882/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Demonstrates reduction in thermal stability and activity of the HNMT 105Ile isoform."
+          "name": "Two polymorphic forms of human histamine methyltransferase: structural, thermal, and kinetic comparisons",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11566133/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed functional study",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "Direct comparison of the HNMT Thr105 and Ile105 forms; lower activity was measured in recombinant enzyme assays."
         }
       ]
     },
@@ -107,12 +107,12 @@
       "orientation_source": "NCBI dbSNP rs4988235 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
-          "name": "MCM6 promoter mutations regulating LCT expression",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/11782486/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
+          "name": "Identification of a variant associated with adult-type hypolactasia",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11788828/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
           "conflict_of_interest": "None declared",
-          "notes": "Identifies the upstream promoter mutation responsible for lactase persistence."
+          "notes": "Identifies the MCM6 regulatory variant associated with adult-type hypolactasia/lactase persistence. Curated marker effect allele C is on the opposite strand; the forward-strand complement is G. This association is most established in northern European populations and does not diagnose symptoms."
         }
       ]
     },
@@ -213,9 +213,9 @@
       "gene": "CYP1A2",
       "variant_name": "CYP1A2*1F / -163C>A",
       "effect_allele": "A",
-      "impact": "Caffeine metabolism and inducibility modifier",
+      "impact": "CYP1A2 A/A is usually the faster caffeine-clearance pattern; C carriers often clear caffeine more slowly.",
       "evidence_tier": "B_pharmacogenomic_common_marker",
-      "interpretation": "CYP1A2 rs762551 is commonly used as a caffeine-clearance and CYP1A2 inducibility marker. The A allele is often treated as the inducible/fast-metabolism allele, but the effect is context-dependent and modified by smoking, hormones, liver status, and habitual caffeine use.",
+      "interpretation": "CYP1A2 rs762551 A/A is commonly treated as the more inducible, faster caffeine-metabolizer pattern; C carriers are often slower metabolizers. Smoking, estrogen exposure, liver function, medicines, and habitual caffeine intake are non-genetic factors to consider when interpreting caffeine clearance. This marker alone does not set a caffeine limit or predict symptoms.",
       "do_not_claim": [
         "medical caffeine safety guarantee",
         "insomnia diagnosis",
@@ -254,9 +254,9 @@
       "gene": "ADORA2A",
       "variant_name": "ADORA2A 1976T>C / 1083T>C",
       "effect_allele": "C",
-      "impact": "Adenosine receptor sensitivity / caffeine sleep-anxiety response",
+      "impact": "C/C caffeine-sleep finding; a single C copy has no established direction",
       "evidence_tier": "B_pharmacogenomic_common_marker",
-      "interpretation": "ADORA2A rs5751876 modifies sensitivity to caffeine's wakefulness-promoting, anxiogenic, and sleep-disrupting effects. It is most useful when interpreted alongside caffeine timing and CYP1A2 status.",
+      "interpretation": "Some human studies associate rs5751876 C/C with greater caffeine-related sleep disruption. The result depends on dose, timing, and habitual use; the sleep-response direction for a single C copy is unresolved. This does not diagnose a sleep or anxiety disorder or predict an individual's reaction.",
       "do_not_claim": [
         "anxiety disorder diagnosis",
         "baseline insomnia diagnosis",
@@ -295,9 +295,9 @@
       "gene": "FUT2",
       "variant_name": "W143X / non-secretor variant",
       "effect_allele": "A",
-      "impact": "FUT2 non-secretor status / mucosal glycan and B12 context",
+      "impact": "FUT2 A loss-of-function allele — reduced mucosal antigen secretion; two copies often produce non-secretor status",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "FUT2 rs601338 A/A produces non-secretor status for many individuals, altering ABO antigen secretion into mucosal fluids. Non-secretor status can influence norovirus susceptibility patterns and is associated with differences in measured vitamin B12 fractions.",
+      "interpretation": "FUT2 rs601338 A is a stop-gain loss-of-function allele. Two A copies usually produce non-secretor status, with reduced or absent FUT2-dependent ABO antigen secretion into mucosal fluids. Non-secretor status reduces susceptibility to some norovirus strains, but not all. Studies report differences in some vitamin B12 fractions, but their direction and clinical meaning vary; this SNP does not predict an individual B12 level, infection status, or broad immunity.",
       "do_not_claim": [
         "B12 deficiency diagnosis",
         "complete norovirus immunity",
@@ -336,6 +336,14 @@
           "evidence_type": "Peer-reviewed Paper",
           "conflict_of_interest": "None declared",
           "notes": "GWAS association between FUT2-region variation and plasma vitamin B12."
+        },
+        {
+          "name": "FUT2 secretor status and strain-specific norovirus susceptibility",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25744498/",
+          "accessed": "2026-11-30",
+          "evidence_type": "Peer-reviewed Paper",
+          "conflict_of_interest": "Not stated in PubMed abstract",
+          "notes": "Reports that the association between FUT2 secretor status and norovirus infection was driven by specific genotypes, including GII.4 and GII.6; non-secretor status is not universal protection."
         }
       ]
     },
@@ -346,7 +354,7 @@
       "effect_allele": "A",
       "impact": "HFE-related iron overload susceptibility when homozygous or compound heterozygous",
       "evidence_tier": "A_clinically_relevant_but_incomplete",
-      "interpretation": "HFE rs1800562 A encodes C282Y, the major common HFE hemochromatosis variant. Homozygous C282Y has the strongest common genetic association with iron overload, but penetrance is incomplete and phenotype must be confirmed with iron studies.",
+      "interpretation": "HFE C282Y is associated with higher iron-overload disease risk primarily when two copies are present. Penetrance is incomplete and differs by sex and age; one copy alone does not diagnose hemochromatosis. Confirm with transferrin saturation, ferritin, and clinical testing.",
       "clinical_semantics": {
         "condition_label": "HFE-related hemochromatosis",
         "interpretation_class": "susceptibility_context",
@@ -384,7 +392,7 @@
         {
           "measure": "OR",
           "estimate": 411.1,
-          "ci_low": 299.0,
+          "ci_low": 299,
           "ci_high": 565.3,
           "contrast": "two_copies_vs_none",
           "phenotype": "Diagnosed haemochromatosis, men",
@@ -465,9 +473,9 @@
       "gene": "HFE",
       "variant_name": "H63D",
       "effect_allele": "G",
-      "impact": "Mild HFE iron-loading modifier, especially with C282Y",
+      "impact": "HFE H63D (G) may add iron loading when paired with C282Y; H63D alone has low clinical penetrance.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "HFE rs1799945 G encodes H63D. Alone it usually has low clinical penetrance, but it can modify iron loading when combined with C282Y or relevant clinical context.",
+      "interpretation": "HFE rs1799945 G encodes H63D. H63D can contribute to higher iron loading when paired with C282Y, while H63D alone usually has low clinical penetrance. Iron status is assessed with transferrin saturation and ferritin; this marker alone does not diagnose iron overload.",
       "clinical_semantics": {
         "condition_label": "HFE-related hemochromatosis",
         "interpretation_class": "susceptibility_context",
@@ -485,7 +493,7 @@
         "C282Y status",
         "clinical HFE testing if needed"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "H63D is common and usually not sufficient for clinical hemochromatosis without phenotype or compound heterozygosity.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -558,9 +566,9 @@
       "gene": "MTHFR",
       "variant_name": "A1298C / Glu429Ala",
       "effect_allele": "G",
-      "impact": "Mild MTHFR activity modifier / one-carbon metabolism context",
+      "impact": "MTHFR A1298C: the G allele’s direction for homocysteine and folate is not consistently established.",
       "evidence_tier": "D_research_only_WITH_STRONG_GUARDRAIL",
-      "interpretation": "MTHFR rs1801131 G has a smaller and more context-dependent effect than C677T. It should be treated as a weak one-carbon metabolism context marker, especially when combined with C677T and actual homocysteine/folate/B12 labs.",
+      "interpretation": "MTHFR rs1801131 G has a small, less consistent activity association than C677T. This pack does not establish whether the allele raises or lowers homocysteine, folate, or cardiovascular risk; use measured homocysteine and folate/B12 labs rather than inferring a deficiency or clot risk.",
       "do_not_claim": [
         "MTHFR disease diagnosis",
         "clotting disorder diagnosis",
@@ -603,7 +611,7 @@
       "effect_allele": "G",
       "impact": "Methionine synthase reductase / B12-dependent methylation context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "MTRR regenerates active methionine synthase, linking B12 status to homocysteine recycling. rs1801394 G has been associated with altered homocysteine in some cohorts, but effects are inconsistent and lab-dependent.",
+      "interpretation": "MTRR regenerates active methionine synthase, which uses vitamin B12 during homocysteine recycling. The G allele has been associated with both higher and lower homocysteine across cohorts, so no reliable allele-specific direction is assigned here. Vitamin status and study design explain some between-study variation; use measured B12, folate, and homocysteine rather than inferring deficiency or mood risk.",
       "do_not_claim": [
         "methylation disorder diagnosis",
         "B12 deficiency diagnosis",
@@ -701,9 +709,9 @@
       "gene": "TCN2",
       "variant_name": "Pro259Arg / c.776C>G",
       "effect_allele": "G",
-      "impact": "Transcobalamin transport variation / active B12 context",
+      "impact": "TCN2 Arg259 — reduced active-B12 transport reported in functional studies",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "TCN2 transports the active fraction of vitamin B12 to tissues. rs1801198 G has been associated with B12-related biomarkers in some studies, but it should be interpreted only with measured B12, methylmalonic acid, and homocysteine.",
+      "interpretation": "TCN2 rs1801198 G encodes the Arg259 form. Functional studies report lower active vitamin-B12 transport capacity for this form, but studies of circulating B12 and clinical outcomes vary. A genotype does not diagnose deficiency; assess serum B12, methylmalonic acid, and homocysteine.",
       "do_not_claim": [
         "B12 deficiency diagnosis",
         "neuropathy diagnosis",
@@ -745,9 +753,9 @@
       "gene": "PEMT",
       "variant_name": "V175M",
       "effect_allele": "T",
-      "impact": "Phosphatidylcholine synthesis / choline requirement context",
+      "impact": "PEMT rs7946 — choline-requirement direction is context dependent",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "PEMT rs7946 influences endogenous phosphatidylcholine synthesis and has been studied as a modifier of choline requirement and hepatic fat risk. Treat as a nutrition-context marker, especially when dietary choline intake is low.",
+      "interpretation": "PEMT rs7946 has been studied for phosphatidylcholine synthesis and dietary choline requirement, but this pack does not establish whether the counted T allele increases or decreases synthesis, choline need, or liver-disease risk. Results vary with sex, estrogen status, diet, and the outcome measured. Do not infer choline deficiency or fatty liver from this SNP.",
       "do_not_claim": [
         "choline deficiency diagnosis",
         "fatty liver diagnosis",
@@ -794,9 +802,9 @@
       "gene": "FADS1",
       "variant_name": "FADS1 intronic desaturase marker",
       "effect_allele": "C",
-      "impact": "Omega-3/omega-6 long-chain PUFA conversion context",
+      "impact": "FADS1 rs174547 C — lower delta-5/delta-6 desaturase activity in some studied populations",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "FADS1 rs174547 tags fatty-acid desaturase activity differences affecting conversion of shorter-chain polyunsaturated fats into long-chain omega-3/omega-6 derivatives. Useful for diet context, not as a disease claim.",
+      "interpretation": "The rs174547 C allele has been associated with lower delta-5 and delta-6 desaturase activity and lower conversion of some shorter-chain PUFAs into long-chain products in studied populations. The effect differs by fatty-acid species, ancestry, and diet; this marker does not establish a disease risk, current fatty-acid level, or personal supplement need.",
       "do_not_claim": [
         "essential fatty acid deficiency diagnosis",
         "cardiovascular disease prediction",
@@ -809,7 +817,7 @@
         "inflammatory context"
       ],
       "effect_direction": "context_dependent",
-      "raw_dna_limitation": "Effect directions can vary by haplotype and ancestry; use as a desaturase-context flag rather than a standalone nutrition prescription.",
+      "raw_dna_limitation": "Fatty-acid effects vary by ancestry, haplotype, substrate, and diet; this SNP does not measure current fatty-acid levels or provide a nutrition prescription.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
       "source_build": "GRCh38",
@@ -843,9 +851,9 @@
       "gene": "VDR",
       "variant_name": "FokI",
       "effect_allele": "T",
-      "impact": "Vitamin D receptor protein-length/activity variation",
+      "impact": "VDR FokI — different-length receptor forms; activity and vitamin-D direction unresolved",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "VDR rs2228570 (FokI) changes the VDR start codon region and can alter receptor activity. It is useful only as a vitamin-D signaling context marker alongside measured 25(OH)D and clinical phenotype.",
+      "interpretation": "VDR rs2228570 (FokI) produces receptor forms of different lengths. This pack does not establish whether the counted T allele gives higher or lower receptor activity or changes 25(OH)D upward or downward; measured 25(OH)D and clinical findings assess those outcomes. This is pathway context, not a personal risk finding.",
       "do_not_claim": [
         "vitamin D deficiency diagnosis",
         "immune disease diagnosis",
@@ -894,7 +902,7 @@
       "effect_allele": "A",
       "impact": "Vitamin D receptor regulatory variation / bone-mineral context",
       "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "VDR rs1544410 (BsmI) is a noncoding VDR marker often studied with other VDR variants for bone, immune, and vitamin-D-response context. It should be treated as a weak modifier rather than a direct deficiency marker.",
+      "interpretation": "VDR rs1544410 (BsmI) is a noncoding marker commonly studied in multi-variant haplotypes. Studies do not establish that this counted allele reliably raises or lowers serum 25(OH)D or bone mineral density. It is not a vitamin-D-deficiency or bone-disease result; use measured 25(OH)D and clinical bone assessment.",
       "do_not_claim": [
         "vitamin D deficiency diagnosis",
         "osteoporosis diagnosis",
@@ -933,9 +941,9 @@
       "gene": "TCF7L2",
       "variant_name": "TCF7L2 intronic T2D-risk variant",
       "effect_allele": "T",
-      "impact": "Insulin secretion / type 2 diabetes susceptibility",
+      "impact": "TCF7L2 — higher type 2 diabetes odds in population studies",
       "evidence_tier": "A_polygenic_common_marker",
-      "interpretation": "TCF7L2 rs7903146 T is one of the most replicated common type 2 diabetes susceptibility alleles and appears to affect insulin secretion/incretin biology. Use as a metabolic-risk context marker, not a diagnosis.",
+      "interpretation": "The rs7903146 T allele is associated with higher type 2 diabetes odds and lower glucose-stimulated insulin secretion in population studies. This common, small-effect association does not diagnose diabetes, estimate an individual probability, or predict response to GLP-1 medicines.",
       "do_not_claim": [
         "diabetes diagnosis",
         "glucose intolerance certainty",
@@ -947,7 +955,7 @@
         "fasting insulin/C-peptide if relevant",
         "OGTT if clinically indicated"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Absolute risk depends heavily on body composition, diet, exercise, sleep, age, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -993,6 +1001,14 @@
           "evidence_type": "Peer-reviewed Paper",
           "conflict_of_interest": "None declared",
           "notes": "Reports rs7903146 effect on T2D risk in part through incretin-related insulin secretion."
+        },
+        {
+          "name": "TCF7L2 rs7903146 and type 2 diabetes progression in the Diabetes Prevention Program",
+          "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa062418",
+          "accessed": "2026-11-30",
+          "evidence_type": "Primary clinical-trial cohort analysis",
+          "conflict_of_interest": "See publication",
+          "notes": "Reports the T allele with lower insulin secretion and greater progression to diabetes in the study population; this does not provide individual absolute risk."
         }
       ]
     },
@@ -1003,7 +1019,7 @@
       "effect_allele": "A",
       "impact": "Satiety/appetite and adiposity predisposition",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "FTO rs9939609 A is a replicated obesity/adiposity-associated allele. In core interpretation, treat it as a satiety, energy-intake, and weight-management context marker, not as destiny.",
+      "interpretation": "The FTO A allele is associated on average with higher BMI and adiposity in population studies. Appetite and food-intake mechanisms have also been studied, but this common marker does not predict an individual weight or diagnose obesity.",
       "do_not_claim": [
         "obesity diagnosis",
         "weight-gain inevitability",
@@ -1132,9 +1148,9 @@
       "gene": "PPARG",
       "variant_name": "Pro12Ala",
       "effect_allele": "G",
-      "impact": "PPAR-gamma insulin sensitivity and adipocyte differentiation context",
+      "impact": "PPARG G/Ala12 — modestly lower type 2 diabetes odds and higher insulin sensitivity in some populations",
       "evidence_tier": "C_meta_analysis_candidate",
-      "interpretation": "PPARG rs1801282 G encodes the Ala12 form. Many studies treat it as a metabolic-response modifier related to insulin sensitivity, adipocyte biology, and diet interactions, but results vary by ancestry and phenotype.",
+      "interpretation": "The PPARG rs1801282 G allele encodes Ala12. Population studies associate Ala12 with modestly lower type 2 diabetes odds and, in some groups, greater insulin sensitivity; results vary by ancestry and phenotype. This common SNP does not establish an individual’s insulin sensitivity or personal disease risk.",
       "do_not_claim": [
         "diabetes protection guarantee",
         "obesity prediction",
@@ -1175,6 +1191,14 @@
           "evidence_type": "Peer-reviewed Paper",
           "conflict_of_interest": "None declared",
           "notes": "Describes Pro12Ala as C>G coding/missense variant and diet interactions."
+        },
+        {
+          "name": "PPARG Pro12Ala meta-analysis and type 2 diabetes risk",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32728045/",
+          "accessed": "2026-11-30",
+          "evidence_type": "Peer-reviewed Meta-analysis",
+          "conflict_of_interest": "Not stated in PubMed abstract",
+          "notes": "Reports lower type 2 diabetes odds for the G/Ala12 allele across pooled genetic models, with population differences."
         }
       ]
     },
@@ -1232,7 +1256,7 @@
       "gene": "PNPLA3",
       "variant_name": "I148M",
       "effect_allele": "G",
-      "impact": "Hepatic fat accumulation and fatty-liver severity modifier",
+      "impact": "PNPLA3 G/G is associated with higher liver fat; this marker does not estimate liver-disease risk.",
       "evidence_tier": "A_replicated_common_marker",
       "interpretation": "PNPLA3 rs738409 G encodes I148M. In the original Dallas Heart Study genome-wide scan, hepatic fat content was more than twofold higher in G homozygotes than in noncarriers (Romeo 2008, PMID 18820647). That is a measured liver-fat difference, not a twofold chance of developing liver disease. Use with liver enzymes, metabolic status, alcohol exposure, and imaging.",
       "do_not_claim": [
@@ -1299,9 +1323,9 @@
       "gene": "DIO2",
       "variant_name": "Thr92Ala",
       "effect_allele": "C",
-      "impact": "Local T4-to-T3 conversion modifier / thyroid hormone signaling context",
+      "impact": "DIO2 Ala92 — thyroid-conversion direction unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "DIO2 rs225014 C (forward strand; G on the gene strand) encodes the Ala92 form and has been studied as a modifier of intracellular T3 production and levothyroxine response in some cohorts. Interpret only with thyroid labs and symptoms.",
+      "interpretation": "Forward C encodes DIO2 Ala92. Studies of tissue T3 production and levothyroxine response are mixed, so this pack does not establish whether the allele lowers tissue T3 or changes symptoms. It does not predict hypothyroidism; use measured thyroid labs and clinical assessment.",
       "do_not_claim": [
         "hypothyroidism diagnosis",
         "levothyroxine failure diagnosis",
@@ -1327,7 +1351,7 @@
       "orientation_source": "NCBI dbSNP rs225014 GRCh38.p14 forward alleles (global frequency >= 0.001); forward C encodes Ala92 (NM_000793.6 c.274A>G is G on the gene strand, C on the forward strand). Corrected on 2026-11-28: the curated letter A was the amino acid Ala, not the base A, and had been counting Thr92",
       "sources": [
         {
-          "name": "DIO2 Thr92Ala physiology review",
+          "name": "The Physiological Functions and Polymorphisms of Type II Deiodinase.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10164501/",
           "accessed": "2026-07-01",
           "evidence_type": "Peer-reviewed Paper",
@@ -1350,9 +1374,9 @@
       "gene": "PTPN22",
       "variant_name": "R620W",
       "effect_allele": "A",
-      "impact": "Common autoimmune susceptibility marker",
+      "impact": "Specific association with rheumatoid-factor-positive rheumatoid arthritis in a European-ancestry study; not general autoimmune risk.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "The R620W allele is one of the stronger common autoimmune susceptibility variants in European ancestry populations. The primary quantified estimate is disease-specific: two copies carried about 4.6-fold odds of rheumatoid-factor-positive rheumatoid arthritis (OR 4.57, 95% CI 2.35-8.89; Lee 2005, PMID 15674368), with a smaller per-copy effect (OR 1.75) and no clear effect on rheumatoid-factor-negative disease. It is not a general autoimmune risk multiplier.",
+      "interpretation": "PTPN22 R620W is associated with higher odds of rheumatoid-factor-positive rheumatoid arthritis in European-ancestry population studies. A single common marker does not establish risk for other autoimmune conditions or diagnose rheumatoid arthritis.",
       "do_not_claim": [
         "autoimmune disease diagnosis",
         "Hashimoto's diagnosis",
@@ -1364,7 +1388,7 @@
         "inflammatory symptoms",
         "family autoimmune history"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Autoimmunity is polygenic and environment-modified; absence of this allele does not reduce clinical symptoms or family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -1421,20 +1445,12 @@
       ],
       "sources": [
         {
-          "name": "PTPN22 R620W autoimmunity review",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19897523/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Reviews PTPN22 R620W as a common autoimmunity susceptibility variant."
-        },
-        {
-          "name": "PTPN22 Gene NCBI",
-          "url": "https://www.ncbi.nlm.nih.gov/gene/26191",
-          "accessed": "2026-07-01",
-          "evidence_type": "NCBI Gene",
-          "conflict_of_interest": "NCBI",
-          "notes": "NCBI gene record summarizing PTPN22 immune function and disease associations."
+          "name": "PTPN22 R620W and rheumatoid-factor-positive rheumatoid arthritis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15674368/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "European-ancestry case-control evidence is specific to RF-positive RA; it does not support a general autoimmune-disease prediction."
         }
       ]
     },
@@ -1445,7 +1461,7 @@
       "effect_allele": "G",
       "impact": "Mitochondrial antioxidant transport/activity context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "SOD2 rs4880 alters the mitochondrial targeting sequence of manganese superoxide dismutase. The Ala16 allele (forward G) is often interpreted as a modifier of mitochondrial antioxidant handling, but clinical effects are heterogeneous.",
+      "interpretation": "The forward G allele codes for Ala16 instead of Val16 in the mitochondrial-targeting peptide. This sequence difference does not establish higher or lower mitochondrial import, SOD2 activity, antioxidant protection, or disease risk.",
       "do_not_claim": [
         "oxidative stress diagnosis",
         "mitochondrial disease diagnosis",
@@ -1492,7 +1508,7 @@
       "gene": "GPX1",
       "variant_name": "Pro198Leu",
       "effect_allele": "T",
-      "impact": "Selenium-dependent glutathione peroxidase activity modifier",
+      "impact": "GPX1 T (Leu198) has been associated with lower enzyme activity in some studies; clinical effects are unresolved.",
       "evidence_tier": "C_candidate_OR_mechanistic",
       "interpretation": "GPX1 rs1050450 T encodes the Leu198 form and has been associated with reduced GPx1 enzyme activity in some studies. Useful as a selenium/antioxidant context marker, not as disease prediction.",
       "do_not_claim": [
@@ -1567,20 +1583,12 @@
       "orientation_source": "NCBI dbSNP rs1800566 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
       "sources": [
         {
-          "name": "NQO1 C609T functional impact",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3778271/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Reports strong impact of NQO1 C609T/Pro187Ser on enzyme stability and activity."
-        },
-        {
-          "name": "NQO1 C609T and enzyme activity",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4300190/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Discusses decreased NQO1 enzymatic activity with rs1800566 C>T."
+          "name": "NQO1 C609T functional activity",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23109831/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Functional variant evidence for reduced NQO1 activity; activity is genotype-dependent and does not establish disease."
         }
       ]
     },
@@ -1589,9 +1597,9 @@
       "gene": "GSTP1",
       "variant_name": "Ile105Val",
       "effect_allele": "G",
-      "impact": "Glutathione S-transferase P1 substrate handling modifier",
+      "impact": "GSTP1 Val105 — substrate-specific enzyme effect",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "GSTP1 rs1695 G encodes the Val105 form and can alter GSTP1 catalytic activity and substrate handling. Useful as a broad detoxification-context marker, but disease associations are inconsistent.",
+      "interpretation": "The G allele encodes GSTP1 Val105. It changes enzyme activity in a substrate-dependent way: activity can be lower for some compounds but is not uniformly reduced across substrates. This does not establish a general detoxification, oxidative-stress, or disease risk.",
       "do_not_claim": [
         "detox impairment diagnosis",
         "cancer risk prediction",
@@ -1616,12 +1624,12 @@
       "orientation_source": "NCBI dbSNP rs1695 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
-          "name": "GSTP1 Ile105Val functional polymorphism review",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/11370631/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Describes GSTP1 Ile105Val functional consequences for enzyme activity/substrate specificity."
+          "name": "GSTP1 Ile105Val and substrate-specific enzyme activity",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9498276/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Human-tissue functional study; effects are substrate- and tissue-specific, not a general detoxification deficit."
         }
       ]
     },
@@ -1630,9 +1638,9 @@
       "gene": "TLR4",
       "variant_name": "Asp299Gly",
       "effect_allele": "G",
-      "impact": "Innate immune LPS-response modifier",
+      "impact": "TLR4 Asp299Gly — LPS-signaling direction and health effect unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "TLR4 rs4986790 G encodes Asp299Gly and has been studied as a modifier of LPS/TLR4 signaling and innate immune response. Associations vary, so use only as a low-confidence inflammatory-response context marker.",
+      "interpretation": "The G allele codes for Asp299Gly in TLR4. This pack does not establish whether that substitution increases or decreases LPS/TLR4 signaling, infection susceptibility, or inflammatory disease risk; no personal immune-risk result is inferred.",
       "do_not_claim": [
         "immune deficiency diagnosis",
         "infection risk prediction",
@@ -1679,9 +1687,9 @@
       "gene": "IL6",
       "variant_name": "-174G>C promoter",
       "effect_allele": "G",
-      "impact": "IL-6 inflammatory expression modifier",
+      "impact": "IL6 promoter G/C findings differ by cell type and cohort; no general expression or disease direction is established.",
       "evidence_tier": "D_research_only",
-      "interpretation": "IL6 rs1800795 is a promoter variant studied in inflammatory signaling and CRP/cytokine contexts. Because associations vary by ancestry and condition, treat as a weak inflammatory-tone context marker only.",
+      "interpretation": "The rs1800795 G/C promoter association is tissue- and cohort-dependent. A functional study found higher IL6 expression with CC in fibroblasts, while a 2026 study found higher mRNA with GG in healthy participants and no genotype association with IL6 mRNA or circulating IL-6 in rheumatoid-arthritis cases. This marker does not establish systemic inflammation, mood effects, or disease risk.",
       "do_not_claim": [
         "inflammatory disease diagnosis",
         "autoimmune disease prediction",
@@ -1708,9 +1716,9 @@
       "effect_allele_strand_evidence": "IL6 lies on the forward (+) strand (Ensembl), so the published gene-strand letters in -174G>C equal the forward-strand letters",
       "sources": [
         {
-          "name": "IL6 rs1800795 promoter polymorphism overview",
+          "name": "IL-6 polymorphisms: a useful genetic tool for inflammation research?",
           "url": "https://pubmed.ncbi.nlm.nih.gov/23543063/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed Paper",
           "conflict_of_interest": "None declared",
           "notes": "Describes IL6 promoter G>C rs1800795 and transcriptional activity context."
@@ -1722,9 +1730,9 @@
       "gene": "TNF",
       "variant_name": "TNF-alpha -308G>A promoter",
       "effect_allele": "A",
-      "impact": "TNF-alpha inflammatory signaling modifier",
+      "impact": "TNF promoter A — higher transcription in some assays; clinical direction unresolved",
       "evidence_tier": "D_research_only",
-      "interpretation": "TNF rs1800629 A is a promoter variant studied in TNF-alpha expression and inflammatory disease susceptibility. It is too nonspecific for diagnosis and should only be used as a low-confidence inflammatory-context marker.",
+      "interpretation": "The rs1800629 A promoter allele increased TNF transcription in some reporter assays. That does not establish higher baseline TNF in an individual or a higher risk of a specific inflammatory disease; clinical associations are inconsistent.",
       "do_not_claim": [
         "inflammatory disease diagnosis",
         "autoimmune diagnosis",
@@ -1763,9 +1771,9 @@
       "gene": "ACE",
       "variant_name": "ACE I/D proxy / 2350A>G synonymous marker",
       "effect_allele": "G",
-      "impact": "ACE activity and vascular-tone context marker",
+      "impact": "ACE I/D proxy — personal blood-pressure direction unresolved",
       "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "ACE rs4343 is commonly used as a SNP proxy for ACE I/D-related ACE activity differences. In core interpretation, it belongs only as a blood-pressure/endurance-response context marker.",
+      "interpretation": "ACE rs4343 is a proxy for the ACE insertion/deletion rather than a direct call of that variant. Its relationship to ACE activity varies across populations; this SNP does not establish whether an individual has higher or lower ACE activity, blood pressure, or exercise response. It is context only, not a personal blood-pressure risk finding.",
       "do_not_claim": [
         "hypertension diagnosis",
         "athletic performance prediction",
@@ -1814,7 +1822,7 @@
       "effect_allele": "N/A",
       "impact": "Routes congenital history and reproductive screening to appropriate clinical testing",
       "evidence_tier": "A_clinical_guardrail",
-      "interpretation": "Congenital conditions have many causes, including chromosome-level changes, copy-number or structural variants, single-gene variants, multifactorial biology, and non-genetic exposures. A consumer SNP array cannot screen for all congenital disorders, identify fetal status, or rule out a condition. Use personal and family history plus clinician-directed carrier screening, prenatal screening/diagnostic testing, newborn screening, or diagnostic sequencing as appropriate.",
+      "interpretation": "Congenital conditions can arise from chromosome-level abnormalities, copy-number or structural variants, single-gene variants, multifactorial biology, or non-genetic exposures. A consumer SNP array cannot screen for all congenital disorders, identify fetal status, or rule out a condition. Use personal and family history plus clinician-directed carrier screening, prenatal screening/diagnostic testing, newborn screening, or diagnostic sequencing as appropriate.",
       "do_not_claim": [
         "congenital disorder diagnosis or absence",
         "fetal or offspring condition prediction from a parent’s common SNPs",

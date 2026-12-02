@@ -6,9 +6,9 @@
       "gene": "FTO",
       "variant_name": "FTO intron variant",
       "effect_allele": "A",
-      "impact": "Altered satiety signaling / increased appetite susceptibility",
+      "impact": "FTO A — modestly higher BMI/adiposity association in population studies",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "FTO rs9939609 is a well-replicated common adiposity-associated locus. The A allele has been associated with differences in appetite and food-intake regulation in some studies, but effects are modest and strongly shaped by activity, diet, sleep, environment, and other genes.",
+      "interpretation": "The FTO A allele is associated with higher BMI and adiposity on average in population studies. This small-effect association is not an individual weight prediction or an obesity diagnosis; activity, diet, sleep, environment, and many other factors matter.",
       "do_not_claim": [
         "obesity diagnosis",
         "inevitable weight gain"
@@ -46,12 +46,12 @@
       ],
       "sources": [
         {
-          "name": "FTO gene variants and obesity association",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/17431174/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Large-scale genome-wide association study identifying FTO as a primary locus."
+          "name": "FTO rs9939609 and obesity-related traits",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17434869/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Original population association; average BMI/adiposity effect is small and does not predict an individual weight trajectory."
         }
       ]
     },
@@ -60,9 +60,9 @@
       "gene": "PPARG",
       "variant_name": "Pro12Ala",
       "effect_allele": "G",
-      "impact": "Altered peroxisome proliferator-activated receptor-gamma activity",
+      "impact": "PPARG G (Ala12) is associated with modestly higher insulin sensitivity and lower type 2 diabetes risk in some studies.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "PPARG is an important regulator of fat-cell development and insulin sensitivity. The G allele (Ala) is associated with modestly improved insulin sensitivity and lower type 2 diabetes risk compared with the Pro/Pro genotype in some studies. It remains one contributor among many metabolic factors.",
+      "interpretation": "PPARG G encodes Ala12. Some population studies associate it with modestly higher insulin sensitivity and lower type 2 diabetes odds than Pro12; effects vary by ancestry and phenotype, and the SNP does not determine personal metabolic health.",
       "do_not_claim": [
         "diabetes diagnosis",
         "metabolic syndrome certainty"
@@ -87,12 +87,12 @@
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Ala, alternative Pro; matches the named amino-acid change",
       "sources": [
         {
-          "name": "PPARG Pro12Ala and Type 2 Diabetes Risk Meta-Analysis",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/10986435/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Confirms a highly replicated, modest protective effect of the Ala allele against type 2 diabetes."
+          "name": "PPARG Pro12Ala and type 2 diabetes: meta-analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32728045/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Meta-analysis; Ala12 is associated with modestly lower T2D odds, with ancestry and study-model variation."
         }
       ]
     },
@@ -155,9 +155,9 @@
       "gene": "TCF7L2",
       "variant_name": "rs7903146 intron variant",
       "effect_allele": "T",
-      "impact": "Type 2 diabetes susceptibility / insulin-secretion context",
+      "impact": "TCF7L2 — higher type 2 diabetes odds in population studies",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TCF7L2 rs7903146 T is a well-replicated common type 2 diabetes susceptibility allele associated with beta-cell and insulin-secretion biology. Findings about endogenous incretin physiology do not establish resistance to GLP-1 medicines or predict response to semaglutide, tirzepatide, or another drug. This marker does not diagnose diabetes or indicate a diet, exercise, or medication plan.",
+      "interpretation": "The rs7903146 T allele is associated with higher type 2 diabetes odds and lower glucose-stimulated insulin secretion in population studies. This common, small-effect association does not diagnose diabetes, estimate an individual probability, or predict response to GLP-1 medicines.",
       "do_not_claim": [
         "T2D diagnosis",
         "insulin therapy requirements prediction",
@@ -168,7 +168,7 @@
         "HbA1c",
         "oral glucose tolerance test"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "The effect on diabetes susceptibility is modest and does not translate into an individual prediction. Current glycemia is assessed with clinical history and validated laboratory tests; this variant alone does not justify insulin testing or a specific diet or exercise plan.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -206,6 +206,14 @@
           "evidence_type": "Peer-reviewed Paper",
           "conflict_of_interest": "None",
           "notes": "Replicated association of TCF7L2 with beta-cell function impairment."
+        },
+        {
+          "name": "TCF7L2 rs7903146 and type 2 diabetes progression in the Diabetes Prevention Program",
+          "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa062418",
+          "accessed": "2026-11-30",
+          "evidence_type": "Primary clinical-trial cohort analysis",
+          "conflict_of_interest": "See publication",
+          "notes": "Reports the T allele with lower insulin secretion and greater progression to diabetes in the study population; this does not provide individual absolute risk."
         }
       ]
     },
@@ -214,13 +222,17 @@
       "gene": "GLP1R",
       "variant_name": "GLP1R p.Pro7Leu / GLP-1 medicine response research marker",
       "effect_allele": "T",
-      "expected_plus_alleles": ["C", "G", "T"],
+      "expected_plus_alleles": [
+        "C",
+        "G",
+        "T"
+      ],
       "source_build": "GRCh38",
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP forward-strand rs10305420 record; response allele cross-checked against the 2026 Nature study",
-      "impact": "Exploratory GLP-1 medicine weight-loss response association",
+      "impact": "GLP1R T — greater average weight loss during GLP-1 treatment in one GWAS",
       "evidence_tier": "D_candidate_contextual",
-      "interpretation": "A 2026 pharmacogenomic GWAS of GLP-1 medicine users associated the GLP1R rs10305420 T allele with a modestly greater average BMI reduction (about 0.64 percentage points per allele) and replicated the direction in an independent EHR cohort. This is an emerging population association, not a validated individual forecast or a test for GLP-1 resistance. It does not select a drug, dose, or treatment.",
+      "interpretation": "The GLP1R rs10305420 T allele was associated with greater average BMI reduction during GLP-1 medication treatment in a 2026 GWAS; the estimated direction was consistent in additional ancestry groups but was not independently significant in each group. This is an emerging cohort association, not a validated individual forecast or a test for GLP-1 resistance. It does not select a drug or dose.",
       "do_not_claim": [
         "GLP-1 medicine resistance or nonresponse",
         "individual weight-loss prediction",
@@ -258,7 +270,11 @@
       "gene": "DNAH8",
       "variant_name": "GLP-1 medicine nausea research marker near GLP1R locus",
       "effect_allele": "G",
-      "expected_plus_alleles": ["A", "G", "T"],
+      "expected_plus_alleles": [
+        "A",
+        "G",
+        "T"
+      ],
       "source_build": "GRCh38",
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP forward-strand rs9357296 record; response allele cross-checked against the 2026 Nature study",
@@ -301,7 +317,10 @@
       "gene": "GLP1R",
       "variant_name": "GLP1R vomiting response research marker",
       "effect_allele": "T",
-      "expected_plus_alleles": ["G", "T"],
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
       "source_build": "GRCh38",
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP forward-strand rs11760106 record; response allele cross-checked against the 2026 Nature study",
@@ -344,13 +363,17 @@
       "gene": "GIPR",
       "variant_name": "GIPR p.Glu354Gln / tirzepatide tolerability research marker",
       "effect_allele": "C",
-      "expected_plus_alleles": ["G", "A", "C"],
+      "expected_plus_alleles": [
+        "G",
+        "A",
+        "C"
+      ],
       "source_build": "GRCh38",
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP forward-strand rs1800437 record; response allele cross-checked against the 2026 Nature study",
-      "impact": "Exploratory vomiting association during tirzepatide treatment",
+      "impact": "GIPR C — higher nausea/vomiting odds with tirzepatide in one GWAS",
       "evidence_tier": "D_candidate_contextual",
-      "interpretation": "A 2026 GWAS associated the GIPR rs1800437 C (Gln) allele with higher odds of moderate-to-severe vomiting among tirzepatide users (odds ratio about 1.83 per reported effect allele); the association was not observed for semaglutide. This is one emerging study-level result, not an individual prediction or a medication-selection rule.",
+      "interpretation": "A 2026 GWAS associated the GIPR rs1800437 C (Gln) allele with higher odds of moderate-to-severe nausea or vomiting among tirzepatide users; the association was not observed for semaglutide. This is one study-level result, not an individual prediction or a medication-selection rule.",
       "do_not_claim": [
         "that vomiting will occur",
         "semaglutide side-effect prediction",
@@ -388,9 +411,9 @@
       "gene": "SLC30A8",
       "variant_name": "Trp325Arg",
       "effect_allele": "C",
-      "impact": "Impaired zinc transport / reduced beta-cell insulin crystallization",
+      "impact": "SLC30A8 C/Arg325 — impaired beta-cell function and modestly higher type 2 diabetes odds in studies",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "SLC30A8 is a zinc transporter in pancreatic beta cells. The C allele (Arg325) affects insulin storage and secretion kinetics, slightly increasing diabetes risk.",
+      "interpretation": "SLC30A8 encodes the ZnT8 zinc transporter in pancreatic beta cells. The C allele (Arg325) is associated with impaired beta-cell function, higher proinsulin, and modestly higher type 2 diabetes odds in population studies. This does not measure insulin release or diagnose diabetes.",
       "do_not_claim": [
         "pancreatitis diagnosis"
       ],
@@ -411,12 +434,20 @@
       "orientation_source": "NCBI dbSNP rs13266634 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
-          "name": "SLC30A8 Arg325 variant and diabetes risk",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/17435754/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None",
-          "notes": "Identifies SLC30A8 as a highly replicated beta-cell GWAS locus."
+          "name": "SLC30A8 rs13266634 and type 2 diabetes: meta-analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30485937/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Meta-analysis with population-specific estimates; do not infer zinc deficiency or diabetes from this SNP."
+        },
+        {
+          "name": "SLC30A8 Arg325 functional/islet evidence",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20138556/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Functional/islet evidence; separate molecular effect from personal diabetes prediction."
         }
       ]
     },
@@ -425,7 +456,7 @@
       "gene": "KCNJ11",
       "variant_name": "Glu23Lys",
       "effect_allele": "T",
-      "impact": "Altered ATP-sensitive potassium channel activation",
+      "impact": "KCNJ11 T (E23K) keeps the beta-cell potassium channel open longer and reduces glucose-stimulated insulin secretion.",
       "evidence_tier": "B_replicated_common_marker",
       "interpretation": "KCNJ11 rs5219 (E23K variant, T allele) keeps the pancreatic beta-cell potassium channel open longer, decreasing insulin secretion in response to glucose.",
       "do_not_claim": [
@@ -448,12 +479,20 @@
       "orientation_source": "NCBI dbSNP rs5219 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
-          "name": "KCNJ11 Glu23Lys and diabetes susceptibility",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/12844117/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None",
-          "notes": "Meta-analysis confirming modest risk elevation of E23K."
+          "name": "KCNJ11 E23K and type 2 diabetes: meta-analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24710510/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Meta-analysis of genetic models; common-variant association is modest and population-dependent."
+        },
+        {
+          "name": "KCNJ11 E23K and diabetes-related traits",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40034481/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Recent case-control study in a Polish population; the T allele was associated with T2D, but this selected cohort does not establish an individual probability."
         }
       ]
     },
@@ -462,7 +501,7 @@
       "gene": "GCKR",
       "variant_name": "GCKR intron variant",
       "effect_allele": "T",
-      "impact": "Altered glucokinase activity / triglyceride-glucose balance shift",
+      "impact": "GCKR T is associated with lower fasting glucose but higher fasting triglycerides.",
       "evidence_tier": "B_replicated_common_marker",
       "interpretation": "GCKR regulates glucokinase in the liver. The T allele is associated with lower fasting glucose but higher fasting triglycerides, illustrating a metabolic lipid-glucose partition tradeoff.",
       "do_not_claim": [
@@ -487,12 +526,12 @@
       "orientation_source": "NCBI dbSNP rs1260326 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
-          "name": "GCKR and lipid-glucose phenotypes",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19043547/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None",
-          "notes": "GWAS showing GCKR's dual effects on glucose and plasma lipids."
+          "name": "GCKR P446L and lipid/glucose traits",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18678614/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "T is associated with higher triglycerides and lower fasting glucose; opposing trait directions are preserved."
         }
       ]
     },
@@ -525,12 +564,20 @@
       "orientation_source": "NCBI dbSNP rs662799 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
       "sources": [
         {
-          "name": "APOA5 -1131T>C and hypertriglyceridemia",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/12181513/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None",
-          "notes": "Large cohort study mapping APOA5 variants to triglyceride clearance."
+          "name": "APOA5 rs662799 and triglycerides: meta-analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23468858/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Meta-analysis of the triglyceride association."
+        },
+        {
+          "name": "Triglyceride-associated variants in population cohorts",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42448503/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Recent meta-analysis; population trait association only."
         }
       ]
     },
@@ -539,9 +586,9 @@
       "gene": "LPL",
       "variant_name": "Ser447Ter",
       "effect_allele": "G",
-      "impact": "Altered Lipoprotein Lipase activity / triglyceride clearance",
+      "impact": "LPL S447X G — lower fasting triglycerides; HDL effects vary by cohort",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "LPL rs328 G-allele (Ser44Ter) is associated with a truncated enzyme product and, in studied contexts, may be associated with higher LPL activity and lower triglycerides or higher HDL.",
+      "interpretation": "The forward-strand G allele encodes LPL p.Ser447Ter (S447X). Studied cohorts associate it with higher LPL activity and lower fasting triglycerides; HDL associations vary by cohort. The app does not infer general coronary protection or diabetes risk from this lipid-trait marker. A lipid panel measures current levels.",
       "do_not_claim": [
         "hyperlipidemia exclusion"
       ],
@@ -549,7 +596,7 @@
         "basal lipid panel",
         "HDL levels"
       ],
-      "effect_direction": "protective",
+      "effect_direction": "trait",
       "raw_dna_limitation": "Protective variant; clearance rates are also regulated by insulin levels (metabolic health).",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -564,12 +611,20 @@
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Ter, alternative Ser; matches the named amino-acid change",
       "sources": [
         {
-          "name": "LPL Ser447Ter meta-analysis",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/9851778/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None",
-          "notes": "Large scale consensus mapping of LPL protective variations."
+          "name": "S447X variant of the lipoprotein lipase gene, lipids, and risk of coronary heart disease in 3 prospective cohort studies",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19185650/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Three prospective cohort studies evaluated LPL S447X, lipid traits, and coronary heart disease. Lipid associations are clearer than the pooled coronary outcome; the pooled coronary estimate was borderline (RR 0.74, 95% CI 0.56–1.00), so do not describe this as established general coronary protection."
+        },
+        {
+          "name": "Genetic variants associated with triglyceride metabolism and fasting triglyceride concentrations: a systematic review and a meta-analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42448503/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed systematic review and meta-analysis",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "The 2026 review/meta-analysis reports rs328 associated with lower fasting triglycerides among European adults. It supports this measured lipid-trait direction, not a personal cardiovascular-risk estimate."
         }
       ]
     },
@@ -578,9 +633,9 @@
       "gene": "CETP",
       "variant_name": "TaqIB polymorphism",
       "effect_allele": "A",
-      "impact": "Altered cholesteryl ester transfer protein activity",
+      "impact": "CETP rs708272 A — higher HDL-C association; cardiovascular benefit unresolved",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "The A (TaqIB B2) allele of rs708272 is linked to decreased CETP expression, which increases protective HDL cholesterol levels.",
+      "interpretation": "The A (TaqIB B2) allele is associated with higher HDL-C levels in many populations, in part through lower CETP expression. Higher HDL-C alone does not establish lower cardiovascular risk or better HDL function; this pack assigns no protective disease effect from this SNP.",
       "do_not_claim": [
         "cardioprotection guarantee"
       ],
@@ -588,7 +643,7 @@
         "HDL-C",
         "ApoA-I levels"
       ],
-      "effect_direction": "protective",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "High HDL levels do not always translate to cardiac protection if particles are dysfunctional.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -601,12 +656,12 @@
       "orientation_source": "NCBI dbSNP rs708272 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
-          "name": "CETP TaqIB and coronary heart disease risk",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16280332/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None",
-          "notes": "Large cohort study confirming increased HDL in B2 carriers."
+          "name": "CETP TaqIB and HDL cholesterol",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18518852/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Association is with HDL-C; higher HDL-C is not itself proof of cardiovascular protection."
         }
       ]
     },
@@ -617,7 +672,7 @@
       "effect_allele": "G",
       "impact": "Elevated Lipoprotein(a) expression / atherosclerosis risk",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "LPA rs10455872 is a robust promoter-associated SNP driving elevated levels of Lipoprotein(a). High Lp(a) levels are an independent, highly genetically determined risk factor for cardiovascular disease.",
+      "interpretation": "The LPA rs10455872 G allele is strongly associated with higher lipoprotein(a) and higher coronary-artery-disease risk in population studies. This is a common-array marker, but a blood Lp(a) test measures the actionable phenotype.",
       "do_not_claim": [
         "cardiovascular disease diagnosis",
         "atherosclerosis certainty"
@@ -639,12 +694,20 @@
       "orientation_source": "NCBI dbSNP rs10455872 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
-          "name": "LPA variants and coronary disease risk",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/20032320/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None",
-          "notes": "Highlights rs10455872 as a major risk driver for cardiovascular events."
+          "name": "LPA variants and lipoprotein(a)/coronary disease",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20032323/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Exact LPA variant association with Lp(a) and coronary disease."
+        },
+        {
+          "name": "The Lipoprotein(a) rs3798220 and rs10455872 polymorphisms and coronary heart disease: a meta-analysis of 55,647 participants.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41354347/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Recent meta-analysis; measured Lp(a) remains more informative than a single tag SNP."
         }
       ]
     },
@@ -676,12 +739,20 @@
       "orientation_source": "NCBI dbSNP rs3798220 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
-          "name": "LPA Ile4399Met and coronary risk",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/20032320/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None",
-          "notes": "Identifies the smaller isoform-associated Met4399 variant as a genetic risk marker."
+          "name": "LPA variants and lipoprotein(a)/coronary disease",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20032323/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Exact LPA variant association with Lp(a) and coronary disease."
+        },
+        {
+          "name": "The Lipoprotein(a) rs3798220 and rs10455872 polymorphisms and coronary heart disease: a meta-analysis of 55,647 participants.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41354347/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Recent meta-analysis; measured Lp(a) remains more informative than a single tag SNP."
         }
       ]
     },
@@ -690,9 +761,9 @@
       "gene": "MC4R",
       "variant_name": "MC4R downstream variant",
       "effect_allele": "C",
-      "impact": "Altered melanocortin-4 receptor expression / satiety regulation",
+      "impact": "MC4R C is associated with modestly higher BMI in population studies; it does not predict individual weight.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "MC4R is an important hypothalamic pathway for appetite and energy balance. The C allele has been associated with modest satiety and adiposity differences in some studies; behavior, environment, and many other genes remain important.",
+      "interpretation": "MC4R is an important hypothalamic pathway for appetite and energy balance. The C allele has been associated with modest satiety and adiposity differences in some studies; behavior, environment, and many other genes remain important; The C allele has a source-checked association with modestly higher BMI (+0.2 kg/m² per copy in 32,387 European-ancestry participants); this is not an individual weight prediction.",
       "do_not_claim": [
         "bipolar eating disorder diagnosis",
         "inevitable obesity"
@@ -745,7 +816,7 @@
       "effect_allele": "N/A",
       "impact": "Prevents diabetes/obesity/fatty-liver diagnosis from SNPs",
       "evidence_tier": "A_clinical_guardrail",
-      "interpretation": "Common metabolic variants are small-effect modifiers. Diabetes, insulin resistance, obesity, dyslipidemia, gout, and fatty liver require labs, phenotype, medications, diet, body composition, and clinician interpretation.",
+      "interpretation": "Common metabolic SNPs do not establish whether a person’s diabetes, obesity, fatty-liver, lipid, or gout risk is higher or lower. Diagnosis and current status require relevant labs, clinical history, medications, diet, body composition, and clinician interpretation.",
       "do_not_claim": [
         "T2D diagnosis",
         "obesity diagnosis",
@@ -808,7 +879,7 @@
         "fasting glucose",
         "OGTT if indicated"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "PRS has ancestry and calibration limitations.",
       "clinical_confirmation_required": true,
       "variant_type": "polygenic_panel",
@@ -856,7 +927,7 @@
         "diet/activity/sleep context",
         "validated PRS"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Environment and interventions can substantially modify genetic liability.",
       "clinical_confirmation_required": false,
       "variant_type": "polygenic_panel",
@@ -892,9 +963,9 @@
       "gene": "MTNR1B",
       "variant_name": "MTNR1B intron variant",
       "effect_allele": "G",
-      "impact": "Melatonin receptor / fasting glucose and insulin secretion context",
+      "impact": "MTNR1B G — higher fasting glucose and lower early insulin response in studies",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "MTNR1B rs10830963 G is associated with higher fasting glucose and altered insulin secretion, especially with circadian-melatonin timing context.",
+      "interpretation": "MTNR1B rs10830963 G is associated with higher fasting glucose and reduced early insulin secretion in population studies, including under circadian-melatonin timing conditions. The effect is probabilistic; this marker does not diagnose diabetes or gestational diabetes.",
       "do_not_claim": [
         "diabetes diagnosis"
       ],
@@ -933,28 +1004,20 @@
       ],
       "sources": [
         {
-          "name": "T2D genetic discovery and mechanistic clusters",
-          "url": "https://www.nature.com/articles/s41586-024-07019-6",
-          "accessed": "2026-07-01",
+          "name": "Variants in MTNR1B influence fasting glucose levels",
+          "url": "https://www.nature.com/articles/ng.290",
+          "accessed": "2026-11-30",
           "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "Unknown from abstract/snippet",
-          "notes": "Large 2024 T2D genetics study describing hundreds of loci and mechanistic clustering."
+          "conflict_of_interest": "Not stated in article metadata",
+          "notes": "Reports that rs10830963 G is associated with higher fasting glucose and reduced beta-cell function."
         },
         {
-          "name": "Genetics of obesity review",
-          "url": "https://www.nature.com/articles/s41576-021-00414-z",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "Unknown from snippet",
-          "notes": "Reviews common and monogenic obesity genetics with strong central nervous system/appetite regulation signal."
-        },
-        {
-          "name": "PNPLA3 gene record and metabolic liver relevance",
-          "url": "https://www.ncbi.nlm.nih.gov/gene/80339",
-          "accessed": "2026-07-01",
-          "evidence_type": "NCBI Gene",
-          "conflict_of_interest": "NIH/NCBI gene record",
-          "notes": "PNPLA3 is a major genetic modifier of fatty liver susceptibility; genotype does not diagnose liver disease."
+          "name": "A common MTNR1B variant, type 2 diabetes risk, and impaired early insulin secretion",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3725650/",
+          "accessed": "2026-11-30",
+          "evidence_type": "Peer-reviewed Paper",
+          "conflict_of_interest": "Not stated in article metadata",
+          "notes": "Reports impaired early and glucose-stimulated insulin secretion associated with the G allele."
         }
       ]
     },
@@ -963,9 +1026,9 @@
       "gene": "CDKAL1",
       "variant_name": "CDKAL1 T2D locus",
       "effect_allele": "C",
-      "impact": "Beta-cell insulin secretion risk locus",
+      "impact": "CDKAL1 C is associated with modestly higher type 2 diabetes odds and lower insulin secretion in population studies.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "CDKAL1 variants are replicated T2D loci affecting beta-cell insulin secretion context.",
+      "interpretation": "The C allele is associated with impaired insulin secretion and a small average increase in type 2 diabetes odds across population studies. It is one small polygenic signal and does not establish current glycemia or a diagnosis.",
       "do_not_claim": [
         "T2D diagnosis"
       ],
@@ -1004,28 +1067,20 @@
       ],
       "sources": [
         {
-          "name": "T2D genetic discovery and mechanistic clusters",
-          "url": "https://www.nature.com/articles/s41586-024-07019-6",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "Unknown from abstract/snippet",
-          "notes": "Large 2024 T2D genetics study describing hundreds of loci and mechanistic clustering."
+          "name": "CDKAL1 rs7754840 C and insulin secretion",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18285412/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Examines rs7754840 directly; the C allele was associated with lower first-phase insulin release and impaired insulin secretion. The diabetes association remains a small population effect."
         },
         {
-          "name": "Genetics of obesity review",
-          "url": "https://www.nature.com/articles/s41576-021-00414-z",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "Unknown from snippet",
-          "notes": "Reviews common and monogenic obesity genetics with strong central nervous system/appetite regulation signal."
-        },
-        {
-          "name": "PNPLA3 gene record and metabolic liver relevance",
-          "url": "https://www.ncbi.nlm.nih.gov/gene/80339",
-          "accessed": "2026-07-01",
-          "evidence_type": "NCBI Gene",
-          "conflict_of_interest": "NIH/NCBI gene record",
-          "notes": "PNPLA3 is a major genetic modifier of fatty liver susceptibility; genotype does not diagnose liver disease."
+          "name": "CDKAL1 rs7754840 meta-analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26770330/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Variant-specific meta-analysis; supports the population association and does not provide an individual risk estimate."
         }
       ]
     },
@@ -1034,9 +1089,9 @@
       "gene": "CDKN2A/B",
       "variant_name": "9p21 T2D locus",
       "effect_allele": "T",
-      "impact": "Beta-cell proliferation/insulin secretion risk locus",
+      "impact": "CDKN2A/B-region T is associated with modestly higher type 2 diabetes odds; estimates vary substantially across studies.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "CDKN2A/B rs10811661 is a replicated T2D locus, likely affecting beta-cell cell-cycle/proliferation biology.",
+      "interpretation": "The T allele is associated with a small average increase in type 2 diabetes odds across studies, but estimates show substantial heterogeneity. A single common allele cannot estimate an individual’s absolute risk or current blood sugar.",
       "do_not_claim": [
         "T2D diagnosis"
       ],
@@ -1057,28 +1112,20 @@
       "orientation_source": "NCBI dbSNP rs10811661 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
-          "name": "T2D genetic discovery and mechanistic clusters",
-          "url": "https://www.nature.com/articles/s41586-024-07019-6",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "Unknown from abstract/snippet",
-          "notes": "Large 2024 T2D genetics study describing hundreds of loci and mechanistic clustering."
+          "name": "CDKN2A/B rs10811661 T meta-analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24012816/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Variant-specific meta-analysis reports higher type 2 diabetes odds per T allele, with substantial between-study heterogeneity (I-squared 83.9%)."
         },
         {
-          "name": "Genetics of obesity review",
-          "url": "https://www.nature.com/articles/s41576-021-00414-z",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "Unknown from snippet",
-          "notes": "Reviews common and monogenic obesity genetics with strong central nervous system/appetite regulation signal."
-        },
-        {
-          "name": "PNPLA3 gene record and metabolic liver relevance",
-          "url": "https://www.ncbi.nlm.nih.gov/gene/80339",
-          "accessed": "2026-07-01",
-          "evidence_type": "NCBI Gene",
-          "conflict_of_interest": "NIH/NCBI gene record",
-          "notes": "PNPLA3 is a major genetic modifier of fatty liver susceptibility; genotype does not diagnose liver disease."
+          "name": "CDKN2A/B rs10811661 in Han Chinese cohort",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20161779/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Population-specific cohort replication; T is the reported risk allele. This is not a clinical prediction test."
         }
       ]
     },
@@ -1087,16 +1134,16 @@
       "gene": "IGF2BP2",
       "variant_name": "IGF2BP2 intron variant",
       "effect_allele": "T",
-      "impact": "Insulin secretion/growth factor signaling context",
+      "impact": "IGF2BP2 — small higher type 2 diabetes association in studies",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "IGF2BP2 variants are replicated T2D susceptibility loci related to beta-cell function and growth-factor signaling.",
+      "interpretation": "The IGF2BP2 rs4402960 T allele is associated with slightly higher type 2 diabetes odds in population meta-analyses. The effect is small and population-dependent; this single marker does not estimate an individual’s diabetes risk or diagnose diabetes.",
       "do_not_claim": [
         "T2D diagnosis"
       ],
       "confirm_with": [
         "glucose labs"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -1146,6 +1193,14 @@
           "evidence_type": "NCBI Gene",
           "conflict_of_interest": "NIH/NCBI gene record",
           "notes": "PNPLA3 is a major genetic modifier of fatty liver susceptibility; genotype does not diagnose liver disease."
+        },
+        {
+          "name": "IGF2BP2 rs4402960 and type 2 diabetes: meta-analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22032244/",
+          "accessed": "2026-11-30",
+          "evidence_type": "Peer-reviewed meta-analysis",
+          "conflict_of_interest": "See publication",
+          "notes": "Meta-analysis reports a modest T2D association; effect size and direction vary by population."
         }
       ]
     },
@@ -1154,9 +1209,9 @@
       "gene": "HHEX/IDE",
       "variant_name": "HHEX/IDE T2D locus",
       "effect_allele": "C",
-      "impact": "Pancreatic development / insulin processing context",
+      "impact": "HHEX/IDE C was associated with higher type 2 diabetes odds in a Japanese-ancestry study.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "HHEX/IDE region variants are replicated T2D loci linked to pancreatic development and insulin biology.",
+      "interpretation": "In a Japanese-ancestry study, the C allele was associated with higher type 2 diabetes odds. This population finding is modest and cannot diagnose diabetes or establish an individual’s absolute risk.",
       "do_not_claim": [
         "T2D diagnosis"
       ],
@@ -1191,28 +1246,12 @@
       ],
       "sources": [
         {
-          "name": "T2D genetic discovery and mechanistic clusters",
-          "url": "https://www.nature.com/articles/s41586-024-07019-6",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "Unknown from abstract/snippet",
-          "notes": "Large 2024 T2D genetics study describing hundreds of loci and mechanistic clustering."
-        },
-        {
-          "name": "Genetics of obesity review",
-          "url": "https://www.nature.com/articles/s41576-021-00414-z",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "Unknown from snippet",
-          "notes": "Reviews common and monogenic obesity genetics with strong central nervous system/appetite regulation signal."
-        },
-        {
-          "name": "PNPLA3 gene record and metabolic liver relevance",
-          "url": "https://www.ncbi.nlm.nih.gov/gene/80339",
-          "accessed": "2026-07-01",
-          "evidence_type": "NCBI Gene",
-          "conflict_of_interest": "NIH/NCBI gene record",
-          "notes": "PNPLA3 is a major genetic modifier of fatty liver susceptibility; genotype does not diagnose liver disease."
+          "name": "HHEX rs1111875 and type 2 diabetes in Japanese participants",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19401414/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Variant-specific population study; C was associated with higher type 2 diabetes odds in this Japanese cohort."
         }
       ]
     },
@@ -1221,9 +1260,9 @@
       "gene": "JAZF1",
       "variant_name": "JAZF1 T2D locus",
       "effect_allele": "T",
-      "impact": "Beta-cell/metabolic risk context",
+      "impact": "JAZF1 T is associated with modestly higher type 2 diabetes susceptibility in population GWAS.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "JAZF1 is a replicated T2D locus with modest effects on metabolic risk.",
+      "interpretation": "The T allele is associated with modestly higher type 2 diabetes odds in population GWAS. The marker tags one locus in a polygenic condition and does not determine an individual outcome.",
       "do_not_claim": [
         "T2D diagnosis"
       ],
@@ -1244,28 +1283,12 @@
       "orientation_source": "NCBI dbSNP rs864745 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
-          "name": "T2D genetic discovery and mechanistic clusters",
-          "url": "https://www.nature.com/articles/s41586-024-07019-6",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "Unknown from abstract/snippet",
-          "notes": "Large 2024 T2D genetics study describing hundreds of loci and mechanistic clustering."
-        },
-        {
-          "name": "Genetics of obesity review",
-          "url": "https://www.nature.com/articles/s41576-021-00414-z",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "Unknown from snippet",
-          "notes": "Reviews common and monogenic obesity genetics with strong central nervous system/appetite regulation signal."
-        },
-        {
-          "name": "PNPLA3 gene record and metabolic liver relevance",
-          "url": "https://www.ncbi.nlm.nih.gov/gene/80339",
-          "accessed": "2026-07-01",
-          "evidence_type": "NCBI Gene",
-          "conflict_of_interest": "NIH/NCBI gene record",
-          "notes": "PNPLA3 is a major genetic modifier of fatty liver susceptibility; genotype does not diagnose liver disease."
+          "name": "Meta-analysis of genome-wide association data and large-scale replication identifies additional susceptibility loci for type 2 diabetes",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18372903/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Large GWAS meta-analysis and replication; JAZF1 rs864745 T is associated with modestly increased type 2 diabetes odds (approximately OR 1.10). This is one common, small-effect population locus, not an individual prediction."
         }
       ]
     },
@@ -1274,9 +1297,9 @@
       "gene": "ADCY5",
       "variant_name": "ADCY5 glucose locus",
       "effect_allele": "A",
-      "impact": "Fasting glucose / insulin secretion context",
+      "impact": "ADCY5 A is associated with lower pancreatic-islet ADCY5 expression and higher type 2 diabetes susceptibility in population studies.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "ADCY5 variants are associated with fasting glucose and beta-cell insulin secretion traits.",
+      "interpretation": "The A allele is associated with lower ADCY5 expression in human pancreatic islets and with higher type 2 diabetes susceptibility in population studies. The effect is small and cannot establish an individual’s glucose status or diagnosis.",
       "do_not_claim": [
         "diabetes diagnosis"
       ],
@@ -1297,28 +1320,12 @@
       "orientation_source": "NCBI dbSNP rs11708067 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
-          "name": "T2D genetic discovery and mechanistic clusters",
-          "url": "https://www.nature.com/articles/s41586-024-07019-6",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "Unknown from abstract/snippet",
-          "notes": "Large 2024 T2D genetics study describing hundreds of loci and mechanistic clustering."
-        },
-        {
-          "name": "Genetics of obesity review",
-          "url": "https://www.nature.com/articles/s41576-021-00414-z",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "Unknown from snippet",
-          "notes": "Reviews common and monogenic obesity genetics with strong central nervous system/appetite regulation signal."
-        },
-        {
-          "name": "PNPLA3 gene record and metabolic liver relevance",
-          "url": "https://www.ncbi.nlm.nih.gov/gene/80339",
-          "accessed": "2026-07-01",
-          "evidence_type": "NCBI Gene",
-          "conflict_of_interest": "NIH/NCBI gene record",
-          "notes": "PNPLA3 is a major genetic modifier of fatty liver susceptibility; genotype does not diagnose liver disease."
+          "name": "ADCY5 rs11708067 functional regulatory variant",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5860374/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Variant-specific human pancreatic-islet and glycemic-trait study; A is associated with reduced ADCY5 expression and population-level diabetes susceptibility."
         }
       ]
     },
@@ -1327,9 +1334,9 @@
       "gene": "PROX1",
       "variant_name": "PROX1 fasting glucose/T2D locus",
       "effect_allele": "C",
-      "impact": "Beta-cell and glucose regulation context",
+      "impact": "PROX1 C is associated with slightly higher fasting glucose and a greater short-term glucose rise during atenolol in one study; it does not measure current glucose.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "PROX1 rs340874 is associated with fasting glucose and T2D risk in GWAS.",
+      "interpretation": "The C allele is associated with slightly higher fasting glucose in population studies. In one treatment study, C carriers had a greater short-term glucose rise during atenolol monotherapy. This does not show that atenolol will raise an individual’s glucose or predict diabetes; current labs and the full clinical context matter.",
       "do_not_claim": [
         "diabetes diagnosis"
       ],
@@ -1350,28 +1357,20 @@
       "orientation_source": "NCBI dbSNP rs340874 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
-          "name": "T2D genetic discovery and mechanistic clusters",
-          "url": "https://www.nature.com/articles/s41586-024-07019-6",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "Unknown from abstract/snippet",
-          "notes": "Large 2024 T2D genetics study describing hundreds of loci and mechanistic clustering."
+          "name": "PROX1 rs340874 and fasting-glucose response to atenolol",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24122840/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Variant-specific study: C is associated with higher fasting glucose in prior GWAS and a greater short-term glucose rise during atenolol monotherapy. This treatment-associated result is not a general medication or diabetes prediction."
         },
         {
-          "name": "Genetics of obesity review",
-          "url": "https://www.nature.com/articles/s41576-021-00414-z",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "Unknown from snippet",
-          "notes": "Reviews common and monogenic obesity genetics with strong central nervous system/appetite regulation signal."
-        },
-        {
-          "name": "PNPLA3 gene record and metabolic liver relevance",
-          "url": "https://www.ncbi.nlm.nih.gov/gene/80339",
-          "accessed": "2026-07-01",
-          "evidence_type": "NCBI Gene",
-          "conflict_of_interest": "NIH/NCBI gene record",
-          "notes": "PNPLA3 is a major genetic modifier of fatty liver susceptibility; genotype does not diagnose liver disease."
+          "name": "PROX1 rs340874 fasting-glucose GWAS",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20081858/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Population GWAS context for the C allele and higher fasting glucose; does not measure an individual’s current glucose."
         }
       ]
     },
@@ -1380,9 +1379,9 @@
       "gene": "WFS1",
       "variant_name": "WFS1 T2D locus",
       "effect_allele": "G",
-      "impact": "Beta-cell ER stress/insulin secretion context",
+      "impact": "WFS1 — diabetes association direction unresolved",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "WFS1 common variants influence T2D susceptibility through beta-cell stress pathways; rare WFS1 disease is separate.",
+      "interpretation": "WFS1 rs10010131 has been studied in type 2 diabetes research, but published risk directions are inconsistent across cohorts. This pack does not assign this allele a higher- or lower-risk direction. It is not evidence of Wolfram syndrome or an individual diabetes-risk estimate.",
       "do_not_claim": [
         "Wolfram syndrome diagnosis",
         "T2D diagnosis"
@@ -1391,7 +1390,7 @@
         "glucose labs",
         "clinical context"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Do not confuse common WFS1 markers with rare Wolfram syndrome mutations.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -1434,9 +1433,9 @@
       "gene": "IRS1",
       "variant_name": "IRS1 insulin resistance locus",
       "effect_allele": "C",
-      "impact": "Insulin signaling/adipose distribution context",
+      "impact": "IRS1-region C is associated with insulin resistance, hyperinsulinemia, and modestly higher type 2 diabetes odds in population studies.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "IRS1 rs2943641 is linked to insulin resistance and adiposity distribution in GWAS.",
+      "interpretation": "The C allele was associated with insulin resistance, hyperinsulinemia, reduced IRS1 signaling in muscle, and modestly higher type 2 diabetes odds in population studies. It does not establish insulin resistance in an individual; measured clinical findings are needed.",
       "do_not_claim": [
         "insulin resistance diagnosis"
       ],
@@ -1457,28 +1456,12 @@
       "orientation_source": "NCBI dbSNP rs2943641 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
-          "name": "T2D genetic discovery and mechanistic clusters",
-          "url": "https://www.nature.com/articles/s41586-024-07019-6",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "Unknown from abstract/snippet",
-          "notes": "Large 2024 T2D genetics study describing hundreds of loci and mechanistic clustering."
-        },
-        {
-          "name": "Genetics of obesity review",
-          "url": "https://www.nature.com/articles/s41576-021-00414-z",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "Unknown from snippet",
-          "notes": "Reviews common and monogenic obesity genetics with strong central nervous system/appetite regulation signal."
-        },
-        {
-          "name": "PNPLA3 gene record and metabolic liver relevance",
-          "url": "https://www.ncbi.nlm.nih.gov/gene/80339",
-          "accessed": "2026-07-01",
-          "evidence_type": "NCBI Gene",
-          "conflict_of_interest": "NIH/NCBI gene record",
-          "notes": "PNPLA3 is a major genetic modifier of fatty liver susceptibility; genotype does not diagnose liver disease."
+          "name": "IRS1 rs2943641 C and insulin resistance",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19734900/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Variant-specific GWAS and replication; C was associated with insulin resistance, hyperinsulinemia, reduced IRS1 protein signaling, and modestly higher type 2 diabetes odds in study populations."
         }
       ]
     },
@@ -1489,7 +1472,7 @@
       "effect_allele": "G",
       "impact": "Adiponectin expression / insulin sensitivity context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "ADIPOQ promoter variation can affect adiponectin levels and insulin-sensitivity context; labs and phenotype dominate.",
+      "interpretation": "ADIPOQ rs266729 G has been studied for adiponectin levels and insulin sensitivity, but this pack does not establish whether G raises or lowers either measure or disease risk. Measured labs and clinical context are more informative; this is not a personal risk finding.",
       "do_not_claim": [
         "metabolic syndrome diagnosis"
       ],
@@ -1497,7 +1480,7 @@
         "adiponectin if measured",
         "fasting insulin"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -1596,7 +1579,7 @@
       "effect_allele": "G",
       "impact": "Leptin receptor signaling/satiety context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "LEPR Q223R may modify leptin signaling and appetite/adiposity context, but effect is modest and non-diagnostic.",
+      "interpretation": "LEPR Q223R has been studied for leptin signaling, appetite, and adiposity. Results do not establish a consistent allele-specific increase or decrease in appetite, body weight, or obesity risk. This common SNP is not a weight or medication-response prediction.",
       "do_not_claim": [
         "leptin resistance diagnosis",
         "obesity diagnosis"
@@ -1702,9 +1685,9 @@
       "gene": "SH2B1",
       "variant_name": "SH2B1 obesity/insulin locus",
       "effect_allele": "G",
-      "impact": "Leptin/insulin signaling and BMI context",
+      "impact": "SH2B1 minor G was associated with modestly higher obesity odds in a Belgian cohort; it does not predict an individual’s weight.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "SH2B1 is a replicated obesity/T2D locus involved in leptin and insulin signaling.",
+      "interpretation": "In one Belgian cohort, the G allele was associated with higher obesity odds. The estimate was modest and population-specific; it does not predict an individual’s weight, appetite, or treatment response.",
       "do_not_claim": [
         "obesity diagnosis"
       ],
@@ -1725,28 +1708,12 @@
       "orientation_source": "NCBI dbSNP rs7498665 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
-          "name": "T2D genetic discovery and mechanistic clusters",
-          "url": "https://www.nature.com/articles/s41586-024-07019-6",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "Unknown from abstract/snippet",
-          "notes": "Large 2024 T2D genetics study describing hundreds of loci and mechanistic clustering."
-        },
-        {
-          "name": "Genetics of obesity review",
-          "url": "https://www.nature.com/articles/s41576-021-00414-z",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "Unknown from snippet",
-          "notes": "Reviews common and monogenic obesity genetics with strong central nervous system/appetite regulation signal."
-        },
-        {
-          "name": "PNPLA3 gene record and metabolic liver relevance",
-          "url": "https://www.ncbi.nlm.nih.gov/gene/80339",
-          "accessed": "2026-07-01",
-          "evidence_type": "NCBI Gene",
-          "conflict_of_interest": "NIH/NCBI gene record",
-          "notes": "PNPLA3 is a major genetic modifier of fatty liver susceptibility; genotype does not diagnose liver disease."
+          "name": "SH2B1 rs7498665 obesity replication in Belgian participants",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22248999/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Variant-specific Belgian cohort replication; the minor G allele was associated with higher obesity odds. Population-specific and not a personal weight prediction."
         }
       ]
     },
@@ -1755,9 +1722,9 @@
       "gene": "SEC16B",
       "variant_name": "SEC16B BMI locus",
       "effect_allele": "C",
-      "impact": "Energy balance/adiposity GWAS locus",
+      "impact": "SEC16B C is associated with slightly higher BMI and obesity odds on average across population studies.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "SEC16B is a replicated BMI/adiposity locus with small effect.",
+      "interpretation": "Across the cited meta-analysis, the C allele was associated with slightly higher BMI and obesity odds on average. The effect is small and does not predict an individual’s weight trajectory or establish obesity.",
       "do_not_claim": [
         "obesity diagnosis"
       ],
@@ -1777,28 +1744,12 @@
       "orientation_source": "NCBI dbSNP rs10913469 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
-          "name": "T2D genetic discovery and mechanistic clusters",
-          "url": "https://www.nature.com/articles/s41586-024-07019-6",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "Unknown from abstract/snippet",
-          "notes": "Large 2024 T2D genetics study describing hundreds of loci and mechanistic clustering."
-        },
-        {
-          "name": "Genetics of obesity review",
-          "url": "https://www.nature.com/articles/s41576-021-00414-z",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "Unknown from snippet",
-          "notes": "Reviews common and monogenic obesity genetics with strong central nervous system/appetite regulation signal."
-        },
-        {
-          "name": "PNPLA3 gene record and metabolic liver relevance",
-          "url": "https://www.ncbi.nlm.nih.gov/gene/80339",
-          "accessed": "2026-07-01",
-          "evidence_type": "NCBI Gene",
-          "conflict_of_interest": "NIH/NCBI gene record",
-          "notes": "PNPLA3 is a major genetic modifier of fatty liver susceptibility; genotype does not diagnose liver disease."
+          "name": "SEC16B rs10913469 BMI and obesity meta-analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27655580/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Variant-specific meta-analysis; the C allele was associated with slightly higher BMI and obesity odds across included population studies. The average effect is small."
         }
       ]
     },
@@ -1807,9 +1758,9 @@
       "gene": "BDNF",
       "variant_name": "Val66Met",
       "effect_allele": "A",
-      "impact": "Neuroplasticity/appetite-energy regulation context",
+      "impact": "BDNF Val66Met - direction unresolved for appetite, reward, and exercise response",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "BDNF Val66Met can contextualize appetite/reward and exercise response, but it is not a weight predictor.",
+      "interpretation": "BDNF Val66Met has been studied in appetite, reward, and exercise-response research. The evidence summarized here does not establish whether either allele increases or decreases appetite, body weight, or exercise response. This SNP cannot predict an individual's weight or health risk.",
       "do_not_claim": [
         "obesity diagnosis",
         "depression diagnosis"
@@ -1861,9 +1812,9 @@
       "gene": "AMY1",
       "variant_name": "Salivary amylase copy number",
       "effect_allele": "low_copy_number",
-      "impact": "Starch digestion/satiety glycemic-response context",
+      "impact": "AMY1 copy-number research; this panel gives no personal copy-number or digestion result",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "AMY1 copy number can affect salivary amylase and starch digestion context. Consumer SNP files usually cannot measure it.",
+      "interpretation": "Salivary AMY1 copy number has been studied in relation to amylase levels and starch digestion. This panel does not measure copy number or establish whether a person's amylase level or starch digestion is higher or lower; no personal digestive effect is inferred.",
       "do_not_claim": [
         "carbohydrate intolerance diagnosis"
       ],
@@ -1908,9 +1859,9 @@
       "gene": "APOA2",
       "variant_name": "APOA2 -265T>C",
       "effect_allele": "C",
-      "impact": "Saturated fat/BMI interaction candidate",
+      "impact": "APOA2 rs5082 - BMI direction for saturated-fat interaction is unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "APOA2 rs5082 has been studied for saturated-fat interaction with BMI. Use as diet-response research context only.",
+      "interpretation": "APOA2 rs5082 has been studied for an interaction between saturated-fat intake and BMI. The evidence summarized here does not establish which genotype has higher or lower BMI at a given intake. This is research context, not a personal diet or weight recommendation.",
       "do_not_claim": [
         "diet prescription",
         "obesity diagnosis"
@@ -1962,9 +1913,9 @@
       "gene": "UCP1",
       "variant_name": "-3826A>G",
       "effect_allele": "G",
-      "impact": "Thermogenesis/brown-fat activity candidate",
+      "impact": "UCP1 rs1800592 - direction unresolved for thermogenesis and energy expenditure",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "UCP1 variation may affect thermogenesis and cold-induced energy expenditure in some contexts. Evidence is modest.",
+      "interpretation": "UCP1 is involved in thermogenesis and cold-induced energy expenditure. Studies of rs1800592 do not establish whether the counted allele increases or decreases either outcome; this is not a personal weight-loss or disease-risk prediction.",
       "do_not_claim": [
         "metabolic rate prediction",
         "obesity diagnosis"
@@ -2018,7 +1969,7 @@
       "effect_allele": "A",
       "impact": "Mitochondrial uncoupling/insulin secretion candidate",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "UCP2 variation can affect mitochondrial coupling and insulin secretion context. Not diagnostic.",
+      "interpretation": "UCP2 participates in mitochondrial coupling and insulin-secretion biology, but this pack does not establish whether rs659366 A increases or decreases either process or diabetes risk. This is pathway context, not a personal risk finding.",
       "do_not_claim": [
         "diabetes diagnosis",
         "metabolic rate prediction"
@@ -2070,9 +2021,9 @@
       "gene": "PNPLA3",
       "variant_name": "I148M",
       "effect_allele": "G",
-      "impact": "Fatty liver susceptibility / hepatic triglyceride remodeling",
+      "impact": "PNPLA3 G encodes I148M and is associated with increased hepatic fat; this is not a diagnosis or a disease-risk multiplier.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "PNPLA3 rs738409 G encodes I148M. In the original Dallas Heart Study genome-wide scan, hepatic fat content was more than twofold higher in G homozygotes than in noncarriers (Romeo 2008, PMID 18820647). That is a measured liver-fat difference, not a twofold chance of developing liver disease. Use with liver enzymes, metabolic status, alcohol exposure, and imaging.",
+      "interpretation": "G encodes PNPLA3 I148M, which population studies associate with increased liver fat. This is a measured liver-fat trait, not a disease probability. Liver tests and clinical assessment determine current status.",
       "do_not_claim": [
         "fatty liver diagnosis",
         "cirrhosis prediction"
@@ -2112,28 +2063,12 @@
       ],
       "sources": [
         {
-          "name": "T2D genetic discovery and mechanistic clusters",
-          "url": "https://www.nature.com/articles/s41586-024-07019-6",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "Unknown from abstract/snippet",
-          "notes": "Large 2024 T2D genetics study describing hundreds of loci and mechanistic clustering."
-        },
-        {
-          "name": "Genetics of obesity review",
-          "url": "https://www.nature.com/articles/s41576-021-00414-z",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "Unknown from snippet",
-          "notes": "Reviews common and monogenic obesity genetics with strong central nervous system/appetite regulation signal."
-        },
-        {
-          "name": "PNPLA3 gene record and metabolic liver relevance",
-          "url": "https://www.ncbi.nlm.nih.gov/gene/80339",
-          "accessed": "2026-07-01",
-          "evidence_type": "NCBI Gene",
-          "conflict_of_interest": "NIH/NCBI gene record",
-          "notes": "PNPLA3 is a major genetic modifier of fatty liver susceptibility; genotype does not diagnose liver disease."
+          "name": "PNPLA3 rs738409 I148M and hepatic fat",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18820647/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Variant-specific Dallas Heart Study scan; G encodes I148M and was associated with increased liver fat. This measured trait is not a diagnosis or a disease-risk multiplier."
         }
       ]
     },
@@ -2142,9 +2077,9 @@
       "gene": "TM6SF2",
       "variant_name": "E167K",
       "effect_allele": "T",
-      "impact": "Hepatic VLDL export/fatty-liver context",
+      "impact": "TM6SF2 T/E167K is associated with higher MASLD, steatosis, and fibrosis susceptibility but lower circulating triglyceride and LDL levels.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TM6SF2 E167K increases hepatic fat susceptibility while often lowering circulating lipids. Interpret with liver and lipid labs.",
+      "interpretation": "T encodes TM6SF2 E167K. A 2026 meta-analysis found higher MASLD susceptibility and greater steatosis/fibrosis among carriers, alongside lower triglyceride and LDL levels. Lower blood lipids do not mean lower liver risk. This remains a population association, not an individual diagnosis or calibrated risk estimate.",
       "do_not_claim": [
         "fatty liver diagnosis"
       ],
@@ -2166,28 +2101,20 @@
       "orientation_source": "NCBI dbSNP rs58542926 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
-          "name": "T2D genetic discovery and mechanistic clusters",
-          "url": "https://www.nature.com/articles/s41586-024-07019-6",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "Unknown from abstract/snippet",
-          "notes": "Large 2024 T2D genetics study describing hundreds of loci and mechanistic clustering."
+          "name": "TM6SF2 E167K and lipid processing",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25457209/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Variant-specific human study; T/E167K is associated with increased hepatic fat and lower circulating triglyceride, LDL, and total cholesterol levels."
         },
         {
-          "name": "Genetics of obesity review",
-          "url": "https://www.nature.com/articles/s41576-021-00414-z",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "Unknown from snippet",
-          "notes": "Reviews common and monogenic obesity genetics with strong central nervous system/appetite regulation signal."
-        },
-        {
-          "name": "PNPLA3 gene record and metabolic liver relevance",
-          "url": "https://www.ncbi.nlm.nih.gov/gene/80339",
-          "accessed": "2026-07-01",
-          "evidence_type": "NCBI Gene",
-          "conflict_of_interest": "NIH/NCBI gene record",
-          "notes": "PNPLA3 is a major genetic modifier of fatty liver susceptibility; genotype does not diagnose liver disease."
+          "name": "TM6SF2 rs58542926 MASLD systematic review and meta-analysis (2026)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43047298/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Current 2026 systematic review of 55 adult studies and 368,852 participants. T was associated with greater MASLD susceptibility, steatosis and fibrosis, while circulating triglycerides and LDL tended to be lower. Clinical utility remains unvalidated."
         }
       ]
     },
@@ -2196,16 +2123,16 @@
       "gene": "MBOAT7",
       "variant_name": "MBOAT7/TMC4 liver fat locus",
       "effect_allele": "T",
-      "impact": "Phospholipid remodeling / fatty-liver context",
+      "impact": "MBOAT7 — small liver-fat association in some populations",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "MBOAT7 rs641738 is associated with fatty liver susceptibility in multiple cohorts, with modest effect.",
+      "interpretation": "The rs641738 T allele has been associated with slightly higher hepatic fat and lower MBOAT7 expression in some population studies, especially European-ancestry cohorts. This is a small liver-trait association; it does not establish fatty-liver disease or an individual disease-risk direction.",
       "do_not_claim": [
         "fatty liver diagnosis"
       ],
       "confirm_with": [
         "liver enzymes/imaging"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -2248,9 +2175,9 @@
       "gene": "HSD17B13",
       "variant_name": "HSD17B13 splice/protective indel",
       "effect_allele": "TA insertion",
-      "impact": "Protective liver-disease modifier",
+      "impact": "HSD17B13 TA associates with lower liver injury in some steatotic-liver settings but higher decompensation risk after cirrhosis; direction depends on disease stage.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "HSD17B13 loss-of-function/splice variation can be protective against chronic liver injury progression. It does not rule out liver disease.",
+      "interpretation": "The TA insertion reduces HSD17B13 function. Studies associate it with less liver injury in some fatty-liver settings, while a study of established cirrhosis found more decompensation and death during follow-up. This stage-dependent pattern is not a universal protective or harmful result and does not replace liver evaluation.",
       "do_not_claim": [
         "liver disease protection guarantee"
       ],
@@ -2258,34 +2185,26 @@
         "liver labs",
         "alcohol/metabolic context"
       ],
-      "effect_direction": "protective",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Indel calls may be unreliable in raw SNP files.",
       "clinical_confirmation_required": false,
       "variant_type": "indel",
       "sources": [
         {
-          "name": "T2D genetic discovery and mechanistic clusters",
-          "url": "https://www.nature.com/articles/s41586-024-07019-6",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "Unknown from abstract/snippet",
-          "notes": "Large 2024 T2D genetics study describing hundreds of loci and mechanistic clustering."
+          "name": "HSD17B13 rs72613567 TA and liver injury in obese children",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31789772/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "TA was associated with lower liver-fat and injury measures in this pediatric obesity cohort; this is stage- and population-specific."
         },
         {
-          "name": "Genetics of obesity review",
-          "url": "https://www.nature.com/articles/s41576-021-00414-z",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "Unknown from snippet",
-          "notes": "Reviews common and monogenic obesity genetics with strong central nervous system/appetite regulation signal."
-        },
-        {
-          "name": "PNPLA3 gene record and metabolic liver relevance",
-          "url": "https://www.ncbi.nlm.nih.gov/gene/80339",
-          "accessed": "2026-07-01",
-          "evidence_type": "NCBI Gene",
-          "conflict_of_interest": "NIH/NCBI gene record",
-          "notes": "PNPLA3 is a major genetic modifier of fatty liver susceptibility; genotype does not diagnose liver disease."
+          "name": "HSD17B13 rs72613567 TA in cirrhosis and advanced liver disease",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9569581/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "In patients with established cirrhosis, the association differed from earlier fatty-liver studies and the TA genotype was linked to more decompensation and death during follow-up. Do not call the allele universally protective."
         }
       ]
     },
@@ -2296,7 +2215,7 @@
       "effect_allele": "A",
       "impact": "Hepatic glycogen/lipid partitioning context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "PPP1R3B rs4841132 is associated with liver enzyme/lipid traits and hepatic metabolism context.",
+      "interpretation": "PPP1R3B rs4841132 has been studied alongside liver-enzyme and lipid traits. This pack does not establish whether the counted allele raises or lowers those measures or liver-disease risk; laboratory results assess current status.",
       "do_not_claim": [
         "fatty liver diagnosis"
       ],
@@ -2347,9 +2266,9 @@
       "gene": "ABCG2",
       "variant_name": "Gln141Lys",
       "effect_allele": "T",
-      "impact": "Uric acid export / gout-metabolic overlap",
+      "impact": "ABCG2 T/Q141K reduces urate export and is associated with higher serum urate and gout odds.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "ABCG2 Gln141Lys reduces urate transport and increases gout susceptibility. It is also relevant in PGx/statin context.",
+      "interpretation": "T encodes the ABCG2 Q141K reduced-function change. It lowers urate transport and is associated with higher serum urate and gout odds in population studies. It does not establish hyperuricemia or predict an attack; serum urate and clinical history are needed.",
       "do_not_claim": [
         "gout diagnosis"
       ],
@@ -2371,32 +2290,24 @@
       "orientation_source": "NCBI dbSNP rs2231142 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using ABCG2 genotype to adjust prescribing: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "sources": [
         {
-          "name": "T2D genetic discovery and mechanistic clusters",
-          "url": "https://www.nature.com/articles/s41586-024-07019-6",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "Unknown from abstract/snippet",
-          "notes": "Large 2024 T2D genetics study describing hundreds of loci and mechanistic clustering."
+          "name": "ABCG2 rs2231142 Q141K and serum urate/gout in PAGE populations",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23552988/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Variant-specific multi-population study; T/Q141K reduces urate export and is associated with higher serum urate and gout susceptibility."
         },
         {
-          "name": "Genetics of obesity review",
-          "url": "https://www.nature.com/articles/s41576-021-00414-z",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "Unknown from snippet",
-          "notes": "Reviews common and monogenic obesity genetics with strong central nervous system/appetite regulation signal."
-        },
-        {
-          "name": "PNPLA3 gene record and metabolic liver relevance",
-          "url": "https://www.ncbi.nlm.nih.gov/gene/80339",
-          "accessed": "2026-07-01",
-          "evidence_type": "NCBI Gene",
-          "conflict_of_interest": "NIH/NCBI gene record",
-          "notes": "PNPLA3 is a major genetic modifier of fatty liver susceptibility; genotype does not diagnose liver disease."
+          "name": "ABCG2 rs2231142 in gout genome-wide association study",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18834626/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Population GWAS; the T allele was associated with higher gout odds, with ancestry-dependent estimates."
         }
       ]
     },
@@ -2405,9 +2316,9 @@
       "gene": "SLC2A9",
       "variant_name": "SLC2A9 urate transporter variant",
       "effect_allele": "T",
-      "impact": "Lower uric acid / gout protection context",
+      "impact": "SLC2A9 T is associated with lower serum urate and lower gout odds in several populations; it does not rule out gout.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "SLC2A9 rs16890979 is associated with lower serum urate and reduced gout risk in many cohorts.",
+      "interpretation": "The SLC2A9 T allele is associated with lower serum urate and lower gout odds in several study populations. This is a modest population association; it does not guarantee protection or rule out gout.",
       "do_not_claim": [
         "gout exclusion",
         "urate disorder diagnosis"
@@ -2444,28 +2355,12 @@
       ],
       "sources": [
         {
-          "name": "T2D genetic discovery and mechanistic clusters",
-          "url": "https://www.nature.com/articles/s41586-024-07019-6",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "Unknown from abstract/snippet",
-          "notes": "Large 2024 T2D genetics study describing hundreds of loci and mechanistic clustering."
-        },
-        {
-          "name": "Genetics of obesity review",
-          "url": "https://www.nature.com/articles/s41576-021-00414-z",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "Unknown from snippet",
-          "notes": "Reviews common and monogenic obesity genetics with strong central nervous system/appetite regulation signal."
-        },
-        {
-          "name": "PNPLA3 gene record and metabolic liver relevance",
-          "url": "https://www.ncbi.nlm.nih.gov/gene/80339",
-          "accessed": "2026-07-01",
-          "evidence_type": "NCBI Gene",
-          "conflict_of_interest": "NIH/NCBI gene record",
-          "notes": "PNPLA3 is a major genetic modifier of fatty liver susceptibility; genotype does not diagnose liver disease."
+          "name": "SLC2A9 rs16890979 and gout/urate genome-wide association study",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18834626/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Population GWAS; T was associated with lower serum urate and lower gout odds (OR 0.59 per T allele in white participants). Effects are population estimates, not a guarantee of protection."
         }
       ]
     },
@@ -2476,7 +2371,7 @@
       "effect_allele": "A",
       "impact": "Insulin signaling candidate",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IRS2 variation can contextualize insulin signaling and T2D susceptibility, but evidence is weaker than major GWAS loci.",
+      "interpretation": "IRS2 rs1805097 has been studied for insulin signaling and type 2 diabetes, but this pack does not establish whether the counted allele raises or lowers insulin sensitivity or diabetes odds. This is low-confidence research context, not a personal metabolic-risk result.",
       "do_not_claim": [
         "insulin resistance diagnosis"
       ],
@@ -2528,14 +2423,14 @@
       "effect_allele": "G",
       "impact": "Insulin secretion/resistance candidate",
       "evidence_tier": "D_candidate_contextual",
-      "interpretation": "CAPN10 was an early T2D candidate gene. Use only as low-confidence historical context.",
+      "interpretation": "CAPN10 was an early type 2 diabetes candidate locus, but findings have not established a reliable allele-specific direction or effect size for individual prediction. Treat it as historical research context, not a diabetes-risk result.",
       "do_not_claim": [
         "T2D diagnosis"
       ],
       "confirm_with": [
         "glucose labs"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Candidate-gene findings are less reliable than modern GWAS loci.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -2580,14 +2475,14 @@
       "effect_allele": "G",
       "impact": "Adipose gene regulation/insulin sensitivity context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "KLF14 is a replicated metabolic locus affecting adipose gene regulation and insulin sensitivity traits.",
+      "interpretation": "KLF14 is involved in adipose gene regulation and insulin-sensitivity biology. This pack does not establish whether rs972283 G raises or lowers insulin sensitivity, glucose, or disease risk; it is pathway context, not a personal risk finding.",
       "do_not_claim": [
         "T2D diagnosis"
       ],
       "confirm_with": [
         "glucose/insulin labs"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -2632,7 +2527,7 @@
       "effect_allele": "C",
       "impact": "Glycemic/lipid trait context; rare MODY gene distinction",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "HNF1A common variants can modify glycemic traits, while pathogenic HNF1A variants are linked to monogenic diabetes (MODY) and require clinical sequencing.",
+      "interpretation": "HNF1A rs1169288 is a common variant studied for glycemic traits. This pack does not establish a reliable allele-specific direction for glucose or insulin, and this common SNP is not an HNF1A-MODY finding. MODY evaluation requires clinical sequencing for rare pathogenic variants and phenotype review.",
       "do_not_claim": [
         "MODY diagnosis",
         "diabetes diagnosis"
@@ -2685,9 +2580,9 @@
       "gene": "GLIS3",
       "variant_name": "GLIS3 T2D/beta-cell locus",
       "effect_allele": "A",
-      "impact": "Beta-cell development/function context",
+      "impact": "GLIS3 A was associated with higher type 2 diabetes odds and impaired fasting glucose in a Chinese Han study.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "GLIS3 is a replicated T2D and beta-cell function locus.",
+      "interpretation": "The A allele was associated with higher type 2 diabetes odds and impaired fasting glucose in a Chinese Han study. This is a study-population association at a polygenic locus; it is not a personal diabetes prediction.",
       "do_not_claim": [
         "diabetes diagnosis"
       ],
@@ -2707,28 +2602,12 @@
       "orientation_source": "NCBI dbSNP rs7034200 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
-          "name": "T2D genetic discovery and mechanistic clusters",
-          "url": "https://www.nature.com/articles/s41586-024-07019-6",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "Unknown from abstract/snippet",
-          "notes": "Large 2024 T2D genetics study describing hundreds of loci and mechanistic clustering."
-        },
-        {
-          "name": "Genetics of obesity review",
-          "url": "https://www.nature.com/articles/s41576-021-00414-z",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "Unknown from snippet",
-          "notes": "Reviews common and monogenic obesity genetics with strong central nervous system/appetite regulation signal."
-        },
-        {
-          "name": "PNPLA3 gene record and metabolic liver relevance",
-          "url": "https://www.ncbi.nlm.nih.gov/gene/80339",
-          "accessed": "2026-07-01",
-          "evidence_type": "NCBI Gene",
-          "conflict_of_interest": "NIH/NCBI gene record",
-          "notes": "PNPLA3 is a major genetic modifier of fatty liver susceptibility; genotype does not diagnose liver disease."
+          "name": "GLIS3 rs7034200 in Chinese Han type 2 diabetes study",
+          "url": "https://doi.org/10.1371/journal.pone.0021464",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Variant-specific Chinese Han study; the A allele was associated with type 2 diabetes and impaired fasting glucose. The effect is population-specific and does not diagnose diabetes."
         }
       ]
     },
@@ -2737,9 +2616,9 @@
       "gene": "FADS1",
       "variant_name": "FADS1 fatty acid desaturase marker",
       "effect_allele": "C",
-      "impact": "PUFA metabolism / triglyceride-metabolic context",
+      "impact": "FADS1 C — lower desaturase-activity association; downstream effects vary by fatty acid",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "FADS1 variation affects PUFA composition and can contextualize lipid/inflammatory metabolism.",
+      "interpretation": "In population studies, FADS1 rs174547 C is associated with lower D5D/D6D activity and lower conversion of some PUFA precursors into long-chain products. The size varies by fatty-acid species, ancestry, and diet; this does not establish disease risk or an individual nutrient requirement.",
       "do_not_claim": [
         "omega-3 deficiency diagnosis"
       ],
@@ -2761,12 +2640,20 @@
       "orientation_source": "NCBI dbSNP rs174547 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
-          "name": "FADS1/FADS2 variants and fatty acid levels",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/17603471/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Associates FADS cluster variation with polyunsaturated fatty acid composition."
+          "name": "FADS1 rs174547 and long-chain fatty-acid levels: meta-analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33331250/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "C carriers had higher LA/ALA, lower GLA/AA, and lower D5D/D6D activity across the included studies."
+        },
+        {
+          "name": "FADS1 rs174547 and fatty-acid/oxylipin biomarkers",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39021601/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Small 85-person clinic cohort; use as supporting, not definitive, evidence."
         }
       ]
     },
@@ -2775,9 +2662,9 @@
       "gene": "ANGPTL4",
       "variant_name": "E40K",
       "effect_allele": "A",
-      "impact": "Lower triglyceride/protective lipid metabolism context",
+      "impact": "ANGPTL4 E40K/A is associated with lower triglycerides and lower CAD/type 2 diabetes rates in population studies; this is not a personal protection estimate.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "ANGPTL4 E40K is associated with lower triglycerides and altered lipoprotein lipase regulation.",
+      "interpretation": "A/E40K reduces ANGPTL4 function and is associated with lower triglycerides and lower CAD/type 2 diabetes rates in population analyses. These measured associations do not guarantee protection and should not replace lipid or clinical assessment.",
       "do_not_claim": [
         "cardioprotection guarantee"
       ],
@@ -2798,28 +2685,12 @@
       "orientation_source": "NCBI dbSNP rs116843064 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
-          "name": "T2D genetic discovery and mechanistic clusters",
-          "url": "https://www.nature.com/articles/s41586-024-07019-6",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "Unknown from abstract/snippet",
-          "notes": "Large 2024 T2D genetics study describing hundreds of loci and mechanistic clustering."
-        },
-        {
-          "name": "Genetics of obesity review",
-          "url": "https://www.nature.com/articles/s41576-021-00414-z",
-          "accessed": "2026-07-01",
-          "evidence_type": "Peer-reviewed Review",
-          "conflict_of_interest": "Unknown from snippet",
-          "notes": "Reviews common and monogenic obesity genetics with strong central nervous system/appetite regulation signal."
-        },
-        {
-          "name": "PNPLA3 gene record and metabolic liver relevance",
-          "url": "https://www.ncbi.nlm.nih.gov/gene/80339",
-          "accessed": "2026-07-01",
-          "evidence_type": "NCBI Gene",
-          "conflict_of_interest": "NIH/NCBI gene record",
-          "notes": "PNPLA3 is a major genetic modifier of fatty liver susceptibility; genotype does not diagnose liver disease."
+          "name": "ANGPTL4 E40K loss-of-function and cardiometabolic phenome",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38703417/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Variant-specific E40K population analysis; A is associated with lower triglyceride levels and lower CAD/type 2 diabetes rates. These are population associations, not an individual guarantee."
         }
       ]
     },
@@ -2830,7 +2701,7 @@
       "effect_allele": "G",
       "impact": "Triglyceride-rich lipoprotein metabolism context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "APOC3 promoter variants can affect triglyceride metabolism. Interpret with fasting triglycerides.",
+      "interpretation": "APOC3 rs2854116 has been studied for triglyceride traits, but this pack does not establish whether the counted G allele raises or lowers fasting triglycerides or disease risk. A fasting lipid panel measures current status.",
       "do_not_claim": [
         "hypertriglyceridemia diagnosis"
       ],
@@ -2883,7 +2754,7 @@
       "effect_allele": "T",
       "impact": "HDL/triglyceride remodeling context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "LIPC rs1800588 can influence hepatic lipase activity and HDL/triglyceride traits. Not a cardiovascular diagnosis.",
+      "interpretation": "LIPC rs1800588 has been studied for hepatic lipase activity and HDL/triglyceride traits, but this pack does not establish whether the counted T allele raises or lowers those measures or cardiovascular risk. A lipid panel measures current status.",
       "do_not_claim": [
         "cardioprotection guarantee"
       ],
@@ -2936,7 +2807,7 @@
       "effect_allele": "C",
       "impact": "Metformin glycemic response context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "ATM rs11212617 has been associated with metformin glycemic response in some studies. It is not a medication-selection rule.",
+      "interpretation": "ATM rs11212617 C has been studied in relation to glycemic response during metformin treatment, but the evidence summarized here does not establish whether C predicts a better or worse response. It is not a medication-selection or dosing rule.",
       "do_not_claim": [
         "metformin success/failure prediction"
       ],
@@ -2990,7 +2861,7 @@
       "effect_allele": "C",
       "impact": "Metformin hepatic uptake context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "SLC22A1/OCT1 variants can influence metformin transport and tolerability/response. Use as PGx-metabolic context only.",
+      "interpretation": "SLC22A1/OCT1 rs622342 has been studied for metformin transport and treatment response, but this pack does not establish whether C increases or decreases transport, side effects, or glucose response. It is not a medication-selection or dosing rule.",
       "do_not_claim": [
         "metformin dosing decision"
       ],
@@ -3044,7 +2915,7 @@
       "effect_allele": "del",
       "impact": "Reduced OCT1 transport / metformin response context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "SLC22A1 M420del can reduce OCT1 transporter function and may influence metformin response/tolerability.",
+      "interpretation": "SLC22A1 M420del reduces OCT1 transporter function. The direction of any change in metformin exposure, glucose response, or tolerability is not established consistently for this marker; it does not guide medicine choice or dose.",
       "do_not_claim": [
         "metformin dosing decision"
       ],
@@ -3088,9 +2959,9 @@
       "gene": "SLC47A1",
       "variant_name": "MATE1 metformin transporter marker",
       "effect_allele": "A",
-      "impact": "Metformin transport/response context",
+      "impact": "SLC47A1 rs2289669 - metformin exposure and response direction unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "SLC47A1/MATE1 variation has been studied for metformin response and renal/hepatic transport.",
+      "interpretation": "SLC47A1/MATE1 transports metformin. This pack does not establish whether rs2289669 changes renal or hepatic transport, or raises or lowers metformin exposure or glucose response. It cannot guide medicine choice or dose.",
       "do_not_claim": [
         "metformin dosing decision"
       ],
@@ -3141,9 +3012,9 @@
       "gene": "SLC22A2",
       "variant_name": "OCT2 Ala270Ser",
       "effect_allele": "T",
-      "impact": "Renal drug/metformin transporter context",
+      "impact": "SLC22A2 rs316019 - drug transport and response direction unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "SLC22A2/OCT2 variants can affect renal handling of metformin and other cationic drugs. Clinical utility is context-dependent.",
+      "interpretation": "SLC22A2/OCT2 transports metformin and other cationic drugs. This pack does not establish whether rs316019 makes renal transport faster or slower, or raises or lowers a medicine's exposure or clinical response. This is not a medicine-dosing result.",
       "do_not_claim": [
         "metformin dosing decision"
       ],
@@ -3207,7 +3078,7 @@
         "autoantibodies",
         "family history"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Consumer chips miss most pathogenic MODY variants.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -3245,7 +3116,7 @@
       "effect_allele": "ANY_CLINICALLY_CONFIRMED_PLP",
       "impact": "High-effect neonatal diabetes domain",
       "evidence_tier": "A_clinically_actionable_gene_panel",
-      "interpretation": "Pathogenic variants in neonatal diabetes genes can change therapy, but this requires clinical genetics.",
+      "interpretation": "Some confirmed genetic forms of neonatal diabetes have treatment options different from common type 1 or type 2 diabetes care. This panel does not detect or confirm those variants; diagnosis and treatment require clinical genetics and specialist care.",
       "do_not_claim": [
         "neonatal diabetes diagnosis from raw DNA"
       ],
@@ -3253,7 +3124,7 @@
         "clinical sequencing",
         "endocrinology review"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "High-stakes rare variants require clinical confirmation.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -3301,7 +3172,7 @@
         "childhood-onset phenotype",
         "endocrinology review"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Consumer arrays miss rare pathogenic variants and CNVs.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",

@@ -15,9 +15,18 @@
     {
       "id": "selenium",
       "label": "Selenium / Brazil-nut safety",
-      "signal_genes": ["GPX1"],
-      "match_terms": ["selenium", "brazil nuts"],
-      "medication_terms": ["thyroid", "levothyroxine", "warfarin"],
+      "signal_genes": [
+        "GPX1"
+      ],
+      "match_terms": [
+        "selenium",
+        "brazil nuts"
+      ],
+      "medication_terms": [
+        "thyroid",
+        "levothyroxine",
+        "warfarin"
+      ],
       "food_first": [
         "Prefer ordinary food sources and measured clinical context over a genotype-driven selenium supplement."
       ],
@@ -30,15 +39,31 @@
         "thyroid, kidney, pregnancy/lactation, and clinical context",
         "selenium testing only when clinically indicated"
       ],
-      "sources": ["nih_ods_selenium"]
+      "sources": [
+        "nih_ods_selenium"
+      ]
     },
     {
       "id": "magnesium",
       "label": "Magnesium food and interaction safety",
-      "context_ids": ["menstrual_cycle", "cycle_linked_pain_headache", "pregnancy_postpartum"],
-      "signal_genes": ["COMT"],
-      "match_terms": ["magnesium"],
-      "medication_terms": ["antibiotic", "bisphosphonate", "diuretic", "acid suppressant", "omeprazole"],
+      "context_ids": [
+        "menstrual_cycle",
+        "cycle_linked_pain_headache",
+        "pregnancy_postpartum"
+      ],
+      "signal_genes": [
+        "COMT"
+      ],
+      "match_terms": [
+        "magnesium"
+      ],
+      "medication_terms": [
+        "antibiotic",
+        "bisphosphonate",
+        "diuretic",
+        "acid suppressant",
+        "omeprazole"
+      ],
       "food_first": [
         "Favor magnesium-rich foods before a supplement when they fit the user's diet and medical needs."
       ],
@@ -51,15 +76,38 @@
         "medication timing and interaction review",
         "symptoms or labs when deficiency is suspected"
       ],
-      "sources": ["nih_ods_magnesium"]
+      "sources": [
+        "nih_ods_magnesium"
+      ]
     },
     {
       "id": "omega3",
       "label": "Omega-3 food versus supplement safety",
-      "signal_genes": ["FADS1", "FADS2"],
-      "match_terms": ["omega-3", "omega 3", "dha", "epa", "fish oil", "algae oil"],
-      "allergy_terms": ["fish", "seafood", "shellfish"],
-      "medication_terms": ["warfarin", "heparin", "apixaban", "rivaroxaban", "anticoagulant", "antiplatelet"],
+      "signal_genes": [
+        "FADS1",
+        "FADS2"
+      ],
+      "match_terms": [
+        "omega-3",
+        "omega 3",
+        "dha",
+        "epa",
+        "fish oil",
+        "algae oil"
+      ],
+      "allergy_terms": [
+        "fish",
+        "seafood",
+        "shellfish"
+      ],
+      "medication_terms": [
+        "warfarin",
+        "heparin",
+        "apixaban",
+        "rivaroxaban",
+        "anticoagulant",
+        "antiplatelet"
+      ],
       "food_first": [
         "Prefer appropriate fish or algal food sources when compatible with allergy, pregnancy, mercury, and dietary constraints."
       ],
@@ -72,15 +120,31 @@
         "anticoagulants and bleeding-risk medications",
         "dietary intake and lipid/clinical goals"
       ],
-      "sources": ["nih_ods_omega3"]
+      "sources": [
+        "nih_ods_omega3"
+      ]
     },
     {
       "id": "iron",
       "label": "Iron supplementation requires evidence",
-      "context_ids": ["menstrual_cycle", "cycle_linked_pain_headache", "uterine_pelvic", "pregnancy_postpartum", "preconception_fertility"],
-      "signal_genes": ["HFE"],
-      "match_terms": ["iron"],
-      "medication_terms": ["antacid", "levothyroxine", "antibiotic"],
+      "context_ids": [
+        "menstrual_cycle",
+        "cycle_linked_pain_headache",
+        "uterine_pelvic",
+        "pregnancy_postpartum",
+        "preconception_fertility"
+      ],
+      "signal_genes": [
+        "HFE"
+      ],
+      "match_terms": [
+        "iron"
+      ],
+      "medication_terms": [
+        "antacid",
+        "levothyroxine",
+        "antibiotic"
+      ],
       "food_first": [
         "Use allowed iron-containing foods while confirming whether the problem is deficiency, excess, blood loss, or another cause."
       ],
@@ -92,14 +156,29 @@
         "CBC, ferritin, transferrin saturation, and clinician interpretation",
         "bleeding, gastrointestinal, kidney, pregnancy, and medication context"
       ],
-      "sources": ["nih_ods_iron", "nih_ods_supplements"]
+      "sources": [
+        "nih_ods_iron",
+        "nih_ods_supplements"
+      ]
     },
     {
       "id": "iron_status",
       "label": "Iron-status marker and supplement safety",
-      "signal_genes": ["TMPRSS6", "TF"],
-      "match_terms": ["iron", "ferrous", "ferritin", "transferrin"],
-      "medication_terms": ["antacid", "levothyroxine", "antibiotic"],
+      "signal_genes": [
+        "TMPRSS6",
+        "TF"
+      ],
+      "match_terms": [
+        "iron",
+        "ferrous",
+        "ferritin",
+        "transferrin"
+      ],
+      "medication_terms": [
+        "antacid",
+        "levothyroxine",
+        "antibiotic"
+      ],
       "food_first": [
         "Use allowed iron-containing foods while confirming whether the issue is deficiency, excess, blood loss, inflammation, or another cause."
       ],
@@ -111,15 +190,35 @@
         "CBC, ferritin, transferrin saturation, and clinician interpretation",
         "bleeding, gastrointestinal, kidney, pregnancy, diet, and medication context"
       ],
-      "sources": ["nih_ods_iron", "nih_ods_supplements"]
+      "sources": [
+        "nih_ods_iron",
+        "nih_ods_supplements"
+      ]
     },
     {
       "id": "vitamin_d",
       "label": "Vitamin D dose and lab safety",
-      "context_ids": ["pregnancy_postpartum", "preconception_fertility", "menopause_hormone_therapy", "hormone_therapy_context"],
-      "signal_genes": ["VDR", "GC", "DHCR7", "CYP2R1"],
-      "match_terms": ["vitamin d", "25(oh)d"],
-      "medication_terms": ["steroid", "corticosteroid", "orlistat"],
+      "context_ids": [
+        "pregnancy_postpartum",
+        "preconception_fertility",
+        "menopause_hormone_therapy",
+        "hormone_therapy_context"
+      ],
+      "signal_genes": [
+        "VDR",
+        "GC",
+        "DHCR7",
+        "CYP2R1"
+      ],
+      "match_terms": [
+        "vitamin d",
+        "25(oh)d"
+      ],
+      "medication_terms": [
+        "steroid",
+        "corticosteroid",
+        "orlistat"
+      ],
       "food_first": [
         "Use measured 25(OH)D and clinical context to guide vitamin D decisions rather than a receptor SNP alone."
       ],
@@ -132,15 +231,34 @@
         "calcium and kidney context when clinically indicated",
         "medication and pregnancy/lactation review"
       ],
-      "sources": ["nih_ods_vitamin_d"]
+      "sources": [
+        "nih_ods_vitamin_d"
+      ]
     },
     {
       "id": "vitamin_a",
       "label": "Vitamin A and retinoid safety",
-      "context_ids": ["pregnancy_postpartum", "preconception_fertility"],
+      "context_ids": [
+        "pregnancy_postpartum",
+        "preconception_fertility"
+      ],
       "signal_genes": [],
-      "match_terms": ["vitamin a", "retinol", "retinyl", "cod liver oil", "beta-carotene", "isotretinoin", "acitretin", "bexarotene"],
-      "medication_terms": ["isotretinoin", "acitretin", "bexarotene", "retinoid"],
+      "match_terms": [
+        "vitamin a",
+        "retinol",
+        "retinyl",
+        "cod liver oil",
+        "beta-carotene",
+        "isotretinoin",
+        "acitretin",
+        "bexarotene"
+      ],
+      "medication_terms": [
+        "isotretinoin",
+        "acitretin",
+        "bexarotene",
+        "retinoid"
+      ],
       "food_first": [
         "Use ordinary food sources and read the label carefully, distinguishing preformed vitamin A from provitamin A carotenoids before considering a supplement."
       ],
@@ -153,15 +271,40 @@
         "exact product label and total preformed vitamin A",
         "liver disease and oral-retinoid or weight-loss medication context"
       ],
-      "sources": ["nih_ods_vitamin_a", "nih_ods_pregnancy_supplements"]
+      "sources": [
+        "nih_ods_vitamin_a",
+        "nih_ods_pregnancy_supplements"
+      ]
     },
     {
       "id": "iodine",
       "label": "Iodine and thyroid-context safety",
-      "context_ids": ["pregnancy_postpartum", "preconception_fertility"],
-      "signal_genes": ["DIO1", "DIO2", "TSHR", "SLC5A5", "TPO", "GPX1"],
-      "match_terms": ["iodine", "iodide", "kelp", "sea moss", "seaweed"],
-      "medication_terms": ["methimazole", "propylthiouracil", "lisinopril", "spironolactone", "potassium-sparing"],
+      "context_ids": [
+        "pregnancy_postpartum",
+        "preconception_fertility"
+      ],
+      "signal_genes": [
+        "DIO1",
+        "DIO2",
+        "TSHR",
+        "SLC5A5",
+        "TPO",
+        "GPX1"
+      ],
+      "match_terms": [
+        "iodine",
+        "iodide",
+        "kelp",
+        "sea moss",
+        "seaweed"
+      ],
+      "medication_terms": [
+        "methimazole",
+        "propylthiouracil",
+        "lisinopril",
+        "spironolactone",
+        "potassium-sparing"
+      ],
       "food_first": [
         "Review ordinary dietary iodine sources, iodized-salt use, geography, and life stage before considering an iodine product."
       ],
@@ -174,14 +317,31 @@
         "exact iodine product and total intake from multivitamins or prenatal products",
         "pregnancy/lactation and medication context"
       ],
-      "sources": ["nih_ods_iodine"]
+      "sources": [
+        "nih_ods_iodine"
+      ]
     },
     {
       "id": "zinc",
       "label": "Zinc dose and interaction safety",
-      "signal_genes": ["SLC30A8", "SLC39A8"],
-      "match_terms": ["zinc", "zinc picolinate", "zinc gluconate", "zinc acetate"],
-      "medication_terms": ["tetracycline", "quinolone", "ciprofloxacin", "doxycycline", "penicillamine", "antibiotic"],
+      "signal_genes": [
+        "SLC30A8",
+        "SLC39A8"
+      ],
+      "match_terms": [
+        "zinc",
+        "zinc picolinate",
+        "zinc gluconate",
+        "zinc acetate"
+      ],
+      "medication_terms": [
+        "tetracycline",
+        "quinolone",
+        "ciprofloxacin",
+        "doxycycline",
+        "penicillamine",
+        "antibiotic"
+      ],
       "food_first": [
         "Favor zinc-containing foods and measured clinical context rather than treating a zinc-transport marker as proof that a supplement is needed."
       ],
@@ -194,14 +354,38 @@
         "antibiotic, penicillamine, and diuretic medication context",
         "diet, symptoms, and laboratory evaluation when deficiency is suspected"
       ],
-      "sources": ["nih_ods_zinc"]
+      "sources": [
+        "nih_ods_zinc"
+      ]
     },
     {
       "id": "potassium",
       "label": "Potassium and electrolyte safety",
-      "signal_genes": ["SLC12A3", "SLC12A1", "KCNJ1", "CLCNKB", "WNK1", "WNK4", "UMOD"],
-      "match_terms": ["potassium", "potassium chloride", "potassium salt", "salt substitute", "electrolyte powder"],
-      "medication_terms": ["ace inhibitor", "arb", "lisinopril", "losartan", "spironolactone", "potassium-sparing", "eplerenone"],
+      "signal_genes": [
+        "SLC12A3",
+        "SLC12A1",
+        "KCNJ1",
+        "CLCNKB",
+        "WNK1",
+        "WNK4",
+        "UMOD"
+      ],
+      "match_terms": [
+        "potassium",
+        "potassium chloride",
+        "potassium salt",
+        "salt substitute",
+        "electrolyte powder"
+      ],
+      "medication_terms": [
+        "ace inhibitor",
+        "arb",
+        "lisinopril",
+        "losartan",
+        "spironolactone",
+        "potassium-sparing",
+        "eplerenone"
+      ],
       "food_first": [
         "Use food and measured electrolyte context first; a high-potassium diet or product is not automatically appropriate for everyone."
       ],
@@ -214,15 +398,39 @@
         "ACE-inhibitor, ARB, potassium-sparing diuretic, and other medication context",
         "heart, kidney, liver, diabetes, and dehydration context"
       ],
-      "sources": ["nih_ods_potassium"]
+      "sources": [
+        "nih_ods_potassium"
+      ]
     },
     {
       "id": "calcium",
       "label": "Calcium, kidney-stone, and medication safety",
-      "context_ids": ["menstrual_cycle", "pregnancy_postpartum", "preconception_fertility", "menopause_hormone_therapy", "hormone_therapy_context"],
-      "signal_genes": ["VDR", "CASR", "CYP24A1", "SLC34A1"],
-      "match_terms": ["calcium", "calcium citrate", "calcium carbonate", "bone meal"],
-      "medication_terms": ["levothyroxine", "dolutegravir", "lithium", "quinolone", "ciprofloxacin"],
+      "context_ids": [
+        "menstrual_cycle",
+        "pregnancy_postpartum",
+        "preconception_fertility",
+        "menopause_hormone_therapy",
+        "hormone_therapy_context"
+      ],
+      "signal_genes": [
+        "VDR",
+        "CASR",
+        "CYP24A1",
+        "SLC34A1"
+      ],
+      "match_terms": [
+        "calcium",
+        "calcium citrate",
+        "calcium carbonate",
+        "bone meal"
+      ],
+      "medication_terms": [
+        "levothyroxine",
+        "dolutegravir",
+        "lithium",
+        "quinolone",
+        "ciprofloxacin"
+      ],
       "food_first": [
         "Prefer dietary calcium and measured vitamin-D, kidney, and bone context before considering a calcium supplement."
       ],
@@ -235,14 +443,30 @@
         "kidney function and kidney-stone history",
         "exact medication timing and interaction review"
       ],
-      "sources": ["nih_ods_calcium"]
+      "sources": [
+        "nih_ods_calcium"
+      ]
     },
     {
       "id": "vitamin_k",
       "label": "Vitamin K and anticoagulant consistency",
-      "signal_genes": ["VKORC1", "CYP2C9", "CYP4F2"],
-      "match_terms": ["vitamin k", "vitamin k1", "vitamin k2", "mk-7", "menaquinone", "phytonadione"],
-      "medication_terms": ["warfarin", "anticoagulant"],
+      "signal_genes": [
+        "VKORC1",
+        "CYP2C9",
+        "CYP4F2"
+      ],
+      "match_terms": [
+        "vitamin k",
+        "vitamin k1",
+        "vitamin k2",
+        "mk-7",
+        "menaquinone",
+        "phytonadione"
+      ],
+      "medication_terms": [
+        "warfarin",
+        "anticoagulant"
+      ],
       "food_first": [
         "Use a consistent, ordinary dietary pattern and disclose vitamin-K supplements rather than treating a VKORC1 result as a dosing instruction."
       ],
@@ -255,14 +479,27 @@
         "usual dietary vitamin-K intake and all supplements",
         "prescriber or anticoagulation-clinic guidance"
       ],
-      "sources": ["nih_ods_vitamin_k"]
+      "sources": [
+        "nih_ods_vitamin_k"
+      ]
     },
     {
       "id": "folate",
       "label": "Folate and MTHFR guardrail",
-      "context_ids": ["pregnancy_postpartum", "preconception_fertility"],
-      "signal_genes": ["MTHFR", "MTHFD1", "PEMT"],
-      "match_terms": ["folate", "folic acid", "methylfolate"],
+      "context_ids": [
+        "pregnancy_postpartum",
+        "preconception_fertility"
+      ],
+      "signal_genes": [
+        "MTHFR",
+        "MTHFD1",
+        "PEMT"
+      ],
+      "match_terms": [
+        "folate",
+        "folic acid",
+        "methylfolate"
+      ],
       "food_first": [
         "Favor folate-rich foods and clinically appropriate fortified foods; do not create a permanent folic-acid avoidance rule from MTHFR."
       ],
@@ -274,14 +511,36 @@
         "folate, B12, CBC/MCV, and homocysteine when clinically relevant",
         "pregnancy or preconception guidance"
       ],
-      "sources": ["cdc_mthfr_folic_acid", "nih_ods_folate"]
+      "sources": [
+        "cdc_mthfr_folic_acid",
+        "nih_ods_folate"
+      ]
     },
     {
       "id": "b12_status",
       "label": "Vitamin B12 status and absorption safety",
-      "signal_genes": ["FUT2", "TCN2", "CUBN"],
-      "match_terms": ["b12", "vitamin b12", "cobalamin", "methylcobalamin", "cyanocobalamin", "hydroxocobalamin"],
-      "medication_terms": ["metformin", "proton pump inhibitor", "acid suppressant", "omeprazole", "lansoprazole", "h2 blocker", "famotidine"],
+      "signal_genes": [
+        "FUT2",
+        "TCN2",
+        "CUBN"
+      ],
+      "match_terms": [
+        "b12",
+        "vitamin b12",
+        "cobalamin",
+        "methylcobalamin",
+        "cyanocobalamin",
+        "hydroxocobalamin"
+      ],
+      "medication_terms": [
+        "metformin",
+        "proton pump inhibitor",
+        "acid suppressant",
+        "omeprazole",
+        "lansoprazole",
+        "h2 blocker",
+        "famotidine"
+      ],
       "food_first": [
         "Use B12-containing foods or fortified foods that fit the person's diet before treating a common absorption marker as a supplement prescription."
       ],
@@ -296,15 +555,36 @@
         "MMA when serum B12 is borderline or clinical uncertainty remains, with renal context",
         "medication review and clinician evaluation for neurologic or anemia symptoms"
       ],
-      "sources": ["nih_ods_b12"]
+      "sources": [
+        "nih_ods_b12"
+      ]
     },
     {
       "id": "vitamin_b6",
       "label": "Vitamin B6 dose and neuropathy safety",
-      "context_ids": ["menstrual_cycle", "pregnancy_postpartum", "preconception_fertility"],
+      "context_ids": [
+        "menstrual_cycle",
+        "pregnancy_postpartum",
+        "preconception_fertility"
+      ],
       "signal_genes": [],
-      "match_terms": ["vitamin b6", "vitamin-b6", "pyridoxine", "pyridoxal", "pyridoxal-5-phosphate", "p5p", "b-complex", "b complex"],
-      "medication_terms": ["cycloserine", "theophylline", "antiepileptic", "anti-epileptic", "seizure medication"],
+      "match_terms": [
+        "vitamin b6",
+        "vitamin-b6",
+        "pyridoxine",
+        "pyridoxal",
+        "pyridoxal-5-phosphate",
+        "p5p",
+        "b-complex",
+        "b complex"
+      ],
+      "medication_terms": [
+        "cycloserine",
+        "theophylline",
+        "antiepileptic",
+        "anti-epileptic",
+        "seizure medication"
+      ],
       "food_first": [
         "Prefer ordinary food sources and check the full product label before considering a vitamin B6 supplement; a symptom pattern or DNA result does not establish a B6 need."
       ],
@@ -318,7 +598,10 @@
         "new neurologic symptoms and other possible causes of neuropathy",
         "pregnancy/lactation, kidney/liver, and medication context, including cycloserine, theophylline, or seizure medicines"
       ],
-      "sources": ["nih_ods_vitamin_b6", "nih_ods_supplements"]
+      "sources": [
+        "nih_ods_vitamin_b6",
+        "nih_ods_supplements"
+      ]
     },
     {
       "id": "menopause_botanical_products",
@@ -379,7 +662,9 @@
     {
       "id": "lactation_herbal_products",
       "label": "Lactation and herbal-product safety",
-      "context_ids": ["pregnancy_postpartum"],
+      "context_ids": [
+        "pregnancy_postpartum"
+      ],
       "signal_genes": [],
       "match_terms": [
         "galactagogue",
@@ -394,7 +679,12 @@
         "cannabis",
         "essential oil"
       ],
-      "medication_terms": ["breastfeeding", "lactation", "infant", "newborn"],
+      "medication_terms": [
+        "breastfeeding",
+        "lactation",
+        "infant",
+        "newborn"
+      ],
       "food_first": [
         "For feeding or milk-supply concerns, start with a feeding assessment, hydration and regular meals, and lactation or clinical support rather than assuming an herb is needed."
       ],
@@ -417,8 +707,13 @@
     {
       "id": "creatine",
       "label": "Creatine and kidney-context safety",
-      "signal_genes": ["CKM", "SLC6A8"],
-      "match_terms": ["creatine"],
+      "signal_genes": [
+        "CKM",
+        "SLC6A8"
+      ],
+      "match_terms": [
+        "creatine"
+      ],
       "food_first": [
         "Treat creatine as a goal- and training-context option, not a genetic requirement."
       ],
@@ -428,7 +723,9 @@
       "confirm_with": [
         "training goal, hydration, kidney function, and current medications"
       ],
-      "sources": ["nih_ods_supplements"]
+      "sources": [
+        "nih_ods_supplements"
+      ]
     }
   ],
   "do_not_do": [

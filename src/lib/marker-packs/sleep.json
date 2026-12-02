@@ -31,12 +31,12 @@
       "orientation_source": "NCBI dbSNP rs73598374 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
       "sources": [
         {
-          "name": "ADA genetic variant and human sleep EEG",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/15112126/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Associates the G22A (rs73598374) variant with deeper slow-wave sleep in healthy individuals."
+          "name": "ADA rs73598374 and sleep pressure/EEG",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21734253/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "The A variant reduces ADA activity and was associated with deeper sleep and increased slow-wave activity; performance and alertness outcomes were measured in this study."
         }
       ]
     },
@@ -44,10 +44,10 @@
       "rsid": "rs934945",
       "gene": "PER2",
       "variant_name": "PER2 intron variant",
-      "effect_allele": "A",
-      "impact": "Circadian rhythm phase shifting / sleep fragmentation",
-      "evidence_tier": "D_research_only",
-      "interpretation": "PER2 is a core clock gene. The rs934945 A allele has been associated with sleep schedule disruptions, night awakenings, and anxious dreams in small clinical cohorts. A research-grade chronotype marker.",
+      "effect_allele": "",
+      "impact": "No validated genotype-specific health interpretation in this pack.",
+      "evidence_tier": "E_negative_evidence_or_gap",
+      "interpretation": "The cited PMID resolves to an unrelated cardiac study. The reported PER2 sleep claims lack a directly verified, allele-specific source here; this result is not scored.",
       "do_not_claim": [
         "delayed sleep phase disorder diagnosis",
         "insomnia diagnosis"
@@ -56,36 +56,20 @@
         "sleep architecture (awakenings)",
         "natural waking/sleeping windows"
       ],
-      "effect_direction": "trait",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Research variant with low statistical power; does not override entrainment factors (light exposure, timing of food).",
       "clinical_confirmation_required": false,
-      "variant_type": "snp",
-      "source_build": "GRCh38",
-      "expected_plus_alleles": [
-        "C",
-        "T"
-      ],
-      "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs934945 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
-      "sources": [
-        {
-          "name": "PER2 clock gene variants and sleep phenotype",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/17395029/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Analyzes correlation of PER2 variants with waking/sleeping chronotypes."
-        }
-      ]
+      "variant_type": "research_gap",
+      "source_build": "GRCh38"
     },
     {
       "rsid": "rs1801260",
       "gene": "CLOCK",
       "variant_name": "3111T>C",
-      "effect_allele": "C",
-      "impact": "Altered circadian clock speed / eveningness preference",
-      "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "The CLOCK 3111C allele is robustly associated with eveningness chronotype ('night owl') and elevated sleep latency. Individuals carrying the C allele may experience delayed melatonin secretion onset.",
+      "effect_allele": "",
+      "impact": "No validated genotype-specific health interpretation in this pack.",
+      "evidence_tier": "E_negative_evidence_or_gap",
+      "interpretation": "The cited PMID resolves to an unrelated thermal-analysis article. A CLOCK rs1801260 sleep/chronotype direction was not verified in this pass; this result is not scored.",
       "do_not_claim": [
         "insomnia diagnosis",
         "delayed sleep phase syndrome"
@@ -94,36 +78,20 @@
         "subjective chronotype preference",
         "melatonin timing"
       ],
-      "effect_direction": "trait",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Chronotype is highly plastic and entrains strongly to morning sunlight and meal times.",
       "clinical_confirmation_required": false,
-      "variant_type": "snp",
-      "source_build": "GRCh38",
-      "expected_plus_alleles": [
-        "A",
-        "G"
-      ],
-      "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs1801260 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
-      "sources": [
-        {
-          "name": "CLOCK gene polymorphism and eveningness chronotype",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/9519159/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None",
-          "notes": "Seminal study mapping 3111T>C to diurnal preference."
-        }
-      ]
+      "variant_type": "research_gap",
+      "source_build": "GRCh38"
     },
     {
       "rsid": "rs10830963",
       "gene": "MTNR1B",
       "variant_name": "MTNR1B intron variant",
-      "effect_allele": "G",
-      "impact": "Reduced melatonin receptor density / impaired morning insulin release",
-      "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "MTNR1B rs10830963 G has been associated with higher melatonin-receptor expression and altered insulin secretion timing in some studies. This may contribute to a circadian–metabolic mismatch when melatonin remains elevated, but glucose response depends on sleep, meal timing, insulin sensitivity, and other factors.",
+      "effect_allele": "",
+      "impact": "No validated genotype-specific health interpretation in this pack.",
+      "evidence_tier": "E_negative_evidence_or_gap",
+      "interpretation": "This marker has direct evidence for glucose-related traits in the metabolic pack, but the sleep-pack citation resolves to an unrelated visual-attention study and does not establish a sleep-disorder association. No sleep result is scored here.",
       "do_not_claim": [
         "diabetes diagnosis"
       ],
@@ -131,44 +99,11 @@
         "fasting blood glucose",
         "morning glucose tolerance"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Suggests avoidance of high-carbohydrate meals immediately after waking or close to bedtime.",
       "clinical_confirmation_required": false,
-      "variant_type": "snp",
-      "source_build": "GRCh38",
-      "expected_plus_alleles": [
-        "C",
-        "G"
-      ],
-      "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs10830963 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
-      "effect_allele_strand_basis": "reported_allele_frequency",
-      "effect_allele_strand_evidence": "GWAS Catalog effect-allele frequencies (107 associations, median difference 0.05) match the dbSNP frequency of G (0.23), not its complement (0.77)",
-      "effect_evidence": [
-        {
-          "measure": "beta",
-          "estimate": 0.067,
-          "ci_low": 0.061,
-          "ci_high": 0.073,
-          "contrast": "per_copy",
-          "inheritance_model": "additive",
-          "phenotype": "Fasting glucose (mmol/L per allele)",
-          "population": "36,466 European ancestry individuals",
-          "source_pmid": "20081858",
-          "source_doi": "10.1038/ng.520",
-          "verification_status": "primary_source_checked"
-        }
-      ],
-      "sources": [
-        {
-          "name": "MTNR1B and type 2 diabetes risk",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19088847/",
-          "accessed": "2026-06-07",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None",
-          "notes": "Large GWAS identifying MTNR1B as a circadian regulator of pancreatic beta-cells."
-        }
-      ]
+      "variant_type": "research_gap",
+      "source_build": "GRCh38"
     },
     {
       "rsid": "PER3_VNTR_4_5",
@@ -177,7 +112,7 @@
       "effect_allele": "5-repeat allele",
       "impact": "Sleep homeostasis / morningness tendency / vulnerability to sleep loss",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "PER3 is not a simple SNP marker. The 5-repeat VNTR has been linked with stronger homeostatic sleep pressure, earlier sleep timing in some cohorts, and larger performance/cognitive changes under sleep restriction. Useful only if the raw source includes VNTR calling or if separately genotyped.",
+      "interpretation": "PER3 is not a simple SNP marker. Some cohorts associate the 5-repeat VNTR with stronger sleep pressure, earlier sleep timing, and larger performance or cognitive changes under sleep restriction. The effects are context-dependent; this marker is useful only when the raw source includes VNTR calling or it is separately genotyped.",
       "do_not_claim": [
         "insomnia diagnosis",
         "delayed sleep phase diagnosis",
@@ -219,7 +154,7 @@
       "effect_allele": "C",
       "impact": "Familial delayed sleep phase / prolonged circadian period",
       "evidence_tier": "A_rare_high_effect_when_confirmed",
-      "interpretation": "Rare CRY1 splice-altering variant associated with delayed sleep phase patterns in families. Stronger than common chronotype SNPs when truly present, but usually absent from consumer SNP arrays.",
+      "interpretation": "A rare splice-altering CRY1 variant has been reported with delayed sleep phase in families. It is usually absent from consumer SNP arrays, and a matching sequence call requires clinical confirmation; this is not a common chronotype score.",
       "do_not_claim": [
         "generic insomnia",
         "proof someone is a night owl",
@@ -253,7 +188,7 @@
       "effect_allele": "C",
       "impact": "Morningness chronotype signal",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "RGS16 rs516134 is one of the replicated common chronotype markers associated with morningness. Its effect is small and should be interpreted as one point in a chronotype PRS, not as a standalone sleep identity.",
+      "interpretation": "RGS16 rs516134 C is associated with morningness in large chronotype studies. The average effect is small and belongs in a multi-locus chronotype model; it does not determine an individual sleep identity.",
       "do_not_claim": [
         "morning-person diagnosis",
         "healthy sleep guarantee",
@@ -404,7 +339,7 @@
       "effect_allele": "H206 / study_reported_mutant_allele",
       "impact": "Familial natural short sleep / reduced sleep need",
       "evidence_tier": "A_rare_high_effect_when_confirmed",
-      "interpretation": "Rare NPSR1 variant associated with familial natural short sleep. NPSR1 is tied to arousal signaling, so this is mechanistically plausible but should be treated as a rare family-level finding.",
+      "interpretation": "A rare NPSR1 Y206H variant has been reported with familial natural short sleep and reduced sleep need. This is a rare-family finding, not a common sleep score; confirm with clinical sequencing and family phenotype.",
       "do_not_claim": [
         "narcolepsy",
         "insomnia disorder",
@@ -472,7 +407,7 @@
       "effect_allele": "Y783 / study_reported_mutant_allele",
       "impact": "Natural short sleep / sleep-need regulation",
       "evidence_tier": "B_rare_variant_family_evidence",
-      "interpretation": "SIK3 N783Y has been reported as associated with human natural short sleep. This is a sleep-need regulator candidate and should be modeled as rare, high-impact when confirmed.",
+      "interpretation": "SIK3 N783Y was reported in research on familial natural short sleep and reduced sleep need. This is a rare-family observation, not a validated consumer-array interpretation; clinical confirmation and family phenotype are required.",
       "do_not_claim": [
         "safe sleep restriction",
         "insomnia diagnosis",
@@ -539,7 +474,7 @@
       "effect_allele": "minor allele",
       "impact": "Longer usual sleep duration signal",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "The rs1823125 minor allele was associated with slightly longer usual sleep duration in CHARGE sleep-duration GWAS. The effect is minutes per allele, not hours.",
+      "interpretation": "The rs1823125 minor allele was associated with slightly longer usual sleep duration in CHARGE sleep-duration GWAS. The effect is minutes per allele, not hours; The direction and size of the associated population trait are not established here; this is not an individual prediction.",
       "do_not_claim": [
         "hypersomnia",
         "healthy long sleep",
@@ -607,7 +542,7 @@
       "effect_allele": "A / Met",
       "impact": "Sleep intensity / slow-wave activity / sleep-dependent plasticity",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "BDNF Val66Met modulates activity-dependent BDNF secretion and has been associated with differences in NREM slow-wave activity and sleep-dependent learning. It belongs in a sleep-quality/neuroplasticity module, not a disorder module.",
+      "interpretation": "BDNF Met66 (A) reduces activity-dependent BDNF release. Studies report differences in slow-wave activity and sleep-dependent learning, but this pack does not establish whether an individual has more or less of either trait. It is not a sleep-disorder result.",
       "do_not_claim": [
         "insomnia diagnosis",
         "memory disorder diagnosis",
@@ -641,7 +576,7 @@
       "effect_allele": "T",
       "impact": "Insomnia symptoms signal with RLS/PLMS confounding",
       "evidence_tier": "B_replicated_common_marker_with_confounding",
-      "interpretation": "rs113851554 has been associated with insomnia symptoms in large GWAS, but MEIS1 is also a strong restless-legs/periodic-limb movement locus. In a sleep tool, this should trigger RLS/PLMS screening before interpreting it as primary insomnia.",
+      "interpretation": "MEIS1 rs113851554 has been reported in insomnia GWAS and overlaps a strong restless-legs/periodic-limb-movement locus. This pack does not establish whether the counted T allele increases insomnia symptoms or identifies restless legs; symptom history and clinical assessment define those conditions.",
       "do_not_claim": [
         "primary insomnia diagnosis",
         "psychiatric insomnia",
@@ -654,7 +589,7 @@
         "iron/ferritin",
         "sleep onset latency"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Consumer raw DNA can capture the SNP, but phenotype overlap is a major limitation.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -683,7 +618,7 @@
       "effect_allele": "C",
       "impact": "Caffeine-related sleep disruption / adenosine receptor sensitivity",
       "evidence_tier": "B_pharmacogenomic_common_marker",
-      "interpretation": "ADORA2A rs5751876 influences sensitivity to caffeine's wakefulness-promoting effects and sleep disruption. Interpret only with caffeine timing and dose.",
+      "interpretation": "In human studies, ADORA2A rs5751876 C/C has been associated with greater caffeine-related sleep disruption than other genotypes. The size of the response depends on caffeine dose, timing, and CYP1A2 activity. This does not diagnose insomnia or anxiety or predict an individual reaction.",
       "do_not_claim": [
         "baseline insomnia",
         "anxiety disorder diagnosis",
@@ -722,9 +657,9 @@
       "gene": "CYP1A2",
       "variant_name": "CYP1A2*1F / -163C>A",
       "effect_allele": "A",
-      "impact": "Caffeine clearance modifier affecting sleep timing risk",
+      "impact": "CYP1A2 A is associated with greater inducible activity in some settings, particularly smoking; genotype alone does not define fast or slow clearance.",
       "evidence_tier": "B_pharmacogenomic_common_marker",
-      "interpretation": "CYP1A2 rs762551 affects inducibility/caffeine metabolism in many pharmacogenetic models. For sleep, it is useful only combined with caffeine timing, ADORA2A sensitivity, smoking status, hormones, liver function, and dose.",
+      "interpretation": "CYP1A2 rs762551 A is associated with higher enzyme activity on average in meta-analysis, with a stronger effect among smokers. The A allele does not make every A/A carrier fast or every C carrier slow. Caffeine dose and timing, smoking, hormones, liver status, sleep state, and interacting medicines matter; this marker does not predict a sleep disorder.",
       "do_not_claim": [
         "insomnia diagnosis",
         "safe late caffeine",
@@ -749,12 +684,12 @@
       "orientation_source": "NCBI dbSNP rs762551 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "sources": [
         {
-          "name": "CYP1A2/ADORA2A caffeine pharmacogenetics review",
-          "url": "https://journals.sagepub.com/doi/abs/10.1089/caff.2020.0016",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Reviews complex relationships among CYP1A2, ADORA2A, caffeine behavior, and response."
+          "name": "CYP1A2 inducibility and caffeine response: meta-analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29282363/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "A-associated inducibility/activity is context-dependent and strongest in some smoking-exposed groups; do not label all A/A users fast metabolizers."
         }
       ]
     },
@@ -762,34 +697,29 @@
       "rsid": "rs4680",
       "gene": "COMT",
       "variant_name": "Val158Met / p.Val158Met",
-      "effect_allele": "A / Met",
-      "impact": "Sleep-deprivation cognitive vulnerability / arousal regulation",
-      "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "COMT Val158Met can modulate dopamine tone and cognitive control under sleep deprivation. Include as a sleep-loss resilience/vulnerability modifier, not as a direct insomnia marker.",
+      "effect_allele": "",
+      "impact": "Research-only sleep/neurobiology finding; not personally evaluated",
+      "evidence_tier": "E_negative_evidence_or_gap",
+      "interpretation": "A small exploratory study examined COMT rs4680 with 13 other polymorphisms during 38 hours of sleep deprivation in 47 adults. It did not validate a standalone sleep-risk effect. This array record has no verified study-allele orientation and is not scored or interpreted for personal sleep resilience.",
       "do_not_claim": [
         "insomnia",
         "ADHD",
         "dopamine excess",
         "dream vividness"
       ],
-      "confirm_with": [
-        "reaction time after poor sleep",
-        "executive function after sleep loss",
-        "stimulant response",
-        "stress load"
-      ],
-      "effect_direction": "context_dependent",
-      "raw_dna_limitation": "COMT effects are pleiotropic and sex/context dependent; do not overinterpret a single SNP.",
+      "confirm_with": [],
+      "effect_direction": "no_claim",
+      "raw_dna_limitation": "Research locus and allele orientation are not validated for a personal interpretation from this array. Clinical sleep evaluation, not this row, determines whether symptoms meet diagnostic criteria.",
       "clinical_confirmation_required": false,
-      "variant_type": "snp",
+      "variant_type": "research_gap",
       "sources": [
         {
-          "name": "COMT and cognitive control during sleep deprivation",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5596319/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
+          "name": "Genetics and Cognitive Vulnerability to Sleep Deprivation in Healthy Subjects: Interaction of ADORA2A, TNF-α and COMT Polymorphisms",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34685481/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
           "conflict_of_interest": "None declared",
-          "notes": "Examines COMT genotype effects on cognitive control under sleep deprivation."
+          "notes": "Small exploratory study of 47 healthy adults during 38 hours of continuous wakefulness; COMT rs4680 appeared only among multi-locus profiles. It does not validate a standalone sleep-resilience effect or personal prediction."
         }
       ]
     },
@@ -800,7 +730,7 @@
       "effect_allele": "DQB1*06:02",
       "impact": "Narcolepsy type 1 susceptibility marker",
       "evidence_tier": "A_clinically_relevant_but_not_diagnostic",
-      "interpretation": "HLA-DQB1*06:02 is strongly associated with narcolepsy, especially type 1 with cataplexy, but it is not causative by itself and is common in unaffected people. Treat as a triage flag requiring phenotype and clinical sleep testing.",
+      "interpretation": "HLA-DQB1*06:02 is associated with increased susceptibility to narcolepsy type 1, especially with cataplexy, but it is also common in unaffected people and is not causative by itself. Confirm HLA type and evaluate symptoms with clinical sleep testing.",
       "do_not_claim": [
         "narcolepsy diagnosis",
         "narcolepsy exclusion if absent in all cases",
@@ -841,33 +771,27 @@
       "rsid": "rs1154155",
       "gene": "TCRA",
       "variant_name": "T-cell receptor alpha narcolepsy-associated variant",
-      "effect_allele": "study_reported_risk_allele",
-      "impact": "Autoimmune narcolepsy susceptibility locus",
-      "evidence_tier": "B_replicated_locus",
-      "interpretation": "TCRA variants are associated with narcolepsy susceptibility and support an immune/T-cell component. Use as secondary risk context after HLA and symptoms.",
+      "effect_allele": "",
+      "impact": "Research-only sleep/neurobiology finding; not personally evaluated",
+      "evidence_tier": "E_negative_evidence_or_gap",
+      "interpretation": "The T-cell receptor alpha locus has been studied in narcolepsy, but the study-reported allele is not verified against this array’s forward-strand genotype. This row is not scored and does not indicate personal narcolepsy risk.",
       "do_not_claim": [
         "narcolepsy diagnosis",
         "autoimmune disease diagnosis"
       ],
-      "confirm_with": [
-        "HLA-DQB1*06:02",
-        "cataplexy",
-        "MSLT",
-        "family history",
-        "infection/vaccine timing only as context"
-      ],
-      "effect_direction": "risk",
-      "raw_dna_limitation": "Effect allele orientation must be harmonized; TCRA variants are small-effect compared with HLA-DQB1*06:02.",
-      "clinical_confirmation_required": true,
-      "variant_type": "snp",
+      "confirm_with": [],
+      "effect_direction": "no_claim",
+      "raw_dna_limitation": "Research locus and allele orientation are not validated for a personal interpretation from this array. Clinical sleep evaluation, not this row, determines whether symptoms meet diagnostic criteria.",
+      "clinical_confirmation_required": false,
+      "variant_type": "research_gap",
       "sources": [
         {
-          "name": "TCRA association with narcolepsy",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2873651/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
+          "name": "Narcolepsy is strongly associated with the T-cell receptor alpha locus",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19412176/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
           "conflict_of_interest": "None declared",
-          "notes": "Reports T-cell receptor alpha locus association with narcolepsy."
+          "notes": "Study reports a population-level T-cell receptor alpha locus association with narcolepsy. The paper’s reported allele is not oriented to this consumer-array record, so no personal allele direction or risk is assigned."
         }
       ]
     },
@@ -875,33 +799,28 @@
       "rsid": "rs2305795",
       "gene": "P2RY11",
       "variant_name": "P2RY11 narcolepsy-associated variant",
-      "effect_allele": "study_reported_risk_allele",
-      "impact": "Immune-cell survival / narcolepsy susceptibility",
-      "evidence_tier": "B_replicated_locus",
-      "interpretation": "P2RY11 locus has been associated with narcolepsy and may relate to immune-cell signaling. It is a small-effect immune-genetics flag, not a standalone hypersomnia marker.",
+      "effect_allele": "",
+      "impact": "Research-only sleep/neurobiology finding; not personally evaluated",
+      "evidence_tier": "E_negative_evidence_or_gap",
+      "interpretation": "P2RY11 has been studied as a narcolepsy-associated immune locus, but the study-reported allele is not verified against this array’s forward-strand genotype. This row is not scored and does not indicate personal narcolepsy risk.",
       "do_not_claim": [
         "narcolepsy diagnosis",
         "immune dysfunction diagnosis",
         "hypersomnia causality"
       ],
-      "confirm_with": [
-        "HLA status",
-        "cataplexy",
-        "MSLT",
-        "CSF hypocretin when indicated"
-      ],
-      "effect_direction": "risk",
-      "raw_dna_limitation": "Allele orientation and linkage differ by ancestry/study; score only with harmonized GWAS data.",
-      "clinical_confirmation_required": true,
-      "variant_type": "snp",
+      "confirm_with": [],
+      "effect_direction": "no_claim",
+      "raw_dna_limitation": "Research locus and allele orientation are not validated for a personal interpretation from this array. Clinical sleep evaluation, not this row, determines whether symptoms meet diagnostic criteria.",
+      "clinical_confirmation_required": false,
+      "variant_type": "research_gap",
       "sources": [
         {
-          "name": "P2RY11 and narcolepsy",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2859292/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
+          "name": "Common variants in P2RY11 are associated with narcolepsy",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21170044/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
           "conflict_of_interest": "None declared",
-          "notes": "Reports association near P2RY11 with narcolepsy."
+          "notes": "Study reports a P2RY11-locus association with narcolepsy; it is population research and the study allele is not aligned to this consumer-array record. No personal allele direction or risk is assigned."
         }
       ]
     },
@@ -912,7 +831,7 @@
       "effect_allele": "C",
       "impact": "Narcolepsy susceptibility in multiple ancestry cohorts",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "rs5770917 near CPT1B/CHKB has been associated with narcolepsy, originally strong in Japanese cohorts and seen in other ancestry analyses. Treat as a supporting marker only.",
+      "interpretation": "The CPT1B/CHKB-region allele scored by this pack has been associated with higher narcolepsy odds in population studies, first reported strongly in Japanese cohorts. It is a supporting research locus, not a standalone narcolepsy test or personal risk estimate.",
       "do_not_claim": [
         "narcolepsy diagnosis",
         "metabolic cause of hypersomnia"
@@ -937,12 +856,12 @@
       "orientation_source": "NCBI dbSNP rs5770917 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "sources": [
         {
-          "name": "CPT1B/CHKB variant and narcolepsy",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/18488023/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "Reports rs5770917 near CPT1B/CHKB associated with narcolepsy."
+          "name": "CPT1B/CHKB rs5770917 and narcolepsy",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18820697/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "Exact locus association with narcolepsy in the studied population; this is not a sleep diagnosis."
         }
       ]
     },
@@ -953,7 +872,7 @@
       "effect_allele": "G",
       "impact": "Restless legs syndrome / periodic limb movement susceptibility",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "MEIS1 rs2300478 is a replicated RLS susceptibility marker. In sleep analysis, it matters because RLS/PLMS can masquerade as insomnia, fragmented sleep, hypersleep, or non-restorative sleep.",
+      "interpretation": "The MEIS1 rs2300478 G allele has been associated with higher restless-legs-syndrome odds in population studies. Effect estimates vary across cohorts, and this common marker cannot diagnose restless legs or explain an individual’s insomnia; symptoms and clinical assessment determine whether the condition is present.",
       "do_not_claim": [
         "RLS diagnosis",
         "iron deficiency diagnosis",
@@ -966,7 +885,7 @@
         "ferritin/iron panel",
         "medications that worsen RLS"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "RLS is clinical; genotype should trigger phenotype questions and iron status review.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -1010,7 +929,7 @@
       "effect_allele": "A",
       "impact": "Restless legs / periodic limb movement susceptibility",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "BTBD9 rs3923809 is associated with RLS/PLMS in multiple studies. Add to RLS/PLMS module and screen for sleep fragmentation, leg movement, and ferritin.",
+      "interpretation": "The BTBD9 allele scored by this pack is associated with higher restless-legs-syndrome and periodic-limb-movement odds in population studies. This common marker does not diagnose RLS; symptoms and iron status, including ferritin when clinically appropriate, matter.",
       "do_not_claim": [
         "RLS diagnosis",
         "sleep apnea",
@@ -1074,7 +993,7 @@
       "effect_allele": "T",
       "impact": "Restless legs syndrome susceptibility",
       "evidence_tier": "C_replicated_in_specific_populations",
-      "interpretation": "rs9296249 in BTBD9 has been associated with RLS in Asian cohorts. Use as ancestry-aware secondary evidence in an RLS module.",
+      "interpretation": "The BTBD9 T allele has been associated with higher restless-legs-syndrome odds in some Asian cohorts. This ancestry-specific association should not be generalized to every population or treated as a diagnosis.",
       "do_not_claim": [
         "RLS diagnosis",
         "sleep disorder diagnosis"
@@ -1114,7 +1033,7 @@
       "effect_allele": "C",
       "impact": "Restless legs syndrome susceptibility",
       "evidence_tier": "B_replicated_locus",
-      "interpretation": "The MAP2K5/SKOR1 region is a replicated RLS locus; later functional work prioritizes SKOR1 regulation. Treat this as part of the RLS/PLMS risk cluster.",
+      "interpretation": "The MAP2K5/SKOR1-region allele scored by this pack has been associated with higher restless-legs-syndrome odds in population studies. It is one common research signal and cannot diagnose RLS or predict sleep quality.",
       "do_not_claim": [
         "RLS diagnosis",
         "motor neuron disorder",
@@ -1153,9 +1072,9 @@
       "gene": "PTPRD",
       "variant_name": "PTPRD RLS/PLMS interaction variant",
       "effect_allele": "study_reported_risk_allele",
-      "impact": "RLS/PLMS susceptibility and BTBD9 interaction",
+      "impact": "PTPRD restless-legs association has no verified allele direction for this DNA array.",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "PTPRD variants have been associated with RLS/PLMS and may interact with BTBD9 in some cohorts. Use as a secondary modifier, not a primary flag.",
+      "interpretation": "PTPRD rs4626664 has been studied for restless-legs and periodic-limb-movement traits, but the reported study allele is not aligned to a verified allele in this array. No allele-specific direction or personal risk is assigned. The proposed interaction with BTBD9 does not establish individual risk.",
       "do_not_claim": [
         "RLS diagnosis",
         "neuropathy diagnosis"
@@ -1167,7 +1086,7 @@
         "ferritin",
         "medication triggers"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Association and interaction effects need ancestry-aware replication; verify allele orientation.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -1189,7 +1108,7 @@
       "effect_allele": "A",
       "impact": "Inflammation-linked obstructive sleep apnea susceptibility",
       "evidence_tier": "C_meta_analysis_candidate",
-      "interpretation": "TNF rs1800629 A has been reported as associated with OSA in meta-analyses, but the pre-GWAS literature is underpowered and heterogeneous. Treat as an inflammation/OSA susceptibility flag only.",
+      "interpretation": "The TNF rs1800629 A promoter allele increases transcription in some reporter assays, but studies of obstructive sleep apnea are inconsistent and underpowered. The allele-specific direction of OSA risk is not established here; this is not a personal apnea-risk result.",
       "do_not_claim": [
         "sleep apnea diagnosis",
         "CPAP need",
@@ -1204,7 +1123,7 @@
         "BMI/neck circumference",
         "CRP/TNF inflammation context"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "OSA is strongly phenotype/anatomy/body-composition dependent; genotype is not a substitute for sleep testing.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
@@ -1241,7 +1160,7 @@
       "effect_allele": "A",
       "impact": "OSA risk mediated largely through adiposity/body composition",
       "evidence_tier": "B_common_marker_indirect",
-      "interpretation": "FTO rs8050136 has been associated with sleep apnea in PheWAS-type analyses, with attenuation after BMI adjustment. This is mostly an indirect body-composition pathway marker, not an airway marker.",
+      "interpretation": "The FTO A allele is associated with higher BMI in population studies. Reported sleep-apnea associations weaken after accounting for BMI, so this is an indirect body-composition research signal, not evidence of an airway disorder or personal apnea risk.",
       "do_not_claim": [
         "sleep apnea diagnosis",
         "obesity destiny",
@@ -1254,7 +1173,7 @@
         "AHI",
         "daytime sleepiness"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Interpret through measured body composition; BMI adjustment attenuates much of the association.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
@@ -1283,7 +1202,7 @@
       "effect_allele": "A",
       "impact": "OSA vulnerability via obesity/adiposity pathway",
       "evidence_tier": "C_indirect_sleep_marker",
-      "interpretation": "FTO rs9939609 is not a direct sleep-apnea SNP, but it can be included as an indirect obesity/adiposity risk marker because adiposity is a major OSA pathway.",
+      "interpretation": "The FTO A allele is associated with higher BMI and adiposity on average. Any sleep-apnea association appears largely mediated by body composition; this marker is not a direct airway or apnea-risk test.",
       "do_not_claim": [
         "sleep apnea",
         "snoring cause",
@@ -1296,7 +1215,7 @@
         "AHI",
         "diet/activity context"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Do not use as an OSA marker without phenotype and body-composition context.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
@@ -1326,12 +1245,12 @@
       ],
       "sources": [
         {
-          "name": "FTO rs8050136/obesity PheWAS and sleep apnea context",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4134007/",
-          "accessed": "2026-06-30",
-          "evidence_type": "Peer-reviewed Paper",
-          "conflict_of_interest": "None declared",
-          "notes": "FTO associations with sleep apnea are attenuated after BMI adjustment; rs9939609 is included as an indirect adiposity-pathway proxy."
+          "name": "FTO rs9939609 and obesity-related traits",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17434869/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed primary source",
+          "conflict_of_interest": "See the publication or issuing organization for disclosures.",
+          "notes": "This source supports adiposity context only; it does not establish a direct sleep-apnea or sleep-disorder genotype effect."
         }
       ]
     },
@@ -1342,7 +1261,7 @@
       "effect_allele": "minor allele",
       "impact": "Sleep apnea symptoms signal",
       "evidence_tier": "C_research_only",
-      "interpretation": "Rare/non-mainstream association reported for sleep-apnea symptoms. Include only as research-only until replicated in larger, clinically phenotyped cohorts.",
+      "interpretation": "This rare or non-mainstream locus has a limited report of association with sleep-apnea symptoms. The evidence does not establish a reliable direction or replication, so it should not be shown as an individual sleep-apnea risk result.",
       "do_not_claim": [
         "OSA diagnosis",
         "cancer/DNA-repair interpretation",
@@ -1355,7 +1274,7 @@
         "replication status",
         "ancestry"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Likely absent or unreliable in many raw files; phenotype definition may be symptom-based rather than PSG-confirmed OSA.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
@@ -1391,7 +1310,7 @@
         "BMI/neck circumference",
         "blood pressure"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Requires GWAS summary statistics and ancestry-aware PRS; raw DNA alone is not enough.",
       "clinical_confirmation_required": true,
       "variant_type": "polygenic_trait",
@@ -1411,9 +1330,9 @@
       "gene": "HLA-DQB1",
       "variant_name": "HLA-DQB1*05:01 allele",
       "effect_allele": "DQB1*05:01",
-      "impact": "NREM parasomnia susceptibility: sleepwalking / night terrors",
+      "impact": "Higher HLA-DQB1*05:01 frequency reported in sleepwalking cases than controls",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "HLA-DQB1*05:01 has been reported more often in sleepwalkers than controls, and sleepwalking/night terrors appear to share familial liability. Use as a parasomnia susceptibility flag only.",
+      "interpretation": "HLA-DQB1*05:01 was present at a higher frequency among sleepwalkers than matched controls in one small case-control study; the finding is limited and ancestry-specific. It does not predict whether an individual will sleepwalk. HLA typing and clinical sleep history are needed.",
       "do_not_claim": [
         "night-terror diagnosis",
         "sleepwalking diagnosis",
@@ -1435,11 +1354,11 @@
       "sources": [
         {
           "name": "HLA and genetic susceptibility to sleepwalking",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/12005124/",
-          "accessed": "2026-06-30",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12556916/",
+          "accessed": "2026-11-30",
           "evidence_type": "Peer-reviewed Paper",
           "conflict_of_interest": "None declared",
-          "notes": "Reports DQB1*0501 enrichment in sleepwalking."
+          "notes": "In a case-control study, HLA-DQB1*0501 was more frequent among sleepwalkers than controls; the study was small and ancestry-specific."
         },
         {
           "name": "Hereditary factors in sleepwalking and night terrors",
@@ -1448,6 +1367,14 @@
           "evidence_type": "Peer-reviewed Paper",
           "conflict_of_interest": "None declared",
           "notes": "Supports shared genetic predisposition between sleepwalking and night terrors."
+        },
+        {
+          "name": "HLA and genetic susceptibility to sleepwalking",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12556916/",
+          "accessed": "2026-11-30",
+          "evidence_type": "Peer-reviewed Paper",
+          "conflict_of_interest": "U.S. Food and Drug Administration or indexed primary publication",
+          "notes": "In a case-control study, HLA-DQB1*0501 was more frequent among sleepwalkers than controls; the study was small and ancestry-specific."
         }
       ]
     },
@@ -1456,9 +1383,9 @@
       "gene": "UNKNOWN_20q12-q13.12",
       "variant_name": "Familial sleepwalking linkage locus",
       "effect_allele": "linked_haplotype",
-      "impact": "Familial sleepwalking susceptibility locus",
+      "impact": "Familial sleepwalking linkage region; no consumer-matchable allele",
       "evidence_tier": "C_family_linkage_locus",
-      "interpretation": "A chromosome 20q12-q13.12 locus has been linked to sleepwalking in an extended family. This is not an rsID-ready consumer marker, but it belongs in a research module for familial NREM parasomnias.",
+      "interpretation": "An extended-family linkage study reported a chromosome 20q12-q13.12 region in relation to sleepwalking. This locus entry does not identify an allele or provide an individual DNA result; it is research context only.",
       "do_not_claim": [
         "diagnosis",
         "single-gene sleepwalking",
@@ -1470,7 +1397,7 @@
         "night terrors",
         "clinical genetics if severe"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Linkage locus requires family/genome analysis; not suitable for simple raw SNP scoring.",
       "clinical_confirmation_required": true,
       "variant_type": "locus",
@@ -1506,13 +1433,13 @@
         "medications/substances",
         "sleep deprivation"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "No clean consumer-SNP marker; this module needs PRS methods and phenotype context.",
       "clinical_confirmation_required": false,
       "variant_type": "polygenic_trait",
       "sources": [
         {
-          "name": "Nightmares share genetic risk factors with sleep and psychiatric traits",
+          "name": "Nightmares share genetic risk factors with sleep and psychiatric traits.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10899618/",
           "accessed": "2026-06-30",
           "evidence_type": "Peer-reviewed Paper",
@@ -1526,9 +1453,9 @@
       "gene": "SLC6A4",
       "variant_name": "Serotonin transporter promoter VNTR / 5-HTTLPR",
       "effect_allele": "S / low-expression allele",
-      "impact": "Dream affect / stress-related sleep disturbance candidate",
+      "impact": "Short 5-HTTLPR allele — lower SLC6A4 transcription in some studies; sleep/stress effects unresolved",
       "evidence_tier": "D_candidate_low_confidence",
-      "interpretation": "Serotonin transporter variation has candidate-level links to stress reactivity and affective sleep phenomena. Include only as a low-confidence modifier for nightmares/vivid dreams under stress, never as a direct dream marker.",
+      "interpretation": "The short 5-HTTLPR allele is associated with lower SLC6A4 transcription in some functional studies. Studies of stress reactivity and affective sleep traits have inconsistent results, so this marker does not establish higher or lower nightmare, sleep-disturbance, or psychiatric risk.",
       "do_not_claim": [
         "nightmare diagnosis",
         "serotonin level",
@@ -1548,7 +1475,7 @@
       "variant_type": "vntr",
       "sources": [
         {
-          "name": "Nightmares share genetic risk factors with sleep and psychiatric traits",
+          "name": "Nightmares share genetic risk factors with sleep and psychiatric traits.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10899618/",
           "accessed": "2026-06-30",
           "evidence_type": "Peer-reviewed Paper",
@@ -1562,9 +1489,9 @@
       "gene": "FKBP5",
       "variant_name": "FKBP5 stress-response variant",
       "effect_allele": "T",
-      "impact": "Stress/PTSD-related sleep disturbance and nightmare vulnerability candidate",
+      "impact": "FKBP5 rs1360780 - stress and nightmare direction unresolved",
       "evidence_tier": "D_candidate_contextual",
-      "interpretation": "FKBP5 rs1360780 is a stress-response/PTSD-adjacent marker. It may belong in a trauma-sleep/nightmare context module, but it is not a sleep-specific variant.",
+      "interpretation": "FKBP5 rs1360780 is a stress-response marker studied in trauma and sleep research, but it is not a sleep-specific variant. This pack does not establish whether the counted allele raises or lowers nightmare frequency, sleep disruption, or PTSD risk; it is not a personal prediction.",
       "do_not_claim": [
         "PTSD diagnosis",
         "nightmare disorder",
@@ -1591,7 +1518,7 @@
       "orientation_source": "NCBI dbSNP rs1360780 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "sources": [
         {
-          "name": "Nightmare GWAS psychiatric/sleep overlap",
+          "name": "Nightmares share genetic risk factors with sleep and psychiatric traits.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10899618/",
           "accessed": "2026-06-30",
           "evidence_type": "Peer-reviewed Paper",
@@ -1626,12 +1553,12 @@
       "variant_type": "research_gap",
       "sources": [
         {
-          "name": "Nightmare GWAS as nearest sleep-dream genetics artifact",
+          "name": "Nightmares share genetic risk factors with sleep and psychiatric traits.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10899618/",
-          "accessed": "2026-06-30",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed Paper",
           "conflict_of_interest": "None declared",
-          "notes": "Dream-adjacent genetic evidence currently strongest for nightmare frequency/trait overlap, not lucid dreaming."
+          "notes": "This GWAS studied nightmare frequency and genetic overlap with sleep/psychiatric traits; it is not evidence for genetic prediction of lucid dreaming."
         }
       ]
     },
@@ -1642,7 +1569,7 @@
       "effect_allele": "A",
       "impact": "REM sleep behavior disorder susceptibility / alpha-synucleinopathy pathway",
       "evidence_tier": "B_replicated_locus",
-      "interpretation": "SNCA locus variants are associated with REM sleep behavior disorder. RBD is clinically important because dream enactment can precede Parkinsonian synucleinopathies, but genotype alone is not a diagnosis.",
+      "interpretation": "The SNCA allele scored by this pack has been associated with higher REM-sleep-behavior-disorder odds in population studies. This does not establish RBD, Parkinson disease, or an individual prediction; dream-enactment symptoms need clinical assessment.",
       "do_not_claim": [
         "Parkinson's disease diagnosis",
         "RBD diagnosis",
@@ -1683,7 +1610,7 @@
       ],
       "sources": [
         {
-          "name": "REM sleep behavior disorder GWAS",
+          "name": "Genome-wide association study of REM sleep behavior disorder identifies polygenic risk and brain expression effects.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9722930/",
           "accessed": "2026-06-30",
           "evidence_type": "Peer-reviewed Paper",
@@ -1699,7 +1626,7 @@
       "effect_allele": "T",
       "impact": "REM sleep behavior disorder susceptibility / lysosomal pathway",
       "evidence_tier": "B_replicated_locus",
-      "interpretation": "GBA locus variants are among the strongest RBD genetic signals. Treat as a clinically meaningful flag only when dream enactment symptoms exist.",
+      "interpretation": "The GBA-region allele scored by this pack has been associated with higher REM-sleep-behavior-disorder odds in studies. It does not establish a pathogenic GBA variant, RBD, or Parkinson disease; use variant-specific clinical interpretation when symptoms warrant it.",
       "do_not_claim": [
         "Gaucher disease",
         "Parkinson's disease",
@@ -1740,12 +1667,12 @@
       ],
       "sources": [
         {
-          "name": "RBD GWAS loci",
+          "name": "Genome-wide association study of REM sleep behavior disorder identifies polygenic risk and brain expression effects.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9722930/",
-          "accessed": "2026-06-30",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed Paper",
           "conflict_of_interest": "None declared",
-          "notes": "Reports RBD loci including GBA."
+          "notes": "This study concerns REM sleep behavior disorder; it is not a lucid-dreaming or general sleep-quality result. Any retained locus evidence remains research-level and does not diagnose a sleep disorder."
         }
       ]
     },
@@ -1756,7 +1683,7 @@
       "effect_allele": "C",
       "impact": "REM sleep behavior disorder and synucleinopathy-related susceptibility",
       "evidence_tier": "B_clinically_relevant_locus",
-      "interpretation": "rs76763715 is a GBA variant/locus signal associated with RBD in GWAS Catalog evidence. It should trigger careful variant interpretation, not a casual consumer-genomics claim.",
+      "interpretation": "This GBA variant has been associated with higher REM-sleep-behavior-disorder and synucleinopathy risk in population research. A consumer-array call requires clinical variant confirmation and does not mean RBD or Parkinson disease is present.",
       "do_not_claim": [
         "Gaucher disease diagnosis",
         "Parkinson's disease prediction",
@@ -1810,9 +1737,9 @@
       "gene": "TMEM175",
       "variant_name": "TMEM175 RBD GWAS locus",
       "effect_allele": "study_reported_risk_allele",
-      "impact": "REM sleep behavior disorder susceptibility",
+      "impact": "REM sleep behavior disorder research locus; no personal allele direction",
       "evidence_tier": "B_replicated_locus",
-      "interpretation": "TMEM175 was identified as an RBD risk locus in GWAS. Include as a locus-level RBD/polygenic module marker.",
+      "interpretation": "TMEM175 was identified as a locus in population REM sleep behavior disorder research, but this pack entry does not name a risk allele or establish an individual effect direction. It is not a personal RBD risk finding.",
       "do_not_claim": [
         "RBD diagnosis",
         "Parkinson's disease prediction"
@@ -1823,15 +1750,15 @@
         "RBD PRS",
         "neurology context"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Needs harmonized GWAS summary statistics before raw-DNA scoring.",
       "clinical_confirmation_required": true,
       "variant_type": "locus",
       "sources": [
         {
-          "name": "RBD GWAS",
+          "name": "Genome-wide association study of REM sleep behavior disorder identifies polygenic risk and brain expression effects.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/36470867/",
-          "accessed": "2026-06-30",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed Paper",
           "conflict_of_interest": "None declared",
           "notes": "Reports RBD loci near SNCA, GBA, TMEM175, INPP5F, and SCARB2."
@@ -1843,9 +1770,9 @@
       "gene": "INPP5F",
       "variant_name": "INPP5F RBD GWAS locus",
       "effect_allele": "study_reported_risk_allele",
-      "impact": "REM sleep behavior disorder susceptibility",
+      "impact": "REM sleep behavior disorder research locus; no personal allele direction",
       "evidence_tier": "B_replicated_locus",
-      "interpretation": "INPP5F was identified as an RBD risk locus. Use as part of a PRS/locus panel, not as a standalone interpretation.",
+      "interpretation": "INPP5F was identified as a locus in population REM sleep behavior disorder research, but this pack entry does not name a risk allele or establish an individual effect direction. It is not a personal RBD risk finding.",
       "do_not_claim": [
         "RBD diagnosis",
         "neurodegeneration certainty"
@@ -1856,15 +1783,15 @@
         "PRS",
         "neurology context"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Locus-level marker needs exact harmonized variant import.",
       "clinical_confirmation_required": true,
       "variant_type": "locus",
       "sources": [
         {
-          "name": "RBD GWAS",
+          "name": "Genome-wide association study of REM sleep behavior disorder identifies polygenic risk and brain expression effects.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/36470867/",
-          "accessed": "2026-06-30",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed Paper",
           "conflict_of_interest": "None declared",
           "notes": "Reports INPP5F among RBD loci."
@@ -1876,9 +1803,9 @@
       "gene": "SCARB2",
       "variant_name": "SCARB2 RBD GWAS locus",
       "effect_allele": "study_reported_risk_allele",
-      "impact": "REM sleep behavior disorder susceptibility",
+      "impact": "REM sleep behavior disorder research locus; no personal allele direction",
       "evidence_tier": "B_replicated_locus",
-      "interpretation": "SCARB2 was identified as an RBD risk locus and biologically overlaps lysosomal pathways. Use as locus-level evidence in RBD module.",
+      "interpretation": "SCARB2 was identified as a locus in population REM sleep behavior disorder research and has lysosomal-pathway relevance. This pack entry does not name a risk allele or establish an individual effect direction; it is not a personal RBD risk finding.",
       "do_not_claim": [
         "RBD diagnosis",
         "Parkinson's disease diagnosis"
@@ -1889,15 +1816,15 @@
         "RBD PRS",
         "neurology context"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Requires exact GWAS harmonization for scoring.",
       "clinical_confirmation_required": true,
       "variant_type": "locus",
       "sources": [
         {
-          "name": "RBD GWAS",
+          "name": "Genome-wide association study of REM sleep behavior disorder identifies polygenic risk and brain expression effects.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/36470867/",
-          "accessed": "2026-06-30",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed Paper",
           "conflict_of_interest": "None declared",
           "notes": "Reports SCARB2 among RBD loci."

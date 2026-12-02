@@ -16,75 +16,200 @@
       "id": "atopy_ige",
       "label": "Atopy & IgE tendency",
       "signal_label": "Immune-allergy signal",
-      "summary": "Matched variants point to immune-response pathways seen in hay fever, asthma, eczema, and higher IgE.",
+      "summary": "This group gathers matched variants studied for hay fever, asthma, eczema, and IgE traits. Direction is specific to each variant and outcome and appears on its marker finding when established; this group does not show that your IgE is high or diagnose an allergy.",
       "relevance": "Most useful when seasonal allergies, wheeze, eczema, or elevated IgE/eosinophils fit your history.",
       "matched_marker_ids": [
-        "PRS_ATOPY_ALLERGIC_DISEASE", "rs61816761", "rs1801275", "rs20541", "rs2243250", "rs7216389", "rs1837253", "rs2251746", "rs61839660", "rs3771166", "rs3939286", "rs4794820", "rs7212938", "rs17513503", "rs730012", "rs1800896", "rs1143634", "rs2289276", "rs1042713", "rs1042714", "rs763361", "rs2201841", "rs3024505", "rs10760117", "rs9500927", "rs2305480", "rs9273349", "rs1295686", "rs2070874", "rs1805010", "rs41423247", "rs2228145", "rs755622", "rs1051931"
+        "PRS_ATOPY_ALLERGIC_DISEASE",
+        "rs61816761",
+        "rs1801275",
+        "rs20541",
+        "rs2243250",
+        "rs7216389",
+        "rs1837253",
+        "rs2251746",
+        "rs61839660",
+        "rs3771166",
+        "rs3939286",
+        "rs4794820",
+        "rs7212938",
+        "rs17513503",
+        "rs730012",
+        "rs1800896",
+        "rs1143634",
+        "rs2289276",
+        "rs1042713",
+        "rs1042714",
+        "rs763361",
+        "rs2201841",
+        "rs3024505",
+        "rs10760117",
+        "rs9500927",
+        "rs2305480",
+        "rs9273349",
+        "rs1295686",
+        "rs2070874",
+        "rs1805010",
+        "rs41423247",
+        "rs2228145",
+        "rs755622",
+        "rs1051931"
       ],
       "evidence_label": "Polygenic research context",
-      "examples": ["seasonal or year-round rhinitis", "wheeze or asthma symptoms", "eczema or recurrent itchy rash", "elevated IgE or eosinophils"],
+      "examples": [
+        "seasonal or year-round rhinitis",
+        "wheeze or asthma symptoms",
+        "eczema or recurrent itchy rash",
+        "elevated IgE or eosinophils"
+      ],
       "next_step": "Compare with your symptom and exposure history; ask about IgE, eosinophils, or spirometry when symptoms fit.",
-      "sources": ["gwas_catalog", "aaaai_food_allergy_diagnosis", "phenotype_required"]
+      "sources": [
+        "gwas_catalog",
+        "aaaai_food_allergy_diagnosis",
+        "phenotype_required"
+      ]
     },
     {
       "id": "skin_barrier",
       "label": "Skin barrier & eczema",
       "signal_label": "Skin-barrier signal",
-      "summary": "Matched variants point to skin-barrier and type-2 immune pathways.",
+      "summary": "This group gathers matched variants studied in skin-barrier and type-2 immune research. The group does not establish higher or lower immune activity in you; check each matched marker for its supported direction and use symptoms and clinical evaluation to assess eczema.",
       "relevance": "Most useful when dry skin, recurrent eczema, itching, or barrier flares are part of your history.",
-      "matched_marker_ids": ["rs11591147_FLG_LOF_PANEL", "rs20541", "rs61816761", "rs1801275", "rs1837253", "PANEL_ECZEMA_BARRIER_INFLAMMATION"],
+      "matched_marker_ids": [
+        "rs11591147_FLG_LOF_PANEL",
+        "rs20541",
+        "rs61816761",
+        "rs1801275",
+        "rs1837253",
+        "PANEL_ECZEMA_BARRIER_INFLAMMATION"
+      ],
       "evidence_label": "Clinical and replicated context",
-      "examples": ["dry or cracked skin", "recurrent eczema", "itching after irritants", "skin infection or barrier flares"],
+      "examples": [
+        "dry or cracked skin",
+        "recurrent eczema",
+        "itching after irritants",
+        "skin infection or barrier flares"
+      ],
       "next_step": "Track skin triggers and discuss dermatology or allergy review if flares are persistent or severe.",
-      "sources": ["gwas_catalog", "aaaai_food_allergy_diagnosis", "phenotype_required"]
+      "sources": [
+        "gwas_catalog",
+        "aaaai_food_allergy_diagnosis",
+        "phenotype_required"
+      ]
     },
     {
       "id": "food_allergy_context",
       "label": "Food-allergy research context",
       "signal_label": "Food-sensitization signal",
-      "summary": "Matched variants overlap food-sensitization and skin-barrier pathways. The named foods are a tracking shortlist, not an automatic avoid list.",
+      "summary": "This group collects food-sensitization and skin-barrier research; each marker row gives a direction only when its studied allele and outcome are established. The group does not diagnose food allergy or tell you to avoid a food.",
       "relevance": "Most useful when a repeatable reaction follows one of the listed foods or ingredients.",
-      "matched_marker_ids": ["PANEL_FOOD_ALLERGY_CONTEXT", "rs7775228", "rs9500927", "rs9273349", "rs11591147_FLG_LOF_PANEL", "rs20541", "rs1295686"],
+      "matched_marker_ids": [
+        "PANEL_FOOD_ALLERGY_CONTEXT",
+        "rs7775228",
+        "rs9500927",
+        "rs9273349",
+        "rs11591147_FLG_LOF_PANEL",
+        "rs20541",
+        "rs1295686"
+      ],
       "evidence_label": "Research context",
-      "examples": ["milk, cheese, yogurt", "egg and baked egg", "peanut and peanut butter", "almond, walnut, cashew, pistachio", "wheat and pasta", "soy, tofu, edamame", "fish such as salmon or cod", "shrimp, crab, lobster", "sesame and tahini"],
+      "examples": [
+        "milk, cheese, yogurt",
+        "egg and baked egg",
+        "peanut and peanut butter",
+        "almond, walnut, cashew, pistachio",
+        "wheat and pasta",
+        "soy, tofu, edamame",
+        "fish such as salmon or cod",
+        "shrimp, crab, lobster",
+        "sesame and tahini"
+      ],
       "next_step": "Record the food, amount, timing, symptoms, and repeatability; use allergist-directed testing when the history fits.",
-      "sources": ["gwas_catalog", "fda_major_food_allergens", "aaaai_food_allergy_diagnosis", "phenotype_required"]
+      "sources": [
+        "gwas_catalog",
+        "fda_major_food_allergens",
+        "aaaai_food_allergy_diagnosis",
+        "phenotype_required"
+      ]
     },
     {
       "id": "inhalant_atopy",
       "label": "Inhalant & seasonal triggers",
       "signal_label": "Airway-allergy signal",
-      "summary": "Matched variants overlap airway and seasonal-allergy pathways.",
+      "summary": "This group collects airway and seasonal-allergy research. A personal direction is shown only on an individual matched-marker finding when its evidence supports one; pathway overlap here does not establish allergy or asthma.",
       "relevance": "Pollen, dust, mold, dander, or workplace exposures matter most when congestion, itchy eyes, cough, or wheeze follows them.",
-      "matched_marker_ids": ["PANEL_MOLD_DUST_POLLEN_ATOPY", "rs7216389", "rs1837253", "rs3771166", "rs3939286", "rs4794820", "rs7212938", "rs10760117", "rs2305480"],
+      "matched_marker_ids": [
+        "PANEL_MOLD_DUST_POLLEN_ATOPY",
+        "rs7216389",
+        "rs1837253",
+        "rs3771166",
+        "rs3939286",
+        "rs4794820",
+        "rs7212938",
+        "rs10760117",
+        "rs2305480"
+      ],
       "evidence_label": "Replicated association context",
-      "examples": ["tree, grass, and ragweed pollen", "dust mites", "mold", "cat or dog dander", "workplace dusts or fumes"],
+      "examples": [
+        "tree, grass, and ragweed pollen",
+        "dust mites",
+        "mold",
+        "cat or dog dander",
+        "workplace dusts or fumes"
+      ],
       "next_step": "Log location and timing with congestion, itchy eyes, cough, or wheeze; ask about targeted testing or spirometry if needed.",
-      "sources": ["gwas_catalog", "aaaai_food_allergy_diagnosis", "phenotype_required"]
+      "sources": [
+        "gwas_catalog",
+        "aaaai_food_allergy_diagnosis",
+        "phenotype_required"
+      ]
     },
     {
       "id": "urticaria_mediator",
       "label": "Hives & mediator biology",
       "signal_label": "Hives and mediator signal",
-      "summary": "Matched variants overlap mast-cell, hives, and mediator pathways.",
+      "summary": "This group collects mast-cell, hives, and mediator research. Direction belongs to each matched marker when established; this group does not show current mediator levels or diagnose chronic hives.",
       "relevance": "Most useful when episodes include hives, flushing, swelling, or reactions after heat, pressure, exercise, alcohol, or medicines.",
-      "matched_marker_ids": ["PANEL_CHRONIC_URTICARIA_CONTEXT", "PANEL_MAST_CELL_MEDIATOR_CONTEXT", "rs2251746", "rs730012", "rs1051931"],
+      "matched_marker_ids": [
+        "PANEL_CHRONIC_URTICARIA_CONTEXT",
+        "PANEL_MAST_CELL_MEDIATOR_CONTEXT",
+        "rs2251746",
+        "rs730012",
+        "rs1051931"
+      ],
       "evidence_label": "Clinical workup context",
-      "examples": ["hives or flushing", "swelling of lips, face, or throat", "wheeze or faintness with episodes", "reactions after heat, pressure, exercise, alcohol, or medicines"],
+      "examples": [
+        "hives or flushing",
+        "swelling of lips, face, or throat",
+        "wheeze or faintness with episodes",
+        "reactions after heat, pressure, exercise, alcohol, or medicines"
+      ],
       "next_step": "Keep a dated episode log; discuss baseline or event tryptase and allergy/immunology review when clinically appropriate.",
-      "sources": ["hereditary_alpha_tryptasemia_review", "phenotype_required"]
+      "sources": [
+        "hereditary_alpha_tryptasemia_review",
+        "phenotype_required"
+      ]
     },
     {
       "id": "angioedema",
       "label": "Angioedema pathway",
       "signal_label": "Swelling pathway — check this",
-      "summary": "A matched panel points to a hereditary swelling pathway.",
+      "summary": "This matched panel is a clinical-testing route, not evidence of a disease-predisposing allele; the panel does not establish a personal predisposition or an individual genetic direction. Recurrent swelling requires clinical assessment and appropriate testing.",
       "relevance": "Recurrent swelling without hives, abdominal attacks, or a family history makes this finding more important to discuss promptly.",
-      "matched_marker_ids": ["PANEL_HEREDITARY_ANGIOEDEMA"],
+      "matched_marker_ids": [
+        "PANEL_HEREDITARY_ANGIOEDEMA"
+      ],
       "evidence_label": "Clinical confirmation route",
-      "examples": ["recurrent swelling without hives", "abdominal swelling episodes", "family history of unexplained swelling", "swelling after trauma or procedures"],
+      "examples": [
+        "recurrent swelling without hives",
+        "abdominal swelling episodes",
+        "family history of unexplained swelling",
+        "swelling after trauma or procedures"
+      ],
       "next_step": "Discuss complement testing and specialist evaluation; urgent breathing or throat swelling needs emergency care.",
-      "sources": ["wao_hae_guideline_2025", "clinical_confirmation_required"]
+      "sources": [
+        "wao_hae_guideline_2025",
+        "clinical_confirmation_required"
+      ]
     }
   ],
   "clinical_safety_routes": [
@@ -92,49 +217,70 @@
       "id": "abacavir_hypersensitivity",
       "actionability_rule_id": "hla_b5701_abacavir_safety",
       "label": "Abacavir hypersensitivity",
-      "medications": ["abacavir"],
+      "medications": [
+        "abacavir"
+      ],
       "signal_label": "Medication alert · check before use",
-      "summary": "If abacavir is considered, this matched signal is relevant to serious hypersensitivity risk.",
+      "summary": "A clinically confirmed HLA-B*57:01 allele marks increased risk of serious abacavir hypersensitivity. This consumer-array signal cannot confirm or clear that allele.",
       "relevance": "Keep this finding with your medication record and show it before abacavir exposure.",
       "next_step": "Use validated clinical HLA testing and prescriber guidance before first exposure.",
       "evidence_label": "Drug-specific clinical guidance",
-      "sources": ["cpic_hla_abacavir", "fda_pharmacogenomic_biomarkers"]
+      "sources": [
+        "cpic_hla_abacavir",
+        "fda_pharmacogenomic_biomarkers"
+      ]
     },
     {
       "id": "aromatic_anticonvulsant_hypersensitivity",
       "actionability_rule_id": "hla_carbamazepine_oxcarbazepine_safety",
       "label": "Carbamazepine / oxcarbazepine hypersensitivity",
-      "medications": ["carbamazepine", "oxcarbazepine"],
+      "medications": [
+        "carbamazepine",
+        "oxcarbazepine"
+      ],
       "signal_label": "Medication alert · check before use",
-      "summary": "If carbamazepine or oxcarbazepine is considered, this matched signal is relevant to severe skin-reaction risk.",
+      "summary": "HLA-B*15:02 marks increased Stevens-Johnson syndrome/toxic epidermal necrolysis risk with carbamazepine and oxcarbazepine. HLA-A*31:01 marks increased carbamazepine-related risk of SJS/TEN, DRESS, and maculopapular eruption. Consumer-array signals cannot establish either HLA type.",
       "relevance": "Keep this finding visible before either medicine is started.",
       "next_step": "Confirm the relevant HLA alleles clinically before first exposure when the prescriber is considering these medicines.",
       "evidence_label": "Drug-specific clinical guidance",
-      "sources": ["cpic_hla_carbamazepine", "fda_pharmacogenomic_biomarkers"]
+      "sources": [
+        "cpic_hla_carbamazepine",
+        "fda_pharmacogenomic_biomarkers"
+      ]
     },
     {
       "id": "phenytoin_hypersensitivity",
       "actionability_rule_id": "hla_b1502_phenytoin_safety",
       "label": "Phenytoin hypersensitivity",
-      "medications": ["phenytoin"],
+      "medications": [
+        "phenytoin"
+      ],
       "signal_label": "Medication alert · check before use",
-      "summary": "If phenytoin is considered, this matched signal is relevant to severe skin-reaction risk and medication exposure.",
+      "summary": "A clinically confirmed HLA-B*15:02 allele marks increased phenytoin-induced SJS/TEN risk. Separately, a confirmed CYP2C9 intermediate or poor-metabolizer phenotype can raise phenytoin exposure and dose-related toxicity risk. Consumer-array signals cannot establish either result.",
       "relevance": "Keep this finding visible before phenytoin exposure and include the medication question in review.",
       "next_step": "Ask the prescriber about validated HLA/CYP2C9 review and serum-level monitoring before use.",
       "evidence_label": "Drug-specific clinical guidance",
-      "sources": ["cpic_cyp2c9_hla_phenytoin_2020", "fda_pharmacogenomic_biomarkers"]
+      "sources": [
+        "cpic_cyp2c9_hla_phenytoin_2020",
+        "fda_pharmacogenomic_biomarkers"
+      ]
     },
     {
       "id": "allopurinol_hypersensitivity",
       "actionability_rule_id": "hla_b5801_allopurinol_safety",
       "label": "Allopurinol hypersensitivity",
-      "medications": ["allopurinol"],
+      "medications": [
+        "allopurinol"
+      ],
       "signal_label": "Medication alert · check before use",
-      "summary": "If allopurinol is considered, this matched signal is relevant to severe skin-reaction risk.",
+      "summary": "A clinically confirmed HLA-B*58:01 allele marks increased allopurinol-related severe cutaneous adverse-reaction risk. This consumer-array signal cannot confirm or clear that allele.",
       "relevance": "Keep this finding visible before allopurinol exposure.",
       "next_step": "Use validated clinical HLA testing and prescribing guidance before initiation.",
       "evidence_label": "Drug-specific clinical guidance",
-      "sources": ["cpic_hla_allopurinol", "fda_pharmacogenomic_biomarkers"]
+      "sources": [
+        "cpic_hla_allopurinol",
+        "fda_pharmacogenomic_biomarkers"
+      ]
     }
   ],
   "exposure_checklists": [
@@ -142,62 +288,155 @@
       "id": "foods",
       "label": "Foods",
       "items": [
-        {"label": "Milk", "examples": "milk, cheese, yogurt, whey"},
-        {"label": "Egg", "examples": "egg, mayonnaise, baked goods"},
-        {"label": "Fish", "examples": "salmon, cod, tuna"},
-        {"label": "Crustacean shellfish", "examples": "shrimp, crab, lobster"},
-        {"label": "Tree nuts", "examples": "almond, walnut, pecan, cashew, pistachio"},
-        {"label": "Peanut", "examples": "peanut, peanut butter, sauces"},
-        {"label": "Wheat", "examples": "bread, pasta, crackers"},
-        {"label": "Soy", "examples": "tofu, edamame, soy milk"},
-        {"label": "Sesame", "examples": "sesame seeds, tahini, hummus"},
-        {"label": "Other foods", "examples": "record the specific food, ingredient, and preparation"}
+        {
+          "label": "Milk",
+          "examples": "milk, cheese, yogurt, whey"
+        },
+        {
+          "label": "Egg",
+          "examples": "egg, mayonnaise, baked goods"
+        },
+        {
+          "label": "Fish",
+          "examples": "salmon, cod, tuna"
+        },
+        {
+          "label": "Crustacean shellfish",
+          "examples": "shrimp, crab, lobster"
+        },
+        {
+          "label": "Tree nuts",
+          "examples": "almond, walnut, pecan, cashew, pistachio"
+        },
+        {
+          "label": "Peanut",
+          "examples": "peanut, peanut butter, sauces"
+        },
+        {
+          "label": "Wheat",
+          "examples": "bread, pasta, crackers"
+        },
+        {
+          "label": "Soy",
+          "examples": "tofu, edamame, soy milk"
+        },
+        {
+          "label": "Sesame",
+          "examples": "sesame seeds, tahini, hummus"
+        },
+        {
+          "label": "Other foods",
+          "examples": "record the specific food, ingredient, and preparation"
+        }
       ],
-      "source_ids": ["fda_major_food_allergens", "aaaai_food_allergy_diagnosis"]
+      "source_ids": [
+        "fda_major_food_allergens",
+        "aaaai_food_allergy_diagnosis"
+      ]
     },
     {
       "id": "medicines",
       "label": "Medicines & treatments",
       "items": [
-        {"label": "Antibiotics", "examples": "penicillin, amoxicillin, sulfa medicines"},
-        {"label": "Pain relievers", "examples": "ibuprofen, aspirin, naproxen"},
-        {"label": "Anesthesia or contrast", "examples": "procedure medicines, dyes, or antiseptics"},
-        {"label": "Biologics or injections", "examples": "infusions, vaccines, or injectable treatments"},
-        {"label": "Topicals", "examples": "adhesives, latex, creams, or skin products"}
+        {
+          "label": "Antibiotics",
+          "examples": "penicillin, amoxicillin, sulfa medicines"
+        },
+        {
+          "label": "Pain relievers",
+          "examples": "ibuprofen, aspirin, naproxen"
+        },
+        {
+          "label": "Anesthesia or contrast",
+          "examples": "procedure medicines, dyes, or antiseptics"
+        },
+        {
+          "label": "Biologics or injections",
+          "examples": "infusions, vaccines, or injectable treatments"
+        },
+        {
+          "label": "Topicals",
+          "examples": "adhesives, latex, creams, or skin products"
+        }
       ],
-      "source_ids": ["fda_pharmacogenomic_biomarkers", "aaaai_food_allergy_diagnosis"]
+      "source_ids": [
+        "fda_pharmacogenomic_biomarkers",
+        "aaaai_food_allergy_diagnosis"
+      ]
     },
     {
       "id": "inhaled_contact",
       "label": "Air, plants & contact",
       "items": [
-        {"label": "Pollen", "examples": "trees, grass, ragweed"},
-        {"label": "Dust, mold & dander", "examples": "dust mites, mold, cats, dogs"},
-        {"label": "Plants", "examples": "poison ivy, poison oak, garden or workplace plants"},
-        {"label": "Latex & materials", "examples": "gloves, balloons, rubber, adhesives"}
+        {
+          "label": "Pollen",
+          "examples": "trees, grass, ragweed"
+        },
+        {
+          "label": "Dust, mold & dander",
+          "examples": "dust mites, mold, cats, dogs"
+        },
+        {
+          "label": "Plants",
+          "examples": "poison ivy, poison oak, garden or workplace plants"
+        },
+        {
+          "label": "Latex & materials",
+          "examples": "gloves, balloons, rubber, adhesives"
+        }
       ],
-      "source_ids": ["aaaai_food_allergy_diagnosis", "phenotype_required"]
+      "source_ids": [
+        "aaaai_food_allergy_diagnosis",
+        "phenotype_required"
+      ]
     },
     {
       "id": "venom",
       "label": "Venom",
       "items": [
-        {"label": "Bee", "examples": "honeybee or bumblebee sting"},
-        {"label": "Wasp & hornet", "examples": "wasp, hornet, or yellow-jacket sting"},
-        {"label": "Fire ant", "examples": "fire-ant sting or bite"}
+        {
+          "label": "Bee",
+          "examples": "honeybee or bumblebee sting"
+        },
+        {
+          "label": "Wasp & hornet",
+          "examples": "wasp, hornet, or yellow-jacket sting"
+        },
+        {
+          "label": "Fire ant",
+          "examples": "fire-ant sting or bite"
+        }
       ],
-      "source_ids": ["phenotype_required", "clinical_confirmation_required"]
+      "source_ids": [
+        "phenotype_required",
+        "clinical_confirmation_required"
+      ]
     },
     {
       "id": "physical_triggers",
       "label": "Physical triggers",
       "items": [
-        {"label": "Cold", "examples": "cold air, water, or cold objects"},
-        {"label": "Heat or pressure", "examples": "heat, sweating, tight clothing, or scratching"},
-        {"label": "Sun / UV", "examples": "sunlight or photosensitive rash"},
-        {"label": "Exercise", "examples": "exercise, exertion, or food-plus-exercise episodes"}
+        {
+          "label": "Cold",
+          "examples": "cold air, water, or cold objects"
+        },
+        {
+          "label": "Heat or pressure",
+          "examples": "heat, sweating, tight clothing, or scratching"
+        },
+        {
+          "label": "Sun / UV",
+          "examples": "sunlight or photosensitive rash"
+        },
+        {
+          "label": "Exercise",
+          "examples": "exercise, exertion, or food-plus-exercise episodes"
+        }
       ],
-      "source_ids": ["phenotype_required", "clinical_confirmation_required"]
+      "source_ids": [
+        "phenotype_required",
+        "clinical_confirmation_required"
+      ]
     }
   ],
   "source_ids": [

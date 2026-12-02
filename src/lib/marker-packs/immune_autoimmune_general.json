@@ -26,20 +26,12 @@
       "variant_type": "guardrail",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
-        },
-        {
-          "name": "ClinGen Gene-Disease Validity and Actionability",
-          "url": "https://clinicalgenome.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Clinical gene curation resource",
-          "conflict_of_interest": "NIH-funded clinical genetics resource; expert panel curation",
-          "notes": "Use for clinical gene-disease validity, actionability, and expert-panel interpretation frameworks."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         }
       ]
     },
@@ -49,9 +41,9 @@
       "gene": "PTPN22",
       "variant_name": "Arg620Trp",
       "effect_allele": "T",
-      "impact": "Broad autoimmunity risk modifier",
+      "impact": "PTPN22 R620W is associated with higher rheumatoid-factor-positive rheumatoid-arthritis odds in one study; broader autoimmune direction is unresolved.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "PTPN22 R620W is included as broad autoimmune/immune context. The R620W allele is one of the stronger common autoimmune susceptibility variants in European ancestry populations. The primary quantified estimate is disease-specific: two copies carried about 4.6-fold odds of rheumatoid-factor-positive rheumatoid arthritis (OR 4.57, 95% CI 2.35-8.89; Lee 2005, PMID 15674368), with a smaller per-copy effect (OR 1.75) and no clear effect on rheumatoid-factor-negative disease. It is not a general autoimmune risk multiplier. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context. A 2026 whole-genome sequencing study also reported this locus in a GWAS of EBV read detection in blood, a proxy for higher viral load during persistent infection. This is cross-trait population research; the phenotype is not EBV infection status, symptomatic reactivation, or a clinical test.",
+      "interpretation": "PTPN22 R620W A is a common autoimmune-associated allele. The measured association in this pack is disease-specific: two copies were associated with about 4.6-fold higher odds of rheumatoid-factor-positive rheumatoid arthritis in one primary study. This does not establish risk for other autoimmune diseases or diagnose rheumatoid arthritis.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -121,27 +113,27 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2476601",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2476601; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs2476601%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs2476601; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         },
         {
           "name": "Host control of persistent Epstein-Barr virus infection",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13171444/",
-          "accessed": "2026-11-22",
+          "accessed": "2026-12-01",
           "evidence_type": "Peer-reviewed population-scale whole-genome sequencing GWAS",
-          "conflict_of_interest": "See publisher or agency disclosures.",
-          "notes": "Reported common-variant associations with EBV reads detected in blood, a viral-load proxy in persistent infection. This does not test serostatus, infection, reactivation, or clinical disease; no consumer-array model is implemented."
+          "conflict_of_interest": "See publication disclosures.",
+          "notes": "Nature 2026, Table 1: rs231775 A was the CTLA4 lead effect allele for EBVread+ in UK Biobank (beta -0.045 +/- 0.007, P=1.87e-10), a negative association with read detection. EBVread+ is a sequencing-derived blood viral-load proxy during persistent infection, not infection status or symptomatic reactivation. Whole-genome population research does not validate a consumer-array clinical screen or a personal risk estimate."
         }
       ]
     },
@@ -152,7 +144,7 @@
       "effect_allele": "G",
       "impact": "T-cell checkpoint autoimmune context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "CTLA4 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context. A 2026 whole-genome sequencing study also reported this locus in a GWAS of EBV read detection in blood, a proxy for higher viral load during persistent infection. This is cross-trait population research; the phenotype is not EBV infection status, symptomatic reactivation, or a clinical test, and the finding does not establish a personal immune response.",
+      "interpretation": "Autoimmune effects are disease- and population-specific. A South Indian case-control study of 355 autoimmune-thyroid cases and 285 controls found the G allele more often in Hashimoto thyroiditis and Graves disease; this single-population candidate result does not establish general autoimmune risk or predict an individual's thyroid status. A 2026 whole-genome GWAS reported rs231775 A as the effect allele for EBV read detection in blood (beta -0.045 +/- 0.007, P=1.87e-10 in UK Biobank), indicating lower odds of EBVread+ with A in that study. EBVread+ is a blood viral-load proxy during persistent infection, not infection status or symptomatic reactivation. The EBV A-allele result is distinct from the G allele studied for thyroid autoimmunity; neither association provides a personal disease-risk estimate from this marker. Symptoms, condition-specific antibodies, inflammatory markers, and clinical assessment define the relevant clinical question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -177,20 +169,28 @@
       "orientation_source": "NCBI dbSNP rs231775 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "sources": [
         {
+          "name": "Association and gene-gene interaction analyses for polymorphic variants in CTLA-4 and FOXP3 genes: role in susceptibility to autoimmune thyroid disease",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30771152/",
+          "accessed": "2026-12-01",
+          "evidence_type": "Peer-reviewed South Indian case-control study",
+          "conflict_of_interest": "See publication disclosures.",
+          "notes": "355 autoimmune-thyroid cases (275 Hashimoto, 80 Graves) and 285 controls. The rs231775 G allele was more frequent in cases and associated under dominant models in this population. Candidate association only; it does not establish an individual diagnosis or a general effect across diseases and ancestries."
+        },
+        {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs231775",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs231775; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs231775%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs231775; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         },
         {
           "name": "Host control of persistent Epstein-Barr virus infection",
@@ -209,7 +209,7 @@
       "effect_allele": "G",
       "impact": "Autoimmune thyroid/T-cell regulation context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "CTLA4 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -235,19 +235,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs3087243",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs3087243; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs3087243%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs3087243; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -258,7 +258,7 @@
       "effect_allele": "C",
       "impact": "B-cell activation/thyroid-autoimmune context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "CD40 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -284,19 +284,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1883832",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1883832; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1883832%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1883832; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -307,7 +307,7 @@
       "effect_allele": "A",
       "impact": "T-regulatory immune context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "IL2RA is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -333,19 +333,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2104286",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2104286; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs2104286%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs2104286; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -356,7 +356,7 @@
       "effect_allele": "T",
       "impact": "Immune regulatory context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "IL2RA is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -382,19 +382,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs61839660",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs61839660; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs61839660%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs61839660; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -405,7 +405,7 @@
       "effect_allele": "A",
       "impact": "Th17/IBD/psoriasis immune context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "IL23R is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -431,19 +431,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs11209026",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs11209026; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs11209026%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs11209026; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -454,7 +454,7 @@
       "effect_allele": "C",
       "impact": "Th17 immune context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "IL23R is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -480,19 +480,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2201841",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2201841; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs2201841%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs2201841; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -503,7 +503,7 @@
       "effect_allele": "T",
       "impact": "Crohn/innate immunity context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "NOD2 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -529,19 +529,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2066844",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2066844; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs2066844%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs2066844; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -550,9 +550,9 @@
       "gene": "ATG16L1",
       "variant_name": "ATG16L1 Thr300Ala",
       "effect_allele": "G",
-      "impact": "Autophagy/IBD immune context",
+      "impact": "Crohn disease susceptibility association; no general autoimmune-risk direction",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "ATG16L1 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "The rs2241880 G allele (ATG16L1 T300A) is associated with modestly increased Crohn disease susceptibility in population studies, with estimates varying by ancestry and study. That disease-specific association does not establish increased or reduced risk for autoimmune disease generally.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -578,19 +578,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2241880",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2241880; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs2241880%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs2241880; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -601,7 +601,7 @@
       "effect_allele": "T",
       "impact": "Viral sensing and autoimmune susceptibility context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "IFIH1 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -627,19 +627,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1990760",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1990760; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1990760%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1990760; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -650,7 +650,7 @@
       "effect_allele": "T",
       "impact": "Th1/Th17 autoimmune context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "STAT4 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -676,19 +676,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs7574865",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs7574865; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs7574865%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs7574865; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -699,7 +699,7 @@
       "effect_allele": "T",
       "impact": "Systemic autoimmunity context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "STAT4 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -717,20 +717,20 @@
       "variant_type": "snp",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=STAT4%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to the STAT4 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -741,7 +741,7 @@
       "effect_allele": "C",
       "impact": "Cytokine signaling autoimmunity context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TYK2 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -767,19 +767,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2304256",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2304256; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs2304256%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs2304256; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -790,7 +790,7 @@
       "effect_allele": "C",
       "impact": "Immune cytokine signaling context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TYK2 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -818,19 +818,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs34536443",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs34536443; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs34536443%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs34536443; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -841,7 +841,7 @@
       "effect_allele": "A",
       "impact": "NF-kB autoimmune regulation context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TNFAIP3 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -867,19 +867,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs6920220",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs6920220; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs6920220%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs6920220; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -890,7 +890,7 @@
       "effect_allele": "G",
       "impact": "Autoimmune inflammatory regulation context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TNFAIP3 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -916,19 +916,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2230926",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2230926; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs2230926%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs2230926; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -939,7 +939,7 @@
       "effect_allele": "A",
       "impact": "Inflammatory cytokine context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "TNF is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -965,19 +965,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800629",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800629; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1800629%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1800629; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -988,7 +988,7 @@
       "effect_allele": "G",
       "impact": "Inflammatory cytokine context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL6 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -1016,19 +1016,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800795",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800795; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1800795%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1800795; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1039,7 +1039,7 @@
       "effect_allele": "T",
       "impact": "Immune regulatory cytokine context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "IL10 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -1065,19 +1065,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs3024505",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs3024505; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs3024505%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs3024505; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1088,7 +1088,7 @@
       "effect_allele": "A",
       "impact": "HLA autoimmune context, true HLA typing preferred",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "HLA-DQB1 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -1114,19 +1114,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs9273363",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs9273363; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs9273363%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs9273363; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1137,7 +1137,7 @@
       "effect_allele": "T",
       "impact": "Celiac HLA tag, not full HLA typing",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "HLA-DQA1 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -1163,19 +1163,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2187668",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2187668; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs2187668%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs2187668; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1186,7 +1186,7 @@
       "effect_allele": "T",
       "impact": "Celiac/T1D HLA tag, true typing preferred",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "HLA-DQB1 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -1205,19 +1205,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs7454108",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs7454108; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs7454108%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs7454108; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1228,7 +1228,7 @@
       "effect_allele": "G",
       "impact": "HLA shared-epitope context, not direct typing",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "HLA-DRB1 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -1254,19 +1254,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs660895",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs660895; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs660895%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs660895; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1277,7 +1277,7 @@
       "effect_allele": "A",
       "impact": "Multiple sclerosis HLA context tag",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "HLA-DRB1 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -1303,19 +1303,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs3135388",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs3135388; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs3135388%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs3135388; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1326,7 +1326,7 @@
       "effect_allele": "G",
       "impact": "HLA drug/immune context tag",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "HLA-B/HCP5 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -1351,24 +1351,24 @@
       "orientation_source": "NCBI dbSNP rs2395029 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using HLA-B genotype to adjust prescribing: CYP2C9, HLA-B and Phenytoin (PMID 32779747, 2020); HLA-A, HLA-B and Carbamazepine and Oxcarbazepine (PMID 29392710, 2018); HLA-B and Allopurinol (PMID 26094938, 2015). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: CYP2C9, HLA-B and Phenytoin (PMID 32779747, 2020) (+3 more CPIC guidelines for HLA-B). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2395029",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2395029; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs2395029%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs2395029; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1379,7 +1379,7 @@
       "effect_allele": "T",
       "impact": "Psoriasis HLA context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "HLA-C is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -1405,19 +1405,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs11650354",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs11650354; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs11650354%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs11650354; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1428,7 +1428,7 @@
       "effect_allele": "T",
       "impact": "Psoriasis HLA-C context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "HLA-C is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -1454,19 +1454,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs12191877",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs12191877; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs12191877%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs12191877; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1477,7 +1477,7 @@
       "effect_allele": "A",
       "impact": "Lupus innate immune/complement context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "ITGAM is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -1503,19 +1503,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1143679",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1143679; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1143679%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1143679; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1526,7 +1526,7 @@
       "effect_allele": "A",
       "impact": "B-cell systemic autoimmunity context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "BANK1 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -1552,19 +1552,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2233287",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2233287; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs2233287%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs2233287; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1575,7 +1575,7 @@
       "effect_allele": "T",
       "impact": "B-cell autoimmunity context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "BANK1 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -1601,19 +1601,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs10516487",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs10516487; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs10516487%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs10516487; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1624,7 +1624,7 @@
       "effect_allele": "A",
       "impact": "B-cell autoimmunity context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "BLK is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -1650,19 +1650,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs13277113",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs13277113; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs13277113%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs13277113; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1673,7 +1673,7 @@
       "effect_allele": "G",
       "impact": "Autophagy/immune context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "PRDM1/ATG5 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context.",
+      "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
       "do_not_claim": [
         "autoimmune diagnosis",
         "immune treatment plan",
@@ -1699,19 +1699,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs548234",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs548234; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs548234%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs548234; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1737,20 +1737,12 @@
       "variant_type": "hla_panel",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
-        },
-        {
-          "name": "Clinical Pharmacogenetics Implementation Consortium (CPIC)",
-          "url": "https://cpicpgx.org/guidelines/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Clinical PGx guideline",
-          "conflict_of_interest": "Professional pharmacogenomics guideline consortium",
-          "notes": "Use only for how to interpret already-available PGx results. Does not mean raw DNA is sufficient for medication changes."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         }
       ]
     },
@@ -1777,12 +1769,12 @@
       "variant_type": "hla_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -1808,12 +1800,12 @@
       "variant_type": "polygenic_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -1840,11 +1832,11 @@
       "sources": [
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=HLA-B%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to the HLA-B gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         },
         {
           "name": "GeneReviews",

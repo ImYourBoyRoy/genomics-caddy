@@ -4,11 +4,11 @@
     {
       "rsid": "rs80357159",
       "gene": "BRCA1",
-      "variant_name": "BRCA1 selected pathogenic variant",
-      "effect_allele": "C",
-      "impact": "Impaired DNA double-strand break repair (BRCA1)",
+      "variant_name": "BRCA1 p.Ile571Thr / NM_007294.4:c.1712T>C (ClinVar classifications conflict)",
+      "effect_allele": "G",
+      "impact": "BRCA1 p.Ile571Thr; ClinVar classifications conflict and cancer-risk direction is unresolved",
       "evidence_tier": "D_research_only",
-      "interpretation": "Consumer-array detection of this selected BRCA1 variant is insufficient for clinical interpretation unless current ClinVar/ClinGen classification confirms pathogenicity. Treat as research-only / confirmation-required.",
+      "interpretation": "Current ClinVar aggregate classifications for BRCA1 p.Ile571Thr are conflicting (uncertain significance and likely benign); they do not establish pathogenicity, impaired BRCA1 repair, or increased cancer risk. A consumer-array call is not a clinical classification and requires variant-specific confirmation before care decisions.",
       "do_not_claim": [
         "cancer diagnosis",
         "absence of cancer risk (if negative)"
@@ -18,60 +18,30 @@
         "genetic counseling",
         "mammography/breast MRI"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Standard consumer microarray chips are prone to false positives on rare pathogenic variants. Confirm with clinical sequencing.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
       "sources": [
         {
-          "name": "ClinGen BRCA1/2 Variant Curation",
-          "url": "https://www.clinicalgenome.org/",
-          "accessed": "2026-06-07",
-          "evidence_type": "ClinVar",
-          "conflict_of_interest": "None declared",
-          "notes": "Underlines the necessity of clinical confirmatory assays for consumer microarray results."
+          "name": "ClinVar BRCA1 p.Ile571Thr, VCV000054330",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/54330/",
+          "accessed": "2026-11-30",
+          "evidence_type": "ClinVar aggregate germline classification",
+          "conflict_of_interest": "Public NIH variant archive",
+          "notes": "Current record reports conflicting classifications: 8 uncertain-significance and 3 likely-benign submissions."
         }
-      ]
-    },
-    {
-      "rsid": "rs80357224",
-      "gene": "BRCA1",
-      "variant_name": "BRCA1 selected pathogenic variant",
-      "effect_allele": "C",
-      "impact": "Defective DNA homologous recombination repair",
-      "evidence_tier": "D_research_only",
-      "interpretation": "Consumer-array detection of this selected BRCA1 variant is insufficient for clinical interpretation unless current ClinVar/ClinGen classification confirms pathogenicity. Treat as research-only / confirmation-required.",
-      "do_not_claim": [
-        "cancer diagnosis",
-        "absence of genetic cancer risk (if negative)"
       ],
-      "confirm_with": [
-        "CLIA-certified BRCA1/2 sequencing",
-        "genetic counseling"
-      ],
-      "effect_direction": "risk",
-      "raw_dna_limitation": "Standard consumer microarray chips are prone to false positives on rare pathogenic variants. Confirm with clinical sequencing.",
-      "clinical_confirmation_required": true,
-      "variant_type": "snp",
-      "sources": [
-        {
-          "name": "ClinGen BRCA1/2 Variant Curation",
-          "url": "https://www.clinicalgenome.org/",
-          "accessed": "2026-06-07",
-          "evidence_type": "ClinVar",
-          "conflict_of_interest": "None declared",
-          "notes": "Underlines the necessity of clinical confirmatory assays for consumer microarray results."
-        }
-      ]
+      "orientation_source": "NCBI dbSNP RefSNP rs80357159 GRCh38 NC_000017.11 g.43093819A>G; ClinVar VCV000054330 NM_007294.4:c.1712T>C is the complementary coding-strand change."
     },
     {
       "rsid": "rs11571833",
       "gene": "BRCA2",
       "variant_name": "BRCA2 Lys3326Ter",
       "effect_allele": "T",
-      "impact": "BRCA2 truncation / double-strand DNA repair compromise",
+      "impact": "BRCA2 p.Lys3326Ter; benign for classic hereditary BRCA2 predisposition",
       "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "ClinVar currently classifies this variant as benign for classic BRCA2-related hereditary breast/ovarian cancer predisposition. It may appear in literature as a low-penetrance modifier, but it must not be reported as a pathogenic BRCA2 mutation.",
+      "interpretation": "ClinVar classifies BRCA2 p.Lys3326Ter as benign for classic hereditary breast/ovarian cancer predisposition. Small associations have been reported for specific cancer outcomes, but their direction and clinical meaning are outcome- and population-dependent. Do not treat it as a pathogenic BRCA2 syndrome variant.",
       "do_not_claim": [
         "cancer diagnosis",
         "absolute cancer development certainty"
@@ -146,12 +116,12 @@
           "notes": "States selected-variant report is not comprehensive and should not be used alone for medical decisions."
         },
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         }
       ]
     },
@@ -180,12 +150,12 @@
       "variant_type": "guardrail",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         },
         {
           "name": "ClinGen ENIGMA BRCA1/2 Variant Curation Expert Panel",
@@ -290,20 +260,20 @@
       "variant_type": "guardrail",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         }
       ]
     },
@@ -381,7 +351,7 @@
         "breast MRI/mammography plan",
         "risk-reducing surgery discussion when appropriate"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Consumer SNP data is incomplete for BRCA1 and can miss most pathogenic variants. Full clinical sequencing and deletion/duplication analysis are required when indicated.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -443,7 +413,7 @@
         "breast/prostate/pancreas risk-management discussion",
         "tumor testing when cancer is present"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Consumer SNP data is incomplete for BRCA2 and can miss most pathogenic variants. Full clinical sequencing and deletion/duplication analysis are required when indicated.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -489,7 +459,7 @@
       "effect_allele": "DEL_AG",
       "impact": "BRCA1 frameshift / hereditary breast-ovarian cancer founder variant",
       "evidence_tier": "A_clinically_actionable_variant_if_confirmed",
-      "interpretation": "BRCA1 c.68_69delAG is a well-known founder pathogenic variant. If present in raw DNA, treat as urgent confirmation-required rather than as a final result.",
+      "interpretation": "If clinically confirmed, BRCA1 c.68_69delAG is a pathogenic founder variant associated with increased breast and ovarian cancer risk. A raw consumer-array call is not a diagnosis; confirm the exact variant in a clinical laboratory and discuss variant-specific risk.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -547,7 +517,7 @@
       "effect_allele": "DUP_C",
       "impact": "BRCA1 frameshift / hereditary breast-ovarian cancer founder variant",
       "evidence_tier": "A_clinically_actionable_variant_if_confirmed",
-      "interpretation": "BRCA1 c.5266dupC is a well-known founder pathogenic variant. A raw-DNA call should be treated as a clinical confirmation trigger, not a clinical diagnosis.",
+      "interpretation": "If clinically confirmed, BRCA1 c.5266dupC is a pathogenic founder variant associated with increased breast and ovarian cancer risk. A raw consumer-array call is not a diagnosis; confirm the exact variant in a clinical laboratory and discuss variant-specific risk.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -605,7 +575,7 @@
       "effect_allele": "DEL_T",
       "impact": "BRCA2 frameshift / hereditary breast-ovarian cancer founder variant",
       "evidence_tier": "A_clinically_actionable_variant_if_confirmed",
-      "interpretation": "BRCA2 c.5946delT is a well-known founder pathogenic variant. If seen in raw DNA, confirm with a clinical laboratory and genetic counseling.",
+      "interpretation": "If clinically confirmed, BRCA2 c.5946delT is a pathogenic founder variant associated with increased breast and ovarian cancer risk. A raw consumer-array call is not a diagnosis; confirm the exact variant in a clinical laboratory and discuss variant-specific risk.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -660,10 +630,10 @@
       "rsid": "rs28897696",
       "gene": "BRCA1",
       "variant_name": "BRCA1 c.5123C>A / p.Ala1708Glu",
-      "effect_allele": "A",
-      "impact": "BRCA1 missense loss-of-function / hereditary breast-ovarian cancer",
+      "effect_allele": "T",
+      "impact": "ClinVar-pathogenic BRCA1 p.Ala1708Glu; increased hereditary breast/ovarian cancer risk when confirmed clinically",
       "evidence_tier": "A_clinically_actionable_variant_if_confirmed",
-      "interpretation": "BRCA1 p.Ala1708Glu is classified as pathogenic by expert curation sources. Raw DNA detection remains confirmation-required.",
+      "interpretation": "ClinVar VCV000055407 classifies BRCA1 p.Ala1708Glu as pathogenic and associates the confirmed variant with increased hereditary breast and ovarian cancer susceptibility. A consumer-array call must be confirmed by clinical sequencing before it informs screening or care; variant-specific genetic counseling is required.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -712,7 +682,8 @@
           "conflict_of_interest": "Authors affiliated with clinical genetics laboratory; potential diagnostic-lab perspective",
           "notes": "Documents high false-positive rates in DTC raw genotyping data for clinically important variants."
         }
-      ]
+      ],
+      "orientation_source": "NCBI dbSNP RefSNP rs28897696 GRCh38 NC_000017.11 g.43063903G>T; ClinVar VCV000055407 NM_007294.4:c.5123C>A is the complementary coding-strand change."
     },
     {
       "rsid": "PANEL_PALB2_PATHOGENIC_VARIANTS",
@@ -721,7 +692,7 @@
       "effect_allele": "ANY_CLINICALLY_CONFIRMED_PLP",
       "impact": "Partner/localizer of BRCA2 DNA repair cancer predisposition",
       "evidence_tier": "A_clinically_actionable_gene_panel",
-      "interpretation": "Confirmed pathogenic PALB2 variants are associated with clinically meaningful hereditary breast cancer risk and can also be relevant to pancreatic/ovarian risk discussions depending on variant, family history, and guideline context.",
+      "interpretation": "Clinically confirmed pathogenic PALB2 variants increase inherited breast-cancer risk. Pancreatic and ovarian risk discussions depend on the exact variant, family history, and current guideline context.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -737,7 +708,7 @@
         "breast MRI/mammography risk plan",
         "pancreatic risk review if family history"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Most PALB2 pathogenic variants are rare truncating variants that are not reliably captured by consumer SNP arrays.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -760,11 +731,11 @@
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=PALB2%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the PALB2 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -792,7 +763,7 @@
         "variant-specific risk review",
         "breast screening plan when appropriate"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "CHEK2 has variant-specific penetrance. Do not collapse all CHEK2 findings into one generic risk bucket.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -807,11 +778,11 @@
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=CHEK2%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the CHEK2 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         },
         {
           "name": "CHEK2 variant-specific cancer phenotypes",
@@ -830,7 +801,7 @@
       "effect_allele": "DEL_C",
       "impact": "CHEK2 truncating variant / moderate breast cancer predisposition",
       "evidence_tier": "B_clinically_relevant_moderate_penetrance",
-      "interpretation": "CHEK2 c.1100delC is a recurrent truncating variant associated with moderate breast cancer predisposition. Raw-DNA detection requires clinical confirmation and variant-specific counseling.",
+      "interpretation": "CHEK2 c.1100delC is a truncating pathogenic variant associated with moderately increased breast-cancer risk when clinically confirmed. The raw-array result is not a diagnosis; variant-specific counseling and family history are needed.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -858,11 +829,11 @@
       "sources": [
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs555607708%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to rs555607708; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         },
         {
           "name": "False-positive results released by direct-to-consumer genetic tests",
@@ -887,9 +858,9 @@
       "gene": "CHEK2",
       "variant_name": "CHEK2 p.Ile157Thr / I157T",
       "effect_allele": "C",
-      "impact": "Low-penetrance CHEK2 cancer susceptibility modifier",
+      "impact": "CHEK2 I157T has lower penetrance than truncating variants; direction and size for individual cancer outcomes vary and are not a personal estimate.",
       "evidence_tier": "C_variant_specific_low_penetrance",
-      "interpretation": "CHEK2 I157T is often interpreted as a lower-penetrance cancer susceptibility allele. It should be reported as a variant-specific modifier, not as equivalent to truncating CHEK2 pathogenic variants.",
+      "interpretation": "CHEK2 I157T is a lower-penetrance cancer-susceptibility variant, meaning its reported association is with increased susceptibility for some cancer outcomes. The direction and size vary by cancer type; do not treat it as equivalent to truncating CHEK2 pathogenic variants or as an individual cancer-risk estimate.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -927,11 +898,11 @@
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs17879961%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to rs17879961; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -959,7 +930,7 @@
         "variant-specific counseling",
         "breast/pancreas family-history review"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "ATM interpretation is variant-specific; many missense variants are VUS or have uncertain penetrance.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -974,11 +945,11 @@
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=ATM%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the ATM gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -989,7 +960,7 @@
       "effect_allele": "ANY_CLINICALLY_CONFIRMED_PLP",
       "impact": "High-penetrance multi-cancer tumor suppressor syndrome",
       "evidence_tier": "A_clinically_actionable_gene_panel",
-      "interpretation": "Confirmed germline TP53 pathogenic variants are associated with Li-Fraumeni syndrome, a high-impact multi-cancer predisposition condition requiring expert management.",
+      "interpretation": "Clinically confirmed germline pathogenic TP53 variants cause Li-Fraumeni syndrome and increase risk for multiple early-onset cancers. Management requires specialist genetics and oncology care.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -1006,7 +977,7 @@
         "Li-Fraumeni specialist/genetic counselor",
         "whole-body MRI protocol discussion"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "TP53 has many somatic tumor mutations and clonal hematopoiesis artifacts. Germline confirmation from a validated specimen is essential.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -1020,20 +991,20 @@
           "notes": "Current ACMG secondary-findings list used for clinical exome/genome reporting."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=TP53%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the TP53 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -1044,7 +1015,7 @@
       "effect_allele": "ANY_CLINICALLY_CONFIRMED_PLP",
       "impact": "PTEN hamartoma tumor syndrome cancer predisposition",
       "evidence_tier": "A_clinically_actionable_gene_panel",
-      "interpretation": "Confirmed PTEN pathogenic variants can indicate PTEN hamartoma tumor syndrome, associated with breast, thyroid, endometrial, renal, colorectal, melanoma and benign hamartomatous features.",
+      "interpretation": "Clinically confirmed pathogenic PTEN variants cause PTEN hamartoma tumor syndrome, which increases risk for breast, thyroid, endometrial, renal, and colorectal cancers; other features can include melanoma and benign hamartomas.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -1060,7 +1031,7 @@
         "clinical genetics evaluation",
         "thyroid/breast/endometrial/renal screening plan"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "PTEN findings require phenotype correlation and clinical-grade sequencing/deletion-duplication analysis.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -1074,20 +1045,20 @@
           "notes": "Current ACMG secondary-findings list used for clinical exome/genome reporting."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=PTEN%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the PTEN gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -1114,7 +1085,7 @@
         "genetic counseling",
         "GI/pancreatic/breast screening plan"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Consumer SNP data will not adequately assess STK11; clinical sequencing and CNV analysis are needed.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -1128,12 +1099,12 @@
           "notes": "Current ACMG secondary-findings list used for clinical exome/genome reporting."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
           "name": "NCI PDQ Genetics of Colorectal Cancer",
@@ -1145,11 +1116,11 @@
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=STK11%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the STK11 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -1177,7 +1148,7 @@
         "expert hereditary gastric cancer clinic",
         "upper endoscopy/risk-reducing surgery discussion if confirmed"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "CDH1 interpretation requires gene-specific criteria and expert counseling due to high intervention stakes.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -1191,20 +1162,20 @@
           "notes": "Current ACMG secondary-findings list used for clinical exome/genome reporting."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=CDH1%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the CDH1 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -1231,7 +1202,7 @@
         "variant-specific counseling",
         "breast screening plan if indicated"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "BARD1 risk estimates are more limited than BRCA1/2 and should not be over-called from raw DNA.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -1246,11 +1217,11 @@
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=BARD1%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the BARD1 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -1261,7 +1232,7 @@
       "effect_allele": "ANY_CLINICALLY_CONFIRMED_PLP",
       "impact": "Homologous recombination DNA repair / ovarian cancer predisposition",
       "evidence_tier": "B_clinically_relevant_moderate_penetrance",
-      "interpretation": "Confirmed RAD51C pathogenic variants are associated with ovarian cancer predisposition and may also influence breast cancer risk depending on variant and family history.",
+      "interpretation": "Clinically confirmed pathogenic RAD51C variants increase ovarian and fallopian-tube cancer risk. Breast-cancer risk depends on family history and current guideline context.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -1277,7 +1248,7 @@
         "ovarian risk counseling",
         "breast risk model review"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "RAD51C pathogenic variants are uncommon and raw SNP arrays are inadequate for exclusion.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -1292,11 +1263,11 @@
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=RAD51C%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the RAD51C gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -1307,7 +1278,7 @@
       "effect_allele": "ANY_CLINICALLY_CONFIRMED_PLP",
       "impact": "Homologous recombination DNA repair / ovarian cancer predisposition",
       "evidence_tier": "B_clinically_relevant_moderate_penetrance",
-      "interpretation": "Confirmed RAD51D pathogenic variants are associated with ovarian cancer predisposition and may influence breast cancer risk in some contexts.",
+      "interpretation": "Clinically confirmed pathogenic RAD51D variants increase ovarian and fallopian-tube cancer risk. Breast-cancer risk depends on family history and current guideline context.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -1323,7 +1294,7 @@
         "ovarian risk counseling",
         "breast risk model review"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Raw consumer data does not rule out RAD51D pathogenic variants.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -1338,11 +1309,11 @@
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=RAD51D%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the RAD51D gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -1369,7 +1340,7 @@
         "ovarian risk counseling",
         "guideline review"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Risk is gene- and cancer-site-specific; avoid generic hereditary cancer scoring.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -1384,11 +1355,11 @@
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=BRIP1%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the BRIP1 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -1422,19 +1393,19 @@
       "sources": [
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=NBN%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the NBN gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         }
       ]
     },
@@ -1445,7 +1416,7 @@
       "effect_allele": "ANY_CLINICALLY_CONFIRMED_PLP",
       "impact": "Neurofibromatosis type 1 tumor predisposition and breast cancer context",
       "evidence_tier": "A_clinically_actionable_gene_panel",
-      "interpretation": "Clinically confirmed pathogenic NF1 variants are associated with neurofibromatosis type 1 and its tumor-predisposition spectrum; management should follow genetics and oncology guidance.",
+      "interpretation": "Clinically confirmed pathogenic NF1 variants cause neurofibromatosis type 1 and its tumor-predisposition spectrum. This is a clinical confirmation route; the panel and consumer SNP arrays do not establish an NF1 diagnosis.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -1461,7 +1432,7 @@
         "clinical genetics/dermatology/neurology review",
         "breast screening plan if applicable"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "NF1 is a large gene with many private variants. Raw SNP arrays are not adequate.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -1475,20 +1446,20 @@
           "notes": "Current ACMG secondary-findings list used for clinical exome/genome reporting."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=NF1%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the NF1 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -1517,7 +1488,7 @@
         "colonoscopy plan",
         "endometrial/other site risk review"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "MLH1 interpretation requires germline testing; tumor MLH1 promoter methylation/BRAF context may be needed when cancer is present.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -1573,7 +1544,7 @@
         "colonoscopy plan",
         "urothelial/gynecologic risk review"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "MSH2 may involve deletions and structural events that consumer SNP arrays miss.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -1627,7 +1598,7 @@
         "Lynch syndrome counseling",
         "colonoscopy and gynecologic risk plan"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Lynch syndrome risk is gene-specific; do not use one Lynch risk estimate for all MMR genes.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -1681,7 +1652,7 @@
         "PMS2-aware clinical testing",
         "colonoscopy/endometrial risk planning"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "PMS2 testing is technically challenging due to pseudogenes; clinical-grade methods are essential.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -1719,7 +1690,7 @@
       "effect_allele": "CLINICALLY_CONFIRMED_EPCAM_3PRIME_DELETION",
       "impact": "Epigenetic MSH2 silencing / Lynch syndrome",
       "evidence_tier": "A_clinically_actionable_gene_panel",
-      "interpretation": "Certain germline EPCAM deletions can silence neighboring MSH2 and are associated with Lynch syndrome. This is a structural-variant problem, not a typical SNP problem.",
+      "interpretation": "Certain germline EPCAM deletions silence neighboring MSH2 and can cause Lynch syndrome. This is a structural-variant question, not a typical SNP result; consumer arrays generally cannot confirm the deletion.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -1735,7 +1706,7 @@
         "clinical deletion/duplication analysis",
         "Lynch syndrome counseling"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Consumer SNP arrays generally cannot evaluate EPCAM deletion structure correctly.",
       "clinical_confirmation_required": true,
       "variant_type": "copy_number_variant_panel",
@@ -1757,12 +1728,12 @@
           "notes": "Expert panel covering Lynch syndrome and adenomatous polyposis variant interpretation."
         },
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         }
       ]
     },
@@ -1791,7 +1762,7 @@
         "colonoscopy",
         "GI genetics consultation"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "APC pathogenic variants include truncating and structural variants that are not assessed by ordinary raw DNA.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -1827,9 +1798,9 @@
       "gene": "APC",
       "variant_name": "APC p.Ile1307Lys / I1307K",
       "effect_allele": "A",
-      "impact": "Moderate colorectal cancer risk modifier, ancestry-contextual",
+      "impact": "APC I1307K is associated with higher colorectal-cancer odds, especially in Ashkenazi Jewish populations; it is not classic FAP.",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "APC I1307K is associated with moderate colorectal-cancer risk in some ancestry groups, especially in Ashkenazi Jewish studies. It is distinct from the pathogenic APC variants linked to classic FAP.",
+      "interpretation": "APC I1307K is associated with increased colorectal-cancer risk, especially in people with Ashkenazi Jewish ancestry. It is distinct from APC pathogenic variants that cause classic FAP; confirm the variant and use ancestry-appropriate clinical guidance.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -1885,7 +1856,7 @@
       "effect_allele": "BIALLELIC_CLINICALLY_CONFIRMED_PLP",
       "impact": "Base-excision repair defect / autosomal recessive adenomatous polyposis",
       "evidence_tier": "A_clinically_actionable_gene_panel",
-      "interpretation": "Biallelic pathogenic MUTYH variants are associated with MUTYH-associated polyposis; monoallelic carrier status has much weaker and context-dependent risk implications.",
+      "interpretation": "Biallelic pathogenic MUTYH variants cause MUTYH-associated polyposis and increase colorectal-cancer risk. A single pathogenic variant is carrier status with much weaker and context-dependent risk implications.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -1903,7 +1874,7 @@
         "clinical MUTYH sequencing",
         "colonoscopy"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Biallelic status and variant phase matter. Raw DNA often cannot reliably establish phase or comprehensive MUTYH status.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -1926,11 +1897,11 @@
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=MUTYH%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the MUTYH gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -1941,7 +1912,7 @@
       "effect_allele": "G",
       "impact": "MUTYH pathogenic founder variant; MAP risk mainly when biallelic/compound heterozygous",
       "evidence_tier": "A_clinically_actionable_variant_if_confirmed",
-      "interpretation": "MUTYH Y179C is a recurrent pathogenic variant. Interpretation depends heavily on whether another pathogenic MUTYH variant is present in trans.",
+      "interpretation": "MUTYH Y179C is a pathogenic variant. One confirmed copy indicates carrier status; two pathogenic MUTYH variants in trans cause MUTYH-associated polyposis and substantially increase colorectal-polyp and cancer risk. This single raw call cannot determine the second allele or phase.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -1993,11 +1964,11 @@
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs34612342%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to rs34612342; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -2008,7 +1979,7 @@
       "effect_allele": "A",
       "impact": "MUTYH pathogenic founder variant; MAP risk mainly when biallelic/compound heterozygous",
       "evidence_tier": "A_clinically_actionable_variant_if_confirmed",
-      "interpretation": "MUTYH G396D is a recurrent pathogenic variant. The key clinical question is monoallelic carrier status versus biallelic/compound heterozygous MAP.",
+      "interpretation": "MUTYH G396D is a pathogenic variant. One confirmed copy indicates carrier status; two pathogenic MUTYH variants in trans cause MUTYH-associated polyposis and substantially increase colorectal-polyp and cancer risk. This single raw call cannot determine the second allele or phase.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -2060,11 +2031,11 @@
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs36053993%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to rs36053993; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -2091,7 +2062,7 @@
         "clinical sequencing with domain-specific interpretation",
         "GI genetics consultation"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "POLE/POLD1 interpretation is domain- and variant-specific; tumor-only findings are not automatically germline.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -2105,12 +2076,12 @@
           "notes": "Evidence review for Lynch syndrome, polyposis syndromes and hereditary colorectal cancer."
         },
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         }
       ]
     },
@@ -2138,7 +2109,7 @@
         "phase/zygosity confirmation",
         "GI genetics review"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Recessive inheritance requires determining whether two pathogenic variants are present and in trans.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -2153,11 +2124,11 @@
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=NTHL1%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the NTHL1 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -2168,7 +2139,7 @@
       "effect_allele": "CLINICALLY_CONFIRMED_DUPLICATION",
       "impact": "BMP pathway dysregulation / mixed colorectal polyposis predisposition",
       "evidence_tier": "B_clinically_relevant_structural_variant",
-      "interpretation": "Certain GREM1 duplications are associated with hereditary mixed polyposis syndrome and colorectal cancer predisposition.",
+      "interpretation": "Certain pathogenic GREM1 duplications cause hereditary mixed polyposis syndrome and increase colorectal-cancer risk. This is a structural-variant finding that requires clinical confirmation.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -2184,7 +2155,7 @@
         "clinical copy-number testing",
         "GI genetics review"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "This is primarily a structural-variant/copy-number issue, not a standard SNP marker.",
       "clinical_confirmation_required": true,
       "variant_type": "copy_number_variant_panel",
@@ -2199,11 +2170,11 @@
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=GREM1%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the GREM1 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -2231,7 +2202,7 @@
         "endoscopy plan",
         "HHT feature review"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "SMAD4 management involves both cancer and vascular/HHT considerations; specialist interpretation is required.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -2254,11 +2225,11 @@
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=SMAD4%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the SMAD4 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -2285,7 +2256,7 @@
         "GI genetics",
         "endoscopy plan"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Raw SNP data is inadequate for BMPR1A exclusion or diagnosis.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -2308,11 +2279,11 @@
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=BMPR1A%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the BMPR1A gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -2340,7 +2311,7 @@
         "endocrine genetics",
         "calcitonin/thyroid/pheochromocytoma evaluation"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "RET germline interpretation is codon-specific and clinically urgent when confirmed.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -2354,20 +2325,20 @@
           "notes": "Current ACMG secondary-findings list used for clinical exome/genome reporting."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=RET%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the RET gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -2394,7 +2365,7 @@
         "endocrine genetics",
         "calcium/PTH/pituitary/pancreatic NET surveillance plan"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "MEN1 requires clinical phenotype and family-history correlation.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -2408,20 +2379,20 @@
           "notes": "Current ACMG secondary-findings list used for clinical exome/genome reporting."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=MEN1%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the MEN1 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -2432,7 +2403,7 @@
       "effect_allele": "ANY_CLINICALLY_CONFIRMED_PLP",
       "impact": "Von Hippel-Lindau tumor predisposition",
       "evidence_tier": "A_clinically_actionable_gene_panel",
-      "interpretation": "Confirmed VHL pathogenic variants can indicate von Hippel-Lindau disease, associated with renal cell carcinoma, hemangioblastomas, pheochromocytoma/paraganglioma and pancreatic lesions.",
+      "interpretation": "Pathogenic variants cause von Hippel-Lindau syndrome, which carries inherited risk for renal cell carcinoma, hemangioblastomas, pheochromocytoma/paraganglioma, and pancreatic lesions. Germline DNA does not establish tumor status.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -2449,7 +2420,7 @@
         "VHL specialist/genetic counseling",
         "renal/CNS/retinal/endocrine surveillance"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "VHL germline and tumor VHL alterations are different findings; raw DNA cannot establish tumor status.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -2463,20 +2434,20 @@
           "notes": "Current ACMG secondary-findings list used for clinical exome/genome reporting."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=VHL%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the VHL gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -2505,7 +2476,7 @@
         "renal imaging plan",
         "dermatology/gynecology review when relevant"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "FH also has metabolic disease contexts; variant type and zygosity matter.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -2519,20 +2490,20 @@
           "notes": "Current ACMG secondary-findings list used for clinical exome/genome reporting."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=FH%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the FH gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -2560,7 +2531,7 @@
         "pulmonary/dermatology review",
         "genetic counseling"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Clinical confirmation and syndrome-aware surveillance are required.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -2574,20 +2545,20 @@
           "notes": "Current ACMG secondary-findings list used for clinical exome/genome reporting."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=FLCN%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the FLCN gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -2615,7 +2586,7 @@
         "dermatology/ophthalmology/renal surveillance plan",
         "genetic counseling"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "BAP1 tumor predisposition requires careful distinction between germline and somatic findings.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -2629,20 +2600,20 @@
           "notes": "Current ACMG secondary-findings list used for clinical exome/genome reporting."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=BAP1%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the BAP1 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -2670,7 +2641,7 @@
         "dermatology surveillance",
         "pancreatic-risk clinic if family history/guidelines support"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Melanoma risk is strongly modified by UV exposure, pigmentation, nevi, and family history.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -2684,20 +2655,20 @@
           "notes": "Current ACMG secondary-findings list used for clinical exome/genome reporting."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=CDKN2A%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the CDKN2A gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -2706,9 +2677,9 @@
       "gene": "MITF",
       "variant_name": "MITF p.Glu318Lys / E318K",
       "effect_allele": "A",
-      "impact": "Melanoma and renal cell carcinoma susceptibility modifier",
+      "impact": "MITF E318K is associated with higher melanoma risk; renal-cancer direction is not established.",
       "evidence_tier": "C_replicated_moderate_modifier",
-      "interpretation": "MITF E318K is a moderate/low-penetrance susceptibility variant reported in melanoma and renal cancer contexts. It is not a deterministic cancer syndrome marker.",
+      "interpretation": "MITF E318K is associated with increased melanoma risk in population studies. Evidence does not establish an increased risk of non-melanoma renal cancer; that association remains unconfirmed. This is a susceptibility variant with incomplete penetrance, not a cancer diagnosis or individual probability.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -2741,11 +2712,11 @@
       "sources": [
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs149617956%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to rs149617956; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         },
         {
           "name": "MC1R variants as predictors of red hair and pigmentation traits",
@@ -2754,6 +2725,14 @@
           "evidence_type": "Peer-reviewed Paper",
           "conflict_of_interest": "None declared in source",
           "notes": "MC1R loss-of-function alleles are pigmentation/melanoma-context markers, not melanoma diagnosis markers."
+        },
+        {
+          "name": "MITF E318K melanoma risk: systematic review and meta-analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42762364/",
+          "accessed": "2026-11-30",
+          "evidence_type": "Systematic review and meta-analysis",
+          "conflict_of_interest": "See publication",
+          "notes": "Supports increased melanoma risk; renal-cell cancer evidence remains limited and inconsistent."
         }
       ]
     },
@@ -2762,9 +2741,9 @@
       "gene": "MC1R",
       "variant_name": "MC1R p.Arg151Cys / R151C",
       "effect_allele": "T",
-      "impact": "Pigmentation-linked melanoma risk modifier",
+      "impact": "MC1R R151C is associated with red hair, fair skin, poorer tanning, and higher melanoma odds in population studies; it is not a personal forecast.",
       "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "MC1R R151C is a red-hair/fair-skin pigmentation allele that can contribute to melanoma susceptibility through UV sensitivity and pigmentation biology. It is not a melanoma diagnosis marker.",
+      "interpretation": "MC1R R151C is associated with red-hair/fair-skin pigmentation and increased melanoma odds in population studies, in part through ultraviolet sensitivity. This common modifier cannot estimate an individual’s cancer probability; pigmentation, UV exposure, family history, and clinical findings matter.",
       "do_not_claim": [
         "melanoma diagnosis",
         "skin cancer certainty",
@@ -2798,11 +2777,11 @@
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1805007%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to rs1805007; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -2811,9 +2790,9 @@
       "gene": "MC1R",
       "variant_name": "MC1R p.Arg160Trp / R160W",
       "effect_allele": "T",
-      "impact": "Pigmentation-linked melanoma risk modifier",
+      "impact": "MC1R R160W reduces receptor signaling and is associated with pigmentation traits linked to higher melanoma odds in population studies.",
       "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "MC1R R160W is a pigmentation allele associated with red-hair/fair-skin biology and melanoma susceptibility context, but it is not independently diagnostic.",
+      "interpretation": "MC1R R160W reduces receptor signaling and is associated with red-hair/fair-skin pigmentation in some populations. These pigmentation traits are associated with higher melanoma odds in population studies, but this variant alone cannot estimate an individual’s cancer probability.",
       "do_not_claim": [
         "melanoma diagnosis",
         "skin cancer certainty",
@@ -2847,11 +2826,11 @@
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1805008%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to rs1805008; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -2860,9 +2839,9 @@
       "gene": "MC1R",
       "variant_name": "MC1R p.Asp294His / D294H",
       "effect_allele": "C",
-      "impact": "Pigmentation-linked melanoma risk modifier",
+      "impact": "D294H pigmentation allele; higher melanoma odds in population studies",
       "evidence_tier": "C_biohacker_hypothesis",
-      "interpretation": "MC1R D294H is a red-hair/fair-skin pigmentation allele and melanoma-context risk modifier, not a clinical cancer predisposition diagnosis.",
+      "interpretation": "MC1R rs1805009 C encodes D294H and is associated with red hair/fair skin and higher melanoma odds in population studies. This common pigmentation allele is not a clinical cancer-predisposition diagnosis and does not predict an individual outcome.",
       "do_not_claim": [
         "melanoma diagnosis",
         "skin cancer certainty",
@@ -2898,11 +2877,11 @@
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1805009%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to rs1805009; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -2930,7 +2909,7 @@
         "plasma/urine metanephrines",
         "MRI surveillance plan"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "SDHx interpretation is gene- and parent-of-origin/context-specific; specialist care is required.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -2944,20 +2923,20 @@
           "notes": "Current ACMG secondary-findings list used for clinical exome/genome reporting."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=SDHB%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the SDHB gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -2986,7 +2965,7 @@
         "family segregation",
         "biochemical/imaging surveillance"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Parent-of-origin effects and family structure matter for SDHD counseling.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -3000,20 +2979,20 @@
           "notes": "Current ACMG secondary-findings list used for clinical exome/genome reporting."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=SDHD%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the SDHD gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -3041,26 +3020,26 @@
         "metanephrines",
         "imaging surveillance if indicated"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "These genes are not well assessed by consumer SNP arrays.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
       "sources": [
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         }
       ]
     },
@@ -3087,7 +3066,7 @@
         "pediatric/adult cancer genetics",
         "syndrome-specific surveillance"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "DICER1 variant interpretation and surveillance are age- and phenotype-specific.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -3101,20 +3080,20 @@
           "notes": "Current ACMG secondary-findings list used for clinical exome/genome reporting."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=DICER1%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the DICER1 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -3142,7 +3121,7 @@
         "family testing",
         "pediatric surveillance if relevant"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "RB1 mosaicism and structural variants require clinical-grade testing.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -3156,20 +3135,20 @@
           "notes": "Current ACMG secondary-findings list used for clinical exome/genome reporting."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=RB1%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the RB1 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -3196,7 +3175,7 @@
         "clinical genetics/neurology/nephrology review",
         "MRI/renal surveillance plan"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "TSC involves mosaicism and variable expressivity; clinical evaluation is necessary.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -3210,20 +3189,20 @@
           "notes": "Current ACMG secondary-findings list used for clinical exome/genome reporting."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         }
       ]
     },
@@ -3250,7 +3229,7 @@
         "dermatology/genetics",
         "jaw/CNS surveillance where indicated"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "SUFU and PTCH1 have different medulloblastoma risk profiles; do not merge them blindly.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -3264,20 +3243,20 @@
           "notes": "Current ACMG secondary-findings list used for clinical exome/genome reporting."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         }
       ]
     },
@@ -3304,7 +3283,7 @@
         "specialist cancer genetics",
         "pediatric/adult syndrome-specific plan"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Rare high-impact genes require expert interpretation and cannot be screened reliably from consumer SNPs.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -3318,20 +3297,20 @@
           "notes": "Current ACMG secondary-findings list used for clinical exome/genome reporting."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         }
       ]
     },
@@ -3342,7 +3321,7 @@
       "effect_allele": "ANY_CLINICALLY_CONFIRMED_PLP",
       "impact": "Neuroblastoma predisposition / neural crest tumor biology",
       "evidence_tier": "B_clinically_relevant_gene_panel",
-      "interpretation": "Confirmed germline pathogenic variants in ALK or PHOX2B can contribute to familial neuroblastoma predisposition. This is rare and typically pediatric/family-history driven.",
+      "interpretation": "Clinically confirmed pathogenic ALK or PHOX2B variants can increase inherited neuroblastoma risk in some families. This is a rare, typically pediatric and family-history-driven route; raw DNA does not establish tumor status or treatment targetability.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -3358,26 +3337,26 @@
         "pediatric cancer genetics",
         "family history review"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Do not infer tumor ALK targetability from germline raw DNA.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
       "sources": [
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         }
       ]
     },
@@ -3406,7 +3385,7 @@
         "CBC/platelet phenotype",
         "germline specimen confirmation"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Blood-derived DNA can be confounded by clonal hematopoiesis or malignancy; non-hematologic tissue may be needed for germline confirmation.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -3420,20 +3399,20 @@
           "notes": "Current ACMG secondary-findings list used for clinical exome/genome reporting."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=RUNX1%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the RUNX1 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -3461,26 +3440,26 @@
         "CBC trend",
         "germline confirmation source"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Distingish germline DDX41 from somatic/clonal hematopoiesis findings.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
       "sources": [
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=DDX41%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the DDX41 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         }
       ]
     },
@@ -3507,26 +3486,26 @@
         "hematology genetics",
         "germline testing from appropriate tissue"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Blood-based genotyping can be misleading in hematologic disease contexts.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
       "sources": [
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=CEBPA%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the CEBPA gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         }
       ]
     },
@@ -3554,7 +3533,7 @@
         "hematology/immunology genetics",
         "CBC/immune phenotype"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "GATA2 is clinically complex and phenotype-driven; raw DNA is inadequate for management decisions.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
@@ -3568,20 +3547,20 @@
           "notes": "Current ACMG secondary-findings list used for clinical exome/genome reporting."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=GATA2%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to the GATA2 gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -3609,26 +3588,26 @@
         "platelet/CBC review",
         "family history"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Interpretation requires hematologic phenotype and germline confirmation.",
       "clinical_confirmation_required": true,
       "variant_type": "gene_panel",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         }
       ]
     },
@@ -3639,7 +3618,7 @@
       "effect_allele": "A",
       "impact": "Hereditary prostate cancer susceptibility allele",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "HOXB13 G84E is a prostate cancer susceptibility allele with ancestry-specific frequency and risk. It is not diagnostic and does not replace PSA/family-history based screening decisions.",
+      "interpretation": "HOXB13 G84E is associated with higher prostate-cancer risk among men, with strongest evidence in people of European ancestry. Published effect estimates vary substantially; this is not a cancer diagnosis or a personal probability. Age and family history guide screening discussions.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -3670,11 +3649,11 @@
       "sources": [
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs138213197%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to rs138213197; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         },
         {
           "name": "Polygenic risk score for genetic evaluation of prostate cancer risk",
@@ -3683,6 +3662,14 @@
           "evidence_type": "Peer-reviewed Paper",
           "conflict_of_interest": "None declared in source",
           "notes": "Uses a multi-variant prostate cancer PRS framework; common variants are not diagnostic."
+        },
+        {
+          "name": "HOXB13 G84E and prostate cancer risk",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23129385/",
+          "accessed": "2026-11-30",
+          "evidence_type": "Population case-control study",
+          "conflict_of_interest": "See publication",
+          "notes": "Reports increased relative prostate-cancer risk among male carriers; does not establish individual absolute risk."
         }
       ]
     },
@@ -3705,7 +3692,7 @@
         "PSA/shared decision-making",
         "family history"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "PRS models can underperform across ancestries and cannot replace clinical risk assessment.",
       "clinical_confirmation_required": true,
       "variant_type": "polygenic_panel",
@@ -3747,7 +3734,7 @@
         "clinical breast cancer risk model",
         "family history"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Platform and imputation differences can materially affect PRS estimates.",
       "clinical_confirmation_required": true,
       "variant_type": "polygenic_panel",
@@ -3797,7 +3784,7 @@
         "colonoscopy history",
         "clinical screening guideline"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "PRS-based screening changes should be guideline/clinician mediated.",
       "clinical_confirmation_required": true,
       "variant_type": "polygenic_panel",
@@ -3839,7 +3826,7 @@
         "UV exposure",
         "dermatology exam"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Environmental UV exposure and visible phenotype are central. PRS should not replace skin exams.",
       "clinical_confirmation_required": true,
       "variant_type": "polygenic_panel",
@@ -3853,12 +3840,12 @@
           "notes": "MC1R loss-of-function alleles are pigmentation/melanoma-context markers, not melanoma diagnosis markers."
         },
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         }
       ]
     },
@@ -3869,7 +3856,7 @@
       "effect_allele": "A",
       "impact": "Nicotine dependence and smoking-mediated lung cancer risk context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "CHRNA5 rs16969968 A is associated with nicotine dependence/smoking intensity and therefore lung cancer risk partly through behavior/exposure. It is not a lung cancer gene in the high-penetrance hereditary sense.",
+      "interpretation": "CHRNA5 rs16969968 A is associated with higher nicotine-dependence/smoking-intensity measures and, through greater tobacco exposure, higher lung-cancer risk in population studies. It is not a lung-cancer gene or an individual cancer probability; actual nicotine and tobacco exposure and clinical factors determine personal risk.",
       "do_not_claim": [
         "lung cancer diagnosis",
         "lung cancer risk independent of smoking/exposure",
@@ -3903,11 +3890,11 @@
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs16969968%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant. ClinVar lookup scoped to rs16969968; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -3918,7 +3905,7 @@
       "effect_allele": "G",
       "impact": "Common low-effect enhancer-region cancer susceptibility marker",
       "evidence_tier": "C_replicated_low_effect_marker",
-      "interpretation": "8q24 rs6983267 is a replicated common susceptibility locus in colorectal/prostate cancer research, but its individual predictive value is small and PRS-dependent.",
+      "interpretation": "The 8q24 rs6983267 G allele has been associated with modestly higher colorectal-cancer odds in population studies. This common locus is one small component of polygenic risk; this pack does not estimate personal colorectal-cancer risk, and the colorectal finding should not be generalized to prostate cancer.",
       "do_not_claim": [
         "cancer diagnosis",
         "screening change from single SNP",
@@ -3929,7 +3916,7 @@
         "family history",
         "standard screening"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "This is a low-effect noncoding marker. Do not report it as high-stakes outside a PRS.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
@@ -3956,6 +3943,14 @@
           "evidence_type": "Peer-reviewed Paper",
           "conflict_of_interest": "None declared in source",
           "notes": "Uses a multi-variant prostate cancer PRS framework; common variants are not diagnostic."
+        },
+        {
+          "name": "8q24 variant rs6983267 and colorectal and prostate cancer association",
+          "url": "https://reich.hms.harvard.edu/sites/reich.hms.harvard.edu/files/inline-files/2007_NG_Haiman_colorectal_and_prostate.pdf",
+          "accessed": "2026-11-30",
+          "evidence_type": "Primary association study",
+          "conflict_of_interest": "See publication",
+          "notes": "Reports modest common-variant cancer associations; single-variant findings are not individual risk estimates."
         }
       ]
     },
@@ -3966,7 +3961,7 @@
       "effect_allele": "T",
       "impact": "Common low-effect breast cancer susceptibility marker",
       "evidence_tier": "C_replicated_low_effect_marker",
-      "interpretation": "FGFR2 rs2981582 is a replicated common breast cancer GWAS locus. It belongs in a PRS context, not as a stand-alone clinical cancer risk finding.",
+      "interpretation": "The FGFR2 rs2981582 study-coded T allele (GRCh38 forward A) is associated with modestly higher breast-cancer odds in population studies. This common low-effect locus is not a stand-alone personal risk estimate or hereditary-cancer diagnosis.",
       "do_not_claim": [
         "breast cancer diagnosis",
         "screening change from single SNP",
@@ -4004,6 +3999,14 @@
           "evidence_type": "NCI PDQ Evidence Review",
           "conflict_of_interest": "U.S. National Cancer Institute",
           "notes": "Evidence review for hereditary breast, ovarian, pancreatic and related gynecologic cancer predisposition."
+        },
+        {
+          "name": "Association between rs2981582 polymorphism in FGFR2 and breast cancer risk in Mexican women",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24054997/",
+          "accessed": "2026-11-30",
+          "evidence_type": "Peer-reviewed Population Case-control Study",
+          "conflict_of_interest": "Not stated in PubMed abstract",
+          "notes": "In a Mexican case-control sample, the study-coded T allele was associated with modestly higher breast-cancer odds; the app’s forward-strand equivalent is A."
         }
       ]
     },
@@ -4012,9 +4015,9 @@
       "gene": "TOX3",
       "variant_name": "TOX3 rs3803662 breast cancer susceptibility locus",
       "effect_allele": "T",
-      "impact": "Common low-effect breast cancer susceptibility marker",
+      "impact": "TOX3 rs3803662 — breast-cancer association varies by ancestry",
       "evidence_tier": "C_replicated_low_effect_marker",
-      "interpretation": "TOX3 rs3803662 is a replicated common breast cancer susceptibility locus, but the individual SNP is not clinically actionable by itself.",
+      "interpretation": "The study-reported T allele has been associated with higher breast-cancer odds in several European, Asian, and Hispanic cohorts. A Women’s Health Initiative African-American cohort reported a lower estimate that did not remain significant after multiple-testing correction; meta-analytic evidence in African-American studies was also not significant. The direction is not reliably portable across ancestry groups, and this common variant is not a personal risk estimate or screening recommendation.",
       "do_not_claim": [
         "breast cancer diagnosis",
         "screening change from single SNP"
@@ -4024,7 +4027,7 @@
         "clinical breast risk model",
         "family history"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Use only as a tiny component of a calibrated PRS.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
@@ -4051,6 +4054,22 @@
           "evidence_type": "NCI PDQ Evidence Review",
           "conflict_of_interest": "U.S. National Cancer Institute",
           "notes": "Evidence review for hereditary breast, ovarian, pancreatic and related gynecologic cancer predisposition."
+        },
+        {
+          "name": "TOX3 rs3803662 and breast cancer susceptibility: meta-analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29578175/",
+          "accessed": "2026-11-30",
+          "evidence_type": "Peer-reviewed meta-analysis",
+          "conflict_of_interest": "See publication",
+          "notes": "Meta-analysis found higher-risk associations in several studied populations but no statistically significant association in its African-American subgroup; effect direction and portability vary by ancestry."
+        },
+        {
+          "name": "Replication of breast cancer GWAS susceptibility loci in the Women’s Health Initiative African American SHARe study",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3202611/",
+          "accessed": "2026-11-30",
+          "evidence_type": "Peer-reviewed population replication study",
+          "conflict_of_interest": "See publication disclosures",
+          "notes": "The rs3803662 T allele was associated with decreased breast-cancer risk in the African-American sample, but the finding did not remain significant after Bonferroni correction."
         }
       ]
     },
@@ -4061,7 +4080,7 @@
       "effect_allele": "C",
       "impact": "Common low-effect breast cancer susceptibility marker",
       "evidence_tier": "C_replicated_low_effect_marker",
-      "interpretation": "MAP3K1 rs889312 is a common low-effect breast cancer GWAS marker. It is appropriate for PRS calculations, not stand-alone risk reporting.",
+      "interpretation": "MAP3K1 rs889312 is included in breast-cancer GWAS and polygenic-score research. This pack does not establish a verified allele-specific direction and effect size for a stand-alone personal risk claim; it is research context, not an individual cancer-risk result.",
       "do_not_claim": [
         "breast cancer diagnosis",
         "screening change from single SNP"
@@ -4071,7 +4090,7 @@
         "clinical breast risk model",
         "family history"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Low-effect common marker; do not overinterpret.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
@@ -4108,7 +4127,7 @@
       "effect_allele": "T",
       "impact": "Common low-effect prostate cancer susceptibility marker",
       "evidence_tier": "C_replicated_low_effect_marker",
-      "interpretation": "MSMB rs10993994 is a replicated prostate cancer GWAS locus. It belongs in a calibrated prostate PRS, not as a stand-alone clinical finding.",
+      "interpretation": "The MSMB T allele is associated with higher prostate-cancer odds in population studies. This common SNP is a low-effect PRS input, not a stand-alone risk estimate or a cancer diagnosis.",
       "do_not_claim": [
         "prostate cancer diagnosis",
         "PSA prediction",
@@ -4165,12 +4184,15 @@
       "clinical_confirmation_required": true,
       "variant_type": "pharmacogenomic_snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["C", "T"],
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI DPYD nomenclature plus-strand conversion with CPIC guidance",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using DPYD genotype to adjust prescribing: DPYD and Fluoropyrimidines (PMID 29152729, 2017). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: DPYD and Fluoropyrimidines (PMID 29152729, 2017). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
       "sources": [
@@ -4207,12 +4229,15 @@
       "clinical_confirmation_required": true,
       "variant_type": "pharmacogenomic_snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["A", "C"],
+      "expected_plus_alleles": [
+        "A",
+        "C"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI DPYD nomenclature plus-strand conversion with CPIC guidance",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using DPYD genotype to adjust prescribing: DPYD and Fluoropyrimidines (PMID 29152729, 2017). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: DPYD and Fluoropyrimidines (PMID 29152729, 2017). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
       "sources": [
@@ -4233,7 +4258,7 @@
       "effect_allele": "A",
       "impact": "Reduced DPD activity / fluoropyrimidine toxicity risk",
       "evidence_tier": "A_pharmacogenomic_guideline",
-      "interpretation": "DPYD c.2846A>T is a fluoropyrimidine toxicity risk marker. It should be handled through clinical pharmacogenomics before 5-FU/capecitabine exposure.",
+      "interpretation": "DPYD c.2846A>T (p.Asp949Val) reduces DPD enzyme activity. When confirmed as a decreased-function variant within a complete clinical DPYD result, it can increase the risk of severe fluoropyrimidine toxicity at standard dosing. A raw array call does not establish the metabolizer phenotype or treatment dose; oncology pharmacogenomic review is required.",
       "do_not_claim": [
         "cancer predisposition",
         "chemotherapy decision without oncologist"
@@ -4248,14 +4273,17 @@
       "clinical_confirmation_required": true,
       "variant_type": "pharmacogenomic_snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["A", "T"],
+      "expected_plus_alleles": [
+        "A",
+        "T"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI DPYD nomenclature plus-strand conversion with CPIC guidance",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward A encodes Val, alternative Asp; matches the named amino-acid change",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using DPYD genotype to adjust prescribing: DPYD and Fluoropyrimidines (PMID 29152729, 2017). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: DPYD and Fluoropyrimidines (PMID 29152729, 2017). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
       "sources": [
@@ -4292,14 +4320,17 @@
       "clinical_confirmation_required": true,
       "variant_type": "pharmacogenomic_snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["C", "G"],
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI DPYD nomenclature plus-strand conversion with CPIC guidance",
       "effect_allele_strand_basis": "reported_allele_frequency",
       "effect_allele_strand_evidence": "DPYD HapB3 (c.1129-5923C>G, gene on the minus strand) is a rare allele of about 1 to 2% in Europeans in the CPIC DPYD guideline tables; dbSNP forward C is 0.013 and G 0.987, so the counted forward letter C is the rare HapB3 allele, not its complement",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using DPYD genotype to adjust prescribing: DPYD and Fluoropyrimidines (PMID 29152729, 2017). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: DPYD and Fluoropyrimidines (PMID 29152729, 2017). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
       "sources": [
@@ -4318,9 +4349,9 @@
       "gene": "TPMT",
       "variant_name": "TPMT*3B c.460G>A",
       "effect_allele": "T",
-      "impact": "Reduced thiopurine methyltransferase activity / thiopurine myelosuppression risk",
+      "impact": "TPMT rs1800460 forward T encodes the reduced-function TPMT*3B component; lower TPMT activity can raise thiopurine toxicity risk in reduced-function diplotypes.",
       "evidence_tier": "A_pharmacogenomic_guideline",
-      "interpretation": "TPMT loss-of-function alleles affect thiopurine toxicity risk, relevant to mercaptopurine/thioguanine therapy in oncology and other settings.",
+      "interpretation": "TPMT rs1800460 forward T is the TPMT*3B-defining c.460G>A (p.Ala154Thr) component and reduces TPMT function. When present in a reduced-function diplotype, lower TPMT activity can raise thiopurine exposure and myelosuppression risk. This single marker does not establish the full TPMT diplotype; use clinical TPMT/NUDT15 genotype or phenotype testing before thiopurine treatment.",
       "do_not_claim": [
         "cancer predisposition",
         "chemotherapy decision without clinician",
@@ -4336,12 +4367,15 @@
       "clinical_confirmation_required": true,
       "variant_type": "pharmacogenomic_snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["C", "T"],
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "CPIC positive-chromosomal-strand nomenclature",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using TPMT genotype to adjust prescribing: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
       "sources": [
@@ -4362,7 +4396,7 @@
       "effect_allele": "C",
       "impact": "Reduced thiopurine methyltransferase activity / thiopurine myelosuppression risk",
       "evidence_tier": "A_pharmacogenomic_guideline",
-      "interpretation": "TPMT*3C affects thiopurine toxicity risk and should be interpreted through CPIC phenotype assignment when thiopurines are considered.",
+      "interpretation": "rs1142345 is one defining component of TPMT*3C and of *3A when phased in cis with the required companion variant. Reduced- or no-function TPMT haplotypes lower enzyme activity, and confirmed intermediate or poor metabolizers have higher thiopurine-induced myelosuppression risk at standard dosing. This SNP alone does not assign the phenotype; use complete clinical TPMT/NUDT15 guidance.",
       "do_not_claim": [
         "cancer predisposition",
         "chemotherapy decision without clinician"
@@ -4377,12 +4411,15 @@
       "clinical_confirmation_required": true,
       "variant_type": "pharmacogenomic_snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["C", "T"],
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "CPIC positive-chromosomal-strand nomenclature",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using TPMT genotype to adjust prescribing: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
       "sources": [
@@ -4418,14 +4455,17 @@
       "clinical_confirmation_required": true,
       "variant_type": "pharmacogenomic_snp",
       "source_build": "GRCh38",
-      "expected_plus_alleles": ["C", "G"],
+      "expected_plus_alleles": [
+        "C",
+        "G"
+      ],
       "allele_orientation_verified": true,
       "orientation_source": "CPIC positive-chromosomal-strand nomenclature",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Pro, alternative Ala; matches the TPMT*2 definition (CPIC/PharmVar amino-acid change)",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using TPMT genotype to adjust prescribing: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
       "sources": [
@@ -4446,7 +4486,7 @@
       "effect_allele": "T",
       "impact": "Reduced NUDT15 activity / thiopurine myelosuppression risk",
       "evidence_tier": "A_pharmacogenomic_guideline",
-      "interpretation": "NUDT15 p.Arg139Cys is a clinically important thiopurine toxicity marker, especially relevant in some ancestries. It affects thiopurine safety, not cancer predisposition.",
+      "interpretation": "NUDT15 p.Arg139Cys is a no-function allele that reduces NUDT15 activity. A confirmed reduced-function TPMT/NUDT15 phenotype increases thiopurine-induced myelosuppression risk at standard dosing. This array call alone does not assign the combined phenotype or a dose; use clinical confirmation and monitoring.",
       "do_not_claim": [
         "cancer predisposition",
         "chemotherapy decision without clinician"
@@ -4469,7 +4509,7 @@
       "orientation_source": "NCBI dbSNP rs116855232 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "clinical_actionability": {
         "level": "confirm_then_discuss",
-        "basis": "CPIC guideline(s) using NUDT15 genotype to adjust prescribing: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). They apply to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+        "basis": "CPIC guideline: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "sources": [
         {
@@ -4521,9 +4561,9 @@
       "gene": "CYP2D6",
       "variant_name": "CYP2D6 tamoxifen activation phenotype panel",
       "effect_allele": "POOR_OR_INTERMEDIATE_METABOLIZER",
-      "impact": "Altered tamoxifen activation to endoxifen",
+      "impact": "Confirmed CYP2D6 poor metabolism produces lower endoxifen during tamoxifen treatment",
       "evidence_tier": "B_pharmacogenomic_guideline",
-      "interpretation": "CYP2D6 metabolizer status may affect tamoxifen activation, but treatment decisions require oncology context, menopausal status, drug interactions and current guideline interpretation.",
+      "interpretation": "A confirmed CYP2D6 poor-metabolizer phenotype produces lower endoxifen concentrations during tamoxifen treatment. A single marker does not establish the phenotype or predict cancer outcomes; treatment decisions require oncology context and current guidelines.",
       "do_not_claim": [
         "breast cancer diagnosis",
         "tamoxifen failure certainty",
@@ -4541,11 +4581,19 @@
       "sources": [
         {
           "name": "CPIC tamoxifen/CYP2D6 guideline",
-          "url": "https://cpicpgx.org/guidelines/guideline-for-tamoxifen-and-cyp2d6/",
-          "accessed": "2026-07-01",
+          "url": "https://cpicpgx.org/gene/CYP2D6/",
+          "accessed": "2026-12-01",
           "evidence_type": "CPIC Pharmacogenomic Guideline",
           "conflict_of_interest": "CPIC/PharmGKB clinical pharmacogenomics organization",
-          "notes": "CYP2D6 metabolizer status may affect tamoxifen activation; requires clinical pharmacogenomic interpretation."
+          "notes": "CPIC's maintained CYP2D6 guideline index links to its tamoxifen guideline. The primary guideline paper (PMID 29385237) reports that poor CYP2D6 metabolism is associated with lower endoxifen concentrations; clinical phenotype, copy number, other medicines, and oncology context are required."
+        },
+        {
+          "name": "CPIC CYP2D6 and tamoxifen guideline paper (PMID 29385237)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29385237/",
+          "accessed": "2026-12-01",
+          "evidence_type": "CPIC Pharmacogenomic Guideline",
+          "conflict_of_interest": "See guideline disclosures",
+          "notes": "Primary guideline source for phenotype-dependent endoxifen exposure and prescribing discussion; it does not allow a consumer-array SNP to establish CYP2D6 phenotype or predict cancer outcome."
         }
       ]
     },
@@ -4573,7 +4621,7 @@
         "pancreatic cancer family history",
         "specialist high-risk pancreas clinic if indicated"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Pancreatic surveillance is high-stakes and guideline-dependent. Do not trigger from raw DNA alone.",
       "clinical_confirmation_required": true,
       "variant_type": "syndrome_panel",
@@ -4595,12 +4643,12 @@
           "notes": "Evidence review for Lynch syndrome, polyposis syndromes and hereditary colorectal cancer."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         }
       ]
     },
@@ -4628,7 +4676,7 @@
         "urology/genetics review",
         "PSA/family-history plan"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Do not merge moderate, high-penetrance and PRS findings into one prostate score without calibration.",
       "clinical_confirmation_required": true,
       "variant_type": "syndrome_panel",
@@ -4650,12 +4698,12 @@
           "notes": "Uses a multi-variant prostate cancer PRS framework; common variants are not diagnostic."
         },
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         }
       ]
     },
@@ -4684,26 +4732,26 @@
         "renal imaging plan",
         "tumor histology if affected"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Renal cancer genetics is histology-driven. Raw DNA alone is inadequate for management.",
       "clinical_confirmation_required": true,
       "variant_type": "syndrome_panel",
       "sources": [
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         }
       ]
     },
@@ -4714,7 +4762,7 @@
       "effect_allele": "ANY_CLINICALLY_CONFIRMED_RELEVANT_PLP",
       "impact": "Inherited endometrial cancer susceptibility across Lynch, PTEN and polymerase genes",
       "evidence_tier": "B_clinically_relevant_gene_panel",
-      "interpretation": "Hereditary endometrial cancer risk is strongly linked to Lynch syndrome genes and can also involve PTEN and polymerase proofreading genes. Tumor testing may guide germline evaluation.",
+      "interpretation": "Clinically confirmed pathogenic variants in Lynch-syndrome genes increase endometrial-cancer risk; PTEN and polymerase-proofreading genes can also cause inherited cancer predisposition. Tumor testing and genetics evaluation determine whether this applies.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -4732,7 +4780,7 @@
         "tumor MMR/MSI testing if affected",
         "gynecologic oncology review"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Germline and tumor testing answer different parts of the question.",
       "clinical_confirmation_required": true,
       "variant_type": "syndrome_panel",
@@ -4746,20 +4794,20 @@
           "notes": "Evidence review for Lynch syndrome, polyposis syndromes and hereditary colorectal cancer."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         }
       ]
     },
@@ -4788,7 +4836,7 @@
         "family history",
         "guideline review"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Ovarian cancer screening/prevention decisions are high-stakes and must be specialist-led.",
       "clinical_confirmation_required": true,
       "variant_type": "syndrome_panel",
@@ -4802,20 +4850,20 @@
           "notes": "Evidence review for hereditary breast, ovarian, pancreatic and related gynecologic cancer predisposition."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         }
       ]
     },
@@ -4824,9 +4872,9 @@
       "gene": "TP53/RB1/DICER1/NF1/ALK/PHOX2B/SMARCB1/SMARCA4/WT1",
       "variant_name": "Childhood cancer predisposition context panel",
       "effect_allele": "ANY_CLINICALLY_CONFIRMED_RELEVANT_PLP",
-      "impact": "Pediatric tumor predisposition across multiple high-impact genes",
+      "impact": "Clinical confirmation route for rare hereditary childhood-cancer syndromes",
       "evidence_tier": "A_clinically_actionable_gene_panel",
-      "interpretation": "Some hereditary cancer syndromes primarily affect children or have pediatric-onset surveillance implications. Any raw-DNA signal here should be treated as urgent confirmation-required.",
+      "interpretation": "Some confirmed hereditary cancer syndromes have childhood-onset cancers or require pediatric surveillance. This panel is a clinical confirmation route, not a personal finding or consumer-array risk estimate.",
       "do_not_claim": [
         "cancer diagnosis",
         "cancer certainty",
@@ -4844,7 +4892,7 @@
         "family testing",
         "syndrome-specific surveillance if confirmed"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "no_claim",
       "raw_dna_limitation": "Pediatric hereditary cancer interpretation requires specialist care and often family-based testing.",
       "clinical_confirmation_required": true,
       "variant_type": "syndrome_panel",
@@ -4858,20 +4906,20 @@
           "notes": "Current ACMG secondary-findings list used for clinical exome/genome reporting."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         },
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive; classifications submitted by laboratories/expert panels",
-          "notes": "Use current ClinVar and expert-panel status before interpreting any rare cancer variant."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         }
       ]
     },
@@ -4917,12 +4965,12 @@
           "notes": "Evidence review for Lynch syndrome, polyposis syndromes and hereditary colorectal cancer."
         },
         {
-          "name": "ClinGen Clinical Actionability",
-          "url": "https://clinicalgenome.org/working-groups/actionability/",
-          "accessed": "2026-07-01",
+          "name": "ClinGen Clinical Actionability Curations",
+          "url": "https://www.clinicalgenome.org/curation-activities/clinical-actionability/browse-curations/",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinGen Clinical Actionability",
           "conflict_of_interest": "NIH-funded public clinical genetics resource",
-          "notes": "Framework for genes where pathogenic variants can confer high risk for serious preventable or mitigable disease."
+          "notes": "Use ClinGen’s searchable adult and pediatric gene-condition reports and consensus scores to review actionability for clinically established pathogenic variants. This non-matchable panel is not a pathogenic result; raw consumer DNA cannot establish actionability."
         }
       ]
     }

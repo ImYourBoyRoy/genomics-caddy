@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "last_updated": "2026-09-25",
   "type": "prompt_routing_resource",
-  "purpose": "Define the user-selectable consultation modes, their plain-language labels, safety-aware focus instructions, and optional marker-pack routing. Mode selection changes emphasis only; it does not change evidence strength or establish a diagnosis.",
+  "purpose": "Define the user-selectable consultation modes, their plain-language labels, safety-aware focus instructions, and optional marker-pack routing. Mode selection sets question emphasis; evidence strength and diagnosis status remain the same.",
   "do_not_claim": [
     "A consultation mode does not establish a disease, trait, anatomy, identity, hormone level, medication response, or personal risk.",
     "Mode instructions cannot override marker claim boundaries, callability limits, evidence tiers, clinical confirmation requirements, or explicitly supplied personal context."

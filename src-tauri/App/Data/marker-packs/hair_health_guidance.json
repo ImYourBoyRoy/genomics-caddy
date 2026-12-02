@@ -1,0 +1,522 @@
+{
+  "name": "Hair health matched-genotype and symptom follow-up guidance",
+  "version": "1.2.0",
+  "last_updated": "2026-11-24",
+  "type": "matched_marker_support_resource",
+  "purpose": "Keep hair-related genotype research separate from observed hair traits, symptoms, diagnosis, and care decisions.",
+  "policy": {
+    "activation": "Include only when at least one listed hair marker has an exact, interpretable allele match or when the user explicitly supplies a hair-health question or symptom context.",
+    "personalization_basis": "Each DNA-linked statement must name the exact matched rsID/gene and the trait studied. A locus match is population research context; it does not show that the user currently has hair loss, unusually thin or thick hair, a specific texture, or a scalp disorder.",
+    "polygenic_limit": "Pattern hair loss and hair density are polygenic. Selected SNPs are not a validated hair-loss or hair-density polygenic score, and their effects may not transfer across ancestry groups.",
+    "trait_separation": "Keep androgenetic/pattern hair-loss susceptibility distinct from hair-shaft shape, diameter, follicular-unit density, hair colour, and greying. Different alleles at one multi-allelic marker may relate to different traits.",
+    "care_basis": "Hair-care, lab, supplement, and treatment discussions are general symptom/history-led clinical guidance, not DNA-derived. State this plainly when shown.",
+    "condition_context_basis": "Discuss female-pattern hair loss, alopecia areata, or central centrifugal cicatricial alopecia only when the user asks about that topic or describes a relevant pattern. Never infer any of these conditions from a matched common hair marker.",
+    "scalp_genetics_limit": "This pack has no validated common consumer-SNP test for scalp dryness, oiliness, dandruff, seborrheic dermatitis, yeast response, fungal infection, itch, or flaking. A pilot seborrheic-dermatitis GWAS is research context only and is not a personal result or clinical test.",
+    "cross_domain_association_policy": "Hair changes can have multiple contributors. Mention nutrition, gut/malabsorption, thyroid, androgen/hormone, immune/inflammatory, medication, weight-change, illness, or reproductive-life-stage links only when the user supplies a relevant symptom, diagnosis, measured lab, medication, or life context. A DNA result in another pack supports only that marker's actual curated trait; it does not prove a nutrient deficiency, gut disorder, current hormone state, or cause of hair/scalp symptoms.",
+    "sex_and_trait_scope": "Use each study's stated population and phenotype. Never infer sex, gender, anatomy, hormone state, or a person's hair distribution from DNA. Beard and facial/body-hair variation are traits, not carrier states; do not place them in a carrier section. Route clinically sex-specific evaluation only from user-supplied relevant context.",
+    "do_not_infer": [
+      "sex or gender",
+      "anatomy",
+      "current or past hormone levels",
+      "pregnancy, postpartum, or lactation",
+      "current hair phenotype or scalp condition",
+      "scalp oiliness, dryness, flaking, dandruff, infection, or irritation",
+      "facial/body hair distribution or whether a normal trait is unwanted",
+      "medication response or treatment safety"
+    ],
+    "do_not_claim": [
+      "hair-loss diagnosis or certainty",
+      "personal hair thickness, density, texture, or greying-age prediction",
+      "a genetic diagnosis or prediction of dandruff, seborrheic dermatitis, scalp fungus, dry/oily scalp, or product irritation",
+      "a beard, body-hair, eyebrow, or hirsutism prediction from the scalp-hair loci in this pack",
+      "a hair-loss cause inferred from a nutrient, gut, immune, or hormone marker whose curated trait is different",
+      "a combined genetic risk score",
+      "genotype-directed medication, dose, supplement, lab panel, shampoo, or hair-care product",
+      "finasteride or other hair-treatment response from common-SNP data"
+    ]
+  },
+  "marker_contexts": [
+    {
+      "rsid": "rs6152",
+      "gene": "AR",
+      "trait_id": "androgenetic_pattern_hair_loss",
+      "trait_label": "Androgenetic hair-loss association",
+      "effect_allele": "G",
+      "evidence_label": "Limited candidate-gene meta-analysis; evidence remains controversial",
+      "study_population": "Eight studies, mostly small candidate-gene cohorts; association was stronger in white populations.",
+      "association_summary": "The rs6152-G allele was associated with higher androgenetic-alopecia odds in a small meta-analysis, especially in white study populations. The older candidate-gene evidence is contested; this does not diagnose alopecia or estimate an individual's hair-loss risk.",
+      "sources": [
+        "hair_ar_meta_2011"
+      ]
+    },
+    {
+      "rsid": "rs1385699",
+      "gene": "EDA2R",
+      "trait_id": "pattern_hair_loss",
+      "trait_label": "Xq12 pattern-hair-loss locus",
+      "effect_allele": "T",
+      "evidence_label": "Population/haplotype association; linkage and ancestry limits",
+      "study_population": "Studied AR/EDA2R cohorts include European and East Asian samples; results are population-specific.",
+      "association_summary": "rs1385699-T tags the Xq12 AR/EDA2R hair-loss region, but the direction of its association with hair loss is unresolved for this marker. It is linkage-sensitive and does not measure androgen signaling, current hormone levels, or individual hair-loss risk.",
+      "sources": [
+        "hair_eda2r_haplotype_2013",
+        "hair_baldness_gwas_hagenaars_2017"
+      ]
+    },
+    {
+      "rsid": "rs1160312",
+      "gene": "20p11.22 locus",
+      "trait_id": "androgenetic_pattern_hair_loss",
+      "trait_label": "Androgenetic hair-loss association",
+      "effect_allele": "A",
+      "evidence_label": "Replicated common-variant association; largely European cohorts",
+      "study_population": "Initial male discovery and independent replication cohorts; later large studies remain weighted toward European ancestry.",
+      "association_summary": "The rs1160312-A allele was associated with higher androgenetic-alopecia odds and replicated in cohorts of men, mainly of European ancestry. This male-pattern population association is not a female hair-loss prediction or an individual probability or diagnosis.",
+      "sources": [
+        "hair_baldness_rs1160312_2008",
+        "hair_baldness_gwas_hagenaars_2017"
+      ]
+    },
+    {
+      "rsid": "rs7349332",
+      "gene": "WNT10A",
+      "trait_id": "androgenetic_pattern_hair_loss",
+      "trait_label": "Androgenetic hair-loss association",
+      "effect_allele": "T",
+      "evidence_label": "Candidate GWAS association; phenotype-specific",
+      "study_population": "AGA association studies primarily in European-ancestry cohorts with limited non-European replication.",
+      "association_summary": "rs7349332-T has appeared in androgenetic-alopecia research, but the direction of its hair-loss association is unresolved in this pack. A separate allele at this multi-allelic site has hair-shape findings; do not combine the traits or infer a personal outcome.",
+      "sources": [
+        "hair_wnt10a_aga_2013",
+        "hair_aga_review_2023"
+      ]
+    },
+    {
+      "rsid": "rs2814331",
+      "gene": "GRID1",
+      "trait_id": "balding_trait",
+      "trait_label": "Balding-trait association",
+      "effect_allele": "T",
+      "evidence_label": "Exploratory association; needs replication",
+      "study_population": "Admixed Latin American GWAS.",
+      "association_summary": "The derived T allele was associated with lower balding scores (less balding on the study's none/medium/high scale) in the CANDELA admixed Latin American cohort. This single cohort does not establish personal hair-loss risk, and GRID1 has no confirmed hair mechanism.",
+      "sources": [
+        "hair_shape_candela_2016"
+      ]
+    },
+    {
+      "rsid": "rs11803731",
+      "gene": "TCHH",
+      "trait_id": "hair_shaft_shape",
+      "trait_label": "Hair-shaft shape association",
+      "effect_allele": "T",
+      "evidence_label": "Replicated hair-shape locus; ancestry-dependent effects",
+      "study_population": "Strongest evidence in European-ancestry cohorts, with additional population studies.",
+      "association_summary": "TCHH rs11803731-T is associated with hair-shape variation, including straighter-hair morphology in European-ancestry studies. It does not measure an individual’s hair shape, thickness, density, or health.",
+      "sources": [
+        "hair_tchh_2009",
+        "hair_shape_candela_2016",
+        "hair_shape_european_replicate_2015",
+        "hair_shape_meta_2018"
+      ]
+    },
+    {
+      "rsid": "rs3827760",
+      "gene": "EDAR",
+      "trait_id": "hair_shaft_shape_and_diameter",
+      "trait_label": "Hair-shaft shape and diameter association",
+      "effect_allele": "G",
+      "evidence_label": "Strong population association; ancestry-specific",
+      "study_population": "Hair-shape evidence is strongest in East Asian populations; shaft cross-sectional-area evidence is from Asian samples.",
+      "association_summary": "EDAR rs3827760-G is associated with straighter hair and has been linked to greater hair-shaft cross-sectional area in some Asian/East Asian studies. Shaft diameter is not whole-scalp density. These are normal trait associations, not a disorder.",
+      "sources": [
+        "hair_edardiameter_2008",
+        "hair_edar_shape_2016",
+        "hair_shape_candela_2016",
+        "hair_shape_meta_2018"
+      ]
+    },
+    {
+      "rsid": "rs11150606",
+      "gene": "PRSS53",
+      "trait_id": "hair_shaft_shape",
+      "trait_label": "Hair-shaft shape association",
+      "effect_allele": "C",
+      "evidence_label": "Population-specific association with functional follow-up",
+      "study_population": "Admixed Latin American GWAS; selected follow-up evidence in East Asian populations.",
+      "association_summary": "PRSS53 rs11150606-C is a coding allele associated with hair-shaft shape, but the reported shape direction varies by cohort and phenotype definition. Its effect on PRSS53 protein activity is not established here, and this result cannot classify an individual’s texture.",
+      "sources": [
+        "hair_shape_candela_2016",
+        "hair_shape_meta_2018"
+      ]
+    },
+    {
+      "rsid": "rs1268789",
+      "gene": "FRAS1",
+      "trait_id": "hair_shaft_shape",
+      "trait_label": "Hair-shaft shape association",
+      "effect_allele": "G",
+      "evidence_label": "European replication/meta-analysis; portability limits",
+      "study_population": "European replication cohort and hair-shape meta-analysis; effects vary by ancestry.",
+      "association_summary": "FRAS1 rs1268789-G was associated with straight-hair morphology in a European replication study. It is one small component of a complex trait, not a personal texture prediction.",
+      "sources": [
+        "hair_shape_european_replicate_2015",
+        "hair_shape_meta_2018"
+      ]
+    },
+    {
+      "rsid": "rs11940736",
+      "gene": "SPRY1-region",
+      "trait_id": "hairs_per_follicular_unit",
+      "trait_label": "Hairs-per-follicular-unit association",
+      "effect_allele": "C",
+      "evidence_label": "Early 2025 GWAS; East Asian study cohorts",
+      "study_population": "5,735 East Asian participants across discovery/replication cohorts.",
+      "association_summary": "The derived C allele was associated with more hairs per follicular unit. This early result does not measure a user’s density and is not a hair-loss prediction.",
+      "sources": [
+        "hair_density_qian_2025"
+      ]
+    },
+    {
+      "rsid": "rs3771033",
+      "gene": "NRP2",
+      "trait_id": "follicular_unit_density",
+      "trait_label": "Follicular-unit-density association",
+      "effect_allele": "T",
+      "evidence_label": "Early 2025 GWAS; East Asian study cohorts",
+      "study_population": "5,735 East Asian participants; an exploratory medicine interaction used separate UK Biobank data.",
+      "association_summary": "T was associated with higher follicular-unit density in one East Asian study. A reported finasteride interaction is preliminary and must not guide treatment choice, dose, safety, or expected response.",
+      "sources": [
+        "hair_density_qian_2025"
+      ]
+    },
+    {
+      "rsid": "rs12203592",
+      "gene": "IRF4",
+      "trait_id": "hair_pigmentation_and_greying",
+      "trait_label": "Pigmentation and limited hair-greying context",
+      "effect_allele": "T",
+      "evidence_label": "Stronger pigmentation evidence; inconsistent greying follow-up",
+      "study_population": "T has ancestry-dependent frequencies; the hair-greying observation came from an admixed Latin American GWAS.",
+      "association_summary": "IRF4 rs12203592-T has established pigmentation associations in some populations. Hair-greying direction remains unresolved because follow-up findings were inconsistent; this result does not predict whether or when hair turns grey.",
+      "sources": [
+        "hair_shape_candela_2016",
+        "hair_grey_replication_2020"
+      ]
+    }
+  ],
+  "care_context": {
+    "label": "General symptom-led hair guidance — not derived from DNA",
+    "history_questions": [
+      "What changed: shedding, a widening part, a receding hairline, patchy loss, breakage, a change in shaft feel, new facial/body hair, or scalp flakes/itch/oiliness/dryness? When did it start, how quickly is it changing, and where?",
+      "Were there recent illnesses or high fever, surgery, major or rapid weight change, restricted eating, new or changed medicines, scalp symptoms, or major stress? Do not stop a prescribed medicine without the prescriber.",
+      "If relevant and volunteered by the user: did the timing follow pregnancy or birth, a hormone change, or another life event? DNA does not establish these states.",
+      "If the user reports facial/body hair changes: was this longstanding or new/rapid, and are there other user-reported changes such as acne, menstrual irregularity, voice change, or a relevant hormone/lab result? Do not infer these from DNA.",
+      "If gut symptoms or a digestive diagnosis are volunteered: are there persistent symptoms, restricted intake, known malabsorption, or measured nutrient abnormalities? Do not infer a gut condition from a risk marker.",
+      "What hair practices or exposures changed: tight styles/extensions, repeated tension, chemical processing, heat, or a new scalp product?",
+      "Is there a family history of a similar pattern, and are there prior clinician findings or lab results?"
+    ],
+    "pattern_clues": [
+      {
+        "pattern": "Gradual patterned thinning or a widening part",
+        "follow_up": "A dermatologist can distinguish hereditary pattern loss from other causes; family history and scalp examination help."
+      },
+      {
+        "pattern": "Diffuse shedding after a major illness, surgery, birth, or substantial weight change",
+        "follow_up": "The timing and medical history help a clinician evaluate temporary shedding and other contributors; DNA alone cannot identify the cause."
+      },
+      {
+        "pattern": "Smooth patches or loss of eyebrows/eyelashes",
+        "follow_up": "Prompt clinician or dermatologist assessment is appropriate because immune-mediated and other conditions can cause patchy loss."
+      },
+      {
+        "pattern": "Breakage or thinning along areas under repeated tension",
+        "follow_up": "Review styling and traction exposure; persistent or visible loss should be assessed because prolonged traction can become permanent."
+      },
+      {
+        "pattern": "Scalp pain, itching, redness, scale, crusting, or shiny/scarred areas",
+        "follow_up": "Dermatology evaluation can assess inflammatory, infectious, or scarring scalp conditions; these are not identified by this common-SNP panel."
+      },
+      {
+        "pattern": "New or rapidly increasing coarse facial/body hair, especially with other user-reported androgen-related changes",
+        "follow_up": "If the person says this pattern is new, distressing, or accompanied by menstrual/hormone symptoms, suggest clinical evaluation based on their own context. Rapid progression, acne, or virilizing signs merit prompt medical review; DNA does not measure androgen levels or diagnose the cause."
+      }
+    ],
+    "evaluation": [
+      "A clinician or dermatologist should identify the hair-loss type before treatment. History and scalp/hair examination guide next steps.",
+      "Blood tests or scalp biopsy are considered only when the history or exam suggests a specific cause; common SNP matches do not justify an automatic lab panel.",
+      "Nutrient, thyroid, medication, hormonal, autoimmune, gut/malabsorption, and postpartum causes require actual history, examination, medication review, or measured tests as clinically indicated. Do not order a routine panel from a genotype."
+    ],
+    "gentle_care": [
+      "If breakage or traction is relevant to the person’s experience, consider gentler handling, lower heat, and less repeated tension or chemical damage; choose changes around hair type, comfort, and exposure history.",
+      "For dry/irritated scalp symptoms, consider recent product exposure, residue, weather, and gentle non-medicated care; persistent symptoms need assessment. Dandruff/seborrheic dermatitis can need a different scalp-directed approach, and product choice should account for hair texture and tolerance.",
+      "Flakes do not identify a single cause. Oily scalp can be one context for dandruff; it does not prove a fungal infection. Seborrheic dermatitis is associated with skin yeast, while tinea capitis is a contagious dermatophyte infection that may cause scaly patches with broken hairs or hair loss and needs clinician-directed treatment.",
+      "No shampoo, conditioner, supplement, or styling product can be selected from these DNA markers. A hair-shaft-shape association is not evidence of a damaged or unhealthy hair shaft."
+    ],
+    "red_flags": [
+      "Sudden, rapid, or patchy hair loss; loss involving eyebrows or eyelashes; scalp pain, marked redness, crusting, broken hairs in a scaly patch, signs of infection, or shiny/scarred scalp should receive prompt clinician or dermatologist assessment.",
+      "Rapidly progressive coarse facial/body hair together with voice deepening, rapidly changing muscularity, or other virilizing features warrants prompt medical evaluation. This is symptom-led guidance, not a DNA inference."
+    ],
+    "supplement_and_medication_safety": [
+      "Do not start iron, biotin, or other supplements from a genotype result; deficiency and dosing need clinical context and, where appropriate, testing.",
+      "Tell a clinician and laboratory about biotin use because biotin can interfere with certain lab assays.",
+      "Do not start, stop, or change a hair medicine based on these common variants. The rs3771033-finasteride interaction is exploratory and not a validated prescribing test.",
+      "Do not start or stop GLP-1 or another prescribed medicine because of hair shedding. If shedding follows a medicine, dose change, or rapid weight loss, record the timing and discuss it with the prescriber; this pack has no gene-drug hair-response test.",
+      "Pregnancy, postpartum, lactation, contraception, and medication-safety questions must be supplied by the user and reviewed clinically; do not infer them from DNA."
+    ],
+    "sources": [
+      "aad_hair_loss_causes",
+      "aad_hair_diagnosis",
+      "aad_hair_traction",
+      "aad_hair_selfcare",
+      "aad_female_pattern",
+      "fda_biotin_lab_interference"
+    ]
+  },
+  "condition_contexts": {
+    "availability": "Only include the topic(s) that match the user's explicit question or described pattern. Do not attach condition explanations to DNA matches, present them as a personal differential diagnosis, or enumerate unrelated conditions.",
+    "topics": [
+      {
+        "id": "female_pattern_hair_loss_genetics",
+        "label": "Female-pattern hair loss genetics",
+        "activation_terms": [
+          "female pattern",
+          "female-pattern",
+          "fphl",
+          "hair thinning in women",
+          "hair loss in women"
+        ],
+        "summary": "Female-specific genetic evidence remains limited. A Korean study of approximately 1,000 people reported three novel loci, and a brief Japanese-women study reported a hair-thinning association; neither establishes a broadly replicated consumer-array prediction test. Male-pattern markers in this panel must not be treated as a validated female-pattern test. The app does not infer sex, gender, anatomy, or hormones from DNA.",
+        "sources": [
+          "hair_fphl_korean_gwas_2024",
+          "hair_fphl_japanese_gwas_2023",
+          "aad_female_pattern"
+        ]
+      },
+      {
+        "id": "alopecia_areata_genetics",
+        "label": "Alopecia areata",
+        "activation_terms": [
+          "alopecia areata",
+          "smooth patch",
+          "patchy hair loss",
+          "eyebrow loss",
+          "eyelash loss"
+        ],
+        "summary": "Alopecia areata is an immune-mediated, polygenic condition. A large 2015 meta-analysis identified multiple susceptibility loci, but this hair panel does not calculate a validated alopecia-areata score or diagnose the condition. Sudden smooth patches or eyebrow/eyelash loss need clinical assessment; no common marker match here establishes the cause.",
+        "sources": [
+          "hair_alopecia_areata_gwas_2015",
+          "aad_hair_loss_causes",
+          "aad_hair_diagnosis"
+        ]
+      },
+      {
+        "id": "central_centrifugal_cicatricial_alopecia_genetics",
+        "label": "Central centrifugal cicatricial alopecia (CCCA)",
+        "activation_terms": [
+          "ccca",
+          "central centrifugal cicatricial",
+          "scarring alopecia",
+          "scalp scarring"
+        ],
+        "summary": "CCCA is a scarring hair-loss condition reported most often in women of African ancestry, but ancestry, sex, and CCCA must never be inferred from DNA. A rare-variant study found PADI3 coding mutations in a subset of selected cases (14 of 58); that does not explain all CCCA. Common consumer SNP arrays do not rule this condition in or out, and the hair markers in this app are not a CCCA test. Central scalp loss, unexplained breakage, pain, or scarring warrants dermatology assessment.",
+        "sources": [
+          "hair_ccca_padi3_2019",
+          "aad_hair_loss_causes",
+          "aad_hair_diagnosis",
+          "aad_hair_traction"
+        ]
+      }
+    ]
+  },
+  "topic_contexts": [
+    {
+      "id": "scalp_health_symptoms",
+      "label": "Scalp dryness, oiliness, flaking, and irritation",
+      "activation_terms": [
+        "scalp",
+        "dandruff",
+        "flake",
+        "flaky",
+        "flaking",
+        "dry scalp",
+        "oily scalp",
+        "itchy scalp",
+        "scalp itch",
+        "scalp irritation",
+        "seborrheic",
+        "seb derm",
+        "seborrhea",
+        "fungal scalp",
+        "scalp fungus",
+        "ringworm",
+        "tinea capitis"
+      ],
+      "research_boundary": "The hair panel contains no validated common-SNP prediction test for these scalp symptoms or their causes. A 2017 pilot seborrheic-dermatitis GWAS reported two loci in one cohort; this is not a clinical test, and those signals are not used as personal marker findings here.",
+      "symptom_patterns": [
+        {
+          "pattern": "Dry, itchy flakes after a new product, harsh washing, cold weather, or low humidity",
+          "context": "Dry skin, product irritation/residue, and dandruff can overlap. Exposure history and response to gentle care are more informative than DNA."
+        },
+        {
+          "pattern": "Recurring flakes with an oily scalp or rash in other oil-rich areas such as the face or beard",
+          "context": "Dandruff/seborrheic dermatitis is one possibility and is associated with naturally occurring skin yeast. Oiliness alone does not establish yeast overgrowth or infection."
+        },
+        {
+          "pattern": "Thicker plaques or scale, burning, or inflammation",
+          "context": "Psoriasis, eczema, contact dermatitis, and other inflammatory conditions can resemble dandruff; examination may be needed. A skin or immune SNP is not a scalp diagnosis."
+        },
+        {
+          "pattern": "Scaly patches with broken hairs, patchy loss, or increasing inflammation",
+          "context": "Tinea capitis is a contagious fungal infection and needs clinician-directed evaluation and prescription treatment; do not infer it from flakes or DNA."
+        }
+      ],
+      "care_notes": [
+        "For mild dryness, a gentle non-medicated shampoo and reviewing recent products may help; persistent or painful symptoms need clinical assessment.",
+        "Dandruff shampoos and use frequency vary by hair texture and tolerance. Follow product directions; if symptoms persist, are severe, or involve hair loss, ask a dermatologist to distinguish dandruff/seborrheic dermatitis from psoriasis, eczema, contact dermatitis, and infection.",
+        "Do not use genotype to choose an antifungal, steroid, medicated shampoo, or allergen avoidance plan. Suspected fungal infection or allergic contact dermatitis needs clinical assessment."
+      ],
+      "sources": [
+        "aad_scalp_dryness_differential",
+        "aad_dandruff_guidance",
+        "hair_scalp_sebderm_pilot_gwas_2017"
+      ]
+    },
+    {
+      "id": "facial_body_hair_traits",
+      "label": "Facial and body hair traits",
+      "activation_terms": [
+        "facial hair",
+        "body hair",
+        "beard",
+        "beard thickness",
+        "beard density",
+        "eyebrow hair",
+        "eyebrow thickness",
+        "unibrow",
+        "monobrow",
+        "hairiness",
+        "hirsutism",
+        "excess hair",
+        "unwanted hair"
+      ],
+      "research_boundary": "Facial/body hair traits are not carrier states. One GWAS studied beard thickness in 2,922 Latin American men; a separate study asked 11,311 Japanese women to self-rate excessive hairiness, which is not the same as a clinical hirsutism diagnosis. These studies do not provide a broadly validated consumer-array prediction test. Current scalp-hair markers in this pack must not be reused as beard/body-hair markers; for example, EDAR rs3827760 here is curated for scalp hair-shaft morphology, not beard density.",
+      "clinical_context": "Hair distribution varies naturally. If a user reports new or rapidly increasing coarse facial/body hair, especially with acne, menstrual changes, or other hormone-related symptoms they disclose, recommend discussing their own history with a clinician. New severe/worsening symptoms or virilizing changes merit prompt evaluation. Do not infer sex, anatomy, hormone levels, or a disorder from DNA.",
+      "sources": [
+        "hair_shape_candela_2016",
+        "hair_facial_body_hairiness_gwas_2018",
+        "endocrine_society_hirsutism_guideline_2018",
+        "pcos_international_guideline_2023"
+      ]
+    },
+    {
+      "id": "hair_shedding_cross_domain",
+      "label": "Potential contributors to hair shedding or thinning",
+      "activation_terms": [
+        "hair loss",
+        "hair-loss",
+        "hair thinning",
+        "thinning hair",
+        "hair shedding",
+        "shed hair",
+        "telogen effluvium",
+        "diffuse shedding",
+        "balding",
+        "alopecia",
+        "widening part",
+        "receding hairline"
+      ],
+      "basis": "These are symptom/history/lab relationships, not DNA-to-hair associations from this pack. Mention only contributors that the user reports or asks about; a matched result elsewhere in the report does not establish the cause.",
+      "cross_domain_factors": [
+        {
+          "domain": "Illness, major stress, childbirth, and rapid weight change",
+          "association": "Diffuse shedding can follow a major illness, fever, surgery, childbirth, or substantial/rapid weight loss, often with a delay. If shedding begins during treatment with a weight-loss medicine, medication timing and weight change are context to discuss with the prescriber; the app has no DNA-based hair response test.",
+          "evidence_needed": "User-reported timing, medical history, and medication/weight-change history. Do not infer pregnancy, postpartum state, medication use, or causation from DNA.",
+          "sources": [
+            "aad_hair_shedding_timing",
+            "aad_glp1_hair_changes"
+          ]
+        },
+        {
+          "domain": "Nutrient status and digestion/gut health",
+          "association": "Actual deficiencies or inadequate intake can contribute to hair changes. A diagnosed malabsorptive condition such as celiac disease or a relevant digestive history may affect nutrient absorption and can be worth discussing if the user also reports hair changes.",
+          "evidence_needed": "User-reported diagnosis, digestive symptoms, diet/restriction history, and clinician-directed labs. HFE, iron-metabolism, celiac-risk, or other nutrition/gut DNA markers do not prove a deficiency, malabsorption, celiac disease, or a hair-loss cause. Do not recommend supplements or a gluten-free diet from a genotype.",
+          "sources": [
+            "aad_hair_loss_causes",
+            "niddk_celiac_malabsorption",
+            "aad_hair_diagnosis"
+          ]
+        },
+        {
+          "domain": "Thyroid, androgen, and other hormone context",
+          "association": "Known thyroid disease can affect hair. Patterned scalp thinning and facial/body hair changes may sometimes co-occur with androgen excess, but symptoms, examination, and measured hormones—not common SNPs—establish whether this is relevant.",
+          "evidence_needed": "User-reported symptoms, diagnoses, cycle/reproductive context if volunteered, medicines, and measured tests when a clinician considers them indicated. DNA does not reveal current hormone levels or diagnose PCOS or another endocrine condition.",
+          "sources": [
+            "aad_hair_loss_causes",
+            "endocrine_society_hirsutism_guideline_2018",
+            "pcos_international_guideline_2023"
+          ]
+        },
+        {
+          "domain": "Medication, scalp inflammation, and immune conditions",
+          "association": "Some medicines, scalp inflammation, infection, traction, or immune-mediated conditions can produce different patterns of breakage, shedding, or loss. The pattern and timing guide clinical review.",
+          "evidence_needed": "User-reported medication start/stop or dose timing, scalp symptoms, exposure/styling history, and clinician examination. Do not use unrelated immune markers or pharmacogenomic results as proof of a hair effect.",
+          "sources": [
+            "aad_hair_loss_causes",
+            "aad_hair_diagnosis",
+            "aad_hair_traction"
+          ]
+        }
+      ],
+      "do_not_do": [
+        "Do not imply that a matched nutrient, gut, hormone, immune, or pharmacogenomic marker caused hair loss unless that exact variant has a curated and valid hair-specific association.",
+        "Do not prescribe broad lab panels, iron, zinc, biotin, other supplements, elimination diets, or medication changes from genotype.",
+        "When relevant, state that a clinician chooses tests based on symptoms and examination; do not treat a normal or missing DNA call as ruling out a clinical cause."
+      ],
+      "sources": [
+        "aad_hair_loss_causes",
+        "aad_hair_diagnosis",
+        "aad_hair_shedding_timing",
+        "aad_glp1_hair_changes",
+        "niddk_celiac_malabsorption",
+        "endocrine_society_hirsutism_guideline_2018",
+        "pcos_international_guideline_2023"
+      ]
+    }
+  ],
+  "source_ids": [
+    "hair_baldness_gwas_hagenaars_2017",
+    "hair_baldness_rs1160312_2008",
+    "hair_ar_meta_2011",
+    "hair_eda2r_haplotype_2013",
+    "hair_wnt10a_aga_2013",
+    "hair_aga_review_2023",
+    "hair_shape_candela_2016",
+    "hair_shape_meta_2018",
+    "hair_tchh_2009",
+    "hair_shape_european_replicate_2015",
+    "hair_edardiameter_2008",
+    "hair_edar_shape_2016",
+    "hair_density_qian_2025",
+    "hair_grey_replication_2020",
+    "aad_hair_loss_causes",
+    "aad_hair_diagnosis",
+    "aad_hair_traction",
+    "aad_hair_selfcare",
+    "aad_female_pattern",
+    "hair_fphl_korean_gwas_2024",
+    "hair_fphl_japanese_gwas_2023",
+    "hair_alopecia_areata_gwas_2015",
+    "hair_ccca_padi3_2019",
+    "hair_scalp_sebderm_pilot_gwas_2017",
+    "hair_facial_body_hairiness_gwas_2018",
+    "endocrine_society_hirsutism_guideline_2018",
+    "pcos_international_guideline_2023",
+    "aad_scalp_dryness_differential",
+    "aad_dandruff_guidance",
+    "aad_hair_shedding_timing",
+    "aad_glp1_hair_changes",
+    "niddk_celiac_malabsorption",
+    "fda_biotin_lab_interference"
+  ]
+}

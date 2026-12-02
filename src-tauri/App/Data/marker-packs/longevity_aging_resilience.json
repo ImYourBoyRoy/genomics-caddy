@@ -26,20 +26,20 @@
       "variant_type": "guardrail",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         },
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         }
       ]
     },
@@ -50,7 +50,7 @@
       "effect_allele": "C",
       "impact": "Lipid transport/cognitive-cardiovascular aging context",
       "evidence_tier": "A_clinically_relevant_but_not_diagnostic",
-      "interpretation": "APOE is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -105,19 +105,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs429358",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs429358; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs429358%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs429358; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -128,7 +128,7 @@
       "effect_allele": "T",
       "impact": "APOE isoform and lipid/cognitive aging context",
       "evidence_tier": "A_clinically_relevant_but_not_diagnostic",
-      "interpretation": "APOE is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -171,19 +171,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs7412",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs7412; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs7412%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs7412; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -194,7 +194,7 @@
       "effect_allele": "G",
       "impact": "Stress resistance/longevity association context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "FOXO3 is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -219,19 +219,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2802292",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2802292; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs2802292%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs2802292; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -242,7 +242,7 @@
       "effect_allele": "T",
       "impact": "Longevity association context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "FOXO3 is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -267,19 +267,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1935949",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1935949; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1935949%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1935949; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -290,7 +290,7 @@
       "effect_allele": "C",
       "impact": "DNA damage/apoptosis context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "TP53 is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -317,19 +317,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1042522",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1042522; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1042522%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1042522; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -340,7 +340,7 @@
       "effect_allele": "C",
       "impact": "Telomere biology and cancer-aging tradeoff context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TERT is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -365,19 +365,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2736100",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2736100; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs2736100%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs2736100; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -388,7 +388,7 @@
       "effect_allele": "A",
       "impact": "Telomere/cancer-aging context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TERT is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -413,19 +413,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2853677",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2853677; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs2853677%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs2853677; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -436,7 +436,7 @@
       "effect_allele": "T",
       "impact": "Telomere length context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TERC is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -461,19 +461,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs10936599",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs10936599; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs10936599%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs10936599; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -484,7 +484,7 @@
       "effect_allele": "A",
       "impact": "Telomere biology context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "NAF1 is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -509,19 +509,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs7675998",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs7675998; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs7675998%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs7675998; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -532,7 +532,7 @@
       "effect_allele": "A",
       "impact": "Telomere maintenance context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "OBFC1/STN1 is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -557,19 +557,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs755017",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs755017; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs755017%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs755017; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -580,7 +580,7 @@
       "effect_allele": "A",
       "impact": "Iron overload/oxidative aging context",
       "evidence_tier": "A_clinically_relevant_but_not_diagnostic",
-      "interpretation": "HFE is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "clinical_semantics": {
         "condition_label": "HFE-related hemochromatosis",
         "interpretation_class": "susceptibility_context",
@@ -616,7 +616,7 @@
         {
           "measure": "OR",
           "estimate": 411.1,
-          "ci_low": 299.0,
+          "ci_low": 299,
           "ci_high": 565.3,
           "contrast": "two_copies_vs_none",
           "phenotype": "Diagnosed haemochromatosis, men",
@@ -684,19 +684,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800562",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800562; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1800562%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1800562; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -707,7 +707,7 @@
       "effect_allele": "G",
       "impact": "Mitochondrial oxidative stress context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "SOD2 is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -732,19 +732,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4880",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4880; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs4880%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs4880; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -755,7 +755,7 @@
       "effect_allele": "T",
       "impact": "Selenium-dependent antioxidant context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "GPX1 is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -780,19 +780,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1050450",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1050450; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1050450%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1050450; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -803,7 +803,7 @@
       "effect_allele": "T",
       "impact": "Quinone detox/oxidative stress context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "NQO1 is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -828,19 +828,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800566",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800566; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1800566%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1800566; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -851,7 +851,7 @@
       "effect_allele": "G",
       "impact": "Detox/oxidative stress context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "GSTP1 is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -876,19 +876,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1695",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1695; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1695%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1695; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -899,7 +899,7 @@
       "effect_allele": "G",
       "impact": "Inflammaging context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL6 is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -926,19 +926,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800795",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800795; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1800795%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1800795; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -949,7 +949,7 @@
       "effect_allele": "A",
       "impact": "Inflammaging context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "TNF is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -974,19 +974,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800629",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800629; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1800629%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1800629; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -997,7 +997,7 @@
       "effect_allele": "T",
       "impact": "Baseline CRP/inflammation context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "CRP is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -1022,19 +1022,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1205",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1205; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1205%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1205; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1045,7 +1045,7 @@
       "effect_allele": "G",
       "impact": "Insulin sensitivity/aging-metabolic context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "PPARG is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -1072,19 +1072,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1801282",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1801282; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1801282%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1801282; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1095,7 +1095,7 @@
       "effect_allele": "T",
       "impact": "Glucose aging-metabolic context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TCF7L2 is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -1139,19 +1139,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs7903146",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs7903146; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs7903146%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs7903146; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1162,7 +1162,7 @@
       "effect_allele": "G",
       "impact": "Atherosclerotic aging/calcific valve context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "LPA is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -1187,19 +1187,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs10455872",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs10455872; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs10455872%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs10455872; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1210,7 +1210,7 @@
       "effect_allele": "C",
       "impact": "Atherosclerotic aging context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "LPA is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -1235,19 +1235,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs3798220",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs3798220; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs3798220%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs3798220; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1258,7 +1258,7 @@
       "effect_allele": "A",
       "impact": "HDL/CETP longevity context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "CETP is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -1283,19 +1283,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs708272",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs708272; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs708272%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs708272; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1306,7 +1306,7 @@
       "effect_allele": "A",
       "impact": "HDL transport/cardiometabolic aging context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "SCARB1 is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -1331,19 +1331,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs5882",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs5882; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs5882%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs5882; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1354,7 +1354,7 @@
       "effect_allele": "G",
       "impact": "Klotho aging/cognition/cardiometabolic context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "KL is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -1379,19 +1379,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs9536314",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs9536314; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs9536314%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs9536314; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1402,7 +1402,7 @@
       "effect_allele": "T",
       "impact": "Klotho aging context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "KL is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -1420,19 +1420,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs9527025",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs9527025; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs9527025%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs9527025; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1443,7 +1443,7 @@
       "effect_allele": "T",
       "impact": "Homocysteine/vascular aging context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "MTHFR is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -1468,19 +1468,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1801133",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1801133; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1801133%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1801133; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1491,7 +1491,7 @@
       "effect_allele": "G",
       "impact": "Paraoxonase/lipid oxidation context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "PON1 is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -1516,19 +1516,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs662",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs662; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs662%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs662; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1539,7 +1539,7 @@
       "effect_allele": "T",
       "impact": "Lipid oxidation/detox context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "PON1 is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -1566,19 +1566,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs854560",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs854560; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs854560%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs854560; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1589,7 +1589,7 @@
       "effect_allele": "T",
       "impact": "Fibrosis/inflammation aging context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "TGFB1 is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -1614,19 +1614,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800469",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800469; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs1800469%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs1800469; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1637,7 +1637,7 @@
       "effect_allele": "A",
       "impact": "Neuroplasticity/cognitive aging context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "BDNF is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -1662,19 +1662,19 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs6265",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs6265; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs6265%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs6265; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         }
       ]
     },
@@ -1685,7 +1685,7 @@
       "effect_allele": "T",
       "impact": "APOE e2/lipid-cognitive aging context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "APOE is included as aging-resilience context. Interpret as healthspan-relevant biology, not lifespan prediction.",
+      "interpretation": "Allele-specific direction unresolved for lifespan or healthspan: This pack does not establish whether the counted allele lengthens or shortens either outcome; this marker is not a personal longevity prediction. This cross-reference is research context, not a personal risk estimate. Clinical risk factors and observed health history are more useful than this cross-reference.",
       "do_not_claim": [
         "lifespan prediction",
         "biological age diagnosis",
@@ -1702,20 +1702,20 @@
       "variant_type": "snp",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         },
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=APOE%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to the APOE gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         }
       ]
     },
@@ -1741,12 +1741,12 @@
       "variant_type": "polygenic_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -1771,20 +1771,12 @@
       "variant_type": "gene_panel",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
-        },
-        {
-          "name": "ClinGen Gene-Disease Validity and Actionability",
-          "url": "https://clinicalgenome.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Clinical gene curation resource",
-          "conflict_of_interest": "NIH-funded clinical genetics resource; expert panel curation",
-          "notes": "Use for clinical gene-disease validity, actionability, and expert-panel interpretation frameworks."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         }
       ]
     }

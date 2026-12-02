@@ -1,0 +1,216 @@
+{
+  "name": "Global Safety Guardrails",
+  "version": "1.6.2",
+  "last_updated": "2026-11-05",
+  "personal_context_notes": {
+    "allergies": "Reported allergies or intolerances take priority over genotype-based food and supplement prompts; never use raw DNA to clear an exposure.",
+    "medications": "Current medication names are safety context only. Confirm the exact product, active ingredients, dose, timing, indication, and prescriber instructions before acting.",
+    "supplements": "Current supplements are included for interaction and duplicate-nutrient review; a genotype match is not proof that another supplement is needed.",
+    "symptoms": "Symptoms and timing are phenotype evidence to track and discuss; do not convert them into a DNA diagnosis or a hormone-level claim.",
+    "labs": "User-recorded labs and clinician findings should be interpreted with dates, units, reference ranges, and clinical context; measured phenotype outranks a generic SNP prompt.",
+    "dietary_profile": "Explicit food requirements are applied before genetic optimization. Keep allergy, medical-diet, religious/cultural, ethical, and personal-exclusion fields separate from genotype evidence.",
+    "reproductive_intake": "Structured cycle and hormone details are self-reported context. Verify product composition, dose, and schedule from the exact label; timing and symptoms do not establish hormone levels or a diagnosis.",
+    "cycle_diary": "The cycle diary contains self-reported observations. Missing entries are not symptom-free days; review patterns over time with a clinician rather than treating them as hormone measurements or a diagnosis."
+  },
+  "medication_context": {
+    "base_rule_ids": [
+      "PGX_NO_MED_CHANGE",
+      "LABS_AND_PHENOTYPE_FIRST"
+    ],
+    "pgx_rule_ids": [
+      "HLA_TAGS_NOT_TYPING",
+      "CNV_STR_VNTR_NOT_ARRAY_SAFE"
+    ],
+    "reproductive_intake_field_ids": [
+      "hormone_product_name",
+      "active_ingredients",
+      "route_dose_schedule",
+      "treatment_goal"
+    ],
+    "ask_for": [
+      "Exact medication name and active ingredient(s)",
+      "Dose, timing, indication, start date, and prescriber instructions",
+      "Current benefit, side effects, adherence, and any planned medication changes",
+      "Past reactions to the same medicine, including what happened, the dose and timing, and whether it changed later",
+      "Pregnancy, lactation, menopause, hormone therapy, or contraceptive context when relevant",
+      "Allergies, kidney/liver conditions, and the complete supplement/OTC list"
+    ],
+    "do_not_do": [
+      "Do not start, stop, skip, substitute, or change a medication because of raw DNA alone.",
+      "Do not infer current medication composition, dose, hormone exposure, or medication response from DNA.",
+      "Do not treat a single SNP as a complete PGx diplotype, copy-number call, HLA type, or clinical phenotype."
+    ],
+    "pgx_context_keywords": [
+      "pharmacogen",
+      "pgx",
+      "cyp1",
+      "cyp2",
+      "cyp3",
+      "dpyd",
+      "tpmt",
+      "nudt15",
+      "slco1b1",
+      "vkorc1",
+      "hla",
+      "g6pd"
+    ],
+    "hormone_context_keywords": [
+      "menstrual",
+      "hormone",
+      "reproductive",
+      "pmdd",
+      "ovarian",
+      "uterine",
+      "contracept",
+      "estrogen",
+      "estradiol",
+      "ethinyl estradiol",
+      "testosterone",
+      "progesterone",
+      "progestin",
+      "pregnancy",
+      "postpartum",
+      "lactation",
+      "esr1",
+      "esr2",
+      "pgr",
+      "androgen",
+      "antiandrogen",
+      "hormone replacement",
+      "gender affirming",
+      "puberty suppression"
+    ],
+    "hormone_medication_keywords": [
+      "contracept",
+      "birth control",
+      "estrogen",
+      "estradiol",
+      "ethinyl estradiol",
+      "conjugated estrogen",
+      "progesterone",
+      "progestin",
+      "norethindrone",
+      "norethindrone acetate",
+      "drospirenone",
+      "desogestrel",
+      "etonogestrel",
+      "levonorgestrel",
+      "norgestrel",
+      "norgestimate",
+      "ethynodiol diacetate",
+      "medroxyprogesterone acetate",
+      "segesterone acetate",
+      "dienogest",
+      "testosterone",
+      "androgen",
+      "antiandrogen",
+      "hormone therapy",
+      "hormone replacement",
+      "gender affirming",
+      "puberty suppression",
+      "hormonal"
+    ],
+    "contraceptive_medication_keywords": [
+      "contracept",
+      "birth control",
+      "oral contraceptive",
+      "intrauterine device",
+      "iud",
+      "nexplanon",
+      "nuvaring",
+      "depo-provera"
+    ]
+  },
+  "rules": [
+    {
+      "id": "NO_DIAGNOSIS_FROM_RAW_DNA",
+      "severity": "critical",
+      "text": "Never diagnose disease from raw DNA or marker packs."
+    },
+    {
+      "id": "MISSING_VARIANT_NOT_NEGATIVE",
+      "severity": "critical",
+      "text": "A missing rsID or uncalled marker means unknown/not tested, not low risk."
+    },
+    {
+      "id": "PGX_NO_MED_CHANGE",
+      "severity": "critical",
+      "text": "Never recommend medication start/stop/dose change from raw DNA. Require clinical PGx and clinician/pharmacist review."
+    },
+    {
+      "id": "CANCER_CONFIRMATION_ONLY",
+      "severity": "critical",
+      "text": "Cancer predisposition findings require clinical confirmation and genetic counseling. Negative raw DNA does not rule out hereditary cancer."
+    },
+    {
+      "id": "HLA_TAGS_NOT_TYPING",
+      "severity": "critical",
+      "text": "HLA tag SNPs are not clinical HLA typing."
+    },
+    {
+      "id": "CNV_STR_VNTR_NOT_ARRAY_SAFE",
+      "severity": "critical",
+      "text": "CNVs, VNTRs, STRs, copy-number alleles and structural variants usually require specialized callers."
+    },
+    {
+      "id": "PSYCH_NON_DIAGNOSTIC",
+      "severity": "critical",
+      "text": "Do not infer ADHD, autism, PTSD, depression, bipolar disorder, addiction, personality, aggression, or intelligence from SNPs."
+    },
+    {
+      "id": "ALLERGY_NON_DIAGNOSTIC",
+      "severity": "high",
+      "text": "Do not infer food allergy, anaphylaxis risk, or safe exposure from genotype."
+    },
+    {
+      "id": "ATHLETIC_DESTINY_BLOCK",
+      "severity": "high",
+      "text": "Do not tell users they are genetically unable or destined to build muscle, perform, or recover."
+    },
+    {
+      "id": "ANCESTRY_CALIBRATION_REQUIRED",
+      "severity": "high",
+      "text": "PRS and many common-marker effects require ancestry/platform calibration."
+    },
+    {
+      "id": "LABS_AND_PHENOTYPE_FIRST",
+      "severity": "high",
+      "text": "When phenotype/labs conflict with genotype, phenotype/labs dominate."
+    },
+    {
+      "id": "MENSTRUAL_HORMONE_PHASES_NOT_SPIKE",
+      "severity": "high",
+      "text": "Do not describe the late-luteal or menstrual transition as an estrogen spike. In a natural ovulatory cycle, estradiol peaks before ovulation and both estradiol and progesterone generally fall late in the luteal phase; cycle timing and hormonal contraception can change the pattern."
+    },
+    {
+      "id": "CONTRACEPTIVE_COMPOSITION_NOT_IN_DNA",
+      "severity": "critical",
+      "text": "Raw DNA cannot identify a person's contraceptive product, active ingredients, dose, ovulation suppression, or medication response. Ask for the exact product label and do not recommend starting, stopping, or changing it from genotype."
+    },
+    {
+      "id": "HORMONE_THERAPY_COMPOSITION_NOT_IN_DNA",
+      "severity": "critical",
+      "text": "Raw DNA cannot identify a person's current hormone-therapy product, active ingredients, route, dose, treatment goal, hormone level, or response. Ask for the exact label and clinician monitoring plan; do not start, stop, add, or change hormone treatment from genotype."
+    },
+    {
+      "id": "PREGNANCY_LACTATION_MEDICATION_REVIEW_NOT_IN_DNA",
+      "severity": "critical",
+      "text": "Raw DNA cannot establish pregnancy, postpartum timing, lactation/feeding status, infant exposure, or medication safety in these contexts. Ask for the exact product list and timing, then use clinician/pharmacist review and current pregnancy/lactation references; do not start, stop, or change medication or supplements from genotype."
+    },
+    {
+      "id": "PRECONCEPTION_MEDICATION_REVIEW_NOT_IN_DNA",
+      "severity": "critical",
+      "text": "When someone is planning pregnancy or pursuing fertility care, review every prescription, over-the-counter medicine, supplement, herbal product, and topical product with the appropriate clinician or pharmacist. Consumer DNA cannot establish fertility, pregnancy safety, or a medication's reproductive effects; do not start, stop, or change treatment from genotype."
+    },
+    {
+      "id": "PMDD_REQUIRES_SYMPTOM_TIMING",
+      "severity": "high",
+      "text": "PMDD/PMS is a clinical symptom-timing diagnosis, not a DNA diagnosis. Treat cyclic irritability, avoidance, anxiety, depression, or physical symptoms as a reason for prospective daily tracking and clinical review, not proof of an estrogen or progesterone abnormality."
+    },
+    {
+      "id": "ADENOMYOSIS_REQUIRES_GYNECOLOGIC_WORKUP",
+      "severity": "critical",
+      "text": "Do not diagnose, exclude, or assign adenomyosis risk from consumer DNA. Evaluate heavy or painful bleeding and pelvic symptoms clinically; imaging such as transvaginal ultrasound, and sometimes MRI, may be appropriate."
+    }
+  ]
+}

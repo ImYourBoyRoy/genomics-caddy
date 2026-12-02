@@ -26,20 +26,12 @@
       "variant_type": "guardrail",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "Human Phenotype Ontology",
-          "url": "https://hpo.jax.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Phenotype ontology",
-          "conflict_of_interest": "Academic phenotype resource",
-          "notes": "Use to standardize symptom prompts and phenotype tags."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -67,12 +59,12 @@
       "variant_type": "polygenic_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -83,7 +75,7 @@
       "effect_allele": "T",
       "impact": "Fast-twitch alpha-actinin-3 deficiency / power-endurance bias",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "ACTN3 R577X is a well-replicated sports-performance context marker. T/T is associated with little or no functional alpha-actinin-3 in fast fibers and may shift the performance profile toward endurance/recovery traits rather than maximal sprint-power bias; training and phenotype remain more informative.",
+      "interpretation": "ACTN3 R577X has a clear molecular result: two T copies remove functional alpha-actinin-3 from fast-twitch muscle fibers. The effect of that absence on sprint/endurance performance, recovery, or training response is small and inconsistent; this genotype does not predict an individual’s ability or provide medical clearance.",
       "do_not_claim": [
         "athletic ability prediction",
         "injury prediction"
@@ -106,11 +98,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1815739",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1815739; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -121,7 +113,7 @@
       "effect_allele": "G",
       "impact": "ACE pathway / endurance-power context proxy",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "ACE variation has been studied in endurance/power traits and cardiovascular adaptation. rs4343 is only a proxy and not equivalent to direct I/D typing.",
+      "interpretation": "ACE variation has been studied in endurance, power, and cardiovascular-adaptation research. rs4343 is only a proxy for ACE insertion/deletion typing; this pack does not establish whether the counted allele improves or worsens performance or cardiovascular adaptation.",
       "do_not_claim": [
         "elite athlete prediction",
         "blood pressure diagnosis"
@@ -138,11 +130,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4343",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4343; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -151,9 +143,9 @@
       "gene": "PPARGC1A",
       "variant_name": "Gly482Ser",
       "effect_allele": "A",
-      "impact": "Mitochondrial biogenesis and endurance adaptation context",
+      "impact": "PPARGC1A Gly482Ser — endurance direction unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "PPARGC1A regulates mitochondrial biogenesis. Gly482Ser is a plausible endurance/adaptation context marker, but not deterministic.",
+      "interpretation": "PPARGC1A regulates mitochondrial biogenesis. Gly482Ser has been studied for endurance and training adaptation, but the allele-specific direction and individual effect are not reliably established; it does not predict performance.",
       "do_not_claim": [
         "VO2 max prediction"
       ],
@@ -176,11 +168,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs8192678",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs8192678; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -191,7 +183,7 @@
       "effect_allele": "T",
       "impact": "Adenosine monophosphate deaminase deficiency tendency",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "AMPD1 C34T can reduce muscle AMP deaminase activity and may influence exercise intolerance, cramps, or fatigue in some carriers.",
+      "interpretation": "AMPD1 C34T can reduce muscle AMP-deaminase activity. Studies do not establish a consistent direction or size for exercise intolerance, cramps, or fatigue from this marker alone; symptoms and clinical evaluation are needed.",
       "do_not_claim": [
         "myopathy diagnosis",
         "exercise intolerance diagnosis"
@@ -215,19 +207,19 @@
       "sources": [
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs17602729%5BVariant+ID%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to rs17602729; inspect condition-specific submissions, review status, inheritance, and confirmation needs. A database search is not a diagnosis or personal risk estimate."
         },
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs17602729",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs17602729; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -238,7 +230,7 @@
       "effect_allele": "T",
       "impact": "Lactate transport and high-intensity exercise context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "SLC16A1/MCT1 transports lactate. Variants have been studied for lactate kinetics and endurance/high-intensity performance context.",
+      "interpretation": "SLC16A1/MCT1 transports lactate. Variants have been studied for lactate kinetics and high-intensity performance, but this pack does not establish whether the counted allele raises or lowers lactate levels or improves performance.",
       "do_not_claim": [
         "lactate threshold prediction"
       ],
@@ -262,11 +254,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1049434",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1049434; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -275,9 +267,9 @@
       "gene": "ADRB3",
       "variant_name": "Trp64Arg",
       "effect_allele": "C",
-      "impact": "Energy expenditure and lipolysis context",
+      "impact": "ADRB3 rs4994 - direction unresolved for lipolysis and energy expenditure",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "ADRB3 influences adipose lipolysis and energy expenditure. Use as body-composition context, not as a weight-loss prediction.",
+      "interpretation": "ADRB3 participates in adipose lipolysis and energy expenditure. This pack does not establish whether rs4994 increases or decreases either process, body weight, or weight-loss response; it is not a weight predictor.",
       "do_not_claim": [
         "obesity diagnosis"
       ],
@@ -299,11 +291,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4994",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4994; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -312,9 +304,9 @@
       "gene": "ADRB2",
       "variant_name": "Arg16Gly",
       "effect_allele": "G",
-      "impact": "Adrenergic receptor response / bronchodilation / metabolic training context",
+      "impact": "ADRB2 Arg16Gly — exercise-response direction unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "ADRB2 variation may affect adrenergic signaling, airway tone, and exercise response. Effects are inconsistent and phenotype-dependent.",
+      "interpretation": "ADRB2 Arg16Gly has been studied for receptor regulation, but studies do not establish a consistent allele-specific direction for endurance, recovery, or body composition. This marker does not select a training plan or predict injury.",
       "do_not_claim": [
         "training outcome prediction"
       ],
@@ -336,11 +328,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1042713",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1042713; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -349,9 +341,9 @@
       "gene": "ADRB2",
       "variant_name": "Gln27Glu",
       "effect_allele": "C",
-      "impact": "Adrenergic metabolic and airway response context",
+      "impact": "ADRB2 Gln27Glu — exercise-response direction unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "ADRB2 Gln27Glu is a weak context marker for adrenergic response and body composition studies.",
+      "interpretation": "ADRB2 Gln27Glu has been studied in airway, metabolic, and exercise-response research. The direction of any performance or recovery effect is inconsistent and not established for an individual.",
       "do_not_claim": [
         "fat loss prediction"
       ],
@@ -375,11 +367,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1042714",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1042714; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -390,7 +382,7 @@
       "effect_allele": "T",
       "impact": "Collagen I / tendon-bone injury context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "COL1A1 Sp1 variant can affect collagen I expression and bone/tendon integrity. Use with injury history, not as a sports restriction.",
+      "interpretation": "COL1A1 Sp1 has been studied for collagen-I expression and bone/tendon traits. This pack does not establish whether the counted T allele raises or lowers expression or injury risk; exercise decisions should use measured performance, symptoms, and injury history.",
       "do_not_claim": [
         "injury prediction"
       ],
@@ -412,11 +404,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800012",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800012; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -427,7 +419,7 @@
       "effect_allele": "T",
       "impact": "Tendon/ligament mechanical property context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "COL5A1 is relevant to tendon and ligament matrix properties. Use only as a minor injury-susceptibility context marker.",
+      "interpretation": "COL5A1 is the gene for a tendon/ligament structural protein, but that gene function is not an effect of rs12722 itself. This pack does not establish whether the counted T allele raises or lowers tendon-injury risk.",
       "do_not_claim": [
         "tendon rupture prediction"
       ],
@@ -449,11 +441,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs12722",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs12722; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -464,7 +456,7 @@
       "effect_allele": "T",
       "impact": "Ligament and ACL injury context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "COL12A1 variants have been studied in ACL and connective-tissue injury contexts. Effects are modest.",
+      "interpretation": "COL12A1 rs970547 has been studied in ACL and connective-tissue injury research. Effects are reported as modest, but this pack does not establish whether the counted allele raises or lowers injury risk; it is not an individual injury prediction.",
       "do_not_claim": [
         "ACL tear prediction"
       ],
@@ -486,11 +478,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs970547",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs970547; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -501,7 +493,7 @@
       "effect_allele": "A",
       "impact": "Motor learning and neuroplasticity context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "BDNF Val66Met can influence neuroplasticity and motor learning adaptation. Exercise itself is a major BDNF modifier.",
+      "interpretation": "BDNF Val66Met has been studied for neuroplasticity and motor-learning adaptation. This pack does not establish whether the counted allele improves or reduces either outcome; exercise response is not predicted by this marker.",
       "do_not_claim": [
         "poor learning prediction"
       ],
@@ -523,11 +515,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs6265",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs6265; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -538,7 +530,7 @@
       "effect_allele": "T",
       "impact": "Vitamin D receptor and muscle/bone context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "VDR variation may modify muscle function and bone interactions, but vitamin D status and training dominate phenotype.",
+      "interpretation": "VDR participates in vitamin-D signaling in muscle and bone. This pack does not establish whether rs2228570 T raises or lowers muscle function, exercise response, or injury risk; measured vitamin-D status and actual performance are more informative.",
       "do_not_claim": [
         "muscle weakness diagnosis"
       ],
@@ -560,11 +552,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2228570",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2228570; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -573,9 +565,9 @@
       "gene": "GPX1",
       "variant_name": "Pro198Leu",
       "effect_allele": "T",
-      "impact": "Selenium-dependent antioxidant response context",
+      "impact": "GPX1 T — lower enzyme activity reported; recovery direction unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "GPX1 variation can influence oxidative stress handling, particularly when selenium intake/status is low.",
+      "interpretation": "The rs1050450 T allele encodes GPX1 Leu198 and has been associated with lower enzyme activity in some studies. The effect on exercise recovery or injury is not established, and selenium status also matters.",
       "do_not_claim": [
         "oxidative stress diagnosis"
       ],
@@ -597,11 +589,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1050450",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1050450; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -612,7 +604,7 @@
       "effect_allele": "G",
       "impact": "Mitochondrial antioxidant import context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "SOD2 Val16Ala modifies mitochondrial antioxidant enzyme targeting. Use with recovery and oxidative-stress context.",
+      "interpretation": "SOD2 Val16Ala encodes two forms of the mitochondrial-targeting sequence. This pack does not establish whether the scored allele improves or reduces muscle performance or recovery.",
       "do_not_claim": [
         "recovery diagnosis"
       ],
@@ -634,11 +626,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4880",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4880; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -647,9 +639,9 @@
       "gene": "TNF",
       "variant_name": "TNF -308A",
       "effect_allele": "A",
-      "impact": "Inflammatory recovery context",
+      "impact": "TNF A — higher transcription in some assays; recovery direction unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "TNF promoter variation is a weak context marker for inflammatory tone and soreness/recovery tendencies.",
+      "interpretation": "The rs1800629 A promoter allele increases TNF transcription in some reporter assays, but the effect on soreness, training recovery, or injury risk is not established.",
       "do_not_claim": [
         "chronic inflammation diagnosis"
       ],
@@ -671,11 +663,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800629",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800629; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -684,9 +676,9 @@
       "gene": "IL6",
       "variant_name": "IL6 -174G>C",
       "effect_allele": "G",
-      "impact": "Exercise inflammation / cytokine response context",
+      "impact": "IL6 G — expression association; recovery direction unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL6 is an exercise-responsive cytokine. Promoter variants are weak context markers for inflammatory response patterns.",
+      "interpretation": "The rs1800795 G promoter allele has been associated with higher IL-6 expression or levels in some studies. Findings for exercise inflammation and recovery are inconsistent; this is not a performance or injury prediction.",
       "do_not_claim": [
         "inflammation diagnosis"
       ],
@@ -710,11 +702,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800795",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800795; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -725,7 +717,7 @@
       "effect_allele": "C",
       "impact": "Nitric oxide / blood-flow adaptation context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "NOS3 promoter variation can affect nitric oxide biology and vascular response to training.",
+      "interpretation": "NOS3 encodes nitric-oxide synthase, which helps produce nitric oxide in blood vessels. The rs2070744 C allele is associated with lower NOS3 transcription and lower basal nitric-oxide production; this does not establish a personal blood-pressure or training response.",
       "do_not_claim": [
         "hypertension diagnosis",
         "pump response prediction"
@@ -748,11 +740,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2070744",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2070744; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -761,9 +753,9 @@
       "gene": "NOS3",
       "variant_name": "Glu298Asp",
       "effect_allele": "T",
-      "impact": "Endothelial nitric oxide and blood-flow context",
+      "impact": "NOS3 Asp298 — exercise blood-flow direction unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "NOS3 Glu298Asp is a context marker for endothelial function and blood-flow response, not a diagnosis.",
+      "interpretation": "The rs1799983 T allele encodes the Asp298 form of eNOS. Functional and association studies of nitric-oxide production vary, so the direction of any exercise blood-flow, endurance, or recovery effect is not established here.",
       "do_not_claim": [
         "cardiovascular disease diagnosis"
       ],
@@ -785,11 +777,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1799983",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1799983; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -800,7 +792,7 @@
       "effect_allele": "G",
       "impact": "Insulin sensitivity and training-metabolic response",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "PPARG Pro12Ala can modify insulin sensitivity and adipose metabolism, influencing training nutrition context.",
+      "interpretation": "In some population studies, PPARG Pro12Ala G (Ala12) is associated with modestly higher insulin sensitivity and lower type 2 diabetes odds. This pack does not establish an exercise-performance or training-response direction; it is not a training prescription.",
       "do_not_claim": [
         "diabetes diagnosis"
       ],
@@ -825,11 +817,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1801282",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1801282; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -840,7 +832,7 @@
       "effect_allele": "A",
       "impact": "Satiety and adiposity tendency context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "FTO is a robust common obesity/adiposity locus. Exercise and protein intake can strongly attenuate the phenotype.",
+      "interpretation": "FTO is a common obesity/adiposity locus. This pack does not establish an allele-specific exercise or protein response, and it cannot predict whether an individual will lose weight with a particular training or diet plan.",
       "do_not_claim": [
         "obesity destiny"
       ],
@@ -879,11 +871,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs9939609",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs9939609; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -894,7 +886,7 @@
       "effect_allele": "C",
       "impact": "Appetite and energy-balance context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "MC4R common variation modifies appetite/body-weight susceptibility. Rare MC4R deficiency is separate and requires clinical testing.",
+      "interpretation": "The MC4R-region rs17782313 C allele is associated with slightly higher BMI and obesity odds on average in population studies. This common, small-effect association does not predict an individual’s weight or diagnose obesity; appetite, environment, health, and many other genes contribute.",
       "do_not_claim": [
         "obesity diagnosis"
       ],
@@ -931,11 +923,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs17782313",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs17782313; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -946,7 +938,7 @@
       "effect_allele": "study_reported_allele",
       "impact": "Growth factor and muscle adaptation context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IGF1 promoter/context marker is included as a muscle/performance/recovery context item. It should modify training hypotheses, not determine ability or medical clearance.",
+      "interpretation": "IGF1 promoter/context marker is included as a muscle/performance/recovery context item. The evidence does not establish whether this marker improves or worsens exercise performance or recovery. It cannot determine ability or medical clearance; base training decisions on measured performance, symptoms, and clinician guidance.",
       "do_not_claim": [
         "athletic destiny claim",
         "medical diagnosis",
@@ -965,11 +957,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs35767",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs35767; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -980,7 +972,7 @@
       "effect_allele": "study_reported_allele",
       "impact": "Growth signaling context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IGF2 marker is included as a muscle/performance/recovery context item. It should modify training hypotheses, not determine ability or medical clearance.",
+      "interpretation": "IGF2 marker is included as a muscle/performance/recovery context item. The evidence does not establish whether this marker improves or worsens exercise performance or recovery. It cannot determine ability or medical clearance; base training decisions on measured performance, symptoms, and clinician guidance.",
       "do_not_claim": [
         "athletic destiny claim",
         "medical diagnosis",
@@ -999,11 +991,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1805086",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1805086; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1012,9 +1004,9 @@
       "gene": "IGF1/IGF1R",
       "variant_name": "IGF pathway panel",
       "effect_allele": "study_reported_allele",
-      "impact": "Growth and hypertrophy signaling context",
+      "impact": "IGF pathway panel — no allele-specific training direction scored",
       "evidence_tier": "A_rare_high_effect_when_confirmed",
-      "interpretation": "IGF pathway panel is included as a muscle/performance/recovery context item. It should modify training hypotheses, not determine ability or medical clearance.",
+      "interpretation": "This is a multi-marker pathway panel, not a scored single allele. It does not establish whether a person will have more or less muscle growth, strength, or hypertrophy; training, nutrition, health, and clinical context determine those outcomes.",
       "do_not_claim": [
         "athletic destiny claim",
         "medical diagnosis",
@@ -1032,12 +1024,12 @@
       "variant_type": "gene_panel",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         },
         {
           "name": "GeneReviews",
@@ -1056,7 +1048,7 @@
       "effect_allele": "study_reported_allele",
       "impact": "Myostatin pathway context, not a double-muscle claim",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "Myostatin regulatory marker is included as a muscle/performance/recovery context item. It should modify training hypotheses, not determine ability or medical clearance.",
+      "interpretation": "Myostatin regulatory marker is included as a muscle/performance/recovery context item. The evidence does not establish whether this marker improves or worsens exercise performance or recovery. It cannot determine ability or medical clearance; base training decisions on measured performance, symptoms, and clinician guidance.",
       "do_not_claim": [
         "athletic destiny claim",
         "medical diagnosis",
@@ -1075,11 +1067,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs28497577",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs28497577; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1090,7 +1082,7 @@
       "effect_allele": "study_reported_allele",
       "impact": "Rare high-effect muscle hypertrophy variants requiring sequencing",
       "evidence_tier": "A_rare_high_effect_when_confirmed",
-      "interpretation": "Myostatin rare variant panel is included as a muscle/performance/recovery context item. It should modify training hypotheses, not determine ability or medical clearance.",
+      "interpretation": "This panel is not scored from consumer SNP data. Rare MSTN findings require sequencing and clinical confirmation; this pack does not predict strength, muscle growth, or medical clearance.",
       "do_not_claim": [
         "athletic destiny claim",
         "medical diagnosis",
@@ -1109,11 +1101,11 @@
       "sources": [
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=MSTN%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to the MSTN gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         },
         {
           "name": "GeneReviews",
@@ -1132,7 +1124,7 @@
       "effect_allele": "study_reported_allele",
       "impact": "Phosphocreatine shuttle and performance context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "Creatine kinase muscle marker is included as a muscle/performance/recovery context item. It should modify training hypotheses, not determine ability or medical clearance.",
+      "interpretation": "Creatine kinase muscle marker is included as a muscle/performance/recovery context item. The evidence does not establish whether this marker improves or worsens exercise performance or recovery. It cannot determine ability or medical clearance; base training decisions on measured performance, symptoms, and clinician guidance.",
       "do_not_claim": [
         "athletic destiny claim",
         "medical diagnosis",
@@ -1151,11 +1143,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs8111989",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs8111989; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1166,7 +1158,7 @@
       "effect_allele": "study_reported_allele",
       "impact": "Hypoxia adaptation and anaerobic response context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "Pro582Ser hypoxia marker is included as a muscle/performance/recovery context item. It should modify training hypotheses, not determine ability or medical clearance.",
+      "interpretation": "Pro582Ser hypoxia marker is included as a muscle/performance/recovery context item. The evidence does not establish whether this marker improves or worsens exercise performance or recovery. It cannot determine ability or medical clearance; base training decisions on measured performance, symptoms, and clinician guidance.",
       "do_not_claim": [
         "athletic destiny claim",
         "medical diagnosis",
@@ -1185,11 +1177,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs11549465",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs11549465; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1198,9 +1190,9 @@
       "gene": "NOS3",
       "variant_name": "NOS3 nitric oxide context panel",
       "effect_allele": "study_reported_allele",
-      "impact": "Blood-flow and endurance context",
+      "impact": "NOS3 cross-reference panel — no additional allele direction scored",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "NOS3 nitric oxide context panel is included as a muscle/performance/recovery context item. It should modify training hypotheses, not determine ability or medical clearance.",
+      "interpretation": "This is a pathway cross-reference, not an independent scored allele. It adds no personal direction or prediction for endurance, blood flow, or recovery.",
       "do_not_claim": [
         "athletic destiny claim",
         "medical diagnosis",
@@ -1218,12 +1210,12 @@
       "variant_type": "snp",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -1234,7 +1226,7 @@
       "effect_allele": "study_reported_allele",
       "impact": "Mitochondrial uncoupling and energy metabolism context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "UCP2 energy efficiency marker is included as a muscle/performance/recovery context item. It should modify training hypotheses, not determine ability or medical clearance.",
+      "interpretation": "UCP2 energy efficiency marker is included as a muscle/performance/recovery context item. The evidence does not establish whether this marker improves or worsens exercise performance or recovery. It cannot determine ability or medical clearance; base training decisions on measured performance, symptoms, and clinician guidance.",
       "do_not_claim": [
         "athletic destiny claim",
         "medical diagnosis",
@@ -1253,11 +1245,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2073711",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2073711; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1268,7 +1260,7 @@
       "effect_allele": "study_reported_allele",
       "impact": "Thermogenesis and energy expenditure context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "UCP1 promoter thermogenesis marker is included as a muscle/performance/recovery context item. It should modify training hypotheses, not determine ability or medical clearance.",
+      "interpretation": "UCP1 promoter thermogenesis marker is included as a muscle/performance/recovery context item. The evidence does not establish whether this marker improves or worsens exercise performance or recovery. It cannot determine ability or medical clearance; base training decisions on measured performance, symptoms, and clinician guidance.",
       "do_not_claim": [
         "athletic destiny claim",
         "medical diagnosis",
@@ -1287,11 +1279,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800592",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800592; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1300,9 +1292,9 @@
       "gene": "PPARGC1B",
       "variant_name": "PGC-1 beta context marker",
       "effect_allele": "study_reported_allele",
-      "impact": "Mitochondrial metabolism context",
+      "impact": "PGC-1 beta training response — allele direction unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "PGC-1 beta context marker is included as a muscle/performance/recovery context item. It should modify training hypotheses, not determine ability or medical clearance.",
+      "interpretation": "This PGC-1 beta marker has been studied in muscle and training-response research, but this pack does not establish whether the counted allele improves or reduces performance, recovery, or adaptation. It does not determine ability or medical clearance.",
       "do_not_claim": [
         "athletic destiny claim",
         "medical diagnosis",
@@ -1321,11 +1313,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs8192673",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs8192673; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1334,9 +1326,9 @@
       "gene": "ADRB2",
       "variant_name": "ADRB2 haplotype context marker",
       "effect_allele": "study_reported_allele",
-      "impact": "Adrenergic exercise response context",
+      "impact": "ADRB2 haplotype component — training response direction unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "ADRB2 haplotype context marker is included as a muscle/performance/recovery context item. It should modify training hypotheses, not determine ability or medical clearance.",
+      "interpretation": "This ADRB2 haplotype component has been studied in exercise-response research, but this pack does not establish whether the counted allele improves or reduces performance or recovery. It does not determine ability, injury risk, or medical clearance.",
       "do_not_claim": [
         "athletic destiny claim",
         "medical diagnosis",
@@ -1355,11 +1347,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1042719",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1042719; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1370,7 +1362,7 @@
       "effect_allele": "study_reported_allele",
       "impact": "Hypoxic/anaerobic adaptation context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "HIF1A oxygen-response context is included as a muscle/performance/recovery context item. It should modify training hypotheses, not determine ability or medical clearance.",
+      "interpretation": "HIF1A oxygen-response context is included as a muscle/performance/recovery context item. The evidence does not establish whether this marker improves or worsens exercise performance or recovery. It cannot determine ability or medical clearance; base training decisions on measured performance, symptoms, and clinician guidance.",
       "do_not_claim": [
         "athletic destiny claim",
         "medical diagnosis",
@@ -1389,11 +1381,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs11549467",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs11549467; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1404,7 +1396,7 @@
       "effect_allele": "study_reported_allele",
       "impact": "Bone/muscle vitamin D receptor context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "TaqI VDR context marker is included as a muscle/performance/recovery context item. It should modify training hypotheses, not determine ability or medical clearance.",
+      "interpretation": "TaqI VDR context marker is included as a muscle/performance/recovery context item. The evidence does not establish whether this marker improves or worsens exercise performance or recovery. It cannot determine ability or medical clearance; base training decisions on measured performance, symptoms, and clinician guidance.",
       "do_not_claim": [
         "athletic destiny claim",
         "medical diagnosis",
@@ -1423,11 +1415,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs731236",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs731236; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1438,7 +1430,7 @@
       "effect_allele": "study_reported_allele",
       "impact": "Vitamin D receptor muscle/bone context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "BsmI VDR context marker is included as a muscle/performance/recovery context item. It should modify training hypotheses, not determine ability or medical clearance.",
+      "interpretation": "BsmI VDR context marker is included as a muscle/performance/recovery context item. The evidence does not establish whether this marker improves or worsens exercise performance or recovery. It cannot determine ability or medical clearance; base training decisions on measured performance, symptoms, and clinician guidance.",
       "do_not_claim": [
         "athletic destiny claim",
         "medical diagnosis",
@@ -1457,11 +1449,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1544410",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1544410; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1472,7 +1464,7 @@
       "effect_allele": "study_reported_allele",
       "impact": "Cytokine response context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL6 promoter -572 marker is included as a muscle/performance/recovery context item. It should modify training hypotheses, not determine ability or medical clearance.",
+      "interpretation": "IL6 promoter -572 marker is included as a muscle/performance/recovery context item. The evidence does not establish whether this marker improves or worsens exercise performance or recovery. It cannot determine ability or medical clearance; base training decisions on measured performance, symptoms, and clinician guidance.",
       "do_not_claim": [
         "athletic destiny claim",
         "medical diagnosis",
@@ -1491,11 +1483,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800796",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800796; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1506,7 +1498,7 @@
       "effect_allele": "study_reported_allele",
       "impact": "Inflammation/recovery context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "TNF -238 marker is included as a muscle/performance/recovery context item. It should modify training hypotheses, not determine ability or medical clearance.",
+      "interpretation": "TNF -238 marker is included as a muscle/performance/recovery context item. The evidence does not establish whether this marker improves or worsens exercise performance or recovery. It cannot determine ability or medical clearance; base training decisions on measured performance, symptoms, and clinician guidance.",
       "do_not_claim": [
         "athletic destiny claim",
         "medical diagnosis",
@@ -1525,11 +1517,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs361525",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs361525; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1540,7 +1532,7 @@
       "effect_allele": "study_reported_allele",
       "impact": "Recovery/inflammation lipid context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "PUFA inflammatory lipid mediator marker is included as a muscle/performance/recovery context item. It should modify training hypotheses, not determine ability or medical clearance.",
+      "interpretation": "PUFA inflammatory lipid mediator marker is included as a muscle/performance/recovery context item. The evidence does not establish whether this marker improves or worsens exercise performance or recovery. It cannot determine ability or medical clearance; base training decisions on measured performance, symptoms, and clinician guidance.",
       "do_not_claim": [
         "athletic destiny claim",
         "medical diagnosis",
@@ -1559,11 +1551,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs174537",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs174537; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1574,7 +1566,7 @@
       "effect_allele": "study_reported_allele",
       "impact": "Smoking/nicotine confounding context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "Nicotine/endurance confounder marker is included as a muscle/performance/recovery context item. It should modify training hypotheses, not determine ability or medical clearance.",
+      "interpretation": "Nicotine/endurance confounder marker is included as a muscle/performance/recovery context item. The evidence does not establish whether this marker improves or worsens exercise performance or recovery. It cannot determine ability or medical clearance; base training decisions on measured performance, symptoms, and clinician guidance.",
       "do_not_claim": [
         "athletic destiny claim",
         "medical diagnosis",
@@ -1593,11 +1585,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1051730",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1051730; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1606,9 +1598,9 @@
       "gene": "PNPLA3",
       "variant_name": "Fatty liver exercise-metabolic context",
       "effect_allele": "study_reported_allele",
-      "impact": "Hepatic fat modifier relevant to training metabolism",
+      "impact": "PNPLA3 G is associated with higher liver fat; it does not predict training ability or liver-disease risk.",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "Fatty liver exercise-metabolic context is included as a muscle/performance/recovery context item. It should modify training hypotheses, not determine ability or medical clearance.",
+      "interpretation": "Fatty liver exercise-metabolic context is included as a muscle/performance/recovery context item. The evidence does not establish whether this marker improves or worsens exercise performance or recovery. It cannot determine ability or medical clearance; base training decisions on measured performance, symptoms, and clinician guidance.; The G allele is associated with higher liver fat; liver-fat differences are not the same as a diagnosis or probability of liver disease.",
       "do_not_claim": [
         "athletic destiny claim",
         "medical diagnosis",
@@ -1627,11 +1619,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs738409",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs738409; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1642,7 +1634,7 @@
       "effect_allele": "N/A",
       "impact": "Creatine/phosphocreatine performance-response context",
       "evidence_tier": "C_research_only",
-      "interpretation": "Creatine response is influenced by muscle mass, diet, training, baseline creatine intake, and transporter biology. Do not predict response from one SNP.",
+      "interpretation": "This panel does not calculate a personal creatine-response score. Diet, training, baseline creatine intake, muscle mass, and transporter biology are relevant when interpreting response; one SNP does not establish greater or lesser benefit.",
       "do_not_claim": [
         "creatine responder status certainty"
       ],
@@ -1657,12 +1649,12 @@
       "variant_type": "polygenic_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -1689,12 +1681,12 @@
       "variant_type": "polygenic_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -1721,12 +1713,12 @@
       "variant_type": "gene_panel",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         },
         {
           "name": "GeneReviews",

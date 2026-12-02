@@ -35,9 +35,20 @@
     {
       "id": "muscle_performance_recovery",
       "label": "Strength & muscle recovery",
-      "section_keywords": ["muscle", "performance", "hypertrophy", "recovery"],
+      "section_keywords": [
+        "muscle",
+        "performance",
+        "hypertrophy",
+        "recovery"
+      ],
       "context_ids": [],
-      "personal_context_keywords": ["exercise intolerance", "recurrent injury", "muscle cramp", "dark urine", "severe muscle pain"],
+      "personal_context_keywords": [
+        "exercise intolerance",
+        "recurrent injury",
+        "muscle cramp",
+        "dark urine",
+        "severe muscle pain"
+      ],
       "context": "ACTN3, recovery, mitochondrial, creatine, and myopathy-related markers",
       "simple_favor": [
         "Progressive overload with recovery days",
@@ -75,9 +86,21 @@
         "connective_tissue",
         "bone_growth_mineral_density"
       ],
-      "section_keywords": ["connective", "musculoskeletal", "bone", "skeletal"],
+      "section_keywords": [
+        "connective",
+        "musculoskeletal",
+        "bone",
+        "skeletal"
+      ],
       "context_ids": [],
-      "personal_context_keywords": ["joint instability", "hypermobility", "recurrent injury", "fracture history", "tendon pain", "ligament injury"],
+      "personal_context_keywords": [
+        "joint instability",
+        "hypermobility",
+        "recurrent injury",
+        "fracture history",
+        "tendon pain",
+        "ligament injury"
+      ],
       "context": "Collagen, ligament, tendon, hypermobility, and bone-density context",
       "simple_favor": [
         "Technique-first resistance training with low-impact conditioning as tolerated",
@@ -110,9 +133,22 @@
     {
       "id": "cardiovascular",
       "label": "Cardiovascular conditioning",
-      "section_keywords": ["cardiovascular", "lipid", "blood pressure", "vascular"],
+      "section_keywords": [
+        "cardiovascular",
+        "lipid",
+        "blood pressure",
+        "vascular"
+      ],
       "context_ids": [],
-      "personal_context_keywords": ["chest pain", "palpitations", "fainting", "blood pressure", "arrhythmia", "heart disease", "cardiac"],
+      "personal_context_keywords": [
+        "chest pain",
+        "palpitations",
+        "fainting",
+        "blood pressure",
+        "arrhythmia",
+        "heart disease",
+        "cardiac"
+      ],
       "context": "Blood-pressure, lipid, thrombosis, arrhythmia, and vascular context",
       "simple_favor": [
         "Build an aerobic base and resistance routine gradually from current capacity",
@@ -144,9 +180,26 @@
     {
       "id": "metabolic",
       "label": "Glucose & metabolic conditioning",
-      "section_keywords": ["metabolic", "glucose", "insulin", "diabetes", "weight", "triglyceride", "fatty liver"],
+      "section_keywords": [
+        "metabolic",
+        "glucose",
+        "insulin",
+        "diabetes",
+        "weight",
+        "triglyceride",
+        "fatty liver"
+      ],
       "context_ids": [],
-      "personal_context_keywords": ["a1c", "hba1c", "fasting glucose", "insulin", "diabetes", "triglyceride", "fatty liver", "eating disorder"],
+      "personal_context_keywords": [
+        "a1c",
+        "hba1c",
+        "fasting glucose",
+        "insulin",
+        "diabetes",
+        "triglyceride",
+        "fatty liver",
+        "eating disorder"
+      ],
       "context": "Glucose, insulin, lipid, body-composition, and fatty-liver context",
       "simple_favor": [
         "Pair regular aerobic movement with progressive resistance training",
@@ -183,9 +236,23 @@
         "sleep",
         "allergy_atopy_mast_cell"
       ],
-      "section_keywords": ["respiratory", "airway", "oxygenation", "lung"],
+      "section_keywords": [
+        "respiratory",
+        "airway",
+        "oxygenation",
+        "lung"
+      ],
       "context_ids": [],
-      "personal_context_keywords": ["wheeze", "wheezing", "asthma", "shortness of breath", "breathlessness", "low oxygen", "sleep apnea", "snoring"],
+      "personal_context_keywords": [
+        "wheeze",
+        "wheezing",
+        "asthma",
+        "shortness of breath",
+        "breathlessness",
+        "low oxygen",
+        "sleep apnea",
+        "snoring"
+      ],
       "context": "Asthma, airway, lung-function, oxygenation, and sleep-apnea context",
       "simple_favor": [
         "Use symptom- and environment-aware conditioning with an appropriate warm-up",
@@ -220,9 +287,21 @@
       "relevant_pack_signals": [
         "sleep"
       ],
-      "section_keywords": ["sleep", "circadian", "fatigue", "recovery"],
+      "section_keywords": [
+        "sleep",
+        "circadian",
+        "fatigue",
+        "recovery"
+      ],
       "context_ids": [],
-      "personal_context_keywords": ["insomnia", "sleep apnea", "snoring", "daytime sleepiness", "fatigue", "shift work"],
+      "personal_context_keywords": [
+        "insomnia",
+        "sleep apnea",
+        "snoring",
+        "daytime sleepiness",
+        "fatigue",
+        "shift work"
+      ],
       "context": "Sleep opportunity, alertness, circadian timing, and recovery context",
       "simple_favor": [
         "Anchor a consistent wake time and protect a realistic sleep opportunity",
@@ -255,9 +334,27 @@
       "relevant_pack_signals": [
         "kidney_fluid_electrolytes"
       ],
-      "section_keywords": ["kidney", "fluid", "electrolyte", "stone", "gout", "urate", "creatinine", "egfr"],
+      "section_keywords": [
+        "kidney",
+        "fluid",
+        "electrolyte",
+        "stone",
+        "gout",
+        "urate",
+        "creatinine",
+        "egfr"
+      ],
       "context_ids": [],
-      "personal_context_keywords": ["kidney disease", "kidney stone", "gout", "creatinine", "egfr", "electrolyte", "dark urine", "dehydration"],
+      "personal_context_keywords": [
+        "kidney disease",
+        "kidney stone",
+        "gout",
+        "creatinine",
+        "egfr",
+        "electrolyte",
+        "dark urine",
+        "dehydration"
+      ],
       "context": "Hydration, kidney-function, urate, stone, and electrolyte context",
       "simple_favor": [
         "Match hydration and conditioning to kidney function, climate, medications, and training load",
@@ -290,9 +387,22 @@
       "relevant_pack_signals": [
         "pain_migraine_sensory"
       ],
-      "section_keywords": ["pain", "migraine", "headache", "sensory", "neuropath"],
+      "section_keywords": [
+        "pain",
+        "migraine",
+        "headache",
+        "sensory",
+        "neuropath"
+      ],
       "context_ids": [],
-      "personal_context_keywords": ["migraine", "headache", "neurologic", "neuropathy", "chronic pain", "pain"],
+      "personal_context_keywords": [
+        "migraine",
+        "headache",
+        "neurologic",
+        "neuropathy",
+        "chronic pain",
+        "pain"
+      ],
       "context": "Migraine, pain, sensory-trigger, and symptom-paced activity context",
       "simple_favor": [
         "Use graded activity with a symptom and trigger log instead of all-or-nothing training",
@@ -337,9 +447,23 @@
         "respiratory_airway",
         "longevity_aging_resilience"
       ],
-      "section_keywords": ["inflamm", "cytokine", "crp", "oxidative", "redox", "immune activation"],
+      "section_keywords": [
+        "inflamm",
+        "cytokine",
+        "crp",
+        "oxidative",
+        "redox",
+        "immune activation"
+      ],
       "context_ids": [],
-      "personal_context_keywords": ["inflammation", "elevated crp", "high crp", "flare", "joint swelling", "autoimmune"],
+      "personal_context_keywords": [
+        "inflammation",
+        "elevated crp",
+        "high crp",
+        "flare",
+        "joint swelling",
+        "autoimmune"
+      ],
       "context": "Cytokine, CRP, immune, oxidative, and recovery context",
       "simple_favor": [
         "Protect a regular sleep opportunity and use recovery days",
@@ -370,7 +494,13 @@
     {
       "id": "hormones_reproductive",
       "label": "Cycle-aware training & recovery",
-      "section_keywords": ["menstrual", "hormone", "reproductive", "pmdd", "ovarian"],
+      "section_keywords": [
+        "menstrual",
+        "hormone",
+        "reproductive",
+        "pmdd",
+        "ovarian"
+      ],
       "context_ids": [
         "menstrual_cycle",
         "cycle_linked_pain_headache",
@@ -384,7 +514,23 @@
         "pregnancy_postpartum",
         "preconception_fertility"
       ],
-      "personal_context_keywords": ["menstrual", "cycle", "pms", "pmdd", "pelvic", "bleeding", "pregnancy", "postpartum", "lactation", "menopause", "hormone", "contracept", "birth control", "testosterone", "androgen"],
+      "personal_context_keywords": [
+        "menstrual",
+        "cycle",
+        "pms",
+        "pmdd",
+        "pelvic",
+        "bleeding",
+        "pregnancy",
+        "postpartum",
+        "lactation",
+        "menopause",
+        "hormone",
+        "contracept",
+        "birth control",
+        "testosterone",
+        "androgen"
+      ],
       "context": "Cycle timing, contraception, menopause, pregnancy/postpartum, and hormone-therapy context",
       "simple_favor": [
         "Adjust training load, sleep, hydration, and recovery to observed symptoms and cycle or life-stage context",
@@ -416,7 +562,6 @@
   ],
   "sources": [
     "aha_physical_activity_warning_signs",
-    "cdc_activity_stop_signs",
     "cdc_prediabetes_lifestyle"
   ]
 }

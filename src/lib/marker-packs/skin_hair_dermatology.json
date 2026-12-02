@@ -33,20 +33,20 @@
       "variant_type": "guardrail",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         },
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         },
         {
           "name": "FDA: Allergens in Cosmetics",
@@ -95,9 +95,9 @@
       "gene": "MC1R",
       "variant_name": "R151C red-hair/fair-skin variant",
       "effect_allele": "T",
-      "impact": "Pigmentation, UV sensitivity, melanoma-context marker",
+      "impact": "MC1R R151C — reduced signaling and reduced tanning association",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "MC1R variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "In this strand representation, rs1805007 T encodes MC1R Arg151Cys, a reduced-function variant associated with red-hair/fair-skin traits and poorer tanning in some populations. UV-sensitivity and melanoma associations depend on phenotype and other variants; this SNP does not diagnose melanoma or predict an individual outcome.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -123,11 +123,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1805007",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1805007; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -138,7 +138,7 @@
       "effect_allele": "T",
       "impact": "Pigmentation and UV sensitivity context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "MC1R variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -163,11 +163,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1805008",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1805008; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -176,9 +176,9 @@
       "gene": "MC1R",
       "variant_name": "D294H pigmentation variant",
       "effect_allele": "C",
-      "impact": "Pigmentation and UV sensitivity context",
+      "impact": "D294H associated with red hair/fair skin and higher melanoma odds",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "MC1R variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "MC1R rs1805009 C encodes D294H and is associated with red hair and fair skin. A meta-analysis also found higher melanoma odds for D294H, but the association is probabilistic and does not predict an individual cancer outcome. UV exposure and observed skin phenotype remain important; direction for unrelated scalp or hair-health conditions is not established.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -205,11 +205,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1805009",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1805009; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -220,7 +220,7 @@
       "effect_allele": "A",
       "impact": "Pigmentation context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "MC1R variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -245,11 +245,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2228479",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2228479; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -260,7 +260,7 @@
       "effect_allele": "A",
       "impact": "Pigmentation context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "MC1R variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -285,11 +285,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs885479",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs885479; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -300,7 +300,7 @@
       "effect_allele": "A",
       "impact": "Skin pigmentation / sun response context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "SLC24A5 variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -325,11 +325,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1426654",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1426654; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -338,9 +338,9 @@
       "gene": "SLC45A2",
       "variant_name": "L374F pigmentation marker",
       "effect_allele": "C",
-      "impact": "Pigmentation and melanoma-context marker",
+      "impact": "SLC45A2 C — darker-pigmentation association relative to G in some populations",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "SLC45A2 variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "At rs16891982, forward C encodes SLC45A2 Phe374; G encodes Leu374 and is associated with lighter pigmentation in many European-ancestry and some admixed cohorts. Pigmentation varies across ancestry and many loci; this marker does not predict hair/scalp health or melanoma.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -367,11 +367,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs16891982",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs16891982; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -382,7 +382,7 @@
       "effect_allele": "G",
       "impact": "Pigmentation and iris/skin color context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "HERC2/OCA2 variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -407,11 +407,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs12913832",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs12913832; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -422,7 +422,7 @@
       "effect_allele": "T",
       "impact": "Pigmentation context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "HERC2/OCA2 variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -447,11 +447,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1129038",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1129038; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -462,7 +462,7 @@
       "effect_allele": "T",
       "impact": "Pigmentation association; uncertain hair-greying association",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "IRF4 rs12203592-T is strongly associated with pigmentation traits in some ancestry groups. One admixed Latin American study also associated T with hair greying, but follow-up findings were inconsistent and common variants explain little of greying variation. Do not infer hair colour, the age greying begins, or a hair-health problem from this marker.",
+      "interpretation": "In studied European-ancestry populations, IRF4 rs12203592-T is associated with lighter skin, reduced tanning, greater freckling, and darker (often brown rather than blond) hair. Hair-greying findings are inconsistent, so no greying direction is assigned. These are small population trait associations, not measurements of an individual’s pigmentation or hair health.",
       "do_not_claim": [
         "hair-loss diagnosis or certainty",
         "a personal hair-loss, thickness, density, texture, or greying prediction",
@@ -520,7 +520,7 @@
       "effect_allele": "A",
       "impact": "Pigmentation/melanocortin pathway context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "ASIP variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -545,11 +545,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs6059655",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs6059655; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -560,7 +560,7 @@
       "effect_allele": "A",
       "impact": "Melanin synthesis context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TYR variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -585,11 +585,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1042602",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1042602; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -600,7 +600,7 @@
       "effect_allele": "A",
       "impact": "Pigmentation context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TYR variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -625,11 +625,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1393350",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1393350; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -640,7 +640,7 @@
       "effect_allele": "A",
       "impact": "Melanin synthesis and pigmentation context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "TYR variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -665,11 +665,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1126809",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1126809; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -680,7 +680,7 @@
       "effect_allele": "A",
       "impact": "Pigmentation/eye color context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "OCA2 variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -705,11 +705,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800407",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800407; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -720,7 +720,7 @@
       "effect_allele": "A",
       "impact": "Psoriasis/Th17 immune context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "IL23R variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -745,11 +745,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs11209026",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs11209026; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -760,7 +760,7 @@
       "effect_allele": "T",
       "impact": "Psoriasis HLA-C locus context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "HLA-C variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -785,11 +785,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs12191877",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs12191877; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -800,7 +800,7 @@
       "effect_allele": "G",
       "impact": "Th17 skin/gut inflammation context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "IL23R variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -825,11 +825,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4085613",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4085613; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -840,7 +840,7 @@
       "effect_allele": "A",
       "impact": "NF-kB skin inflammation context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TNIP1 variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -865,11 +865,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs17728338",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs17728338; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -880,7 +880,7 @@
       "effect_allele": "G",
       "impact": "Inflammatory regulation context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TNFAIP3 variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -905,11 +905,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs610604",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs610604; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -920,7 +920,7 @@
       "effect_allele": "T",
       "impact": "Eczema/allergic skin inflammation context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL4R variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -945,11 +945,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs61816761",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs61816761; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -960,7 +960,7 @@
       "effect_allele": "A",
       "impact": "Th2 skin inflammation context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "IL13 variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -985,11 +985,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs20541",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs20541; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1000,7 +1000,7 @@
       "effect_allele": "A",
       "impact": "Hormone-inflammatory overlap context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "WNT4 variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -1025,11 +1025,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs7521902",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs7521902; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1040,7 +1040,7 @@
       "effect_allele": "T",
       "impact": "Collagen matrix and skin aging/scarring context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "COL1A1 variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -1065,11 +1065,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800012",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800012; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1080,7 +1080,7 @@
       "effect_allele": "T",
       "impact": "Matrix remodeling / scar and inflammation context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "MMP9 variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -1105,11 +1105,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs3918242",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs3918242; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1120,7 +1120,7 @@
       "effect_allele": "A",
       "impact": "Matrix remodeling context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "MMP3 variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -1138,11 +1138,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs3025058",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs3025058; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1153,7 +1153,7 @@
       "effect_allele": "G",
       "impact": "Inflammatory skin flare context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "IL6 variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -1180,11 +1180,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800795",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800795; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1195,7 +1195,7 @@
       "effect_allele": "A",
       "impact": "Inflammatory skin flare context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "TNF variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -1220,11 +1220,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1800629",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1800629; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1235,7 +1235,7 @@
       "effect_allele": "A",
       "impact": "Vitamin D skin/immune context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "VDR variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -1260,11 +1260,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs11568818",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs11568818; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1275,7 +1275,7 @@
       "effect_allele": "T",
       "impact": "Vitamin D receptor skin/immune context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "VDR variation is included as skin/hair/dermatology context. Use with phenotype, dermatology exam, and exposure history.",
+      "interpretation": "Allele-specific direction unresolved for a skin, hair, or scalp outcome: This pack does not establish whether the counted allele changes pigmentation, UV response, hair/scalp traits, or inflammatory skin-disease risk in either direction. This cross-reference is research context, not a personal risk estimate. Observed traits, dermatology exam, exposure history, and family history are more useful.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -1300,11 +1300,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2228570",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2228570; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1315,7 +1315,7 @@
       "effect_allele": "G",
       "impact": "Limited population association with androgenetic alopecia",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "A small candidate-gene meta-analysis reported an association between rs6152-G and androgenetic alopecia, especially in white populations, but the broader AR literature has been controversial. This is one population association, not a prediction of hair loss, androgen sensitivity, or treatment response.",
+      "interpretation": "A small meta-analysis associated the androgen-receptor rs6152 G allele with higher androgenetic-alopecia odds, especially in white populations. The older candidate-gene evidence is controversial and does not provide a validated prediction of an individual’s hair loss.",
       "do_not_claim": [
         "hair-loss diagnosis or certainty",
         "a personal hair-loss, thickness, density, texture, or greying prediction",
@@ -1363,9 +1363,9 @@
       "gene": "FADS2",
       "variant_name": "Acne susceptibility GWAS locus",
       "effect_allele": "C",
-      "impact": "Small-effect acne susceptibility research",
+      "impact": "FADS2 C — slightly higher acne odds in a European-ancestry meta-analysis",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "A 2024 meta-analysis reported a small group-level association between the C allele at rs174594 and acne vulgaris (odds ratio 1.08). This one marker does not predict whether a person will develop acne, its severity, or how they will respond to makeup, skincare, diet, alcohol, or treatment.",
+      "interpretation": "The FADS2 rs174594 C allele was associated with slightly higher acne odds in a meta-analysis of European-ancestry cohorts. This is a small group-level association, not a prediction of whether a person will develop acne, its severity, or treatment response.",
       "do_not_claim": [
         "acne diagnosis",
         "acne severity prediction",
@@ -1422,7 +1422,7 @@
       "effect_allele": "T",
       "impact": "Population research association at an X-linked hair-loss locus",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "The Xq12 AR/EDA2R region has been associated with androgenetic hair loss in population studies. rs1385699-T tags context-dependent research at this locus; linkage, allele frequency, and studied populations differ. A match does not identify sex, anatomy, hormone state, hair-loss type, or an individual outcome.",
+      "interpretation": "The Xq12 AR/EDA2R region has been associated with androgenetic hair loss in population studies, but rs1385699 T is only a locus tag and this pack does not establish whether T raises or lowers hair-loss likelihood. This is not an individual diagnosis or prediction and does not infer sex, anatomy, or hormone levels.",
       "do_not_claim": [
         "hair-loss diagnosis or certainty",
         "a personal hair-loss, thickness, density, texture, or greying prediction",
@@ -1480,7 +1480,7 @@
       "effect_allele": "A",
       "impact": "Replicated population association with pattern hair loss",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "The A allele at rs1160312 was associated with androgenetic alopecia in a European discovery study of men and replicated in three independent cohorts. Hair loss remains highly polygenic and has many non-genetic causes; this single locus is not a personal risk estimate or diagnosis.",
+      "interpretation": "The A allele at rs1160312 was associated with higher androgenetic-alopecia odds in European discovery and replication cohorts of men. This is a male-cohort population association; it is not a personal risk estimate, does not apply as a female hair-loss prediction, and does not select treatment. Hair loss remains highly polygenic and has many non-genetic causes.",
       "do_not_claim": [
         "hair-loss diagnosis or certainty",
         "a personal hair-loss, thickness, density, texture, or greying prediction",
@@ -1537,9 +1537,9 @@
       "gene": "WNT10A",
       "variant_name": "WNT10A androgenetic-alopecia association",
       "effect_allele": "T",
-      "impact": "Population research association with pattern hair loss",
+      "impact": "Hair-loss risk direction unresolved; population research only",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "WNT10A rs7349332-T has been reported in androgenetic-alopecia studies. The same multi-allelic site has separate hair-shape research with a different associated allele; these traits must not be conflated. Neither association predicts an individual hair-loss pattern or treatment response.",
+      "interpretation": "WNT10A rs7349332-T has been reported in androgenetic-alopecia research, while hair-shape findings at this multi-allelic site involve a different allele. For the hair-loss association, the evidence reviewed here does not establish whether T raises or lowers risk; this result does not predict an individual hair-loss pattern or treatment response.",
       "do_not_claim": [
         "hair-loss diagnosis or certainty",
         "a personal hair-loss, thickness, density, texture, or greying prediction",
@@ -1597,7 +1597,7 @@
       "effect_allele": "ANY_CONFIRMED_LOF",
       "impact": "Atopic dermatitis and barrier dysfunction context",
       "evidence_tier": "A_rare_high_effect_when_confirmed",
-      "interpretation": "FLG loss-of-function variants can strongly affect skin barrier and eczema risk, but consumer SNPs do not comprehensively test FLG.",
+      "interpretation": "FLG loss-of-function reduces filaggrin and skin-barrier function and can increase atopic dermatitis risk. Consumer SNPs do not comprehensively test FLG and cannot rule out a loss-of-function variant; this panel is not an eczema diagnosis.",
       "do_not_claim": [
         "eczema diagnosis"
       ],
@@ -1613,11 +1613,11 @@
       "sources": [
         {
           "name": "NCBI ClinVar",
-          "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=FLG%5Bgene%5D",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date. ClinVar lookup scoped to the FLG gene; inspect the exact variant and condition-specific submissions, review status, inheritance, and confirmation needs."
         },
         {
           "name": "GeneReviews",
@@ -1652,20 +1652,12 @@
       "variant_type": "gene_panel",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
-        },
-        {
-          "name": "ClinGen Gene-Disease Validity and Actionability",
-          "url": "https://clinicalgenome.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Clinical gene curation resource",
-          "conflict_of_interest": "NIH-funded clinical genetics resource; expert panel curation",
-          "notes": "Use for clinical gene-disease validity, actionability, and expert-panel interpretation frameworks."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         }
       ]
     },
@@ -1691,12 +1683,12 @@
       "variant_type": "polygenic_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -1707,7 +1699,7 @@
       "effect_allele": "T",
       "impact": "Population research signal at a balding-associated locus",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "In an admixed Latin American GWAS, rs2814331-T was associated with a measured balding trait. The pooled effect estimate was not a simple risk-increasing direction, the locus has no established hair mechanism, and the result needs replication. This is not a prediction of balding or a treatment marker.",
+      "interpretation": "In an admixed Latin American GWAS, rs2814331 T was associated with a measured balding trait, but the study did not establish a simple risk-increasing direction for this allele. This locus cannot predict an individual hair-loss pattern or scalp health.",
       "do_not_claim": [
         "hair-loss diagnosis or certainty",
         "a personal hair-loss, thickness, density, texture, or greying prediction",
@@ -1756,7 +1748,7 @@
       "effect_allele": "T",
       "impact": "Hair-shaft shape association; not a disease marker",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TCHH rs11803731-T is associated with scalp hair-shape variation, including straighter-hair morphology in European-ancestry studies. The association is ancestry-dependent and describes a population trend, not an individual curl pattern, shaft diameter, density, loss, or care need.",
+      "interpretation": "TCHH rs11803731-T is associated with scalp hair-shape variation, including straighter-hair morphology in European-ancestry studies. The association is ancestry-dependent and describes a population trend, not an individual curl pattern, shaft diameter, density, loss, or care need; The T allele is associated with straighter scalp-hair morphology in European-ancestry studies; it does not predict hair density or health.",
       "do_not_claim": [
         "hair-loss diagnosis or certainty",
         "a personal hair-loss, thickness, density, texture, or greying prediction",

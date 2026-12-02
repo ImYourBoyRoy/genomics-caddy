@@ -27,20 +27,20 @@
       "variant_type": "guardrail",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         },
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     },
@@ -51,7 +51,7 @@
       "effect_allele": "T",
       "impact": "Migraine and cold-pain sensory context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TRPM8 is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -78,19 +78,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs10166942",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs10166942; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -101,7 +93,7 @@
       "effect_allele": "T",
       "impact": "Migraine susceptibility context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "LRP1 is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -128,19 +120,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs11172113",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs11172113; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -151,7 +135,7 @@
       "effect_allele": "C",
       "impact": "Migraine susceptibility context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "PRDM16 is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -178,19 +162,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2651899",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2651899; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -201,7 +177,7 @@
       "effect_allele": "G",
       "impact": "Migraine vascular context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "PHACTR1 is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -228,19 +204,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs9349379",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs9349379; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -251,7 +219,7 @@
       "effect_allele": "A",
       "impact": "Migraine/vascular signaling context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TGFBR2 is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -278,19 +246,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs6790925",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs6790925; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -301,7 +261,7 @@
       "effect_allele": "T",
       "impact": "Migraine susceptibility context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "C7orf10 is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -328,19 +288,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4379368",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4379368; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -351,7 +303,7 @@
       "effect_allele": "T",
       "impact": "Migraine context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "FHL5 is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -378,19 +330,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs13208321",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs13208321; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -401,7 +345,7 @@
       "effect_allele": "G",
       "impact": "Pain/reward/opioid response context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "OPRM1 is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -428,19 +372,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1799971",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1799971; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -451,7 +387,7 @@
       "effect_allele": "A",
       "impact": "Pain sensitivity and catecholamine clearance context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "COMT is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -478,19 +414,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4680",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4680; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -501,7 +429,7 @@
       "effect_allele": "G",
       "impact": "Pain/catecholamine context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "COMT is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -528,19 +456,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs6269",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs6269; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -551,7 +471,7 @@
       "effect_allele": "T",
       "impact": "Pain/catecholamine haplotype context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "COMT is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -578,19 +498,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4633",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4633; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -601,7 +513,7 @@
       "effect_allele": "C",
       "impact": "Pain/catecholamine context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "COMT is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -630,19 +542,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4818",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs4818; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -653,7 +557,7 @@
       "effect_allele": "A",
       "impact": "Pain, fear extinction and endocannabinoid tone context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "FAAH is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -680,19 +584,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs324420",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs324420; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -703,7 +599,7 @@
       "effect_allele": "T",
       "impact": "Pain/endocannabinoid context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "CNR1 is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -730,19 +626,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs806368",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs806368; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -753,7 +641,7 @@
       "effect_allele": "G",
       "impact": "Heat/pain sensitivity context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "TRPV1 is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -780,19 +668,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs222747",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs222747; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -803,7 +683,7 @@
       "effect_allele": "C",
       "impact": "Thermal pain context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "TRPV1 is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -830,19 +710,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs8065080",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs8065080; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -853,7 +725,7 @@
       "effect_allele": "A",
       "impact": "Pain sensitivity context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "SCN9A is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -880,19 +752,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs6746030",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs6746030; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -903,7 +767,7 @@
       "effect_allele": "T",
       "impact": "Pain sensory neuron context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "SCN10A is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -930,19 +794,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs41268673",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs41268673; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -953,7 +809,7 @@
       "effect_allele": "T",
       "impact": "Opioid analgesic response context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "CREB1 is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -980,19 +836,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2952768",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs2952768; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1001,9 +849,9 @@
       "gene": "MTHFR",
       "variant_name": "C677T migraine/folate context",
       "effect_allele": "T",
-      "impact": "Migraine with aura/folate context marker",
+      "impact": "MTHFR T — reduced enzyme activity; migraine direction unresolved",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "MTHFR is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "The MTHFR C677T T allele reduces enzyme activity, especially with two copies; low folate or related B-vitamin status can be accompanied by higher homocysteine. This does not establish whether the allele raises or lowers migraine or aura susceptibility; use symptoms and clinical history.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -1030,19 +878,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1801133",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1801133; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1053,7 +893,7 @@
       "effect_allele": "A",
       "impact": "Serotonin/migraine/sensory context",
       "evidence_tier": "D_research_only",
-      "interpretation": "HTR2A is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -1080,19 +920,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs6311",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs6311; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1103,7 +935,7 @@
       "effect_allele": "G",
       "impact": "Serotonin pain/anxiety context",
       "evidence_tier": "D_research_only",
-      "interpretation": "HTR1A is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -1130,19 +962,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs6295",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs6295; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1153,7 +977,7 @@
       "effect_allele": "T",
       "impact": "Migraine/pain signaling context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "GNB3 is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -1180,19 +1004,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs5443",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs5443; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1203,7 +1019,7 @@
       "effect_allele": "T",
       "impact": "Autonomic and pain/stress context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "DBH is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -1230,19 +1046,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1611115",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1611115; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1253,7 +1061,7 @@
       "effect_allele": "G",
       "impact": "Taste sensitivity context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TAS2R38 is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -1282,19 +1090,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs713598",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs713598; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1305,7 +1105,7 @@
       "effect_allele": "T",
       "impact": "Taste sensitivity context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TAS2R38 is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -1332,19 +1132,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1726866",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1726866; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1355,7 +1147,7 @@
       "effect_allele": "T",
       "impact": "Taste sensitivity context",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "TAS2R38 is included as pain/migraine/sensory context. Interpret with symptom pattern, triggers, medication response, and clinical history.",
+      "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
         "migraine diagnosis",
@@ -1382,19 +1174,11 @@
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs10246939",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
-        },
-        {
-          "name": "PharmGKB",
-          "url": "https://www.pharmgkb.org/",
-          "accessed": "2026-07-01",
-          "evidence_type": "Pharmacogenomics knowledgebase",
-          "conflict_of_interest": "NIH-funded pharmacogenomics resource",
-          "notes": "Use for drug-gene annotations and PGx evidence summaries. Clinical use still requires guideline and clinician context."
+          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs10246939; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
         }
       ]
     },
@@ -1420,12 +1204,12 @@
       "variant_type": "gene_panel",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         },
         {
           "name": "GeneReviews",
@@ -1458,12 +1242,12 @@
       "variant_type": "gene_panel",
       "sources": [
         {
-          "name": "NCBI ClinVar",
+          "name": "NCBI ClinVar variant-classification search portal",
           "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
-          "accessed": "2026-07-01",
+          "accessed": "2026-12-01",
           "evidence_type": "ClinVar",
           "conflict_of_interest": "Public NIH variant archive with external submitter classifications",
-          "notes": "Use for clinical variant classification. Always check current review status, submitter conflicts, and clinical assertion date."
+          "notes": "General database entry point for this multi-gene or guardrail row, not variant-level evidence. For a clinically validated variant, inspect the exact condition-specific submissions, review status, conflicts, inheritance, and confirmation requirements; do not infer disease from a panel or gene name."
         },
         {
           "name": "GeneReviews",
@@ -1497,12 +1281,12 @@
       "variant_type": "polygenic_panel",
       "sources": [
         {
-          "name": "NHGRI-EBI GWAS Catalog",
-          "url": "https://www.ebi.ac.uk/gwas/",
-          "accessed": "2026-07-01",
+          "name": "NHGRI-EBI GWAS Catalog research portal",
+          "url": "https://www.ebi.ac.uk/gwas/home",
+          "accessed": "2026-12-01",
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
-          "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent."
+          "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
     }

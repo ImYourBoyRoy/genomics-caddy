@@ -82,6 +82,7 @@ and leave a lockfile.
 | `pnpm run validate:packs` | Marker-pack and support-resource schemas |
 | `pnpm run audit:markers` | Marker semantics; no genotype print |
 | `pnpm run audit:resources` | Pack/resource quality |
+| `pnpm run audit:direction-coverage` | Report-only: for every scoreable marker, whether the pack states which way it pushes the body (source-checked effect size, curator-authored `report_copy.direction`, an explicit unresolved note, a specific change word, or only a generic tag). `--list <pack\|all>` prints the generic-only markers; it never fails unless `--max-generic <n>` is given. The prose check is a keyword check, not proof the direction is right |
 | `pnpm run audit:content` | Copy quality; no DNA fixtures |
 | `pnpm run audit:dna-fixtures` | Local ignored DNA files; counts only |
 | `node ./scripts/audit_reproducibility.mjs` | Lock-free install contract |

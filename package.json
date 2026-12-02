@@ -31,6 +31,7 @@
     "audit:content": "node ./scripts/audit_content_quality.mjs",
     "audit:markers": "node ./scripts/audit_marker_semantics.mjs",
     "audit:marker-inventory": "node ./scripts/audit_marker_inventory.mjs",
+    "audit:direction-coverage": "node ./scripts/audit_direction_coverage.mjs",
     "packs:bundle": "node ./scripts/build_pack_bundle.mjs",
     "audit:clinician-print": "node ./scripts/audit_clinician_print.mjs",
     "packs:shipped-hashes": "node ./scripts/build_shipped_pack_hashes.mjs",

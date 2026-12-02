@@ -196,6 +196,10 @@ toolkit has no `cargo test` or vitest lane, so those stay local. Retired:
   `vm_ssh`; Windows: Server_Manager's `windows` adapter under `C:\rb-work\dna_tools\<stamp>`
   with `CARGO_HOME`, `CARGO_TARGET_DIR` and the pnpm store inside it, and the Common
   Controls manifest `RUSTFLAGS` from ci.yml), then remove the workspace and purge caches.
+- `scripts/audit_direction_coverage.mjs` (`pnpm run audit:direction-coverage`, classifier in
+  `scripts/lib/directionCoverage.mjs`) is a report-only worklist of scoreable markers that
+  carry only a generic tag instead of a stated direction. Do not make it a hard gate without
+  the user's say; `prose_direction` is a keyword check, not proof the direction is correct.
 - `scripts/audit_marker_inventory.mjs` (`pnpm run audit:marker-inventory`) is the
   machine-readable marker inventory: every assertion lands in exactly one scoring
   outcome (`scored`, `scored_strand_verified`, `quarantined_strand`,

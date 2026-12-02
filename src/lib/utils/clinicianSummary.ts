@@ -2,12 +2,12 @@
 import type { EvaluatedMarker, GeneratedReport, GenomeSample } from '../types/genomics';
 import { deriveActionablePlan, type LabTest } from './actionabilityEngine';
 import { getTierInfo } from './evidence';
-import { formatDisplaySex } from './uiLabels';
+import { formatProfileSexLabel } from './uiLabels';
 import { isCommonAssociationMarker, isMedicineResponseMarker } from './findingSemantics';
 import { countTiers, markerTier, tierEntries } from './exportTiers';
 import { groupGenomeWideConditionAssociations } from './genomewideConditionDiscovery';
 import { yourCopiesLabel } from './plainConditionCopy';
-import { clinicalActionabilityLine, effectEvidenceLines } from './effectEvidence';
+import { clinicalActionabilityLabel, effectEvidenceLines } from './effectEvidence';
 
 /**
  * Deterministic, tool-generated lead summary for the clinician handoff.
@@ -29,7 +29,8 @@ export interface ClinicianPriorityFinding {
   limit: string;
   /** Published, source-checked effect size with the outcome it was measured for; empty when none is recorded. */
   effect: string;
-  /** What the result lets someone do (guideline step, confirm-then-discuss, or none established); empty when not recorded. */
+  /** What the result lets someone do (guideline step, confirm-then-discuss, or none established), as a short label; the
+   * guideline and reasoning behind it are on the finding's card in the detailed handoff. Empty when not recorded. */
   actionability: string;
 }
 
@@ -169,7 +170,7 @@ function limitFor(marker: EvaluatedMarker): string {
 
 /** The most informative published effect size (two copies first), one line; empty when none is recorded. */
 function effectFor(marker: EvaluatedMarker): string {
-  return effectEvidenceLines(marker.effect_evidence, 1)[0] ?? '';
+  return effectEvidenceLines(marker.effect_evidence, 1, { compact: true })[0] ?? '';
 }
 
 function splitList(value: string): string[] {
@@ -221,7 +222,7 @@ function priorityFindings(report: GeneratedReport): { rows: ClinicianPriorityFin
     if (existing) {
       for (const item of confirmations) addDistinct(existing.confirmations, item);
       existing.effect ||= effectFor(marker);
-      existing.actionability ||= clinicalActionabilityLine(marker.clinical_actionability);
+      existing.actionability ||= clinicalActionabilityLabel(marker.clinical_actionability);
       continue;
     }
     merged.set(key, {
@@ -232,7 +233,7 @@ function priorityFindings(report: GeneratedReport): { rows: ClinicianPriorityFin
       confirmation: '',
       limit: limitFor(marker),
       effect: effectFor(marker),
-      actionability: clinicalActionabilityLine(marker.clinical_actionability),
+      actionability: clinicalActionabilityLabel(marker.clinical_actionability),
       confirmations: confirmations.reduce<string[]>((list, item) => { addDistinct(list, item); return list; }, []),
     });
   }
@@ -330,6 +331,22 @@ export function reportedContextRows(lines: readonly string[]): ClinicianContextR
   return rows;
 }
 
+/** Internal panel and guardrail identifiers (PANEL_CYP2D6_..., GUARDRAIL_...) mean nothing to a clinician: count them instead. */
+const INTERNAL_COMPONENT = /^(PANEL|GUARDRAIL)_/;
+
+export function readableComponents(ids: readonly string[]): string {
+  const unique = [...new Set(ids.map((id) => cleanText(id)).filter(Boolean))];
+  const named = unique.filter((id) => !INTERNAL_COMPONENT.test(id));
+  const internal = unique.length - named.length;
+  if (named.length === 0 && internal === 0) return 'none';
+  const panel = internal > 0 ? `${internal} panel-level ${internal === 1 ? 'component' : 'components'} (structural variants, copy number or phasing)` : '';
+  const MAX_NAMED = 6;
+  const listed = named.length > MAX_NAMED
+    ? `${named.slice(0, MAX_NAMED).join(', ')} (+${named.length - MAX_NAMED} more in the clinician handoff)`
+    : named.join(', ');
+  return [listed, panel].filter(Boolean).join('; ');
+}
+
 export function buildClinicianSummary(input: ClinicianSummaryInput): ClinicianSummary {
   const { report, sample } = input;
   const tiers = countTiers(tierEntries(report.sections));
@@ -341,7 +358,7 @@ export function buildClinicianSummary(input: ClinicianSummaryInput): ClinicianSu
 
   return {
     profileName: cleanText(sample.name, 'Unnamed profile'),
-    sexLabel: formatDisplaySex(sample.genetic_sex, ''),
+    sexLabel: formatProfileSexLabel(sample.genetic_sex),
     generatedAt: cleanText(report.generated_at),
     dataLine: dataLineFor(report),
     counts: {
@@ -361,13 +378,13 @@ export function buildClinicianSummary(input: ClinicianSummaryInput): ClinicianSu
     pgx: coverage.map((pathway) => ({
       label: cleanText(pathway.label),
       status: PGX_STATUS_LABELS[pathway.status] ?? cleanText(pathway.status),
-      callable: pathway.callable_marker_ids.join(', ') || 'none',
-      unavailable: [...new Set([
+      callable: readableComponents(pathway.callable_marker_ids),
+      unavailable: readableComponents([
         ...pathway.not_present_marker_ids,
         ...pathway.blocked_marker_ids,
         ...pathway.not_callable_marker_ids,
         ...pathway.missing_from_report_marker_ids,
-      ])].join(', ') || 'none',
+      ]),
     })),
     context: reportedContextRows(input.contextLines),
     readingGuide: READING_GUIDE,

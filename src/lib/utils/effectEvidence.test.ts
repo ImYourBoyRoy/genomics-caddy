@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { EffectEvidence } from '../types/genomics';
-import { clinicalActionabilityLine, effectEvidenceLines, formatEffectEvidence } from './effectEvidence';
+import { clinicalActionabilityLabel, clinicalActionabilityLine, effectEvidenceLines, formatEffectEvidence } from './effectEvidence';
 
 const twoCopies: EffectEvidence = {
   measure: 'OR',
@@ -79,5 +79,17 @@ describe('effect evidence formatting', () => {
     expect(clinicalActionabilityLine(null)).toBe('');
     expect(clinicalActionabilityLine({ level: 'none_established', basis: 'Standard screening does not depend on genotype' }))
       .toBe('No clinical action established (Standard screening does not depend on genotype)');
+  });
+
+  it('has a compact form that drops the study population and comparison but keeps the outcome and PMID', () => {
+    const line = formatEffectEvidence(twoCopies, { compact: true });
+    expect(line).toBe('odds ratio 4.57 (95% CI 2.35-8.89), two copies vs none: Rheumatoid-factor-positive rheumatoid arthritis (PMID 15674368)');
+    expect(effectEvidenceLines([twoCopies], 1, { compact: true })[0]).toBe(line);
+  });
+
+  it('gives the actionability level on its own for compact tables', () => {
+    expect(clinicalActionabilityLabel(null)).toBe('');
+    expect(clinicalActionabilityLabel({ level: 'confirm_then_discuss', basis: 'Long guideline reasoning that stays on the card' }))
+      .toBe('Confirm with a clinical test, then discuss');
   });
 });

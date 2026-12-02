@@ -35,6 +35,8 @@
   let generatedDate = $derived(summary.generatedAt.slice(0, 10));
   let overflowText = $derived(clinicianPriorityOverflowText(summary));
   let clinvarOverflowText = $derived(clinicianClinvarOverflowText(summary));
+  /** One printed line per pathway: the model's wording minus the word "phenotype", which the PGx note below already explains. */
+  const shortStatus = (status: string): string => status.replace('phenotype needs clinical interpretation', 'needs clinical interpretation');
   /** Patient-typed text can be arbitrarily long; the sheet bounds it and says so, never silently cuts. */
   const CONTEXT_LIMIT = 260;
   function printable(value: string): string {
@@ -158,7 +160,7 @@
           {#each summary.pgx as row (row.label)}
             <tr>
               <th scope="row">{row.label}</th>
-              <td>{row.status}</td>
+              <td>{shortStatus(row.status)}</td>
               <td>
                 {row.callable}
                 {#if row.unavailable !== 'none'}<span class="cps-sub"><span class="cps-label">No usable call:</span> {row.unavailable}</span>{/if}
@@ -257,7 +259,7 @@
     }
 
     h2 {
-      margin: 8pt 0 3pt;
+      margin: 6.5pt 0 2.5pt;
       padding-bottom: 1.5pt;
       border-bottom: 0.75pt solid #94a3b8;
       font-size: 10.5pt;
@@ -278,7 +280,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 5pt;
-      margin: 7pt 0 0;
+      margin: 5pt 0 0;
     }
 
     .cps-stats div {
@@ -365,7 +367,7 @@
 
     th,
     td {
-      padding: 1.8pt 4pt;
+      padding: 1.5pt 4pt;
       border: 0.75pt solid #cbd5e1;
       text-align: left;
       vertical-align: top;
@@ -403,7 +405,7 @@
     }
 
     li {
-      margin: 0 0 1.8pt;
+      margin: 0 0 1.2pt;
       break-inside: avoid;
     }
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { EvaluatedMarker, GeneratedReport, GenomeSample, GenomeWideClinVarAssociation } from '../types/genomics';
-import { buildClinicianSummary, clinicianAtAGlance, renderClinicianSummaryMarkdown } from './clinicianSummary';
+import { buildClinicianSummary, clinicianAtAGlance, readableComponents, renderClinicianSummaryMarkdown } from './clinicianSummary';
 
 function marker(overrides: Partial<EvaluatedMarker>): EvaluatedMarker {
   return {
@@ -194,6 +194,30 @@ describe('clinician summary effect size and actionability', () => {
     ]);
     expect(summary.priority).toHaveLength(1);
     expect(summary.priority[0].effect).toContain('odds ratio 11.45');
+  });
+});
+
+describe('clinician summary readability for real reports', () => {
+  it('counts internal panel and guardrail identifiers instead of printing them', () => {
+    expect(readableComponents(['rs3892097', 'PANEL_CYP2D6_DIPLOTYPE_CNV_HYBRID', 'GUARDRAIL_X', 'rs1065852']))
+      .toBe('rs3892097, rs1065852; 2 panel-level components (structural variants, copy number or phasing)');
+    expect(readableComponents(['PANEL_ONLY'])).toBe('1 panel-level component (structural variants, copy number or phasing)');
+    expect(readableComponents([])).toBe('none');
+  });
+
+  it('caps a long component list with a pointer to the handoff', () => {
+    const ids = Array.from({ length: 9 }, (_, index) => `rs${index + 1}`);
+    expect(readableComponents(ids)).toBe('rs1, rs2, rs3, rs4, rs5, rs6 (+3 more in the clinician handoff)');
+  });
+
+  it('shows only the actionability level on a summary row, not the full guideline text', () => {
+    const summary = summaryFor([marker({
+      rsid: 'rs4244285',
+      gene: 'CYP2C19',
+      clinical_actionability: { level: 'confirm_then_discuss', basis: 'CPIC guideline: a very long guideline title that belongs on the finding card, not in the summary table' },
+    })]);
+    expect(summary.priority[0].actionability).toBe('Confirm with a clinical test, then discuss');
+    expect(summary.priority[0].actionability).not.toContain('CPIC');
   });
 });
 

@@ -324,3 +324,17 @@ li[data-polarity="discuss"] > .polarity-mark { color: var(--status-warning-text)
   .review-detail { padding-left: 1rem; }
   .review-points-row { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* The person's own letters on the row, so the finding reads as theirs. */
+.review-you {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.review-you strong {
+  color: var(--text-primary);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.02em;
+}

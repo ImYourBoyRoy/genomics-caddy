@@ -5,13 +5,15 @@
   health area; a row expands inline to show what the finding points you to
   (tests, medicines, conditions, diet, exercise, supplements).
   Inputs: report, plan (deriveActionablePlan), jump/open callbacks.
-  Outputs: Accessible disclosure rows; no genotype values are rendered.
+  Outputs: Accessible disclosure rows. Each row states, on screen only, which letters the person carries and
+  how many copies of the finding's allele, so the finding reads as theirs rather than as generic text.
   Notes: Wording comes from the authored plan and layperson copy. The single
   app-wide safety line lives in the app footer, not in these rows.
   */
   import '#lib/styles/components/finding-rows.css';
   import type { GeneratedReport } from '../../types/genomics';
   import type { ActionablePlan, TopFinding } from '../../utils/actionabilityEngine';
+  import { describeYourResult } from '../../utils/yourResult';
   import { getCompactSimpleReviewAction, getLaypersonTranslation, getSimpleFindingCopy } from '../../utils/layperson';
   import {
     ACTION_DOMAINS,
@@ -57,6 +59,14 @@
       if (marker) return getSimpleFindingCopy(marker, getLaypersonTranslation(marker));
     }
     return undefined;
+  }
+
+  function resultFor(finding: TopFinding) {
+    for (const section of report.sections || []) {
+      const marker = section.markers.find((candidate) => candidate.link_id === finding.link_id);
+      if (marker) return describeYourResult(marker);
+    }
+    return null;
   }
 
   function titleFor(finding: TopFinding): string {
@@ -121,6 +131,7 @@
             {#each group.findings as { finding, rank } (finding.finding_id)}
               {@const open = isOpen(finding.finding_id)}
               {@const domainGroups = actionsByDomain(finding)}
+              {@const you = resultFor(finding)}
               <li class="review-row" data-priority={rank} data-concern={concernFor(finding)} data-open={open}>
                 <button
                   type="button"
@@ -133,6 +144,9 @@
                   <span class="review-main">
                     <span class="review-title">{titleFor(finding)}</span>
                     <span class="review-direction">{directionFor(finding)}</span>
+                    {#if you}
+                      <span class="review-you">You: <strong>{you.genotype}</strong>{#if you.phrase} · {you.phrase}{/if}</span>
+                    {/if}
                   </span>
                   <span class="review-tags">
                     {#each domainGroups as entry (entry.domain)}

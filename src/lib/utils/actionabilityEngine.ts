@@ -1687,7 +1687,12 @@ export function deriveActionablePlan(
         : simpleCopy.plain_title;
       // Actionability determines the queue band. Severity, evidence, and
       // authored follow-up value only refine ties within that band.
-      const score = priority.band * 100000
+      // A row whose card cannot say which way the result points, and that is not a clinical or medication
+      // safety item, tells the reader nothing about themselves: it drops one band, and an information-only
+      // one leaves the first-screen queue (it stays in the full report).
+      const stateless = /not established|incomplete|unresolved|not assessed/i.test(simpleCopy.direction_label);
+      const band = stateless && priority.band < 5 ? priority.band - 1 : priority.band;
+      const score = band * 100000
         + prioritySeverityScore(marker) * 1000
         + actionabilityRankingBoost(marker);
 

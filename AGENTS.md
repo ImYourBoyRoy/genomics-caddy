@@ -181,16 +181,18 @@ SQLite sidecars, and curated marker-pack source data.
   The engine still serves the on-disk copy under `marker-packs/` in the data
   directory, so on launch each built-in pack file is compared with its installed
   copy: identical means nothing to do; identical to what the app last wrote
-  (`.pack-state`) or to a pack from an earlier release
-  (`src-tauri/src/shipped_pack_hashes.json`) means the user never edited it, so it
-  is replaced after a backup under `marker-packs/.backups/` (newest 5 kept);
-  anything else is treated as edited, kept, and flagged in the pack warnings and
-  the report stamp. `manifest.json` is merged (built-in entries from this version,
+  (`.pack-state`), or with no record of the app ever writing it (a seed from an
+  older or development build), means nobody edited it, so it is replaced after a
+  backup under `marker-packs/.backups/` (newest 5 kept); a copy that differs from
+  the recorded one, or that the user restored from a backup (`pinned` in
+  `.pack-state`), is theirs: kept, and flagged in the pack warnings and the report
+  stamp. Do not report packs as "edited" just because they differ from the built-in
+  copy: signed pack updates make them legitimately newer. `manifest.json` is merged (built-in entries from this version,
   unknown entries kept) and `research_found.json` is the user's own data and is
   never touched or compared (`USER_OWNED_PACKS`). No network, nothing deleted.
   Before tagging a release run `pnpm run packs:shipped-hashes` and commit the
-  result, so the next version can recognise this one's packs as unedited. Never
-  weaken the keep-if-unsure rule: an unknown copy must not be overwritten.
+  result (it no longer decides replacement, but keeps the release history).
+  Replacement always backs the old file up first; never skip the backup.
 - Signed pack updates (`src-tauri/src/pack_update.rs`, `scripts/build_pack_bundle.mjs`,
   `.github/workflows/publish-packs.yml`). Installed apps fetch `pack-bundle.json` +
   `.sig` from the rolling `pack-channel` GitHub pre-release (a pre-release so it never

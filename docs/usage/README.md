@@ -424,10 +424,12 @@ starts empty, can be changed or cleared by the profile owner, and is labeled as
 user-entered context. Current consumer-array markers do not establish a complete
 ABO/RhD type, and the field is not a DNA estimate or transfusion record.
 
-- **App updates refresh unedited packs.** On launch an untouched pack is
-  replaced by the new built-in version after a backup (`marker-packs/.backups`,
-  newest five kept). A pack you edited is kept and flagged. Your own
-  `research_found` pack is never touched.
+- **App updates refresh packs you have not customised.** On launch a pack the
+  app wrote, or an older copy it has no record of, is replaced by the new built-in
+  version after a backup (`marker-packs/.backups`, newest five kept). A pack you
+  changed, or restored from a backup, is kept and shown as "Customised by you".
+  Your own `research_found` pack is never touched. Settings opens on three pages:
+  General, Data & updates, and Marker packs.
 - **Reset to built-in** replaces one flagged pack after backing up your copy;
   **Restore** puts a backed-up file back (also backed up first).
 - **Check for pack updates** downloads the public `pack-bundle.json` and pack

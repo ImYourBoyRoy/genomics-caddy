@@ -23,12 +23,15 @@ import { onMount, onDestroy } from 'svelte';
   import type { ReferenceStatusDetails } from '../../api/tauri';
   import type { GnomadReadinessStatus } from '../../types/research';
   import { PRIMARY_CATALOG_IDS } from '../../utils/primaryCatalogs';
-  import { clearOfflineUpdate, formatUpdateSummary, hasFreshProvenOfflineUpdate, isCompleteOfflineStatus, listOfflineUpdates, offlineStatusFailureMessage } from '../../utils/offlineUpdates';
+  import { clearOfflineUpdate, formatUpdateSummary, hasFreshProvenOfflineUpdate, hasTrustworthyUpdateFlags, isCompleteOfflineStatus, listOfflineUpdates, offlineStatusFailureMessage } from '../../utils/offlineUpdates';
   import ActivityPulse from '../common/loading/ActivityPulse.svelte';
   import Tooltip from '../common/Tooltip.svelte';
   import DownloadProgressDetails from './DownloadProgressDetails.svelte';
   import ProgressTrack from './ProgressTrack.svelte';
   import SettingsDialog from '../settings/SettingsDialog.svelte';
+  import DataStatusCard from './DataStatusCard.svelte';
+  import { packUpdateStore } from '../../utils/packUpdateState.svelte';
+  import { classifyUpdateError, type ClassifiedUpdateError } from '../../utils/updateErrors';
   import { appUpdateState } from '../../utils/appUpdateState';
   import { formatTransferEta, updateDownloadProgress, type DownloadProgressSample } from '../../utils/offlineDownloadProgress';
   import {
@@ -179,6 +182,8 @@ import { onMount, onDestroy } from 'svelte';
   // Do not present the previous probe's update flags while a new authoritative
   // status check is running or has failed.
   let offlineStatusFresh = $state(false);
+  // Why the last whole-check failed (not a partial one), in plain words; null when it worked.
+  let offlineCheckError = $state<ClassifiedUpdateError | null>(null);
 
   let referenceDetails = $state<ReferenceStatusDetails | null>(null);
   let gnomadReadiness = $state<GnomadReadinessStatus | null>(null);
@@ -290,6 +295,7 @@ import { onMount, onDestroy } from 'svelte';
   let unlistenImport: (() => void) | null = null;
   let unlistenPhase: (() => void) | null = null;
   let statusRefreshGeneration = 0;
+  let packUpdateTimer: ReturnType<typeof setTimeout> | null = null;
 
   async function loadSettingsAndStatus() {
     const generation = ++statusRefreshGeneration;
@@ -301,8 +307,10 @@ import { onMount, onDestroy } from 'svelte';
       const status = await checkOfflineDataUpdates();
       if (generation !== statusRefreshGeneration) return;
       offlineStatus = status;
-      offlineStatusFresh = isCompleteOfflineStatus(status);
-      if (!offlineStatusFresh) {
+      offlineCheckError = null;
+      // Updates found by the sources that answered stay visible even when another source could not be reached.
+      offlineStatusFresh = hasTrustworthyUpdateFlags(status);
+      if (!isCompleteOfflineStatus(status)) {
         setUpdateState(
           'attention',
           offlineStatusFailureMessage(status),
@@ -322,9 +330,10 @@ import { onMount, onDestroy } from 'svelte';
       console.error('Failed to load custom download directory / offline status:', err);
       offlineStatus = null;
       offlineStatusFresh = false;
+      offlineCheckError = classifyUpdateError(err, 'databases');
       setUpdateState(
         'error',
-        'Could not check offline resource status. Retry from Reference Databases.',
+        offlineCheckError.message,
         { kind: 'status' },
       );
     } finally {
@@ -342,8 +351,10 @@ import { onMount, onDestroy } from 'svelte';
       const status = await checkOfflineDataUpdates();
       if (generation !== statusRefreshGeneration) return 'stale';
       offlineStatus = status;
-      offlineStatusFresh = isCompleteOfflineStatus(status);
-      if (!offlineStatusFresh) {
+      offlineCheckError = null;
+      // Updates found by the sources that answered stay visible even when another source could not be reached.
+      offlineStatusFresh = hasTrustworthyUpdateFlags(status);
+      if (!isCompleteOfflineStatus(status)) {
         setUpdateState(
           'attention',
           offlineStatusFailureMessage(status),
@@ -363,9 +374,10 @@ import { onMount, onDestroy } from 'svelte';
       if (generation !== statusRefreshGeneration) return 'stale';
       console.error('Background offline status refresh failed:', err);
       offlineStatusFresh = false;
+      offlineCheckError = classifyUpdateError(err, 'databases');
       setUpdateState(
         'error',
-        'Resource status refresh failed. The last known local resources remain available.',
+        offlineCheckError.message,
         { kind: 'status' },
       );
       return 'error';
@@ -484,6 +496,10 @@ import { onMount, onDestroy } from 'svelte';
     });
 
     void loadSettingsAndStatus();
+    // Marker packs are checked once shortly after launch so the sidebar card is truthful without a click.
+    if (runtimeAvailable) {
+      packUpdateTimer = setTimeout(() => { packUpdateTimer = null; void packUpdateStore.run(); }, 4000);
+    }
 
     // Subscribe to streaming progress events from the backend.
     unlistenProgress = await listen<{
@@ -585,6 +601,7 @@ import { onMount, onDestroy } from 'svelte';
   });
 
   onDestroy(() => {
+    if (packUpdateTimer) clearTimeout(packUpdateTimer);
     unlistenProgress?.();
     unlistenImport?.();
     unlistenPhase?.();
@@ -1570,6 +1587,21 @@ import { onMount, onDestroy } from 'svelte';
       </div>
     {/if}
   </div>
+
+  {#if runtimeAvailable}
+    <DataStatusCard
+      databaseStatus={offlineStatus}
+      databasesChecking={isCheckingStatus}
+      databaseError={offlineCheckError}
+      {missingPrimaryCount}
+      assemblyKnown={true}
+      assemblyPresent={isChainDownloaded}
+      assemblyUpdateAvailable={liftoverUpdateAvailable}
+      assemblyDownloading={isDownloadingChain}
+      onCheckDatabases={loadSettingsAndStatus}
+      onOpenSettings={() => (settingsOpen = true)}
+    />
+  {/if}
 
   </div>
 

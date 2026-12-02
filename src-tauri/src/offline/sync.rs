@@ -434,6 +434,70 @@ struct RemoteProbeSummary {
     assets_checked: u32,
     assets_failed: u32,
     head_fallbacks: u32,
+    /// Plain-language reason per asset id whose remote check did not complete.
+    failures: std::collections::HashMap<String, String>,
+}
+
+impl RemoteProbeSummary {
+    fn empty() -> Self {
+        Self {
+            assets_checked: 0,
+            assets_failed: 0,
+            head_fallbacks: 0,
+            failures: std::collections::HashMap::new(),
+        }
+    }
+}
+
+/// How long the whole remote check may take. Sources such as NCBI and EBI are
+/// sometimes slow to answer a HEAD request, so this is generous; checks run in
+/// parallel and stop early once every source has answered.
+const REMOTE_PROBE_DEADLINE_SECS: u64 = 25;
+
+/// Reduce a transport error to a short phrase a person can act on. The raw
+/// text can include request URLs and library internals that mean nothing to a
+/// user and are not worth showing.
+fn describe_probe_failure(error: &str) -> String {
+    let lower = error.to_ascii_lowercase();
+    if let Some(index) = lower.find("returned http ") {
+        let status: String = error[index + "returned http ".len()..]
+            .chars()
+            .take_while(|c| {
+                c.is_ascii_digit() || c.is_ascii_whitespace() || c.is_ascii_alphabetic()
+            })
+            .collect();
+        let status = status.trim();
+        if status.starts_with("404") {
+            return "The publisher no longer lists this file (HTTP 404)".to_string();
+        }
+        if status.starts_with("403") || status.starts_with("401") {
+            return "The publisher refused the request (HTTP 403)".to_string();
+        }
+        if status.starts_with('5') {
+            return format!(
+                "The publisher's server had a problem (HTTP {})",
+                status.split_whitespace().next().unwrap_or("5xx")
+            );
+        }
+        return format!(
+            "The publisher answered HTTP {}",
+            status.split_whitespace().next().unwrap_or("error")
+        );
+    }
+    if lower.contains("timed out") || lower.contains("timeout") {
+        return "The publisher took too long to answer".to_string();
+    }
+    if lower.contains("dns")
+        || lower.contains("resolve")
+        || lower.contains("connect")
+        || lower.contains("network")
+    {
+        return "Could not reach the publisher; check the internet connection".to_string();
+    }
+    if lower.contains("certificate") || lower.contains("tls") || lower.contains("ssl") {
+        return "A secure connection to the publisher could not be set up".to_string();
+    }
+    "The publisher could not be reached".to_string()
 }
 
 fn should_probe_installed_revision(
@@ -501,17 +565,19 @@ async fn probe_remote_updates(data_dir: &Path, db_path: &Path) -> RemoteProbeSum
         Ok(())
     });
     if probes.is_empty() {
-        return RemoteProbeSummary {
-            assets_checked: 0,
-            assets_failed: 0,
-            head_fallbacks: 0,
-        };
+        return RemoteProbeSummary::empty();
     }
 
     let mut handles = JoinSet::new();
+    let mut pending: std::collections::HashSet<&'static str> = std::collections::HashSet::new();
     for probe in probes {
+        pending.insert(probe.id.as_str());
         handles.spawn(async move {
-            let remote = probe_remote(&probe.url).await.ok()?;
+            let id = probe.id;
+            let remote = match probe_remote(&probe.url).await {
+                Ok(remote) => remote,
+                Err(error) => return Err((id, describe_probe_failure(&error))),
+            };
             let newer = remote_changed(
                 &remote.head,
                 probe.etag.as_deref(),
@@ -519,8 +585,8 @@ async fn probe_remote_updates(data_dir: &Path, db_path: &Path) -> RemoteProbeSum
                 probe.content_length,
                 probe.version_label.as_deref(),
             );
-            Some((
-                probe.id,
+            Ok((
+                id,
                 newer,
                 remote.head.content_length,
                 remote.method,
@@ -534,24 +600,58 @@ async fn probe_remote_updates(data_dir: &Path, db_path: &Path) -> RemoteProbeSum
     let assets_checked = handles.len() as u32;
     let mut assets_succeeded = 0u32;
     let mut head_fallbacks = 0u32;
-    while let Some(result) = handles.join_next().await {
-        if let Ok(Some((id, newer, content_length, method, url, head))) = result {
-            if method == RemoteProbeMethod::RangeGetFallback {
-                head_fallbacks += 1;
-            }
-            let persisted = with_conn(&db_path, |conn| {
-                if let Some(len) = content_length.filter(|n| *n > 0)
-                    && let Some(def) = asset_def(id)
-                {
-                    store_remote_content_length(conn, id, def.tier, &url, len)?;
+    let mut failures: std::collections::HashMap<String, String> = std::collections::HashMap::new();
+    // The deadline lives here, not around this function, so a slow source only
+    // loses its own answer; sources that already replied keep their result.
+    let deadline =
+        tokio::time::Instant::now() + std::time::Duration::from_secs(REMOTE_PROBE_DEADLINE_SECS);
+    loop {
+        let next = tokio::time::timeout_at(deadline, handles.join_next()).await;
+        let result = match next {
+            Ok(Some(result)) => result,
+            Ok(None) => break,
+            Err(_) => {
+                handles.abort_all();
+                for id in pending.drain() {
+                    failures.insert(
+                        id.to_string(),
+                        "The publisher took too long to answer".to_string(),
+                    );
                 }
-                // Persist the remote revision separately from the installed
-                // revision so the UI can explain what is new without replacing
-                // the identity of the currently indexed copy.
-                record_remote_probe(conn, id.as_str(), newer, &head)
-            });
-            if persisted.is_ok() {
-                assets_succeeded += 1;
+                break;
+            }
+        };
+        match result {
+            Ok(Err((id, reason))) => {
+                pending.remove(id.as_str());
+                failures.insert(id.as_str().to_string(), reason);
+                continue;
+            }
+            Err(_) => continue,
+            Ok(Ok((id, newer, content_length, method, url, head))) => {
+                pending.remove(id.as_str());
+                if method == RemoteProbeMethod::RangeGetFallback {
+                    head_fallbacks += 1;
+                }
+                let persisted = with_conn(&db_path, |conn| {
+                    if let Some(len) = content_length.filter(|n| *n > 0)
+                        && let Some(def) = asset_def(id)
+                    {
+                        store_remote_content_length(conn, id, def.tier, &url, len)?;
+                    }
+                    // Persist the remote revision separately from the installed
+                    // revision so the UI can explain what is new without replacing
+                    // the identity of the currently indexed copy.
+                    record_remote_probe(conn, id.as_str(), newer, &head)
+                });
+                if persisted.is_ok() {
+                    assets_succeeded += 1;
+                } else {
+                    failures.insert(
+                        id.as_str().to_string(),
+                        "The answer could not be saved on this computer".to_string(),
+                    );
+                }
             }
         }
     }
@@ -559,6 +659,7 @@ async fn probe_remote_updates(data_dir: &Path, db_path: &Path) -> RemoteProbeSum
         assets_checked,
         assets_failed: assets_checked.saturating_sub(assets_succeeded),
         head_fallbacks,
+        failures,
     }
 }
 
@@ -579,20 +680,13 @@ pub async fn check_offline_updates(
     // enrichment is best effort and must not turn an otherwise authoritative
     // update probe into a timeout.
     let remote_probe_result = tokio::time::timeout(
-        std::time::Duration::from_secs(8),
+        std::time::Duration::from_secs(REMOTE_PROBE_DEADLINE_SECS + 5),
         probe_remote_updates(&data_dir, &db_path),
     )
     .await;
     let (remote_probe, remote_check_timed_out) = match remote_probe_result {
         Ok(summary) => (summary, false),
-        Err(_) => (
-            RemoteProbeSummary {
-                assets_checked: 0,
-                assets_failed: 0,
-                head_fallbacks: 0,
-            },
-            true,
-        ),
+        Err(_) => (RemoteProbeSummary::empty(), true),
     };
 
     // Size lookup is display metadata only. Bound it separately so a slow
@@ -739,6 +833,7 @@ pub async fn check_offline_updates(
                 source_changed_at: reg.as_ref().and_then(|r| r.source_changed_at),
                 message,
                 display_size: display_size_for(def, remote_len),
+                remote_error: remote_probe.failures.get(def.id.as_str()).cloned(),
             });
         }
 
@@ -1577,6 +1672,25 @@ mod tests {
             std::process::id(),
             NEXT_ID.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
         ))
+    }
+
+    #[test]
+    fn probe_failures_are_described_in_plain_language() {
+        assert!(
+            describe_probe_failure("HEAD https://example.org/a returned HTTP 404 Not Found")
+                .contains("no longer lists")
+        );
+        assert!(describe_probe_failure("HEAD returned HTTP 503 Service Unavailable").contains("503"));
+        assert!(
+            describe_probe_failure("HEAD failed for https://example.org: operation timed out")
+                .contains("too long")
+        );
+        assert!(
+            describe_probe_failure("HEAD failed: error sending request: dns error")
+                .contains("internet connection")
+        );
+        // Raw transport text and URLs are never echoed to the user.
+        assert!(!describe_probe_failure("HEAD failed for https://secret.example/x: boom").contains("secret.example"));
     }
 
     #[test]

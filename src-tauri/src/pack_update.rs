@@ -82,7 +82,7 @@ pub struct PackChange {
 
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
 pub struct UpdateCheck {
-    /// `available`, `up_to_date` or `not_applicable`.
+    /// `available`, `up_to_date`, `not_published` (no update has been published yet) or `not_applicable`.
     pub state: String,
     /// For `not_applicable`: `needs_newer_app`, `older_than_app` or `unsupported_schema`.
     pub reason: Option<String>,
@@ -110,6 +110,10 @@ static STAGED: OnceLock<Mutex<Option<VerifiedBundle>>> = OnceLock::new();
 
 fn staged() -> &'static Mutex<Option<VerifiedBundle>> {
     STAGED.get_or_init(|| Mutex::new(None))
+}
+
+fn is_not_found(error: &str) -> bool {
+    error.contains("HTTP 404") || error.starts_with("404 ")
 }
 
 fn is_pack_file_name(name: &str) -> bool {
@@ -303,7 +307,23 @@ struct Context<'a> {
 
 fn check_with(ctx: &Context) -> Result<Outcome, String> {
     let manifest_url = format!("{}/pack-bundle.json", ctx.base_url.trim_end_matches('/'));
-    let manifest_bytes = ctx.fetcher.get(&manifest_url, MAX_MANIFEST_BYTES)?;
+    let manifest_bytes = match ctx.fetcher.get(&manifest_url, MAX_MANIFEST_BYTES) {
+        Ok(bytes) => bytes,
+        // The channel release does not exist (or has no bundle) until a maintainer publishes one. That is not a
+        // failure on the user's side, so say so instead of showing a network error.
+        Err(error) if is_not_found(&error) => {
+            return Ok(Outcome::Done(UpdateCheck {
+                state: "not_published".to_string(),
+                reason: None,
+                message: "No marker-pack update has been published yet. Your packs match this version of the app."
+                    .to_string(),
+                bundle_id: None,
+                sequence: None,
+                changes: Vec::new(),
+            }));
+        }
+        Err(error) => return Err(error),
+    };
     let signature = ctx
         .fetcher
         .get(&format!("{manifest_url}.sig"), 16 * 1024)
@@ -829,6 +849,20 @@ mod tests {
         let applied = apply_bundle(&bundle, &data, "0.2.12").unwrap();
         assert_eq!(applied.kept_edited, vec!["core.json".to_string()]);
         assert_eq!(fs::read_to_string(packs.join("core.json")).unwrap(), r#"{"name":"my edit","markers":[]}"#);
+    }
+
+    #[test]
+    fn an_unpublished_channel_is_reported_as_not_published_not_as_an_error() {
+        let data = dir("unpublished");
+        let packs = data.join("marker-packs");
+        let nothing = Mem(HashMap::new());
+        let Outcome::Done(result) = run(&nothing, &real_verify, "0.2.12", None, &packs).unwrap() else { panic!() };
+        assert_eq!(result.state, "not_published");
+        assert!(result.message.contains("No marker-pack update has been published yet"));
+        // Any other failure is still an error.
+        let mut broken = HashMap::new();
+        broken.insert(format!("{BASE}/pack-bundle.json"), b"{}".to_vec());
+        assert!(run(&Mem(broken), &real_verify, "0.2.12", None, &packs).is_err());
     }
 
     #[test]

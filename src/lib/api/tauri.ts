@@ -568,7 +568,7 @@ export interface MarkerPackChange {
 }
 
 export interface MarkerPackUpdateCheck {
-  state: "available" | "up_to_date" | "not_applicable";
+  state: "available" | "up_to_date" | "not_published" | "not_applicable";
   reason: "needs_newer_app" | "older_than_app" | "unsupported_schema" | null;
   message: string;
   bundle_id: string | null;

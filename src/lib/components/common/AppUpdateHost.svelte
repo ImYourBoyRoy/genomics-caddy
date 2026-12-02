@@ -89,7 +89,7 @@
     if (updateCheckState === 'checking' || updateCheckState === 'installing') return;
     updateCheckState = 'checking';
     updateProgress = 0;
-    publishSharedState({ status: 'checking', message: '' });
+    publishSharedState({ status: 'checking', message: '', error: null });
     const result = await checkForAppUpdate({ quiet, previous: pendingUpdate });
     setPending(result.update);
     updateCheckState = result.state;
@@ -102,6 +102,7 @@
       status: result.state,
       availableVersion: result.update?.version ?? null,
       message,
+      error: result.error ?? null,
       checkedAt: Date.now(),
     });
     showBanner =

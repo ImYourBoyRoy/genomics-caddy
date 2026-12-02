@@ -1,5 +1,6 @@
 import { writable } from 'svelte/store';
 import type { UpdateUiState } from './updater';
+import type { ClassifiedUpdateError } from './updateErrors';
 
 export interface AppUpdateState {
   isDesktop: boolean;
@@ -7,6 +8,8 @@ export interface AppUpdateState {
   status: UpdateUiState;
   availableVersion: string | null;
   message: string;
+  /** Why the last check failed, when it did; null otherwise. */
+  error: ClassifiedUpdateError | null;
   checkedAt: number | null;
   checkNow: (() => void) | null;
   installAvailable: (() => void) | null;
@@ -19,6 +22,7 @@ export const appUpdateState = writable<AppUpdateState>({
   status: 'idle',
   availableVersion: null,
   message: '',
+  error: null,
   checkedAt: null,
   checkNow: null,
   installAvailable: null,

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { clearOfflineUpdate, countFreshInstalledUpdates, hasFreshProvenOfflineUpdate, hasProvenOfflineUpdate, isCompleteOfflineStatus, listOfflineUpdates, offlineStatusFailureMessage } from './offlineUpdates';
+import { clearOfflineUpdate, countFreshInstalledUpdates, hasFreshProvenOfflineUpdate, hasProvenOfflineUpdate,
+  hasTrustworthyUpdateFlags, isCompleteOfflineStatus, listOfflineUpdates, offlineStatusFailureMessage } from './offlineUpdates';
 import type { OfflineUpdateCheck } from '../types/research';
 
 function makeStatus(): OfflineUpdateCheck {
@@ -85,11 +86,31 @@ describe('listOfflineUpdates', () => {
     expect(offlineStatusFailureMessage({
       ...complete,
       remote_check: { assets_checked: 3, assets_failed: 3, head_fallbacks: 0, timed_out: false },
-    })).toContain('3 remote resources could not be verified');
+    })).toContain('Could not reach 3 of 3 sources');
     expect(offlineStatusFailureMessage({
       ...complete,
       remote_check: { assets_checked: 0, assets_failed: 0, head_fallbacks: 0, timed_out: true },
-    })).toContain('timed out');
+    })).toContain('took too long');
+  });
+
+  it('puts the reason a source could not be reached into the message and says local data keeps working', () => {
+    const complete = makeStatus();
+    const message = offlineStatusFailureMessage({
+      ...complete,
+      tiers: [{ ...complete.tiers[0], assets: [{ ...complete.tiers[0].assets[0], remote_error: 'The publisher no longer lists this file (HTTP 404)' }] }],
+      remote_check: { assets_checked: 2, assets_failed: 1, head_fallbacks: 0, timed_out: false },
+    });
+    expect(message).toContain('Could not reach 1 of 2 sources (The publisher no longer lists this file (HTTP 404))');
+    expect(message).toContain('keep working');
+  });
+
+  it('trusts update flags whenever a status came back, even if some sources failed', () => {
+    const complete = makeStatus();
+    expect(hasTrustworthyUpdateFlags(null)).toBe(false);
+    expect(hasTrustworthyUpdateFlags({
+      ...complete,
+      remote_check: { assets_checked: 2, assets_failed: 1, head_fallbacks: 0, timed_out: false },
+    })).toBe(true);
   });
 
   it('requires a local asset before treating a remote flag as an update', () => {
@@ -113,14 +134,14 @@ describe('listOfflineUpdates', () => {
     expect(items[0]?.local_present).toBe(true);
   });
 
-  it('never counts persisted update flags while the status probe is stale', () => {
+  it('never counts persisted update flags while the status probe is stale, but keeps proven updates when only some sources failed', () => {
     const complete = makeStatus();
     expect(countFreshInstalledUpdates(complete, true, ['gwas_catalog'])).toBe(1);
     expect(countFreshInstalledUpdates(complete, false, ['gwas_catalog'])).toBe(0);
     expect(countFreshInstalledUpdates({
       ...complete,
       remote_check: { assets_checked: 1, assets_failed: 1, head_fallbacks: 0, timed_out: false },
-    }, true, ['gwas_catalog'])).toBe(0);
+    }, true, ['gwas_catalog'])).toBe(1);
   });
 
   it('clears a completed asset from the optimistic snapshot without touching other assets', () => {

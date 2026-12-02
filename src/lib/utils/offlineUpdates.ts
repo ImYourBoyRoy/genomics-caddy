@@ -28,17 +28,41 @@ export function isCompleteOfflineStatus(status: OfflineUpdateCheck | null | unde
   );
 }
 
-/** Keep an incomplete remote check concise while preserving local usability. */
+/**
+ * Update flags are set only by sources that answered during this check (the backend clears them first), so they are
+ * trustworthy whenever a status came back at all, even if other sources could not be reached.
+ */
+export function hasTrustworthyUpdateFlags(status: OfflineUpdateCheck | null | undefined): boolean {
+  return Boolean(status?.remote_check);
+}
+
+/** Plain reasons sources could not be reached, most common first (from the per-source reasons the backend records). */
+function failureReasons(status: OfflineUpdateCheck | null | undefined): string[] {
+  const counts = new Map<string, number>();
+  for (const tier of status?.tiers ?? []) {
+    for (const asset of tier.assets) {
+      const reason = asset.remote_error?.trim();
+      if (reason) counts.set(reason, (counts.get(reason) ?? 0) + 1);
+    }
+  }
+  return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([reason]) => reason.replace(/\.$/, ''));
+}
+
+/** Keep an incomplete remote check concise: what could not be reached and why, and that local data is fine. */
 export function offlineStatusFailureMessage(status: OfflineUpdateCheck | null | undefined): string {
-  if (status?.remote_check?.timed_out) {
-    return 'Resource check timed out. Local resources remain available; retry to check again.';
-  }
+  const keeps = 'Your downloaded databases keep working; check again later.';
   const failed = status?.remote_check?.assets_failed ?? 0;
+  const checked = status?.remote_check?.assets_checked ?? 0;
+  const reason = failureReasons(status)[0];
   if (failed > 0) {
-    const noun = failed === 1 ? 'resource' : 'resources';
-    return `${failed} remote ${noun} could not be verified. Local resources remain available; retry to check again.`;
+    const total = Math.max(checked, failed);
+    const of = checked >= failed ? ` of ${checked}` : '';
+    return `Could not reach ${failed}${of} source${total === 1 ? '' : 's'}${reason ? ` (${reason})` : ''}. ${keeps}`;
   }
-  return 'Remote resource status could not be verified. Local resources remain available; retry to check again.';
+  if (status?.remote_check?.timed_out) {
+    return `The check took too long to finish. ${keeps}`;
+  }
+  return `The databases could not be confirmed up to date. ${keeps}`;
 }
 
 /** A remote update is actionable only when the corresponding local asset exists. */
@@ -82,7 +106,7 @@ export function countFreshInstalledUpdates(
   statusFresh: boolean,
   assetIds?: readonly string[],
 ): number {
-  if (!statusFresh || !isCompleteOfflineStatus(status)) return 0;
+  if (!statusFresh || !hasTrustworthyUpdateFlags(status)) return 0;
   const allowed = assetIds ? new Set(assetIds) : null;
   return listOfflineUpdates(status).filter((item) => !allowed || allowed.has(item.asset_id)).length;
 }

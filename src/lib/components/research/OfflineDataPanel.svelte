@@ -12,7 +12,7 @@
     purgeOfflineDownloads,
   } from "../../api/tauri";
   import type { OfflineAssetStatus, OfflineUpdateCheck, OfflineSyncResult } from "../../types/research";
-  import { clearOfflineUpdate, hasProvenOfflineUpdate, isCompleteOfflineStatus, listOfflineUpdates, offlineStatusFailureMessage } from "../../utils/offlineUpdates";
+  import { clearOfflineUpdate, hasProvenOfflineUpdate, hasTrustworthyUpdateFlags, isCompleteOfflineStatus, listOfflineUpdates, offlineStatusFailureMessage } from "../../utils/offlineUpdates";
   import { isPrimaryCatalogId } from "../../utils/primaryCatalogs";
   import Tooltip from "../common/Tooltip.svelte";
   import { dialogStore } from "../../utils/dialogState.svelte";
@@ -55,7 +55,7 @@
     { id: "dbsnp", label: "dbSNP", assets: ["dbsnp_merged_json", "dbsnp_withdrawn_json"] },
   ];
 
-  let updateAssets = $derived(isCompleteOfflineStatus(status) ? listOfflineUpdates(status) : []);
+  let updateAssets = $derived(hasTrustworthyUpdateFlags(status) ? listOfflineUpdates(status) : []);
 
   function formatBytes(n: number): string {
     if (n < 1024) return `${n} B`;

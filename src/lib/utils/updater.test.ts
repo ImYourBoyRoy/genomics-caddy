@@ -113,17 +113,22 @@ describe('updater helpers', () => {
     });
   });
 
-  it('swallows quiet check errors and surfaces them for a manual check', async () => {
+  it('keeps the reason for a failed check, quiet or manual, and never shows a bare error', async () => {
     vi.mocked(check).mockRejectedValue(new Error('network unavailable'));
+    const quiet = await checkForAppUpdate({ quiet: true });
+    expect(quiet.state).toBe('error');
+    expect(quiet.error?.kind).toBe('offline');
+    expect(quiet.message).toContain('Could not reach the server');
+    const manual = await checkForAppUpdate({ quiet: false });
+    expect(manual.message).toBe(quiet.message);
+    expect(manual.message).not.toBe('Could not check for updates');
+  });
 
-    await expect(checkForAppUpdate({ quiet: true })).resolves.toMatchObject({
-      state: 'error',
-      message: '',
-    });
-    await expect(checkForAppUpdate({ quiet: false })).resolves.toMatchObject({
-      state: 'error',
-      message: 'Could not check for updates',
-    });
+  it('tells a missing release apart from a connection problem', async () => {
+    vi.mocked(check).mockRejectedValue('Could not fetch a valid release JSON from the remote');
+    const result = await checkForAppUpdate({ quiet: false });
+    expect(result.error?.kind).toBe('not_published');
+    expect(result.error?.retryable).toBe(false);
   });
 
   it('requires confirmation, reports progress, releases the update resource, and relaunches', async () => {

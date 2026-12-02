@@ -12,15 +12,14 @@
   import { onMount } from 'svelte';
   import {
     applyMarkerPackUpdate,
-    checkMarkerPackUpdate,
     getMarkerPackStatus,
     resetMarkerPack,
     restoreMarkerPackBackup,
     type MarkerPackStatus,
     type MarkerPackStatusEntry,
-    type MarkerPackUpdateCheck,
   } from '../../api/tauri';
   import { markerPacksStore } from '../../utils/markerPacksState.svelte';
+  import { packUpdateStore } from '../../utils/packUpdateState.svelte';
   import '#lib/styles/components/marker-packs-panel.css';
 
   interface Props {
@@ -30,7 +29,8 @@
   let { runtimeAvailable = true }: Props = $props();
 
   let status = $state<MarkerPackStatus | null>(null);
-  let update = $state<MarkerPackUpdateCheck | null>(null);
+  // The update check is shared with the sidebar card, so both always show the same answer.
+  const update = $derived(packUpdateStore.check);
   let busy = $state<'loading' | 'checking' | 'applying' | 'resetting' | 'restoring' | null>(null);
   let confirmReset = $state<string | null>(null);
   let notice = $state<{ kind: 'ok' | 'error'; text: string } | null>(null);
@@ -59,6 +59,7 @@
   async function afterChange(text: string) {
     await markerPacksStore.reload();
     await refresh();
+    await packUpdateStore.refreshInstalled();
     notice = { kind: 'ok', text };
   }
 
@@ -96,14 +97,8 @@
   async function check() {
     busy = 'checking';
     notice = null;
-    update = null;
-    try {
-      update = await checkMarkerPackUpdate();
-    } catch (error) {
-      notice = { kind: 'error', text: `The pack update was not applied: ${String(error)}` };
-    } finally {
-      busy = null;
-    }
+    await packUpdateStore.run();
+    busy = null;
   }
 
   async function apply() {
@@ -111,7 +106,7 @@
     notice = null;
     try {
       const result = await applyMarkerPackUpdate();
-      update = null;
+      packUpdateStore.clear();
       const kept = result.kept_edited.length ? ` ${result.kept_edited.join(', ')} kept because you edited it.` : '';
       await afterChange(`Marker packs updated (${result.replaced.length} replaced).${kept}`);
     } catch (error) {
@@ -220,6 +215,16 @@
         {busy === 'checking' ? 'Checking…' : 'Check for pack updates'}
       </button>
 
+      {#if packUpdateStore.error}
+        <p class="marker-packs-live" role="status">
+          <span class:marker-packs-error={packUpdateStore.error.kind !== 'not_published'}>{packUpdateStore.error.message}</span>
+        </p>
+        <details class="marker-packs-details">
+          <summary>Details for support</summary>
+          <p class="marker-packs-muted">{packUpdateStore.error.detail}</p>
+        </details>
+      {/if}
+
       {#if update}
         <p class="marker-packs-live" role="status">{update.message}</p>
         {#if update.state === 'available'}
@@ -249,7 +254,7 @@
             <button type="button" class="btn btn-primary btn-sm" disabled={busy !== null} onclick={apply}>
               {busy === 'applying' ? 'Applying…' : 'Apply update'}
             </button>
-            <button type="button" class="btn btn-secondary btn-sm" disabled={busy !== null} onclick={() => (update = null)}>Not now</button>
+            <button type="button" class="btn btn-secondary btn-sm" disabled={busy !== null} onclick={() => packUpdateStore.clear()}>Not now</button>
           </div>
         {/if}
       {/if}

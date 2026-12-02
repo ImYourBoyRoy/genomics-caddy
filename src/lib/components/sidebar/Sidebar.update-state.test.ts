@@ -29,7 +29,7 @@ describe('Sidebar update-state ordering', () => {
     expect(sidebarSource).toContain('let offlineStatusFresh = $state(false);');
     expect(sidebarSource).toContain("type StatusRefreshResult = 'ready' | 'stale' | 'error';");
     expect(sidebarSource).toContain('offlineStatusFresh = false;');
-    expect(sidebarSource).toContain('offlineStatusFresh = isCompleteOfflineStatus(status);');
+    expect(sidebarSource).toContain('offlineStatusFresh = hasTrustworthyUpdateFlags(status);');
     expect(sidebarSource).toContain('offlineStatusFailureMessage(status)');
     expect(sidebarSource).toContain('offlineStatusFresh ? listOfflineUpdates(offlineStatus) : []');
     expect(sidebarSource).toContain('listOfflineUpdates(offlineStatusFresh ? offlineStatus : null)');
@@ -88,5 +88,12 @@ describe('Sidebar update-state ordering', () => {
     expect(sidebarSource).toContain('async function allowUpdateStatePaint(): Promise<void>');
     expect(sidebarSource).toContain('requestAnimationFrame(() => requestAnimationFrame(() => resolve()))');
     expect(sidebarSource.match(/await allowUpdateStatePaint\(\);/g)?.length).toBe(4);
+  });
+
+  it('shows the updates and packs card in the sidebar and explains whole-check failures in plain words', () => {
+    expect(sidebarSource).toContain("import DataStatusCard from './DataStatusCard.svelte';");
+    expect(sidebarSource).toContain('<DataStatusCard');
+    expect(sidebarSource).toContain("offlineCheckError = classifyUpdateError(err, 'databases');");
+    expect(sidebarSource).not.toContain('Could not check offline resource status. Retry from Reference Databases.');
   });
 });

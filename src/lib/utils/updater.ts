@@ -17,6 +17,7 @@ import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { relaunch } from '@tauri-apps/plugin-process';
 import { check, type DownloadEvent, type Update } from '@tauri-apps/plugin-updater';
+import { classifyUpdateError, type ClassifiedUpdateError } from './updateErrors';
 
 export const DISMISSED_VERSION_KEY = 'genomics-caddy:dismissed-update-version';
 const CHECK_TIMEOUT_MS = 10_000;
@@ -27,6 +28,8 @@ export interface UpdateCheckResult {
   state: UpdateUiState;
   update?: Update;
   message: string;
+  /** Set when the check failed: why, in plain words, plus the technical detail for support. */
+  error?: ClassifiedUpdateError;
 }
 
 export type UpdateInstallKind = 'installer' | 'portable';
@@ -129,11 +132,12 @@ export async function checkForAppUpdate(options: {
         ? ''
         : `Genomics Caddy ${formatVersionLabel(update.version)} is available.`,
     };
-  } catch {
-    return {
-      state: 'error',
-      message: quiet ? '' : 'Could not check for updates',
-    };
+  } catch (error) {
+    // A failed check is never silent: even the quiet launch check keeps the reason so the sidebar and Help can show
+    // it. Only the banner stays hidden for a quiet failure (see AppUpdateHost).
+    const classified = classifyUpdateError(error, 'app');
+    console.error('App update check failed:', classified.kind, classified.detail);
+    return { state: 'error', message: classified.message, error: classified };
   }
 }
 

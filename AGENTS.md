@@ -170,6 +170,15 @@ toolkit has no `cargo test` or vitest lane, so those stay local. Retired:
   pack field types need an app release; publishing packs that older apps cannot read is
   prevented by `min_app_version` = the publishing commit's package version. Tests use a
   throwaway key under `src-tauri/testdata/pack_update/`; never commit the real key.
+- Update and download checks must never surface a bare "Could not check". Classify the
+  failure with `src/lib/utils/updateErrors.ts` (`classifyUpdateError`), keep the technical
+  detail behind a Details disclosure, and say installed data keeps working. The sidebar
+  `DataStatusCard.svelte` is fed by the pure `src/lib/utils/dataStatusSummary.ts`
+  (unit-tested, one row per app/packs/databases/assembly), the shared `appUpdateState`
+  store and `packUpdateState.svelte.ts`. A missing pack channel (HTTP 404) is
+  `not_published`, not an error. In `offline/sync.rs` the remote probe records a plain
+  reason per source (`remote_error`) and keeps updates found by sources that answered; do
+  not make one unreachable source hide every update.
 - Settings → Marker packs (`MarkerPacksPanel.svelte`) exposes status, reset, restore and
   the update check through `get_marker_pack_status`, `reset_marker_pack`,
   `restore_marker_pack_backup`, `check_marker_pack_update`, `apply_marker_pack_update`.

@@ -290,6 +290,10 @@ pub struct OfflineAssetStatus {
     pub source_changed_at: Option<i64>,
     pub message: String,
     pub display_size: String,
+    /// Short, plain reason the most recent update check could not reach this
+    /// source. `None` when the check succeeded or was not attempted. It never
+    /// blocks the installed copy: the data on disk keeps working regardless.
+    pub remote_error: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]

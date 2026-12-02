@@ -23,6 +23,14 @@ require extra disk space. Transfer estimates use reported file size and
 observed speed; indexing reports processed rows and does not invent a
 byte-based ETA for decompressed data.
 
+The sidebar's **Updates & data** card shows the state of the app, the marker
+packs, the reference databases and the genome map in one place. **Check now**
+runs every check. When a check cannot finish, the row says why (for example no
+connection, the publisher took too long, or nothing is published at that
+address) and that your installed app, packs and databases keep working. If one
+database source cannot be reached, updates found for the others are still
+listed. **Open in Settings** goes to the panel where that item is changed.
+
 If a profile was imported before the coordinate map was installed, reimport its
 source file afterward when you need mapped genomic positions.
 

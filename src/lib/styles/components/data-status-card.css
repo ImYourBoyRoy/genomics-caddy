@@ -1,0 +1,158 @@
+/* ./src/lib/styles/components/data-status-card.css
+ * Sidebar "Updates & data" card: one row each for the app, marker packs, reference databases and genome map.
+ * Semantic status tokens only so every theme stays readable; tone is carried by data-tone, never by colour alone
+ * (every row also states its status in words).
+ */
+
+.data-status-card {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.data-status-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.data-status-headline {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.data-status-headline[data-tone='attention'] {
+  color: var(--status-warning-text);
+}
+
+.data-status-headline[data-tone='update'] {
+  color: var(--status-info-text);
+}
+
+.data-status-headline[data-tone='ok'] {
+  color: var(--status-success-text);
+}
+
+.data-status-rows {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.data-status-row {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  background: var(--surface-control);
+  min-width: 0;
+}
+
+.data-status-row[data-tone='attention'] {
+  border-color: var(--status-warning-border);
+  background: var(--status-warning-bg);
+}
+
+.data-status-row[data-tone='update'] {
+  border-color: var(--status-info-border);
+  background: var(--status-info-bg);
+}
+
+.data-status-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.45rem;
+  min-width: 0;
+}
+
+.data-status-dot {
+  align-self: center;
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--text-muted);
+}
+
+.data-status-row[data-tone='ok'] .data-status-dot {
+  background: var(--status-success-text);
+}
+
+.data-status-row[data-tone='update'] .data-status-dot {
+  background: var(--status-info-text);
+}
+
+.data-status-row[data-tone='attention'] .data-status-dot {
+  background: var(--status-warning-text);
+}
+
+.data-status-row[data-tone='checking'] .data-status-dot {
+  background: var(--status-info-text);
+  animation: data-status-pulse 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .data-status-row[data-tone='checking'] .data-status-dot {
+    animation: none;
+  }
+}
+
+@keyframes data-status-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.data-status-label {
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.data-status-state {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+.data-status-detail,
+.data-status-technical {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.data-status-technical {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+}
+
+.data-status-action,
+.data-status-more {
+  justify-self: start;
+  padding: 0.1rem 0;
+  border: 0;
+  background: none;
+  color: var(--status-info-text);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.data-status-action:focus-visible,
+.data-status-more:focus-visible {
+  outline: 2px solid var(--status-info-text);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}

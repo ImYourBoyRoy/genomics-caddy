@@ -1,0 +1,146 @@
+<!-- ./src/lib/components/sidebar/DataStatusCard.svelte -->
+<script lang="ts">
+  /*
+  Purpose: One always-visible answer in the sidebar to "is everything up to date?" for the app, the marker packs,
+  the reference databases and the genome map, with a single "Check now" button and, for anything that needs action,
+  a plain reason and a button that goes straight to where it is handled.
+  Inputs: the databases/assembly state owned by Sidebar, plus callbacks for the checks. The app and pack state come from
+  the shared stores so Settings and this card never disagree.
+  Styling lives in styles/components/data-status-card.css (static sheet for WebKitGTK).
+  */
+  import { appUpdateState } from '../../utils/appUpdateState';
+  import { buildDataStatus, type DataStatusId, type DataStatusRow } from '../../utils/dataStatusSummary';
+  import { packUpdateStore } from '../../utils/packUpdateState.svelte';
+  import type { OfflineUpdateCheck } from '../../types/research';
+  import type { ClassifiedUpdateError } from '../../utils/updateErrors';
+  import '#lib/styles/components/data-status-card.css';
+
+  interface Props {
+    databaseStatus: OfflineUpdateCheck | null;
+    databasesChecking: boolean;
+    databaseError: ClassifiedUpdateError | null;
+    missingPrimaryCount: number;
+    assemblyKnown: boolean;
+    assemblyPresent: boolean;
+    assemblyUpdateAvailable: boolean;
+    assemblyDownloading: boolean;
+    /** Re-check the reference databases (and the genome map). */
+    onCheckDatabases: () => void | Promise<unknown>;
+    onOpenSettings: () => void;
+  }
+
+  let {
+    databaseStatus,
+    databasesChecking,
+    databaseError,
+    missingPrimaryCount,
+    assemblyKnown,
+    assemblyPresent,
+    assemblyUpdateAvailable,
+    assemblyDownloading,
+    onCheckDatabases,
+    onOpenSettings,
+  }: Props = $props();
+
+  const summary = $derived(
+    buildDataStatus({
+      app: {
+        isDesktop: $appUpdateState.isDesktop,
+        status: $appUpdateState.status,
+        currentVersion: $appUpdateState.currentVersion,
+        availableVersion: $appUpdateState.availableVersion,
+        error: $appUpdateState.error,
+      },
+      packs: {
+        checking: packUpdateStore.checking,
+        check: packUpdateStore.check,
+        error: packUpdateStore.error,
+        matchesApp: packUpdateStore.installed ? packUpdateStore.installed.bundle.status === 'matches_app' : null,
+        editedCount: (packUpdateStore.installed?.packs ?? []).filter((pack) => pack.status === 'edited' || pack.status === 'missing').length,
+      },
+      databases: { checking: databasesChecking, status: databaseStatus, error: databaseError, missingPrimaryCount },
+      assembly: { known: assemblyKnown, present: assemblyPresent, updateAvailable: assemblyUpdateAvailable, downloading: assemblyDownloading },
+    }),
+  );
+
+  const anyChecking = $derived(summary.rows.some((row) => row.tone === 'checking'));
+  let expanded = $state<DataStatusId | null>(null);
+
+  function checkAll() {
+    $appUpdateState.checkNow?.();
+    void packUpdateStore.run();
+    void onCheckDatabases();
+  }
+
+  function retry(row: DataStatusRow) {
+    if (row.id === 'app') $appUpdateState.checkNow?.();
+    else if (row.id === 'packs') void packUpdateStore.run();
+    else void onCheckDatabases();
+  }
+
+  function act(row: DataStatusRow) {
+    if (row.action === 'install_app') $appUpdateState.installAvailable?.();
+    else if (row.action === 'open_settings') onOpenSettings();
+    else if (row.action === 'retry') retry(row);
+  }
+
+  const ACTION_LABELS: Record<NonNullable<DataStatusRow['action']>, string> = {
+    install_app: 'Update now',
+    open_settings: 'Open in Settings',
+    retry: 'Try again',
+  };
+</script>
+
+<section class="data-status-card" aria-label="Updates and data">
+  <div class="data-status-heading">
+    <span class="sidebar-group-label">Updates &amp; data</span>
+    <button type="button" class="btn btn-secondary btn-sm" onclick={checkAll} disabled={anyChecking} aria-busy={anyChecking}>
+      {anyChecking ? 'Checking…' : 'Check now'}
+    </button>
+  </div>
+
+  <p class="data-status-headline" data-tone={summary.tone} role="status" aria-live="polite">{summary.headline}</p>
+
+  <ul class="data-status-rows">
+    {#each summary.rows as row (row.id)}
+      <li class="data-status-row" data-tone={row.tone}>
+        <div class="data-status-line">
+          <span class="data-status-dot" aria-hidden="true"></span>
+          <span class="data-status-label">{row.label}</span>
+          <span class="data-status-state">{row.headline}</span>
+        </div>
+        {#if row.detail}
+          <p class="data-status-detail">{row.detail}</p>
+        {/if}
+        {#if row.action}
+          <button type="button" class="data-status-action" onclick={() => act(row)}>{ACTION_LABELS[row.action]}</button>
+        {/if}
+        {#if row.id === 'app' && $appUpdateState.error}
+          <button
+            type="button"
+            class="data-status-more"
+            aria-expanded={expanded === 'app'}
+            onclick={() => (expanded = expanded === 'app' ? null : 'app')}
+          >Details</button>
+          {#if expanded === 'app'}<p class="data-status-technical">{$appUpdateState.error.detail}</p>{/if}
+        {:else if row.id === 'packs' && packUpdateStore.error}
+          <button
+            type="button"
+            class="data-status-more"
+            aria-expanded={expanded === 'packs'}
+            onclick={() => (expanded = expanded === 'packs' ? null : 'packs')}
+          >Details</button>
+          {#if expanded === 'packs'}<p class="data-status-technical">{packUpdateStore.error.detail}</p>{/if}
+        {:else if row.id === 'databases' && databaseError}
+          <button
+            type="button"
+            class="data-status-more"
+            aria-expanded={expanded === 'databases'}
+            onclick={() => (expanded = expanded === 'databases' ? null : 'databases')}
+          >Details</button>
+          {#if expanded === 'databases'}<p class="data-status-technical">{databaseError.detail}</p>{/if}
+        {/if}
+      </li>
+    {/each}
+  </ul>
+</section>

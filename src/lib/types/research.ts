@@ -141,6 +141,8 @@ export interface OfflineAssetStatus {
   source_changed_at: number | null;
   message: string;
   display_size: string;
+  /** Plain reason the latest update check could not reach this source; absent when it succeeded. */
+  remote_error?: string | null;
 }
 
 export interface OfflineTierStatus {

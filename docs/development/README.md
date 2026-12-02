@@ -80,16 +80,31 @@ and leave a lockfile.
 | `pnpm run cargo:test` | Rust tests |
 | `pnpm run cargo:clippy` | Strict Clippy |
 | `pnpm run validate:packs` | Marker-pack and support-resource schemas |
+| `pnpm run audit:direction-coverage` | Report-only: for every scoreable marker, whether the pack states which way it pushes the body (source-checked effect size, curator-authored `report_copy.direction`, an explicit unresolved note, a specific change word, or only a generic tag). Prints generic-only markers per pack (`--list <pack\|all>`); never fails unless `--max-generic <n>` is given. The prose check is a keyword check, not proof the direction is right |
+| `pnpm run audit:directional-copy` | Directional effect or explicit uncertainty across every curated marker assertion, Simple/report copy, shared translation, discovery row, marker-linked actionability note, PGx phenotype guidance, condition route, hair association, and allergy context; rejects risk/protective labels on unscored panel/locus routes, checks discovery allele alignment and all bundled pack mirror parity |
 | `pnpm run audit:markers` | Marker semantics; no genotype print |
-| `pnpm run audit:resources` | Pack/resource quality |
-| `pnpm run audit:direction-coverage` | Report-only: for every scoreable marker, whether the pack states which way it pushes the body (source-checked effect size, curator-authored `report_copy.direction`, an explicit unresolved note, a specific change word, or only a generic tag). `--list <pack\|all>` prints the generic-only markers; it never fails unless `--max-generic <n>` is given. The prose check is a keyword check, not proof the direction is right |
+| `pnpm run audit:resources` | Pack/resource quality; rejects PubMed home/search URLs attached to marker claims |
+| `pnpm run audit:pack-sources` | Offline source inventory; reports broad portal references and explicitly says PubMed titles and live link status were not checked |
+| `pnpm run audit:pack-sources -- --live` | Resolve PubMed and NCBI PMC ESummary titles for direct PMID/PMCID links and queue suspicious title/source links for manual allele-and-phenotype review; metadata resolution alone does not verify a claim |
+| `pnpm run audit:pack-sources -- --live --links` | Also check HTTP reachability for unique non-PubMed citation URLs (retrying unsuccessful `HEAD` with a one-byte ranged `GET`); reachable links still require manual review to establish that the cited source supports the exact marker, allele, outcome, and direction |
 | `pnpm run audit:content` | Copy quality; no DNA fixtures |
 | `pnpm run audit:dna-fixtures` | Local ignored DNA files; counts only |
 | `node ./scripts/audit_reproducibility.mjs` | Lock-free install contract |
 | `pnpm run audit:updater-config` | Signed updater pubkey, endpoints, and release wiring |
 | `pnpm run smoke` | Optional Ollama/Qdrant/NCBI reachability |
 
-Resource or marker-pack edits should run the pack/resource/DNA-fixture audits
+The live source audit resolves direct PMID/PMCID references and retrieves their
+PubMed/PMC title metadata. It flags source-name/title mismatches for curator
+review and, with `--links`, checks unique non-PubMed URL reachability. These
+checks establish identifier resolution and link availability only; they do not
+prove that a source supports the exact marker, effect allele, measured outcome,
+population, or direction. Review those claims against the primary paper or
+clinical guideline and record the evidence limits in the pack. Record the exact
+release filename/date for downloaded reference snapshots, and verify the source
+provider checksum before generating a bundled resource. General catalog
+directories are research pointers, not allele-level evidence.
+
+Resource or marker-pack edits should run the pack/directional-copy/resource/DNA-fixture audits
 plus `pnpm test`, `pnpm run check`, `pnpm run build`, `pnpm run cargo:test`,
 and `git diff --check`.
 

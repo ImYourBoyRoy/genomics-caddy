@@ -120,6 +120,13 @@ python scripts/build.py --target all --create-bundle
 
 ### Remote build-cache lifecycle
 
+Reuse the project's warm target and dedicated sccache across ordinary changes;
+do not force a cold build or purge after each edit. Use a cold build after
+dependency/toolchain changes, a confirmed cache fault, the configured
+age/high-water threshold, or for release acceptance. Before cleanup, verify
+required artifacts have been collected. Never remove App/Data or user profile
+data as part of build-cache maintenance.
+
 The remote build adapter uses the shared sibling
 `Remote_Build/remote_build/cache.py` policy. Linux and Windows builds set
 `CARGO_INCREMENTAL=0`, use the persistent builder sccache path with a 10 GiB

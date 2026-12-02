@@ -23,6 +23,13 @@ require extra disk space. Transfer estimates use reported file size and
 observed speed; indexing reports processed rows and does not invent a
 byte-based ETA for decompressed data.
 
+The app checks catalog freshness at launch, about every 24 hours while open,
+when network access returns, and after it becomes visible again following a
+long break. Failed or incomplete checks retry with increasing delays. Status
+checks do not download data automatically. A report banner points to
+**Settings → Data & updates** when a complete check finds newer installed
+catalogs; missing catalogs remain available through **Sync All Missing**.
+
 The sidebar's **Updates & data** card shows the state of the app, the marker
 packs, the reference databases and the genome map in one place. **Check now**
 runs every check. When a check cannot finish, the row says why (for example no
@@ -63,17 +70,18 @@ source file afterward when you need mapped genomic positions.
   describes the relevant pattern. No current hair marker diagnoses a scalp
   disorder, deficiency, hormone state, or hair-loss cause.
 - Missing or uncalled markers stay **unknown**, not negative evidence.
-- Chromosome-pattern output (`Female-like`, `Male-like`, `Unknown`, `Uncertain`,
-  or `Inconclusive`) is a conservative consumer-array routing hint, not a
-  clinical karyotype. Mixed X/Y calls do not diagnose mosaicism or chimerism;
-  the display does not determine gender identity, anatomy, fertility,
+- The profile header shows **Sex: Male**, **Female**, or **Unknown**; the Active
+  profiles list uses the matching sex symbol. The DNA result is estimated from
+  available sex-chromosome calls in a consumer array; it is not a clinical
+  karyotype. Mixed X/Y calls do
+  not diagnose mosaicism or chimerism and do not establish anatomy, fertility,
   pregnancy, or hormone status.
-- When the pattern is **Inconclusive**, the app may offer a one-time prompt to
-  open the optional reproductive/hormone Context settings. The chromosome
-  indicator in the profile header or Active profiles list can reopen that
-  explanation at any time.
-  Context is user-provided routing information; it never changes the DNA
-  result. No biological-sex answer is required.
+- Select **Edit sex** in the header or profile list to correct a DNA result that
+  is wrong for the profile. Choose **Male**, **Female**, or **Use DNA result**.
+  A correction is stored as user-provided profile context, affects sex-based
+  suggestion ordering, and never changes the underlying DNA calls. If the DNA
+  result is **Unknown**, the app may offer this editor once; it can always be
+  reopened from the profile header or list.
 - Reproductive, cycle, contraceptive, menopause, postpartum, and pelvic-disease
   prompts require context you enter. DNA does not infer them.
 - Fibroid prompts are clinician-workup context, not a DNA risk score, diagnosis,
@@ -146,6 +154,38 @@ when available. Unmapped positions stay explicit.
 Use Simple first. Filters can hide benign/uncalled markers; they do not turn
 unknown coverage into a clean bill of health. Cancer and PGx sections that
 require clinical confirmation suppress fake-precise risk percentages.
+
+In Simple mode, **Context-dependent association** means the marker's relevance
+may vary with other factors; it does not give a biological direction by itself.
+Open **Marker-specific interpretation** to read the curated wording for that
+matched marker. A higher/lower effect is stated only when the wording supports
+it; otherwise direction is not established in this report. DNA does not measure
+current hormone, nutrient, immune, or pathway levels.
+
+Common BPD and bipolar GWAS lead loci are not shown as condition indicators or
+match-count prompts in the personalized report. The symptom and literature
+resource is available only when the user explicitly asks for that research
+context. It is not a genetic score or diagnosis; absent research loci cannot
+rule either condition in or out.
+
+When asked for general psychiatric genetics, the assistant may also describe
+published population-level genetic correlations among bipolar disorder,
+borderline personality disorder, depression, and ADHD. These correlations vary
+with study population, phenotype, subtype, and ascertainment. They do not show
+that one person has a related diagnosis, and are not matched to that person's
+DNA or used as a personal risk score.
+
+Condition-linked model results require a complete, exact pattern defined by a
+curated model. Current examples are the common APOE diplotypes and the F5
+Factor V Leiden + F2 prothrombin double-heterozygous pattern. For the latter,
+the report shows the published VTE odds ratio with its confidence interval,
+comparison group, cohort, and adjustment; this is a population study estimate,
+not a personal probability or lifetime forecast. Missing calls, mismatched
+alleles, or unverified strand orientation suppress the combination result.
+The personal report does not show unweighted panel fractions as condition
+indicators. Technical coverage totals do not substitute for a validated model,
+and a number of selected psychiatric research loci is not a BPD or bipolar
+indicator.
 
 Findings with an authored biological or life-stage applicability show a compact
 context badge, such as **Pregnancy**, **Postpartum**, **Menopause**, or
@@ -315,6 +355,60 @@ Audience ZIP bundles contain `report.md`, `dna_analysis.json`, `context.json`,
 The marker packs that drive every interpretation live in `marker-packs/` under
 the data folder. Settings → Marker packs shows which set produced your reports
 and whether it matches the packs built into the app.
+
+**Blood Groups & Transfusion** contains selected ABO, Duffy, Kell, Kidd, and MNS
+sequence markers, including three GYPA M/N-family components and GYPB S/s. ABO
+coverage includes four common B-associated exon-7 SNPs, an A2-associated c.467
+component that is not specific to A2, an O2-associated c.802 SNP, and the O1 and
+A2 deletion loci, which this SNP engine cannot score. The pack also includes one
+RHCE rs609320 sequence clue for the common E/e polymorphism. The RHCE C/c site
+rs676785 is listed but remains unevaluated because it has no frequency-verified
+allele set under the app's scoring rules. These are component clues only: common
+and rare ABO haplotypes, phasing, and subgroups prevent a
+consumer array from establishing an A, B, AB, or O result. The RHCE clue does not
+establish an E/e phenotype, and RhD or C/c is not called because RHD/RHCE deletions,
+copy number, pseudogenes, hybrids, and weak/partial variants need variant-aware
+testing. These markers must not guide donor selection or transfusion decisions.
+Use laboratory ABO/RhD serology, antibody screening, and crossmatch; a transfusion
+service may use validated molecular red-cell typing when clinically indicated.
+The ISBT November 2026 release lists 49 blood-group systems, 400 antigens, and
+2,075 alleles; this pack covers selected sequence components rather than that
+full clinical catalogue ([ISBT release record](https://blooddatabase.isbtweb.org/release)).
+The Duffy-null marker also carries qualified blood-count and *P. vivax*
+susceptibility context: homozygous calls are associated
+with lower average neutrophil counts and reduced malaria susceptibility, but do
+not confer immunity or define an individual's normal CBC range.
+
+**Hematology** includes selected HBB HbS, HbC, and HbE variants and points to
+clinical hemoglobinopathy testing. These consumer-array markers cannot
+determine sickle-cell disease, trait, or the full hemoglobin genotype. Related
+findings remain canonical in their existing packs: F5/F2 thrombosis in
+Cardiovascular, G6PD in PGx, and HFE/iron/B12/folate context in Nutrients.
+The taxonomy cross-links these areas, and report grouping deduplicates repeated
+rsIDs while retaining their evidence sources. Additional guardrails describe
+phenotype-led testing for inherited bleeding disorders, rare thrombophilia, and
+red-cell hemolytic disorders that arrays do not comprehensively detect. A missing
+marker or uncalled array site does not rule out a blood disorder. When a related
+finding is selected for consultation, source-backed prompts ask about measured
+blood counts, iron studies, documented antibodies, transfusion history, or
+confirmed results. These prompts do not infer a diagnosis, blood type,
+compatibility, or pregnancy from DNA.
+
+The research discovery catalogue has one row per distinct identifier; every
+standard rsID in the marker packs is indexed once. Pack-specific evidence,
+source citations, and claim limits remain with each originating marker. A shared
+rsID is filterable under every marker-pack category that contains it, so the
+catalogue is a discovery index rather than a replacement for those records.
+Curated catalogue copy states a directional effect only where the linked marker
+evidence supports one; otherwise the direction is marked unresolved and no
+individual risk is implied.
+The O1 and A2 deletion rows are indexed for context but remain explicitly
+unevaluated by the SNP engine.
+
+The profile header has an optional **believed or reported blood type** field. It
+starts empty, can be changed or cleared by the profile owner, and is labeled as
+user-entered context. Current consumer-array markers do not establish a complete
+ABO/RhD type, and the field is not a DNA estimate or transfusion record.
 
 - **App updates refresh unedited packs.** On launch an untouched pack is
   replaced by the new built-in version after a backup (`marker-packs/.backups`,

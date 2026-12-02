@@ -17,6 +17,16 @@
   user context. Show generic education only on request and label it as general.
   Research overlap must state locus/gene scope and whether effect-allele
   alignment is verified. Do not use catalog presence alone as personal risk.
+- **Claim-level source review remains open.** The 2026-12-01 live pass resolved
+  240/240 distinct PubMed titles and checked 867 specific non-PubMed URLs
+  (826 reachable, 0 confirmed dead, 41 blocked/transient); 0 title/name hints
+  were raised. These checks do not establish that each paper supports its
+  attached variant, counted allele, measured phenotype, population, or effect
+  direction. Manually review the 228 `risk`/`protective`/`trait` assertions,
+  prioritizing clinically actionable and high-stakes rows; record exactly what
+  each source supports. The new resource gate already rejects directional
+  claims with only a general catalog portal. The 118 portal links remaining
+  occur on non-directional navigation/context rows, not personal risk claims.
 - The latest marker audit found 836 matchable SNP rows lacking source-build
   metadata and 836 lacking expected forward-allele metadata (repo-wide; the
   queues may overlap). The report now fails closed for SNP assertions when
@@ -279,6 +289,41 @@ Male / Female / Unknown sex with a user-supplied anatomy prompt. Remaining:
   psychiatric conditions research-only unless clinical utility is established;
   never infer diagnosis, behavior, or treatment from a PRS. Prototype and
   validate with synthetic fixtures and aggregate-only private-genome checks.
+- Add a distinct condition-model layer for genuine multi-locus and cross-domain
+  evidence. Initial app support is now implemented for exact APOE
+  ε2/ε3/ε4 diplotypes and the F5 Leiden + F2 G20210A double-heterozygous VTE
+  pattern. It requires every member call to be callable, allele-aligned, and
+  strand-verified; the exact genotype is shown separately from the primary
+  study's population estimate, comparison group, and confidence interval.
+  `condition_integrations.marker_ids` still groups findings for
+  coverage/navigation; `cross_condition_links` are sourced context routes.
+  Research-context links describe population correlations only and are included
+  only when the user explicitly asks for general information, and never assert
+  an individual's comorbidity or transfer risk. `prs_registry.json` remains
+  metadata only; GWAS Catalog overlap remains research discovery without
+  effect-allele alignment. Do not create an interaction by combining pathway
+  labels or counting matched markers.
+  - Model types must be explicit: exact genotype/haplotype, compound genotype,
+    replicated gene-gene or gene-exposure interaction, or weighted PRS. Store
+    the required alleles/dosage/phase, formula or interaction term, outcome and
+    phenotype definition, population, source-build/strand evidence, effect and
+    uncertainty, validation cohorts, applicability, and clinical follow-up.
+    Fail closed for missing inputs; never treat missing variants as reference.
+  - Remaining source-review candidates: F5/F2 plus explicitly user-reported
+    estrogen/pregnancy context (the current model does not infer exposures);
+    HFE C282Y/H63D with phase and iron-study context; and APOL1 G1/G2 two-risk
+    genotypes with exact haplotype/callability and ancestry limits. These need
+    their own source, population, and product-specific validation before they
+    can produce a result.
+  - For broad disease discovery, use complete compatible PGS Catalog scoring
+    files and validated reference/calibration models, not lead-locus overlap.
+    Prefer conditions where the score adds demonstrated utility over clinical
+    factors; do not surface a percentile or absolute risk without matching
+    validation, ancestry, assay coverage, and required clinical inputs.
+  - Keep shared loci and cross-condition genetic correlation as linked
+    population research. A blood, brain, or hormone pathway annotation is not
+    an additional personal risk contribution unless a validated model tested
+    that combination.
 - Add structured sex-stratified study metadata to the existing GWAS path when
   source records explicitly provide it: cohort stratum, sample counts, effect
   estimate, phenotype definition, ancestry, build, and allele provenance. Keep

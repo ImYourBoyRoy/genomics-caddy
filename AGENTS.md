@@ -29,10 +29,12 @@ Cargo, `/dev/shm`, or checkout-wide purge. The macOS guest retains its
 platform-specific artifact-preserving cleanup.
 
 Run compile, clippy, and svelte-check lanes on the builder with
-`python scripts/build.py --target linux windows` (add `--skip-upgrade` after a
-toolchain refresh). Add `--test` to also run, on the builder, the Rust unit
-tests, vitest, type checks, pack validation, the content/marker/resource audits,
-and the Python script tests (`scripts/remote_build/checks.py` and `rusttests.py`).
+`python scripts/build.py --target linux windows --skip-frontend` (add
+`--skip-upgrade` after a toolchain refresh). `--skip-frontend` avoids a local
+frontend build; Linux and Windows build their frontend on the builder. Add
+`--test` to also run, on the builder, the Rust unit tests, vitest, type checks,
+pack validation, the content/marker/resource audits, and the Python script tests
+(`scripts/remote_build/checks.py` and `rusttests.py`).
 Local disk and CPU are scarce: do not run builds or those tests locally. Only work
 that needs a real profile stays local (the MCP real-data audit, profile exports and
 reports, the DNA fixture audit). The Linux and Windows build scripts use a
@@ -52,6 +54,17 @@ on the builder; keep those local and pin them to an authorized sample. Run
 `pnpm run test:remote-build` after changing `scripts/remote_build/`. The
 toolkit has no `cargo test` or vitest lane, so those stay local. Retired:
 `scripts/sync_dna_to_server.py`.
+
+## Build-cache lifecycle
+
+Reuse the exact remote project target and dedicated sccache across ordinary
+changes; do not purge after each build. A cold rebuild is for dependency or
+toolchain changes, a confirmed cache fault, the configured target age/high-water
+policy, or release acceptance. Any cleanup must use Remote_Build's guarded
+remote_build.cache policy for this project's exact target after required
+artifacts are verified. Never replace it with a global Cargo, shared /dev/shm,
+checkout-wide, or local-cache purge. Preserve builds/, App/, app databases,
+SQLite sidecars, and curated marker-pack source data.
 
 ## Resource workflow
 
@@ -96,6 +109,11 @@ toolkit has no `cargo test` or vitest lane, so those stay local. Retired:
   (it is the reference base entered by mistake and would turn a normal genotype
   into a false result). Named rare variants with a wrong curated letter are fixed through `CURATED_FORWARD_EFFECT_ALLELES` in that script (verified against dbSNP), not by hand; GWAS loci take the study's risk allele. Run `scripts/backfill_allele_sets.py audit` after editing
   effect alleles or sets, and keep `validate:packs` passing (it checks every set).
+  A nonmatchable `research_gap` with `effect_direction: "no_claim"` has no aligned
+  effect allele by design, but must carry `"effect_allele": ""` explicitly:
+  the strict Rust pack reader requires the field, and the empty value stays
+  unscored. The pack validator rejects an omitted field and any nonempty allele
+  on this gap row.
 - An effect allele must be checked against a primary source, not just an allele
   set: allele sets catch strand and base mismatches but cannot catch a curated
   allele that is simply the wrong one (five inversions were found this way). For a
@@ -112,6 +130,25 @@ toolkit has no `cargo test` or vitest lane, so those stay local. Retired:
   scored. New unsourced palindromic markers fail `markerPackAlleles.test.ts`.
   Never write an amino-acid letter (A=Ala, T=Thr, G=Gly, C=Cys) as `effect_allele`:
   the engine reads it as a base (DIO2 and AGT were inverted this way).
+- When refreshing a bundled reference snapshot, record its exact provider release filename/date in the resource and source registry, verify the provider-published checksum before generation, and preserve the source coverage limits (for example, ClinVar VCF is summary-only and excludes imprecisely located variants). Check live metadata before using GWAS Catalog data; this project uses API V2, not retired V1. Prefer canonical current source domains when an older citation redirects, and verify the redirect target.
+- Run `pnpm run audit:pack-sources -- --live --links` when verifying pack
+  citations. It resolves PubMed IDs/titles and checks unique non-PubMed URL
+  reachability, retrying non-successful HEAD responses with a one-byte ranged
+  GET before labeling a link dead; neither check alone proves that a paper supports the exact
+  rsID, allele, measured outcome, or direction, so manually inspect sources for
+  every new or materially edited claim. The resource-quality audit may exempt
+  a source-less `research_gap`, `prs_panel`, or `no_claim_guardrail` only when
+  its copy explicitly says it is not evaluated/scored and gives no personal
+  result; those rows remain listed as unverified no-claim placeholders.
+  Every `risk`, `protective`, or `trait` marker assertion must also carry at
+  least one specific variant/claim URL; a broad ClinVar, GWAS Catalog, or
+  ClinGen portal may be a navigation aid on a non-scored context/panel row, but
+  it cannot be the sole source for a directional claim.
+  A marker-level PubMed citation must link to one specific PMID path such as
+  `/12345678/`,
+  never the PubMed home page or a query/search result; `audit:resources` rejects
+  those non-specific marker citations. General catalog directories can remain
+  only as clearly labeled research context, not allele-level claim evidence.
 - Effect sizes are structured data, never inferred. A marker may carry
   `effect_evidence` (measure incl. `penetrance`/`absolute_risk` proportions with a
   required `follow_up`, estimate, CI, contrast, `estimate_allele` when the paper
@@ -224,6 +261,31 @@ toolkit has no `cargo test` or vitest lane, so those stay local. Retired:
   personal evidence. Do not surface unrelated catalog-wide conditions, gaps,
   or generic recommendations as personalized guidance. General education is
   shown only on request and labeled as general.
+- Every personalized marker interpretation must give the direction for the
+  measured outcome (for example, higher/lower level or odds, reduced/increased
+  activity or exposure) or plainly say that the allele-specific direction is
+  unresolved. Avoid vague claims such as “affects metabolism” when the copy can
+  name the functional direction; separate a known molecular effect from an
+  unestablished disease or medication outcome. Run
+  `scripts/audit_directional_copy.mjs` after marker-copy changes; it checks all
+  curated assertions, shared translations, discovery rows and allele alignment,
+  PGx phenotype guidance, actionability notes, condition-route boundaries,
+  hair/allergy copy, CYP2C19 star-allele mapping, and source/runtime pack parity.
+  Unscored non-RSID panels, PRS placeholders, and research loci must not carry a
+  personal `risk` or `protective` direction; use `no_claim` until a validated
+  individual genotype or calibrated model result exists. Direction-bearing
+  non-RSID HLA, rare-variant, and repeat entries still need explicit measured
+  direction or an explicit uncertainty statement.
+- `condition_integrations.json` entries with `signal_type: research_context`
+  are population research, not personal condition evidence. Exclude them from
+  personalized condition summaries, reports, AI handoffs, and exports unless
+  the user explicitly asks for general information; never connect their
+  symptom context to matched genes or loci. Raw matched-locus counts (including
+  BPD/bipolar lead-locus overlap) are not risk scores at any count. Counts for
+  other condition groups are panel coverage only; do not convert their fraction
+  into a risk tier or probability. Only display an individualized risk estimate
+  when the app has a validated, weighted model with its population and
+  calibration limits recorded.
 - Keep `src/lib/marker-packs/research_taxonomy.json` as the shared source of
   truth for discovery category labels, keyword routing, pack links, and
   consultation-mode hints. The Svelte UI and Rust crossmap must consume this
@@ -263,6 +325,7 @@ For resource changes, run at minimum:
 
 ```text
 pnpm run validate:packs
+pnpm run audit:directional-copy
 pnpm run audit:markers
 pnpm run audit:resources
 pnpm run audit:dna-fixtures
@@ -362,11 +425,13 @@ remaining coverage limits explicitly. Update `README.md` for externally
 visible behavior. After file-layout changes, regenerate `ARCHITECTURE.md`.
 Write a concise handoff to local `MEMORY.md` after meaningful work.
 GitHub pull requests and `master` pushes must pass `.github/workflows/ci.yml`.
-The Windows downloader contract compiles Rust unit tests with the Common
-Controls v6 manifest required by Tauri-linked test executables. Keep those
-linker flags scoped to the Windows CI test step; do not add them to the app
-build script. Cargo's `rustc-link-arg-tests` applies to integration-test
-targets, not in-module unit tests.
+The Windows downloader contract runs the Rust unit tests on the Windows CI
+runner. Tauri embeds its Common Controls v6 manifest for Tauri-linked test
+executables; do not add another global `/MANIFESTINPUT` with `RUSTFLAGS`, since
+it duplicates the embedded manifest resource. If Tauri's test-manifest behavior
+changes, inspect the generated resource and verify the Windows lane before
+changing this boundary. Cargo's `rustc-link-arg-tests` applies to integration-
+test targets, not in-module unit tests.
 Tagged `v*` publishes reuse that gate, then draft signed desktop installers
 and `latest.json` for in-app updates. Never commit the updater private key;
 GitHub secrets `TAURI_SIGNING_PRIVATE_KEY` and

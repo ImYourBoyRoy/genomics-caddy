@@ -147,9 +147,15 @@ app version, and a manual signed-update check. Confirm before installing; app
 updates and reference-catalog updates are separate. The updater does not upload
 DNA.
 
-To check reference data later, open **Research → Offline reference data**. The
-sidebar also reports when a complete check finds newer installed sources. Each
-catalog links to its source and shows the server's file marker, separate
+Reference catalogs are checked when the app starts, about once every 24 hours
+while it is open, when network access returns, and when the app becomes visible
+after a long break. Incomplete checks retry with increasing delays. These checks
+only compare local and remote status; they never download a catalog without your
+action. When a complete check finds newer installed sources, the workspace
+shows the available update count and the report offers a review banner;
+**Settings → Data & updates** lists the updates.
+To check reference data manually, open **Research → Offline reference data**.
+Each catalog links to its source and shows the server's file marker, separate
 downloaded/indexed times, and last check time. Source changes are detected by
 file content hash when available, with server revision metadata as a fallback.
 When the downloaded file changes, row totals before and after an index refresh
@@ -204,6 +210,67 @@ Change it from **Settings → Library folder** (sidebar footer). To wipe a porta
   import automatically, while skipped rows, warnings, or profile replacement
   require review
 - Scores curated marker packs into Simple, Clinical, and Compare reports
+- States the evidence-supported direction for each personalized marker finding
+  (for example, higher or lower measured outcomes, or reduced enzyme activity).
+  When studies do not establish direction for the matched allele and outcome,
+  the report says so and keeps that result out of a personal disease-risk claim.
+  Shared translations are checked against marker-specific copy, CYP2C19 star
+  labels are cross-checked, and CI audits the built-in pack mirror against its
+  curated source. The same copy audit covers discovery summaries, phenotype-level
+  PGx guidance, cross-condition routes, hair associations, and medication-safety
+  summaries so that those support panels also state direction or uncertainty.
+  If a marker lacks verified interpretation copy, the report says that no
+  marker-specific direction or outcome is available and does not treat it as a
+  personal risk finding. Unscored clinical panels, placeholder PRS modules, and
+  research loci without a matched allele or calculated score remain no-claim
+  context, not personal risk findings.
+- Keeps population-level GWAS overlap separate from personal risk. Research-only
+  mood and psychiatric loci, including the selected BPD and bipolar study loci,
+  do not appear as condition indicators in the personalized report, AI handoff,
+  or export. Research details stay in the user-opened research/discovery views;
+  AI gives general research context only when the user asks. The personal
+  report does not show unweighted panel fractions as condition indicators;
+  technical coverage totals are not weighted or calibrated disease-risk scores.
+  No raw count threshold (such as 8 of 11) is treated as a risk estimate.
+  When explicitly requested, mood research can link published population-level
+  genetic correlations among bipolar disorder, borderline personality disorder,
+  depression, and ADHD. These links are not a match to the user's DNA, do not
+  imply comorbidity, and do not create an individual risk estimate.
+- Supports explicitly authored, source-backed genotype-combination models.
+  Current examples include the two-SNP APOE ε2/ε3/ε4 diplotype and the exact
+  F5 Factor V Leiden + F2 prothrombin double-heterozygous pattern. A result is
+  produced only when every required call is present, callable, allele-aligned,
+  and strand-verified. Where a primary study reports a cohort estimate, the
+  report names the measured outcome, comparison group, study population, and
+  confidence interval, and labels it as population evidence rather than a
+  personal probability or lifetime risk. Missing or ambiguous calls produce no
+  combination result. The model records live in signed marker packs and can be
+  refreshed independently after the app supports their schema; adding a new
+  model format still requires an app update. Common psychiatric loci remain
+  research context: neither a small nor a large unweighted marker count
+  produces a BPD or bipolar risk claim.
+- Adds separate **Blood Groups & Transfusion** and **Hematology** packs. They
+  show four common B-associated ABO exon-7 SNPs, A2/O2-associated sequence
+  components, the O1/A2 deletion loci (listed but not scoreable by the SNP
+  engine), selected Duffy, Kell, Kidd, three GYPA M/N-family and GYPB S/s
+  components, one RHCE E/e sequence clue, and a known RHCE C/c site that is
+  explicitly unevaluated because it lacks a scoreable allele set. HbS/HbC/HbE
+  loci provide limited genetic context, with research-qualified Duffy-null
+  blood-count and malaria context. A consumer array cannot establish a complete
+  ABO/RhD blood type, a clinical RhCE phenotype, transfusion safety, or rule out
+  blood disorders; clinical serology, antibody screening, and condition-specific
+  testing remain necessary. Bleeding, rare clotting, and hemolytic disorders
+  receive explicit testing guardrails. Existing thrombosis, G6PD, and iron
+  markers stay in their original packs and are cross-linked rather than copied.
+  The deduplicated discovery index links each shared rsID to every pack that
+  contains it; pack-specific evidence and interpretation stay with the source
+  marker.
+  When a related finding is selected for consultation, source-backed prompts ask
+  about measured blood counts, iron studies, known red-cell antibodies,
+  transfusion history, or confirmed results; they do not infer blood type,
+  anemia, compatibility, pregnancy, or a blood disorder. The profile header
+  offers an optional type the owner believes or has been told; it is never
+  prefilled, inferred from DNA, or treated as clinical confirmation.
 - Metabolic Health includes four exact, forward-strand-checked GLP-1 treatment
   response variants from a 2026 GWAS. They appear only as exploratory research
   context when the relevant allele is matched; they do not diagnose obesity,
@@ -243,14 +310,28 @@ Change it from **Settings → Library folder** (sidebar footer). To wipe a porta
   sample descriptions, effect text, source links, and the Catalog-reported allele.
   The local index retains at most 24 strongest records per rsID, while its
   association count reflects the full indexed count. Catalog-reported alleles
-  are not matched to a person's genotype. Treat these as population research
+  are not matched to a person's genotype and never substitute for a
+  ClinVar-reported clinically relevant allele. Treat these as population research
   associations, not a personal risk estimate. This view covers imported rsID
   calls, not every genomic position.
+  Curated discovery entries state an allele direction only when the linked
+  marker evidence supports it; otherwise they identify the direction as
+  unresolved and do not present a personal risk.
 - Pharmacogenomics shows selected DNA-marker components and gene–medicine
   research context. It is not a drug–drug interaction checker: the app does not
   compare a person's current medication list or recommend a medicine or dose.
   A raw SNP also cannot establish the complete clinical metabolizer result that
   some prescribing guidelines require.
+  NAT2 copy states the actual allele direction: the *5/*6/*7 components lower
+  acetylation activity, while rs1041983 alone has no faster/slower direction.
+  Higher same-dose isoniazid or hydralazine exposure is described only for a
+  clinically confirmed poor-metabolizer phenotype; it is not a personal dosing
+  recommendation. Signed marker packs can carry reviewed plain-language report
+  copy and a curator-authored direction so reviewed corrections can arrive
+  without rebuilding the app. The G6PD 376A>G marker is normal-activity alone;
+  reduced activity requires the A− combination with c.202G>A. IFNL4 ΔG has a
+  lower spontaneous HCV-clearance association in studies, but it is not a
+  general immunity score or a guide to current antiviral treatment.
   CPIC guidance is medicine-specific: CYP2C19 for citalopram, escitalopram, and
   sertraline; CYP2B6 also for sertraline; and CYP2D6 for paroxetine, fluvoxamine,
   venlafaxine, and vortioxetine. Only a complete clinical result can be used for
@@ -259,8 +340,13 @@ Change it from **Settings → Library folder** (sidebar footer). To wipe a porta
   and *17; CYP2B6 includes both core *6-associated loci, but *6 requires phase
   and neither array panel assigns a full clinical phenotype. CPIC gives no
   gene-based fluoxetine dosing recommendation, and DNA testing is not validated
-  to predict emotional numbness. A person's past reaction to a medicine remains
-  important history to discuss with a prescriber.
+  to predict an individual's full response to a medicine. A person's past
+  reaction remains important history to discuss with a prescriber. The 2026
+  CPIC CYP2D6 antiemetic update reports increased metabolism and reduced
+  ondansetron/tropisetron response in confirmed ultrarapid metabolizers and
+  recommends considering an alternative such as granisetron; it makes no
+  recommendation for intermediate or poor metabolizers. A single consumer SNP
+  cannot establish that phenotype or predict an individual's response.
 - Scans imported calls locally against ClinVar variant and condition-specific
   submission indexes. Each result is one condition at one exact DNA marker, so
   copy counts and inheritance are not combined across different variants.
@@ -302,9 +388,9 @@ Change it from **Settings → Library folder** (sidebar footer). To wipe a porta
   distinguishes a baseline symptom pattern that worsens premenstrually from a
   mostly cycle-specific PMDD assessment route and includes optional distressing
   sexual-behavior context.
-  BPD is also registered in the named condition-evidence layer as limited
-  population research context, while the detailed crosswalk remains separate.
-  It does not infer BPD, current
+  The research resource is available only on explicit request and is excluded
+  from personalized condition findings and marker-count prompts. It does not
+  infer BPD, current
   neurotransmitter or hormone levels, sexual behavior, or sexual orientation;
   asexuality is kept outside symptom interpretation.
 - Refreshes mood-related research context with the 2025 multi-ancestry bipolar
@@ -334,7 +420,7 @@ Change it from **Settings → Library folder** (sidebar footer). To wipe a porta
 - Keeps fibroid prompts tied to clinical history, imaging, symptoms, and goals;
   five selected common GWAS loci are shown only as separate research
   associations—not a personal risk score—and cannot diagnose fibroids or
-  predict recurrence or IUD response
+  predict recurrence or treatment response
 - Prioritizes clinical follow-ups and expands deeper lists only when needed
 - Adds quick report search and concern filters, with a compact Clinical view
   that reveals extra fields only when requested; click a Report overview tile

@@ -2,12 +2,27 @@
 
 ## Unreleased
 
+### Fixed
+
+- Corrected mismatched source links for lactase persistence, JAZF1/type 2 diabetes, LPL S447X, SORT1, and narcolepsy loci; quarantined sleep loci whose study alleles are not aligned to consumer-array genotypes. Clarified that selected lipid and ECG PRS modules are not calculated, removed an unscored valve-panel testing prompt, corrected the GDF15 pregnancy-mechanism paper from a preprint to its peer-reviewed publication, and refreshed phenotype-specific FDA PGx directions. Research-only GWAS and cross-condition context remain separate from personal risk findings.
+- The research agent no longer substitutes a GWAS Catalog risk allele for a ClinVar clinically relevant allele; when ClinVar supplies no allele, genotype matching stays unassigned. CTLA4 rs231775 now distinguishes its population-specific thyroid-autoimmunity G-allele study from the 2026 EBV-read GWAS, which reported A with a negative effect on EBV-read detection.
+
 ### Added
 
+- Explicit psychiatric-genetics requests can include source-backed population
+  correlation links among bipolar disorder, borderline personality disorder,
+  depression, and ADHD. They stay in research context, are excluded from
+  personalized findings, and never transfer risk or imply an individual has a
+  second diagnosis. The source registry now includes 2026 bipolar genetics and
+  All of Us PRS research; the GWAS, ClinGen, and ClinPGx directory links point
+  to current official catalog interfaces.
+- Marker interpretations now state the measured direction or explicitly mark it unresolved. Common and research-only loci no longer inherit a personal disease-risk direction from vague “susceptibility” wording; shared CYP2C19 *6/*7 translation labels were corrected. The directional-copy audit checks all curated marker assertions, shared translations, discovery-research framing, and source/runtime pack parity in CI and the remote build checks.
+- The source-quality audit now requires every risk, protective, or trait marker claim to have at least one specific variant/claim URL; a broad database portal cannot be its only citation. The offline source inventory now marks PubMed-title and link checks as unchecked instead of reporting them as missing.
 - Settings now has a Marker packs section. It shows whether your reports use the packs built into the app, flags packs you edited, resets a pack to the built-in copy or restores a backup (the current copy is always backed up first), and checks GitHub for signed pack updates. A pack update is verified (signature, file hashes, the engine's own strict reader, no rollback to older bundles) and shown before anything changes; you press Apply to install it. A maintainer-run workflow signs and publishes new packs, so corrections no longer need an app release.
 - Updating the app now updates the marker packs already installed on your computer. Before this, a pack was copied once on first launch and never refreshed, so corrections (allele fixes, severity rules, effect sizes) reached only new installs. On start-up an untouched pack is replaced by the new built-in version after a backup (kept under `marker-packs/.backups`), a pack you edited is kept and flagged, and your Research Found pack is never touched. Reports say when your installed packs differ from the app's built-in set.
 - Every report now names the marker packs that produced it (a 16-character bundle id) in the clinician and AI exports and the AI JSON, and says so when the installed packs differ from the ones built into the app. The release workflow now signs and attaches a reproducible marker-pack bundle (`pack-bundle.json` with per-file SHA-256 hashes) to each draft release, the groundwork for updating packs without an app update.
 - The clinician handoff now opens with a one-page summary (findings to review first, pharmacogenomic coverage, follow-up to discuss, patient-reported context) and a Clinician PDF prints the same summary on one to two pages.
+- Marker packs can carry reviewed plain-language report copy and an explicit semantic direction through the signed pack-update path; the UI no longer has to guess direction from prose for those assertions. NAT2 *5/*6/*7 components lower acetylation, with higher same-dose isoniazid or hydralazine exposure applying to a clinically confirmed poor-metabolizer phenotype; synonymous rs1041983 is direction-unresolved alone. G6PD rs1050829 is identified as normal-activity alone (the common A− reduced-activity haplotype also needs c.202G>A), and IFNL4 ΔG is given its HCV-specific spontaneous-clearance direction without implying current antiviral response.
 - The sidebar has an **Updates & data** card that answers "is everything up to date?" for the app, the marker packs, the reference databases and the genome map, each with a plain status, the reason when something could not be checked, and a button that goes straight to where it is handled. One **Check now** button runs every check. Marker packs are also checked once shortly after launch (a small signed manifest from GitHub; nothing about you is sent).
 
 ### Changed

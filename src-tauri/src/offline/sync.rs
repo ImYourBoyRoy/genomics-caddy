@@ -251,6 +251,9 @@ fn asset_semantic_refresh_required(conn: &Connection, asset_id: OfflineAssetId) 
     if asset_id == OfflineAssetId::GwasCatalog {
         return gwas_lacks_allele_details(conn);
     }
+    if asset_id == OfflineAssetId::ClinvarVariantSummary {
+        return clinvar_lacks_variants_without_rsids(conn);
+    }
     if asset_id != OfflineAssetId::PharmgkbClinicalVariants {
         return false;
     }
@@ -301,6 +304,30 @@ fn gwas_lacks_allele_details(conn: &Connection) -> bool {
         )
         .unwrap_or(true);
     !has_allele
+}
+
+/// True when the installed ClinVar index has rows but none without a dbSNP rsID. Indexes built by older versions
+/// dropped those variants, which include most frameshift and splice pathogenic variants, so a sequencing file could
+/// not be matched against them and gene coverage looked better than it was. Re-importing the file already on disk
+/// (or downloading the current one) adds them. A fresh index always contains some, so this settles after one refresh.
+fn clinvar_lacks_variants_without_rsids(conn: &Connection) -> bool {
+    if !super::schema::schema_attached(conn, "clinvar") {
+        return false;
+    }
+    let has_rows: bool = conn
+        .query_row("SELECT EXISTS(SELECT 1 FROM clinvar.clinvar_reference)", [], |row| row.get(0))
+        .unwrap_or(false);
+    if !has_rows {
+        return false;
+    }
+    let has_unindexed: bool = conn
+        .query_row(
+            "SELECT EXISTS(SELECT 1 FROM clinvar.clinvar_reference WHERE rsid = '')",
+            [],
+            |row| row.get(0),
+        )
+        .unwrap_or(true);
+    !has_unindexed
 }
 
 const APP_OWNED_SQLITE_DATABASES: &[&str] = &[
@@ -827,6 +854,8 @@ pub async fn check_offline_updates(
 
             let message = if semantic_refresh_required && def.id == OfflineAssetId::GwasCatalog {
                 "Refresh required: study alleles and effect directions need re-import".to_string()
+            } else if semantic_refresh_required && def.id == OfflineAssetId::ClinvarVariantSummary {
+                "Refresh required: pathogenic variants without rsIDs need re-import (sequencing files and gene coverage)".to_string()
             } else if semantic_refresh_required {
                 "Refresh required: ClinPGx annotations need re-import".to_string()
             } else if !local_present {
@@ -1848,6 +1877,40 @@ mod tests {
 
         drop(conn);
         std::fs::remove_dir_all(&data_dir).expect("remove GWAS semantic fixture directory");
+    }
+
+    #[test]
+    fn semantic_catalog_check_flags_a_clinvar_index_built_without_unindexed_variants() {
+        let data_dir = fixture_data_dir("clinvar_unindexed_semantics");
+        std::fs::create_dir_all(&data_dir).expect("create ClinVar semantic fixture directory");
+        let db_path = data_dir.join("user_genome.db");
+        let conn = crate::db::connect(&db_path).expect("open ClinVar semantic fixture DB");
+        crate::db::ensure_catalog_db_attached(&conn, &data_dir, "clinvar").expect("attach ClinVar fixture catalog");
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS clinvar.clinvar_reference (
+                rsid TEXT NOT NULL, variation_id TEXT, gene_symbol TEXT, assembly TEXT
+            )",
+            [],
+        )
+        .expect("create ClinVar fixture table");
+
+        // An empty catalog is "not installed", not "needs a refresh".
+        assert!(!asset_semantic_refresh_required(&conn, OfflineAssetId::ClinvarVariantSummary));
+        conn.execute(
+            "INSERT INTO clinvar.clinvar_reference (rsid, variation_id, gene_symbol, assembly) VALUES ('rs1', '1', 'GENE', 'GRCh38')",
+            [],
+        )
+        .expect("seed an old-format row");
+        assert!(asset_semantic_refresh_required(&conn, OfflineAssetId::ClinvarVariantSummary));
+        conn.execute(
+            "INSERT INTO clinvar.clinvar_reference (rsid, variation_id, gene_symbol, assembly) VALUES ('', '2', 'GENE', 'GRCh38')",
+            [],
+        )
+        .expect("seed a current-format row");
+        assert!(!asset_semantic_refresh_required(&conn, OfflineAssetId::ClinvarVariantSummary));
+
+        drop(conn);
+        std::fs::remove_dir_all(&data_dir).expect("remove ClinVar semantic fixture directory");
     }
 
     #[test]

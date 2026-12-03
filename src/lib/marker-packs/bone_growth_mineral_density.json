@@ -1189,6 +1189,112 @@
           "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
+    },
+    {
+      "rsid": "rs3779381",
+      "gene": "WNT16",
+      "variant_name": "WNT16 region variant (bone mineral density)",
+      "effect_allele": "G",
+      "impact": "Common variant associated with higher bone mineral density",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In large studies the G allele at this WNT16-region variant is associated with slightly higher bone mineral density. The effect is small and does not measure your bone density, fracture risk or osteoporosis risk; bone strength also depends on age, sex hormones, vitamin D, calcium, body weight and loading exercise.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "osteoporosis or fracture risk",
+        "that your bones are strong or weak",
+        "a need for or against treatment"
+      ],
+      "confirm_with": [
+        "a DXA bone density scan if clinically indicated",
+        "vitamin D and calcium status",
+        "a clinician for fracture history or risk factors"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Bone density is influenced by hundreds of variants plus age, hormones and loading; one variant explains a very small share.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3779381 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 30598549, 29499414): G is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "sources": [
+        {
+          "name": "An atlas of genetic influences on osteoporosis in humans and mice.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30598549/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "The G allele is associated with higher heel bone mineral density (the A allele lowers it)."
+        },
+        {
+          "name": "Joint study of two genome-wide association meta-analyses identified 20p12.1 and 20q13.33 for bone mineral density.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29499414/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Replicated for lumbar spine and femoral neck BMD, and for DXA BMD at several skeletal sites."
+        }
+      ]
+    },
+    {
+      "rsid": "rs3754855",
+      "gene": "EN1",
+      "variant_name": "EN1/MARCO region variant (bone mineral density)",
+      "effect_allele": "G",
+      "impact": "Common variant associated with higher bone mineral density",
+      "evidence_tier": "C_replicated_low_effect_marker",
+      "interpretation": "In large studies the G allele at this EN1-region variant is associated with slightly higher bone mineral density. The effect is small and does not measure your bone density, fracture risk or osteoporosis risk; bone strength also depends on age, sex hormones, vitamin D, calcium, body weight and loading exercise.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "osteoporosis or fracture risk",
+        "that your bones are strong or weak",
+        "a need for or against treatment"
+      ],
+      "confirm_with": [
+        "a DXA bone density scan if clinically indicated",
+        "vitamin D and calcium status",
+        "a clinician for fracture history or risk factors"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Bone density is influenced by hundreds of variants plus age, hormones and loading; one variant explains a very small share.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3754855 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 30598549, 42432248): G is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "sources": [
+        {
+          "name": "An atlas of genetic influences on osteoporosis in humans and mice.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30598549/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "The A allele lowers heel bone mineral density, so G is associated with higher density."
+        },
+        {
+          "name": "Multiscale analysis and functional validation of the cellular and genetic determinants of skeletal disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42432248/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Replicated in a later skeletal-disease GWAS with the same direction."
+        }
+      ]
     }
   ]
 }

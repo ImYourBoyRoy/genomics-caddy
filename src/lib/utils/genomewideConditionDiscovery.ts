@@ -102,6 +102,7 @@ const PLAUSIBILITY_ORDER: readonly GenomeWidePlausibility[] = [
   'implausible_homozygous_rare',
   'frequency_unchecked',
   'single_copy_frequency_unchecked',
+  'sequenced_call',
   'plausible',
 ];
 
@@ -109,6 +110,8 @@ const PLAUSIBILITY_NOTES: Record<GenomeWidePlausibility, string> = {
   plausible: '',
   single_copy_frequency_unchecked:
     'How common this variant is could not be checked. One copy is shown as a possible carrier only; consumer-array calls at rare sites can be wrong.',
+  sequenced_call:
+    'Read from a sequencing file with an exact position and allele match. How common this variant is was not checked.',
   too_common_for_disease:
     'This variant is common in the population, which does not fit a rare disease-causing change, so it is not treated as a likely match.',
   frequency_unchecked:

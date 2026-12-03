@@ -646,9 +646,9 @@ pub fn validate_import_path(path: &str) -> Result<(), String> {
     let ext_ok = canonical.extension().is_some_and(|e| {
         let e = e.to_string_lossy().to_lowercase();
         e == "txt" || e == "csv" || e == "tsv" || e == "zip"
-    });
+    }) || crate::vcf::is_vcf_path(&canonical);
     if !ext_ok {
-        return Err("Import file must be .txt, .csv, .tsv, or .zip".into());
+        return Err("Import file must be .txt, .csv, .tsv, .zip, .vcf, or .vcf.gz".into());
     }
     let path_str = canonical.to_string_lossy().to_string();
     let guard = ALLOWED_IMPORT_PATHS
@@ -663,14 +663,23 @@ pub fn validate_import_path(path: &str) -> Result<(), String> {
 /// Maximum plain-text or ZIP import file size (512 MiB).
 pub const MAX_IMPORT_FILE_BYTES: u64 = 512 * 1024 * 1024;
 
+/// Maximum sequencing VCF import file size (16 GiB, compressed or plain).
+pub const MAX_SEQUENCING_IMPORT_FILE_BYTES: u64 = 16 * 1024 * 1024 * 1024;
+
 pub fn validate_import_file_size(path: &std::path::Path) -> Result<(), String> {
     let bytes = std::fs::metadata(path)
         .map_err(|e| format!("Cannot read import file metadata: {}", e))?
         .len();
-    if bytes > MAX_IMPORT_FILE_BYTES {
+    // Sequencing files are far larger than array exports; the VCF reader streams them and caps variant count.
+    let limit = if crate::vcf::is_vcf_path(path) {
+        MAX_SEQUENCING_IMPORT_FILE_BYTES
+    } else {
+        MAX_IMPORT_FILE_BYTES
+    };
+    if bytes > limit {
         return Err(format!(
             "Import file exceeds maximum size of {} MiB",
-            MAX_IMPORT_FILE_BYTES / (1024 * 1024)
+            limit / (1024 * 1024)
         ));
     }
     Ok(())

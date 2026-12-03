@@ -74,7 +74,7 @@
   <img src="/logo.png" alt="Genomics Caddy Logo" class="welcome-logo" />
   <h1>Genomics Caddy</h1>
   <p class="welcome-lead">
-    Set up the coordinate map and reference catalogs, then import your AncestryDNA or 23andMe export. Standard reports run on this machine.
+    Set up the coordinate map and reference catalogs, then import your AncestryDNA or 23andMe export, or an exome or genome VCF. Standard reports run on this machine.
   </p>
 
   <div class="welcome-cta-grid">
@@ -129,7 +129,7 @@
         {#if !isChainDownloaded}
           Available after the required coordinate map is installed
         {:else}
-          Choose a local .txt, .csv, .tsv, or .zip export
+          Choose a local array export (.txt, .csv, .tsv, .zip) or a sequencing .vcf / .vcf.gz
         {/if}
       </span>
     </button>

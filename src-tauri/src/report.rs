@@ -23,6 +23,8 @@ use std::collections::{BTreeSet, HashMap, HashSet};
 use std::sync::LazyLock;
 use std::time::Instant;
 
+mod sequencing;
+
 use crate::frequency_guard::{FrequencyGuard, Plausibility, Rejection};
 use crate::offline::schema::schema_attached;
 
@@ -946,6 +948,10 @@ pub struct GenomeWideClinVarDiscovery {
     pub allele_orientation: String,
     pub source_asset_ids: Vec<String>,
     pub associations: Vec<GenomeWideClinVarAssociation>,
+    /// Per-gene screen of the genes the marker packs flag as clinically important but chips rarely cover.
+    /// Counts and condition names only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gene_screen: Option<crate::gene_screen::GeneScreen>,
 }
 
 /// Count-only progress for local report generation. This event intentionally
@@ -2345,6 +2351,7 @@ fn variant_summary_is_pathogenic_consensus(summary: &str) -> bool {
 fn plausibility_can_be_relevant(plausibility: &str) -> bool {
     plausibility == Plausibility::Plausible.as_str()
         || plausibility == Plausibility::SingleCopyUnchecked.as_str()
+        || plausibility == Plausibility::SequencedCall.as_str()
 }
 
 fn genomewide_condition_relevance(
@@ -2453,6 +2460,180 @@ fn review_status_rank(value: &str) -> u8 {
     } else {
         1
     }
+}
+
+/// Adds ClinGen gene-disease inheritance to each match and decides its relevance. `hemizygous` says whether a
+/// match sits on a single-copy locus (male X/Y), where two identical letters are normal.
+fn apply_gene_inheritance_and_relevance(
+    conn: &Connection,
+    matches: &mut [GenomeWideClinVarAssociation],
+    hemizygous: impl Fn(&GenomeWideClinVarAssociation) -> bool,
+) {
+    let genes: Vec<String> = matches
+        .iter()
+        .filter_map(|item| item.gene_symbol.clone())
+        .collect::<BTreeSet<_>>()
+        .into_iter()
+        .collect();
+    let clingen = fetch_clingen_enrichment(conn, &genes);
+    for item in matches.iter_mut() {
+        let mut modes = BTreeSet::new();
+        if let Some(annotations) = item
+            .gene_symbol
+            .as_ref()
+            .and_then(|gene| clingen.get(&gene.to_lowercase()))
+        {
+            for annotation in annotations {
+                if !clingen_classification_supports_inheritance(&annotation.classification) {
+                    continue;
+                }
+                if let Some(label) = annotation
+                    .mode_of_inheritance
+                    .as_deref()
+                    .and_then(inheritance_label)
+                {
+                    modes.insert(label.to_string());
+                }
+            }
+        }
+        item.inheritance = modes.into_iter().collect();
+        // A call that could not be checked, or that is implausible for a consumer array, is never
+        // presented as relevant, whatever the inheritance pattern says.
+        item.relevance = if plausibility_can_be_relevant(&item.plausibility) {
+            genomewide_condition_relevance(
+                &item.association_is,
+                &item.variant_summary_clinical_significance,
+                item.alt_allele_copies,
+                &item.inheritance,
+                hemizygous(item),
+            )
+            .to_string()
+        } else {
+            RELEVANCE_UNCLEAR.to_string()
+        };
+    }
+}
+
+/// Most relevant first, then strongest review status, then stable by condition and marker.
+fn sort_genomewide_matches(matches: &mut [GenomeWideClinVarAssociation]) {
+    let relevance_rank = |value: &str| match value {
+        RELEVANCE_MAY_BE_RELEVANT => 0,
+        RELEVANCE_CARRIER => 1,
+        _ => 2,
+    };
+    matches.sort_by(|left, right| {
+        relevance_rank(&left.relevance)
+            .cmp(&relevance_rank(&right.relevance))
+            .then_with(|| {
+                review_status_rank(&right.review_status)
+                    .cmp(&review_status_rank(&left.review_status))
+            })
+            .then_with(|| left.condition.cmp(&right.condition))
+            .then_with(|| left.rsid.cmp(&right.rsid))
+            .then_with(|| left.scv_accession.cmp(&right.scv_accession))
+    });
+}
+
+/// Adds the per-gene screen for the genes named by gene-panel markers. Needs the same local ClinVar index and a
+/// known assembly as the exact-allele scan; otherwise the screen is simply omitted.
+fn attach_gene_screen(
+    conn: &Connection,
+    sample_id: i64,
+    provenance: Option<&crate::parser::ImportProvenance>,
+    template: &ReportTemplate,
+    discovery: &mut GenomeWideClinVarDiscovery,
+) {
+    if !discovery.local_index_ready {
+        return;
+    }
+    let Some(assembly) = provenance
+        .map(|item| item.diagnostics.source_build.as_str())
+        .and_then(assembly_for_source_build)
+    else {
+        return;
+    };
+    let curated: BTreeSet<String> = crate::gene_screen::panel_genes(
+        template
+            .sections
+            .iter()
+            .flat_map(|section| section.markers.iter())
+            .map(|marker| (marker.gene.as_str(), marker.variant_type.as_deref())),
+    )
+    .into_iter()
+    .collect();
+    // ClinGen's own expert curation of which genes cause disease adds every Definitive or Strong gene, so a
+    // syndrome nobody listed in a pack is still looked up and reported with how much of it the file can read.
+    let (clingen_genes, conditions) = clingen_screen_genes(conn);
+    let genes: Vec<String> = curated.iter().cloned().chain(clingen_genes).collect::<BTreeSet<_>>().into_iter().collect();
+    if genes.is_empty() {
+        return;
+    }
+    let mut carried: HashMap<String, BTreeSet<&str>> = HashMap::new();
+    let mut affecting: HashSet<String> = HashSet::new();
+    for item in &discovery.associations {
+        let relevant = plausibility_can_be_relevant(&item.plausibility)
+            && (item.relevance == RELEVANCE_MAY_BE_RELEVANT || item.relevance == RELEVANCE_CARRIER);
+        if let (true, Some(gene)) = (relevant, item.gene_symbol.as_deref()) {
+            for part in gene.split(';') {
+                let gene = part.trim().to_ascii_uppercase();
+                if item.relevance == RELEVANCE_MAY_BE_RELEVANT {
+                    affecting.insert(gene.clone());
+                }
+                carried.entry(gene).or_default().insert(item.rsid.as_str());
+            }
+        }
+    }
+    let carrier_only: HashSet<String> = carried.keys().filter(|gene| !affecting.contains(*gene)).cloned().collect();
+    let carried: HashMap<String, u32> = carried
+        .into_iter()
+        .map(|(gene, rsids)| (gene, u32::try_from(rsids.len()).unwrap_or(u32::MAX)))
+        .collect();
+    let context = crate::gene_screen::ScreenContext {
+        sequencing: sequencing::is_sequencing_profile(provenance),
+        curated: &curated,
+        carried: &carried,
+        carrier_only: &carrier_only,
+        conditions: &conditions,
+    };
+    match crate::gene_screen::build_gene_screen(conn, sample_id, assembly, &genes, &context) {
+        Ok(screen) => discovery.gene_screen = Some(screen),
+        Err(error) => eprintln!("Gene screen was unavailable: {error}"),
+    }
+}
+
+/// Genes ClinGen rates Definitive or Strong, and up to three disease labels per gene from Definitive, Strong or
+/// Moderate curations. Empty when the ClinGen index is not installed.
+fn clingen_screen_genes(conn: &Connection) -> (BTreeSet<String>, HashMap<String, Vec<String>>) {
+    let mut genes = BTreeSet::new();
+    let mut labels: HashMap<String, BTreeSet<String>> = HashMap::new();
+    let Ok(mut statement) = conn.prepare(
+        "SELECT UPPER(gene_symbol), disease_label, classification FROM clingen_gene_validity
+         WHERE classification IN ('Definitive', 'Strong', 'Moderate')",
+    ) else {
+        return (genes, HashMap::new());
+    };
+    let Ok(rows) = statement.query_map([], |row| {
+        Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?, row.get::<_, String>(2)?))
+    }) else {
+        return (genes, HashMap::new());
+    };
+    for (gene, label, classification) in rows.flatten() {
+        if gene.is_empty() {
+            continue;
+        }
+        if classification != "Moderate" {
+            genes.insert(gene.clone());
+        }
+        let label = label.trim();
+        if !label.is_empty() {
+            labels.entry(gene).or_default().insert(label.to_string());
+        }
+    }
+    let conditions = labels
+        .into_iter()
+        .map(|(gene, set)| (gene, set.into_iter().take(3).collect()))
+        .collect();
+    (genes, conditions)
 }
 
 /// Cross-match every imported genotype against locally indexed, condition-specific
@@ -2776,49 +2957,7 @@ where
         });
     }
 
-    let genes: Vec<String> = matches
-        .iter()
-        .filter_map(|item| item.gene_symbol.clone())
-        .collect::<BTreeSet<_>>()
-        .into_iter()
-        .collect();
-    let clingen = fetch_clingen_enrichment(conn, &genes);
-    for item in &mut matches {
-        let mut modes = BTreeSet::new();
-        if let Some(annotations) = item
-            .gene_symbol
-            .as_ref()
-            .and_then(|gene| clingen.get(&gene.to_lowercase()))
-        {
-            for annotation in annotations {
-                if !clingen_classification_supports_inheritance(&annotation.classification) {
-                    continue;
-                }
-                if let Some(label) = annotation
-                    .mode_of_inheritance
-                    .as_deref()
-                    .and_then(inheritance_label)
-                {
-                    modes.insert(label.to_string());
-                }
-            }
-        }
-        item.inheritance = modes.into_iter().collect();
-        // A call that could not be checked, or that is implausible for a consumer array, is never
-        // presented as relevant, whatever the inheritance pattern says.
-        item.relevance = if plausibility_can_be_relevant(&item.plausibility) {
-            genomewide_condition_relevance(
-                &item.association_is,
-                &item.variant_summary_clinical_significance,
-                item.alt_allele_copies,
-                &item.inheritance,
-                hemizygous_x,
-            )
-            .to_string()
-        } else {
-            RELEVANCE_UNCLEAR.to_string()
-        };
-    }
+    apply_gene_inheritance_and_relevance(conn, &mut matches, |_| hemizygous_x);
 
     if active_rsid.is_some() {
         genotypes_completed = genotypes_completed.saturating_add(1);
@@ -2853,22 +2992,7 @@ where
             phase_started: sort_started,
         },
     );
-    let relevance_rank = |value: &str| match value {
-        RELEVANCE_MAY_BE_RELEVANT => 0,
-        RELEVANCE_CARRIER => 1,
-        _ => 2,
-    };
-    matches.sort_by(|left, right| {
-        relevance_rank(&left.relevance)
-            .cmp(&relevance_rank(&right.relevance))
-            .then_with(|| {
-                review_status_rank(&right.review_status)
-                    .cmp(&review_status_rank(&left.review_status))
-            })
-            .then_with(|| left.condition.cmp(&right.condition))
-            .then_with(|| left.rsid.cmp(&right.rsid))
-            .then_with(|| left.scv_accession.cmp(&right.scv_accession))
-    });
+    sort_genomewide_matches(&mut matches);
     discovery.exact_variant_count = matched_variants.len() as u64;
     discovery.omitted_association_count = matches
         .len()
@@ -3970,15 +4094,31 @@ where
             phase_started: scan_check_started,
         },
     );
-    let genomewide_clinvar = match fetch_genomewide_clinvar_discovery_with_progress(
-        conn,
-        sample_id,
-        import_provenance.as_ref(),
-        FrequencyGuard::bundled(),
-        &mut on_progress,
-        report_started,
-    ) {
-        Ok(discovery) => Some(discovery),
+    let discovery_result = if sequencing::is_sequencing_profile(import_provenance.as_ref()) {
+        sequencing::fetch_sequencing_clinvar_discovery(
+            conn,
+            sample_id,
+            import_provenance.as_ref(),
+            FrequencyGuard::bundled(),
+            &mut on_progress,
+            report_started,
+            &mut catalog_warnings,
+        )
+    } else {
+        fetch_genomewide_clinvar_discovery_with_progress(
+            conn,
+            sample_id,
+            import_provenance.as_ref(),
+            FrequencyGuard::bundled(),
+            &mut on_progress,
+            report_started,
+        )
+    };
+    let genomewide_clinvar = match discovery_result {
+        Ok(mut discovery) => {
+            attach_gene_screen(conn, sample_id, import_provenance.as_ref(), template, &mut discovery);
+            Some(discovery)
+        }
         Err(error) => {
             eprintln!("Local full-genome ClinVar discovery was unavailable: {error}");
             catalog_warnings.push(

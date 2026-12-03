@@ -57,6 +57,9 @@ pub enum Plausibility {
     /// The variant allele is common (at least `COMMON_VARIANT_FREQUENCY`), so a rare-disease
     /// claim about it is not credible whatever ClinVar's label says.
     TooCommonForDisease,
+    /// A variant read from a sequencing file (exome or genome), where the consumer-array artifact caution does
+    /// not apply and ClinVar's coordinates and alleles matched exactly. Frequency was not checked.
+    SequencedCall,
 }
 
 impl Plausibility {
@@ -67,12 +70,13 @@ impl Plausibility {
             Self::FrequencyUnchecked => "frequency_unchecked",
             Self::ImplausibleHomozygousRare => "implausible_homozygous_rare",
             Self::TooCommonForDisease => "too_common_for_disease",
+            Self::SequencedCall => "sequenced_call",
         }
     }
 
     /// Only these may be presented as relevant; the rest are capped at "unclear".
     pub fn can_be_relevant(self) -> bool {
-        matches!(self, Self::Plausible | Self::SingleCopyUnchecked)
+        matches!(self, Self::Plausible | Self::SingleCopyUnchecked | Self::SequencedCall)
     }
 }
 

@@ -1729,6 +1729,59 @@
           "notes": "Use for monogenic disease clinical context, inheritance, testing limits, and management overview."
         }
       ]
+    },
+    {
+      "rsid": "rs3915499",
+      "gene": "MYH11",
+      "variant_name": "MYH11 region variant (resting heart rate)",
+      "effect_allele": "A",
+      "impact": "Common variant associated with a higher resting heart rate, a cardiovascular trait",
+      "evidence_tier": "C_replicated_low_effect_marker",
+      "interpretation": "In large studies the A allele at this MYH11-region variant is associated with a higher resting heart rate (about a third of a beat per minute per copy), a cardiovascular trait. Resting heart rate is a rough marker of cardiovascular fitness and autonomic tone, but this variant does not measure your fitness, VO2max or cardiac health.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "cardiorespiratory fitness or VO2max",
+        "heart disease or arrhythmia risk",
+        "an athletic potential estimate"
+      ],
+      "confirm_with": [
+        "your measured resting heart rate",
+        "a fitness test or clinical exercise testing",
+        "a clinician for palpitations or chest symptoms"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Resting heart rate depends mainly on training, age, sleep, stress, caffeine and medication; one variant moves it by a fraction of a beat.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3915499 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 27798624, 29769521): A is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Identification of genomic loci associated with resting heart rate and shared genetic predictors with all-cause mortality.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27798624/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Genome-wide significant for resting heart rate with the A allele raising it."
+        },
+        {
+          "name": "Thirty loci identified for heart rate response to exercise and recovery implicate autonomic nervous system.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29769521/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Replicated in a study of heart-rate response to exercise and recovery (the G allele lowers heart rate, so A raises it)."
+        }
+      ]
     }
   ]
 }

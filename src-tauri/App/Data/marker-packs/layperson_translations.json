@@ -1,7 +1,7 @@
 {
   "name": "Plain-English Marker Translations",
-  "version": "1.14.1",
-  "last_updated": "2026-12-01",
+  "version": "1.15.0",
+  "last_updated": "2026-12-02",
   "type": "layperson_translation_resource",
   "purpose": "Provide short, plain-English impact and meaning text for curated marker IDs without changing evidence strength or claim boundaries.",
   "do_not_claim": [
@@ -3247,6 +3247,171 @@
       "whyItMatters": "The SNP does not measure fatty-acid status; relevant labs, diet, and clinical context are more informative.",
       "reviewAction": "Compare this signal with the relevant measurements and health history.",
       "evidenceLabel": "Research context"
+    },
+    {
+      "rsid": "rs4916723",
+      "simpleImpact": "Common variant linked to slightly higher odds of ADHD and higher alcohol consumption.",
+      "simpleMeaning": "The C allele is linked to slightly higher odds of ADHD and slightly higher alcohol consumption in large studies. It is one of hundreds of small-effect variants and cannot show whether you have or will develop the condition.",
+      "plainTitle": "ADHD and externalizing locus (MIR9-2HG)",
+      "signal": "Small increase in the odds of ADHD; not a diagnosis.",
+      "whyItMatters": "Useful as context only; ADHD is diagnosed by clinical assessment.",
+      "direction": "context",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with relevant symptoms and a clinical assessment; do not use it to diagnose or predict."
+    },
+    {
+      "rsid": "rs704061",
+      "simpleImpact": "Common variant near DUSP6 linked to slightly higher odds of ADHD; small effect.",
+      "simpleMeaning": "The C allele is linked to slightly higher odds of ADHD in large studies. It is one of hundreds of small-effect variants and cannot show whether you have or will develop the condition.",
+      "plainTitle": "ADHD locus near DUSP6",
+      "signal": "Small increase in the odds of ADHD; not a diagnosis.",
+      "whyItMatters": "Research context only; the causal gene is not established.",
+      "direction": "context",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with relevant symptoms and a clinical assessment; do not use it to diagnose or predict."
+    },
+    {
+      "rsid": "rs12967855",
+      "simpleImpact": "Common variant linked to slightly higher odds of depression; small effect.",
+      "simpleMeaning": "The A allele is linked to slightly higher odds of depression in several large studies. It is one of hundreds of small-effect variants and cannot show whether you have or will develop depression.",
+      "plainTitle": "Depression locus (CELF4)",
+      "signal": "Small increase in the odds of depression; not a diagnosis.",
+      "whyItMatters": "Research context only; depression is assessed clinically.",
+      "direction": "context",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with relevant symptoms and a clinical assessment; do not use it to diagnose or predict."
+    },
+    {
+      "rsid": "rs1568452",
+      "simpleImpact": "Common variant linked to slightly higher odds of depression; small effect.",
+      "simpleMeaning": "The T allele is linked to slightly higher odds of depression in several large studies. It is one of hundreds of small-effect variants and cannot show whether you have or will develop depression.",
+      "plainTitle": "Depression locus near VRK2",
+      "signal": "Small increase in the odds of depression; not a diagnosis.",
+      "whyItMatters": "Research context only; depression is assessed clinically.",
+      "direction": "context",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with relevant symptoms and a clinical assessment; do not use it to diagnose or predict."
+    },
+    {
+      "rsid": "rs3793577",
+      "simpleImpact": "Common variant linked to slightly higher odds of depression; small effect.",
+      "simpleMeaning": "The G allele is linked to slightly higher odds of depression in several large studies. It is one of hundreds of small-effect variants and cannot show whether you have or will develop depression.",
+      "plainTitle": "Depression locus (ELAVL2)",
+      "signal": "Small increase in the odds of depression; not a diagnosis.",
+      "whyItMatters": "Research context only; depression is assessed clinically.",
+      "direction": "context",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with relevant symptoms and a clinical assessment; do not use it to diagnose or predict."
+    },
+    {
+      "rsid": "rs4772087",
+      "simpleImpact": "Common variant linked to slightly higher odds of depression; small effect.",
+      "simpleMeaning": "The T allele is linked to slightly higher odds of depression in several large studies. It is one of hundreds of small-effect variants and cannot show whether you have or will develop depression.",
+      "plainTitle": "Depression locus (STK24)",
+      "signal": "Small increase in the odds of depression; not a diagnosis.",
+      "whyItMatters": "Research context only; depression is assessed clinically.",
+      "direction": "context",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with relevant symptoms and a clinical assessment; do not use it to diagnose or predict."
+    },
+    {
+      "rsid": "rs2488401",
+      "simpleImpact": "Common variant linked to higher anxiety symptom scores; small effect.",
+      "simpleMeaning": "The C allele is linked to higher anxiety and worry symptom scores in large studies. It is one of hundreds of small-effect variants and cannot show whether you have or will develop an anxiety disorder.",
+      "plainTitle": "Anxiety locus (DENND1B)",
+      "signal": "Small increase in anxiety symptom scores; not a diagnosis.",
+      "whyItMatters": "Research context only; anxiety is assessed clinically.",
+      "direction": "context",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with relevant symptoms and a clinical assessment; do not use it to diagnose or predict."
+    },
+    {
+      "rsid": "rs11940694",
+      "simpleImpact": "Common variant linked to higher alcohol consumption.",
+      "simpleMeaning": "The G allele is linked to slightly higher alcohol consumption (drinks per week) in over two million people. It does not predict alcohol use disorder or how alcohol affects you.",
+      "plainTitle": "Alcohol consumption locus (KLB)",
+      "signal": "Small increase in typical alcohol consumption.",
+      "whyItMatters": "Context only; talk to a clinician if alcohol use is a concern.",
+      "direction": "context",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with relevant symptoms and a clinical assessment; do not use it to diagnose or predict."
+    },
+    {
+      "rsid": "rs838133",
+      "simpleImpact": "Common variant linked to higher sweet-food liking and carbohydrate intake, an appetite trait.",
+      "simpleMeaning": "The A allele is linked to higher sweet-food liking and carbohydrate intake, an appetite trait, and to higher alcohol consumption. It does not decide what you eat or your weight.",
+      "plainTitle": "Sweet and carbohydrate preference (FGF21)",
+      "signal": "Small increase in sweet-food liking.",
+      "whyItMatters": "Context for cravings only; diet depends mostly on habits and environment.",
+      "direction": "trait",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with your actual eating pattern and cravings."
+    },
+    {
+      "rsid": "rs1171617",
+      "simpleImpact": "Common variant linked to higher total testosterone levels.",
+      "simpleMeaning": "The T allele is linked to higher total testosterone levels in large studies. It does not tell you your level, symptoms or how your body responds to the hormone.",
+      "plainTitle": "Testosterone level locus (SLC16A9)",
+      "signal": "Small increase in measured testosterone levels.",
+      "whyItMatters": "A blood test, not DNA, shows your actual level.",
+      "direction": "trait",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with a measured testosterone blood test and relevant symptoms."
+    },
+    {
+      "rsid": "rs590097",
+      "simpleImpact": "Common variant linked to higher total testosterone levels.",
+      "simpleMeaning": "The G allele is linked to higher total testosterone levels in large studies. It does not tell you your level, symptoms or how your body responds to the hormone.",
+      "plainTitle": "Testosterone level locus (MIR4435-2HG)",
+      "signal": "Small increase in measured testosterone levels.",
+      "whyItMatters": "A blood test, not DNA, shows your actual level.",
+      "direction": "trait",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with a measured testosterone blood test and relevant symptoms."
+    },
+    {
+      "rsid": "rs784420",
+      "simpleImpact": "Common variant linked to higher total testosterone levels.",
+      "simpleMeaning": "The G allele is linked to higher total testosterone levels in large studies. It does not tell you your level, symptoms or how your body responds to the hormone.",
+      "plainTitle": "Testosterone level locus (LHFPL2)",
+      "signal": "Small increase in measured testosterone levels.",
+      "whyItMatters": "A blood test, not DNA, shows your actual level.",
+      "direction": "trait",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with a measured testosterone blood test and relevant symptoms."
+    },
+    {
+      "rsid": "rs3779381",
+      "simpleImpact": "Common variant linked to higher bone mineral density.",
+      "simpleMeaning": "The G allele is linked to higher bone mineral density in large studies. It does not measure your bone density or fracture risk.",
+      "plainTitle": "Bone density locus (WNT16)",
+      "signal": "Small increase in bone mineral density.",
+      "whyItMatters": "A DXA scan, not DNA, measures your bones.",
+      "direction": "trait",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with a bone density scan and relevant health history."
+    },
+    {
+      "rsid": "rs3754855",
+      "simpleImpact": "Common variant linked to higher bone mineral density.",
+      "simpleMeaning": "The G allele is linked to higher bone mineral density in large studies. It does not measure your bone density or fracture risk.",
+      "plainTitle": "Bone density locus (EN1)",
+      "signal": "Small increase in bone mineral density.",
+      "whyItMatters": "A DXA scan, not DNA, measures your bones.",
+      "direction": "trait",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with a bone density scan and relevant health history."
+    },
+    {
+      "rsid": "rs3915499",
+      "simpleImpact": "Common variant linked to a higher resting heart rate, a cardiovascular trait.",
+      "simpleMeaning": "The A allele is linked to a higher resting heart rate, a cardiovascular trait, by about a third of a beat per minute per copy. It does not measure fitness or heart health.",
+      "plainTitle": "Resting heart rate locus (MYH11)",
+      "signal": "Tiny increase in resting heart rate, a cardiovascular trait.",
+      "whyItMatters": "Your measured resting heart rate and fitness tests matter far more.",
+      "direction": "trait",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with your measured resting heart rate and fitness tests."
     }
   ],
   "translation_groups": [

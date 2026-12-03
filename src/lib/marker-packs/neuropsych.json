@@ -867,7 +867,7 @@
     },
     {
       "rsid": "PANEL_RARE_NEURODEVELOPMENTAL_VARIANTS",
-      "gene": "CHD8/SCN2A/SYNGAP1/SHANK3/MECP2/ADNP",
+      "gene": "CHD8/SCN2A/SYNGAP1/SHANK3/MECP2/ADNP/ARID1B/ANKRD11/STXBP1/SCN1A/SCN8A/KCNQ2/CDKL5/FOXP1/DYRK1A/GRIN2B/KMT2A/CHD2/CTNNB1/SETD5/ASXL3/TCF4/UBE3A",
       "variant_name": "Rare neurodevelopmental gene panel guardrail",
       "effect_allele": "ANY_CLINICALLY_CONFIRMED_PLP",
       "impact": "Research or clinical-confirmation route only; no personal result is calculated from this panel.",
@@ -2701,6 +2701,431 @@
           "evidence_type": "Research Square preprint; not peer reviewed",
           "conflict_of_interest": "Peer review and clinical validity have not been established.",
           "notes": "Exploratory population-level cross-trait findings only. No allele-level personal prediction or diagnostic use is supported."
+        }
+      ]
+    },
+    {
+      "rsid": "rs4916723",
+      "gene": "MIR9-2HG",
+      "variant_name": "MIR9-2HG region variant (ADHD and externalizing)",
+      "effect_allele": "C",
+      "impact": "Common ADHD-associated variant linked to slightly higher odds of ADHD and more alcohol consumption; small effect",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In large genome-wide studies, the C allele at this MIR9-2HG-region variant is associated with slightly higher odds of ADHD and with higher alcohol consumption (more drinks per week). One copy shifts the odds by only a few percent and is one of hundreds of contributing variants, so it cannot show whether you have, or will develop, ADHD. It is a research-context signal only.",
+      "clinical_semantics": {
+        "interpretation_class": "research_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "a diagnosis of ADHD liability or a personal likelihood of developing it",
+        "treatment or medication response",
+        "that the nearest gene is the causal gene"
+      ],
+      "confirm_with": [
+        "clinical evaluation by a qualified clinician",
+        "validated symptom questionnaires and a clinical history"
+      ],
+      "effect_direction": "context_dependent",
+      "raw_dna_limitation": "A single common variant explains a tiny share of liability (well under 1%). Polygenic scores need many variants, and most large studies were done in European-ancestry cohorts, so portability to other ancestries is lower.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4916723 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 36702997, 40962958, 36477530): C is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Genome-wide analyses of ADHD identify 27 risk loci, refine the genetic architecture and implicate several cognitive domains.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36702997/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Genome-wide significant for ADHD; the C allele is the allele associated with higher ADHD liability (the study reports odds for the A allele below 1)."
+        },
+        {
+          "name": "Genome-wide association meta-analysis of childhood ADHD symptoms and diagnosis identifies new loci and potential effector genes.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40962958/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Independently replicated: C is associated with higher childhood ADHD symptoms/diagnosis."
+        },
+        {
+          "name": "Genetic diversity fuels gene discovery for tobacco and alcohol use.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36477530/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "The same C allele is associated with more alcoholic drinks per week, consistent with a shared externalizing-behaviour locus."
+        }
+      ]
+    },
+    {
+      "rsid": "rs704061",
+      "gene": "DUSP6",
+      "variant_name": "DUSP6/POC1B region variant (ADHD)",
+      "effect_allele": "C",
+      "impact": "Common variant near DUSP6 linked to slightly higher odds of ADHD; small effect, causal gene not established",
+      "evidence_tier": "C_replicated_low_effect_marker",
+      "interpretation": "In large genome-wide studies, the C allele at this DUSP6/POC1B-region variant is associated with slightly higher odds of ADHD. One copy shifts the odds by only a few percent and is one of hundreds of contributing variants, so it cannot show whether you have, or will develop, ADHD. It is a research-context signal only.",
+      "clinical_semantics": {
+        "interpretation_class": "research_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "a diagnosis of ADHD liability or a personal likelihood of developing it",
+        "treatment or medication response",
+        "that the nearest gene is the causal gene"
+      ],
+      "confirm_with": [
+        "clinical evaluation by a qualified clinician",
+        "validated symptom questionnaires and a clinical history"
+      ],
+      "effect_direction": "context_dependent",
+      "raw_dna_limitation": "A single common variant explains a tiny share of liability (well under 1%). Polygenic scores need many variants, and most large studies were done in European-ancestry cohorts, so portability to other ancestries is lower.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs704061 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 36702997, 37689771): C is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Genome-wide analyses of ADHD identify 27 risk loci, refine the genetic architecture and implicate several cognitive domains.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36702997/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Genome-wide significant for ADHD; the study reports odds for the T allele below 1, so C is the allele associated with higher ADHD liability."
+        },
+        {
+          "name": "ADuLT: An efficient and robust time-to-event GWAS.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37689771/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "The same locus is genome-wide significant in a separate time-to-event ADHD analysis; allele direction was taken from the lead study."
+        }
+      ]
+    },
+    {
+      "rsid": "rs12967855",
+      "gene": "CELF4",
+      "variant_name": "CELF4 region variant (depression)",
+      "effect_allele": "A",
+      "impact": "Replicated common variant linked to slightly higher odds of depression; small effect",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In large genome-wide studies, the A allele at this CELF4-region variant is associated with slightly higher odds of depression. One copy shifts the odds by only a few percent and is one of hundreds of contributing variants, so it cannot show whether you have, or will develop, depression. It is a research-context signal only.",
+      "clinical_semantics": {
+        "interpretation_class": "research_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "a diagnosis of depression liability or a personal likelihood of developing it",
+        "treatment or medication response",
+        "that the nearest gene is the causal gene"
+      ],
+      "confirm_with": [
+        "clinical evaluation by a qualified clinician",
+        "validated symptom questionnaires and a clinical history"
+      ],
+      "effect_direction": "context_dependent",
+      "raw_dna_limitation": "A single common variant explains a tiny share of liability (well under 1%). Polygenic scores need many variants, and most large studies were done in European-ancestry cohorts, so portability to other ancestries is lower.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs12967855 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 30718901, 37464041): A is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Genome-wide meta-analysis of depression identifies 102 independent variants and highlights the importance of the prefrontal brain regions.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30718901/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Genome-wide significant for depression with the A allele associated with higher liability."
+        },
+        {
+          "name": "Depression pathophysiology, risk prediction of recurrence and comorbid psychiatric disorders using genome-wide analyses.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37464041/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Replicated in a larger meta-analysis (A increases depression) and in a multi-ancestry broad major-depression analysis."
+        }
+      ]
+    },
+    {
+      "rsid": "rs1568452",
+      "gene": "VRK2",
+      "variant_name": "Chromosome 2 intergenic variant near VRK2 (depression)",
+      "effect_allele": "T",
+      "impact": "Replicated common variant linked to slightly higher odds of depression; small effect",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In large genome-wide studies, the T allele at this VRK2-region variant is associated with slightly higher odds of depression. One copy shifts the odds by only a few percent and is one of hundreds of contributing variants, so it cannot show whether you have, or will develop, depression. It is a research-context signal only.",
+      "clinical_semantics": {
+        "interpretation_class": "research_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "a diagnosis of depression liability or a personal likelihood of developing it",
+        "treatment or medication response",
+        "that the nearest gene is the causal gene"
+      ],
+      "confirm_with": [
+        "clinical evaluation by a qualified clinician",
+        "validated symptom questionnaires and a clinical history"
+      ],
+      "effect_direction": "context_dependent",
+      "raw_dna_limitation": "A single common variant explains a tiny share of liability (well under 1%). Polygenic scores need many variants, and most large studies were done in European-ancestry cohorts, so portability to other ancestries is lower.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1568452 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 30718901, 38177345): T is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Genome-wide meta-analysis of depression identifies 102 independent variants and highlights the importance of the prefrontal brain regions.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30718901/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Genome-wide significant for depression with the T allele associated with higher liability."
+        },
+        {
+          "name": "Multi-ancestry genome-wide association study of major depression aids locus discovery, fine mapping, gene prioritization and causal inference.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38177345/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Replicated for broad major depressive disorder (T increases the outcome) in a multi-ancestry analysis."
+        }
+      ]
+    },
+    {
+      "rsid": "rs3793577",
+      "gene": "ELAVL2",
+      "variant_name": "ELAVL2 region variant (depression)",
+      "effect_allele": "G",
+      "impact": "Replicated common variant linked to slightly higher odds of depression; small effect",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In large genome-wide studies, the G allele at this ELAVL2-region variant is associated with slightly higher odds of depression. One copy shifts the odds by only a few percent and is one of hundreds of contributing variants, so it cannot show whether you have, or will develop, depression. It is a research-context signal only.",
+      "clinical_semantics": {
+        "interpretation_class": "research_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "a diagnosis of depression liability or a personal likelihood of developing it",
+        "treatment or medication response",
+        "that the nearest gene is the causal gene"
+      ],
+      "confirm_with": [
+        "clinical evaluation by a qualified clinician",
+        "validated symptom questionnaires and a clinical history"
+      ],
+      "effect_direction": "context_dependent",
+      "raw_dna_limitation": "A single common variant explains a tiny share of liability (well under 1%). Polygenic scores need many variants, and most large studies were done in European-ancestry cohorts, so portability to other ancestries is lower.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3793577 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 30718901, 37464041): G is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Genome-wide meta-analysis of depression identifies 102 independent variants and highlights the importance of the prefrontal brain regions.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30718901/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Genome-wide significant for depression with the G allele associated with higher liability."
+        },
+        {
+          "name": "Depression pathophysiology, risk prediction of recurrence and comorbid psychiatric disorders using genome-wide analyses.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37464041/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Replicated in two further large depression analyses, where the A allele lowers the outcome (so G raises it)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs4772087",
+      "gene": "STK24",
+      "variant_name": "STK24 region variant (depression)",
+      "effect_allele": "T",
+      "impact": "Replicated common variant linked to slightly higher odds of depression; small effect",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In large genome-wide studies, the T allele at this STK24-region variant is associated with slightly higher odds of depression. One copy shifts the odds by only a few percent and is one of hundreds of contributing variants, so it cannot show whether you have, or will develop, depression. It is a research-context signal only.",
+      "clinical_semantics": {
+        "interpretation_class": "research_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "a diagnosis of depression liability or a personal likelihood of developing it",
+        "treatment or medication response",
+        "that the nearest gene is the causal gene"
+      ],
+      "confirm_with": [
+        "clinical evaluation by a qualified clinician",
+        "validated symptom questionnaires and a clinical history"
+      ],
+      "effect_direction": "context_dependent",
+      "raw_dna_limitation": "A single common variant explains a tiny share of liability (well under 1%). Polygenic scores need many variants, and most large studies were done in European-ancestry cohorts, so portability to other ancestries is lower.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4772087 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 30718901, 37464041): T is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Genome-wide meta-analysis of depression identifies 102 independent variants and highlights the importance of the prefrontal brain regions.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30718901/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Genome-wide significant for depression with the T allele associated with higher liability."
+        },
+        {
+          "name": "Depression pathophysiology, risk prediction of recurrence and comorbid psychiatric disorders using genome-wide analyses.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37464041/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Replicated in a larger meta-analysis, where the C allele lowers the outcome (so T raises it)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs2488401",
+      "gene": "DENND1B",
+      "variant_name": "DENND1B region variant (anxiety and worry)",
+      "effect_allele": "C",
+      "impact": "Common variant linked to higher anxiety symptom scores; small effect",
+      "evidence_tier": "C_replicated_low_effect_marker",
+      "interpretation": "In large genome-wide studies, the C allele at this DENND1B-region variant is associated with higher anxiety symptom scores and higher worry scores. One copy shifts the odds by only a few percent and is one of hundreds of contributing variants, so it cannot show whether you have, or will develop, an anxiety disorder. It is a research-context signal only.",
+      "clinical_semantics": {
+        "interpretation_class": "research_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "a diagnosis of anxiety symptoms or a personal likelihood of developing it",
+        "treatment or medication response",
+        "that the nearest gene is the causal gene"
+      ],
+      "confirm_with": [
+        "clinical evaluation by a qualified clinician",
+        "validated symptom questionnaires and a clinical history"
+      ],
+      "effect_direction": "context_dependent",
+      "raw_dna_limitation": "A single common variant explains a tiny share of liability (well under 1%). Polygenic scores need many variants, and most large studies were done in European-ancestry cohorts, so portability to other ancestries is lower.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2488401 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 33859377, 29942085): C is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Symptom-level modelling unravels the shared genetic architecture of anxiety and depression.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33859377/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Genome-wide significant for anxiety symptoms with the C allele associated with higher scores."
+        },
+        {
+          "name": "Meta-analysis of genome-wide association studies for neuroticism in 449,484 individuals identifies novel genetic loci and pathways.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29942085/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Replicated for the worry trait, where the T allele lowers the score (so C raises it)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs11940694",
+      "gene": "KLB",
+      "variant_name": "KLB region variant (alcohol consumption)",
+      "effect_allele": "G",
+      "impact": "Common variant associated with higher alcohol consumption (drinks per week); small effect",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In large genome-wide studies the G allele at this KLB-region variant is associated with slightly higher alcohol consumption (drinks per week). The effect is small and does not predict whether someone develops an alcohol use disorder, how alcohol affects them, or how hard it is for them to stop. Many people who carry it drink little or no alcohol.",
+      "clinical_semantics": {
+        "interpretation_class": "research_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "alcohol use disorder or dependence risk",
+        "how alcohol affects an individual",
+        "relapse risk",
+        "that abstinence or recovery depends on genotype"
+      ],
+      "confirm_with": [
+        "clinical evaluation if alcohol use is a concern",
+        "validated screening such as the AUDIT questionnaire"
+      ],
+      "effect_direction": "context_dependent",
+      "raw_dna_limitation": "A single common variant explains a very small share of drinking behaviour; environment, culture and many other variants matter far more. Large studies were mostly in European-ancestry cohorts.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs11940694 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 36477530, 30643251): G is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Genetic diversity fuels gene discovery for tobacco and alcohol use.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36477530/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "The G allele is associated with more drinks per week in more than two million people across ancestries."
+        },
+        {
+          "name": "Association studies of up to 1.2 million individuals yield new insights into the genetic etiology of tobacco and alcohol use.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30643251/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Replicated across more than ten independent alcohol-consumption analyses with the same direction."
         }
       ]
     }

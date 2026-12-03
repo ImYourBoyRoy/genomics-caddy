@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **Sequencing files (exome or genome VCF).** Import a `.vcf` or `.vcf.gz` (GRCh37 or GRCh38). Every carried SNV and indel is matched to ClinVar by exact position and alleles, with ClinGen inheritance deciding whether a variant may be relevant or is a carrier pattern, so frameshift and splice variants that array files cannot see (for example in SYNGAP1) can be found. The gene screen reports sequencing results as "None found in your sequencing" and keeps the limits visible: coverage depends on the test, and copy-number changes and repeat expansions are not detected. Only PASS calls with depth of at least 8 and genotype quality of at least 20 are kept (when reported).
+- The ClinVar index now keeps pathogenic-class variants that have no dbSNP rsID. The installed index is flagged "Refresh required" once, because older indexes dropped them and gene coverage looked better than it was. Array results are unchanged.
+
+- **Rare syndromes & gene screen** on the report. Every gene the marker packs name as clinically important (about 380) plus every gene ClinGen rates Definitive or Strong for causing a disease (about 2,200, including SYNGAP1, SCN2A, CHD8, SHANK3, MECP2, TSC1/TSC2, BRCA1/BRCA2) now gets its own row: whether a ClinVar pathogenic variant is carried, how many known pathogenic variants the file could read at all, and the ClinGen condition it relates to. A gene the file cannot see is labelled "Not covered by your file", never "negative". A search box finds a gene or syndrome by name. Counts only; no alleles or genotype values are stored in the screen.
+- The rare neurodevelopmental gene panel now names 23 genes (adds ARID1B, ANKRD11, STXBP1, SCN1A, SCN8A, KCNQ2, CDKL5, FOXP1, DYRK1A, GRIN2B, KMT2A, CHD2, CTNNB1, SETD5, ASXL3, TCF4, UBE3A) instead of 6.
+- Fifteen new sourced trait markers from replicated genome-wide studies, each with a forward-strand allele set checked against dbSNP and the study direction checked against GWAS Catalog: ADHD (MIR9-2HG, DUSP6), depression (CELF4, VRK2, ELAVL2, STK24), anxiety (DENND1B), alcohol consumption (KLB), sweet and carbohydrate preference (FGF21), total testosterone (SLC16A9, MIR4435-2HG, LHFPL2), bone mineral density (WNT16, EN1) and resting heart rate (MYH11). Psychiatric loci are research-context only and carry no diagnosis or risk claim; each states its small effect size and that it cannot predict an individual. Plain-English translations were added for all 15.
+
 ## 0.2.13 — 2026-12-02
 
 ### Fixed

@@ -7,6 +7,7 @@ import { buildLabRequestListText, deriveActionablePlan, type ActionablePlan, typ
 import { conditionDiagnosticCapabilityLabel, type CatalogAssociationSummary, type ConditionEvidenceSummary } from '../../utils/conditionEvidence';
 import { catalogKindLabel, catalogLabelIsReadable, catalogPlainSummary, cleanConditionName } from '../../utils/plainConditionCopy';
 import GenomeWideConditionDiscovery from './GenomeWideConditionDiscovery.svelte';
+import GeneScreenPanel from './GeneScreenPanel.svelte';
   import ReviewFirstList from './ReviewFirstList.svelte';
   import ConvergencePanel from './ConvergencePanel.svelte';
 import { getCompactGuidanceText, getCompactSupplementName, getCompactSupplementReason, getLaypersonTranslation, getSimpleFindingCopy } from '../../utils/layperson';
@@ -442,6 +443,9 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     </section>
   {/if}
 
+  {#if report.genomewide_clinvar?.gene_screen}
+    <GeneScreenPanel screen={report.genomewide_clinvar.gene_screen} />
+  {/if}
   {#if report.genomewide_clinvar}
     <GenomeWideConditionDiscovery discovery={report.genomewide_clinvar} />
   {/if}

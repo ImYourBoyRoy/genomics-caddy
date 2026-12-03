@@ -2475,7 +2475,7 @@
     },
     {
       "rsid": "PANEL_RARE_NEURODEVELOPMENTAL_VARIANTS",
-      "gene": "CHD8/SCN2A/SYNGAP1/SHANK3/MECP2/ADNP",
+      "gene": "CHD8/SCN2A/SYNGAP1/SHANK3/MECP2/ADNP/ARID1B/ANKRD11/STXBP1/SCN1A/SCN8A/KCNQ2/CDKL5/FOXP1/DYRK1A/GRIN2B/KMT2A/CHD2/CTNNB1/SETD5/ASXL3/TCF4/UBE3A",
       "category": "neuropsych",
       "name": "Rare neurodevelopmental gene panel guardrail",
       "risk_allele": "ANY_CLINICALLY_CONFIRMED_PLP",
@@ -9046,6 +9046,141 @@
         "hormones_reproductive",
         "neuropsych"
       ]
+    },
+    {
+      "rsid": "rs4916723",
+      "gene": "MIR9-2HG",
+      "category": "neuropsych",
+      "name": "MIR9-2HG region variant (ADHD and externalizing)",
+      "risk_allele": "C",
+      "impact": "Common ADHD-associated variant linked to slightly higher odds of ADHD and more alcohol consumption; small effect",
+      "description": "In large genome-wide studies, the C allele at this MIR9-2HG-region variant is associated with slightly higher odds of ADHD and with higher alcohol consumption (more drinks per week). One copy shifts the odds by only a few percent and is one of hundreds of contributing variants, so it cannot show whether you have, or will develop, ADHD. It is a research-context signal only."
+    },
+    {
+      "rsid": "rs704061",
+      "gene": "DUSP6",
+      "category": "neuropsych",
+      "name": "DUSP6/POC1B region variant (ADHD)",
+      "risk_allele": "C",
+      "impact": "Common variant near DUSP6 linked to slightly higher odds of ADHD; small effect, causal gene not established",
+      "description": "In large genome-wide studies, the C allele at this DUSP6/POC1B-region variant is associated with slightly higher odds of ADHD. One copy shifts the odds by only a few percent and is one of hundreds of contributing variants, so it cannot show whether you have, or will develop, ADHD. It is a research-context signal only."
+    },
+    {
+      "rsid": "rs12967855",
+      "gene": "CELF4",
+      "category": "neuropsych",
+      "name": "CELF4 region variant (depression)",
+      "risk_allele": "A",
+      "impact": "Replicated common variant linked to slightly higher odds of depression; small effect",
+      "description": "In large genome-wide studies, the A allele at this CELF4-region variant is associated with slightly higher odds of depression. One copy shifts the odds by only a few percent and is one of hundreds of contributing variants, so it cannot show whether you have, or will develop, depression. It is a research-context signal only."
+    },
+    {
+      "rsid": "rs1568452",
+      "gene": "VRK2",
+      "category": "neuropsych",
+      "name": "Chromosome 2 intergenic variant near VRK2 (depression)",
+      "risk_allele": "T",
+      "impact": "Replicated common variant linked to slightly higher odds of depression; small effect",
+      "description": "In large genome-wide studies, the T allele at this VRK2-region variant is associated with slightly higher odds of depression. One copy shifts the odds by only a few percent and is one of hundreds of contributing variants, so it cannot show whether you have, or will develop, depression. It is a research-context signal only."
+    },
+    {
+      "rsid": "rs3793577",
+      "gene": "ELAVL2",
+      "category": "neuropsych",
+      "name": "ELAVL2 region variant (depression)",
+      "risk_allele": "G",
+      "impact": "Replicated common variant linked to slightly higher odds of depression; small effect",
+      "description": "In large genome-wide studies, the G allele at this ELAVL2-region variant is associated with slightly higher odds of depression. One copy shifts the odds by only a few percent and is one of hundreds of contributing variants, so it cannot show whether you have, or will develop, depression. It is a research-context signal only."
+    },
+    {
+      "rsid": "rs4772087",
+      "gene": "STK24",
+      "category": "neuropsych",
+      "name": "STK24 region variant (depression)",
+      "risk_allele": "T",
+      "impact": "Replicated common variant linked to slightly higher odds of depression; small effect",
+      "description": "In large genome-wide studies, the T allele at this STK24-region variant is associated with slightly higher odds of depression. One copy shifts the odds by only a few percent and is one of hundreds of contributing variants, so it cannot show whether you have, or will develop, depression. It is a research-context signal only."
+    },
+    {
+      "rsid": "rs2488401",
+      "gene": "DENND1B",
+      "category": "neuropsych",
+      "name": "DENND1B region variant (anxiety and worry)",
+      "risk_allele": "C",
+      "impact": "Common variant linked to higher anxiety symptom scores; small effect",
+      "description": "In large genome-wide studies, the C allele at this DENND1B-region variant is associated with higher anxiety symptom scores and higher worry scores. One copy shifts the odds by only a few percent and is one of hundreds of contributing variants, so it cannot show whether you have, or will develop, an anxiety disorder. It is a research-context signal only."
+    },
+    {
+      "rsid": "rs11940694",
+      "gene": "KLB",
+      "category": "neuropsych",
+      "name": "KLB region variant (alcohol consumption)",
+      "risk_allele": "G",
+      "impact": "Common variant associated with higher alcohol consumption (drinks per week); small effect",
+      "description": "In large genome-wide studies the G allele at this KLB-region variant is associated with slightly higher alcohol consumption (drinks per week). The effect is small and does not predict whether someone develops an alcohol use disorder, how alcohol affects them, or how hard it is for them to stop. Many people who carry it drink little or no alcohol."
+    },
+    {
+      "rsid": "rs838133",
+      "gene": "FGF21",
+      "category": "nutrients",
+      "name": "FGF21 region variant (sweet and carbohydrate preference)",
+      "risk_allele": "A",
+      "impact": "Common variant associated with higher sweet-food liking and carbohydrate intake, an appetite trait",
+      "description": "In large studies the A allele at this FGF21-region variant is associated with higher sweet-food liking and higher carbohydrate intake, an appetite trait; the same allele is also associated with higher alcohol consumption (more drinks per week). The effect is small, does not determine what you eat, and says nothing about weight or diabetes by itself."
+    },
+    {
+      "rsid": "rs1171617",
+      "gene": "SLC16A9",
+      "category": "hormones_reproductive",
+      "name": "SLC16A9 region variant (total testosterone)",
+      "risk_allele": "T",
+      "impact": "Common variant associated with higher total testosterone levels in men and women",
+      "description": "In large UK Biobank-based studies the T allele at this SLC16A9-region variant is associated with slightly higher total testosterone levels. The effect is small, differs between men and women in size, and does not tell you your testosterone level, symptoms, fertility or how strongly your body responds to the hormone."
+    },
+    {
+      "rsid": "rs590097",
+      "gene": "MIR4435-2HG",
+      "category": "hormones_reproductive",
+      "name": "MIR4435-2HG region variant (total testosterone)",
+      "risk_allele": "G",
+      "impact": "Common variant associated with higher total testosterone levels in men and women",
+      "description": "In large UK Biobank-based studies the G allele at this MIR4435-2HG-region variant is associated with slightly higher total testosterone levels. The effect is small, differs between men and women in size, and does not tell you your testosterone level, symptoms, fertility or how strongly your body responds to the hormone."
+    },
+    {
+      "rsid": "rs784420",
+      "gene": "LHFPL2",
+      "category": "hormones_reproductive",
+      "name": "LHFPL2 region variant (total testosterone)",
+      "risk_allele": "G",
+      "impact": "Common variant associated with higher total testosterone levels in men and women",
+      "description": "In large UK Biobank-based studies the G allele at this LHFPL2-region variant is associated with slightly higher total testosterone levels. The effect is small, differs between men and women in size, and does not tell you your testosterone level, symptoms, fertility or how strongly your body responds to the hormone."
+    },
+    {
+      "rsid": "rs3779381",
+      "gene": "WNT16",
+      "category": "bone_growth_mineral_density",
+      "name": "WNT16 region variant (bone mineral density)",
+      "risk_allele": "G",
+      "impact": "Common variant associated with higher bone mineral density",
+      "description": "In large studies the G allele at this WNT16-region variant is associated with slightly higher bone mineral density. The effect is small and does not measure your bone density, fracture risk or osteoporosis risk; bone strength also depends on age, sex hormones, vitamin D, calcium, body weight and loading exercise."
+    },
+    {
+      "rsid": "rs3754855",
+      "gene": "EN1",
+      "category": "bone_growth_mineral_density",
+      "name": "EN1/MARCO region variant (bone mineral density)",
+      "risk_allele": "G",
+      "impact": "Common variant associated with higher bone mineral density",
+      "description": "In large studies the G allele at this EN1-region variant is associated with slightly higher bone mineral density. The effect is small and does not measure your bone density, fracture risk or osteoporosis risk; bone strength also depends on age, sex hormones, vitamin D, calcium, body weight and loading exercise."
+    },
+    {
+      "rsid": "rs3915499",
+      "gene": "MYH11",
+      "category": "muscle_performance_recovery",
+      "name": "MYH11 region variant (resting heart rate)",
+      "risk_allele": "A",
+      "impact": "Common variant associated with a higher resting heart rate, a cardiovascular trait",
+      "description": "In large studies the A allele at this MYH11-region variant is associated with a higher resting heart rate (about a third of a beat per minute per copy), a cardiovascular trait. Resting heart rate is a rough marker of cardiovascular fitness and autonomic tone, but this variant does not measure your fitness, VO2max or cardiac health."
     }
   ]
 }

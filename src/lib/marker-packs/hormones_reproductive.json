@@ -3560,6 +3560,165 @@
         "clinician-led assessment when symptoms cause distress or impairment"
       ],
       "raw_dna_limitation": "One preliminary European-ancestry GWAS result; the reported risk-allele label and OR direction are inconsistent, one cohort was non-significant, and this phenotype is not equivalent to prospectively diagnosed PMDD."
+    },
+    {
+      "rsid": "rs1171617",
+      "gene": "SLC16A9",
+      "variant_name": "SLC16A9 region variant (total testosterone)",
+      "effect_allele": "T",
+      "impact": "Common variant associated with higher total testosterone levels in men and women",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In large UK Biobank-based studies the T allele at this SLC16A9-region variant is associated with slightly higher total testosterone levels. The effect is small, differs between men and women in size, and does not tell you your testosterone level, symptoms, fertility or how strongly your body responds to the hormone.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "a testosterone level, deficiency or excess",
+        "androgen sensitivity or how your body uses testosterone",
+        "fertility, libido or mood effects",
+        "a reason to start or stop hormone treatment"
+      ],
+      "confirm_with": [
+        "a morning total and free testosterone blood test with SHBG, interpreted by a clinician",
+        "symptoms and a clinical history"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Measured testosterone varies with time of day, age, body weight, sleep and illness. Receptor sensitivity (for example AR CAG repeat length) is not captured by this variant or by most SNP arrays.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1171617 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 32042192, 34321204): T is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Using human genetics to understand the disease impacts of testosterone in men and women.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32042192/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "The T allele is associated with higher total testosterone in the large Ruth et al. analysis."
+        },
+        {
+          "name": "Testosterone and socioeconomic position: Mendelian randomization in 306,248 men and women in UK Biobank.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34321204/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Replicated in a UK Biobank Mendelian randomization study and in a further reproductive-traits GWAS (where the G allele lowers testosterone)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs590097",
+      "gene": "MIR4435-2HG",
+      "variant_name": "MIR4435-2HG region variant (total testosterone)",
+      "effect_allele": "G",
+      "impact": "Common variant associated with higher total testosterone levels in men and women",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In large UK Biobank-based studies the G allele at this MIR4435-2HG-region variant is associated with slightly higher total testosterone levels. The effect is small, differs between men and women in size, and does not tell you your testosterone level, symptoms, fertility or how strongly your body responds to the hormone.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "a testosterone level, deficiency or excess",
+        "androgen sensitivity or how your body uses testosterone",
+        "fertility, libido or mood effects",
+        "a reason to start or stop hormone treatment"
+      ],
+      "confirm_with": [
+        "a morning total and free testosterone blood test with SHBG, interpreted by a clinician",
+        "symptoms and a clinical history"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Measured testosterone varies with time of day, age, body weight, sleep and illness. Receptor sensitivity (for example AR CAG repeat length) is not captured by this variant or by most SNP arrays.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs590097 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 32042192, 34321204): G is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Using human genetics to understand the disease impacts of testosterone in men and women.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32042192/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "The G allele is associated with higher total testosterone."
+        },
+        {
+          "name": "Testosterone and socioeconomic position: Mendelian randomization in 306,248 men and women in UK Biobank.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34321204/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Replicated in a UK Biobank Mendelian randomization study and in a further reproductive-traits GWAS (where the T allele lowers testosterone)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs784420",
+      "gene": "LHFPL2",
+      "variant_name": "LHFPL2 region variant (total testosterone)",
+      "effect_allele": "G",
+      "impact": "Common variant associated with higher total testosterone levels in men and women",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In large UK Biobank-based studies the G allele at this LHFPL2-region variant is associated with slightly higher total testosterone levels. The effect is small, differs between men and women in size, and does not tell you your testosterone level, symptoms, fertility or how strongly your body responds to the hormone.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "a testosterone level, deficiency or excess",
+        "androgen sensitivity or how your body uses testosterone",
+        "fertility, libido or mood effects",
+        "a reason to start or stop hormone treatment"
+      ],
+      "confirm_with": [
+        "a morning total and free testosterone blood test with SHBG, interpreted by a clinician",
+        "symptoms and a clinical history"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Measured testosterone varies with time of day, age, body weight, sleep and illness. Receptor sensitivity (for example AR CAG repeat length) is not captured by this variant or by most SNP arrays.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs784420 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 32042192, 40229599): G is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Using human genetics to understand the disease impacts of testosterone in men and women.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32042192/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "The G allele is associated with higher total testosterone."
+        },
+        {
+          "name": "Genome-wide analyses identify 25 infertility loci and relationships with reproductive traits across the allele frequency spectrum.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40229599/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Replicated in a further reproductive-traits GWAS with the same direction."
+        }
+      ]
     }
   ]
 }

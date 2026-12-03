@@ -96,6 +96,36 @@ SQLite sidecars, and curated marker-pack source data.
   and two copies are capped at `unclear`; never present either as "may be
   relevant" on frequency-unchecked homozygous data. Rebuild the resource when
   ClinVar is refreshed; absence of an rsID means "not checked", never "common".
+- The report's gene screen (`src-tauri/src/gene_screen.rs`, UI
+  `GeneScreenPanel.svelte`, wording in `src/lib/utils/geneScreen.ts`) screens
+  every gene named by a `gene_panel` marker plus every gene ClinGen rates
+  Definitive or Strong (one pass over ClinVar; never query ClinVar per gene,
+  each query scans the whole table). Pack-named genes are always shown; add one
+  by listing it in that panel's `gene` field (mirrored pack copies and
+  `packs:shipped-hashes` updated). Never describe an unreadable or uncovered gene as a negative result:
+  most pathogenic variants in these genes are rare, de novo or structural and are
+  not on consumer chips. Emit counts and condition names only, never alleles.
+- Sequencing VCF profiles (`src-tauri/src/vcf.rs`) store carried SNVs and indels
+  in `sequence_variants` in the file's own assembly and are matched to ClinVar by
+  exact (chromosome, position, ref, alt) in `src-tauri/src/report/sequencing.rs`
+  (one pass over a ClinVar locus map; never one query per variant). Profiles are
+  recognised by import provenance format `VCF`. Matched records use plausibility
+  `sequenced_call`; SNVs with an rsID still go through the frequency guard. Never
+  treat a variants-only VCF as proof of reference at unlisted sites, and keep the
+  "coverage depends on the assay; no copy-number or repeat-expansion detection"
+  wording. The ClinVar importer keeps pathogenic-class variants without an rsID
+  (empty `rsid`); array code only joins by rsID and is unaffected.
+- New GWAS trait markers need at least two concordant independent studies
+  (direction computed from the GWAS Catalog V2 OR/beta, not from the reported
+  "risk allele", which can be the lower-odds allele), a non-palindromic site,
+  presence on common consumer arrays, and the verified direction recorded in
+  `orientation_source`. Psychiatric and behavioural loci use
+  `effect_direction: "context_dependent"` with `research_context` semantics and
+  state that one variant cannot predict an individual; continuous biomarkers
+  (hormones, bone density, heart rate) use `trait`. Single-study or
+  MTAG/cross-disorder hits, candidate-gene claims (5-HTTLPR, COMT mood) and
+  small-sample findings stay out or research-only. Add plain-English entries to
+  `layperson_translations.json` for every new standard rsID.
 - Curated SNP markers carry `expected_plus_alleles` (forward strand, GRCh38,
   alleles at least 0.1% common) with `orientation_source` provenance, produced
   by `scripts/backfill_allele_sets.py` from NCBI dbSNP. The engine decides the

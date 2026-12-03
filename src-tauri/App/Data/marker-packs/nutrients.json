@@ -2535,6 +2535,66 @@
           "notes": "Clinical review of HFE-related hemochromatosis, penetrance, and laboratory confirmation."
         }
       ]
+    },
+    {
+      "rsid": "rs838133",
+      "gene": "FGF21",
+      "variant_name": "FGF21 region variant (sweet and carbohydrate preference)",
+      "effect_allele": "A",
+      "impact": "Common variant associated with higher sweet-food liking and carbohydrate intake, an appetite trait",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In large studies the A allele at this FGF21-region variant is associated with higher sweet-food liking and higher carbohydrate intake, an appetite trait; the same allele is also associated with higher alcohol consumption (more drinks per week). The effect is small, does not determine what you eat, and says nothing about weight or diabetes by itself.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "a diagnosis or a risk of diabetes or obesity",
+        "a prescription to eat or avoid sugar",
+        "addictive behaviour"
+      ],
+      "confirm_with": [
+        "your actual diet and cravings",
+        "a registered dietitian or clinician for any medical concern"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Food preference is shaped by culture, hunger, sleep, stress and many genes; one variant explains a very small share.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs838133 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 35585065, 34426670, 36477530): A is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Large-scale GWAS of food liking reveals genetic determinants and genetic correlations with distinct neurophysiological traits.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35585065/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Genome-wide significant for sweet-food liking: the G allele lowers liking, so A raises it."
+        },
+        {
+          "name": "Genetic analysis of dietary intake identifies new loci and functional links with metabolic traits.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34426670/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "Replicated for relative carbohydrate intake (A increases it) in a dietary-intake GWAS."
+        },
+        {
+          "name": "Genetic diversity fuels gene discovery for tobacco and alcohol use.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36477530/",
+          "accessed": "2026-12-02",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "The same locus is associated with alcohol drinks per week (A allele higher)."
+        }
+      ]
     }
   ]
 }

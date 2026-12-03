@@ -163,11 +163,11 @@ pub fn import_clinvar_variant_summary(
     let parse_line = |line: &str| -> Option<ClinVarRow> {
         let parts: Vec<&str> = line.split('\t').collect();
         let rs_field = parts.get(rs_idx).copied().unwrap_or("").trim();
-        if rs_field.is_empty() || rs_field == "-" || rs_field == "na" {
-            return None;
-        }
-
-        let rsid = normalize_rsid(rs_field)?;
+        // Variants without a dbSNP rsID (most frameshift and splice pathogenic variants) are kept with an empty
+        // rsID, but only when ClinVar classes them pathogenic-ish and gives usable VCF alleles below. They can never
+        // match an array genotype, and they are exactly what a sequencing VCF is matched on.
+        let has_rsid = !(rs_field.is_empty() || matches!(rs_field, "-" | "na" | "-1" | "0"));
+        let rsid = if has_rsid { normalize_rsid(rs_field)? } else { String::new() };
         let allele_id = allele_idx
             .and_then(|i| parts.get(i))
             .map(|s| s.trim())
@@ -273,6 +273,20 @@ pub fn import_clinvar_variant_summary(
             .map(|s| s.trim())
             .unwrap_or("")
             .to_string();
+
+        if !has_rsid {
+            let is_dna = |value: &str| {
+                !value.is_empty() && value.bytes().all(|byte| matches!(byte.to_ascii_uppercase(), b'A' | b'C' | b'G' | b'T'))
+            };
+            let pathogenic_class = clinical_significance.to_ascii_lowercase().contains("pathogenic");
+            if !pathogenic_class
+                || position_vcf.is_none()
+                || !is_dna(&reference_allele_vcf)
+                || !is_dna(&alternate_allele_vcf)
+            {
+                return None;
+            }
+        }
 
         let assembly_norm =
             if assembly.to_uppercase().contains("37") || assembly.to_uppercase().contains("19") {
@@ -467,4 +481,48 @@ pub fn import_clinvar_variant_summary(
         .map_err(|e| format!("Re-attach clinvar failed: {e}"))?;
 
     Ok(count)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Variants without an rsID are kept only when ClinVar calls them pathogenic-class and gives usable VCF
+    /// alleles, because a sequencing file is matched on those and arrays can never use them.
+    #[test]
+    fn keeps_pathogenic_variants_without_an_rsid_and_still_drops_unusable_ones() {
+        let data_dir = std::env::temp_dir().join(format!("dna_tools_clinvar_unindexed_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&data_dir);
+        std::fs::create_dir_all(&data_dir).unwrap();
+        let conn = crate::db::connect(data_dir.join("user_genome.db")).unwrap();
+        crate::db::ensure_catalog_db_attached(&conn, &data_dir, "clinvar").unwrap();
+
+        let header = "#AlleleID\tType\tName\tGeneSymbol\tClinicalSignificance\tClinSigSimple\tLastEvaluated\tRS# (dbSNP)\tRCVaccession\tPhenotypeIDS\tPhenotypeList\tOriginSimple\tAssembly\tChromosome\tStart\tStop\tReviewStatus\tNumberSubmitters\tVariationID\tPositionVCF\tReferenceAlleleVCF\tAlternateAlleleVCF";
+        let rows = [
+            // With an rsID: kept whatever its classification.
+            "1\tsingle nucleotide variant\tn1\tGENE1\tUncertain significance\t0\t-\t111\tRCV1\t-\tp1\tgermline\tGRCh38\t1\t100\t100\tcriteria provided, single submitter\t1\t9001\t100\tA\tG",
+            // No rsID, pathogenic frameshift-style deletion with VCF alleles: kept.
+            "2\tDeletion\tn2\tGENE2\tPathogenic\t1\t-\t-1\tRCV2\t-\tp2\tgermline\tGRCh38\t2\t200\t202\tcriteria provided, single submitter\t1\t9002\t200\tAGT\tA",
+            // No rsID and benign: dropped.
+            "3\tDeletion\tn3\tGENE3\tBenign\t0\t-\t-1\tRCV3\t-\tp3\tgermline\tGRCh38\t3\t300\t302\tcriteria provided, single submitter\t1\t9003\t300\tAGT\tA",
+            // No rsID, pathogenic, but a structural change with no VCF alleles: dropped.
+            "4\tcopy number loss\tn4\tGENE4\tPathogenic\t1\t-\t-1\tRCV4\t-\tp4\tgermline\tGRCh38\t4\t400\t900\tcriteria provided, single submitter\t1\t9004\tna\tna\tna",
+        ];
+        let path = data_dir.join("variant_summary.txt");
+        std::fs::write(&path, format!("{header}\n{}\n", rows.join("\n"))).unwrap();
+
+        let imported = import_clinvar_variant_summary(&conn, &path, None).unwrap();
+        assert_eq!(imported, 2);
+        let kept: Vec<(String, String)> = conn
+            .prepare("SELECT variation_id, rsid FROM clinvar.clinvar_reference ORDER BY variation_id")
+            .unwrap()
+            .query_map([], |row| Ok((row.get(0)?, row.get(1)?)))
+            .unwrap()
+            .map(Result::unwrap)
+            .collect();
+        assert_eq!(kept, [("9001".to_string(), "rs111".to_string()), ("9002".to_string(), String::new())]);
+
+        drop(conn);
+        let _ = std::fs::remove_dir_all(&data_dir);
+    }
 }

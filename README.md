@@ -209,6 +209,19 @@ Change it from **Settings → Library folder** (sidebar footer). To wipe a porta
   coordinate map; clean checks start the
   import automatically, while skipped rows, warnings, or profile replacement
   require review
+- Imports clinical **exome or whole-genome VCF files** (`.vcf` or `.vcf.gz`,
+  GRCh37 or GRCh38, first sample). Each carried SNV and indel is matched to ClinVar by
+  exact position and alleles, so frameshift and other pathogenic variants that array
+  files cannot read are found, including ClinVar variants that have no rsID. Only
+  PASS-filtered calls with depth of at least 8 and genotype quality of at least 20
+  (when the file reports them) are kept. A variants-only VCF cannot tell reference
+  from "not sequenced", so the report treats "none found" as meaningful only where the
+  test covered the gene, and copy-number changes and repeat expansions are not
+  detected. Curated markers are scored only at sites the file lists. ClinVar must be
+  refreshed once (Settings) to include variants without rsIDs; the report says when it
+  has not been. Files up to 16 GiB are accepted and capped at 6 million variants, so
+  exomes are the intended size. Verified so far only with synthetic VCF fixtures,
+  not against a real-world exome or genome file.
 - Scores curated marker packs into Simple, Clinical, and Compare reports
 - States the evidence-supported direction for each personalized marker finding
   (for example, higher or lower measured outcomes, or reduced enzyme activity).
@@ -363,6 +376,15 @@ Change it from **Settings → Library folder** (sidebar footer). To wipe a porta
   are excluded. When a vendor header does not state the strand, it is verified
   by comparing strand-unambiguous calls with ClinVar reference alleles before
   any matching.
+- **Rare syndromes & gene screen.** For every gene the marker packs name plus every
+  gene ClinGen rates Definitive or Strong (about 2,300, for example SYNGAP1, SCN2A,
+  CHD8, MECP2, TSC2, BRCA1), the report shows whether a ClinVar pathogenic or likely
+  pathogenic variant is carried and how many of that gene's known pathogenic
+  variants your file could read at all. A search box finds a gene or syndrome by
+  name. "None found" is never a negative result: most pathogenic variants in these
+  genes are rare, de novo or structural and are not on consumer chips, so only
+  clinical sequencing rules them out. Needs the ClinVar and ClinGen downloads and
+  a known source build; the screen holds counts and condition names, not alleles.
 - Labels report DNA-call percentages as the share of curated marker checks with
   a call, not whole-genome coverage. Clinical-mode risk percentages show the
   share of possible risk-associated copies found among scorable curated markers;

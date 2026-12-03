@@ -76,6 +76,7 @@ pub mod db_crypto;
 mod db_runtime;
 pub mod file_utils;
 pub mod frequency_guard;
+pub mod gene_screen;
 pub mod inference_host;
 pub mod library;
 mod portable_update;
@@ -88,6 +89,7 @@ pub mod pack_update;
 pub mod parser;
 pub mod paths;
 pub mod report;
+pub mod vcf;
 #[cfg(test)]
 mod report_marker_fixtures;
 pub mod research;
@@ -173,7 +175,7 @@ fn source_file_name(path: &Path) -> String {
 #[tauri::command]
 async fn select_file() -> Result<Option<String>, String> {
     let file = rfd::FileDialog::new()
-        .add_filter("Genomic Data", &["txt", "csv", "tsv", "zip"])
+        .add_filter("Genomic Data", &["txt", "csv", "tsv", "zip", "vcf", "gz", "bgz"])
         .pick_file();
     Ok(file.map(|p| {
         let path_str = p.to_string_lossy().to_string();
@@ -934,11 +936,12 @@ async fn import_genome(
         let mut conn = db::open_user_db(&db_path).map_err(|e| e.to_string())?;
 
         let app_clone = app_handle.clone();
-        let sample_id = db::import_raw_genome_with_provenance(
+        let sample_id = db::import_genome_with_sequence_variants(
             &mut conn,
             &data_dir,
             &sample_name,
             &parsed.records,
+            &parsed.sequence_variants,
             Some(&liftover_engine),
             replace_existing_sample_id,
             Some(provenance),

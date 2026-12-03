@@ -682,6 +682,32 @@ export interface GenomeWideClinVarDiscovery {
   allele_orientation: string;
   source_asset_ids: string[];
   associations: GenomeWideClinVarAssociation[];
+  /** Per-gene screen of the clinically important genes the packs name (counts and condition names only). */
+  gene_screen?: GeneScreen | null;
+}
+
+export type GeneScreenStatus = 'variant_found' | 'screened' | 'limited' | 'not_testable' | 'no_reference' | 'sequenced';
+
+export interface GeneScreenEntry {
+  gene: string;
+  conditions: string[];
+  known_variants: number;
+  testable_variants: number;
+  carried_variants: number;
+  status: GeneScreenStatus;
+  /** Named by a marker pack, as opposed to added because ClinGen rates the gene Definitive or Strong. */
+  curated?: boolean;
+  /** Every carried variant is a one-copy carrier pattern for a recessive condition. */
+  carrier_only?: boolean;
+}
+
+export interface GeneScreen {
+  /** `array` for a consumer SNP export, `sequencing` for an exome or genome VCF. */
+  source?: 'array' | 'sequencing';
+  genes_screened: number;
+  genes_with_findings: number;
+  genes_not_testable: number;
+  entries: GeneScreenEntry[];
 }
 
 export interface GenomeWideClinVarAssociation {
@@ -718,7 +744,9 @@ export type GenomeWidePlausibility =
   | 'single_copy_frequency_unchecked'
   | 'frequency_unchecked'
   | 'implausible_homozygous_rare'
-  | 'too_common_for_disease';
+  | 'too_common_for_disease'
+  /** Read from a sequencing file with an exact position and allele match; frequency not checked. */
+  | 'sequenced_call';
 
 export type GenomeWideConditionRelevance = 'may_be_relevant' | 'carrier' | 'unclear';
 

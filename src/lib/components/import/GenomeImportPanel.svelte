@@ -63,7 +63,7 @@
       </button>
     </div>
   {/if}
-  <p class="import-card-hint">Import a local .txt, .csv, .tsv, or .zip DNA export. Existing profile names require replacement confirmation; use a new name to keep both profiles.</p>
+  <p class="import-card-hint">Import a local .txt, .csv, .tsv, or .zip array export, or a sequencing .vcf / .vcf.gz (exome or genome). A sequencing file lets the report check rare variants such as insertions and deletions that array files cannot read. Existing profile names require replacement confirmation; use a new name to keep both profiles.</p>
   <form onsubmit={onImportGenome}>
     <div class="form-group">
         <label for="file-path">DNA export</label>

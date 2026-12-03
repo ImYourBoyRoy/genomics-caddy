@@ -2,7 +2,8 @@
 /*
 Module Docstring:
 Purpose: Validated parser for raw genomic data files (AncestryDNA and 23andMe
-formats), including CSV/TSV files and ZIP archives.
+formats), including CSV/TSV files and ZIP archives. Sequencing VCF files are read by `vcf.rs` and routed there
+from `parse_dna_file_with_metadata`.
 Responsibilities:
 - Detect vendor format from an explicit header before parsing data rows.
 - Preserve no-call values while reporting malformed and duplicate rows.
@@ -95,6 +96,8 @@ impl ImportProvenance {
 pub struct ParsedGenome {
     pub records: Vec<SnpRecord>,
     pub diagnostics: ParseDiagnostics,
+    /// Carried SNVs and indels from a sequencing VCF. Empty for array exports.
+    pub sequence_variants: Vec<crate::vcf::SequenceVariant>,
 }
 
 #[derive(Debug, Clone)]
@@ -289,7 +292,7 @@ pub fn detect_format_from_reader<R: BufRead>(reader: R) -> Result<FileFormat, St
     Ok(detect_file_info_from_reader(reader)?.format)
 }
 
-fn normalize_chromosome(chr: &str) -> Option<String> {
+pub(crate) fn normalize_chromosome(chr: &str) -> Option<String> {
     let mut clean = chr.trim().to_ascii_uppercase();
     if let Some(stripped) = clean.strip_prefix("CHR") {
         clean = stripped.to_string();
@@ -480,6 +483,7 @@ fn parse_reader_with_metadata<R: BufRead>(reader: R, detected: &DetectedFile) ->
     }
 
     Ok(ParsedGenome {
+        sequence_variants: Vec::new(),
         diagnostics: ParseDiagnostics {
             format: detected.format.label().to_string(),
             vendor: detected.vendor().to_string(),
@@ -579,6 +583,14 @@ pub fn parse_dna_file_with_metadata<P: AsRef<Path>, F: Fn(&str)>(
     progress_callback: F,
 ) -> Result<ParsedGenome, String> {
     let path_ref = path.as_ref();
+    if crate::vcf::is_vcf_path(path_ref) {
+        let parsed = crate::vcf::parse_vcf_file(path_ref, &progress_callback)?;
+        return Ok(ParsedGenome {
+            records: parsed.records,
+            diagnostics: parsed.diagnostics,
+            sequence_variants: parsed.variants,
+        });
+    }
     let is_zip = path_ref.extension().is_some_and(|ext| ext.eq_ignore_ascii_case("zip"));
     if is_zip {
         return parse_zip_file_with_metadata(path_ref, &progress_callback);

@@ -1150,6 +1150,17 @@ fn ensure_sample_schema(conn: &Connection) -> Result<()> {
         );
         CREATE INDEX IF NOT EXISTS idx_genotypes_rsid ON genotypes(rsid);
         CREATE INDEX IF NOT EXISTS idx_genotypes_coords ON genotypes(chromosome, position_grch38);
+        CREATE TABLE IF NOT EXISTS sequence_variants (
+            sample_id INTEGER NOT NULL,
+            chromosome TEXT NOT NULL,
+            position INTEGER NOT NULL,
+            ref_allele TEXT NOT NULL,
+            alt_allele TEXT NOT NULL,
+            copies INTEGER NOT NULL,
+            ploidy INTEGER NOT NULL DEFAULT 2,
+            rsid TEXT NOT NULL DEFAULT '',
+            PRIMARY KEY (sample_id, chromosome, position, ref_allele, alt_allele)
+        ) WITHOUT ROWID;
         CREATE TABLE IF NOT EXISTS variant_locus (
             variant_key TEXT PRIMARY KEY,
             assembly TEXT NOT NULL DEFAULT 'GRCh38',
@@ -1549,11 +1560,39 @@ pub fn import_raw_genome_with_provenance<F: Fn(u32, &str)>(
     provenance: Option<ImportProvenance>,
     progress_callback: F,
 ) -> Result<i64, String> {
+    import_genome_with_sequence_variants(
+        conn,
+        data_dir,
+        sample_name,
+        records,
+        &[],
+        liftover_engine,
+        replace_existing_sample_id,
+        provenance,
+        progress_callback,
+    )
+}
+
+/// Imports a profile from array genotypes and, for a sequencing VCF, its carried SNVs and indels. The sequencing
+/// variants live in `sequence_variants` in the source assembly (no liftover is needed to match them against the
+/// ClinVar assembly of the same build). Array imports pass an empty slice and behave exactly as before.
+#[allow(clippy::too_many_arguments)]
+pub fn import_genome_with_sequence_variants<F: Fn(u32, &str)>(
+    conn: &mut Connection,
+    data_dir: &Path,
+    sample_name: &str,
+    records: &[SnpRecord],
+    sequence_variants: &[crate::vcf::SequenceVariant],
+    liftover_engine: Option<&LiftoverEngine>,
+    replace_existing_sample_id: Option<i64>,
+    provenance: Option<ImportProvenance>,
+    progress_callback: F,
+) -> Result<i64, String> {
     let sample_name = sample_name.trim();
     if sample_name.is_empty() {
         return Err("Profile name cannot be empty.".to_string());
     }
-    if records.is_empty() {
+    if records.is_empty() && sequence_variants.is_empty() {
         return Err("The selected DNA file did not contain any genotype records.".to_string());
     }
 
@@ -1675,6 +1714,7 @@ pub fn import_raw_genome_with_provenance<F: Fn(u32, &str)>(
                 "vector_promoted_findings",
                 "variant_locus",
                 "genotypes",
+                "sequence_variants",
             ] {
                 tx.execute(&format!("DELETE FROM {table} WHERE sample_id = ?"), params![sample_id])
                     .map_err(|e| format!("Failed to clear old {table}: {e}"))?;
@@ -1729,6 +1769,30 @@ pub fn import_raw_genome_with_provenance<F: Fn(u32, &str)>(
             .map_err(|e| format!("Failed to insert record {}: {e}", record.rsid))?;
         }
         drop(stmt);
+        if !sequence_variants.is_empty() {
+            progress_callback(90, "Saving sequencing variants...");
+            let mut variant_stmt = tx
+                .prepare(
+                    "INSERT OR IGNORE INTO sequence_variants
+                     (sample_id, chromosome, position, ref_allele, alt_allele, copies, ploidy, rsid)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                )
+                .map_err(|e| format!("Failed to prepare sequencing variant statement: {e}"))?;
+            for variant in sequence_variants {
+                variant_stmt
+                    .execute(params![
+                        sample_id,
+                        variant.chromosome,
+                        variant.position as i64,
+                        variant.reference,
+                        variant.alternate,
+                        i64::from(variant.copies),
+                        i64::from(variant.ploidy),
+                        variant.rsid,
+                    ])
+                    .map_err(|e| format!("Failed to save a sequencing variant: {e}"))?;
+            }
+        }
         tx.execute("DELETE FROM import_provenance", [])
             .map_err(|e| format!("Failed to replace import provenance: {e}"))?;
         tx.execute(
@@ -3576,6 +3640,85 @@ mod import_lifecycle_tests {
             .expect("read replacement provenance");
         assert_eq!(import_id, "import-two");
         assert_eq!(hash, "sha256-replacement");
+        let _ = fs::remove_dir_all(data_dir);
+    }
+
+    #[test]
+    fn a_sequencing_import_stores_indels_and_replacement_clears_them() {
+        let data_dir = test_data_dir();
+        let mut conn = registry();
+        let variants = vec![
+            crate::vcf::SequenceVariant {
+                chromosome: "6".into(),
+                position: 1000,
+                reference: "AGT".into(),
+                alternate: "A".into(),
+                copies: 1,
+                ploidy: 2,
+                rsid: String::new(),
+            },
+            crate::vcf::SequenceVariant {
+                chromosome: "6".into(),
+                position: 2000,
+                reference: "C".into(),
+                alternate: "T".into(),
+                copies: 2,
+                ploidy: 2,
+                rsid: "rs999".into(),
+            },
+        ];
+        // A VCF with no rsID-bearing SNV still imports: the sequencing variants alone are enough.
+        let sample_id = super::import_genome_with_sequence_variants(
+            &mut conn,
+            &data_dir,
+            "Sequencing fixture",
+            &[],
+            &variants,
+            None,
+            None,
+            Some(provenance("import-vcf")),
+            |_, _| {},
+        )
+        .expect("sequencing import");
+        let sample = connect_sample(&data_dir, sample_id).expect("open sample");
+        let stored: i64 = sample
+            .query_row("SELECT COUNT(*) FROM sequence_variants WHERE sample_id = ?", [sample_id], |row| row.get(0))
+            .expect("count variants");
+        assert_eq!(stored, 2);
+        let (reference, alternate, copies): (String, String, i64) = sample
+            .query_row(
+                "SELECT ref_allele, alt_allele, copies FROM sequence_variants WHERE position = 1000",
+                [],
+                |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
+            )
+            .expect("read indel");
+        assert_eq!((reference.as_str(), alternate.as_str(), copies), ("AGT", "A", 1));
+        drop(sample);
+
+        // Replacing with an array export leaves no sequencing rows behind, and arrays still need genotypes.
+        super::import_raw_genome_with_provenance(
+            &mut conn,
+            &data_dir,
+            "Sequencing fixture",
+            &[record("rs-array", 101)],
+            None,
+            Some(sample_id),
+            Some(provenance("import-array")),
+            |_, _| {},
+        )
+        .expect("replacement import");
+        let replaced = connect_sample(&data_dir, sample_id).expect("open replaced sample");
+        let remaining: i64 = replaced
+            .query_row("SELECT COUNT(*) FROM sequence_variants", [], |row| row.get(0))
+            .expect("count variants");
+        assert_eq!(remaining, 0);
+        assert!(
+            super::import_genome_with_sequence_variants(
+                &mut conn, &data_dir, "Empty", &[], &[], None, None, Some(provenance("import-empty")), |_, _| {},
+            )
+            .is_err()
+        );
+        drop(replaced);
         let _ = fs::remove_dir_all(data_dir);
     }
 

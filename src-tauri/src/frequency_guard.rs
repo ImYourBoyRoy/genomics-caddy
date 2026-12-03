@@ -157,6 +157,7 @@ impl FrequencyGuard {
     }
 
     /// Test helper: also mark these `(rsid, reference)` pairs as "the reference allele is the variant".
+    #[must_use]
     pub fn with_reference_variants(mut self, entries: &[(&str, char)]) -> Self {
         for (rsid, reference) in entries {
             self.reference_is_variant

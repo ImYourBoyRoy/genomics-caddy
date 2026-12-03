@@ -656,9 +656,8 @@ async fn probe_remote_updates(data_dir: &Path, db_path: &Path) -> RemoteProbeSum
             Ok(Err((id, reason))) => {
                 pending.remove(id.as_str());
                 failures.insert(id.as_str().to_string(), reason);
-                continue;
             }
-            Err(_) => continue,
+            Err(_) => {}
             Ok(Ok((id, newer, content_length, method, url, head))) => {
                 pending.remove(id.as_str());
                 if method == RemoteProbeMethod::RangeGetFallback {

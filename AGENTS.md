@@ -114,7 +114,15 @@ SQLite sidecars, and curated marker-pack source data.
   treat a variants-only VCF as proof of reference at unlisted sites, and keep the
   "coverage depends on the assay; no copy-number or repeat-expansion detection"
   wording. The ClinVar importer keeps pathogenic-class variants without an rsID
-  (empty `rsid`); array code only joins by rsID and is unaffected.
+  (empty `rsid`); array code only joins by rsID and is unaffected. To scale-test a real
+  file, use the ignored `bench_real_vcf_import` test in `db.rs` (set `GENOMICS_VCF_BENCH`
+  to a public VCF and run it on the builder; never upload a private genome). Last run, on the
+  public GIAB HG001 GRCh38 benchmark VCF (3.9M variants): 7.7 s parse, 6.2 s import, about
+  850 MB peak.
+- Array header detection (`parser.rs`) covers AncestryDNA (`allele1`/`allele2`), 23andMe and
+  Living DNA (`genotype`) and MyHeritage/FamilyTreeDNA (`result`, labelled
+  "MyHeritage / FamilyTreeDNA"). Add a new vendor by extending the header check and a test,
+  not the import or report code.
 - New GWAS trait markers need at least two concordant independent studies
   (direction computed from the GWAS Catalog V2 OR/beta, not from the reported
   "risk allele", which can be the lower-odds allele), a non-palindromic site,

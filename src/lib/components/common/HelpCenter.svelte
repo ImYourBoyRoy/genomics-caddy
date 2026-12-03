@@ -84,6 +84,21 @@
           <p>Do not start, stop, or change medication, supplements, or treatment based only on a DNA report. For a finding that could affect care, discuss it with a qualified health professional and ask whether clinical confirmation is appropriate.</p>
         </div>
       </details>
+
+      <details class="help-topic">
+        <summary><span class="help-topic-number">06</span><span><strong>Getting a DNA file</strong><small>Which tests this app reads, roughly what they cost, and what each can find.</small></span></summary>
+        <div class="help-topic-body">
+          <p>Prices below are approximate for late 2026 and change often, especially around holidays. Check the seller before you buy.</p>
+          <ul>
+            <li><strong>Ancestry-style array tests</strong> (AncestryDNA, MyHeritage, FamilyTreeDNA, Living DNA, and an existing 23andMe file): typically about $25–$100, with holiday sales at the low end. You download a raw text or CSV file from your account and import it here. An array reads a fixed list of common spots, so it can screen common traits and many known variants but misses most rare-disease variants and any insertion or deletion. Genes such as SYNGAP1 show as &ldquo;limited&rdquo;, not &ldquo;ruled out&rdquo;.</li>
+            <li><strong>23andMe:</strong> the company went through bankruptcy in 2025 and is now run by a nonprofit. Raw-data download has been reported as still available in account settings. If you have an account, download your file before you change or delete anything.</li>
+            <li><strong>Whole-genome sequencing</strong> (for example Dante Labs, DNA Complete, Sequencing.com): about $200–$500 at 30x depth, often on sale. This is the least expensive way to get a file that can check rare variants. Choose 30x or higher; a ~1x low-pass test is too thin to trust for rare variants. Confirm the plan includes the <strong>VCF</strong> file download.</li>
+            <li><strong>Not readable here:</strong> raw reads (FASTQ, BAM) and <strong>CRAM</strong> files. Some sellers, including MyHeritage on its whole-genome kits, supply a CRAM file; you need the VCF from a variant caller instead.</li>
+            <li><strong>Exome through a clinician:</strong> a doctor-ordered exome or gene panel is the route when a specific syndrome is suspected. The lab&rsquo;s VCF imports the same way.</li>
+          </ul>
+          <p>Import a <code>.vcf</code> or <code>.vcf.gz</code> (GRCh37 or GRCh38) in the same place as an array file. Even then, a result of &ldquo;none found&rdquo; is not a clinical all-clear: copy-number changes and repeat expansions are not detected, and a lab test remains the confirmation.</p>
+        </div>
+      </details>
     </div>
 
     <aside class="help-side-column">

@@ -3643,6 +3643,59 @@ mod import_lifecycle_tests {
         let _ = fs::remove_dir_all(data_dir);
     }
 
+    /// Manual scale check, skipped unless asked for:
+    /// `GENOMICS_VCF_BENCH=/path/to/real.vcf.gz cargo test --lib bench_real_vcf_import -- --ignored --nocapture`.
+    /// Parses a real sequencing file and imports it through the production path, printing time and peak memory.
+    #[test]
+    #[ignore = "manual: needs a real VCF via GENOMICS_VCF_BENCH"]
+    fn bench_real_vcf_import() {
+        let Ok(path) = std::env::var("GENOMICS_VCF_BENCH") else {
+            return;
+        };
+        let peak_memory = || {
+            fs::read_to_string("/proc/self/status")
+                .ok()
+                .and_then(|status| status.lines().find(|line| line.starts_with("VmHWM")).map(str::to_string))
+                .unwrap_or_else(|| "VmHWM unavailable".to_string())
+        };
+        let started = std::time::Instant::now();
+        let parsed = crate::vcf::parse_vcf_file(Path::new(&path), &|_| {}).expect("parse the real VCF");
+        println!(
+            "BENCH parse: {:.1}s, {} rsID records, {} sequence variants, build {}, {}",
+            started.elapsed().as_secs_f64(),
+            parsed.records.len(),
+            parsed.variants.len(),
+            parsed.diagnostics.source_build,
+            peak_memory()
+        );
+        println!("BENCH diagnostics: {:?}", parsed.diagnostics);
+
+        let data_dir = test_data_dir();
+        let mut conn = registry();
+        let started = std::time::Instant::now();
+        let sample_id = super::import_genome_with_sequence_variants(
+            &mut conn,
+            &data_dir,
+            "Bench",
+            &parsed.records,
+            &parsed.variants,
+            None,
+            None,
+            Some(provenance("import-bench")),
+            |_, _| {},
+        )
+        .expect("import the real VCF");
+        let sample = connect_sample(&data_dir, sample_id).expect("open sample");
+        let stored: i64 = sample
+            .query_row("SELECT COUNT(*) FROM sequence_variants WHERE sample_id = ?", [sample_id], |row| row.get(0))
+            .expect("count variants");
+        let genotypes: i64 = sample
+            .query_row("SELECT COUNT(*) FROM genotypes WHERE sample_id = ?", [sample_id], |row| row.get(0))
+            .expect("count genotypes");
+        println!("BENCH import: {:.1}s, {stored} stored sequence variants, {genotypes} genotypes, {}", started.elapsed().as_secs_f64(), peak_memory());
+        let _ = fs::remove_dir_all(data_dir);
+    }
+
     #[test]
     fn a_sequencing_import_stores_indels_and_replacement_clears_them() {
         let data_dir = test_data_dir();

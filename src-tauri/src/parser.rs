@@ -107,10 +107,15 @@ struct DetectedFile {
     source_build: String,
     allele_orientation: String,
     has_header: bool,
+    /// Vendor name when the header identifies a vendor that shares the four-column 23andMe layout.
+    vendor_name: Option<&'static str>,
 }
 
 impl DetectedFile {
     fn vendor(&self) -> &'static str {
+        if let Some(name) = self.vendor_name {
+            return name;
+        }
         match self.format {
             FileFormat::AncestryDna => "AncestryDNA",
             FileFormat::TwentyThreeAndMe => "23andMe",
@@ -165,10 +170,18 @@ fn looks_like_ancestry_header(fields: &[String]) -> bool {
         && fields.iter().any(|field| field == "position" || field == "pos")
 }
 
+/// MyHeritage and FamilyTreeDNA export `RSID,CHROMOSOME,POSITION,RESULT` (comma-separated, quoted); the layout is
+/// otherwise the same as 23andMe's four columns, so only the genotype column name differs.
+const RESULT_COLUMN_VENDOR: &str = "MyHeritage / FamilyTreeDNA";
+
+fn uses_result_column(fields: &[String]) -> bool {
+    fields.iter().any(|field| field == "result") && !fields.iter().any(|field| field == "genotype" || field == "call")
+}
+
 fn looks_like_23andme_header(fields: &[String]) -> bool {
     fields.len() >= 4
         && fields.iter().any(|field| field == "rsid" || field == "marker")
-        && fields.iter().any(|field| field == "genotype" || field == "call")
+        && fields.iter().any(|field| matches!(field.as_str(), "genotype" | "call" | "result"))
         && fields.iter().any(|field| field == "chromosome" || field == "chr")
         && fields.iter().any(|field| field == "position" || field == "pos")
 }
@@ -247,6 +260,7 @@ fn detect_file_info_from_reader<R: BufRead>(mut reader: R) -> Result<DetectedFil
                         source_build,
                         allele_orientation,
                         has_header: true,
+                        vendor_name: None,
                     });
                 }
                 if looks_like_23andme_header(&fields) {
@@ -258,6 +272,7 @@ fn detect_file_info_from_reader<R: BufRead>(mut reader: R) -> Result<DetectedFil
                         source_build,
                         allele_orientation,
                         has_header: true,
+                        vendor_name: uses_result_column(&fields).then_some(RESULT_COLUMN_VENDOR),
                     });
                 }
                 if !trimmed.starts_with('#') && first_data_shape.is_none() {
@@ -283,6 +298,7 @@ fn detect_file_info_from_reader<R: BufRead>(mut reader: R) -> Result<DetectedFil
         source_build,
         allele_orientation,
         has_header: false,
+        vendor_name: None,
     })
 }
 
@@ -485,7 +501,7 @@ fn parse_reader_with_metadata<R: BufRead>(reader: R, detected: &DetectedFile) ->
     Ok(ParsedGenome {
         sequence_variants: Vec::new(),
         diagnostics: ParseDiagnostics {
-            format: detected.format.label().to_string(),
+            format: detected.vendor_name.unwrap_or(detected.format.label()).to_string(),
             vendor: detected.vendor().to_string(),
             delimiter: detected.delimiter_label(),
             source_build: detected.source_build.clone(),
@@ -509,6 +525,7 @@ pub fn parse_reader<R: BufRead>(reader: R, format: FileFormat) -> Result<Vec<Snp
         source_build: "Unknown".to_string(),
         allele_orientation: "Unknown".to_string(),
         has_header: true,
+        vendor_name: None,
     };
     Ok(parse_reader_with_metadata(reader, &detected)?.records)
 }
@@ -631,6 +648,32 @@ mod tests {
         assert_eq!(parsed.diagnostics.source_build, "GRCh38");
         assert!(parsed.diagnostics.coordinate_system.contains("GRCh38 source"));
         assert_eq!(parsed.records[0].position, 710);
+    }
+
+    #[test]
+    fn reads_myheritage_and_familytreedna_quoted_result_files() {
+        let input = b"\"RSID\",\"CHROMOSOME\",\"POSITION\",\"RESULT\"\n\"rs123\",\"1\",\"710\",\"AG\"\n\"rs456\",\"23\",\"900\",\"--\"\n\"rs789\",\"MT\",\"15\",\"A\"\n";
+        let file = detect_file_info_from_reader(Cursor::new(input)).unwrap();
+        assert!(file.has_header, "the header must be recognised, not read as data");
+        let parsed = parse_reader_with_metadata(Cursor::new(input), &file).unwrap();
+        assert_eq!(parsed.diagnostics.vendor, "MyHeritage / FamilyTreeDNA");
+        assert_eq!(parsed.diagnostics.format, "MyHeritage / FamilyTreeDNA");
+        assert_eq!(parsed.diagnostics.delimiter, "CSV");
+        assert_eq!(parsed.diagnostics.malformed_rows, 0);
+        assert_eq!(parsed.records.len(), 3);
+        assert_eq!(parsed.records[1].chromosome, "X");
+        assert_eq!(parsed.records[0].allele1, "A");
+        assert_eq!(parsed.records[0].allele2, "G");
+    }
+
+    #[test]
+    fn reads_living_dna_tab_separated_genotype_files_as_the_four_column_layout() {
+        let input = b"# Living DNA\n# rsid\tchromosome\tposition\tgenotype\nrs123\t1\t710\tAG\n";
+        let file = detect_file_info_from_reader(Cursor::new(input)).unwrap();
+        assert!(file.has_header);
+        let parsed = parse_reader_with_metadata(Cursor::new(input), &file).unwrap();
+        assert_eq!(parsed.records.len(), 1);
+        assert_eq!(parsed.diagnostics.malformed_rows, 0);
     }
 
     #[test]

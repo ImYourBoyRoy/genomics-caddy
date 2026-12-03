@@ -248,6 +248,9 @@ fn display_size_for(def: &OfflineAssetDef, remote_len: Option<u64>) -> String {
 /// check cannot see (for example, ClinPGx rows imported without chemicals or
 /// phenotypes).
 fn asset_semantic_refresh_required(conn: &Connection, asset_id: OfflineAssetId) -> bool {
+    if asset_id == OfflineAssetId::GwasCatalog {
+        return gwas_lacks_allele_details(conn);
+    }
     if asset_id != OfflineAssetId::PharmgkbClinicalVariants {
         return false;
     }
@@ -270,6 +273,34 @@ fn asset_semantic_refresh_required(conn: &Connection, asset_id: OfflineAssetId) 
         },
     )
     .unwrap_or(false)
+}
+
+/// True when the GWAS catalog has rows but none of them carries the reported risk allele. Databases imported by
+/// older versions kept only the trait and p-value, so cards could not say which version of a variant a study
+/// measured or which way it pushes. One matching row is enough, so a current database answers on the first row;
+/// an old one is scanned once per status check until it is re-imported from the file already on disk.
+fn gwas_lacks_allele_details(conn: &Connection) -> bool {
+    let table = if super::schema::schema_attached(conn, "gwas") {
+        "gwas.gwas_reference"
+    } else {
+        "reference.gwas_reference"
+    };
+    let has_rows: bool = conn
+        .query_row(&format!("SELECT EXISTS(SELECT 1 FROM {table})"), [], |row| row.get(0))
+        .unwrap_or(false);
+    if !has_rows {
+        return false;
+    }
+    let has_allele: bool = conn
+        .query_row(
+            &format!(
+                "SELECT EXISTS(SELECT 1 FROM {table} WHERE associations_json LIKE '%reported_risk_allele%')"
+            ),
+            [],
+            |row| row.get(0),
+        )
+        .unwrap_or(true);
+    !has_allele
 }
 
 const APP_OWNED_SQLITE_DATABASES: &[&str] = &[
@@ -450,9 +481,9 @@ impl RemoteProbeSummary {
 }
 
 /// How long the whole remote check may take. Sources such as NCBI and EBI are
-/// sometimes slow to answer a HEAD request, so this is generous; checks run in
+/// sometimes slow to answer a HEAD request (EBI's TLS handshake alone can take 20 s), so this is generous; checks run in
 /// parallel and stop early once every source has answered.
-const REMOTE_PROBE_DEADLINE_SECS: u64 = 25;
+const REMOTE_PROBE_DEADLINE_SECS: u64 = 50;
 
 /// Reduce a transport error to a short phrase a person can act on. The raw
 /// text can include request URLs and library internals that mean nothing to a
@@ -795,7 +826,9 @@ pub async fn check_offline_updates(
                 updates += 1;
             }
 
-            let message = if semantic_refresh_required {
+            let message = if semantic_refresh_required && def.id == OfflineAssetId::GwasCatalog {
+                "Refresh required: study alleles and effect directions need re-import".to_string()
+            } else if semantic_refresh_required {
                 "Refresh required: ClinPGx annotations need re-import".to_string()
             } else if !local_present {
                 "Not downloaded".to_string()
@@ -1165,6 +1198,14 @@ pub async fn sync_offline_assets_subset(
                                     result
                                         .messages
                                         .push(format!("Downloaded GWAS catalog ({} bytes)", n));
+                                    pending_imports.push(def.id);
+                                }
+                                // The publisher being down must not block re-indexing the copy already on disk:
+                                // the catalog is public and the local file is still a valid source.
+                                Err(e) if present => {
+                                    result.messages.push(format!(
+                                        "GWAS publisher could not be reached ({e}); re-indexing the catalog already on this computer"
+                                    ));
                                     pending_imports.push(def.id);
                                 }
                                 Err(e) => result.errors.push(format!("GWAS download: {e}")),
@@ -1779,6 +1820,35 @@ mod tests {
     fn gwas_downloads_when_missing_or_forced() {
         assert!(gwas_download_required(false, false, false));
         assert!(gwas_download_required(true, true, false));
+    }
+
+    #[test]
+    fn semantic_catalog_check_flags_a_gwas_catalog_imported_without_study_alleles() {
+        let data_dir = fixture_data_dir("gwas_semantics");
+        std::fs::create_dir_all(&data_dir).expect("create GWAS semantic fixture directory");
+        let db_path = data_dir.join("user_genome.db");
+        let conn = crate::db::connect(&db_path).expect("open GWAS semantic fixture DB");
+        crate::db::ensure_catalog_db_attached(&conn, &data_dir, "gwas").expect("attach GWAS fixture catalog");
+
+        // An empty catalog is "not installed", not "needs a refresh".
+        assert!(!asset_semantic_refresh_required(&conn, OfflineAssetId::GwasCatalog));
+
+        conn.execute(
+            "INSERT INTO gwas.gwas_reference (rsid, associations_json) VALUES ('rs1', '[{\"trait_name\":\"x\",\"pvalue\":1e-9}]')",
+            [],
+        )
+        .expect("seed an old-format row");
+        assert!(asset_semantic_refresh_required(&conn, OfflineAssetId::GwasCatalog));
+
+        conn.execute(
+            "INSERT INTO gwas.gwas_reference (rsid, associations_json) VALUES ('rs2', '[{\"reported_risk_allele\":\"rs2-A\"}]')",
+            [],
+        )
+        .expect("seed a current-format row");
+        assert!(!asset_semantic_refresh_required(&conn, OfflineAssetId::GwasCatalog));
+
+        drop(conn);
+        std::fs::remove_dir_all(&data_dir).expect("remove GWAS semantic fixture directory");
     }
 
     #[test]

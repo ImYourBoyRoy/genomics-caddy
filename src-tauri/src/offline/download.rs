@@ -111,9 +111,10 @@ pub(crate) struct RemoteProbeResult {
 
 fn remote_probe_client() -> Result<reqwest::Client, String> {
     reqwest::Client::builder()
-        // Sync-time probe only — keep this short so a dead mirror cannot stall the UI.
-        .timeout(Duration::from_secs(8))
-        .connect_timeout(Duration::from_secs(3))
+        // Probes run in parallel, so a slow source only delays itself. EBI's HTTPS endpoint can take 10 to 20
+        // seconds just to finish the TLS handshake, so a short connect limit made a healthy source look dead.
+        .timeout(Duration::from_secs(45))
+        .connect_timeout(Duration::from_secs(30))
         .redirect(reqwest::redirect::Policy::limited(10))
         .build()
         .map_err(|e| e.to_string())
@@ -360,8 +361,9 @@ where
     }
 
     let client = reqwest::Client::builder()
-        // 4-hour timeout for multi-GB files (dbSNP) on slow connections.
+        // 4-hour timeout for multi-GB files (dbSNP) on slow connections; a generous connect limit for slow handshakes.
         .timeout(Duration::from_secs(14_400))
+        .connect_timeout(Duration::from_secs(60))
         .build()
         .map_err(|e| e.to_string())?;
 

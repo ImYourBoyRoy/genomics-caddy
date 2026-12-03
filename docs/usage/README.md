@@ -430,6 +430,12 @@ ABO/RhD type, and the field is not a DNA estimate or transfusion record.
   changed, or restored from a backup, is kept and shown as "Customised by you".
   Your own `research_found` pack is never touched. Settings opens on three pages:
   General, Data & updates, and Marker packs.
+- **Reference databases update themselves.** Settings → Data & updates has a
+  **Keep reference data up to date automatically** switch (on by default). The
+  app downloads missing public databases and updates newer ones in the
+  background and retries on its own when a source is down. **Storage and
+  removal** deletes a database's downloaded file or the database itself; deleted
+  items are not downloaded again until you ask.
 - **Reset to built-in** replaces one flagged pack after backing up your copy;
   **Restore** puts a backed-up file back (also backed up first).
 - **Check for pack updates** downloads the public `pack-bundle.json` and pack

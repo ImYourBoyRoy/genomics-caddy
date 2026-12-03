@@ -193,6 +193,13 @@ SQLite sidecars, and curated marker-pack source data.
   Before tagging a release run `pnpm run packs:shipped-hashes` and commit the
   result (it no longer decides replacement, but keeps the release history).
   Replacement always backs the old file up first; never skip the backup.
+- Automatic reference-data upkeep (`src/lib/utils/referenceAutoMaintain.ts`,
+  `referenceAutoPrefs.ts`, wired in `Sidebar.svelte`). Pure decision function: downloads
+  missing primaries and updates outdated assets with backoff, skips anything the
+  person deleted (remembered in localStorage) and anything handled in the last 12 h.
+  Only public files; never loops on a stale remote flag. A GWAS catalog with rows but no
+  `reported_risk_allele` is flagged by `asset_semantic_refresh_required` and re-imported
+  from the local file.
 - Signed pack updates (`src-tauri/src/pack_update.rs`, `scripts/build_pack_bundle.mjs`,
   `.github/workflows/publish-packs.yml`). Installed apps fetch `pack-bundle.json` +
   `.sig` from the rolling `pack-channel` GitHub pre-release (a pre-release so it never

@@ -1,0 +1,83 @@
+/* ./src/lib/styles/components/reference-storage-panel.css
+ * Settings > Data & updates > Storage and removal. Tokens only.
+ */
+
+.ref-storage {
+  border: 1px solid var(--border-color);
+  border-radius: 0.65rem;
+  background: var(--surface-subtle);
+}
+
+.ref-storage > summary {
+  padding: 0.55rem 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ref-storage[open] > summary {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ref-storage-note,
+.ref-storage-list,
+.ref-storage-notice {
+  margin: 0.65rem 0.75rem;
+}
+
+.ref-storage-note {
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.ref-storage-list {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.ref-storage-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.55rem;
+  background: var(--surface-control);
+}
+
+.ref-storage-copy {
+  display: grid;
+  min-width: 0;
+  gap: 0.1rem;
+}
+
+.ref-storage-copy strong {
+  color: var(--text-primary);
+  font-size: 0.82rem;
+}
+
+.ref-storage-copy span {
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+}
+
+.ref-storage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.ref-storage-notice {
+  color: var(--status-success-text);
+  font-size: 0.8rem;
+}
+
+.ref-storage-error {
+  color: var(--status-danger-text);
+}

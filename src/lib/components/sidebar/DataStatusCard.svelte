@@ -27,6 +27,8 @@
     /** Re-check the reference databases (and the genome map). */
     onCheckDatabases: () => void | Promise<unknown>;
     onOpenSettings: (section: 'general' | 'data' | 'packs') => void;
+    /** Automatic upkeep is on, so an unreachable source is retried without being asked. */
+    autoMaintain?: boolean;
   }
 
   let {
@@ -40,6 +42,7 @@
     assemblyDownloading,
     onCheckDatabases,
     onOpenSettings,
+    autoMaintain = false,
   }: Props = $props();
 
   const summary = $derived(
@@ -58,7 +61,7 @@
         matchesApp: packUpdateStore.installed ? packUpdateStore.installed.bundle.status === 'matches_app' : null,
         editedCount: (packUpdateStore.installed?.packs ?? []).filter((pack) => pack.status === 'edited').length,
       },
-      databases: { checking: databasesChecking, status: databaseStatus, error: databaseError, missingPrimaryCount },
+      databases: { checking: databasesChecking, status: databaseStatus, error: databaseError, missingPrimaryCount, autoMaintain },
       assembly: { known: assemblyKnown, present: assemblyPresent, updateAvailable: assemblyUpdateAvailable, downloading: assemblyDownloading },
     }),
   );

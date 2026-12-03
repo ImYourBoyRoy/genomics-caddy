@@ -418,3 +418,32 @@
 .data-advanced > :not(summary) {
   margin: 0.65rem 0.75rem;
 }
+
+.data-auto-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.7rem;
+  background: var(--surface-control);
+  cursor: pointer;
+}
+
+.data-auto-toggle input {
+  margin-top: 0.2rem;
+}
+
+.data-auto-toggle strong {
+  display: block;
+  color: var(--text-primary);
+  font-size: 0.86rem;
+}
+
+.data-auto-toggle small {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}

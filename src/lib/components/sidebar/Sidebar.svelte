@@ -1,6 +1,6 @@
 <!-- ./src/lib/components/sidebar/Sidebar.svelte -->
 <script lang="ts">
-import { onMount, onDestroy } from 'svelte';
+import { onMount, onDestroy, untrack } from 'svelte';
   import { isTauri } from '@tauri-apps/api/core';
   import { listen } from '@tauri-apps/api/event';
   import GenomeImportPanel from '../import/GenomeImportPanel.svelte';
@@ -24,6 +24,15 @@ import { onMount, onDestroy } from 'svelte';
   import type { ReferenceStatusDetails } from '../../api/tauri';
   import type { GnomadReadinessStatus } from '../../types/research';
   import { PRIMARY_CATALOG_IDS } from '../../utils/primaryCatalogs';
+  import { autoRetryDelay, decideAutoMaintenance } from '../../utils/referenceAutoMaintain';
+  import {
+    clearAssetsRemoved,
+    isAutoMaintainEnabled,
+    loadRemovedAssets,
+    markAssetsRemoved,
+    setAutoMaintainEnabled,
+  } from '../../utils/referenceAutoPrefs';
+  import ReferenceStoragePanel from '../settings/ReferenceStoragePanel.svelte';
   import { clearOfflineUpdate, formatUpdateSummary, hasFreshProvenOfflineUpdate, hasTrustworthyUpdateFlags, isCompleteOfflineStatus, listOfflineUpdates, offlineStatusFailureMessage } from '../../utils/offlineUpdates';
   import ActivityPulse from '../common/loading/ActivityPulse.svelte';
   import Tooltip from '../common/Tooltip.svelte';
@@ -559,6 +568,7 @@ import { onMount, onDestroy } from 'svelte';
   }
 
   function handleSyncAllMissing(): void {
+    if (removedAssets.size > 0) removedAssets = clearAssetsRemoved([...removedAssets]);
     void runSyncAllMissing();
   }
 
@@ -689,6 +699,7 @@ import { onMount, onDestroy } from 'svelte';
   onDestroy(() => {
     if (referenceStatusTimer) clearTimeout(referenceStatusTimer);
     if (packUpdateTimer) clearTimeout(packUpdateTimer);
+    if (autoTimer) clearTimeout(autoTimer);
     window.removeEventListener('online', handleReferenceNetworkOnline);
     document.removeEventListener('visibilitychange', handleReferenceVisibilityChange);
     unlistenProgress?.();
@@ -719,8 +730,10 @@ import { onMount, onDestroy } from 'svelte';
     }
   }
 
-  async function handleSyncAsset(assetId: string, force: boolean, refreshAfter = true): Promise<boolean> {
+  async function handleSyncAsset(assetId: string, force: boolean, refreshAfter = true, automatic = false): Promise<boolean> {
     if (syncingAsset[assetId] || syncingAll) return false;
+    // Asking for a database yourself undoes an earlier "delete it and do not bring it back".
+    if (!automatic && removedAssets.has(assetId)) removedAssets = clearAssetsRemoved([assetId]);
     let failureMessage: string | null = null;
     let failureRetry: UpdateRetryTarget | null = null;
     let finalStatus: StatusRefreshResult = 'ready';
@@ -1056,6 +1069,94 @@ import { onMount, onDestroy } from 'svelte';
 
   let importingAny = $derived(Object.values(syncingAsset).some(Boolean) || syncingAll);
 
+  // ---- Automatic upkeep: download what is missing and update what is outdated, quietly, with backoff ----
+  let autoEnabled = $state(isAutoMaintainEnabled());
+  let removedAssets = $state<Set<string>>(loadRemovedAssets());
+  let autoRunning = $state(false);
+  let autoFailures = $state(0);
+  let autoRetryNotBefore = $state(0);
+  let autoTick = $state(0);
+  let autoTimer: ReturnType<typeof setTimeout> | null = null;
+  const autoHandledAt: Record<string, number> = {};
+
+  let missingPrimaryIds = $derived.by(() => {
+    const ids: string[] = [];
+    for (const id of PRIMARY_CATALOG_IDS) {
+      const asset = findAssetById(id);
+      if (asset && (!asset.local_present || asset.row_count === 0)) ids.push(id);
+    }
+    return ids;
+  });
+
+  /** One plain line saying what the automatic upkeep is doing or will do. */
+  let autoNote = $derived.by(() => {
+    if (!autoEnabled) return 'Automatic upkeep is off. Use the buttons to download and update.';
+    if (autoRunning) return 'Updating reference data automatically…';
+    if (autoFailures > 0 && autoRetryNotBefore > Date.now()) {
+      return `A download did not finish. Trying again automatically around ${new Date(autoRetryNotBefore).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.`;
+    }
+    return 'Kept up to date automatically. Missing and newer databases are downloaded in the background.';
+  });
+
+  function setAutoEnabled(enabled: boolean): void {
+    autoEnabled = enabled;
+    setAutoMaintainEnabled(enabled);
+    autoFailures = 0;
+    autoRetryNotBefore = 0;
+    autoTick += 1;
+  }
+
+  async function runAutoMaintenance(download: string[], update: string[]): Promise<void> {
+    autoRunning = true;
+    let failed = false;
+    let anySucceeded = false;
+    try {
+      for (const id of [...download, ...update]) {
+        autoHandledAt[id] = Date.now();
+        if (await handleSyncAsset(id, false, false, true)) anySucceeded = true;
+        else failed = true;
+      }
+    } finally {
+      autoRunning = false;
+      await refreshStatusInBackground();
+      if (anySucceeded) await onResourcesUpdated?.();
+      autoFailures = failed ? autoFailures + 1 : 0;
+      autoRetryNotBefore = failed ? Date.now() + autoRetryDelay(autoFailures) : 0;
+      autoTick += 1;
+    }
+  }
+
+  $effect(() => {
+    void autoTick;
+    const decision = decideAutoMaintenance({
+      enabled: autoEnabled,
+      runtimeAvailable,
+      busy: autoRunning || isCheckingStatus || syncingAll || updatingAllOutdated || importingAny || sweepRunning,
+      statusFresh: offlineStatusFresh,
+      missing: missingPrimaryIds,
+      outdated: pendingUpdates.filter((item) => item.asset_id !== 'liftover_chain').map((item) => item.asset_id),
+      removedByUser: removedAssets,
+      recentlyHandled: autoHandledAt,
+      now: Date.now(),
+      retryNotBefore: autoRetryNotBefore,
+    });
+    if (autoTimer) {
+      clearTimeout(autoTimer);
+      autoTimer = null;
+    }
+    if (decision.kind === 'wait') {
+      autoTimer = setTimeout(() => (autoTick += 1), Math.max(1000, decision.untilMs - Date.now()));
+    } else if (decision.kind === 'run') {
+      const { download, update } = decision;
+      untrack(() => void runAutoMaintenance(download, update));
+    }
+  });
+
+  async function afterStorageChange(assetIds: string[]): Promise<void> {
+    removedAssets = markAssetsRemoved(assetIds);
+    await refreshStatusInBackground();
+  }
+
   async function handleCancelImport() {
     try {
       await cancelOfflineImport();
@@ -1210,6 +1311,14 @@ import { onMount, onDestroy } from 'svelte';
     {#if importingAny}
       <div class="db-attention-banner" role="status">Import in progress. Catalogs are processed in order while the database is busy.</div>
     {/if}
+
+    <label class="data-auto-toggle">
+      <input type="checkbox" checked={autoEnabled} onchange={(event) => setAutoEnabled((event.currentTarget as HTMLInputElement).checked)} />
+      <span>
+        <strong>Keep reference data up to date automatically</strong>
+        <small role="status" aria-live="polite">{autoNote}</small>
+      </span>
+    </label>
 
     <div class="data-actions">
       <button
@@ -1474,6 +1583,8 @@ import { onMount, onDestroy } from 'svelte';
 
     </details>
 
+    <ReferenceStoragePanel status={offlineStatus} busy={importingAny || autoRunning} onChanged={afterStorageChange} />
+
     {#if referenceDetails}
       <div class="ref-status-details">
         <div class="ref-status-heading">
@@ -1654,6 +1765,7 @@ import { onMount, onDestroy } from 'svelte';
       assemblyDownloading={isDownloadingChain}
       onCheckDatabases={loadSettingsAndStatus}
       onOpenSettings={openSettingsAt}
+      autoMaintain={autoEnabled}
     />
   {/if}
 

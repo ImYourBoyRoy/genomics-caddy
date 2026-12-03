@@ -48,6 +48,20 @@ describe('data status summary', () => {
     expect(row(summary, 'packs').headline).toBe('Not checked yet');
   });
 
+  it('says the app handles it itself when automatic upkeep is on', () => {
+    const summary = buildDataStatus(input({
+      databases: { autoMaintain: true, status: offline([asset({ update_available: true, label: 'ClinGen' })]) },
+    }));
+    expect(row(summary, 'databases').headline).toBe('Updating 1 database automatically');
+    expect(row(summary, 'databases').action).toBeNull();
+
+    const missing = buildDataStatus(input({ databases: { autoMaintain: true, missingPrimaryCount: 2 } }));
+    expect(row(missing, 'databases').tone).toBe('update');
+    expect(row(missing, 'databases').headline).toBe('Downloading 2 missing databases automatically');
+    // Without automatic upkeep the same state is still a request to the person.
+    expect(row(buildDataStatus(input({ databases: { missingPrimaryCount: 2 } })), 'databases').tone).toBe('attention');
+  });
+
   it('shows a detected database update even when another source could not be reached', () => {
     const summary = buildDataStatus(input({
       databases: { status: offline([asset({ update_available: true, label: 'ClinVar' }), asset({ asset_id: 'gwas', label: 'GWAS Catalog', remote_error: 'The publisher took too long to answer' })], { assets_failed: 1 }) },

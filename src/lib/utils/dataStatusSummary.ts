@@ -55,6 +55,8 @@ export interface DataStatusInput {
     status: OfflineUpdateCheck | null;
     error: ClassifiedUpdateError | null;
     missingPrimaryCount: number;
+    /** Automatic upkeep is on: unreachable sources are retried, and missing or newer databases are fetched, unasked. */
+    autoMaintain?: boolean;
   };
   assembly: {
     known: boolean;
@@ -202,10 +204,24 @@ function databasesRow(input: DataStatusInput['databases']): DataStatusRow {
   if (input.missingPrimaryCount > 0) {
     return {
       ...base,
-      tone: 'attention',
-      headline: `${plural(input.missingPrimaryCount, 'required database')} not downloaded`,
-      detail: `Reports need these. Download them in Settings. ${couldNotReach}`.trim(),
+      tone: input.autoMaintain ? 'update' : 'attention',
+      headline: input.autoMaintain
+        ? `Downloading ${plural(input.missingPrimaryCount, 'missing database')} automatically`
+        : `${plural(input.missingPrimaryCount, 'required database')} not downloaded`,
+      detail: input.autoMaintain
+        ? `This happens in the background and retries if a source is down. ${couldNotReach}`.trim()
+        : `Reports need these. Download them in Settings. ${couldNotReach}`.trim(),
       action: 'open_settings',
+    };
+  }
+  if (updates.length > 0 && input.autoMaintain) {
+    const names = updates.slice(0, 3).map((item) => item.label).join(', ');
+    return {
+      ...base,
+      tone: 'update',
+      headline: `Updating ${plural(updates.length, 'database')} automatically`,
+      detail: `${names}${updates.length > 3 ? ` and ${updates.length - 3} more` : ''}. ${couldNotReach}`.trim(),
+      action: null,
     };
   }
   if (updates.length > 0) {
@@ -223,9 +239,11 @@ function databasesRow(input: DataStatusInput['databases']): DataStatusRow {
     return {
       ...base,
       tone: 'neutral',
-      headline: 'Could not confirm every source',
-      detail: `${couldNotReach} Your downloaded databases keep working; check again when you are online.`.trim(),
-      action: 'retry',
+      headline: input.autoMaintain ? 'One source is not answering' : 'Could not confirm every source',
+      detail: input.autoMaintain
+        ? `${couldNotReach} Your downloaded databases keep working. The app checks again on its own.`.trim()
+        : `${couldNotReach} Your downloaded databases keep working; check again when you are online.`.trim(),
+      action: input.autoMaintain ? null : 'retry',
     };
   }
   return { ...base, tone: 'ok', headline: 'Up to date', detail: '', action: null };

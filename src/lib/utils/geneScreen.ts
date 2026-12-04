@@ -68,7 +68,13 @@ export function describeGene(entry: GeneScreenEntry): GeneScreenDescription {
       return {
         tone: 'covered',
         headline: 'None found in your sequencing',
-        detail: `None of the ${known} for this gene is among your file's called variants. That only means something if the assay covered this gene with enough depth, and copy-number changes and repeat expansions are not detected from a VCF. Check the lab report for coverage.`,
+        detail: `None of the ${known} for this gene is among your file's called variants. That only means something if the assay covered this gene with enough depth, and only large deletions and duplications the file lists are compared, while other copy-number changes and repeat expansions are not detected from a VCF. Check the lab report for coverage.`,
+      };
+    case 'coverage_unclear':
+      return {
+        tone: 'blind',
+        headline: 'No calls here: coverage unclear',
+        detail: `Your file lists no variant calls anywhere in the region of this gene's ${known}. Either the assay did not cover this gene, or your sequence matches the reference there; a variants-only file cannot tell which. That is unusual in a whole genome and common when an exome kit skips a gene. Check the lab report for coverage before reading "none found" as reassuring.`,
       };
     default:
       return {
@@ -99,7 +105,7 @@ export function geneScreenHeadline(screen: GeneScreen): string {
 
 export function geneScreenCaveat(screen: GeneScreen): string {
   if (screen.source === 'sequencing') {
-    return 'Your sequencing file is checked against every known pathogenic variant, including insertions and deletions. "None found" is only reassuring where the test covered the gene with enough depth, and copy-number changes and repeat expansions are not detected. The lab report states the coverage.';
+    return 'Your sequencing file is checked against every known pathogenic variant, including insertions and deletions. "None found" is only reassuring where the test covered the gene with enough depth, and only large deletions and duplications the file lists are compared, while other copy-number changes and repeat expansions are not detected. The lab report states the coverage.';
   }
   const blind = screen.genes_not_testable;
   const lead = blind > 0 ? `Your file cannot see any known pathogenic variant in ${blind.toLocaleString()} of these genes. ` : '';

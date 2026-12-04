@@ -46,6 +46,61 @@ struct ClinVarRow {
     relevant_allele: String,
 }
 
+/// Smallest deletion or duplication kept for structural matching; shorter events are ordinary indels that the
+/// exact-allele scan already handles.
+const MIN_STRUCTURAL_LENGTH: i64 = 50;
+
+/// A ClinVar pathogenic-class deletion or duplication with a stated region, for overlap matching against the
+/// structural variants of a sequencing file. Kept apart from `clinvar_reference` so the array and exact-allele paths,
+/// which never use it, are unchanged.
+struct StructuralRow {
+    variation_id: String,
+    gene_symbol: String,
+    sv_class: &'static str,
+    chromosome: String,
+    start: i64,
+    stop: i64,
+    assembly: String,
+    clinical_significance: String,
+    review_status: String,
+    origin_simple: String,
+}
+
+/// `loss` for deletions and copy-number losses, `gain` for duplications and copy-number gains.
+fn structural_class(variant_type: &str) -> Option<&'static str> {
+    match variant_type.trim().to_ascii_lowercase().as_str() {
+        "deletion" | "copy number loss" => Some("loss"),
+        "duplication" | "copy number gain" => Some("gain"),
+        _ => None,
+    }
+}
+
+fn normalize_assembly(raw: String) -> String {
+    let upper = raw.to_uppercase();
+    if upper.contains("37") || upper.contains("19") {
+        "GRCh37".to_string()
+    } else if upper.contains("38") {
+        "GRCh38".to_string()
+    } else {
+        raw
+    }
+}
+
+fn insert_structural(tx: &rusqlite::Transaction<'_>, row: &StructuralRow) -> Result<(), String> {
+    tx.execute(
+        "INSERT OR REPLACE INTO clinvar_structural
+         (variation_id, gene_symbol, sv_class, chromosome, start, stop, assembly, clinical_significance,
+          review_status, origin_simple)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        params![
+            row.variation_id, row.gene_symbol, row.sv_class, row.chromosome, row.start, row.stop, row.assembly,
+            row.clinical_significance, row.review_status, row.origin_simple
+        ],
+    )
+    .map(|_| ())
+    .map_err(|e| e.to_string())
+}
+
 pub fn import_clinvar_variant_summary(
     conn: &Connection,
     path: &Path,
@@ -157,6 +212,24 @@ pub fn import_clinvar_variant_summary(
             [],
         )
         .map_err(|e| format!("Create staging schema: {e}"))?;
+    staging_conn
+        .execute(
+            "CREATE TABLE IF NOT EXISTS clinvar_structural (
+            variation_id TEXT NOT NULL,
+            gene_symbol TEXT NOT NULL DEFAULT '',
+            sv_class TEXT NOT NULL,
+            chromosome TEXT NOT NULL,
+            start INTEGER NOT NULL,
+            stop INTEGER NOT NULL,
+            assembly TEXT NOT NULL,
+            clinical_significance TEXT NOT NULL DEFAULT '',
+            review_status TEXT NOT NULL DEFAULT '',
+            origin_simple TEXT NOT NULL DEFAULT '',
+            PRIMARY KEY (variation_id, assembly)
+        )",
+            [],
+        )
+        .map_err(|e| format!("Create structural staging schema: {e}"))?;
 
     let start_time = std::time::Instant::now();
 
@@ -288,14 +361,7 @@ pub fn import_clinvar_variant_summary(
             }
         }
 
-        let assembly_norm =
-            if assembly.to_uppercase().contains("37") || assembly.to_uppercase().contains("19") {
-                "GRCh37".to_string()
-            } else if assembly.to_uppercase().contains("38") {
-                "GRCh38".to_string()
-            } else {
-                assembly
-            };
+        let assembly_norm = normalize_assembly(assembly);
 
         let gene = gene_symbol.clone();
         let conditions = phenotype_list.clone();
@@ -335,6 +401,44 @@ pub fn import_clinvar_variant_summary(
         })
     };
 
+    // Pathogenic-class deletions and duplications with a stated region of at least 50 bases, from the same file.
+    let parse_structural_line = |line: &str| -> Option<StructuralRow> {
+        let parts: Vec<&str> = line.split('\t').collect();
+        let field = |index: Option<usize>| index.and_then(|i| parts.get(i)).map_or("", |value| value.trim());
+        let sv_class = structural_class(field(type_idx))?;
+        let significance = field(sig_idx);
+        let lowered = significance.to_ascii_lowercase();
+        if !lowered.contains("pathogenic") || lowered.contains("conflict") || lowered.contains("uncertain") {
+            return None;
+        }
+        let origin = field(origin_idx).to_ascii_lowercase();
+        if origin == "somatic" {
+            return None;
+        }
+        let start = field(start_idx).parse::<i64>().ok().filter(|value| *value > 0)?;
+        let stop = field(stop_idx).parse::<i64>().ok()?;
+        if stop < start || stop - start + 1 < MIN_STRUCTURAL_LENGTH {
+            return None;
+        }
+        let chromosome = field(chrom_idx).to_ascii_uppercase();
+        let variation_id = field(var_idx);
+        if chromosome.is_empty() || variation_id.is_empty() {
+            return None;
+        }
+        Some(StructuralRow {
+            variation_id: variation_id.to_string(),
+            gene_symbol: field(gene_symbol_idx).to_string(),
+            sv_class,
+            chromosome,
+            start,
+            stop,
+            assembly: normalize_assembly(field(asm_idx).to_string()),
+            clinical_significance: significance.to_string(),
+            review_status: field(review_idx).to_string(),
+            origin_simple: origin,
+        })
+    };
+
     let mut tx = staging_conn
         .unchecked_transaction()
         .map_err(|e| e.to_string())?;
@@ -354,6 +458,11 @@ pub fn import_clinvar_variant_summary(
         if chunk.len() >= 20_000 {
             let parsed_rows: Vec<ClinVarRow> =
                 chunk.par_iter().filter_map(|l| parse_line(l)).collect();
+            let structural_rows: Vec<StructuralRow> =
+                chunk.par_iter().filter_map(|l| parse_structural_line(l)).collect();
+            for row in &structural_rows {
+                insert_structural(&tx, row)?;
+            }
 
             for row in parsed_rows {
                 tx.execute(
@@ -407,6 +516,10 @@ pub fn import_clinvar_variant_summary(
     // Process remainder
     if !chunk.is_empty() {
         let parsed_rows: Vec<ClinVarRow> = chunk.par_iter().filter_map(|l| parse_line(l)).collect();
+        let structural_rows: Vec<StructuralRow> = chunk.par_iter().filter_map(|l| parse_structural_line(l)).collect();
+        for row in &structural_rows {
+            insert_structural(&tx, row)?;
+        }
 
         for row in parsed_rows {
             tx.execute(
@@ -441,6 +554,8 @@ pub fn import_clinvar_variant_summary(
             CREATE INDEX IF NOT EXISTS idx_clinvar_reference_varid ON clinvar_reference(variation_id);
             CREATE INDEX IF NOT EXISTS idx_clinvar_reference_coords
                 ON clinvar_reference(assembly, chromosome, start);
+            CREATE INDEX IF NOT EXISTS idx_clinvar_structural_coords
+                ON clinvar_structural(assembly, chromosome, start);
             ",
         )
         .map_err(|e| format!("ClinVar index create failed: {e}"))?;
@@ -507,12 +622,19 @@ mod tests {
             "3\tDeletion\tn3\tGENE3\tBenign\t0\t-\t-1\tRCV3\t-\tp3\tgermline\tGRCh38\t3\t300\t302\tcriteria provided, single submitter\t1\t9003\t300\tAGT\tA",
             // No rsID, pathogenic, but a structural change with no VCF alleles: dropped.
             "4\tcopy number loss\tn4\tGENE4\tPathogenic\t1\t-\t-1\tRCV4\t-\tp4\tgermline\tGRCh38\t4\t400\t900\tcriteria provided, single submitter\t1\t9004\tna\tna\tna",
+            // Structural rows for the overlap table: a duplication (kept), a short one, a benign one, a conflicting
+            // one and a somatic one (all dropped from it).
+            "5\tDuplication\tn5\tGENE5\tLikely pathogenic\t1\t-\t-1\tRCV5\t-\tp5\tgermline\tGRCh37\t5\t5000\t8000\tcriteria provided, single submitter\t1\t9005\tna\tna\tna",
+            "6\tDeletion\tn6\tGENE6\tPathogenic\t1\t-\t-1\tRCV6\t-\tp6\tgermline\tGRCh38\t6\t600\t620\tcriteria provided, single submitter\t1\t9006\tna\tna\tna",
+            "7\tDeletion\tn7\tGENE7\tBenign\t0\t-\t-1\tRCV7\t-\tp7\tgermline\tGRCh38\t7\t700\t9000\tcriteria provided, single submitter\t1\t9007\tna\tna\tna",
+            "8\tDeletion\tn8\tGENE8\tConflicting classifications of pathogenicity\t0\t-\t-1\tRCV8\t-\tp8\tgermline\tGRCh38\t8\t800\t9000\tcriteria provided, single submitter\t1\t9008\tna\tna\tna",
+            "9\tDeletion\tn9\tGENE9\tPathogenic\t1\t-\t-1\tRCV9\t-\tp9\tsomatic\tGRCh38\t9\t900\t9000\tcriteria provided, single submitter\t1\t9009\tna\tna\tna",
         ];
         let path = data_dir.join("variant_summary.txt");
         std::fs::write(&path, format!("{header}\n{}\n", rows.join("\n"))).unwrap();
 
         let imported = import_clinvar_variant_summary(&conn, &path, None).unwrap();
-        assert_eq!(imported, 2);
+        assert_eq!(imported, 2, "structural rows go to their own table and are not counted here");
         let kept: Vec<(String, String)> = conn
             .prepare("SELECT variation_id, rsid FROM clinvar.clinvar_reference ORDER BY variation_id")
             .unwrap()
@@ -521,6 +643,21 @@ mod tests {
             .map(Result::unwrap)
             .collect();
         assert_eq!(kept, [("9001".to_string(), "rs111".to_string()), ("9002".to_string(), String::new())]);
+
+        let structural: Vec<(String, String, String, i64, i64)> = conn
+            .prepare("SELECT variation_id, sv_class, assembly, start, stop FROM clinvar.clinvar_structural ORDER BY variation_id")
+            .unwrap()
+            .query_map([], |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?, row.get(3)?, row.get(4)?)))
+            .unwrap()
+            .map(Result::unwrap)
+            .collect();
+        assert_eq!(
+            structural,
+            [
+                ("9004".to_string(), "loss".to_string(), "GRCh38".to_string(), 400, 900),
+                ("9005".to_string(), "gain".to_string(), "GRCh37".to_string(), 5000, 8000),
+            ]
+        );
 
         drop(conn);
         let _ = std::fs::remove_dir_all(&data_dir);

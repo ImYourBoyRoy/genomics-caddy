@@ -278,6 +278,54 @@ pub fn read_cache_for_variant(
     Some(merge_cached_entries(&same_alt))
 }
 
+/// Highest cached gnomAD allele frequency for one exact variant, read with no network access. Any release counts:
+/// whether a variant is common does not change between releases. Only rows with a usable lookup status count, so
+/// "never looked up" and "looked up and failed" stay distinguishable from "rare". Works on a sample connection (the
+/// `reference` schema is attached) and on the registry connection.
+pub fn cached_frequency_for_variant(
+    conn: &Connection,
+    chrom: &str,
+    pos: i64,
+    ref_allele: &str,
+    alt: &str,
+) -> Option<f64> {
+    let wanted = cache_alleles(ref_allele, alt);
+    let target = normalize_chrom_key(chrom);
+    let mut statement = conn
+        .prepare_cached(&format!(
+            "SELECT chrom, ref, alt, af, af_exomes, af_genomes, popmax
+             FROM reference.gnomad_variant_cache
+             WHERE pos = ?1 AND lookup_status IN ({USABLE_CACHE_STATUSES})"
+        ))
+        .ok()?;
+    let rows = statement
+        .query_map(params![pos], |row| {
+            Ok((
+                row.get::<_, String>(0)?,
+                row.get::<_, String>(1)?,
+                row.get::<_, String>(2)?,
+                [
+                    row.get::<_, Option<f64>>(3)?,
+                    row.get::<_, Option<f64>>(4)?,
+                    row.get::<_, Option<f64>>(5)?,
+                    row.get::<_, Option<f64>>(6)?,
+                ],
+            ))
+        })
+        .ok()?;
+    let mut best: Option<f64> = None;
+    for row in rows.flatten() {
+        let (row_chrom, row_ref, row_alt, values) = row;
+        if normalize_chrom_key(&row_chrom) != target || cache_alleles(&row_ref, &row_alt) != wanted {
+            continue;
+        }
+        for value in values.into_iter().flatten().filter(|value| value.is_finite() && *value >= 0.0) {
+            best = Some(best.map_or(value, |current| current.max(value)));
+        }
+    }
+    best
+}
+
 pub fn read_cache(
     conn: &Connection,
     release: &str,
@@ -491,6 +539,66 @@ mod tests {
             .unwrap();
         migrate_gnomad_schema(&conn).unwrap();
         conn
+    }
+
+    fn write_row(conn: &Connection, dataset: &str, chrom: &str, reference: &str, alt: &str, af: f64, status: GnomadLookupStatus) {
+        write_cache(
+            conn,
+            CacheWriteInput {
+                release: "4.1.1".into(),
+                source_mode: GnomadSourceMode::RemoteIndexedVcfHttps,
+                dataset: dataset.into(),
+                chrom: chrom.into(),
+                pos: 5000,
+                ref_allele: reference.into(),
+                alt: alt.into(),
+                variant_id: None,
+                rsids: Vec::new(),
+                genotype: None,
+                user_allele_match_status: None,
+                ac: None,
+                an: None,
+                af: Some(af),
+                ac_exomes: None,
+                an_exomes: None,
+                af_exomes: None,
+                ac_genomes: None,
+                an_genomes: None,
+                af_genomes: None,
+                popmax: None,
+                popmax_population: None,
+                faf95_popmax: None,
+                faf95_popmax_population: None,
+                homozygote_count: None,
+                hemizygote_count: None,
+                filters: Vec::new(),
+                flags: Vec::new(),
+                info_json: serde_json::json!({}),
+                source_url: None,
+                source_file: None,
+                source_index: None,
+                raw_record_hash: "test".into(),
+                lookup_status: status,
+            },
+        )
+        .unwrap();
+    }
+
+    #[test]
+    fn exact_variant_frequency_takes_the_highest_usable_row_and_ignores_failed_lookups() {
+        let conn = test_conn();
+        write_row(&conn, "exomes", "chr7", "ATCT", "A", 0.004, GnomadLookupStatus::RemoteVcfHit);
+        write_row(&conn, "genomes", "7", "ATCT", "A", 0.006, GnomadLookupStatus::RemoteVcfHit);
+        // A different alternate allele at the same position must not leak in.
+        write_row(&conn, "genomes", "7", "ATCT", "G", 0.5, GnomadLookupStatus::RemoteVcfHit);
+        // A failed lookup says nothing about frequency.
+        write_row(&conn, "exomes", "7", "C", "T", 0.9, GnomadLookupStatus::NetworkError);
+
+        assert_eq!(cached_frequency_for_variant(&conn, "7", 5000, "ATCT", "A"), Some(0.006));
+        assert_eq!(cached_frequency_for_variant(&conn, "chr7", 5000, "atct", "a"), Some(0.006));
+        assert_eq!(cached_frequency_for_variant(&conn, "7", 5000, "C", "T"), None);
+        assert_eq!(cached_frequency_for_variant(&conn, "8", 5000, "ATCT", "A"), None);
+        assert_eq!(cached_frequency_for_variant(&conn, "7", 5001, "ATCT", "A"), None);
     }
 
     #[test]

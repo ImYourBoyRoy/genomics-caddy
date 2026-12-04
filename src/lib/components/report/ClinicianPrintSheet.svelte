@@ -7,6 +7,7 @@
     CLINICIAN_EMPTY_PRIORITY,
     CLINICIAN_EMPTY_TESTS,
     CLINICIAN_PGX_LIMIT,
+    COUNSELOR_LAB_NOTE,
     clinicianClinvarOverflowText,
     clinicianPriorityOverflowText,
     clinicianTestsFootnote,
@@ -135,6 +136,18 @@
       </table>
       <p class="cps-note">{CLINICIAN_CLINVAR_NOTE}</p>
       {#if clinvarOverflowText}<p class="cps-note">{clinvarOverflowText}</p>{/if}
+      <p class="cps-note">{COUNSELOR_LAB_NOTE}</p>
+    </section>
+  {/if}
+  {#if summary.counselor.changesHeadline}
+    <section>
+      <h2>What changed since the last ClinVar update</h2>
+      <p class="cps-note">{summary.counselor.changesHeadline}</p>
+      {#if summary.counselor.changeLines.length > 0}
+        <ul class="cps-tests">
+          {#each summary.counselor.changeLines as line (line)}<li>{line}</li>{/each}
+        </ul>
+      {/if}
     </section>
   {/if}
 

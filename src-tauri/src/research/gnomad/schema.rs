@@ -75,6 +75,8 @@ pub fn migrate_gnomad_schema(conn: &Connection) -> Result<()> {
             ON gnomad_variant_cache(release, dataset, chrom, pos, ref, alt);
         CREATE INDEX IF NOT EXISTS reference.idx_gnomad_cache_locus
             ON gnomad_variant_cache(release, pos);
+        CREATE INDEX IF NOT EXISTS reference.idx_gnomad_cache_pos
+            ON gnomad_variant_cache(pos);
         CREATE INDEX IF NOT EXISTS reference.idx_gnomad_cache_rsid
             ON gnomad_variant_cache(release, rsids_json);
 

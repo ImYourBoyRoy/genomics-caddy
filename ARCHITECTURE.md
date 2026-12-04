@@ -4,9 +4,9 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **877**
-- Total size: **30.8 MB** (32,336,413 bytes)
-- Text lines (non-binary): **367,047**
+- Files: **882**
+- Total size: **30.9 MB** (32,449,856 bytes)
+- Text lines (non-binary): **369,260**
 - Directories: **81**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 273.2 KB
+- [`(repository root)`](#repository-root) — 21 files, 281.1 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.8 KB
@@ -50,12 +50,12 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src-tauri/icons/android/values`](#src-tauri-icons-android-values) — 1 files, 115 B
 - [`src-tauri/icons/ios`](#src-tauri-icons-ios) — 18 files, 1.4 MB
 - [`src-tauri/linux`](#src-tauri-linux) — 2 files, 949 B
-- [`src-tauri/src`](#src-tauri-src) — 32 files, 1.0 MB
-- [`src-tauri/src/offline`](#src-tauri-src-offline) — 18 files, 340.3 KB
-- [`src-tauri/src/report`](#src-tauri-src-report) — 1 files, 33.3 KB
+- [`src-tauri/src`](#src-tauri-src) — 33 files, 1.1 MB
+- [`src-tauri/src/offline`](#src-tauri-src-offline) — 18 files, 346.6 KB
+- [`src-tauri/src/report`](#src-tauri-src-report) — 1 files, 53.3 KB
 - [`src-tauri/src/research`](#src-tauri-src-research) — 25 files, 410.9 KB
 - [`src-tauri/src/research/evidence`](#src-tauri-src-research-evidence) — 22 files, 234.5 KB
-- [`src-tauri/src/research/gnomad`](#src-tauri-src-research-gnomad) — 16 files, 147.5 KB
+- [`src-tauri/src/research/gnomad`](#src-tauri-src-research-gnomad) — 17 files, 156.3 KB
 - [`src-tauri/src/research/vector_store`](#src-tauri-src-research-vector_store) — 4 files, 68.6 KB
 - [`src-tauri/testdata`](#src-tauri-testdata) — 5 files, 14.3 KB
 - [`src-tauri/testdata/pack_update`](#src-tauri-testdata-pack_update) — 2 files, 846 B
@@ -67,7 +67,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/components/ai`](#src-lib-components-ai) — 16 files, 107.7 KB
 - [`src/lib/components/ai/evidence`](#src-lib-components-ai-evidence) — 20 files, 103.4 KB
 - [`src/lib/components/ai/settings`](#src-lib-components-ai-settings) — 9 files, 65.7 KB
-- [`src/lib/components/common`](#src-lib-components-common) — 18 files, 108.9 KB
+- [`src/lib/components/common`](#src-lib-components-common) — 18 files, 109.0 KB
 - [`src/lib/components/common/bootstrap`](#src-lib-components-common-bootstrap) — 7 files, 27.5 KB
 - [`src/lib/components/common/loading`](#src-lib-components-common-loading) — 9 files, 18.8 KB
 - [`src/lib/components/context`](#src-lib-components-context) — 3 files, 22.9 KB
@@ -77,7 +77,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/components/layout`](#src-lib-components-layout) — 2 files, 10.2 KB
 - [`src/lib/components/legal`](#src-lib-components-legal) — 2 files, 5.2 KB
 - [`src/lib/components/mcp`](#src-lib-components-mcp) — 3 files, 26.2 KB
-- [`src/lib/components/report`](#src-lib-components-report) — 40 files, 402.8 KB
+- [`src/lib/components/report`](#src-lib-components-report) — 41 files, 405.7 KB
 - [`src/lib/components/research`](#src-lib-components-research) — 21 files, 186.8 KB
 - [`src/lib/components/samples`](#src-lib-components-samples) — 1 files, 4.1 KB
 - [`src/lib/components/search`](#src-lib-components-search) — 2 files, 20.6 KB
@@ -89,8 +89,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/research`](#src-lib-research) — 4 files, 13.8 KB
 - [`src/lib/styles`](#src-lib-styles) — 10 files, 176.1 KB
 - [`src/lib/styles/components`](#src-lib-styles-components) — 47 files, 247.2 KB
-- [`src/lib/types`](#src-lib-types) — 4 files, 54.9 KB
-- [`src/lib/utils`](#src-lib-utils) — 166 files, 1.3 MB
+- [`src/lib/types`](#src-lib-types) — 4 files, 55.7 KB
+- [`src/lib/utils`](#src-lib-utils) — 168 files, 1.3 MB
 - [`src/routes`](#src-routes) — 2 files, 52.8 KB
 - [`src/routes/__helix-preview`](#src-routes-__helix-preview) — 1 files, 6.4 KB
 - [`src/routes/__loading-lab`](#src-routes-__loading-lab) — 2 files, 3.1 KB
@@ -104,9 +104,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.1 KB | 109 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 35.1 KB | 498 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 104.0 KB | 1,379 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 25.8 KB | 109 | Tracked file `CHANGELOG.md`. |
+| `AGENTS.md` | 37.9 KB | 526 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `ARCHITECTURE.md` | 104.6 KB | 1,384 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `CHANGELOG.md` | 27.9 KB | 116 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -115,8 +115,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `paths.md` | 9.7 KB | 168 | Internal research-agent pathway map. |
 | `plan.md` | 1.2 KB | 19 | Legacy enhancement checklist kept in the tree. |
 | `pnpm-workspace.yaml` | 832 B | 23 | pnpm workspace definition. |
-| `README.md` | 34.8 KB | 543 | GitHub-facing product page: badges, per-OS install, first launch, screenshot tour. |
-| `TASKS.md` | 32.7 KB | 481 | Tracked file `TASKS.md`. |
+| `README.md` | 36.1 KB | 556 | GitHub-facing product page: badges, per-OS install, first launch, screenshot tour. |
+| `TASKS.md` | 33.7 KB | 495 | Tracked file `TASKS.md`. |
 | `tsconfig.json` | 754 B | 21 | TypeScript compiler options for the Svelte app. |
 | `vite.config.js` | 3.3 KB | 105 | Vite bundler config for the Tauri webview. |
 | `vitest.config.ts` | 399 B | 11 | Vitest test runner config. |
@@ -549,14 +549,15 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `app_log.rs` | 1.9 KB | 63 | Provide robust file logging for the Genomics Caddy application. |
 | `chatgpt.rs` | 37.8 KB | 1,030 | "Continue with ChatGPT" for the Ask AI consultation chat, using the open-source ChatGPT plan-usage flow (OAuth 2.0 authorization code + PKCE + OIDC against auth.openai.com, then…. |
 | `config.rs` | 34.4 KB | 1,039 | Application configuration, .env loading, and secure secret storage. |
-| `db.rs` | 143.0 KB | 3,954 | Database management (SQLite) for storing standard genomes and clinical reference data. |
+| `db.rs` | 147.6 KB | 4,072 | Database management (SQLite) for storing standard genomes and clinical reference data. |
 | `db_crypto.rs` | 3.9 KB | 110 | Legacy sealed-DB cleanup only (encryption removed). |
 | `db_runtime.rs` | 1.0 KB | 33 | Run SQLite work on blocking threads so the Tauri webview stays responsive. |
 | `file_utils.rs` | 2.9 KB | 83 | Rust backend `file_utils`. |
+| `finding_changes.rs` | 16.1 KB | 370 | "What changed since last time" for a profile's ClinVar findings. |
 | `frequency_guard.rs` | 15.7 KB | 350 | Keep ClinVar "pathogenic" matches honest by checking them against population frequency. |
-| `gene_screen.rs` | 20.3 KB | 450 | Per-gene "rare syndrome" screen for genes the marker packs flag as clinically important but that an ordinary SNP file rarely covers (for example SYNGAP1, SCN2A, CHD8, BRCA1, TSC2). |
+| `gene_screen.rs` | 28.6 KB | 611 | Per-gene "rare syndrome" screen for genes the marker packs flag as clinically important but that an ordinary SNP file rarely covers (for example SYNGAP1, SCN2A, CHD8, BRCA1, TSC2). |
 | `inference_host.rs` | 21.3 KB | 635 | Dynamic inference-host and Ollama model capability discovery. |
-| `lib.rs` | 95.1 KB | 2,504 | Tauri library entry point and command handler declarations. |
+| `lib.rs` | 97.6 KB | 2,567 | Tauri library entry point and command handler declarations. |
 | `library.rs` | 31.4 KB | 896 | Resolve, display, and relocate the personal Genomics Caddy library folder. |
 | `liftover.rs` | 15.8 KB | 435 | Memory-efficient coordinate liftover (GRCh37 → GRCh38) using UCSC chain files. |
 | `main.rs` | 3.1 KB | 84 | Entry point for the Tauri app. |
@@ -564,15 +565,15 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `pack_bundle.rs` | 12.1 KB | 299 | Rust backend `pack_bundle`. |
 | `pack_refresh.rs` | 38.1 KB | 854 | Rust backend `pack_refresh`. |
 | `pack_update.rs` | 36.7 KB | 877 | Rust backend `pack_update`. |
-| `parser.rs` | 32.0 KB | 806 | Validated parser for raw genomic data files (AncestryDNA and 23andMe formats), including CSV/TSV files and ZIP archives. |
+| `parser.rs` | 32.1 KB | 809 | Validated parser for raw genomic data files (AncestryDNA and 23andMe formats), including CSV/TSV files and ZIP archives. |
 | `paths.rs` | 9.2 KB | 274 | Resolve portable application data paths for Genomics Caddy. |
 | `portable_update.rs` | 15.9 KB | 442 | Rust backend `portable_update`. |
-| `report.rs` | 244.5 KB | 6,035 | Direction-aware, template-based report generator for genetic trait profiling. |
+| `report.rs` | 245.3 KB | 6,053 | Direction-aware, template-based report generator for genetic trait profiling. |
 | `report_marker_fixtures.rs` | 12.3 KB | 288 | Rust backend `report_marker_fixtures`. |
 | `service_ops.rs` | 15.2 KB | 428 | Ollama / vector-DB service operations for Advanced → Connections. |
 | `shipped_pack_hashes.json` | 13.0 KB | 292 | JSON `shipped_pack_hashes.json`. |
 | `stream_control.rs` | 2.0 KB | 69 | Cooperative cancellation and namespaced events for Ollama streaming. |
-| `vcf.rs` | 21.8 KB | 505 | Parse clinical exome / whole-genome VCF files (plain or gzip/bgzip) into the two shapes the app stores: `SequenceVariant` rows (every carried SNV and indel, used for the…. |
+| `vcf.rs` | 36.4 KB | 734 | Parse clinical exome / whole-genome VCF files (plain or gzip/bgzip) into the two shapes the app stores: `SequenceVariant` rows (every carried SNV and indel, used for the…. |
 
 ## `src-tauri/src/offline`
 
@@ -583,7 +584,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `discovery_export.rs` | 24.1 KB | 712 | Export marker-pack coverage vs genome-wide catalog hits for pack authoring. |
 | `download.rs` | 48.2 KB | 1,243 | Rust offline catalog/update `download`. |
 | `import_clingen.rs` | 7.9 KB | 215 | Import ClinGen gene–disease validity CSV into the clingen catalog DB. |
-| `import_clinvar.rs` | 21.5 KB | 528 | Rust offline catalog/update `import_clinvar`. |
+| `import_clinvar.rs` | 27.8 KB | 665 | Rust offline catalog/update `import_clinvar`. |
 | `import_clinvar_submission.rs` | 16.7 KB | 417 | Rust offline catalog/update `import_clinvar_submission`. |
 | `import_dbsnp.rs` | 22.7 KB | 675 | Import NCBI dbSNP merged/withdrawn RefSNP JSON into dbsnp.db. |
 | `import_mane.rs` | 5.8 KB | 156 | Import MANE Select summary TSV into the mane catalog DB. |
@@ -601,7 +602,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `sequencing.rs` | 33.3 KB | 699 | Indel-aware ClinVar scan for profiles imported from a sequencing VCF (exome or genome). |
+| `sequencing.rs` | 53.3 KB | 1,077 | Indel-aware ClinVar scan for profiles imported from a sequencing VCF (exome or genome). |
 
 ## `src-tauri/src/research`
 
@@ -666,17 +667,18 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | --- | ---: | ---: | --- |
 | `allele_norm.rs` | 2.1 KB | 70 | Rust research/enrichment `allele_norm`. |
 | `batch.rs` | 7.6 KB | 234 | Rust research/enrichment `batch`. |
-| `cache.rs` | 17.8 KB | 557 | Rust research/enrichment `cache`. |
+| `cache.rs` | 22.2 KB | 665 | Rust research/enrichment `cache`. |
 | `commands.rs` | 4.7 KB | 128 | Rust research/enrichment `commands`. |
 | `config.rs` | 9.3 KB | 224 | Rust research/enrichment `config`. |
 | `graphql.rs` | 9.5 KB | 269 | Rust research/enrichment `graphql`. |
 | `lookup.rs` | 15.8 KB | 531 | Rust research/enrichment `lookup`. |
 | `manifest.rs` | 13.5 KB | 382 | Rust research/enrichment `manifest`. |
-| `mod.rs` | 652 B | 24 | Rust research/enrichment `mod`. |
+| `mod.rs` | 809 B | 27 | Rust research/enrichment `mod`. |
 | `readiness.rs` | 18.5 KB | 540 | Rust research/enrichment `readiness`. |
-| `schema.rs` | 6.1 KB | 176 | Rust research/enrichment `schema`. |
+| `schema.rs` | 6.2 KB | 178 | Rust research/enrichment `schema`. |
 | `types.rs` | 13.4 KB | 420 | Rust research/enrichment `types`. |
 | `validate.rs` | 5.5 KB | 153 | Rust research/enrichment `validate`. |
+| `variants.rs` | 4.1 KB | 110 | Look up gnomAD population frequency for exact variants identified by position and alleles, as opposed to the rsID-keyed array paths. |
 | `vcf_local.rs` | 6.8 KB | 189 | Rust research/enrichment `vcf_local`. |
 | `vcf_parse.rs` | 6.2 KB | 201 | Rust research/enrichment `vcf_parse`. |
 | `vcf_remote.rs` | 10.3 KB | 321 | Rust research/enrichment `vcf_remote`. |
@@ -820,7 +822,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `EmptyState.svelte` | 6.6 KB | 164 | Welcome / onboarding screen when no genome profile is selected. |
 | `GlobalDialogs.styles.test.ts` | 1.6 KB | 40 | CSS/layout tests for `GlobalDialogs`. |
 | `GlobalDialogs.svelte` | 3.6 KB | 94 | Global dialog backdrop rendering alerts, confirms, and choices. |
-| `HelpCenter.svelte` | 14.9 KB | 189 | Svelte UI component `HelpCenter`. |
+| `HelpCenter.svelte` | 15.0 KB | 189 | Svelte UI component `HelpCenter`. |
 | `ImportWorkspaceState.styles.test.ts` | 2.9 KB | 53 | CSS/layout tests for `ImportWorkspaceState`. |
 | `ImportWorkspaceState.svelte` | 15.2 KB | 527 | Svelte UI component `ImportWorkspaceState`. |
 | `ThemeToggle.styles.test.ts` | 3.3 KB | 69 | CSS/layout tests for `ThemeToggle`. |
@@ -913,17 +915,18 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `ClinicalFindingsTable.copy.test.ts` | 5.2 KB | 88 | Tests for `ClinicalFindingsTable.copy`. |
 | `ClinicalFindingsTable.svelte` | 15.7 KB | 500 | Svelte UI component `ClinicalFindingsTable`. |
 | `ClinicianPrintSheet.styles.test.ts` | 1.6 KB | 36 | CSS/layout tests for `ClinicianPrintSheet`. |
-| `ClinicianPrintSheet.svelte` | 11.2 KB | 443 | Printable clinician summary (paper / PDF): one to two pages for typical and heavy reports, at most three when every capped table is full. |
+| `ClinicianPrintSheet.svelte` | 11.6 KB | 456 | Printable clinician summary (paper / PDF): one to two pages for typical and heavy reports, at most three when every capped table is full. |
 | `ConfirmWithList.svelte` | 1.3 KB | 42 | Displays follow-up laboratory testing suggestions for a variant. |
 | `ContextSummary.styles.test.ts` | 1.8 KB | 36 | CSS/layout tests for `ContextSummary`. |
 | `ContextSummary.svelte` | 4.3 KB | 185 | Svelte UI component `ContextSummary`. |
 | `ConvergencePanel.svelte` | 2.6 KB | 62 | "Where your results line up": traits that several of this person's own variants, in different genes and different packs, point at in the same direction. |
 | `DashboardSummaryPanel.styles.test.ts` | 24.3 KB | 420 | CSS/layout tests for `DashboardSummaryPanel`. |
-| `DashboardSummaryPanel.svelte` | 107.2 KB | 3,360 | Svelte UI component `DashboardSummaryPanel`. |
+| `DashboardSummaryPanel.svelte` | 107.4 KB | 3,364 | Svelte UI component `DashboardSummaryPanel`. |
 | `DiscoveredFindingsBanner.styles.test.ts` | 2.0 KB | 41 | CSS/layout tests for `DiscoveredFindingsBanner`. |
 | `DiscoveredFindingsBanner.svelte` | 7.1 KB | 265 | Svelte UI component `DiscoveredFindingsBanner`. |
 | `EffectDirectionBadge.svelte` | 1.1 KB | 34 | Badge displaying effect direction with plain-language explanation. |
 | `EvidenceBadge.svelte` | 1017 B | 31 | Badge displaying scientific evidence tier (Tiers A-D) with tooltip. |
+| `FindingChangesPanel.svelte` | 2.2 KB | 51 | Shows what a ClinVar update changed among this profile's findings (new, reclassified, no longer listed). |
 | `GeneScreenPanel.svelte` | 6.8 KB | 151 | Rare-syndrome gene screen on the report. |
 | `GenomeWideConditionDiscovery.styles.test.ts` | 2.7 KB | 48 | CSS/layout tests for `GenomeWideConditionDiscovery`. |
 | `GenomeWideConditionDiscovery.svelte` | 15.6 KB | 291 | Svelte UI component `GenomeWideConditionDiscovery`. |
@@ -1174,7 +1177,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | --- | ---: | ---: | --- |
 | `agent.ts` | 2.5 KB | 104 | TypeScript interface definitions for Genomics Research Agent and Evidence-Grade Validation. |
 | `api.ts` | 1.8 KB | 77 | Typed IPC payloads for Tauri commands in tauri.ts. |
-| `genomics.ts` | 27.3 KB | 872 | Centralized TypeScript interface definitions for genetic data structures. |
+| `genomics.ts` | 28.1 KB | 906 | Centralized TypeScript interface definitions for genetic data structures. |
 | `research.ts` | 23.3 KB | 893 | TypeScript types for the Qdrant research loop and autonomous marker enrichment. |
 
 ## `src/lib/utils`
@@ -1214,8 +1217,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `chatSession.ts` | 1.6 KB | 60 | Consultation Chat Session Serialization & Persistence Helpers. |
 | `clinicalPresentation.test.ts` | 850 B | 21 | Tests for `clinicalPresentation`. |
 | `clinicalPresentation.ts` | 734 B | 17 | Keep the structured Clinical table actionable without making long follow-up lists widen or dominate a row. |
-| `clinicianSummary.test.ts` | 9.9 KB | 223 | Tests for `clinicianSummary`. |
-| `clinicianSummary.ts` | 21.6 KB | 495 | Frontend logic `clinicianSummary`. |
+| `clinicianSummary.test.ts` | 13.7 KB | 301 | Tests for `clinicianSummary`. |
+| `clinicianSummary.ts` | 26.7 KB | 602 | Frontend logic `clinicianSummary`. |
 | `conditionEvidence.test.ts` | 27.4 KB | 695 | Tests for `conditionEvidence`. |
 | `conditionEvidence.ts` | 47.2 KB | 1,104 | Frontend logic `conditionEvidence`. |
 | `consultationChat.ts` | 10.5 KB | 339 | Ollama consultation streaming: RAG retrieval, primary response, optional safety review. |
@@ -1242,13 +1245,15 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `evidenceSearch.ts` | 4.3 KB | 142 | Evidence library search orchestration (SQLite, Qdrant, workbench hybrid, corpus browse). |
 | `exportInvariants.test.ts` | 8.6 KB | 217 | Tests for `exportInvariants`. |
 | `exportTiers.ts` | 4.1 KB | 108 | One classification shared by every export so the personal report, clinician handoff, AI review, and JSON can never disagree about what a row means. |
+| `findingChanges.test.ts` | 3.1 KB | 56 | Tests for `findingChanges`. |
+| `findingChanges.ts` | 3.9 KB | 92 | Plain-language wording for "what changed since last time". |
 | `findingIdentity.test.ts` | 8.0 KB | 235 | Tests for `findingIdentity`. |
 | `findingIdentity.ts` | 13.2 KB | 372 | Canonical finding identity and topic grouping. |
 | `findingsCatalog.ts` | 2.9 KB | 86 | Non-AI findings catalog: presets, labels, and sort options for individuals vs clinicians. |
 | `findingSemantics.test.ts` | 8.5 KB | 206 | Tests for `findingSemantics`. |
 | `findingSemantics.ts` | 6.7 KB | 150 | Frontend logic `findingSemantics`. |
-| `geneScreen.test.ts` | 4.0 KB | 78 | Tests for `geneScreen`. |
-| `geneScreen.ts` | 5.3 KB | 107 | Plain-language wording and search for the per-gene screen (SYNGAP1, SCN2A, BRCA1 and the other genes the marker packs flag as important but that a consumer SNP file rarely covers). |
+| `geneScreen.test.ts` | 4.4 KB | 83 | Tests for `geneScreen`. |
+| `geneScreen.ts` | 6.0 KB | 113 | Plain-language wording and search for the per-gene screen (SYNGAP1, SCN2A, BRCA1 and the other genes the marker packs flag as important but that a consumer SNP file rarely covers). |
 | `genomewideConditionDiscovery.test.ts` | 7.0 KB | 177 | Tests for `genomewideConditionDiscovery`. |
 | `genomewideConditionDiscovery.ts` | 9.9 KB | 250 | Frontend logic `genomewideConditionDiscovery`. |
 | `genotype.test.ts` | 1.2 KB | 32 | Tests for `genotype`. |

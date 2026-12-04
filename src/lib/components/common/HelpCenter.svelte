@@ -96,7 +96,7 @@
             <li><strong>Not readable here:</strong> raw reads (FASTQ, BAM) and <strong>CRAM</strong> files. Some sellers, including MyHeritage on its whole-genome kits, supply a CRAM file; you need the VCF from a variant caller instead.</li>
             <li><strong>Exome through a clinician:</strong> a doctor-ordered exome or gene panel is the route when a specific syndrome is suspected. The lab&rsquo;s VCF imports the same way.</li>
           </ul>
-          <p>Import a <code>.vcf</code> or <code>.vcf.gz</code> (GRCh37 or GRCh38) in the same place as an array file. Even then, a result of &ldquo;none found&rdquo; is not a clinical all-clear: copy-number changes and repeat expansions are not detected, and a lab test remains the confirmation.</p>
+          <p>Import a <code>.vcf</code> or <code>.vcf.gz</code> (GRCh37 or GRCh38) in the same place as an array file. Even then, a result of &ldquo;none found&rdquo; is not a clinical all-clear: large deletions and duplications are compared only if the file lists them, other copy-number changes and repeat expansions are not detected, and a lab test remains the confirmation.</p>
         </div>
       </details>
     </div>

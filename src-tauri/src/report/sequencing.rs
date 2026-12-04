@@ -76,10 +76,174 @@ fn load_clinvar_loci(conn: &Connection, assembly: &str) -> Result<HashMap<LocusK
 struct Hit {
     variation_id: String,
     chromosome: String,
+    position: i64,
     reference: String,
     alternate: String,
     copies: u8,
     ploidy: u8,
+    /// Set for a deletion or duplication matched by region overlap; carries the overlap that justified it.
+    structural: Option<StructuralOverlap>,
+}
+
+#[derive(Debug, Clone, Copy)]
+struct StructuralOverlap {
+    kind: crate::vcf::StructuralKind,
+    /// Reciprocal overlap in whole percent: the smaller of the two overlap fractions (file and ClinVar).
+    percent: u32,
+}
+
+/// A file deletion or duplication counts as ClinVar's when each covers at least this share of the other. Callers place
+/// breakpoints a little differently from curated records, so exact coordinates are not required; a lower bar would
+/// match a small ClinVar deletion inside a large event.
+const MIN_RECIPROCAL_OVERLAP: f64 = 0.7;
+
+/// Streams the sample's sequencing variants past the ClinVar locus map and returns every exact match. `tick` is called
+/// once per variant with (variants read, matches so far) so callers can throttle their own progress reporting.
+fn collect_hits<F: FnMut(u64, usize)>(
+    conn: &Connection,
+    sample_id: i64,
+    loci: &HashMap<LocusKey, Vec<String>>,
+    mut tick: F,
+) -> Result<Vec<Hit>, String> {
+    let mut statement = conn
+        .prepare(
+            "SELECT chromosome, position, ref_allele, alt_allele, copies, ploidy
+             FROM sequence_variants WHERE sample_id = ?1",
+        )
+        .map_err(|error| format!("Prepare sequencing variant scan: {error}"))?;
+    let mut rows = statement
+        .query([sample_id])
+        .map_err(|error| format!("Run sequencing variant scan: {error}"))?;
+    let mut hits: Vec<Hit> = Vec::new();
+    let mut completed = 0u64;
+    while let Some(row) = rows.next().map_err(|error| error.to_string())? {
+        completed += 1;
+        let chromosome: String = row.get(0).unwrap_or_default();
+        let position: i64 = row.get(1).unwrap_or(0);
+        let reference: String = row.get(2).unwrap_or_default();
+        let alternate: String = row.get(3).unwrap_or_default();
+        let key = (chromosome, position, reference, alternate);
+        if let Some(ids) = loci.get(&key) {
+            let copies = u8::try_from(row.get::<_, i64>(4).unwrap_or(1)).unwrap_or(1);
+            let ploidy = u8::try_from(row.get::<_, i64>(5).unwrap_or(2)).unwrap_or(2);
+            let (chromosome, position, reference, alternate) = key;
+            for variation_id in ids {
+                hits.push(Hit {
+                    variation_id: variation_id.clone(),
+                    chromosome: chromosome.clone(),
+                    position,
+                    reference: reference.clone(),
+                    alternate: alternate.clone(),
+                    copies,
+                    ploidy,
+                    structural: None,
+                });
+            }
+        }
+        tick(completed, hits.len());
+    }
+    Ok(hits)
+}
+
+/// Matches the sample's structural variants (deletions and duplications) against ClinVar's pathogenic-class
+/// deletions and duplications of the same direction by reciprocal overlap.
+fn collect_structural_hits(conn: &Connection, sample_id: i64, assembly: &str) -> Result<Vec<Hit>, String> {
+    let mut variants = conn
+        .prepare(
+            "SELECT chromosome, start_position, end_position, kind, copies, ploidy
+             FROM structural_variants WHERE sample_id = ?1",
+        )
+        .map_err(|error| format!("Prepare structural variant scan: {error}"))?;
+    let mut clinvar = conn
+        .prepare(
+            "SELECT variation_id, start, stop FROM clinvar.clinvar_structural
+             WHERE assembly = ?1 AND chromosome = ?2 AND sv_class = ?3 AND start <= ?5 AND stop >= ?4",
+        )
+        .map_err(|error| format!("Prepare ClinVar structural lookup: {error}"))?;
+    let mut rows = variants
+        .query([sample_id])
+        .map_err(|error| format!("Run structural variant scan: {error}"))?;
+    let mut hits = Vec::new();
+    while let Some(row) = rows.next().map_err(|error| error.to_string())? {
+        let chromosome = row.get::<_, String>(0).unwrap_or_default().trim().to_ascii_uppercase();
+        let start: i64 = row.get(1).unwrap_or(0);
+        let end: i64 = row.get(2).unwrap_or(0);
+        let kind = match row.get::<_, String>(3).unwrap_or_default().as_str() {
+            "loss" => crate::vcf::StructuralKind::Loss,
+            "gain" => crate::vcf::StructuralKind::Gain,
+            _ => continue,
+        };
+        let copies = u8::try_from(row.get::<_, i64>(4).unwrap_or(1)).unwrap_or(1);
+        let ploidy = u8::try_from(row.get::<_, i64>(5).unwrap_or(2)).unwrap_or(2);
+        if end < start {
+            continue;
+        }
+        let file_length = (end - start + 1) as f64;
+        let mut candidates = clinvar
+            .query(rusqlite::params![assembly, chromosome, kind.as_str(), start, end])
+            .map_err(|error| format!("Run ClinVar structural lookup: {error}"))?;
+        while let Some(candidate) = candidates.next().map_err(|error| error.to_string())? {
+            let variation_id: String = candidate.get(0).unwrap_or_default();
+            let clinvar_start: i64 = candidate.get(1).unwrap_or(0);
+            let clinvar_stop: i64 = candidate.get(2).unwrap_or(0);
+            let overlap = (end.min(clinvar_stop) - start.max(clinvar_start) + 1).max(0) as f64;
+            let clinvar_length = (clinvar_stop - clinvar_start + 1).max(1) as f64;
+            let reciprocal = (overlap / file_length).min(overlap / clinvar_length);
+            if reciprocal >= MIN_RECIPROCAL_OVERLAP {
+                hits.push(Hit {
+                    variation_id,
+                    chromosome: chromosome.clone(),
+                    position: start,
+                    reference: String::new(),
+                    alternate: String::new(),
+                    copies,
+                    ploidy,
+                    structural: Some(StructuralOverlap { kind, percent: (reciprocal * 100.0).floor() as u32 }),
+                });
+            }
+        }
+    }
+    Ok(hits)
+}
+
+/// One exact ClinVar match in a sequencing file, with the coordinates gnomAD is queried by.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub(crate) struct SequencingHitLocus {
+    pub chromosome: String,
+    pub position: i64,
+    pub reference: String,
+    pub alternate: String,
+}
+
+/// Distinct exact ClinVar matches for a sequencing profile, so population frequency can be looked up (asynchronously,
+/// and cached) before the report runs. Empty unless the profile is a GRCh38 sequencing file with a usable ClinVar
+/// index, because gnomAD is a GRCh38 resource.
+pub(crate) fn sequencing_hit_loci(
+    conn: &Connection,
+    sample_id: i64,
+    provenance: Option<&crate::parser::ImportProvenance>,
+) -> Result<Vec<SequencingHitLocus>, String> {
+    if !is_sequencing_profile(provenance)
+        || !catalog_table_available(conn, "clinvar", "clinvar_reference")
+        || provenance.and_then(|item| assembly_for_source_build(&item.diagnostics.source_build)) != Some("GRCh38")
+    {
+        return Ok(Vec::new());
+    }
+    let loci = load_clinvar_loci(conn, "GRCh38")?;
+    let mut seen = HashSet::new();
+    let mut out = Vec::new();
+    for hit in collect_hits(conn, sample_id, &loci, |_, _| {})? {
+        let locus = SequencingHitLocus {
+            chromosome: hit.chromosome,
+            position: hit.position,
+            reference: hit.reference,
+            alternate: hit.alternate,
+        };
+        if seen.insert(locus.clone()) {
+            out.push(locus);
+        }
+    }
+    Ok(out)
 }
 
 pub(super) fn fetch_sequencing_clinvar_discovery<F>(
@@ -149,40 +313,8 @@ where
     );
     let loci = load_clinvar_loci(conn, assembly)?;
 
-    let mut statement = conn
-        .prepare(
-            "SELECT chromosome, position, ref_allele, alt_allele, copies, ploidy
-             FROM sequence_variants WHERE sample_id = ?1",
-        )
-        .map_err(|error| format!("Prepare sequencing variant scan: {error}"))?;
-    let mut rows = statement
-        .query([sample_id])
-        .map_err(|error| format!("Run sequencing variant scan: {error}"))?;
-    let mut hits: Vec<Hit> = Vec::new();
-    let mut completed = 0u64;
     let mut last_progress_at = scan_started;
-    while let Some(row) = rows.next().map_err(|error| error.to_string())? {
-        completed += 1;
-        let chromosome: String = row.get(0).unwrap_or_default();
-        let position: i64 = row.get(1).unwrap_or(0);
-        let reference: String = row.get(2).unwrap_or_default();
-        let alternate: String = row.get(3).unwrap_or_default();
-        let key = (chromosome, position, reference, alternate);
-        if let Some(ids) = loci.get(&key) {
-            let copies = u8::try_from(row.get::<_, i64>(4).unwrap_or(1)).unwrap_or(1);
-            let ploidy = u8::try_from(row.get::<_, i64>(5).unwrap_or(2)).unwrap_or(2);
-            let (chromosome, _, reference, alternate) = key;
-            for variation_id in ids {
-                hits.push(Hit {
-                    variation_id: variation_id.clone(),
-                    chromosome: chromosome.clone(),
-                    reference: reference.clone(),
-                    alternate: alternate.clone(),
-                    copies,
-                    ploidy,
-                });
-            }
-        }
+    let mut hits = collect_hits(conn, sample_id, &loci, |completed, matches| {
         let now = Instant::now();
         if now.duration_since(last_progress_at).as_millis() >= 400 {
             notify_report_progress(
@@ -193,7 +325,7 @@ where
                     status: "Checking sequencing variants against local ClinVar records",
                     current: completed,
                     total: variants_scanned,
-                    matches: hits.len() as u64,
+                    matches: matches as u64,
                     matches_label: "exact variant matches found",
                     report_started,
                     phase_started: scan_started,
@@ -201,9 +333,21 @@ where
             );
             last_progress_at = now;
         }
+    })?;
+
+    // Deletions and duplications of 50 or more bases come from a separate ClinVar table that only an index built by a
+    // recent version has; say so when the file has some and the table is missing.
+    let structural_in_file: i64 = conn
+        .query_row("SELECT COUNT(*) FROM structural_variants WHERE sample_id = ?1", [sample_id], |row| row.get(0))
+        .unwrap_or(0);
+    let structural_table = catalog_table_available(conn, "clinvar", "clinvar_structural");
+    if structural_table {
+        hits.extend(collect_structural_hits(conn, sample_id, assembly)?);
+    } else if structural_in_file > 0 {
+        warnings.push(format!(
+            "Your file lists {structural_in_file} deletions or duplications, but the installed ClinVar index predates structural matching. Refresh ClinVar in Settings to compare them with ClinVar's pathogenic deletions and duplications."
+        ));
     }
-    drop(rows);
-    drop(statement);
 
     // `+c.assembly` keeps SQLite from choosing the (assembly, chromosome, start) index for this lookup. Without it
     // each hit walked the whole assembly (about 3 s per hit on a 500k-row index, more on a full ClinVar), which made a
@@ -219,13 +363,50 @@ where
              WHERE c.variation_id = ?1 AND +c.assembly = ?2",
         )
         .map_err(|error| format!("Prepare ClinVar submission lookup: {error}"))?;
+    // The same record for a structural match, read from the structural table (it has no rsID or VCF alleles).
+    let mut structural_submissions = if structural_table {
+        Some(conn
+        .prepare(
+            "SELECT c.gene_symbol, c.clinical_significance, '',
+                    s.scv, s.clinical_significance, s.reported_phenotype_info,
+                    s.submitted_phenotype_info, s.review_status, s.date_last_evaluated,
+                    s.origin_counts, s.somatic_clinical_impact, s.oncogenicity
+             FROM clinvar.clinvar_structural AS c
+             JOIN clinvar_submissions.clinvar_submissions AS s ON s.variation_id = c.variation_id
+             WHERE c.variation_id = ?1 AND c.assembly = ?2",
+        )
+        .map_err(|error| format!("Prepare ClinVar structural submission lookup: {error}"))?)
+    } else {
+        None
+    };
 
+    // gnomAD is a GRCh38 resource, and its answers are cached locally by a lookup that runs before the report (see
+    // `sequencing_hit_loci`). The scan itself never touches the network.
+    let gnomad_cache_ready =
+        assembly == "GRCh38" && catalog_table_available(conn, "reference", "gnomad_variant_cache");
+    let mut frequency_checked: HashSet<String> = HashSet::new();
     let mut seen = HashSet::new();
     let mut matched_variants = HashSet::new();
+    let mut structural_matched: HashSet<String> = HashSet::new();
     let mut hemizygous_keys: HashSet<String> = HashSet::new();
     let mut matches = Vec::new();
     for hit in &hits {
-        let mut rows = submissions
+        let gnomad_frequency = if gnomad_cache_ready && hit.structural.is_none() {
+            crate::research::gnomad::cached_frequency_for_variant(
+                conn,
+                &hit.chromosome,
+                hit.position,
+                &hit.reference,
+                &hit.alternate,
+            )
+        } else {
+            None
+        };
+        let statement = match (hit.structural.is_some(), structural_submissions.as_mut()) {
+            (true, Some(structural)) => structural,
+            _ => &mut submissions,
+        };
+        let mut rows = statement
             .query(rusqlite::params![hit.variation_id, assembly])
             .map_err(|error| format!("Run ClinVar submission lookup: {error}"))?;
         while let Some(row) = rows.next().map_err(|error| error.to_string())? {
@@ -278,6 +459,25 @@ where
             } else {
                 (effective_copies, Plausibility::SequencedCall, None)
             };
+            // A cached gnomAD frequency covers what the bundled ClinVar-VCF table cannot: indels, variants without an
+            // rsID, and SNVs outside its roughly 19,000 rsIDs. The higher of the two frequencies decides, because the
+            // question is whether the variant is too common to cause a rare disease.
+            let (plausibility, allele_frequency) = match gnomad_frequency {
+                Some(frequency) => {
+                    frequency_checked.insert(hit.variation_id.clone());
+                    let combined = allele_frequency.map_or(frequency, |known| known.max(frequency));
+                    let plausibility = if combined >= crate::frequency_guard::COMMON_VARIANT_FREQUENCY {
+                        Plausibility::TooCommonForDisease
+                    } else if matches!(plausibility, Plausibility::SingleCopyUnchecked | Plausibility::FrequencyUnchecked) {
+                        // The bundled table had no frequency for this rsID; gnomAD now does, and it is not common.
+                        Plausibility::Plausible
+                    } else {
+                        plausibility
+                    };
+                    (plausibility, Some(combined))
+                }
+                None => (plausibility, allele_frequency),
+            };
 
             let unique_key = format!("{}|{scv}|{condition}", hit.variation_id);
             if !seen.insert(unique_key) {
@@ -285,6 +485,9 @@ where
             }
             let label = if rsid.is_empty() { format!("clinvar:{}", hit.variation_id) } else { rsid.clone() };
             matched_variants.insert(hit.variation_id.clone());
+            if hit.structural.is_some() {
+                structural_matched.insert(hit.variation_id.clone());
+            }
             if haploid && is_haploid_sex_chromosome(&hit.chromosome) {
                 hemizygous_keys.insert(format!("{}|{scv}", hit.variation_id));
             }
@@ -302,10 +505,17 @@ where
                 review_status,
                 last_evaluated: (!last_evaluated.trim().is_empty()).then_some(last_evaluated),
                 allele_match: "matched".to_string(),
-                origin_status: if origin_counts.to_ascii_lowercase().contains("germline") {
-                    "Germline observation reported".to_string()
-                } else {
-                    "Origin not specified".to_string()
+                origin_status: match hit.structural {
+                    Some(overlap) => format!(
+                        "Structural match: your file's {} overlaps this ClinVar {} by at least {}% in both directions. Confirm the exact breakpoints with a clinical test.",
+                        if overlap.kind == crate::vcf::StructuralKind::Loss { "deletion" } else { "duplication" },
+                        if overlap.kind == crate::vcf::StructuralKind::Loss { "deletion" } else { "duplication" },
+                        overlap.percent
+                    ),
+                    None if origin_counts.to_ascii_lowercase().contains("germline") => {
+                        "Germline observation reported".to_string()
+                    }
+                    None => "Origin not specified".to_string(),
                 },
                 variant_summary_conflict: aggregate.to_ascii_lowercase().contains("conflict"),
                 source_url: format!("https://www.ncbi.nlm.nih.gov/clinvar/?term={scv}"),
@@ -323,6 +533,15 @@ where
     });
     sort_genomewide_matches(&mut matches);
     discovery.exact_variant_count = matched_variants.len() as u64;
+    let small_matched = matched_variants.iter().filter(|id| !structural_matched.contains(*id)).count();
+    if gnomad_cache_ready && small_matched > 0 {
+        let checked = matched_variants.iter().filter(|id| frequency_checked.contains(*id)).count();
+        if checked < small_matched {
+            warnings.push(format!(
+                "Population frequency (gnomAD) was available for {checked} of {small_matched} matched variants. Variants without it were not screened out as too common to cause a rare disease. Turn on gnomAD lookups in Settings and regenerate the report to fill the gap."
+            ));
+        }
+    }
     discovery.omitted_association_count =
         matches.len().saturating_sub(MAX_GENOMEWIDE_CLINVAR_ASSOCIATIONS) as u64;
     matches.truncate(MAX_GENOMEWIDE_CLINVAR_ASSOCIATIONS);
@@ -333,7 +552,7 @@ where
             sample_id,
             phase: "clinvar",
             status: "Finished checking sequencing variants against local ClinVar records",
-            current: completed,
+            current: variants_scanned,
             total: variants_scanned,
             matches: discovery.exact_variant_count,
             matches_label: "exact variant matches found",
@@ -493,6 +712,164 @@ mod tests {
         assert!(!serialized.contains("AGT") && !serialized.contains("allele1"));
     }
 
+
+    fn add_gnomad_cache(conn: &Connection) {
+        conn.execute("ATTACH DATABASE ':memory:' AS reference", []).unwrap();
+        crate::research::gnomad::migrate_gnomad_schema(conn).unwrap();
+    }
+
+    fn cache_frequency(conn: &Connection, chrom: &str, pos: i64, reference: &str, alt: &str, af: f64, status: &str) {
+        conn.execute(
+            "INSERT INTO reference.gnomad_variant_cache
+               (cache_id, release, source_mode, dataset, chrom, pos, ref, alt, af, popmax, fetched_at, parser_version, lookup_status)
+             VALUES (?1, 'v4.1.0', 'remote_indexed_vcf_https', 'genomes', ?2, ?3, ?4, ?5, ?6, ?6, 1, 'test', ?7)",
+            rusqlite::params![format!("{chrom}|{pos}|{reference}|{alt}"), chrom, pos, reference, alt, af, status],
+        )
+        .unwrap();
+    }
+
+    #[test]
+    fn a_cached_gnomad_frequency_screens_out_a_variant_too_common_to_cause_a_rare_disease() {
+        let conn = fixture();
+        add_gnomad_cache(&conn);
+        import_vcf(
+            &conn,
+            concat!(
+                "6\t1000\t.\tAGT\tA\t50\tPASS\t.\tGT:DP:GQ\t0/1:40:99\n",
+                "6\t2000\trs999\tC\tT\t50\tPASS\t.\tGT:DP:GQ\t0/1:40:99\n",
+            ),
+        );
+        // The indel is common (30%); gnomAD writes its contigs with a "chr" prefix and the cache must still match.
+        cache_frequency(&conn, "chr6", 1000, "AGT", "A", 0.30, "remote_vcf_hit");
+        // The SNV is rare.
+        cache_frequency(&conn, "6", 2000, "C", "T", 0.00001, "remote_vcf_hit");
+        let (discovery, warnings) = scan(&conn, &provenance("GRCh38", "VCF"));
+        let common = discovery.associations.iter().find(|item| item.variation_id == "5001").unwrap();
+        assert_eq!(common.plausibility, "too_common_for_disease");
+        assert_eq!(common.allele_frequency, Some(0.30));
+        assert_ne!(common.relevance, "may_be_relevant", "a too-common variant must never read as relevant");
+        let rare = discovery.associations.iter().find(|item| item.variation_id == "5002").unwrap();
+        // An rsID-bearing SNV the bundled table could not check becomes "plausible" once gnomAD shows it is rare.
+        assert_eq!(rare.plausibility, "plausible");
+        assert_eq!(rare.allele_frequency, Some(0.00001));
+        assert!(warnings.is_empty(), "frequency was available for every matched variant: {warnings:?}");
+    }
+
+    #[test]
+    fn matched_variants_without_a_cached_frequency_are_reported_as_unchecked_not_as_rare() {
+        let conn = fixture();
+        add_gnomad_cache(&conn);
+        import_vcf(
+            &conn,
+            concat!(
+                "6\t1000\t.\tAGT\tA\t50\tPASS\t.\tGT\t0/1\n",
+                "6\t2000\trs999\tC\tT\t50\tPASS\t.\tGT\t0/1\n",
+            ),
+        );
+        // Only a failed lookup is cached for the indel: it does not count as a frequency.
+        cache_frequency(&conn, "6", 1000, "AGT", "A", 0.9, "network_error");
+        cache_frequency(&conn, "6", 2000, "C", "T", 0.00001, "remote_vcf_hit");
+        let (discovery, warnings) = scan(&conn, &provenance("GRCh38", "VCF"));
+        let indel = discovery.associations.iter().find(|item| item.variation_id == "5001").unwrap();
+        assert_eq!(indel.plausibility, "sequenced_call");
+        assert_eq!(indel.allele_frequency, None);
+        assert_eq!(warnings.len(), 1);
+        assert!(warnings[0].contains("1 of 2"), "{warnings:?}");
+    }
+
+    #[test]
+    fn hit_loci_for_the_frequency_lookup_are_distinct_and_grch38_only() {
+        let conn = fixture();
+        import_vcf(
+            &conn,
+            concat!(
+                "6\t1000\t.\tAGT\tA\t50\tPASS\t.\tGT\t0/1\n",
+                "6\t2000\trs999\tC\tT\t50\tPASS\t.\tGT\t1/1\n",
+                "6\t1001\t.\tG\tT\t50\tPASS\t.\tGT\t0/1\n",
+            ),
+        );
+        let loci = sequencing::sequencing_hit_loci(&conn, 1, Some(&provenance("GRCh38", "VCF"))).unwrap();
+        assert_eq!(loci.len(), 2);
+        assert!(loci.iter().any(|item| item.position == 1000 && item.reference == "AGT" && item.alternate == "A"));
+        assert!(sequencing::sequencing_hit_loci(&conn, 1, Some(&provenance("GRCh37", "VCF"))).unwrap().is_empty());
+        assert!(sequencing::sequencing_hit_loci(&conn, 1, Some(&provenance("GRCh38", "AncestryDNA"))).unwrap().is_empty());
+    }
+
+    fn add_structural_tables(conn: &Connection) {
+        conn.execute_batch(
+            "CREATE TABLE clinvar.clinvar_structural (
+                variation_id TEXT, gene_symbol TEXT, sv_class TEXT, chromosome TEXT, start INTEGER, stop INTEGER,
+                assembly TEXT, clinical_significance TEXT, review_status TEXT, origin_simple TEXT
+             );
+             CREATE TABLE structural_variants (
+                sample_id INTEGER, chromosome TEXT, start_position INTEGER, end_position INTEGER, kind TEXT,
+                copies INTEGER, ploidy INTEGER
+             );
+             INSERT INTO clinvar.clinvar_structural VALUES
+               ('7001', 'SYNGAP1', 'loss', '6', 100000, 200000, 'GRCh38', 'Pathogenic', 'criteria provided, single submitter', 'germline'),
+               ('7002', 'SYNGAP1', 'gain', '6', 100000, 200000, 'GRCh38', 'Pathogenic', 'criteria provided, single submitter', 'germline'),
+               ('7003', 'SYNGAP1', 'loss', '6', 150000, 150100, 'GRCh38', 'Pathogenic', 'criteria provided, single submitter', 'germline'),
+               ('7004', 'SYNGAP1', 'loss', '6', 100000, 200000, 'GRCh37', 'Pathogenic', 'criteria provided, single submitter', 'germline');
+             INSERT INTO clinvar_submissions.clinvar_submissions VALUES
+               ('SCV000000201.1', '7001', 'Pathogenic', 'MedGen:C1 (x)', 'Synthetic deletion syndrome', 'criteria provided, single submitter', '2026-01-01', 'germline:1', 'NA', '-'),
+               ('SCV000000202.1', '7002', 'Pathogenic', 'MedGen:C1 (x)', 'Synthetic duplication syndrome', 'criteria provided, single submitter', '2026-01-01', 'germline:1', 'NA', '-'),
+               ('SCV000000203.1', '7003', 'Pathogenic', 'MedGen:C1 (x)', 'Synthetic small deletion', 'criteria provided, single submitter', '2026-01-01', 'germline:1', 'NA', '-');",
+        )
+        .unwrap();
+    }
+
+    fn file_structural(conn: &Connection, chromosome: &str, start: i64, end: i64, kind: &str, copies: i64) {
+        conn.execute(
+            "INSERT INTO structural_variants VALUES (1, ?1, ?2, ?3, ?4, ?5, 2)",
+            rusqlite::params![chromosome, start, end, kind, copies],
+        )
+        .unwrap();
+    }
+
+    #[test]
+    fn a_file_deletion_matches_a_clinvar_deletion_by_reciprocal_overlap_and_direction() {
+        let conn = fixture();
+        add_structural_tables(&conn);
+        // 90% of the ClinVar deletion and 100% of itself: a match (7001). It overlaps the tiny 7003 negligibly.
+        file_structural(&conn, "6", 105_000, 195_000, "loss", 1);
+        // A duplication over the same region must not match the deletion; no ClinVar duplication overlaps 7002 here
+        // because the file's gain sits elsewhere.
+        file_structural(&conn, "6", 300_000, 400_000, "gain", 1);
+        // Covers ClinVar's deletion but is nine times longer: reciprocal overlap far below the bar.
+        file_structural(&conn, "6", 100_000, 1_000_000, "loss", 1);
+        let (discovery, warnings) = scan(&conn, &provenance("GRCh38", "VCF"));
+        assert!(warnings.is_empty(), "{warnings:?}");
+        assert_eq!(discovery.exact_variant_count, 1);
+        let item = &discovery.associations[0];
+        assert_eq!(item.variation_id, "7001");
+        assert_eq!(item.gene_symbol.as_deref(), Some("SYNGAP1"));
+        assert_eq!(item.condition, "Synthetic deletion syndrome");
+        assert_eq!(item.plausibility, "sequenced_call");
+        assert_eq!(item.alt_allele_copies, 1);
+        assert!(item.origin_status.starts_with("Structural match: your file's deletion overlaps"), "{}", item.origin_status);
+        // Dominant gene, one copy, pathogenic consensus.
+        assert_eq!(item.relevance, "may_be_relevant");
+        // The GRCh37 record, the wrong-direction duplication and the tiny deletion never become findings.
+        assert!(discovery.associations.iter().all(|a| !["7002", "7003", "7004"].contains(&a.variation_id.as_str())));
+    }
+
+    #[test]
+    fn a_duplication_only_matches_a_clinvar_duplication_and_an_old_index_gets_a_refresh_notice() {
+        let conn = fixture();
+        add_structural_tables(&conn);
+        file_structural(&conn, "6", 100_000, 200_000, "gain", 2);
+        let (discovery, _) = scan(&conn, &provenance("GRCh38", "VCF"));
+        assert_eq!(discovery.associations.len(), 1);
+        assert_eq!(discovery.associations[0].variation_id, "7002");
+        assert_eq!(discovery.associations[0].alt_allele_copies, 2);
+
+        // An index built before structural matching has no `clinvar_structural` table.
+        conn.execute("DROP TABLE clinvar.clinvar_structural", []).unwrap();
+        let (discovery, warnings) = scan(&conn, &provenance("GRCh38", "VCF"));
+        assert!(discovery.associations.is_empty());
+        assert!(warnings.iter().any(|w| w.contains("predates structural matching")), "{warnings:?}");
+    }
+
     #[test]
     fn matching_uses_the_files_own_assembly_and_refuses_an_unknown_one() {
         let conn = fixture();
@@ -591,6 +968,7 @@ mod tests {
             "Spike",
             &[],
             &variants,
+            &[],
             None,
             None,
             Some(provenance.clone()),

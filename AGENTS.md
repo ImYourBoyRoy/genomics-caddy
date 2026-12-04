@@ -124,6 +124,34 @@ SQLite sidecars, and curated marker-pack source data.
   some in non-minimal form), decoys and benign controls into a public genome and runs the
   production importers, scan and gene screen. Last result: 59/59 found, 0 false positives,
   scan 5 s. Public data only.
+- Sequencing frequency check: after the ClinVar scan the report can only use gnomAD data that is already
+  cached. `generate_report` (`lib.rs`, `prefetch_sequencing_frequencies`) first calls
+  `research::gnomad::prefetch_variant_frequencies` for the ClinVar-matched, GRCh38 hits (cap 250,
+  `sequencing_hit_loci`), which fills `reference.gnomad_variant_cache`; the synchronous scan then reads it with
+  `cached_frequency_for_variant` and never touches the network. A variant at 10% or more is screened out
+  (`too_common_for_disease`); a cached rare frequency upgrades an rsID SNV to `plausible`; an uncached one stays
+  `single_copy_frequency_unchecked`/`sequenced_call` with a "X of Y checked" warning. Only chromosome, position and
+  alleles of ClinVar-matched variants are sent, and nothing when gnomAD is off in Settings; keep this stated in the
+  README. GRCh37 files are not looked up (gnomAD 4 is GRCh38).
+- Gene screen coverage: for a sequencing profile a gene whose known-variant span (at least 1,000 bases) holds no call
+  anywhere in the file is `coverage_unclear` ("No calls here"), never `sequenced`. A carried variant always wins; an
+  array profile never gets this status. Variant-calling order in `vcf.rs`: reference-only genotypes are counted before
+  the depth/quality filter, because a gVCF is mostly reference blocks.
+- Structural variants: `vcf.rs` keeps symbolic `<DEL>`, `<DUP>` and `<CNV>` (with `CN`, autosomes) records of 50 bases or
+  more in `structural_variants` (N is accepted as the padding base for these only). The ClinVar importer writes
+  pathogenic-class deletions and duplications into a separate `clinvar_structural` table (the `clinvar_reference` table is
+  unchanged) and the scan matches same direction with at least 70% reciprocal overlap, labelled "Structural match" and
+  asking for breakpoint confirmation. An index built before this has no such table: the report says "Refresh ClinVar".
+  Inversions, translocations, mobile elements and CRAM are not supported.
+- "What changed": `finding_changes.rs` keeps one row per ClinVar variation in `finding_snapshot` (sample database; ids,
+  genes, conditions, classifications only, cleared on profile replacement). When the installed ClinVar file's identity
+  (size and modification time) differs from the one stored, `track_changes` diffs the new findings against the snapshot
+  (new, reclassified, no longer listed), stores the result until the next refresh, and puts it in
+  `genomewide_clinvar.changes`. It records nothing when the assembly is unverified or the findings list was capped.
+  The counselor handoff (`clinicianSummary.ts`, `counselor`) is deterministic: lab-confirmation wording per call type,
+  changes, and questions. Never reword it into a diagnosis.
+- Windows test lane: run the standard Rust tests in debug mode. A `--release` test build fails
+  `portable_update::tests::debug_builds_use_the_installer_channel` by design.
 - Never put `c.assembly = ?` beside a `variation_id` lookup in ClinVar SQL without `+c.assembly`:
   SQLite then walks the (assembly, chromosome, start) index and each lookup costs seconds (the
   sequencing scan took 215 s for 75 hits before this was fixed).

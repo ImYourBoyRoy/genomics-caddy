@@ -25,6 +25,8 @@ use std::time::Instant;
 
 mod sequencing;
 
+pub(crate) use sequencing::sequencing_hit_loci;
+
 use crate::frequency_guard::{FrequencyGuard, Plausibility, Rejection};
 use crate::offline::schema::schema_attached;
 
@@ -952,6 +954,10 @@ pub struct GenomeWideClinVarDiscovery {
     /// Counts and condition names only.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub gene_screen: Option<crate::gene_screen::GeneScreen>,
+    /// What the last ClinVar refresh changed among this profile's findings (new, reclassified, no longer listed).
+    /// `None` until a refresh has happened since the first report.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub changes: Option<crate::finding_changes::FindingChanges>,
 }
 
 /// Count-only progress for local report generation. This event intentionally
@@ -3003,6 +3009,42 @@ where
     Ok(discovery)
 }
 
+/// Newest import's provenance for a sample database, if one was recorded.
+pub(crate) fn load_latest_import_provenance(conn: &Connection) -> Option<crate::parser::ImportProvenance> {
+    conn
+        .query_row(
+            "SELECT import_id, source_file_name, source_file_sha256, source_format,
+                    source_vendor, delimiter, source_build, coordinate_system, allele_orientation,
+                    total_rows, accepted_rows, malformed_rows, duplicate_rows,
+                    liftover_mapped_rows, liftover_unmapped_rows
+             FROM import_provenance ORDER BY imported_at DESC LIMIT 1",
+            [],
+            |row| {
+                Ok(crate::parser::ImportProvenance {
+                    import_id: row.get(0)?,
+                    source_file_name: row.get(1)?,
+                    source_file_sha256: row.get(2)?,
+                    diagnostics: crate::parser::ParseDiagnostics {
+                        format: row.get(3)?,
+                        vendor: row.get(4)?,
+                        delimiter: row.get(5)?,
+                        source_build: row.get(6)?,
+                        coordinate_system: row.get(7)?,
+                        allele_orientation: row.get(8)?,
+                        total_rows: row.get::<_, i64>(9)?.max(0) as usize,
+                        accepted_rows: row.get::<_, i64>(10)?.max(0) as usize,
+                        malformed_rows: row.get::<_, i64>(11)?.max(0) as usize,
+                        duplicate_rows: row.get::<_, i64>(12)?.max(0) as usize,
+                        warnings: Vec::new(),
+                    },
+                    liftover_mapped_rows: row.get::<_, i64>(13)?.max(0) as usize,
+                    liftover_unmapped_rows: row.get::<_, i64>(14)?.max(0) as usize,
+                })
+            },
+        )
+        .ok()
+}
+
 /// Evaluates a template against a user's database records.
 pub fn generate_report(
     conn: &Connection,
@@ -3038,38 +3080,7 @@ where
         },
     );
 
-    let import_provenance = conn
-        .query_row(
-            "SELECT import_id, source_file_name, source_file_sha256, source_format,
-                    source_vendor, delimiter, source_build, coordinate_system, allele_orientation,
-                    total_rows, accepted_rows, malformed_rows, duplicate_rows,
-                    liftover_mapped_rows, liftover_unmapped_rows
-             FROM import_provenance ORDER BY imported_at DESC LIMIT 1",
-            [],
-            |row| {
-                Ok(crate::parser::ImportProvenance {
-                    import_id: row.get(0)?,
-                    source_file_name: row.get(1)?,
-                    source_file_sha256: row.get(2)?,
-                    diagnostics: crate::parser::ParseDiagnostics {
-                        format: row.get(3)?,
-                        vendor: row.get(4)?,
-                        delimiter: row.get(5)?,
-                        source_build: row.get(6)?,
-                        coordinate_system: row.get(7)?,
-                        allele_orientation: row.get(8)?,
-                        total_rows: row.get::<_, i64>(9)?.max(0) as usize,
-                        accepted_rows: row.get::<_, i64>(10)?.max(0) as usize,
-                        malformed_rows: row.get::<_, i64>(11)?.max(0) as usize,
-                        duplicate_rows: row.get::<_, i64>(12)?.max(0) as usize,
-                        warnings: Vec::new(),
-                    },
-                    liftover_mapped_rows: row.get::<_, i64>(13)?.max(0) as usize,
-                    liftover_unmapped_rows: row.get::<_, i64>(14)?.max(0) as usize,
-                })
-            },
-        )
-        .ok();
+    let import_provenance = load_latest_import_provenance(conn);
     let mut import_provenance = import_provenance;
     if let Some(provenance) = import_provenance.as_mut() {
         if orientation_is_unstated(&provenance.diagnostics.allele_orientation) {
@@ -4117,6 +4128,13 @@ where
     let genomewide_clinvar = match discovery_result {
         Ok(mut discovery) => {
             attach_gene_screen(conn, sample_id, import_provenance.as_ref(), template, &mut discovery);
+            discovery.changes = crate::finding_changes::track_changes(
+                conn,
+                sample_id,
+                &discovery,
+                &crate::finding_changes::clinvar_fingerprint(conn),
+                &current_iso_8601(),
+            );
             Some(discovery)
         }
         Err(error) => {

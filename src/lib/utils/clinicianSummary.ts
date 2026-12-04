@@ -8,6 +8,7 @@ import { countTiers, markerTier, tierEntries } from './exportTiers';
 import { groupGenomeWideConditionAssociations } from './genomewideConditionDiscovery';
 import { yourCopiesLabel } from './plainConditionCopy';
 import { clinicalActionabilityLabel, effectEvidenceLines } from './effectEvidence';
+import { describeFindingChanges, FINDING_CHANGES_CAVEAT } from './findingChanges';
 
 /**
  * Deterministic, tool-generated lead summary for the clinician handoff.
@@ -58,6 +59,27 @@ export interface ClinicianClinVarRow {
   classification: string;
 }
 
+export interface CounselorConfirmationRow {
+  gene: string;
+  marker: string;
+  conditions: string;
+  copies: string;
+  classification: string;
+  /** What kind of call this is, so a lab knows what it is being asked to confirm. */
+  callSource: string;
+  /** The test to ask a clinical laboratory for. */
+  labRequest: string;
+}
+
+/** Everything a genetic counselor needs to take over: what to confirm and how, what changed, what to ask. */
+export interface CounselorHandoff {
+  confirmations: CounselorConfirmationRow[];
+  confirmationsOverflow: number;
+  changesHeadline: string;
+  changeLines: string[];
+  questions: string[];
+}
+
 export interface ClinicianContextRow {
   label: string;
   value: string;
@@ -80,6 +102,7 @@ export interface ClinicianSummary {
   priorityOverflow: number;
   clinvar: ClinicianClinVarRow[];
   clinvarOverflow: number;
+  counselor: CounselorHandoff;
   tests: ClinicianTestRow[];
   testsOverflow: number;
   pgx: ClinicianPgxRow[];
@@ -254,11 +277,13 @@ function reviewRank(status: string): number {
 }
 
 /** ClinVar matches the engine says may be relevant after the population-frequency guard; one row per variant. */
-function clinvarFindings(report: GeneratedReport): { rows: ClinicianClinVarRow[]; total: number } {
+function clinvarFindings(report: GeneratedReport): { rows: ClinicianClinVarRow[]; total: number; all: Array<ClinicianClinVarRow & { structural: boolean }> } {
   const groups = groupGenomeWideConditionAssociations(report.genomewide_clinvar?.associations ?? [])
     .filter((group) => group.relevance === 'may_be_relevant' && !group.unnamed);
   const byVariant = new Map<string, typeof groups>();
-  for (const group of groups) byVariant.set(group.rsid, [...(byVariant.get(group.rsid) ?? []), group]);
+  // Sequencing files have no rsID for most variants, so the ClinVar variation id is the identity.
+  const identity = (group: (typeof groups)[number]) => group.variationId || group.rsid;
+  for (const group of groups) byVariant.set(identity(group), [...(byVariant.get(identity(group)) ?? []), group]);
   const rows = [...byVariant.values()].map((variantGroups) => {
     const first = variantGroups[0];
     const names = [...new Set(variantGroups.map((group) => cleanText(group.condition)))];
@@ -266,13 +291,67 @@ function clinvarFindings(report: GeneratedReport): { rows: ClinicianClinVarRow[]
     const best = [...assertions].sort((a, b) => reviewRank(a.review_status) - reviewRank(b.review_status))[0];
     return {
       gene: cleanText(first.geneSymbol, 'Gene not recorded'),
-      rsid: cleanText(first.rsid),
+      rsid: cleanText(first.rsid) || `ClinVar ${cleanText(first.variationId)}`,
       conditions: names.length > 2 ? `${names.slice(0, 2).join('; ')} (+${names.length - 2} more)` : names.join('; '),
       copies: yourCopiesLabel(first.copyCount),
       classification: [cleanText(best?.clinical_significance), cleanText(best?.review_status)].filter(Boolean).join(' · '),
+      structural: assertions.some((assertion) => assertion.origin_status.startsWith('Structural match')),
     };
   });
-  return { rows: rows.slice(0, CLINVAR_LIMIT), total: rows.length };
+  return { rows: rows.slice(0, CLINVAR_LIMIT).map(({ structural: _structural, ...row }) => row), total: rows.length, all: rows };
+}
+
+const COUNSELOR_CONFIRMATION_LIMIT = 12;
+
+export const COUNSELOR_LAB_NOTE =
+  'Ask for confirmation in an accredited clinical laboratory (CLIA-certified or ISO 15189) before any decision. Consumer-array and research-grade sequencing calls for rare variants are sometimes wrong, and a clinical report is what a clinician can act on.';
+
+export const COUNSELOR_QUESTIONS = [
+  'Does this finding fit my symptoms or my family history?',
+  'Which clinical test confirms it, and who orders it?',
+  'Should relatives be offered testing if it is confirmed (cascade testing)?',
+  'What does this mean for screening, surveillance or treatment, if it is confirmed?',
+  'If the lab reports uncertain significance or a different result, what happens next?',
+];
+
+function labRequestFor(source: 'array' | 'sequencing' | 'structural'): string {
+  if (source === 'structural') {
+    return 'Deletion/duplication analysis (chromosomal microarray, MLPA or a clinical panel with copy-number calling) to confirm the exact breakpoints';
+  }
+  if (source === 'sequencing') {
+    return 'Targeted confirmation of this exact variant, or sequencing of the whole gene with deletion/duplication analysis, in a clinical laboratory';
+  }
+  return 'Targeted confirmation of this exact variant (for example single-site Sanger sequencing or a clinical gene panel) in a clinical laboratory';
+}
+
+const CALL_SOURCE_LABELS = {
+  array: 'Consumer DNA array genotype',
+  sequencing: 'Sequencing file (exome or genome VCF) call',
+  structural: 'Deletion or duplication read from a sequencing file',
+} as const;
+
+function counselorHandoff(report: GeneratedReport, all: Array<ClinicianClinVarRow & { structural: boolean }>): CounselorHandoff {
+  const sequencing = report.genomewide_clinvar?.gene_screen?.source === 'sequencing';
+  const confirmations = all.slice(0, COUNSELOR_CONFIRMATION_LIMIT).map((row) => {
+    const source = row.structural ? 'structural' : sequencing ? 'sequencing' : 'array';
+    return {
+      gene: row.gene,
+      marker: row.rsid,
+      conditions: row.conditions,
+      copies: row.copies,
+      classification: row.classification,
+      callSource: CALL_SOURCE_LABELS[source],
+      labRequest: labRequestFor(source),
+    };
+  });
+  const changes = describeFindingChanges(report.genomewide_clinvar?.changes);
+  return {
+    confirmations,
+    confirmationsOverflow: Math.max(0, all.length - confirmations.length),
+    changesHeadline: changes?.headline ?? '',
+    changeLines: changes?.lines ?? [],
+    questions: COUNSELOR_QUESTIONS,
+  };
 }
 
 const URGENCY_RANK: Record<LabTest['urgency'], number> = { urgent: 1, consider: 2, routine: 3 };
@@ -373,6 +452,7 @@ export function buildClinicianSummary(input: ClinicianSummaryInput): ClinicianSu
     priorityOverflow: Math.max(0, priority.total - priority.rows.length),
     clinvar: clinvar.rows,
     clinvarOverflow: Math.max(0, clinvar.total - clinvar.rows.length),
+    counselor: counselorHandoff(report, clinvar.all),
     tests: tests.rows,
     testsOverflow: Math.max(0, tests.total - tests.rows.length),
     pgx: coverage.map((pathway) => ({
@@ -434,6 +514,31 @@ function table(header: string[], rows: string[][]): string[] {
   ];
 }
 
+/** Counselor handoff: what to confirm with a clinical lab, what changed since the last ClinVar update, what to ask. */
+export function renderCounselorHandoffMarkdown(handoff: CounselorHandoff): string[] {
+  if (handoff.confirmations.length === 0 && handoff.changeLines.length === 0 && !handoff.changesHeadline) return [];
+  const lines: string[] = ['', '### Genetic counselor handoff: confirm with a clinical lab', ''];
+  if (handoff.confirmations.length > 0) {
+    lines.push(
+      ...table(
+        ['Gene', 'Marker', 'Condition', 'Copies', 'ClinVar classification', 'Type of call', 'Ask the lab for'],
+        handoff.confirmations.map((row) => [row.gene, row.marker, row.conditions, row.copies, row.classification, row.callSource, row.labRequest]),
+      ),
+      '',
+      COUNSELOR_LAB_NOTE,
+    );
+    if (handoff.confirmationsOverflow > 0) {
+      lines.push('', `${handoff.confirmationsOverflow} more ${handoff.confirmationsOverflow === 1 ? 'variant is' : 'variants are'} listed in the detailed handoff.`);
+    }
+  }
+  if (handoff.changesHeadline) {
+    lines.push('', `**What changed:** ${handoff.changesHeadline}`);
+    if (handoff.changeLines.length > 0) lines.push('', ...handoff.changeLines.map((line) => `- ${line}`), '', FINDING_CHANGES_CAVEAT);
+  }
+  lines.push('', '**Questions to bring to the counselor:**', '', ...handoff.questions.map((question) => `- ${question}`));
+  return lines;
+}
+
 /** Markdown for the lead summary: scannable in under a minute, details follow below it. */
 export function renderClinicianSummaryMarkdown(summary: ClinicianSummary): string[] {
   const lines: string[] = [
@@ -465,6 +570,8 @@ export function renderClinicianSummaryMarkdown(summary: ClinicianSummary): strin
     ), '', CLINICIAN_CLINVAR_NOTE);
     if (summary.clinvarOverflow > 0) lines.push('', clinicianClinvarOverflowText(summary));
   }
+
+  lines.push(...renderCounselorHandoffMarkdown(summary.counselor));
 
   lines.push('', '### Medication-relevant pharmacogenomics', '');
   if (summary.pgx.length === 0) {

@@ -256,6 +256,20 @@ Male / Female / Unknown sex with a user-supplied anatomy prompt. Remaining:
   plugins (opener 2.6.0, process 2.4.0, updater 2.13.0) together on npm and
   Cargo, and drop the `@tauri-apps/*@2.12.0` age exclusions.
 
+## Follow-ups from the premium-discovery work (2026-12-04)
+
+- Measure real-world sensitivity: the spike-in test proves the matching, not the share of true diagnoses a
+  consumer or exome VCF yields. Needs consented real exome/genome files with known diagnoses.
+- Live gnomAD check for exact variants on the builder (ignored network test, for example CFTR F508del); the GraphQL
+  source mode was not verified with the `chrom:pos:ref:alt` placeholder the prefetch passes as the rsID.
+- A command and screen to add a structural-variant VCF to an existing profile (today deletions and duplications are
+  read from the same file as the small variants).
+- CRAM support (needs a reference genome and a decoder dependency); inversions and translocations.
+- Per-sample "what changed" history beyond the latest comparison, and a notification when a refresh changes a finding.
+- Signed and notarized installers (deferred by the owner).
+- In-app (desktop) walk-through of the gene screen, "What changed" panel and counselor handoff; only unit tests and
+  type checks ran.
+
 ## gnomAD local-versus-remote source
 
 - Keep the current remote indexed-VCF query path as the default until a local

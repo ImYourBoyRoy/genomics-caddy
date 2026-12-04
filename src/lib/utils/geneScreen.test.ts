@@ -45,13 +45,18 @@ describe('gene screen wording', () => {
     const text = describeGene(entry({ status: 'sequenced', known_variants: 352, testable_variants: 352 }));
     expect(text.headline).toBe('None found in your sequencing');
     expect(text.detail).toContain('only means something if the assay covered this gene');
-    expect(text.detail).toContain('copy-number changes and repeat expansions');
+    expect(text.detail).toContain('other copy-number changes and repeat expansions');
     const screen: GeneScreen = { source: 'sequencing', genes_screened: 10, genes_with_findings: 0, genes_not_testable: 0, entries: [] };
     expect(geneScreenCaveat(screen)).toContain('insertions and deletions');
   });
 
   it('explains genes ClinVar cannot check from a SNP file', () => {
     expect(describeGene(entry({ status: 'no_reference', known_variants: 0 })).headline).toBe('Cannot be checked from this file');
+    const unclear = describeGene(entry({ status: 'coverage_unclear', known_variants: 352, testable_variants: 352, file_calls_in_gene: 0 }));
+    expect(unclear.tone).toBe('blind');
+    expect(unclear.headline).toBe('No calls here: coverage unclear');
+    expect(unclear.detail).toContain('did not cover this gene');
+    expect(unclear.detail).not.toMatch(/ruled out|negative result is/i);
   });
 
   it('keeps one readable variant from rounding to zero', () => {

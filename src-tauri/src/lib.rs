@@ -75,6 +75,7 @@ pub mod db;
 pub mod db_crypto;
 mod db_runtime;
 pub mod file_utils;
+pub mod finding_changes;
 pub mod frequency_guard;
 pub mod gene_screen;
 pub mod inference_host;
@@ -942,6 +943,7 @@ async fn import_genome(
             &sample_name,
             &parsed.records,
             &parsed.sequence_variants,
+            &parsed.structural_variants,
             Some(&liftover_engine),
             replace_existing_sample_id,
             Some(provenance),
@@ -1068,6 +1070,66 @@ fn log_js_error(
     app_log::log("WEBVIEW_ERROR", &details);
 }
 
+/// For a sequencing-file profile, look up gnomAD population frequency for the exact ClinVar matches before the
+/// synchronous report worker runs, so the worker can screen out variants too common to cause a rare disease. Entirely
+/// best effort: with gnomAD lookups off, offline, or on an array profile it does nothing and the report still runs.
+async fn prefetch_sequencing_frequencies(
+    app: &AppHandle,
+    data_dir: &std::path::Path,
+    db_path: &std::path::Path,
+    sample_id: i64,
+) {
+    let worker_dir = data_dir.to_path_buf();
+    let loci = tauri::async_runtime::spawn_blocking(move || {
+        let conn = db::connect_sample(&worker_dir, sample_id).map_err(|e| e.to_string())?;
+        let provenance = report::load_latest_import_provenance(&conn);
+        report::sequencing_hit_loci(&conn, sample_id, provenance.as_ref())
+    })
+    .await;
+    let Ok(Ok(loci)) = loci else {
+        return;
+    };
+    if loci.is_empty() {
+        return;
+    }
+    let queries: Vec<research::gnomad::VariantFrequencyQuery> = loci
+        .into_iter()
+        .map(|locus| research::gnomad::VariantFrequencyQuery {
+            chrom: locus.chromosome,
+            pos: locus.position,
+            ref_allele: locus.reference,
+            alt_allele: locus.alternate,
+        })
+        .collect();
+    let progress_app = app.clone();
+    let summary = research::gnomad::prefetch_variant_frequencies(db_path, data_dir, sample_id, &queries, |done, total| {
+        progress_app
+            .emit(
+                "report-progress",
+                report::ReportProgress {
+                    sample_id,
+                    phase: "frequency".to_string(),
+                    status: "Checking population frequency for matched variants".to_string(),
+                    current: done as u64,
+                    total: total as u64,
+                    matches: done as u64,
+                    matches_label: "variants checked against gnomAD".to_string(),
+                    elapsed_ms: 0,
+                    phase_elapsed_ms: 0,
+                },
+            )
+            .ok();
+    })
+    .await;
+    app_log::log(
+        "CMD_GENERATE_REPORT",
+        &format!(
+            "gnomAD frequency for sequencing matches: requested {}, cached {}, fetched {}, unavailable {}, over cap {}",
+            summary.requested, summary.already_cached, summary.fetched, summary.unavailable, summary.over_cap
+        ),
+    );
+}
+
 #[tauri::command]
 async fn generate_report(
     app: AppHandle,
@@ -1106,6 +1168,7 @@ async fn generate_report(
     // release selected by the runtime lookup paths. Failure is best-effort:
     // the local report remains available when the public listing is offline.
     let _ = research::gnomad::load_effective_gnomad_config(&db_path, &data_dir).await;
+    prefetch_sequencing_frequencies(&app, &data_dir, &db_path, sample_id).await;
     let progress_app = app.clone();
     let pack_data_dir = data_dir.clone();
     let result = tauri::async_runtime::spawn_blocking(move || {

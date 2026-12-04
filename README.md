@@ -245,8 +245,8 @@ Notes that affect accuracy:
   PASS-filtered calls with depth of at least 8 and genotype quality of at least 20
   (when the file reports them) are kept. A variants-only VCF cannot tell reference
   from "not sequenced", so the report treats "none found" as meaningful only where the
-  test covered the gene, and copy-number changes and repeat expansions are not
-  detected. Curated markers are scored only at sites the file lists. ClinVar must be
+  test covered the gene; large deletions and duplications are compared only if the file
+  lists them, and other copy-number changes and repeat expansions are not detected. Curated markers are scored only at sites the file lists. ClinVar must be
   refreshed once (Settings) to include variants without rsIDs; the report says when it
   has not been. Files up to 16 GiB are accepted and capped at 6 million variants, so
   exomes are the intended size. Scale-tested on the public Genome in a Bottle HG001
@@ -416,6 +416,19 @@ Notes that affect accuracy:
   are excluded. When a vendor header does not state the strand, it is verified
   by comparing strand-unambiguous calls with ClinVar reference alleles before
   any matching.
+- **Sequencing frequency check, deletions/duplications and what changed.** For a VCF, each
+  ClinVar match is checked against gnomAD population frequency (a variant at 10% or more is
+  screened out as too common for a rare disease). This is the one place a sequencing profile makes
+  a network request: only the chromosome, position and alleles of the ClinVar-matched variants
+  (never the rest of the genome) are sent to gnomAD, up to 250 per report, for GRCh38 files, and
+  none when gnomAD lookups are switched off in Settings. Deletions and duplications of 50 bases or
+  more are compared with ClinVar's pathogenic ones (same direction, 70% overlap both ways) after a
+  one-time ClinVar refresh; breakpoints still need clinical confirmation. A gene with no calls in
+  its known-variant region reads "coverage unclear", not "none found". After a ClinVar update the
+  report lists which of your findings are new, reclassified or no longer listed, and the clinician
+  handoff carries a genetic-counselor section naming the confirmation test to ask a clinical lab
+  for. Verified on the Linux, macOS and Windows build machines with synthetic and public data; the
+  desktop screens and live gnomAD lookups were not exercised end to end here.
 - **Rare syndromes & gene screen.** For every gene the marker packs name plus every
   gene ClinGen rates Definitive or Strong (about 2,300, for example SYNGAP1, SCN2A,
   CHD8, MECP2, TSC2, BRCA1), the report shows whether a ClinVar pathogenic or likely

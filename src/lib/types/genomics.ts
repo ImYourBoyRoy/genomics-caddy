@@ -684,9 +684,41 @@ export interface GenomeWideClinVarDiscovery {
   associations: GenomeWideClinVarAssociation[];
   /** Per-gene screen of the clinically important genes the packs name (counts and condition names only). */
   gene_screen?: GeneScreen | null;
+  /** What the last ClinVar refresh changed among this profile's findings; absent until a refresh has happened. */
+  changes?: FindingChanges | null;
 }
 
-export type GeneScreenStatus = 'variant_found' | 'screened' | 'limited' | 'not_testable' | 'no_reference' | 'sequenced';
+export interface FindingChangeRow {
+  variation_id: string;
+  gene: string;
+  condition: string;
+  classification: string;
+}
+
+export interface ReclassifiedFindingRow {
+  variation_id: string;
+  gene: string;
+  condition: string;
+  before: string;
+  after: string;
+}
+
+export interface FindingChanges {
+  /** When the findings compared against were recorded (ISO date). */
+  compared_with: string;
+  new_findings: FindingChangeRow[];
+  reclassified: ReclassifiedFindingRow[];
+  no_longer_listed: FindingChangeRow[];
+}
+
+export type GeneScreenStatus =
+  | 'variant_found'
+  | 'screened'
+  | 'limited'
+  | 'not_testable'
+  | 'no_reference'
+  | 'sequenced'
+  | 'coverage_unclear';
 
 export interface GeneScreenEntry {
   gene: string;
@@ -695,6 +727,8 @@ export interface GeneScreenEntry {
   testable_variants: number;
   carried_variants: number;
   status: GeneScreenStatus;
+  /** Sequencing files only: variant calls the file lists inside this gene's known-variant region. */
+  file_calls_in_gene?: number | null;
   /** Named by a marker pack, as opposed to added because ClinGen rates the gene Definitive or Strong. */
   curated?: boolean;
   /** Every carried variant is a one-copy carrier pattern for a recessive condition. */

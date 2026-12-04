@@ -221,3 +221,81 @@ describe('clinician summary readability for real reports', () => {
   });
 });
 
+
+describe('genetic counselor handoff', () => {
+  function reportWith(associations: GenomeWideClinVarAssociation[], extra: Record<string, unknown> = {}): GeneratedReport {
+    return {
+      generated_at: '2026-01-01T00:00:00.000Z',
+      genomewide_clinvar: { associations, ...extra },
+      sections: [],
+    } as unknown as GeneratedReport;
+  }
+
+  it('asks for clinical-lab confirmation of every relevant variant and names the right test for the call type', () => {
+    const summary = buildClinicianSummary({
+      report: reportWith([
+        clinvar({ rsid: 'rs-a', variation_id: '10', condition: 'Condition A' }),
+      ]),
+      sample,
+      contextLines: [],
+    });
+    expect(summary.counselor.confirmations).toHaveLength(1);
+    expect(summary.counselor.confirmations[0].callSource).toBe('Consumer DNA array genotype');
+    expect(summary.counselor.confirmations[0].labRequest).toContain('Targeted confirmation of this exact variant');
+    expect(summary.counselor.questions.length).toBeGreaterThan(3);
+    const markdown = renderClinicianSummaryMarkdown(summary).join('\n');
+    expect(markdown).toContain('Genetic counselor handoff: confirm with a clinical lab');
+    expect(markdown).toContain('accredited clinical laboratory');
+    expect(markdown).toContain('Questions to bring to the counselor');
+  });
+
+  it('keeps sequencing variants without an rsID apart and asks for deletion/duplication analysis for structural matches', () => {
+    const summary = buildClinicianSummary({
+      report: reportWith(
+        [
+          clinvar({ rsid: '', variation_id: '21', gene_symbol: 'SYNGAP1', condition: 'Syndrome one' }),
+          clinvar({ rsid: '', variation_id: '22', gene_symbol: 'TSC2', condition: 'Syndrome two' }),
+          clinvar({
+            rsid: '',
+            variation_id: '23',
+            gene_symbol: 'NF1',
+            condition: 'Deletion syndrome',
+            origin_status: "Structural match: your file's deletion overlaps this ClinVar deletion by at least 90% in both directions.",
+          }),
+        ],
+        { gene_screen: { source: 'sequencing', genes_screened: 0, genes_with_findings: 0, genes_not_testable: 0, entries: [] } },
+      ),
+      sample,
+      contextLines: [],
+    });
+    // Without a variation-id identity all three would collapse into one rsID-less row.
+    expect(summary.clinvar.map((row) => row.rsid).sort()).toEqual(['ClinVar 21', 'ClinVar 22', 'ClinVar 23']);
+    const byGene = Object.fromEntries(summary.counselor.confirmations.map((row) => [row.gene, row]));
+    expect(byGene.SYNGAP1.callSource).toBe('Sequencing file (exome or genome VCF) call');
+    expect(byGene.SYNGAP1.labRequest).toContain('whole gene');
+    expect(byGene.NF1.callSource).toContain('Deletion or duplication');
+    expect(byGene.NF1.labRequest).toContain('Deletion/duplication analysis');
+  });
+
+  it('carries what a ClinVar update changed into the handoff, and stays out of the way when there is nothing to say', () => {
+    const changed = buildClinicianSummary({
+      report: reportWith([], {
+        changes: {
+          compared_with: '2026-01-05',
+          reclassified: [{ variation_id: '1', gene: 'SYNGAP1', condition: 'syndrome', before: 'Uncertain significance', after: 'Likely pathogenic' }],
+          new_findings: [],
+          no_longer_listed: [],
+        },
+      }),
+      sample,
+      contextLines: [],
+    });
+    const markdown = renderClinicianSummaryMarkdown(changed).join('\n');
+    expect(markdown).toContain('What changed');
+    expect(markdown).toContain('Uncertain significance → Likely pathogenic (more concerning)');
+    expect(markdown).toContain('reflects ClinVar, not your DNA');
+
+    const quiet = buildClinicianSummary({ report: reportWith([]), sample, contextLines: [] });
+    expect(renderClinicianSummaryMarkdown(quiet).join('\n')).not.toContain('Genetic counselor handoff');
+  });
+});

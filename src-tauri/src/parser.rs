@@ -98,6 +98,7 @@ pub struct ParsedGenome {
     pub diagnostics: ParseDiagnostics,
     /// Carried SNVs and indels from a sequencing VCF. Empty for array exports.
     pub sequence_variants: Vec<crate::vcf::SequenceVariant>,
+    pub structural_variants: Vec<crate::vcf::StructuralVariant>,
 }
 
 #[derive(Debug, Clone)]
@@ -500,6 +501,7 @@ fn parse_reader_with_metadata<R: BufRead>(reader: R, detected: &DetectedFile) ->
 
     Ok(ParsedGenome {
         sequence_variants: Vec::new(),
+        structural_variants: Vec::new(),
         diagnostics: ParseDiagnostics {
             format: detected.vendor_name.unwrap_or(detected.format.label()).to_string(),
             vendor: detected.vendor().to_string(),
@@ -606,6 +608,7 @@ pub fn parse_dna_file_with_metadata<P: AsRef<Path>, F: Fn(&str)>(
             records: parsed.records,
             diagnostics: parsed.diagnostics,
             sequence_variants: parsed.variants,
+            structural_variants: parsed.structural_variants,
         });
     }
     let is_zip = path_ref.extension().is_some_and(|ext| ext.eq_ignore_ascii_case("zip"));

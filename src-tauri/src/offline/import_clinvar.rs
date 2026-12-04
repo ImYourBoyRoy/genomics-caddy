@@ -163,7 +163,7 @@ pub fn import_clinvar_variant_summary(
     let parse_line = |line: &str| -> Option<ClinVarRow> {
         let parts: Vec<&str> = line.split('\t').collect();
         let rs_field = parts.get(rs_idx).copied().unwrap_or("").trim();
-        // Variants without a dbSNP rsID (most frameshift and splice pathogenic variants) are kept with an empty
+        // Variants without a dbSNP rsID (about one in four pathogenic variants in ClinVar) are kept with an empty
         // rsID, but only when ClinVar classes them pathogenic-ish and gives usable VCF alleles below. They can never
         // match an array genotype, and they are exactly what a sequencing VCF is matched on.
         let has_rsid = !(rs_field.is_empty() || matches!(rs_field, "-" | "na" | "-1" | "0"));

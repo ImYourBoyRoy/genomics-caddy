@@ -253,7 +253,15 @@ Notes that affect accuracy:
   GRCh38 benchmark VCF (126 MB, 3.9 million variants, no rsIDs): the header's build was
   detected, 0 rows were malformed, parsing took 7.7 s and the import 6.2 s on the Linux
   builder, with about 850 MB peak memory. That file is a curated truth set, not raw caller
-  output, and the ClinVar matching step has not yet been run on a real file.
+  output. A spike-in test then planted 59 known ClinVar pathogenic variants into that
+  genome (30 with no rsID, 31 deletions, 14 insertions, 12 SNVs, 2 multi-base changes, 6 written
+  in a non-minimal caller style, homozygous and heterozygous) and matched them against a ClinVar
+  index built by the app's own importer: all 59 were found with the right gene and copy count,
+  none of 20 planted benign variants or 8 wrong-allele decoys was reported, and nothing else
+  was reported that the genome did not already carry. The whole scan took about 5 s. This shows
+  the matching is sound for variants ClinVar can describe; it is not a measure of how many
+  real disease-causing variants a file will contain, and structural variants, copy-number
+  changes and repeat expansions are still not detected.
 - Scores curated marker packs into Simple, Clinical, and Compare reports
 - States the evidence-supported direction for each personalized marker finding
   (for example, higher or lower measured outcomes, or reduced enzyme activity).

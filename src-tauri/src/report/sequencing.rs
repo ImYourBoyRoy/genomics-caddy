@@ -13,7 +13,7 @@ Operational Notes:
 - ClinVar is read once into a small coordinate map (qualifying pathogenic-class variants only), then the sample's
   variants are streamed past it, so a whole-genome file costs one pass rather than one query per variant.
 - ClinVar variants without a dbSNP rsID are present only in an index built by a version that keeps them; the report
-  says so when they are missing, because most frameshift and splice pathogenic variants have no rsID.
+  says so when they are missing, because about one in four pathogenic variants has no rsID.
 - A matched record is labelled `sequenced_call`: consumer-array artifact rules do not apply and frequency is not
   checked, except for SNVs with an rsID, which still go through the population-frequency guard.
 */
@@ -127,7 +127,7 @@ where
         .unwrap_or(false);
     if !has_unindexed {
         warnings.push(
-            "The installed ClinVar index predates support for variants without rsIDs, which include most frameshift and splice pathogenic variants. Refresh ClinVar in Settings to include them; until then a sequencing file is only checked against variants that have an rsID."
+            "The installed ClinVar index predates support for variants without rsIDs, which are about one in four pathogenic variants. Refresh ClinVar in Settings to include them; until then a sequencing file is only checked against variants that have an rsID."
                 .to_string(),
         );
     }
@@ -205,6 +205,9 @@ where
     drop(rows);
     drop(statement);
 
+    // `+c.assembly` keeps SQLite from choosing the (assembly, chromosome, start) index for this lookup. Without it
+    // each hit walked the whole assembly (about 3 s per hit on a 500k-row index, more on a full ClinVar), which made a
+    // genome with 75 hits take minutes; with it the variation_id index answers in microseconds.
     let mut submissions = conn
         .prepare(
             "SELECT c.gene_symbol, c.clinical_significance, c.rsid,
@@ -213,7 +216,7 @@ where
                     s.origin_counts, s.somatic_clinical_impact, s.oncogenicity
              FROM clinvar.clinvar_reference AS c
              JOIN clinvar_submissions.clinvar_submissions AS s ON s.variation_id = c.variation_id
-             WHERE c.variation_id = ?1 AND c.assembly = ?2",
+             WHERE c.variation_id = ?1 AND +c.assembly = ?2",
         )
         .map_err(|error| format!("Prepare ClinVar submission lookup: {error}"))?;
 
@@ -530,6 +533,133 @@ mod tests {
         let item = &discovery.associations[0];
         assert_eq!(item.alt_allele_copies, 2);
         assert_eq!(item.relevance, "may_be_relevant");
+    }
+
+    /// Manual end-to-end check against a real ClinVar index, skipped unless asked for. Needs
+    /// `GENOMICS_SPIKE_DIR` (filtered public ClinVar summaries, a ClinGen CSV and `spike.vcf` from the spike-in
+    /// preparation script) and `GENOMICS_VCF_BENCH` (a public base VCF such as GIAB HG001). It imports the catalogs
+    /// with the production importers, imports base plus planted variants as one sequencing profile, runs the
+    /// production scan and gene screen, and prints `HIT` / `SCREEN` lines for the preparation script to score.
+    #[test]
+    #[ignore = "manual: needs GENOMICS_SPIKE_DIR and GENOMICS_VCF_BENCH"]
+    fn spike_in_against_a_real_clinvar_index() {
+        let (Ok(dir), Ok(base)) = (std::env::var("GENOMICS_SPIKE_DIR"), std::env::var("GENOMICS_VCF_BENCH")) else {
+            return;
+        };
+        let dir = std::path::PathBuf::from(dir);
+        let data_dir = std::env::temp_dir().join(format!("dna_tools_spike_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&data_dir);
+        std::fs::create_dir_all(&data_dir).unwrap();
+        let mut registry = crate::db::connect(data_dir.join("user_genome.db")).unwrap();
+        registry
+            .execute(
+                "CREATE TABLE IF NOT EXISTS samples (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL UNIQUE,
+                    genetic_sex TEXT DEFAULT 'Unknown', imported_at DATETIME DEFAULT CURRENT_TIMESTAMP
+                )",
+                [],
+            )
+            .unwrap();
+        crate::db::ensure_catalog_db_attached(&registry, &data_dir, "clinvar").unwrap();
+        crate::db::ensure_catalog_db_attached(&registry, &data_dir, "clingen").unwrap();
+
+        let started = Instant::now();
+        let clinvar_rows =
+            crate::offline::import_clinvar::import_clinvar_variant_summary(&registry, &dir.join("variant_summary.txt.gz"), None)
+                .unwrap();
+        let submission_rows = crate::offline::import_clinvar_submission::import_clinvar_submission_summary(
+            &data_dir,
+            &dir.join("submission_summary.txt.gz"),
+            None,
+        )
+        .unwrap();
+        let clingen_rows =
+            crate::offline::import_clingen::import_clingen_gene_validity(&registry, &dir.join("gene-validity.csv")).unwrap();
+        println!(
+            "SPIKE catalogs: {clinvar_rows} ClinVar rows, {submission_rows} submissions, {clingen_rows} ClinGen rows in {:.0}s",
+            started.elapsed().as_secs_f64()
+        );
+
+        let base = crate::vcf::parse_vcf_file(std::path::Path::new(&base), &|_| {}).unwrap();
+        let spike = crate::vcf::parse_vcf_file(&dir.join("spike.vcf"), &|_| {}).unwrap();
+        let mut variants = base.variants;
+        variants.extend(spike.variants);
+        let provenance = ImportProvenance::new("spike".into(), "spike.vcf".into(), "spike".into(), base.diagnostics);
+        let sample_id = crate::db::import_genome_with_sequence_variants(
+            &mut registry,
+            &data_dir,
+            "Spike",
+            &[],
+            &variants,
+            None,
+            None,
+            Some(provenance.clone()),
+            |_, _| {},
+        )
+        .expect("import the combined sequencing profile");
+        let sample = crate::db::connect_sample(&data_dir, sample_id).expect("open the sample database");
+
+        let mut warnings = Vec::new();
+        let scan_started = Instant::now();
+        // Timing trace: one line per status change and per 500k variants scanned.
+        let mut last_trace = (String::new(), u64::MAX);
+        let mut discovery = fetch_sequencing_clinvar_discovery(
+            &sample,
+            sample_id,
+            Some(&provenance),
+            FrequencyGuard::bundled(),
+            &mut |progress: ReportProgress| {
+                let bucket = (progress.status.to_string(), progress.current / 500_000);
+                if bucket != last_trace {
+                    println!("PROG\t{:.1}s\t{}\t{}/{}", scan_started.elapsed().as_secs_f64(), progress.status, progress.current, progress.total);
+                    last_trace = bucket;
+                }
+            },
+            Instant::now(),
+            &mut warnings,
+        )
+        .unwrap();
+        println!(
+            "SPIKE scan: {:.1}s, {} variants scanned, {} exact variants, {} associations, warnings {warnings:?}",
+            scan_started.elapsed().as_secs_f64(),
+            discovery.genotypes_scanned,
+            discovery.exact_variant_count,
+            discovery.association_count
+        );
+        for item in &discovery.associations {
+            println!(
+                "HIT\t{}\t{}\t{}\t{}\t{}",
+                item.variation_id,
+                item.gene_symbol.clone().unwrap_or_default(),
+                item.alt_allele_copies,
+                item.relevance,
+                item.plausibility
+            );
+        }
+
+        let template: ReportTemplate = serde_json::from_value(serde_json::json!({
+            "title": "t", "description": "d",
+            "sections": [{ "name": "Panel", "markers": [{
+                "rsid": "PANEL_SPIKE", "gene": "SYNGAP1/SCN2A/CHD8/SHANK3/STXBP1/ARID1B/MECP2/BRCA1/BRCA2/TSC2/CFTR/HBB/ANKRD11/SCN1A",
+                "effect_allele": "ANY_CLINICALLY_CONFIRMED_PLP", "impact": "x", "evidence_tier": "A_clinically_actionable_gene_panel",
+                "interpretation": "x", "do_not_claim": [], "confirm_with": [], "effect_direction": "no_claim",
+                "variant_type": "gene_panel"
+            }]}]
+        }))
+        .unwrap();
+        attach_gene_screen(&sample, sample_id, Some(&provenance), &template, &mut discovery);
+        if let Some(screen) = &discovery.gene_screen {
+            println!("SPIKE gene screen: {} genes, {} with findings", screen.genes_screened, screen.genes_with_findings);
+            for entry in screen.entries.iter().filter(|entry| entry.curated) {
+                println!(
+                    "SCREEN\t{}\t{}\t{}\t{}\t{}\t{}",
+                    entry.gene, entry.status, entry.known_variants, entry.testable_variants, entry.carried_variants, entry.carrier_only
+                );
+            }
+        }
+        drop(sample);
+        drop(registry);
+        let _ = std::fs::remove_dir_all(&data_dir);
     }
 
     #[test]

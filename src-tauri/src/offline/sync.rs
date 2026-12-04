@@ -307,7 +307,7 @@ fn gwas_lacks_allele_details(conn: &Connection) -> bool {
 }
 
 /// True when the installed ClinVar index has rows but none without a dbSNP rsID. Indexes built by older versions
-/// dropped those variants, which include most frameshift and splice pathogenic variants, so a sequencing file could
+/// dropped those variants, which are about one in four pathogenic variants, so a sequencing file could
 /// not be matched against them and gene coverage looked better than it was. Re-importing the file already on disk
 /// (or downloading the current one) adds them. A fresh index always contains some, so this settles after one refresh.
 fn clinvar_lacks_variants_without_rsids(conn: &Connection) -> bool {

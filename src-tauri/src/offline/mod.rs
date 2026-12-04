@@ -14,9 +14,9 @@ pub mod schema;
 
 mod maintenance;
 mod download;
-mod import_clingen;
-mod import_clinvar;
-mod import_clinvar_submission;
+pub(crate) mod import_clingen;
+pub(crate) mod import_clinvar;
+pub(crate) mod import_clinvar_submission;
 mod import_dbsnp;
 mod import_mane;
 mod import_pharmgkb;

@@ -118,7 +118,15 @@ SQLite sidecars, and curated marker-pack source data.
   file, use the ignored `bench_real_vcf_import` test in `db.rs` (set `GENOMICS_VCF_BENCH`
   to a public VCF and run it on the builder; never upload a private genome). Last run, on the
   public GIAB HG001 GRCh38 benchmark VCF (3.9M variants): 7.7 s parse, 6.2 s import, about
-  850 MB peak.
+  850 MB peak. For detection accuracy use the ignored `spike_in_against_a_real_clinvar_index`
+  test in `report/sequencing.rs` with `scripts/vcf_spike_test.py` (`prepare`, run the test on the
+  builder, then `score`): it plants known ClinVar pathogenic variants (some without an rsID,
+  some in non-minimal form), decoys and benign controls into a public genome and runs the
+  production importers, scan and gene screen. Last result: 59/59 found, 0 false positives,
+  scan 5 s. Public data only.
+- Never put `c.assembly = ?` beside a `variation_id` lookup in ClinVar SQL without `+c.assembly`:
+  SQLite then walks the (assembly, chromosome, start) index and each lookup costs seconds (the
+  sequencing scan took 215 s for 75 hits before this was fixed).
 - Array header detection (`parser.rs`) covers AncestryDNA (`allele1`/`allele2`), 23andMe and
   Living DNA (`genotype`) and MyHeritage/FamilyTreeDNA (`result`, labelled
   "MyHeritage / FamilyTreeDNA"). Add a new vendor by extending the header check and a test,

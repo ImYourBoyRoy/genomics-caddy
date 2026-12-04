@@ -150,6 +150,9 @@ SQLite sidecars, and curated marker-pack source data.
   `genomewide_clinvar.changes`. It records nothing when the assembly is unverified or the findings list was capped.
   The counselor handoff (`clinicianSummary.ts`, `counselor`) is deterministic: lab-confirmation wording per call type,
   changes, and questions. Never reword it into a diagnosis.
+- CI's clippy gate is `-W clippy::pedantic -D warnings` (`pnpm run cargo:clippy`), stricter than the builder's
+  `build.py --lint-only` step (plain `-D warnings`). Before pushing, run the pedantic command on the builder too,
+  or CI will fail on lints like `semicolon_if_nothing_returned`.
 - Windows test lane: run the standard Rust tests in debug mode. A `--release` test build fails
   `portable_update::tests::debug_builds_use_the_installer_channel` by design.
 - Never put `c.assembly = ?` beside a `variation_id` lookup in ClinVar SQL without `+c.assembly`:

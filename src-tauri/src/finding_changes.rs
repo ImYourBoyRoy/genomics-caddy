@@ -99,7 +99,7 @@ pub fn diff_findings(compared_with: &str, before: &[SnapshotFinding], after: &[S
                     condition: current.condition.clone(),
                     before: previous.classification.clone(),
                     after: current.classification.clone(),
-                })
+                });
             }
             Some(_) => {}
         }

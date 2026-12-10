@@ -1,7 +1,7 @@
 {
   "name": "Plain-English Marker Translations",
-  "version": "1.15.0",
-  "last_updated": "2026-12-02",
+  "version": "1.15.1",
+  "last_updated": "2026-12-10",
   "type": "layperson_translation_resource",
   "purpose": "Provide short, plain-English impact and meaning text for curated marker IDs without changing evidence strength or claim boundaries.",
   "do_not_claim": [
@@ -3412,6 +3412,17 @@
       "direction": "trait",
       "evidenceLabel": "Research context",
       "reviewAction": "Compare this signal with your measured resting heart rate and fitness tests."
+    },
+    {
+      "rsid": "rs10908366",
+      "simpleImpact": "Hair-density research; this variant is not evaluated.",
+      "simpleMeaning": "A study in East Asian populations reported a hair-density association near RSPO1. This pack has not verified the exact allele or trait direction, so it provides no personal result.",
+      "plainTitle": "RSPO1 hair-density research gap",
+      "signal": "No allele-specific result is evaluated.",
+      "whyItMatters": "This association does not establish your hair density, risk or treatment response.",
+      "reviewAction": "Use observed hair changes and clinician assessment if relevant.",
+      "evidenceLabel": "Research gap; not evaluated",
+      "direction": "unresolved"
     }
   ],
   "translation_groups": [

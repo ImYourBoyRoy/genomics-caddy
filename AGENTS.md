@@ -82,6 +82,26 @@ SQLite sidecars, and curated marker-pack source data.
 - Keep every curated pack synchronized with its mirror under
   `src-tauri/App/Data/marker-packs/`. Keep `discovery_catalog.json` mirrored as
   well because the research UI uses it directly.
+- A new curated rsID (including a `research_gap` row) needs a `discovery_catalog.json`
+  row, a `layperson_translations.json` entry, and the `pack_counts`/`discovery_records`
+  figures in `runtime_validation_summary.json`; `audit:resources` fails otherwise.
+- Hair guidance (`hair_health_guidance.json` `topic_contexts`) reaches the AI context only when
+  `supportResourceContext.ts` matches a topic's `activation_terms` in the user's profile text
+  **and** the text first routes to the `hair_health` category in `research_taxonomy.json`
+  (substring keywords). A topic term the taxonomy cannot route is dead; add the keyword
+  and keep `hairDeltaPacks.test.ts` passing. Topic `sources` must be `source_registry.json` ids.
+- Protein-consequence orientation for a coding SNP (an amino-acid letter pair) is checked on both
+  strands against NCBI ClinVar/RefSeq, never by assuming the transcript letter is the forward
+  letter; reverse-strand genes (SLC45A2) flip. Cite the verified change in `orientation_source`.
+- Ploidy: a repeated letter ("GG") on X outside the pseudoautosomal regions, Y or MT is not proof of two
+  copies (vendors duplicate haploid calls). `report.rs` counts one copy there and keeps it out of dosage
+  tallies; do not remove that cap until the ploidy-aware task in `TASKS.md` replaces it, and never infer
+  sex from one genotype.
+- When a curation handoff from another model cites a paper, resolve the PMID/title/year and check each
+  quoted number against the **full text and supplementary tables**, not only the abstract: a figure
+  missing from an abstract is not thereby unsupported (the 2026-12 hair delta's Hagenaars counts, 52,874
+  men and 287 loci, are in the PLOS Genetics full text and were wrongly dropped on an abstract-only
+  check). Mark a figure unverified only when neither the full text nor its supplements state it.
 - ClinVar condition matches must pass the population-frequency guard
   (`src-tauri/src/frequency_guard.rs`, resource
   `src/lib/marker-packs/clinvar_frequency_guard.json`, built by

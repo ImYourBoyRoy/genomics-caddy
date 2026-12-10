@@ -119,7 +119,7 @@
         "T"
       ],
       "allele_orientation_verified": true,
-      "orientation_source": "Ensembl GRCh37 Variation record for rs174594 (strand +1; C/A/T); Teder-Laving et al. report C as risk and A as protective at chr11:61619829.",
+      "orientation_source": "NCBI ClinVar rs1805007 VCV000014312: GRCh38 NC_000016.10:g.89919709C>T; NM_002386.4:c.451C>T (p.Arg151Cys). This confirms forward T as the Arg151Cys allele.",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -128,6 +128,14 @@
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
           "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs1805007; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
+        },
+        {
+          "name": "NCBI ClinVar rs1805007: MC1R c.451C>T (p.Arg151Cys)",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/14312/",
+          "accessed": "2026-12-10",
+          "evidence_type": "Reference transcript and genomic allele record",
+          "conflict_of_interest": "Public NCBI database; submitter interpretations may differ.",
+          "notes": "GRCh38 NC_000016.10:g.89919709C>T; use for orientation and protein consequence, not a disease classification in this pack."
         }
       ]
     },
@@ -340,7 +348,7 @@
       "effect_allele": "C",
       "impact": "SLC45A2 C — darker-pigmentation association relative to G in some populations",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "At rs16891982, forward C encodes SLC45A2 Phe374; G encodes Leu374 and is associated with lighter pigmentation in many European-ancestry and some admixed cohorts. Pigmentation varies across ancestry and many loci; this marker does not predict hair/scalp health or melanoma.",
+      "interpretation": "At rs16891982, genomic forward C encodes SLC45A2 Leu374 and forward G encodes Phe374. Forward C has been associated with darker pigmentation relative to G in some populations. The gene is reverse-strand; transcript allele letters are complements of genomic forward letters. Pigmentation is polygenic and ancestry-dependent; this marker does not predict hair/scalp health or melanoma.",
       "do_not_claim": [
         "skin disease diagnosis",
         "melanoma diagnosis",
@@ -361,9 +369,9 @@
         "G"
       ],
       "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs16891982 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "orientation_source": "NCBI ClinVar rs16891982, GRCh38 NC_000005.10:g.33951588C>G and NM_016180.5:c.1122G>C; forward C is the Leu374 allele. See PMID 18563784 for the pigmentation association in transcript nomenclature.",
       "effect_allele_strand_basis": "protein_consequence",
-      "effect_allele_strand_evidence": "dbSNP/RefSeq: forward C encodes Leu, alternative Phe; matches the named amino-acid change",
+      "effect_allele_strand_evidence": "NCBI ClinVar rs16891982: NC_000005.10:g.33951588C>G corresponds to NM_016180.5:c.1122G>C (p.Leu374Phe); genomic forward C encodes Leu374 and G encodes Phe374.",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -372,6 +380,22 @@
           "evidence_type": "Curated GWAS Catalog",
           "conflict_of_interest": "Public academic/NIH-EBI resource",
           "notes": "Use for curated genome-wide association signals and trait/locus validation. GWAS loci are usually small-effect and ancestry/model dependent. Variant-scoped GWAS Catalog page for rs16891982; review each study's reported allele, phenotype, population, and effect before drawing a claim. Catalog associations are population evidence, not an individual risk estimate."
+        },
+        {
+          "name": "NCBI ClinVar rs16891982: SLC45A2 c.1122G>C (p.Leu374Phe)",
+          "url": "https://www.ncbi.nlm.nih.gov/clinvar/RCV001519776/",
+          "accessed": "2026-12-10",
+          "evidence_type": "Reference transcript and genomic allele record",
+          "conflict_of_interest": "Public NCBI database; submitter interpretations may differ.",
+          "notes": "GRCh38 genomic C>G corresponds to transcript G>C on the reverse strand; forward C encodes Leu374, forward G encodes Phe374."
+        },
+        {
+          "name": "SLC45A2: a novel malignant melanoma-associated gene (2008)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18563784/",
+          "accessed": "2026-12-10",
+          "evidence_type": "Population association study",
+          "conflict_of_interest": "Publication disclosures not independently checked; consult original article.",
+          "notes": "Transcript c.1122C>G (Phe374Leu), equivalent to genomic forward G>C, was associated with darker pigmentation in this study. No individual cancer prediction."
         }
       ]
     },
@@ -1508,12 +1532,20 @@
           "notes": "The A allele at rs1160312 was associated with androgenetic alopecia in a European discovery cohort of men and replicated in three independent cohorts. The combined odds ratio was 1.60 per A in the male samples; it is not an individual probability."
         },
         {
-          "name": "Hagenaars et al. Genetic prediction of male pattern baldness",
-          "url": "https://www.nature.com/articles/s41467-017-01490-8",
-          "accessed": "2026-11-24",
-          "evidence_type": "Large genome-wide association study",
-          "conflict_of_interest": "Peer-reviewed population association study",
-          "notes": "A large, predominantly European-ancestry study of more than 70,000 men identified many independent male-pattern baldness loci. It demonstrates polygenicity; this app does not calculate the study score or a hair-loss PRS."
+          "name": "Pirastu et al. GWAS for male-pattern baldness identifies 71 susceptibility loci explaining 38% of the risk (2017)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29146897/",
+          "accessed": "2026-12-10",
+          "evidence_type": "GWAS with independent replication",
+          "conflict_of_interest": "Publication disclosures not independently checked; consult original article.",
+          "notes": "More than 70,000 men; 71 replicated loci. Do not treat the title’s variance/risk statistic as an individual risk probability."
+        },
+        {
+          "name": "Hagenaars et al. Genetic prediction of male pattern baldness (2017)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28196072/",
+          "accessed": "2026-12-10",
+          "evidence_type": "GWAS and genetic prediction study",
+          "conflict_of_interest": "Publication disclosures not independently checked; consult original article.",
+          "notes": "UK Biobank analysis of 52,874 White British men (full text, Results and Methods). The paper reports 287 independent loci (Supplementary S2 Table), including 247 independent autosomal regions by LD clumping; the abstract itself says only over 52,000 men and over 250 loci. Not a clinical diagnosis or a validated consumer-array implementation."
         }
       ],
       "clinical_semantics": {
@@ -2103,6 +2135,41 @@
           "evidence_type": "Hair-density GWAS and replication in East Asian cohorts",
           "conflict_of_interest": "Peer-reviewed study; authors declared no conflicts of interest",
           "notes": "Trichoscopic measures from 5,735 East Asian participants identified rs11940736-C with higher hairs per follicular unit and rs3771033-T with higher follicular-unit density. These are early, population-specific findings. A reported rs3771033-finasteride interaction is not validated for medication selection or response prediction."
+        }
+      ]
+    },
+    {
+      "rsid": "rs10908366",
+      "gene": "RSPO1-region",
+      "variant_name": "RSPO1-region hair-density research gap",
+      "effect_allele": "",
+      "impact": "Hair-density association reported; allele-specific interpretation not evaluated.",
+      "evidence_tier": "E_negative_evidence_or_gap",
+      "interpretation": "Qian et al. (2025) identified a hair-density-associated locus near RSPO1 in East Asian cohorts. The exact effect allele, endpoint and forward-strand direction have not been verified for this pack. This row is not scored or evaluated and makes no personal trait or treatment claim.",
+      "do_not_claim": [
+        "hair-loss diagnosis or certainty",
+        "personal hair thickness, density, texture or greying prediction",
+        "a validated hair polygenic risk score",
+        "hair medication choice, dose, safety or response",
+        "current scalp or serum DHT concentration from DNA"
+      ],
+      "confirm_with": [
+        "observed hair phenotype, onset, pattern and change over time",
+        "family history and relevant scalp or styling history",
+        "clinician or dermatologist assessment when indicated"
+      ],
+      "effect_direction": "no_claim",
+      "raw_dna_limitation": "Hair traits are polygenic and depend on ancestry, age, hormones, illness, medications and exposures. A common SNP association is not an individual measurement, diagnosis or treatment selector.",
+      "clinical_confirmation_required": false,
+      "variant_type": "research_gap",
+      "sources": [
+        {
+          "name": "Qian et al. Genetic and environmental factors affecting hair density in East Asian populations (2025)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40251992/",
+          "accessed": "2026-12-10",
+          "evidence_type": "GWAS and replication study",
+          "conflict_of_interest": "Publication disclosures not independently checked; consult original article.",
+          "notes": "Reports rs10908366 near RSPO1 as one of three associated loci. Abstract does not establish its exact effect allele or endpoint."
         }
       ]
     }

@@ -1677,6 +1677,42 @@ fn stable_hash(text: &str) -> String {
     format!("{:08x}", hasher.finish())[0..6].to_string()
 }
 
+/// Pseudoautosomal regions of the X chromosome (1-based, inclusive) in each assembly. Inside them a male
+/// carries two copies, like an autosome; outside them a male has one.
+const X_PAR_GRCH37: [(u64, u64); 2] = [(60_001, 2_699_520), (154_931_044, 155_260_560)];
+const X_PAR_GRCH38: [(u64, u64); 2] = [(10_001, 2_781_479), (155_701_383, 156_030_895)];
+
+/// True when a curated marker's call sits where one repeated letter does not prove two copies: X outside
+/// the pseudoautosomal regions, Y, or mitochondrial DNA. Consumer arrays write a haploid call as one letter
+/// (23andMe), a doubled letter (several vendors), or a dash pair, so "GG" there is either one copy
+/// repeated or a real homozygote, and the file does not say which. Position unknown counts as outside.
+/// This reads only the call's own chromosome and position; it never infers sex.
+fn repeated_letter_ploidy_unresolved(
+    chromosome: &str,
+    position_grch37: Option<u64>,
+    position_grch38: Option<u64>,
+    genotype: &str,
+) -> bool {
+    let chrom = chromosome.trim().to_ascii_uppercase();
+    let chrom = chrom.strip_prefix("CHR").unwrap_or(&chrom);
+    let letters: Vec<char> = genotype.trim().to_ascii_uppercase().chars().collect();
+    let repeated =
+        letters.len() == 2 && letters[0] == letters[1] && matches!(letters[0], 'A' | 'C' | 'G' | 'T');
+    if !repeated {
+        return false;
+    }
+    match chrom {
+        "Y" | "24" | "MT" | "M" | "26" => true,
+        "X" | "23" => {
+            let in_par = |position: Option<u64>, ranges: &[(u64, u64); 2]| {
+                position.is_some_and(|value| ranges.iter().any(|(start, end)| (*start..=*end).contains(&value)))
+            };
+            !(in_par(position_grch37, &X_PAR_GRCH37) || in_par(position_grch38, &X_PAR_GRCH38))
+        }
+        _ => false,
+    }
+}
+
 fn count_effect_alleles(genotype: &str, effect_allele: &str) -> u8 {
     let genotype_clean = genotype.trim().to_uppercase();
     let effect_clean = effect_allele.trim().to_uppercase();
@@ -3201,6 +3237,8 @@ where
         .map_err(|e| format!("Database query error: {}", e))?;
 
     let mut genotype_map = HashMap::new();
+    // Chromosome and positions of each call, kept so chromosome-aware ploidy checks never guess.
+    let mut locus_map: HashMap<String, (String, Option<u64>, Option<u64>)> = HashMap::new();
     for v in user_variants {
         let clean_allele1 = if v.allele1.is_empty() {
             "-".to_string()
@@ -3214,16 +3252,21 @@ where
         };
         let genotype = format!("{}{}", clean_allele1, clean_allele2);
 
+        let locus = (v.chromosome.clone(), v.position_grch37, v.position_grch38);
+
         // Put under genotype's own rsid
         genotype_map.insert(v.rsid.clone(), genotype.clone());
+        locus_map.insert(v.rsid.clone(), locus.clone());
 
         // Bidirectionally map so the evaluator can find it under either original or normalized rsid
         for (orig, curr) in &normalized_map {
             if orig.eq_ignore_ascii_case(&v.rsid) {
                 genotype_map.insert(curr.clone(), genotype.clone());
+                locus_map.insert(curr.clone(), locus.clone());
             }
             if curr.eq_ignore_ascii_case(&v.rsid) {
                 genotype_map.insert(orig.clone(), genotype.clone());
+                locus_map.insert(orig.clone(), locus.clone());
             }
         }
     }
@@ -3287,11 +3330,20 @@ where
                         let clean_allele2 = if a2.is_empty() { "-".to_string() } else { a2 };
                         let genotype = format!("{}{}", clean_allele1, clean_allele2);
 
+                        let position = u64::try_from(pos).ok();
+                        let locus = if assembly.contains("38") {
+                            (chrom_clean.clone(), None, position)
+                        } else {
+                            (chrom_clean.clone(), position, None)
+                        };
                         genotype_map.insert(rsid.clone(), genotype.clone());
+                        locus_map.insert(rsid.clone(), locus.clone());
                         for (orig, curr) in &normalized_map {
                             if orig.to_lowercase() == rsid {
                                 genotype_map.insert(orig.clone(), genotype.clone());
                                 genotype_map.insert(curr.clone(), genotype.clone());
+                                locus_map.insert(orig.clone(), locus.clone());
+                                locus_map.insert(curr.clone(), locus.clone());
                             }
                         }
                     }
@@ -3619,7 +3671,19 @@ where
                         expected_plus_alleles.as_deref(),
                         || is_gene_on_negative_strand(conn, &m.gene),
                     );
-                    let count = count_effect_alleles(&current_genotype, &eff_allele);
+                    let mut count = count_effect_alleles(&current_genotype, &eff_allele);
+                    // A repeated letter on X (outside the pseudoautosomal regions), Y or MT may be one
+                    // copy written twice. Count one copy and keep the call out of every dosage tally.
+                    let ploidy_unresolved = count > 1
+                        && locus_map.get(&m.rsid).is_some_and(|(chromosome, grch37, grch38)| {
+                            repeated_letter_ploidy_unresolved(chromosome, *grch37, *grch38, &current_genotype)
+                        });
+                    if ploidy_unresolved {
+                        count = 1;
+                        interpretation.push_str(
+                            " This call repeats one letter on a chromosome where a single copy is written twice by some files (X outside the pseudoautosomal regions, Y, or mitochondrial DNA), so one copy is counted and no dosage-based score is added.",
+                        );
+                    }
                     effect_count = Some(count);
                     severity_class = compute_severity_class(
                         count,
@@ -3636,7 +3700,7 @@ where
                     );
 
                     if matches!(&m.effect_direction, EffectDirection::Risk) {
-                        if m.clinical_confirmation_required != Some(true) {
+                        if m.clinical_confirmation_required != Some(true) && !ploidy_unresolved {
                             let marker_key = format!("{}:{}", m.rsid, eff_allele);
                             if evaluated_section_risk_markers.insert(marker_key.clone()) {
                                 risk_possible += 2;
@@ -3657,8 +3721,10 @@ where
                                 active_risk_marker_count += 1;
                             }
                             EffectDirection::Protective => {
-                                protective_possible += 2;
-                                protective_effect_count += count as u16;
+                                if !ploidy_unresolved {
+                                    protective_possible += 2;
+                                    protective_effect_count += count as u16;
+                                }
                                 active_protective_marker_count += 1;
                             }
                             EffectDirection::Trait
@@ -5431,6 +5497,111 @@ mod tests {
             report.category_links.get(link_id).unwrap().clone(),
             report.user_calls.get("rs-pal").unwrap().clone(),
         )
+    }
+
+    fn x_linked_marker_report(
+        chromosome: &str,
+        position: &str,
+        allele1: &str,
+        allele2: &str,
+        direction: EffectDirection,
+    ) -> (VariantCategoryLink, UserCall) {
+        let conn = setup_test_db();
+        let sample_id = 1;
+        conn.execute(
+            "INSERT INTO genotypes (sample_id, rsid, chromosome, position_grch37, position_grch38, allele1, allele2)
+             VALUES (?, ?, ?, ?, ?, ?, ?)",
+            [&sample_id.to_string(), "rs-xlinked", chromosome, position, position, allele1, allele2],
+        )
+        .unwrap();
+        let marker = MarkerDefinition {
+            rsid: "rs-xlinked".to_string(),
+            gene: "XTEST".to_string(),
+            variant_name: Some("synthetic X-linked marker".to_string()),
+            effect_allele: "G".to_string(),
+            impact: "Synthetic".to_string(),
+            evidence_tier: "B".to_string(),
+            interpretation: "Synthetic.".to_string(),
+            do_not_claim: vec![],
+            confirm_with: vec![],
+            effect_direction: direction,
+            raw_dna_limitation: None,
+            clinical_confirmation_required: None,
+            sex_scope: None,
+            context_tags: None,
+            sources: None,
+            variant_type: Some("snp".to_string()),
+            expected_plus_alleles: Some(vec!["A".to_string(), "G".to_string()]),
+            strand: None,
+            source_build: Some("GRCh38".to_string()),
+            hgvs: None,
+            allele_orientation_verified: Some(true),
+            orientation_source: Some("synthetic test".to_string()),
+            interpretation_blocked_if_unverified: None,
+            effect_magnitude: None,
+            effect_allele_strand_basis: None,
+            effect_allele_strand_evidence: None,
+            effect_evidence: None,
+            clinical_actionability: None,
+            clinical_semantics: None,
+            genetic_models: None,
+            report_copy: None,
+        };
+        let template = ReportTemplate {
+            title: "Test".to_string(),
+            description: "Test".to_string(),
+            sections: vec![SectionDefinition {
+                name: "Test".to_string(),
+                markers: vec![marker],
+            }],
+        };
+        let report = generate_report(&conn, sample_id, &template).unwrap();
+        let link_id = &report.sections[0].link_ids[0];
+        (
+            report.category_links.get(link_id).unwrap().clone(),
+            report.user_calls.get("rs-xlinked").unwrap().clone(),
+        )
+    }
+
+    #[test]
+    fn repeated_letter_ploidy_is_unresolved_only_where_one_copy_can_be_written_twice() {
+        // X outside the pseudoautosomal regions, Y and mitochondrial DNA: a repeated letter is ambiguous.
+        assert!(repeated_letter_ploidy_unresolved("X", Some(66_000_000), None, "GG"));
+        assert!(repeated_letter_ploidy_unresolved("23", None, Some(67_000_000), "gg"));
+        assert!(repeated_letter_ploidy_unresolved("Y", Some(5_000_000), None, "AA"));
+        assert!(repeated_letter_ploidy_unresolved("MT", None, None, "CC"));
+        // Unknown X position counts as outside the pseudoautosomal regions.
+        assert!(repeated_letter_ploidy_unresolved("X", None, None, "GG"));
+        // Inside PAR1/PAR2 (either build) X is diploid in everyone.
+        assert!(!repeated_letter_ploidy_unresolved("X", Some(1_000_000), None, "GG"));
+        assert!(!repeated_letter_ploidy_unresolved("X", None, Some(2_000_000), "GG"));
+        assert!(!repeated_letter_ploidy_unresolved("X", None, Some(156_000_000), "GG"));
+        // Heterozygous, single-letter, no-call and autosomal calls are untouched.
+        assert!(!repeated_letter_ploidy_unresolved("X", Some(66_000_000), None, "AG"));
+        assert!(!repeated_letter_ploidy_unresolved("X", Some(66_000_000), None, "G-"));
+        assert!(!repeated_letter_ploidy_unresolved("X", Some(66_000_000), None, "--"));
+        assert!(!repeated_letter_ploidy_unresolved("7", Some(66_000_000), None, "GG"));
+    }
+
+    #[test]
+    fn repeated_letter_on_non_par_x_counts_one_copy_and_never_enters_a_dosage_tally() {
+        let (assertion, call) = x_linked_marker_report("X", "66000000", "G", "G", EffectDirection::Risk);
+        assert_eq!(call.user_genotype, "GG");
+        assert_eq!(assertion.effect_count, Some(1));
+        assert!(assertion.interpretation.contains("one copy is counted"));
+
+        // The same letters on an autosome are a real homozygote.
+        let (autosomal, _) = x_linked_marker_report("7", "66000000", "G", "G", EffectDirection::Risk);
+        assert_eq!(autosomal.effect_count, Some(2));
+
+        // A pseudoautosomal X call is diploid, so two copies stand.
+        let (par, _) = x_linked_marker_report("X", "1000000", "G", "G", EffectDirection::Risk);
+        assert_eq!(par.effect_count, Some(2));
+
+        // A heterozygous X call is left as written.
+        let (het, _) = x_linked_marker_report("X", "66000000", "A", "G", EffectDirection::Risk);
+        assert_eq!(het.effect_count, Some(1));
+        assert!(!het.interpretation.contains("one copy is counted"));
     }
 
     #[test]

@@ -1,7 +1,7 @@
 {
   "name": "Research Trait Taxonomy",
-  "version": "1.9.0",
-  "last_updated": "2026-11-29",
+  "version": "1.9.1",
+  "last_updated": "2026-12-10",
   "type": "routing_resource",
   "purpose": "Shared keyword routing for discovery search, consultation suggestions, and marker-pack cross-links. Categories are navigation hints, not clinical diagnoses or evidence upgrades.",
   "do_not_claim": [
@@ -642,7 +642,7 @@
     {
       "id": "hair_health",
       "label": "Hair health",
-      "query_hint": "hair loss hair thinning balding androgenetic alopecia female pattern hair loss FPHL hair density follicular unit hair shaft diameter thickness texture curl straight hair breakage shedding traction alopecia alopecia areata patchy hair loss telogen effluvium central centrifugal cicatricial alopecia CCCA scarring alopecia grey hair greying scalp dryness oiliness dandruff flakes flaking itch seborrheic dermatitis scalp irritation facial hair body hair beard eyebrow hair hirsutism postpartum hair shedding hair care",
+      "query_hint": "hair loss hair thinning balding androgenetic alopecia female pattern hair loss FPHL hair density follicular unit hair shaft diameter thickness texture curl straight hair breakage shedding traction alopecia alopecia areata patchy hair loss telogen effluvium central centrifugal cicatricial alopecia CCCA scarring alopecia grey hair greying scalp dryness oiliness dandruff flakes flaking itch seborrheic dermatitis scalp irritation facial hair body hair beard eyebrow hair hirsutism postpartum hair shedding hair care male pattern baldness minoxidil finasteride dutasteride hair regrowth greying",
       "keywords": [
         "hair",
         "hair loss",
@@ -711,7 +711,17 @@
         "hairiness",
         "hirsutism",
         "excess hair",
-        "unwanted hair"
+        "unwanted hair",
+        "male pattern baldness",
+        "male-pattern baldness",
+        "male pattern hair loss",
+        "male-pattern hair loss",
+        "minoxidil",
+        "finasteride",
+        "dutasteride",
+        "hair regrowth",
+        "greying",
+        "graying"
       ],
       "packs": [
         "skin_hair_dermatology"

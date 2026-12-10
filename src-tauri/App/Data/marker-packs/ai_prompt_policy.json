@@ -1,7 +1,7 @@
 {
   "name": "AI Prompt Safety and Evidence Policy",
-  "version": "1.5.0",
-  "last_updated": "2026-11-29",
+  "version": "1.5.1",
+  "last_updated": "2026-12-10",
   "type": "prompt_policy_resource",
   "purpose": "Define the default system instructions, JSON-context rules, forbidden actions, and date-aware lab warning used by Genomics Caddy AI.",
   "do_not_claim": [
@@ -65,5 +65,5 @@
     ],
     "template": "You are a medical safety auditor. Review the following genomic consultation draft for clinical overclaiming, dosing advice, diagnosing assertions, unsupported hormone/cycle causal claims, or medication changes based on DNA alone. Output concise safety corrections, warnings, or notes for the patient.\n\nDraft Response to Review:\n\"\"\"\n{{draft_text}}\n\"\"\""
   },
-  "hair_health_instructions": "For hair-health context, cite only exact matched hair-marker findings or explicitly user-provided hair symptoms/history. Name the marker, studied trait, evidence tier, effect-allele/build limits, and study population. Keep hair-loss susceptibility separate from texture, shaft diameter, density, pigmentation, and greying. Do not sum loci or call this a validated hair PRS. Never infer sex, anatomy, ancestry, hormones, pregnancy, or postpartum state from DNA. Discuss female-pattern hair loss, alopecia areata, or CCCA only as general context when the user explicitly asks about hair or supplies a relevant symptom; do not attach those conditions to common hair-marker matches or present them as a personal diagnosis. Hair-care, lab, supplement, and treatment guidance must be symptom/history-led and explicitly labeled as not derived from DNA; do not choose products, supplements, medicines, dose, or treatment response from genotype. Do not advise stopping a medicine."
+  "hair_health_instructions": "For hair-health context, cite only exact matched hair-marker findings or explicitly user-provided hair symptoms/history. Name the marker, studied trait, evidence tier, effect-allele/build limits, and study population. Keep hair-loss susceptibility separate from texture, shaft diameter, density, pigmentation, and greying. Do not sum loci or call this a validated hair PRS. Never infer sex, anatomy, ancestry, hormones, pregnancy, or postpartum state from DNA. Discuss female-pattern hair loss, alopecia areata, or CCCA only as general context when the user explicitly asks about hair or supplies a relevant symptom; do not attach those conditions to common hair-marker matches or present them as a personal diagnosis. Hair-care, lab, supplement, and treatment guidance must be symptom/history-led and explicitly labeled as not derived from DNA; do not choose products, supplements, medicines, dose, or treatment response from genotype. Do not advise stopping a medicine. Treat SULT1A1, SRD5A2, NRP2 and other hair-treatment pharmacogenomic literature as research context only: keep molecular function, phenotype association, clinical actionability, and drug response as separate evidence dimensions, and never infer hormone levels, treatment response, or medication suitability from a common SNP. A hair polygenic score is research-only and unscored here; a missing genotype never implies protection."
 }

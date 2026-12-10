@@ -3230,10 +3230,12 @@
       "effect_allele": "T",
       "impact": "Reduced sulfotransferase activity context",
       "evidence_tier": "C_candidate_OR_mechanistic",
-      "interpretation": "The T allele (SULT1A1*2, p.Arg213His) has been associated with lower sulfotransferase activity in functional studies. That molecular direction does not establish a predictable change in hormone levels or response to a specific medicine; clinical significance is substrate-specific and no dose change follows from this SNP alone.",
+      "interpretation": "The T allele (SULT1A1*2, p.Arg213His) has been associated with lower sulfotransferase activity in functional studies. Topical minoxidil activation depends on follicular sulfotransferase activity; early oral minoxidil studies also examine SULT1A1 variation and enzyme activity, but route and population matter. The measured enzyme phenotype is not inferred from this SNP. This common marker does not establish minoxidil response, dose, safety or a need for an alternative treatment.",
       "do_not_claim": [
         "drug dosing recommendation",
-        "estrogen metabolism diagnosis"
+        "estrogen metabolism diagnosis",
+        "minoxidil responder/nonresponder from rs9282861",
+        "topical-versus-oral minoxidil selection or dose from genotype"
       ],
       "confirm_with": [
         "clinical context"
@@ -3250,6 +3252,30 @@
           "evidence_type": "Peer-reviewed primary source",
           "conflict_of_interest": "See the publication or issuing organization for disclosures.",
           "notes": "Reviews the rs9282861 638G>A coding change and reports association with lower platelet enzyme activity and thermostability; this molecular result does not predict a specific drug response."
+        },
+        {
+          "name": "Novel enzymatic assay predicts minoxidil response in the treatment of androgenetic alopecia (2014)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24283387/",
+          "accessed": "2026-12-10",
+          "evidence_type": "Preliminary retrospective follicular enzyme assay",
+          "conflict_of_interest": "Publication disclosures not independently checked; consult original article.",
+          "notes": "Measured follicular sulfotransferase activity, not a consumer SNP. Predictive performance requires external validation; do not transfer to rs9282861."
+        },
+        {
+          "name": "Minoxidil sulfotransferase enzyme (SULT1A1) genetic variants predicts response to oral minoxidil treatment for female pattern hair loss (2021)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32567076/",
+          "accessed": "2026-12-10",
+          "evidence_type": "Exploratory pharmacogenetic study",
+          "conflict_of_interest": "Publication disclosures not independently checked; consult original article.",
+          "notes": "Oral minoxidil and female-pattern hair loss; do not extrapolate to topical treatment, men, or a specific SNP without primary variant-level verification."
+        },
+        {
+          "name": "Hair follicle sulfotransferase activity and effectiveness of oral minoxidil in androgenetic alopecia (2024 online)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39034734/",
+          "accessed": "2026-12-10",
+          "evidence_type": "Clinical enzyme-activity study",
+          "conflict_of_interest": "Publication disclosures not independently checked; consult original article.",
+          "notes": "Lower follicular activity was associated with higher oral minoxidil response in the studied cohort; not a genotype-based prescribing test. Do not generalize to topical therapy."
         }
       ]
     },

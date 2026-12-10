@@ -14,7 +14,7 @@
     "digestive_gut_microbiome": 47,
     "muscle_performance_recovery": 48,
     "hormones_reproductive": 80,
-    "skin_hair_dermatology": 46,
+    "skin_hair_dermatology": 47,
     "bone_growth_mineral_density": 31,
     "kidney_fluid_electrolytes": 32,
     "respiratory_airway": 30,
@@ -26,7 +26,7 @@
     "hematology": 7,
     "research_found": 0
   },
-  "discovery_records": 946,
+  "discovery_records": 947,
   "manifest_packs": 25,
   "duplicate_rsids_skipped_from_discovery_catalog": 269,
   "validation_errors": [],

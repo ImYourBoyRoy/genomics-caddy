@@ -1,7 +1,7 @@
 {
   "name": "PRS Registry",
-  "version": "1.0.1",
-  "last_updated": "2026-12-01",
+  "version": "1.1.0",
+  "last_updated": "2026-12-10",
   "principle": "PRS modules are registries, not scored markers. Do not compute unless weight file, SNP coverage, ancestry calibration, and validation metadata are present.",
   "prs_modules": [
     {
@@ -128,6 +128,19 @@
         "research mode only"
       ],
       "output_policy": "do_not_predict_lifespan"
+    },
+    {
+      "id": "PRS_MALE_PATTERN_HAIR_LOSS",
+      "trait": "Male-pattern hair loss / hair-balding pattern research",
+      "required_inputs": [
+        "weight_file (published and versioned; evaluate PGS001987, PGS002204, PGS003558 separately)",
+        "ancestry_calibration",
+        "imputation_or_sufficient_overlap with published missingness protocol",
+        "phenotype and age/population eligibility",
+        "GRCh37/GRCh38 harmonization and model-specific X-chromosome ploidy",
+        "independent validation and licensing metadata"
+      ],
+      "output_policy": "context_only"
     }
   ]
 }

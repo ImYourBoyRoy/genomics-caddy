@@ -1,7 +1,7 @@
 {
   "name": "Hair health matched-genotype and symptom follow-up guidance",
-  "version": "1.2.0",
-  "last_updated": "2026-11-24",
+  "version": "1.3.1",
+  "last_updated": "2026-12-10",
   "type": "matched_marker_support_resource",
   "purpose": "Keep hair-related genotype research separate from observed hair traits, symptoms, diagnosis, and care decisions.",
   "policy": {
@@ -262,7 +262,10 @@
       "Tell a clinician and laboratory about biotin use because biotin can interfere with certain lab assays.",
       "Do not start, stop, or change a hair medicine based on these common variants. The rs3771033-finasteride interaction is exploratory and not a validated prescribing test.",
       "Do not start or stop GLP-1 or another prescribed medicine because of hair shedding. If shedding follows a medicine, dose change, or rapid weight loss, record the timing and discuss it with the prescriber; this pack has no gene-drug hair-response test.",
-      "Pregnancy, postpartum, lactation, contraception, and medication-safety questions must be supplied by the user and reviewed clinically; do not infer them from DNA."
+      "Pregnancy, postpartum, lactation, contraception, and medication-safety questions must be supplied by the user and reviewed clinically; do not infer them from DNA.",
+      "Follicular enzyme activity tests and genetic association studies are different types of evidence. The app has no validated common-SNP rule to select minoxidil, finasteride or dutasteride, their route, dose, or safety.",
+      "Do not interpret common SRD5A2 or AR markers as measurements of scalp DHT. A treatment response does not establish the underlying cause of hair loss.",
+      "Finasteride and dutasteride carry labelled sexual, mood and fertility adverse-reaction warnings and are contraindicated in pregnancy; this safety context applies whether or not any DNA marker matched and is not changed by genotype. Discuss mood, sexual or fertility changes with the prescriber."
     ],
     "sources": [
       "aad_hair_loss_causes",
@@ -482,6 +485,129 @@
         "endocrine_society_hirsutism_guideline_2018",
         "pcos_international_guideline_2023"
       ]
+    },
+    {
+      "id": "androgenetic_alopecia_genetic_architecture",
+      "label": "Pattern hair loss and androgen signaling",
+      "activation_terms": [
+        "androgenetic alopecia",
+        "male pattern baldness",
+        "male pattern hair loss",
+        "DHT",
+        "androgen receptor",
+        "5-alpha reductase",
+        "widow peak",
+        "receding hairline"
+      ],
+      "research_boundary": "Common Xq12 AR/EDA2R and autosomal loci contribute to population-level susceptibility; LD-correlated variants are not independent. Rare-variant exome associations implicate EDA2R, WNT10A, HEPH, CEPT1 and EIF3F, not all variants in those genes. The application has no clinically validated scalp DHT, follicular sensitivity, severity or progression predictor.",
+      "clinical_context": "Keep inherited shaft diameter separate from miniaturization. Clinical history, family history and scalp examination/trichoscopy may distinguish naturally fine hair from progressive pattern loss. Neither common SNPs nor a normal serum DHT value can establish or rule out follicular miniaturization. No genotype-driven androgen suppression.",
+      "sources": [
+        "hair_baldness_gwas_hagenaars_2017",
+        "hair_baldness_gwas_pirastu_2017",
+        "hair_baldness_gwas_heilmann_2017",
+        "hair_baldness_rare_exome_2023",
+        "aad_hair_diagnosis"
+      ]
+    },
+    {
+      "id": "hair_treatment_response_research",
+      "label": "Hair-treatment pharmacogenomics — research only",
+      "activation_terms": [
+        "minoxidil",
+        "finasteride",
+        "dutasteride",
+        "SULT1A1",
+        "SRD5A2",
+        "hair regrowth treatment",
+        "rosemary oil",
+        "caffeine shampoo"
+      ],
+      "research_boundary": "SULT1A1 rs9282861 is molecular enzyme context in the PGx pack, not a validated minoxidil response marker. Follicular sulfotransferase activity is a measured phenotype, not interchangeable with genotype; topical and oral studies differ. NRP2 rs3771033 finasteride interaction is exploratory. SRD5A2 variation is mechanistic context; prostate studies do not validate scalp response. No validated genotype-based response rule for rosemary or caffeine.",
+      "clinical_context": "Use history, diagnosis, clinical contraindications, treatment route, duration, tolerability and measured response to discuss therapy with a clinician. Do not start, discontinue, dose, rank or label drugs safe/unsafe from these common SNPs. Do not suggest oral minoxidil as a genotype-driven substitute.",
+      "sources": [
+        "hair_minoxidil_sult_topical_2014",
+        "hair_minoxidil_sult_topical_female_2014",
+        "hair_minoxidil_sult_oral_genetics_2021",
+        "hair_minoxidil_sult_oral_activity_2024",
+        "hair_srd5a2_function_2025",
+        "hair_finasteride_pgx_prostate_2010",
+        "hair_density_qian_2025",
+        "aad_hair_diagnosis",
+        "hair_finasteride_fda_label"
+      ],
+      "evidence_layers": [
+        {
+          "layer": "Established drug mechanism",
+          "meaning": "What a medicine is known to do biologically (for example, finasteride inhibits type II 5-alpha-reductase and lowers DHT).",
+          "genotype_use": "Not a genotype result; describes the drug, not the person."
+        },
+        {
+          "layer": "Population-level genetic association",
+          "meaning": "A variant is statistically more common in people with a trait in a studied cohort.",
+          "genotype_use": "Research context only; not a personal risk or response estimate."
+        },
+        {
+          "layer": "Molecular enzyme function",
+          "meaning": "A variant changes enzyme activity in a laboratory or cell assay (for example SULT1A1 Arg213His, SRD5A2 coding variants).",
+          "genotype_use": "Does not establish scalp enzyme activity, hormone levels or treatment response."
+        },
+        {
+          "layer": "Measured follicular enzyme activity",
+          "meaning": "Sulfotransferase activity measured in plucked hair follicles and related to minoxidil response in small cohorts.",
+          "genotype_use": "A measured phenotype, not interchangeable with a SNP result; not validated for prescribing."
+        },
+        {
+          "layer": "Validated pharmacogenomic prescribing guidance",
+          "meaning": "Guideline-grade gene-drug recommendations (for example CPIC).",
+          "genotype_use": "None exists for minoxidil, finasteride or dutasteride and any hair marker in this app."
+        },
+        {
+          "layer": "Experimental treatment-response research",
+          "meaning": "Exploratory interactions such as NRP2 rs3771033 with finasteride in UK Biobank analyses.",
+          "genotype_use": "Hypothesis-generating; never a treatment selector."
+        }
+      ],
+      "medication_safety_context": "Finasteride's FDA label lists decreased libido, erectile dysfunction and ejaculation disorder as its most common adverse reactions. Postmarketing reports include sexual dysfunction that continued after stopping, male infertility or poor semen quality, testicular pain, breast tenderness or enlargement, depression, and suicidal ideation and behavior; frequency and causality are not established. It is contraindicated in pregnancy (risk to a male fetus) and lowers PSA. These cautions apply regardless of genotype. New low mood, anxiety, thoughts of self-harm or sexual or fertility changes while taking it warrant prompt contact with the prescriber (and urgent help for thoughts of self-harm); do not start or stop it based on DNA."
+    },
+    {
+      "id": "hair_density_and_shaft_diameter",
+      "label": "Fine hair, shaft diameter and follicular density",
+      "activation_terms": [
+        "fine hair",
+        "thin hair",
+        "hair thickness",
+        "hair density",
+        "hair diameter",
+        "follicular unit",
+        "RSPO1"
+      ],
+      "research_boundary": "Shaft diameter, follicular units per area, hairs per follicular unit and total hairs per area are distinct measured traits. EDAR diameter evidence is ancestry-specific. Qian et al. report rs11940736, rs10908366 and rs3771033 hair-density associations in East Asian cohorts; RSPO1 exact allele and endpoint remain unverified in this delta.",
+      "clinical_context": "Compare baseline and serial standardized photographs and clinical measurements where appropriate. Do not infer natural shaft diameter, measured density or miniaturization from genotype.",
+      "sources": [
+        "hair_edardiameter_2008",
+        "hair_density_qian_2025",
+        "aad_hair_diagnosis"
+      ]
+    },
+    {
+      "id": "hair_greying_pigment_maintenance",
+      "label": "Hair greying and pigment maintenance",
+      "activation_terms": [
+        "grey hair",
+        "gray hair",
+        "greying",
+        "graying",
+        "premature greying",
+        "hair repigmentation",
+        "melanocyte"
+      ],
+      "research_boundary": "IRF4 rs12203592 has population pigmentation and greying research, but no validated individual onset-age or reversal prediction. Ordinary pigmentation associations are not equivalent to greying. Melanocyte stem-cell biology is mechanistic context, not a genotype-derived therapy.",
+      "clinical_context": "Consider age and family history and clinical assessment if greying is unexpectedly early or accompanied by other relevant symptoms. Do not infer oxidative stress, nutrient deficiency or recommend repigmentation products or supplements from these loci.",
+      "sources": [
+        "hair_shape_candela_2016",
+        "hair_grey_replication_2020",
+        "aad_hair_diagnosis"
+      ]
     }
   ],
   "source_ids": [
@@ -517,6 +643,23 @@
     "aad_hair_shedding_timing",
     "aad_glp1_hair_changes",
     "niddk_celiac_malabsorption",
-    "fda_biotin_lab_interference"
+    "fda_biotin_lab_interference",
+    "hair_baldness_gwas_pirastu_2017",
+    "hair_baldness_gwas_heilmann_2017",
+    "hair_baldness_li_2012",
+    "hair_baldness_liu_2016",
+    "hair_baldness_hillmer_2008",
+    "hair_baldness_prediction_2023",
+    "hair_baldness_rare_exome_2023",
+    "hair_minoxidil_sult_topical_2014",
+    "hair_minoxidil_sult_topical_female_2014",
+    "hair_minoxidil_sult_oral_genetics_2021",
+    "hair_minoxidil_sult_oral_activity_2024",
+    "hair_srd5a2_function_2025",
+    "hair_finasteride_pgx_prostate_2010",
+    "hair_pgs_001987",
+    "hair_pgs_002204",
+    "hair_pgs_003558",
+    "hair_finasteride_fda_label"
   ]
 }

@@ -48,9 +48,23 @@
   research-only context until independent replication, exact effect-allele and
   forward-strand/build verification, consumer-array coverage, and phenotype/
   population applicability are established. Do not label normal facial/body
-  hair traits as carrier findings. Consider additional density loci such as
-  rs10908366 only after independently verifying the study allele,
-  forward-strand/build mapping, and replication evidence. Female-pattern
+  hair traits as carrier findings. rs10908366 (RSPO1 region) is now an unscored
+  `research_gap` row; promote it only after Qian et al.'s effect allele and
+  density endpoint are read from the paper's tables and a second study agrees.
+  Candidates evaluated 2026-12-10 and not promoted: rs12565727 and rs2073963
+  (Li 2012 and Hagenaars agree on direction in GWAS Catalog V2, non-palindromic;
+  blocked only on verified consumer-array coverage and a dbSNP-set audit),
+  rs2180439 (20p11; r2 with rs1160312 is about 0.56 in CEU/GBR, 0.11-0.14 in
+  JPT/CHB and 0.19 in YRI per 1000 Genomes phase 3 via Ensembl, so it is
+  correlated but not redundant, and is not independent evidence: promote only
+  after a conditional analysis or a study treating them as separate signals,
+  with the strand reporting reconciled), rs2497938 (Xq12/AR-EDA2R) and
+  rs1511061 (no GWAS Catalog V2 association; Xq12), both held until
+  ploidy-aware interpretation exists (see "Ploidy-aware interpretation").
+  Evaluate the three PGS Catalog hair scores (PGS001987, PGS002204,
+  PGS003558; all GRCh37, European development sample) separately and keep
+  `PRS_MALE_PATTERN_HAIR_LOSS` unscored until overlap, calibration, harmonization,
+  licensing and independent validation exist. Female-pattern
   candidate loci from small Korean/Japanese studies (including rs2163085,
   rs7814359, and rs4793158) need independent replication, exact study-allele
   verification, build mapping, and consumer-array coverage review before any
@@ -58,6 +72,61 @@
   variants reported in a subset of CCCA cases do not currently support a
   diagnosis or score from this consumer SNP panel; do not add marker claims
   without variant-level clinical validity and array coverage evidence.
+
+## Ploidy-aware interpretation (P1; finding 2026-12-10)
+
+Finding (P0 investigation, done): the curated-marker path built each genotype as
+`allele1 + allele2` and counted effect-allele letters, so a vendor that writes a
+haploid call as a doubled letter (male X outside the pseudoautosomal regions, Y,
+mitochondrial) showed "two copies". Curated markers placed on X by dbSNP today:
+G6PD rs1050828 (risk) and rs1050829, AR rs6152, EDA2R rs1385699, FOXP3 rs3761548,
+and rs17878486. All are confirmation-required or context-dependent, so severity
+class and the risk/protective tallies were not changed by the count; the visible
+effect was a "two copies" copy count. Narrow fix shipped: a repeated letter on
+non-PAR X / Y / MT counts one copy and stays out of dosage tallies, with a note
+(`repeated_letter_ploidy_unresolved` in `report.rs`, two Rust tests). It
+understates a real female X homozygote on purpose (fail closed). The ClinVar path
+already uses an inferred chromosome pattern (`hemizygous_x`); VCF genotypes
+already keep ploidy.
+
+Still needed. Acceptance: synthetic fixtures for every row, no sex inferred from
+a single genotype, unresolved ploidy never produces dosage-dependent output.
+- Distinguish haploid single letters, vendor-duplicated haploid pairs,
+  heterozygous X calls, diploid homozygotes and no-calls.
+- Assembly-specific PAR handling for X and Y using the call's own build; the
+  parser maps vendor chromosome 25 into X and loses the PAR label.
+- X-linked clinical semantics: hemizygous males are affected for X-linked
+  recessive variants (G6PD) and heterozygous women vary (X-inactivation); add
+  per-marker hemizygosity/inheritance semantics instead of a dosage cap.
+- Mitochondrial heteroplasmy versus single-letter calls.
+- Sequencing VCF/gVCF genotype ploidy for curated markers, not just ClinVar rows.
+- Unblock rs2497938 and rs1511061 only after a second replicated study and
+  array coverage are verified.
+
+## Assay coverage and callability registry (P1)
+
+Separate scientific validity of a marker, presence on a commercial array version,
+and callability in the imported file (plus sequencing support). Build a
+versioned registry of verified, legally usable assay manifests (AncestryDNA,
+23andMe, MyHeritage, FamilyTreeDNA, Living DNA, by chip version) keyed by rsID
+and build, recording the source and date of each manifest. Acceptance: a marker
+can be scientifically valid and "not on this array" without being dropped from
+sequencing results; AGENTS.md promotion rules reference the registry instead of
+manual checks; array content is never inferred from a file's own marker list.
+Priority curation candidates once coverage is verified: rs12565727, rs2073963.
+
+## Hair-marker expansion and treatment pharmacogenomics
+
+- P1 Expand replicated hair-loss markers only through the gates above; do not
+  raise marker counts with unsupported candidates.
+- P2 Rare-variant research (EDA2R, WNT10A, HEPH, CEPT1, EIF3F) belongs in
+  sequencing support, not the array SNP pack.
+- P2 Validated polygenic scoring infrastructure (overlap, calibration,
+  harmonization, licensing, independent validation); PGS001987, PGS002204 and
+  PGS003558 stay unscored.
+- P3 Emerging hair-treatment pharmacogenomics: keep the six evidence layers in
+  `hair_treatment_response_research` separate; add a prescribing marker only when
+  guideline-grade (CPIC-type) guidance exists.
 
 ## Export follow-ups (from the clinician-handoff redesign)
 

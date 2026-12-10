@@ -8614,6 +8614,14 @@
       "description": "No study effect allele is specified for this rsID, so this research row cannot be aligned to a personal genotype or interpreted as personal risk. T was associated with higher follicular-unit density in one 2025 East Asian study. A reported finasteride interaction is research-only and not a treatment selector."
     },
     {
+      "rsid": "rs10908366",
+      "gene": "RSPO1-region",
+      "category": "skin_hair_dermatology",
+      "name": "RSPO1-region hair-density research gap",
+      "impact": "No study effect allele supplied — Hair-density association reported; allele-specific interpretation not evaluated",
+      "description": "No study effect allele is specified for this rsID, so this research row cannot be aligned to a personal genotype or interpreted as personal risk. A 2025 East Asian hair-density study reported an association near RSPO1; the exact allele, endpoint and direction are not verified here and no personal result is given."
+    },
+    {
       "rsid": "rs7853989",
       "gene": "ABO",
       "category": "blood_groups_transfusion",

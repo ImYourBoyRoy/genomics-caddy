@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Marker packs: the Hagenaars 2017 male-pattern-baldness source carried the Pirastu paper's address and notes. Both papers are now cited separately with PubMed links, and the 20p11 hair-loss marker (rs1160312) cites each for what it reports.
+- rs16891982 (SLC45A2): the explanation said forward C encodes Phe374; ClinVar and RefSeq show forward C is Leu374 (the gene is on the reverse strand). The scored allele was already correct; the text and provenance now match. rs1805007's orientation note no longer cites an unrelated FADS2 record.
+- SULT1A1 (rs9282861) and the SRD5A2 markers (rs523349, rs9282858) now say plainly that no minoxidil, finasteride or dutasteride response, dose or safety follows from them, and cite the measured-enzyme-activity studies separately from genotype.
+
+- A repeated letter on the X chromosome outside the pseudoautosomal regions, on Y, or in mitochondrial DNA (how several vendors write a single haploid copy) is no longer shown as two copies of an allele for curated markers. One copy is counted, the note says so, and the call stays out of dosage-based tallies. This affects, for example, G6PD, AR and EDA2R rows on some files.
+
+### Added
+
+- Hair guidance for pattern-loss genetics, treatment-response research, shaft diameter versus density, and greying, delivered to the AI context only when the user raises the topic. Hair-treatment and male-pattern-baldness wording (minoxidil, finasteride, dutasteride, "male pattern baldness", greying) now routes to the hair category.
+- Hair-treatment guidance now separates six kinds of evidence (drug mechanism, population association, molecular enzyme function, measured follicular enzyme activity, validated prescribing guidance, experimental response research) and states finasteride's labelled sexual, mood, fertility and pregnancy cautions independently of genotype, citing its FDA label.
+- rs10908366 (RSPO1 region, hair density) as an unscored research-gap row, and a context-only hair polygenic-score entry that never produces a score. Nineteen supporting sources were added to the registry, including three PGS Catalog scores that are recorded but not used.
+
 ## 0.2.14 — 2026-12-04
 
 ### Added

@@ -1,7 +1,7 @@
 {
   "name": "Source Registry",
-  "version": "2.18.10",
-  "last_updated": "2026-12-01",
+  "version": "2.19.1",
+  "last_updated": "2026-12-10",
   "sources": {
     "nci_br_ca_pdq": {
       "name": "NCI PDQ: BRCA1 and BRCA2 Cancer Risks and Management",
@@ -1426,12 +1426,12 @@
       "notes": "Prenatal screening and diagnostic testing are distinct choices; screening is not diagnostic and structural anomalies can occur with or without aneuploidy."
     },
     "hair_baldness_gwas_hagenaars_2017": {
-      "name": "Hagenaars et al. Genetic prediction of male pattern baldness",
-      "url": "https://www.nature.com/articles/s41467-017-01490-8",
-      "accessed": "2026-11-24",
-      "evidence_type": "Large genome-wide association study",
-      "conflict_of_interest": "Peer-reviewed population association study",
-      "notes": "A large, predominantly European-ancestry study of more than 70,000 men identified many independent male-pattern baldness loci. It demonstrates polygenicity; this app does not calculate the study score or a hair-loss PRS."
+      "name": "Hagenaars et al. Genetic prediction of male pattern baldness (2017)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28196072/",
+      "accessed": "2026-12-10",
+      "evidence_type": "GWAS and genetic prediction study",
+      "conflict_of_interest": "Publication disclosures not independently checked; consult original article.",
+      "notes": "UK Biobank analysis of 52,874 White British men (full text, Results and Methods). The paper reports 287 independent loci (Supplementary S2 Table), including 247 independent autosomal regions by LD clumping; the abstract itself says only over 52,000 men and over 250 loci. Not a clinical diagnosis or a validated consumer-array implementation."
     },
     "hair_baldness_rs1160312_2008": {
       "name": "Richards et al. Male-pattern baldness susceptibility locus at 20p11",
@@ -1880,6 +1880,166 @@
       "evidence_type": "Pharmacogene star-allele nomenclature database",
       "conflict_of_interest": "Academic pharmacogene variation resource",
       "notes": "Use current gene-specific allele definitions and variant coordinates. A single consumer-array component does not establish a star allele unless the required variants, structural variation, and phase are assessed."
+    },
+    "hair_baldness_gwas_pirastu_2017": {
+      "name": "Pirastu et al. GWAS for male-pattern baldness identifies 71 susceptibility loci explaining 38% of the risk (2017)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29146897/",
+      "accessed": "2026-12-10",
+      "evidence_type": "GWAS with independent replication",
+      "conflict_of_interest": "Publication disclosures not independently checked; consult original article.",
+      "notes": "More than 70,000 men; 71 replicated loci. Do not treat the title’s variance/risk statistic as an individual risk probability."
+    },
+    "hair_baldness_gwas_heilmann_2017": {
+      "name": "Heilmann-Heimbach et al. Meta-analysis identifies novel risk loci and yields systematic insights into the biology of male-pattern baldness (2017)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28272467/",
+      "accessed": "2026-12-10",
+      "evidence_type": "GWAS meta-analysis",
+      "conflict_of_interest": "Publication disclosures not independently checked; consult original article.",
+      "notes": "Reported 63 genome-wide significant loci in early-onset male-pattern baldness. Cohort overlap must be considered when comparing studies."
+    },
+    "hair_baldness_li_2012": {
+      "name": "Li et al. Six novel susceptibility loci for early-onset androgenetic alopecia and their unexpected association with common diseases (2012)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3364959/",
+      "accessed": "2026-12-10",
+      "evidence_type": "GWAS meta-analysis",
+      "conflict_of_interest": "Publication disclosures not independently checked; consult original article.",
+      "notes": "Lead-SNP table reports rs12565727 A/G OR 1.33 (95% CI 1.22–1.45) and rs2073963 G/T OR 1.29 (1.20–1.38), in the study allele convention."
+    },
+    "hair_baldness_liu_2016": {
+      "name": "Liu et al. Prediction of male-pattern baldness from genotypes (2016)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4867459/",
+      "accessed": "2026-12-10",
+      "evidence_type": "Association and prediction study",
+      "conflict_of_interest": "Publication disclosures not independently checked; consult original article.",
+      "notes": "2,725 German and Dutch males; 25 SNPs from 12 loci gave an AUC of 0.74 for early-onset baldness (14 SNPs) and 0.69-0.71 for later-life status; the authors state the accuracy is below a clinically desired level. Check cohort independence and exact allele coding before using any locus from it."
+    },
+    "hair_baldness_hillmer_2008": {
+      "name": "Hillmer et al. Susceptibility variants for male-pattern baldness on chromosome 20p11 (2008)",
+      "url": "https://www.nature.com/articles/ng.228",
+      "accessed": "2026-12-10",
+      "evidence_type": "GWAS and replication",
+      "conflict_of_interest": "Publication disclosures not independently checked; consult original article.",
+      "notes": "Replicated chromosome 20p11 association including rs2180439; linked markers are not independent risk factors."
+    },
+    "hair_baldness_prediction_2023": {
+      "name": "Genetic prediction of male pattern baldness based on large independent datasets (2023)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36336714/",
+      "accessed": "2026-12-10",
+      "evidence_type": "Prediction model study",
+      "conflict_of_interest": "Publication disclosures not independently checked; consult original article.",
+      "notes": "Useful for evaluating model transportability, phenotype definitions and independent evaluation; not treatment selection."
+    },
+    "hair_baldness_rare_exome_2023": {
+      "name": "Analysis of 72,469 UK Biobank exomes links rare variants to male-pattern hair loss (2023)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37737258/",
+      "accessed": "2026-12-10",
+      "evidence_type": "Exome association study",
+      "conflict_of_interest": "Publication disclosures not independently checked; consult original article.",
+      "notes": "Gene-based and single-variant analyses implicate EDA2R, WNT10A, HEPH, CEPT1 and EIF3F; a burden association does not imply that any rare variant in these genes is pathogenic or predictive."
+    },
+    "hair_minoxidil_sult_topical_2014": {
+      "name": "Novel enzymatic assay predicts minoxidil response in the treatment of androgenetic alopecia (2014)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24283387/",
+      "accessed": "2026-12-10",
+      "evidence_type": "Preliminary retrospective follicular enzyme assay",
+      "conflict_of_interest": "Publication disclosures not independently checked; consult original article.",
+      "notes": "Measured follicular sulfotransferase activity, not a consumer SNP. Predictive performance requires external validation; do not transfer to rs9282861."
+    },
+    "hair_minoxidil_sult_topical_female_2014": {
+      "name": "Sulfotransferase activity in plucked hair follicles predicts response to topical minoxidil in the treatment of female androgenetic alopecia (2014)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24773771/",
+      "accessed": "2026-12-10",
+      "evidence_type": "Follicular enzyme assay study",
+      "conflict_of_interest": "Publication disclosures not independently checked; consult original article.",
+      "notes": "Female-pattern population and topical route; measured enzyme activity is not genotype."
+    },
+    "hair_minoxidil_sult_oral_genetics_2021": {
+      "name": "Minoxidil sulfotransferase enzyme (SULT1A1) genetic variants predicts response to oral minoxidil treatment for female pattern hair loss (2021)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32567076/",
+      "accessed": "2026-12-10",
+      "evidence_type": "Exploratory pharmacogenetic study",
+      "conflict_of_interest": "Publication disclosures not independently checked; consult original article.",
+      "notes": "Oral minoxidil and female-pattern hair loss; do not extrapolate to topical treatment, men, or a specific SNP without primary variant-level verification."
+    },
+    "hair_minoxidil_sult_oral_activity_2024": {
+      "name": "Hair follicle sulfotransferase activity and effectiveness of oral minoxidil in androgenetic alopecia (2024 online)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39034734/",
+      "accessed": "2026-12-10",
+      "evidence_type": "Clinical enzyme-activity study",
+      "conflict_of_interest": "Publication disclosures not independently checked; consult original article.",
+      "notes": "Lower follicular activity was associated with higher oral minoxidil response in the studied cohort; not a genotype-based prescribing test. Do not generalize to topical therapy."
+    },
+    "hair_srd5a2_function_2025": {
+      "name": "Novel non-synonymous and synonymous gene variants of SRD5A2 in patients with 46,XY-DSD and DSD-free subjects",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0316497",
+      "accessed": "2026-12-10",
+      "evidence_type": "Functional enzyme study",
+      "conflict_of_interest": "Publication disclosures not independently checked; consult original article.",
+      "notes": "SRD5A2 variants can be investigated using enzyme kinetics; the studied phenotype is not scalp hair loss or finasteride response."
+    },
+    "hair_finasteride_pgx_prostate_2010": {
+      "name": "Finasteride metabolism and pharmacogenetics: new approaches to personalized prevention of prostate cancer (2010)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6300128/",
+      "accessed": "2026-12-10",
+      "evidence_type": "Review of mechanistic and prostate studies",
+      "conflict_of_interest": "Publication disclosures not independently checked; consult original article.",
+      "notes": "SRD5A2 enzyme and inhibitor interaction context; prostate outcomes cannot establish scalp treatment response."
+    },
+    "hair_pgs_001987": {
+      "name": "PGS Catalog PGS001987: Hair/balding pattern",
+      "url": "https://www.pgscatalog.org/score/PGS001987/",
+      "accessed": "2026-12-10",
+      "evidence_type": "Published polygenic score registry",
+      "conflict_of_interest": "Public academic catalog; score authors’ terms apply.",
+      "notes": "PGS Catalog metadata: 23,692 variants, GRCh37, penalized regression on HapMap3 variants (Prive 2022, AJHG); development sample European-ancestry only. Registry reference only; no weights imported, calibrated or validated here."
+    },
+    "hair_pgs_002204": {
+      "name": "PGS Catalog PGS002204: Hair/balding pattern",
+      "url": "https://www.pgscatalog.org/score/PGS002204/",
+      "accessed": "2026-12-10",
+      "evidence_type": "Published polygenic score registry",
+      "conflict_of_interest": "Public academic catalog; score authors’ terms apply.",
+      "notes": "PGS Catalog metadata: 593,179 variants, GRCh37, LDpred2-auto on HapMap3 variants (Prive 2022, AJHG); development sample European-ancestry only. Registry reference only; no weights imported, calibrated or validated here."
+    },
+    "hair_pgs_003558": {
+      "name": "PGS Catalog PGS003558: Hair/balding pattern",
+      "url": "https://www.pgscatalog.org/score/PGS003558/",
+      "accessed": "2026-12-10",
+      "evidence_type": "Published polygenic score registry",
+      "conflict_of_interest": "Public academic catalog; score authors’ terms apply.",
+      "notes": "PGS Catalog metadata: 979,739 variants, GRCh37, LDpred2-auto (Ding 2023, Nature); development sample European-ancestry only; performance differs by population. Registry reference only; no weights imported, calibrated or validated here."
+    },
+    "hair_mc1r_rs1805007_clinvar": {
+      "name": "NCBI ClinVar rs1805007: MC1R c.451C>T (p.Arg151Cys)",
+      "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/14312/",
+      "accessed": "2026-12-10",
+      "evidence_type": "Reference transcript and genomic allele record",
+      "conflict_of_interest": "Public NCBI database; submitter interpretations may differ.",
+      "notes": "GRCh38 NC_000016.10:g.89919709C>T; use for orientation and protein consequence, not a disease classification in this pack."
+    },
+    "hair_slc45a2_rs16891982_clinvar": {
+      "name": "NCBI ClinVar rs16891982: SLC45A2 c.1122G>C (p.Leu374Phe)",
+      "url": "https://www.ncbi.nlm.nih.gov/clinvar/RCV001519776/",
+      "accessed": "2026-12-10",
+      "evidence_type": "Reference transcript and genomic allele record",
+      "conflict_of_interest": "Public NCBI database; submitter interpretations may differ.",
+      "notes": "GRCh38 genomic C>G corresponds to transcript G>C on the reverse strand; forward C encodes Leu374, forward G encodes Phe374."
+    },
+    "hair_slc45a2_pigmentation_2008": {
+      "name": "SLC45A2: a novel malignant melanoma-associated gene (2008)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18563784/",
+      "accessed": "2026-12-10",
+      "evidence_type": "Population association study",
+      "conflict_of_interest": "Publication disclosures not independently checked; consult original article.",
+      "notes": "Transcript c.1122C>G (Phe374Leu), equivalent to genomic forward G>C, was associated with darker pigmentation in this study. No individual cancer prediction."
+    },
+    "hair_finasteride_fda_label": {
+      "name": "PROPECIA (finasteride 1 mg) prescribing information, DailyMed (Organon)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6f904709-65aa-44ce-b144-b4c8a0416e36",
+      "accessed": "2026-12-10",
+      "evidence_type": "FDA-approved drug label",
+      "conflict_of_interest": "Manufacturer-authored label reviewed and approved by the FDA.",
+      "notes": "Most common adverse reactions: decreased libido, erectile dysfunction, ejaculation disorder. Postmarketing reports (frequency and causality not established): sexual dysfunction that continued after discontinuation, male infertility or poor seminal quality, testicular pain, breast tenderness or enlargement, male breast cancer, depression, suicidal ideation and behavior. Contraindicated in pregnancy; lowers serum PSA. Independent of genotype."
     }
   }
 }

@@ -125,8 +125,16 @@ Revised design (build only when evidence exists, not as an empty scaffold):
   support; the export key `not_on_array` currently means "absent from the file", which is
   weaker than it sounds and should be renamed or explained when this lands.
 - AGENTS.md promotion rules then require that evidence field instead of a manual check.
-- Needs user approval to download the public Illumina GSA support-file manifest (large file)
-  to test the base-array lower bound for rs12565727 and rs2073963.
+- Base-array check done 2026-12-11 (user-approved download): Illumina Infinium Global
+  Screening Array-24 v3.0 `GSA-24v3-0-A1-manifest-file-csv.zip` (70,101,883 bytes, sha256
+  `35036a85eb79db22bec068ef69caba68f8ba9cdd1b1eef0e3f901b259e3b49af`, from
+  `support.illumina.com/downloads/infinium-global-screening-array-v3-0-product-files.html`,
+  GRCh37, dated 2019-08-12). Exact `Name` matches: PRESENT rs12565727 (1:11033082), rs2073963
+  (7:18877874), rs2180439 (20:21853100), rs1160312, rs1385699, rs1511061, rs2497938,
+  rs1050828, rs1805007; NOT FOUND rs6152. This is base-array content only: whether 23andMe v5
+  or any other vendor kept each probe is unconfirmed, so it does not by itself satisfy the
+  "presence on common consumer arrays" promotion rule. No marker was promoted on it. Next
+  evidence to look for: a paper or vendor document naming the rsID on a vendor platform.
 
 ## Hair-marker expansion and treatment pharmacogenomics
 

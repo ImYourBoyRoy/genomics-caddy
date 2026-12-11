@@ -96,7 +96,8 @@ SQLite sidecars, and curated marker-pack source data.
 - Ploidy: a repeated letter ("GG") on X outside the pseudoautosomal regions, Y or MT is not proof of two
   copies (vendors duplicate haploid calls). `report.rs` counts one copy there and keeps it out of dosage
   tallies; do not remove that cap until the ploidy-aware task in `TASKS.md` replaces it, and never infer
-  sex from one genotype.
+  sex from one genotype. A one-letter haploid call (`G-`) on those regions is one exact copy (also kept
+  out of dosage tallies); the same shape on an autosome or inside PAR stays a missing call.
 - When a curation handoff from another model cites a paper, resolve the PMID/title/year and check each
   quoted number against the **full text and supplementary tables**, not only the abstract: a figure
   missing from an abstract is not thereby unsupported (the 2026-12 hair delta's Hagenaars counts, 52,874

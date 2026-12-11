@@ -9,6 +9,7 @@
 - SULT1A1 (rs9282861) and the SRD5A2 markers (rs523349, rs9282858) now say plainly that no minoxidil, finasteride or dutasteride response, dose or safety follows from them, and cite the measured-enzyme-activity studies separately from genotype.
 
 - A repeated letter on the X chromosome outside the pseudoautosomal regions, on Y, or in mitochondrial DNA (how several vendors write a single haploid copy) is no longer shown as two copies of an allele for curated markers. One copy is counted, the note says so, and the call stays out of dosage-based tallies. This affects, for example, G6PD, AR and EDA2R rows on some files.
+- A single-letter haploid call (how 23andMe writes male X, Y and mitochondrial genotypes) was treated as a missing call for curated markers. It is now read as one copy on those regions only, shown as written, and kept out of dosage-based tallies. The same shape on an autosome is still a missing call.
 
 ### Added
 

@@ -73,43 +73,35 @@
   diagnosis or score from this consumer SNP panel; do not add marker claims
   without variant-level clinical validity and array coverage evidence.
 
-## Ploidy-aware interpretation (P1; finding 2026-12-10)
+## Ploidy-aware interpretation (P1; updated 2026-12-11)
 
-Finding (P0 investigation, done): the curated-marker path built each genotype as
-`allele1 + allele2` and counted effect-allele letters, so a vendor that writes a
-haploid call as a doubled letter (male X outside the pseudoautosomal regions, Y,
-mitochondrial) showed "two copies". Curated markers placed on X by dbSNP today:
-G6PD rs1050828 (risk) and rs1050829, AR rs6152, EDA2R rs1385699, FOXP3 rs3761548,
-and rs17878486. All are confirmation-required or context-dependent, so severity
-class and the risk/protective tallies were not changed by the count; the visible
-effect was a "two copies" copy count. Narrow fix shipped: a repeated letter on
-non-PAR X / Y / MT counts one copy and stays out of dosage tallies, with a note
-(`repeated_letter_ploidy_unresolved` in `report.rs`, two Rust tests). It
-understates a real female X homozygote on purpose (fail closed). The ClinVar path
-already uses an inferred chromosome pattern (`hemizygous_x`); VCF genotypes
-already keep ploidy.
+Done (2026-12-10/11, `report.rs`, covered by Rust tests with synthetic fixtures):
+- A repeated letter on non-PAR X / Y / MT counts one copy and stays out of dosage tallies
+  (`repeated_letter_ploidy_unresolved`); it understates a real female X homozygote on purpose.
+- A single-letter haploid call (23andMe male X/Y/MT, stored as `G-`) is now a real call on a
+  haploid region (`haploid_single_call`): scored as one exact copy, shown as the letter the
+  file wrote, kept out of dosage tallies, with a note that sex is not inferred. The same shape
+  on an autosome, inside PAR, or any other half call stays a missing call.
+- PAR handling is positional and assembly-specific (`X_PAR_GRCH37/38`, `is_haploid_region`), so
+  the parser mapping vendor chromosome 25 to X does not lose anything the report needs.
+- The six X-placed curated markers (G6PD rs1050828/rs1050829, AR rs6152, EDA2R rs1385699,
+  FOXP3 rs3761548, rs17878486) are all confirmation-required or context-dependent with
+  count-independent text, so no severity class or risk tally depends on X dosage today.
 
-Still needed. Acceptance: synthetic fixtures for every row, no sex inferred from
-a single genotype, unresolved ploidy never produces dosage-dependent output.
-- Distinguish haploid single letters, vendor-duplicated haploid pairs,
-  heterozygous X calls, diploid homozygotes and no-calls. Finding (2026-12-11): a
-  single-letter haploid call (23andMe male X/Y/MT, stored as `G-`) is treated as a
-  missing call by the curated-marker path (`is_missing` in `report.rs` rejects any `-`),
-  so it is never scored; `count_effect_alleles` alone would count one copy. That is
-  fail-closed, pinned by a regression test, and must be replaced by exact haploid
-  handling (use the call's own chromosome/position, strip the dash for the allele and
-  orientation checks, keep it out of dosage tallies) together with per-marker
-  hemizygous semantics, not before. Do not make the VCF importer write haploid calls
-  as `G-` until then: it would turn today's capped single copy into no data.
-- Assembly-specific PAR handling for X and Y using the call's own build; the
-  parser maps vendor chromosome 25 into X and loses the PAR label.
-- X-linked clinical semantics: hemizygous males are affected for X-linked
-  recessive variants (G6PD) and heterozygous women vary (X-inactivation); add
-  per-marker hemizygosity/inheritance semantics instead of a dosage cap.
-- Mitochondrial heteroplasmy versus single-letter calls.
-- Sequencing VCF/gVCF genotype ploidy for curated markers, not just ClinVar rows.
-- Unblock rs2497938 and rs1511061 only after a second replicated study and
-  array coverage are verified.
+Remaining, each with a trigger rather than a date:
+- Nullable `genotypes.ploidy` column (NULL = unknown so older profiles keep failing closed) so
+  a diploid female X homozygote from a VCF can count two copies instead of being capped. Needs
+  a migration beside `migrate_genotype_coordinate_schema` in `db.rs` and a re-import note. Do it
+  when a curated X-linked marker is first given dosage-dependent scoring; until then the cap
+  costs only a displayed copy count. Do not make the VCF importer write haploid calls as `G-`
+  before the column exists unless the report path handles it as above (it now does), and then
+  re-check `vcf.rs` tests.
+- Per-marker hemizygous / X-inactivation semantics (G6PD: a hemizygous male with the A- haplotype
+  is affected, not a carrier). Add a pack field and validator rule when G6PD text or severity
+  starts to depend on copy count; never infer sex from one genotype.
+- Mitochondrial heteroplasmy versus single-letter calls (no curated MT marker today).
+- Unblock rs2497938 and rs1511061 only after a second replicated study and array coverage are
+  verified (see the assay registry task).
 
 ## Assay coverage and callability registry (P1)
 

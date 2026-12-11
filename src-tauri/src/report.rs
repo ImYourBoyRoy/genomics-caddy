@@ -1682,25 +1682,12 @@ fn stable_hash(text: &str) -> String {
 const X_PAR_GRCH37: [(u64, u64); 2] = [(60_001, 2_699_520), (154_931_044, 155_260_560)];
 const X_PAR_GRCH38: [(u64, u64); 2] = [(10_001, 2_781_479), (155_701_383, 156_030_895)];
 
-/// True when a curated marker's call sits where one repeated letter does not prove two copies: X outside
-/// the pseudoautosomal regions, Y, or mitochondrial DNA. Consumer arrays write a haploid call as one letter
-/// (23andMe), a doubled letter (several vendors), or a dash pair, so "GG" there is either one copy
-/// repeated or a real homozygote, and the file does not say which. Position unknown counts as outside.
-/// This reads only the call's own chromosome and position; it never infers sex.
-fn repeated_letter_ploidy_unresolved(
-    chromosome: &str,
-    position_grch37: Option<u64>,
-    position_grch38: Option<u64>,
-    genotype: &str,
-) -> bool {
+/// True when the call's own chromosome and position are on a part of the genome where one copy is normal in
+/// someone with one such chromosome: X outside the pseudoautosomal regions, Y, or mitochondrial DNA. An unknown X
+/// position counts as outside. This reads only the call's locus; it never infers sex.
+fn is_haploid_region(chromosome: &str, position_grch37: Option<u64>, position_grch38: Option<u64>) -> bool {
     let chrom = chromosome.trim().to_ascii_uppercase();
     let chrom = chrom.strip_prefix("CHR").unwrap_or(&chrom);
-    let letters: Vec<char> = genotype.trim().to_ascii_uppercase().chars().collect();
-    let repeated =
-        letters.len() == 2 && letters[0] == letters[1] && matches!(letters[0], 'A' | 'C' | 'G' | 'T');
-    if !repeated {
-        return false;
-    }
     match chrom {
         "Y" | "24" | "MT" | "M" | "26" => true,
         "X" | "23" => {
@@ -1710,6 +1697,39 @@ fn repeated_letter_ploidy_unresolved(
             !(in_par(position_grch37, &X_PAR_GRCH37) || in_par(position_grch38, &X_PAR_GRCH38))
         }
         _ => false,
+    }
+}
+
+/// True when a curated marker's call sits where one repeated letter does not prove two copies. Consumer arrays
+/// write a haploid call as one letter (23andMe), a doubled letter (several vendors), or a dash pair, so "GG" on
+/// a haploid region is either one copy repeated or a real homozygote, and the file does not say which.
+fn repeated_letter_ploidy_unresolved(
+    chromosome: &str,
+    position_grch37: Option<u64>,
+    position_grch38: Option<u64>,
+    genotype: &str,
+) -> bool {
+    let letters: Vec<char> = genotype.trim().to_ascii_uppercase().chars().collect();
+    let repeated =
+        letters.len() == 2 && letters[0] == letters[1] && matches!(letters[0], 'A' | 'C' | 'G' | 'T');
+    repeated && is_haploid_region(chromosome, position_grch37, position_grch38)
+}
+
+/// The base of a single-letter haploid call (stored as one letter and a dash, for example `G-`), but only on a
+/// haploid region. The same shape on an autosome, in a pseudoautosomal region or on an X position inside PAR is a
+/// half no-call and stays missing, so a dash never becomes a copy by guesswork.
+fn haploid_single_call(
+    chromosome: &str,
+    position_grch37: Option<u64>,
+    position_grch38: Option<u64>,
+    genotype: &str,
+) -> Option<char> {
+    let letters: Vec<char> = genotype.trim().to_ascii_uppercase().chars().collect();
+    match letters.as_slice() {
+        [base @ ('A' | 'C' | 'G' | 'T'), '-'] if is_haploid_region(chromosome, position_grch37, position_grch38) => {
+            Some(*base)
+        }
+        _ => None,
     }
 }
 
@@ -3484,6 +3504,11 @@ where
                 .get(&m.rsid)
                 .cloned()
                 .unwrap_or_else(|| "--".to_string());
+            // A one-letter haploid call (male X, Y, MT) is a real single copy, shown as the letter the file wrote.
+            let haploid_base = locus_map
+                .get(&m.rsid)
+                .and_then(|(chromosome, grch37, grch38)| haploid_single_call(chromosome, *grch37, *grch38, &raw_call));
+            let raw_call = haploid_base.map_or(raw_call, |base| base.to_string());
             let is_missing = raw_call == "--"
                 || raw_call.contains('-')
                 || raw_call.contains('0')
@@ -3674,11 +3699,17 @@ where
                     let mut count = count_effect_alleles(&current_genotype, &eff_allele);
                     // A repeated letter on X (outside the pseudoautosomal regions), Y or MT may be one
                     // copy written twice. Count one copy and keep the call out of every dosage tally.
-                    let ploidy_unresolved = count > 1
+                    let repeated_letter = count > 1
                         && locus_map.get(&m.rsid).is_some_and(|(chromosome, grch37, grch38)| {
                             repeated_letter_ploidy_unresolved(chromosome, *grch37, *grch38, &current_genotype)
                         });
-                    if ploidy_unresolved {
+                    let ploidy_unresolved = repeated_letter || haploid_base.is_some();
+                    if haploid_base.is_some() {
+                        interpretation.push_str(
+                            " This is a single haploid call (one copy is written, as for X outside the pseudoautosomal regions, Y, or mitochondrial DNA), so it is counted once and no dosage-based score is added. The report does not infer sex from it.",
+                        );
+                    }
+                    if repeated_letter {
                         count = 1;
                         interpretation.push_str(
                             " This call repeats one letter on a chromosome where a single copy is written twice by some files (X outside the pseudoautosomal regions, Y, or mitochondrial DNA), so one copy is counted and no dosage-based score is added.",
@@ -5584,15 +5615,46 @@ mod tests {
     }
 
     #[test]
-    fn a_single_letter_haploid_call_is_no_data_for_curated_markers_until_ploidy_aware_scoring_exists() {
-        // 23andMe writes a male X call as one letter, stored as "G-". `count_effect_alleles` would count one
-        // copy, but the curated path treats any "-" as a missing call, so nothing is scored. This pins the
-        // fail-closed behaviour so the ploidy-aware task changes it deliberately (see TASKS.md).
-        assert_eq!(count_effect_alleles("G-", "G"), 1);
+    fn a_single_letter_haploid_call_is_one_exact_copy_only_on_a_haploid_region() {
+        assert_eq!(count_effect_alleles("G", "G"), 1);
+        assert_eq!(haploid_single_call("X", Some(66_000_000), None, "G-"), Some('G'));
+        assert_eq!(haploid_single_call("chrY", None, Some(5_000_000), "a-"), Some('A'));
+        assert_eq!(haploid_single_call("MT", None, None, "T-"), Some('T'));
+        // Unknown X position counts as outside the pseudoautosomal regions.
+        assert_eq!(haploid_single_call("X", None, None, "C-"), Some('C'));
+        // A dash after a letter on an autosome, or inside PAR1/PAR2, is a half no-call, never a haploid copy.
+        assert_eq!(haploid_single_call("7", Some(66_000_000), None, "G-"), None);
+        assert_eq!(haploid_single_call("X", Some(1_000_000), None, "G-"), None);
+        assert_eq!(haploid_single_call("X", None, Some(156_000_000), "G-"), None);
+        // Only a letter and a dash qualify: no-calls, zero alleles and pairs do not.
+        for call in ["--", "G0", "GG", "AG", "-G", "G", "N-"] {
+            assert_eq!(haploid_single_call("X", Some(66_000_000), None, call), None, "{call}");
+        }
+    }
+
+    #[test]
+    fn a_haploid_call_is_scored_once_without_a_dosage_tally_and_never_infers_sex() {
         let (assertion, call) = x_linked_marker_report("X", "66000000", "G", "-", EffectDirection::Risk);
+        assert_eq!(call.call_status, CallStatus::Found);
+        assert_eq!(call.user_genotype, "G");
+        assert_eq!(assertion.effect_count, Some(1));
+        assert!(assertion.interpretation.contains("single haploid call"));
+        assert!(assertion.interpretation.contains("does not infer sex"));
+
+        // A haploid call without the effect allele is a real zero, not a missing call.
+        let (reference, call) = x_linked_marker_report("X", "66000000", "A", "-", EffectDirection::Risk);
+        assert_eq!(call.call_status, CallStatus::Found);
+        assert_eq!(reference.effect_count, Some(0));
+
+        // The same shape on an autosome stays a missing call.
+        let (autosomal, call) = x_linked_marker_report("7", "66000000", "G", "-", EffectDirection::Risk);
         assert_eq!(call.call_status, CallStatus::NoData);
-        assert_eq!(assertion.effect_count, None);
-        assert_eq!(assertion.severity_class, "no_data");
+        assert_eq!(autosomal.severity_class, "no_data");
+
+        // Inside the pseudoautosomal region a half call stays missing too.
+        let (par, call) = x_linked_marker_report("X", "1000000", "G", "-", EffectDirection::Risk);
+        assert_eq!(call.call_status, CallStatus::NoData);
+        assert_eq!(par.effect_count, None);
     }
 
     #[test]

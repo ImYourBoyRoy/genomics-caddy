@@ -104,17 +104,29 @@ Remaining, each with a trigger rather than a date:
 - Unblock rs2497938 and rs1511061 only after a second replicated study and array coverage are
   verified (see the assay registry task).
 
-## Assay coverage and callability registry (P1)
+## Assay coverage and callability registry (P1; blocked on evidence, redesigned 2026-12-11)
 
 Separate scientific validity of a marker, presence on a commercial array version,
-and callability in the imported file (plus sequencing support). Build a
-versioned registry of verified, legally usable assay manifests (AncestryDNA,
-23andMe, MyHeritage, FamilyTreeDNA, Living DNA, by chip version) keyed by rsID
-and build, recording the source and date of each manifest. Acceptance: a marker
-can be scientifically valid and "not on this array" without being dropped from
-sequencing results; AGENTS.md promotion rules reference the registry instead of
-manual checks; array content is never inferred from a file's own marker list.
-Priority curation candidates once coverage is verified: rs12565727, rs2073963.
+and callability in the imported file (plus sequencing support).
+
+Blocker found 2026-12-11: no vendor publishes a per-marker content list for its consumer
+chip. 23andMe states only that v5 is built on Illumina's Global Screening Array (about
+654,000 preselected variants plus about 50,000 custom ones) and treats custom content as
+proprietary; AncestryDNA, MyHeritage, FamilyTreeDNA and Living DNA publish none that a
+search could find. A "versioned registry of vendor manifests" therefore has nothing
+legitimate to hold, and array content must never be inferred from a file's own marker list.
+
+Revised design (build only when evidence exists, not as an empty scaffold):
+- Record array presence per marker as cited evidence, not a vendor manifest: a peer-reviewed
+  paper or vendor document that genotyped the rsID on that platform, or a public Illumina
+  manifest for the base array, labelled as "base array content, vendor inclusion not
+  confirmed". Store source, date and platform version; unknown is the default.
+- Keep "valid but not on this array" separate from "no call in this file" and from sequencing
+  support; the export key `not_on_array` currently means "absent from the file", which is
+  weaker than it sounds and should be renamed or explained when this lands.
+- AGENTS.md promotion rules then require that evidence field instead of a manual check.
+- Needs user approval to download the public Illumina GSA support-file manifest (large file)
+  to test the base-array lower bound for rs12565727 and rs2073963.
 
 ## Hair-marker expansion and treatment pharmacogenomics
 

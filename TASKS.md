@@ -92,7 +92,15 @@ already keep ploidy.
 Still needed. Acceptance: synthetic fixtures for every row, no sex inferred from
 a single genotype, unresolved ploidy never produces dosage-dependent output.
 - Distinguish haploid single letters, vendor-duplicated haploid pairs,
-  heterozygous X calls, diploid homozygotes and no-calls.
+  heterozygous X calls, diploid homozygotes and no-calls. Finding (2026-12-11): a
+  single-letter haploid call (23andMe male X/Y/MT, stored as `G-`) is treated as a
+  missing call by the curated-marker path (`is_missing` in `report.rs` rejects any `-`),
+  so it is never scored; `count_effect_alleles` alone would count one copy. That is
+  fail-closed, pinned by a regression test, and must be replaced by exact haploid
+  handling (use the call's own chromosome/position, strip the dash for the allele and
+  orientation checks, keep it out of dosage tallies) together with per-marker
+  hemizygous semantics, not before. Do not make the VCF importer write haploid calls
+  as `G-` until then: it would turn today's capped single copy into no data.
 - Assembly-specific PAR handling for X and Y using the call's own build; the
   parser maps vendor chromosome 25 into X and loses the PAR label.
 - X-linked clinical semantics: hemizygous males are affected for X-linked

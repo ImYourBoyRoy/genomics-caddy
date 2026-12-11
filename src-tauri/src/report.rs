@@ -5584,6 +5584,18 @@ mod tests {
     }
 
     #[test]
+    fn a_single_letter_haploid_call_is_no_data_for_curated_markers_until_ploidy_aware_scoring_exists() {
+        // 23andMe writes a male X call as one letter, stored as "G-". `count_effect_alleles` would count one
+        // copy, but the curated path treats any "-" as a missing call, so nothing is scored. This pins the
+        // fail-closed behaviour so the ploidy-aware task changes it deliberately (see TASKS.md).
+        assert_eq!(count_effect_alleles("G-", "G"), 1);
+        let (assertion, call) = x_linked_marker_report("X", "66000000", "G", "-", EffectDirection::Risk);
+        assert_eq!(call.call_status, CallStatus::NoData);
+        assert_eq!(assertion.effect_count, None);
+        assert_eq!(assertion.severity_class, "no_data");
+    }
+
+    #[test]
     fn repeated_letter_on_non_par_x_counts_one_copy_and_never_enters_a_dosage_tally() {
         let (assertion, call) = x_linked_marker_report("X", "66000000", "G", "G", EffectDirection::Risk);
         assert_eq!(call.user_genotype, "GG");

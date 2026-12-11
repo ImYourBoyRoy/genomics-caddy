@@ -97,7 +97,10 @@ SQLite sidecars, and curated marker-pack source data.
   copies (vendors duplicate haploid calls). `report.rs` counts one copy there and keeps it out of dosage
   tallies; do not remove that cap until the ploidy-aware task in `TASKS.md` replaces it, and never infer
   sex from one genotype. A one-letter haploid call (`G-`) on those regions is one exact copy (also kept
-  out of dosage tallies); the same shape on an autosome or inside PAR stays a missing call.
+  out of dosage tallies); the same shape on an autosome or inside PAR stays a missing call. A repeated
+  letter on X follows the file-wide chromosome-pattern label in `samples.genetic_sex` (two-X pattern = two
+  copies, one-X pattern = one copy, anything else = one copy fail-closed); never use one genotype, and Y/MT
+  never take the two-copy exemption.
 - When a curation handoff from another model cites a paper, resolve the PMID/title/year and check each
   quoted number against the **full text and supplementary tables**, not only the abstract: a figure
   missing from an abstract is not thereby unsupported (the 2026-12 hair delta's Hagenaars counts, 52,874

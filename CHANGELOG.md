@@ -10,6 +10,7 @@
 
 - A repeated letter on the X chromosome outside the pseudoautosomal regions, on Y, or in mitochondrial DNA (how several vendors write a single haploid copy) is no longer shown as two copies of an allele for curated markers. One copy is counted, the note says so, and the call stays out of dosage-based tallies. This affects, for example, G6PD, AR and EDA2R rows on some files.
 - A single-letter haploid call (how 23andMe writes male X, Y and mitochondrial genotypes) was treated as a missing call for curated markers. It is now read as one copy on those regions only, shown as written, and kept out of dosage-based tallies. The same shape on an autosome is still a missing call.
+- A repeated letter on X (outside the pseudoautosomal regions) now follows the file-wide X/Y chromosome pattern the import already records: a pattern with strong X heterozygosity counts two copies, a male-like pattern counts one, and an unclear pattern still counts one. This is a chromosome-pattern reading, not a statement about sex or gender, and never rests on one genotype.
 
 ### Added
 

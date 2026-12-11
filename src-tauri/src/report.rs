@@ -1733,6 +1733,42 @@ fn haploid_single_call(
     }
 }
 
+/// What the whole file's X/Y call pattern says about how many X chromosomes the profile has. It is the
+/// conservative chromosome-pattern label the import already computes from many X and Y calls (strong X
+/// heterozygosity, robust Y calls), never one genotype, and it is used only to resolve whether a repeated
+/// letter on X is one copy or two. It makes no claim about sex, gender, anatomy or hormones.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum ChromosomePattern {
+    OneX,
+    TwoX,
+    Unresolved,
+}
+
+fn chromosome_pattern_from_label(label: &str) -> ChromosomePattern {
+    let label = label.trim().to_ascii_lowercase();
+    if label.starts_with("male-like") {
+        ChromosomePattern::OneX
+    } else if label.starts_with("female-like") {
+        ChromosomePattern::TwoX
+    } else {
+        ChromosomePattern::Unresolved
+    }
+}
+
+fn load_chromosome_pattern(conn: &Connection, sample_id: i64) -> ChromosomePattern {
+    conn.query_row("SELECT genetic_sex FROM samples WHERE id = ?1", [sample_id], |row| {
+        row.get::<_, Option<String>>(0)
+    })
+    .ok()
+    .flatten()
+    .map_or(ChromosomePattern::Unresolved, |label| chromosome_pattern_from_label(&label))
+}
+
+fn is_x_chromosome(chromosome: &str) -> bool {
+    let chrom = chromosome.trim().to_ascii_uppercase();
+    matches!(chrom.strip_prefix("CHR").unwrap_or(&chrom), "X" | "23")
+}
+
 fn count_effect_alleles(genotype: &str, effect_allele: &str) -> u8 {
     let genotype_clean = genotype.trim().to_uppercase();
     let effect_clean = effect_allele.trim().to_uppercase();
@@ -3259,6 +3295,7 @@ where
     let mut genotype_map = HashMap::new();
     // Chromosome and positions of each call, kept so chromosome-aware ploidy checks never guess.
     let mut locus_map: HashMap<String, (String, Option<u64>, Option<u64>)> = HashMap::new();
+    let chromosome_pattern = load_chromosome_pattern(conn, sample_id);
     for v in user_variants {
         let clean_allele1 = if v.allele1.is_empty() {
             "-".to_string()
@@ -3699,17 +3736,30 @@ where
                     let mut count = count_effect_alleles(&current_genotype, &eff_allele);
                     // A repeated letter on X (outside the pseudoautosomal regions), Y or MT may be one
                     // copy written twice. Count one copy and keep the call out of every dosage tally.
-                    let repeated_letter = count > 1
+                    let repeated_on_haploid_region = count > 1
                         && locus_map.get(&m.rsid).is_some_and(|(chromosome, grch37, grch38)| {
                             repeated_letter_ploidy_unresolved(chromosome, *grch37, *grch38, &current_genotype)
                         });
+                    let on_x = locus_map.get(&m.rsid).is_some_and(|(chromosome, _, _)| is_x_chromosome(chromosome));
+                    // A file whose X calls show strong heterozygosity has two X chromosomes, so a repeated letter
+                    // on X is a real homozygote and counts two. Y and MT never get this exemption.
+                    let two_x_homozygote =
+                        repeated_on_haploid_region && on_x && chromosome_pattern == ChromosomePattern::TwoX;
+                    let repeated_letter = repeated_on_haploid_region && !two_x_homozygote;
+                    let one_x_pattern =
+                        repeated_letter && on_x && chromosome_pattern == ChromosomePattern::OneX;
                     let ploidy_unresolved = repeated_letter || haploid_base.is_some();
                     if haploid_base.is_some() {
                         interpretation.push_str(
                             " This is a single haploid call (one copy is written, as for X outside the pseudoautosomal regions, Y, or mitochondrial DNA), so it is counted once and no dosage-based score is added. The report does not infer sex from it.",
                         );
                     }
-                    if repeated_letter {
+                    if one_x_pattern {
+                        count = 1;
+                        interpretation.push_str(
+                            " This call repeats one letter on X outside the pseudoautosomal regions, and the X and Y calls across this file show one X chromosome, so it is read as one copy and no dosage-based score is added. This is a chromosome-pattern reading, not a statement about sex or gender.",
+                        );
+                    } else if repeated_letter {
                         count = 1;
                         interpretation.push_str(
                             " This call repeats one letter on a chromosome where a single copy is written twice by some files (X outside the pseudoautosomal regions, Y, or mitochondrial DNA), so one copy is counted and no dosage-based score is added.",
@@ -5537,8 +5587,20 @@ mod tests {
         allele2: &str,
         direction: EffectDirection,
     ) -> (VariantCategoryLink, UserCall) {
+        x_linked_marker_report_with_pattern(chromosome, position, allele1, allele2, direction, "Unknown")
+    }
+
+    fn x_linked_marker_report_with_pattern(
+        chromosome: &str,
+        position: &str,
+        allele1: &str,
+        allele2: &str,
+        direction: EffectDirection,
+        chromosome_label: &str,
+    ) -> (VariantCategoryLink, UserCall) {
         let conn = setup_test_db();
         let sample_id = 1;
+        conn.execute("UPDATE samples SET genetic_sex = ?1 WHERE id = 1", [chromosome_label]).unwrap();
         conn.execute(
             "INSERT INTO genotypes (sample_id, rsid, chromosome, position_grch37, position_grch38, allele1, allele2)
              VALUES (?, ?, ?, ?, ?, ?, ?)",
@@ -5676,6 +5738,70 @@ mod tests {
         let (het, _) = x_linked_marker_report("X", "66000000", "A", "G", EffectDirection::Risk);
         assert_eq!(het.effect_count, Some(1));
         assert!(!het.interpretation.contains("one copy is counted"));
+    }
+
+    #[test]
+    fn chromosome_pattern_labels_map_conservatively() {
+        assert_eq!(
+            chromosome_pattern_from_label("Male-like (XY chromosome pattern; robust Y calls)"),
+            ChromosomePattern::OneX
+        );
+        assert_eq!(
+            chromosome_pattern_from_label("Female-like (XX chromosome pattern; no Y calls observed)"),
+            ChromosomePattern::TwoX
+        );
+        for label in [
+            "Unknown (sex-chromosome coverage not observed)",
+            "Uncertain (limited sex-chromosome calls)",
+            "Inconclusive (mixed X/Y chromosome calls; not a mosaicism/chimerism diagnosis)",
+            "",
+            "male",
+        ] {
+            assert_eq!(chromosome_pattern_from_label(label), ChromosomePattern::Unresolved, "{label}");
+        }
+    }
+
+    #[test]
+    fn a_repeated_letter_on_x_follows_the_files_chromosome_pattern_and_never_a_single_genotype() {
+        let male = "Male-like (XY chromosome pattern; robust Y calls)";
+        let female = "Female-like (XX chromosome pattern; no Y calls observed)";
+
+        // Two X chromosomes: a repeated letter is a real homozygote and counts two.
+        let (two_x, _) =
+            x_linked_marker_report_with_pattern("X", "66000000", "G", "G", EffectDirection::Risk, female);
+        assert_eq!(two_x.effect_count, Some(2));
+        assert!(!two_x.interpretation.contains("one copy"));
+
+        // One X chromosome: the same letters are one copy, with a pattern note and no sex claim.
+        let (one_x, _) =
+            x_linked_marker_report_with_pattern("X", "66000000", "G", "G", EffectDirection::Risk, male);
+        assert_eq!(one_x.effect_count, Some(1));
+        assert!(one_x.interpretation.contains("show one X chromosome"));
+        assert!(one_x.interpretation.contains("not a statement about sex or gender"));
+
+        // No usable pattern (the label default, uncertain or inconclusive): fail closed to one copy.
+        let (unknown, _) = x_linked_marker_report("X", "66000000", "G", "G", EffectDirection::Risk);
+        assert_eq!(unknown.effect_count, Some(1));
+        assert!(unknown.interpretation.contains("one copy is counted"));
+
+        // A heterozygous call is untouched by the pattern.
+        let (het, _) =
+            x_linked_marker_report_with_pattern("X", "66000000", "A", "G", EffectDirection::Risk, male);
+        assert_eq!(het.effect_count, Some(1));
+        assert!(!het.interpretation.contains("one copy is counted"));
+
+        // Y and mitochondrial calls never take the two-X exemption, even in a file labelled two-X.
+        for chromosome in ["Y", "MT"] {
+            let (capped, _) = x_linked_marker_report_with_pattern(
+                chromosome,
+                "66000000",
+                "G",
+                "G",
+                EffectDirection::Risk,
+                female,
+            );
+            assert_eq!(capped.effect_count, Some(1), "{chromosome}");
+        }
     }
 
     #[test]

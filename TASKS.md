@@ -89,13 +89,14 @@ Done (2026-12-10/11, `report.rs`, covered by Rust tests with synthetic fixtures)
   count-independent text, so no severity class or risk tally depends on X dosage today.
 
 Remaining, each with a trigger rather than a date:
-- Nullable `genotypes.ploidy` column (NULL = unknown so older profiles keep failing closed) so
-  a diploid female X homozygote from a VCF can count two copies instead of being capped. Needs
-  a migration beside `migrate_genotype_coordinate_schema` in `db.rs` and a re-import note. Do it
-  when a curated X-linked marker is first given dosage-dependent scoring; until then the cap
-  costs only a displayed copy count. Do not make the VCF importer write haploid calls as `G-`
-  before the column exists unless the report path handles it as above (it now does), and then
-  re-check `vcf.rs` tests.
+- Replaced the planned `genotypes.ploidy` column (2026-12-11): a VCF diploid call on non-PAR X is not
+  proof of two copies either (callers that are not ploidy-aware, such as default GATK, write male X
+  as diploid), so a stored ploidy would not make it exact. Instead the report reads the file-wide
+  chromosome-pattern label the import already stores (`samples.genetic_sex`, strong X
+  heterozygosity or robust Y calls, never one genotype): two-X pattern counts a repeated X letter as
+  two copies, one-X pattern as one copy (still out of dosage tallies), anything else fails closed
+  to one copy. Y and MT never take the exemption. Revisit a ploidy column only if a caller-declared
+  ploidy becomes trustworthy.
 - Per-marker hemizygous / X-inactivation semantics (G6PD: a hemizygous male with the A- haplotype
   is affected, not a carrier). Add a pack field and validator rule when G6PD text or severity
   starts to depend on copy count; never infer sex from one genotype.

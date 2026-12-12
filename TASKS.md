@@ -72,6 +72,18 @@
   variants reported in a subset of CCCA cases do not currently support a
   diagnosis or score from this consumer SNP panel; do not add marker claims
   without variant-level clinical validity and array coverage evidence.
+  Evidence check 2026-12-11 (see the assay coverage section for the audit): confirmed in
+  Li 2012 (PLoS Genet, open text): rs12565727 effect allele A, OR 1.33 (1.22-1.45), p 9.07e-11,
+  rs2073963 effect allele G, OR 1.29 (1.20-1.38), p 1.08e-12, meta-analysis of 3,891 cases and
+  8,915 controls; rs2497938 T, OR 2.20. Not found in Li's text: rs1511061 (a reported Li OR of
+  2.38 is unverified). The replication cohort numbers attributed to Liu 2016 (Rotterdam,
+  Erasmus Rucphen; rs2073963 significant in only one) are unverified until Table 1 is read.
+  Korean GWAS (Life 2024): the three female-pattern ORs and p values match, but it has a single
+  Jeju clinic cohort and no independent replication (the paper says validation is needed), and
+  it labels rs4793158's gene inconsistently. Keep rs2163085, rs7814359 and rs4793158 research
+  only. Qian 2025: the abstract confirms rs10908366 near RSPO1 for hair density; whether the
+  endpoint is hairs per follicular unit or follicular-unit density is unconfirmed (paywalled).
+  rs2180439 vs rs1160312: no conditional analysis found. Do not add their odds ratios.
 
 ## Ploidy-aware interpretation (P1; updated 2026-12-11)
 
@@ -135,6 +147,73 @@ Revised design (build only when evidence exists, not as an empty scaffold):
   or any other vendor kept each probe is unconfirmed, so it does not by itself satisfy the
   "presence on common consumer arrays" promotion rule. No marker was promoted on it. Next
   evidence to look for: a paper or vendor document naming the rsID on a vendor platform.
+- External research audit received 2026-12-11 (ChatGPT deep research; 112-row marker by
+  platform table). Treat it as leads. What was checked against the primary documents the same
+  day, and what was not:
+  - Confirmed from the FDA De Novo summary DEN160026 (read locally as text): it names the G6PD
+    Val68Met variant as rs1050828, says the test runs on the BeadChip v4 assay (Illumina
+    HumanOmniExpress-24 format, more than 500,000 markers), and lists rs138687036 as a
+    potentially interfering variant that was not tested. That is the only DIRECT row: rs1050828
+    on 23andMe v4. It proves assay presence for the regulated report, not export inclusion.
+  - Confirmed from the 23andMe v5 package insert: it reports the G6PD V68M and S188F variants
+    and says the test does not include N126D (rs1050829, which the pgx pack carries). It does
+    not print rsIDs, so v5 stays BASE_ARRAY_ONLY. Consider noting in the rs1050829 card that
+    23andMe does not report N126D.
+  - Confirmed from the 23andMe supplement (Revision 1.1): v3 is OmniExpress-based, v4 is a fully
+    custom array of about 570,000 variants, v5 is GSA-based (about 654,000 preselected plus
+    about 50,000 custom). So v4 and v5 are different designs and GSA results apply to v5 only.
+  - NOT confirmed (rows left as leads): MyHeritage and FamilyTreeDNA "historical GSA" links,
+    AncestryDNA v2 chip identity, the MyHeritage move to sequencing (Oct 2025) and FamilyTreeDNA
+    ending Family Finder arrays (Mar 2026), and every NOT_FOUND row (those mean "no evidence
+    found", not "absent"). Do not copy BASE_ARRAY_ONLY onto those vendors.
+  - Not reachable by automated fetch (reCAPTCHA or login walls): Liu 2016 (PMC4867459), the 23andMe
+    and other vendor support pages, and Qian 2025 Table 1 (paywalled). Read these in a browser.
+  - Still no per-marker vendor list exists, so no marker meets "present on common consumer
+    arrays". Nothing promoted.
+- Evidence delta 2026-12-12 (reviewer follow-up via ChatGPT using alternative copies). Status
+  labels: LOCAL = read by this project from the source on the date shown; EXTERNAL = reported by
+  another AI from a copy this project could not open, pending local artifact inspection. No
+  CAPTCHA or access wall was bypassed.
+  - LOCAL 2026-12-12: MyHeritage's WGS help article (myheritage.com/help/en/articles/12852457)
+    says the previous "GSA chip" examined about 700,000 markers and that from January 2026 all
+    new samples use whole-genome sequencing (Ultima Genomics). So MyHeritage historical = GSA
+    family, current = WGS; a file's source technology depends on the kit date.
+  - LOCAL 2026-12-12: the MyHeritage raw-data help article describes a tab-delimited file with
+    rsID, chromosome, position and two allele columns (indels I/D). It says nothing about
+    no-call notation or X, Y or MT haploid calls.
+  - EXTERNAL (403 to automated fetch, read in a browser): FamilyTreeDNA NGS FAQ (customized
+    GSA array, targeted NGS from 2026-03-02); FamilyTreeDNA Family Finder download page (doubled
+    letters in the Y file are single alleles; says nothing established about male X); 23andMe
+    "How 23andMe Reports Genotypes" (single allele for MT and most male X/Y); Living DNA raw
+    data page; AncestryDNA download page. Record array family, exact revision, reference
+    manifest membership, vendor marker presence and raw-export presence as separate fields;
+    never infer one from another. Do not make a vendor's Y-file convention a rule for X.
+  - EXTERNAL: Liu 2016 Table 1 (GRCh37.p13; Rotterdam N=1,161 and Erasmus Rucphen N=567
+    independent of discovery, Bonn N=997 overlaps). rs12565727 A: RS OR 1.35 p 2.71e-4, ERF
+    OR 1.64 p 1.37e-3; rs2073963 G: RS OR 1.15 p 0.703, ERF OR 1.50 p 9.63e-4; rs1511061 T: RS
+    OR 2.68, ERF OR 2.85; rs2497938 T: RS OR 2.73, ERF OR 2.35. Also: rs6152 loses significance
+    after conditioning on rs1511061, and rs1511061/rs2497938 are in high LD. Consequence to
+    enforce when these are ever scored: never add rs1511061, rs2497938 and rs6152 as
+    independent contributions. The
+    rs2073963 Rotterdam result is not significant, so replication is one cohort for that SNP.
+  - EXTERNAL: Qian 2025 Table 1 (advance-access page 5): rs10908366 T>C, endpoint hairs per
+    follicular unit, beta +0.03 p 4.17e-9 (TZL 8.01e-6, NSPT 1.77e-4), N=5,735 East Asian; build
+    and strand unresolved, no second publication. Keep it a hair-morphology candidate, not an
+    androgenetic alopecia marker.
+  - 23andMe v5 insert excludes N126D from its named G6PD report only; that does not show
+    rs1050829 is absent from the array or raw data. Do not read report exclusion as raw absence.
+  - PGS: when recording performance, keep the Catalog's original metric (partial correlation
+    for PGS001987 and PGS002204, partial R2 for PGS003558) with confidence intervals and the
+    PPM/PSS ids, not derived percentages.
+  - LOCAL 2026-12-12: Turkish severe male-pattern baldness model (Genes 2026, 17(10):1200,
+    DOI 10.3390/genes17101200): 144 unrelated men aged 50+, SNaPshot panel of 23 SNPs, nine-SNP
+    model held-out AUC 0.777 (training 0.879, 5-fold CV 0.786, CI 0.696-0.868), only rs7349332
+    (WNT10A) significant per the abstract. Same-cohort split, exploratory; not array coverage
+    or external validation of any PGS. Whether it names rs12565727, rs2073963, rs2180439,
+    rs2497938 and rs1385699 is reported by the reviewer but unchecked here.
+  - Idea (not approved, not started): a shared `research/evidence/` registry (source ids, hashes,
+    extracted numbers with table locations) so agents stop re-fetching the same papers. Needs
+    the user's go-ahead before any scaffold, and must keep private data and PGS weights out.
 
 ## Hair-marker expansion and treatment pharmacogenomics
 
@@ -142,6 +221,12 @@ Revised design (build only when evidence exists, not as an empty scaffold):
   raise marker counts with unsupported candidates.
 - P2 Rare-variant research (EDA2R, WNT10A, HEPH, CEPT1, EIF3F) belongs in
   sequencing support, not the array SNP pack.
+- PGS Catalog metadata checked 2026-12-11 (REST records, no scoring files downloaded):
+  PGS001987 (23,692 variants), PGS002204 (593,179) and PGS003558 (979,739) are GRCh37
+  UK Biobank European models of "Hair/balding pattern"; the record license reads: use "in
+  accordance with any licensing restrictions set by the authors", plus the EBI terms. Treat
+  redistribution as not cleared: do not bundle weights in packs or releases. No AUC is in the
+  records; ChatGPT's per-ancestry partial R2 table is unverified.
 - P2 Validated polygenic scoring infrastructure (overlap, calibration,
   harmonization, licensing, independent validation); PGS001987, PGS002204 and
   PGS003558 stay unscored.

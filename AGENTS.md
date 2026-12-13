@@ -431,14 +431,21 @@ SQLite sidecars, and curated marker-pack source data.
 
 ## Research evidence registry
 
-- `research/evidence/*.jsonl` (sources, claims, retrievals) is the shared record of
+- `research/evidence/*.jsonl` (sources, claims, retrievals, history) is the shared record of
   externally sourced facts used to promote markers, scores or format rules. See
   `research/README.md`. Another model's summary is never evidence: record it as
   `verification: "external"` until a claim is read from the source and marked `local`
-  with a date, locator and verifier.
-- Retrieved artifacts go in `research/artifacts/` (git-ignored). Never commit full-text
-  articles, vendor pages, manifests or score weights; the bundle command withholds
-  artifacts unless the source terms say `redistributable: "yes"`.
+  with a date, locator and verifier. Link each claim to its `retrieval_ids`; every
+  verification change appends a row to `history.jsonl` (append-only: never edit or delete
+  earlier rows; `check` compares against the committed copy).
+- Retrieved artifacts go in `research/artifacts/` (git-ignored, immutable once stored: do not
+  re-fetch or overwrite them without need). Never commit full-text articles, vendor pages,
+  manifests, score weights, or any research ZIP. Source terms keep three questions apart:
+  `local_research`, `external_ai_review` and `redistributable`. `bundle --mode private`
+  includes every artifact retained lawfully for internal research (unknown public terms do
+  not exclude it) and refuses a destination that is not git-ignored; `--mode public` keeps
+  only `redistributable: "yes"`. Check `external_ai_review` before uploading a private bundle
+  to any third-party AI service.
 - No genotype, sample or profile data in the registry (the checker rejects those keys).
 - Fetch politely: honest user agent, robots.txt respected, rate limited. Stop at any
   CAPTCHA, challenge page, login or paywall; do not solve or evade them. Prefer official

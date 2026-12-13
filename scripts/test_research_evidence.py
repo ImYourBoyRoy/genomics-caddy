@@ -51,10 +51,25 @@ class RegistryTests(unittest.TestCase):
         registry.EVIDENCE = self._root
         self.tmp.cleanup()
 
-    def make(self, sources=None, claims=None, retrievals=None) -> None:
+    def make(self, sources=None, claims=None, retrievals=None, history=None) -> None:
+        claims = claims if claims is not None else [CLAIM]
         write_rows(self.base, "sources", sources if sources is not None else [SOURCE])
-        write_rows(self.base, "claims", claims if claims is not None else [CLAIM])
+        write_rows(self.base, "claims", claims)
         write_rows(self.base, "retrievals", retrievals or [])
+        if history is None:
+            history = [
+                {
+                    "id": f"H-{claim['id']}",
+                    "claim": claim["id"],
+                    "date": "2026-12-13",
+                    "event": "recorded",
+                    "actor": "test",
+                    "verification_after": claim["verification"],
+                }
+                for claim in claims
+                if claim.get("id")
+            ]
+        write_rows(self.base, "history", history)
 
     def test_valid_registry_passes(self) -> None:
         self.make()
@@ -118,13 +133,98 @@ class RegistryTests(unittest.TestCase):
         ]
         self.make(sources=sources, retrievals=receipts)
         destination = self.base / "out" / "bundle.zip"
-        skipped = registry.bundle(destination, self.base)
-        self.assertEqual(skipped, ["RS2"])
+        withheld = registry.bundle(destination, self.base, mode="public")
+        self.assertEqual([item["retrieval"] for item in withheld], ["RS2"])
+        self.assertIn("redistribution", withheld[0]["reason"])
         with zipfile.ZipFile(destination) as archive:
             names = set(archive.namelist())
             self.assertIn("artifacts/S1.bin", names)
             self.assertNotIn("artifacts/S2.bin", names)
             self.assertIn("SHA256SUMS", names)
+
+    def _artifacts(self, answers: dict[str, str | None]) -> None:
+        sources, receipts = [], []
+        for sid, local in answers.items():
+            data = sid.encode()
+            artifact = self.base / "research" / "artifacts" / f"{sid}.bin"
+            artifact.parent.mkdir(parents=True, exist_ok=True)
+            artifact.write_bytes(data)
+            terms = {"readable": True, "redistributable": "unknown", "external_ai_review": "unknown"}
+            if local:
+                terms["local_research"] = local
+            sources.append(dict(SOURCE, id=sid, terms=terms))
+            receipts.append(
+                {
+                    "id": f"R{sid}",
+                    "source": sid,
+                    "method": "http",
+                    "requested_url": "https://example.org/p",
+                    "retrieved_at": "2026-12-13",
+                    "content_check": "ok_full_text",
+                    "sha256": hashlib.sha256(data).hexdigest(),
+                    "stored_at": f"research/artifacts/{sid}.bin",
+                }
+            )
+        receipts.append(
+            {
+                "id": "RBLOCKED",
+                "source": "A",
+                "method": "http",
+                "requested_url": "https://example.org/x",
+                "retrieved_at": "2026-12-13",
+                "content_check": "error_status",
+                "stored_at": "not retained",
+            }
+        )
+        self.make(sources=sources, claims=[dict(CLAIM, source="A")], retrievals=receipts)
+
+    def test_private_mode_keeps_unknown_public_terms_but_honours_prohibition(self) -> None:
+        self._artifacts({"A": None, "B": "no", "C": "yes"})
+        destination = self.base / "out" / "private.zip"
+        withheld = registry.bundle(destination, self.base, mode="private")
+        reasons = {item["retrieval"]: item["reason"] for item in withheld}
+        self.assertEqual(set(reasons), {"RB", "RBLOCKED"})
+        self.assertIn("prohibit", reasons["RB"])
+        self.assertIn("no artifact retained", reasons["RBLOCKED"])
+        with zipfile.ZipFile(destination) as archive:
+            manifest = json.loads(archive.read("manifest.json"))
+            self.assertEqual(manifest["mode"], "private")
+            self.assertEqual(manifest["artifacts_included"], ["artifacts/A.bin", "artifacts/C.bin"])
+            self.assertEqual(manifest["artifacts_index"][0]["external_ai_review"], "unknown")
+            self.assertIn("notice", manifest)
+
+    def test_public_mode_is_conservative_for_unknown_terms(self) -> None:
+        self._artifacts({"A": None})
+        withheld = registry.bundle(self.base / "out" / "public.zip", self.base, mode="public")
+        self.assertEqual({item["retrieval"] for item in withheld}, {"RA", "RBLOCKED"})
+
+    def test_claim_retrieval_links_are_validated(self) -> None:
+        self.make(claims=[dict(CLAIM, retrieval_ids=["R-NOPE"])])
+        errors, _ = registry.check(self.base)
+        self.assertTrue(any("unknown retrieval" in e for e in errors))
+
+    def test_history_must_exist_and_agree_with_claim(self) -> None:
+        self.make(history=[])
+        errors, _ = registry.check(self.base)
+        self.assertTrue(any("no history entries" in e for e in errors))
+        bad = [{"id": "H1", "claim": "C1", "date": "2026-12-13", "event": "recorded", "actor": "t", "verification_after": "external"}]
+        self.make(history=bad)
+        errors, _ = registry.check(self.base)
+        self.assertTrue(any("differs from verification" in e for e in errors))
+
+    def test_history_edits_are_detected_against_commit(self) -> None:
+        import subprocess
+
+        self.make()
+        subprocess.run(["git", "init", "-q"], cwd=self.base, check=True)
+        subprocess.run(["git", "add", "-A"], cwd=self.base, check=True)
+        subprocess.run(
+            ["git", "-c", "user.name=t", "-c", "user.email=t@example.org", "commit", "-qm", "x"], cwd=self.base, check=True
+        )
+        self.assertEqual(registry.history_not_rewritten("HEAD", self.base), [])
+        path = self.base / "research" / "evidence" / "history.jsonl"
+        path.write_text(path.read_text().replace("recorded", "verified"), encoding="utf-8")
+        self.assertTrue(registry.history_not_rewritten("HEAD", self.base))
 
 
 if __name__ == "__main__":

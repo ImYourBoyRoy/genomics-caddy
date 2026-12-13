@@ -5,12 +5,19 @@ The registry lives in research/evidence/*.jsonl:
   sources.jsonl     what a document is, its identifiers and its redistribution terms
   claims.jsonl      one extracted fact per line, where it came from, how it was verified
   retrievals.jsonl  receipts for each fetch (method, status, hash, content check)
+  history.jsonl     append-only log of verification events per claim
 
 Retrieved artifacts live in research/artifacts/ (git-ignored, never committed).
 
+Source terms keep three questions apart (see research/README.md):
+  terms.local_research      may we keep the file for private internal verification?
+  terms.external_ai_review  may it be uploaded to a third-party AI service for review?
+  terms.redistributable     may it be published or shipped to others?
+
 Usage:
   python3 scripts/research_evidence.py check
-  python3 scripts/research_evidence.py bundle research/evidence_bundle.zip
+  python3 scripts/research_evidence.py bundle research/evidence_bundle_private.zip --mode private
+  python3 scripts/research_evidence.py bundle research/evidence_bundle.zip --mode public
 
 This tool reads only the registry and local artifacts. It never contacts the
 network and never reads genotype or sample files.
@@ -22,6 +29,7 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 import sys
 import zipfile
 from pathlib import Path
@@ -32,6 +40,9 @@ EVIDENCE = ROOT / "research" / "evidence"
 
 SOURCE_KINDS = {"paper", "regulatory", "vendor_doc", "database", "manifest"}
 REDISTRIBUTABLE = {"yes", "no", "unknown"}
+TERM_ANSWERS = {"yes", "no", "unknown"}
+BUNDLE_MODES = {"private", "public"}
+HISTORY_EVENTS = {"recorded", "verified", "corrected", "downgraded", "independent_review", "superseded"}
 VERIFICATION = {"local", "external", "unverified", "contradicted"}
 METHODS = {"http", "api", "toolkit_browser", "chrome_browser", "agent_fetch", "manual_user"}
 CONTENT_CHECKS = {
@@ -128,6 +139,9 @@ def check(root: Path = ROOT) -> tuple[list[str], dict[str, int]]:
         terms = row.get("terms") or {}
         if terms.get("redistributable") not in REDISTRIBUTABLE:
             errors.append(f"{where}: terms.redistributable must be one of {sorted(REDISTRIBUTABLE)}")
+        for key in ("local_research", "external_ai_review"):
+            if key in terms and terms[key] not in TERM_ANSWERS:
+                errors.append(f"{where}: terms.{key} must be one of {sorted(TERM_ANSWERS)}")
 
     for row in claims:
         where = f"claim {row.get('id')}"
@@ -163,41 +177,153 @@ def check(root: Path = ROOT) -> tuple[list[str], dict[str, int]]:
         elif stored and stored not in ("none", "not retained"):
             errors.append(f"{where}: stored_at must be under research/artifacts/, 'none' or 'not retained'")
 
-    counts = {"sources": len(sources), "claims": len(claims), "retrievals": len(retrievals)}
+    retrieval_source = {row["id"]: row.get("source") for row in retrievals if row.get("id")}
+    for row in claims:
+        where = f"claim {row.get('id')}"
+        for rid in row.get("retrieval_ids", []):
+            if rid not in retrieval_source:
+                errors.append(f"{where}: unknown retrieval '{rid}'")
+            elif retrieval_source[rid] != row.get("source") and rid not in row.get("cross_source_retrieval_ids", []):
+                errors.append(f"{where}: retrieval {rid} belongs to source {retrieval_source[rid]}, not {row.get('source')}")
+
+    history = load("history")
+    errors.extend(check_history(claims, history))
+
+    counts = {"sources": len(sources), "claims": len(claims), "retrievals": len(retrievals), "history": len(history)}
     for level in sorted(VERIFICATION):
         counts[f"claims_{level}"] = sum(1 for row in claims if row.get("verification") == level)
     return errors, counts
 
 
-def bundle(destination: Path, root: Path = ROOT) -> list[str]:
-    """Write a portable bundle. Artifacts are included only when the source terms allow it."""
+def check_history(claims: list[dict[str, Any]], history: list[dict[str, Any]]) -> list[str]:
+    """Every claim needs a history; the last event must agree with the claim's current verification."""
+    errors: list[str] = []
+    claim_ids = {row["id"] for row in claims if row.get("id")}
+    by_claim: dict[str, list[dict[str, Any]]] = {}
+    seen: set[str] = set()
+    for row in history:
+        where = f"history {row.get('id')}"
+        require(row, ["id", "claim", "date", "event", "actor"], where, errors)
+        if row.get("id") in seen:
+            errors.append(f"{where}: duplicate id")
+        seen.add(row.get("id"))
+        if row.get("claim") not in claim_ids:
+            errors.append(f"{where}: unknown claim '{row.get('claim')}'")
+        if row.get("event") not in HISTORY_EVENTS:
+            errors.append(f"{where}: event must be one of {sorted(HISTORY_EVENTS)}")
+        if row.get("date") and not DATE.match(str(row["date"])):
+            errors.append(f"{where}: date must be YYYY-MM-DD")
+        if row.get("verification_after") is not None and row["verification_after"] not in VERIFICATION:
+            errors.append(f"{where}: verification_after must be one of {sorted(VERIFICATION)}")
+        by_claim.setdefault(str(row.get("claim")), []).append(row)
+    current = {row["id"]: row.get("verification") for row in claims if row.get("id")}
+    for claim_id in sorted(claim_ids):
+        rows = by_claim.get(claim_id)
+        if not rows:
+            errors.append(f"claim {claim_id}: no history entries")
+            continue
+        dates = [str(r.get("date")) for r in rows]
+        if dates != sorted(dates):
+            errors.append(f"claim {claim_id}: history dates must not go backwards")
+        levels = [r["verification_after"] for r in rows if r.get("verification_after")]
+        if not levels or levels[-1] != current[claim_id]:
+            errors.append(f"claim {claim_id}: last history level {levels[-1:] or None} differs from verification '{current[claim_id]}'")
+    return errors
+
+
+def history_not_rewritten(ref: str = "HEAD", root: Path = ROOT) -> list[str]:
+    """History is append-only: the committed copy at `ref` must be a prefix of the working copy."""
+    relative = "research/evidence/history.jsonl"
+    try:
+        committed = subprocess.run(
+            ["git", "show", f"{ref}:{relative}"], cwd=root, capture_output=True, text=True, check=False
+        )
+    except OSError:
+        return []
+    if committed.returncode != 0:
+        return []  # not tracked yet (first commit) or git unavailable
+    old = [line for line in committed.stdout.splitlines() if line.strip()]
+    path = root / relative
+    new = [line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()] if path.exists() else []
+    if new[: len(old)] != old:
+        return [f"history.jsonl: committed entries at {ref} were edited or removed (history is append-only)"]
+    return []
+
+
+def bundle(destination: Path, root: Path = ROOT, mode: str = "public") -> list[dict[str, str]]:
+    """Write a portable bundle and return the withheld artifacts with the reason for each.
+
+    public:  only artifacts whose source has terms.redistributable == "yes".
+    private: every artifact that was lawfully retrieved and is on disk, unless its source
+             says terms.local_research == "no". Unknown public terms do not exclude a file
+             from private research. Each manifest entry carries the external-AI-review answer.
+    """
+    if mode not in BUNDLE_MODES:
+        raise ValueError(f"mode must be one of {sorted(BUNDLE_MODES)}")
     errors, counts = check(root)
     if errors:
         raise ValueError("registry does not validate; fix errors before bundling:\n" + "\n".join(errors))
     sources = {row["id"]: row for row in load("sources")}
     included: dict[str, bytes] = {}
-    skipped: list[str] = []
+    index: list[dict[str, Any]] = []
+    withheld: list[dict[str, str]] = []
     for row in load("retrievals"):
         stored = row.get("stored_at") or ""
+        terms = sources[row["source"]].get("terms", {})
         if not stored.startswith("research/artifacts/"):
+            check_name = row["content_check"]
+            if check_name == "skipped_robots_disallow":
+                why = "not retrieved: robots.txt disallows automated access"
+            elif check_name.startswith("ok") or check_name == "abstract_only":
+                why = f"content was read ({check_name}) but no copy was retained locally"
+            else:
+                why = f"retrieval failed or was blocked ({check_name}); nothing to keep"
+            withheld.append({"retrieval": row["id"], "source": row["source"], "reason": f"no artifact retained: {why}"})
             continue
         artifact = root / stored
-        terms = sources[row["source"]].get("terms", {})
-        if terms.get("redistributable") == "yes" and artifact.exists():
-            included[f"artifacts/{artifact.name}"] = artifact.read_bytes()
-        elif artifact.exists():
-            skipped.append(row["id"])
+        if not artifact.exists():
+            withheld.append({"retrieval": row["id"], "source": row["source"], "reason": "artifact file missing on this machine"})
+            continue
+        if mode == "public" and terms.get("redistributable") != "yes":
+            withheld.append({"retrieval": row["id"], "source": row["source"], "reason": f"public redistribution not permitted (redistributable={terms.get('redistributable')})"})
+            continue
+        if mode == "private" and terms.get("local_research") == "no":
+            withheld.append({"retrieval": row["id"], "source": row["source"], "reason": "source terms prohibit local research retention"})
+            continue
+        name = f"artifacts/{artifact.name}"
+        included[name] = artifact.read_bytes()
+        index.append(
+            {
+                "path": name,
+                "retrieval": row["id"],
+                "source": row["source"],
+                "requested_url": row["requested_url"],
+                "retrieved_at": row["retrieved_at"],
+                "sha256": row.get("sha256"),
+                "bytes": len(included[name]),
+                "redistributable": terms.get("redistributable"),
+                "external_ai_review": terms.get("external_ai_review", "unknown"),
+            }
+        )
 
     files: dict[str, bytes] = {}
-    for name in ("sources", "claims", "retrievals"):
-        files[f"{name}.jsonl"] = (EVIDENCE / f"{name}.jsonl").read_bytes()
+    for name in ("sources", "claims", "retrievals", "history"):
+        path = EVIDENCE / f"{name}.jsonl"
+        files[f"{name}.jsonl"] = path.read_bytes() if path.exists() else b""
     files.update(included)
-    manifest = {
-        "format": "genomics-caddy-evidence-bundle/1",
+    manifest: dict[str, Any] = {
+        "format": "genomics-caddy-evidence-bundle/2",
+        "mode": mode,
         "counts": counts,
-        "artifacts_included": sorted(included),
-        "artifacts_withheld_for_terms": sorted(skipped),
+        "artifacts_included": sorted(item["path"] for item in index),
+        "artifacts_index": sorted(index, key=lambda item: item["path"]),
+        "artifacts_withheld": withheld,
     }
+    if mode == "private":
+        manifest["notice"] = (
+            "Private research bundle. Not for redistribution, publication, application builds or release "
+            "assets. Check each artifact's external_ai_review before uploading it to a third-party service."
+        )
     files["manifest.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
     sums = "".join(f"{hashlib.sha256(data).hexdigest()}  {name}\n" for name, data in sorted(files.items()))
     files["SHA256SUMS"] = sums.encode()
@@ -206,29 +332,45 @@ def bundle(destination: Path, root: Path = ROOT) -> list[str]:
     with zipfile.ZipFile(destination, "w", zipfile.ZIP_DEFLATED) as archive:
         for name, data in sorted(files.items()):
             archive.writestr(name, data)
-    return skipped
+    return withheld
+
+
+def is_git_ignored(path: Path, root: Path = ROOT) -> bool:
+    try:
+        result = subprocess.run(["git", "check-ignore", "-q", str(path)], cwd=root, check=False)
+    except OSError:
+        return False
+    return result.returncode == 0
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("check", help="validate the registry and any retained artifacts")
-    bundle_parser = sub.add_parser("bundle", help="write a portable zip of the registry")
+    bundle_parser = sub.add_parser("bundle", help="write a zip of the registry (public or private mode)")
     bundle_parser.add_argument("destination", type=Path)
+    bundle_parser.add_argument("--mode", choices=sorted(BUNDLE_MODES), default="public")
     args = parser.parse_args(argv)
 
     if args.command == "check":
         errors, counts = check()
+        errors.extend(history_not_rewritten())
         print(json.dumps(counts, sort_keys=True))
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)
         return 1 if errors else 0
+    destination = args.destination.resolve()
+    if args.mode == "private" and not is_git_ignored(destination):
+        print(f"ERROR: refusing to write a private bundle to {destination}: path is not git-ignored", file=sys.stderr)
+        return 1
     try:
-        skipped = bundle(args.destination)
+        withheld = bundle(destination, mode=args.mode)
     except ValueError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
-    print(f"wrote {args.destination}; artifacts withheld for terms: {len(skipped)}")
+    print(f"wrote {destination} ({args.mode}); artifacts withheld: {len(withheld)}")
+    for item in withheld:
+        print(f"  withheld {item['retrieval']} ({item['source']}): {item['reason']}")
     return 0
 
 

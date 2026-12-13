@@ -12,6 +12,7 @@ research/
     sources.jsonl                   document identity, DOI/PMID, redistribution terms
     claims.jsonl                    one extracted fact each, with locator and verification
     retrievals.jsonl                fetch receipts: method, status, SHA-256, content check
+    history.jsonl                   append-only log of verification events per claim
   artifacts/                        retrieved files (git-ignored, never committed)
 ```
 
@@ -27,6 +28,30 @@ research/
 `local` still means "read by an agent", not "peer reviewed". Keep `locator` precise (table,
 section, page) so a person can re-check it.
 
+## Source terms: three separate questions
+
+| Field in `sources[].terms` | Question | Values |
+| --- | --- | --- |
+| `local_research` | May the file be kept for private, internal verification? | `yes` / `no` / `unknown` (absent = unknown, not a prohibition) |
+| `external_ai_review` | May it be uploaded to a third-party AI service for review? | `yes` / `no` / `unknown` (`unknown` means "not permitted until checked") |
+| `redistributable` | May it be published or shipped? | `yes` / `no` / `unknown` |
+
+`external_ai_note` records the reason. Open-licence (CC BY) papers are `yes`/`yes`/`yes`;
+subscription papers and vendor pages are private only.
+
+## Claims, retrievals and history
+
+- A claim lists `retrieval_ids` (receipts of the fetches it was read from). If a receipt belongs
+  to another source (for example a coordinate cross-check) also list it in
+  `cross_source_retrieval_ids`.
+- `history.jsonl` is append-only: one row per event (`recorded`, `verified`, `corrected`,
+  `downgraded`, `independent_review`, `superseded`) with `claim`, `date`, `actor`,
+  `verification_after` and a `note`. Every claim must have history and the last
+  `verification_after` must equal the claim's current `verification`. `check` also compares
+  the file with its committed copy and fails if earlier rows were edited or removed.
+- Original coordinates and normalized ones stay separate: store the printed build and position
+  as the paper gave it, and a normalized GRCh37/GRCh38 value as a different field.
+
 ## Commands
 
 ```bash
@@ -34,13 +59,23 @@ python3 scripts/research_evidence.py check
 ```
 
 ```bash
-python3 scripts/research_evidence.py bundle research/evidence_bundle.zip
+python3 scripts/research_evidence.py bundle research/evidence_bundle_private.zip --mode private
 ```
 
-`check` validates required fields, vocabularies, ids and references, rsID format, hash
-receipts for any retained artifact, and rejects genotype/sample keys. `bundle` writes
-`manifest.json`, `SHA256SUMS`, the three JSONL files and only those artifacts whose source
-has `terms.redistributable: "yes"`; the rest are listed as withheld.
+```bash
+python3 scripts/research_evidence.py bundle research/evidence_bundle.zip --mode public
+```
+
+`check` validates required fields, vocabularies, ids and references, rsID format, hash receipts
+for retained artifacts, claim-to-retrieval links, history consistency, and rejects
+genotype/sample keys. `bundle` writes `manifest.json` (mode, an artifact index with source,
+URL, retrieval date, SHA-256 and the three term answers, and every withheld retrieval with its
+reason), `SHA256SUMS`, the four JSONL files and the artifacts allowed for the mode.
+
+- **private** keeps every retained artifact unless its source says `local_research: "no"`.
+  The destination must be git-ignored (the command refuses otherwise). Never include it in an
+  app build, a release asset or a commit.
+- **public** keeps only artifacts whose source has `redistributable: "yes"`.
 
 Tests: `python3 -m unittest scripts.test_research_evidence`.
 

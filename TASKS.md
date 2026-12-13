@@ -82,8 +82,8 @@
   Korean GWAS (Life 2024): the three female-pattern ORs and p values match, but it has a single
   Jeju clinic cohort and no independent replication (the paper says validation is needed), and
   it labels rs4793158's gene inconsistently. Keep rs2163085, rs7814359 and rs4793158 research
-  only. Qian 2025: the abstract confirms rs10908366 near RSPO1 for hair density; whether the
-  endpoint is hairs per follicular unit or follicular-unit density is unconfirmed (paywalled).
+  only. Qian 2025: rs10908366 near RSPO1 is an HFU (hairs per follicular unit) locus; read from
+  the full text on 2026-12-13 (see the third-pass bullet below). No second study agrees yet.
   rs2180439 vs rs1160312: no conditional analysis found. Do not add their odds ratios.
 
 ## Ploidy-aware interpretation (P1; updated 2026-12-11)
@@ -206,21 +206,25 @@ Revised design (build only when evidence exists, not as an empty scaffold):
     enforce when these are ever scored: never add rs1511061, rs2497938 and rs6152 as
     independent contributions. The
     rs2073963 Rotterdam result is not significant, so replication is one cohort for that SNP.
-  - EXTERNAL: Qian 2025 Table 1 (advance-access page 5): rs10908366 T>C, endpoint hairs per
-    follicular unit, beta +0.03 p 4.17e-9 (TZL 8.01e-6, NSPT 1.77e-4), N=5,735 East Asian; build
-    and strand unresolved, no second publication. Keep it a hair-morphology candidate, not an
-    androgenetic alopecia marker.
+  - LOCAL 2026-12-13 (was EXTERNAL): Qian 2025 Table 1 (advance-access page 5) read from a
+    ResearchGate-hosted full-text PDF: rs10908366 T>C, endpoint HFU, meta beta 0.03 P 4.17e-9
+    (TZL 8.01e-6, NSPT 1.77e-4), N=5,735 East Asian; position 38121934 equals Ensembl GRCh37 but
+    the table prints no build; no second publication. It reached genome-wide significance only
+    in the meta-analysis. Keep it a hair-morphology candidate, not an androgenetic alopecia
+    marker. The retained PDF is private (OUP copyright; the uploader's right to share is
+    unverified).
   - 23andMe v5 insert excludes N126D from its named G6PD report only; that does not show
     rs1050829 is absent from the array or raw data. Do not read report exclusion as raw absence.
   - PGS: when recording performance, keep the Catalog's original metric (partial correlation
-    for PGS001987 and PGS002204, partial R2 for PGS003558) with confidence intervals and the
-    PPM/PSS ids, not derived percentages.
+    for PGS001987 and PGS002204, partial R2 for PGS003558), the exact population labels and the
+    PPM/PSS ids, not derived percentages. The records carry no confidence intervals and no AUC;
+    do not add any, and do not add ancestry labels the records lack.
   - LOCAL 2026-12-12: Turkish severe male-pattern baldness model (Genes 2026, 17(10):1200,
     DOI 10.3390/genes17101200): 144 unrelated men aged 50+, SNaPshot panel of 23 SNPs, nine-SNP
     model held-out AUC 0.777 (training 0.879, 5-fold CV 0.786, CI 0.696-0.868), only rs7349332
     (WNT10A) significant per the abstract. Same-cohort split, exploratory; not array coverage
-    or external validation of any PGS. Whether it names rs12565727, rs2073963, rs2180439,
-    rs2497938 and rs1385699 is reported by the reviewer but unchecked here.
+    or external validation of any PGS. It does name rs12565727, rs2073963, rs2180439,
+    rs1385699, rs1511061 and rs2497938 (checked 2026-12-13).
   - LOCAL 2026-12-13 (second pass, plain HTTP and web search): PGS Catalog performance records
     confirm the reviewer's numbers: PGS001987 and PGS002204 report partial correlation (British
     0.4662 / 0.4597, East Asian 0.1958 / 0.1848, African unspecified 0.1792 / 0.1836), PGS003558
@@ -230,13 +234,36 @@ Revised design (build only when evidence exists, not as an empty scaffold):
     rs2180439, rs1385699, rs1511061 and rs2497938 (held-out calibration slope 0.492, so
     overfit). The 2013 Han Chinese study shows rs2180439 explains four other 20p11 SNPs but
     did not test rs1160312, so conditional independence of rs2180439 vs rs1160312 is still
-    unanswered. Europe PMC lists Qian 2025 as not in PMC and no preprint was found, so Qian
-    Table 1 stays EXTERNAL until a legitimate full-text copy is supplied.
-  - Built 2026-12-13: `research/` evidence registry (sources, claims, retrievals as JSONL,
-    local git-ignored artifacts) with `scripts/research_evidence.py check|bundle` and tests.
-    WebScraperToolkit benchmark recorded as observations only (`research/BENCHMARK_2026-12-13.md`);
-    no toolkit work is planned or authorized. Open: Qian 2025 full text via institutional access
-    or the authors.
+    unanswered. Europe PMC lists Qian 2025 as not in PMC and no preprint was found; the full text
+    was later read from a ResearchGate-hosted copy (next bullet).
+  - Built 2026-12-13: `research/` evidence registry (sources, claims, retrievals, history as
+    JSONL, local git-ignored artifacts) with `scripts/research_evidence.py check|bundle` and
+    tests. WebScraperToolkit benchmark recorded as observations only
+    (`research/BENCHMARK_2026-12-13.md`); no toolkit work is planned or authorized.
+  - Third pass 2026-12-13 (after the independent audit of the first bundle, which accepted it as
+    a research snapshot): added Korean Table 2 rows for rs2073963 and rs1160312 (all, male and
+    female ORs with CIs and nominal p; the paper describes no multiple-testing correction;
+    rs2073963 is female-carried and heterogeneous, I2 74.66); Han Chinese rs1385699 was
+    monomorphic in that cohort (population-specific negative, not general), the paper's
+    positions are NCBI Build 36.3 and are kept separate from Ensembl GRCh37/GRCh38 values;
+    marker-specific genotyped counts differ from the recruited totals (rs2180439 444/540 versus
+    445/546); Han Tables 2 and 3 print different control frequencies (Table 3 control column is
+    a C frequency under a "risk T" label for rs2180439, rs6137444 and rs1998076; the OR is
+    unaffected; flagged for reconciliation). Liu's candidate results are Table 1 (the earlier
+    "Table 2" locator was wrong; Table 2 is the prediction analysis). 23andMe uses `--` both
+    when describing an indel genotype and as the explicit no-call convention, so a parser must
+    know the marker type. rs1050828 keeps DIRECT physical-assay evidence (FDA DEN160026, BeadChip
+    v4); raw-export inclusion stays unverified. All four Liu positions equal Ensembl GRCh37.
+    dbSNP's API was not used (robots.txt disallows it). The two 23andMe PDFs were re-fetched
+    once because the 2026-12-12 copies had not been kept.
+  - Still open (nothing promoted): second study for rs10908366 and build/strand for Qian;
+    per-marker vendor array evidence (exact revision, manifest membership, vendor presence, raw
+    export presence kept separate); male X/PAR serialization for AncestryDNA, MyHeritage and
+    Living DNA (only FamilyTreeDNA's Y-file doubling and 23andMe's single-allele statement are
+    read); strand reconciliation per vendor; analytical validity per probe (only rs1050828 has
+    a regulatory source); rs2180439 versus rs1160312 conditional independence; Bonn overlap in
+    Liu; score-specific PGS licences and consumer-array compatibility of the scores; verifying
+    the original Liu article numbering at the publisher.
 
 ## Hair-marker expansion and treatment pharmacogenomics
 

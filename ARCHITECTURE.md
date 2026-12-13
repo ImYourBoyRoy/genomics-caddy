@@ -4,9 +4,9 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **891**
-- Total size: **31.2 MB** (32,735,071 bytes)
-- Text lines (non-binary): **372,074**
+- Files: **892**
+- Total size: **31.3 MB** (32,792,307 bytes)
+- Text lines (non-binary): **372,672**
 - Directories: **83**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 307.7 KB
+- [`(repository root)`](#repository-root) — 21 files, 308.5 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.8 KB
@@ -28,11 +28,11 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`docs/development`](#docs-development) — 1 files, 9.3 KB
 - [`docs/images`](#docs-images) — 7 files, 1.5 MB
 - [`docs/mcp`](#docs-mcp) — 1 files, 5.5 KB
-- [`docs/superpowers/specs`](#docs-superpowers-specs) — 1 files, 5.6 KB
+- [`docs/superpowers/specs`](#docs-superpowers-specs) — 2 files, 57.7 KB
 - [`docs/usage`](#docs-usage) — 1 files, 28.2 KB
 - [`reference_files`](#reference_files) — 3 files, 7.4 MB
 - [`research`](#research) — 2 files, 9.6 KB
-- [`research/evidence`](#research-evidence) — 4 files, 121.9 KB
+- [`research/evidence`](#research-evidence) — 4 files, 124.9 KB
 - [`scripts`](#scripts) — 62 files, 681.0 KB
 - [`scripts/lib`](#scripts-lib) — 9 files, 33.0 KB
 - [`scripts/remote_build`](#scripts-remote_build) — 17 files, 88.4 KB
@@ -107,7 +107,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
 | `AGENTS.md` | 42.7 KB | 585 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 105.7 KB | 1,405 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `ARCHITECTURE.md` | 105.8 KB | 1,406 | Non-gitignored file map with sizes, line counts, and one-line roles. |
 | `CHANGELOG.md` | 30.7 KB | 134 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
@@ -118,7 +118,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `plan.md` | 1.2 KB | 19 | Legacy enhancement checklist kept in the tree. |
 | `pnpm-workspace.yaml` | 832 B | 23 | pnpm workspace definition. |
 | `README.md` | 36.1 KB | 556 | GitHub-facing product page: badges, per-OS install, first launch, screenshot tour. |
-| `TASKS.md` | 51.5 KB | 720 | Tracked file `TASKS.md`. |
+| `TASKS.md` | 52.2 KB | 726 | Tracked file `TASKS.md`. |
 | `tsconfig.json` | 754 B | 21 | TypeScript compiler options for the Svelte app. |
 | `vite.config.js` | 3.3 KB | 105 | Vite bundler config for the Tauri webview. |
 | `vitest.config.ts` | 399 B | 11 | Vitest test runner config. |
@@ -220,6 +220,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
 | `2026-09-18-portable-data-license-design.md` | 5.6 KB | 136 | Tracked file `2026-09-18-portable-data-license-design.md`. |
+| `2026-12-13-product-vision-architecture-review.md` | 52.1 KB | 587 | Tracked file `2026-12-13-product-vision-architecture-review.md`. |
 
 ## `docs/usage`
 
@@ -246,10 +247,10 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `claims.jsonl` | 42.6 KB | 48 | Tracked file `claims.jsonl`. |
-| `history.jsonl` | 25.2 KB | 78 | Tracked file `history.jsonl`. |
-| `retrievals.jsonl` | 40.0 KB | 70 | Tracked file `retrievals.jsonl`. |
-| `sources.jsonl` | 14.1 KB | 27 | Tracked file `sources.jsonl`. |
+| `claims.jsonl` | 44.4 KB | 49 | Tracked file `claims.jsonl`. |
+| `history.jsonl` | 25.4 KB | 79 | Tracked file `history.jsonl`. |
+| `retrievals.jsonl` | 40.6 KB | 71 | Tracked file `retrievals.jsonl`. |
+| `sources.jsonl` | 14.5 KB | 28 | Tracked file `sources.jsonl`. |
 
 ## `scripts`
 

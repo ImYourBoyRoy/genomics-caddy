@@ -256,6 +256,12 @@ Revised design (build only when evidence exists, not as an empty scaffold):
     v4); raw-export inclusion stays unverified. All four Liu positions equal Ensembl GRCh37.
     dbSNP's API was not used (robots.txt disallows it). The two 23andMe PDFs were re-fetched
     once because the 2026-12-12 copies had not been kept.
+  - 2026-12-13 hair follow-up: GWAS Catalog API V2 lists two "balding measurement" associations
+    for rs10908366 (Yap 2018, PMID 30573740, effect allele C, beta "0.0196282 unit decrease", P 2e-10;
+    a second record, PMID 30595370, effect allele "?"). The catalog does not name cohorts and the
+    phenotype coding of "unit decrease" was not read, so direction and independence are unresolved;
+    still not promotable (registry claim `C-GWASCAT-rs10908366`). Next: read Yap's phenotype and cohort.
+  - Product-vision review (proposal, no implementation): `docs/superpowers/specs/2026-12-13-product-vision-architecture-review.md`.
   - Still open (nothing promoted): second study for rs10908366 and build/strand for Qian;
     per-marker vendor array evidence (exact revision, manifest membership, vendor presence, raw
     export presence kept separate); male X/PAR serialization for AncestryDNA, MyHeritage and

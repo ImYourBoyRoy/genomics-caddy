@@ -444,10 +444,11 @@ SQLite sidecars, and curated marker-pack source data.
   CAPTCHA, challenge page, login or paywall; do not solve or evade them. Prefer official
   APIs, then plain HTTP, then an ordinary browser session. Check a retrieved page really
   holds the requested passage (not a challenge or abstract) before recording a claim.
-- WebScraperToolkit (`ImYourBoyRoy/WebScraperToolkit`) must not be used for this work:
-  on 2026-12-13 it auto-ran a Cloudflare Turnstile click solver with every stealth,
-  fallback and retry option off, and its default launch args mask automation and ignore
-  TLS errors. Details in `research/BENCHMARK_2026-12-13.md`.
+- Observation only (2026-12-13, not a judgement of the toolkit): in one benchmark, WebScraperToolkit's
+  browser path ran a Cloudflare challenge click routine even with its stealth, fallback and retry
+  options off, so it was not used for evidence collection. The methods that worked were plain HTTP,
+  official APIs and an ordinary browser session. Never modify WebScraperToolkit from this repository.
+  Details in `research/BENCHMARK_2026-12-13.md`.
 
 ## Required verification
 

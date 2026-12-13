@@ -60,20 +60,20 @@ They failed, no content was obtained that way, and the test was not repeated. Th
 appeared to be delivered inside the headless browser rather than as OS-level input, but that
 was not verified.
 
-## Conclusions
+## Observations
 
-- Do not use WebScraperToolkit for this workflow as shipped. It cannot be configured to stop
-  at a challenge. A fix belongs in the toolkit repository (a research mode that removes the
-  solver, the masking and TLS-ignoring launch args, the micro-interactions, and checks
-  robots.txt in `smart_fetch`); it was not made here.
+- In this run the toolkit's browser path engaged a Cloudflare challenge click routine
+  regardless of the stealth, fallback and retry settings tried, so it was not used further.
+  This is an observation about one benchmark at one commit, not a recommendation about the
+  toolkit; no toolkit change is planned or authorized.
 - Honest-user-agent HTTP, official APIs and an ordinary browser session covered everything
-  that is legitimately reachable. Remaining gaps are access limits, not tooling.
+  that was legitimately reachable. Remaining gaps are access limits, not tooling.
 
 ## Still not obtainable
 
 - Qian 2025 Table 1 and the rs10908366 endpoint (HFU vs FUD): full text is subscription-only.
   A copy from the user's institutional access or the authors is the legitimate route.
 - AncestryDNA, MyHeritage and Living DNA male X (non-PAR) serialization: no vendor page read
-  describes it. FamilyTreeDNA's page does not state the doubled Y-letter rule a reviewer cited.
+  describes it. (FamilyTreeDNA's page does state the doubled Y-letter rule, for the Y file only.)
 - Per-marker array content for any consumer chip, historical manifests, score-specific licence
   headers beyond the Catalog record text.

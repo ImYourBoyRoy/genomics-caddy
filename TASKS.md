@@ -190,8 +190,10 @@ Revised design (build only when evidence exists, not as an empty scaffold):
     (single allele for MT and, for the most part, male X and Y); Living DNA raw-data article
     (two-letter genotype, `--` not detected, separate Y/MT positive-marker files). The
     FamilyTreeDNA download page lists a Build 37 autosomal+X file and a Y-SNP file for genetic
-    males but does NOT state a doubled-letter Y rule: the reviewer claim is unsupported by that
-    page (registry claim `C-EXT-FTDNA-Y-DOUBLED`, unverified). AncestryDNA's page has no
+    males and states that the Y-SNP file shows doubled values (DD, II, AA, CC, GG, TT) as
+    placeholders for single Y alleles: the reviewer claim is CONFIRMED (my first reading on
+    2026-12-13 missed it and wrongly called it unsupported; corrected the same day). It covers
+    the Y file only. AncestryDNA's page has no
     encoding rules. Record array family, exact revision, reference manifest membership, vendor
     marker presence and raw-export presence as separate fields; never infer one from another.
     Do not make a vendor's Y-file convention a rule for X.
@@ -219,11 +221,22 @@ Revised design (build only when evidence exists, not as an empty scaffold):
     (WNT10A) significant per the abstract. Same-cohort split, exploratory; not array coverage
     or external validation of any PGS. Whether it names rs12565727, rs2073963, rs2180439,
     rs2497938 and rs1385699 is reported by the reviewer but unchecked here.
+  - LOCAL 2026-12-13 (second pass, plain HTTP and web search): PGS Catalog performance records
+    confirm the reviewer's numbers: PGS001987 and PGS002204 report partial correlation (British
+    0.4662 / 0.4597, East Asian 0.1958 / 0.1848, African unspecified 0.1792 / 0.1836), PGS003558
+    reports partial R2 (European 0.23, East Asian 0.08, African unspecified 0.04). The records
+    carry no confidence intervals and no AUC; the reviewer's "Ashkenazi" label for one n=1,045
+    set is not in the record. The Turkish study's SNP panel does include rs12565727, rs2073963,
+    rs2180439, rs1385699, rs1511061 and rs2497938 (held-out calibration slope 0.492, so
+    overfit). The 2013 Han Chinese study shows rs2180439 explains four other 20p11 SNPs but
+    did not test rs1160312, so conditional independence of rs2180439 vs rs1160312 is still
+    unanswered. Europe PMC lists Qian 2025 as not in PMC and no preprint was found, so Qian
+    Table 1 stays EXTERNAL until a legitimate full-text copy is supplied.
   - Built 2026-12-13: `research/` evidence registry (sources, claims, retrievals as JSONL,
     local git-ignored artifacts) with `scripts/research_evidence.py check|bundle` and tests.
-    WebScraperToolkit evaluated and rejected for this work (auto-runs a Cloudflare solver; see
-    `research/BENCHMARK_2026-12-13.md`). Open: file the research-mode fix in the toolkit repo
-    (user's call); Qian 2025 full text via institutional access or the authors.
+    WebScraperToolkit benchmark recorded as observations only (`research/BENCHMARK_2026-12-13.md`);
+    no toolkit work is planned or authorized. Open: Qian 2025 full text via institutional access
+    or the authors.
 
 ## Hair-marker expansion and treatment pharmacogenomics
 

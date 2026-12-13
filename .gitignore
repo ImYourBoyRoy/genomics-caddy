@@ -107,3 +107,7 @@ bun.lock
 bun.lockb
 npm-shrinkwrap.json
 src-tauri/Cargo.lock
+
+# Research evidence: registry (jsonl) is tracked; retrieved artifacts and bundles are local only.
+/research/artifacts/
+/research/*.zip

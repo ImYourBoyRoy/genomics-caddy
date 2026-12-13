@@ -429,6 +429,26 @@ SQLite sidecars, and curated marker-pack source data.
 - Research-found drafts may target only the protected `research_found` pack;
   curated packs are not valid draft-merge targets.
 
+## Research evidence registry
+
+- `research/evidence/*.jsonl` (sources, claims, retrievals) is the shared record of
+  externally sourced facts used to promote markers, scores or format rules. See
+  `research/README.md`. Another model's summary is never evidence: record it as
+  `verification: "external"` until a claim is read from the source and marked `local`
+  with a date, locator and verifier.
+- Retrieved artifacts go in `research/artifacts/` (git-ignored). Never commit full-text
+  articles, vendor pages, manifests or score weights; the bundle command withholds
+  artifacts unless the source terms say `redistributable: "yes"`.
+- No genotype, sample or profile data in the registry (the checker rejects those keys).
+- Fetch politely: honest user agent, robots.txt respected, rate limited. Stop at any
+  CAPTCHA, challenge page, login or paywall; do not solve or evade them. Prefer official
+  APIs, then plain HTTP, then an ordinary browser session. Check a retrieved page really
+  holds the requested passage (not a challenge or abstract) before recording a claim.
+- WebScraperToolkit (`ImYourBoyRoy/WebScraperToolkit`) must not be used for this work:
+  on 2026-12-13 it auto-ran a Cloudflare Turnstile click solver with every stealth,
+  fallback and retry option off, and its default launch args mask automation and ignore
+  TLS errors. Details in `research/BENCHMARK_2026-12-13.md`.
+
 ## Required verification
 
 Before broad exploration, inspect Git status, this file, `README.md`, and
@@ -450,6 +470,10 @@ pnpm run build
 pnpm run cargo:test
 git diff --check
 ```
+
+For changes under `research/` or `scripts/research_evidence.py`, run
+`python3 scripts/research_evidence.py check` and
+`python3 -m unittest scripts.test_research_evidence`.
 
 The dependency workflow is intentionally lock-free for local build testing:
 direct dependencies use stable version ranges in `package.json`; npm/pnpm and

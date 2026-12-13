@@ -75,9 +75,10 @@
   Evidence check 2026-12-11 (see the assay coverage section for the audit): confirmed in
   Li 2012 (PLoS Genet, open text): rs12565727 effect allele A, OR 1.33 (1.22-1.45), p 9.07e-11,
   rs2073963 effect allele G, OR 1.29 (1.20-1.38), p 1.08e-12, meta-analysis of 3,891 cases and
-  8,915 controls; rs2497938 T, OR 2.20. Not found in Li's text: rs1511061 (a reported Li OR of
-  2.38 is unverified). The replication cohort numbers attributed to Liu 2016 (Rotterdam,
-  Erasmus Rucphen; rs2073963 significant in only one) are unverified until Table 1 is read.
+  8,915 controls; rs2497938 T, OR 2.20. rs1511061 is not named in Li's text, but Liu's Table 2
+  (read directly 2026-12-13) lists Li's OR 2.38 for it. The Liu 2016 replication numbers
+  (Rotterdam, Erasmus Rucphen; rs2073963 significant in only one) are now confirmed from the
+  source; see `research/evidence/claims.jsonl`.
   Korean GWAS (Life 2024): the three female-pattern ORs and p values match, but it has a single
   Jeju clinic cohort and no independent replication (the paper says validation is needed), and
   it labels rs4793158's gene inconsistently. Keep rs2163085, rs7814359 and rs4793158 research
@@ -166,8 +167,11 @@ Revised design (build only when evidence exists, not as an empty scaffold):
     AncestryDNA v2 chip identity, the MyHeritage move to sequencing (Oct 2025) and FamilyTreeDNA
     ending Family Finder arrays (Mar 2026), and every NOT_FOUND row (those mean "no evidence
     found", not "absent"). Do not copy BASE_ARRAY_ONLY onto those vendors.
-  - Not reachable by automated fetch (reCAPTCHA or login walls): Liu 2016 (PMC4867459), the 23andMe
-    and other vendor support pages, and Qian 2025 Table 1 (paywalled). Read these in a browser.
+  - Superseded 2026-12-13: the "not reachable" blocks were specific to the earlier fetch
+    agent. Plain HTTP with an honest user agent read Liu 2016 (PMC), 23andMe, FamilyTreeDNA and
+    MyHeritage pages. Still unobtainable: Qian 2025 full text (subscription) and any
+    Cloudflare-challenged page via plain HTTP (an ordinary Chrome session did load Living DNA's
+    article). See `research/BENCHMARK_2026-12-13.md`.
   - Still no per-marker vendor list exists, so no marker meets "present on common consumer
     arrays". Nothing promoted.
 - Evidence delta 2026-12-12 (reviewer follow-up via ChatGPT using alternative copies). Status
@@ -181,15 +185,19 @@ Revised design (build only when evidence exists, not as an empty scaffold):
   - LOCAL 2026-12-12: the MyHeritage raw-data help article describes a tab-delimited file with
     rsID, chromosome, position and two allele columns (indels I/D). It says nothing about
     no-call notation or X, Y or MT haploid calls.
-  - EXTERNAL (403 to automated fetch, read in a browser): FamilyTreeDNA NGS FAQ (customized
-    GSA array, targeted NGS from 2026-03-02); FamilyTreeDNA Family Finder download page (doubled
-    letters in the Y file are single alleles; says nothing established about male X); 23andMe
-    "How 23andMe Reports Genotypes" (single allele for MT and most male X/Y); Living DNA raw
-    data page; AncestryDNA download page. Record array family, exact revision, reference
-    manifest membership, vendor marker presence and raw-export presence as separate fields;
-    never infer one from another. Do not make a vendor's Y-file convention a rule for X.
-  - EXTERNAL: Liu 2016 Table 1 (GRCh37.p13; Rotterdam N=1,161 and Erasmus Rucphen N=567
-    independent of discovery, Bonn N=997 overlaps). rs12565727 A: RS OR 1.35 p 2.71e-4, ERF
+  - LOCAL 2026-12-13 (read from retrieved pages): FamilyTreeDNA NGS FAQ (custom GSA of about
+    700,000 SNPs, targeted NGS from 2026-03-02); 23andMe "How 23andMe Reports Genotypes"
+    (single allele for MT and, for the most part, male X and Y); Living DNA raw-data article
+    (two-letter genotype, `--` not detected, separate Y/MT positive-marker files). The
+    FamilyTreeDNA download page lists a Build 37 autosomal+X file and a Y-SNP file for genetic
+    males but does NOT state a doubled-letter Y rule: the reviewer claim is unsupported by that
+    page (registry claim `C-EXT-FTDNA-Y-DOUBLED`, unverified). AncestryDNA's page has no
+    encoding rules. Record array family, exact revision, reference manifest membership, vendor
+    marker presence and raw-export presence as separate fields; never infer one from another.
+    Do not make a vendor's Y-file convention a rule for X.
+  - LOCAL 2026-12-13: Liu 2016 Table 2 read from the PMC author manuscript (GRCh37.p13;
+    Rotterdam N=1,161 and Erasmus Rucphen N=567 stated independent of discovery; whether Bonn
+    overlaps was not read). rs12565727 A: RS OR 1.35 p 2.71e-4, ERF
     OR 1.64 p 1.37e-3; rs2073963 G: RS OR 1.15 p 0.703, ERF OR 1.50 p 9.63e-4; rs1511061 T: RS
     OR 2.68, ERF OR 2.85; rs2497938 T: RS OR 2.73, ERF OR 2.35. Also: rs6152 loses significance
     after conditioning on rs1511061, and rs1511061/rs2497938 are in high LD. Consequence to
@@ -211,9 +219,11 @@ Revised design (build only when evidence exists, not as an empty scaffold):
     (WNT10A) significant per the abstract. Same-cohort split, exploratory; not array coverage
     or external validation of any PGS. Whether it names rs12565727, rs2073963, rs2180439,
     rs2497938 and rs1385699 is reported by the reviewer but unchecked here.
-  - Idea (not approved, not started): a shared `research/evidence/` registry (source ids, hashes,
-    extracted numbers with table locations) so agents stop re-fetching the same papers. Needs
-    the user's go-ahead before any scaffold, and must keep private data and PGS weights out.
+  - Built 2026-12-13: `research/` evidence registry (sources, claims, retrievals as JSONL,
+    local git-ignored artifacts) with `scripts/research_evidence.py check|bundle` and tests.
+    WebScraperToolkit evaluated and rejected for this work (auto-runs a Cloudflare solver; see
+    `research/BENCHMARK_2026-12-13.md`). Open: file the research-mode fix in the toolkit repo
+    (user's call); Qian 2025 full text via institutional access or the authors.
 
 ## Hair-marker expansion and treatment pharmacogenomics
 

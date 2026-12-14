@@ -140,10 +140,12 @@ verified).
 
 ### 1.4 Limits that matter for the vision
 
-- **Observed state is not modelled.** A genotype row says what was reported. The engine infers
-  "not assayed" from absence plus array family; there is no per-source capability profile, and
-  vendor chip content is unpublished (`TASKS.md`, assay registry blocker). A variants-only VCF
-  cannot distinguish reference from not sequenced.
+- **What a missing site means was not modelled.** Per-marker call state already exists
+  (`report::CallStatus`, `CallabilityState`, `OrientationState`, and sample-level hemizygous-X
+  handling), but nothing said what absence means per source. Vendor chip content is
+  unpublished (`TASKS.md`, assay registry blocker), and a variants-only VCF cannot distinguish
+  reference from not sequenced. (Corrected 2026-12-14; addressed by the source capability
+  profile, 5.2.)
 - **No haplotype layer**, no phase, no star-allele resolution, no copy-number calling.
 - **No LD or imputation.** `grep` finds no imputation or LD code. That caps any future PRS at
   directly genotyped weights unless imputation is added.
@@ -403,10 +405,13 @@ genotype; hormone-therapy and contraception decisions are routed to clinicians.
    technology, build, strand status, which sites the source can observe (array: probe list when
    known; VCF: variants-only or reference-block aware), filters applied. Absence of a probe
    list must be recorded as "unknown", never as "assayed".
-2. **Observed state enum per site.** `called_ref`, `called_alt`, `no_call`, `not_assayed`,
-   `filtered`, `haploid`, `hemizygous`, `unknown`. Today these distinctions live in report
-   logic. Naming them is a prerequisite for correct PRS coverage, gene-screen wording and
-   hypothesis reasoning.
+2. **Observed state per site (revised 2026-12-14).** The engine already separates call status
+   (found, no data, not in file, ambiguous), callability, orientation and haploid/hemizygous
+   handling, so a second per-site enum would duplicate them. Reference versus alternate is
+   assertion-relative, not a call property. What was missing is the meaning of absence per
+   source, now `source_capability::SourceCapability` on every report (data kind, absent-site
+   meaning, whether the site list is known, per-class observation support, plain-language
+   limits). It is derived from provenance metadata only and changes no interpretation.
 3. **Canonical variant identity.** Chromosome, position, ref, alt on GRCh38, left-aligned and
    normalised; rsIDs, HGVS and original coordinates as aliases; original build and position kept
    separate from normalised ones. The same pattern the evidence registry now uses.
@@ -614,6 +619,16 @@ if its tier is `A_clinical_guardrail` or `E_*`, or its `variant_type` is `guardr
 | Tier 3 (`C_*`, `D_*`) | 481 |
 | Guardrail (orthogonal) | 143 |
 | Tier 4 | 0 |
+
+**Phase 1 completed (2026-12-14):** eligibility axes and audit; the source capability profile
+on every report (Rust `source_capability.rs`, TS `SourceCapability`); registry-claim links in
+the audit (rsID overlap, not a per-assertion citation: 7 assertions share an rsID with registry
+claims, and 8 registry rsIDs are hair candidates not in any pack); and
+`research/evidence/models.jsonl` with an enforced Tier 4 approval gate (licence permitting local
+use, evaluated ancestry, structured harmonisation, calibration and array coverage backed by local
+claims, no open gaps, weights hash), holding the two coronary disease candidates. An independent
+code review found ten issues (VCF wording overstated indel reading, approval-gate gaps, export
+wording, rsID over-linking, format allow-list); all were fixed before commit. Details of the first part follow.
 
 **Phase 1 implementation (2026-12-14).** `scripts/lib/eligibilityAxes.mjs` and the report-only
 `pnpm run audit:eligibility` now derive all four axes. They also count `research_gap` and

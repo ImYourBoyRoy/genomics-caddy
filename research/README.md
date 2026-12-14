@@ -13,6 +13,7 @@ research/
     claims.jsonl                    one extracted fact each, with locator and verification
     retrievals.jsonl                fetch receipts: method, status, SHA-256, content check
     history.jsonl                   append-only log of verification events per claim
+    models.jsonl                    registered quantitative and combination models (Tier 4 gate)
   artifacts/                        retrieved files (git-ignored, never committed)
 ```
 
@@ -51,6 +52,31 @@ subscription papers and vendor pages are private only.
   the file with its committed copy and fails if earlier rows were edited or removed.
 - Original coordinates and normalized ones stay separate: store the printed build and position
   as the paper gave it, and a normalized GRCh37/GRCh38 value as a different field.
+
+## Models (Tier 4 gate)
+
+`models.jsonl` records quantitative and combination models (decision D1, 2026-12-14). A model
+cites registry claims for everything it asserts: `evidence_claims`, `licence_claim` and one
+`ancestry_applicability` entry per ancestry (`evaluated`, `evaluated_weak`, `not_evaluated`,
+`not_applicable`, each with the claim it rests on). `prs_registry_module` must name a module in
+`src/lib/marker-packs/prs_registry.json`.
+
+- `candidate` models may have gaps (`harmonisation` and `calibration` may read
+  "not yet specified"); list them in `open_gaps`.
+- `approved` requires every cited claim verified `local`; a licence claim whose `values` record
+  `licence_permits_local_use: true`; at least one ancestry `evaluated` (every evaluated entry
+  citing its claim); `harmonisation` and `calibration` as `{summary, claim}`; and an empty
+  `open_gaps`. A polygenic score also needs `genome_build`, `inputs`, `array_coverage` as
+  `{summary, claim}`, `augments` (the clinical model it sits beside) and `weights.sha256`.
+- `weights.bundled` may be true only for an approved model whose licence claim records
+  `licence_permits_redistribution: true`, with a weights hash. Weights files themselves are
+  never committed.
+- Current entries: `M-CAD-PGS000011` (pilot lead) and `M-CAD-PGS000018` (alternate), both
+  `candidate`.
+
+`pnpm run audit:eligibility` joins pack assertions to claims by rsID (an overlap, not a
+per-assertion citation; no pack field is added) and flags a marker whose rsID appears in a claim
+that is not `local`.
 
 ## Commands
 

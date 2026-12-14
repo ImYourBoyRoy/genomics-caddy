@@ -371,6 +371,13 @@ SQLite sidecars, and curated marker-pack source data.
   a registered model). Never classify a SNP `array_validated` without probe-specific
   validity evidence in the research registry. Do not make it a hard gate without the
   user's say.
+- `src-tauri/src/source_capability.rs` puts a `source_capability` profile on every report
+  (what the source can observe; what a missing site means; the conservative `unknown` profile
+  without provenance or for an unrecognised source). Classification is an allow-list of the
+  format labels the importers write; add a label there when an importer gains a vendor. It is
+  metadata only: never use it to call a missing marker negative. It travels in the full-report
+  JSON save and MCP report output (whole `GeneratedReport`); the curated personal, clinician
+  and AI exports do not include it unless an export decision says otherwise.
 - `scripts/audit_marker_inventory.mjs` (`pnpm run audit:marker-inventory`) is the
   machine-readable marker inventory: every assertion lands in exactly one scoring
   outcome (`scored`, `scored_strand_verified`, `quarantined_strand`,
@@ -466,14 +473,20 @@ SQLite sidecars, and curated marker-pack source data.
   only `redistributable: "yes"`. Check `external_ai_review` before uploading a private bundle
   to any third-party AI service.
 - No genotype, sample or profile data in the registry (the checker rejects those keys).
-- robots.txt binds official APIs too. The PGS Catalog's robots.txt (read 2026-12-14)
-  disallows `/rest/` except the docs page, and EBI FTP disallows `/`: use the allowed
-  human-readable pages (`/score/`, `/trait/`, `/publication/`) and stop if they lack the
-  data. Check robots.txt before automating any new source.
-- Fetch politely: honest user agent, robots.txt respected, rate limited. Stop at any
-  CAPTCHA, challenge page, login or paywall; do not solve or evade them. Prefer official
-  APIs, then plain HTTP, then an ordinary browser session. Check a retrieved page really
-  holds the requested passage (not a challenge or abstract) before recording a claim.
+- `research/evidence/models.jsonl` is the Tier 4 gate. Never mark a model `approved` by
+  hand-waving: `check` enforces locally verified claims, ancestry applicability, harmonisation,
+  calibration and a weights hash. No score code may ship for a model that is not approved.
+- Fetch politely: honest user agent, low request rates with pauses, no parallel crawling,
+  and no bulk mirroring. Stop at any CAPTCHA, challenge page, login, paywall, rate-limit
+  response or explicit block; do not solve or evade them. Prefer official APIs, then plain
+  HTTP, then an ordinary browser session. Check a retrieved page really holds the requested
+  passage (not a challenge or abstract) before recording a claim.
+- robots.txt (user decision, 2026-12-14): this is a low-volume personal research project, and
+  robots.txt mainly targets large crawlers. Read it and prefer allowed paths, but a disallow
+  rule does not by itself block targeted, rate-limited use of a public scientific API that
+  the project needs (for example the PGS Catalog `/rest/` API, which its robots.txt disallows
+  except the docs page). Record the path used in the retrieval. The stop conditions above
+  still apply in full.
 - Observation only (2026-12-13, not a judgement of the toolkit): in one benchmark, WebScraperToolkit's
   browser path ran a Cloudflare challenge click routine even with its stealth, fallback and retry
   options off, so it was not used for evidence collection. The methods that worked were plain HTTP,

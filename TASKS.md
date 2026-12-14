@@ -271,8 +271,12 @@ Revised design (build only when evidence exists, not as an empty scaffold):
   - 2026-12-14 done: Phase 1 eligibility axes (`pnpm run audit:eligibility`, report-only, on the
     builder). Worklist: 12 Tier 1 rows without a confirmation flag, 3 medication rows without
     one, 16 replicated SNPs the engine cannot score, 17 Tier 3 risk/protective tags, 231 tier
-    labels not defined in `evidence_policy.json`. Not yet built from Phase 1: observed-state
-    enum, source capability profile, assertion-to-registry-claim links, model-registry schema.
+    labels not defined in `evidence_policy.json`.
+  - 2026-12-14 done (Phase 1 complete): `source_capability` profile on every report; rsID-overlap
+    links from pack rows to registry claims in the eligibility audit; `research/evidence/models.jsonl`
+    with an enforced Tier 4 approval gate (two CAD candidates). Independent review: 10 findings,
+    all fixed. Open follow-ups: per-assertion claim citations (claims naming the pack/assertion
+    they support); work the 252-row eligibility worklist; Phase 2 evidence streams R1-R4, R8.
   - 2026-12-14 done: R6 CAD shortlist (registry `C-PGS-CAD-SHORTLIST-R6`): lead PGS000011
     (GRS50), alternate PGS000018 (metaGRS, needs imputation), PGS000013 excluded (academic
     licence). Next: read the papers, check harmonised files and consumer-array coverage of the

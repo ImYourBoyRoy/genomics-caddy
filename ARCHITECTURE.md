@@ -4,9 +4,9 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **897**
-- Total size: **31.4 MB** (32,970,260 bytes)
-- Text lines (non-binary): **374,147**
+- Files: **899**
+- Total size: **31.6 MB** (33,154,295 bytes)
+- Text lines (non-binary): **374,903**
 - Directories: **83**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 313.5 KB
+- [`(repository root)`](#repository-root) — 21 files, 316.7 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.8 KB
@@ -28,13 +28,13 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`docs/development`](#docs-development) — 1 files, 9.3 KB
 - [`docs/images`](#docs-images) — 7 files, 1.5 MB
 - [`docs/mcp`](#docs-mcp) — 1 files, 5.5 KB
-- [`docs/superpowers/specs`](#docs-superpowers-specs) — 2 files, 70.2 KB
+- [`docs/superpowers/specs`](#docs-superpowers-specs) — 4 files, 104.6 KB
 - [`docs/usage`](#docs-usage) — 1 files, 28.2 KB
 - [`reference_files`](#reference_files) — 3 files, 7.4 MB
 - [`research`](#research) — 2 files, 11.2 KB
-- [`research/evidence`](#research-evidence) — 5 files, 222.3 KB
-- [`scripts`](#scripts) — 63 files, 703.1 KB
-- [`scripts/lib`](#scripts-lib) — 11 files, 50.7 KB
+- [`research/evidence`](#research-evidence) — 5 files, 355.5 KB
+- [`scripts`](#scripts) — 63 files, 704.9 KB
+- [`scripts/lib`](#scripts-lib) — 11 files, 53.6 KB
 - [`scripts/remote_build`](#scripts-remote_build) — 17 files, 88.4 KB
 - [`src`](#src) — 1 files, 817 B
 - [`src-tauri`](#src-tauri) — 5 files, 5.0 KB
@@ -106,8 +106,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 45.9 KB | 628 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 106.3 KB | 1,411 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `AGENTS.md` | 46.5 KB | 636 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `ARCHITECTURE.md` | 106.5 KB | 1,413 | Non-gitignored file map with sizes, line counts, and one-line roles. |
 | `CHANGELOG.md` | 30.7 KB | 134 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
@@ -118,7 +118,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `plan.md` | 1.2 KB | 19 | Legacy enhancement checklist kept in the tree. |
 | `pnpm-workspace.yaml` | 832 B | 23 | pnpm workspace definition. |
 | `README.md` | 36.1 KB | 556 | GitHub-facing product page: badges, per-OS install, first launch, screenshot tour. |
-| `TASKS.md` | 53.5 KB | 741 | Tracked file `TASKS.md`. |
+| `TASKS.md` | 55.9 KB | 770 | Tracked file `TASKS.md`. |
 | `tsconfig.json` | 754 B | 21 | TypeScript compiler options for the Svelte app. |
 | `vite.config.js` | 3.3 KB | 105 | Vite bundler config for the Tauri webview. |
 | `vitest.config.ts` | 399 B | 11 | Vitest test runner config. |
@@ -221,6 +221,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | --- | ---: | ---: | --- |
 | `2026-09-18-portable-data-license-design.md` | 5.6 KB | 136 | Tracked file `2026-09-18-portable-data-license-design.md`. |
 | `2026-12-13-product-vision-architecture-review.md` | 64.6 KB | 772 | Tracked file `2026-12-13-product-vision-architecture-review.md`. |
+| `2026-12-14-eligibility-worklist-triage.md` | 23.7 KB | 245 | Tracked file `2026-12-14-eligibility-worklist-triage.md`. |
+| `2026-12-14-phase2-evidence-findings.md` | 10.7 KB | 189 | Tracked file `2026-12-14-phase2-evidence-findings.md`. |
 
 ## `docs/usage`
 
@@ -247,11 +249,11 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `claims.jsonl` | 120.7 KB | 74 | Tracked file `claims.jsonl`. |
-| `history.jsonl` | 31.7 KB | 104 | Tracked file `history.jsonl`. |
-| `models.jsonl` | 3.3 KB | 2 | Tracked file `models.jsonl`. |
-| `retrievals.jsonl` | 47.5 KB | 81 | Tracked file `retrievals.jsonl`. |
-| `sources.jsonl` | 19.1 KB | 38 | Tracked file `sources.jsonl`. |
+| `claims.jsonl` | 192.4 KB | 106 | Tracked file `claims.jsonl`. |
+| `history.jsonl` | 38.7 KB | 136 | Tracked file `history.jsonl`. |
+| `models.jsonl` | 4.5 KB | 2 | Tracked file `models.jsonl`. |
+| `retrievals.jsonl` | 92.9 KB | 140 | Tracked file `retrievals.jsonl`. |
+| `sources.jsonl` | 27.0 KB | 52 | Tracked file `sources.jsonl`. |
 
 ## `scripts`
 
@@ -262,7 +264,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `audit_direction_coverage.mjs` | 7.0 KB | 133 | Operator script `audit_direction_coverage.mjs`. |
 | `audit_directional_copy.mjs` | 54.8 KB | 730 | Audit personalized copy in every curated marker pack. |
 | `audit_dna_fixtures.py` | 10.1 KB | 288 | Read-only audit of local DNA fixtures against curated marker coverage. |
-| `audit_eligibility_axes.mjs` | 7.6 KB | 171 | Report-only four-axis eligibility audit across the curated marker packs (decision D1, 2026-12-14). |
+| `audit_eligibility_axes.mjs` | 8.1 KB | 182 | Report-only four-axis eligibility audit across the curated marker packs (decision D1, 2026-12-14). |
 | `audit_inflammation.mjs` | 8.7 KB | 199 | Audit the inflammation support layer. |
 | `audit_marker_inventory.mjs` | 6.6 KB | 127 | Operator script `audit_marker_inventory.mjs`. |
 | `audit_marker_semantics.mjs` | 11.1 KB | 242 | Read-only audit of curated marker assertion semantics. |
@@ -317,7 +319,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `ui_capture_timeline.mjs` | 4.6 KB | 109 | Capture periodic PNG frames of the running Tauri window through the loopback agent UI bridge (POST /ui/capture) and optionally tile them into one labelled contact sheet for…. |
 | `uninstall_linux_desktop.sh` | 1.5 KB | 44 | Remove FreeDesktop launcher + icons and clear WebKit asset caches so the portable DNA-Tools binary is not shadowed by a stale desktop registration. |
 | `update_all.mjs` | 13.1 KB | 386 | One-shot “Update All” for Genomics Caddy toolchains and project dependencies. |
-| `validate_marker_packs.mjs` | 100.4 KB | 1,819 | Validate the curated marker-pack contract and source/runtime parity. |
+| `validate_marker_packs.mjs` | 101.6 KB | 1,840 | Validate the curated marker-pack contract and source/runtime parity. |
 | `vcf_spike_test.py` | 15.6 KB | 314 | Spike-in test for sequencing (VCF) import: plant known ClinVar pathogenic variants in a public genome and check the. |
 | `verify_vite_css_load.mjs` | 5.3 KB | 162 | Fail if Vite emits "failed to load virtual css module" for our Svelte components. |
 
@@ -330,8 +332,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `capture_window.py` | 2.4 KB | 68 | Capture one named X11 window to PNG and WebP. |
 | `directionCoverage.mjs` | 2.4 KB | 27 | Classifies how a curated marker records "which way does it push the body". |
 | `directionCoverage.test.ts` | 2.9 KB | 43 | Tests for `directionCoverage`. |
-| `eligibilityAxes.mjs` | 9.1 KB | 159 | Operator script `eligibilityAxes.mjs`. |
-| `eligibilityAxes.test.ts` | 8.5 KB | 145 | Tests for `eligibilityAxes`. |
+| `eligibilityAxes.mjs` | 10.4 KB | 186 | Operator script `eligibilityAxes.mjs`. |
+| `eligibilityAxes.test.ts` | 10.1 KB | 172 | Tests for `eligibilityAxes`. |
 | `make_github_social_preview.py` | 2.4 KB | 72 | Build the GitHub social-preview PNG (1280×640, under 1 MB). |
 | `make_theme_webp.py` | 1.5 KB | 51 | Build a looping light/dark animated WebP from two still PNG frames. |
 | `pack_bundle.mjs` | 3.5 KB | 73 | Deterministic marker-pack bundle: the files that define what the engine interprets (manifest.json plus every pack the manifest lists), hashed so a report can name exactly which…. |
@@ -403,7 +405,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `dietary_requirements.json` | 62.8 KB | 2,042 | Runtime mirror of support resource `dietary_requirements`: Convert genetics, labs, symptoms, medical conditions, allergies, medications, values, religion/culture and user preference into food-level allow/avoid/emphasize/substitute…. |
 | `digestive_gut_microbiome.json` | 94.2 KB | 1,758 | Runtime mirror of curated pack `digestive_gut_microbiome`: Digestive, Gut & Microbiome Context. |
 | `discovery_catalog.json` | 557.2 KB | 9,194 | Runtime mirror: curated discovery targets for catalog scans and research UI. |
-| `evidence_policy.json` | 17.2 KB | 356 | Runtime mirror: shared evidence-tier, severity, and claim-frame wording. |
+| `evidence_policy.json` | 19.3 KB | 386 | Runtime mirror: shared evidence-tier, severity, and claim-frame wording. |
 | `food_nutrient_matrix.json` | 27.0 KB | 1,169 | Runtime mirror of support resource `food_nutrient_matrix`: Provide food-group tags, nutrient strengths, caution flags, and substitution logic for local meal filtering and food requirement reasoning. |
 | `food_requirement_prompts.json` | 4.9 KB | 171 | Runtime mirror of support resource `food_requirement_prompts`: Structured questions to capture hard food requirements, values, allergies, symptoms, labs and goals before generating diet guidance. |
 | `hair_health_guidance.json` | 40.9 KB | 665 | Runtime mirror: matched hair-trait context and symptom-led clinical follow-up boundaries. |
@@ -1086,7 +1088,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `dietary_requirements.json` | 62.8 KB | 2,042 | Support resource `dietary_requirements`: Convert genetics, labs, symptoms, medical conditions, allergies, medications, values, religion/culture and user preference into food-level allow/avoid/emphasize/substitute…. |
 | `digestive_gut_microbiome.json` | 94.2 KB | 1,758 | Curated marker pack `digestive_gut_microbiome`: Digestive, Gut & Microbiome Context. |
 | `discovery_catalog.json` | 557.2 KB | 9,194 | Curated discovery targets for catalog scans and research UI. |
-| `evidence_policy.json` | 17.2 KB | 356 | Shared evidence-tier, severity, and claim-frame wording. |
+| `evidence_policy.json` | 19.3 KB | 386 | Shared evidence-tier, severity, and claim-frame wording. |
 | `food_nutrient_matrix.json` | 27.0 KB | 1,169 | Support resource `food_nutrient_matrix`: Provide food-group tags, nutrient strengths, caution flags, and substitution logic for local meal filtering and food requirement reasoning. |
 | `food_requirement_prompts.json` | 4.9 KB | 171 | Support resource `food_requirement_prompts`: Structured questions to capture hard food requirements, values, allergies, symptoms, labs and goals before generating diet guidance. |
 | `hair_health_guidance.json` | 40.9 KB | 665 | Matched hair-trait context and symptom-led clinical follow-up boundaries. |

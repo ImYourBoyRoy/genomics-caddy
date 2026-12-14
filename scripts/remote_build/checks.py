@@ -23,6 +23,7 @@ CHECKS: tuple[tuple[str, str], ...] = (
     ("audit-content", "pnpm run audit:content"),
     ("audit-inflammation", "pnpm run audit:inflammation"),
     ("audit-resources", "pnpm run audit:resources"),
+    ("audit-eligibility", "pnpm run audit:eligibility"),
     ("python-scripts", "python3 scripts/test_backfill_allele_sets.py"),
 )
 

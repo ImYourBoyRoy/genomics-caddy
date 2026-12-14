@@ -268,6 +268,15 @@ Revised design (build only when evidence exists, not as an empty scaffold):
     posture. Next, when authorised: Phase 1 (optional derived tier-axis metadata plus a
     disagreement audit, starting with the 12 Tier 1 rows lacking a confirmation flag) and
     research stream R6 for CAD (register candidate scores, performance and licences).
+  - 2026-12-14 done: Phase 1 eligibility axes (`pnpm run audit:eligibility`, report-only, on the
+    builder). Worklist: 12 Tier 1 rows without a confirmation flag, 3 medication rows without
+    one, 16 replicated SNPs the engine cannot score, 17 Tier 3 risk/protective tags, 231 tier
+    labels not defined in `evidence_policy.json`. Not yet built from Phase 1: observed-state
+    enum, source capability profile, assertion-to-registry-claim links, model-registry schema.
+  - 2026-12-14 done: R6 CAD shortlist (registry `C-PGS-CAD-SHORTLIST-R6`): lead PGS000011
+    (GRS50), alternate PGS000018 (metaGRS, needs imputation), PGS000013 excluded (academic
+    licence). Next: read the papers, check harmonised files and consumer-array coverage of the
+    50 GRS50 variants against base-array manifests, and find calibration data.
   - Still open (nothing promoted): second study for rs10908366 and build/strand for Qian;
     per-marker vendor array evidence (exact revision, manifest membership, vendor presence, raw
     export presence kept separate); male X/PAR serialization for AncestryDNA, MyHeritage and

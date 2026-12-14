@@ -615,6 +615,19 @@ if its tier is `A_clinical_guardrail` or `E_*`, or its `variant_type` is `guardr
 | Guardrail (orthogonal) | 143 |
 | Tier 4 | 0 |
 
+**Phase 1 implementation (2026-12-14).** `scripts/lib/eligibilityAxes.mjs` and the report-only
+`pnpm run audit:eligibility` now derive all four axes. They also count `research_gap` and
+`no_claim_guardrail` rows as guardrails, so the audit reports T1 235, T2 343, T2 polygenic
+context 30, T3 423, guardrail 201. Consumer-array assay validity: 677 callable but unvalidated
+SNPs, 106 SNPs the engine refuses to score, 158 needing sequencing, 11 needing a clinical assay,
+62 needing a registered model, 2 proxies, 15 not observable, 201 not applicable; none
+validated. Disagreements to review (252 rows): 12 Tier 1 rows without a confirmation flag,
+3 medication-related rows without one, 16 replicated SNPs the engine cannot score, 17 Tier 3
+rows tagged risk or protective, and 231 rows whose tier label is not defined in
+`evidence_policy.json` (for example `C_biohacker_hypothesis` 41, `A_clinical_actionable` 22;
+they display by letter only, and a few A-labelled rows such as `A_replicated_common_marker`
+describe replicated common markers that would fit Tier 2). No pack was changed.
+
 Of the 235 Tier 1 rows, 223 already set `clinical_confirmation_required` and 102 are gene
 panels. That supports the design: most Tier 1 content is strong evidence that an array cannot
 confirm, which is exactly what the separate assay-validity axis expresses. The 12 Tier 1 rows
@@ -642,6 +655,24 @@ I cannot choose this for you: it depends on your distribution and commercial pla
 licence is PolyForm Noncommercial).
 
 ### D4: Tier 4 pilot condition (approved 2026-12-14: coronary artery disease; type 2 diabetes alternate)
+
+**Correction:** the PGS Catalog's robots.txt (read 2026-12-14) disallows its `/rest/` API paths,
+so this snapshot, and the earlier hair-score retrievals R012, R029 and R030, were fetched from
+paths that robots.txt disallows. R6 re-derived them from the allowed pages (claim
+`C-PGS-TRAIT-MONDO0005010-counts`): 89 coronary artery disorder scores, 22 with ≤500
+variants and 7 flagged for licence terms match; "≥3 ancestry groups" depends on the definition
+(14 by distinct single-ancestry labels, 25 counting mixed-sample components).
+
+**R6 result (2026-12-14, registry claim `C-PGS-CAD-SHORTLIST-R6`; catalog metadata only, papers
+not read).** Seven scores shortlisted. Lead candidate PGS000011 (GRS50; Tada 2015; 50 variants;
+default catalog terms): the only shortlisted score small enough for the app's direct-genotype
+pipeline, with independent results in European (OR 1.28 per SD, n=45,645), Hispanic (OR 1.05)
+and African ancestry (OR 1.05, interval includes 1), so the pilot would have to refuse or label
+African-ancestry results. Alternate PGS000018 (metaGRS; 1.7 million variants): strongest
+independent effects in every ancestry tested but needs imputation. PGS000013 (GPS_CAD) is
+excluded because its licence is academic research only. Gaps: no calibration reported for any
+score, no independent East or South Asian evaluation outside PGS000013, harmonised-file
+availability and consumer-array coverage not checked, default terms grant no redistribution.
 
 PGS Catalog snapshot (REST API, 2026-12-14; catalog metadata only, no performance metrics or
 licences of individual scores were read, and the snapshot is not yet a registry claim):

@@ -363,6 +363,14 @@ SQLite sidecars, and curated marker-pack source data.
   `scripts/lib/directionCoverage.mjs`) is a report-only worklist of scoreable markers that
   carry only a generic tag instead of a stated direction. Do not make it a hard gate without
   the user's say; `prose_direction` is a keyword check, not proof the direction is correct.
+- `scripts/audit_eligibility_axes.mjs` (`pnpm run audit:eligibility`, classifier in
+  `scripts/lib/eligibilityAxes.mjs`; runs on the builder) derives the four approved
+  eligibility axes (evidence tier, consumer-array assay validity, output class,
+  actionability) from existing pack fields and lists disagreements. It is report-only:
+  it never edits packs or changes display, and no row is ever T4 (Tier 4 comes only from
+  a registered model). Never classify a SNP `array_validated` without probe-specific
+  validity evidence in the research registry. Do not make it a hard gate without the
+  user's say.
 - `scripts/audit_marker_inventory.mjs` (`pnpm run audit:marker-inventory`) is the
   machine-readable marker inventory: every assertion lands in exactly one scoring
   outcome (`scored`, `scored_strand_verified`, `quarantined_strand`,
@@ -458,6 +466,10 @@ SQLite sidecars, and curated marker-pack source data.
   only `redistributable: "yes"`. Check `external_ai_review` before uploading a private bundle
   to any third-party AI service.
 - No genotype, sample or profile data in the registry (the checker rejects those keys).
+- robots.txt binds official APIs too. The PGS Catalog's robots.txt (read 2026-12-14)
+  disallows `/rest/` except the docs page, and EBI FTP disallows `/`: use the allowed
+  human-readable pages (`/score/`, `/trait/`, `/publication/`) and stop if they lack the
+  data. Check robots.txt before automating any new source.
 - Fetch politely: honest user agent, robots.txt respected, rate limited. Stop at any
   CAPTCHA, challenge page, login or paywall; do not solve or evade them. Prefer official
   APIs, then plain HTTP, then an ordinary browser session. Check a retrieved page really

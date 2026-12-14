@@ -371,6 +371,13 @@ SQLite sidecars, and curated marker-pack source data.
   a registered model). Never classify a SNP `array_validated` without probe-specific
   validity evidence in the research registry. Do not make it a hard gate without the
   user's say.
+- `evidence_policy.json` `tier_label_aliases` maps a pack `evidence_tier` label to the
+  canonical tier whose handling it follows. It is curator metadata: nothing at runtime
+  reads it, and it is deliberately not under `tiers` (which the AI context includes). An
+  alias must stay in the same letter band, because display and severity read only the
+  letter (`validate:packs` enforces this). Alias a label only when it clearly fits; never
+  alias across bands to quiet the audit. Changing a row's label or band is a
+  displayed-tier change and needs the user's approval.
 - `src-tauri/src/source_capability.rs` puts a `source_capability` profile on every report
   (what the source can observe; what a missing site means; the conservative `unknown` profile
   without provenance or for an unrecognised source). Classification is an allow-list of the
@@ -463,7 +470,8 @@ SQLite sidecars, and curated marker-pack source data.
   `verification: "external"` until a claim is read from the source and marked `local`
   with a date, locator and verifier. Link each claim to its `retrieval_ids`; every
   verification change appends a row to `history.jsonl` (append-only: never edit or delete
-  earlier rows; `check` compares against the committed copy).
+  earlier rows; `check` compares against the committed copy). A claim read from
+  image-only PDF pages must say so in `verifier` (rendered and read visually).
 - Retrieved artifacts go in `research/artifacts/` (git-ignored, immutable once stored: do not
   re-fetch or overwrite them without need). Never commit full-text articles, vendor pages,
   manifests, score weights, or any research ZIP. Source terms keep three questions apart:

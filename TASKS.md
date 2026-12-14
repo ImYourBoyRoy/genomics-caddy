@@ -129,6 +129,23 @@ proprietary; AncestryDNA, MyHeritage, FamilyTreeDNA and Living DNA publish none 
 search could find. A "versioned registry of vendor manifests" therefore has nothing
 legitimate to hold, and array content must never be inferred from a file's own marker list.
 
+- 2026-12-14 done: Phase 2 evidence pass (R1-R4, R8, R6 follow-ups); findings in
+  `docs/superpowers/specs/2026-12-14-phase2-evidence-findings.md`. R4: regulator probe evidence
+  for 14 of 93 priority rsIDs, all 23andMe and version-specific (`C-R4-PROBE-VALIDITY-2026-12-14`);
+  14 more are DEN180028 star alleles with protocols only; 65 have none. R1: vendor presence for
+  14 (23andMe only), raw-export presence unverified for all (`C-R1-COVERAGE-2026-12-14`).
+  R2: 92 priority markers normalised in both builds; rs9282861 is merged into rs1042028;
+  rs776746 and rs6025 have build-dependent reference alleles. R3: no AncestryDNA, MyHeritage
+  or Living DNA male-X/PAR statement exists; ploidy rule unchanged. R8: rs2180439/rs1160312
+  untested conditionally (r2 ~0.56 EUR), treat as one locus; AR/EDA2R trio monomorphic in
+  1000G East Asians; both rs10908366 baldness records are UK Biobank (one study).
+- Next (needs approval): re-download the GSA-24 v3.0 manifest (and OmniExpress-24, ~70 MB from
+  Illumina) to measure base-array coverage of the priority rsIDs and the GRS50 IDs; fetch the
+  PGS000011 harmonised files when ftp.ebi.ac.uk is reachable; read Yap 2018 Supplementary Data
+  for the rs10908366 sign; verify the star-allele-to-rsID mapping against PharmVar; decide
+  whether `array_validated` needs a vendor- and version-specific rule; fix the pgx pack's
+  rs9282861 join (merged ID) through the normal pack workflow.
+
 Revised design (build only when evidence exists, not as an empty scaffold):
 - Record array presence per marker as cited evidence, not a vendor manifest: a peer-reviewed
   paper or vendor document that genotyped the rsID on that platform, or a public Illumina
@@ -276,7 +293,15 @@ Revised design (build only when evidence exists, not as an empty scaffold):
     links from pack rows to registry claims in the eligibility audit; `research/evidence/models.jsonl`
     with an enforced Tier 4 approval gate (two CAD candidates). Independent review: 10 findings,
     all fixed. Open follow-ups: per-assertion claim citations (claims naming the pack/assertion
-    they support); work the 252-row eligibility worklist; Phase 2 evidence streams R1-R4, R8.
+    they support).
+  - 2026-12-14 done: eligibility worklist triage (`docs/superpowers/specs/2026-12-14-eligibility-worklist-triage.md`).
+    Tier-label aliases in `evidence_policy.json` 1.5.0 bring the audit from 252 to 111 rows
+    (undefined labels 231 to 77); nothing displayed or scored changed. Open, needs user
+    approval: P1 confirmation flags and A-to-B relabels (12 Tier 1 rows; the APOE disclosure
+    design decides rs429358/rs7412), P2 CYP1A2/SULT1A1 actionability, P3 allele fixes for 16
+    unscorable SNPs (dbSNP shows wrong curated alleles at rs851056 and rs2284746, likely
+    rs7454108), P4 Tier 3 direction tags (the PTPN22 "large" gate must be fixed before any
+    retier), P5-P9 the remaining 77 tier labels.
   - 2026-12-14 done: R6 CAD shortlist (registry `C-PGS-CAD-SHORTLIST-R6`): lead PGS000011
     (GRS50), alternate PGS000018 (metaGRS, needs imputation), PGS000013 excluded (academic
     licence). Next: read the papers, check harmonised files and consumer-array coverage of the

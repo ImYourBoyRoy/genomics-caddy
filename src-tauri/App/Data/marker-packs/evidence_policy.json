@@ -1,7 +1,7 @@
 {
   "name": "Evidence Policy",
-  "version": "1.4.1",
-  "last_updated": "2026-11-29",
+  "version": "1.5.0",
+  "last_updated": "2026-12-14",
   "tiers": {
     "A_clinical_guideline": "Clinical guideline or guideline-backed marker. Display with clinical confirmation and clinician action warning.",
     "A_clinically_actionable_gene_panel": "Clinically meaningful when confirmed by validated sequencing or assay. Raw DNA is not sufficient.",
@@ -12,6 +12,36 @@
     "C_candidate_OR_mechanistic": "Mechanistically plausible or candidate evidence. Use as weak context only.",
     "D_research_only": "Research-only. Do not score as actionable.",
     "E_negative_evidence_or_gap": "Included to block unsupported claims."
+  },
+  "tier_label_alias_policy": "Curator metadata only (not sent to AI context or displayed). Maps a pack evidence_tier label to the canonical tier above whose handling it follows. An alias must keep the same letter band, because display reads only the letter. Labels left out have no clean canonical fit and are listed by the eligibility audit for curator review.",
+  "tier_label_aliases": {
+    "A_clinical_actionable": "A_clinically_actionable_gene_panel",
+    "A_clinically_actionable_variant_if_confirmed": "A_rare_high_effect_when_confirmed",
+    "A_clinically_relevant_rare_variant": "A_rare_high_effect_when_confirmed",
+    "A_clinically_relevant_but_incomplete": "A_clinical_guideline",
+    "A_clinically_relevant_common_variant": "A_clinical_guideline",
+    "A_pharmacogenomic_actionable": "A_clinical_guideline",
+    "A_pharmacogenomic_guideline": "A_clinical_guideline",
+    "B_common_marker_indirect": "B_replicated_common_marker",
+    "B_functional_common_marker": "B_replicated_common_marker",
+    "B_pharmacogenomic_common_marker": "B_replicated_common_marker",
+    "B_replicated_ancestry_specific_marker": "B_replicated_common_marker",
+    "B_replicated_common_marker_with_confounding": "B_replicated_common_marker",
+    "B_replicated_locus": "B_replicated_common_marker",
+    "B_polygenic_module": "B_polygenic_trait",
+    "B_polygenic_trait_module": "B_polygenic_trait",
+    "C_biohacker_hypothesis": "C_candidate_OR_mechanistic",
+    "C_biohacker_hypothesis_WITH_STRONG_GUARDRAIL": "C_candidate_OR_mechanistic",
+    "C_clinical_context": "C_candidate_OR_mechanistic",
+    "C_family_linkage_locus": "C_candidate_OR_mechanistic",
+    "C_indirect_sleep_marker": "C_candidate_OR_mechanistic",
+    "C_mechanistic_pathway": "C_candidate_OR_mechanistic",
+    "C_meta_analysis_candidate": "C_candidate_OR_mechanistic",
+    "D_candidate_contextual": "D_research_only",
+    "D_candidate_low_confidence": "D_research_only",
+    "D_polygenic_research_only": "D_research_only",
+    "D_research_only_WITH_STRONG_GUARDRAIL": "D_research_only",
+    "E_no_claim_guardrail": "E_negative_evidence_or_gap"
   },
   "display_policy": [
     {

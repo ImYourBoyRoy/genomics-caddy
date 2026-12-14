@@ -6,6 +6,7 @@ import {
   evidenceTierAxis,
   indexClaimsByMarker,
   outputClassAxis,
+  policyTierIndex,
   // @ts-expect-error plain ESM script helper without type declarations
 } from './eligibilityAxes.mjs';
 
@@ -118,6 +119,32 @@ describe('classification and disagreements', () => {
     expect(axes.evidence_tier).toBe('T3');
     expect(disagreementsFor(marker, axes, new Set(['C_candidate_OR_mechanistic']))).toEqual(['tier_label_not_in_policy']);
     expect(disagreementsFor(marker, axes)).toEqual([]);
+  });
+
+  it('admits same-band aliases to canonical tiers and rejects malformed ones', () => {
+    const index = policyTierIndex({
+      tiers: { C_candidate_OR_mechanistic: 'x', B_replicated_common_marker: 'y' },
+      tier_label_aliases: {
+        C_biohacker_hypothesis: 'C_candidate_OR_mechanistic', // valid
+        A_replicated_common_marker: 'B_replicated_common_marker', // crosses a letter band: display would disagree
+        C_research_only: 'D_research_only', // target is not a canonical tier
+        C_candidate_OR_mechanistic: 'B_replicated_common_marker', // canonical tiers cannot be re-pointed
+      },
+    }) as Map<string, string>;
+    expect(index.get('C_biohacker_hypothesis')).toBe('C_candidate_OR_mechanistic');
+    expect(index.get('C_candidate_OR_mechanistic')).toBe('C_candidate_OR_mechanistic');
+    expect(index.has('A_replicated_common_marker')).toBe(false);
+    expect(index.has('C_research_only')).toBe(false);
+
+    const aliased = { evidence_tier: 'C_biohacker_hypothesis', variant_type: 'snp' };
+    expect(disagreementsFor(aliased, classify(aliased), index)).toEqual([]);
+    const crossBand = { evidence_tier: 'A_replicated_common_marker', variant_type: 'snp', clinical_confirmation_required: true };
+    expect(disagreementsFor(crossBand, classify(crossBand), index)).toEqual(['tier_label_not_in_policy']);
+  });
+
+  it('treats a missing or empty alias table as no aliases', () => {
+    expect([...(policyTierIndex({ tiers: { D_research_only: 'x' } }) as Map<string, string>).keys()]).toEqual(['D_research_only']);
+    expect((policyTierIndex(null) as Map<string, string>).size).toBe(0);
   });
 });
 

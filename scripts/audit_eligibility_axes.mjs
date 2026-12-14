@@ -22,6 +22,7 @@ import {
   classifyEligibility,
   disagreementsFor,
   indexClaimsByMarker,
+  policyTierIndex,
 } from './lib/eligibilityAxes.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -66,7 +67,7 @@ function loadInventory() {
 function run() {
   const manifest = JSON.parse(fs.readFileSync(path.join(sourceDir, 'manifest.json'), 'utf8'));
   const inventory = loadInventory();
-  const policyTiers = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(sourceDir, 'evidence_policy.json'), 'utf8')).tiers));
+  const policyTiers = policyTierIndex(JSON.parse(fs.readFileSync(path.join(sourceDir, 'evidence_policy.json'), 'utf8')));
   const claims = loadClaims();
   const claimsByMarker = indexClaimsByMarker(claims);
   const rows = [];
@@ -85,6 +86,7 @@ function run() {
         rsid: marker.rsid,
         gene: marker.gene ?? null,
         evidence_tier_label: marker.evidence_tier ?? null,
+        evidence_tier_policy: policyTiers.get(marker.evidence_tier) ?? null,
         variant_type: marker.variant_type ?? null,
         ...axes,
         registry_claims: registryClaims.map((claim) => claim.id),
@@ -118,6 +120,14 @@ function summarize(rows, registryOnlyMarkers) {
     assay_validity: tally(rows, 'assay_validity', ASSAY_VALIDITY),
     output_class: tally(rows, 'output_class', OUTPUT_CLASSES),
     actionability: tally(rows, 'actionability', []),
+    tier_label_resolution: tally(
+      rows.map((row) => ({
+        resolution:
+          row.evidence_tier_policy === null ? 'undefined' : row.evidence_tier_policy === row.evidence_tier_label ? 'canonical' : 'alias',
+      })),
+      'resolution',
+      ['canonical', 'alias', 'undefined'],
+    ),
     evidence_by_assay: crossTab,
     registry_linked: Object.fromEntries(
       EVIDENCE_TIERS.map((tier) => [tier, rows.filter((row) => row.evidence_tier === tier && row.registry_claims.length).length]),
@@ -146,6 +156,7 @@ if (printJson) {
   line('Assay validity for a consumer array', summary.assay_validity);
   line('Output class', summary.output_class);
   line('Actionability (as authored)', summary.actionability);
+  line('Tier label in evidence_policy.json (canonical tier, same-band alias, or undefined)', summary.tier_label_resolution);
   line('Assertions sharing an rsID with research-registry claims (rsID overlap, not a per-assertion citation)', summary.registry_linked);
   if (summary.registry_only_markers.length) {
     console.log(`  registry claims name ${summary.registry_only_markers.length} rsIDs not in any pack: ${summary.registry_only_markers.join(', ')}`);

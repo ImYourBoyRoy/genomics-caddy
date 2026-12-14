@@ -750,6 +750,27 @@ for (const [resourceId, contract] of Object.entries(supportContracts)) {
         }
       }
     }
+    // Optional curator metadata: pack label -> canonical tier. Display reads only the letter, so an alias may not
+    // cross a letter band or point at a label that is not itself a canonical tier.
+    const aliases = resource.tier_label_aliases;
+    if (aliases !== undefined) {
+      if (!aliases || typeof aliases !== 'object' || Array.isArray(aliases)) {
+        errors.push('evidence_policy.json: tier_label_aliases must be an object');
+      } else {
+        const tiers = resource.tiers && typeof resource.tiers === 'object' ? resource.tiers : {};
+        for (const [label, target] of Object.entries(aliases)) {
+          const location = `evidence_policy.json tier_label_aliases.${label}`;
+          const band = /^([A-E])_/.exec(label)?.[1];
+          if (!band) errors.push(`${location}: label must start with an A_ to E_ band`);
+          if (Object.hasOwn(tiers, label)) errors.push(`${location}: label is already a canonical tier`);
+          if (typeof target !== 'string' || !Object.hasOwn(tiers, target)) {
+            errors.push(`${location}: target must be a canonical tier in tiers`);
+          } else if (band && !target.startsWith(`${band}_`)) {
+            errors.push(`${location}: target ${target} is in a different letter band`);
+          }
+        }
+      }
+    }
   }
   if (resourceId === 'supplement_safety') {
     for (const [index, rule] of (resource.rules || []).entries()) {

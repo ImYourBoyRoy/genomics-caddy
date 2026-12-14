@@ -118,7 +118,7 @@ export const DISAGREEMENTS = {
   replicated_snp_not_observable: 'Tier 2 SNP the engine cannot score from an array (no allele set or unresolved strand)',
   directional_claim_on_tier3: 'Tier 3 row tagged risk or protective (a directional claim on exploratory evidence)',
   unclassified_tier: 'evidence_tier has no recognised A_ to E_ prefix',
-  tier_label_not_in_policy: 'evidence_tier label is not defined in evidence_policy.json (classified by its letter only)',
+  tier_label_not_in_policy: 'evidence_tier label is neither a tier nor a same-band alias in evidence_policy.json (classified by its letter only)',
   registry_claim_not_local: 'a research-registry claim naming this rsID is external, unverified or contradicted (rsID overlap; the claim may concern another trait)',
 };
 
@@ -140,7 +140,34 @@ export function indexClaimsByMarker(claims) {
   return index;
 }
 
-/** `policyTiers` (optional) is the set of labels defined in evidence_policy.json `tiers`. */
+const letterBand = (label) => {
+  const match = /^([A-E])_/.exec(String(label ?? ''));
+  return match ? match[1] : null;
+};
+
+/**
+ * Map every evidence_tier label that evidence_policy.json defines to its canonical tier: each `tiers` key maps to
+ * itself, and each `tier_label_aliases` entry maps a pack label to the canonical tier whose handling it follows. An
+ * alias is honoured only when its target is a canonical tier in the same letter band (display reads only the letter,
+ * so a cross-band alias would silently disagree with what users see); a malformed alias stays undefined and is listed.
+ */
+export function policyTierIndex(policy) {
+  const index = new Map();
+  const tiers = policy?.tiers && typeof policy.tiers === 'object' ? policy.tiers : {};
+  for (const label of Object.keys(tiers)) index.set(label, label);
+  const aliases = policy?.tier_label_aliases && typeof policy.tier_label_aliases === 'object' ? policy.tier_label_aliases : {};
+  for (const [label, target] of Object.entries(aliases)) {
+    if (index.has(label) || !Object.hasOwn(tiers, target)) continue;
+    const band = letterBand(label);
+    if (band && band === letterBand(target)) index.set(label, target);
+  }
+  return index;
+}
+
+/**
+ * `policyTiers` (optional) holds the labels defined in evidence_policy.json: a Set of `tiers` keys, or the Map from
+ * policyTierIndex, which also admits valid aliases.
+ */
 export function disagreementsFor(marker, axes, policyTiers = null, registryClaims = []) {
   const found = [];
   const confirm = marker?.clinical_confirmation_required === true;

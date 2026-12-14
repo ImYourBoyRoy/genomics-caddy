@@ -544,6 +544,8 @@ export interface NormalizedReport {
   references?: ReportReferenceRecord[];
   genomewide_clinvar?: GenomeWideClinVarDiscovery | null;
   import_provenance?: ImportProvenance | null;
+  /** What the imported source can observe and what a missing site means (from provenance metadata only). */
+  source_capability?: SourceCapability | null;
 }
 
 /** Flattened display-ready model computed once per report/category tab change. */
@@ -671,6 +673,8 @@ export interface GeneratedReport {
   /** Local exact-allele matches across the imported genome; no raw calls are serialized here. */
   genomewide_clinvar?: GenomeWideClinVarDiscovery | null;
   import_provenance?: ImportProvenance | null;
+  /** What the imported source can observe and what a missing site means (from provenance metadata only). */
+  source_capability?: SourceCapability | null;
 }
 
 export interface GenomeWideClinVarDiscovery {
@@ -819,6 +823,25 @@ export interface GenomeImportPreview {
   source_file_sha256: string;
   diagnostics: GenomeImportDiagnostics;
   liftover_available: boolean;
+}
+
+/** Mirrors `source_capability::SourceCapability` in Rust. */
+export type ObservationSupport = 'observed' | 'limited' | 'not_observed' | 'unknown';
+
+export interface SourceCapability {
+  data_kind: 'consumer_array' | 'vcf' | 'unknown';
+  absent_site_meaning: 'not_assayed_or_filtered' | 'reference_uncovered_filtered_or_unlabelled' | 'unknown';
+  /** False for every source today: vendor probe lists are not shipped. */
+  site_list_known: boolean;
+  observes: {
+    single_nucleotide_variants: ObservationSupport;
+    small_insertions_deletions: ObservationSupport;
+    structural_variants: ObservationSupport;
+    copy_number: ObservationSupport;
+    phase: ObservationSupport;
+    repeat_expansions: ObservationSupport;
+  };
+  limits: string[];
 }
 
 export interface ImportProvenance {

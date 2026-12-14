@@ -22,7 +22,7 @@ use super::*;
 
 /// True when the profile was imported from a VCF rather than an array export.
 pub(super) fn is_sequencing_profile(provenance: Option<&crate::parser::ImportProvenance>) -> bool {
-    provenance.is_some_and(|item| item.diagnostics.format == "VCF")
+    provenance.is_some_and(|item| crate::source_capability::is_vcf_format(&item.diagnostics.format))
 }
 
 type LocusKey = (String, i64, String, String);

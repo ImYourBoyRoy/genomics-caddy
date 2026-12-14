@@ -119,10 +119,29 @@ export const DISAGREEMENTS = {
   directional_claim_on_tier3: 'Tier 3 row tagged risk or protective (a directional claim on exploratory evidence)',
   unclassified_tier: 'evidence_tier has no recognised A_ to E_ prefix',
   tier_label_not_in_policy: 'evidence_tier label is not defined in evidence_policy.json (classified by its letter only)',
+  registry_claim_not_local: 'a research-registry claim naming this rsID is external, unverified or contradicted (rsID overlap; the claim may concern another trait)',
 };
 
+/**
+ * Index research-registry claims (research/evidence/claims.jsonl rows) by the rsIDs they name. This is an rsID
+ * overlap, not a citation: a claim about one trait attaches to every pack row with the same rsID. It is enough to
+ * surface registry evidence (and unverified registry claims) next to an assertion without adding a pack field; a
+ * per-assertion citation would need claims to name the pack or assertion they support.
+ */
+export function indexClaimsByMarker(claims) {
+  const index = new Map();
+  for (const claim of claims || []) {
+    for (const rsid of claim?.markers || []) {
+      if (!index.has(rsid)) index.set(rsid, []);
+      index.get(rsid).push({ id: claim.id, verification: claim.verification });
+    }
+  }
+  for (const list of index.values()) list.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  return index;
+}
+
 /** `policyTiers` (optional) is the set of labels defined in evidence_policy.json `tiers`. */
-export function disagreementsFor(marker, axes, policyTiers = null) {
+export function disagreementsFor(marker, axes, policyTiers = null, registryClaims = []) {
   const found = [];
   const confirm = marker?.clinical_confirmation_required === true;
   if (axes.evidence_tier === 'T1' && !confirm) found.push('tier1_without_confirmation_flag');
@@ -135,5 +154,6 @@ export function disagreementsFor(marker, axes, policyTiers = null) {
   }
   if (axes.evidence_tier === 'unclassified') found.push('unclassified_tier');
   else if (policyTiers && !policyTiers.has(marker?.evidence_tier)) found.push('tier_label_not_in_policy');
+  if (registryClaims.some((claim) => claim.verification !== 'local')) found.push('registry_claim_not_local');
   return found;
 }

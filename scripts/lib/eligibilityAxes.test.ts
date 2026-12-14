@@ -4,6 +4,7 @@ import {
   classifyEligibility,
   disagreementsFor,
   evidenceTierAxis,
+  indexClaimsByMarker,
   outputClassAxis,
   // @ts-expect-error plain ESM script helper without type declarations
 } from './eligibilityAxes.mjs';
@@ -117,5 +118,28 @@ describe('classification and disagreements', () => {
     expect(axes.evidence_tier).toBe('T3');
     expect(disagreementsFor(marker, axes, new Set(['C_candidate_OR_mechanistic']))).toEqual(['tier_label_not_in_policy']);
     expect(disagreementsFor(marker, axes)).toEqual([]);
+  });
+});
+
+describe('research-registry links', () => {
+  const claims = [
+    { id: 'C-B', verification: 'local', markers: ['rs1', 'rs2'] },
+    { id: 'C-A', verification: 'external', markers: ['rs1'] },
+    { id: 'C-NONE', verification: 'local' },
+  ];
+
+  it('indexes claims by the rsIDs they name, in stable id order', () => {
+    const index = indexClaimsByMarker(claims) as Map<string, { id: string; verification: string }[]>;
+    expect(index.get('rs1')?.map((claim) => claim.id)).toEqual(['C-A', 'C-B']);
+    expect(index.get('rs2')?.map((claim) => claim.id)).toEqual(['C-B']);
+    expect(index.has('rs3')).toBe(false);
+  });
+
+  it('flags a marker whose registry record includes a claim not read from its source', () => {
+    const index = indexClaimsByMarker(claims) as Map<string, { id: string; verification: string }[]>;
+    const marker = { evidence_tier: 'B_replicated_common_marker', variant_type: 'snp', rsid: 'rs1' };
+    expect(disagreementsFor(marker, classify(marker), null, index.get('rs1'))).toEqual(['registry_claim_not_local']);
+    expect(disagreementsFor(marker, classify(marker), null, index.get('rs2'))).toEqual([]);
+    expect(disagreementsFor(marker, classify(marker))).toEqual([]);
   });
 });

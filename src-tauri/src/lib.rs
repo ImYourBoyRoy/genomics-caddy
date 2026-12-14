@@ -90,6 +90,7 @@ pub mod pack_update;
 pub mod parser;
 pub mod paths;
 pub mod report;
+pub mod source_capability;
 pub mod vcf;
 #[cfg(test)]
 mod report_marker_fixtures;

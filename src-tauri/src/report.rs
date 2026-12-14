@@ -938,6 +938,10 @@ pub struct GeneratedReport {
     /// to produce this report. This contains metadata, not raw genotype rows.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub import_provenance: Option<crate::parser::ImportProvenance>,
+    /// What the imported source can observe and what a missing site means, derived from
+    /// `import_provenance` metadata only. Always present: the conservative `unknown` profile
+    /// when there is no provenance or the source is unrecognised.
+    pub source_capability: crate::source_capability::SourceCapability,
 }
 
 #[derive(Debug, Serialize, Clone, Default)]
@@ -4326,6 +4330,7 @@ where
         catalog_warnings,
         pack_bundle: None,
         genomewide_clinvar,
+        source_capability: crate::source_capability::SourceCapability::from_optional_provenance(import_provenance.as_ref()),
         import_provenance,
     };
     notify_report_progress(
@@ -4579,6 +4584,40 @@ mod tests {
             rusqlite::params![rsid, allele1, allele2],
         )
         .unwrap();
+    }
+
+    #[test]
+    fn every_report_carries_a_source_capability_profile_from_provenance() {
+        use crate::source_capability::{SourceCapability, SourceDataKind};
+        let template = ReportTemplate {
+            title: "Source capability".to_string(),
+            description: "Synthetic test".to_string(),
+            sections: Vec::new(),
+        };
+
+        let conn = setup_test_db();
+        let report = generate_report(&conn, 1, &template).unwrap();
+        assert_eq!(report.source_capability, SourceCapability::unknown(), "no provenance table");
+
+        conn.execute_batch(
+            "CREATE TABLE import_provenance (
+                import_id TEXT PRIMARY KEY, source_file_name TEXT NOT NULL, source_file_sha256 TEXT NOT NULL,
+                source_format TEXT NOT NULL, source_vendor TEXT NOT NULL, delimiter TEXT NOT NULL,
+                source_build TEXT NOT NULL, coordinate_system TEXT NOT NULL, allele_orientation TEXT NOT NULL,
+                total_rows INTEGER NOT NULL DEFAULT 0, accepted_rows INTEGER NOT NULL DEFAULT 0,
+                malformed_rows INTEGER NOT NULL DEFAULT 0, duplicate_rows INTEGER NOT NULL DEFAULT 0,
+                liftover_mapped_rows INTEGER NOT NULL DEFAULT 0, liftover_unmapped_rows INTEGER NOT NULL DEFAULT 0,
+                imported_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP);
+             INSERT INTO import_provenance (import_id, source_file_name, source_file_sha256, source_format,
+                source_vendor, delimiter, source_build, coordinate_system, allele_orientation)
+             VALUES ('import-1', 'synthetic.vcf', 'synthetic-sha', 'VCF', 'Sequencing (VCF)', 'tab',
+                'GRCh38', '1-based', 'Forward (+) strand');",
+        )
+        .unwrap();
+        let report = generate_report(&conn, 1, &template).unwrap();
+        assert_eq!(report.source_capability.data_kind, SourceDataKind::Vcf);
+        let json = serde_json::to_value(&report).unwrap();
+        assert_eq!(json["source_capability"]["data_kind"], "vcf");
     }
 
     #[test]

@@ -4,9 +4,9 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **895**
-- Total size: **31.4 MB** (32,925,781 bytes)
-- Text lines (non-binary): **373,361**
+- Files: **897**
+- Total size: **31.4 MB** (32,970,260 bytes)
+- Text lines (non-binary): **374,147**
 - Directories: **83**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 312.2 KB
+- [`(repository root)`](#repository-root) — 21 files, 313.5 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.8 KB
@@ -28,13 +28,13 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`docs/development`](#docs-development) — 1 files, 9.3 KB
 - [`docs/images`](#docs-images) — 7 files, 1.5 MB
 - [`docs/mcp`](#docs-mcp) — 1 files, 5.5 KB
-- [`docs/superpowers/specs`](#docs-superpowers-specs) — 2 files, 68.9 KB
+- [`docs/superpowers/specs`](#docs-superpowers-specs) — 2 files, 70.2 KB
 - [`docs/usage`](#docs-usage) — 1 files, 28.2 KB
 - [`reference_files`](#reference_files) — 3 files, 7.4 MB
-- [`research`](#research) — 2 files, 9.6 KB
-- [`research/evidence`](#research-evidence) — 4 files, 219.0 KB
-- [`scripts`](#scripts) — 63 files, 687.0 KB
-- [`scripts/lib`](#scripts-lib) — 11 files, 48.3 KB
+- [`research`](#research) — 2 files, 11.2 KB
+- [`research/evidence`](#research-evidence) — 5 files, 222.3 KB
+- [`scripts`](#scripts) — 63 files, 703.1 KB
+- [`scripts/lib`](#scripts-lib) — 11 files, 50.7 KB
 - [`scripts/remote_build`](#scripts-remote_build) — 17 files, 88.4 KB
 - [`src`](#src) — 1 files, 817 B
 - [`src-tauri`](#src-tauri) — 5 files, 5.0 KB
@@ -52,9 +52,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src-tauri/icons/android/values`](#src-tauri-icons-android-values) — 1 files, 115 B
 - [`src-tauri/icons/ios`](#src-tauri-icons-ios) — 18 files, 1.4 MB
 - [`src-tauri/linux`](#src-tauri-linux) — 2 files, 949 B
-- [`src-tauri/src`](#src-tauri-src) — 33 files, 1.1 MB
+- [`src-tauri/src`](#src-tauri-src) — 34 files, 1.1 MB
 - [`src-tauri/src/offline`](#src-tauri-src-offline) — 18 files, 346.6 KB
-- [`src-tauri/src/report`](#src-tauri-src-report) — 1 files, 53.3 KB
+- [`src-tauri/src/report`](#src-tauri-src-report) — 1 files, 53.4 KB
 - [`src-tauri/src/research`](#src-tauri-src-research) — 25 files, 410.9 KB
 - [`src-tauri/src/research/evidence`](#src-tauri-src-research-evidence) — 22 files, 234.5 KB
 - [`src-tauri/src/research/gnomad`](#src-tauri-src-research-gnomad) — 17 files, 156.3 KB
@@ -91,7 +91,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/research`](#src-lib-research) — 4 files, 13.8 KB
 - [`src/lib/styles`](#src-lib-styles) — 10 files, 176.1 KB
 - [`src/lib/styles/components`](#src-lib-styles-components) — 47 files, 247.2 KB
-- [`src/lib/types`](#src-lib-types) — 4 files, 55.7 KB
+- [`src/lib/types`](#src-lib-types) — 4 files, 56.8 KB
 - [`src/lib/utils`](#src-lib-utils) — 169 files, 1.3 MB
 - [`src/routes`](#src-routes) — 2 files, 52.8 KB
 - [`src/routes/__helix-preview`](#src-routes-__helix-preview) — 1 files, 6.4 KB
@@ -106,8 +106,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 44.8 KB | 615 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 106.2 KB | 1,409 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `AGENTS.md` | 45.9 KB | 628 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `ARCHITECTURE.md` | 106.3 KB | 1,411 | Non-gitignored file map with sizes, line counts, and one-line roles. |
 | `CHANGELOG.md` | 30.7 KB | 134 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
@@ -220,7 +220,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
 | `2026-09-18-portable-data-license-design.md` | 5.6 KB | 136 | Tracked file `2026-09-18-portable-data-license-design.md`. |
-| `2026-12-13-product-vision-architecture-review.md` | 63.3 KB | 757 | Tracked file `2026-12-13-product-vision-architecture-review.md`. |
+| `2026-12-13-product-vision-architecture-review.md` | 64.6 KB | 772 | Tracked file `2026-12-13-product-vision-architecture-review.md`. |
 
 ## `docs/usage`
 
@@ -241,7 +241,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
 | `BENCHMARK_2026-12-13.md` | 5.1 KB | 79 | Tracked file `BENCHMARK_2026-12-13.md`. |
-| `README.md` | 4.6 KB | 92 | Tracked file `README.md`. |
+| `README.md` | 6.2 KB | 118 | Tracked file `README.md`. |
 
 ## `research/evidence`
 
@@ -249,6 +249,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | --- | ---: | ---: | --- |
 | `claims.jsonl` | 120.7 KB | 74 | Tracked file `claims.jsonl`. |
 | `history.jsonl` | 31.7 KB | 104 | Tracked file `history.jsonl`. |
+| `models.jsonl` | 3.3 KB | 2 | Tracked file `models.jsonl`. |
 | `retrievals.jsonl` | 47.5 KB | 81 | Tracked file `retrievals.jsonl`. |
 | `sources.jsonl` | 19.1 KB | 38 | Tracked file `sources.jsonl`. |
 
@@ -261,7 +262,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `audit_direction_coverage.mjs` | 7.0 KB | 133 | Operator script `audit_direction_coverage.mjs`. |
 | `audit_directional_copy.mjs` | 54.8 KB | 730 | Audit personalized copy in every curated marker pack. |
 | `audit_dna_fixtures.py` | 10.1 KB | 288 | Read-only audit of local DNA fixtures against curated marker coverage. |
-| `audit_eligibility_axes.mjs` | 6.0 KB | 139 | Report-only four-axis eligibility audit across the curated marker packs (decision D1, 2026-12-14). |
+| `audit_eligibility_axes.mjs` | 7.6 KB | 171 | Report-only four-axis eligibility audit across the curated marker packs (decision D1, 2026-12-14). |
 | `audit_inflammation.mjs` | 8.7 KB | 199 | Audit the inflammation support layer. |
 | `audit_marker_inventory.mjs` | 6.6 KB | 127 | Operator script `audit_marker_inventory.mjs`. |
 | `audit_marker_semantics.mjs` | 11.1 KB | 242 | Read-only audit of curated marker assertion semantics. |
@@ -300,7 +301,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `purge_and_build.sh` | 6.1 KB | 209 | Purges frontend/Rust *build caches* only, then compiles a production Tauri release. |
 | `purge_git_secrets.ps1` | 3.9 KB | 110 | Safely preview (or explicitly rewrite) local Git history to remove sensitive paths. |
 | `refresh_linux_portable_ui.sh` | 4.5 KB | 162 | Refresh the FreeDesktop launcher/icon to match the current portable binary, then clear WebKit UI caches. |
-| `research_evidence.py` | 17.4 KB | 378 | Validate and bundle the research evidence registry (stdlib only, no network). |
+| `research_evidence.py` | 25.3 KB | 528 | Validate and bundle the research evidence registry (stdlib only, no network). |
 | `run_benchmark_build.mjs` | 1.8 KB | 51 | Cross-platform entry for build purge/rebuild timing benchmarks. |
 | `run_release_build.mjs` | 2.1 KB | 59 | Cross-platform entry for production Tauri release builds. |
 | `run_svelte_check.mjs` | 1.6 KB | 42 | Run svelte-kit sync + svelte-check with the TypeScript 6 API required by SvelteKit 3. |
@@ -312,7 +313,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `sync_dna_to_server.py` | 1.0 KB | 31 | Operator script `sync_dna_to_server.py`. |
 | `system_check.sh` | 2.1 KB | 66 | Quick environment diagnostic for Genomics Caddy builds (Linux/macOS). |
 | `test_backfill_allele_sets.py` | 12.0 KB | 262 | Tests for the allele-set backfill and the ClinVar frequency-guard builder. |
-| `test_research_evidence.py` | 9.6 KB | 231 | Tests for scripts/research_evidence.py. |
+| `test_research_evidence.py` | 16.3 KB | 372 | Tests for scripts/research_evidence.py. |
 | `ui_capture_timeline.mjs` | 4.6 KB | 109 | Capture periodic PNG frames of the running Tauri window through the loopback agent UI bridge (POST /ui/capture) and optionally tile them into one labelled contact sheet for…. |
 | `uninstall_linux_desktop.sh` | 1.5 KB | 44 | Remove FreeDesktop launcher + icons and clear WebKit asset caches so the portable DNA-Tools binary is not shadowed by a stale desktop registration. |
 | `update_all.mjs` | 13.1 KB | 386 | One-shot “Update All” for Genomics Caddy toolchains and project dependencies. |
@@ -329,8 +330,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `capture_window.py` | 2.4 KB | 68 | Capture one named X11 window to PNG and WebP. |
 | `directionCoverage.mjs` | 2.4 KB | 27 | Classifies how a curated marker records "which way does it push the body". |
 | `directionCoverage.test.ts` | 2.9 KB | 43 | Tests for `directionCoverage`. |
-| `eligibilityAxes.mjs` | 8.0 KB | 139 | Operator script `eligibilityAxes.mjs`. |
-| `eligibilityAxes.test.ts` | 7.3 KB | 121 | Tests for `eligibilityAxes`. |
+| `eligibilityAxes.mjs` | 9.1 KB | 159 | Operator script `eligibilityAxes.mjs`. |
+| `eligibilityAxes.test.ts` | 8.5 KB | 145 | Tests for `eligibilityAxes`. |
 | `make_github_social_preview.py` | 2.4 KB | 72 | Build the GitHub social-preview PNG (1280×640, under 1 MB). |
 | `make_theme_webp.py` | 1.5 KB | 51 | Build a looping light/dark animated WebP from two still PNG frames. |
 | `pack_bundle.mjs` | 3.5 KB | 73 | Deterministic marker-pack bundle: the files that define what the engine interprets (manifest.json plus every pack the manifest lists), hashed so a report can name exactly which…. |
@@ -581,7 +582,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `frequency_guard.rs` | 15.7 KB | 350 | Keep ClinVar "pathogenic" matches honest by checking them against population frequency. |
 | `gene_screen.rs` | 28.6 KB | 611 | Per-gene "rare syndrome" screen for genes the marker packs flag as clinically important but that an ordinary SNP file rarely covers (for example SYNGAP1, SCN2A, CHD8, BRCA1, TSC2). |
 | `inference_host.rs` | 21.3 KB | 635 | Dynamic inference-host and Ollama model capability discovery. |
-| `lib.rs` | 97.6 KB | 2,567 | Tauri library entry point and command handler declarations. |
+| `lib.rs` | 97.6 KB | 2,568 | Tauri library entry point and command handler declarations. |
 | `library.rs` | 31.4 KB | 896 | Resolve, display, and relocate the personal Genomics Caddy library folder. |
 | `liftover.rs` | 15.8 KB | 435 | Memory-efficient coordinate liftover (GRCh37 → GRCh38) using UCSC chain files. |
 | `main.rs` | 3.1 KB | 84 | Entry point for the Tauri app. |
@@ -592,10 +593,11 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `parser.rs` | 32.1 KB | 809 | Validated parser for raw genomic data files (AncestryDNA and 23andMe formats), including CSV/TSV files and ZIP archives. |
 | `paths.rs` | 9.2 KB | 274 | Resolve portable application data paths for Genomics Caddy. |
 | `portable_update.rs` | 15.9 KB | 442 | Rust backend `portable_update`. |
-| `report.rs` | 264.3 KB | 6,424 | Direction-aware, template-based report generator for genetic trait profiling. |
+| `report.rs` | 266.7 KB | 6,463 | Direction-aware, template-based report generator for genetic trait profiling. |
 | `report_marker_fixtures.rs` | 12.3 KB | 288 | Rust backend `report_marker_fixtures`. |
 | `service_ops.rs` | 15.2 KB | 428 | Ollama / vector-DB service operations for Advanced → Connections. |
 | `shipped_pack_hashes.json` | 13.5 KB | 301 | JSON `shipped_pack_hashes.json`. |
+| `source_capability.rs` | 14.0 KB | 298 | Rust backend `source_capability`. |
 | `stream_control.rs` | 2.0 KB | 69 | Cooperative cancellation and namespaced events for Ollama streaming. |
 | `vcf.rs` | 36.4 KB | 734 | Parse clinical exome / whole-genome VCF files (plain or gzip/bgzip) into the two shapes the app stores: `SequenceVariant` rows (every carried SNV and indel, used for the…. |
 
@@ -626,7 +628,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `sequencing.rs` | 53.3 KB | 1,077 | Indel-aware ClinVar scan for profiles imported from a sequencing VCF (exome or genome). |
+| `sequencing.rs` | 53.4 KB | 1,077 | Indel-aware ClinVar scan for profiles imported from a sequencing VCF (exome or genome). |
 
 ## `src-tauri/src/research`
 
@@ -1201,7 +1203,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | --- | ---: | ---: | --- |
 | `agent.ts` | 2.5 KB | 104 | TypeScript interface definitions for Genomics Research Agent and Evidence-Grade Validation. |
 | `api.ts` | 1.8 KB | 77 | Typed IPC payloads for Tauri commands in tauri.ts. |
-| `genomics.ts` | 28.1 KB | 906 | Centralized TypeScript interface definitions for genetic data structures. |
+| `genomics.ts` | 29.2 KB | 929 | Centralized TypeScript interface definitions for genetic data structures. |
 | `research.ts` | 23.3 KB | 893 | TypeScript types for the Qdrant research loop and autonomous marker enrichment. |
 
 ## `src/lib/utils`

@@ -21,10 +21,28 @@ import {
   OUTPUT_CLASSES,
   classifyEligibility,
   disagreementsFor,
+  indexClaimsByMarker,
 } from './lib/eligibilityAxes.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sourceDir = path.join(root, 'src', 'lib', 'marker-packs');
+const claimsFile = path.join(root, 'research', 'evidence', 'claims.jsonl');
+
+function loadClaims() {
+  if (!fs.existsSync(claimsFile)) return [];
+  const claims = [];
+  fs.readFileSync(claimsFile, 'utf8')
+    .split('\n')
+    .forEach((line, index) => {
+      if (!line.trim()) return;
+      try {
+        claims.push(JSON.parse(line));
+      } catch (error) {
+        throw new Error(`research/evidence/claims.jsonl:${index + 1}: invalid JSON (${error.message})`);
+      }
+    });
+  return claims;
+}
 
 const args = process.argv.slice(2);
 const flagValue = (name) => {
@@ -49,6 +67,8 @@ function run() {
   const manifest = JSON.parse(fs.readFileSync(path.join(sourceDir, 'manifest.json'), 'utf8'));
   const inventory = loadInventory();
   const policyTiers = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(sourceDir, 'evidence_policy.json'), 'utf8')).tiers));
+  const claims = loadClaims();
+  const claimsByMarker = indexClaimsByMarker(claims);
   const rows = [];
   let cursor = 0;
   for (const pack of manifest.packs) {
@@ -59,6 +79,7 @@ function run() {
         throw new Error(`Marker inventory is out of step with ${pack.id}.json near ${marker.rsid}; rerun after the packs settle.`);
       }
       const axes = classifyEligibility(marker, { packId: pack.id, scoringOutcome: entry.scoring_outcome });
+      const registryClaims = claimsByMarker.get(marker.rsid) || [];
       rows.push({
         pack: pack.id,
         rsid: marker.rsid,
@@ -66,12 +87,15 @@ function run() {
         evidence_tier_label: marker.evidence_tier ?? null,
         variant_type: marker.variant_type ?? null,
         ...axes,
-        disagreements: disagreementsFor(marker, axes, policyTiers),
+        registry_claims: registryClaims.map((claim) => claim.id),
+        disagreements: disagreementsFor(marker, axes, policyTiers, registryClaims),
       });
     }
   }
   if (inventory.length !== rows.length) throw new Error('Marker inventory and pack files have different marker counts.');
-  return rows;
+  const packRsids = new Set(rows.map((row) => row.rsid));
+  const registryOnlyMarkers = [...claimsByMarker.keys()].filter((rsid) => !packRsids.has(rsid)).sort();
+  return { rows, registryOnlyMarkers };
 }
 
 const tally = (rows, key, order) => {
@@ -80,7 +104,7 @@ const tally = (rows, key, order) => {
   return counts;
 };
 
-function summarize(rows) {
+function summarize(rows, registryOnlyMarkers) {
   const disagreementCounts = Object.fromEntries(Object.keys(DISAGREEMENTS).map((kind) => [kind, 0]));
   for (const row of rows) for (const kind of row.disagreements) disagreementCounts[kind] += 1;
   const crossTab = {};
@@ -95,13 +119,17 @@ function summarize(rows) {
     output_class: tally(rows, 'output_class', OUTPUT_CLASSES),
     actionability: tally(rows, 'actionability', []),
     evidence_by_assay: crossTab,
+    registry_linked: Object.fromEntries(
+      EVIDENCE_TIERS.map((tier) => [tier, rows.filter((row) => row.evidence_tier === tier && row.registry_claims.length).length]),
+    ),
+    registry_only_markers: registryOnlyMarkers,
     rows_with_disagreements: rows.filter((row) => row.disagreements.length).length,
     disagreements: disagreementCounts,
   };
 }
 
-const rows = run();
-const summary = summarize(rows);
+const { rows, registryOnlyMarkers } = run();
+const summary = summarize(rows, registryOnlyMarkers);
 const payload = { summary, markers: rows };
 
 if (outFile) fs.writeFileSync(outFile, `${JSON.stringify(payload, null, 2)}\n`);
@@ -118,6 +146,10 @@ if (printJson) {
   line('Assay validity for a consumer array', summary.assay_validity);
   line('Output class', summary.output_class);
   line('Actionability (as authored)', summary.actionability);
+  line('Assertions sharing an rsID with research-registry claims (rsID overlap, not a per-assertion citation)', summary.registry_linked);
+  if (summary.registry_only_markers.length) {
+    console.log(`  registry claims name ${summary.registry_only_markers.length} rsIDs not in any pack: ${summary.registry_only_markers.join(', ')}`);
+  }
   console.log(`Disagreements to review: ${summary.rows_with_disagreements} rows`);
   for (const [kind, value] of Object.entries(summary.disagreements)) {
     console.log(`  ${kind.padEnd(44)} ${String(value).padStart(4)}  ${DISAGREEMENTS[kind]}`);

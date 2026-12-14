@@ -226,6 +226,147 @@ class RegistryTests(unittest.TestCase):
         path.write_text(path.read_text().replace("recorded", "verified"), encoding="utf-8")
         self.assertTrue(registry.history_not_rewritten("HEAD", self.base))
 
+    MODEL = {
+        "id": "M-TEST",
+        "kind": "polygenic_score",
+        "status": "candidate",
+        "trait": "t",
+        "purpose": "p",
+        "version": "v1",
+        "licence_claim": "C1",
+        "output_policy": "context_only",
+        "evidence_claims": ["C1"],
+        "ancestry_applicability": [{"ancestry": "European", "status": "evaluated", "claim": "C1"}],
+        "harmonisation": "not yet specified",
+        "calibration": "not yet specified",
+        "weights": {"bundled": False, "sha256": None},
+    }
+
+    def write_models(self, models: list[dict]) -> None:
+        write_rows(self.base, "models", models)
+
+    def test_candidate_model_with_gaps_passes(self) -> None:
+        self.make()
+        self.write_models([self.MODEL])
+        errors, counts = registry.check(self.base)
+        self.assertEqual(errors, [])
+        self.assertEqual(counts["models"], 1)
+
+    def test_model_must_cite_known_claims_and_valid_enums(self) -> None:
+        self.make()
+        self.write_models([dict(self.MODEL, id="bad id", kind="magic", status="maybe", evidence_claims=["C-NOPE"])])
+        errors, _ = registry.check(self.base)
+        for fragment in ("id must look like", "kind must be", "status must be", "unknown claim 'C-NOPE'"):
+            self.assertTrue(any(fragment in e for e in errors), fragment)
+
+    def test_model_id_may_not_reuse_a_claim_id(self) -> None:
+        self.make()
+        self.write_models([dict(self.MODEL, id="C1")])
+        errors, _ = registry.check(self.base)
+        self.assertTrue(any("duplicate id" in e for e in errors))
+
+    LICENCE_OK = dict(CLAIM, id="C-LIC", values={"licence_permits_local_use": True})
+
+    def approved(self, **overrides) -> dict:
+        model = dict(
+            self.MODEL,
+            status="approved",
+            licence_claim="C-LIC",
+            genome_build="GRCh38",
+            inputs="directly genotyped SNPs",
+            augments="pooled cohort equations",
+            harmonisation={"summary": "pgsc_calc allele matching", "claim": "C1"},
+            calibration={"summary": "baseline incidence", "claim": "C1"},
+            array_coverage={"summary": "92% of weight mass genotyped", "claim": "C1"},
+            weights={"bundled": False, "sha256": "a" * 64},
+        )
+        model.update(overrides)
+        return model
+
+    def test_complete_approved_model_passes(self) -> None:
+        self.make(claims=[CLAIM, self.LICENCE_OK])
+        self.write_models([self.approved()])
+        errors, _ = registry.check(self.base)
+        self.assertEqual(errors, [])
+
+    def test_approval_requires_the_full_tier4_gate(self) -> None:
+        self.make(claims=[CLAIM, dict(CLAIM, id="C2", verification="external"), dict(CLAIM, id="C-LIC")])
+        self.write_models(
+            [
+                dict(
+                    self.MODEL,
+                    status="approved",
+                    licence_claim="C-LIC",
+                    evidence_claims=["C1", "C2"],
+                    ancestry_applicability=[{"ancestry": "African", "status": "not_evaluated"}],
+                    open_gaps=["papers not read"],
+                    harmonisation="TBD",
+                )
+            ]
+        )
+        errors, _ = registry.check(self.base)
+        for fragment in (
+            "verified locally (C2)",
+            "licence_permits_local_use",
+            "at least one ancestry with status evaluated",
+            "need harmonisation as",
+            "need calibration as",
+            "no open_gaps",
+            "need genome_build",
+            "need inputs",
+            "need array_coverage",
+            "need augments",
+            "need weights.sha256",
+        ):
+            self.assertTrue(any(fragment in e for e in errors), fragment)
+
+    def test_structured_records_must_cite_local_claims(self) -> None:
+        self.make(claims=[CLAIM, self.LICENCE_OK, dict(CLAIM, id="C-EXT", verification="external")])
+        self.write_models([self.approved(calibration={"summary": "s", "claim": "C-EXT"}, array_coverage={"summary": "s", "claim": "C-NOPE"})])
+        errors, _ = registry.check(self.base)
+        self.assertTrue(any("unknown claim 'C-NOPE'" in e for e in errors))
+        self.assertTrue(any("verified locally (C-EXT, C-NOPE)" in e for e in errors))
+
+    def test_evaluated_ancestry_must_cite_a_claim(self) -> None:
+        self.make()
+        self.write_models([dict(self.MODEL, ancestry_applicability=[{"ancestry": "European", "status": "evaluated_weak"}])])
+        errors, _ = registry.check(self.base)
+        self.assertTrue(any("European is evaluated_weak but cites no claim" in e for e in errors))
+
+    def test_evidence_claims_must_be_a_non_empty_list(self) -> None:
+        self.make()
+        self.write_models([dict(self.MODEL, evidence_claims=[]), dict(self.MODEL, id="M-STR", evidence_claims="C1")])
+        errors, _ = registry.check(self.base)
+        self.assertEqual(sum("evidence_claims must be a non-empty list" in e for e in errors), 2)
+
+    def test_malformed_entries_are_reported_not_crashed(self) -> None:
+        self.make()
+        self.write_models([dict(self.MODEL, ancestry_applicability=["European"], weights="none")])
+        errors, _ = registry.check(self.base)
+        self.assertTrue(any("must be an object" in e for e in errors))
+
+    def test_weights_cannot_be_bundled_before_approval(self) -> None:
+        self.make()
+        self.write_models([dict(self.MODEL, weights={"bundled": True, "sha256": "a" * 64})])
+        errors, _ = registry.check(self.base)
+        self.assertTrue(any("bundled only for an approved model" in e for e in errors))
+        self.assertTrue(any("licence_permits_redistribution" in e for e in errors))
+
+    def test_bundled_weights_need_redistribution_rights(self) -> None:
+        self.make(claims=[CLAIM, self.LICENCE_OK])
+        self.write_models([self.approved(weights={"bundled": True, "sha256": "a" * 64})])
+        errors, _ = registry.check(self.base)
+        self.assertEqual([e for e in errors if "bundled" in e], ["model M-TEST: weights may be bundled only when the licence claim records licence_permits_redistribution: true"])
+
+    def test_prs_module_must_exist_when_the_registry_file_is_present(self) -> None:
+        packs = self.base / "src" / "lib" / "marker-packs"
+        packs.mkdir(parents=True)
+        (packs / "prs_registry.json").write_text(json.dumps({"prs_modules": [{"id": "PRS_CAD"}]}), encoding="utf-8")
+        self.make()
+        self.write_models([dict(self.MODEL, prs_registry_module="PRS_NOPE"), dict(self.MODEL, id="M-OK", prs_registry_module="PRS_CAD")])
+        errors, _ = registry.check(self.base)
+        self.assertEqual([e for e in errors if "prs_registry_module" in e], ["model M-TEST: prs_registry_module 'PRS_NOPE' is not in prs_registry.json"])
+
 
 if __name__ == "__main__":
     unittest.main()

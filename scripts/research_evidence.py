@@ -6,6 +6,9 @@ The registry lives in research/evidence/*.jsonl:
   claims.jsonl      one extracted fact per line, where it came from, how it was verified
   retrievals.jsonl  receipts for each fetch (method, status, hash, content check)
   history.jsonl     append-only log of verification events per claim
+  models.jsonl      registered quantitative and combination models (Tier 4 candidates);
+                    a model is approved only when its evidence, licence, ancestry
+                    applicability, harmonisation and calibration are all recorded
 
 Retrieved artifacts live in research/artifacts/ (git-ignored, never committed).
 
@@ -58,9 +61,14 @@ CONTENT_CHECKS = {
     "ok_text_with_challenge_words",
     "challenge_or_wall",
 }
+MODEL_KINDS = {"polygenic_score", "combination_model", "phenotype_translation"}
+MODEL_STATUSES = {"candidate", "approved", "rejected", "retired"}
+APPLICABILITY = {"evaluated", "evaluated_weak", "not_evaluated", "not_applicable"}
+UNSPECIFIED = {"", "not yet specified", "unknown", "not reported"}
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SHA = re.compile(r"^[0-9a-f]{64}$")
 RSID = re.compile(r"^rs\d+$")
+MODEL_ID = re.compile(r"^M-[A-Z0-9][A-Z0-9-]*$")
 # Genotype or sample data must never enter the registry.
 FORBIDDEN_KEYS = {"genotype", "genotypes", "raw_dna", "sample", "sample_id", "allele_call", "user_genotype"}
 
@@ -189,7 +197,16 @@ def check(root: Path = ROOT) -> tuple[list[str], dict[str, int]]:
     history = load("history")
     errors.extend(check_history(claims, history))
 
-    counts = {"sources": len(sources), "claims": len(claims), "retrievals": len(retrievals), "history": len(history)}
+    models = load("models")
+    errors.extend(check_models(models, claims, set(seen), root))
+
+    counts = {
+        "sources": len(sources),
+        "claims": len(claims),
+        "retrievals": len(retrievals),
+        "history": len(history),
+        "models": len(models),
+    }
     for level in sorted(VERIFICATION):
         counts[f"claims_{level}"] = sum(1 for row in claims if row.get("verification") == level)
     return errors, counts
@@ -228,6 +245,139 @@ def check_history(claims: list[dict[str, Any]], history: list[dict[str, Any]]) -
         levels = [r["verification_after"] for r in rows if r.get("verification_after")]
         if not levels or levels[-1] != current[claim_id]:
             errors.append(f"claim {claim_id}: last history level {levels[-1:] or None} differs from verification '{current[claim_id]}'")
+    return errors
+
+
+def prs_module_ids(root: Path) -> set[str] | None:
+    path = root / "src" / "lib" / "marker-packs" / "prs_registry.json"
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {module["id"] for module in data.get("prs_modules", []) if module.get("id")}
+
+
+def check_models(
+    models: list[dict[str, Any]], claims: list[dict[str, Any]], other_ids: set[str], root: Path = ROOT
+) -> list[str]:
+    """Models cite registry claims for everything they assert; approval requires the full Tier 4 gate.
+
+    A `candidate` may have gaps (listed in `open_gaps`). `approved` requires, all backed by locally verified claims:
+    evidence, a licence claim whose values say local use is permitted, at least one evaluated ancestry (every
+    evaluated entry citing its claim), and structured harmonisation and calibration records; for a polygenic score
+    also a stated genome build, inputs, measured array coverage, the clinical model it augments and a weights hash.
+    `open_gaps` must be empty. Weights may be bundled only for an approved model whose licence claim says
+    redistribution is permitted.
+    """
+    errors: list[str] = []
+    by_id = {row["id"]: row for row in claims if row.get("id")}
+    modules = prs_module_ids(root)
+    seen: set[str] = set()
+
+    def claim_values(claim_id: Any) -> dict[str, Any]:
+        claim = by_id.get(claim_id) or {}
+        values = claim.get("values")
+        return values if isinstance(values, dict) else {}
+
+    def structured(value: Any) -> bool:
+        return isinstance(value, dict) and bool(str(value.get("summary", "")).strip()) and bool(value.get("claim"))
+
+    for row in models:
+        ident = row.get("id")
+        where = f"model {ident}"
+        require(row, ["id", "kind", "status", "trait", "purpose", "version", "licence_claim", "output_policy"], where, errors)
+        if ident and not MODEL_ID.match(str(ident)):
+            errors.append(f"{where}: id must look like M-UPPER-CASE")
+        if ident in seen or ident in other_ids:
+            errors.append(f"{where}: duplicate id")
+        seen.add(str(ident))
+        for hit in forbidden_keys(row):
+            errors.append(f"{where}: forbidden key {hit} (no genotype or sample data in the registry)")
+        if row.get("kind") not in MODEL_KINDS:
+            errors.append(f"{where}: kind must be one of {sorted(MODEL_KINDS)}")
+        status = row.get("status")
+        if status not in MODEL_STATUSES:
+            errors.append(f"{where}: status must be one of {sorted(MODEL_STATUSES)}")
+
+        evidence = row.get("evidence_claims")
+        if not isinstance(evidence, list) or not evidence or not all(isinstance(c, str) for c in evidence):
+            errors.append(f"{where}: evidence_claims must be a non-empty list of claim ids")
+            evidence = []
+        cited: list[str] = list(evidence)
+        licence = row.get("licence_claim")
+        if isinstance(licence, str) and licence:
+            cited.append(licence)
+
+        applicability = row.get("ancestry_applicability", [])
+        if not isinstance(applicability, list):
+            errors.append(f"{where}: ancestry_applicability must be a list")
+            applicability = []
+        evaluated = 0
+        for entry in applicability:
+            if not isinstance(entry, dict):
+                errors.append(f"{where}: each ancestry_applicability entry must be an object")
+                continue
+            state = entry.get("status")
+            if state not in APPLICABILITY:
+                errors.append(f"{where}: ancestry_applicability status must be one of {sorted(APPLICABILITY)}")
+            if not entry.get("ancestry"):
+                errors.append(f"{where}: ancestry_applicability entry without an ancestry")
+            if state in ("evaluated", "evaluated_weak"):
+                evaluated += state == "evaluated"
+                if not entry.get("claim"):
+                    errors.append(f"{where}: {entry.get('ancestry')} is {state} but cites no claim")
+            if entry.get("claim"):
+                cited.append(str(entry["claim"]))
+
+        for key in ("harmonisation", "calibration", "array_coverage"):
+            if isinstance(row.get(key), dict) and row[key].get("claim"):
+                cited.append(str(row[key]["claim"]))
+
+        for claim_id in cited:
+            if claim_id not in by_id:
+                errors.append(f"{where}: unknown claim '{claim_id}'")
+
+        module = row.get("prs_registry_module")
+        if module and modules is not None and module not in modules:
+            errors.append(f"{where}: prs_registry_module '{module}' is not in prs_registry.json")
+
+        weights = row.get("weights") or {}
+        if not isinstance(weights, dict):
+            errors.append(f"{where}: weights must be an object")
+            weights = {}
+        if weights.get("sha256") is not None and not SHA.match(str(weights["sha256"])):
+            errors.append(f"{where}: weights.sha256 must be 64 lowercase hex characters")
+        if weights.get("bundled"):
+            if status != "approved":
+                errors.append(f"{where}: weights may be bundled only for an approved model")
+            if claim_values(licence).get("licence_permits_redistribution") is not True:
+                errors.append(f"{where}: weights may be bundled only when the licence claim records licence_permits_redistribution: true")
+            if not weights.get("sha256"):
+                errors.append(f"{where}: bundled weights need weights.sha256")
+
+        if status == "approved":
+            unread = sorted({c for c in cited if by_id.get(c, {}).get("verification") != "local"})
+            if unread:
+                errors.append(f"{where}: approved models need every cited claim verified locally ({', '.join(unread)})")
+            if claim_values(licence).get("licence_permits_local_use") is not True:
+                errors.append(f"{where}: approved models need a licence claim recording licence_permits_local_use: true")
+            if evaluated == 0:
+                errors.append(f"{where}: approved models need at least one ancestry with status evaluated")
+            for key in ("harmonisation", "calibration"):
+                if not structured(row.get(key)):
+                    errors.append(f"{where}: approved models need {key} as {{summary, claim}}")
+            if row.get("open_gaps"):
+                errors.append(f"{where}: approved models must have no open_gaps")
+            if row.get("kind") == "polygenic_score":
+                if str(row.get("genome_build", "")).strip().lower() in UNSPECIFIED:
+                    errors.append(f"{where}: approved polygenic scores need genome_build")
+                if not str(row.get("inputs", "")).strip():
+                    errors.append(f"{where}: approved polygenic scores need inputs")
+                if not structured(row.get("array_coverage")):
+                    errors.append(f"{where}: approved polygenic scores need array_coverage as {{summary, claim}}")
+                if not str(row.get("augments", "")).strip():
+                    errors.append(f"{where}: approved polygenic scores need augments (the clinical model they sit beside)")
+                if not weights.get("sha256"):
+                    errors.append(f"{where}: approved polygenic scores need weights.sha256")
     return errors
 
 
@@ -307,7 +457,7 @@ def bundle(destination: Path, root: Path = ROOT, mode: str = "public") -> list[d
         )
 
     files: dict[str, bytes] = {}
-    for name in ("sources", "claims", "retrievals", "history"):
+    for name in ("sources", "claims", "retrievals", "history", "models"):
         path = EVIDENCE / f"{name}.jsonl"
         files[f"{name}.jsonl"] = path.read_bytes() if path.exists() else b""
     files.update(included)

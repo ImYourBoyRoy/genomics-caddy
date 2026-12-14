@@ -261,7 +261,13 @@ Revised design (build only when evidence exists, not as an empty scaffold):
     a second record, PMID 30595370, effect allele "?"). The catalog does not name cohorts and the
     phenotype coding of "unit decrease" was not read, so direction and independence are unresolved;
     still not promotable (registry claim `C-GWASCAT-rs10908366`). Next: read Yap's phenotype and cohort.
-  - Product-vision review (proposal, no implementation): `docs/superpowers/specs/2026-12-13-product-vision-architecture-review.md`.
+  - Product-vision review: `docs/superpowers/specs/2026-12-13-product-vision-architecture-review.md`.
+    Decided 2026-12-14: D1 four-axis eligibility model, D3 plaintext local storage, D4 coronary
+    artery disease Tier 4 pilot (type 2 diabetes alternate), D5 PharmCAT and pgsc_calc as
+    validation-only tools, D6 per-send category-level consent for remote AI. Open: D2 regulatory
+    posture. Next, when authorised: Phase 1 (optional derived tier-axis metadata plus a
+    disagreement audit, starting with the 12 Tier 1 rows lacking a confirmation flag) and
+    research stream R6 for CAD (register candidate scores, performance and licences).
   - Still open (nothing promoted): second study for rs10908366 and build/strand for Qian;
     per-marker vendor array evidence (exact revision, manifest membership, vendor presence, raw
     export presence kept separate); male X/PAR serialization for AncestryDNA, MyHeritage and

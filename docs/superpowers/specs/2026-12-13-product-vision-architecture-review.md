@@ -52,16 +52,16 @@ valid the *assay* is for this data source, and what the *output is allowed to sa
 parallel tiers need those separated. Section 3 proposes four orthogonal axes and maps the
 existing letters onto them without changing any pack today.
 
-**Decisions** (sections 3, 6, 7). D3 was decided on 2026-12-14; the others are still open:
+**Decisions** (sections 3, 6, 7, 9). D1, D3, D4, D5 and D6 were decided on 2026-12-14; D2 is open:
 
 | # | Decision | Why it blocks work |
 | --- | --- | --- |
-| D1 | Approve the four-axis eligibility model (evidence, assay validity, output class, actionability) and the A to E to Tier 1 to 4 mapping. | Every later pack, model and UI change is gated on it. |
+| D1 | **Approved 2026-12-14:** four-axis eligibility model and the A to E to Tier 1 to 4 mapping (9, D1). | Closed. Phase 1 adds the axes as optional derived metadata and an audit; no reclassification. |
 | D2 | Choose the regulatory posture: stay "research and education", or define intended-use statements per feature class and take counsel. | Determines whether Tier 4 and medication features may ship to end users at all. |
 | D3 | **Decided 2026-12-14: local data storage and privacy (see below).** | Closed. Plaintext local storage is retained; no encryption work is planned. |
-| D4 | Pick the Tier 4 pilot condition (criteria in 4.3) or ask me to shortlist. | Pilot drives the scoring, ancestry and licence work. |
-| D5 | May an offline, non-shipped cross-check tool (for example a CPIC-aligned star-allele caller) be used for validation only? | The repo's dependency policy is lock-free; a validation-only tool avoids touching it. |
-| D6 | Policy for external AI processing of clinician reports and context data. | The context store would contain the most sensitive data the app holds, and leaving the device is the security boundary (D3). |
+| D4 | **Approved 2026-12-14:** coronary artery disease is the Tier 4 pilot; type 2 diabetes is the alternate (9, D4). | Closed. Authorises research stream R6 for CAD only; no score code. |
+| D5 | **Approved 2026-12-14:** PharmCAT and pgsc_calc as validation-only tools, never shipped, public or synthetic data only (9, D5). | Closed. Each download and run still needs a go-ahead at the time. |
+| D6 | **Approved 2026-12-14:** per-send, category-level consent for remote AI, with a local send log (9, D6). | Closed. Designed in Phase 4; current behavior stays until then. |
 
 **D3: Local data storage and privacy (approved 2026-12-14).** Retain plaintext local storage for
 genomic data, medical context, laboratory results, medication histories and other profile
@@ -598,10 +598,10 @@ Hair-loss work continues inside streams R1, R2, R3, R8 and R9; it needs no new t
 
 ## 9. Decision brief for D1, D2, D4, D5 and D6 (2026-12-14)
 
-Each item gives a recommendation and the evidence gathered for it. None is adopted until you
-approve it. Nothing below changes code, packs or gates.
+Each item gives a recommendation and the evidence gathered for it. You approved D1, D4, D5 and
+D6 as written on 2026-12-14; D2 remains open. Nothing below changes code, packs or gates.
 
-### D1: four-axis eligibility model (recommend: approve)
+### D1: four-axis eligibility model (approved 2026-12-14)
 
 Recount of the current packs under the 3.3 mapping (computed 2026-12-14; a row is a guardrail
 if its tier is `A_clinical_guardrail` or `E_*`, or its `variant_type` is `guardrail`):
@@ -641,7 +641,7 @@ Recommended posture:
 I cannot choose this for you: it depends on your distribution and commercial plans (today the
 licence is PolyForm Noncommercial).
 
-### D4: Tier 4 pilot condition (recommend: coronary artery disease, with type 2 diabetes as alternate)
+### D4: Tier 4 pilot condition (approved 2026-12-14: coronary artery disease; type 2 diabetes alternate)
 
 PGS Catalog snapshot (REST API, 2026-12-14; catalog metadata only, no performance metrics or
 licences of individual scores were read, and the snapshot is not yet a registry claim):
@@ -668,7 +668,7 @@ sex-specific, screening-linked results carry the highest anxiety and regulatory 
 Approval authorises research stream R6 for the chosen condition only (registering candidate
 scores, performance and licences); no score code.
 
-### D5: offline validation tools (recommend: approve, validation only, never shipped)
+### D5: offline validation tools (approved 2026-12-14: validation only, never shipped)
 
 | Tool | Purpose | Licence (GitHub API) | Latest release | Activity |
 | --- | --- | --- | --- | --- |
@@ -681,7 +681,7 @@ never on private profiles; do not vendor them or add them to app dependencies, s
 policy is untouched; record each tool version and output hash in the registry. Downloading and
 running them still needs your go-ahead when the time comes.
 
-### D6: external AI processing (recommend: tighten to per-send, field-level consent)
+### D6: external AI processing (approved 2026-12-14: per-send, category-level consent)
 
 What the code does today (read 2026-12-14, not a full audit): AI and consultation exports always
 include raw genotypes for the AI audience (`reportBundleExport.ts`, `audienceRequiresRawGenotypes`;

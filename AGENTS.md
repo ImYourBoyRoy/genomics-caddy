@@ -506,6 +506,13 @@ workflow; it checks version-range policy, untracked/ignored lockfiles, and
 unlocked Cargo metadata. SvelteKit 3's current tooling requires TypeScript 6;
 keep the TypeScript range within 6.x until the project explicitly migrates.
 
+Validation-only tools (approved 2026-12-14: PharmCAT, pgsc_calc) are reference
+cross-checks, not dependencies. Never vendor them, add them to `package.json` or
+Cargo, or call them from the app. Run them only on the remote builder or a
+throwaway environment with public (Genome in a Bottle, 1000 Genomes) or synthetic
+data, never a private profile, and record each tool version and output hash in
+the research evidence registry.
+
 Personal, clinician, and AI exports are generated deterministically by the tool
 (`reportAudienceExport.ts`, `reportBundleExport.ts`); they are not model output,
 so enforce the relevance contract with tests (`exportInvariants.test.ts`), not a

@@ -472,22 +472,30 @@ outputs for synthetic genotypes. This is consistent with the existing bundle-ide
   personal disease probability or a medication recommendation. The vision's "disease risk
   prediction as a core objective" and "genetically influenced medication responses" move the
   product toward the second kind. This is the largest non-technical risk and needs D2.
-- **FDA general wellness.** The agency reissued its General Wellness guidance in January 2026.
-  Reports say the two-factor framework (low-risk, general-wellness intended use) is unchanged
-  and the update addresses non-invasive sensing. Disease-related claims are outside it.
-- **FDA clinical decision support.** The CDS guidance was updated in January 2026 and
-  supersedes the 2022 version; reports say it is directed at health-care-professional-facing
-  software and adds no new consumer-facing policy. Clinician-ready reports would be a design
-  choice that moves the product toward this guidance.
+- **FDA general wellness.** FDA's guidance page shows a January 2026 issue (content current as
+  of 6 Jan 2026) and describes general wellness software as unrelated to the diagnosis, cure,
+  mitigation, prevention or treatment of a disease. The full PDF did not render as text, so the
+  exact two-factor wording was not read (secondary sources say the framework is unchanged).
+  Disease-risk prediction is therefore unlikely to fit the wellness policy.
+- **FDA clinical decision support.** FDA's guidance page shows a January 2026 issue (content
+  current as of 29 Jan 2026). The page says FDA's existing digital health policies still apply
+  to device software intended for patients or caregivers, so consumer-facing software is not
+  outside FDA's view merely because the CDS criteria focus elsewhere (checked on the FDA page
+  2026-12-14; the full guidance text was not read). Clinician-ready reports move the product
+  toward this guidance.
 - **Laboratory-developed tests.** A federal court vacated FDA's LDT rule on 31 March 2025 and
   FDA later formally vacated it; labs remain under CLIA. This concerns laboratory tests, not
   interpretation software, and does not change the position of a software-only product.
-- **Consumer genetic tests.** FDA treats genetic health risk systems as class II with special
-  controls and a 510(k) exemption for those that follow a first authorized product; the
-  pharmacogenetic assessment system was reportedly classified class II in a 2025 order. FDA's own pages
-  appeared inconsistent on whether any direct-to-consumer pharmacogenetic claim is authorised
-  beyond the 2018 authorization that warned users not to change medication. Check FDA's current
-  authorisation table before any medication-response statement (**unverified**).
+- **Consumer genetic tests.** FDA's direct-to-consumer tests page (content current as of
+  20 Dec 2019, so possibly stale) names 21 CFR 866.5950 for genetic health risk tests (first
+  test from a company needs clearance; most later ones may not need premarket review) and
+  21 CFR 862.3364 for pharmacogenetic tests (premarket review). It lists one authorized DTC
+  pharmacogenetic report (23andMe, DEN180028) whose entry says the information should not be
+  used to start, stop or change treatment, while the same page also says FDA has not authorized
+  any DTC pharmacogenetic test that predicts response to a specific drug. A 2025 classification
+  order reported in secondary sources was not confirmed on the FDA page (**unverified**). These
+  rules govern tests; how they apply to software interpreting a file the user already has is
+  the counsel question in D2.
 - **State genetic privacy laws are active.** Reports say Vermont Act 135 and South Dakota
   SB 49 take effect on 1 July 2026 and regulate direct-to-consumer genetic testing companies
   (consent for collection, use and disclosure); Virginia has had a chapter since 2023. Whether
@@ -585,6 +593,113 @@ Registry state as of 2026-12-13 (49 claims, all local):
   AUC); licences defer to the authors; weights not bundled.
 
 Hair-loss work continues inside streams R1, R2, R3, R8 and R9; it needs no new tooling.
+
+---
+
+## 9. Decision brief for D1, D2, D4, D5 and D6 (2026-12-14)
+
+Each item gives a recommendation and the evidence gathered for it. None is adopted until you
+approve it. Nothing below changes code, packs or gates.
+
+### D1: four-axis eligibility model (recommend: approve)
+
+Recount of the current packs under the 3.3 mapping (computed 2026-12-14; a row is a guardrail
+if its tier is `A_clinical_guardrail` or `E_*`, or its `variant_type` is `guardrail`):
+
+| Proposed tier | Assertions |
+| --- | ---: |
+| Tier 1 (other `A_*`) | 235 |
+| Tier 2 (`B_replicated_common_marker`) | 343 |
+| Tier 2 context only (`B_polygenic_trait`, Tier 4 only through a registered model) | 30 |
+| Tier 3 (`C_*`, `D_*`) | 481 |
+| Guardrail (orthogonal) | 143 |
+| Tier 4 | 0 |
+
+Of the 235 Tier 1 rows, 223 already set `clinical_confirmation_required` and 102 are gene
+panels. That supports the design: most Tier 1 content is strong evidence that an array cannot
+confirm, which is exactly what the separate assay-validity axis expresses. The 12 Tier 1 rows
+without a confirmation flag are the first rows to review under the new axes.
+
+What approval authorises: Phase 1 adds the axes as optional, derived metadata (no displayed
+wording changes, no pack reclassification) plus an audit that reports disagreements. It does
+not authorise any promotion or demotion.
+
+### D2: regulatory posture (recommend: stay "research and education" until counsel review; the choice is yours)
+
+Primary-source checks (section 6.2, corrected above): the wellness policy excludes software
+related to disease prevention or diagnosis; FDA says its digital-health policies apply to
+patient-facing device software; DTC pharmacogenetic reports are tied to "do not change
+treatment" language. The vision's disease-risk and medication-response goals are the features
+that most change the analysis.
+
+Recommended posture:
+1. Keep the current labelling and the existing no-diagnosis and no-medication-change rules.
+2. Build Tier 4 and PGx work behind research-mode flags so the science can progress without a
+   change in intended use.
+3. Before any of those leave research mode, obtain a written intended-use analysis from
+   regulatory counsel (US first; EU only if you plan to offer it there).
+I cannot choose this for you: it depends on your distribution and commercial plans (today the
+licence is PolyForm Noncommercial).
+
+### D4: Tier 4 pilot condition (recommend: coronary artery disease, with type 2 diabetes as alternate)
+
+PGS Catalog snapshot (REST API, 2026-12-14; catalog metadata only, no performance metrics or
+licences of individual scores were read, and the snapshot is not yet a registry claim):
+
+| Condition (catalog trait id) | Scores | ≤500 variants | Evaluated in ≥3 ancestry groups | Non-default licence terms |
+| --- | ---: | ---: | ---: | ---: |
+| Coronary artery disorder (MONDO_0005010) | 89 | 22 | 15 | 7 |
+| Type 2 diabetes (MONDO_0005148) | 252 | 58 | 70 | 10 |
+| Breast carcinoma (MONDO_0004989) | 145 | 67 | 14 | 1 |
+| Prostate carcinoma (MONDO_0005159) | 93 | 51 | 15 | 1 |
+| Atrial fibrillation (MONDO_0004981) | 83 | 12 | 22 | 3 |
+| Colorectal cancer (MONDO_0005575) | 54 | 36 | 6 | 0 |
+
+"Non-default licence terms" counts scores whose licence text differs from the catalog's standard
+citation notice (for example non-commercial no-derivatives or academic-only terms); those need
+per-score review.
+
+Why coronary artery disease: it best meets criterion 4 in 4.3 (an established clinical risk
+calculator the score augments, already written into `prs_registry.json` as "does not replace"),
+it has an established clinical conversation (lipids and prevention), and the catalog has
+multi-ancestry evaluations. Type 2 diabetes has far more multi-ancestry evaluations and a
+low-risk lifestyle response, so it is the alternate. I advise against a cancer pilot first:
+sex-specific, screening-linked results carry the highest anxiety and regulatory weight.
+Approval authorises research stream R6 for the chosen condition only (registering candidate
+scores, performance and licences); no score code.
+
+### D5: offline validation tools (recommend: approve, validation only, never shipped)
+
+| Tool | Purpose | Licence (GitHub API) | Latest release | Activity |
+| --- | --- | --- | --- | --- |
+| PharmCAT (PharmGKB) | CPIC-aligned star-allele and phenotype calls from VCF | MPL-2.0 | v3.4.0, 14 Jul 2026 | pushed 9 Dec 2026 |
+| pgsc_calc (PGS Catalog) | Reference polygenic score calculation with harmonisation | Apache-2.0 | v2.3.0, 3 Jun 2026 | pushed 1 Dec 2026 |
+
+Both licences permit local use. Recommended conditions: run them only on the remote builder or
+in a throwaway environment with synthetic or public data (Genome in a Bottle, 1000 Genomes),
+never on private profiles; do not vendor them or add them to app dependencies, so the lock-free
+policy is untouched; record each tool version and output hash in the registry. Downloading and
+running them still needs your go-ahead when the time comes.
+
+### D6: external AI processing (recommend: tighten to per-send, field-level consent)
+
+What the code does today (read 2026-12-14, not a full audit): AI and consultation exports always
+include raw genotypes for the AI audience (`reportBundleExport.ts`, `audienceRequiresRawGenotypes`;
+`aiPrompt.ts` sets `raw_genotypes_included: true`); profile context, including medications, is
+added to prompts when the profile's inject setting is on (`aiPrompt.ts`, `injectProfile`); the
+ChatGPT path requires an explicit OAuth sign-in (`chatgpt.rs`); Ollama is local.
+
+Recommended policy, consistent with D3 (leaving the device is the boundary):
+1. Local models (Ollama on the same machine) need no extra consent.
+2. Any remote provider gets a pre-send preview naming each category being sent (findings, raw
+   genotypes, medications, labs, symptoms, cycle data, family history), each default off except
+   findings, confirmed per send or per conversation.
+3. Remote clinician-report drafting sends findings and the user's chosen context only, never raw
+   genotypes unless ticked.
+4. Record what was sent, when and to which provider, in a local log the user can read.
+5. Secure transport only (already true for the HTTPS endpoints seen).
+Approval authorises designing this in Phase 4 alongside the context store; the current behavior
+stays until then.
 
 ---
 

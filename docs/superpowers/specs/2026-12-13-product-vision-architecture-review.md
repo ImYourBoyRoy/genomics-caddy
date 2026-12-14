@@ -52,16 +52,36 @@ valid the *assay* is for this data source, and what the *output is allowed to sa
 parallel tiers need those separated. Section 3 proposes four orthogonal axes and maps the
 existing letters onto them without changing any pack today.
 
-**Decisions I need from you before anything is built** (sections 3, 6, 7):
+**Decisions** (sections 3, 6, 7). D3 was decided on 2026-12-14; the others are still open:
 
 | # | Decision | Why it blocks work |
 | --- | --- | --- |
 | D1 | Approve the four-axis eligibility model (evidence, assay validity, output class, actionability) and the A to E to Tier 1 to 4 mapping. | Every later pack, model and UI change is gated on it. |
 | D2 | Choose the regulatory posture: stay "research and education", or define intended-use statements per feature class and take counsel. | Determines whether Tier 4 and medication features may ship to end users at all. |
-| D3 | At-rest policy for the new context store (labs, meds, symptoms, cycle). Today genome DBs are plaintext by design. | A longitudinal medical store is more sensitive than the genome DB. |
+| D3 | **Decided 2026-12-14: local data storage and privacy (see below).** | Closed. Plaintext local storage is retained; no encryption work is planned. |
 | D4 | Pick the Tier 4 pilot condition (criteria in 4.3) or ask me to shortlist. | Pilot drives the scoring, ancestry and licence work. |
 | D5 | May an offline, non-shipped cross-check tool (for example a CPIC-aligned star-allele caller) be used for validation only? | The repo's dependency policy is lock-free; a validation-only tool avoids touching it. |
-| D6 | Policy for external AI processing of clinician reports and context data. | The context store would contain the most sensitive data the app holds. |
+| D6 | Policy for external AI processing of clinician reports and context data. | The context store would contain the most sensitive data the app holds, and leaving the device is the security boundary (D3). |
+
+**D3: Local data storage and privacy (approved 2026-12-14).** Retain plaintext local storage for
+genomic data, medical context, laboratory results, medication histories and other profile
+information. Genomics Caddy is a local-first personal utility; device security and filesystem
+protection are the responsibility of the user's operating environment.
+
+- No application-level database encryption.
+- No encryption-related dependencies.
+- No mandatory passwords or key management.
+- No encryption-related database migrations.
+- Preserve readable, interoperable local data formats.
+- Maintain profile isolation and data integrity.
+- Require explicit authorization before transmitting personal data to external AI providers.
+- Use secure transport for external network communications.
+- Allow users to export and share their results with healthcare professionals at their discretion.
+
+Encryption of local databases is not a product requirement or a future roadmap item, and no
+engineering effort goes to it. The security boundary is data leaving the device. Engineering
+priority is scientific accuracy, deterministic computation, biological investigation, disease
+prediction, pharmacogenomics and personalized wellness optimization.
 
 ---
 
@@ -153,7 +173,7 @@ Legend for "main constraint": **E** = scientific evidence, **A** = assay or data
 | 9 | Rare and high-impact variants | ClinVar + ClinGen gene screen, frequency guard, VCF SV matching, finding-change tracking | No CNV calling, repeat expansions, mitochondrial heteroplasmy; no clinical-lab report import | A, V |
 | 10 | Pathway and phenotype investigation | Reactome, Open Targets, OLS4 adapters, linked conditions, research taxonomy | No HPO, no pathway-level evidence store joined to measured phenotypes; no hypothesis ranking | S, E |
 | W | Women's hormonal and neuropsychiatric health (dedicated domain) | Hormones pack and cycle support; strong non-inference guardrails (no anatomy, hormone level, pregnancy, contraception or adenomyosis from DNA) | A dedicated research domain with hormone synthesis and metabolism, receptor sensitivity, cyclical symptoms and reproductive-stage changes does not exist as a structured model | E (thin and often candidate-gene), S |
-| D | Data integration | Array and VCF only | Clinical genetic reports, labs, medication and supplement history, adverse reactions, longitudinal symptoms, hormone and cycle data, family history, sleep, exercise and nutrition measurements | S, R, D3, D6 |
+| D | Data integration | Array and VCF only | Clinical genetic reports, labs, medication and supplement history, adverse reactions, longitudinal symptoms, hormone and cycle data, family history, sleep, exercise and nutrition measurements | S, R, D6 |
 
 **Domain W note.** Women's hormonal and neuropsychiatric research is where unreplicated
 candidate-gene claims are most common. The roadmap (4.7) therefore starts with phenotypes that
@@ -396,9 +416,10 @@ genotype; hormone-therapy and contraception decisions are routed to clinicians.
    rules, ancestry applicability, validation metrics, licence, content hash, and the registry
    claim ids that justify it.
 5. **Context store.** A per-profile database for coded measurements, medications, symptoms,
-   cycle days and family history, replacing `localStorage`. It needs D3 (at-rest policy) and D6
-   (external AI policy) first. Migration from `localStorage` must be one-way, backed up and
-   reversible.
+   cycle days and family history, replacing `localStorage`. Storage is plaintext, readable and
+   interoperable (D3: no application-level encryption, passwords or key management), isolated
+   per profile and integrity-checked. It needs D6 (external AI policy) first. Migration from
+   `localStorage` must be one-way, backed up and reversible.
 6. **Interpretation layers.** Keep marker interpretation, combination models, PGx phenotype
    translation, PRS and the hypothesis engine as separate pure functions over the layers above,
    each emitting provenance (inputs, versions, hashes) so a report can be regenerated exactly.
@@ -476,6 +497,9 @@ outputs for synthetic genotypes. This is consistent with the existing bundle-ide
   offered in the EU, EU medical-device and in-vitro-diagnostic regulation for software
   intended for diagnosis, and health-data rules if the app ever transmits data to a clinician
   or service.
+- **Local storage (D3).** Plaintext local storage is a deliberate product decision. Whether any
+  statute or regulator expects on-device safeguards for a local-only tool is a question for the
+  same counsel review; it does not create an engineering task.
 - **Current mitigations already in the product:** research-and-education labelling, no
   diagnosis, no medication changes, local processing by default, MCP and AI export controls,
   PolyForm Noncommercial licence. These reduce exposure but do not replace an intended-use
@@ -488,7 +512,7 @@ outputs for synthetic genotypes. This is consistent with the existing bundle-ide
 | 1 | A consumer-array call for a rare high-impact variant is a false positive and drives action | Moderate likelihood, high impact | Keep frequency guard and confirmation prompts; add per-probe validity evidence (R4); never present as finding without confirmation |
 | 2 | A PRS is shown outside its validated ancestry | High likelihood if built carelessly, high impact | Tier 4 requires applicability check; refuse or label |
 | 3 | Medication statement inferred from partial genotype | Moderate, high | Medication statements gated on complete phenotype; star-allele coverage matrix |
-| 4 | Context store exposes sensitive medical data | Moderate, high | D3 and D6 decisions before building; local-only default; encrypted export |
+| 4 | Context data leaves the device without the user intending it | Moderate, high | Local-only default; explicit authorization before any external AI transmission (D3, D6); secure transport; exports only on the user's action. On-device protection is the operating environment's job (D3) |
 | 5 | A hypothesis engine converts association into implied diagnosis | Moderate, high | Deterministic rule engine with evidence links; contradictory evidence displayed; no free-form generation of claims |
 | 6 | Unreplicated candidate-gene findings in women's mood and hormone domains | High, moderate | Tier 3 only; replicated GWAS first |
 | 7 | Silent drift when packs or models update | Moderate, moderate | Version stamps, golden vectors, archived bundles |
@@ -514,7 +538,7 @@ default off; synthetic fixtures only; no private-profile upload; no push without
 | 1 | Foundations, no behavior change | Four-axis fields added to the pack schema as optional metadata derived from current fields; observed-state enum and source capability profile (internal); promotion audit linking assertions to registry claim ids; model-registry schema (empty) | All existing audits and fixtures unchanged; new fields default to current behavior | M |
 | 2 | Evidence and assay closure | Streams R1 to R4 and R8 results into the registry; first per-marker coverage claims; X and PAR evidence per vendor | Coverage claims reviewed; only then update the assay-coverage task | L |
 | 3 | PGx coverage and cross-check | R5 allele tables; coverage matrix shown in the PGx view; offline cross-check against a reference caller (D5) | Matrix reviewed; no new medication wording | L |
-| 4 | Context store | New per-profile store with migration from `localStorage`, lab and medication schemas, cycle days, adverse reactions, family history; clinician export extended | D3 and D6 settled; migration test with synthetic profiles; reversible | L |
+| 4 | Context store | New per-profile store with migration from `localStorage`, lab and medication schemas, cycle days, adverse reactions, family history; clinician export extended | D6 settled; plaintext storage per D3; profile-isolation and integrity tests; migration test with synthetic profiles; reversible | L |
 | 5 | Tier 4 pilot | Score engine and model card for one model (R6), applicability check, coverage reporting, flagged as research-only | Validation against published example scores on public data; ancestry applicability refusal tested; licence verified | XL |
 | 6 | Hypothesis engine v1 | Deterministic rule engine over curated pathway-to-lab relations; explanation, contradicting evidence, suggested confirmatory discussion topics; source-backed clinician report | Review of each rule's evidence; no diagnosis wording; golden tests | XL |
 | 7 | Domain expansion | Women's health model on the context store; more Tier 4 models only through the same gate; optional imputation evaluation | Per-domain evidence map approved | L each |

@@ -11,6 +11,17 @@ session notes live in `MEMORY.md` and must stay untracked.
 Raw DNA fixtures and local app data are private; do not print genotype values,
 copy them into logs, or commit secrets.
 
+Local storage is plaintext by decision (2026-12-14). Genomic data, medical context,
+labs, medications and other profile data stay in readable, interoperable local
+formats; device and filesystem protection belong to the user's operating
+environment. Do not add application-level database encryption, encryption
+dependencies or migrations, mandatory passwords or key management, and do not
+treat a privacy requirement as authorization to redesign local storage. Keep
+profile isolation and data integrity. The security boundary is data leaving the
+device: transmission to external AI providers needs explicit user authorization,
+network calls use secure transport, and clinician exports happen only on the
+user's action.
+
 The Server_Manager WinServer guest now provides a separate native Windows
 compilation lane. This proves source/dependency/build compatibility only; it
 does not establish native UI launch, accessibility, installer signing, or

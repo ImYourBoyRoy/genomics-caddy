@@ -139,9 +139,24 @@ legitimate to hold, and array content must never be inferred from a file's own m
   or Living DNA male-X/PAR statement exists; ploidy rule unchanged. R8: rs2180439/rs1160312
   untested conditionally (r2 ~0.56 EUR), treat as one locus; AR/EDA2R trio monomorphic in
   1000G East Asians; both rs10908366 baldness records are UK Biobank (one study).
-- Next (needs approval): re-download the GSA-24 v3.0 manifest (and OmniExpress-24, ~70 MB from
-  Illumina) to measure base-array coverage of the priority rsIDs and the GRS50 IDs; fetch the
-  PGS000011 harmonised files when ftp.ebi.ac.uk is reachable; read Yap 2018 Supplementary Data
+- 2026-12-14 done: array manifest coverage (`docs/superpowers/specs/2026-12-14-array-manifest-coverage.md`):
+  base-array membership measured for GSA-24 v1.0/v2.0/v3.0 and OmniExpress-24 v1.3. It is
+  manifest membership only, never vendor-chip or raw-export presence. Open follow-ups:
+  - Decide the GRS50 (M-CAD-PGS000011) missing-variant rule or drop the direct-genotype pilot:
+    42 of 50 catalog-file variants are on every GSA revision, 22 on OmniExpress-24 v1.3; no
+    source evaluates a reduced set or a lead-for-proxy swap.
+  - Join the per-probe allele pairs (derived table, hash in C-PACKS-MANIFEST-MEMBERSHIP-2026-12-14)
+    with each pack's expected_plus_alleles so multi-allelic sites show whether the pack's
+    effect allele is the one assayed.
+  - Review merged pack rsIDs for alias handling: rs8033037 (rs25458), rs368234815 (rs11322783),
+    rs386833395 (rs80357914), rs8175347 (rs3064744), rs9282861 (rs1042028).
+  - Hair: rs10908366 is on no GSA base revision; rs2163085, rs4793158 and rs6152 are on none of
+    the four manifests. Keep them unpromoted until vendor presence is documented.
+  - Still unknown: vendor chip content beyond the 14 FDA-documented 23andMe markers, raw-export
+    presence for every marker, and 23andMe's strand statement (R139).
+  - If the derived per-rsID table should be tracked, define a derived-data location in
+    research/README.md and move the matching script into scripts/ with tests.
+- Next (needs approval): read Yap 2018 Supplementary Data
   for the rs10908366 sign; verify the star-allele-to-rsID mapping against PharmVar; decide
   whether `array_validated` needs a vendor- and version-specific rule; fix the pgx pack's
   rs9282861 join (merged ID) through the normal pack workflow.

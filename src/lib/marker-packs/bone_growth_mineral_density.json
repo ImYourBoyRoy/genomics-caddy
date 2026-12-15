@@ -754,7 +754,7 @@
     },
     {
       "rsid": "rs4727338",
-      "gene": "CRHR2",
+      "gene": "SLC25A13",
       "variant_name": "BMD locus",
       "effect_allele": "G",
       "impact": "Bone density context",

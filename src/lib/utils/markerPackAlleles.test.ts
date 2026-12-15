@@ -13,6 +13,7 @@ interface PackMarker {
   variant_name?: string;
   impact?: string;
   interpretation?: string;
+  raw_dna_limitation?: string;
   effect_allele: string;
   effect_direction: string;
   variant_type?: string;
@@ -110,6 +111,9 @@ describe('corrected effect alleles', () => {
     const crossReferences: Array<[string, string]> = [
       ['rs7574865_SLE_RA_CONTEXT', 'rs7574865'],
       ['rs7412_APOE_E2_CONTEXT', 'rs7412'],
+      // 2026-12-15 round 2 (docs/superpowers/specs/2026-12-15-p3-round2-evidence.md)
+      ['rs2070744_NOS3_DUP_CONTEXT', 'rs2070744'],
+      ['rs523349_AR_CONTEXT', 'rs523349'],
     ];
     for (const [id, base] of crossReferences) {
       const contexts = entriesFor(id);
@@ -119,6 +123,54 @@ describe('corrected effect alleles', () => {
       const scoredBase = entriesFor(base).filter((entry) => entry.pack === context.pack);
       expect(scoredBase.length, `${context.pack}:${base}`).toBeGreaterThan(0);
       for (const entry of scoredBase) expect(forwardEffect(entry), `${entry.pack}:${base}`).not.toBeNull();
+      expect(context.raw_dna_limitation, id).toContain(`Context cross-reference to ${base}`);
+    }
+  });
+
+  it('leaves the APOE kidney context row alone: rs429358 is not scored in the kidney pack, so it is not a cross-reference', () => {
+    const context = entriesFor('rs429358_APOE_KIDNEY_CONTEXT');
+    expect(context.length).toBe(1);
+    expect(entriesFor('rs429358').filter((entry) => entry.pack === context[0].pack)).toEqual([]);
+  });
+
+  it('labels rs4727338 with the 7q21.3 locus gene SLC25A13 and keeps its bone guidance match', () => {
+    const entries = entriesFor('rs4727338');
+    expect(entries.length).toBeGreaterThan(0);
+    for (const entry of entries) expect(entry.gene, `${entry.pack}:rs4727338`).toBe('SLC25A13');
+    const guidance = JSON.parse(readFileSync(join(PACK_DIR, 'actionability_guidance.json'), 'utf8')) as { rules: Array<{ id: string; genes: string[] }> };
+    const bone = guidance.rules.find((rule) => rule.id === 'bone_mineral_density_context');
+    expect(bone?.genes).toContain('SLC25A13');
+    expect(bone?.genes).not.toContain('CRHR2');
+  });
+
+  it('does not tell the reader that the rs1823125 direction is unestablished while stating the longer-sleep direction', () => {
+    for (const entry of entriesFor('rs1823125')) {
+      expect(entry.interpretation, entry.pack).toMatch(/longer usual sleep duration/);
+      expect(entry.interpretation, entry.pack).not.toMatch(/not established/);
+    }
+  });
+});
+
+/*
+Round 2 (2026-12-15): rows that primary evidence could not settle stay unscored on purpose. This test pins that state so a
+later edit cannot start scoring them without the evidence named in docs/superpowers/specs/2026-12-15-p3-round2-evidence.md.
+*/
+describe('rows left fail-closed after the round 2 evidence pass', () => {
+  const failClosed: Array<[string, string]> = [
+    ['rs851056', 'SOST site, G/C near 50% in every population, conflicting candidate-gene directions'],
+    ['rs2284746', 'C/G near 50%, newer UK Biobank-based records give the opposite FEV1/FVC sign'],
+    ['rs11046205', 'effect allele and direction are not in any open source'],
+    ['rs12934922', 'no open primary source gives a stand-alone 267S direction'],
+  ];
+  it.each(failClosed)('%s has no strand basis and cannot be scored (%s)', (rsid) => {
+    const entries = entriesFor(rsid);
+    expect(entries.length).toBeGreaterThan(0);
+    for (const entry of entries) {
+      expect(entry.effect_allele_strand_basis, `${entry.pack}:${rsid}`).toBeUndefined();
+      const set = new Set(entry.expected_plus_alleles ?? []);
+      const palindromic = set.size === 2 && ((set.has('A') && set.has('T')) || (set.has('C') && set.has('G')));
+      // Either no allele set (not evaluated) or a palindromic set without a basis (quarantined).
+      expect(set.size === 0 || palindromic, `${entry.pack}:${rsid}`).toBe(true);
     }
   });
 });

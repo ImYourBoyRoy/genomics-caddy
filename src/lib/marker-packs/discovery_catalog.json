@@ -7454,12 +7454,12 @@
     },
     {
       "rsid": "rs4727338",
-      "gene": "CRHR2",
+      "gene": "SLC25A13",
       "category": "bone_growth_mineral_density",
       "name": "BMD locus",
       "risk_allele": "G",
       "impact": "Direction unresolved — Bone density context",
-      "description": "Direction unresolved in this catalog row: it does not establish whether the listed allele raises or lowers the named outcome. Population-study context only; this is not a personal risk estimate. CRHR2 is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs."
+      "description": "Direction unresolved in this catalog row: it does not establish whether the listed allele raises or lowers the named outcome. Population-study context only; this is not a personal risk estimate. SLC25A13 (the closest gene at 7q21.3 in the Estrada 2012 bone study) is included as bone/growth/mineral-density context. Interpret with DXA, fracture history, and mineral/hormone labs."
     },
     {
       "rsid": "rs13204965",

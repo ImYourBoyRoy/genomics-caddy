@@ -474,7 +474,7 @@
       "effect_allele": "G",
       "impact": "Longer usual sleep duration signal",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "The rs1823125 minor allele was associated with slightly longer usual sleep duration in CHARGE sleep-duration GWAS. The effect is minutes per allele, not hours; The direction and size of the associated population trait are not established here; this is not an individual prediction.",
+      "interpretation": "The rs1823125 minor allele was associated with slightly longer usual sleep duration in CHARGE sleep-duration GWAS. The effect is minutes per allele, not hours; this is not an individual prediction.",
       "do_not_claim": [
         "hypersomnia",
         "healthy long sleep",

@@ -168,6 +168,15 @@ legitimate to hold, and array content must never be inferred from a file's own m
   itself on direction; registry rows for the P3 evidence (16 sources, 93 retrievals, 18 claims,
   18 history, placeholder IDs in the evidence doc; files kept in git-ignored
   `research/artifacts/p3-allele-fix-2026-12-14/`) still to be entered.
+- 2026-12-15 done: P3 round 2 (`docs/superpowers/specs/2026-12-15-p3-round2-evidence.md`): the
+  four remaining rows stay fail-closed because no open primary source supports scoring them
+  (rs2284746 sign conflicts across studies; rs851056 is SOST, not TNFRSF11B, with conflicting
+  candidate-gene studies; rs11046205 failed replication in two large GWAS; rs12934922 has no open
+  stand-alone direction). Applied: two more cross-reference rows retyped `locus`, rs4727338 gene
+  label SLC25A13 (+ guidance match), rs1823125 contradictory sentence removed. Proposals for the
+  user (tier demotion of rs11046205, SOST relabel of rs851056, MFAP2 relabel and allele-only
+  option for rs2284746, rs12934922 `context_dependent`, kidney APOE row) are in section 8-9 of
+  that doc. Registry rows for round 2 are drafted there with placeholder IDs; still to be entered.
 - Next (needs approval): read Yap 2018 Supplementary Data
   for the rs10908366 sign; verify the star-allele-to-rsID mapping against PharmVar; decide
   whether `array_validated` needs a vendor- and version-specific rule; fix the pgx pack's

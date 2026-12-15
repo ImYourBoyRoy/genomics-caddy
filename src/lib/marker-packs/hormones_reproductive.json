@@ -1031,9 +1031,9 @@
         "clinician review"
       ],
       "effect_direction": "context_dependent",
-      "raw_dna_limitation": "Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
+      "raw_dna_limitation": "Context cross-reference to rs523349, which is scored under its own rsID in this pack; this entry has no genotype call of its own and is not an independent result. Hormone traits are dynamic, cycle-dependent, age-dependent, and strongly affected by medications, body composition, thyroid status, and stress.",
       "clinical_confirmation_required": false,
-      "variant_type": "snp",
+      "variant_type": "locus",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog research portal",

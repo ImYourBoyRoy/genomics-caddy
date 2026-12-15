@@ -1205,9 +1205,9 @@
         "injury/recovery history"
       ],
       "effect_direction": "context_dependent",
-      "raw_dna_limitation": "Common DNA markers are context modifiers, not diagnoses. Confirm with phenotype, labs, and clinical context.",
+      "raw_dna_limitation": "Context cross-reference to rs2070744, which is scored under its own rsID in this pack; this entry has no genotype call of its own and is not an independent result. Common DNA markers are context modifiers, not diagnoses. Confirm with phenotype, labs, and clinical context.",
       "clinical_confirmation_required": false,
-      "variant_type": "snp",
+      "variant_type": "locus",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog research portal",

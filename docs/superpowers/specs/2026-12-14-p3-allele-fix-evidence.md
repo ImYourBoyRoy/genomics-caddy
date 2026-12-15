@@ -68,7 +68,7 @@ Positions are GRCh38 / GRCh37. Frequencies are gnomAD genomes (global) unless ma
   "replicated" in the copy are therefore stronger than what was read. They were not changed here
   (section 9, proposal 5).
 - **rs10917469 (row 5).** The counted allele is the one the cited abstract names. The direction
-  rests on three concordant GWAS Catalog studies, not on the cited paper. The displayed copy still
+  rests on one GWAS Catalog record (GCST90319321; the goitre records are a different trait), not on the cited paper; "G is the lower-TSH allele" is an inference (corrected 2026-12-15 after registry entry). The displayed copy still
   says the direction is not established.
 - **rs6756629 (row 7).** The study's coded allele is G, but G is the 93% allele. Counting it would
   break the rule that a 90%-common forward allele never carries a set, so the row counts the minor

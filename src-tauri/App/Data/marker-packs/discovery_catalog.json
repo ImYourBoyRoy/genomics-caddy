@@ -9189,6 +9189,113 @@
       "risk_allele": "A",
       "impact": "Common variant associated with a higher resting heart rate, a cardiovascular trait",
       "description": "In large studies the A allele at this MYH11-region variant is associated with a higher resting heart rate (about a third of a beat per minute per copy), a cardiovascular trait. Resting heart rate is a rough marker of cardiovascular fitness and autonomic tone, but this variant does not measure your fitness, VO2max or cardiac health."
+    },
+    {
+      "rsid": "rs12565727",
+      "gene": "CIROZ",
+      "category": "skin_hair_dermatology",
+      "name": "CIROZ-region androgenetic-alopecia association",
+      "risk_allele": "A",
+      "impact": "Replicated population association with male pattern hair loss",
+      "description": "For CIROZ-region androgenetic-alopecia association (A), population studies in more than one independent cohort associate the A allele with higher odds of early-onset male-pattern baldness. It is population research, not a personal risk estimate or diagnosis."
+    },
+    {
+      "rsid": "rs2073963",
+      "gene": "HDAC9",
+      "category": "skin_hair_dermatology",
+      "name": "HDAC9 androgenetic-alopecia association",
+      "risk_allele": "G",
+      "impact": "Replicated population association with male pattern hair loss",
+      "description": "For HDAC9 androgenetic-alopecia association (G), population studies in more than one independent cohort associate the G allele with higher odds of early-onset male-pattern baldness. It is population research, not a personal risk estimate or diagnosis."
+    },
+    {
+      "rsid": "rs9287638",
+      "gene": "2q37 locus",
+      "category": "skin_hair_dermatology",
+      "name": "2q37 androgenetic-alopecia association",
+      "risk_allele": "A",
+      "impact": "Replicated population association with male pattern hair loss",
+      "description": "For 2q37 androgenetic-alopecia association (A), population studies in more than one independent cohort associate the A allele with higher odds of early-onset male-pattern baldness. It is population research, not a personal risk estimate or diagnosis."
+    },
+    {
+      "rsid": "rs6945541",
+      "gene": "7q11.22 locus",
+      "category": "skin_hair_dermatology",
+      "name": "7q11.22 androgenetic-alopecia association",
+      "risk_allele": "C",
+      "impact": "Replicated population association with male pattern hair loss",
+      "description": "For 7q11.22 androgenetic-alopecia association (C), population studies in more than one independent cohort associate the C allele with higher odds of early-onset male-pattern baldness. It is population research, not a personal risk estimate or diagnosis."
+    },
+    {
+      "rsid": "rs10502861",
+      "gene": "SLC14A2",
+      "category": "skin_hair_dermatology",
+      "name": "SLC14A2 androgenetic-alopecia association",
+      "risk_allele": "C",
+      "impact": "Replicated population association with male pattern hair loss",
+      "description": "For SLC14A2 androgenetic-alopecia association (C), population studies in more than one independent cohort associate the C allele with higher odds of early-onset male-pattern baldness. It is population research, not a personal risk estimate or diagnosis."
+    },
+    {
+      "rsid": "rs12821256",
+      "gene": "KITLG (upstream enhancer)",
+      "category": "skin_hair_dermatology",
+      "name": "KITLG enhancer hair-colour association",
+      "risk_allele": "C",
+      "impact": "Hair-colour trait association (lighter hair); not a disease marker",
+      "description": "For KITLG enhancer hair-colour association (C), population studies in more than one independent cohort associate the C allele with lighter (blond) hair colour. It is population research, not a personal risk estimate or diagnosis."
+    },
+    {
+      "rsid": "rs12896399",
+      "gene": "SLC24A4 (upstream region)",
+      "category": "skin_hair_dermatology",
+      "name": "SLC24A4-region hair-colour association",
+      "risk_allele": "T",
+      "impact": "Hair-colour trait association (lighter hair); not a disease marker",
+      "description": "For SLC24A4-region hair-colour association (T), population studies in more than one independent cohort associate the T allele with lighter (blond) hair colour. It is population research, not a personal risk estimate or diagnosis."
+    },
+    {
+      "rsid": "rs33980500",
+      "gene": "TRAF3IP2",
+      "category": "skin_hair_dermatology",
+      "name": "TRAF3IP2 D10N psoriasis association",
+      "risk_allele": "T",
+      "impact": "Replicated missense association with psoriasis and psoriatic arthritis",
+      "description": "For TRAF3IP2 D10N psoriasis association (T), population studies in more than one independent cohort associate the T allele with higher odds of psoriasis and psoriatic arthritis. It is population research, not a personal risk estimate or diagnosis."
+    },
+    {
+      "rsid": "rs7709212",
+      "gene": "IL12B region",
+      "category": "skin_hair_dermatology",
+      "name": "IL12B-region psoriasis association",
+      "risk_allele": "T",
+      "impact": "Replicated population association with psoriasis (IL12B region)",
+      "description": "For IL12B-region psoriasis association (T), population studies in more than one independent cohort associate the T allele with higher odds of psoriasis. It is population research, not a personal risk estimate or diagnosis."
+    },
+    {
+      "rsid": "rs13015714",
+      "gene": "IL18R1",
+      "category": "skin_hair_dermatology",
+      "name": "IL18R1-region atopic dermatitis association",
+      "risk_allele": "G",
+      "impact": "Replicated population association with atopic dermatitis",
+      "description": "For IL18R1-region atopic dermatitis association (G), population studies in more than one independent cohort associate the G allele with higher odds of atopic dermatitis. It is population research, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "skin_hair_dermatology",
+        "allergy_atopy_mast_cell"
+      ]
+    },
+    {
+      "rsid": "rs479844",
+      "gene": "OVOL1 region",
+      "category": "skin_hair_dermatology",
+      "name": "OVOL1-region atopic dermatitis association",
+      "risk_allele": "G",
+      "impact": "Replicated population association with atopic dermatitis and allergic disease",
+      "description": "For OVOL1-region atopic dermatitis association (G), population studies in more than one independent cohort associate the G allele with higher odds of atopic dermatitis. It is population research, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "skin_hair_dermatology",
+        "allergy_atopy_mast_cell"
+      ]
     }
   ]
 }

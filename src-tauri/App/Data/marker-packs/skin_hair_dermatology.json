@@ -2172,6 +2172,994 @@
           "notes": "Reports rs10908366 near RSPO1 as one of three associated loci. Abstract does not establish its exact effect allele or endpoint."
         }
       ]
+    },
+    {
+      "rsid": "rs12565727",
+      "gene": "CIROZ",
+      "variant_name": "CIROZ-region androgenetic-alopecia association",
+      "effect_allele": "A",
+      "impact": "Replicated population association with male pattern hair loss",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "The A allele at rs12565727 (CIROZ region, 1p36.22) is associated with higher odds of male-pattern baldness in European-ancestry men: a seven-cohort early-onset case-control meta-analysis and, independently, the UK Biobank male baldness scale agree on direction. It is a population association with a modest effect, not a personal risk estimate, and it does not select treatment.",
+      "do_not_claim": [
+        "hair-loss diagnosis or certainty",
+        "a personal hair-loss, thickness, density, texture, or greying prediction",
+        "a validated hair polygenic risk score",
+        "hair medicine or treatment choice, dose, safety, or response",
+        "a need for iron, biotin, or another supplement",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
+      ],
+      "confirm_with": [
+        "observed hair phenotype, onset, pattern, and change over time",
+        "family history and relevant scalp or styling history",
+        "dermatologist or clinician evaluation if hair loss, scalp symptoms, or rapid change is present"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh38 variation record (A/G; gnomAD and 1000 Genomes), forward alleles with frequency >= 0.001; A is the curated effect allele per GWAS Catalog V2 records (higher odds of the phenotype); dbSNP cross-check recommended at integration",
+      "clinical_semantics": {
+        "condition_label": "Male-pattern baldness (androgenetic alopecia)",
+        "interpretation_class": "research_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.33,
+          "ci_low": 1.22,
+          "ci_high": 1.45,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Early-onset male-pattern baldness",
+          "population": "3,891 cases and 8,915 controls, European ancestry (seven cohorts)",
+          "source_pmid": "22693459",
+          "source_doi": "10.1371/journal.pgen.1002746",
+          "verification_status": "primary_source_checked",
+          "estimate_allele": "A"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Li et al. Six novel susceptibility loci for early-onset androgenetic alopecia",
+          "url": "https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1002746",
+          "accessed": "2026-12-15",
+          "evidence_type": "Seven-cohort GWAS meta-analysis (n 12,806)",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Lead allele A, OR 1.33 (1.22-1.45), P 9.07e-11."
+        },
+        {
+          "name": "Hagenaars et al. Genetic prediction of male pattern baldness",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5308812/",
+          "accessed": "2026-12-15",
+          "evidence_type": "UK Biobank GWAS (52,874 men)",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "G allele lowers the baldness score (beta -0.11), so A raises it; the same cohort family is counted once with other UK Biobank baldness studies."
+        },
+        {
+          "name": "Liu et al. Prediction of male-pattern baldness from genotypes",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4867459/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Replication in Rotterdam and Erasmus Rucphen cohorts",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Replication of the Li et al. loci in independent cohorts (registry C-LIU2016-*)."
+        },
+        {
+          "name": "NHGRI-EBI GWAS Catalog REST API v2 (associations by rsID)",
+          "url": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations?rs_id=rs12565727",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS association records",
+          "conflict_of_interest": "Public curated database",
+          "notes": "Effect allele and direction were taken from the catalog record (beta or odds-ratio direction of the stated effect allele), not from the reported risk-allele label."
+        },
+        {
+          "name": "Ensembl REST variation record (GRCh38)",
+          "url": "https://rest.ensembl.org/variation/homo_sapiens/rs12565727?pops=1",
+          "accessed": "2026-12-15",
+          "evidence_type": "Variant database record with gnomAD and 1000 Genomes frequencies",
+          "conflict_of_interest": "Public database",
+          "notes": "Forward-strand alleles and population frequencies used for expected_plus_alleles."
+        }
+      ]
+    },
+    {
+      "rsid": "rs2073963",
+      "gene": "HDAC9",
+      "variant_name": "HDAC9 androgenetic-alopecia association",
+      "effect_allele": "G",
+      "impact": "Replicated population association with male pattern hair loss",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "The G allele at rs2073963 (HDAC9, 7p21.1) is associated with higher odds of male-pattern baldness in European-ancestry men in an early-onset case-control meta-analysis and, independently, in the UK Biobank male baldness scale. Population association with a modest effect; not a personal risk estimate. The Rotterdam replication cohort in Liu 2016 was not significant for this marker.",
+      "do_not_claim": [
+        "hair-loss diagnosis or certainty",
+        "a personal hair-loss, thickness, density, texture, or greying prediction",
+        "a validated hair polygenic risk score",
+        "hair medicine or treatment choice, dose, safety, or response",
+        "a need for iron, biotin, or another supplement",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
+      ],
+      "confirm_with": [
+        "observed hair phenotype, onset, pattern, and change over time",
+        "family history and relevant scalp or styling history",
+        "dermatologist or clinician evaluation if hair loss, scalp symptoms, or rapid change is present"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh38 variation record (T/G; gnomAD and 1000 Genomes), forward alleles with frequency >= 0.001; G is the curated effect allele per GWAS Catalog V2 records (higher odds of the phenotype); dbSNP cross-check recommended at integration",
+      "clinical_semantics": {
+        "condition_label": "Male-pattern baldness (androgenetic alopecia)",
+        "interpretation_class": "research_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.29,
+          "ci_low": 1.2,
+          "ci_high": 1.38,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Early-onset male-pattern baldness",
+          "population": "3,891 cases and 8,915 controls, European ancestry (seven cohorts)",
+          "source_pmid": "22693459",
+          "source_doi": "10.1371/journal.pgen.1002746",
+          "verification_status": "primary_source_checked",
+          "estimate_allele": "G"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Li et al. Six novel susceptibility loci for early-onset androgenetic alopecia",
+          "url": "https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1002746",
+          "accessed": "2026-12-15",
+          "evidence_type": "Seven-cohort GWAS meta-analysis (n 12,806)",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Lead allele G, OR 1.29 (1.20-1.38), P 1.08e-12."
+        },
+        {
+          "name": "Hagenaars et al. Genetic prediction of male pattern baldness",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5308812/",
+          "accessed": "2026-12-15",
+          "evidence_type": "UK Biobank GWAS (52,874 men)",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "G allele raises the baldness score (beta +0.10)."
+        },
+        {
+          "name": "NHGRI-EBI GWAS Catalog REST API v2 (associations by rsID)",
+          "url": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations?rs_id=rs2073963",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS association records",
+          "conflict_of_interest": "Public curated database",
+          "notes": "Effect allele and direction were taken from the catalog record (beta or odds-ratio direction of the stated effect allele), not from the reported risk-allele label."
+        },
+        {
+          "name": "Ensembl REST variation record (GRCh38)",
+          "url": "https://rest.ensembl.org/variation/homo_sapiens/rs2073963?pops=1",
+          "accessed": "2026-12-15",
+          "evidence_type": "Variant database record with gnomAD and 1000 Genomes frequencies",
+          "conflict_of_interest": "Public database",
+          "notes": "Forward-strand alleles and population frequencies used for expected_plus_alleles."
+        }
+      ]
+    },
+    {
+      "rsid": "rs9287638",
+      "gene": "2q37 locus",
+      "variant_name": "2q37 androgenetic-alopecia association",
+      "effect_allele": "A",
+      "impact": "Replicated population association with male pattern hair loss",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "The A allele at rs9287638 (2q37.3 intergenic locus) is associated with higher odds of male-pattern baldness in European-ancestry men in two independent analyses (an early-onset case-control meta-analysis and the UK Biobank male baldness scale). Modest effect, population association only; not a personal risk estimate.",
+      "do_not_claim": [
+        "hair-loss diagnosis or certainty",
+        "a personal hair-loss, thickness, density, texture, or greying prediction",
+        "a validated hair polygenic risk score",
+        "hair medicine or treatment choice, dose, safety, or response",
+        "a need for iron, biotin, or another supplement",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
+      ],
+      "confirm_with": [
+        "observed hair phenotype, onset, pattern, and change over time",
+        "family history and relevant scalp or styling history",
+        "dermatologist or clinician evaluation if hair loss, scalp symptoms, or rapid change is present"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh38 variation record (C/A/T; gnomAD and 1000 Genomes), forward alleles with frequency >= 0.001; A is the curated effect allele per GWAS Catalog V2 records (higher odds of the phenotype); dbSNP cross-check recommended at integration",
+      "clinical_semantics": {
+        "condition_label": "Male-pattern baldness (androgenetic alopecia)",
+        "interpretation_class": "research_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.31,
+          "ci_low": 1.21,
+          "ci_high": 1.41,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Early-onset male-pattern baldness",
+          "population": "3,891 cases and 8,915 controls, European ancestry (seven cohorts)",
+          "source_pmid": "22693459",
+          "verification_status": "unverified",
+          "estimate_allele": "A"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Li et al. Six novel susceptibility loci for early-onset androgenetic alopecia",
+          "url": "https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1002746",
+          "accessed": "2026-12-15",
+          "evidence_type": "Seven-cohort GWAS meta-analysis (n 12,806)",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Catalog record GCST001548, A allele."
+        },
+        {
+          "name": "Hagenaars et al. Genetic prediction of male pattern baldness",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5308812/",
+          "accessed": "2026-12-15",
+          "evidence_type": "UK Biobank GWAS (52,874 men)",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "A allele raises the baldness score (beta +0.08)."
+        },
+        {
+          "name": "NHGRI-EBI GWAS Catalog REST API v2 (associations by rsID)",
+          "url": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations?rs_id=rs9287638",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS association records",
+          "conflict_of_interest": "Public curated database",
+          "notes": "Effect allele and direction were taken from the catalog record (beta or odds-ratio direction of the stated effect allele), not from the reported risk-allele label."
+        },
+        {
+          "name": "Ensembl REST variation record (GRCh38)",
+          "url": "https://rest.ensembl.org/variation/homo_sapiens/rs9287638?pops=1",
+          "accessed": "2026-12-15",
+          "evidence_type": "Variant database record with gnomAD and 1000 Genomes frequencies",
+          "conflict_of_interest": "Public database",
+          "notes": "Forward-strand alleles and population frequencies used for expected_plus_alleles."
+        }
+      ]
+    },
+    {
+      "rsid": "rs6945541",
+      "gene": "7q11.22 locus",
+      "variant_name": "7q11.22 androgenetic-alopecia association",
+      "effect_allele": "C",
+      "impact": "Replicated population association with male pattern hair loss",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "The C allele at rs6945541 (7q11.22 locus) is associated with higher odds of male-pattern baldness in European-ancestry men in an early-onset case-control meta-analysis and in the UK Biobank male baldness scale (where the T allele lowers the score). Modest effect; the C allele is rare in East Asian and African ancestries, so the result does not transfer. Population association only.",
+      "do_not_claim": [
+        "hair-loss diagnosis or certainty",
+        "a personal hair-loss, thickness, density, texture, or greying prediction",
+        "a validated hair polygenic risk score",
+        "hair medicine or treatment choice, dose, safety, or response",
+        "a need for iron, biotin, or another supplement",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
+      ],
+      "confirm_with": [
+        "observed hair phenotype, onset, pattern, and change over time",
+        "family history and relevant scalp or styling history",
+        "dermatologist or clinician evaluation if hair loss, scalp symptoms, or rapid change is present"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh38 variation record (C/T; gnomAD and 1000 Genomes), forward alleles with frequency >= 0.001; C is the curated effect allele per GWAS Catalog V2 records (higher odds of the phenotype); dbSNP cross-check recommended at integration",
+      "clinical_semantics": {
+        "condition_label": "Male-pattern baldness (androgenetic alopecia)",
+        "interpretation_class": "research_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.27,
+          "ci_low": 1.18,
+          "ci_high": 1.38,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Early-onset male-pattern baldness",
+          "population": "3,891 cases and 8,915 controls, European ancestry (seven cohorts)",
+          "source_pmid": "22693459",
+          "verification_status": "unverified",
+          "estimate_allele": "C"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Li et al. Six novel susceptibility loci for early-onset androgenetic alopecia",
+          "url": "https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1002746",
+          "accessed": "2026-12-15",
+          "evidence_type": "Seven-cohort GWAS meta-analysis (n 12,806)",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Catalog record GCST001548, C allele."
+        },
+        {
+          "name": "Hagenaars et al. Genetic prediction of male pattern baldness",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5308812/",
+          "accessed": "2026-12-15",
+          "evidence_type": "UK Biobank GWAS (52,874 men)",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "T allele lowers the baldness score (beta -0.08), so C raises it."
+        },
+        {
+          "name": "NHGRI-EBI GWAS Catalog REST API v2 (associations by rsID)",
+          "url": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations?rs_id=rs6945541",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS association records",
+          "conflict_of_interest": "Public curated database",
+          "notes": "Effect allele and direction were taken from the catalog record (beta or odds-ratio direction of the stated effect allele), not from the reported risk-allele label."
+        },
+        {
+          "name": "Ensembl REST variation record (GRCh38)",
+          "url": "https://rest.ensembl.org/variation/homo_sapiens/rs6945541?pops=1",
+          "accessed": "2026-12-15",
+          "evidence_type": "Variant database record with gnomAD and 1000 Genomes frequencies",
+          "conflict_of_interest": "Public database",
+          "notes": "Forward-strand alleles and population frequencies used for expected_plus_alleles."
+        }
+      ]
+    },
+    {
+      "rsid": "rs10502861",
+      "gene": "SLC14A2",
+      "variant_name": "SLC14A2 androgenetic-alopecia association",
+      "effect_allele": "C",
+      "impact": "Replicated population association with male pattern hair loss",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "The C allele at rs10502861 (SLC14A2 region, 18q12.3) is associated with higher odds of male-pattern baldness in European-ancestry men in an early-onset case-control meta-analysis and in the UK Biobank male baldness scale (where T lowers the score). Modest effect; population association only.",
+      "do_not_claim": [
+        "hair-loss diagnosis or certainty",
+        "a personal hair-loss, thickness, density, texture, or greying prediction",
+        "a validated hair polygenic risk score",
+        "hair medicine or treatment choice, dose, safety, or response",
+        "a need for iron, biotin, or another supplement",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
+      ],
+      "confirm_with": [
+        "observed hair phenotype, onset, pattern, and change over time",
+        "family history and relevant scalp or styling history",
+        "dermatologist or clinician evaluation if hair loss, scalp symptoms, or rapid change is present"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh38 variation record (C/T; gnomAD and 1000 Genomes), forward alleles with frequency >= 0.001; C is the curated effect allele per GWAS Catalog V2 records (higher odds of the phenotype); dbSNP cross-check recommended at integration",
+      "clinical_semantics": {
+        "condition_label": "Male-pattern baldness (androgenetic alopecia)",
+        "interpretation_class": "research_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.28,
+          "ci_low": 1.18,
+          "ci_high": 1.39,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Early-onset male-pattern baldness",
+          "population": "3,891 cases and 8,915 controls, European ancestry (seven cohorts)",
+          "source_pmid": "22693459",
+          "verification_status": "unverified",
+          "estimate_allele": "C"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Li et al. Six novel susceptibility loci for early-onset androgenetic alopecia",
+          "url": "https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1002746",
+          "accessed": "2026-12-15",
+          "evidence_type": "Seven-cohort GWAS meta-analysis (n 12,806)",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Catalog record GCST001548, C allele."
+        },
+        {
+          "name": "Hagenaars et al. Genetic prediction of male pattern baldness",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5308812/",
+          "accessed": "2026-12-15",
+          "evidence_type": "UK Biobank GWAS (52,874 men)",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "T allele lowers the baldness score (beta -0.07), so C raises it."
+        },
+        {
+          "name": "NHGRI-EBI GWAS Catalog REST API v2 (associations by rsID)",
+          "url": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations?rs_id=rs10502861",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS association records",
+          "conflict_of_interest": "Public curated database",
+          "notes": "Effect allele and direction were taken from the catalog record (beta or odds-ratio direction of the stated effect allele), not from the reported risk-allele label."
+        },
+        {
+          "name": "Ensembl REST variation record (GRCh38)",
+          "url": "https://rest.ensembl.org/variation/homo_sapiens/rs10502861?pops=1",
+          "accessed": "2026-12-15",
+          "evidence_type": "Variant database record with gnomAD and 1000 Genomes frequencies",
+          "conflict_of_interest": "Public database",
+          "notes": "Forward-strand alleles and population frequencies used for expected_plus_alleles."
+        }
+      ]
+    },
+    {
+      "rsid": "rs12821256",
+      "gene": "KITLG (upstream enhancer)",
+      "variant_name": "KITLG enhancer hair-colour association",
+      "effect_allele": "C",
+      "impact": "Hair-colour trait association (lighter hair); not a disease marker",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "The C allele at rs12821256 (upstream KITLG enhancer region) is associated with lighter, blond hair colour in European-ancestry cohorts. It is a hair-colour trait association, not a disease marker, and does not predict an individual's hair colour. The C allele is rare outside European ancestry.",
+      "do_not_claim": [
+        "a personal hair-colour prediction or a forensic phenotype call",
+        "hair-loss, greying, or scalp-health prediction",
+        "skin-cancer or sunburn risk from this single marker",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
+      ],
+      "confirm_with": [
+        "observed hair colour (the trait is directly visible)",
+        "family history and ancestry context"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh38 variation record (T/A/C/G; gnomAD and 1000 Genomes), forward alleles with frequency >= 0.001; C is the curated effect allele per GWAS Catalog V2 records (the lighter-hair direction); dbSNP cross-check recommended at integration",
+      "clinical_semantics": {
+        "condition_label": "Hair colour (blond versus brown/black)",
+        "interpretation_class": "trait_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 2.32,
+          "ci_low": 1.86,
+          "ci_high": 2.92,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Blond versus brown hair colour",
+          "population": "Icelandic and European (Dutch, Australian) cohorts",
+          "source_pmid": "17952075",
+          "verification_status": "unverified",
+          "estimate_allele": "C"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Sulem et al. Genetic determinants of hair, eye and skin pigmentation in Europeans",
+          "url": "https://doi.org/10.1038/ng.2007.13",
+          "accessed": "2026-12-15",
+          "evidence_type": "GWAS discovery and replication (Iceland, Netherlands)",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Blond versus brown hair, C allele, P 4e-30."
+        },
+        {
+          "name": "Morgan et al. Genome-wide study of hair colour in UK Biobank explains most of the SNP heritability",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30531825/",
+          "accessed": "2026-12-15",
+          "evidence_type": "UK Biobank hair-colour GWAS",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "C allele associated with blond (versus brown/black) hair, P below 1e-300 in the catalog record."
+        },
+        {
+          "name": "Zhang et al. Genome-wide association study identifies pigmentation loci (hair colour)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23548203/",
+          "accessed": "2026-12-15",
+          "evidence_type": "US cohort (NHS/HPFS-derived); allele C beta +0.18",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Concordant direction; cohort overlaps with older NHS work so counted separately from the two above only for direction."
+        },
+        {
+          "name": "NHGRI-EBI GWAS Catalog REST API v2 (associations by rsID)",
+          "url": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations?rs_id=rs12821256",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS association records",
+          "conflict_of_interest": "Public curated database",
+          "notes": "Effect allele and direction were taken from the catalog record (beta or odds-ratio direction of the stated effect allele), not from the reported risk-allele label."
+        },
+        {
+          "name": "Ensembl REST variation record (GRCh38)",
+          "url": "https://rest.ensembl.org/variation/homo_sapiens/rs12821256?pops=1",
+          "accessed": "2026-12-15",
+          "evidence_type": "Variant database record with gnomAD and 1000 Genomes frequencies",
+          "conflict_of_interest": "Public database",
+          "notes": "Forward-strand alleles and population frequencies used for expected_plus_alleles."
+        }
+      ]
+    },
+    {
+      "rsid": "rs12896399",
+      "gene": "SLC24A4 (upstream region)",
+      "variant_name": "SLC24A4-region hair-colour association",
+      "effect_allele": "T",
+      "impact": "Hair-colour trait association (lighter hair); not a disease marker",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "The T allele at rs12896399 (SLC24A4 region) is associated with lighter, blond hair colour in European-ancestry cohorts (it is also associated with lighter eye colour). It is a hair-colour trait association, not a disease marker, and does not predict an individual's hair colour.",
+      "do_not_claim": [
+        "a personal hair-colour prediction or a forensic phenotype call",
+        "hair-loss, greying, or scalp-health prediction",
+        "skin-cancer or sunburn risk from this single marker",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
+      ],
+      "confirm_with": [
+        "observed hair colour (the trait is directly visible)",
+        "family history and ancestry context"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh38 variation record (G/A/T; gnomAD and 1000 Genomes), forward alleles with frequency >= 0.001; T is the curated effect allele per GWAS Catalog V2 records (the lighter-hair direction); dbSNP cross-check recommended at integration",
+      "clinical_semantics": {
+        "condition_label": "Hair colour (blond versus brown/black)",
+        "interpretation_class": "trait_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 2.56,
+          "ci_low": 2.12,
+          "ci_high": 3.09,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Blond versus brown hair colour",
+          "population": "Icelandic and European (Dutch, Australian) cohorts",
+          "source_pmid": "17952075",
+          "verification_status": "unverified",
+          "estimate_allele": "T"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Sulem et al. Genetic determinants of hair, eye and skin pigmentation in Europeans",
+          "url": "https://doi.org/10.1038/ng.2007.13",
+          "accessed": "2026-12-15",
+          "evidence_type": "GWAS discovery and replication (Iceland, Netherlands)",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Blond versus brown hair, T allele (frequency 0.44), P 1e-48."
+        },
+        {
+          "name": "Han et al. A genome-wide association study identifies novel alleles associated with hair color and skin pigmentation",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2367449/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Nurses' Health Study GWAS (2,287 women) and three replication studies",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Direction read from the paper table: the G (variant) allele has a positive beta on a black-to-blonde score on which the lighter-hair HERC2 variant has a negative beta, so T is the lighter-hair allele; coding is inferred by calibration in the same table."
+        },
+        {
+          "name": "NHGRI-EBI GWAS Catalog REST API v2 (associations by rsID)",
+          "url": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations?rs_id=rs12896399",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS association records",
+          "conflict_of_interest": "Public curated database",
+          "notes": "Effect allele and direction were taken from the catalog record (beta or odds-ratio direction of the stated effect allele), not from the reported risk-allele label."
+        },
+        {
+          "name": "Ensembl REST variation record (GRCh38)",
+          "url": "https://rest.ensembl.org/variation/homo_sapiens/rs12896399?pops=1",
+          "accessed": "2026-12-15",
+          "evidence_type": "Variant database record with gnomAD and 1000 Genomes frequencies",
+          "conflict_of_interest": "Public database",
+          "notes": "Forward-strand alleles and population frequencies used for expected_plus_alleles."
+        }
+      ]
+    },
+    {
+      "rsid": "rs33980500",
+      "gene": "TRAF3IP2",
+      "variant_name": "TRAF3IP2 D10N psoriasis association",
+      "effect_allele": "T",
+      "impact": "Replicated missense association with psoriasis and psoriatic arthritis",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "The T allele at rs33980500 (TRAF3IP2 p.Asp10Asn, a missense variant in the IL-17 pathway) is associated with higher odds of psoriasis and psoriatic arthritis in European-ancestry cohorts, and the same direction is seen in a US Million Veteran Program analysis that includes African American participants. The T allele is uncommon (about 7 to 9 percent in Europeans). Population association only; it is not a diagnosis or a treatment selector.",
+      "do_not_claim": [
+        "a psoriasis, eczema, or other skin-disease diagnosis or prediction",
+        "a personal disease-risk, severity, flare, or complication estimate",
+        "treatment, biologic, or topical therapy choice, dose, safety, or response",
+        "a validated polygenic risk score",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
+      ],
+      "confirm_with": [
+        "clinical skin examination and history by a dermatologist or clinician",
+        "personal and family history, triggers, and observed course",
+        "condition-specific clinical testing where a clinician advises it"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications. A matched common SNP is a small population association, not a diagnosis, personal risk estimate, or treatment selector.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh38 variation record (C/A/T; gnomAD and 1000 Genomes), forward alleles with frequency >= 0.001; T is the curated effect allele per GWAS Catalog V2 records (higher odds of the phenotype); dbSNP cross-check recommended at integration",
+      "clinical_semantics": {
+        "condition_label": "Psoriasis and psoriatic arthritis",
+        "interpretation_class": "susceptibility_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.95,
+          "ci_low": 1.69,
+          "ci_high": 2.24,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Psoriatic arthritis",
+          "population": "German psoriatic arthritis cases and controls (discovery plus replication), European ancestry",
+          "source_pmid": "20953186",
+          "verification_status": "unverified",
+          "estimate_allele": "T"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Huffmeier et al. Common variants at TRAF3IP2 are associated with susceptibility to psoriatic arthritis and psoriasis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20953186/",
+          "accessed": "2026-12-15",
+          "evidence_type": "German GWAS-era association study",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "T allele, psoriatic arthritis, P 1e-20 (catalog record)."
+        },
+        {
+          "name": "Verma et al. Diversity and scale: genetic architecture of 2068 traits in the VA Million Veteran Program",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39024449/",
+          "accessed": "2026-12-15",
+          "evidence_type": "MVP PheWAS GWAS including African American and European cohorts",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "C allele lowers psoriasis (beta about -0.19 to -0.21), so T raises it."
+        },
+        {
+          "name": "Loya et al. 2025, psoriasis record GCST90468147 (PMID 39789286)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39789286/",
+          "accessed": "2026-12-15",
+          "evidence_type": "UK Biobank",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "T allele, psoriasis record P 1e-24 (catalog)."
+        },
+        {
+          "name": "NHGRI-EBI GWAS Catalog REST API v2 (associations by rsID)",
+          "url": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations?rs_id=rs33980500",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS association records",
+          "conflict_of_interest": "Public curated database",
+          "notes": "Effect allele and direction were taken from the catalog record (beta or odds-ratio direction of the stated effect allele), not from the reported risk-allele label."
+        },
+        {
+          "name": "Ensembl REST variation record (GRCh38)",
+          "url": "https://rest.ensembl.org/variation/homo_sapiens/rs33980500?pops=1",
+          "accessed": "2026-12-15",
+          "evidence_type": "Variant database record with gnomAD and 1000 Genomes frequencies",
+          "conflict_of_interest": "Public database",
+          "notes": "Forward-strand alleles and population frequencies used for expected_plus_alleles."
+        }
+      ]
+    },
+    {
+      "rsid": "rs7709212",
+      "gene": "IL12B region",
+      "variant_name": "IL12B-region psoriasis association",
+      "effect_allele": "T",
+      "impact": "Replicated population association with psoriasis (IL12B region)",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "The T allele at rs7709212 (IL12B region, 5q33.3, intergenic/IL12B-AS1) is associated with higher odds of psoriasis in European- and Han Chinese-ancestry cohorts; it is one of three conditionally independent signals at this locus. Modest effect; population association only.",
+      "do_not_claim": [
+        "a psoriasis, eczema, or other skin-disease diagnosis or prediction",
+        "a personal disease-risk, severity, flare, or complication estimate",
+        "treatment, biologic, or topical therapy choice, dose, safety, or response",
+        "a validated polygenic risk score",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
+      ],
+      "confirm_with": [
+        "clinical skin examination and history by a dermatologist or clinician",
+        "personal and family history, triggers, and observed course",
+        "condition-specific clinical testing where a clinician advises it"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications. A matched common SNP is a small population association, not a diagnosis, personal risk estimate, or treatment selector.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh38 variation record (T/C; gnomAD and 1000 Genomes), forward alleles with frequency >= 0.001; T is the curated effect allele per GWAS Catalog V2 records (higher odds of the phenotype); dbSNP cross-check recommended at integration",
+      "clinical_semantics": {
+        "condition_label": "Psoriasis",
+        "interpretation_class": "susceptibility_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.38,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Psoriasis",
+          "population": "Combined European and Han Chinese discovery samples",
+          "source_pmid": "25903422",
+          "source_doi": "10.1038/ncomms7916",
+          "verification_status": "primary_source_checked",
+          "estimate_allele": "T"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Yin et al. Genome-wide meta-analysis identifies multiple novel associations and ethnic heterogeneity of psoriasis susceptibility",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4423213/",
+          "accessed": "2026-12-15",
+          "evidence_type": "European and Han Chinese meta-analysis",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "T allele, OR 1.38, P 2.4e-30 in the combined discovery samples; independent of two other IL12B signals."
+        },
+        {
+          "name": "Stuart et al. Genome-wide association analysis of psoriatic arthritis and cutaneous psoriasis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26626624/",
+          "accessed": "2026-12-15",
+          "evidence_type": "European Immunochip case-control study",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "T allele, psoriasis vulgaris, P 2e-42 (catalog record)."
+        },
+        {
+          "name": "NHGRI-EBI GWAS Catalog REST API v2 (associations by rsID)",
+          "url": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations?rs_id=rs7709212",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS association records",
+          "conflict_of_interest": "Public curated database",
+          "notes": "Effect allele and direction were taken from the catalog record (beta or odds-ratio direction of the stated effect allele), not from the reported risk-allele label."
+        },
+        {
+          "name": "Ensembl REST variation record (GRCh38)",
+          "url": "https://rest.ensembl.org/variation/homo_sapiens/rs7709212?pops=1",
+          "accessed": "2026-12-15",
+          "evidence_type": "Variant database record with gnomAD and 1000 Genomes frequencies",
+          "conflict_of_interest": "Public database",
+          "notes": "Forward-strand alleles and population frequencies used for expected_plus_alleles."
+        }
+      ]
+    },
+    {
+      "rsid": "rs13015714",
+      "gene": "IL18R1",
+      "variant_name": "IL18R1-region atopic dermatitis association",
+      "effect_allele": "G",
+      "impact": "Replicated population association with atopic dermatitis",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "The G allele at rs13015714 (IL18R1 region, 2q12.1) is associated with higher odds of atopic dermatitis (eczema) in European-ancestry and, separately, Japanese cohorts. Modest effect; population association only; it does not diagnose or predict eczema.",
+      "do_not_claim": [
+        "a psoriasis, eczema, or other skin-disease diagnosis or prediction",
+        "a personal disease-risk, severity, flare, or complication estimate",
+        "treatment, biologic, or topical therapy choice, dose, safety, or response",
+        "a validated polygenic risk score",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
+      ],
+      "confirm_with": [
+        "clinical skin examination and history by a dermatologist or clinician",
+        "personal and family history, triggers, and observed course",
+        "condition-specific clinical testing where a clinician advises it"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications. A matched common SNP is a small population association, not a diagnosis, personal risk estimate, or treatment selector.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh38 variation record (G/A/T; gnomAD and 1000 Genomes), forward alleles with frequency >= 0.001; G is the curated effect allele per GWAS Catalog V2 records (higher odds of the phenotype); dbSNP cross-check recommended at integration",
+      "clinical_semantics": {
+        "condition_label": "Atopic dermatitis (eczema)",
+        "interpretation_class": "susceptibility_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.1,
+          "ci_low": 1.07,
+          "ci_high": 1.14,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Atopic dermatitis",
+          "population": "EAGLE multi-ancestry meta-analysis (18,900 European-ancestry discovery cases)",
+          "source_pmid": "26482879",
+          "verification_status": "unverified",
+          "estimate_allele": "G"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Paternoster et al. Multi-ancestry genome-wide association study of 21,000 cases and 95,000 controls identifies new risk loci for atopic dermatitis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26482879/",
+          "accessed": "2026-12-15",
+          "evidence_type": "EAGLE multi-ancestry meta-analysis",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "G allele, OR 1.10 (1.07-1.14), P 2e-12 (catalog)."
+        },
+        {
+          "name": "Hirota et al. Genome-wide association study identifies eight new susceptibility loci for atopic dermatitis in the Japanese population",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23042114/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Japanese GWAS (1,472 discovery cases)",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "G allele, OR 1.27 (1.20-1.34), P 8e-18 (catalog)."
+        },
+        {
+          "name": "NHGRI-EBI GWAS Catalog REST API v2 (associations by rsID)",
+          "url": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations?rs_id=rs13015714",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS association records",
+          "conflict_of_interest": "Public curated database",
+          "notes": "Effect allele and direction were taken from the catalog record (beta or odds-ratio direction of the stated effect allele), not from the reported risk-allele label."
+        },
+        {
+          "name": "Ensembl REST variation record (GRCh38)",
+          "url": "https://rest.ensembl.org/variation/homo_sapiens/rs13015714?pops=1",
+          "accessed": "2026-12-15",
+          "evidence_type": "Variant database record with gnomAD and 1000 Genomes frequencies",
+          "conflict_of_interest": "Public database",
+          "notes": "Forward-strand alleles and population frequencies used for expected_plus_alleles."
+        }
+      ]
+    },
+    {
+      "rsid": "rs479844",
+      "gene": "OVOL1 region",
+      "variant_name": "OVOL1-region atopic dermatitis association",
+      "effect_allele": "G",
+      "impact": "Replicated population association with atopic dermatitis and allergic disease",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "The G allele at rs479844 (OVOL1 region, 11q13.1) is associated with higher odds of atopic dermatitis (eczema) in European-ancestry cohorts, and the same direction is seen in a Finnish biobank and a UK Biobank allergic-disease analysis. The same allele is also associated with higher odds of asthma and other allergic conditions. Modest effect; population association only.",
+      "do_not_claim": [
+        "a psoriasis, eczema, or other skin-disease diagnosis or prediction",
+        "a personal disease-risk, severity, flare, or complication estimate",
+        "treatment, biologic, or topical therapy choice, dose, safety, or response",
+        "a validated polygenic risk score",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
+      ],
+      "confirm_with": [
+        "clinical skin examination and history by a dermatologist or clinician",
+        "personal and family history, triggers, and observed course",
+        "condition-specific clinical testing where a clinician advises it"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Pigmentation, skin inflammation, acne, scarring and hair traits are strongly affected by ancestry, hormones, UV exposure, skincare, infections, and medications. A matched common SNP is a small population association, not a diagnosis, personal risk estimate, or treatment selector.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl GRCh38 variation record (A/C/G; gnomAD and 1000 Genomes), forward alleles with frequency >= 0.001; G is the curated effect allele per GWAS Catalog V2 records (higher odds of the phenotype); dbSNP cross-check recommended at integration",
+      "clinical_semantics": {
+        "condition_label": "Atopic dermatitis (eczema)",
+        "interpretation_class": "susceptibility_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Atopic dermatitis",
+          "population": "EAGLE European-ancestry discovery and replication",
+          "source_pmid": "22197932",
+          "verification_status": "unverified",
+          "estimate_allele": "G"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Paternoster et al. Meta-analysis of genome-wide association studies identifies three new risk loci for atopic dermatitis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22197932/",
+          "accessed": "2026-12-15",
+          "evidence_type": "EAGLE discovery and replication",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "G allele, CI 1.10-1.18, P 1e-13 (catalog)."
+        },
+        {
+          "name": "Sliz et al. Uniting biobank resources reveals novel genetic pathways modulating susceptibility for atopic dermatitis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34454985/",
+          "accessed": "2026-12-15",
+          "evidence_type": "FinnGen / Estonian / UK biobanks",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "A allele OR 0.93 (0.91-0.95), P 2e-12, so G raises."
+        },
+        {
+          "name": "Chen et al. atopic dermatitis GWAS (European and East Asian)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35577104/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Large multi-biobank European meta-analysis with East Asian replication",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "A allele beta -0.081, P 4e-20, so G raises."
+        },
+        {
+          "name": "NHGRI-EBI GWAS Catalog REST API v2 (associations by rsID)",
+          "url": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations?rs_id=rs479844",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS association records",
+          "conflict_of_interest": "Public curated database",
+          "notes": "Effect allele and direction were taken from the catalog record (beta or odds-ratio direction of the stated effect allele), not from the reported risk-allele label."
+        },
+        {
+          "name": "Ensembl REST variation record (GRCh38)",
+          "url": "https://rest.ensembl.org/variation/homo_sapiens/rs479844?pops=1",
+          "accessed": "2026-12-15",
+          "evidence_type": "Variant database record with gnomAD and 1000 Genomes frequencies",
+          "conflict_of_interest": "Public database",
+          "notes": "Forward-strand alleles and population frequencies used for expected_plus_alleles."
+        }
+      ]
     }
   ]
 }

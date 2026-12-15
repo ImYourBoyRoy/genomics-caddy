@@ -3423,6 +3423,127 @@
       "reviewAction": "Use observed hair changes and clinician assessment if relevant.",
       "evidenceLabel": "Research gap; not evaluated",
       "direction": "unresolved"
+    },
+    {
+      "rsid": "rs12565727",
+      "simpleImpact": "A is associated with higher male pattern-hair-loss odds in some European-ancestry cohorts.",
+      "simpleMeaning": "The A allele has been associated with higher androgenetic-alopecia odds in European-ancestry men in more than one independent cohort. This common marker does not predict an individual hair-loss pattern or treatment response.",
+      "plainTitle": "A is associated with higher male pattern-hair-loss odds in some European-ancestry cohorts.",
+      "signal": "A is associated with higher male pattern-hair-loss odds in some European-ancestry cohorts.",
+      "whyItMatters": "Use observed hair and scalp changes, family history, and clinician assessment to guide care.",
+      "reviewAction": "If you have symptoms, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Hair-trait research context",
+      "direction": "risk"
+    },
+    {
+      "rsid": "rs2073963",
+      "simpleImpact": "G is associated with higher male pattern-hair-loss odds in some European-ancestry cohorts.",
+      "simpleMeaning": "The G allele has been associated with higher androgenetic-alopecia odds in European-ancestry men in more than one independent cohort. This common marker does not predict an individual hair-loss pattern or treatment response.",
+      "plainTitle": "G is associated with higher male pattern-hair-loss odds in some European-ancestry cohorts.",
+      "signal": "G is associated with higher male pattern-hair-loss odds in some European-ancestry cohorts.",
+      "whyItMatters": "Use observed hair and scalp changes, family history, and clinician assessment to guide care.",
+      "reviewAction": "If you have symptoms, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Hair-trait research context",
+      "direction": "risk"
+    },
+    {
+      "rsid": "rs9287638",
+      "simpleImpact": "A is associated with higher male pattern-hair-loss odds in some European-ancestry cohorts.",
+      "simpleMeaning": "The A allele has been associated with higher androgenetic-alopecia odds in European-ancestry men in more than one independent cohort. This common marker does not predict an individual hair-loss pattern or treatment response.",
+      "plainTitle": "A is associated with higher male pattern-hair-loss odds in some European-ancestry cohorts.",
+      "signal": "A is associated with higher male pattern-hair-loss odds in some European-ancestry cohorts.",
+      "whyItMatters": "Use observed hair and scalp changes, family history, and clinician assessment to guide care.",
+      "reviewAction": "If you have symptoms, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Hair-trait research context",
+      "direction": "risk"
+    },
+    {
+      "rsid": "rs6945541",
+      "simpleImpact": "C is associated with higher male pattern-hair-loss odds in some European-ancestry cohorts.",
+      "simpleMeaning": "The C allele has been associated with higher androgenetic-alopecia odds in European-ancestry men in more than one independent cohort. This common marker does not predict an individual hair-loss pattern or treatment response.",
+      "plainTitle": "C is associated with higher male pattern-hair-loss odds in some European-ancestry cohorts.",
+      "signal": "C is associated with higher male pattern-hair-loss odds in some European-ancestry cohorts.",
+      "whyItMatters": "Use observed hair and scalp changes, family history, and clinician assessment to guide care.",
+      "reviewAction": "If you have symptoms, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Hair-trait research context",
+      "direction": "risk"
+    },
+    {
+      "rsid": "rs10502861",
+      "simpleImpact": "C is associated with higher male pattern-hair-loss odds in some European-ancestry cohorts.",
+      "simpleMeaning": "The C allele has been associated with higher androgenetic-alopecia odds in European-ancestry men in more than one independent cohort. This common marker does not predict an individual hair-loss pattern or treatment response.",
+      "plainTitle": "C is associated with higher male pattern-hair-loss odds in some European-ancestry cohorts.",
+      "signal": "C is associated with higher male pattern-hair-loss odds in some European-ancestry cohorts.",
+      "whyItMatters": "Use observed hair and scalp changes, family history, and clinician assessment to guide care.",
+      "reviewAction": "If you have symptoms, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Hair-trait research context",
+      "direction": "risk"
+    },
+    {
+      "rsid": "rs12821256",
+      "simpleImpact": "C is associated with lighter hair colour in some European-ancestry cohorts.",
+      "simpleMeaning": "The C allele is associated with lighter (blond) hair colour in European-ancestry studies. This is a population trend, not a prediction of any individual's hair colour, and not a health result.",
+      "plainTitle": "C is associated with lighter hair colour in some European-ancestry cohorts.",
+      "signal": "C is associated with lighter hair colour in some European-ancestry cohorts.",
+      "whyItMatters": "Hair colour is observed directly; this marker does not predict hair loss, greying, or scalp health.",
+      "reviewAction": "If you have symptoms, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Hair-trait research context",
+      "direction": "trait"
+    },
+    {
+      "rsid": "rs12896399",
+      "simpleImpact": "T is associated with lighter hair colour in some European-ancestry cohorts.",
+      "simpleMeaning": "The T allele is associated with lighter (blond) hair colour in European-ancestry studies. This is a population trend, not a prediction of any individual's hair colour, and not a health result.",
+      "plainTitle": "T is associated with lighter hair colour in some European-ancestry cohorts.",
+      "signal": "T is associated with lighter hair colour in some European-ancestry cohorts.",
+      "whyItMatters": "Hair colour is observed directly; this marker does not predict hair loss, greying, or scalp health.",
+      "reviewAction": "If you have symptoms, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Hair-trait research context",
+      "direction": "trait"
+    },
+    {
+      "rsid": "rs33980500",
+      "simpleImpact": "T is associated with higher psoriasis and psoriatic arthritis odds in some cohorts.",
+      "simpleMeaning": "The T allele has been associated with higher odds of psoriasis and psoriatic arthritis in more than one independent cohort. This is a small population-level association; it does not diagnose the condition, predict whether it will occur, or choose a treatment.",
+      "plainTitle": "T is associated with higher psoriasis and psoriatic arthritis odds in some cohorts.",
+      "signal": "T is associated with higher psoriasis and psoriatic arthritis odds in some cohorts.",
+      "whyItMatters": "Skin conditions are assessed by examination and history; this common marker does not tell you whether you have or will develop one.",
+      "reviewAction": "If you have symptoms, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Research context",
+      "direction": "risk"
+    },
+    {
+      "rsid": "rs7709212",
+      "simpleImpact": "T is associated with higher psoriasis odds in some cohorts.",
+      "simpleMeaning": "The T allele has been associated with higher odds of psoriasis in more than one independent cohort. This is a small population-level association; it does not diagnose the condition, predict whether it will occur, or choose a treatment.",
+      "plainTitle": "T is associated with higher psoriasis odds in some cohorts.",
+      "signal": "T is associated with higher psoriasis odds in some cohorts.",
+      "whyItMatters": "Skin conditions are assessed by examination and history; this common marker does not tell you whether you have or will develop one.",
+      "reviewAction": "If you have symptoms, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Research context",
+      "direction": "risk"
+    },
+    {
+      "rsid": "rs13015714",
+      "simpleImpact": "G is associated with higher atopic dermatitis odds in some cohorts.",
+      "simpleMeaning": "The G allele has been associated with higher odds of atopic dermatitis in more than one independent cohort. This is a small population-level association; it does not diagnose the condition, predict whether it will occur, or choose a treatment.",
+      "plainTitle": "G is associated with higher atopic dermatitis odds in some cohorts.",
+      "signal": "G is associated with higher atopic dermatitis odds in some cohorts.",
+      "whyItMatters": "Skin conditions are assessed by examination and history; this common marker does not tell you whether you have or will develop one.",
+      "reviewAction": "If you have symptoms, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Research context",
+      "direction": "risk"
+    },
+    {
+      "rsid": "rs479844",
+      "simpleImpact": "G is associated with higher atopic dermatitis odds in some cohorts.",
+      "simpleMeaning": "The G allele has been associated with higher odds of atopic dermatitis in more than one independent cohort. This is a small population-level association; it does not diagnose the condition, predict whether it will occur, or choose a treatment.",
+      "plainTitle": "G is associated with higher atopic dermatitis odds in some cohorts.",
+      "signal": "G is associated with higher atopic dermatitis odds in some cohorts.",
+      "whyItMatters": "Skin conditions are assessed by examination and history; this common marker does not tell you whether you have or will develop one.",
+      "reviewAction": "If you have symptoms, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Research context",
+      "direction": "risk"
     }
   ],
   "translation_groups": [

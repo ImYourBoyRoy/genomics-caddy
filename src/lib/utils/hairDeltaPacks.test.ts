@@ -70,8 +70,11 @@ describe('hair curation delta', () => {
     expect(gap.expected_plus_alleles).toBeUndefined();
   });
 
-  it('adds no new directional hair SNP: queued candidates stay out of every pack', () => {
-    const queued = ['rs12565727', 'rs2073963', 'rs1511061', 'rs2497938', 'rs2180439'];
+  it('keeps the still-unresolved hair candidates out of every pack', () => {
+    // rs12565727 and rs2073963 were promoted on 2026-12-15 (skin/hair expansion dossier, two independent cohort
+    // families, direction recomputed from GWAS Catalog V2). The rest stay out: rs2497938 is X-linked and waits for
+    // engine handling of a single male X call, rs1511061 and rs2180439 lack a verified direction or are LD proxies.
+    const queued = ['rs1511061', 'rs2497938', 'rs2180439'];
     const manifest = readJson<{ packs: Array<{ id: string }> }>('manifest');
     const present = manifest.packs.flatMap(({ id }) => markers(id).map((marker) => marker.rsid));
     for (const rsid of queued) expect(present).not.toContain(rsid);

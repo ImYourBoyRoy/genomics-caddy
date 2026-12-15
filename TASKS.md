@@ -189,6 +189,15 @@ legitimate to hold, and array content must never be inferred from a file's own m
   (D1..Dn) and existing-row demotion proposals need user approval. Integrate one dossier at a
   time (shared files collide), each with mirrors, layperson translations, discovery catalog,
   manifest counts, tests, registry rows, then a remote build.
+- 2026-12-15 skin/hair integrated (first of the five): 11 of the 13 PROMOTE rows added to
+  `skin_hair_dermatology` (47 to 58) and to the discovery catalog (947 to 958), with layperson
+  entries and `markerPackAlleles.test.ts` cases. Gene labels and allele sets were re-checked against
+  Ensembl GRCh38 (all consistent; rs13015714 sits 40 bp from IL1RL1 but overlaps IL18R1). Held back
+  pending user decision: rs2497938 (X-linked, needs engine handling of a single male X call) and
+  rs6010620 (RTEL1 cancer/telomere pleiotropy). Not done: upgrade of the existing rs1160312 row (D2),
+  the 96 skin-cancer rsIDs (D4), rs12373124 (single GSA revision, D3). Registry rows for the
+  dossier (placeholder IDs in section 5 of the dossier, restricted to the 11 promoted rows plus the
+  held and rejected verdicts) are still to be entered.
 - Next (needs approval): read Yap 2018 Supplementary Data
   for the rs10908366 sign; verify the star-allele-to-rsID mapping against PharmVar; decide
   whether `array_validated` needs a vendor- and version-specific rule; fix the pgx pack's

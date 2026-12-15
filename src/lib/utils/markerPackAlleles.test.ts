@@ -71,6 +71,18 @@ describe('corrected effect alleles', () => {
     ['rs10917469', 'G', 'CAPZB-region minor G; the GWAS Catalog reports A as the higher-TSH allele'],
     ['rs3740393', 'G', 'CNNM2 G is the coded magnesium-lowering allele in Meyer 2010'],
     ['rs4727338', 'G', '7q21.3 G is the fracture-risk allele in Estrada 2012'],
+    // 2026-12-15 skin/hair expansion (docs/superpowers/specs/2026-12-15-expansion-skin-hair.md)
+    ['rs12565727', 'A', 'CIROZ-region A raises male-pattern baldness odds (Li 2012; Hagenaars 2017 G lowers the score)'],
+    ['rs2073963', 'G', 'HDAC9 G raises male-pattern baldness odds'],
+    ['rs9287638', 'A', '2q37 A raises male-pattern baldness odds'],
+    ['rs6945541', 'C', '7q11.22 C raises male-pattern baldness odds'],
+    ['rs10502861', 'C', 'SLC14A2 C raises male-pattern baldness odds'],
+    ['rs12821256', 'C', 'KITLG enhancer C is the blond-hair allele'],
+    ['rs12896399', 'T', 'SLC24A4 T is the blond-hair allele'],
+    ['rs33980500', 'T', 'TRAF3IP2 T raises psoriasis odds'],
+    ['rs7709212', 'T', 'IL12B-region T raises psoriasis odds'],
+    ['rs13015714', 'G', 'IL18R1 G raises atopic dermatitis odds'],
+    ['rs479844', 'G', 'OVOL1-region G raises atopic dermatitis odds'],
   ];
   it.each(expected)('%s counts forward allele %s (%s)', (rsid, allele) => {
     const entries = entriesFor(rsid);

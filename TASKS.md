@@ -177,6 +177,18 @@ legitimate to hold, and array content must never be inferred from a file's own m
   user (tier demotion of rs11046205, SOST relabel of rs851056, MFAP2 relabel and allele-only
   option for rs2284746, rs12934922 `context_dependent`, kidney APOE row) are in section 8-9 of
   that doc. Registry rows for round 2 are drafted there with placeholder IDs; still to be entered.
+- 2026-12-15 done (research only, no pack edits): five pack-expansion dossiers
+  (`docs/superpowers/specs/2026-12-15-expansion-{skin-hair,hormone-immune-thyroid,neuro-sleep-pain,metabolic-cardio-kidney,nutrition-gut-muscle-respiratory}.md`)
+  screened candidates against the promotion gates. Proposed PROMOTE rows: skin/hair 13,
+  hormone/immune/thyroid 18, neuro/sleep/pain 7 (all pain/sensory pack), metabolic/cardio/kidney 33,
+  nutrition/gut/muscle/respiratory 29 (about 100 in total; rs3764147 is proposed by two dossiers and
+  must live in one pack only). Integration is NOT started. Pre-integration checks still open:
+  slow GWAS Catalog V2 re-read of the 33 metabolic/cardio pairs (the agent was rate-limited and used
+  the bulk file); gene-label and LD check of the hormone/immune dossier (effects unverified, no paper
+  read); X-linked rs2497938 / rs1804495 / rs5945326 handling; each dossier's decision list
+  (D1..Dn) and existing-row demotion proposals need user approval. Integrate one dossier at a
+  time (shared files collide), each with mirrors, layperson translations, discovery catalog,
+  manifest counts, tests, registry rows, then a remote build.
 - Next (needs approval): read Yap 2018 Supplementary Data
   for the rs10908366 sign; verify the star-allele-to-rsID mapping against PharmVar; decide
   whether `array_validated` needs a vendor- and version-specific rule; fix the pgx pack's

@@ -577,7 +577,7 @@
       "rsid": "rs7212938",
       "gene": "GSDMA",
       "variant_name": "GSDMA asthma/allergy locus",
-      "effect_allele": "T",
+      "effect_allele": "G",
       "impact": "Gasdermin airway inflammation context",
       "evidence_tier": "B_replicated_common_marker",
       "interpretation": "GSDMA asthma/allergy locus is included for gasdermin airway inflammation context research context. This pack does not establish whether the counted allele raises or lowers allergic disease, asthma, or autoimmune-disease risk. It is not a personal allergy or immune-disease result; symptoms, exposure history, and condition-specific testing assess those outcomes.",
@@ -592,6 +592,13 @@
       "raw_dna_limitation": "Common DNA markers are context modifiers, not diagnoses. Confirm with phenotype, labs, and clinical context.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7212938 GRCh38.p14 forward alleles [G,T] (dbSNP carries only TOPMed frequencies for this rsID: G 0.406, T 0.594; Ensembl REST gnomAD genomes G 0.400, T 0.600; GRCh38 17:39966427, GRCh37 17:38122680); G is the study risk allele (Ferreira 2014, PMID 24388013, Table I: rs7212938 (G), risk-allele frequency 0.46-0.48, OR 1.16 for asthma with hay fever, P 4E-10; GWAS Catalog V2 GCST002322 lists rs7212938-G with the same odds ratio). Corrected from T (the non-risk allele) on 2026-12-14; non-palindromic site, so strand is unambiguous",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

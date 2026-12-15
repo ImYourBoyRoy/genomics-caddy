@@ -525,7 +525,7 @@
       "rsid": "rs6756629",
       "gene": "ABCG5/ABCG8",
       "variant_name": "Sterol transporter locus",
-      "effect_allele": "G",
+      "effect_allele": "A",
       "impact": "Biliary sterol and gallstone context",
       "evidence_tier": "B_replicated_common_marker",
       "interpretation": "ABCG5/ABCG8 variants are studied in sterol transport and gallstone research. This pack does not establish whether the counted rs6756629 allele raises or lowers circulating sterols or gallstone risk; it is not a personal gallstone or lipid prediction.",
@@ -540,6 +540,13 @@
       "raw_dna_limitation": "Common DNA markers are context modifiers, not diagnoses. Confirm with phenotype, labs, and clinical context.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6756629 GRCh38.p14 forward alleles (global frequency >= 0.001) [G,A], confirmed in Ensembl REST (GRCh38 2:43837951, GRCh37 2:44065090); A is the minor allele (gnomAD genomes 0.068) and the lower-cholesterol allele: Aulchenko 2009 (PMID 19060911) Table 2 codes G (frequency 0.92) with higher total cholesterol (0.145 s.d., P 1.5E-11) and higher LDL cholesterol (0.157 s.d., P 2.6E-10), and GWAS Catalog V2 lists rs6756629-A with lower LDL total cholesterol (GCST90132686, PMID 27005778). Changed from G on 2026-12-14 because forward G is more than 90% common and must not carry an allele set; a gallstone direction for this SNP was not verified; non-palindromic site, so strand is unambiguous",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -685,7 +692,7 @@
       "rsid": "rs72613567",
       "gene": "HSD17B13",
       "variant_name": "HSD17B13 splice/loss-of-function proxy",
-      "effect_allele": "A",
+      "effect_allele": "TA insertion",
       "impact": "Potential protection from chronic liver injury",
       "evidence_tier": "B_replicated_common_marker",
       "interpretation": "HSD17B13 loss-of-function alleles are associated with lower risk of progressive liver injury in some contexts. Do not use to excuse alcohol or metabolic risk.",
@@ -697,9 +704,9 @@
         "alcohol/metabolic history"
       ],
       "effect_direction": "context_dependent",
-      "raw_dna_limitation": "Common DNA markers are context modifiers, not diagnoses. Confirm with phenotype, labs, and clinical context.",
+      "raw_dna_limitation": "This variant is a one-base insertion (NCBI dbSNP delins A>AA at GRCh38 4:87310241, written T>TA in the literature), not a single-base SNP. Indel calls may be unreliable or absent in raw SNP files, and this app does not score it. Common DNA markers are context modifiers, not diagnoses. Confirm with phenotype, labs, and clinical context.",
       "clinical_confirmation_required": false,
-      "variant_type": "snp",
+      "variant_type": "indel",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

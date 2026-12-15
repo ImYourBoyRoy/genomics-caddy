@@ -1697,9 +1697,9 @@
         "clinical screening"
       ],
       "effect_direction": "context_dependent",
-      "raw_dna_limitation": "Aging outcomes are dominated by environment, socioeconomic factors, sleep, exercise, diet, toxins, accidents, medical care, and screening.",
+      "raw_dna_limitation": "Context cross-reference to rs7412, which is scored under its own rsID in this pack; this entry has no genotype call of its own and is not an independent result. Aging outcomes are dominated by environment, socioeconomic factors, sleep, exercise, diet, toxins, accidents, medical care, and screening.",
       "clinical_confirmation_required": false,
-      "variant_type": "snp",
+      "variant_type": "locus",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog research portal",

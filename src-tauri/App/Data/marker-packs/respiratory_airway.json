@@ -769,9 +769,9 @@
     },
     {
       "rsid": "rs10516526",
-      "gene": "HHIP",
-      "variant_name": "HHIP COPD/lung function locus",
-      "effect_allele": "T",
+      "gene": "GSTCD",
+      "variant_name": "GSTCD COPD/lung function locus",
+      "effect_allele": "G",
       "impact": "Lung function/COPD context",
       "evidence_tier": "B_replicated_common_marker",
       "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
@@ -789,6 +789,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10516526 GRCh38.p14 forward alleles (global frequency >= 0.001) [A,G], confirmed in Ensembl REST (GRCh38 4:105767747, GRCh37 4:106688904, GSTCD intron); G is the study coded allele (Repapi 2010, PMID 20010834, Tables 2-3: coded allele G, non-coded A, frequency 0.06, higher FEV1, beta 0.089 s.d., P 2.18E-23, estimates oriented to the forward strand of NCBI build 36; GWAS Catalog V2 also lists rs10516526-G with higher FEV1 in Wain 2017, PMID 28166213). Corrected from T (the complement of the 95% common A allele) on 2026-12-14, and the gene label was corrected from HHIP to GSTCD; non-palindromic site, so strand is unambiguous",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -997,7 +1004,7 @@
       "rsid": "rs2276109",
       "gene": "MMP12",
       "variant_name": "MMP12 lung-function marker",
-      "effect_allele": "A",
+      "effect_allele": "C",
       "impact": "Matrix remodeling/COPD context",
       "evidence_tier": "B_replicated_common_marker",
       "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
@@ -1015,6 +1022,13 @@
       "raw_dna_limitation": "Respiratory phenotypes are strongly modified by infections, smoke/vape exposure, allergens, air quality, body composition, and occupational exposures.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2276109 GRCh38.p14 forward alleles (global frequency >= 0.001) [T,C], confirmed in Ensembl REST (GRCh38 11:102875061, GRCh37 11:102745791); MMP12 is on the reverse strand, so the study minor allele G of -82A>G (Hunninghake 2009, PMID 20018959: minor-allele frequency 0.07-0.13, higher FEV1 in every cohort, combined P 2E-06, and lower COPD risk in smokers, OR 0.63) is forward C (gnomAD genomes 0.092); GWAS Catalog V2 agrees: rs2276109-T (frequency 0.887) is associated with lower post-bronchodilator FEV1 and FEV1/FVC (Lutz 2015, PMID 26634245). Corrected from A (the complement of the 91% common T allele) on 2026-12-14; non-palindromic site, so strand is unambiguous",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

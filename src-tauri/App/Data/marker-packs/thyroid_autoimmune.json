@@ -977,7 +977,7 @@
       "rsid": "rs10917469",
       "gene": "CAPZB",
       "variant_name": "CAPZB upstream TSH locus",
-      "effect_allele": "study_reported_TSH_allele",
+      "effect_allele": "G",
       "impact": "CAPZB-region TSH locus: direction of the reported TSH-level association is not established here.",
       "evidence_tier": "B_replicated_locus",
       "interpretation": "This locus upstream of CAPZB has been associated with population variation in TSH, but this pack does not establish whether the study allele raises or lowers TSH. It is not an individual thyroid-function result or diagnosis.",
@@ -995,6 +995,13 @@
       "raw_dna_limitation": "Lead-variant effects vary by study and should ideally be handled by a thyroid-function PRS.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10917469 GRCh38.p14 forward alleles (global frequency >= 0.001) [A,G], confirmed in Ensembl REST (GRCh38 1:19517082, GRCh37 1:19843576); G is the minor allele named by the cited study (Panicker 2010, PMID 20826269, abstract: TSH differs between wild-type individuals and those homozygous for the minor G allele; the full text could not be retrieved). Direction read from GWAS Catalog V2: rs10917469-A is associated with higher TSH (GCST90319321, PMID 39067062, beta 0.11) and lower goitre risk (PMID 39024449), and rs10917469-G with higher goitre risk (PMID 41644669), so G is the lower-TSH allele. Replaced the placeholder label study_reported_TSH_allele on 2026-12-14; non-palindromic site, so strand is unambiguous",
       "sources": [
         {
           "name": "A Locus on Chromosome 1p36 Is Associated with Thyrotropin",

@@ -60,6 +60,16 @@ describe('corrected effect alleles', () => {
     ['rs147390019', 'A', 'NUDT15*4 is the forward A allele'],
     ['rs225014', 'C', 'DIO2 forward C encodes Ala92 (the curated letter A had been the amino acid, not the base)'],
     ['rs699', 'G', 'AGT forward G encodes Thr235 (the curated letter T had been the amino acid, not the base)'],
+    // 2026-12-14 primary-source pass (docs/superpowers/specs/2026-12-14-p3-allele-fix-evidence.md)
+    ['rs7454108', 'C', 'HLA-DQ8 tag is the minor forward C; Monsuur 2008 writes it as reverse-strand G'],
+    ['rs2276109', 'C', 'MMP12 -82G on the reverse-strand gene is forward C, the higher-FEV1 minor allele'],
+    ['rs10516526', 'G', 'GSTCD G is the higher-FEV1 coded allele in Repapi 2010'],
+    ['rs7212938', 'G', 'GSDMA G is the asthma-with-hay-fever risk allele in Ferreira 2014'],
+    ['rs6756629', 'A', 'ABCG5 minor A is counted because forward G is more than 90% common'],
+    ['rs1823125', 'G', 'PAX8-region G is the longer-sleep minor allele in Gottlieb 2015'],
+    ['rs10917469', 'G', 'CAPZB-region minor G; the GWAS Catalog reports A as the higher-TSH allele'],
+    ['rs3740393', 'G', 'CNNM2 G is the coded magnesium-lowering allele in Meyer 2010'],
+    ['rs4727338', 'G', '7q21.3 G is the fracture-risk allele in Estrada 2012'],
   ];
   it.each(expected)('%s counts forward allele %s (%s)', (rsid, allele) => {
     const entries = entriesFor(rsid);
@@ -83,6 +93,33 @@ describe('corrected effect alleles', () => {
 
   it('does not ask for clinical confirmation of BRCA2 K3326X, which the ENIGMA expert panel classifies as benign', () => {
     for (const entry of entriesFor('rs11571833')) expect(entry.clinical_confirmation_required).toBe(false);
+  });
+
+  it('types the HSD17B13 rs72613567 insertion as an indel in every pack, never as a single-base SNP', () => {
+    const entries = entriesFor('rs72613567');
+    expect(entries.length).toBeGreaterThan(1);
+    for (const entry of entries) {
+      expect(entry.variant_type, `${entry.pack}:rs72613567`).toBe('indel');
+      expect(entry.effect_allele, `${entry.pack}:rs72613567`).toBe('TA insertion');
+      expect(forwardEffect(entry), `${entry.pack}:rs72613567`).toBeNull();
+    }
+  });
+
+  it('keeps same-pack context cross-references out of the SNP evaluator when the base rsID is scored beside them', () => {
+    // A suffixed identifier can never match a genotype row, so typing it as a SNP reports a false "no call present".
+    const crossReferences: Array<[string, string]> = [
+      ['rs7574865_SLE_RA_CONTEXT', 'rs7574865'],
+      ['rs7412_APOE_E2_CONTEXT', 'rs7412'],
+    ];
+    for (const [id, base] of crossReferences) {
+      const contexts = entriesFor(id);
+      expect(contexts.length, id).toBe(1);
+      const context = contexts[0];
+      expect(context.variant_type, id).toBe('locus');
+      const scoredBase = entriesFor(base).filter((entry) => entry.pack === context.pack);
+      expect(scoredBase.length, `${context.pack}:${base}`).toBeGreaterThan(0);
+      for (const entry of scoredBase) expect(forwardEffect(entry), `${entry.pack}:${base}`).not.toBeNull();
+    }
   });
 });
 
@@ -152,7 +189,6 @@ const QUARANTINED_PALINDROMIC = new Set([
   'rs12934922', // BCMO1 R267S: the reduced-conversion allele needs a named paper (Ensembl: forward T encodes Ser)
   'rs41423247', // NR3C1 BclI: the gene is on the minus strand and the published minor G matches forward C (EUR 0.38), so the curated G is probably inverted
   'rs42524', // COL1A2
-  'rs4727338', // CRHR2: GWAS reports C as the effect allele; the counted G has no stated meaning
   'rs6295', // HTR1A C-1019G: minus-strand gene, EUR G 0.458 vs C 0.542 is too close to settle by frequency
   'rs222747', // TRPV1 M315I
   'rs9540745', // PCDH9: no effect-allele frequency or consequence source

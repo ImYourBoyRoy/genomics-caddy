@@ -781,7 +781,9 @@
         "C"
       ],
       "allele_orientation_verified": true,
-      "orientation_source": "NCBI dbSNP rs4727338 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "orientation_source": "NCBI dbSNP rs4727338 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele; checked against the primary study on 2026-12-14: Estrada 2012 (PMID 22504420) Table 2 lists G as the fracture-risk allele (frequency 0.32, OR 1.08, P 5.9E-11) at 7q21.3 (closest gene SLC25A13), and GWAS Catalog V2 (GCST007691) lists rs4727338-C (frequency 0.67) with higher femoral-neck bone mineral density, so forward G is the lower-BMD, higher-fracture-risk allele. The CRHR2 gene label on this row is not supported by either source and is left for a separate correction",
+      "effect_allele_strand_basis": "reported_allele_frequency",
+      "effect_allele_strand_evidence": "Estrada 2012 (PMID 22504420) Table 2 reports a risk-allele frequency of 0.32 for G, and GWAS Catalog V2 (GCST007691) reports 0.67 for C; Ensembl REST (GRCh38 forward strand) gives G 0.360 and C 0.640 in 1000 Genomes phase 3 EUR (gnomAD genomes G 0.280, C 0.720), so the reported G is forward G, not its complement (both reports come from one study)",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

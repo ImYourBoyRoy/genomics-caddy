@@ -156,6 +156,18 @@ legitimate to hold, and array content must never be inferred from a file's own m
     presence for every marker, and 23andMe's strand statement (R139).
   - If the derived per-rsID table should be tracked, define a derived-data location in
     research/README.md and move the matching script into scripts/ with tests.
+- 2026-12-14 done: P3 allele fixes (`docs/superpowers/specs/2026-12-14-p3-allele-fix-evidence.md`):
+  12 of 16 unscorable replicated rows resolved (alleles/strand verified against dbSNP, Ensembl and
+  the cited studies; two cross-reference rows and one insertion retyped); audit
+  `replicated_snp_not_observable` 16 to 4. Open (user decision / needs sources): rs851056 re-curate
+  (wrong gene, impossible allele); rs2284746 (palindromic, conflicting study); rs11046205 and
+  rs12934922 (paywalled full text); rs4727338 gene label CRHR2 to SLC25A13 together with the
+  `actionability_guidance.json` bone entry; review rs3740393 tier label; retype
+  `rs429358_APOE_KIDNEY_CONTEXT`, `rs2070744_NOS3_DUP_CONTEXT`, `rs523349_AR_CONTEXT` to `locus`;
+  pgx rs9282861 merged-ID rename or importer merged-ID matching; rs1823125 copy contradicts
+  itself on direction; registry rows for the P3 evidence (16 sources, 93 retrievals, 18 claims,
+  18 history, placeholder IDs in the evidence doc; files kept in git-ignored
+  `research/artifacts/p3-allele-fix-2026-12-14/`) still to be entered.
 - Next (needs approval): read Yap 2018 Supplementary Data
   for the rs10908366 sign; verify the star-allele-to-rsID mapping against PharmVar; decide
   whether `array_validated` needs a vendor- and version-specific rule; fix the pgx pack's

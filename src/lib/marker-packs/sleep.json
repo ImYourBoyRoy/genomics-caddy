@@ -471,7 +471,7 @@
       "rsid": "rs1823125",
       "gene": "PAX8 / PAX8-AS1",
       "variant_name": "PAX8 locus sleep-duration GWAS variant",
-      "effect_allele": "minor allele",
+      "effect_allele": "G",
       "impact": "Longer usual sleep duration signal",
       "evidence_tier": "B_replicated_common_marker",
       "interpretation": "The rs1823125 minor allele was associated with slightly longer usual sleep duration in CHARGE sleep-duration GWAS. The effect is minutes per allele, not hours; The direction and size of the associated population trait are not established here; this is not an individual prediction.",
@@ -490,6 +490,13 @@
       "raw_dna_limitation": "Small effect; requires allele harmonization to the genotyping build and ancestry-aware interpretation.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1823125 GRCh38.p14 forward alleles (global frequency >= 0.001) [A,G], confirmed in Ensembl REST (GRCh38 2:113332835, GRCh37 2:114090412); G is the study effect allele and the minor allele (gnomAD genomes 0.19): Gottlieb 2015 (PMID 25469926) Table 2 gives effect allele G, frequency 0.26, 3.01 minutes longer usual sleep duration per copy, P 1.71E-09, and Table 3 gives the African-American replication (G, frequency 0.12, 7.28 minutes longer, P 6.35E-03); GWAS Catalog V2 lists rs1823125-G with the same direction (GCST002711). Replaced the non-base label (minor allele) on 2026-12-14; non-palindromic site, so strand is unambiguous",
       "sources": [
         {
           "name": "Novel loci associated with usual sleep duration",

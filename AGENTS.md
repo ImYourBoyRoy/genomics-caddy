@@ -378,6 +378,9 @@ SQLite sidecars, and curated marker-pack source data.
   letter (`validate:packs` enforces this). Alias a label only when it clearly fits; never
   alias across bands to quiet the audit. Changing a row's label or band is a
   displayed-tier change and needs the user's approval.
+- When editing a curated allele, also check the row's gene label against dbSNP/Ensembl (four
+  of sixteen P3 rows named a gene on another chromosome or locus). A same-pack context
+  cross-reference that uses a suffixed ID is typed `locus`, never `snp`.
 - `src-tauri/src/source_capability.rs` puts a `source_capability` profile on every report
   (what the source can observe; what a missing site means; the conservative `unknown` profile
   without provenance or for an unrecognised source). Classification is an allow-list of the

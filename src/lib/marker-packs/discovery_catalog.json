@@ -2217,9 +2217,9 @@
       "gene": "CNNM2",
       "category": "nutrients",
       "name": "Serum magnesium GWAS locus",
-      "risk_allele": "study_reported_trait_allele",
-      "impact": "Non-base allele label; not a direct SNP match — Magnesium homeostasis GWAS context",
-      "description": "This is not a direct single-base DNA match. This row uses a non-base allele or study label; it requires a variant-, haplotype-, or repeat-aware call as appropriate, not a single-base A/C/G/T match. It is research context, not a personal genotype result. CNNM2 is a replicated serum magnesium locus. Use as context only; it does not diagnose magnesium deficiency."
+      "risk_allele": "G",
+      "impact": "Direction unresolved — Magnesium homeostasis GWAS context",
+      "description": "Direction unresolved in this catalog row: it does not establish whether the listed allele raises or lowers serum magnesium for an individual. Population-study context only; this is not a personal risk estimate. CNNM2 is included as serum magnesium research context; it does not diagnose magnesium deficiency."
     },
     {
       "rsid": "rs8052394",
@@ -3243,9 +3243,9 @@
       "gene": "PAX8 / PAX8-AS1",
       "category": "sleep",
       "name": "PAX8 locus sleep-duration GWAS variant",
-      "risk_allele": "minor allele",
-      "impact": "Non-base allele label; not a direct SNP match — Longer usual sleep duration signal",
-      "description": "This is not a direct single-base DNA match. This row uses a non-base allele or study label; it requires a variant-, haplotype-, or repeat-aware call as appropriate, not a single-base A/C/G/T match. It is research context, not a personal genotype result. The rs1823125 minor allele was associated with slightly longer usual sleep duration in CHARGE sleep-duration GWAS. The effect is minutes per allele, not hours; This discovery summary does not state a verified allele-specific effect direction; treat it as population research, not a personal risk estimate."
+      "risk_allele": "G",
+      "impact": "Longer usual sleep duration signal",
+      "description": "The rs1823125 minor allele (G) was associated with slightly longer usual sleep duration in CHARGE sleep-duration GWAS. The effect is minutes per allele, not hours; treat it as population research, not a personal risk estimate."
     },
     {
       "rsid": "VRK2_SLEEP_DURATION_LOCUS",
@@ -4405,9 +4405,9 @@
       "gene": "CAPZB",
       "category": "thyroid_autoimmune",
       "name": "CAPZB upstream TSH locus",
-      "risk_allele": "study_reported_TSH_allele",
-      "impact": "Research-only context — CAPZB upstream TSH locus",
-      "description": "This is not a direct single-base DNA match. The row uses the study label “study_reported_TSH_allele”; it does not establish a personal genotype or whether the associated outcome Research context — CAPZB upstream TSH locus increases or decreases for an individual. No personal risk is inferred."
+      "risk_allele": "G",
+      "impact": "The direction of the CAPZB-region TSH association is unresolved for the listed G allele.",
+      "description": "For CAPZB upstream TSH locus (G), this catalog entry does not establish whether the listed allele raises or lowers TSH. It is population research, not a personal thyroid-function result or diagnosis."
     },
     {
       "rsid": "rs12045440",
@@ -6264,9 +6264,9 @@
       "gene": "GSDMA",
       "category": "allergy_atopy_mast_cell",
       "name": "GSDMA asthma/allergy locus",
-      "risk_allele": "T",
-      "impact": "The direction of the Gasdermin airway inflammation context association is unresolved for the listed T allele.",
-      "description": "For GSDMA asthma/allergy locus (T), this catalog entry does not establish whether the listed allele raises or lowers Gasdermin airway inflammation context. It is population research, not a personal risk estimate or diagnosis."
+      "risk_allele": "G",
+      "impact": "The direction of the Gasdermin airway inflammation context association is unresolved for the listed G allele.",
+      "description": "For GSDMA asthma/allergy locus (G), this catalog entry does not establish whether the listed allele raises or lowers Gasdermin airway inflammation context. It is population research, not a personal risk estimate or diagnosis."
     },
     {
       "rsid": "rs17513503",
@@ -6587,7 +6587,7 @@
       "gene": "ABCG5/ABCG8",
       "category": "digestive_gut_microbiome",
       "name": "Sterol transporter locus",
-      "risk_allele": "G",
+      "risk_allele": "A",
       "impact": "ABCG5/ABCG8 rs6756629 sterol and gallstone direction is not established in the linked pack",
       "description": "ABCG5/ABCG8 loci affect sterol transport and gallstone risk. Use as lipid/bile context."
     },
@@ -7769,12 +7769,12 @@
     },
     {
       "rsid": "rs10516526",
-      "gene": "HHIP",
+      "gene": "GSTCD",
       "category": "respiratory_airway",
-      "name": "HHIP COPD/lung function locus",
-      "risk_allele": "T",
+      "name": "GSTCD COPD/lung function locus",
+      "risk_allele": "G",
       "impact": "Direction unresolved — Lung function/COPD context",
-      "description": "Direction unresolved in this catalog row: it does not establish whether the listed allele raises or lowers the named outcome. Population-study context only; this is not a personal risk estimate. HHIP is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing."
+      "description": "Direction unresolved in this catalog row: it does not establish whether the listed allele raises or lowers the named outcome. Population-study context only; this is not a personal risk estimate. GSTCD is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing."
     },
     {
       "rsid": "rs13118928",
@@ -7817,7 +7817,7 @@
       "gene": "MMP12",
       "category": "respiratory_airway",
       "name": "MMP12 lung-function marker",
-      "risk_allele": "A",
+      "risk_allele": "C",
       "impact": "Direction unresolved — Matrix remodeling/COPD context",
       "description": "Direction unresolved in this catalog row: it does not establish whether the listed allele raises or lowers the named outcome. Population-study context only; this is not a personal risk estimate. MMP12 is included as respiratory/airway context. Interpret with symptoms, exposures, spirometry, and clinical testing."
     },
@@ -7925,7 +7925,7 @@
       "gene": "HLA-DQB1",
       "category": "immune_autoimmune_general",
       "name": "HLA-DQ8 tag",
-      "risk_allele": "T",
+      "risk_allele": "C",
       "impact": "Direction unresolved — Celiac/T1D HLA tag, true typing preferred",
       "description": "Direction unresolved in this catalog row: it does not establish whether the listed allele raises or lowers the named outcome. Population-study context only; this is not a personal risk estimate. HLA-DQB1 is included as broad autoimmune/immune context. Interpret with symptoms, autoantibodies, inflammatory markers, and specialist context."
     },

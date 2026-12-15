@@ -2364,7 +2364,7 @@
       "rsid": "rs3740393",
       "gene": "CNNM2",
       "variant_name": "Serum magnesium GWAS locus",
-      "effect_allele": "study_reported_trait_allele",
+      "effect_allele": "G",
       "impact": "Magnesium homeostasis GWAS context",
       "evidence_tier": "B_replicated_locus",
       "interpretation": "CNNM2 is a replicated serum magnesium locus. Use as context only; it does not diagnose magnesium deficiency.",
@@ -2379,6 +2379,15 @@
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3740393 GRCh38.p14 forward alleles (global frequency >= 0.001) [G,C], confirmed in Ensembl REST (GRCh38 10:102876898, GRCh37 10:104636655); G is the study coded allele (Meyer 2010, PMID 20700443, Table 4: CNNM2 lead SNP rs3740393, coded/other allele G/C, coded-allele frequency 0.86, beta -0.006 mmol/L serum magnesium, P 8.58E-07, reported for the magnesium-lowering allele). Replaced the placeholder label study_reported_trait_allele on 2026-12-14. The association is a candidate-region result in one consortium (not genome-wide significant), and the GWAS Catalog holds no magnesium record for this rsID",
+      "effect_allele_strand_basis": "reported_allele_frequency",
+      "effect_allele_strand_evidence": "Meyer 2010 (PMID 20700443) Table 4 reports a coded-allele frequency of 0.86 for G in European-ancestry cohorts; Ensembl REST (GRCh38 forward strand) gives G 0.851 and C 0.149 in 1000 Genomes phase 3 EUR (gnomAD genomes G 0.836, C 0.164), so the reported G is forward G, not its complement (single-study basis)",
       "sources": [
         {
           "name": "Genome-wide association study of serum magnesium",

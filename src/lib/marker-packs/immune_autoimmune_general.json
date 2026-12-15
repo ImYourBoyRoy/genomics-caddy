@@ -712,9 +712,9 @@
         "specialist review"
       ],
       "effect_direction": "context_dependent",
-      "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
+      "raw_dna_limitation": "Context cross-reference to rs7574865, which is scored under its own rsID in this pack; this entry has no genotype call of its own and is not an independent result. Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
-      "variant_type": "snp",
+      "variant_type": "locus",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog research portal",
@@ -1183,7 +1183,7 @@
       "rsid": "rs7454108",
       "gene": "HLA-DQB1",
       "variant_name": "HLA-DQ8 tag",
-      "effect_allele": "T",
+      "effect_allele": "C",
       "impact": "Celiac/T1D HLA tag, true typing preferred",
       "evidence_tier": "B_replicated_common_marker",
       "interpretation": "Allele-specific direction unresolved for risk for a particular autoimmune disease: Immune associations are disease-specific; this pack does not establish whether the counted allele raises or lowers risk for a named disease, and it assigns no general autoimmune-risk direction. This cross-reference is research context, not a personal risk estimate. Symptoms, condition-specific autoantibodies, inflammatory markers, and clinical assessment define the relevant question.",
@@ -1202,6 +1202,13 @@
       "raw_dna_limitation": "Autoimmune expression depends on sex, age, infections, microbiome, smoking, vitamin D, hormones, medications, and family history.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7454108 GRCh38.p14 forward alleles (global frequency >= 0.001) [T,C], confirmed in Ensembl REST (GRCh38 6:32713706, GRCh37 6:32681483); C is the HLA-DQ8 tag allele: Monsuur 2008 (PMID 18509540) Table 3 gives G as the allele predicting DQ8 (DQA1*0301-DQB1*0302) and describes carriers as G/A, which is the reverse-strand notation of this T/C site, so the tag allele is forward C (gnomAD genomes 0.092); GWAS Catalog V2 also lists rs7454108-C (frequency 0.10) as the risk allele in HLA-DQ associations (Merkel 2017, PMID 28029757). Corrected from T (the 91% common non-tag allele) on 2026-12-14; non-palindromic site, so strand is unambiguous",
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

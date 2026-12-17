@@ -9296,6 +9296,69 @@
         "skin_hair_dermatology",
         "allergy_atopy_mast_cell"
       ]
+    },
+    {
+      "rsid": "rs12193446",
+      "gene": "LAMA2",
+      "category": "pain_migraine_sensory",
+      "name": "LAMA2 intron variant (refractive error / myopia)",
+      "risk_allele": "G",
+      "impact": "Refractive error (myopia) trait signal",
+      "description": "LAMA2 rs12193446: the less-common G allele is associated with a less myopic (more far-sighted) refractive error, and the common A allele with a more myopic refractive error (about 0.4 diopter per A copy in UK Biobank) and higher odds of myopia in European-ancestry studies; it is the largest per-copy effect among the six myopia markers proposed here but is still one contributor among many. The G allele is near absent in East Asian gnomAD groups, so this marker is informative mainly for European-ancestry users. It does not diagnose myopia or predict a glasses prescription."
+    },
+    {
+      "rsid": "rs7744813",
+      "gene": "KCNQ5",
+      "category": "pain_migraine_sensory",
+      "name": "KCNQ5 intron variant (refractive error / myopia)",
+      "risk_allele": "A",
+      "impact": "Refractive error (myopia) trait signal",
+      "description": "KCNQ5 rs7744813: the A allele is associated with a more myopic refractive error (about 0.2 diopter per copy) and higher odds of myopia in European-ancestry studies and with consistent direction in the multi-ancestry Million Veteran Program analysis. It is one small contributor to refraction and does not diagnose myopia or predict a prescription."
+    },
+    {
+      "rsid": "rs634990",
+      "gene": "GJD2",
+      "category": "pain_migraine_sensory",
+      "name": "GJD2 15q14 region variant (refractive error / myopia)",
+      "risk_allele": "C",
+      "impact": "Refractive error (myopia) trait signal",
+      "description": "GJD2-region rs634990: the C allele is associated with a more myopic refractive error (about 0.25 diopter per copy) and higher odds of myopia; the T allele with the opposite. The 15q14 locus was the first replicated common myopia signal. A single variant does not diagnose myopia or predict a prescription."
+    },
+    {
+      "rsid": "rs1550094",
+      "gene": "PRSS56",
+      "category": "pain_migraine_sensory",
+      "name": "PRSS56 missense variant (refractive error / myopia)",
+      "risk_allele": "G",
+      "impact": "Refractive error (myopia) trait signal",
+      "description": "PRSS56 rs1550094: the G allele is associated with a more myopic refractive error (about 0.2 diopter per copy) and higher odds of myopia in European-ancestry studies. This common coding variant is one small contributor and does not diagnose myopia or predict a prescription."
+    },
+    {
+      "rsid": "rs7042950",
+      "gene": "RORB",
+      "category": "pain_migraine_sensory",
+      "name": "RORB intron variant (refractive error / myopia)",
+      "risk_allele": "G",
+      "impact": "Refractive error (myopia) trait signal",
+      "description": "RORB rs7042950: the G allele is associated with a more myopic refractive error (about 0.1 diopter per copy) and slightly higher odds of myopia in European-ancestry studies. This is a small-effect signal; it does not diagnose myopia or predict a prescription."
+    },
+    {
+      "rsid": "rs5442",
+      "gene": "GNB3 / CDCA3",
+      "category": "pain_migraine_sensory",
+      "name": "GNB3 missense variant (refractive error / myopia)",
+      "risk_allele": "A",
+      "impact": "Refractive error (myopia) trait signal",
+      "description": "GNB3 rs5442: the less-common A allele (allele frequency about 5-7% in Europeans) is associated with a more myopic refractive error and higher odds of myopia in European-ancestry studies. It is rare in East Asian and African-ancestry groups, so it carries little information outside European ancestry. It does not diagnose myopia or predict a prescription."
+    },
+    {
+      "rsid": "rs9493627",
+      "gene": "EYA4",
+      "category": "pain_migraine_sensory",
+      "name": "EYA4 missense variant (hearing difficulty / age-related hearing impairment)",
+      "risk_allele": "A",
+      "impact": "Hearing difficulty and age-related hearing impairment signal",
+      "description": "EYA4 rs9493627: the A allele is associated with slightly higher odds of age-related hearing impairment or self-reported hearing difficulty (odds ratio about 1.04-1.05 per copy) in large European-ancestry meta-analyses and in the multi-ancestry Million Veteran Program. The effect is very small, rare variants in other genes can cause inherited hearing loss and this common variant does not test for them, and the result is not a hearing test."
     }
   ]
 }

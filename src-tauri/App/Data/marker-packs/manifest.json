@@ -136,7 +136,7 @@
     {
       "id": "pain_migraine_sensory",
       "label": "Pain, Migraine & Sensory Processing",
-      "description": "Migraine loci, pain sensitivity, opioid/endocannabinoid context, taste/sensory traits, and channelopathy red-flag guardrails.",
+      "description": "Migraine loci, pain sensitivity, opioid/endocannabinoid context, taste/sensory traits, and channelopathy red-flag guardrails, plus replicated common-variant context for refractive error (myopia) and age-related hearing impairment.",
       "default_enabled": true,
       "requires_clinical_confirmation": false
     },

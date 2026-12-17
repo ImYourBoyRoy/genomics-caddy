@@ -3544,6 +3544,83 @@
       "reviewAction": "If you have symptoms, compare with your history and seek clinician evaluation when appropriate.",
       "evidenceLabel": "Research context",
       "direction": "risk"
+    },
+    {
+      "rsid": "rs12193446",
+      "simpleImpact": "LAMA2 G: lower odds of myopia (nearsightedness) in large studies",
+      "simpleMeaning": "The less-common G allele is associated with lower odds of myopia (nearsightedness), and the common A allele with higher odds in large European-ancestry studies. It is one small contributor among many; it cannot say whether you are nearsighted or predict a glasses prescription.",
+      "plainTitle": "LAMA2 G: lower odds of myopia",
+      "signal": "The G allele is associated with lower odds of myopia in several independent cohorts.",
+      "whyItMatters": "Your eye exam, not this marker, tells you your actual refraction.",
+      "reviewAction": "If you have vision concerns, see an eye-care professional; do not use this marker for diagnosis or prescriptions.",
+      "evidenceLabel": "Research context",
+      "direction": "trait"
+    },
+    {
+      "rsid": "rs7744813",
+      "simpleImpact": "KCNQ5 A: higher odds of myopia (nearsightedness) in large studies",
+      "simpleMeaning": "The A allele is associated with higher odds of myopia (nearsightedness) in large European-ancestry studies. It is one small contributor among many; it cannot say whether you are nearsighted or predict a glasses prescription.",
+      "plainTitle": "KCNQ5 A: higher odds of myopia",
+      "signal": "The A allele is associated with higher odds of myopia in several independent cohorts.",
+      "whyItMatters": "Your eye exam, not this marker, tells you your actual refraction.",
+      "reviewAction": "If you have vision concerns, see an eye-care professional; do not use this marker for diagnosis or prescriptions.",
+      "evidenceLabel": "Research context",
+      "direction": "trait"
+    },
+    {
+      "rsid": "rs634990",
+      "simpleImpact": "GJD2-region C: higher odds of myopia (nearsightedness) in large studies",
+      "simpleMeaning": "The C allele is associated with higher odds of myopia (nearsightedness) in large European-ancestry studies. It is one small contributor among many; it cannot say whether you are nearsighted or predict a glasses prescription.",
+      "plainTitle": "GJD2-region C: higher odds of myopia",
+      "signal": "The C allele is associated with higher odds of myopia in several independent cohorts.",
+      "whyItMatters": "Your eye exam, not this marker, tells you your actual refraction.",
+      "reviewAction": "If you have vision concerns, see an eye-care professional; do not use this marker for diagnosis or prescriptions.",
+      "evidenceLabel": "Research context",
+      "direction": "trait"
+    },
+    {
+      "rsid": "rs1550094",
+      "simpleImpact": "PRSS56 G: higher odds of myopia (nearsightedness) in large studies",
+      "simpleMeaning": "The G allele is associated with higher odds of myopia (nearsightedness) in large European-ancestry studies. It is one small contributor among many; it cannot say whether you are nearsighted or predict a glasses prescription.",
+      "plainTitle": "PRSS56 G: higher odds of myopia",
+      "signal": "The G allele is associated with higher odds of myopia in several independent cohorts.",
+      "whyItMatters": "Your eye exam, not this marker, tells you your actual refraction.",
+      "reviewAction": "If you have vision concerns, see an eye-care professional; do not use this marker for diagnosis or prescriptions.",
+      "evidenceLabel": "Research context",
+      "direction": "trait"
+    },
+    {
+      "rsid": "rs7042950",
+      "simpleImpact": "RORB G: slightly higher odds of myopia (nearsightedness) in large studies",
+      "simpleMeaning": "The G allele is associated with slightly higher odds of myopia (nearsightedness) in large European-ancestry studies. It is one small contributor among many; it cannot say whether you are nearsighted or predict a glasses prescription.",
+      "plainTitle": "RORB G: slightly higher odds of myopia",
+      "signal": "The G allele is associated with slightly higher odds of myopia in several independent cohorts.",
+      "whyItMatters": "Your eye exam, not this marker, tells you your actual refraction.",
+      "reviewAction": "If you have vision concerns, see an eye-care professional; do not use this marker for diagnosis or prescriptions.",
+      "evidenceLabel": "Research context",
+      "direction": "trait"
+    },
+    {
+      "rsid": "rs5442",
+      "simpleImpact": "GNB3 A: higher odds of myopia (nearsightedness) in large studies",
+      "simpleMeaning": "The less-common A allele is associated with higher odds of myopia (nearsightedness) (it has a frequency of about 5-7% in Europeans and is rare in East Asian and African-ancestry groups, so it says little outside European ancestry) in large European-ancestry studies. It is one small contributor among many; it cannot say whether you are nearsighted or predict a glasses prescription.",
+      "plainTitle": "GNB3 A: higher odds of myopia",
+      "signal": "The A allele is associated with higher odds of myopia in several independent cohorts.",
+      "whyItMatters": "Your eye exam, not this marker, tells you your actual refraction.",
+      "reviewAction": "If you have vision concerns, see an eye-care professional; do not use this marker for diagnosis or prescriptions.",
+      "evidenceLabel": "Research context",
+      "direction": "trait"
+    },
+    {
+      "rsid": "rs9493627",
+      "simpleImpact": "EYA4 A: slightly higher odds of age-related hearing difficulty",
+      "simpleMeaning": "The A allele is associated with slightly higher odds (about 4-5% per copy) of age-related hearing difficulty in large studies. Age, noise and many other factors matter far more; this does not show whether your hearing is changing.",
+      "plainTitle": "EYA4 A: slightly higher odds of hearing difficulty",
+      "signal": "The A allele is associated with slightly higher odds of age-related hearing impairment in independent cohorts.",
+      "whyItMatters": "A hearing test, not this marker, shows how well you hear.",
+      "reviewAction": "If you notice hearing change, see an audiologist or clinician; do not use this marker for diagnosis.",
+      "evidenceLabel": "Research context",
+      "direction": "risk"
     }
   ],
   "translation_groups": [

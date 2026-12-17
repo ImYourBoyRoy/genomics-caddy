@@ -83,6 +83,14 @@ describe('corrected effect alleles', () => {
     ['rs7709212', 'T', 'IL12B-region T raises psoriasis odds'],
     ['rs13015714', 'G', 'IL18R1 G raises atopic dermatitis odds'],
     ['rs479844', 'G', 'OVOL1-region G raises atopic dermatitis odds'],
+    // 2026-12-17 neuro/sleep/pain expansion (docs/superpowers/specs/2026-12-15-expansion-neuro-sleep-pain.md)
+    ['rs12193446', 'G', 'LAMA2 G is the less-myopic allele; the forward A allele (about 91% in Europeans) is more myopic'],
+    ['rs7744813', 'A', 'KCNQ5 A is the more-myopic allele'],
+    ['rs634990', 'C', 'GJD2-region C is the more-myopic allele'],
+    ['rs1550094', 'G', 'PRSS56 G is the more-myopic allele'],
+    ['rs7042950', 'G', 'RORB G is the more-myopic allele'],
+    ['rs5442', 'A', 'GNB3 A is the more-myopic allele'],
+    ['rs9493627', 'A', 'EYA4 A carries slightly higher hearing-impairment odds'],
   ];
   it.each(expected)('%s counts forward allele %s (%s)', (rsid, allele) => {
     const entries = entriesFor(rsid);

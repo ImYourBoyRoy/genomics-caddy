@@ -1289,6 +1289,357 @@
           "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
+    },
+    {
+      "rsid": "rs12193446",
+      "gene": "LAMA2",
+      "variant_name": "LAMA2 intron variant (refractive error / myopia)",
+      "effect_allele": "G",
+      "impact": "Refractive error (myopia) trait signal",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "LAMA2 rs12193446: the less-common G allele is associated with a less myopic (more far-sighted) refractive error, and the common A allele with a more myopic refractive error (about 0.4 diopter per A copy in UK Biobank) and higher odds of myopia in European-ancestry studies; it is the largest per-copy effect among the six myopia markers proposed here but is still one contributor among many. The G allele is near absent in East Asian gnomAD groups, so this marker is informative mainly for European-ancestry users. It does not diagnose myopia or predict a glasses prescription.",
+      "do_not_claim": [
+        "myopia diagnosis",
+        "prediction of eyesight or glasses prescription",
+        "eye-health clearance",
+        "myopia-control treatment advice"
+      ],
+      "confirm_with": [
+        "eye examination with refraction by an optometrist or ophthalmologist",
+        "family eye history",
+        "near-work, outdoor-time and schooling history"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Refractive error is shaped by many loci together with schooling, near work, outdoor time and age; one variant explains a very small share of an individual's refraction, and a raw-DNA call says nothing about current eyesight.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs12193446 GRCh38 (NC_000006.12:129498893, reference A) and Ensembl GRCh38 forward alleles A/G (global gnomAD frequency >= 0.001); G is the curated effect allele. Direction computed from GWAS Catalog V2 betas: the common A allele lowers spherical equivalent / raises myopia in CREAM+23andMe (GCST006290), UK Biobank (GCST90244789) and Million Veteran Program (GCST90475880), so G is the less-myopic allele. A is 90.7% common in Europeans, so A is not used as the effect allele.",
+      "sources": [
+        {
+          "name": "NHGRI-EBI GWAS Catalog",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs12193446",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS Catalog",
+          "conflict_of_interest": "Public academic/NIH-EBI resource",
+          "notes": "Variant-scoped GWAS Catalog page. Concordant records in three independent cohort groups: CREAM+23andMe (Tedja 2018, PMID 29808027), UK Biobank (Clark 2022, PMID 36395078; Han 2020, PMID 32352494) and Million Veteran Program (Verma 2024, PMID 39024449, European-only and multi-ancestry analyses). Population evidence, not an individual estimate."
+        },
+        {
+          "name": "Genome-wide association meta-analysis highlights light-induced signaling as a driver for refractive error",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29808027/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed Paper",
+          "conflict_of_interest": "None declared",
+          "notes": "CREAM + 23andMe, 160,420 discovery participants; Nature Genetics 2018."
+        },
+        {
+          "name": "Education interacts with genetic variants near GJD2, RBFOX1, LAMA2, KCNQ5 and LRRC4C to confer susceptibility to myopia",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36395078/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed Paper",
+          "conflict_of_interest": "None declared",
+          "notes": "UK Biobank autorefraction, 88,334 Europeans; A allele beta -0.414 diopter."
+        }
+      ]
+    },
+    {
+      "rsid": "rs7744813",
+      "gene": "KCNQ5",
+      "variant_name": "KCNQ5 intron variant (refractive error / myopia)",
+      "effect_allele": "A",
+      "impact": "Refractive error (myopia) trait signal",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "KCNQ5 rs7744813: the A allele is associated with a more myopic refractive error (about 0.2 diopter per copy) and higher odds of myopia in European-ancestry studies and with consistent direction in the multi-ancestry Million Veteran Program analysis. It is one small contributor to refraction and does not diagnose myopia or predict a prescription.",
+      "do_not_claim": [
+        "myopia diagnosis",
+        "prediction of eyesight or glasses prescription",
+        "eye-health clearance",
+        "myopia-control treatment advice"
+      ],
+      "confirm_with": [
+        "eye examination with refraction by an optometrist or ophthalmologist",
+        "family eye history",
+        "near-work, outdoor-time and schooling history"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Refractive error is shaped by many loci together with schooling, near work, outdoor time and age; one variant explains a very small share of an individual's refraction, and a raw-DNA call says nothing about current eyesight.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7744813 GRCh38 (NC_000006.12:72933566, reference C) and Ensembl GRCh38 forward alleles A/C (global gnomAD frequency >= 0.001); A is the curated effect allele. Direction computed from GWAS Catalog V2: A lowers spherical equivalent / raises myopia in CREAM (GCST001858), UK Biobank (GCST90244789, GCST010378, GCST90134549) and Million Veteran Program (GCST90475880), and lengthens the eye in Japanese and other axial-length studies. Probe [A/C] on the Illumina arrays is not palindromic.",
+      "sources": [
+        {
+          "name": "NHGRI-EBI GWAS Catalog",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs7744813",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS Catalog",
+          "conflict_of_interest": "Public academic/NIH-EBI resource",
+          "notes": "Variant-scoped GWAS Catalog page. Concordant records in CREAM (Verhoeven 2013, PMID 23396134), UK Biobank (Clark 2022 PMID 36395078; Han 2020 PMID 32352494; Xue 2022 PMID 35841873) and Million Veteran Program (Verma 2024 PMID 39024449); axial-length records in Fuse 2022 (PMID 36246171). Population evidence."
+        },
+        {
+          "name": "Education interacts with genetic variants near GJD2, RBFOX1, LAMA2, KCNQ5 and LRRC4C to confer susceptibility to myopia",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36395078/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed Paper",
+          "conflict_of_interest": "None declared",
+          "notes": "UK Biobank autorefraction, 88,334 Europeans; A allele beta -0.218 diopter."
+        }
+      ]
+    },
+    {
+      "rsid": "rs634990",
+      "gene": "GJD2",
+      "variant_name": "GJD2 15q14 region variant (refractive error / myopia)",
+      "effect_allele": "C",
+      "impact": "Refractive error (myopia) trait signal",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "GJD2-region rs634990: the C allele is associated with a more myopic refractive error (about 0.25 diopter per copy) and higher odds of myopia; the T allele with the opposite. The 15q14 locus was the first replicated common myopia signal. A single variant does not diagnose myopia or predict a prescription.",
+      "do_not_claim": [
+        "myopia diagnosis",
+        "prediction of eyesight or glasses prescription",
+        "eye-health clearance",
+        "myopia-control treatment advice"
+      ],
+      "confirm_with": [
+        "eye examination with refraction by an optometrist or ophthalmologist",
+        "family eye history",
+        "near-work, outdoor-time and schooling history"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Refractive error is shaped by many loci together with schooling, near work, outdoor time and age; one variant explains a very small share of an individual's refraction, and a raw-DNA call says nothing about current eyesight.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs634990 GRCh38 (NC_000015.10:34713872, reference T; no dbSNP gene annotation, intergenic upstream of GJD2) and Ensembl GRCh38 forward alleles C/T (global gnomAD frequency >= 0.001); C is the curated effect allele. Direction computed from GWAS Catalog V2: C lowers refractive error in UK Biobank (GCST90244789) and the T allele is protective for myopia and raises hyperopia in the Million Veteran Program (GCST90480074 multi-ancestry, GCST90475882 European); axial length increases with C (GCST90301672). The Solouki 2010 record (GCST000795) uses a sign convention that could not be reconciled and was not counted.",
+      "sources": [
+        {
+          "name": "NHGRI-EBI GWAS Catalog",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs634990",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS Catalog",
+          "conflict_of_interest": "Public academic/NIH-EBI resource",
+          "notes": "Variant-scoped GWAS Catalog page. Independent concordant records in UK Biobank (Clark 2022, PMID 36395078) and the Million Veteran Program (Verma 2024, PMID 39024449), both genome-wide significant; pooled multi-cohort refractive-error record (Cheng 2026, PMID 42009823) concordant but not counted as independent. Population evidence."
+        },
+        {
+          "name": "Education interacts with genetic variants near GJD2, RBFOX1, LAMA2, KCNQ5 and LRRC4C to confer susceptibility to myopia",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36395078/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed Paper",
+          "conflict_of_interest": "None declared",
+          "notes": "UK Biobank autorefraction, 88,334 Europeans; C allele beta -0.251 diopter."
+        }
+      ]
+    },
+    {
+      "rsid": "rs1550094",
+      "gene": "PRSS56",
+      "variant_name": "PRSS56 missense variant (refractive error / myopia)",
+      "effect_allele": "G",
+      "impact": "Refractive error (myopia) trait signal",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "PRSS56 rs1550094: the G allele is associated with a more myopic refractive error (about 0.2 diopter per copy) and higher odds of myopia in European-ancestry studies. This common coding variant is one small contributor and does not diagnose myopia or predict a prescription.",
+      "do_not_claim": [
+        "myopia diagnosis",
+        "prediction of eyesight or glasses prescription",
+        "eye-health clearance",
+        "myopia-control treatment advice"
+      ],
+      "confirm_with": [
+        "eye examination with refraction by an optometrist or ophthalmologist",
+        "family eye history",
+        "near-work, outdoor-time and schooling history"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Refractive error is shaped by many loci together with schooling, near work, outdoor time and age; one variant explains a very small share of an individual's refraction, and a raw-DNA call says nothing about current eyesight.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1550094 GRCh38 (NC_000002.12:232520686, reference G; PRSS56 plus strand) and Ensembl GRCh38 forward alleles A/G (global gnomAD frequency >= 0.001); G is the curated effect allele. Ensembl VEP: missense_variant in PRSS56. Direction computed from GWAS Catalog V2: G lowers refractive error / raises myopia in UK Biobank (GCST90104407, GCST90244789, GCST90134549) and Million Veteran Program (GCST90480074), and the A allele raises age at myopia diagnosis in CREAM+23andMe (GCST006290).",
+      "sources": [
+        {
+          "name": "NHGRI-EBI GWAS Catalog",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1550094",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS Catalog",
+          "conflict_of_interest": "Public academic/NIH-EBI resource",
+          "notes": "Variant-scoped GWAS Catalog page. Concordant genome-wide significant records in CREAM+23andMe (Tedja 2018 PMID 29808027), UK Biobank (Clark 2022 PMID 36395078; Guggenheim 2022 PMID 35022715; Xue 2022 PMID 35841873) and Million Veteran Program (Verma 2024 PMID 39024449). Population evidence."
+        },
+        {
+          "name": "Education interacts with genetic variants near GJD2, RBFOX1, LAMA2, KCNQ5 and LRRC4C to confer susceptibility to myopia",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36395078/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed Paper",
+          "conflict_of_interest": "None declared",
+          "notes": "UK Biobank autorefraction, 88,334 Europeans; G allele beta -0.196 diopter."
+        }
+      ]
+    },
+    {
+      "rsid": "rs7042950",
+      "gene": "RORB",
+      "variant_name": "RORB intron variant (refractive error / myopia)",
+      "effect_allele": "G",
+      "impact": "Refractive error (myopia) trait signal",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "RORB rs7042950: the G allele is associated with a more myopic refractive error (about 0.1 diopter per copy) and slightly higher odds of myopia in European-ancestry studies. This is a small-effect signal; it does not diagnose myopia or predict a prescription.",
+      "do_not_claim": [
+        "myopia diagnosis",
+        "prediction of eyesight or glasses prescription",
+        "eye-health clearance",
+        "myopia-control treatment advice"
+      ],
+      "confirm_with": [
+        "eye examination with refraction by an optometrist or ophthalmologist",
+        "family eye history",
+        "near-work, outdoor-time and schooling history"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Refractive error is shaped by many loci together with schooling, near work, outdoor time and age; one variant explains a very small share of an individual's refraction, and a raw-DNA call says nothing about current eyesight.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7042950 GRCh38 (NC_000009.12:74534921, reference A) and Ensembl GRCh38 forward alleles A/G (global gnomAD frequency >= 0.001); G is the curated effect allele. Direction computed from GWAS Catalog V2: G lowers refractive error in CREAM (GCST001858) and, via the opposite A allele, raises spherical equivalent in UK Biobank (GCST010378) and lowers myopia in the Million Veteran Program (GCST90475880 European, GCST90480074 multi-ancestry).",
+      "sources": [
+        {
+          "name": "NHGRI-EBI GWAS Catalog",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs7042950",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS Catalog",
+          "conflict_of_interest": "Public academic/NIH-EBI resource",
+          "notes": "Variant-scoped GWAS Catalog page. Concordant records in CREAM (Verhoeven 2013 PMID 23396134), CREAM+23andMe (Tedja 2018 PMID 29808027), UK Biobank (Han 2020 PMID 32352494) and Million Veteran Program (Verma 2024 PMID 39024449). Population evidence."
+        },
+        {
+          "name": "Genome-wide association meta-analysis highlights light-induced signaling as a driver for refractive error",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29808027/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed Paper",
+          "conflict_of_interest": "None declared",
+          "notes": "CREAM + 23andMe, 160,420 discovery participants."
+        }
+      ]
+    },
+    {
+      "rsid": "rs5442",
+      "gene": "GNB3 / CDCA3",
+      "variant_name": "GNB3 missense variant (refractive error / myopia)",
+      "effect_allele": "A",
+      "impact": "Refractive error (myopia) trait signal",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "GNB3 rs5442: the less-common A allele (allele frequency about 5-7% in Europeans) is associated with a more myopic refractive error and higher odds of myopia in European-ancestry studies. It is rare in East Asian and African-ancestry groups, so it carries little information outside European ancestry. It does not diagnose myopia or predict a prescription.",
+      "do_not_claim": [
+        "myopia diagnosis",
+        "prediction of eyesight or glasses prescription",
+        "eye-health clearance",
+        "myopia-control treatment advice"
+      ],
+      "confirm_with": [
+        "eye examination with refraction by an optometrist or ophthalmologist",
+        "family eye history",
+        "near-work, outdoor-time and schooling history"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Refractive error is shaped by many loci together with schooling, near work, outdoor time and age; one variant explains a very small share of an individual's refraction, and a raw-DNA call says nothing about current eyesight.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs5442 GRCh38 (NC_000012.12:6845700, reference G; GNB3 plus strand, CDCA3 minus strand) and Ensembl GRCh38 forward alleles A/G (global gnomAD frequency >= 0.001); A is the curated effect allele (4.5% globally, 6.6% in non-Finnish Europeans, 1.2% in the African gnomAD group, 0.02% in East Asian). Ensembl VEP: missense_variant in GNB3, 3_prime_UTR in CDCA3. Direction computed from GWAS Catalog V2: A raises myopia / lowers refractive error in UK Biobank (GCST90104407, GCST90134549) and CREAM+23andMe (GCST006290), and the G allele protects in the Million Veteran Program (GCST90475880).",
+      "sources": [
+        {
+          "name": "NHGRI-EBI GWAS Catalog",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs5442",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS Catalog",
+          "conflict_of_interest": "Public academic/NIH-EBI resource",
+          "notes": "Variant-scoped GWAS Catalog page. Concordant records in CREAM+23andMe (Tedja 2018 PMID 29808027), UK Biobank (Guggenheim 2022 PMID 35022715; Xue 2022 PMID 35841873; Han 2020 PMID 32352494) and Million Veteran Program (Verma 2024 PMID 39024449, European stratum). Population evidence; European-ancestry applicability only."
+        },
+        {
+          "name": "Whole exome sequence analysis in 51 624 participants identifies novel genes and variants associated with refractive error and myopia",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35022715/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed Paper",
+          "conflict_of_interest": "None declared",
+          "notes": "UK Biobank exome sequencing; A allele beta -0.097 diopter."
+        }
+      ]
+    },
+    {
+      "rsid": "rs9493627",
+      "gene": "EYA4",
+      "variant_name": "EYA4 missense variant (hearing difficulty / age-related hearing impairment)",
+      "effect_allele": "A",
+      "impact": "Hearing difficulty and age-related hearing impairment signal",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "EYA4 rs9493627: the A allele is associated with slightly higher odds of age-related hearing impairment or self-reported hearing difficulty (odds ratio about 1.04-1.05 per copy) in large European-ancestry meta-analyses and in the multi-ancestry Million Veteran Program. The effect is very small, rare variants in other genes can cause inherited hearing loss and this common variant does not test for them, and the result is not a hearing test.",
+      "do_not_claim": [
+        "hearing-loss diagnosis",
+        "prediction of hearing decline",
+        "inherited deafness result",
+        "hearing-aid or implant advice"
+      ],
+      "confirm_with": [
+        "audiogram by an audiologist",
+        "clinician review for sudden, one-sided or progressive hearing change",
+        "noise-exposure and medication history"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Age-related hearing impairment depends mostly on age, noise exposure, ototoxic medicines and many other loci; a single common variant changes the odds only slightly and cannot show current hearing.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs9493627 GRCh38 (NC_000006.12:133468590, reference G; EYA4 plus strand) and Ensembl GRCh38 forward alleles A/G (global gnomAD frequency >= 0.001; a third C allele is below 0.1%); A is the curated effect allele. Direction computed from GWAS Catalog V2: A raises odds in UK Biobank-based meta-analyses (GCST012442 OR 1.05; GCST90105058 beta +0.0085; GCST90292534 OR 1.04) and the G allele lowers odds in the Million Veteran Program (GCST90479646, severe hearing loss or partial deafness). Ensembl VEP: missense_variant in EYA4.",
+      "sources": [
+        {
+          "name": "NHGRI-EBI GWAS Catalog",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs9493627",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS Catalog",
+          "conflict_of_interest": "Public academic/NIH-EBI resource",
+          "notes": "Variant-scoped GWAS Catalog page. Concordant genome-wide significant records in UK Biobank-containing meta-analyses (Ivarsdottir 2021 PMID 34108613; Trpchevska 2022 PMID 35580588; De Angelis 2023 PMID 37165447, UKB+NHS+HPFS) and an independent Million Veteran Program analysis (Verma 2024 PMID 39024449). Population evidence, small effect."
+        },
+        {
+          "name": "Sex differences in the polygenic architecture of hearing problems in adults",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37165447/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed Paper",
+          "conflict_of_interest": "None declared",
+          "notes": "UK Biobank + Nurses' Health Study + Health Professionals Follow-up Study; A allele OR 1.04."
+        }
+      ]
     }
   ]
 }

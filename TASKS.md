@@ -210,7 +210,11 @@ legitimate to hold, and array content must never be inferred from a file's own m
   description widened to name refractive error and hearing. Gene labels and allele sets rechecked
   against Ensembl. Nothing in neuropsych or sleep passes the independence rule. Open: 29 existing-row
   demotion proposals, Jones 2019 supplement download, late-onset Parkinson/Alzheimer disclosure
-  design, eye-disease pack placement, three marginal myopia loci, registry rows (dossier section 4).
+  design, eye-disease pack placement, three marginal myopia loci. Registry entered in `25fbd0a`
+  (2 sources, 112 retrievals, 17 claims). Corrections from that pass: rs634990 concordance is two
+  groups only (UK Biobank, Million Veteran Program; Solouki 2010 has the opposite allele), rs9493627 is
+  two groups not four, rs634990 has no gene in the retrieved Ensembl/VEP/dbSNP records (the pack label
+  is region-level: GJD2 15q14), Han 2020 abstract does name UK Biobank.
 - 2026-12-17 nutrition/gut/muscle/bone/respiratory/allergy integrated (third of the five): 29 rows
   (nutrients 7, digestive 12, muscle 2, bone 3, respiratory 3, allergy 2; discovery 964 to 993).
   Allele sets, palindromic status and gene labels rechecked against Ensembl and VEP (all consistent).
@@ -220,7 +224,11 @@ legitimate to hold, and array content must never be inferred from a file's own m
   removals in dossier section 6 (rs12934922, rs7501331, rs6139591, rs1800566, rs3915499, rs3740393,
   rs6013897 and others), the three bone gene-label corrections (rs6426749 is ZBTB40, rs16945612 is
   ADAMTS18, rs13204965 is RSPO3 region), the held scope-limited families and same-locus rows.
-  Registry rows for this dossier (section 4, placeholder ids) are still to be entered.
+  Registry entered in `f88c7b0` (3 sources, 127 retrievals, 46 claims). Caveats recorded there: most
+  cohort labels (IIBDGC, GEFOS, CCGC, 23andMe, "UK Biobank-derived") are assumptions from published
+  designs because Catalog study records have an empty cohort field (unverified claim); none of the 29
+  gene labels has a retrieved Ensembl overlap record (literature-level); the dossier's account of the
+  strand-flip fix is inconsistent (it says one row was removed in the summary and three in section 1.3).
 - 2026-12-17 metabolic/cardiovascular/kidney integrated (fourth of the five): 32 of the 33 rows
   (metabolic 15, cardiovascular 15, kidney 2; discovery 993 to 1025) after the live V2 re-read
   (`docs/superpowers/specs/2026-12-17-metabolic-v2-reread.md`: 36 requests, all HTTP 200; 27

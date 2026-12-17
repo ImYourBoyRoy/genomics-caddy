@@ -1782,6 +1782,110 @@
           "notes": "Replicated in a study of heart-rate response to exercise and recovery (the G allele lowers heart rate, so A raises it)."
         }
       ]
+    },
+    {
+      "rsid": "rs11559024",
+      "gene": "CKM",
+      "variant_name": "CKM variant (serum creatine kinase)",
+      "effect_allele": "C",
+      "impact": "Lower-frequency variant associated with lower serum creatine kinase",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In the Million Veteran Program and in an independent Icelandic study, the C allele at this CKM variant (about 1% frequency) is associated with lower serum creatine kinase, with a large shift in the measured level (about 0.4 to 0.6 standard deviations per allele). It reduces the usual resting creatine kinase level but does not show whether your muscles are healthy.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "a muscle disease or myopathy diagnosis",
+        "a prediction of statin intolerance or muscle injury",
+        "exercise performance or recovery ability"
+      ],
+      "confirm_with": [
+        "a creatine kinase blood test interpreted in clinical context",
+        "a clinician for muscle pain, weakness, or dark urine"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Creatine kinase rises with exercise, injury, medicines, and illness; this variant shifts the usual resting level but does not show whether any given result is abnormal.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs11559024 (dbSNP-derived; chr19:45317925): [C,T], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; C is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 39024449, 26838040): C is the allele associated with lower serum creatine kinase, the same direction in every cited study after aligning the reported alleles; non-palindromic site (C/T), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39024449/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90476413 (MVP; 82,594 European ancestry individuals): reported T allele, 0.6024 unit increase, P 5e-216, for 'total creatine kinase (mean, inv-norm transformed)'. After allele alignment, C is the allele associated with lower serum creatine kinase."
+        },
+        {
+          "name": "Common and rare variants associating with serum levels of creatine kinase and lactate dehydrogenase.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26838040/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST010070 (cohort not listed in the Catalog record; 63,159 Icelandic ancestry individuals): reported C allele, 0.446 unit decrease, P 2e-115, for 'Creatine kinase levels'. After allele alignment, C is the allele associated with lower serum creatine kinase."
+        }
+      ]
+    },
+    {
+      "rsid": "rs61751507",
+      "gene": "CPN1",
+      "variant_name": "CPN1 region variant (serum creatine kinase)",
+      "effect_allele": "T",
+      "impact": "Lower-frequency variant associated with slightly lower serum creatine kinase",
+      "evidence_tier": "C_replicated_low_effect_marker",
+      "interpretation": "In the Million Veteran Program and in an independent Icelandic study, the T allele near CPN1 (about 4% frequency) is associated with slightly lower serum creatine kinase. It reduces the usual resting creatine kinase level but does not show whether your muscles are healthy.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "a muscle disease or myopathy diagnosis",
+        "a prediction of statin intolerance or muscle injury",
+        "exercise performance or recovery ability"
+      ],
+      "confirm_with": [
+        "a creatine kinase blood test interpreted in clinical context",
+        "a clinician for muscle pain, weakness, or dark urine"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Creatine kinase rises with exercise, injury, medicines, and illness; this variant shifts the usual resting level but does not show whether any given result is abnormal.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs61751507 (dbSNP-derived; chr10:100069757): [C,T], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; T is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 39024449, 26838040): T is the allele associated with lower serum creatine kinase, the same direction in every cited study after aligning the reported alleles; non-palindromic site (C/T), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39024449/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90480709 (MVP; 25,017 African American or Afro-Caribbean individuals, 10,635 Hispanic or Latin American individuals (and others)): reported C allele, 0.1052 unit increase, P 7e-22, for 'total creatine kinase (mean, inv-norm transformed)'. After allele alignment, T is the allele associated with lower serum creatine kinase."
+        },
+        {
+          "name": "Common and rare variants associating with serum levels of creatine kinase and lactate dehydrogenase.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26838040/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST010070 (cohort not listed in the Catalog record; 63,159 Icelandic ancestry individuals): reported T allele, 0.091 unit decrease, P 5e-11, for 'Creatine kinase levels'. After allele alignment, T is the allele associated with lower serum creatine kinase."
+        }
+      ]
     }
   ]
 }

@@ -1760,6 +1760,759 @@
           "notes": "Describes rs1047781 (385A>T) as a weak-secretor variant prevalent in East and Southeast Asian populations. The assay validation does not make a consumer-array call a complete secretor-status test."
         }
       ]
+    },
+    {
+      "rsid": "rs10761659",
+      "gene": "10q21 (LINC02929/ALDH7A1P4 region)",
+      "variant_name": "10q21 inflammatory bowel disease locus",
+      "effect_allele": "G",
+      "impact": "Common variant associated with modestly higher inflammatory bowel disease odds",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In very large European-ancestry studies of inflammatory bowel disease the G allele at this 10q21 variant is associated with modestly higher odds of Crohn’s disease and inflammatory bowel disease overall (odds ratio about 1.17 to 1.23), replicated in an independent UK Biobank analysis. Most people with the allele never develop the disease; this does not diagnose or predict it.",
+      "clinical_semantics": {
+        "interpretation_class": "susceptibility_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "a diagnosis of Crohn's disease, ulcerative colitis, or inflammatory bowel disease",
+        "a prediction that you will develop inflammatory bowel disease",
+        "a treatment or diet recommendation"
+      ],
+      "confirm_with": [
+        "a gastroenterologist for persistent diarrhoea, blood in the stool, weight loss, or abdominal pain",
+        "faecal calprotectin, blood tests, and endoscopy when clinically indicated"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Inflammatory bowel disease is a clinical diagnosis driven by many genes plus environment; most people who carry this allele never develop it, and the odds ratio is small.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs10761659 (dbSNP-derived; chr10:62685804): [A,G], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; G is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 26192919, 23128233, 21102463, 33608531): G is the allele associated with higher inflammatory bowel disease (Crohn’s disease / IBD) odds, the same direction in every cited study after aligning the reported alleles; non-palindromic site (A/G), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Association analyses identify 38 susceptibility loci for inflammatory bowel disease and highlight shared genetic risk across populations.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26192919/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST003043 (International IBD Genetics Consortium; 12,882 European ancestry cases, 21,770 European ancestry controls): reported G allele, OR 1.166, P 5e-53, for 'Inflammatory bowel disease'. After allele alignment, G is the allele associated with higher inflammatory bowel disease (Crohn’s disease / IBD) odds."
+        },
+        {
+          "name": "Host-microbe interactions have shaped the genetic architecture of inflammatory bowel disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23128233/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST001725 (International IBD Genetics Consortium; 12,924 European ancestry cases, 21,442 European ancestry controls): reported G allele, OR 1.166 (95% CI 1.134-1.2), P 6e-46, for 'Inflammatory bowel disease'. After allele alignment, G is the allele associated with higher inflammatory bowel disease (Crohn’s disease / IBD) odds."
+        },
+        {
+          "name": "Genome-wide meta-analysis increases to 71 the number of confirmed Crohn's disease susceptibility loci.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21102463/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST000879 (International IBD Genetics Consortium; 6,333 European ancestry cases, 15,056 European ancestry controls): reported G allele, OR 1.23 (95% CI 1.18-1.29), P 4e-22, for 'Crohn's disease'. After allele alignment, G is the allele associated with higher inflammatory bowel disease (Crohn’s disease / IBD) odds."
+        },
+        {
+          "name": "GWAS of peptic ulcer disease implicates Helicobacter pylori infection, other gastrointestinal disorders and depression.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33608531/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST011501 (UK Biobank-derived; 7,045 European ancestry cases, 449,282 European ancestry controls): reported A allele, OR 0.89, P 1e-11, for 'Inflammatory bowel disease'. After allele alignment, G is the allele associated with higher inflammatory bowel disease (Crohn’s disease / IBD) odds."
+        }
+      ]
+    },
+    {
+      "rsid": "rs2836878",
+      "gene": "21q22 (LINC02940/RPL23AP12 region)",
+      "variant_name": "21q22 inflammatory bowel disease locus",
+      "effect_allele": "G",
+      "impact": "Common variant associated with modestly higher ulcerative colitis and inflammatory bowel disease odds",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In very large European-ancestry studies the G allele at this 21q22 variant is associated with modestly higher odds of ulcerative colitis and inflammatory bowel disease (odds ratio about 1.18 to 1.25), replicated in two independent UK Biobank analyses. Most people with the allele never develop the disease; this does not diagnose or predict it.",
+      "clinical_semantics": {
+        "interpretation_class": "susceptibility_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "a diagnosis of Crohn's disease, ulcerative colitis, or inflammatory bowel disease",
+        "a prediction that you will develop inflammatory bowel disease",
+        "a treatment or diet recommendation"
+      ],
+      "confirm_with": [
+        "a gastroenterologist for persistent diarrhoea, blood in the stool, weight loss, or abdominal pain",
+        "faecal calprotectin, blood tests, and endoscopy when clinically indicated"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Inflammatory bowel disease is a clinical diagnosis driven by many genes plus environment; most people who carry this allele never develop it, and the odds ratio is small.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs2836878 (dbSNP-derived; chr21:39093608): [A,G], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; G is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 26192919, 23128233, 21297633, 33608531, 37002690): G is the allele associated with higher ulcerative colitis / IBD odds, the same direction in every cited study after aligning the reported alleles; non-palindromic site (A/G), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Association analyses identify 38 susceptibility loci for inflammatory bowel disease and highlight shared genetic risk across populations.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26192919/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST003045 (International IBD Genetics Consortium; 6,968 European ancestry cases, 20,464 European ancestry controls): reported G allele, OR 1.253, P 7e-53, for 'Ulcerative colitis'. After allele alignment, G is the allele associated with higher ulcerative colitis / IBD odds."
+        },
+        {
+          "name": "Host-microbe interactions have shaped the genetic architecture of inflammatory bowel disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23128233/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST001725 (International IBD Genetics Consortium; 12,924 European ancestry cases, 21,442 European ancestry controls): reported G allele, OR 1.18 (95% CI 1.142-1.219), P 5e-48, for 'Inflammatory bowel disease'. After allele alignment, G is the allele associated with higher ulcerative colitis / IBD odds."
+        },
+        {
+          "name": "Meta-analysis identifies 29 additional ulcerative colitis risk loci, increasing the number of confirmed associations to 47.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21297633/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST000964 (International IBD Genetics Consortium; 6,687 European ancestry cases, 19,718 European ancestry controls): reported G allele, OR 1.25 (95% CI 1.2-1.32), P 2e-22, for 'Ulcerative colitis'. After allele alignment, G is the allele associated with higher ulcerative colitis / IBD odds."
+        },
+        {
+          "name": "GWAS of peptic ulcer disease implicates Helicobacter pylori infection, other gastrointestinal disorders and depression.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33608531/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST011501 (UK Biobank-derived; 7,045 European ancestry cases, 449,282 European ancestry controls): reported G allele, OR 1.21, P 2e-21, for 'Inflammatory bowel disease'. After allele alignment, G is the allele associated with higher ulcerative colitis / IBD odds."
+        },
+        {
+          "name": "Genetic Associations Between Stress-Related Disorders and Autoimmune Disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37002690/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90454275 (UKB; 3,788 European ancestry cases, 373,083 European ancestry controls): reported A allele, OR 0.8, P 2e-16, for 'Ulcerative colitis'. After allele alignment, G is the allele associated with higher ulcerative colitis / IBD odds."
+        }
+      ]
+    },
+    {
+      "rsid": "rs6017342",
+      "gene": "HNF4A region (Catalog: LINC01620)",
+      "variant_name": "20q13 (HNF4A region) ulcerative colitis locus",
+      "effect_allele": "C",
+      "impact": "Common variant associated with modestly higher ulcerative colitis odds",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In European-ancestry studies of ulcerative colitis the C allele at this 20q13 variant is associated with modestly higher odds (odds ratio about 1.2 to 1.23), replicated in independent UK Biobank analyses (where the A allele is the protective one). Most people with the allele never develop the disease; this does not diagnose or predict it.",
+      "clinical_semantics": {
+        "interpretation_class": "susceptibility_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "a diagnosis of Crohn's disease, ulcerative colitis, or inflammatory bowel disease",
+        "a prediction that you will develop inflammatory bowel disease",
+        "a treatment or diet recommendation"
+      ],
+      "confirm_with": [
+        "a gastroenterologist for persistent diarrhoea, blood in the stool, weight loss, or abdominal pain",
+        "faecal calprotectin, blood tests, and endoscopy when clinically indicated"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Inflammatory bowel disease is a clinical diagnosis driven by many genes plus environment; most people who carry this allele never develop it, and the odds ratio is small.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs6017342 (dbSNP-derived; chr20:44436388): [A,C], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; C is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 23128233, 21297633, 33608531, 37002690): C is the allele associated with higher ulcerative colitis odds, the same direction in every cited study after aligning the reported alleles; non-palindromic site (A/C), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Host-microbe interactions have shaped the genetic architecture of inflammatory bowel disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23128233/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST001728 (International IBD Genetics Consortium; Up to 12,924 European ancestry cases, up to 21,442 European ancestry controls): reported C allele, OR 1.228 (95% CI 1.185-1.273), P 1e-43, for 'Ulcerative colitis'. After allele alignment, C is the allele associated with higher ulcerative colitis odds."
+        },
+        {
+          "name": "Meta-analysis identifies 29 additional ulcerative colitis risk loci, increasing the number of confirmed associations to 47.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21297633/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST000964 (International IBD Genetics Consortium; 6,687 European ancestry cases, 19,718 European ancestry controls): reported C allele, OR 1.2 (95% CI 1.15-1.26), P 1e-20, for 'Ulcerative colitis'. After allele alignment, C is the allele associated with higher ulcerative colitis odds."
+        },
+        {
+          "name": "GWAS of peptic ulcer disease implicates Helicobacter pylori infection, other gastrointestinal disorders and depression.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33608531/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST011501 (UK Biobank-derived; 7,045 European ancestry cases, 449,282 European ancestry controls): reported A allele, OR 0.88, P 2e-14, for 'Inflammatory bowel disease'. After allele alignment, C is the allele associated with higher ulcerative colitis odds."
+        },
+        {
+          "name": "Genetic Associations Between Stress-Related Disorders and Autoimmune Disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37002690/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90454275 (UKB; 3,788 European ancestry cases, 373,083 European ancestry controls): reported A allele, OR 0.87, P 2e-9, for 'Ulcerative colitis'. After allele alignment, C is the allele associated with higher ulcerative colitis odds."
+        }
+      ]
+    },
+    {
+      "rsid": "rs6426833",
+      "gene": "RNF186/OTUD3",
+      "variant_name": "RNF186-OTUD3 ulcerative colitis locus",
+      "effect_allele": "A",
+      "impact": "Common variant associated with modestly higher ulcerative colitis odds",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In European-ancestry studies the A allele at this RNF186-OTUD3 variant is associated with higher odds of ulcerative colitis (odds ratio about 1.27 to 1.30), replicated in a UK Biobank analysis and in a Million Veteran Program African American analysis (where G is the lower-risk allele). Most people with the allele never develop the disease.",
+      "clinical_semantics": {
+        "interpretation_class": "susceptibility_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "a diagnosis of Crohn's disease, ulcerative colitis, or inflammatory bowel disease",
+        "a prediction that you will develop inflammatory bowel disease",
+        "a treatment or diet recommendation"
+      ],
+      "confirm_with": [
+        "a gastroenterologist for persistent diarrhoea, blood in the stool, weight loss, or abdominal pain",
+        "faecal calprotectin, blood tests, and endoscopy when clinically indicated"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Inflammatory bowel disease is a clinical diagnosis driven by many genes plus environment; most people who carry this allele never develop it, and the odds ratio is small.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs6426833 (dbSNP-derived; chr1:19845367): [A,G], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; A is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 23128233, 21297633, 37002690, 39024449): A is the allele associated with higher ulcerative colitis odds, the same direction in every cited study after aligning the reported alleles; non-palindromic site (A/G), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Host-microbe interactions have shaped the genetic architecture of inflammatory bowel disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23128233/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST001728 (International IBD Genetics Consortium; Up to 12,924 European ancestry cases, up to 21,442 European ancestry controls): reported A allele, OR 1.265 (95% CI 1.221-1.31), P 2e-68, for 'Ulcerative colitis'. After allele alignment, A is the allele associated with higher ulcerative colitis odds."
+        },
+        {
+          "name": "Meta-analysis identifies 29 additional ulcerative colitis risk loci, increasing the number of confirmed associations to 47.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21297633/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST000964 (International IBD Genetics Consortium; 6,687 European ancestry cases, 19,718 European ancestry controls): reported A allele, OR 1.3 (95% CI 1.25-1.35), P 4e-35, for 'Ulcerative colitis'. After allele alignment, A is the allele associated with higher ulcerative colitis odds."
+        },
+        {
+          "name": "Genetic Associations Between Stress-Related Disorders and Autoimmune Disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37002690/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90454275 (UKB; 3,788 European ancestry cases, 373,083 European ancestry controls): reported G allele, OR 0.85, P 7e-12, for 'Ulcerative colitis'. After allele alignment, A is the allele associated with higher ulcerative colitis odds."
+        },
+        {
+          "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39024449/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90480319 (MVP; 857 African American or Afro-Caribbean cases, 119,909 African American or Afro-Caribbean controls (and others)): reported G allele, 0.1318 unit decrease, P 5e-13, for 'Ulcerative colitis'. After allele alignment, A is the allele associated with higher ulcerative colitis odds."
+        }
+      ]
+    },
+    {
+      "rsid": "rs3764147",
+      "gene": "LACC1",
+      "variant_name": "LACC1 (C13orf31) Crohn’s disease locus",
+      "effect_allele": "G",
+      "impact": "Common variant associated with modestly higher Crohn’s disease odds",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In European-ancestry studies and an independent Korean cohort, the G allele at this LACC1 variant is associated with modestly higher odds of Crohn’s disease (odds ratio about 1.15 to 1.25). Most people with the allele never develop the disease; this does not diagnose or predict it. The hormone-immune expansion dossier proposes the same marker for immune_autoimmune_general; keep it in one pack only.",
+      "clinical_semantics": {
+        "interpretation_class": "susceptibility_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "a diagnosis of Crohn's disease, ulcerative colitis, or inflammatory bowel disease",
+        "a prediction that you will develop inflammatory bowel disease",
+        "a treatment or diet recommendation"
+      ],
+      "confirm_with": [
+        "a gastroenterologist for persistent diarrhoea, blood in the stool, weight loss, or abdominal pain",
+        "faecal calprotectin, blood tests, and endoscopy when clinically indicated"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Inflammatory bowel disease is a clinical diagnosis driven by many genes plus environment; most people who carry this allele never develop it, and the odds ratio is small.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs3764147 (dbSNP-derived; chr13:43883789): [A,G], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; G is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 23128233, 18587394, 21102463, 37523193): G is the allele associated with higher Crohn’s disease odds, the same direction in every cited study after aligning the reported alleles; non-palindromic site (A/G), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Host-microbe interactions have shaped the genetic architecture of inflammatory bowel disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23128233/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST001729 (International IBD Genetics Consortium; Up to 12,924 European ancestry cases, up to 21,442 European ancestry controls): reported G allele, OR 1.155 (95% CI 1.112-1.199), P 2e-21, for 'Crohn's disease'. After allele alignment, G is the allele associated with higher Crohn’s disease odds."
+        },
+        {
+          "name": "Genome-wide association defines more than 30 distinct susceptibility loci for Crohn's disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18587394/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST000207 (International IBD Genetics Consortium; 3,230 European ancestry cases, 4,829 European ancestry controls): reported G allele, OR 1.25, P 2e-13, for 'Crohn's disease'. After allele alignment, G is the allele associated with higher Crohn’s disease odds."
+        },
+        {
+          "name": "Genome-wide meta-analysis increases to 71 the number of confirmed Crohn's disease susceptibility loci.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21102463/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST000879 (International IBD Genetics Consortium; 6,333 European ancestry cases, 15,056 European ancestry controls): reported G allele, OR 1.17 (95% CI 1.12-1.23), P 1e-10, for 'Crohn's disease'. After allele alignment, G is the allele associated with higher Crohn’s disease odds."
+        },
+        {
+          "name": "Regulatory Variants on the Leukocyte Immunoglobulin-Like Receptor Gene Cluster are Associated with Crohn's Disease and Interact with Regulatory Variants for TAP2.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37523193/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90319897 (KoGES, NR; 2,523 Korean ancestry cases, 76,598 Korean ancestry controls): reported G allele, OR 1.25 (95% CI 1.16-1.34), P 4e-10, for 'Crohn's disease'. After allele alignment, G is the allele associated with higher Crohn’s disease odds."
+        }
+      ]
+    },
+    {
+      "rsid": "rs2816958",
+      "gene": "NR5A2",
+      "variant_name": "NR5A2 ulcerative colitis locus",
+      "effect_allele": "G",
+      "impact": "Common variant associated with modestly higher ulcerative colitis odds",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In European-ancestry studies the G allele at this NR5A2 variant is associated with higher odds of ulcerative colitis (odds ratio about 1.2 to 1.23), replicated in an independent UK Biobank analysis (where A is the lower-risk allele). Most people with the allele never develop the disease; this does not diagnose or predict it.",
+      "clinical_semantics": {
+        "interpretation_class": "susceptibility_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "a diagnosis of Crohn's disease, ulcerative colitis, or inflammatory bowel disease",
+        "a prediction that you will develop inflammatory bowel disease",
+        "a treatment or diet recommendation"
+      ],
+      "confirm_with": [
+        "a gastroenterologist for persistent diarrhoea, blood in the stool, weight loss, or abdominal pain",
+        "faecal calprotectin, blood tests, and endoscopy when clinically indicated"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Inflammatory bowel disease is a clinical diagnosis driven by many genes plus environment; most people who carry this allele never develop it, and the odds ratio is small.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs2816958 (dbSNP-derived; chr1:200132792): [A,G], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; G is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 26192919, 23128233, 37002690): G is the allele associated with higher ulcerative colitis odds, the same direction in every cited study after aligning the reported alleles; non-palindromic site (A/G), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Association analyses identify 38 susceptibility loci for inflammatory bowel disease and highlight shared genetic risk across populations.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26192919/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST003045 (International IBD Genetics Consortium; 6,968 European ancestry cases, 20,464 European ancestry controls): reported G allele, OR 1.198, P 1e-18, for 'Ulcerative colitis'. After allele alignment, G is the allele associated with higher ulcerative colitis odds."
+        },
+        {
+          "name": "Host-microbe interactions have shaped the genetic architecture of inflammatory bowel disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23128233/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST001728 (International IBD Genetics Consortium; Up to 12,924 European ancestry cases, up to 21,442 European ancestry controls): reported G allele, OR 1.23 (95% CI 1.161-1.302), P 2e-17, for 'Ulcerative colitis'. After allele alignment, G is the allele associated with higher ulcerative colitis odds."
+        },
+        {
+          "name": "Genetic Associations Between Stress-Related Disorders and Autoimmune Disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37002690/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90454275 (UKB; 3,788 European ancestry cases, 373,083 European ancestry controls): reported A allele, OR 0.78, P 1e-9, for 'Ulcerative colitis'. After allele alignment, G is the allele associated with higher ulcerative colitis odds."
+        }
+      ]
+    },
+    {
+      "rsid": "rs7609897",
+      "gene": "COLQ",
+      "variant_name": "COLQ region diverticular disease locus",
+      "effect_allele": "G",
+      "impact": "Common variant associated with modestly higher diverticular disease odds",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In two independent European-ancestry biobank studies (UK Biobank and deCODE Iceland) the G allele near COLQ is associated with modestly higher odds of diverticular disease (odds ratio about 1.15 in the Icelandic study). G is the common allele (about 78%), so most people carry it; this does not diagnose or predict diverticular disease.",
+      "clinical_semantics": {
+        "interpretation_class": "susceptibility_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "a diverticulitis or diverticular disease diagnosis",
+        "a prediction that you will develop diverticular disease",
+        "a diet or treatment recommendation"
+      ],
+      "confirm_with": [
+        "a clinician for persistent abdominal pain, fever, or bowel changes",
+        "colonoscopy or imaging when clinically indicated"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Diverticular disease depends strongly on age, fibre intake, obesity, and smoking; this variant changes odds only slightly and is carried by most people.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs7609897 (dbSNP-derived; chr3:15461174): [G,T], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; G is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 30177863, 28585551): G is the allele associated with higher diverticular disease odds, the same direction in every cited study after aligning the reported alleles; non-palindromic site (G/T), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Genome-wide association analyses identify 39 new susceptibility loci for diverticular disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30177863/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST006479 (UK Biobank-derived; 27,444 British ancestry cases, 382,284 British ancestry controls): reported T allele, 0.0059783 unit decrease, P 3e-18, for 'Diverticular disease'. After allele alignment, G is the allele associated with higher diverticular disease odds."
+        },
+        {
+          "name": "Sequence variants in ARHGAP15, COLQ and FAM155A associate with diverticular disease and diverticulitis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28585551/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST008257 (cohort not listed in the Catalog record; 5,426 Icelandic ancestry cases, 245,951 Icelandic ancestry controls (includes non-array genotyped (and others)): reported G allele, OR 1.149 (95% CI 1.1-1.2), P 2e-10, for 'Diverticular disease'. After allele alignment, G is the allele associated with higher diverticular disease odds."
+        }
+      ]
+    },
+    {
+      "rsid": "rs12568930",
+      "gene": "1p36 (ZBTB40 region; Catalog: PPIAP34/ZBTB40)",
+      "variant_name": "1p36 inflammatory bowel disease locus",
+      "effect_allele": "T",
+      "impact": "Common variant associated with slightly higher inflammatory bowel disease odds",
+      "evidence_tier": "C_replicated_low_effect_marker",
+      "interpretation": "In very large European-ancestry studies of inflammatory bowel disease the T allele at this 1p36 variant is associated with slightly higher odds of inflammatory bowel disease and ulcerative colitis (odds ratio about 1.1 to 1.14), replicated in an independent UK Biobank analysis. T is the common allele (about 80%), so most people carry it; this does not diagnose or predict the disease.",
+      "clinical_semantics": {
+        "interpretation_class": "susceptibility_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "a diagnosis of Crohn's disease, ulcerative colitis, or inflammatory bowel disease",
+        "a prediction that you will develop inflammatory bowel disease",
+        "a treatment or diet recommendation"
+      ],
+      "confirm_with": [
+        "a gastroenterologist for persistent diarrhoea, blood in the stool, weight loss, or abdominal pain",
+        "faecal calprotectin, blood tests, and endoscopy when clinically indicated"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Inflammatory bowel disease is a clinical diagnosis driven by many genes plus environment; most people who carry this allele never develop it, and the odds ratio is small.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs12568930 (dbSNP-derived; chr1:22375738): [C,T], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; T is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 23128233, 26192919, 33608531): T is the allele associated with higher inflammatory bowel disease odds, the same direction in every cited study after aligning the reported alleles; non-palindromic site (C/T), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Host-microbe interactions have shaped the genetic architecture of inflammatory bowel disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23128233/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST001725 (International IBD Genetics Consortium; 12,924 European ancestry cases, 21,442 European ancestry controls): reported T allele, OR 1.095 (95% CI 1.054-1.138), P 1e-17, for 'Inflammatory bowel disease'. After allele alignment, T is the allele associated with higher inflammatory bowel disease odds."
+        },
+        {
+          "name": "Association analyses identify 38 susceptibility loci for inflammatory bowel disease and highlight shared genetic risk across populations.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26192919/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST003045 (International IBD Genetics Consortium; 6,968 European ancestry cases, 20,464 European ancestry controls): reported A allele, OR 1.136, P 4e-13, for 'Ulcerative colitis'. After allele alignment, T is the allele associated with higher inflammatory bowel disease odds."
+        },
+        {
+          "name": "GWAS of peptic ulcer disease implicates Helicobacter pylori infection, other gastrointestinal disorders and depression.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33608531/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST011501 (UK Biobank-derived; 7,045 European ancestry cases, 449,282 European ancestry controls): reported T allele, OR 1.14, P 3e-8, for 'Inflammatory bowel disease'. After allele alignment, T is the allele associated with higher inflammatory bowel disease odds."
+        }
+      ]
+    },
+    {
+      "rsid": "rs12720356",
+      "gene": "TYK2",
+      "variant_name": "TYK2 inflammatory bowel disease locus",
+      "effect_allele": "C",
+      "impact": "Less common variant associated with modestly higher inflammatory bowel disease odds",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In very large European-ancestry studies the C allele at this TYK2 variant (about 6-9%) is associated with modestly higher odds of inflammatory bowel disease and Crohn’s disease (odds ratio about 1.12 to 1.16), replicated in an independent UK Biobank analysis. The C allele is absent from East Asian reference populations. Most carriers never develop the disease; this does not diagnose or predict it.",
+      "clinical_semantics": {
+        "interpretation_class": "susceptibility_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "a diagnosis of Crohn's disease, ulcerative colitis, or inflammatory bowel disease",
+        "a prediction that you will develop inflammatory bowel disease",
+        "a treatment or diet recommendation",
+        "a prediction of response to any immune-modulating medicine"
+      ],
+      "confirm_with": [
+        "a gastroenterologist for persistent diarrhoea, blood in the stool, weight loss, or abdominal pain",
+        "faecal calprotectin, blood tests, and endoscopy when clinically indicated"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Inflammatory bowel disease is a clinical diagnosis driven by many genes plus environment; most people who carry this allele never develop it, and the odds ratio is small.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs12720356 (dbSNP-derived; chr19:10359299): [A,C], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; C is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 26192919, 21102463, 33608531): C is the allele associated with higher inflammatory bowel disease odds, the same direction in every cited study after aligning the reported alleles; non-palindromic site (A/C), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Association analyses identify 38 susceptibility loci for inflammatory bowel disease and highlight shared genetic risk across populations.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26192919/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST003043 (International IBD Genetics Consortium; 12,882 European ancestry cases, 21,770 European ancestry controls): reported C allele, OR 1.16 (95% CI 1.12-1.2), P 4e-16, for 'Inflammatory bowel disease'. After allele alignment, C is the allele associated with higher inflammatory bowel disease odds."
+        },
+        {
+          "name": "Genome-wide meta-analysis increases to 71 the number of confirmed Crohn's disease susceptibility loci.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21102463/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST000879 (International IBD Genetics Consortium; 6,333 European ancestry cases, 15,056 European ancestry controls): reported G allele, OR 1.12 (95% CI 1.06-1.19), P 1e-12, for 'Crohn's disease'. After allele alignment, C is the allele associated with higher inflammatory bowel disease odds."
+        },
+        {
+          "name": "GWAS of peptic ulcer disease implicates Helicobacter pylori infection, other gastrointestinal disorders and depression.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33608531/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST011501 (UK Biobank-derived; 7,045 European ancestry cases, 449,282 European ancestry controls): reported A allele, OR 0.86, P 2e-8, for 'Inflammatory bowel disease'. After allele alignment, C is the allele associated with higher inflammatory bowel disease odds."
+        }
+      ]
+    },
+    {
+      "rsid": "rs3024493",
+      "gene": "IL10",
+      "variant_name": "IL10 ulcerative colitis locus",
+      "effect_allele": "A",
+      "impact": "Common variant associated with higher ulcerative colitis odds",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In a German case-control study and in two very large European-ancestry biobank meta-analyses, the A allele at this IL10 variant (about 16%) is associated with higher odds of ulcerative colitis (odds ratio about 1.35 in the first study). Most carriers never develop the disease; this does not diagnose or predict it. Several older IL10 candidate-gene markers already sit within 5 kb of this variant.",
+      "clinical_semantics": {
+        "interpretation_class": "susceptibility_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "a diagnosis of Crohn's disease, ulcerative colitis, or inflammatory bowel disease",
+        "a prediction that you will develop inflammatory bowel disease",
+        "a treatment or diet recommendation"
+      ],
+      "confirm_with": [
+        "a gastroenterologist for persistent diarrhoea, blood in the stool, weight loss, or abdominal pain",
+        "faecal calprotectin, blood tests, and endoscopy when clinically indicated"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Inflammatory bowel disease is a clinical diagnosis driven by many genes plus environment; most people who carry this allele never develop it, and the odds ratio is small.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs3024493 (dbSNP-derived; chr1:206770623): [A,C], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; A is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 20228798, 34594039, 42355477): A is the allele associated with higher ulcerative colitis odds, the same direction in every cited study after aligning the reported alleles; non-palindromic site (A/C), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Genome-wide association study for ulcerative colitis identifies risk loci at 7q22 and 22q13 (IL17REL).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20228798/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST000623 (International IBD Genetics Consortium; 1,043 European ancestry cases, 1,703 European ancestry controls): reported T allele, OR 1.35 (95% CI 1.22-1.5), P 1e-12, for 'Ulcerative colitis'. After allele alignment, A is the allele associated with higher ulcerative colitis odds."
+        },
+        {
+          "name": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34594039/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90018933 (BBJ, UKB, FinnGen; 5,371 European ancestry cases, 412,561 European ancestry controls, 314 East Asian ancestry cases (and others)): reported A allele, 0.1847 unit increase, P 1e-11, for 'Ulcerative colitis'. After allele alignment, A is the allele associated with higher ulcerative colitis odds."
+        },
+        {
+          "name": "Multi-Omics Integrative Analysis Identifies the NK Cell-STAT3 Axis as a Shared Immunogenetic Hub Underlying the Comorbidity of Primary Sclerosing Cholangitis and Ulcerative Colitis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42355477/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90996212 (FinnGen, NR; 9,207 European ancestry cases, 953,183 European ancestry controls): reported A allele, 0.255784 unit increase, P 1e-31, for 'Ulcerative colitis'. After allele alignment, A is the allele associated with higher ulcerative colitis odds."
+        }
+      ]
+    },
+    {
+      "rsid": "rs16940186",
+      "gene": "16q24.1 (Catalog: LINC01082/LINC02132)",
+      "variant_name": "16q24 ulcerative colitis locus",
+      "effect_allele": "C",
+      "impact": "Common variant associated with higher ulcerative colitis odds",
+      "evidence_tier": "C_replicated_low_effect_marker",
+      "interpretation": "In a very large European-ancestry meta-analysis and in an independent Korean case-control study, the C allele at this 16q24 variant (about 16% in Europeans, 25% in East Asians) is associated with higher odds of ulcerative colitis (odds ratio about 1.56 in the Korean study). The Korean arm is small (388 cases), so this is a thin replication. Most carriers never develop the disease; this does not diagnose or predict it.",
+      "clinical_semantics": {
+        "interpretation_class": "susceptibility_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "a diagnosis of Crohn's disease, ulcerative colitis, or inflammatory bowel disease",
+        "a prediction that you will develop inflammatory bowel disease",
+        "a treatment or diet recommendation"
+      ],
+      "confirm_with": [
+        "a gastroenterologist for persistent diarrhoea, blood in the stool, weight loss, or abdominal pain",
+        "faecal calprotectin, blood tests, and endoscopy when clinically indicated"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Inflammatory bowel disease is a clinical diagnosis driven by many genes plus environment; most people who carry this allele never develop it, and the odds ratio is small.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs16940186 (dbSNP-derived; chr16:85976134): [C,T], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; C is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 42355477, 23511034): C is the allele associated with higher ulcerative colitis odds, the same direction in every cited study after aligning the reported alleles; non-palindromic site (C/T), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Multi-Omics Integrative Analysis Identifies the NK Cell-STAT3 Axis as a Shared Immunogenetic Hub Underlying the Comorbidity of Primary Sclerosing Cholangitis and Ulcerative Colitis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42355477/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90996212 (FinnGen, NR; 9,207 European ancestry cases, 953,183 European ancestry controls): reported T allele, 0.18092 unit decrease, P 2e-15, for 'Ulcerative colitis'. After allele alignment, C is the allele associated with higher ulcerative colitis odds."
+        },
+        {
+          "name": "Genome-wide association study of ulcerative colitis in Koreans suggests extensive overlapping of genetic susceptibility with Caucasians.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23511034/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST001938 (cohort not listed in the Catalog record; 388 Korean ancestry cases, 739 Korean ancestry controls): reported G allele, OR 1.56 (95% CI 1.36-1.8), P 4e-10, for 'Ulcerative colitis'. After allele alignment, C is the allele associated with higher ulcerative colitis odds."
+        }
+      ]
+    },
+    {
+      "rsid": "rs7134599",
+      "gene": "IFNG-AS1 region (12q15)",
+      "variant_name": "IFNG-AS1 region ulcerative colitis locus",
+      "effect_allele": "A",
+      "impact": "Common variant associated with slightly higher ulcerative colitis and inflammatory bowel disease odds",
+      "evidence_tier": "C_replicated_low_effect_marker",
+      "interpretation": "In very large European-ancestry studies the A allele at this 12q15 variant (near IFNG-AS1) is associated with slightly higher odds of ulcerative colitis and inflammatory bowel disease (odds ratio about 1.1 to 1.19), replicated in a multi-biobank meta-analysis (Biobank Japan, UK Biobank, FinnGen). Most carriers never develop the disease; this does not diagnose or predict it.",
+      "clinical_semantics": {
+        "interpretation_class": "susceptibility_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "a diagnosis of Crohn's disease, ulcerative colitis, or inflammatory bowel disease",
+        "a prediction that you will develop inflammatory bowel disease",
+        "a treatment or diet recommendation"
+      ],
+      "confirm_with": [
+        "a gastroenterologist for persistent diarrhoea, blood in the stool, weight loss, or abdominal pain",
+        "faecal calprotectin, blood tests, and endoscopy when clinically indicated"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Inflammatory bowel disease is a clinical diagnosis driven by many genes plus environment; most people who carry this allele never develop it, and the odds ratio is small.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs7134599 (dbSNP-derived; chr12:68106295): [A,G], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; A is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 23128233, 21297633, 34594039): A is the allele associated with higher ulcerative colitis / inflammatory bowel disease odds, the same direction in every cited study after aligning the reported alleles; non-palindromic site (A/G), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Host-microbe interactions have shaped the genetic architecture of inflammatory bowel disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23128233/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST001725 (International IBD Genetics Consortium; 12,924 European ancestry cases, 21,442 European ancestry controls): reported A allele, OR 1.096 (95% CI 1.064-1.128), P 9e-32, for 'Inflammatory bowel disease'. After allele alignment, A is the allele associated with higher ulcerative colitis / inflammatory bowel disease odds."
+        },
+        {
+          "name": "Meta-analysis identifies 29 additional ulcerative colitis risk loci, increasing the number of confirmed associations to 47.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21297633/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST000964 (International IBD Genetics Consortium; 6,687 European ancestry cases, 19,718 European ancestry controls): reported A allele, OR 1.19 (95% CI 1.19-1.24), P 1e-16, for 'Ulcerative colitis'. After allele alignment, A is the allele associated with higher ulcerative colitis / inflammatory bowel disease odds."
+        },
+        {
+          "name": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34594039/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90018933 (BBJ, UKB, FinnGen; 5,371 European ancestry cases, 412,561 European ancestry controls, 314 East Asian ancestry cases (and others)): reported A allele, 0.113 unit increase, P 4e-8, for 'Ulcerative colitis'. After allele alignment, A is the allele associated with higher ulcerative colitis / inflammatory bowel disease odds."
+        }
+      ]
     }
   ]
 }

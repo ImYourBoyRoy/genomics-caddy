@@ -1375,6 +1375,194 @@
           "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
+    },
+    {
+      "rsid": "rs17280293",
+      "gene": "ADGRG6",
+      "variant_name": "ADGRG6 (GPR126) lung function locus",
+      "effect_allele": "G",
+      "impact": "Less common variant associated with a higher FEV1/FVC ratio",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In UK Biobank-based analyses (one shared dataset) and in an independent East Asian cohort (Korea and Taiwan), the G allele at this ADGRG6 variant (about 2-3% in Europeans) is associated with a higher FEV1/FVC ratio, a measure of airflow. It is a population-level shift in spirometry, not a diagnosis.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "a COPD or asthma diagnosis",
+        "a lung-function test result",
+        "a verdict that smoking or vaping exposure is safe"
+      ],
+      "confirm_with": [
+        "spirometry",
+        "a clinician for breathlessness, wheeze, or persistent cough"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Lung function is shaped by height, age, sex, smoking and vaping, infections, air quality, and occupational exposure; one variant explains a very small share of the variation.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs17280293 (dbSNP-derived; chr6:142367832): [A,G], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; G is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 30804560, 36914875, 41565855): G is the allele associated with higher FEV1/FVC ratio, the same direction in every cited study after aligning the reported alleles; non-palindromic site (A/G), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "New genetic signals for lung function highlight pathways and chronic obstructive pulmonary disease associations across multiple ancestries.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30804560/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST007431 (UK Biobank-derived; 321,047 European ancestry individuals): reported A allele, 0.1803 unit decrease, P 2e-131, for 'Lung function (FEV1/FVC)'. After allele alignment, G is the allele associated with higher FEV1/FVC ratio."
+        },
+        {
+          "name": "Multi-ancestry genome-wide association analyses improve resolution of genes and pathways influencing lung function and chronic obstructive pulmonary disease risk.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36914875/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90244094 (UK Biobank-derived; 475,645 European ancestry individuals, 8,590 African ancestry individuals (and others)): reported A allele, 19.259 z score decrease, P 1e-82, for 'Lung function (FEV1/FVC)'. After allele alignment, G is the allele associated with higher FEV1/FVC ratio."
+        },
+        {
+          "name": "Multi-trait and multi-ancestry genetic analysis of comorbid lung diseases and traits improves genetic discovery and polygenic risk prediction.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41565855/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90705069 (KCPS, TWB; 129,680 East Asian ancestry individuals): reported G allele, 0.0931 unit increase, P 1e-11, for 'FEV1/FVC ratio'. After allele alignment, G is the allele associated with higher FEV1/FVC ratio."
+        }
+      ]
+    },
+    {
+      "rsid": "rs1529672",
+      "gene": "RARB",
+      "variant_name": "RARB lung function locus",
+      "effect_allele": "A",
+      "impact": "Common variant associated with a higher FEV1/FVC ratio",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In UK Biobank-based analyses and in an earlier independent consortium (Soler Artigas 2011), the A allele at this RARB variant (about 17-19%) is associated with a higher FEV1/FVC ratio, a measure of airflow. It is a population-level shift in spirometry, not a diagnosis.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "a COPD or asthma diagnosis",
+        "a lung-function test result",
+        "a verdict that smoking or vaping exposure is safe"
+      ],
+      "confirm_with": [
+        "spirometry",
+        "a clinician for breathlessness, wheeze, or persistent cough"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Lung function is shaped by height, age, sex, smoking and vaping, infections, air quality, and occupational exposure; one variant explains a very small share of the variation.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs1529672 (dbSNP-derived; chr3:25479091): [A,C], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; A is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 30804560, 36914875, 21946350): A is the allele associated with higher FEV1/FVC ratio, the same direction in every cited study after aligning the reported alleles; non-palindromic site (A/C), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "New genetic signals for lung function highlight pathways and chronic obstructive pulmonary disease associations across multiple ancestries.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30804560/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST007431 (UK Biobank-derived; 321,047 European ancestry individuals): reported A allele, 0.0423 unit increase, P 2e-41, for 'Lung function (FEV1/FVC)'. After allele alignment, A is the allele associated with higher FEV1/FVC ratio."
+        },
+        {
+          "name": "Multi-ancestry genome-wide association analyses improve resolution of genes and pathways influencing lung function and chronic obstructive pulmonary disease risk.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36914875/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90244094 (UK Biobank-derived; 475,645 European ancestry individuals, 8,590 African ancestry individuals (and others)): reported A allele, 14.928 z score increase, P 2e-50, for 'Lung function (FEV1/FVC)'. After allele alignment, A is the allele associated with higher FEV1/FVC ratio."
+        },
+        {
+          "name": "Genome-wide association and large-scale follow up identifies 16 new loci influencing lung function.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21946350/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST001248 (cohort not listed in the Catalog record; 48,201 European ancestry individuals): reported C allele, 0.048 unit decrease, P 4e-14, for 'Pulmonary function'. After allele alignment, A is the allele associated with higher FEV1/FVC ratio."
+        }
+      ]
+    },
+    {
+      "rsid": "rs2571445",
+      "gene": "TNS1",
+      "variant_name": "TNS1 lung function locus",
+      "effect_allele": "G",
+      "impact": "Common variant associated with higher FEV1 lung function",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In an early consortium study (Repapi 2010) and in several UK Biobank-based analyses, the G allele at this TNS1 variant is associated with higher FEV1, a measure of how much air you can breathe out in one second (about 0.03 to 0.04 standard deviations per allele). It is a population-level shift in spirometry, not a diagnosis.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "a COPD or asthma diagnosis",
+        "a lung-function test result",
+        "a verdict that smoking or vaping exposure is safe"
+      ],
+      "confirm_with": [
+        "spirometry",
+        "a clinician for breathlessness, wheeze, or persistent cough"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Lung function is shaped by height, age, sex, smoking and vaping, infections, air quality, and occupational exposure; one variant explains a very small share of the variation.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs2571445 (dbSNP-derived; chr2:217818431): [A,G], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; G is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 20010834, 28166213, 30804560, 36914875): G is the allele associated with higher FEV1, the same direction in every cited study after aligning the reported alleles; non-palindromic site (A/G), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Genome-wide association study identifies five loci associated with lung function.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20010834/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST000544 (cohort not listed in the Catalog record; 20,288 European ancestry individuals): reported G allele, 0.035 s.d. increase, P 1e-12, for 'Pulmonary function'. After allele alignment, G is the allele associated with higher FEV1."
+        },
+        {
+          "name": "Genome-wide association analyses for lung function and chronic obstructive pulmonary disease identify new loci and potential druggable targets.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28166213/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST004183 (UK Biobank-derived; 48,943 European ancestry individuals.): reported G allele, 0.043 unit increase, P 2e-10, for 'Lung function (FEV1)'. After allele alignment, G is the allele associated with higher FEV1."
+        },
+        {
+          "name": "New genetic signals for lung function highlight pathways and chronic obstructive pulmonary disease associations across multiple ancestries.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30804560/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST007432 (UK Biobank-derived; 321,047 European ancestry individuals): reported A allele, 0.0285 unit decrease, P 7e-33, for 'FEV1'. After allele alignment, G is the allele associated with higher FEV1."
+        },
+        {
+          "name": "Multi-ancestry genome-wide association analyses improve resolution of genes and pathways influencing lung function and chronic obstructive pulmonary disease risk.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36914875/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90244092 (UK Biobank-derived; 475,645 European ancestry individuals, 8,590 African ancestry individuals (and others)): reported A allele, 14.722 z score decrease, P 5e-49, for 'Lung function (FEV1)'. After allele alignment, G is the allele associated with higher FEV1."
+        }
+      ]
     }
   ]
 }

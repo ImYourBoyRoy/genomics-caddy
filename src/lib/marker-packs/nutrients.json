@@ -2604,6 +2604,418 @@
           "notes": "The same locus is associated with alcohol drinks per week (A allele higher)."
         }
       ]
+    },
+    {
+      "rsid": "rs2472297",
+      "gene": "CYP1A1/CYP1A2",
+      "variant_name": "CYP1A1-CYP1A2 intergenic variant (habitual coffee intake)",
+      "effect_allele": "T",
+      "impact": "Common variant associated with drinking slightly more coffee, a behavioural trait",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In large European-ancestry studies the T allele at this CYP1A1-CYP1A2 variant is associated with drinking slightly more coffee (about 0.1 to 0.3 cups per day per allele in the Coffee and Caffeine Genetics Consortium and UK Biobank analyses) and with a higher caffeine-metabolism ratio (plasma paraxanthine to caffeine) in a metabolite study, in keeping with faster caffeine clearance. The effect is small and does not show how caffeine affects you or how much is right for you.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "a caffeine tolerance or safety verdict",
+        "a recommended caffeine dose",
+        "a diagnosis of any sleep, anxiety, or heart condition"
+      ],
+      "confirm_with": [
+        "your actual intake and how caffeine affects your sleep or heart rate",
+        "a clinician for caffeine-related symptoms or medication interactions"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Coffee intake is driven mainly by habit, culture, work, and sleep; one variant explains a very small share, and the studies measured cups or caffeine per day, not personal tolerance.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs2472297 (dbSNP-derived; chr15:74735539): [C,T], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; T is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 25288136, 21357676, 33287642, 27702941): T is the allele associated with higher habitual coffee/caffeine intake, the same direction in every cited study after aligning the reported alleles; non-palindromic site (C/T), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Genome-wide meta-analysis identifies six novel loci associated with habitual coffee consumption.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25288136/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST002650 (Coffee and Caffeine Genetics Consortium; 91,462 European ancestry individuals): reported T allele, 0.14 unit increase, P 2e-24, for 'Coffee consumption (cups per day)'. After allele alignment, T is the allele associated with higher habitual coffee/caffeine intake."
+        },
+        {
+          "name": "Sequence variants at CYP1A1-CYP1A2 and AHR associate with coffee consumption.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21357676/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST000992 (Coffee and Caffeine Genetics Consortium; 5,840 European ancestry individuals, 771 Sorbian (founder/genetic isolate) individuals): reported T allele, 0.31 cups per day increase, P 5e-14, for 'Coffee consumption'. After allele alignment, T is the allele associated with higher habitual coffee/caffeine intake."
+        },
+        {
+          "name": "Associations of Observational and Genetically Determined Caffeine Intake With Coronary Artery Disease and Diabetes Mellitus.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33287642/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST011126 (UK Biobank-derived; 362,316 European ancestry individuals): reported C allele, 0.10487 unit decrease, P <1e-300, for 'Caffeine consumption from coffee or tea'. After allele alignment, T is the allele associated with higher habitual coffee/caffeine intake."
+        },
+        {
+          "name": "Genome-wide association study of caffeine metabolites provides new insights to caffeine metabolism and dietary caffeine-consumption behavior.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27702941/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST003851 (cohort not listed in the Catalog record; 5,323 European ancestry individuals): reported T allele, 9.58 Z-score increase, P 9e-22, for 'Caffeine metabolism (plasma 1,7-dimethylxanthine (paraxanthi'. After allele alignment, T is the allele associated with higher habitual coffee/caffeine intake."
+        }
+      ]
+    },
+    {
+      "rsid": "rs4410790",
+      "gene": "AHR",
+      "variant_name": "AHR region variant (habitual coffee intake)",
+      "effect_allele": "T",
+      "impact": "Common variant associated with drinking slightly less coffee, a behavioural trait",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In large European-ancestry studies the T allele near AHR is associated with lower habitual coffee and caffeine intake (about 0.06 to 0.1 cups per day per allele). The effect is small and does not show how caffeine affects you or how much is right for you.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "a caffeine tolerance or safety verdict",
+        "a recommended caffeine dose",
+        "a diagnosis of any sleep, anxiety, or heart condition"
+      ],
+      "confirm_with": [
+        "your actual intake and how caffeine affects your sleep or heart rate",
+        "a clinician for caffeine-related symptoms or medication interactions"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Coffee intake is driven mainly by habit, culture, work, and sleep; one variant explains a very small share, and the studies measured cups or caffeine per day, not personal tolerance.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs4410790 (dbSNP-derived; chr7:17244953): [C,T], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; T is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 21490707, 25288136, 33287642, 32193382): T is the allele associated with lower habitual coffee/caffeine intake, the same direction in every cited study after aligning the reported alleles; non-palindromic site (C/T), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Genome-wide meta-analysis identifies regions on 7p21 (AHR) and 15q24 (CYP1A2) as determinants of habitual caffeine consumption.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21490707/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST001032 (Coffee and Caffeine Genetics Consortium; 47,431 European ancestry individuals): reported T allele, 0.15 mg/day decrease, P 2e-19, for 'Caffeine consumption'. After allele alignment, T is the allele associated with lower habitual coffee/caffeine intake."
+        },
+        {
+          "name": "Genome-wide meta-analysis identifies six novel loci associated with habitual coffee consumption.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25288136/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST002650 (Coffee and Caffeine Genetics Consortium; 91,462 European ancestry individuals): reported T allele, 0.1 unit decrease, P 3e-17, for 'Coffee consumption (cups per day)'. After allele alignment, T is the allele associated with lower habitual coffee/caffeine intake."
+        },
+        {
+          "name": "Associations of Observational and Genetically Determined Caffeine Intake With Coronary Artery Disease and Diabetes Mellitus.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33287642/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST011126 (UK Biobank-derived; 362,316 European ancestry individuals): reported T allele, 0.08137 unit decrease, P 2e-249, for 'Caffeine consumption from coffee or tea'. After allele alignment, T is the allele associated with lower habitual coffee/caffeine intake."
+        },
+        {
+          "name": "Comprehensive genomic analysis of dietary habits in UK Biobank identifies hundreds of genetic associations.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32193382/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90132984 (UKB; 448,204 European ancestry individuals): reported T allele, 0.0568791 unit decrease, P 1e-150, for 'Coffee consumption (cups per day)'. After allele alignment, T is the allele associated with lower habitual coffee/caffeine intake."
+        }
+      ]
+    },
+    {
+      "rsid": "rs34324219",
+      "gene": "TCN1",
+      "variant_name": "TCN1 region variant (circulating vitamin B12)",
+      "effect_allele": "A",
+      "impact": "Common variant associated with lower circulating vitamin B12",
+      "evidence_tier": "C_replicated_in_specific_populations",
+      "interpretation": "In three independent cohorts (UK South Asians in Genes & Health, an Indian cohort, and a stroke cohort of mostly European ancestry) the A allele near TCN1, which encodes the B12-binding protein haptocorrin, is associated with lower circulating vitamin B12. The effect is moderate in size for a blood level, but this variant does not show deficiency, absorption problems, or any need for supplements.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "vitamin B12 deficiency or pernicious anaemia",
+        "a need for B12 supplements or injections",
+        "a diagnosis of any neurological or blood condition"
+      ],
+      "confirm_with": [
+        "a serum B12 test, with methylmalonic acid or holotranscobalamin if borderline",
+        "a clinician or registered dietitian for symptoms or a restricted diet"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Blood B12 depends on diet, absorption, medicines such as metformin and acid reducers, and other genes (for example FUT2); this variant explains a small share. Haptocorrin-bound B12 is not the active fraction, so a low total value can be misleading.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs34324219 (dbSNP-derived; chr11:59855905): [A,C], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; A is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 39414775, 25147783, 28334792): A is the allele associated with lower serum vitamin B12, the same direction in every cited study after aligning the reported alleles; non-palindromic site (A/C), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Genetic architecture of routinely acquired blood tests in a British South Asian cohort.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39414775/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90448636 (G&H; 38,000 South Asian ancestry individuals): reported A allele, 0.275 unit decrease, P 2e-51, for 'Vitamin B12 levels'. After allele alignment, A is the allele associated with lower serum vitamin B12."
+        },
+        {
+          "name": "Genetic Associations with Plasma B12, B6, and Folate Levels in an Ischemic Stroke Population from the Vitamin Intervention for Stroke Prevention (VISP) Trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25147783/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST002559 (cohort not listed in the Catalog record; 1,725 European ancestry cases, 258 African ancestry cases, 117 cases): reported A allele, 0.292 unit decrease, P 5e-11, for 'Vitamin B levels in ischemic stroke'. After allele alignment, A is the allele associated with lower serum vitamin B12."
+        },
+        {
+          "name": "GWAS identifies population-specific new regulatory variants in FUT6 associated with plasma B12 concentrations in Indians.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28334792/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST004161 (cohort not listed in the Catalog record; 1,001 Indo-European ancestry adults): reported A allele, 0.34 pmol/l decrease, P 4e-8, for 'Vitamin B12 levels'. After allele alignment, A is the allele associated with lower serum vitamin B12."
+        }
+      ]
+    },
+    {
+      "rsid": "rs3925584",
+      "gene": "MPPED2/DCDC1",
+      "variant_name": "MPPED2-DCDC1 region variant (serum magnesium)",
+      "effect_allele": "T",
+      "impact": "Common variant associated with higher serum magnesium levels",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In two independent European-ancestry studies (a CHARGE-consortium meta-analysis and the Million Veteran Program) the T allele at this locus is associated with higher serum magnesium levels. The shift is small and does not show whether your magnesium intake or body stores are adequate.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "magnesium deficiency or excess",
+        "a need for magnesium supplements",
+        "a kidney or heart diagnosis"
+      ],
+      "confirm_with": [
+        "a serum magnesium test if symptoms or medicines make it relevant",
+        "a clinician or registered dietitian for any medical concern"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Blood magnesium is tightly regulated and reflects only a small share of body magnesium; diet, kidney function, and medicines such as diuretics and acid reducers matter more than one variant.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs3925584 (dbSNP-derived; chr11:30738788): [C,T], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; T is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 20700443, 39024449): T is the allele associated with higher serum magnesium, the same direction in every cited study after aligning the reported alleles; non-palindromic site (C/T), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Genome-wide association studies of serum magnesium, potassium, and sodium concentrations identify six Loci influencing serum magnesium levels.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20700443/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST000756 (cohort not listed in the Catalog record; 15,366 European ancestry individuals): reported C allele, 0.01 mmol/L decrease, P 5e-16, for 'Magnesium levels'. After allele alignment, T is the allele associated with higher serum magnesium."
+        },
+        {
+          "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39024449/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90475480 (MVP; 145,571 European ancestry individuals): reported T allele, 0.07105 unit increase, P 7e-70, for 'magnesium (Mg, mean, inv-norm transformed)'. After allele alignment, T is the allele associated with higher serum magnesium."
+        }
+      ]
+    },
+    {
+      "rsid": "rs13146355",
+      "gene": "SHROOM3",
+      "variant_name": "SHROOM3 region variant (serum magnesium)",
+      "effect_allele": "A",
+      "impact": "Common variant associated with higher serum magnesium levels",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In two independent European-ancestry studies (a CHARGE-consortium meta-analysis and the Million Veteran Program) the A allele at this SHROOM3 variant is associated with higher serum magnesium levels (the G allele with lower). The shift is small and does not show whether your magnesium intake or body stores are adequate.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "magnesium deficiency or excess",
+        "a need for magnesium supplements",
+        "a kidney or heart diagnosis"
+      ],
+      "confirm_with": [
+        "a serum magnesium test if symptoms or medicines make it relevant",
+        "a clinician or registered dietitian for any medical concern"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Blood magnesium is tightly regulated and reflects only a small share of body magnesium; diet, kidney function, and medicines such as diuretics and acid reducers matter more than one variant.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs13146355 (dbSNP-derived; chr4:76490987): [A,G], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; A is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 20700443, 39024449): A is the allele associated with higher serum magnesium, the same direction in every cited study after aligning the reported alleles; non-palindromic site (A/G), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Genome-wide association studies of serum magnesium, potassium, and sodium concentrations identify six Loci influencing serum magnesium levels.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20700443/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST000756 (cohort not listed in the Catalog record; 15,366 European ancestry individuals): reported G allele, 0.01 mmol/L decrease, P 6e-13, for 'Magnesium levels'. After allele alignment, A is the allele associated with higher serum magnesium."
+        },
+        {
+          "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39024449/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90475480 (MVP; 145,571 European ancestry individuals): reported G allele, 0.06525 unit decrease, P 4e-59, for 'magnesium (Mg, mean, inv-norm transformed)'. After allele alignment, A is the allele associated with higher serum magnesium."
+        }
+      ]
+    },
+    {
+      "rsid": "rs4072037",
+      "gene": "MUC1",
+      "variant_name": "MUC1 region variant (serum magnesium)",
+      "effect_allele": "T",
+      "impact": "Common variant associated with higher serum magnesium levels",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In a CHARGE-consortium meta-analysis of European-ancestry adults and in an independent African American cohort, the T allele at this MUC1 variant is associated with higher serum magnesium levels (the C allele with lower). The shift is small and does not show whether your magnesium intake or body stores are adequate.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "magnesium deficiency or excess",
+        "a need for magnesium supplements",
+        "a kidney or heart diagnosis"
+      ],
+      "confirm_with": [
+        "a serum magnesium test if symptoms or medicines make it relevant",
+        "a clinician or registered dietitian for any medical concern"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Blood magnesium is tightly regulated and reflects only a small share of body magnesium; diet, kidney function, and medicines such as diuretics and acid reducers matter more than one variant.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs4072037 (dbSNP-derived; chr1:155192276): [C,T], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; T is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 20700443, 26058915): T is the allele associated with higher serum magnesium, the same direction in every cited study after aligning the reported alleles; non-palindromic site (C/T), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Genome-wide association studies of serum magnesium, potassium, and sodium concentrations identify six Loci influencing serum magnesium levels.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20700443/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST000756 (cohort not listed in the Catalog record; 15,366 European ancestry individuals): reported C allele, 0.01 mmol/L decrease, P 2e-36, for 'Magnesium levels'. After allele alignment, T is the allele associated with higher serum magnesium."
+        },
+        {
+          "name": "Genetic loci for serum magnesium among African-Americans and gene-environment interaction at MUC1 and TRPM6 in European-Americans: the Atherosclerosis Risk in Communities (ARIC) study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26058915/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST002933 (cohort not listed in the Catalog record; 2,737 African American individuals): reported C allele, 0.012 mmol/L decrease, P 9e-12, for 'Magnesium levels'. After allele alignment, T is the allele associated with higher serum magnesium."
+        }
+      ]
+    },
+    {
+      "rsid": "rs2229738",
+      "gene": "CPT1A",
+      "variant_name": "CPT1A region variant (omega-3 share of blood fatty acids)",
+      "effect_allele": "T",
+      "impact": "Common variant associated with a lower omega-3 ratio (omega-3 as a share of all circulating fatty acids)",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In a 33-cohort NMR metabolomics meta-analysis that excluded UK Biobank and in several UK Biobank NMR analyses (which share one dataset), the T allele near CPT1A is associated with a lower omega-3 ratio (the omega-3 fatty-acid share of total blood fatty acids). This is a blood measurement, not what you eat, and it does not show whether more fish or supplements would help you.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "an omega-3 deficiency",
+        "a recommended fish-oil or omega-3 dose",
+        "a cardiovascular or brain-health prediction"
+      ],
+      "confirm_with": [
+        "your actual diet (oily fish, algae or supplement intake)",
+        "a clinician or registered dietitian for any medical concern"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Circulating omega-3 depends mainly on diet and supplements, with FADS1/FADS2 and other loci also contributing; one variant explains a small share, and NMR-measured ratios are not clinical omega-3 index values.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs2229738 (dbSNP-derived; chr11:68794860): [C,T], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; T is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 38448586, 41044249, 35213538): T is the allele associated with lower omega-3 share of total blood fatty acids, the same direction in every cited study after aligning the reported alleles; non-palindromic site (C/T), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Genome-wide characterization of circulating metabolic biomarkers.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38448586/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90301960 (Multiple; 4,435 East Asian ancestry individuals, 11,340 South Asian ancestry individuals (and others)): reported T allele, 0.1637 unit decrease, P 4e-109, for 'Ratio of omega-3 fatty acids to total fatty acids'. After allele alignment, T is the allele associated with lower omega-3 share of total blood fatty acids."
+        },
+        {
+          "name": "A genetic map of human metabolism across the allele frequency spectrum.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41044249/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90501222 (UKB; 434,646 British ancestry individuals, 8,796 British Central/South Asian individuals (and others)): reported T allele, 0.16 % decrease, P <1e-300, for 'Omega-3 fatty acids to total fatty acids percentage'. After allele alignment, T is the allele associated with lower omega-3 share of total blood fatty acids."
+        },
+        {
+          "name": "Characterising metabolomic signatures of lipid-modifying therapies through drug target mendelian randomisation.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35213538/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90092932 (UKB; 115,006 European ancestry individuals): reported C allele, 0.147282 unit increase, P 2e-77, for 'Ratio of omega-3 fatty acids to total fatty acids'. After allele alignment, T is the allele associated with lower omega-3 share of total blood fatty acids."
+        }
+      ]
     }
   ]
 }

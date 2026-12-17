@@ -1297,6 +1297,210 @@
           "notes": "Replicated in a later skeletal-disease GWAS with the same direction."
         }
       ]
+    },
+    {
+      "rsid": "rs884205",
+      "gene": "TNFRSF11A",
+      "variant_name": "TNFRSF11A (RANK) bone mineral density locus",
+      "effect_allele": "A",
+      "impact": "Common variant associated with lower bone mineral density",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In bone-density consortium studies (GEFOS) and in independent UK Biobank analyses, the A allele near TNFRSF11A (RANK) is associated with lower bone mineral density at the lumbar spine and heel (about 0.03 to 0.08 standard deviations per allele). The shift is small and does not diagnose osteoporosis or predict fractures.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "an osteoporosis diagnosis",
+        "a fracture risk prediction",
+        "a need for bone-protective medication"
+      ],
+      "confirm_with": [
+        "a DXA bone density scan when clinically indicated",
+        "a clinician fracture-risk assessment"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Bone density depends on age, sex, hormones, nutrition, activity, medicines, and many genes; one variant shifts average bone density by a very small amount.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs884205 (dbSNP-derived; chr18:62387624): [A,C], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; A is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 22504420, 19801982, 30598549, 28869591): A is the allele associated with lower bone mineral density, the same direction in every cited study after aligning the reported alleles; non-palindromic site (A/C), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Genome-wide meta-analysis identifies 56 bone mineral density loci and reveals 14 loci associated with risk of fracture.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22504420/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST001482 (GEFOS consortium; Up to 32,961 European and East Asian ancestry individuals): reported A allele, 0.05 unit decrease, P 2e-17, for 'Lumbar spine bone mineral density'. After allele alignment, A is the allele associated with lower bone mineral density."
+        },
+        {
+          "name": "Twenty bone-mineral-density loci identified by large-scale meta-analysis of genome-wide association studies.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19801982/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST000494 (GEFOS consortium; 19,195 European ancestry individuals): reported A allele, 0.08 s.d. decrease, P 9e-9, for 'Bone mineral density (spine)'. After allele alignment, A is the allele associated with lower bone mineral density."
+        },
+        {
+          "name": "An atlas of genetic influences on osteoporosis in humans and mice.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30598549/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST006979 (UK Biobank-derived; 426,824 British ancestry individuals): reported A allele, 0.0277399 unit decrease, P 6e-38, for 'Heel bone mineral density'. After allele alignment, A is the allele associated with lower bone mineral density."
+        },
+        {
+          "name": "Identification of 153 new loci associated with heel bone mineral density and functional involvement of GPC6 in osteoporosis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28869591/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST006288 (UK Biobank-derived; 76,067 European ancestry women, 66,420 European ancestry men): reported A allele, 0.0331999 unit decrease, P 1e-18, for 'Heel bone mineral density'. After allele alignment, A is the allele associated with lower bone mineral density."
+        }
+      ]
+    },
+    {
+      "rsid": "rs1878526",
+      "gene": "2q14 (LINC01956/THORLNC region)",
+      "variant_name": "2q14 bone mineral density locus",
+      "effect_allele": "A",
+      "impact": "Common variant associated with higher bone mineral density",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In bone-density consortium studies (GEFOS) and in independent UK Biobank analyses, the A allele at this 2q14 variant is associated with higher bone mineral density (the G allele with lower, about 0.05 to 0.06 standard deviations per allele). The shift is small and does not diagnose osteoporosis or predict fractures.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "an osteoporosis diagnosis",
+        "a fracture risk prediction",
+        "a need for bone-protective medication"
+      ],
+      "confirm_with": [
+        "a DXA bone density scan when clinically indicated",
+        "a clinician fracture-risk assessment"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Bone density depends on age, sex, hormones, nutrition, activity, medicines, and many genes; one variant shifts average bone density by a very small amount.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs1878526 (dbSNP-derived; chr2:118281022): [A,G], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; A is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 22504420, 30598549, 28869591, 42432248): A is the allele associated with higher bone mineral density, the same direction in every cited study after aligning the reported alleles; non-palindromic site (A/G), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Genome-wide meta-analysis identifies 56 bone mineral density loci and reveals 14 loci associated with risk of fracture.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22504420/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST001482 (GEFOS consortium; Up to 32,961 European and East Asian ancestry individuals): reported A allele, 0.04 unit increase, P 1e-10, for 'Lumbar spine bone mineral density'. After allele alignment, A is the allele associated with higher bone mineral density."
+        },
+        {
+          "name": "An atlas of genetic influences on osteoporosis in humans and mice.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30598549/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST006979 (UK Biobank-derived; 426,824 British ancestry individuals): reported G allele, 0.0456913 unit decrease, P 9e-71, for 'Heel bone mineral density'. After allele alignment, A is the allele associated with higher bone mineral density."
+        },
+        {
+          "name": "Identification of 153 new loci associated with heel bone mineral density and functional involvement of GPC6 in osteoporosis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28869591/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST006288 (UK Biobank-derived; 76,067 European ancestry women, 66,420 European ancestry men): reported G allele, 0.0644874 unit decrease, P 6e-64, for 'Heel bone mineral density'. After allele alignment, A is the allele associated with higher bone mineral density."
+        },
+        {
+          "name": "Multiscale analysis and functional validation of the cellular and genetic determinants of skeletal disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42432248/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90726625 (UKB; 448,010 European ancestry individuals): reported G allele, 0.06 unit decrease, P 1e-201, for 'Estimated bone mineral density'. After allele alignment, A is the allele associated with higher bone mineral density."
+        }
+      ]
+    },
+    {
+      "rsid": "rs118115924",
+      "gene": "DDN/WNT1 region (12q13.12)",
+      "variant_name": "12q13 bone mineral density locus",
+      "effect_allele": "T",
+      "impact": "Low-frequency variant associated with lower bone mineral density",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In independent European-ancestry studies (UK Biobank heel ultrasound and the GEFOS life-course total-body analysis) the T allele at this 12q13 variant (about 1.2% frequency) is associated with lower bone mineral density, with a large shift per allele (about 0.2 to 0.5 standard deviations). Few people carry it; it does not diagnose osteoporosis or predict fractures.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "an osteoporosis diagnosis",
+        "a fracture risk prediction",
+        "a need for bone-protective medication"
+      ],
+      "confirm_with": [
+        "a DXA bone density scan when clinically indicated",
+        "a clinician fracture-risk assessment"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Bone density depends on age, sex, hormones, nutrition, activity, medicines, and many genes; one variant shifts average bone density by a very small amount.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs118115924 (dbSNP-derived; chr12:48985754): [G,T], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; T is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 30598549, 28869591, 29304378, 42432248): T is the allele associated with lower bone mineral density, the same direction in every cited study after aligning the reported alleles; non-palindromic site (G/T), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "An atlas of genetic influences on osteoporosis in humans and mice.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30598549/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST006979 (UK Biobank-derived; 426,824 British ancestry individuals): reported G allele, 0.221785 unit increase, P 8e-144, for 'Heel bone mineral density'. After allele alignment, T is the allele associated with lower bone mineral density."
+        },
+        {
+          "name": "Identification of 153 new loci associated with heel bone mineral density and functional involvement of GPC6 in osteoporosis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28869591/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST006288 (UK Biobank-derived; 76,067 European ancestry women, 66,420 European ancestry men): reported G allele, 0.186451 unit increase, P 3e-36, for 'Heel bone mineral density'. After allele alignment, T is the allele associated with lower bone mineral density."
+        },
+        {
+          "name": "Life-Course Genome-wide Association Study Meta-analysis of Total Body BMD and Assessment of Age-Specific Effects.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29304378/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST005348 (GEFOS consortium; 56,284 European ancestry individuals, up to 1,333 African American individuals (and others)): reported T allele, 0.2822 unit decrease, P 7e-21, for 'Total body bone mineral density'. After allele alignment, T is the allele associated with lower bone mineral density."
+        },
+        {
+          "name": "Multiscale analysis and functional validation of the cellular and genetic determinants of skeletal disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42432248/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST90726625 (UKB; 448,010 European ancestry individuals): reported G allele, 0.2 unit increase, P 6e-132, for 'Estimated bone mineral density'. After allele alignment, T is the allele associated with lower bone mineral density."
+        }
+      ]
     }
   ]
 }

@@ -211,6 +211,16 @@ legitimate to hold, and array content must never be inferred from a file's own m
   against Ensembl. Nothing in neuropsych or sleep passes the independence rule. Open: 29 existing-row
   demotion proposals, Jones 2019 supplement download, late-onset Parkinson/Alzheimer disclosure
   design, eye-disease pack placement, three marginal myopia loci, registry rows (dossier section 4).
+- 2026-12-17 nutrition/gut/muscle/bone/respiratory/allergy integrated (third of the five): 29 rows
+  (nutrients 7, digestive 12, muscle 2, bone 3, respiratory 3, allergy 2; discovery 964 to 993).
+  Allele sets, palindromic status and gene labels rechecked against Ensembl and VEP (all consistent).
+  Dossier defaults taken: tier C rows as proposed (rs34324219, rs61751507, rs12568930, rs16940186,
+  rs7134599), rs3764147 owned by the digestive pack (drop it from the hormone/immune integration),
+  Ensembl accepted as the allele source. NOT applied (need approval): the existing-row demotions and
+  removals in dossier section 6 (rs12934922, rs7501331, rs6139591, rs1800566, rs3915499, rs3740393,
+  rs6013897 and others), the three bone gene-label corrections (rs6426749 is ZBTB40, rs16945612 is
+  ADAMTS18, rs13204965 is RSPO3 region), the held scope-limited families and same-locus rows.
+  Registry rows for this dossier (section 4, placeholder ids) are still to be entered.
 - Next (needs approval): read Yap 2018 Supplementary Data
   for the rs10908366 sign; verify the star-allele-to-rsID mapping against PharmVar; decide
   whether `array_validated` needs a vendor- and version-specific rule; fix the pgx pack's

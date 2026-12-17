@@ -1514,6 +1514,134 @@
           "notes": "Research portal only for this non-matchable panel or guardrail; it is not evidence for an individual allele or personal risk. Use the catalog search to inspect exact trait/study records, reported effect allele and direction, cohort ancestry, effect size, and replication. GWAS associations are population findings."
         }
       ]
+    },
+    {
+      "rsid": "rs1059513",
+      "gene": "STAT6",
+      "variant_name": "STAT6 allergic sensitization locus",
+      "effect_allele": "T",
+      "impact": "Common variant associated with modestly higher odds of allergic sensitization and allergic disease",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In independent European-ancestry studies (an allergic-sensitization consortium, a CHARGE IgE meta-analysis, and large allergic-disease meta-analyses) the T allele at this STAT6 variant is associated with modestly higher odds of allergic sensitization and allergic disease (odds ratio about 1.08 for disease and 1.2 to 1.3 for sensitization). T is the common allele (about 90%), so most people carry it; this does not diagnose an allergy or predict one.",
+      "clinical_semantics": {
+        "interpretation_class": "susceptibility_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "an allergy diagnosis",
+        "which allergen you react to",
+        "a food-allergy or anaphylaxis risk estimate"
+      ],
+      "confirm_with": [
+        "allergy testing (skin prick or specific IgE) arranged by a clinician",
+        "your own symptom and exposure history"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Allergic disease depends on early-life exposures, infections, and many genes; this variant changes odds only slightly and does not predict symptoms in an individual.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs1059513 (dbSNP-derived; chr12:57095926): [C,T], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; T is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 23817571, 22075330, 29083406, 30013184): T is the allele associated with higher allergic sensitization / allergic disease odds, the same direction in every cited study after aligning the reported alleles; non-palindromic site (C/T), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "Meta-analysis of genome-wide association studies identifies ten loci influencing allergic sensitization.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23817571/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST002084 (cohort not listed in the Catalog record; 5,789 European ancestry cases, 10,056 European ancestry controls): reported T allele, OR 1.3 (95% CI 1.21-1.39), P 1e-14, for 'Allergic sensitization'. After allele alignment, T is the allele associated with higher allergic sensitization / allergic disease odds."
+        },
+        {
+          "name": "A genome-wide association study of plasma total IgE concentrations in the Framingham Heart Study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22075330/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST001316 (cohort not listed in the Catalog record; 6,819 European ancestry individuals): reported C allele, 0.12 unit decrease, P 2e-12, for 'IgE levels'. After allele alignment, T is the allele associated with higher allergic sensitization / allergic disease odds."
+        },
+        {
+          "name": "Shared genetic origin of asthma, hay fever and eczema elucidates allergic disease biology.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29083406/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST005038 (UK Biobank-derived; 180,129 European ancestry cases, 180,709 European ancestry controls): reported T allele, OR 1.084 (95% CI 1.07-1.1), P 1e-22, for 'Allergic disease (asthma, hay fever or eczema)'. After allele alignment, T is the allele associated with higher allergic sensitization / allergic disease odds."
+        },
+        {
+          "name": "Genome-wide association and HLA fine-mapping studies identify risk loci and genetic pathways underlying allergic rhinitis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30013184/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST006408 (cohort not listed in the Catalog record; 8,040 European or unknown ancestry cases, 16,441 European or unknown ancestry controls): reported T allele, OR 1.266 (95% CI 1.18-1.37), P 1e-9, for 'Allergic sensitization'. After allele alignment, T is the allele associated with higher allergic sensitization / allergic disease odds."
+        }
+      ]
+    },
+    {
+      "rsid": "rs2155219",
+      "gene": "11q13.5 (EMSY/LINC02757 region)",
+      "variant_name": "11q13.5 allergic disease locus",
+      "effect_allele": "T",
+      "impact": "Common variant associated with modestly higher odds of allergic disease and sensitization",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In independent European-ancestry studies (23andMe self-reported allergy, an allergic-sensitization consortium, and an IgE grass-sensitization study) the T allele at this 11q13.5 variant is associated with modestly higher odds of allergic disease and sensitization (odds ratio about 1.18 to 1.22 in the consortium studies). This does not diagnose an allergy or predict one. A marker 2.5 kb away (rs10160518) already sits in the connective_tissue pack.",
+      "clinical_semantics": {
+        "interpretation_class": "susceptibility_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "an allergy diagnosis",
+        "which allergen you react to",
+        "a food-allergy or anaphylaxis risk estimate"
+      ],
+      "confirm_with": [
+        "allergy testing (skin prick or specific IgE) arranged by a clinician",
+        "your own symptom and exposure history"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Allergic disease depends on early-life exposures, infections, and many genes; this variant changes odds only slightly and does not predict symptoms in an individual.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs2155219 (dbSNP-derived; chr11:76588150): [G,T], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; T is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 23817569, 23817571, 22036096): T is the allele associated with higher allergic disease / sensitization odds, the same direction in every cited study after aligning the reported alleles; non-palindromic site (G/T), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "A genome-wide association meta-analysis of self-reported allergy identifies shared and allergy-specific susceptibility loci.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23817569/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST002083 (cohort not listed in the Catalog record; 53,862 European ancestry individuals): reported T allele, 0.1081 unit increase, P 2e-19, for 'Self-reported allergy'. After allele alignment, T is the allele associated with higher allergic disease / sensitization odds."
+        },
+        {
+          "name": "Meta-analysis of genome-wide association studies identifies ten loci influencing allergic sensitization.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23817571/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST002084 (cohort not listed in the Catalog record; 5,789 European ancestry cases, 10,056 European ancestry controls): reported T allele, OR 1.18 (95% CI 1.13-1.22), P 1e-18, for 'Allergic sensitization'. After allele alignment, T is the allele associated with higher allergic disease / sensitization odds."
+        },
+        {
+          "name": "A genome-wide meta-analysis of genetic variants associated with allergic rhinitis and grass sensitization and their interaction with birth order.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22036096/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST001303 (cohort not listed in the Catalog record; 2,315 European ancestry cases, 10,032 European ancestry controls): reported T allele, OR 1.22 (95% CI 1.14-1.31), P 1e-8, for 'IgE grass sensitization'. After allele alignment, T is the allele associated with higher allergic disease / sensitization odds."
+        }
+      ]
     }
   ]
 }

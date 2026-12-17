@@ -9350,6 +9350,267 @@
       "risk_allele": "A",
       "impact": "Hearing difficulty and age-related hearing impairment signal",
       "description": "EYA4 rs9493627: the A allele is associated with slightly higher odds of age-related hearing impairment or self-reported hearing difficulty (odds ratio about 1.04-1.05 per copy) in large European-ancestry meta-analyses and in the multi-ancestry Million Veteran Program. The effect is very small, rare variants in other genes can cause inherited hearing loss and this common variant does not test for them, and the result is not a hearing test."
+    },
+    {
+      "rsid": "rs2472297",
+      "gene": "CYP1A1/CYP1A2",
+      "category": "nutrients",
+      "name": "CYP1A1-CYP1A2 intergenic variant (habitual coffee intake)",
+      "risk_allele": "T",
+      "impact": "Common variant associated with drinking slightly more coffee, a behavioural trait",
+      "description": "In large European-ancestry studies the T allele at this CYP1A1-CYP1A2 variant is associated with drinking slightly more coffee (about 0.1 to 0.3 cups per day per allele in the Coffee and Caffeine Genetics Consortium and UK Biobank analyses) and with a higher caffeine-metabolism ratio (plasma paraxanthine to caffeine) in a metabolite study, in keeping with faster caffeine clearance. The effect is small and does not show how caffeine affects you or how much is right for you."
+    },
+    {
+      "rsid": "rs4410790",
+      "gene": "AHR",
+      "category": "nutrients",
+      "name": "AHR region variant (habitual coffee intake)",
+      "risk_allele": "T",
+      "impact": "Common variant associated with drinking slightly less coffee, a behavioural trait",
+      "description": "In large European-ancestry studies the T allele near AHR is associated with lower habitual coffee and caffeine intake (about 0.06 to 0.1 cups per day per allele). The effect is small and does not show how caffeine affects you or how much is right for you."
+    },
+    {
+      "rsid": "rs34324219",
+      "gene": "TCN1",
+      "category": "nutrients",
+      "name": "TCN1 region variant (circulating vitamin B12)",
+      "risk_allele": "A",
+      "impact": "Common variant associated with lower circulating vitamin B12",
+      "description": "In three independent cohorts (UK South Asians in Genes & Health, an Indian cohort, and a stroke cohort of mostly European ancestry) the A allele near TCN1, which encodes the B12-binding protein haptocorrin, is associated with lower circulating vitamin B12. The effect is moderate in size for a blood level, but this variant does not show deficiency, absorption problems, or any need for supplements."
+    },
+    {
+      "rsid": "rs3925584",
+      "gene": "MPPED2/DCDC1",
+      "category": "nutrients",
+      "name": "MPPED2-DCDC1 region variant (serum magnesium)",
+      "risk_allele": "T",
+      "impact": "Common variant associated with higher serum magnesium levels",
+      "description": "In two independent European-ancestry studies (a CHARGE-consortium meta-analysis and the Million Veteran Program) the T allele at this locus is associated with higher serum magnesium levels. The shift is small and does not show whether your magnesium intake or body stores are adequate."
+    },
+    {
+      "rsid": "rs13146355",
+      "gene": "SHROOM3",
+      "category": "nutrients",
+      "name": "SHROOM3 region variant (serum magnesium)",
+      "risk_allele": "A",
+      "impact": "Common variant associated with higher serum magnesium levels",
+      "description": "In two independent European-ancestry studies (a CHARGE-consortium meta-analysis and the Million Veteran Program) the A allele at this SHROOM3 variant is associated with higher serum magnesium levels (the G allele with lower). The shift is small and does not show whether your magnesium intake or body stores are adequate."
+    },
+    {
+      "rsid": "rs4072037",
+      "gene": "MUC1",
+      "category": "nutrients",
+      "name": "MUC1 region variant (serum magnesium)",
+      "risk_allele": "T",
+      "impact": "Common variant associated with higher serum magnesium levels",
+      "description": "In a CHARGE-consortium meta-analysis of European-ancestry adults and in an independent African American cohort, the T allele at this MUC1 variant is associated with higher serum magnesium levels (the C allele with lower). The shift is small and does not show whether your magnesium intake or body stores are adequate."
+    },
+    {
+      "rsid": "rs2229738",
+      "gene": "CPT1A",
+      "category": "nutrients",
+      "name": "CPT1A region variant (omega-3 share of blood fatty acids)",
+      "risk_allele": "T",
+      "impact": "Common variant associated with a lower omega-3 ratio (omega-3 as a share of all circulating fatty acids)",
+      "description": "In a 33-cohort NMR metabolomics meta-analysis that excluded UK Biobank and in several UK Biobank NMR analyses (which share one dataset), the T allele near CPT1A is associated with a lower omega-3 ratio (the omega-3 fatty-acid share of total blood fatty acids). This is a blood measurement, not what you eat, and it does not show whether more fish or supplements would help you."
+    },
+    {
+      "rsid": "rs10761659",
+      "gene": "10q21 (LINC02929/ALDH7A1P4 region)",
+      "category": "digestive_gut_microbiome",
+      "name": "10q21 inflammatory bowel disease locus",
+      "risk_allele": "G",
+      "impact": "Common variant associated with modestly higher inflammatory bowel disease odds",
+      "description": "In very large European-ancestry studies of inflammatory bowel disease the G allele at this 10q21 variant is associated with modestly higher odds of Crohn’s disease and inflammatory bowel disease overall (odds ratio about 1.17 to 1.23), replicated in an independent UK Biobank analysis. Most people with the allele never develop the disease; this does not diagnose or predict it."
+    },
+    {
+      "rsid": "rs2836878",
+      "gene": "21q22 (LINC02940/RPL23AP12 region)",
+      "category": "digestive_gut_microbiome",
+      "name": "21q22 inflammatory bowel disease locus",
+      "risk_allele": "G",
+      "impact": "Common variant associated with modestly higher ulcerative colitis and inflammatory bowel disease odds",
+      "description": "In very large European-ancestry studies the G allele at this 21q22 variant is associated with modestly higher odds of ulcerative colitis and inflammatory bowel disease (odds ratio about 1.18 to 1.25), replicated in two independent UK Biobank analyses. Most people with the allele never develop the disease; this does not diagnose or predict it."
+    },
+    {
+      "rsid": "rs6017342",
+      "gene": "HNF4A region (Catalog: LINC01620)",
+      "category": "digestive_gut_microbiome",
+      "name": "20q13 (HNF4A region) ulcerative colitis locus",
+      "risk_allele": "C",
+      "impact": "Common variant associated with modestly higher ulcerative colitis odds",
+      "description": "In European-ancestry studies of ulcerative colitis the C allele at this 20q13 variant is associated with modestly higher odds (odds ratio about 1.2 to 1.23), replicated in independent UK Biobank analyses (where the A allele is the protective one). Most people with the allele never develop the disease; this does not diagnose or predict it."
+    },
+    {
+      "rsid": "rs6426833",
+      "gene": "RNF186/OTUD3",
+      "category": "digestive_gut_microbiome",
+      "name": "RNF186-OTUD3 ulcerative colitis locus",
+      "risk_allele": "A",
+      "impact": "Common variant associated with modestly higher ulcerative colitis odds",
+      "description": "In European-ancestry studies the A allele at this RNF186-OTUD3 variant is associated with higher odds of ulcerative colitis (odds ratio about 1.27 to 1.30), replicated in a UK Biobank analysis and in a Million Veteran Program African American analysis (where G is the lower-risk allele). Most people with the allele never develop the disease."
+    },
+    {
+      "rsid": "rs3764147",
+      "gene": "LACC1",
+      "category": "digestive_gut_microbiome",
+      "name": "LACC1 (C13orf31) Crohn’s disease locus",
+      "risk_allele": "G",
+      "impact": "Common variant associated with modestly higher Crohn’s disease odds",
+      "description": "In European-ancestry studies and an independent Korean cohort, the G allele at this LACC1 variant is associated with modestly higher odds of Crohn’s disease (odds ratio about 1.15 to 1.25). Most people with the allele never develop the disease; this does not diagnose or predict it. The hormone-immune expansion dossier proposes the same marker for immune_autoimmune_general; keep it in one pack only."
+    },
+    {
+      "rsid": "rs2816958",
+      "gene": "NR5A2",
+      "category": "digestive_gut_microbiome",
+      "name": "NR5A2 ulcerative colitis locus",
+      "risk_allele": "G",
+      "impact": "Common variant associated with modestly higher ulcerative colitis odds",
+      "description": "In European-ancestry studies the G allele at this NR5A2 variant is associated with higher odds of ulcerative colitis (odds ratio about 1.2 to 1.23), replicated in an independent UK Biobank analysis (where A is the lower-risk allele). Most people with the allele never develop the disease; this does not diagnose or predict it."
+    },
+    {
+      "rsid": "rs7609897",
+      "gene": "COLQ",
+      "category": "digestive_gut_microbiome",
+      "name": "COLQ region diverticular disease locus",
+      "risk_allele": "G",
+      "impact": "Common variant associated with modestly higher diverticular disease odds",
+      "description": "In two independent European-ancestry biobank studies (UK Biobank and deCODE Iceland) the G allele near COLQ is associated with modestly higher odds of diverticular disease (odds ratio about 1.15 in the Icelandic study). G is the common allele (about 78%), so most people carry it; this does not diagnose or predict diverticular disease."
+    },
+    {
+      "rsid": "rs11559024",
+      "gene": "CKM",
+      "category": "muscle_performance_recovery",
+      "name": "CKM variant (serum creatine kinase)",
+      "risk_allele": "C",
+      "impact": "Lower-frequency variant associated with lower serum creatine kinase",
+      "description": "In the Million Veteran Program and in an independent Icelandic study, the C allele at this CKM variant (about 1% frequency) is associated with lower serum creatine kinase, with a large shift in the measured level (about 0.4 to 0.6 standard deviations per allele). It reduces the usual resting creatine kinase level but does not show whether your muscles are healthy."
+    },
+    {
+      "rsid": "rs61751507",
+      "gene": "CPN1",
+      "category": "muscle_performance_recovery",
+      "name": "CPN1 region variant (serum creatine kinase)",
+      "risk_allele": "T",
+      "impact": "Lower-frequency variant associated with slightly lower serum creatine kinase",
+      "description": "In the Million Veteran Program and in an independent Icelandic study, the T allele near CPN1 (about 4% frequency) is associated with slightly lower serum creatine kinase. It reduces the usual resting creatine kinase level but does not show whether your muscles are healthy."
+    },
+    {
+      "rsid": "rs884205",
+      "gene": "TNFRSF11A",
+      "category": "bone_growth_mineral_density",
+      "name": "TNFRSF11A (RANK) bone mineral density locus",
+      "risk_allele": "A",
+      "impact": "Common variant associated with lower bone mineral density",
+      "description": "In bone-density consortium studies (GEFOS) and in independent UK Biobank analyses, the A allele near TNFRSF11A (RANK) is associated with lower bone mineral density at the lumbar spine and heel (about 0.03 to 0.08 standard deviations per allele). The shift is small and does not diagnose osteoporosis or predict fractures."
+    },
+    {
+      "rsid": "rs1878526",
+      "gene": "2q14 (LINC01956/THORLNC region)",
+      "category": "bone_growth_mineral_density",
+      "name": "2q14 bone mineral density locus",
+      "risk_allele": "A",
+      "impact": "Common variant associated with higher bone mineral density",
+      "description": "In bone-density consortium studies (GEFOS) and in independent UK Biobank analyses, the A allele at this 2q14 variant is associated with higher bone mineral density (the G allele with lower, about 0.05 to 0.06 standard deviations per allele). The shift is small and does not diagnose osteoporosis or predict fractures."
+    },
+    {
+      "rsid": "rs17280293",
+      "gene": "ADGRG6",
+      "category": "respiratory_airway",
+      "name": "ADGRG6 (GPR126) lung function locus",
+      "risk_allele": "G",
+      "impact": "Less common variant associated with a higher FEV1/FVC ratio",
+      "description": "In UK Biobank-based analyses (one shared dataset) and in an independent East Asian cohort (Korea and Taiwan), the G allele at this ADGRG6 variant (about 2-3% in Europeans) is associated with a higher FEV1/FVC ratio, a measure of airflow. It is a population-level shift in spirometry, not a diagnosis."
+    },
+    {
+      "rsid": "rs1529672",
+      "gene": "RARB",
+      "category": "respiratory_airway",
+      "name": "RARB lung function locus",
+      "risk_allele": "A",
+      "impact": "Common variant associated with a higher FEV1/FVC ratio",
+      "description": "In UK Biobank-based analyses and in an earlier independent consortium (Soler Artigas 2011), the A allele at this RARB variant (about 17-19%) is associated with a higher FEV1/FVC ratio, a measure of airflow. It is a population-level shift in spirometry, not a diagnosis."
+    },
+    {
+      "rsid": "rs2571445",
+      "gene": "TNS1",
+      "category": "respiratory_airway",
+      "name": "TNS1 lung function locus",
+      "risk_allele": "G",
+      "impact": "Common variant associated with higher FEV1 lung function",
+      "description": "In an early consortium study (Repapi 2010) and in several UK Biobank-based analyses, the G allele at this TNS1 variant is associated with higher FEV1, a measure of how much air you can breathe out in one second (about 0.03 to 0.04 standard deviations per allele). It is a population-level shift in spirometry, not a diagnosis."
+    },
+    {
+      "rsid": "rs1059513",
+      "gene": "STAT6",
+      "category": "allergy_atopy_mast_cell",
+      "name": "STAT6 allergic sensitization locus",
+      "risk_allele": "T",
+      "impact": "Common variant associated with modestly higher odds of allergic sensitization and allergic disease",
+      "description": "In independent European-ancestry studies (an allergic-sensitization consortium, a CHARGE IgE meta-analysis, and large allergic-disease meta-analyses) the T allele at this STAT6 variant is associated with modestly higher odds of allergic sensitization and allergic disease (odds ratio about 1.08 for disease and 1.2 to 1.3 for sensitization). T is the common allele (about 90%), so most people carry it; this does not diagnose an allergy or predict one."
+    },
+    {
+      "rsid": "rs2155219",
+      "gene": "11q13.5 (EMSY/LINC02757 region)",
+      "category": "allergy_atopy_mast_cell",
+      "name": "11q13.5 allergic disease locus",
+      "risk_allele": "T",
+      "impact": "Common variant associated with modestly higher odds of allergic disease and sensitization",
+      "description": "In independent European-ancestry studies (23andMe self-reported allergy, an allergic-sensitization consortium, and an IgE grass-sensitization study) the T allele at this 11q13.5 variant is associated with modestly higher odds of allergic disease and sensitization (odds ratio about 1.18 to 1.22 in the consortium studies). This does not diagnose an allergy or predict one. A marker 2.5 kb away (rs10160518) already sits in the connective_tissue pack."
+    },
+    {
+      "rsid": "rs12568930",
+      "gene": "1p36 (ZBTB40 region; Catalog: PPIAP34/ZBTB40)",
+      "category": "digestive_gut_microbiome",
+      "name": "1p36 inflammatory bowel disease locus",
+      "risk_allele": "T",
+      "impact": "Common variant associated with slightly higher inflammatory bowel disease odds",
+      "description": "In very large European-ancestry studies of inflammatory bowel disease the T allele at this 1p36 variant is associated with slightly higher odds of inflammatory bowel disease and ulcerative colitis (odds ratio about 1.1 to 1.14), replicated in an independent UK Biobank analysis. T is the common allele (about 80%), so most people carry it; this does not diagnose or predict the disease."
+    },
+    {
+      "rsid": "rs12720356",
+      "gene": "TYK2",
+      "category": "digestive_gut_microbiome",
+      "name": "TYK2 inflammatory bowel disease locus",
+      "risk_allele": "C",
+      "impact": "Less common variant associated with modestly higher inflammatory bowel disease odds",
+      "description": "In very large European-ancestry studies the C allele at this TYK2 variant (about 6-9%) is associated with modestly higher odds of inflammatory bowel disease and Crohn’s disease (odds ratio about 1.12 to 1.16), replicated in an independent UK Biobank analysis. The C allele is absent from East Asian reference populations. Most carriers never develop the disease; this does not diagnose or predict it."
+    },
+    {
+      "rsid": "rs3024493",
+      "gene": "IL10",
+      "category": "digestive_gut_microbiome",
+      "name": "IL10 ulcerative colitis locus",
+      "risk_allele": "A",
+      "impact": "Common variant associated with higher ulcerative colitis odds",
+      "description": "In a German case-control study and in two very large European-ancestry biobank meta-analyses, the A allele at this IL10 variant (about 16%) is associated with higher odds of ulcerative colitis (odds ratio about 1.35 in the first study). Most carriers never develop the disease; this does not diagnose or predict it. Several older IL10 candidate-gene markers already sit within 5 kb of this variant."
+    },
+    {
+      "rsid": "rs16940186",
+      "gene": "16q24.1 (Catalog: LINC01082/LINC02132)",
+      "category": "digestive_gut_microbiome",
+      "name": "16q24 ulcerative colitis locus",
+      "risk_allele": "C",
+      "impact": "Common variant associated with higher ulcerative colitis odds",
+      "description": "In a very large European-ancestry meta-analysis and in an independent Korean case-control study, the C allele at this 16q24 variant (about 16% in Europeans, 25% in East Asians) is associated with higher odds of ulcerative colitis (odds ratio about 1.56 in the Korean study). The Korean arm is small (388 cases), so this is a thin replication. Most carriers never develop the disease; this does not diagnose or predict it."
+    },
+    {
+      "rsid": "rs7134599",
+      "gene": "IFNG-AS1 region (12q15)",
+      "category": "digestive_gut_microbiome",
+      "name": "IFNG-AS1 region ulcerative colitis locus",
+      "risk_allele": "A",
+      "impact": "Common variant associated with slightly higher ulcerative colitis and inflammatory bowel disease odds",
+      "description": "In very large European-ancestry studies the A allele at this 12q15 variant (near IFNG-AS1) is associated with slightly higher odds of ulcerative colitis and inflammatory bowel disease (odds ratio about 1.1 to 1.19), replicated in a multi-biobank meta-analysis (Biobank Japan, UK Biobank, FinnGen). Most carriers never develop the disease; this does not diagnose or predict it."
+    },
+    {
+      "rsid": "rs118115924",
+      "gene": "DDN/WNT1 region (12q13.12)",
+      "category": "bone_growth_mineral_density",
+      "name": "12q13 bone mineral density locus",
+      "risk_allele": "T",
+      "impact": "Low-frequency variant associated with lower bone mineral density",
+      "description": "In independent European-ancestry studies (UK Biobank heel ultrasound and the GEFOS life-course total-body analysis) the T allele at this 12q13 variant (about 1.2% frequency) is associated with lower bone mineral density, with a large shift per allele (about 0.2 to 0.5 standard deviations). Few people carry it; it does not diagnose osteoporosis or predict fractures."
     }
   ]
 }

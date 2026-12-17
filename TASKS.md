@@ -265,8 +265,8 @@ legitimate to hold, and array content must never be inferred from a file's own m
   rs56167332 is on GSA v2/v3 only; it is kept under the user's "on a consumer array" gate but would fall
   below the nutrition dossier's three-of-four-manifest cut. rs3820282 is cross-referenced to the WNT4 row
   rs7521902 (r2 ~0.4-0.6, not independent). Re-run `scripts/backfill_allele_sets.py audit` (not run;
-  rs2277339 T, rs10799824 G and rs7731626 G sit just under the 90 percent guard). Registry rows for this
-  dossier (section 5) still to be entered. The dossier's 43 existing rows on no GSA content list and the
+  rs2277339 T, rs10799824 G and rs7731626 G sit just under the 90 percent guard). Registry entered in
+  `684c695` (141 retrievals, 41 claims; independence stays unverified: 12 of 18 pairs have a blank cohort field). The dossier's 43 existing rows on no GSA content list and the
   three UK Biobank-only testosterone rows remain proposals.
 - Next (needs approval): read Yap 2018 Supplementary Data
   for the rs10908366 sign; verify the star-allele-to-rsID mapping against PharmVar; decide

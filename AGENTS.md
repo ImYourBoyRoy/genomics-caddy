@@ -503,6 +503,16 @@ SQLite sidecars, and curated marker-pack source data.
   options off, so it was not used for evidence collection. The methods that worked were plain HTTP,
   official APIs and an ordinary browser session. Never modify WebScraperToolkit from this repository.
   Details in `research/BENCHMARK_2026-12-13.md`.
+- Promoting rows from a research dossier (lessons from the 2026-12-17 expansion): re-read every
+  promoted rsID against live GWAS Catalog V2 before editing a pack if the dossier worked from the
+  bulk release file; the partner study must be genome-wide significant (P <= 5e-8) for the stated
+  trait, not a related trait (T4 versus free T4 in pregnancy, VTE versus pulmonary embolism, eGFR
+  versus BUN all failed or needed relabelling). Compare the Catalog effect-allele frequency with
+  the Ensembl population frequency and treat a mismatch as a possible flipped allele. A gene label
+  must come from a retrieved Ensembl/VEP overlap, otherwise label the region. Do not add a row
+  that is an r2 >= 0.9 proxy of an existing row (cross-reference it instead) and note partial
+  overlap (r2 about 0.4 to 0.9) in the row text. Never leave internal coordination notes in
+  shipped copy, and keep new plain-English text free of "you will" (`layperson.test.ts`).
 
 ## Required verification
 

@@ -9237,21 +9237,12 @@
     },
     {
       "rsid": "rs12821256",
-      "gene": "KITLG (upstream enhancer)",
+      "gene": "KITLG region (12q21.32)",
       "category": "skin_hair_dermatology",
-      "name": "KITLG enhancer hair-colour association",
+      "name": "KITLG-region hair-colour association",
       "risk_allele": "C",
       "impact": "Hair-colour trait association (lighter hair); not a disease marker",
-      "description": "For KITLG enhancer hair-colour association (C), population studies in more than one independent cohort associate the C allele with lighter (blond) hair colour. It is population research, not a personal risk estimate or diagnosis."
-    },
-    {
-      "rsid": "rs12896399",
-      "gene": "SLC24A4 (upstream region)",
-      "category": "skin_hair_dermatology",
-      "name": "SLC24A4-region hair-colour association",
-      "risk_allele": "T",
-      "impact": "Hair-colour trait association (lighter hair); not a disease marker",
-      "description": "For SLC24A4-region hair-colour association (T), population studies in more than one independent cohort associate the T allele with lighter (blond) hair colour. It is population research, not a personal risk estimate or diagnosis."
+      "description": "For KITLG-region hair-colour association (C), population studies in more than one independent cohort associate the C allele with lighter (blond) hair colour. It is population research, not a personal risk estimate or diagnosis."
     },
     {
       "rsid": "rs33980500",

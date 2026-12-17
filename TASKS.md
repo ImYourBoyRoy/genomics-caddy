@@ -189,15 +189,28 @@ legitimate to hold, and array content must never be inferred from a file's own m
   (D1..Dn) and existing-row demotion proposals need user approval. Integrate one dossier at a
   time (shared files collide), each with mirrors, layperson translations, discovery catalog,
   manifest counts, tests, registry rows, then a remote build.
-- 2026-12-15 skin/hair integrated (first of the five): 11 of the 13 PROMOTE rows added to
-  `skin_hair_dermatology` (47 to 58) and to the discovery catalog (947 to 958), with layperson
-  entries and `markerPackAlleles.test.ts` cases. Gene labels and allele sets were re-checked against
-  Ensembl GRCh38 (all consistent; rs13015714 sits 40 bp from IL1RL1 but overlaps IL18R1). Held back
-  pending user decision: rs2497938 (X-linked, needs engine handling of a single male X call) and
-  rs6010620 (RTEL1 cancer/telomere pleiotropy). Not done: upgrade of the existing rs1160312 row (D2),
-  the 96 skin-cancer rsIDs (D4), rs12373124 (single GSA revision, D3). Registry rows for the
-  dossier (placeholder IDs in section 5 of the dossier, restricted to the 11 promoted rows plus the
-  held and rejected verdicts) are still to be entered.
+- 2026-12-17 skin/hair integrated (first of the five): 10 rows in `skin_hair_dermatology`
+  (47 to 57) and the discovery catalog, with layperson entries and `markerPackAlleles.test.ts`
+  cases. Held back pending user decision: rs2497938 (X-linked; the engine already scores a single
+  haploid X call as one copy per AGENTS.md, so D1 is now a judgement call on applicability, not
+  engineering) and rs6010620 (RTEL1 cancer/telomere pleiotropy). REMOVED after the registry pass:
+  rs12896399 (SLC24A4 hair colour): only the Sulem record gives a clear direction; Han 2008's own
+  allele letters contradict its frequency and the Zhang/Eriksson/Han records use scales the Catalog
+  does not orient, so there is no second verified concordant study. Revisit when Morgan/Hysi-type
+  records or the Sulem/Han papers settle the orientation. rs12821256 kept (Sulem, Morgan, Lona-Durazo
+  agree that C is the blond allele; frequencies match) but relabelled "KITLG region (12q21.32)" because
+  the "upstream enhancer" wording is literature-level and was not retrieved. Open flags: the Li 2012
+  Catalog frequencies for rs9287638 (A 0.562) and rs2073963 (G 0.530) do not match Ensembl European
+  frequencies (A 0.32, G 0.39); direction is kept because Hagenaars (UK Biobank) agrees on the same
+  letters, but check the Li paper's allele coding. Not done: upgrade of the existing rs1160312 row
+  (D2), the 96 skin-cancer rsIDs (D4), rs12373124 (single GSA revision, D3). Registry: 15 sources,
+  64 retrievals, 47 claims entered in `882e42d`.
+- 2026-12-17 neuro/sleep/pain integrated (second of the five): 7 rows (six myopia, one hearing) in
+  `pain_migraine_sensory` (31 to 38; discovery 957 to 964 after the rs12896399 removal), pack
+  description widened to name refractive error and hearing. Gene labels and allele sets rechecked
+  against Ensembl. Nothing in neuropsych or sleep passes the independence rule. Open: 29 existing-row
+  demotion proposals, Jones 2019 supplement download, late-onset Parkinson/Alzheimer disclosure
+  design, eye-disease pack placement, three marginal myopia loci, registry rows (dossier section 4).
 - Next (needs approval): read Yap 2018 Supplementary Data
   for the rs10908366 sign; verify the star-allele-to-rsID mapping against PharmVar; decide
   whether `array_validated` needs a vendor- and version-specific rule; fix the pgx pack's

@@ -3491,17 +3491,6 @@
       "direction": "trait"
     },
     {
-      "rsid": "rs12896399",
-      "simpleImpact": "T is associated with lighter hair colour in some European-ancestry cohorts.",
-      "simpleMeaning": "The T allele is associated with lighter (blond) hair colour in European-ancestry studies. This is a population trend, not a prediction of any individual's hair colour, and not a health result.",
-      "plainTitle": "T is associated with lighter hair colour in some European-ancestry cohorts.",
-      "signal": "T is associated with lighter hair colour in some European-ancestry cohorts.",
-      "whyItMatters": "Hair colour is observed directly; this marker does not predict hair loss, greying, or scalp health.",
-      "reviewAction": "If you have symptoms, compare with your history and seek clinician evaluation when appropriate.",
-      "evidenceLabel": "Hair-trait research context",
-      "direction": "trait"
-    },
-    {
       "rsid": "rs33980500",
       "simpleImpact": "T is associated with higher psoriasis and psoriatic arthritis odds in some cohorts.",
       "simpleMeaning": "The T allele has been associated with higher odds of psoriasis and psoriatic arthritis in more than one independent cohort. This is a small population-level association; it does not diagnose the condition, predict whether it will occur, or choose a treatment.",

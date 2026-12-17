@@ -2625,12 +2625,12 @@
     },
     {
       "rsid": "rs12821256",
-      "gene": "KITLG (upstream enhancer)",
-      "variant_name": "KITLG enhancer hair-colour association",
+      "gene": "KITLG region (12q21.32)",
+      "variant_name": "KITLG-region hair-colour association",
       "effect_allele": "C",
       "impact": "Hair-colour trait association (lighter hair); not a disease marker",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "The C allele at rs12821256 (upstream KITLG enhancer region) is associated with lighter, blond hair colour in European-ancestry cohorts. It is a hair-colour trait association, not a disease marker, and does not predict an individual's hair colour. The C allele is rare outside European ancestry.",
+      "interpretation": "The C allele at rs12821256 (12q21.32, KITLG region) is associated with lighter, blond hair colour in European-ancestry cohorts. It is a hair-colour trait association, not a disease marker, and does not predict an individual's hair colour. The C allele is rare outside European ancestry.",
       "do_not_claim": [
         "a personal hair-colour prediction or a forensic phenotype call",
         "hair-loss, greying, or scalp-health prediction",
@@ -2709,91 +2709,6 @@
         {
           "name": "Ensembl REST variation record (GRCh38)",
           "url": "https://rest.ensembl.org/variation/homo_sapiens/rs12821256?pops=1",
-          "accessed": "2026-12-15",
-          "evidence_type": "Variant database record with gnomAD and 1000 Genomes frequencies",
-          "conflict_of_interest": "Public database",
-          "notes": "Forward-strand alleles and population frequencies used for expected_plus_alleles."
-        }
-      ]
-    },
-    {
-      "rsid": "rs12896399",
-      "gene": "SLC24A4 (upstream region)",
-      "variant_name": "SLC24A4-region hair-colour association",
-      "effect_allele": "T",
-      "impact": "Hair-colour trait association (lighter hair); not a disease marker",
-      "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "The T allele at rs12896399 (SLC24A4 region) is associated with lighter, blond hair colour in European-ancestry cohorts (it is also associated with lighter eye colour). It is a hair-colour trait association, not a disease marker, and does not predict an individual's hair colour.",
-      "do_not_claim": [
-        "a personal hair-colour prediction or a forensic phenotype call",
-        "hair-loss, greying, or scalp-health prediction",
-        "skin-cancer or sunburn risk from this single marker",
-        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
-      ],
-      "confirm_with": [
-        "observed hair colour (the trait is directly visible)",
-        "family history and ancestry context"
-      ],
-      "effect_direction": "trait",
-      "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
-      "clinical_confirmation_required": false,
-      "variant_type": "snp",
-      "source_build": "GRCh38",
-      "expected_plus_alleles": [
-        "G",
-        "T"
-      ],
-      "allele_orientation_verified": true,
-      "orientation_source": "Ensembl GRCh38 variation record (G/A/T; gnomAD and 1000 Genomes), forward alleles with frequency >= 0.001; T is the curated effect allele per GWAS Catalog V2 records (the lighter-hair direction); dbSNP cross-check recommended at integration",
-      "clinical_semantics": {
-        "condition_label": "Hair colour (blond versus brown/black)",
-        "interpretation_class": "trait_context",
-        "clinical_state": "unknown",
-        "inheritance_model": "unknown"
-      },
-      "effect_evidence": [
-        {
-          "measure": "OR",
-          "estimate": 2.56,
-          "ci_low": 2.12,
-          "ci_high": 3.09,
-          "contrast": "per_copy",
-          "inheritance_model": "additive",
-          "phenotype": "Blond versus brown hair colour",
-          "population": "Icelandic and European (Dutch, Australian) cohorts",
-          "source_pmid": "17952075",
-          "verification_status": "unverified",
-          "estimate_allele": "T"
-        }
-      ],
-      "sources": [
-        {
-          "name": "Sulem et al. Genetic determinants of hair, eye and skin pigmentation in Europeans",
-          "url": "https://doi.org/10.1038/ng.2007.13",
-          "accessed": "2026-12-15",
-          "evidence_type": "GWAS discovery and replication (Iceland, Netherlands)",
-          "conflict_of_interest": "Peer-reviewed population association study",
-          "notes": "Blond versus brown hair, T allele (frequency 0.44), P 1e-48."
-        },
-        {
-          "name": "Han et al. A genome-wide association study identifies novel alleles associated with hair color and skin pigmentation",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2367449/",
-          "accessed": "2026-12-15",
-          "evidence_type": "Nurses' Health Study GWAS (2,287 women) and three replication studies",
-          "conflict_of_interest": "Peer-reviewed population association study",
-          "notes": "Direction read from the paper table: the G (variant) allele has a positive beta on a black-to-blonde score on which the lighter-hair HERC2 variant has a negative beta, so T is the lighter-hair allele; coding is inferred by calibration in the same table."
-        },
-        {
-          "name": "NHGRI-EBI GWAS Catalog REST API v2 (associations by rsID)",
-          "url": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations?rs_id=rs12896399",
-          "accessed": "2026-12-15",
-          "evidence_type": "Curated GWAS association records",
-          "conflict_of_interest": "Public curated database",
-          "notes": "Effect allele and direction were taken from the catalog record (beta or odds-ratio direction of the stated effect allele), not from the reported risk-allele label."
-        },
-        {
-          "name": "Ensembl REST variation record (GRCh38)",
-          "url": "https://rest.ensembl.org/variation/homo_sapiens/rs12896399?pops=1",
           "accessed": "2026-12-15",
           "evidence_type": "Variant database record with gnomAD and 1000 Genomes frequencies",
           "conflict_of_interest": "Public database",

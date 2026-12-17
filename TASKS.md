@@ -248,6 +248,26 @@ legitimate to hold, and array content must never be inferred from a file's own m
   The eligibility audit now also lists the three tier C IBD rows (rs12568930, rs16940186, rs7134599)
   under `directional_claim_on_tier3`, consistent with existing `C_replicated_low_effect_marker` cancer
   rows; review if tier C rows should carry a direction.
+- 2026-12-17 hormone/immune/thyroid verified and integrated (fifth of the five): live V2 re-read plus
+  Ensembl gene/allele and LD check (`docs/superpowers/specs/2026-12-17-hormone-immune-thyroid-verification.md`:
+  12 confirmed, 5 label/pair fixes, 1 downgrade; 19 V2 calls all HTTP 200; no paper read because Europe
+  PMC returned 500/503). 13 rows added (hormones_reproductive 5, immune_autoimmune_general 4,
+  thyroid_autoimmune 4; discovery 1025 to 1038): rs7759938, rs10453225, rs1400974, rs2277339, rs3820282,
+  rs56167332, rs7731626, rs2431697, rs7097397, rs10748781, rs13015993, rs3813582, rs7955258. Fixes applied:
+  rs1400974 relabelled intergenic PLCL1 region, rs2277339 and rs10748781 re-cited to their qualifying
+  pairs, rs7731626 moved to the RA-specific Verma accession and "mainly seropositive" removed. NOT added
+  (decisions yours): rs13059321 (thyroxine pair is T4 vs free T4 in pregnancy, gate fails, research-only),
+  rs3764147 (already in the digestive pack; the internal "keep it in one pack only" sentence was removed
+  from its shipped text and discovery description), rs10799824 (r2 = 1.00 proxy of the existing
+  rs10917469, which is on no array; skip it or adopt it as the array-measurable stand-in), rs3184504
+  (SH2B3 R262W; r2 0.95 to 1.00 with the kidney row rs653178 and strongly pleiotropic), rs7705526
+  (542 bp from existing TERT rs2736100, r2 0.4 to 0.9 depending on ancestry; recommended hold).
+  rs56167332 is on GSA v2/v3 only; it is kept under the user's "on a consumer array" gate but would fall
+  below the nutrition dossier's three-of-four-manifest cut. rs3820282 is cross-referenced to the WNT4 row
+  rs7521902 (r2 ~0.4-0.6, not independent). Re-run `scripts/backfill_allele_sets.py audit` (not run;
+  rs2277339 T, rs10799824 G and rs7731626 G sit just under the 90 percent guard). Registry rows for this
+  dossier (section 5) still to be entered. The dossier's 43 existing rows on no GSA content list and the
+  three UK Biobank-only testosterone rows remain proposals.
 - Next (needs approval): read Yap 2018 Supplementary Data
   for the rs10908366 sign; verify the star-allele-to-rsID mapping against PharmVar; decide
   whether `array_validated` needs a vendor- and version-specific rule; fix the pgx pack's

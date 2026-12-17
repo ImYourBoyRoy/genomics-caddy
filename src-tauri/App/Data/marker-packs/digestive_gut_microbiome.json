@@ -2048,7 +2048,7 @@
       "effect_allele": "G",
       "impact": "Common variant associated with modestly higher Crohn’s disease odds",
       "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "In European-ancestry studies and an independent Korean cohort, the G allele at this LACC1 variant is associated with modestly higher odds of Crohn’s disease (odds ratio about 1.15 to 1.25). Most people with the allele never develop the disease; this does not diagnose or predict it. The hormone-immune expansion dossier proposes the same marker for immune_autoimmune_general; keep it in one pack only.",
+      "interpretation": "In European-ancestry studies and an independent Korean cohort, the G allele at this LACC1 variant is associated with modestly higher odds of Crohn’s disease (odds ratio about 1.15 to 1.25). Most people with the allele never develop the disease; this does not diagnose or predict it.",
       "clinical_semantics": {
         "interpretation_class": "susceptibility_context",
         "inheritance_model": "unknown",

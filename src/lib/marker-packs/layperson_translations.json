@@ -4281,6 +4281,149 @@
       "reviewAction": "Compare this signal with the relevant measurements and health history.",
       "evidenceLabel": "Research context",
       "direction": "trait"
+    },
+    {
+      "rsid": "rs3820282",
+      "simpleImpact": "Common variant linked to slightly higher odds of uterine fibroids.",
+      "simpleMeaning": "The T allele is linked to slightly higher odds of uterine fibroids in large studies. It does not mean you have fibroids or will develop symptoms.",
+      "plainTitle": "Uterine-fibroid locus (WNT4)",
+      "signal": "Small increase in population odds of fibroids.",
+      "whyItMatters": "Only an exam or imaging shows whether fibroids are present.",
+      "direction": "risk",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Discuss heavy bleeding, pain or pressure symptoms with a clinician; this result does not need action by itself."
+    },
+    {
+      "rsid": "rs10453225",
+      "simpleImpact": "Common variant linked to a slightly higher age-at-first-period trait value (a later first period).",
+      "simpleMeaning": "The G allele is linked to a slightly higher age-at-first-period trait value (a later first period) in large studies. It does not tell you when yours happened, whether puberty was early or late, or anything about fertility.",
+      "plainTitle": "Age-at-first-period locus (LINC01505)",
+      "signal": "Small shift in the average age at first period.",
+      "whyItMatters": "Age at first period is shaped by nutrition, health and many genes; DNA cannot tell you when it occurred.",
+      "direction": "trait",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with your own history; a clinician can review puberty timing if there is a concern."
+    },
+    {
+      "rsid": "rs1400974",
+      "simpleImpact": "Common variant linked to a slightly higher age-at-first-period trait value (a later first period).",
+      "simpleMeaning": "The A allele is linked to a slightly higher age-at-first-period trait value (a later first period) in large studies. It does not tell you when yours happened, whether puberty was early or late, or anything about fertility.",
+      "plainTitle": "Age-at-first-period locus (PLCL1 region (intergenic, about 201 kb from PLCL1))",
+      "signal": "Small shift in the average age at first period.",
+      "whyItMatters": "Age at first period is shaped by nutrition, health and many genes; DNA cannot tell you when it occurred.",
+      "direction": "trait",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with your own history; a clinician can review puberty timing if there is a concern."
+    },
+    {
+      "rsid": "rs7759938",
+      "simpleImpact": "Common variant linked to a slightly higher age-at-first-period trait value (a later first period).",
+      "simpleMeaning": "The C allele is linked to a slightly higher age-at-first-period trait value (a later first period) in large studies. It does not tell you when yours happened, whether puberty was early or late, or anything about fertility.",
+      "plainTitle": "Age-at-first-period locus (LIN28B-AS1)",
+      "signal": "Small shift in the average age at first period.",
+      "whyItMatters": "Age at first period is shaped by nutrition, health and many genes; DNA cannot tell you when it occurred.",
+      "direction": "trait",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with your own history; a clinician can review puberty timing if there is a concern."
+    },
+    {
+      "rsid": "rs2277339",
+      "simpleImpact": "Common variant linked to a slightly higher age-at-natural-menopause trait value (later menopause).",
+      "simpleMeaning": "The T allele is linked to a slightly higher age-at-natural-menopause trait value (later menopause) in large studies. It does not predict when a particular person will reach menopause or tell you about fertility.",
+      "plainTitle": "Age-at-menopause locus (HSD17B6, PRIM1)",
+      "signal": "Small shift in the average age at natural menopause.",
+      "whyItMatters": "Menopause timing depends on many genes and life factors; DNA cannot tell you when it will happen.",
+      "direction": "trait",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with your own menstrual history; talk to a clinician about symptoms or concerns."
+    },
+    {
+      "rsid": "rs56167332",
+      "simpleImpact": "Common variant linked to slightly higher odds of Crohn disease.",
+      "simpleMeaning": "The A allele is linked to slightly higher odds of Crohn disease in large studies. It does not mean you have or will develop it.",
+      "plainTitle": "Crohn disease locus (IL12B-AS1)",
+      "signal": "Small increase in population odds of Crohn disease.",
+      "whyItMatters": "Only symptoms, stool tests, endoscopy and clinical assessment show Crohn disease.",
+      "direction": "risk",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Discuss persistent bowel symptoms with a clinician; this result does not need action by itself."
+    },
+    {
+      "rsid": "rs7731626",
+      "simpleImpact": "Common variant linked to slightly higher odds of rheumatoid arthritis.",
+      "simpleMeaning": "The G allele is linked to slightly higher odds of rheumatoid arthritis (mainly the antibody-positive form) in large studies. It does not mean you have or will develop it.",
+      "plainTitle": "Rheumatoid arthritis locus (ANKRD55)",
+      "signal": "Small increase in population odds of rheumatoid arthritis.",
+      "whyItMatters": "Only symptoms, antibody tests and clinical assessment show arthritis.",
+      "direction": "risk",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Discuss persistent joint pain or swelling with a clinician; this result does not need action by itself."
+    },
+    {
+      "rsid": "rs2431697",
+      "simpleImpact": "Common variant linked to slightly higher odds of lupus.",
+      "simpleMeaning": "The T allele is linked to slightly higher odds of systemic lupus erythematosus in large studies. It does not mean you have or will develop lupus.",
+      "plainTitle": "Lupus (SLE) locus (MIR3142HG)",
+      "signal": "Small increase in population odds of lupus.",
+      "whyItMatters": "Only symptoms, antibody tests and clinical assessment show lupus.",
+      "direction": "risk",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Discuss persistent unexplained symptoms with a clinician; this result does not need action by itself."
+    },
+    {
+      "rsid": "rs7097397",
+      "simpleImpact": "Common variant linked to slightly higher odds of lupus.",
+      "simpleMeaning": "The G allele is linked to slightly higher odds of systemic lupus erythematosus in large studies. It does not mean you have or will develop lupus.",
+      "plainTitle": "Lupus (SLE) locus (WDFY4)",
+      "signal": "Small increase in population odds of lupus.",
+      "whyItMatters": "Only symptoms, antibody tests and clinical assessment show lupus.",
+      "direction": "risk",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Discuss persistent unexplained symptoms with a clinician; this result does not need action by itself."
+    },
+    {
+      "rsid": "rs10748781",
+      "simpleImpact": "Common variant linked to slightly higher TSH levels.",
+      "simpleMeaning": "The C allele is linked to a slightly higher blood TSH level in large studies. It does not tell you your TSH or whether your thyroid works normally.",
+      "plainTitle": "TSH level locus (LINC01475)",
+      "signal": "Small increase in measured TSH.",
+      "whyItMatters": "A blood test, not DNA, shows your actual TSH and thyroid function.",
+      "direction": "trait",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with measured TSH and free T4 and any symptoms."
+    },
+    {
+      "rsid": "rs13015993",
+      "simpleImpact": "Common variant linked to slightly higher TSH levels.",
+      "simpleMeaning": "The A allele is linked to a slightly higher blood TSH level in large studies. It does not tell you your TSH or whether your thyroid works normally.",
+      "plainTitle": "TSH level locus (TESHL)",
+      "signal": "Small increase in measured TSH.",
+      "whyItMatters": "A blood test, not DNA, shows your actual TSH and thyroid function.",
+      "direction": "trait",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with measured TSH and free T4 and any symptoms."
+    },
+    {
+      "rsid": "rs3813582",
+      "simpleImpact": "Common variant linked to slightly higher TSH levels.",
+      "simpleMeaning": "The T allele is linked to a slightly higher blood TSH level in large studies. It does not tell you your TSH or whether your thyroid works normally.",
+      "plainTitle": "TSH level locus (LINC01229, MAFTRR)",
+      "signal": "Small increase in measured TSH.",
+      "whyItMatters": "A blood test, not DNA, shows your actual TSH and thyroid function.",
+      "direction": "trait",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with measured TSH and free T4 and any symptoms."
+    },
+    {
+      "rsid": "rs7955258",
+      "simpleImpact": "Common variant linked to slightly higher TSH levels.",
+      "simpleMeaning": "The G allele is linked to a slightly higher blood TSH level in large studies. It does not tell you your TSH or whether your thyroid works normally.",
+      "plainTitle": "TSH level locus (B4GALNT3)",
+      "signal": "Small increase in measured TSH.",
+      "whyItMatters": "A blood test, not DNA, shows your actual TSH and thyroid function.",
+      "direction": "trait",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Compare this signal with measured TSH and free T4 and any symptoms."
     }
   ],
   "translation_groups": [

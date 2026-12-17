@@ -2735,6 +2735,417 @@
           "notes": "Recent review of genetic architecture affecting TSH, FT4, deiodination and thyroid physiology."
         }
       ]
+    },
+    {
+      "rsid": "rs10748781",
+      "gene": "LINC01475",
+      "variant_name": "LINC01475 region variant (TSH level)",
+      "effect_allele": "C",
+      "impact": "Common variant; the C allele is associated with a higher blood TSH (thyroid-stimulating hormone) level in population studies",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In population studies of people not selected for thyroid disease, the C allele at this LINC01475-region variant is associated with a slightly higher blood TSH level. The effect is small and does not diagnose thyroid disease, give your TSH, or indicate any need for thyroid medicine.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "a thyroid diagnosis or thyroid function",
+        "a TSH level",
+        "a reason to start, stop or change thyroid medicine"
+      ],
+      "confirm_with": [
+        "TSH with free T4 blood tests, interpreted by a clinician"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "TSH changes with thyroid disease, medicines, biotin supplements, illness, pregnancy and time of day; this common variant moves the typical level only slightly.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation record rs10748781 (dbSNP import; GRCh38 10:99523573) forward alleles with global frequency >= 0.001 (A/C; gnomADg:ALL); C is the curated effect allele: it is the allele associated with higher blood TSH (thyroid-stimulating hormone) level in every eligible concordant GWAS Catalog V2 record (records from Jee 2025 (Korean) and Rand 2025 (European) qualify as independent (Williams 2023 belongs to the same European family as Rand; a Liu 2026 record for TSH in pregnancy at P 5E-7 is not counted), no discordant record in the screened trait set; cited PMIDs 41238958, 37872160, 40436827); records that name the opposite-strand letter were mapped by complement. Non-palindromic site, so the strand is unambiguous.",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.059,
+          "ci_low": 0.055,
+          "ci_high": 0.063,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Thyroid stimulating hormone levels (effect size on the Catalog's unspecified 'unit' scale; scale not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "482,873 European ancestry individuals",
+          "source_pmid": "41238958",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "beta",
+          "estimate": 0.0524,
+          "ci_low": 0.047,
+          "ci_high": 0.058,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Thyroid stimulating hormone levels (effect size on the Catalog's unspecified 'unit' scale; scale not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "247,107 European ancestry individuals",
+          "source_pmid": "37872160",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "beta",
+          "estimate": 0.0673,
+          "ci_low": 0.059,
+          "ci_high": 0.076,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Thyroid-stimulating hormone levels (effect size on the Catalog's unspecified 'unit' scale; scale not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "153,950 Korean ancestry individuals",
+          "source_pmid": "40436827",
+          "verification_status": "unverified"
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHGRI-EBI GWAS Catalog",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs10748781",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS Catalog",
+          "conflict_of_interest": "Public academic/NIH-EBI resource",
+          "notes": "Variant-scoped Catalog page for rs10748781; the associations used here were pulled through the Catalog REST API v2 and checked for effect-allele direction. Catalog associations are population evidence, not an individual risk estimate."
+        },
+        {
+          "name": "Rand SA et al. 2025 genome-wide association study of Thyroid stimulating hormone levels (PMID 41238958; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41238958/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST90572789: 482,873 European ancestry individuals; C is the higher allele in this record (reported letter A)."
+        },
+        {
+          "name": "Williams AT et al. 2023 genome-wide association study of Thyroid stimulating hormone levels (PMID 37872160; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37872160/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST90296333: 247,107 European ancestry individuals; C is the higher allele in this record (reported letter A)."
+        },
+        {
+          "name": "Jee YH et al. 2025 genome-wide association study of Thyroid-stimulating hormone levels (PMID 40436827; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40436827/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST90662868: 153,950 Korean ancestry individuals; C is the higher allele in this record (reported letter C)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs13015993",
+      "gene": "TESHL",
+      "variant_name": "TESHL region variant (TSH level)",
+      "effect_allele": "A",
+      "impact": "Common variant; the A allele is associated with a higher blood TSH (thyroid-stimulating hormone) level in population studies",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In population studies of people not selected for thyroid disease, the A allele at this TESHL-region variant is associated with a slightly higher blood TSH level. The effect is small and does not diagnose thyroid disease, give your TSH, or indicate any need for thyroid medicine.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "a thyroid diagnosis or thyroid function",
+        "a TSH level",
+        "a reason to start, stop or change thyroid medicine"
+      ],
+      "confirm_with": [
+        "TSH with free T4 blood tests, interpreted by a clinician"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "TSH changes with thyroid disease, medicines, biotin supplements, illness, pregnancy and time of day; this common variant moves the typical level only slightly.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation record rs13015993 (dbSNP import; GRCh38 2:216760800) forward alleles with global frequency >= 0.001 (A/G; gnomADg:ALL); A is the curated effect allele: it is the allele associated with higher blood TSH (thyroid-stimulating hormone) level in every eligible concordant GWAS Catalog V2 record (2 records from 2 publications, no discordant record in the screened trait set; cited PMIDs 39414775, 23408906); records that name the opposite-strand letter were mapped by complement. Non-palindromic site, so the strand is unambiguous.",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.089,
+          "ci_low": 0.073,
+          "ci_high": 0.105,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Thyroid stimulating hormone levels (effect size on the Catalog's unspecified 'unit' scale; scale not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "38,000 South Asian ancestry individuals",
+          "source_pmid": "39414775",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "beta",
+          "estimate": 0.095,
+          "ci_low": 0.066,
+          "ci_high": 0.124,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Thyroid hormone levels (effect size on the Catalog's unspecified 'unit' scale; scale not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "up to 14,459 European ancestry females, up to 10,936 European ancestry males, up to 433 Old Order Amish females, up to 592 Old Order Amish males",
+          "source_pmid": "23408906",
+          "verification_status": "unverified"
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHGRI-EBI GWAS Catalog",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs13015993",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS Catalog",
+          "conflict_of_interest": "Public academic/NIH-EBI resource",
+          "notes": "Variant-scoped Catalog page for rs13015993; the associations used here were pulled through the Catalog REST API v2 and checked for effect-allele direction. Catalog associations are population evidence, not an individual risk estimate."
+        },
+        {
+          "name": "Jacobs BM et al. 2024 genome-wide association study of Thyroid stimulating hormone levels (PMID 39414775; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39414775/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST90448634: 38,000 South Asian ancestry individuals; A is the higher allele in this record (reported letter G)."
+        },
+        {
+          "name": "Porcu E et al. 2013 genome-wide association study of Thyroid hormone levels (PMID 23408906; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23408906/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST001856: up to 14,459 European ancestry females, up to 10,936 European ancestry males, up to 433 Old Order Amish female; A is the higher allele in this record (reported letter A)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs3813582",
+      "gene": "LINC01229, MAFTRR",
+      "variant_name": "LINC01229, MAFTRR region variant (TSH level)",
+      "effect_allele": "T",
+      "impact": "Common variant; the T allele is associated with a higher blood TSH (thyroid-stimulating hormone) level in population studies",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In population studies of people not selected for thyroid disease, the T allele at this LINC01229, MAFTRR-region variant is associated with a slightly higher blood TSH level. The effect is small and does not diagnose thyroid disease, give your TSH, or indicate any need for thyroid medicine.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "a thyroid diagnosis or thyroid function",
+        "a TSH level",
+        "a reason to start, stop or change thyroid medicine"
+      ],
+      "confirm_with": [
+        "TSH with free T4 blood tests, interpreted by a clinician"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "TSH changes with thyroid disease, medicines, biotin supplements, illness, pregnancy and time of day; this common variant moves the typical level only slightly.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation record rs3813582 (dbSNP import; GRCh38 16:79715456) forward alleles with global frequency >= 0.001 (C/T; gnomADg:ALL); T is the curated effect allele: it is the allele associated with higher blood TSH (thyroid-stimulating hormone) level in every eligible concordant GWAS Catalog V2 record (2 records from 2 publications, no discordant record in the screened trait set; cited PMIDs 40436827, 23408906); records that name the opposite-strand letter were mapped by complement. Non-palindromic site, so the strand is unambiguous.",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.1264,
+          "ci_low": 0.12,
+          "ci_high": 0.14,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Thyroid-stimulating hormone levels (effect size on the Catalog's unspecified 'unit' scale; scale not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "153,950 Korean ancestry individuals",
+          "source_pmid": "40436827",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "beta",
+          "estimate": 0.115,
+          "ci_low": 0.088,
+          "ci_high": 0.142,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Thyroid hormone levels (effect size on the Catalog's unspecified 'unit' scale; scale not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "up to 14,459 European ancestry females, up to 10,936 European ancestry males, up to 433 Old Order Amish females, up to 592 Old Order Amish males",
+          "source_pmid": "23408906",
+          "verification_status": "unverified"
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHGRI-EBI GWAS Catalog",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs3813582",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS Catalog",
+          "conflict_of_interest": "Public academic/NIH-EBI resource",
+          "notes": "Variant-scoped Catalog page for rs3813582; the associations used here were pulled through the Catalog REST API v2 and checked for effect-allele direction. Catalog associations are population evidence, not an individual risk estimate."
+        },
+        {
+          "name": "Jee YH et al. 2025 genome-wide association study of Thyroid-stimulating hormone levels (PMID 40436827; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40436827/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST90662868: 153,950 Korean ancestry individuals; T is the higher allele in this record (reported letter C)."
+        },
+        {
+          "name": "Porcu E et al. 2013 genome-wide association study of Thyroid hormone levels (PMID 23408906; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23408906/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST001856: up to 14,459 European ancestry females, up to 10,936 European ancestry males, up to 433 Old Order Amish female; T is the higher allele in this record (reported letter T)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs7955258",
+      "gene": "B4GALNT3",
+      "variant_name": "B4GALNT3 region variant (TSH level)",
+      "effect_allele": "G",
+      "impact": "Common variant; the G allele is associated with a higher blood TSH (thyroid-stimulating hormone) level in population studies",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In population studies of people not selected for thyroid disease, the G allele at this B4GALNT3-region variant is associated with a slightly higher blood TSH level. The effect is small and does not diagnose thyroid disease, give your TSH, or indicate any need for thyroid medicine.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "a thyroid diagnosis or thyroid function",
+        "a TSH level",
+        "a reason to start, stop or change thyroid medicine"
+      ],
+      "confirm_with": [
+        "TSH with free T4 blood tests, interpreted by a clinician"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "TSH changes with thyroid disease, medicines, biotin supplements, illness, pregnancy and time of day; this common variant moves the typical level only slightly.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation record rs7955258 (dbSNP import; GRCh38 12:461781) forward alleles with global frequency >= 0.001 (A/G; gnomADg:ALL); G is the curated effect allele: it is the allele associated with higher blood TSH (thyroid-stimulating hormone) level in every eligible concordant GWAS Catalog V2 record (4 records from 4 publications, no discordant record in the screened trait set; cited PMIDs 39414775, 41238958, 37872160, 40436827); records that name the opposite-strand letter were mapped by complement. Non-palindromic site, so the strand is unambiguous.",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.069,
+          "ci_low": 0.055,
+          "ci_high": 0.083,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Thyroid stimulating hormone levels (effect size on the Catalog's unspecified 'unit' scale; scale not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "38,000 South Asian ancestry individuals",
+          "source_pmid": "39414775",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "beta",
+          "estimate": 0.041,
+          "ci_low": 0.037,
+          "ci_high": 0.045,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Thyroid stimulating hormone levels (effect size on the Catalog's unspecified 'unit' scale; scale not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "482,873 European ancestry individuals",
+          "source_pmid": "41238958",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "beta",
+          "estimate": 0.0477,
+          "ci_low": 0.043,
+          "ci_high": 0.053,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Thyroid stimulating hormone levels (effect size on the Catalog's unspecified 'unit' scale; scale not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "247,107 European ancestry individuals",
+          "source_pmid": "37872160",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "beta",
+          "estimate": 0.0505,
+          "ci_low": 0.043,
+          "ci_high": 0.058,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Thyroid-stimulating hormone levels (effect size on the Catalog's unspecified 'unit' scale; scale not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "153,950 Korean ancestry individuals",
+          "source_pmid": "40436827",
+          "verification_status": "unverified"
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHGRI-EBI GWAS Catalog",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs7955258",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS Catalog",
+          "conflict_of_interest": "Public academic/NIH-EBI resource",
+          "notes": "Variant-scoped Catalog page for rs7955258; the associations used here were pulled through the Catalog REST API v2 and checked for effect-allele direction. Catalog associations are population evidence, not an individual risk estimate."
+        },
+        {
+          "name": "Jacobs BM et al. 2024 genome-wide association study of Thyroid stimulating hormone levels (PMID 39414775; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39414775/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST90448634: 38,000 South Asian ancestry individuals; G is the higher allele in this record (reported letter G)."
+        },
+        {
+          "name": "Rand SA et al. 2025 genome-wide association study of Thyroid stimulating hormone levels (PMID 41238958; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41238958/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST90572789: 482,873 European ancestry individuals; G is the higher allele in this record (reported letter G)."
+        },
+        {
+          "name": "Williams AT et al. 2023 genome-wide association study of Thyroid stimulating hormone levels (PMID 37872160; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37872160/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST90296333: 247,107 European ancestry individuals; G is the higher allele in this record (reported letter A)."
+        },
+        {
+          "name": "Jee YH et al. 2025 genome-wide association study of Thyroid-stimulating hormone levels (PMID 40436827; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40436827/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST90662868: 153,950 Korean ancestry individuals; G is the higher allele in this record (reported letter G)."
+        }
+      ]
     }
   ]
 }

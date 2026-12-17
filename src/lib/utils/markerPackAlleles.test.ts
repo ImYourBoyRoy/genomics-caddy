@@ -153,6 +153,20 @@ describe('corrected effect alleles', () => {
     ['rs17477177', 'C', 'CCDC71L C is the curated effect allele'],
     ['rs1471633', 'T', 'PDZK1 T is the curated effect allele'],
     ['rs9895661', 'T', 'BCAS3 T is the curated effect allele'],
+    // 2026-12-17 hormone/immune/thyroid expansion (docs/superpowers/specs/2026-12-15-expansion-hormone-immune-thyroid.md; verification 2026-12-17-hormone-immune-thyroid-verification.md)
+    ['rs3820282', 'T', 'WNT4 T is the curated effect allele'],
+    ['rs10453225', 'G', 'LINC01505 G is the curated effect allele'],
+    ['rs1400974', 'A', 'PLCL1 region A is the curated effect allele'],
+    ['rs7759938', 'C', 'LIN28B-AS1 C is the curated effect allele'],
+    ['rs2277339', 'T', 'HSD17B6 T is the curated effect allele'],
+    ['rs56167332', 'A', 'IL12B-AS1 A is the curated effect allele'],
+    ['rs7731626', 'G', 'ANKRD55 G is the curated effect allele'],
+    ['rs2431697', 'T', 'MIR3142HG T is the curated effect allele'],
+    ['rs7097397', 'G', 'WDFY4 G is the curated effect allele'],
+    ['rs10748781', 'C', 'LINC01475 C is the curated effect allele'],
+    ['rs13015993', 'A', 'TESHL A is the curated effect allele'],
+    ['rs3813582', 'T', 'LINC01229 T is the curated effect allele'],
+    ['rs7955258', 'G', 'B4GALNT3 G is the curated effect allele'],
   ];
   it.each(expected)('%s counts forward allele %s (%s)', (rsid, allele) => {
     const entries = entriesFor(rsid);

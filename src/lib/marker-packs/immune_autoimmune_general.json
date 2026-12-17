@@ -1906,6 +1906,390 @@
           "notes": "Supports an epidemiologic EBV-MS connection; neither EBV nor MS status is determined from common host SNPs."
         }
       ]
+    },
+    {
+      "rsid": "rs56167332",
+      "gene": "IL12B-AS1",
+      "variant_name": "IL12B-AS1 / IL12B region variant (Crohn disease)",
+      "effect_allele": "A",
+      "impact": "Common variant associated with higher odds of Crohn disease in population studies",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In genome-wide case-control studies the A allele at this IL12B-AS1 / IL12B-region variant is associated with modestly higher odds of Crohn disease. The evidence is specific to Crohn disease (not ulcerative colitis or other bowel conditions); it is not a diagnosis or a personal risk estimate.",
+      "do_not_claim": [
+        "a Crohn disease or inflammatory bowel disease diagnosis",
+        "ulcerative colitis or other bowel conditions",
+        "a treatment decision"
+      ],
+      "confirm_with": [
+        "symptom review, fecal calprotectin, endoscopy and gastroenterology assessment if there are persistent bowel symptoms"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "NOD2 and many other genes, smoking, the gut microbiome and diet matter; one variant changes the odds only slightly.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation record rs56167332 (dbSNP import; GRCh38 5:159400761) forward alleles with global frequency >= 0.001 (A/C; gnomADg:ALL); A is the curated effect allele: it is the allele associated with higher odds of Crohn disease in every eligible concordant GWAS Catalog V2 record (3 records from 3 publications, no discordant record in the screened trait set; cited PMIDs 37523193, 26192919, 35512355); records that name the opposite-strand letter were mapped by complement. Non-palindromic site, so the strand is unambiguous.",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.3,
+          "ci_low": 1.2,
+          "ci_high": 1.41,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Crohn's disease",
+          "comparison": "Copies of the other allele",
+          "population": "2,523 Korean ancestry cases, 76,598 Korean ancestry controls",
+          "source_pmid": "37523193",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "OR",
+          "estimate": 1.186,
+          "ci_low": 1.16,
+          "ci_high": 1.21,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Crohn's disease",
+          "comparison": "Copies of the other allele",
+          "population": "5,956 European ancestry cases, 14,927 European ancestry controls",
+          "source_pmid": "26192919",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "OR",
+          "estimate": 1.32,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Crohn's disease",
+          "comparison": "Copies of the other allele",
+          "population": "1,621 Korean ancestry cases, 4,419 Korean ancestry controls",
+          "source_pmid": "35512355",
+          "verification_status": "unverified"
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHGRI-EBI GWAS Catalog",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs56167332",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS Catalog",
+          "conflict_of_interest": "Public academic/NIH-EBI resource",
+          "notes": "Variant-scoped Catalog page for rs56167332; the associations used here were pulled through the Catalog REST API v2 and checked for effect-allele direction. Catalog associations are population evidence, not an individual risk estimate."
+        },
+        {
+          "name": "Kim K et al. 2023 genome-wide association study of Crohn's disease (PMID 37523193; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37523193/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST90319897: 2,523 Korean ancestry cases, 76,598 Korean ancestry controls; A is the risk-raising allele in this record (reported letter A)."
+        },
+        {
+          "name": "Liu JZ et al. 2015 genome-wide association study of Crohn's disease (PMID 26192919; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26192919/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST003044: 5,956 European ancestry cases, 14,927 European ancestry controls; A is the risk-raising allele in this record (reported letter A)."
+        },
+        {
+          "name": "Jung S et al. 2022 genome-wide association study of Crohn's disease (PMID 35512355; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35512355/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST90103738: 1,621 Korean ancestry cases, 4,419 Korean ancestry controls; A is the risk-raising allele in this record (reported letter A)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs7731626",
+      "gene": "ANKRD55",
+      "variant_name": "ANKRD55 region variant (rheumatoid arthritis)",
+      "effect_allele": "G",
+      "impact": "Common variant associated with higher odds of rheumatoid arthritis in population studies",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In genome-wide case-control studies the G allele at this ANKRD55-region variant is associated with modestly higher odds of rheumatoid arthritis. The cited records are not resolved by antibody subtype, so whether the association holds for seropositive or seronegative disease is not established here. It is not a diagnosis or a personal risk estimate.",
+      "do_not_claim": [
+        "a rheumatoid arthritis diagnosis",
+        "risk of seronegative arthritis (not established by these studies)",
+        "a treatment decision",
+        "HLA-DRB1 status"
+      ],
+      "confirm_with": [
+        "rheumatoid factor, anti-CCP antibodies, CRP/ESR and a rheumatology assessment if there are joint symptoms"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "HLA-DRB1 (not typed here), smoking and other exposures matter more; one variant changes the odds only slightly and cannot show whether arthritis is present.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation record rs7731626 (dbSNP import; GRCh38 5:56148856) forward alleles with global frequency >= 0.001 (A/G; gnomADg:ALL); G is the curated effect allele: it is the allele associated with higher odds of rheumatoid arthritis in every eligible concordant GWAS Catalog V2 record (5 records from 3 publications, no discordant record in the screened trait set; cited PMIDs 39024449, 36333501, 37002690); records that name the opposite-strand letter were mapped by complement. Non-palindromic site, so the strand is unambiguous.",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.12,
+          "ci_low": 1.068,
+          "ci_high": 1.123,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Rheumatoid arthritis (PheCode 714.1, GCST90476230; odds ratio converted from the Catalog beta 0.113, assuming a log-odds scale; not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "13,760 European ancestry cases, 429,528 European ancestry controls",
+          "source_pmid": "39024449",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "OR",
+          "estimate": 1.257,
+          "ci_low": 1.179,
+          "ci_high": 1.34,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Rheumatoid arthritis",
+          "comparison": "Copies of the other allele",
+          "population": "11,025 East Asian ancestry cases, 162,608 East Asian ancestry controls",
+          "source_pmid": "36333501",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "OR",
+          "estimate": 1.111,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Rheumatoid arthritis",
+          "comparison": "Copies of the other allele",
+          "population": "6,729 European ancestry cases, 370,142 European ancestry controls",
+          "source_pmid": "37002690",
+          "verification_status": "unverified"
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHGRI-EBI GWAS Catalog",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs7731626",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS Catalog",
+          "conflict_of_interest": "Public academic/NIH-EBI resource",
+          "notes": "Variant-scoped Catalog page for rs7731626; the associations used here were pulled through the Catalog REST API v2 and checked for effect-allele direction. Catalog associations are population evidence, not an individual risk estimate."
+        },
+        {
+          "name": "Verma A et al. 2024 genome-wide association study of Rheumatoid arthritis and other inflammatory (PheCode 714) (PMID 39024449; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39024449/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST90476228: 13,760 European ancestry cases, 429,528 European ancestry controls; G is the risk-raising allele in this record (reported letter G)."
+        },
+        {
+          "name": "Ishigaki K et al. 2022 genome-wide association study of Rheumatoid arthritis (PMID 36333501; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36333501/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST90132224: 11,025 East Asian ancestry cases, 162,608 East Asian ancestry controls; G is the risk-raising allele in this record (reported letter A)."
+        },
+        {
+          "name": "Zeng Y et al. 2023 genome-wide association study of Rheumatoid arthritis (PMID 37002690; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37002690/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST90454274: 6,729 European ancestry cases, 370,142 European ancestry controls; G is the risk-raising allele in this record (reported letter A)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs2431697",
+      "gene": "MIR3142HG",
+      "variant_name": "MIR3142HG region variant (systemic lupus erythematosus)",
+      "effect_allele": "T",
+      "impact": "Common variant associated with higher odds of systemic lupus erythematosus in population studies",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In genome-wide case-control studies the T allele at this MIR3142HG-region variant is associated with modestly higher odds of systemic lupus erythematosus (SLE). It is not a diagnosis or a personal risk estimate, and does not apply to other autoimmune diseases.",
+      "do_not_claim": [
+        "a lupus diagnosis",
+        "other autoimmune conditions",
+        "a treatment decision"
+      ],
+      "confirm_with": [
+        "ANA, anti-dsDNA, complement and a clinical assessment if lupus is suspected"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Lupus depends on many genes (including HLA, not typed here), sex hormones, infections, sunlight and medicines; one variant changes the odds only slightly.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation record rs2431697 (dbSNP import; GRCh38 5:160452971) forward alleles with global frequency >= 0.001 (C/T; gnomADg:ALL); T is the curated effect allele: it is the allele associated with higher odds of systemic lupus erythematosus in every eligible concordant GWAS Catalog V2 record (2 records from 2 publications, no discordant record in the screened trait set; cited PMIDs 33272962, 26502338); records that name the opposite-strand letter were mapped by complement. Non-palindromic site, so the strand is unambiguous.",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.241,
+          "ci_low": 1.2,
+          "ci_high": 1.28,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Systemic lupus erythematosus",
+          "comparison": "Copies of the other allele",
+          "population": "13,377 East Asian ancestry cases, 194,993 East Asian ancestry controls",
+          "source_pmid": "33272962",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "OR",
+          "estimate": 1.26,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Systemic lupus erythematosus",
+          "comparison": "Copies of the other allele",
+          "population": "5,201 European ancestry cases, 9,066 European ancestry controls",
+          "source_pmid": "26502338",
+          "verification_status": "unverified"
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHGRI-EBI GWAS Catalog",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2431697",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS Catalog",
+          "conflict_of_interest": "Public academic/NIH-EBI resource",
+          "notes": "Variant-scoped Catalog page for rs2431697; the associations used here were pulled through the Catalog REST API v2 and checked for effect-allele direction. Catalog associations are population evidence, not an individual risk estimate."
+        },
+        {
+          "name": "Yin X et al. 2020 genome-wide association study of Systemic lupus erythematosus (PMID 33272962; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33272962/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST011956: 13,377 East Asian ancestry cases, 194,993 East Asian ancestry controls; T is the risk-raising allele in this record (reported letter T)."
+        },
+        {
+          "name": "Bentham J et al. 2015 genome-wide association study of Systemic lupus erythematosus (PMID 26502338; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26502338/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST003155: 5,201 European ancestry cases, 9,066 European ancestry controls; T is the risk-raising allele in this record (reported letter T)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs7097397",
+      "gene": "WDFY4",
+      "variant_name": "WDFY4 region variant (systemic lupus erythematosus)",
+      "effect_allele": "G",
+      "impact": "Common variant associated with higher odds of systemic lupus erythematosus in population studies",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In genome-wide case-control studies the G allele at this WDFY4-region variant is associated with modestly higher odds of systemic lupus erythematosus (SLE). It is not a diagnosis or a personal risk estimate, and does not apply to other autoimmune diseases.",
+      "do_not_claim": [
+        "a lupus diagnosis",
+        "other autoimmune conditions",
+        "a treatment decision"
+      ],
+      "confirm_with": [
+        "ANA, anti-dsDNA, complement and a clinical assessment if lupus is suspected"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Lupus depends on many genes (including HLA, not typed here), sex hormones, infections, sunlight and medicines; one variant changes the odds only slightly.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation record rs7097397 (dbSNP import; GRCh38 10:48817351) forward alleles with global frequency >= 0.001 (A/G; gnomADg:ALL); G is the curated effect allele: it is the allele associated with higher odds of systemic lupus erythematosus in every eligible concordant GWAS Catalog V2 record (3 records from 3 publications, no discordant record in the screened trait set; cited PMIDs 42581184, 33272962, 26502338); records that name the opposite-strand letter were mapped by complement. Non-palindromic site, so the strand is unambiguous.",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.132,
+          "ci_low": 1.095,
+          "ci_high": 1.169,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Systemic lupus erythematosus (odds ratio converted from the Catalog beta, assuming a log-odds scale; not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "16,491 European ancestry cases, 1,202,106 European ancestry controls",
+          "source_pmid": "42581184",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "OR",
+          "estimate": 1.235,
+          "ci_low": 1.19,
+          "ci_high": 1.282,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Systemic lupus erythematosus",
+          "comparison": "Copies of the other allele",
+          "population": "13,377 East Asian ancestry cases, 194,993 East Asian ancestry controls",
+          "source_pmid": "33272962",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "OR",
+          "estimate": 1.2,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Systemic lupus erythematosus",
+          "comparison": "Copies of the other allele",
+          "population": "5,201 European ancestry cases, 9,066 European ancestry controls",
+          "source_pmid": "26502338",
+          "verification_status": "unverified"
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHGRI-EBI GWAS Catalog",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs7097397",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS Catalog",
+          "conflict_of_interest": "Public academic/NIH-EBI resource",
+          "notes": "Variant-scoped Catalog page for rs7097397; the associations used here were pulled through the Catalog REST API v2 and checked for effect-allele direction. Catalog associations are population evidence, not an individual risk estimate."
+        },
+        {
+          "name": "Zhu G et al. 2026 genome-wide association study of Systemic lupus erythematosus (PMID 42581184; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42581184/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST90999828: 16,491 European ancestry cases, 1,202,106 European ancestry controls; G is the risk-raising allele in this record (reported letter A)."
+        },
+        {
+          "name": "Yin X et al. 2020 genome-wide association study of Systemic lupus erythematosus (PMID 33272962; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33272962/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST011956: 13,377 East Asian ancestry cases, 194,993 East Asian ancestry controls; G is the risk-raising allele in this record (reported letter A)."
+        },
+        {
+          "name": "Bentham J et al. 2015 genome-wide association study of Systemic lupus erythematosus (PMID 26502338; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26502338/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST003156: 5,201 European ancestry cases, 9,066 European ancestry controls; G is the risk-raising allele in this record (reported letter G)."
+        }
+      ]
     }
   ]
 }

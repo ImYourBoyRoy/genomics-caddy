@@ -3755,6 +3755,568 @@
           "notes": "Replicated in a further reproductive-traits GWAS with the same direction."
         }
       ]
+    },
+    {
+      "rsid": "rs3820282",
+      "gene": "WNT4",
+      "variant_name": "WNT4 region variant (uterine fibroids)",
+      "effect_allele": "T",
+      "impact": "Common variant associated with higher odds of uterine fibroids in population studies",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In large genome-wide case-control studies of uterine fibroids (leiomyoma), the T allele at this WNT4-region variant is associated with modestly higher odds of having fibroids. This is a population-level association, not a diagnosis, and does not say whether you have fibroids, how large they are or whether they cause symptoms. This marker partly overlaps the WNT4 endometriosis context row rs7521902 (r2 roughly 0.4 to 0.6 in Europeans), so the two are not independent evidence.",
+      "do_not_claim": [
+        "a fibroid diagnosis or the presence, size or growth of fibroids",
+        "symptoms such as heavy bleeding or pain",
+        "a reason for imaging, medicine or surgery",
+        "anatomy or sex"
+      ],
+      "confirm_with": [
+        "pelvic examination or ultrasound if there is heavy bleeding, pain or pressure"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Fibroid risk depends on age, ancestry, body weight, reproductive history and many other genes; one variant changes the odds only slightly.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation record rs3820282 (dbSNP import; GRCh38 1:22141722) forward alleles with global frequency >= 0.001 (C/T; gnomADg:ALL); T is the curated effect allele: it is the allele associated with higher odds of uterine fibroids (leiomyoma) in every eligible concordant GWAS Catalog V2 record (4 records from 4 publications, no discordant record in the screened trait set; cited PMIDs 40069456, 34594039, 36726022, 32514122); records that name the opposite-strand letter were mapped by complement. Non-palindromic site, so the strand is unambiguous.",
+      "sex_scope": "uterine_context",
+      "context_tags": [
+        "uterine",
+        "hormone_sensitive"
+      ],
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.149,
+          "ci_low": 1.124,
+          "ci_high": 1.176,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "ICD10 D25: Leiomyoma of uterus",
+          "comparison": "Copies of the other allele",
+          "population": "51,378 European ancestry cases, 243,913 European ancestry controls",
+          "source_pmid": "40069456",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "OR",
+          "estimate": 1.186,
+          "ci_low": 1.15,
+          "ci_high": 1.221,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Uterine fibroids (odds ratio converted from the Catalog beta, assuming a log-odds scale; not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "14,475 East Asian ancestry cases, 65,733 East Asian ancestry controls",
+          "source_pmid": "34594039",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "OR",
+          "estimate": 1.16,
+          "ci_low": 1.13,
+          "ci_high": 1.18,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Uterine leiomyomata",
+          "comparison": "Copies of the other allele",
+          "population": "38,466 European ancestry cases, 329,437 European ancestry controls",
+          "source_pmid": "36726022",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "OR",
+          "estimate": 1.183,
+          "ci_low": 1.135,
+          "ci_high": 1.233,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Uterine fibroids",
+          "comparison": "Copies of the other allele",
+          "population": "5,954 Japanese ancestry cases, 95,010 Japanese ancestry controls",
+          "source_pmid": "32514122",
+          "verification_status": "unverified"
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHGRI-EBI GWAS Catalog",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs3820282",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS Catalog",
+          "conflict_of_interest": "Public academic/NIH-EBI resource",
+          "notes": "Variant-scoped Catalog page for rs3820282; the associations used here were pulled through the Catalog REST API v2 and checked for effect-allele direction. Catalog associations are population evidence, not an individual risk estimate."
+        },
+        {
+          "name": "Pujol Gualdo N et al. 2025 genome-wide association study of ICD10 D25: Leiomyoma of uterus (PMID 40069456; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40069456/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST90454204: 51,378 European ancestry cases, 243,913 European ancestry controls; T is the risk-raising allele in this record (reported letter C)."
+        },
+        {
+          "name": "Sakaue S et al. 2021 genome-wide association study of Uterine fibroids (PMID 34594039; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34594039/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST90018714: 14,475 East Asian ancestry cases, 65,733 East Asian ancestry controls; T is the risk-raising allele in this record (reported letter T)."
+        },
+        {
+          "name": "Sliz E et al. 2023 genome-wide association study of Uterine leiomyomata (PMID 36726022; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36726022/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST90239856: 38,466 European ancestry cases, 329,437 European ancestry controls; T is the risk-raising allele in this record (reported letter T)."
+        },
+        {
+          "name": "Ishigaki K et al. 2020 genome-wide association study of Uterine fibroids (PMID 32514122; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32514122/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST90013720: 5,954 Japanese ancestry cases, 95,010 Japanese ancestry controls; T is the risk-raising allele in this record (reported letter T)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs10453225",
+      "gene": "LINC01505",
+      "variant_name": "LINC01505 region variant (age at first period)",
+      "effect_allele": "G",
+      "impact": "Common variant; the G allele is associated with a higher age at first period (a later-menarche trait value) in population studies",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In large genome-wide studies of age at first period, the G allele at this LINC01505-region variant is associated with a later age at menarche, by a small amount per copy. The effect does not tell you when your own first period happened, whether puberty was early or late, or anything about fertility or later hormone health.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "a personal age at first period",
+        "an early- or late-puberty diagnosis",
+        "fertility, menopause timing or future disease risk",
+        "anatomy, sex or hormone levels"
+      ],
+      "confirm_with": [
+        "growth, puberty and menstrual history reviewed by a clinician if puberty timing is a concern"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Age at first period reflects nutrition, body weight, health and many other genes; one variant explains a very small share, and a consumer array result cannot show when it actually occurred.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation record rs10453225 (dbSNP import; GRCh38 9:106157939) forward alleles with global frequency >= 0.001 (G/T; gnomADg:ALL); G is the curated effect allele: it is the allele associated with later age at first period (menarche) in every eligible concordant GWAS Catalog V2 record (2 records from 2 publications, no discordant record in the screened trait set; cited PMIDs 29773799, 25231870); records that name the opposite-strand letter were mapped by complement. Non-palindromic site, so the strand is unambiguous.",
+      "sex_scope": "menstrual_cycle_context",
+      "context_tags": [
+        "age_sensitive"
+      ],
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.058,
+          "ci_low": 0.04,
+          "ci_high": 0.076,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Menarche (age at onset) (effect size in the Catalog-reported unit 'year'; unit not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "67,029 Japanese ancestry women",
+          "source_pmid": "29773799",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "beta",
+          "estimate": 0.09,
+          "ci_low": 0.08,
+          "ci_high": 0.1,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Menarche (age at onset) (effect size on the Catalog's unspecified 'unit' scale; scale not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "Up to 182,413 European ancestry females",
+          "source_pmid": "25231870",
+          "verification_status": "unverified"
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHGRI-EBI GWAS Catalog",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs10453225",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS Catalog",
+          "conflict_of_interest": "Public academic/NIH-EBI resource",
+          "notes": "Variant-scoped Catalog page for rs10453225; the associations used here were pulled through the Catalog REST API v2 and checked for effect-allele direction. Catalog associations are population evidence, not an individual risk estimate."
+        },
+        {
+          "name": "Horikoshi M et al. 2018 genome-wide association study of Menarche (age at onset) (PMID 29773799; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29773799/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST005867: 67,029 Japanese ancestry women; G is the higher allele in this record (reported letter G)."
+        },
+        {
+          "name": "Perry JR et al. 2014 genome-wide association study of Menarche (age at onset) (PMID 25231870; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25231870/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST002541: Up to 182,413 European ancestry females; G is the higher allele in this record (reported letter G)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs1400974",
+      "gene": "PLCL1 region (intergenic, about 201 kb from PLCL1)",
+      "variant_name": "Intergenic PLCL1-region variant (age at first period)",
+      "effect_allele": "A",
+      "impact": "Common variant; the A allele is associated with a higher age at first period (a later-menarche trait value) in population studies",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In large genome-wide studies of age at first period, the A allele at this intergenic PLCL1-region variant is associated with a later age at menarche, by a small amount per copy. The effect does not tell you when your own first period happened, whether puberty was early or late, or anything about fertility or later hormone health.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "a personal age at first period",
+        "an early- or late-puberty diagnosis",
+        "fertility, menopause timing or future disease risk",
+        "anatomy, sex or hormone levels"
+      ],
+      "confirm_with": [
+        "growth, puberty and menstrual history reviewed by a clinician if puberty timing is a concern"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Age at first period reflects nutrition, body weight, health and many other genes; one variant explains a very small share, and a consumer array result cannot show when it actually occurred.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "A"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation record rs1400974 (dbSNP import; GRCh38 2:198773966) forward alleles with global frequency >= 0.001 (A/G; gnomADg:ALL); A is the curated effect allele: it is the allele associated with later age at first period (menarche) in every eligible concordant GWAS Catalog V2 record (2 records from 2 publications, no discordant record in the screened trait set; cited PMIDs 29773799, 25231870); records that name the opposite-strand letter were mapped by complement. Non-palindromic site, so the strand is unambiguous.",
+      "sex_scope": "menstrual_cycle_context",
+      "context_tags": [
+        "age_sensitive"
+      ],
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.053,
+          "ci_low": 0.035,
+          "ci_high": 0.071,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Menarche (age at onset) (effect size in the Catalog-reported unit 'year'; unit not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "67,029 Japanese ancestry women",
+          "source_pmid": "29773799",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "beta",
+          "estimate": 0.05,
+          "ci_low": 0.04,
+          "ci_high": 0.06,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Menarche (age at onset) (effect size on the Catalog's unspecified 'unit' scale; scale not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "Up to 182,413 European ancestry females",
+          "source_pmid": "25231870",
+          "verification_status": "unverified"
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHGRI-EBI GWAS Catalog",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1400974",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS Catalog",
+          "conflict_of_interest": "Public academic/NIH-EBI resource",
+          "notes": "Variant-scoped Catalog page for rs1400974; the associations used here were pulled through the Catalog REST API v2 and checked for effect-allele direction. Catalog associations are population evidence, not an individual risk estimate."
+        },
+        {
+          "name": "Horikoshi M et al. 2018 genome-wide association study of Menarche (age at onset) (PMID 29773799; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29773799/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST005867: 67,029 Japanese ancestry women; A is the higher allele in this record (reported letter G)."
+        },
+        {
+          "name": "Perry JR et al. 2014 genome-wide association study of Menarche (age at onset) (PMID 25231870; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25231870/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST002541: Up to 182,413 European ancestry females; A is the higher allele in this record (reported letter A)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs7759938",
+      "gene": "LIN28B-AS1",
+      "variant_name": "LIN28B-AS1 region variant (age at first period)",
+      "effect_allele": "C",
+      "impact": "Common variant; the C allele is associated with a higher age at first period (a later-menarche trait value) in population studies",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In large genome-wide studies of age at first period, the C allele at this LIN28B-AS1-region variant is associated with a later age at menarche, by a small amount per copy. The effect does not tell you when your own first period happened, whether puberty was early or late, or anything about fertility or later hormone health.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "a personal age at first period",
+        "an early- or late-puberty diagnosis",
+        "fertility, menopause timing or future disease risk",
+        "anatomy, sex or hormone levels"
+      ],
+      "confirm_with": [
+        "growth, puberty and menstrual history reviewed by a clinician if puberty timing is a concern"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Age at first period reflects nutrition, body weight, health and many other genes; one variant explains a very small share, and a consumer array result cannot show when it actually occurred.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation record rs7759938 (dbSNP import; GRCh38 6:104931079) forward alleles with global frequency >= 0.001 (C/T; gnomADg:ALL); C is the curated effect allele: it is the allele associated with later age at first period (menarche) in every eligible concordant GWAS Catalog V2 record (4 records from 4 publications, no discordant record in the screened trait set; cited PMIDs 29773799, 25231870, 21102462, 19448620); records that name the opposite-strand letter were mapped by complement. Non-palindromic site, so the strand is unambiguous.",
+      "sex_scope": "menstrual_cycle_context",
+      "context_tags": [
+        "age_sensitive"
+      ],
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.079,
+          "ci_low": 0.059,
+          "ci_high": 0.099,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Menarche (age at onset) (effect size in the Catalog-reported unit 'year'; unit not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "67,029 Japanese ancestry women",
+          "source_pmid": "29773799",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "beta",
+          "estimate": 0.12,
+          "ci_low": 0.11,
+          "ci_high": 0.13,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Menarche (age at onset) (effect size on the Catalog's unspecified 'unit' scale; scale not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "Up to 182,413 European ancestry females",
+          "source_pmid": "25231870",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "beta",
+          "estimate": 6.4,
+          "ci_low": 5.62,
+          "ci_high": 7.18,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Menarche (age at onset) (effect size in the Catalog-reported unit 'week'; unit not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "86,142 European ancestry female individuals, 557 Old Order Amish (founder/genetic isolate) female individuals, 1,103 Erasmus Rucphen (founder/genetic ",
+          "source_pmid": "21102462",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "beta",
+          "estimate": 0.09,
+          "ci_low": 0.05,
+          "ci_high": 0.13,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Menarche (age at onset) (effect size in the Catalog-reported unit 'years'; unit not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "17,510 European ancestry female individuals",
+          "source_pmid": "19448620",
+          "verification_status": "unverified"
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHGRI-EBI GWAS Catalog",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs7759938",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS Catalog",
+          "conflict_of_interest": "Public academic/NIH-EBI resource",
+          "notes": "Variant-scoped Catalog page for rs7759938; the associations used here were pulled through the Catalog REST API v2 and checked for effect-allele direction. Catalog associations are population evidence, not an individual risk estimate."
+        },
+        {
+          "name": "Horikoshi M et al. 2018 genome-wide association study of Menarche (age at onset) (PMID 29773799; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29773799/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST005867: 67,029 Japanese ancestry women; C is the higher allele in this record (reported letter C)."
+        },
+        {
+          "name": "Perry JR et al. 2014 genome-wide association study of Menarche (age at onset) (PMID 25231870; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25231870/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST002541: Up to 182,413 European ancestry females; C is the higher allele in this record (reported letter C)."
+        },
+        {
+          "name": "Elks CE et al. 2010 genome-wide association study of Menarche (age at onset) (PMID 21102462; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21102462/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST000880: 86,142 European ancestry female individuals, 557 Old Order Amish (founder/genetic isolate) female individuals,; C is the higher allele in this record (reported letter C)."
+        },
+        {
+          "name": "Perry JR et al. 2009 genome-wide association study of Menarche (age at onset) (PMID 19448620; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19448620/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST000404: 17,510 European ancestry female individuals; C is the higher allele in this record (reported letter C)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs2277339",
+      "gene": "HSD17B6, PRIM1",
+      "variant_name": "HSD17B6, PRIM1 region variant (age at natural menopause)",
+      "effect_allele": "T",
+      "impact": "Common variant; the T allele is associated with a higher age at natural menopause (a later-menopause trait value) in population studies",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In large genome-wide studies, the T allele at this HSD17B6, PRIM1-region variant is associated with a later age at natural menopause, by a small amount per copy. It does not predict when you will reach menopause, whether menopause has occurred, premature ovarian insufficiency or fertility.",
+      "clinical_semantics": {
+        "interpretation_class": "trait_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "not_applicable"
+      },
+      "do_not_claim": [
+        "when you will reach menopause",
+        "premature ovarian insufficiency or perimenopause status",
+        "fertility, ovarian reserve or the need for hormone treatment",
+        "anatomy, sex or hormone levels"
+      ],
+      "confirm_with": [
+        "menstrual history and a clinician's assessment (for example FSH and estradiol) if symptoms or missed periods need evaluation"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Timing of menopause also depends on smoking, body weight, surgery, medicines and many other genes; DNA cannot show whether menopause has occurred.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation record rs2277339 (dbSNP import; GRCh38 12:56752285) forward alleles with global frequency >= 0.001 (G/T; gnomADg:ALL); T is the curated effect allele: it is the allele associated with later age at natural menopause in every eligible concordant GWAS Catalog V2 record (4 records from 4 publications (Horikoshi 2018, East Asian, and Ruth 2021, European, qualify as independent; Day 2015 and the other European records overlap Ruth; a Chinese record, Huang 2022, is not genome-wide significant at P 8E-7 and is not counted), no discordant record in the screened trait set; cited PMIDs 34349265, 29773799, 26414677); records that name the opposite-strand letter were mapped by complement. Non-palindromic site, so the strand is unambiguous. T is the common allele (about 0.86 overall, 0.90 in Europeans); the association is carried by the less common G allele lowering age at menopause.",
+      "sex_scope": "ovarian_context",
+      "context_tags": [
+        "age_sensitive",
+        "menopause"
+      ],
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.3544,
+          "ci_low": 0.33,
+          "ci_high": 0.38,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Age at natural menopause (effect size on the Catalog's unspecified 'unit' scale; scale not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "201,323 European ancestry individuals",
+          "source_pmid": "34349265",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "beta",
+          "estimate": 0.29,
+          "ci_low": 0.23,
+          "ci_high": 0.35,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Menopause (age at onset) (effect size in the Catalog-reported unit 'year'; unit not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "43,861 Japanese ancestry women",
+          "source_pmid": "29773799",
+          "verification_status": "unverified"
+        },
+        {
+          "measure": "beta",
+          "estimate": 0.31,
+          "ci_low": 0.25,
+          "ci_high": 0.37,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Menopause (age at onset) (effect size in the Catalog-reported unit 'years'; unit not checked in the paper)",
+          "comparison": "Copies of the other allele",
+          "population": "up to 69,626 European ancestry women",
+          "source_pmid": "26414677",
+          "verification_status": "unverified"
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHGRI-EBI GWAS Catalog",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2277339",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS Catalog",
+          "conflict_of_interest": "Public academic/NIH-EBI resource",
+          "notes": "Variant-scoped Catalog page for rs2277339; the associations used here were pulled through the Catalog REST API v2 and checked for effect-allele direction. Catalog associations are population evidence, not an individual risk estimate."
+        },
+        {
+          "name": "Ruth KS et al. 2021 genome-wide association study of Age at natural menopause (PMID 34349265; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34349265/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST90320256: 201,323 European ancestry individuals; T is the higher allele in this record (reported letter T)."
+        },
+        {
+          "name": "Horikoshi M et al. 2018 genome-wide association study of Menopause (age at onset) (PMID 29773799; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29773799/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST005863: 43,861 Japanese ancestry women; T is the higher allele in this record (reported letter T)."
+        },
+        {
+          "name": "Day FR et al. 2015 genome-wide association study of Menopause (age at onset) (PMID 26414677; title not retrieved)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26414677/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests",
+          "notes": "Catalog GCST005312: up to 69,626 European ancestry women; T is the higher allele in this record (reported letter G)."
+        }
+      ]
     }
   ]
 }

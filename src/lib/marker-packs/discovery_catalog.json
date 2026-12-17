@@ -9457,7 +9457,7 @@
       "name": "LACC1 (C13orf31) Crohn’s disease locus",
       "risk_allele": "G",
       "impact": "Common variant associated with modestly higher Crohn’s disease odds",
-      "description": "In European-ancestry studies and an independent Korean cohort, the G allele at this LACC1 variant is associated with modestly higher odds of Crohn’s disease (odds ratio about 1.15 to 1.25). Most people with the allele never develop the disease; this does not diagnose or predict it. The hormone-immune expansion dossier proposes the same marker for immune_autoimmune_general; keep it in one pack only."
+      "description": "In European-ancestry studies and an independent Korean cohort, the G allele at this LACC1 variant is associated with modestly higher odds of Crohn’s disease (odds ratio about 1.15 to 1.25). Most people with the allele never develop the disease; this does not diagnose or predict it."
     },
     {
       "rsid": "rs2816958",
@@ -10004,6 +10004,123 @@
       "categories": [
         "cardiovascular"
       ]
+    },
+    {
+      "rsid": "rs3820282",
+      "gene": "WNT4",
+      "category": "hormones_reproductive",
+      "name": "WNT4 region variant (uterine fibroids)",
+      "risk_allele": "T",
+      "impact": "Common variant associated with higher odds of uterine fibroids in population studies",
+      "description": "In large genome-wide case-control studies of uterine fibroids (leiomyoma), the T allele at this WNT4-region variant is associated with modestly higher odds of having fibroids. This is a population-level association, not a diagnosis, and does not say whether you have fibroids, how large they are or whether they cause symptoms."
+    },
+    {
+      "rsid": "rs10453225",
+      "gene": "LINC01505",
+      "category": "hormones_reproductive",
+      "name": "LINC01505 region variant (age at first period)",
+      "risk_allele": "G",
+      "impact": "Common variant; the G allele is associated with a higher age at first period (a later-menarche trait value) in population studies",
+      "description": "In large genome-wide studies of age at first period, the G allele at this LINC01505-region variant is associated with a later age at menarche, by a small amount per copy. The effect does not tell you when your own first period happened, whether puberty was early or late, or anything about fertility or later hormone health."
+    },
+    {
+      "rsid": "rs1400974",
+      "gene": "PLCL1 region (intergenic, about 201 kb from PLCL1)",
+      "category": "hormones_reproductive",
+      "name": "Intergenic PLCL1-region variant (age at first period)",
+      "risk_allele": "A",
+      "impact": "Common variant; the A allele is associated with a higher age at first period (a later-menarche trait value) in population studies",
+      "description": "In large genome-wide studies of age at first period, the A allele at this intergenic PLCL1-region variant is associated with a later age at menarche, by a small amount per copy. The effect does not tell you when your own first period happened, whether puberty was early or late, or anything about fertility or later hormone health."
+    },
+    {
+      "rsid": "rs7759938",
+      "gene": "LIN28B-AS1",
+      "category": "hormones_reproductive",
+      "name": "LIN28B-AS1 region variant (age at first period)",
+      "risk_allele": "C",
+      "impact": "Common variant; the C allele is associated with a higher age at first period (a later-menarche trait value) in population studies",
+      "description": "In large genome-wide studies of age at first period, the C allele at this LIN28B-AS1-region variant is associated with a later age at menarche, by a small amount per copy. The effect does not tell you when your own first period happened, whether puberty was early or late, or anything about fertility or later hormone health."
+    },
+    {
+      "rsid": "rs2277339",
+      "gene": "HSD17B6, PRIM1",
+      "category": "hormones_reproductive",
+      "name": "HSD17B6, PRIM1 region variant (age at natural menopause)",
+      "risk_allele": "T",
+      "impact": "Common variant; the T allele is associated with a higher age at natural menopause (a later-menopause trait value) in population studies",
+      "description": "In large genome-wide studies, the T allele at this HSD17B6, PRIM1-region variant is associated with a later age at natural menopause, by a small amount per copy. It does not predict when you will reach menopause, whether menopause has occurred, premature ovarian insufficiency or fertility."
+    },
+    {
+      "rsid": "rs56167332",
+      "gene": "IL12B-AS1",
+      "category": "immune_autoimmune_general",
+      "name": "IL12B-AS1 / IL12B region variant (Crohn disease)",
+      "risk_allele": "A",
+      "impact": "Common variant associated with higher odds of Crohn disease in population studies",
+      "description": "In genome-wide case-control studies the A allele at this IL12B-AS1 / IL12B-region variant is associated with modestly higher odds of Crohn disease. The evidence is specific to Crohn disease (not ulcerative colitis or other bowel conditions); it is not a diagnosis or a personal risk estimate."
+    },
+    {
+      "rsid": "rs7731626",
+      "gene": "ANKRD55",
+      "category": "immune_autoimmune_general",
+      "name": "ANKRD55 region variant (rheumatoid arthritis)",
+      "risk_allele": "G",
+      "impact": "Common variant associated with higher odds of rheumatoid arthritis in population studies",
+      "description": "In genome-wide case-control studies the G allele at this ANKRD55-region variant is associated with modestly higher odds of rheumatoid arthritis. The cited records are not resolved by antibody subtype, so whether the association holds for seropositive or seronegative disease is not established here. It is not a diagnosis or a personal risk estimate."
+    },
+    {
+      "rsid": "rs2431697",
+      "gene": "MIR3142HG",
+      "category": "immune_autoimmune_general",
+      "name": "MIR3142HG region variant (systemic lupus erythematosus)",
+      "risk_allele": "T",
+      "impact": "Common variant associated with higher odds of systemic lupus erythematosus in population studies",
+      "description": "In genome-wide case-control studies the T allele at this MIR3142HG-region variant is associated with modestly higher odds of systemic lupus erythematosus (SLE). It is not a diagnosis or a personal risk estimate, and does not apply to other autoimmune diseases."
+    },
+    {
+      "rsid": "rs7097397",
+      "gene": "WDFY4",
+      "category": "immune_autoimmune_general",
+      "name": "WDFY4 region variant (systemic lupus erythematosus)",
+      "risk_allele": "G",
+      "impact": "Common variant associated with higher odds of systemic lupus erythematosus in population studies",
+      "description": "In genome-wide case-control studies the G allele at this WDFY4-region variant is associated with modestly higher odds of systemic lupus erythematosus (SLE). It is not a diagnosis or a personal risk estimate, and does not apply to other autoimmune diseases."
+    },
+    {
+      "rsid": "rs10748781",
+      "gene": "LINC01475",
+      "category": "thyroid_autoimmune",
+      "name": "LINC01475 region variant (TSH level)",
+      "risk_allele": "C",
+      "impact": "Common variant; the C allele is associated with a higher blood TSH (thyroid-stimulating hormone) level in population studies",
+      "description": "In population studies of people not selected for thyroid disease, the C allele at this LINC01475-region variant is associated with a slightly higher blood TSH level. The effect is small and does not diagnose thyroid disease, give your TSH, or indicate any need for thyroid medicine."
+    },
+    {
+      "rsid": "rs13015993",
+      "gene": "TESHL",
+      "category": "thyroid_autoimmune",
+      "name": "TESHL region variant (TSH level)",
+      "risk_allele": "A",
+      "impact": "Common variant; the A allele is associated with a higher blood TSH (thyroid-stimulating hormone) level in population studies",
+      "description": "In population studies of people not selected for thyroid disease, the A allele at this TESHL-region variant is associated with a slightly higher blood TSH level. The effect is small and does not diagnose thyroid disease, give your TSH, or indicate any need for thyroid medicine."
+    },
+    {
+      "rsid": "rs3813582",
+      "gene": "LINC01229, MAFTRR",
+      "category": "thyroid_autoimmune",
+      "name": "LINC01229, MAFTRR region variant (TSH level)",
+      "risk_allele": "T",
+      "impact": "Common variant; the T allele is associated with a higher blood TSH (thyroid-stimulating hormone) level in population studies",
+      "description": "In population studies of people not selected for thyroid disease, the T allele at this LINC01229, MAFTRR-region variant is associated with a slightly higher blood TSH level. The effect is small and does not diagnose thyroid disease, give your TSH, or indicate any need for thyroid medicine."
+    },
+    {
+      "rsid": "rs7955258",
+      "gene": "B4GALNT3",
+      "category": "thyroid_autoimmune",
+      "name": "B4GALNT3 region variant (TSH level)",
+      "risk_allele": "G",
+      "impact": "Common variant; the G allele is associated with a higher blood TSH (thyroid-stimulating hormone) level in population studies",
+      "description": "In population studies of people not selected for thyroid disease, the G allele at this B4GALNT3-region variant is associated with a slightly higher blood TSH level. The effect is small and does not diagnose thyroid disease, give your TSH, or indicate any need for thyroid medicine."
     }
   ]
 }

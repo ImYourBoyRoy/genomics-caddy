@@ -221,6 +221,22 @@ legitimate to hold, and array content must never be inferred from a file's own m
   rs6013897 and others), the three bone gene-label corrections (rs6426749 is ZBTB40, rs16945612 is
   ADAMTS18, rs13204965 is RSPO3 region), the held scope-limited families and same-locus rows.
   Registry rows for this dossier (section 4, placeholder ids) are still to be entered.
+- 2026-12-17 metabolic/cardiovascular/kidney integrated (fourth of the five): 32 of the 33 rows
+  (metabolic 15, cardiovascular 15, kidney 2; discovery 993 to 1025) after the live V2 re-read
+  (`docs/superpowers/specs/2026-12-17-metabolic-v2-reread.md`: 36 requests, all HTTP 200; 27
+  confirmed, 5 label fixes, 1 downgrade). rs17730281 (WDR72) NOT added: the dossier's "eGFR, G raises"
+  is inverted (G raises BUN and lowers eGFR); a correctly labelled BUN/eGFR row needs fresh review.
+  Label fixes applied in the rows: rs676210 is HDL only (A also lowers triglycerides), rs11257655 is
+  "blood glucose (random or fasting status unknown)", rs2066865 notes the partner is pulmonary
+  embolism, rs16986953 notes the East Asian partner is myocardial infarction, rs1471633 cites the
+  Catalog letter A and the complement step. Open flags from the re-read: rs2954038 has one MTAG record
+  pointing the other way (excluded by gates); rs880315's CKB record frequency fits the other allele;
+  Akiyama 2017 frequencies cannot confirm its East Asian label (partner in 7 BMI rows); studies-endpoint
+  metadata (cohort, ancestry, N) was not re-derived. Not applied: the 7 held-back loci, 53 research-only
+  rows, and the HbA1c rows' `trait` question. Registry rows for this dossier (section 9) not yet entered.
+  The eligibility audit now also lists the three tier C IBD rows (rs12568930, rs16940186, rs7134599)
+  under `directional_claim_on_tier3`, consistent with existing `C_replicated_low_effect_marker` cancer
+  rows; review if tier C rows should carry a direction.
 - Next (needs approval): read Yap 2018 Supplementary Data
   for the rs10908366 sign; verify the star-allele-to-rsID mapping against PharmVar; decide
   whether `array_validated` needs a vendor- and version-specific rule; fix the pgx pack's

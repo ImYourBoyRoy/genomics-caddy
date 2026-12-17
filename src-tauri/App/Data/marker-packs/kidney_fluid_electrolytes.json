@@ -1343,6 +1343,142 @@
           "notes": "Use for monogenic disease clinical context, inheritance, testing limits, and management overview."
         }
       ]
+    },
+    {
+      "rsid": "rs1471633",
+      "gene": "PDZK1",
+      "variant_name": "PDZK1 locus",
+      "effect_allele": "T",
+      "impact": "PDZK1 T — associated with higher serum urate",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs1471633 sits at the PDZK1 locus (GRCh38 1:145711327). In genome-wide association studies of East Asian and European-ancestry cohorts, the T allele is associated with higher serum urate. This is a common, small-effect, population-level association; it does not diagnose gout or kidney disease or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of gout or kidney disease",
+        "a personal serum urate prediction from one variant"
+      ],
+      "confirm_with": [
+        "serum urate",
+        "kidney function (eGFR)"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "G",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1471633 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); T is the curated effect allele (the GWAS Catalog records list the effect allele as A, the complement-strand letter of forward T), taken from the sign of the GWAS Catalog beta/OR in GCST007725 and GCST011119, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.0413,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Serum urate (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "454,183 European ancestry individuals",
+          "source_pmid": "33356394",
+          "verification_status": "unverified",
+          "ci_low": 0.038,
+          "ci_high": 0.045
+        }
+      ],
+      "sources": [
+        {
+          "name": "Urate, Blood Pressure, and Cardiovascular Disease: Evidence From Mendelian Randomization and Meta-Analysis of Clinical Trials.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33356394/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST011119 (European ancestry; 454,183 European ancestry individuals): effect allele T (raising); 0.0413 [0.038-0.045] unit increase; P 7e-114. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Genome-wide meta-analysis identifies multiple novel loci associated with serum uric acid levels in Japanese individuals.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30993211/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST007725 (East Asian ancestry; 121,745 Japanese ancestry individuals): effect allele T (raising); 0.0533 [0.039-0.067] unit increase; P 6e-14. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs1471633",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1471633",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs9895661",
+      "gene": "BCAS3",
+      "variant_name": "BCAS3 locus",
+      "effect_allele": "T",
+      "impact": "BCAS3 T — associated with higher serum urate",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs9895661 sits at the BCAS3 locus (GRCh38 17:61379228). In genome-wide association studies of East Asian and European-ancestry cohorts, the T allele is associated with higher serum urate. This is a common, small-effect, population-level association; it does not diagnose gout or kidney disease or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of gout or kidney disease",
+        "a personal serum urate prediction from one variant"
+      ],
+      "confirm_with": [
+        "serum urate",
+        "kidney function (eGFR)"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs9895661 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); T is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST90662871 and GCST90455669, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.0395,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Serum urate (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "630,117 European ancestry individuals",
+          "source_pmid": "39406924",
+          "verification_status": "unverified",
+          "ci_low": 0.034,
+          "ci_high": 0.045
+        }
+      ],
+      "sources": [
+        {
+          "name": "A genome-wide association analysis reveals new pathogenic pathways in gout.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39406924/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90455669 (European ancestry; 630,117 European ancestry individuals): effect allele T (raising); 0.0395 [0.034-0.045] unit increase; P 2e-38. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Genome-wide association studies in a large Korean cohort identify quantitative trait loci for 36 traits and illuminate their genetic architectures.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40436827/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90662871 (East Asian ancestry; 153,950 Korean ancestry individuals): effect allele C (complement partner of the raising allele); 0.0555049 [0.05-0.061] unit decrease; P 7e-78. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs9895661",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs9895661",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
     }
   ]
 }

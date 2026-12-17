@@ -9611,6 +9611,399 @@
       "risk_allele": "T",
       "impact": "Low-frequency variant associated with lower bone mineral density",
       "description": "In independent European-ancestry studies (UK Biobank heel ultrasound and the GEFOS life-course total-body analysis) the T allele at this 12q13 variant (about 1.2% frequency) is associated with lower bone mineral density, with a large shift per allele (about 0.2 to 0.5 standard deviations). Few people carry it; it does not diagnose osteoporosis or predict fractures."
+    },
+    {
+      "rsid": "rs29941",
+      "gene": "KCTD15 - SUNO1",
+      "category": "metabolic",
+      "name": "KCTD15 region (GWAS Catalog label)",
+      "risk_allele": "G",
+      "impact": "Higher body mass index association (G)",
+      "description": "KCTD15 region (GWAS Catalog label): the G allele is associated with higher body mass index in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic"
+      ]
+    },
+    {
+      "rsid": "rs676210",
+      "gene": "APOB",
+      "category": "metabolic",
+      "name": "APOB locus (Ensembl: missense variant)",
+      "risk_allele": "A",
+      "impact": "Higher HDL cholesterol association (A)",
+      "description": "APOB locus (Ensembl: missense variant): the A allele is associated with higher HDL cholesterol in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic",
+        "cardiovascular"
+      ]
+    },
+    {
+      "rsid": "rs880315",
+      "gene": "CASZ1",
+      "category": "cardiovascular",
+      "name": "CASZ1 locus",
+      "risk_allele": "C",
+      "impact": "Higher diastolic blood pressure association (C)",
+      "description": "CASZ1 locus: the C allele is associated with higher diastolic blood pressure in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "cardiovascular"
+      ]
+    },
+    {
+      "rsid": "rs883079",
+      "gene": "TBX5",
+      "category": "cardiovascular",
+      "name": "TBX5 locus",
+      "risk_allele": "T",
+      "impact": "Higher odds of atrial fibrillation association (T)",
+      "description": "TBX5 locus: the T allele is associated with higher odds of atrial fibrillation in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "cardiovascular"
+      ]
+    },
+    {
+      "rsid": "rs1046896",
+      "gene": "FN3KRP",
+      "category": "metabolic",
+      "name": "FN3KRP locus",
+      "risk_allele": "T",
+      "impact": "Higher HbA1c (a blood glucose measure) association (T)",
+      "description": "FN3KRP locus: the T allele is associated with higher HbA1c (a blood glucose measure) in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic"
+      ]
+    },
+    {
+      "rsid": "rs1173771",
+      "gene": "NPR3 - LINC02120",
+      "category": "cardiovascular",
+      "name": "NPR3 region (GWAS Catalog label)",
+      "risk_allele": "G",
+      "impact": "Higher systolic blood pressure association (G)",
+      "description": "NPR3 region (GWAS Catalog label): the G allele is associated with higher systolic blood pressure in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "cardiovascular"
+      ]
+    },
+    {
+      "rsid": "rs1327235",
+      "gene": "LINC02871",
+      "category": "cardiovascular",
+      "name": "intergenic locus near JAG1 (GWAS Catalog label LINC02871)",
+      "risk_allele": "G",
+      "impact": "Higher diastolic blood pressure association (G)",
+      "description": "intergenic locus near JAG1 (GWAS Catalog label LINC02871): the G allele is associated with higher diastolic blood pressure in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "cardiovascular"
+      ]
+    },
+    {
+      "rsid": "rs1471633",
+      "gene": "PDZK1",
+      "category": "kidney_fluid_electrolytes",
+      "name": "PDZK1 locus",
+      "risk_allele": "T",
+      "impact": "Higher serum urate association (T)",
+      "description": "PDZK1 locus: the T allele is associated with higher serum urate in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "kidney_fluid_electrolytes",
+        "metabolic"
+      ]
+    },
+    {
+      "rsid": "rs1552224",
+      "gene": "ARAP1",
+      "category": "metabolic",
+      "name": "ARAP1 locus",
+      "risk_allele": "A",
+      "impact": "Higher odds of type 2 diabetes association (A)",
+      "description": "ARAP1 locus: the A allele is associated with higher odds of type 2 diabetes in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic"
+      ]
+    },
+    {
+      "rsid": "rs1799884",
+      "gene": "GCK",
+      "category": "metabolic",
+      "name": "GCK locus",
+      "risk_allele": "T",
+      "impact": "Higher HbA1c (a blood glucose measure) association (T)",
+      "description": "GCK locus: the T allele is associated with higher HbA1c (a blood glucose measure) in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic"
+      ]
+    },
+    {
+      "rsid": "rs1883025",
+      "gene": "ABCA1",
+      "category": "metabolic",
+      "name": "ABCA1 locus",
+      "risk_allele": "C",
+      "impact": "Higher HDL cholesterol association (C)",
+      "description": "ABCA1 locus: the C allele is associated with higher HDL cholesterol in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic",
+        "cardiovascular"
+      ]
+    },
+    {
+      "rsid": "rs2066865",
+      "gene": "FGG",
+      "category": "cardiovascular",
+      "name": "FGA/FGG fibrinogen locus",
+      "risk_allele": "A",
+      "impact": "Higher odds of venous thromboembolism association (A)",
+      "description": "FGA/FGG fibrinogen locus: the A allele is associated with higher odds of venous thromboembolism in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "cardiovascular"
+      ]
+    },
+    {
+      "rsid": "rs2068888",
+      "gene": "CYP26A1",
+      "category": "metabolic",
+      "name": "CYP26A1 locus",
+      "risk_allele": "G",
+      "impact": "Higher fasting triglycerides association (G)",
+      "description": "CYP26A1 locus: the G allele is associated with higher fasting triglycerides in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic",
+        "cardiovascular"
+      ]
+    },
+    {
+      "rsid": "rs2954038",
+      "gene": "TRIB1AL",
+      "category": "metabolic",
+      "name": "TRIB1 region (GWAS Catalog label TRIB1AL)",
+      "risk_allele": "A",
+      "impact": "Higher HDL cholesterol association (A)",
+      "description": "TRIB1 region (GWAS Catalog label TRIB1AL): the A allele is associated with higher HDL cholesterol in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic",
+        "cardiovascular"
+      ]
+    },
+    {
+      "rsid": "rs3101336",
+      "gene": "LINC02796",
+      "category": "metabolic",
+      "name": "NEGR1 region (Ensembl: intron variant; GWAS Catalog label LINC02796)",
+      "risk_allele": "C",
+      "impact": "Higher body mass index association (C)",
+      "description": "NEGR1 region (Ensembl: intron variant; GWAS Catalog label LINC02796): the C allele is associated with higher body mass index in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic"
+      ]
+    },
+    {
+      "rsid": "rs3817334",
+      "gene": "MTCH2",
+      "category": "metabolic",
+      "name": "MTCH2 locus",
+      "risk_allele": "T",
+      "impact": "Higher body mass index association (T)",
+      "description": "MTCH2 locus: the T allele is associated with higher body mass index in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic"
+      ]
+    },
+    {
+      "rsid": "rs4737009",
+      "gene": "ANK1",
+      "category": "metabolic",
+      "name": "ANK1 locus",
+      "risk_allele": "A",
+      "impact": "Higher HbA1c (a blood glucose measure) association (A)",
+      "description": "ANK1 locus: the A allele is associated with higher HbA1c (a blood glucose measure) in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic"
+      ]
+    },
+    {
+      "rsid": "rs4846914",
+      "gene": "GALNT2",
+      "category": "metabolic",
+      "name": "GALNT2 locus",
+      "risk_allele": "A",
+      "impact": "Higher HDL cholesterol association (A)",
+      "description": "GALNT2 locus: the A allele is associated with higher HDL cholesterol in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic",
+        "cardiovascular"
+      ]
+    },
+    {
+      "rsid": "rs6021247",
+      "gene": "NFATC2",
+      "category": "cardiovascular",
+      "name": "NFATC2 locus",
+      "risk_allele": "A",
+      "impact": "Higher systolic blood pressure association (A)",
+      "description": "NFATC2 locus: the A allele is associated with higher systolic blood pressure in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "cardiovascular"
+      ]
+    },
+    {
+      "rsid": "rs7138803",
+      "gene": "BCDIN3D - RPL35AP28",
+      "category": "metabolic",
+      "name": "FAIM2/BCDIN3D region (GWAS Catalog label)",
+      "risk_allele": "A",
+      "impact": "Higher body mass index association (A)",
+      "description": "FAIM2/BCDIN3D region (GWAS Catalog label): the A allele is associated with higher body mass index in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic"
+      ]
+    },
+    {
+      "rsid": "rs9895661",
+      "gene": "BCAS3",
+      "category": "kidney_fluid_electrolytes",
+      "name": "BCAS3 locus",
+      "risk_allele": "T",
+      "impact": "Higher serum urate association (T)",
+      "description": "BCAS3 locus: the T allele is associated with higher serum urate in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "kidney_fluid_electrolytes",
+        "metabolic"
+      ]
+    },
+    {
+      "rsid": "rs9958734",
+      "gene": "LIPG",
+      "category": "metabolic",
+      "name": "LIPG locus",
+      "risk_allele": "C",
+      "impact": "Higher HDL cholesterol association (C)",
+      "description": "LIPG locus: the C allele is associated with higher HDL cholesterol in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic",
+        "cardiovascular"
+      ]
+    },
+    {
+      "rsid": "rs10128711",
+      "gene": "SPTY2D1",
+      "category": "metabolic",
+      "name": "SPTY2D1 locus",
+      "risk_allele": "C",
+      "impact": "Higher total cholesterol association (C)",
+      "description": "SPTY2D1 locus: the C allele is associated with higher total cholesterol in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic",
+        "cardiovascular"
+      ]
+    },
+    {
+      "rsid": "rs10182181",
+      "gene": "ADCY3 - DNAJC27",
+      "category": "metabolic",
+      "name": "ADCY3 region (GWAS Catalog label)",
+      "risk_allele": "G",
+      "impact": "Higher body mass index association (G)",
+      "description": "ADCY3 region (GWAS Catalog label): the G allele is associated with higher body mass index in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic"
+      ]
+    },
+    {
+      "rsid": "rs10968576",
+      "gene": "LINGO2",
+      "category": "metabolic",
+      "name": "LINGO2 locus",
+      "risk_allele": "G",
+      "impact": "Higher body mass index association (G)",
+      "description": "LINGO2 locus: the G allele is associated with higher body mass index in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic"
+      ]
+    },
+    {
+      "rsid": "rs11257655",
+      "gene": "CDC123 - RN7SL198P",
+      "category": "metabolic",
+      "name": "CDC123/CAMK1D region (GWAS Catalog label)",
+      "risk_allele": "T",
+      "impact": "Higher blood glucose association (T)",
+      "description": "CDC123/CAMK1D region (GWAS Catalog label): the T allele is associated with higher blood glucose in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic"
+      ]
+    },
+    {
+      "rsid": "rs12429545",
+      "gene": "ZNF646P1 - LINC00558",
+      "category": "metabolic",
+      "name": "intergenic locus (GWAS Catalog label)",
+      "risk_allele": "A",
+      "impact": "Higher body mass index association (A)",
+      "description": "intergenic locus (GWAS Catalog label): the A allele is associated with higher body mass index in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic"
+      ]
+    },
+    {
+      "rsid": "rs12454712",
+      "gene": "BCL2",
+      "category": "metabolic",
+      "name": "BCL2 locus",
+      "risk_allele": "C",
+      "impact": "Higher body mass index association (C)",
+      "description": "BCL2 locus: the C allele is associated with higher body mass index in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic"
+      ]
+    },
+    {
+      "rsid": "rs12578595",
+      "gene": "RN7SKP15 - PTHLH",
+      "category": "metabolic",
+      "name": "PTHLH region (GWAS Catalog label)",
+      "risk_allele": "C",
+      "impact": "Higher odds of type 2 diabetes association (C)",
+      "description": "PTHLH region (GWAS Catalog label): the C allele is associated with higher odds of type 2 diabetes in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic"
+      ]
+    },
+    {
+      "rsid": "rs13021737",
+      "gene": "LINC01875 - TMEM18",
+      "category": "metabolic",
+      "name": "TMEM18 region (GWAS Catalog label)",
+      "risk_allele": "G",
+      "impact": "Higher body mass index association (G)",
+      "description": "TMEM18 region (GWAS Catalog label): the G allele is associated with higher body mass index in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic"
+      ]
+    },
+    {
+      "rsid": "rs16986953",
+      "gene": "LINC01808 - CISD1P1",
+      "category": "cardiovascular",
+      "name": "intergenic locus (GWAS Catalog label)",
+      "risk_allele": "A",
+      "impact": "Higher odds of coronary artery disease association (A)",
+      "description": "intergenic locus (GWAS Catalog label): the A allele is associated with higher odds of coronary artery disease in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "cardiovascular"
+      ]
+    },
+    {
+      "rsid": "rs17477177",
+      "gene": "CCDC71L - LINC02577",
+      "category": "cardiovascular",
+      "name": "intergenic locus (GWAS Catalog label)",
+      "risk_allele": "C",
+      "impact": "Higher pulse pressure (a blood pressure measure) association (C)",
+      "description": "intergenic locus (GWAS Catalog label): the C allele is associated with higher pulse pressure (a blood pressure measure) in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "cardiovascular"
+      ]
     }
   ]
 }

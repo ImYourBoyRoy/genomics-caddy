@@ -4013,6 +4013,1018 @@
           "notes": "Patient-facing guidance that Lp(a) is genetic and measurable."
         }
       ]
+    },
+    {
+      "rsid": "rs676210",
+      "gene": "APOB",
+      "variant_name": "APOB locus (Ensembl: missense variant)",
+      "effect_allele": "A",
+      "impact": "APOB A — associated with higher HDL cholesterol",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs676210 sits at the APOB locus (Ensembl: missense variant) (GRCh38 2:21008652). In genome-wide association studies of African/African American and European-ancestry cohorts, the A allele is associated with higher HDL cholesterol. This is a common, small-effect, population-level association; it does not diagnose familial hypobetalipoproteinemia or any APOB disorder or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of familial hypobetalipoproteinemia or any APOB disorder",
+        "a personal HDL cholesterol prediction from one variant"
+      ],
+      "confirm_with": [
+        "fasting lipid panel",
+        "ApoB"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs676210 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); A is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST90475351 and GCST90239652, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.0605,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "HDL cholesterol (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "1,320,016 European ancestry individuals",
+          "source_pmid": "34887591",
+          "verification_status": "unverified",
+          "ci_low": 0.057,
+          "ci_high": 0.064
+        }
+      ],
+      "sources": [
+        {
+          "name": "The power of genetic diversity in genome-wide association studies of lipids.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34887591/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90239652 (European ancestry; 1,320,016 European ancestry individuals): effect allele A (raising); 0.0604574 [0.057-0.064] unit increase; P 5e-168. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39024449/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90475351 (African/African American ancestry; 113,085 African American or Afro-Caribbean individuals): effect allele G (complement partner of the raising allele); 0.05894 [0.047-0.071] unit decrease; P 5e-22. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs676210",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs676210",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs880315",
+      "gene": "CASZ1",
+      "variant_name": "CASZ1 locus",
+      "effect_allele": "C",
+      "impact": "CASZ1 C — associated with higher diastolic blood pressure",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs880315 sits at the CASZ1 locus (GRCh38 1:10736809). In genome-wide association studies of East Asian and European-ancestry cohorts, the C allele is associated with higher diastolic blood pressure. This is a common, small-effect, population-level association; it does not diagnose hypertension or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of hypertension",
+        "a personal diastolic blood pressure prediction from one variant"
+      ],
+      "confirm_with": [
+        "repeated blood-pressure measurements"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs880315 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); C is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST90335164 and GCST90475255, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.0352,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Diastolic blood pressure (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "425,743 European ancestry individuals",
+          "source_pmid": "39024449",
+          "verification_status": "unverified",
+          "ci_low": 0.03,
+          "ci_high": 0.04
+        }
+      ],
+      "sources": [
+        {
+          "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39024449/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90475255 (European ancestry; 425,743 European ancestry individuals): effect allele T (complement partner of the raising allele); 0.03522 [0.03-0.04] unit decrease; P 4e-43. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Causal relevance of different blood pressure traits on risk of cardiovascular diseases: GWAS and Mendelian randomisation in 100,000 Chinese adults.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39048560/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90335164 (East Asian ancestry; 100,453 Chinese Han ancestry individuals): effect allele C (raising); 0.5285 [0.42-0.64] unit increase; P 2e-21. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs880315",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs880315",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs883079",
+      "gene": "TBX5",
+      "variant_name": "TBX5 locus",
+      "effect_allele": "T",
+      "impact": "TBX5 T — higher odds of atrial fibrillation in population studies",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs883079 sits at the TBX5 locus (GRCh38 12:114355435). In genome-wide association studies of East Asian and European-ancestry cohorts, the T allele is associated with higher odds of atrial fibrillation. This is a common, small-effect, population-level association; it does not diagnose atrial fibrillation or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of atrial fibrillation",
+        "a personal atrial fibrillation prediction from one variant"
+      ],
+      "confirm_with": [
+        "ECG or rhythm monitoring when symptomatic"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs883079 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); T is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST004373 and GCST006414, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.1,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Atrial fibrillation (odds ratio per allele)",
+          "population": "60,620 European ancestry cases, 970,216 European ancestry controls",
+          "source_pmid": "30061737",
+          "verification_status": "unverified",
+          "ci_low": 1.09,
+          "ci_high": 1.12
+        }
+      ],
+      "sources": [
+        {
+          "name": "Biobank-driven genomic discovery yields new insight into atrial fibrillation biology.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30061737/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST006414 (European ancestry; 60,620 European ancestry cases, 970,216 European ancestry controls): effect allele T (raising); 1.1 [1.09-1.12]; P 3e-40. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Identification of six new genetic loci associated with atrial fibrillation in the Japanese population.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28416822/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST004373 (East Asian ancestry; 8,180 Japanese ancestry cases, 28,612 Japanese ancestry controls): effect allele T (raising); 1.184 [1.134-1.236]; P 5e-15. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs883079",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs883079",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "none_established",
+        "basis": "Common-variant association; standard screening and care do not depend on this genotype"
+      }
+    },
+    {
+      "rsid": "rs1173771",
+      "gene": "NPR3 - LINC02120",
+      "variant_name": "NPR3 region (GWAS Catalog label)",
+      "effect_allele": "G",
+      "impact": "NPR3 - LINC02120 G — associated with higher systolic blood pressure",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs1173771 sits at the NPR3 region (GWAS Catalog label) (GRCh38 5:32814922). In genome-wide association studies of East Asian and European-ancestry cohorts, the G allele is associated with higher systolic blood pressure. This is a common, small-effect, population-level association; it does not diagnose hypertension or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of hypertension",
+        "a personal systolic blood pressure prediction from one variant"
+      ],
+      "confirm_with": [
+        "repeated blood-pressure measurements"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1173771 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); G is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST007703 and GCST001227, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.504,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Systolic blood pressure (per-allele difference, GWAS Catalog unit: mmHg; source paper not re-read)",
+          "population": "69,395 European ancestry individuals",
+          "source_pmid": "21909115",
+          "verification_status": "unverified"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Genetic variants in novel pathways influence blood pressure and cardiovascular disease risk.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21909115/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST001227 (European ancestry; 69,395 European ancestry individuals): effect allele G (raising); 0.504 [NR] mmHg increase; P 2e-16. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Interethnic analyses of blood pressure loci in populations of East Asian and European descent.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30487518/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST007703 (East Asian ancestry; 130,777 Japanese ancestry individuals): effect allele A (complement partner of the raising allele); 0.4162 [0.27-0.56] unit decrease; P 4e-08. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs1173771",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1173771",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs1327235",
+      "gene": "LINC02871",
+      "variant_name": "intergenic locus near JAG1 (GWAS Catalog label LINC02871)",
+      "effect_allele": "G",
+      "impact": "LINC02871 G — associated with higher diastolic blood pressure",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs1327235 sits at the intergenic locus near JAG1 (GWAS Catalog label LINC02871) (GRCh38 20:10988382). In genome-wide association studies of East Asian and European-ancestry cohorts, the G allele is associated with higher diastolic blood pressure. This is a common, small-effect, population-level association; it does not diagnose hypertension or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of hypertension",
+        "a personal diastolic blood pressure prediction from one variant"
+      ],
+      "confirm_with": [
+        "repeated blood-pressure measurements"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1327235 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); G is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST007704 and GCST006258, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.308,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Diastolic blood pressure (per-allele difference, GWAS Catalog unit: mm Hg; source paper not re-read)",
+          "population": "up to 201,529 European ancestry individuals",
+          "source_pmid": "27618452",
+          "verification_status": "unverified",
+          "ci_low": 0.24,
+          "ci_high": 0.38
+        }
+      ],
+      "sources": [
+        {
+          "name": "PMID 27618452",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27618452/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST006258 (European ancestry; up to 201,529 European ancestry individuals): effect allele A (complement partner of the raising allele); 0.308 [0.24-0.38] mm Hg decrease; P 2e-17. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Interethnic analyses of blood pressure loci in populations of East Asian and European descent.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30487518/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST007704 (East Asian ancestry; 130,777 Japanese ancestry individuals): effect allele A (complement partner of the raising allele); 0.2736 [0.18-0.37] unit decrease; P 1e-08. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs1327235",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1327235",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs1883025",
+      "gene": "ABCA1",
+      "variant_name": "ABCA1 locus",
+      "effect_allele": "C",
+      "impact": "ABCA1 C — associated with higher HDL cholesterol",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs1883025 sits at the ABCA1 locus (GRCh38 9:104902020). In genome-wide association studies of East Asian and European-ancestry cohorts, the C allele is associated with higher HDL cholesterol. This is a common, small-effect, population-level association; it does not diagnose a lipid disorder or cardiovascular risk or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of a lipid disorder or cardiovascular risk",
+        "a personal HDL cholesterol prediction from one variant"
+      ],
+      "confirm_with": [
+        "fasting lipid panel (HDL-C)"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1883025 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); C is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST90018736 and GCST002223, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.07,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "HDL cholesterol (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "94,595 European ancestry individuals",
+          "source_pmid": "24097068",
+          "verification_status": "unverified"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Discovery and refinement of loci associated with lipid levels.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24097068/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST002223 (European ancestry; 94,595 European ancestry individuals): effect allele T (complement partner of the raising allele); 0.07 [NR] unit decrease; P 2e-65. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34594039/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90018736 (East Asian ancestry; 74,970 East Asian ancestry individuals): effect allele T (complement partner of the raising allele); 0.100492 [0.09-0.111] unit decrease; P 9e-83. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs1883025",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1883025",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs2066865",
+      "gene": "FGG",
+      "variant_name": "FGA/FGG fibrinogen locus",
+      "effect_allele": "A",
+      "impact": "FGG A — higher odds of venous thromboembolism in population studies",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs2066865 sits at the FGA/FGG fibrinogen locus (GRCh38 4:154604124). In genome-wide association studies of African/African American and European-ancestry cohorts, the A allele is associated with higher odds of venous thromboembolism; the replication in the second ancestry group is a pulmonary embolism record (a subtype). This is a common, small-effect, population-level association; it does not diagnose venous thromboembolism or any clotting disorder or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of venous thromboembolism or any clotting disorder",
+        "a personal venous thromboembolism prediction from one variant"
+      ],
+      "confirm_with": [
+        "clinical assessment of clotting history"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2066865 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); A is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST90475945 and GCST002808, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.24,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Venous thromboembolism (odds ratio per allele)",
+          "population": "7,507 European ancestry cases, 52,632 European ancestry controls",
+          "source_pmid": "25772935",
+          "verification_status": "unverified",
+          "ci_low": 1.18,
+          "ci_high": 1.31
+        }
+      ],
+      "sources": [
+        {
+          "name": "PMID 25772935",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25772935/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST002808 (European ancestry; 7,507 European ancestry cases, 52,632 European ancestry controls): effect allele A (raising); 1.24 [1.18-1.31]; P 1e-16. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39024449/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90475945 (African/African American ancestry; 3,545 African American or Afro-Caribbean cases, 117,335 African Americ): effect allele G (complement partner of the raising allele); 0.2089 [0.16-0.26] unit decrease; P 1e-15. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs2066865",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2066865",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "none_established",
+        "basis": "Common-variant association; standard screening and care do not depend on this genotype"
+      }
+    },
+    {
+      "rsid": "rs2068888",
+      "gene": "CYP26A1",
+      "variant_name": "CYP26A1 locus",
+      "effect_allele": "G",
+      "impact": "CYP26A1 G — associated with higher fasting triglycerides",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs2068888 sits at the CYP26A1 locus (GRCh38 10:93079885). In genome-wide association studies of East Asian and European-ancestry cohorts, the G allele is associated with higher fasting triglycerides. This is a common, small-effect, population-level association; it does not diagnose hypertriglyceridemia or lipid disorders or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of hypertriglyceridemia or lipid disorders",
+        "a personal fasting triglycerides prediction from one variant"
+      ],
+      "confirm_with": [
+        "fasting lipid panel (triglycerides)"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2068888 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); G is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST90662857 and GCST90476435, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.0533,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Fasting triglycerides (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "391,626 European ancestry individuals",
+          "source_pmid": "39024449",
+          "verification_status": "unverified",
+          "ci_low": 0.048,
+          "ci_high": 0.059
+        }
+      ],
+      "sources": [
+        {
+          "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39024449/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90476435 (European ancestry; 391,626 European ancestry individuals): effect allele G (raising); 0.05334 [0.048-0.059] unit increase; P 3e-80. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Genome-wide association studies in a large Korean cohort identify quantitative trait loci for 36 traits and illuminate their genetic architectures.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40436827/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90662857 (East Asian ancestry; 153,950 Korean ancestry individuals): effect allele G (raising); 0.0414625 [0.034-0.049] unit increase; P 3e-28. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs2068888",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2068888",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs2954038",
+      "gene": "TRIB1AL",
+      "variant_name": "TRIB1 region (GWAS Catalog label TRIB1AL)",
+      "effect_allele": "A",
+      "impact": "TRIB1AL A — associated with higher HDL cholesterol",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs2954038 sits at the TRIB1 region (GWAS Catalog label TRIB1AL) (GRCh38 8:125495147). In genome-wide association studies of East Asian and European-ancestry cohorts, the A allele is associated with higher HDL cholesterol. This is a common, small-effect, population-level association; it does not diagnose a lipid disorder or cardiovascular risk or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of a lipid disorder or cardiovascular risk",
+        "a personal HDL cholesterol prediction from one variant"
+      ],
+      "confirm_with": [
+        "fasting lipid panel (HDL-C, triglycerides)"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs2954038 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); A is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST90662858 and GCST90475356, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.0927,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "HDL cholesterol (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "404,121 European ancestry individuals",
+          "source_pmid": "39024449",
+          "verification_status": "unverified",
+          "ci_low": 0.087,
+          "ci_high": 0.099
+        }
+      ],
+      "sources": [
+        {
+          "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39024449/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90475356 (European ancestry; 404,121 European ancestry individuals): effect allele C (complement partner of the raising allele); 0.09272 [0.087-0.099] unit decrease; P 2e-197. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Genome-wide association studies in a large Korean cohort identify quantitative trait loci for 36 traits and illuminate their genetic architectures.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40436827/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90662858 (East Asian ancestry; 153,950 Korean ancestry individuals): effect allele C (complement partner of the raising allele); 0.0351565 [0.028-0.042] unit decrease; P 4e-21. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs2954038",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs2954038",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs4846914",
+      "gene": "GALNT2",
+      "variant_name": "GALNT2 locus",
+      "effect_allele": "A",
+      "impact": "GALNT2 A — associated with higher HDL cholesterol",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs4846914 sits at the GALNT2 locus (GRCh38 1:230159944). In genome-wide association studies of Hispanic/Latino and European-ancestry cohorts, the A allele is associated with higher HDL cholesterol. This is a common, small-effect, population-level association; it does not diagnose a lipid disorder or cardiovascular risk or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of a lipid disorder or cardiovascular risk",
+        "a personal HDL cholesterol prediction from one variant"
+      ],
+      "confirm_with": [
+        "fasting lipid panel (HDL-C)"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4846914 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); A is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST90528076 and GCST002223, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.048,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "HDL cholesterol (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "94,595 European ancestry individuals",
+          "source_pmid": "24097068",
+          "verification_status": "unverified"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Discovery and refinement of loci associated with lipid levels.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24097068/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST002223 (European ancestry; 94,595 European ancestry individuals): effect allele G (complement partner of the raising allele); 0.048 [NR] unit decrease; P 4e-41. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Large-scale multi-omics analyses in Hispanic/Latino populations identify genes for cardiometabolic traits.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40210677/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90528076 (Hispanic/Latino ancestry; 62,138 Hispanic or Latino individuals): effect allele G (complement partner of the raising allele); 0.0329689 [0.016-0.05] unit decrease; P 1e-09. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs4846914",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4846914",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs6021247",
+      "gene": "NFATC2",
+      "variant_name": "NFATC2 locus",
+      "effect_allele": "A",
+      "impact": "NFATC2 A — associated with higher systolic blood pressure",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs6021247 sits at the NFATC2 locus (GRCh38 20:51492442). In genome-wide association studies of East Asian and European-ancestry cohorts, the A allele is associated with higher systolic blood pressure. This is a common, small-effect, population-level association; it does not diagnose hypertension or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of hypertension",
+        "a personal systolic blood pressure prediction from one variant"
+      ],
+      "confirm_with": [
+        "repeated blood-pressure measurements"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs6021247 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); A is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST90335163 and GCST006624, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.2041,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Systolic blood pressure (per-allele difference, GWAS Catalog unit: mmHg; source paper not re-read)",
+          "population": "757,601 European ancestry individuals",
+          "source_pmid": "30224653",
+          "verification_status": "unverified",
+          "ci_low": 0.16,
+          "ci_high": 0.25
+        }
+      ],
+      "sources": [
+        {
+          "name": "Genetic analysis of over 1 million people identifies 535 new loci associated with blood pressure traits.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30224653/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST006624 (European ancestry; 757,601 European ancestry individuals): effect allele A (raising); 0.2041 [0.16-0.25] mmHg increase; P 4e-17. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Causal relevance of different blood pressure traits on risk of cardiovascular diseases: GWAS and Mendelian randomisation in 100,000 Chinese adults.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39048560/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90335163 (East Asian ancestry; 100,453 Chinese Han ancestry individuals): effect allele A (raising); 0.7005 [0.52-0.88] unit increase; P 1e-13. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs6021247",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs6021247",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs9958734",
+      "gene": "LIPG",
+      "variant_name": "LIPG locus",
+      "effect_allele": "C",
+      "impact": "LIPG C — associated with higher HDL cholesterol",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs9958734 sits at the LIPG locus (GRCh38 18:49592028). In genome-wide association studies of East Asian and South Asian-ancestry cohorts, the C allele is associated with higher HDL cholesterol. This is a common, small-effect, population-level association; it does not diagnose a lipid disorder or cardiovascular risk or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of a lipid disorder or cardiovascular risk",
+        "a personal HDL cholesterol prediction from one variant"
+      ],
+      "confirm_with": [
+        "fasting lipid panel (HDL-C)"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs9958734 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); C is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST90662858 and GCST90448615, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.116,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "HDL cholesterol (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "38,000 South Asian ancestry individuals",
+          "source_pmid": "39414775",
+          "verification_status": "unverified",
+          "ci_low": 0.094,
+          "ci_high": 0.138
+        }
+      ],
+      "sources": [
+        {
+          "name": "Genetic architecture of routinely acquired blood tests in a British South Asian cohort.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39414775/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90448615 (South Asian ancestry; 38,000 South Asian ancestry individuals): effect allele C (raising); 0.116 [0.094-0.138] unit increase; P 5e-26. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Genome-wide association studies in a large Korean cohort identify quantitative trait loci for 36 traits and illuminate their genetic architectures.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40436827/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90662858 (East Asian ancestry; 153,950 Korean ancestry individuals): effect allele C (raising); 0.0621461 [0.056-0.069] unit increase; P 4e-75. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs9958734",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs9958734",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs10128711",
+      "gene": "SPTY2D1",
+      "variant_name": "SPTY2D1 locus",
+      "effect_allele": "C",
+      "impact": "SPTY2D1 C — associated with higher total cholesterol",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs10128711 sits at the SPTY2D1 locus (GRCh38 11:18611437). In genome-wide association studies of East Asian and European-ancestry cohorts, the C allele is associated with higher total cholesterol. This is a common, small-effect, population-level association; it does not diagnose hypercholesterolemia or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of hypercholesterolemia",
+        "a personal total cholesterol prediction from one variant"
+      ],
+      "confirm_with": [
+        "fasting lipid panel (total cholesterol, LDL-C)"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10128711 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); C is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST90662859 and GCST002221, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.031,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Total cholesterol (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "94,595 European ancestry individuals",
+          "source_pmid": "24097068",
+          "verification_status": "unverified"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Discovery and refinement of loci associated with lipid levels.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24097068/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST002221 (European ancestry; 94,595 European ancestry individuals): effect allele T (complement partner of the raising allele); 0.031 [NR] unit decrease; P 1e-11. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Genome-wide association studies in a large Korean cohort identify quantitative trait loci for 36 traits and illuminate their genetic architectures.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40436827/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90662859 (East Asian ancestry; 153,950 Korean ancestry individuals): effect allele C (raising); 0.0310386 [0.024-0.038] unit increase; P 1e-17. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs10128711",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs10128711",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs16986953",
+      "gene": "LINC01808 - CISD1P1",
+      "variant_name": "intergenic locus (GWAS Catalog label)",
+      "effect_allele": "A",
+      "impact": "LINC01808 - CISD1P1 A — higher odds of coronary artery disease in population studies",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs16986953 sits at the intergenic locus (GWAS Catalog label) (GRCh38 2:19742712). In genome-wide association studies of East Asian and European-ancestry cohorts, the A allele is associated with higher odds of coronary artery disease; the East Asian replication record is for myocardial infarction. This is a common, small-effect, population-level association; it does not diagnose coronary artery disease or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of coronary artery disease",
+        "a personal coronary artery disease prediction from one variant"
+      ],
+      "confirm_with": [
+        "lipid panel",
+        "blood pressure",
+        "clinical cardiovascular assessment"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs16986953 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); A is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST90018657 and GCST90132314, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.086,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Coronary artery disease (odds ratio per allele)",
+          "population": "181,522 European ancestry, unknown cases, 984,168 European ancestry, unknown controls",
+          "source_pmid": "36474045",
+          "verification_status": "unverified",
+          "ci_low": 1.067,
+          "ci_high": 1.105
+        }
+      ],
+      "sources": [
+        {
+          "name": "Discovery and systematic characterization of risk variants and genes for coronary artery disease in over a million participants.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36474045/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90132314 (European ancestry; 181,522 European ancestry, unknown cases, 984,168 European ancestry, u): effect allele A (raising); 1.086 [1.067-1.105]; P 7e-20. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34594039/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90018657 (East Asian ancestry; 14,992 East Asian ancestry cases, 146,214 East Asian ancestry controls): effect allele A (raising); 0.0804001 [0.053-0.108] unit increase; P 1e-08. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs16986953",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs16986953",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "none_established",
+        "basis": "Common-variant association; standard screening and care do not depend on this genotype"
+      }
+    },
+    {
+      "rsid": "rs17477177",
+      "gene": "CCDC71L - LINC02577",
+      "variant_name": "intergenic locus (GWAS Catalog label)",
+      "effect_allele": "C",
+      "impact": "CCDC71L - LINC02577 C — associated with higher pulse pressure (a blood pressure measure)",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs17477177 sits at the intergenic locus (GWAS Catalog label) (GRCh38 7:106771412). In genome-wide association studies of East Asian and European-ancestry cohorts, the C allele is associated with higher pulse pressure (a blood pressure measure). This is a common, small-effect, population-level association; it does not diagnose hypertension or arterial stiffness or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of hypertension or arterial stiffness",
+        "a personal pulse pressure (a blood pressure measure) prediction from one variant"
+      ],
+      "confirm_with": [
+        "repeated blood-pressure measurements"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs17477177 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); C is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST007705 and GCST004775, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.549,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Pulse pressure (a blood pressure measure) (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "150,134 European ancestry individuals",
+          "source_pmid": "28739976",
+          "verification_status": "unverified",
+          "ci_low": 0.44,
+          "ci_high": 0.66
+        }
+      ],
+      "sources": [
+        {
+          "name": "Novel Blood Pressure Locus and Gene Discovery Using Genome-Wide Association Study and Expression Data Sets From Blood and the Kidney.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28739976/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST004775 (European ancestry; 150,134 European ancestry individuals): effect allele C (raising); 0.549 [0.44-0.66] unit increase; P 4e-22. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Interethnic analyses of blood pressure loci in populations of East Asian and European descent.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30487518/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST007705 (East Asian ancestry; 130,777 Japanese ancestry individuals): effect allele T (complement partner of the raising allele); 0.5068 [0.34-0.67] unit decrease; P 1e-09. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs17477177",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs17477177",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
     }
   ]
 }

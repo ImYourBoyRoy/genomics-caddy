@@ -3202,6 +3202,1035 @@
           "notes": "PNPLA3 is a major genetic modifier of fatty liver susceptibility; genotype does not diagnose liver disease."
         }
       ]
+    },
+    {
+      "rsid": "rs29941",
+      "gene": "KCTD15 - SUNO1",
+      "variant_name": "KCTD15 region (GWAS Catalog label)",
+      "effect_allele": "G",
+      "impact": "KCTD15 - SUNO1 G — associated with higher body mass index",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs29941 sits at the KCTD15 region (GWAS Catalog label) (GRCh38 19:33818627). In genome-wide association studies of East Asian and European-ancestry cohorts, the G allele is associated with higher body mass index. This is a common, small-effect, population-level association; it does not diagnose obesity or any weight-related condition or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of obesity or any weight-related condition",
+        "a personal body mass index prediction from one variant"
+      ],
+      "confirm_with": [
+        "measured weight and height",
+        "waist circumference"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs29941 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); G is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST004904 and GCST90255621, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.0135,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Body mass index (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "1,122,049 European ancestry individuals",
+          "source_pmid": "36581621",
+          "verification_status": "unverified",
+          "ci_low": 0.011,
+          "ci_high": 0.016
+        }
+      ],
+      "sources": [
+        {
+          "name": "Genomics and phenomics of body mass index reveals a complex disease network.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36581621/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90255621 (European ancestry; 1,122,049 European ancestry individuals): effect allele G (raising); 0.0135 [0.011-0.016] unit increase; P 2e-21. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Genome-wide association study identifies 112 new loci for body mass index in the Japanese population.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28892062/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST004904 (East Asian ancestry; up to 72,390 Japanese ancestry women, up to 85,894 Japanese ancestry m): effect allele G (raising); 0.017 [0.011-0.023] unit increase; P 2e-10. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs29941",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs29941",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs1046896",
+      "gene": "FN3KRP",
+      "variant_name": "FN3KRP locus",
+      "effect_allele": "T",
+      "impact": "FN3KRP T — associated with higher HbA1c (a blood glucose measure)",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs1046896 sits at the FN3KRP locus (GRCh38 17:82727657). In genome-wide association studies of East Asian and European-ancestry cohorts, the T allele is associated with higher HbA1c (a blood glucose measure). This is a common, small-effect, population-level association; it does not diagnose diabetes or prediabetes or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of diabetes or prediabetes",
+        "a personal HbA1c (a blood glucose measure) prediction from one variant"
+      ],
+      "confirm_with": [
+        "fasting glucose",
+        "HbA1c"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1046896 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); T is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST005145 and GCST007954, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.028,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "HbA1c (a blood glucose measure) (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "88,355 European ancestry individuals",
+          "source_pmid": "28898252",
+          "verification_status": "unverified",
+          "ci_low": 0.025,
+          "ci_high": 0.031
+        }
+      ],
+      "sources": [
+        {
+          "name": "Impact of common genetic determinants of Hemoglobin A1c on type 2 diabetes risk and diagnosis in ancestrally diverse populations: A transethnic genome-wide meta-analysis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28898252/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST007954 (European ancestry; 88,355 European ancestry individuals): effect allele T (raising); 0.028 [0.025-0.031] unit increase; P 4e-64. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Genome-wide meta-analysis in Japanese populations identifies novel variants at the TMC6-TMC8 and SIX3-SIX2 loci associated with HbA(1c).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29170429/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST005145 (East Asian ancestry; 7,704 Japanese ancestry individuals): effect allele T (raising); 0.0399 [0.03-0.049] unit increase; P 2e-16. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs1046896",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1046896",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs1552224",
+      "gene": "ARAP1",
+      "variant_name": "ARAP1 locus",
+      "effect_allele": "A",
+      "impact": "ARAP1 A — higher odds of type 2 diabetes in population studies",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs1552224 sits at the ARAP1 locus (GRCh38 11:72722053). In genome-wide association studies of East Asian and European-ancestry cohorts, the A allele is associated with higher odds of type 2 diabetes. This is a common, small-effect, population-level association; it does not diagnose type 2 diabetes or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of type 2 diabetes",
+        "a personal type 2 diabetes prediction from one variant"
+      ],
+      "confirm_with": [
+        "fasting glucose",
+        "HbA1c"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1552224 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); A is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST90013693 and GCST000712, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.14,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Type 2 diabetes (odds ratio per allele)",
+          "population": "8,130 European ancestry cases, 38,987 European ancestry controls",
+          "source_pmid": "20581827",
+          "verification_status": "unverified",
+          "ci_low": 1.11,
+          "ci_high": 1.17
+        }
+      ],
+      "sources": [
+        {
+          "name": "Twelve type 2 diabetes susceptibility loci identified through large-scale association analysis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20581827/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST000712 (European ancestry; 8,130 European ancestry cases, 38,987 European ancestry controls): effect allele A (raising); 1.14 [1.11-1.17]; P 1e-22. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Large-scale genome-wide association study in a Japanese population identifies novel susceptibility loci across different diseases.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32514122/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90013693 (East Asian ancestry; 40,250 Japanese ancestry cases, 170,615 Japanese ancestry controls): effect allele C (complement partner of the raising allele); 0.8700702 [0.834060832-0.907634201]; P 1e-10. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs1552224",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1552224",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "none_established",
+        "basis": "Common-variant association; standard screening and care do not depend on this genotype"
+      }
+    },
+    {
+      "rsid": "rs1799884",
+      "gene": "GCK",
+      "variant_name": "GCK locus",
+      "effect_allele": "T",
+      "impact": "GCK T — associated with higher HbA1c (a blood glucose measure)",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs1799884 sits at the GCK locus (GRCh38 7:44189469). In genome-wide association studies of East Asian and European-ancestry cohorts, the T allele is associated with higher HbA1c (a blood glucose measure). This is a common, small-effect, population-level association; it does not diagnose diabetes, prediabetes or monogenic GCK diabetes or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of diabetes, prediabetes or monogenic GCK diabetes",
+        "a personal HbA1c (a blood glucose measure) prediction from one variant"
+      ],
+      "confirm_with": [
+        "HbA1c",
+        "fasting glucose"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs1799884 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); T is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST90002243 and GCST000803, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.04,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "HbA1c (a blood glucose measure) (per-allele difference, GWAS Catalog unit: %; source paper not re-read)",
+          "population": "up to 46,368 European ancestry individuals",
+          "source_pmid": "20858683",
+          "verification_status": "unverified",
+          "ci_low": 0.03,
+          "ci_high": 0.05
+        }
+      ],
+      "sources": [
+        {
+          "name": "Common variants at 10 genomic loci influence hemoglobin A₁(C) levels via glycemic and nonglycemic pathways.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20858683/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST000803 (European ancestry; up to 46,368 European ancestry individuals): effect allele T (raising); 0.04 [0.03-0.05] % increase; P 1e-20. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "The trans-ancestral genomic architecture of glycemic traits.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34059833/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90002243 (East Asian ancestry; 33,307 East Asian ancestry individuals): effect allele T (raising); 0.0333 [0.027-0.04] unit increase; P 2e-23. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs1799884",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1799884",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs3101336",
+      "gene": "LINC02796",
+      "variant_name": "NEGR1 region (Ensembl: intron variant; GWAS Catalog label LINC02796)",
+      "effect_allele": "C",
+      "impact": "LINC02796 C — associated with higher body mass index",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs3101336 sits at the NEGR1 region (Ensembl: intron variant; GWAS Catalog label LINC02796) (GRCh38 1:72285502). In genome-wide association studies of East Asian and European-ancestry cohorts, the C allele is associated with higher body mass index. This is a common, small-effect, population-level association; it does not diagnose obesity or any weight-related condition or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of obesity or any weight-related condition",
+        "a personal body mass index prediction from one variant"
+      ],
+      "confirm_with": [
+        "measured weight and height",
+        "waist circumference"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3101336 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); C is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST004904 and GCST009004, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.0254,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Body mass index (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "806,834 European ancestry individuals",
+          "source_pmid": "30239722",
+          "verification_status": "unverified",
+          "ci_low": 0.022,
+          "ci_high": 0.029
+        }
+      ],
+      "sources": [
+        {
+          "name": "Meta-analysis of genome-wide association studies for body fat distribution in 694 649 individuals of European ancestry.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30239722/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST009004 (European ancestry; 806,834 European ancestry individuals): effect allele T (complement partner of the raising allele); 0.0254 [0.022-0.029] unit decrease; P 5e-54. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Genome-wide association study identifies 112 new loci for body mass index in the Japanese population.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28892062/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST004904 (East Asian ancestry; up to 72,390 Japanese ancestry women, up to 85,894 Japanese ancestry m): effect allele C (raising); 0.032 [0.026-0.038] unit increase; P 1e-29. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs3101336",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs3101336",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs3817334",
+      "gene": "MTCH2",
+      "variant_name": "MTCH2 locus",
+      "effect_allele": "T",
+      "impact": "MTCH2 T — associated with higher body mass index",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs3817334 sits at the MTCH2 locus (GRCh38 11:47629441). In genome-wide association studies of East Asian and European-ancestry cohorts, the T allele is associated with higher body mass index. This is a common, small-effect, population-level association; it does not diagnose obesity or any weight-related condition or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of obesity or any weight-related condition",
+        "a personal body mass index prediction from one variant"
+      ],
+      "confirm_with": [
+        "measured weight and height",
+        "waist circumference"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs3817334 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); T is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST004904 and GCST90255621, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.0257,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Body mass index (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "1,122,049 European ancestry individuals",
+          "source_pmid": "36581621",
+          "verification_status": "unverified",
+          "ci_low": 0.023,
+          "ci_high": 0.028
+        }
+      ],
+      "sources": [
+        {
+          "name": "Genomics and phenomics of body mass index reveals a complex disease network.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36581621/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90255621 (European ancestry; 1,122,049 European ancestry individuals): effect allele C (complement partner of the raising allele); 0.0257 [0.023-0.028] unit decrease; P 1e-78. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Genome-wide association study identifies 112 new loci for body mass index in the Japanese population.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28892062/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST004904 (East Asian ancestry; up to 72,390 Japanese ancestry women, up to 85,894 Japanese ancestry m): effect allele T (raising); 0.025 [0.021-0.029] unit increase; P 1e-24. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs3817334",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs3817334",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs4737009",
+      "gene": "ANK1",
+      "variant_name": "ANK1 locus",
+      "effect_allele": "A",
+      "impact": "ANK1 A — associated with higher HbA1c (a blood glucose measure)",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs4737009 sits at the ANK1 locus (GRCh38 8:41772887). In genome-wide association studies of East Asian and European-ancestry cohorts, the A allele is associated with higher HbA1c (a blood glucose measure). This is a common, small-effect, population-level association; it does not diagnose diabetes, prediabetes or a red-cell disorder or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of diabetes, prediabetes or a red-cell disorder",
+        "a personal HbA1c (a blood glucose measure) prediction from one variant"
+      ],
+      "confirm_with": [
+        "fasting glucose",
+        "HbA1c",
+        "blood count"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs4737009 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); A is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST90002243 and GCST007954, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.0212,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "HbA1c (a blood glucose measure) (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "88,355 European ancestry individuals",
+          "source_pmid": "28898252",
+          "verification_status": "unverified",
+          "ci_low": 0.017,
+          "ci_high": 0.025
+        }
+      ],
+      "sources": [
+        {
+          "name": "Impact of common genetic determinants of Hemoglobin A1c on type 2 diabetes risk and diagnosis in ancestrally diverse populations: A transethnic genome-wide meta-analysis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28898252/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST007954 (European ancestry; 88,355 European ancestry individuals): effect allele A (raising); 0.0212 [0.017-0.025] unit increase; P 4e-27. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "The trans-ancestral genomic architecture of glycemic traits.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34059833/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90002243 (East Asian ancestry; 33,307 East Asian ancestry individuals): effect allele A (raising); 0.022 [0.017-0.027] unit increase; P 2e-16. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs4737009",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs4737009",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs7138803",
+      "gene": "BCDIN3D - RPL35AP28",
+      "variant_name": "FAIM2/BCDIN3D region (GWAS Catalog label)",
+      "effect_allele": "A",
+      "impact": "BCDIN3D - RPL35AP28 A — associated with higher body mass index",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs7138803 sits at the FAIM2/BCDIN3D region (GWAS Catalog label) (GRCh38 12:49853685). In genome-wide association studies of East Asian and European-ancestry cohorts, the A allele is associated with higher body mass index. This is a common, small-effect, population-level association; it does not diagnose obesity or any weight-related condition or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of obesity or any weight-related condition",
+        "a personal body mass index prediction from one variant"
+      ],
+      "confirm_with": [
+        "measured weight and height",
+        "waist circumference"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs7138803 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); A is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST004904 and GCST90255621, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.0271,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Body mass index (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "1,122,049 European ancestry individuals",
+          "source_pmid": "36581621",
+          "verification_status": "unverified",
+          "ci_low": 0.025,
+          "ci_high": 0.03
+        }
+      ],
+      "sources": [
+        {
+          "name": "Genomics and phenomics of body mass index reveals a complex disease network.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36581621/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90255621 (European ancestry; 1,122,049 European ancestry individuals): effect allele G (complement partner of the raising allele); 0.0271 [0.025-0.03] unit decrease; P 4e-90. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Genome-wide association study identifies 112 new loci for body mass index in the Japanese population.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28892062/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST004904 (East Asian ancestry; up to 72,390 Japanese ancestry women, up to 85,894 Japanese ancestry m): effect allele A (raising); 0.023 [0.019-0.027] unit increase; P 2e-21. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs7138803",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs7138803",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs10182181",
+      "gene": "ADCY3 - DNAJC27",
+      "variant_name": "ADCY3 region (GWAS Catalog label)",
+      "effect_allele": "G",
+      "impact": "ADCY3 - DNAJC27 G — associated with higher body mass index",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs10182181 sits at the ADCY3 region (GWAS Catalog label) (GRCh38 2:24927427). In genome-wide association studies of East Asian and European-ancestry cohorts, the G allele is associated with higher body mass index. This is a common, small-effect, population-level association; it does not diagnose obesity or any weight-related condition or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of obesity or any weight-related condition",
+        "a personal body mass index prediction from one variant"
+      ],
+      "confirm_with": [
+        "measured weight and height",
+        "waist circumference"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10182181 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); G is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST90662887 and GCST006802, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.033,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Body mass index (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "29,925 British ancestry cases, 89,763 British ancestry controls",
+          "source_pmid": "26961502",
+          "verification_status": "unverified",
+          "ci_low": 0.025,
+          "ci_high": 0.041
+        }
+      ],
+      "sources": [
+        {
+          "name": "PMID 26961502",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26961502/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST006802 (European ancestry; 29,925 British ancestry cases, 89,763 British ancestry controls): effect allele G (raising); 0.033 [0.025-0.041] unit increase; P 6e-16. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Genome-wide association studies in a large Korean cohort identify quantitative trait loci for 36 traits and illuminate their genetic architectures.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40436827/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90662887 (East Asian ancestry; 153,950 Korean ancestry individuals): effect allele G (raising); 0.0410271 [0.034-0.048] unit increase; P 3e-34. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs10182181",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs10182181",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs10968576",
+      "gene": "LINGO2",
+      "variant_name": "LINGO2 locus",
+      "effect_allele": "G",
+      "impact": "LINGO2 G — associated with higher body mass index",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs10968576 sits at the LINGO2 locus (GRCh38 9:28414341). In genome-wide association studies of African/African American and European-ancestry cohorts, the G allele is associated with higher body mass index. This is a common, small-effect, population-level association; it does not diagnose obesity or any weight-related condition or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of obesity or any weight-related condition",
+        "a personal body mass index prediction from one variant"
+      ],
+      "confirm_with": [
+        "measured weight and height",
+        "waist circumference"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs10968576 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); G is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST90475158 and GCST000830, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.11,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Body mass index (per-allele difference, GWAS Catalog unit: kg/m2; source paper not re-read)",
+          "population": "Up to 123,865 European ancestry individuals",
+          "source_pmid": "20935630",
+          "verification_status": "unverified",
+          "ci_low": 0.07,
+          "ci_high": 0.15
+        }
+      ],
+      "sources": [
+        {
+          "name": "PMID 20935630",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20935630/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST000830 (European ancestry; Up to 123,865 European ancestry individuals): effect allele G (raising); 0.11 [0.07-0.15] kg/m2 increase; P 3e-13. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39024449/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90475158 (African/African American ancestry; 118,992 African American or Afro-Caribbean individuals): effect allele A (complement partner of the raising allele); 0.04496 [0.033-0.057] unit decrease; P 3e-13. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs10968576",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs10968576",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs11257655",
+      "gene": "CDC123 - RN7SL198P",
+      "variant_name": "CDC123/CAMK1D region (GWAS Catalog label)",
+      "effect_allele": "T",
+      "impact": "CDC123 - RN7SL198P T — associated with higher blood glucose",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs11257655 sits at the CDC123/CAMK1D region (GWAS Catalog label) (GRCh38 10:12265895). In genome-wide association studies of African/African American and European-ancestry cohorts, the T allele is associated with higher blood glucose. This is a common, small-effect, population-level association; it does not diagnose diabetes or prediabetes or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of diabetes or prediabetes",
+        "a personal blood glucose prediction from one variant"
+      ],
+      "confirm_with": [
+        "blood glucose",
+        "HbA1c"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs11257655 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); T is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST90475331 and GCST90271557, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.0032,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Blood glucose (random or fasting status unknown; per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "458,862 European ancestry individuals",
+          "source_pmid": "37679419",
+          "verification_status": "unverified",
+          "ci_low": 0.0025,
+          "ci_high": 0.0039
+        }
+      ],
+      "sources": [
+        {
+          "name": "PMID 37679419",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37679419/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90271557 (European ancestry; 458,862 European ancestry individuals): effect allele T (raising); 0.0032 [0.0025-0.0039] unit increase; P 2e-18. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39024449/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90475331 (African/African American ancestry; 118,233 African American or Afro-Caribbean individuals): effect allele C (complement partner of the raising allele); 0.04741 [0.036-0.059] unit decrease; P 3e-15. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs11257655",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs11257655",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs12429545",
+      "gene": "ZNF646P1 - LINC00558",
+      "variant_name": "intergenic locus (GWAS Catalog label)",
+      "effect_allele": "A",
+      "impact": "ZNF646P1 - LINC00558 A — associated with higher body mass index",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs12429545 sits at the intergenic locus (GWAS Catalog label) (GRCh38 13:53528071). In genome-wide association studies of East Asian and European-ancestry cohorts, the A allele is associated with higher body mass index. This is a common, small-effect, population-level association; it does not diagnose obesity or any weight-related condition or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of obesity or any weight-related condition",
+        "a personal body mass index prediction from one variant"
+      ],
+      "confirm_with": [
+        "measured weight and height",
+        "waist circumference"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs12429545 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); A is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST004904 and GCST90475153, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.0623,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Body mass index (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "424,231 European ancestry individuals",
+          "source_pmid": "39024449",
+          "verification_status": "unverified",
+          "ci_low": 0.054,
+          "ci_high": 0.071
+        }
+      ],
+      "sources": [
+        {
+          "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39024449/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90475153 (European ancestry; 424,231 European ancestry individuals): effect allele G (complement partner of the raising allele); 0.06233 [0.054-0.071] unit decrease; P 5e-48. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Genome-wide association study identifies 112 new loci for body mass index in the Japanese population.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28892062/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST004904 (East Asian ancestry; up to 72,390 Japanese ancestry women, up to 85,894 Japanese ancestry m): effect allele A (raising); 0.032 [0.026-0.038] unit increase; P 1e-24. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs12429545",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs12429545",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs12454712",
+      "gene": "BCL2",
+      "variant_name": "BCL2 locus",
+      "effect_allele": "C",
+      "impact": "BCL2 C — associated with higher body mass index",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs12454712 sits at the BCL2 locus (GRCh38 18:63178651). In genome-wide association studies of East Asian and European-ancestry cohorts, the C allele is associated with higher body mass index. This is a common, small-effect, population-level association; it does not diagnose obesity or any weight-related condition or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of obesity or any weight-related condition",
+        "a personal body mass index prediction from one variant"
+      ],
+      "confirm_with": [
+        "measured weight and height",
+        "waist circumference"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs12454712 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); C is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST004904 and GCST90475153, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.0321,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Body mass index (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "424,231 European ancestry individuals",
+          "source_pmid": "39024449",
+          "verification_status": "unverified",
+          "ci_low": 0.026,
+          "ci_high": 0.038
+        }
+      ],
+      "sources": [
+        {
+          "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39024449/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90475153 (European ancestry; 424,231 European ancestry individuals): effect allele T (complement partner of the raising allele); 0.03207 [0.026-0.038] unit decrease; P 1e-26. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Genome-wide association study identifies 112 new loci for body mass index in the Japanese population.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28892062/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST004904 (East Asian ancestry; up to 72,390 Japanese ancestry women, up to 85,894 Japanese ancestry m): effect allele C (raising); 0.018 [0.012-0.024] unit increase; P 3e-11. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs12454712",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs12454712",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
+    },
+    {
+      "rsid": "rs12578595",
+      "gene": "RN7SKP15 - PTHLH",
+      "variant_name": "PTHLH region (GWAS Catalog label)",
+      "effect_allele": "C",
+      "impact": "RN7SKP15 - PTHLH C — higher odds of type 2 diabetes in population studies",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs12578595 sits at the PTHLH region (GWAS Catalog label) (GRCh38 12:27812063). In genome-wide association studies of East Asian and European-ancestry cohorts, the C allele is associated with higher odds of type 2 diabetes. This is a common, small-effect, population-level association; it does not diagnose type 2 diabetes or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of type 2 diabetes",
+        "a personal type 2 diabetes prediction from one variant"
+      ],
+      "confirm_with": [
+        "fasting glucose",
+        "HbA1c"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs12578595 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); C is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST90013693 and GCST90132184, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.074,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Type 2 diabetes (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "251,740 European ancestry individuals",
+          "source_pmid": "35551307",
+          "verification_status": "unverified",
+          "ci_low": 0.058,
+          "ci_high": 0.09
+        }
+      ],
+      "sources": [
+        {
+          "name": "Multi-ancestry genetic study of type 2 diabetes highlights the power of diverse populations for discovery and translation.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35551307/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90132184 (European ancestry; 251,740 European ancestry individuals): effect allele C (raising); 0.074 [0.058-0.09] unit increase; P 3e-20. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Large-scale genome-wide association study in a Japanese population identifies novel susceptibility loci across different diseases.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32514122/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90013693 (East Asian ancestry; 40,250 Japanese ancestry cases, 170,615 Japanese ancestry controls): effect allele T (complement partner of the raising allele); 0.9333884 [0.917287373-0.949772025]; P 8e-15. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs12578595",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs12578595",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "none_established",
+        "basis": "Common-variant association; standard screening and care do not depend on this genotype"
+      }
+    },
+    {
+      "rsid": "rs13021737",
+      "gene": "LINC01875 - TMEM18",
+      "variant_name": "TMEM18 region (GWAS Catalog label)",
+      "effect_allele": "G",
+      "impact": "LINC01875 - TMEM18 G — associated with higher body mass index",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs13021737 sits at the TMEM18 region (GWAS Catalog label) (GRCh38 2:632348). In genome-wide association studies of East Asian and European-ancestry cohorts, the G allele is associated with higher body mass index. This is a common, small-effect, population-level association; it does not diagnose obesity or any weight-related condition or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of obesity or any weight-related condition",
+        "a personal body mass index prediction from one variant"
+      ],
+      "confirm_with": [
+        "measured weight and height",
+        "waist circumference"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "NCBI dbSNP rs13021737 GRCh38.p14 forward alleles (global frequency >= 0.001; Ensembl release 116 gnomAD genomes agree); G is the curated effect allele, taken from the sign of the GWAS Catalog beta/OR in GCST004904 and GCST009004, not from a reported risk allele",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.0578,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Body mass index (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "806,834 European ancestry individuals",
+          "source_pmid": "30239722",
+          "verification_status": "unverified",
+          "ci_low": 0.054,
+          "ci_high": 0.062
+        }
+      ],
+      "sources": [
+        {
+          "name": "Meta-analysis of genome-wide association studies for body fat distribution in 694 649 individuals of European ancestry.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30239722/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST009004 (European ancestry; 806,834 European ancestry individuals): effect allele A (complement partner of the raising allele); 0.0578 [0.054-0.062] unit decrease; P 3e-161. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Genome-wide association study identifies 112 new loci for body mass index in the Japanese population.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28892062/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST004904 (East Asian ancestry; up to 72,390 Japanese ancestry women, up to 85,894 Japanese ancestry m): effect allele G (raising); 0.057 [0.051-0.063] unit increase; P 4e-65. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs13021737",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs13021737",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
+        }
+      ]
     }
   ]
 }

@@ -241,7 +241,10 @@ legitimate to hold, and array content must never be inferred from a file's own m
   pointing the other way (excluded by gates); rs880315's CKB record frequency fits the other allele;
   Akiyama 2017 frequencies cannot confirm its East Asian label (partner in 7 BMI rows); studies-endpoint
   metadata (cohort, ancestry, N) was not re-derived. Not applied: the 7 held-back loci, 53 research-only
-  rows, and the HbA1c rows' `trait` question. Registry rows for this dossier (section 9) not yet entered.
+  rows, and the HbA1c rows' `trait` question. Registry entered in `b05d633` (103 retrievals,
+  54 claims). Its caveats: cohort labels (MVP, BBJ, MAGIC) are dossier hints, not stored fields, so the
+  independence of the AFR/HIS partner rows (rs676210, rs4846914, rs11257655, rs10968576, rs2066865)
+  still needs the V2 `studies` cohort tags; Akiyama 2017's East Asian label is uncorroborated.
   The eligibility audit now also lists the three tier C IBD rows (rs12568930, rs16940186, rs7134599)
   under `directional_claim_on_tier3`, consistent with existing `C_replicated_low_effect_marker` cancer
   rows; review if tier C rows should carry a direction.

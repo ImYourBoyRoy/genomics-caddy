@@ -116,14 +116,16 @@ Supported inputs are raw DNA files from any source that uses one of these layout
 | Input | Layout the importer recognises | Notes |
 | --- | --- | --- |
 | AncestryDNA-style array export | `.txt`, `.csv` or `.tsv` with five columns: rsid, chromosome, position, allele1, allele2 | A file with five or more columns and no header is read this way |
-| 23andMe-style array export | Four columns: rsid, chromosome, position, genotype (`call` is also accepted) | Living DNA files use this layout |
+| 23andMe-style array export | Four columns: rsid, chromosome, position, genotype (`call` is also accepted) | Living DNA files use this layout; they are labelled Living DNA when the file says so |
 | MyHeritage / FamilyTreeDNA | Four columns with a `RESULT` genotype column, usually quoted CSV | Shown under its own vendor name |
 | ZIP | A `.zip` holding one of the array files above (up to 32 entries, 250 MB uncompressed) | A VCF inside a ZIP is not read; extract it first |
 | Sequencing VCF | `.vcf`, `.vcf.gz` or `.vcf.bgz`, exome or whole genome, GRCh37 or GRCh38 | First sample only; see the VCF notes in the main README. Curated markers need an rsID in the ID column |
 
-The importer identifies a file by its layout, not by who produced it, so an export from another
-service in the same layout is read the same way and may be shown under the nearest vendor's name
-(Living DNA files, for example, appear as 23andMe). Compressed text (`.txt.gz`), BAM, CRAM and FASTQ
+The importer identifies a file by its layout, not by who produced it. It names a vendor (Format/vendor
+in the import review and exports) only when the file's own comment lines name exactly one, or the header is
+specific to that vendor (the AncestryDNA allele columns, the MyHeritage / FamilyTreeDNA `RESULT` column).
+Otherwise the label says "23andMe-style layout (vendor not stated)" or "AncestryDNA-style layout (vendor not
+stated)", and the file is still read as a consumer array. Compressed text (`.txt.gz`), BAM, CRAM and FASTQ
 are not read. Genotypes may use `A C G T`, `N`, `I`/`D` (kept, but not matched to curated indel
 alleles) and `-`, `--` or `00` for no-calls.
 

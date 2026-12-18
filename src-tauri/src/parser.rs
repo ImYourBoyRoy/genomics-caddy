@@ -101,6 +101,54 @@ pub struct ParsedGenome {
     pub structural_variants: Vec<crate::vcf::StructuralVariant>,
 }
 
+/// Import labels for array exports whose layout is recognised but whose producer the file does not state.
+/// The layout is shared by many services, so these labels claim a layout, never a vendor.
+pub const ANCESTRY_LAYOUT_LABEL: &str = "AncestryDNA-style layout (vendor not stated)";
+pub const TWENTY_THREE_LAYOUT_LABEL: &str = "23andMe-style layout (vendor not stated)";
+
+/// Every label the array importer can write into `ParseDiagnostics::format` and `vendor` for a recognised
+/// consumer-array export. `source_capability` allow-lists these; keep the two in step. The first three are
+/// the labels older imports were stored with.
+pub const ARRAY_SOURCE_LABELS: [&str; 8] = [
+    "AncestryDNA",
+    "23andMe",
+    RESULT_COLUMN_VENDOR,
+    "MyHeritage",
+    "FamilyTreeDNA",
+    "Living DNA",
+    ANCESTRY_LAYOUT_LABEL,
+    TWENTY_THREE_LAYOUT_LABEL,
+];
+
+/// Vendor names recognised in a file's own comment lines, as (lower-case needle, label).
+const DECLARED_VENDORS: [(&str, &str); 7] = [
+    ("living dna", "Living DNA"),
+    ("livingdna", "Living DNA"),
+    ("myheritage", "MyHeritage"),
+    ("familytreedna", "FamilyTreeDNA"),
+    ("family tree dna", "FamilyTreeDNA"),
+    ("ancestrydna", "AncestryDNA"),
+    ("23andme", "23andMe"),
+];
+
+/// The vendor a file names in its `#` comment lines. Returns a vendor only when exactly one is named: a file
+/// that mentions several (for example one converted from another service) does not state its producer.
+fn declared_vendor(metadata_text: &str) -> Option<&'static str> {
+    let comments = metadata_text
+        .lines()
+        .filter(|line| line.trim_start().starts_with('#'))
+        .collect::<Vec<_>>()
+        .join("\n")
+        .to_ascii_lowercase();
+    let mut found: Vec<&'static str> = Vec::new();
+    for (needle, label) in DECLARED_VENDORS {
+        if comments.contains(needle) && !found.contains(&label) {
+            found.push(label);
+        }
+    }
+    if found.len() == 1 { found.first().copied() } else { None }
+}
+
 #[derive(Debug, Clone)]
 struct DetectedFile {
     format: FileFormat,
@@ -110,16 +158,24 @@ struct DetectedFile {
     has_header: bool,
     /// Vendor name when the header identifies a vendor that shares the four-column 23andMe layout.
     vendor_name: Option<&'static str>,
+    /// Vendor named in the file's own comment lines, when exactly one is named.
+    declared_vendor: Option<&'static str>,
 }
 
 impl DetectedFile {
-    fn vendor(&self) -> &'static str {
+    /// The label written to both `format` and `vendor`. A vendor is named only when the file states it, or when
+    /// the header is specific to that vendor; otherwise the label names the layout and says the vendor is not stated.
+    fn source_label(&self) -> &'static str {
+        if let Some(name) = self.declared_vendor {
+            return name;
+        }
         if let Some(name) = self.vendor_name {
             return name;
         }
         match self.format {
-            FileFormat::AncestryDna => "AncestryDNA",
-            FileFormat::TwentyThreeAndMe => "23andMe",
+            FileFormat::AncestryDna if self.has_header => self.format.label(),
+            FileFormat::AncestryDna => ANCESTRY_LAYOUT_LABEL,
+            FileFormat::TwentyThreeAndMe => TWENTY_THREE_LAYOUT_LABEL,
             FileFormat::Unknown => "Generic genomic export",
         }
     }
@@ -262,6 +318,7 @@ fn detect_file_info_from_reader<R: BufRead>(mut reader: R) -> Result<DetectedFil
                         allele_orientation,
                         has_header: true,
                         vendor_name: None,
+                        declared_vendor: declared_vendor(&metadata_text),
                     });
                 }
                 if looks_like_23andme_header(&fields) {
@@ -274,6 +331,7 @@ fn detect_file_info_from_reader<R: BufRead>(mut reader: R) -> Result<DetectedFil
                         allele_orientation,
                         has_header: true,
                         vendor_name: uses_result_column(&fields).then_some(RESULT_COLUMN_VENDOR),
+                        declared_vendor: declared_vendor(&metadata_text),
                     });
                 }
                 if !trimmed.starts_with('#') && first_data_shape.is_none() {
@@ -300,6 +358,7 @@ fn detect_file_info_from_reader<R: BufRead>(mut reader: R) -> Result<DetectedFil
         allele_orientation,
         has_header: false,
         vendor_name: None,
+        declared_vendor: declared_vendor(&metadata_text),
     })
 }
 
@@ -503,8 +562,8 @@ fn parse_reader_with_metadata<R: BufRead>(reader: R, detected: &DetectedFile) ->
         sequence_variants: Vec::new(),
         structural_variants: Vec::new(),
         diagnostics: ParseDiagnostics {
-            format: detected.vendor_name.unwrap_or(detected.format.label()).to_string(),
-            vendor: detected.vendor().to_string(),
+            format: detected.source_label().to_string(),
+            vendor: detected.source_label().to_string(),
             delimiter: detected.delimiter_label(),
             source_build: detected.source_build.clone(),
             coordinate_system: coordinate_system_for_build(&detected.source_build),
@@ -528,6 +587,7 @@ pub fn parse_reader<R: BufRead>(reader: R, format: FileFormat) -> Result<Vec<Snp
         allele_orientation: "Unknown".to_string(),
         has_header: true,
         vendor_name: None,
+        declared_vendor: None,
     };
     Ok(parse_reader_with_metadata(reader, &detected)?.records)
 }
@@ -647,7 +707,7 @@ mod tests {
         let input = b"# This export uses genome build 38\n# rsid\tchromosome\tposition\tgenotype\nrs123\t1\t710\tAG\n";
         let file = detect_file_info_from_reader(Cursor::new(input)).unwrap();
         let parsed = parse_reader_with_metadata(Cursor::new(input), &file).unwrap();
-        assert_eq!(parsed.diagnostics.vendor, "23andMe");
+        assert_eq!(parsed.diagnostics.vendor, TWENTY_THREE_LAYOUT_LABEL, "no producer is named, so only the layout is claimed");
         assert_eq!(parsed.diagnostics.source_build, "GRCh38");
         assert!(parsed.diagnostics.coordinate_system.contains("GRCh38 source"));
         assert_eq!(parsed.records[0].position, 710);
@@ -677,6 +737,51 @@ mod tests {
         let parsed = parse_reader_with_metadata(Cursor::new(input), &file).unwrap();
         assert_eq!(parsed.records.len(), 1);
         assert_eq!(parsed.diagnostics.malformed_rows, 0);
+        assert_eq!(parsed.diagnostics.vendor, "Living DNA", "a file that names its producer is labelled with it");
+        assert_eq!(parsed.diagnostics.format, "Living DNA");
+    }
+
+    fn label_for(input: &[u8]) -> String {
+        let file = detect_file_info_from_reader(Cursor::new(input)).unwrap();
+        let parsed = parse_reader_with_metadata(Cursor::new(input), &file).unwrap();
+        assert_eq!(parsed.diagnostics.format, parsed.diagnostics.vendor);
+        parsed.diagnostics.vendor
+    }
+
+    #[test]
+    fn names_a_vendor_only_when_the_file_states_exactly_one() {
+        let stated = b"# This data file generated by 23andMe at: Tue Jan 01 00:00:00 2019\n# rsid\tchromosome\tposition\tgenotype\nrs123\t1\t710\tAG\n";
+        assert_eq!(label_for(stated), "23andMe");
+        let ancestry = b"#AncestryDNA raw data download\nrsid\tchromosome\tposition\tallele1\tallele2\nrs123\t1\t101\tA\tG\n";
+        assert_eq!(label_for(ancestry), "AncestryDNA");
+        // Two producers named, as in a converted file: nothing is stated, so only the layout is claimed.
+        let converted = b"# Converted from AncestryDNA to 23andMe format\n# rsid\tchromosome\tposition\tgenotype\nrs123\t1\t710\tAG\n";
+        assert_eq!(label_for(converted), TWENTY_THREE_LAYOUT_LABEL);
+        // A producer named only in a data row or a header field is not a statement.
+        let bare = b"rsid\tchromosome\tposition\tgenotype\nrs23andme\t1\t710\tAG\n";
+        assert_eq!(label_for(bare), TWENTY_THREE_LAYOUT_LABEL);
+    }
+
+    #[test]
+    fn headerless_files_claim_only_their_layout() {
+        assert_eq!(label_for(b"rs123\t1\t101\tA\tG\n"), ANCESTRY_LAYOUT_LABEL);
+        assert_eq!(label_for(b"rs123\t1\t710\tAG\n"), TWENTY_THREE_LAYOUT_LABEL);
+    }
+
+    #[test]
+    fn every_label_the_importer_writes_for_an_array_is_allow_listed() {
+        for label in [
+            "AncestryDNA",
+            "23andMe",
+            "Living DNA",
+            "MyHeritage",
+            "FamilyTreeDNA",
+            RESULT_COLUMN_VENDOR,
+            ANCESTRY_LAYOUT_LABEL,
+            TWENTY_THREE_LAYOUT_LABEL,
+        ] {
+            assert!(ARRAY_SOURCE_LABELS.contains(&label), "{label}");
+        }
     }
 
     #[test]
@@ -802,7 +907,7 @@ mod tests {
         archive.finish().expect("finish ZIP fixture");
 
         let parsed = parse_zip_file_with_metadata(&path, &|_| {}).expect("parse ZIP fixture");
-        assert_eq!(parsed.diagnostics.vendor, "23andMe");
+        assert_eq!(parsed.diagnostics.vendor, TWENTY_THREE_LAYOUT_LABEL);
         assert_eq!(parsed.records.len(), 1);
         let _ = std::fs::remove_file(path);
     }

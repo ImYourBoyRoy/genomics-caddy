@@ -77,8 +77,6 @@ pub struct SourceCapability {
 
 const NOT_NEGATIVE: &str = "A marker missing from the file is unknown, never a negative result.";
 
-/// Format labels the array importer writes into `ParseDiagnostics::format` (see `parser.rs`).
-const ARRAY_FORMATS: [&str; 3] = ["AncestryDNA", "23andMe", "MyHeritage / FamilyTreeDNA"];
 /// Vendor label the array importer writes when it cannot identify the vendor.
 const GENERIC_VENDOR: &str = "Generic genomic export";
 
@@ -182,11 +180,12 @@ impl SourceCapability {
     }
 }
 
-/// Allow-list classification: only labels the importers actually write are recognised.
+/// Allow-list classification: only labels the importers actually write are recognised. The array labels are
+/// defined in `parser.rs` (`ARRAY_SOURCE_LABELS`), which also keeps the labels older imports were stored with.
 fn classify(format: &str, vendor: &str) -> SourceDataKind {
     if is_vcf_format(format) {
         SourceDataKind::Vcf
-    } else if ARRAY_FORMATS.contains(&format.trim()) && vendor.trim() != GENERIC_VENDOR {
+    } else if crate::parser::ARRAY_SOURCE_LABELS.contains(&format.trim()) && vendor.trim() != GENERIC_VENDOR {
         SourceDataKind::ConsumerArray
     } else {
         SourceDataKind::Unknown
@@ -225,6 +224,9 @@ mod tests {
             ("AncestryDNA", "AncestryDNA"),
             ("23andMe", "23andMe"),
             ("MyHeritage / FamilyTreeDNA", "MyHeritage / FamilyTreeDNA"),
+            ("Living DNA", "Living DNA"),
+            (crate::parser::TWENTY_THREE_LAYOUT_LABEL, crate::parser::TWENTY_THREE_LAYOUT_LABEL),
+            (crate::parser::ANCESTRY_LAYOUT_LABEL, crate::parser::ANCESTRY_LAYOUT_LABEL),
         ] {
             let profile = SourceCapability::from_provenance(&provenance(format, vendor));
             assert_eq!(profile.data_kind, SourceDataKind::ConsumerArray, "{format}");

@@ -95,6 +95,12 @@ SQLite sidecars, and curated marker-pack source data.
 - Reference catalog downloads may run before liftover or DNA import. The local
   genotype-derived variant index must be skipped until liftover validates, and
   the UI must clearly offer the missing catalog downloads.
+- Reference-data progress (download, update, index, delete) must stay visible outside
+  Settings. The left bar's "Reference databases" section and its sticky activity strip
+  (inside `.sidebar-scroll`, above the footer) and the report-page `CatalogStatusStrip`
+  derive their state from `src/lib/components/sidebar/referenceDatabases.ts` and
+  `referenceActivity.ts`; do not add a download path that shows progress only in a
+  dialog. A press on a download button while a sync runs must say so, never return silently.
 - `src/lib/marker-packs/` is the curated source of marker packs and support
   resources. Never remove a marker pack for cleanup or synchronization work.
 - Keep every curated pack synchronized with its mirror under
@@ -520,6 +526,18 @@ SQLite sidecars, and curated marker-pack source data.
   that is an r2 >= 0.9 proxy of an existing row (cross-reference it instead) and note partial
   overlap (r2 about 0.4 to 0.9) in the row text. Never leave internal coordination notes in
   shipped copy, and keep new plain-English text free of "you will" (`layperson.test.ts`).
+  Reading level (user, 2026-12-18): text people see in the report must work for a reader at about a US grade 5-8.
+  Say in plain words what a result is and why it matters to that person first, then keep the technical term
+  (gene, drug, variant, "PGx") as support with a short explanation; medicine lines keep a plain "do not start, stop or
+  change a medicine because of this alone". Applies to `layperson_translations.json`, the `layperson.ts` templates and
+  the action lines in `actionability_guidance.json`, `activity_guardrails.json` and `condition_integrations.json`.
+  `pgx.json` `report_copy` overrides translations at runtime, so edit both. Display-only label mapping for the
+  Review-first rows lives in `plainReviewCopy.ts` (engine labels such as "Direction not established" must not change:
+  the engine matches them). Lab names carry category keywords (`planActions`/engine derive the lab category from the
+  name), so check the category after renaming one; `audit_directional_copy.mjs` rejects the noun "change" or
+  "higher chance" in directional clauses (use "version"/"spot" and "risk").
+  The "You:" line (`yourResult.ts`) must count the forward-strand allele exactly as `report.rs`
+  (`forward_strand_effect_allele`) does; 142 pack markers are written on the opposite strand.
   Before adding a locus, list every Catalog record for the rsID without a trait filter: a variant whose
   allele moves several unrelated traits (INHBB rs17050272: urate, LDL, creatinine, eGFR) has no honest single-trait
   row, and a locus whose other phenotype is larger than the labelled one (RTEL1 rs6010620: glioma versus eczema)

@@ -589,6 +589,57 @@ GWAS Catalog holds far more.
   download at build time, the local copy is from September.
 - Phase 1: build script, generated file, types, tests, audit for unalignable links. Phase 2: card and cross-pack UI.
 
+## Visual audit of the native app (2026-12-18, two real profiles; P1-P4 fixed same day, see the end of this section)
+
+Run on a fresh remote Linux build against an isolated copy of the data folder; two profiles loaded (one male, one
+female); Report, Context, Explore tabs, Settings, Plan, dark and light, 1600 px and 640 px. Screenshots stay out of the
+repo (they show genotypes). The list below is the audit as found; the fix status is at the end of the section.
+
+- **P1: the "You:" line can contradict the engine on strand-flipped markers.** `describeYourResult`
+  (`src/lib/utils/yourResult.ts`) counts the curated `effect_allele` letter against the forward-strand call, but the Rust
+  report counts the forward-strand equivalent (`forward_strand_effect_allele`, `src-tauri/src/report.rs`) and the payload
+  still carries the curated letter. Seen live: a prostate-GWAS card whose orientation note says the counted allele is the
+  complement, showing "none of the T version" for a heterozygous call that the engine counted as one copy. 142 of 790
+  pack markers with a single-letter effect allele and a forward set are written on the opposite strand, so the line is
+  wrong in both directions (shows 0 when 1 or 2, and 1 or 2 when 0). Only `ReviewFirstList.svelte` calls it today. Fix:
+  pass the forward allele (or the set) into `describeYourResult`, or emit the forward allele in the payload; add a test.
+- **P2: "Review first" says "the strongest DNA-linked signals" but fills with unresolved rows.** In both profiles several
+  of the nine rows are direction-not-established, direction-incomplete or trait-only (blood-group traits, a
+  high-stakes-cancer card whose own text says direction and risk are unresolved). Ranking and header copy disagree. Decide
+  whether to filter, re-label ("Worth reviewing") or rank unresolved rows lower. Needs your call (tier and ranking
+  semantics), not a silent change.
+- **P3: Discovery and Raw Browser panels overflow the main column at 1600 px.** `.discovery-panel` and `.variant-browser`
+  are 1256 px inside a 1208 px `.tab-content` (right edge 12 px past the column, panel border clipped).
+- **P3: Plan tab overflows horizontally at 640 px.** `.plan-items` scroll width 895 in a 566 px box; a horizontal
+  scrollbar appears.
+- **P3: at 640 px the floating "Data controls" button covers the end of the reference-data banner text.**
+- **P4: rank numbers in grouped "Review first" read 1, 2, 3, 8, 9, 4, 5, 6, 7** (global rank, grouped by category).
+- **Checked and fine:** Context tab, chromosome map, Ask AI shell, Settings, light theme, 640 px report; no horizontal
+  overflow on those. Not covered: Clinical/Compare below the fold, narrow Explore tabs, import flow (needs the native
+  file dialog), the two profiles not yet loaded.
+- **Environment, not bugs:** the copied data had no reference catalogs ("0 of 9 ready") and carried LAN vector-database
+  settings, so Vector Research showed live connection states; nothing was sent or indexed.
+- **Fixed 2026-12-18 (remote lint and tests pass; visual re-check after the rebuild noted below):**
+  P1 `describeYourResult` now counts the forward-strand allele like `report.rs` and prefers the engine's `effect_count`.
+  P2 "Review first" lists only findings that can say which way they point (medicine-safety rows with an unclear direction
+  too now go to the second group, 2026-12-18 follow-up); unresolved ones sit in
+  a collapsed second group ("Worth knowing, but we can't tell yet which way it points"); neutral and unresolved rows are
+  not drawn as high concern. P3 `box-sizing`/`min-width` on the Discovery and Raw Browser panels, wrapping on Plan rows
+  (the exact 640 px culprit was inferred, not measured), top padding so "Data controls" no longer covers the banner.
+  P4 visible row numbers follow reading order. Plain-language pass (grade 5-8 goal, user request): 199 marker
+  explanations and all templates in `layperson_translations.json`/`layperson.ts`, 330 action lines in three packs, and a
+  display layer `plainReviewCopy.ts`. Median grade of touched explanations 11.3 to 7.3, action lines 14.2 to 9.3; first
+  sentences still average about grade 9, so more rewriting is open. About 200 translation entries are untouched
+  (some pinned by tests). Plan tab now uses the same plain markers (Ask your doctor / Good habit to lean into / Best to avoid).
+  Left bar (user request 2026-12-18): new "Reference databases" section (download, update, delete, retry, live
+  progress per database), a sticky activity strip, a folded "Add a DNA profile" card, and real progress in the report-page
+  strip; seen working in the native app (progress, bytes, 640 px layout), delete and update were not exercised.
+  Open: the 20-35 s first report after a profile switch has no loading hint; the speed readout stays "Measuring speed" on
+  some downloads; the code-generated
+  medicine label "Clopidogrel - direction incomplete from these markers" (`MEDICATION_PATHWAY_LABELS`) is still technical;
+  `.content-header` is sticky and slides under the floating "Data controls" button at narrow widths; Clinical/Compare,
+  narrow Explore tabs and the import flow are still unaudited; Clara and Taye profiles not yet loaded.
+
 ## Findings from running the real profiles (2026-11-26)
 
 These came from generating exports for two real profiles; synthetic fixtures

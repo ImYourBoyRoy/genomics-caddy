@@ -400,54 +400,54 @@ export function getTransparentSimpleFindingTitle(
   if (authoredTitle && authoredTitleNamesPathway) return authoredTitle;
 
   if (drug && /warfarin/i.test(drug)) {
-    if (direction === 'lower') return 'Warfarin dosing — lower-dose requirement signal';
-    if (direction === 'higher') return 'Warfarin dosing — higher-dose requirement signal';
-    return 'Warfarin dosing — direction incomplete from this result';
+    if (direction === 'lower') return 'Warfarin dosing — may need a lower dose';
+    if (direction === 'higher') return 'Warfarin dosing — may need a higher dose';
+    return 'Warfarin dosing — this result does not show which way it points';
   }
 
   if (drug && direction === 'sensitivity') {
-    return `${drug} — possible sensitivity signal`;
+    return `${drug} — possible stronger reaction`;
   }
 
   if (drug && /clopidogrel/i.test(drug)) {
-    if (direction === 'reduced') return 'Clopidogrel — reduced activation tendency';
-    if (direction === 'increased') return 'Clopidogrel — increased activation tendency';
-    return 'Clopidogrel — response direction incomplete';
+    if (direction === 'reduced') return 'Clopidogrel — may be activated less well';
+    if (direction === 'increased') return 'Clopidogrel — may be activated more';
+    return 'Clopidogrel — which way it points is not known';
   }
 
   if (drug && /statin/i.test(drug)) {
-    if (direction === 'sensitivity') return 'Statins — higher muscle-symptom susceptibility';
-    if (direction === 'reduced') return 'Statins — reduced transport / higher exposure tendency';
-    return 'Statins — response direction incomplete';
+    if (direction === 'sensitivity') return 'Statins — higher risk of muscle problems';
+    if (direction === 'reduced') return 'Statins — may build up more in the blood';
+    return 'Statins — which way it points is not known';
   }
 
   if (drug && /thiopurine/i.test(drug)) {
-    if (direction === 'reduced') return 'Thiopurines — reduced-function toxicity signal';
-    return 'Thiopurines — response direction incomplete';
+    if (direction === 'reduced') return 'Thiopurines — weaker enzyme may raise side-effect risk';
+    return 'Thiopurines — which way it points is not known';
   }
 
   if (drug && /fluoropyrimidine/i.test(drug)) {
-    if (direction === 'reduced') return 'Fluoropyrimidines — reduced DPD-function toxicity signal';
-    return 'Fluoropyrimidines — response direction incomplete';
+    if (direction === 'reduced') return 'Fluoropyrimidines — weaker DPD enzyme may raise side-effect risk';
+    return 'Fluoropyrimidines — which way it points is not known';
   }
 
   if (!drug && direction === 'sensitivity' && isMedicationFinding(marker, translation)) {
-    return `${marker.gene?.trim() || 'Medication safety'} — possible sensitivity signal`;
+    return `${marker.gene?.trim() || 'Medicine safety'} — possible stronger reaction`;
   }
 
   if (isMedicationFinding(marker, translation)) {
-    if (direction === 'reduced') return `${drug || 'Medicine processing'} — reduced-function component`;
-    if (direction === 'increased') return `${drug || 'Medicine processing'} — increased-function component`;
-    if (direction === 'unresolved') return `${marker.gene?.trim() || 'Medication processing'} — direction unresolved from this SNP`;
-    return 'Medication processing — direction incomplete from this result';
+    if (direction === 'reduced') return `${drug || 'Medicine processing'} — may be processed more slowly`;
+    if (direction === 'increased') return `${drug || 'Medicine processing'} — may be processed faster`;
+    if (direction === 'unresolved') return `${marker.gene?.trim() || 'Medicine processing'} — this DNA spot does not show which way it points`;
+    return 'Medicine processing — not enough here to say which way it points';
   }
 
   const topic = simpleTopicTitle(marker, translation);
   switch (direction) {
-    case 'risk': return 'Higher association in studies — ' + topic;
-    case 'protective': return 'Lower association in studies — ' + topic;
-    case 'context': return `Direction varies by context — ${topic}`;
-    case 'trait': return `Trait-associated — ${topic}`;
+    case 'risk': return 'Higher in studies — ' + topic;
+    case 'protective': return 'Lower in studies — ' + topic;
+    case 'context': return `Effect varies by situation — ${topic}`;
+    case 'trait': return `Linked to a trait — ${topic}`;
     default: return topic;
   }
 }
@@ -565,9 +565,9 @@ export function getSimpleFindingCopy(
   const text = findingText(marker, translation);
   const direction = findingDirection(marker, translation);
   const warfarinMeaning = /warfarin/i.test(text) && direction === 'lower'
-    ? 'This marker is associated with a lower warfarin dose requirement; the complete gene set, clinical factors, and INR determine the dose.'
+    ? 'This gene result is linked to needing a lower dose of warfarin, a blood thinner. Your doctor sets the dose using several genes, your health, and a blood test called INR.'
     : /warfarin/i.test(text) && direction === 'higher'
-      ? 'This marker is associated with a higher warfarin dose requirement; the complete gene set, clinical factors, and INR determine the dose.'
+      ? 'This gene result is linked to needing a higher dose of warfarin, a blood thinner. Your doctor sets the dose using several genes, your health, and a blood test called INR.'
       : null;
   const medicationMeaning = !warfarinMeaning && isMedicationFinding(marker, translation)
     ? authoredMedicationSignal(marker, translation, text) || medicationSignal(marker, text, direction, drugLabelForFinding(text))
@@ -579,14 +579,14 @@ export function getSimpleFindingCopy(
       ? `${direction_label}.`
       : authoredSignal);
   const whyItMatters = warfarinMeaning
-    ? 'The complete CYP2C9, VKORC1, and CYP4F2 context plus INR monitoring are needed for clinical dosing.'
+    ? 'Warfarin dosing depends on three genes (CYP2C9, VKORC1, and CYP4F2), your health, and regular INR blood tests. Do not change your dose because of this result.'
     : medicationMeaning && translation.whyItMatters?.trim()
     ? compactSimpleText(translation.whyItMatters, medicationMeaning)
     : translation.whyItMatters?.trim()
     ? compactSimpleText(translation.whyItMatters, signal)
     : remainder
     || (signal === plainTitle
-      ? 'A useful context signal to compare with the related health measure, symptom pattern, or goal.'
+      ? 'Compare this with your related health numbers, symptoms, or goals.'
       : signal);
   const reviewAction = translation.reviewAction?.trim() || getSimpleNextStep(marker, translation);
 
@@ -609,26 +609,26 @@ function medicationSignal(
 ): string | null {
   const gene = marker.gene?.trim();
   if (drug && /clopidogrel/i.test(drug) && direction === 'reduced') {
-    return 'This marker is associated with reduced clopidogrel activation.';
+    return 'This gene result is linked to reduced clopidogrel activation. Clopidogrel is a medicine that helps prevent blood clots, and your body has to activate it before it works.';
   }
   if (drug && /clopidogrel/i.test(drug) && direction === 'increased') {
-    return 'This marker may contribute to faster clopidogrel activation.';
+    return 'This gene result may mean faster clopidogrel activation. Clopidogrel is a medicine that helps prevent blood clots.';
   }
   if (drug && /statin/i.test(drug) && direction === 'sensitivity') {
-    return 'This marker is associated with higher statin-related muscle-symptom susceptibility.';
+    return 'This gene result is linked to a higher risk of muscle problems from statins, which are cholesterol medicines.';
   }
   if (drug && /statin/i.test(drug) && direction === 'reduced') {
-    return 'This marker is associated with reduced statin transport and higher exposure tendency.';
+    return 'This gene result is linked to reduced statin transport (how well statins move into the liver), so more statin can stay in the blood.';
   }
   if (drug && /thiopurine/i.test(drug) && direction === 'reduced') {
-    return 'This marker is associated with reduced thiopurine-processing function and higher toxicity susceptibility.';
+    return 'This gene result is linked to reduced thiopurine processing, which can raise the risk of side effects from thiopurine medicines.';
   }
   if (drug && /fluoropyrimidine/i.test(drug) && direction === 'reduced') {
-    return 'This marker is associated with reduced DPD function and higher fluoropyrimidine-toxicity susceptibility.';
+    return 'This gene result is linked to reduced DPD enzyme function, which can raise the risk of serious side effects from the cancer medicines fluorouracil and capecitabine.';
   }
-  if (direction === 'reduced' && gene) return `This marker is associated with reduced ${gene} function.`;
-  if (direction === 'increased' && gene) return `This marker is associated with increased ${gene} function.`;
-  if (direction === 'sensitivity') return 'This marker is associated with a possible medication-sensitivity signal.';
+  if (direction === 'reduced' && gene) return `This gene result is linked to reduced ${gene} function. ${gene} helps your body handle some medicines.`;
+  if (direction === 'increased' && gene) return `This gene result is linked to increased ${gene} function. ${gene} helps your body handle some medicines.`;
+  if (direction === 'sensitivity') return 'This result may be linked to a stronger reaction to some medicines.';
   return null;
 }
 
@@ -652,24 +652,24 @@ const SIMPLE_GUIDANCE_REWRITES: Array<[RegExp, string]> = [
   [/^Regular physical activity progressed gradually.*$/i, 'Regular activity, adjusted for ability, symptoms, and recovery'],
   [/^Use a heart-healthy eating pattern.*$/i, 'Heart-healthy eating and regular activity'],
   [/^Review measured Lp\(a\).*$/i, 'Review lipids, blood pressure, and family history together'],
-  [/^An exposure and symptom log.*$/i, 'Track exposures, timing, symptoms, and co-factors'],
+  [/^An exposure and symptom log.*$/i, 'Track what you were exposed to, timing, symptoms, and other triggers'],
   [/^Adequate protein and calcium-rich.*$/i, 'Adequate protein, calcium-rich foods, and safe resistance activity'],
   [/^Track low-trauma fractures.*$/i, 'Review fracture history, bone pain, hormone context, and family history'],
   [/^Use a symptom, stool, food, and medication log.*$/i, 'Track digestive symptoms, bleeding, fever, weight, and timing'],
   [/^Maintain adequate hydration.*$/i, 'Stay hydrated; get guidance before restrictive diets'],
   [/^Treating an iron-status marker.*$/i, "Don't treat an iron marker as a diagnosis"],
-  [/^Starting or avoiding iron supplements.*$/i, "Don't change iron supplements based on fatigue or one SNP"],
+  [/^Starting or avoiding iron supplements.*$/i, "Don't change iron supplements based on tiredness or one DNA result"],
   [/^Treating a FUT2.*$/i, "Don't treat a B12 marker as proof of deficiency"],
   [/^Using folate or an energy formula.*$/i, "Don't mask B12 symptoms with folate or energy formulas"],
-  [/^Treating a common metabolic SNP.*$/i, "Don't treat a metabolic SNP as diabetes"],
-  [/^Using a highly restrictive diet.*$/i, "Don't use restrictive diets to chase a genotype"],
+  [/^Treating a common metabolic SNP.*$/i, "Don't treat one DNA result as diabetes"],
+  [/^Using a highly restrictive diet.*$/i, "Don't use a very strict diet to chase a DNA result"],
   [/^Assuming a protective-leaning LDL.*$/i, "Don't skip lipid monitoring"],
-  [/^Using a genotype as a substitute.*$/i, "Don't replace measured lipids with genotype"],
+  [/^Using a genotype as a substitute.*$/i, "Don't replace cholesterol tests with a DNA result"],
   [/^High-dose iodine or selenium.*$/i, 'Avoid high-dose iodine or selenium without guidance'],
   [/^Permanent food elimination.*$/i, "Don't eliminate foods or do challenges based only on DNA"],
-  [/^Using a bone SNP.*$/i, "Don't use a bone SNP to diagnose or prescribe treatment"],
+  [/^Using a bone SNP.*$/i, "Don't use one bone DNA result to diagnose or choose treatment"],
   [/^High-dose calcium.*$/i, 'Avoid high-dose bone supplements or abrupt treatment changes'],
-  [/^Using an IBD-associated SNP.*$/i, "Don't use an IBD SNP to diagnose or choose treatment"],
+  [/^Using an IBD-associated SNP.*$/i, "Don't use one bowel DNA result to diagnose or choose treatment"],
   [/^Long-term restrictive diets.*$/i, "Don't use restrictive diets, probiotics, enzymes, or detox products as DNA treatment"],
 ];
 
@@ -783,7 +783,7 @@ export function getCompactSimpleReviewAction(action: string): string {
   const compact = clauses.join(' ');
   const terminal = action.trim().match(/[.!?]$/)?.[0];
   const punctuated = compact && terminal && !/[.!?]$/.test(compact) ? `${compact}${terminal}` : compact;
-  return punctuated || 'Discuss this finding with a qualified healthcare professional.';
+  return punctuated || 'Talk with your doctor or another qualified health professional about this.';
 }
 
 /**
@@ -853,34 +853,34 @@ export function getSimpleNextStep(
   if (translation?.simpleNextStep) return translation.simpleNextStep;
   if (marker.clinical_confirmation_required || marker.severity_class === 'confirmation_required') {
     const followUp = compactFollowUpSummary(marker.confirm_with);
-    return followUp ? `Confirm with ${followUp}.` : 'Review the related clinical test route.';
+    return followUp ? `Ask your doctor to confirm this with ${followUp}.` : 'Ask your doctor which test could confirm this.';
   }
   if (marker.confirm_with.length > 0) {
     const followUp = compactFollowUpSummary(marker.confirm_with);
-    if (followUp) return `Review ${followUp}.`;
+    if (followUp) return `Ask about ${followUp}.`;
   }
   if (marker.severity_class === 'high_risk' || marker.severity_class === 'moderate_risk' || marker.severity_class === 'low_risk' || marker.effect_direction === 'risk') {
-    return 'Compare with symptoms, history, and relevant labs.';
+    return 'Compare this with your symptoms, health history, and lab results.';
   }
   switch (marker.effect_direction) {
     case 'protective':
-      return 'Use this as background context with your health history.';
+      return 'Keep this as background information about your health.';
     case 'context_dependent':
-      return 'Consider diet, medications, and lifestyle context.';
+      return 'Think about your food, medicines, and daily habits alongside this.';
     case 'trait':
-      return 'Compare this with your lived experience.';
+      return 'Compare this with what you notice in your own body and life.';
     default:
-      return 'Review the details for personal relevance.';
+      return 'Read the details to see if this fits your life.';
   }
 }
 
 const SAFE_FALLBACK: LaypersonTranslation = {
   simpleImpact: "Effect direction unavailable",
   simpleMeaning:
-    "The app does not have a verified, marker-specific effect direction or outcome for this result. This is not a personal risk finding.",
-  signal: "No marker-specific effect direction or outcome is available to report.",
-  whyItMatters: "Do not infer a condition, trait, or medication response from this result alone.",
-  reviewAction: "No follow-up is indicated from this result alone.",
+    "The app does not know which way this result points or which health outcome it relates to. This is not a personal risk finding.",
+  signal: "The app cannot say which way this result points or which health outcome it relates to.",
+  whyItMatters: "Do not guess a condition, trait, or medicine response from this result alone.",
+  reviewAction: "There is nothing to follow up from this result alone.",
   evidenceLabel: "Interpretation unavailable",
   isFallback: true,
 };
@@ -934,7 +934,7 @@ export function getLaypersonTranslation(
   if (marker.clinical_confirmation_required) {
     return {
       ...SAFE_FALLBACK,
-      reviewAction: 'Only pursue condition-specific confirmation if symptoms, family history, or a clinician make it relevant.',
+      reviewAction: 'Only look for a confirming test for a specific condition if your symptoms, family history, or a doctor make it relevant.',
       evidenceLabel: 'Clinical follow-up',
     };
   }

@@ -112,9 +112,9 @@ describe('AI marker payload claim boundaries', () => {
     });
     expect(payload.source_names).toEqual(['Example source']);
     expect(payload.layperson_summary?.simple_impact).toBe('Effect direction unavailable');
-    expect(payload.layperson_summary?.simple_meaning).toContain('No marker-specific effect direction or outcome is available');
+    expect(payload.layperson_summary?.simple_meaning).toContain('The app cannot say which way this result points');
     expect(payload.layperson_summary?.direction).toBe('Direction not established');
-    expect(payload.layperson_summary?.review_action).toContain('condition-specific confirmation');
+    expect(payload.layperson_summary?.review_action).toContain('confirming test for a specific condition');
     expect(payload.layperson_summary?.simple_meaning).not.toContain('does not predict whether you have a condition');
     expect(payload.layperson_summary?.simple_meaning).not.toContain('This is an association context.');
     expect(payload.layperson_summary?.simple_meaning).not.toContain('A consumer SNP is incomplete.');

@@ -569,7 +569,7 @@ describe('condition-level evidence aggregation', () => {
       clinical_states: ['unknown'],
       inheritance_models: ['autosomal_dominant'],
     });
-    expect(summary?.plain_meaning).toBe('No marker-specific effect direction or outcome is available to report.');
+    expect(summary?.plain_meaning).toBe('The app cannot say which way this result points or which health outcome it relates to.');
   });
 
   it('surfaces clinically confirmed BRCA cross-site links without merging prostate marker counts', () => {
@@ -582,9 +582,9 @@ describe('condition-level evidence aggregation', () => {
     })])).find((item) => item.id === 'hereditary_breast_ovarian_cancer_clinical_route');
     const crossLink = summary?.cross_condition_links?.[0];
 
-    expect(summary?.label).toBe('BRCA1/2 and PALB2 hereditary cancer clinical route');
+    expect(summary?.label).toBe('Inherited breast and ovarian cancer genes (BRCA1, BRCA2, PALB2): clinical test route');
     expect(crossLink?.related_condition_ids).toContain('prostate_cancer_susceptibility_context');
-    expect(crossLink?.related_condition_labels).toContain('Prostate-cancer susceptibility context');
+    expect(crossLink?.related_condition_labels).toContain('Prostate cancer: DNA hints, not a risk score');
     expect(crossLink?.summary).toContain('clinically confirmed');
     expect(crossLink?.summary).toContain('consumer-array call');
     expect(crossLink?.sources).toContainEqual(expect.objectContaining({

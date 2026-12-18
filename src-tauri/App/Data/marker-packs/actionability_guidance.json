@@ -158,67 +158,73 @@
   "lab_catalog": [
     {
       "id": "hba1c",
-      "name": "HbA1c",
+      "name": "HbA1c (average blood sugar over 2 to 3 months)",
       "category": "Metabolic",
       "aliases": [
         "A1c",
         "hemoglobin A1c",
-        "glycated hemoglobin"
+        "glycated hemoglobin",
+        "HbA1c"
       ],
-      "purpose": "Average blood-glucose context over the previous 2–3 months."
+      "purpose": "Shows your average blood-glucose (blood sugar) level over the past 2 to 3 months."
     },
     {
       "id": "fasting_glucose",
-      "name": "Fasting plasma glucose",
+      "name": "Fasting blood sugar (fasting plasma glucose)",
       "category": "Metabolic",
       "aliases": [
         "fasting glucose",
-        "plasma glucose"
+        "plasma glucose",
+        "Fasting plasma glucose"
       ],
-      "purpose": "Current glucose context after an appropriate fast."
+      "purpose": "Shows your blood sugar after a period without food."
     },
     {
       "id": "apob",
-      "name": "ApoB (Apolipoprotein B)",
+      "name": "ApoB (Apolipoprotein B), a count of cholesterol-carrying particles",
       "category": "Heart & lipids",
       "aliases": [
         "ApoB",
-        "apolipoprotein B"
+        "apolipoprotein B",
+        "ApoB (Apolipoprotein B)"
       ],
-      "purpose": "A count of atherogenic lipoprotein particles."
+      "purpose": "Counts the particles in your blood that carry cholesterol and can build up in artery walls."
     },
     {
       "id": "lipoprotein_a",
-      "name": "Lipoprotein(a) [Lp(a)] blood test",
+      "name": "Lipoprotein(a) [Lp(a)] blood test, an inherited cholesterol marker",
       "category": "Heart & lipids",
       "aliases": [
         "Lp(a)",
         "LPA",
         "lipoprotein(a)",
-        "lipoprotein a"
+        "lipoprotein a",
+        "Lipoprotein(a) [Lp(a)] blood test"
       ],
-      "purpose": "Inherited lipid-risk context; commonly checked at least once."
+      "purpose": "A cholesterol-related marker that is mostly set by your genes. Many doctors check it at least once."
     },
     {
       "id": "standard_lipid_panel",
-      "name": "Standard lipid panel (LDL-C, HDL-C, triglycerides)",
+      "name": "Cholesterol (lipid) panel: LDL, HDL and triglycerides",
       "category": "Heart & lipids",
       "aliases": [
         "lipid panel",
         "standard lipid panel",
-        "fasting lipid panel including triglycerides"
+        "fasting lipid panel including triglycerides",
+        "Standard lipid panel (LDL-C, HDL-C, triglycerides)"
       ],
-      "purpose": "Measured cholesterol and triglyceride context."
+      "purpose": "Measures the cholesterol and triglyceride (fat) levels in your blood."
     },
     {
       "id": "ferritin_transferrin_saturation",
-      "name": "Ferritin and transferrin saturation",
+      "name": "Iron stores and iron transport (ferritin and transferrin saturation)",
       "category": "Iron studies",
       "aliases": [
         "ferritin & transferrin saturation",
-        "ferritin and transferrin saturation"
+        "ferritin and transferrin saturation",
+        "Ferritin and transferrin saturation"
       ],
-      "purpose": "Iron-storage and iron-transport context."
+      "purpose": "Shows how much iron your body stores and how much iron is moving through your blood."
     },
     {
       "id": "cbc",
@@ -228,7 +234,7 @@
         "CBC",
         "complete blood count"
       ],
-      "purpose": "Blood-count and anemia context."
+      "purpose": "Counts your blood cells. It can show low iron or anemia (too few red blood cells)."
     },
     {
       "id": "serum_b12",
@@ -238,59 +244,65 @@
         "vitamin B12",
         "serum vitamin B12",
         "plasma vitamin B12",
-        "B12"
+        "B12",
+        "serum B12"
       ],
-      "purpose": "Measured vitamin B12 status."
+      "purpose": "Shows how much vitamin B12 is in your blood. B12 helps your nerves and blood cells."
     },
     {
       "id": "methylmalonic_acid",
-      "name": "Methylmalonic acid (MMA)",
+      "name": "Methylmalonic acid (MMA), a second check on vitamin B12",
       "category": "Nutrients & methylation",
       "aliases": [
         "MMA",
-        "methylmalonic acid"
+        "methylmalonic acid",
+        "Methylmalonic acid (MMA)"
       ],
-      "purpose": "A follow-up marker when B12 status is borderline or uncertain."
+      "purpose": "A follow-up test when a B12 result is borderline or unclear."
     },
     {
       "id": "homocysteine",
-      "name": "Homocysteine (plasma)",
+      "name": "Homocysteine (plasma), a blood marker linked to B vitamins and folate",
       "category": "Nutrients & methylation",
       "aliases": [
-        "homocysteine"
+        "homocysteine",
+        "Homocysteine (plasma)"
       ],
-      "purpose": "One-carbon, B12/folate, kidney, and medication context."
+      "purpose": "A blood marker that clinicians read together with B12, folate, kidney function and some medicines."
     },
     {
       "id": "vitamin_d",
-      "name": "25-hydroxyvitamin D [25(OH)D]",
+      "name": "Vitamin D level (25-hydroxyvitamin D)",
       "category": "Bone & minerals",
       "aliases": [
         "25(OH)D",
         "25 hydroxyvitamin D",
-        "vitamin D level"
+        "vitamin D level",
+        "25-hydroxyvitamin D [25(OH)D]"
       ],
-      "purpose": "Measured vitamin D status when clinically relevant."
+      "purpose": "Shows your vitamin D level when your clinician thinks it matters for you."
     },
     {
       "id": "tsh",
-      "name": "TSH",
+      "name": "TSH (thyroid-stimulating hormone)",
       "category": "Thyroid & immune",
       "aliases": [
         "thyroid stimulating hormone",
-        "thyroid-stimulating hormone"
+        "thyroid-stimulating hormone",
+        "TSH"
       ],
-      "purpose": "A first-line thyroid-function marker."
+      "purpose": "A first check of how well your thyroid is working."
     },
     {
       "id": "free_t4",
-      "name": "Free T4",
+      "name": "Free T4 (active thyroid hormone)",
       "category": "Thyroid & immune",
       "aliases": [
         "free thyroxine",
-        "FT4"
+        "FT4",
+        "Free T4"
       ],
-      "purpose": "Thyroid-hormone context interpreted with TSH and symptoms."
+      "purpose": "Shows active thyroid hormone. Clinicians read it together with TSH and your symptoms."
     },
     {
       "id": "liver_enzymes",
@@ -302,7 +314,7 @@
         "liver enzymes",
         "liver function tests"
       ],
-      "purpose": "Measured liver-enzyme context."
+      "purpose": "Shows whether liver enzymes in your blood are high."
     },
     {
       "id": "kidney_function",
@@ -311,9 +323,10 @@
       "aliases": [
         "eGFR",
         "creatinine/eGFR",
-        "kidney function"
+        "kidney function",
+        "eGFR/creatinine"
       ],
-      "purpose": "Measured kidney-function context."
+      "purpose": "Shows how well your kidneys filter your blood."
     },
     {
       "id": "blood_pressure",
@@ -323,51 +336,210 @@
         "blood pressure",
         "blood-pressure measurement"
       ],
-      "purpose": "Measured blood-pressure context."
+      "purpose": "A direct reading of your blood pressure."
     },
     {
       "id": "hs_crp",
-      "name": "High-sensitivity C-reactive protein (hs-CRP)",
+      "name": "hs-CRP (high-sensitivity C-reactive protein), a low-level inflammation marker",
       "category": "Inflammation & immune",
       "aliases": [
         "hs-CRP",
         "high sensitivity CRP",
         "high-sensitivity CRP",
-        "hs-CRP (Inflammation marker)"
+        "hs-CRP (Inflammation marker)",
+        "High-sensitivity C-reactive protein (hs-CRP)"
       ],
-      "purpose": "Measured low-grade inflammatory context when a clinician considers it relevant."
+      "purpose": "Shows low-level inflammation in the body when a clinician thinks it matters for you."
     },
     {
       "id": "crp",
-      "name": "C-reactive protein (CRP)",
+      "name": "C-reactive protein (CRP), an inflammation marker",
       "category": "Inflammation & immune",
       "aliases": [
         "CRP",
         "C reactive protein",
-        "C-reactive protein"
+        "C-reactive protein",
+        "C-reactive protein (CRP)"
       ],
-      "purpose": "Measured inflammation context used with symptoms, timing, and the clinical question."
+      "purpose": "Shows inflammation in the body. Clinicians read it with your symptoms and timing."
     },
     {
       "id": "esr",
-      "name": "Erythrocyte sedimentation rate (ESR)",
+      "name": "Sedimentation rate (ESR), a general inflammation marker",
       "category": "Inflammation & immune",
       "aliases": [
         "ESR",
         "sedimentation rate",
-        "erythrocyte sedimentation rate"
+        "erythrocyte sedimentation rate",
+        "Erythrocyte sedimentation rate (ESR)"
       ],
-      "purpose": "A nonspecific measured inflammatory signal interpreted with symptoms and other findings."
+      "purpose": "A general sign of inflammation. It is not specific, so clinicians read it with your symptoms and other results."
     },
     {
       "id": "fecal_calprotectin",
-      "name": "Fecal calprotectin",
+      "name": "Fecal calprotectin, a stool test for gut inflammation",
       "category": "Digestive & immune",
       "aliases": [
         "fecal calprotectin",
-        "stool calprotectin"
+        "stool calprotectin",
+        "Fecal calprotectin"
       ],
-      "purpose": "Stool inflammatory context when persistent bowel symptoms make inflammatory bowel disease part of the clinical question."
+      "purpose": "A stool test for gut inflammation, used when bowel symptoms last and inflammatory bowel disease is a question."
+    },
+    {
+      "id": "clinical_gene_sequencing",
+      "name": "Clinical gene sequencing (a lab test that reads a gene for changes)",
+      "category": "Clinical confirmation",
+      "aliases": [
+        "CLIA/CAP clinical sequencing",
+        "clinical sequencing",
+        "sequencing confirmation",
+        "confirmatory clinical sequencing"
+      ],
+      "purpose": "A clinical-lab test that reads a gene to check whether a variant seen on a home DNA test is really there."
+    },
+    {
+      "id": "clinical_pgx_test",
+      "name": "Clinical gene-and-medicine (PGx) test",
+      "category": "Pharmacogenomics",
+      "aliases": [
+        "clinical PGx panel",
+        "clinical PGx testing",
+        "clinical PGx",
+        "clinical PGx/haplotype",
+        "clinical genotype"
+      ],
+      "purpose": "A clinical-lab test of the genes that help your body process medicines. A prescriber or pharmacist uses it, together with your medicine list."
+    },
+    {
+      "id": "electrolytes",
+      "name": "Electrolyte blood tests (blood salts such as sodium and potassium)",
+      "category": "Kidney & fluids",
+      "aliases": [
+        "electrolytes"
+      ],
+      "purpose": "Shows the levels of salts in your blood that affect nerves, muscles and fluid balance."
+    },
+    {
+      "id": "spirometry",
+      "name": "Spirometry (a breathing test that measures airflow)",
+      "category": "Respiratory & sleep",
+      "aliases": [
+        "spirometry"
+      ],
+      "purpose": "Measures how much air you can blow out and how fast, to check how well your lungs work."
+    },
+    {
+      "id": "autoantibodies",
+      "name": "Autoantibody blood tests (immune proteins that can target your own body)",
+      "category": "Thyroid & immune",
+      "aliases": [
+        "autoantibodies"
+      ],
+      "purpose": "Looks for immune proteins linked to autoimmune conditions. Results are read together with your symptoms."
+    },
+    {
+      "id": "crp_esr",
+      "name": "CRP and ESR (two general inflammation blood tests)",
+      "category": "Inflammation & immune",
+      "aliases": [
+        "CRP/ESR"
+      ],
+      "purpose": "Two blood tests that can show inflammation in the body. They are not specific, so clinicians read them with your symptoms."
+    },
+    {
+      "id": "lipids_glucose_inflammation",
+      "name": "Cholesterol, blood sugar and inflammation blood tests",
+      "category": "Heart & lipids",
+      "aliases": [
+        "lipids/glucose/inflammation labs"
+      ],
+      "purpose": "A set of routine blood tests for cholesterol, blood sugar and inflammation."
+    },
+    {
+      "id": "urinalysis",
+      "name": "Urinalysis (a urine test for kidney and other problems)",
+      "category": "Kidney & fluids",
+      "aliases": [
+        "urinalysis"
+      ],
+      "purpose": "A simple urine test that can point to kidney, urinary or sugar-handling problems."
+    },
+    {
+      "id": "uric_acid",
+      "name": "Uric acid blood test (a marker linked to gout)",
+      "category": "Metabolic",
+      "aliases": [
+        "uric acid",
+        "Serum Uric Acid",
+        "serum uric acid"
+      ],
+      "purpose": "Shows the uric acid level in your blood. High levels are linked to gout and kidney stones."
+    },
+    {
+      "id": "reproductive_hormones",
+      "name": "Reproductive hormone blood tests, if indicated",
+      "category": "Other follow-up",
+      "aliases": [
+        "reproductive hormone labs if indicated"
+      ],
+      "purpose": "Blood tests for hormones that affect cycles and fertility, used when symptoms or goals make them useful."
+    },
+    {
+      "id": "dxa_bone_density",
+      "name": "DXA bone density scan, if indicated",
+      "category": "Bone & minerals",
+      "aliases": [
+        "DXA if indicated"
+      ],
+      "purpose": "A low-dose scan that measures bone density, used when age, fractures or other risks make it useful."
+    },
+    {
+      "id": "vitamin_d_calcium_pth",
+      "name": "Vitamin D, calcium and PTH (a bone-mineral hormone) blood tests",
+      "category": "Nutrients & methylation",
+      "aliases": [
+        "vitamin D/calcium/PTH"
+      ],
+      "purpose": "Blood tests that show vitamin D and mineral levels that affect bones."
+    },
+    {
+      "id": "thyroid_antibodies",
+      "name": "Thyroid antibody tests (check for an immune attack on the thyroid)",
+      "category": "Thyroid & immune",
+      "aliases": [
+        "thyroid antibodies"
+      ],
+      "purpose": "Looks for antibodies that point to autoimmune thyroid disease, read together with TSH and symptoms."
+    },
+    {
+      "id": "ferritin",
+      "name": "Ferritin (a measure of your iron stores)",
+      "category": "Iron studies",
+      "aliases": [
+        "ferritin",
+        "iron/ferritin"
+      ],
+      "purpose": "Shows how much iron your body has in storage."
+    },
+    {
+      "id": "transferrin_saturation",
+      "name": "Transferrin saturation (how full your iron carriers are)",
+      "category": "Iron studies",
+      "aliases": [
+        "transferrin saturation"
+      ],
+      "purpose": "Shows how much of the protein that carries iron in your blood is loaded with iron."
+    },
+    {
+      "id": "folate",
+      "name": "Folate blood test (a B vitamin)",
+      "category": "Nutrients & methylation",
+      "aliases": [
+        "folate",
+        "serum/RBC folate"
+      ],
+      "purpose": "Shows your folate (vitamin B9) level."
     }
   ],
   "lab_tiers": [
@@ -492,11 +664,11 @@
       "supplements": [],
       "lab_tests": [
         {
-          "name": "Homocysteine (plasma)",
+          "name": "Homocysteine (plasma), a blood marker linked to B vitamins and folate",
           "urgency": "consider"
         },
         {
-          "name": "Serum Folate & Vitamin B12",
+          "name": "Folate and vitamin B12 blood tests",
           "urgency": "consider"
         }
       ],
@@ -551,16 +723,16 @@
       "supplement_favor": [
         {
           "name": "Omega-3 (fish or algae oil)",
-          "reason": "EPA/DHA is a discussion option when dietary intake is low or a lipid-related goal is present."
+          "reason": "Omega-3 (EPA/DHA fats) is worth discussing if you eat little fish or have a cholesterol goal."
         }
       ],
       "lab_tests": [
         {
-          "name": "ApoB (Apolipoprotein B)",
+          "name": "ApoB (Apolipoprotein B), a count of cholesterol-carrying particles",
           "urgency": "consider"
         },
         {
-          "name": "Lipid Panel (NMR LipoProfile)",
+          "name": "Detailed cholesterol (lipid) panel, an NMR profile that counts particles",
           "urgency": "consider"
         },
         {
@@ -601,7 +773,7 @@
       "supplement_favor": [
         {
           "name": "DHA/EPA (algae or fish oil)",
-          "reason": "Useful to discuss when pre-formed omega-3 intake is low or an omega-3 goal is present."
+          "reason": "Worth discussing if you get little omega-3 from food or want to raise it."
         }
       ],
       "supplements": [
@@ -609,7 +781,7 @@
       ],
       "lab_tests": [
         {
-          "name": "Omega-3 Index (red blood cell membrane)",
+          "name": "Omega-3 Index blood test (omega-3 level in your red blood cells)",
           "urgency": "consider"
         }
       ],
@@ -653,15 +825,15 @@
       ],
       "lab_tests": [
         {
-          "name": "High-sensitivity C-reactive protein (hs-CRP)",
+          "name": "hs-CRP (high-sensitivity C-reactive protein), a low-level inflammation marker",
           "urgency": "consider"
         },
         {
-          "name": "C-reactive protein (CRP)",
+          "name": "C-reactive protein (CRP), an inflammation marker",
           "urgency": "consider"
         },
         {
-          "name": "Erythrocyte sedimentation rate (ESR)",
+          "name": "Sedimentation rate (ESR), a general inflammation marker",
           "urgency": "consider"
         }
       ],
@@ -712,11 +884,11 @@
       "supplement_avoid": [
         {
           "name": "Iron-containing supplements",
-          "reason": "Confirm iron studies before adding iron; avoid unnecessary iron loading."
+          "reason": "Check your iron tests before adding iron, so you do not take in more than you need."
         },
         {
           "name": "Vitamin C supplements with iron",
-          "reason": "Avoid pairing concentrated vitamin C with high-iron intake until iron status is clear."
+          "reason": "Avoid combining concentrated vitamin C with high iron intake until your iron level is clear."
         }
       ],
       "lab_tests": [
@@ -725,7 +897,7 @@
           "urgency": "consider"
         },
         {
-          "name": "Total Iron Binding Capacity (TIBC)",
+          "name": "Iron-carrying capacity of your blood (TIBC)",
           "urgency": "consider"
         }
       ],
@@ -767,11 +939,11 @@
           "urgency": "consider"
         },
         {
-          "name": "Ferritin and transferrin saturation",
+          "name": "Iron stores and iron transport (ferritin and transferrin saturation)",
           "urgency": "consider"
         },
         {
-          "name": "Serum iron, TIBC, or transferrin when clinically indicated",
+          "name": "Serum iron, TIBC (iron-carrying capacity) or transferrin tests, if your clinician advises",
           "urgency": "consider"
         }
       ],
@@ -828,7 +1000,7 @@
       ],
       "lab_tests": [
         {
-          "name": "Hydrogen Breath Test (if symptomatic)",
+          "name": "Hydrogen breath test for lactose trouble, if you have symptoms",
           "urgency": "routine"
         }
       ],
@@ -895,7 +1067,7 @@
         "Alcohol-free options"
       ],
       "dietary_avoid": [
-        "Alcohol when it causes adverse symptoms"
+        "Alcohol when it makes you feel unwell"
       ],
       "supplements": [],
       "notes": "The rs1229984 T (*2/His48) allele speeds ethanol-to-acetaldehyde conversion and has been associated with lower alcohol consumption in population studies. If ALDH2 activity is also reduced, faster acetaldehyde production can add to acetaldehyde buildup. These associations do not predict an individual's alcohol use or set a safe drinking threshold; consider the complete ALDH2 context, exposure, symptoms, and health history.",
@@ -944,7 +1116,7 @@
       "supplements": [],
       "lab_tests": [
         {
-          "name": "Serum Uric Acid",
+          "name": "Uric acid blood test (a marker linked to gout)",
           "urgency": "consider"
         }
       ],
@@ -986,7 +1158,7 @@
       "supplement_favor": [
         {
           "name": "Vitamin D",
-          "reason": "Discuss measured 25-hydroxyvitamin D before choosing a dose."
+          "reason": "Check your vitamin D blood level with a clinician before choosing a dose."
         }
       ],
       "avoid": [
@@ -996,17 +1168,17 @@
       "supplement_avoid": [
         {
           "name": "Megadose vitamin D or calcium",
-          "reason": "Confirm blood calcium, kidney, medication, and measured vitamin-D context first."
+          "reason": "First check your blood calcium, kidney health, medicines and vitamin D level."
         }
       ],
       "supplements": [],
       "lab_tests": [
         {
-          "name": "25-hydroxyvitamin D [25(OH)D]",
+          "name": "Vitamin D level (25-hydroxyvitamin D)",
           "urgency": "consider"
         },
         {
-          "name": "Ionized Calcium & PTH",
+          "name": "Calcium and PTH (a bone-mineral hormone) blood tests",
           "urgency": "consider"
         }
       ],
@@ -1042,7 +1214,7 @@
       "supplements": [],
       "lab_tests": [
         {
-          "name": "Comprehensive Liver Panel",
+          "name": "Liver function blood panel",
           "urgency": "routine"
         }
       ],
@@ -1086,13 +1258,13 @@
       "supplement_favor": [
         {
           "name": "Magnesium",
-          "reason": "Discuss intake, kidney function, symptoms, and medication timing before supplementing."
+          "reason": "Before you start, talk about how much you get now, your kidney function, symptoms and when you take medicines."
         }
       ],
       "supplements": [],
       "lab_tests": [
         {
-          "name": "Salivary Cortisol Rhythm (4-point)",
+          "name": "Saliva cortisol tests across the day (a stress-hormone rhythm check)",
           "urgency": "consider"
         }
       ],
@@ -1184,7 +1356,7 @@
       "supplements": [],
       "lab_tests": [
         {
-          "name": "Cardiovascular Risk Panel / Blood Pressure",
+          "name": "Heart-risk blood panel and a blood pressure check",
           "urgency": "consider"
         }
       ],
@@ -1219,7 +1391,7 @@
       "supplements": [],
       "lab_tests": [
         {
-          "name": "Selenium level (blood)",
+          "name": "Selenium blood level",
           "urgency": "routine"
         }
       ],
@@ -1259,15 +1431,15 @@
       "supplement_favor": [
         {
           "name": "Vitamin B12",
-          "reason": "Discuss diet, measured B12 status, medications, and total intake before choosing a product."
+          "reason": "Before choosing a product, talk about your diet, B12 blood level, medicines and total intake."
         }
       ],
       "medication_context": [
-        "Metformin and acid-suppressing medicines can be part of a B12 review; do not stop or change them from raw DNA."
+        "Metformin and acid-suppressing medicines can be part of a B12 review. Do not stop or change them because of raw DNA data."
       ],
       "lab_tests": [
         {
-          "name": "Complete blood count (CBC) with MCV",
+          "name": "Complete blood count (CBC), including red blood cell size (MCV)",
           "urgency": "consider"
         },
         {
@@ -1275,11 +1447,11 @@
           "urgency": "consider"
         },
         {
-          "name": "Methylmalonic acid (MMA) when B12 status is borderline or clinically uncertain",
+          "name": "Methylmalonic acid (MMA) test, if your B12 result is borderline or unclear",
           "urgency": "consider"
         },
         {
-          "name": "Homocysteine with folate and kidney context when clinically indicated",
+          "name": "Homocysteine test, read together with folate and kidney results",
           "urgency": "consider"
         }
       ],
@@ -1306,12 +1478,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Clinical BRCA1/2 NGS Confirmation Panel",
+          "name": "Ask for a clinical BRCA1/2 gene panel (NGS) to confirm any result found here",
           "urgency": "urgent",
           "requires_counselor": true
         },
         {
-          "name": "Breast MRI / Mammography Referral",
+          "name": "Ask about a referral for breast MRI or mammography (breast imaging)",
           "urgency": "urgent",
           "requires_counselor": true
         }
@@ -1342,12 +1514,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Clinical Lynch Syndrome NGS Confirmation Panel",
+          "name": "Ask for a clinical Lynch syndrome gene panel (NGS) to confirm any result found here",
           "urgency": "urgent",
           "requires_counselor": true
         },
         {
-          "name": "Colonoscopy Screening Referral",
+          "name": "Ask about a colonoscopy (camera check of the colon) screening referral",
           "urgency": "urgent",
           "requires_counselor": true
         }
@@ -1378,11 +1550,11 @@
         "pgx"
       ],
       "medication_context": [
-        "If this raw-array finding is confirmed, review the exact contraceptive or hormone product (including whether it contains estrogen) and personal/family VTE history with a clinician; do not change medication from this report."
+        "If a clinical test confirms this finding, review the exact contraceptive or hormone product, including whether it contains estrogen, with a clinician. Also review your personal and family history of blood clots. Do not change a medicine because of this report."
       ],
       "lab_tests": [
         {
-          "name": "Clinical Factor V Leiden / prothrombin mutation confirmation",
+          "name": "Ask for clinical confirmation of clotting-gene results (Factor V Leiden, prothrombin)",
           "urgency": "consider"
         }
       ],
@@ -1436,11 +1608,11 @@
       ],
       "lab_tests": [
         {
-          "name": "HbA1c",
+          "name": "HbA1c (average blood sugar over 2 to 3 months)",
           "urgency": "consider"
         },
         {
-          "name": "Fasting plasma glucose",
+          "name": "Fasting blood sugar (fasting plasma glucose)",
           "urgency": "consider"
         }
       ],
@@ -1482,7 +1654,7 @@
       ],
       "dietary_avoid": [
         "Sugar-sweetened beverages",
-        "Frequent alcohol exposure",
+        "Frequent alcohol use",
         "Highly refined carbohydrate-heavy meals"
       ],
       "avoid": [
@@ -1495,15 +1667,15 @@
           "urgency": "consider"
         },
         {
-          "name": "HbA1c",
+          "name": "HbA1c (average blood sugar over 2 to 3 months)",
           "urgency": "consider"
         },
         {
-          "name": "ALT/AST/GGT liver panel",
+          "name": "Liver blood panel (ALT, AST, GGT)",
           "urgency": "consider"
         },
         {
-          "name": "Liver ultrasound or FibroScan when clinically indicated",
+          "name": "Liver ultrasound or FibroScan (a liver stiffness scan), if your clinician advises",
           "urgency": "consider"
         }
       ],
@@ -1593,15 +1765,15 @@
       ],
       "lab_tests": [
         {
-          "name": "Lipoprotein(a) [Lp(a)] blood test (at least once if not previously measured)",
+          "name": "Lipoprotein(a) [Lp(a)] blood test, an inherited cholesterol marker (once, if never measured)",
           "urgency": "consider"
         },
         {
-          "name": "ApoB (Apolipoprotein B)",
+          "name": "ApoB (Apolipoprotein B), a count of cholesterol-carrying particles",
           "urgency": "consider"
         },
         {
-          "name": "Standard lipid panel (LDL-C, HDL-C, triglycerides)",
+          "name": "Cholesterol (lipid) panel: LDL, HDL and triglycerides",
           "urgency": "consider"
         },
         {
@@ -1638,29 +1810,29 @@
       "supplement_avoid": [
         {
           "name": "High-dose iodine",
-          "reason": "Confirm thyroid status, iodine intake, and medication context first."
+          "reason": "First check your thyroid status, iodine intake and medicines."
         },
         {
           "name": "High-dose selenium",
-          "reason": "Review total intake and thyroid or kidney context before supplementing."
+          "reason": "Before supplementing, review your total intake and your thyroid and kidney health."
         }
       ],
       "lab_tests": [
         {
-          "name": "TSH",
+          "name": "TSH (thyroid-stimulating hormone)",
           "urgency": "consider"
         },
         {
-          "name": "Free T4",
+          "name": "Free T4 (active thyroid hormone)",
           "urgency": "consider"
         },
         {
-          "name": "Thyroid antibodies when autoimmune thyroid disease is clinically suspected",
+          "name": "Thyroid antibody tests, if autoimmune thyroid disease is suspected",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "Thyroid medicine: do not start, stop, or change a dose based on a common SNP; use symptoms, TSH, free T4, and clinician guidance."
+        "Thyroid medicine: do not start, stop, or change a dose because of a common DNA marker; use symptoms, TSH, free T4, and clinician guidance."
       ],
       "notes": "Common thyroid-pathway markers are hypothesis prompts only. Thyroid function, autoimmunity, pregnancy/postpartum context, iodine and selenium exposure, and medication response require phenotype and clinical testing.",
       "sources": [
@@ -1692,12 +1864,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Sleep study when snoring, witnessed apneas, gasping, or daytime sleepiness warrant evaluation",
+          "name": "Sleep study, if you snore loudly, gasp or stop breathing in sleep, or feel very sleepy by day",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "Sleep medicines: do not use a chronotype or sleep SNP to start, stop, or change sedatives or stimulants; review symptoms and current medicines with a clinician."
+        "Sleep medicines: do not use a chronotype (night-owl or early-bird) or sleep DNA marker to start, stop, or change sedatives or stimulants; review symptoms and current medicines with a clinician."
       ],
       "notes": "Common sleep markers may provide small chronotype or sleep-duration context. They do not diagnose insomnia, sleep apnea, natural short sleep, or a treatment response.",
       "sources": [
@@ -1733,7 +1905,7 @@
       ],
       "lab_tests": [
         {
-          "name": "Allergist-directed skin or specific-IgE testing when the exposure history fits",
+          "name": "Allergist-directed skin or blood (specific-IgE) allergy tests, if your trigger history fits",
           "urgency": "consider"
         }
       ],
@@ -1761,12 +1933,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical CYP2C19 phenotype review when clopidogrel is being considered",
+          "name": "Ask your prescriber if a CYP2C19 gene test could guide the choice of clopidogrel (a clot-prevention medicine)",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If clopidogrel is being considered or already used, show this report to the prescriber or pharmacist; a validated clinical CYP2C19 phenotype may inform antiplatelet selection, but a consumer-array call cannot select, stop, or switch therapy."
+        "If clopidogrel (a medicine that helps prevent clots) is being considered or used, show this report to your prescriber or pharmacist. A clinical CYP2C19 gene test may help them choose the medicine. Do not start, stop or switch clopidogrel because of raw DNA data."
       ],
       "notes": "With a confirmed CYP2C19 intermediate or poor-metabolizer phenotype, less clopidogrel active metabolite is formed, platelet reactivity is higher, and the risk of adverse cardiac or cerebrovascular events is higher than in normal metabolizers. CPIC recommendations depend on the clinical indication and contraindications. A consumer SNP cannot assign the clinical phenotype or the direction of its clopidogrel effect. Do not change antiplatelet treatment from this result.",
       "sources": [
@@ -1790,12 +1962,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical CYP2C9/VKORC1/CYP4F2 review with INR monitoring when warfarin is being considered",
+          "name": "If warfarin (a blood thinner) is considered, ask about CYP2C9, VKORC1 and CYP4F2 gene tests and INR blood-clotting checks",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If warfarin is being considered or already used, review a validated clinical result with the prescriber; INR, indication, interacting medicines, diet, and ongoing monitoring remain essential, and raw DNA cannot determine a dose or justify a medication change."
+        "If warfarin (a blood thinner) is being considered or used, review a clinical gene test result with your prescriber. INR blood checks, your reason for taking it, other medicines and diet still matter most. Do not change a warfarin dose or any medicine because of raw DNA data."
       ],
       "notes": "CPIC warfarin guidance uses a complete clinical genotype-to-phenotype interpretation together with non-genetic dosing and monitoring factors.",
       "sources": [
@@ -1820,12 +1992,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical statin-PGx review when statin-associated muscle symptoms or a statin decision is active",
+          "name": "If you have statin muscle pain or a statin choice to make, ask about a gene-and-medicine (PGx) test",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If a statin is being considered or already used, especially simvastatin, discuss a validated clinical result with the prescriber and report muscle pain, weakness, or dark urine; do not stop, select, or change a statin from raw DNA."
+        "If a statin (a cholesterol medicine) is considered or used, especially simvastatin, ask your prescriber about a clinical gene test. Report muscle pain, weakness or dark urine. Do not stop, choose or change a statin because of raw DNA data."
       ],
       "notes": "Statin-associated musculoskeletal symptoms depend on the complete clinical result, statin, dose, interactions, medical history, and symptoms.",
       "sources": [
@@ -1847,12 +2019,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical CYP2D6 phenotype review when codeine or tramadol is being considered",
+          "name": "If codeine or tramadol is considered, ask if a CYP2D6 gene test could help your prescriber choose",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If codeine or tramadol is being considered or already used, a complete clinical CYP2D6 phenotype may identify situations where an alternative is preferred; do not select, avoid, or change an opioid from raw SNP data."
+        "If codeine or tramadol (pain medicines) is being considered or used, a full clinical CYP2D6 gene test may show when another medicine is a better choice. Do not choose, avoid or change a pain medicine because of raw DNA data."
       ],
       "notes": "For codeine, a confirmed CYP2D6 poor-metabolizer phenotype forms much less morphine and may provide less analgesia; an ultrarapid-metabolizer phenotype forms more morphine and has higher toxicity risk. For tramadol, poor metabolizers form less active metabolite and may have reduced analgesia, while ultrarapid metabolizers have higher active-metabolite exposure and toxicity risk. These directions require a complete clinical phenotype and apply only to those medicines.",
       "sources": [
@@ -1875,12 +2047,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical CYP2D6 and medication-interaction review when tamoxifen is being considered",
+          "name": "If tamoxifen is considered, ask your cancer team about a CYP2D6 gene test and a medicine-interaction check",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If tamoxifen is being considered or already used, bring this report and the complete medication list to the oncology team; do not alter endocrine therapy or stop another medicine because of raw DNA."
+        "If tamoxifen is being considered or used, bring this report and your full medicine list to your cancer care team. Do not change hormone treatment or stop another medicine because of raw DNA data."
       ],
       "notes": "A confirmed CYP2D6 poor-metabolizer phenotype is associated with lower endoxifen concentrations during tamoxifen treatment. CPIC's 2018 guideline discusses alternative endocrine therapy for this phenotype, but treatment and clinical-outcome interpretation remain oncology decisions because the outcome evidence is debated. Consumer-array markers cannot establish the phenotype or justify changing therapy.",
       "sources": [
@@ -1904,12 +2076,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical antidepressant-PGx review when an SSRI or related antidepressant question is active",
+          "name": "If an antidepressant (such as an SSRI) is being chosen, ask about a gene-and-medicine (PGx) test",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If an SSRI, SNRI, or related antidepressant is being considered or already used, a validated clinical phenotype may inform a prescribing discussion; do not start, stop, or change psychiatric medication from raw SNP data."
+        "If an antidepressant (such as an SSRI or SNRI) is being considered or used, a clinical gene test may help your prescriber choose. Do not start, stop or change a mental-health medicine because of raw DNA data."
       ],
       "notes": "CPIC distinguishes gene-drug guidance with clinical evidence from genes or outcomes that do not support routine prescribing use; medication response also depends on diagnosis, symptoms, interactions, and patient preference.",
       "sources": [
@@ -1946,12 +2118,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical PGx diplotype/phenotype review for the specific gene and medication",
+          "name": "Ask your prescriber or pharmacist if a gene-and-medicine (PGx) test fits the specific gene and medicine",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If a medication question is active, record the exact drug, indication, dose, timing, benefit, side effects, and other medicines; a single consumer SNP is not a complete PGx diplotype, phenotype, or dose recommendation."
+        "If you are asking about a medicine, write down the exact drug, why you take it, the dose, timing, benefits, side effects and your other medicines. One DNA marker from a consumer test cannot show how you process a drug or what dose to take."
       ],
       "notes": "Use current CPIC, FDA labeling, or an equivalent clinical laboratory report for gene-drug interpretation. A clinical PGx result can inform prescribing, but raw consumer-array data cannot independently clear, select, or dose a medication.",
       "sources": [
@@ -1974,12 +2146,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Clinical DPYD genotype/phenotype confirmation before fluoropyrimidine therapy",
+          "name": "Ask for clinical confirmation by a DPYD gene test before fluorouracil or capecitabine (chemotherapy medicines)",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If fluorouracil (5-FU) or capecitabine is being considered, show this finding to the oncology team before treatment; do not use a raw-array call to choose a dose or to change therapy."
+        "If fluorouracil (5-FU) or capecitabine (chemotherapy medicines) is being considered, show this finding to your cancer care team before treatment. Do not choose a dose or change treatment because of raw DNA data."
       ],
       "notes": "DPYD findings can be clinically important for fluoropyrimidine toxicity, but high-stakes decisions require a validated clinical result and oncology interpretation.",
       "sources": [
@@ -2002,12 +2174,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Clinical TPMT/NUDT15 genotype or enzyme-activity review before thiopurine therapy",
+          "name": "Ask about a TPMT/NUDT15 gene or enzyme test before azathioprine, mercaptopurine or thioguanine",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If azathioprine, mercaptopurine, or thioguanine is being considered, the prescriber should review a validated TPMT/NUDT15 result and monitoring plan; do not select or change a thiopurine dose from raw DNA."
+        "If azathioprine, mercaptopurine or thioguanine is considered, your prescriber should review a clinical TPMT/NUDT15 result and plan monitoring. Do not choose or change a dose because of raw DNA data."
       ],
       "notes": "TPMT and NUDT15 status can inform thiopurine starting-dose decisions in clinical care, while other disease, monitoring, and treatment factors remain important.",
       "sources": [
@@ -2030,12 +2202,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical HLA typing for the specific drug-risk allele",
+          "name": "Ask about an HLA gene test for the specific medicine, before it is started",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "Before abacavir, carbamazepine/oxcarbazepine, or allopurinol is prescribed, use the appropriate clinical HLA result and prescriber guidance; a consumer SNP proxy cannot clear or contraindicate the drug by itself."
+        "Before abacavir, carbamazepine, oxcarbazepine or allopurinol is prescribed, your prescriber should use a clinical HLA gene test. A consumer DNA result alone cannot clear or rule out one of these medicines."
       ],
       "notes": "HLA-B*57:01, HLA-B*15:02, HLA-A*31:01, and HLA-B*58:01 have drug-specific clinical relevance. The medication decision is drug- and allele-specific and requires validated HLA typing.",
       "sources": [
@@ -2057,12 +2229,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Quantitative G6PD enzyme activity and/or validated clinical G6PD genotype review",
+          "name": "Ask about a G6PD enzyme test and/or G6PD gene test before medicines that stress red blood cells",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If rasburicase, dapsone, primaquine, methylene blue, or another oxidative-stress medication is being considered, the prescriber needs validated G6PD status; do not self-stop or self-start a medicine from a raw SNP."
+        "If a medicine that can stress red blood cells is considered (such as rasburicase, dapsone, primaquine or methylene blue), your prescriber needs a clinical G6PD result. Do not start or stop a medicine because of raw DNA data."
       ],
       "notes": "G6PD medication risk depends on the clinical phenotype, variant, drug, dose, illness, and other oxidative stressors. A limited SNP set cannot rule out deficiency.",
       "sources": [
@@ -2086,12 +2258,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical HLA-B*57:01 typing before abacavir is considered",
+          "name": "Ask for HLA-B*57:01 gene testing before abacavir (an HIV medicine) is started",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If a validated clinical HLA-B*57:01 result is positive and abacavir is being considered, the prescribing team should follow current HIV/CPIC guidance and select an appropriate alternative; do not start, stop, or switch abacavir from this report."
+        "If a clinical HLA-B*57:01 test is positive and abacavir (an HIV medicine) is considered, your care team should follow current guidelines and pick another medicine. Do not start, stop or switch abacavir because of raw DNA data."
       ],
       "notes": "HLA-B*57:01 is a drug-specific abacavir hypersensitivity marker. A consumer-array label or inferred HLA result is not equivalent to validated clinical HLA typing.",
       "sources": [
@@ -2116,12 +2288,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical HLA-B*15:02 and HLA-A*31:01 review before carbamazepine or oxcarbazepine is considered",
+          "name": "Ask for HLA-B*15:02 and HLA-A*31:01 gene testing before carbamazepine or oxcarbazepine (seizure medicines)",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If carbamazepine or oxcarbazepine is being considered, the prescriber should review validated HLA-B*15:02 and HLA-A*31:01 status and current CPIC guidance, especially before first exposure; do not start, stop, or switch an aromatic anticonvulsant from this report."
+        "If carbamazepine or oxcarbazepine (seizure medicines) is considered, your prescriber should check clinical HLA-B*15:02 and HLA-A*31:01 results, ideally before the first dose. Do not start, stop or switch a seizure medicine because of raw DNA data."
       ],
       "notes": "HLA-B*15:02 and HLA-A*31:01 have drug- and allele-specific cutaneous hypersensitivity relevance. A negative consumer-array proxy does not clear risk, and a positive label requires validated HLA interpretation.",
       "sources": [
@@ -2144,12 +2316,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical HLA-B*58:01 typing before allopurinol is considered",
+          "name": "Ask for HLA-B*58:01 gene testing before allopurinol (a gout medicine) is started",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If allopurinol is being considered, the prescriber should review validated HLA-B*58:01 status before initiation; a positive result requires alternative-therapy review under current CPIC guidance. Do not start, stop, or switch allopurinol from this report."
+        "If allopurinol (a gout medicine) is being considered, your prescriber should review a clinical HLA-B*58:01 result before it is started. A positive result means they should look at other options. Do not start, stop or switch allopurinol because of raw DNA data."
       ],
       "notes": "HLA-B*58:01 is drug-specific context for allopurinol severe cutaneous adverse reactions. A consumer-array proxy cannot clear or establish this risk without validated clinical HLA testing.",
       "sources": [
@@ -2171,12 +2343,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Clinical RYR1/CACNA1S malignant-hyperthermia susceptibility evaluation when indicated",
+          "name": "If relevant, ask about RYR1/CACNA1S testing for malignant hyperthermia (a rare, dangerous reaction to some anesthesia)",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "Before surgery, tell the anesthesia team about a confirmed or suspected malignant-hyperthermia finding or relevant family history; a consumer-array result cannot clear susceptibility or choose an anesthetic plan."
+        "Before surgery, tell your anesthesia team about any confirmed or suspected malignant hyperthermia (a rare, dangerous reaction to some anesthesia) or relevant family history. A consumer DNA result cannot rule it out or choose your anesthesia plan."
       ],
       "notes": "Only validated pathogenic-variant or contracture-test context supports malignant-hyperthermia susceptibility management. Composite gene labels are matched by their individual gene symbols.",
       "sources": [
@@ -2199,16 +2371,16 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical CYP2C9 diplotype/phenotype review when an NSAID such as ibuprofen, celecoxib, meloxicam, naproxen, or diclofenac is being considered",
+          "name": "If an NSAID pain medicine (ibuprofen, naproxen, celecoxib) is considered, ask if a CYP2C9 gene test would help",
           "urgency": "consider"
         },
         {
-          "name": "Kidney function/eGFR and blood-pressure review when regular or repeated NSAID use is being considered",
+          "name": "Kidney function/eGFR and blood-pressure checks, if you may use NSAIDs regularly",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If an NSAID is being considered for menstrual or other pain, a complete clinical CYP2C9 phenotype may inform a drug-specific discussion; kidney, gastrointestinal, cardiovascular, bleeding-risk, pregnancy, and interacting-medication context still matter. Do not start, stop, select, or dose an NSAID from raw-array data."
+        "If an NSAID (such as ibuprofen) is being considered for menstrual or other pain, a full clinical CYP2C9 gene test may help guide the choice. Your kidneys, stomach, heart, bleeding risk, pregnancy and other medicines still matter. Do not start, stop, choose or dose an NSAID because of raw DNA data."
       ],
       "notes": "For several NSAIDs, a clinically confirmed CYP2C9 intermediate or poor metabolizer clears the drug more slowly and may have higher exposure than a normal metabolizer. The size and prescribing recommendation depend on the exact NSAID; evidence for treatment response and adverse events is weaker. A consumer SNP cannot assign the phenotype, diagnose NSAID intolerance, or make every NSAID unsafe.",
       "sources": [
@@ -2230,16 +2402,16 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical CYP3A5 diplotype/phenotype review when tacrolimus is being considered in transplant care",
+          "name": "If tacrolimus (a transplant medicine) is considered, ask about a CYP3A5 gene test",
           "urgency": "consider"
         },
         {
-          "name": "Tacrolimus whole-blood trough / therapeutic-drug monitoring when tacrolimus is prescribed",
+          "name": "Tacrolimus whole-blood trough level checks (drug level monitoring) while tacrolimus is prescribed",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If tacrolimus is being considered or already used in transplant care, bring the complete clinical CYP3A5 result, transplant details, interacting medicines, organ function, and trough-monitoring plan to the transplant team. A consumer-array call cannot determine a tacrolimus dose or justify a medication change."
+        "If tacrolimus is considered or used in transplant care, bring your clinical CYP3A5 result and transplant details to your transplant team. They also need your other medicines, organ function and drug-level plan. Raw DNA data cannot determine a tacrolimus dose or justify a medicine change."
       ],
       "notes": "CYP3A5 expressers metabolize tacrolimus faster and tend to have lower dose-adjusted trough concentrations than non-expressers; they often need a higher starting dose to reach the target trough. The complete clinical genotype and measured trough guide transplant care, and genotype-guided dosing has not established improved long-term outcomes. This pathway is relevant only to active clinical tacrolimus treatment.",
       "sources": [
@@ -2260,12 +2432,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Plasma pseudocholinesterase activity and dibucaine number or validated BCHE clinical testing when an anesthesia history or BCHE finding warrants review",
+          "name": "Ask about a pseudocholinesterase blood test (with dibucaine number) or a BCHE gene test, if anesthesia ever caused long paralysis",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If there is a personal or family history of prolonged paralysis or apnea after succinylcholine or mivacurium, or a confirmed BCHE finding, tell the anesthesia team before surgery. BCHE risk can be inherited or acquired, and a consumer-array call cannot clear risk or choose an anesthetic plan."
+        "If you or a relative had long paralysis or stopped breathing after succinylcholine or mivacurium, or you have a confirmed BCHE finding, tell your anesthesia team before surgery. BCHE problems can be inherited or acquired. A consumer DNA result cannot rule out the risk or choose an anesthesia plan."
       ],
       "notes": "BCHE deficiency is often silent until exposure to susceptible neuromuscular blockers. Clinical enzyme activity, dibucaine testing, history, and validated genetic testing are more informative than a limited consumer SNP set.",
       "sources": [
@@ -2287,16 +2459,16 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical UGT1A1 repeat/diplotype review before irinotecan therapy",
+          "name": "Ask about a UGT1A1 gene test before irinotecan (a chemotherapy medicine)",
           "urgency": "consider"
         },
         {
-          "name": "CBC with neutrophil monitoring and liver-function review as directed by the oncology team when irinotecan is used",
+          "name": "Blood counts and liver checks directed by your cancer team while you take irinotecan",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If irinotecan is being considered or used, the oncology team should review the complete clinical UGT1A1 result, including promoter-repeat testing when relevant, the regimen, liver function, blood counts, and monitoring plan. A raw-array proxy cannot select or change an irinotecan dose."
+        "If irinotecan (a chemotherapy medicine) is being considered or used, your cancer care team should review the full clinical UGT1A1 result, your regimen, liver function and blood counts. Raw DNA data cannot set or change an irinotecan dose."
       ],
       "notes": "Confirmed reduced-function UGT1A1*28 or *6 poor-metabolizer diplotypes reduce inactivation of irinotecan's active metabolite SN-38, increasing SN-38 exposure and the risk of severe neutropenia and diarrhea during irinotecan treatment. A single array marker cannot establish the diplotype, metabolizer phenotype, personal toxicity risk, or dose; the oncology team must use validated clinical results and regimen-specific guidance.",
       "sources": [
@@ -2319,18 +2491,18 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical NAT2 diplotype/acetylator-phenotype review when hydralazine is being considered or used",
+          "name": "If hydralazine is used, ask if a NAT2 gene test (how quickly you break it down) would help",
           "urgency": "consider"
         },
         {
-          "name": "Blood-pressure, symptom, and clinician-directed monitoring review during hydralazine care",
+          "name": "Blood-pressure and symptom checks with your clinician while you take hydralazine",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "At the same dose, confirmed NAT2 poor metabolizers acetylate hydralazine more slowly and have higher plasma hydralazine concentrations than rapid or intermediate metabolizers. Higher exposure can strengthen blood-pressure lowering and may increase adverse effects, including drug-induced systemic lupus erythematosus. A prescriber uses the complete clinical phenotype, indication, current response, and monitoring for any treatment decision.",
-        "At the same dose, confirmed slow NAT2 acetylators clear isoniazid more slowly and have higher plasma exposure than rapid acetylators. That difference can affect efficacy and toxicity, including liver-injury risk. Apply it only with a complete clinical genotype, the tuberculosis regimen, liver monitoring, and the prescriber's treatment plan.",
-        "Do not start, stop, or change either medicine from a consumer-array marker."
+        "NAT2 is a gene that helps your body break down hydralazine, a blood-pressure medicine. In people confirmed to break it down slowly, the same dose gives higher drug levels. That can lower blood pressure more and raise side effects, including a lupus-like reaction. Your prescriber decides using the full clinical result, your response and monitoring.",
+        "NAT2 also helps break down isoniazid, a tuberculosis medicine. In people confirmed to break it down slowly, the same dose gives higher drug levels, which can change how well it works and raise side-effect risk, including liver injury. This applies only with a complete clinical result, the tuberculosis treatment plan and liver checks.",
+        "Do not start, stop or change either medicine because of a consumer DNA marker."
       ],
       "notes": "The 2025 CPIC guideline gives a directional hydralazine result for a complete clinical NAT2 phenotype: poor metabolizers have higher plasma exposure and may have stronger blood-pressure effects and more adverse effects than rapid or intermediate metabolizers. Primary isoniazid pharmacokinetic evidence likewise finds higher same-dose exposure in slow acetylators. A single SNP, including synonymous rs1041983, cannot assign either phenotype or guide a dose.",
       "sources": [
@@ -2353,12 +2525,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical CYP2C19 diplotype/phenotype review when omeprazole, lansoprazole, pantoprazole, or dexlansoprazole is being considered",
+          "name": "If a stomach-acid medicine (omeprazole, lansoprazole, pantoprazole) is considered, ask if a CYP2C19 gene test would help",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If a first-generation proton-pump inhibitor or dexlansoprazole is being considered or used, a complete clinical CYP2C19 phenotype may inform the prescriber’s discussion of exposure and treatment response; indication, duration, interactions, and measured symptoms still matter. Do not start, stop, select, or dose a PPI from raw-array data."
+        "If a stomach-acid medicine (a proton-pump inhibitor such as omeprazole, or dexlansoprazole) is being considered or used, a full clinical CYP2C19 result may help your prescriber judge drug levels and response. Your reason for taking it, how long, other medicines and symptoms still matter. Do not start, stop, choose or dose a PPI because of raw DNA data."
       ],
       "notes": "For omeprazole, lansoprazole, pantoprazole, and dexlansoprazole, confirmed CYP2C19 intermediate or poor metabolizers clear the drug more slowly and have higher exposure than normal metabolizers; rapid or ultrarapid metabolizers clear it faster and have lower exposure, which may reduce treatment success for some indications. Evidence is weaker and CPIC makes no recommendation for esomeprazole or rabeprazole. A single SNP cannot establish a phenotype or treatment decision.",
       "sources": [
@@ -2380,12 +2552,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical CYP2B6 diplotype/phenotype review when efavirenz is being considered or used in HIV care",
+          "name": "If efavirenz (an HIV medicine) is considered or used, ask about a CYP2B6 gene test",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If efavirenz is being considered or used, the HIV prescriber should review a complete clinical CYP2B6 phenotype, current HIV guidance, treatment history, and adverse effects; do not start, stop, or change an efavirenz regimen or dose from raw-array data."
+        "If efavirenz (an HIV medicine) is considered or used, your HIV prescriber should review a full clinical CYP2B6 result. They should also weigh current guidelines, treatment history and side effects. Do not start, stop or change efavirenz because of raw DNA data."
       ],
       "notes": "In a complete clinical result, CYP2B6 intermediate and poor metabolizers have higher dose-adjusted efavirenz trough concentrations than normal metabolizers; CPIC reports increased CNS adverse-event risk for intermediate metabolizers and significantly increased CNS adverse-event and treatment-discontinuation risk for poor metabolizers. This is phenotype-level, drug-specific evidence; a CYP2B6*6 component alone cannot assign the phenotype or prescribe a dose. This pathway is limited to clinical efavirenz care.",
       "sources": [
@@ -2415,12 +2587,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical CYP2C9 diplotype/phenotype review before phenytoin is considered",
+          "name": "Before phenytoin (a seizure medicine) is started, ask about a CYP2C9 gene test",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If phenytoin is being considered or used, the prescriber should review a validated CYP2C9 phenotype, relevant HLA-B*15:02 status, serum-level monitoring, interactions, and clinical response because phenytoin has a narrow therapeutic index. Do not start, stop, or dose phenytoin from raw-array data."
+        "If phenytoin (a seizure medicine) is considered or used, your prescriber should review a clinical CYP2C9 result and any HLA-B*15:02 result. They should also check drug levels and other medicines, because the safe dose range is narrow. Do not start, stop or dose phenytoin because of raw DNA data."
       ],
       "notes": "A clinically confirmed CYP2C9 intermediate or poor metabolizer clears phenytoin more slowly and has higher phenytoin exposure and exposure-related toxicity risk; CPIC recommends phenotype-specific dose reduction with therapeutic drug monitoring. HLA-B*15:02 is a separate severe cutaneous-reaction risk. Consumer-array results cannot establish the CYP2C9 phenotype, clear HLA risk, or determine a dose.",
       "sources": [
@@ -2445,12 +2617,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical HLA-B*15:02 typing before phenytoin is considered",
+          "name": "Before phenytoin is started, ask about HLA-B*15:02 gene testing",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If phenytoin is being considered and a validated clinical HLA-B*15:02 result is positive, the prescriber should follow current CPIC guidance before initiation; a consumer-array label cannot clear severe cutaneous-reaction risk or choose an alternative anticonvulsant."
+        "If phenytoin is being considered and a clinical HLA-B*15:02 test is positive, your prescriber should follow current guidelines before the first dose. A consumer DNA result cannot rule out the risk of a severe skin reaction or choose another seizure medicine."
       ],
       "notes": "HLA-B*15:02 is drug-specific severe cutaneous adverse-reaction context for phenytoin. This exact allele requires validated HLA testing and must not be inferred from a broad HLA gene match or a missing consumer-array call.",
       "sources": [
@@ -2510,31 +2682,31 @@
       "supplement_favor": [
         {
           "name": "Vitamin D, calcium, magnesium, or vitamin K",
-          "reason": "Discuss only when diet, measured status, kidney or stone history, and medications support it."
+          "reason": "Discuss only if your diet, blood levels, kidney or stone history and medicines support it."
         }
       ],
       "supplement_avoid": [
         {
           "name": "High-dose calcium or vitamin D",
-          "reason": "Confirm measured status, kidney or stone history, and current medicines first."
+          "reason": "First check your blood levels, kidney or stone history and current medicines."
         }
       ],
       "lab_tests": [
         {
-          "name": "DXA/BMD assessment when indicated by age, fracture history, risk factors, or clinician assessment",
+          "name": "DXA/BMD bone density scan, if age, earlier fractures or other risks make it useful",
           "urgency": "consider"
         },
         {
-          "name": "25-hydroxyvitamin D [25(OH)D], calcium, phosphate, PTH, and alkaline phosphatase when bone or mineral symptoms or risk factors warrant",
+          "name": "Blood tests for vitamin D (25-hydroxyvitamin D), calcium, phosphate, PTH and alkaline phosphatase, if bone or mineral risks apply",
           "urgency": "consider"
         },
         {
-          "name": "Kidney function and medication review when calcium, vitamin D, or bone therapy is being considered",
+          "name": "Kidney function and medicine review, if calcium, vitamin D or bone treatment is considered",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "Review glucocorticoids, thyroid replacement, anticonvulsants, aromatase inhibitors, androgen or estrogen therapy, and osteoporosis medicines with a clinician; do not start, stop, or change them from raw DNA."
+        "Review these medicines with your clinician: steroid pills, thyroid replacement, seizure medicines, aromatase inhibitors, hormone therapy and osteoporosis medicines. Do not start, stop or change them because of raw DNA data."
       ],
       "notes": "Bone density and fracture decisions differ by age, sex, menopause or hormone status, body context, medications, prior fracture, and clinical risk. Common variants are modest context only; DXA and clinical evaluation lead when indicated. This route supports different bodies without inferring anatomy or current hormone levels.",
       "sources": [
@@ -2575,25 +2747,24 @@
       ],
       "lab_tests": [
         {
-          "name": "Complete blood count (CBC) and iron studies when anemia, bleeding, or malabsorption is a concern",
+          "name": "Blood count (CBC) and iron tests, if anemia, bleeding or poor nutrient absorption is a concern",
           "urgency": "consider"
         },
         {
-          "name": "C-reactive protein (CRP)",
+          "name": "C-reactive protein (CRP), an inflammation marker",
           "urgency": "consider"
         },
         {
-          "name": "Fecal calprotectin",
+          "name": "Fecal calprotectin, a stool test for gut inflammation",
           "urgency": "consider"
         },
         {
-          "name": "Stool infection evaluation, GI consultation, endoscopy, or imaging when symptoms and clinician assessment warrant",
+          "name": "Stool infection tests, a gut specialist visit, endoscopy or imaging, if your symptoms and clinician call for it",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "Review frequent NSAID use and every current medicine with a clinician if GI symptoms or bleeding occur; a genotype does not establish NSAID safety.",
-        "Do not start, stop, or change prescribed digestive or immune medicines from raw DNA; persistent diarrhea, blood, weight loss, fever, night-time symptoms, anemia, or significant pain warrants care."
+        "If you have stomach or gut symptoms or bleeding, review frequent NSAID use and all your medicines with a clinician. A DNA result does not show whether an NSAID is safe for you."
       ],
       "notes": "IBD susceptibility is polygenic and interacts with immune, microbiome, environmental, and clinical factors. The NOD2, ATG16L1, IL23R, FCGR2A, and IL10 markers are hypothesis prompts only; blood, stool, endoscopy or imaging, and a clinician's differential diagnosis lead.",
       "sources": [
@@ -2626,20 +2797,20 @@
       ],
       "lab_tests": [
         {
-          "name": "tTG-IgA and total IgA while celiac disease is being evaluated",
+          "name": "tTG-IgA and total IgA blood tests (celiac screening) while celiac disease is being checked",
           "urgency": "consider"
         },
         {
-          "name": "EMA-IgA or appropriate IgG-based testing when clinically indicated, followed by duodenal biopsy when warranted",
+          "name": "EMA-IgA or IgG-based blood tests if needed, then a small-bowel biopsy if the results call for it",
           "urgency": "consider"
         },
         {
-          "name": "Clinical HLA-DQ2/DQ8 typing when a clinician uses genetic testing to clarify celiac disease likelihood",
+          "name": "HLA-DQ2/DQ8 gene typing, only if your clinician uses it to help judge celiac disease likelihood",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If celiac disease is suspected, discuss testing before removing gluten because a gluten-free diet can affect test interpretation; do not diagnose or change medicines from an HLA context marker."
+        "If you think you may have celiac disease, ask about testing before you stop eating gluten, because a gluten-free diet can hide test results. Do not diagnose celiac disease or change medicines because of an HLA DNA marker."
       ],
       "notes": "HLA-DQ2/DQ8 permissiveness is common and is not a celiac diagnosis. This panel is a prompt to verify what the consumer array can and cannot resolve, then use symptoms, serology, gluten exposure, and clinician-directed testing.",
       "sources": [
@@ -2678,16 +2849,16 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical bone-fragility gene-panel or sequencing review when phenotype and family history warrant",
+          "name": "Ask about a clinical bone-fragility gene-panel test (a gene check for inherited brittle bones), if symptoms and family history fit",
           "urgency": "consider"
         },
         {
-          "name": "DXA/BMD and mineral-lab assessment when indicated by fracture history, symptoms, age, or clinician assessment",
+          "name": "DXA/BMD bone scan and mineral blood tests, if fractures, symptoms or age call for them",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If a rare bone-fragility disorder is suspected, review glucocorticoid exposure, osteoporosis medicines, planned procedures, and activity restrictions with the treating team; do not change treatment from a consumer-array panel result."
+        "If a rare bone-fragility disorder is suspected, review these with your treating team: steroid exposure, osteoporosis medicines, planned procedures and activity limits. Do not change treatment because of a consumer DNA panel result."
       ],
       "notes": "The panel target represents a route to validated clinical testing, not a positive result in the consumer file. Osteogenesis imperfecta and related bone-fragility disorders require phenotype, imaging, family history, and clinically interpreted sequencing; common SNPs cannot rule them in or out.",
       "sources": [
@@ -2724,20 +2895,20 @@
       ],
       "lab_tests": [
         {
-          "name": "Repeat serum alkaline phosphatase interpreted with age, sex, liver, pregnancy, fracture, and medication context when hypophosphatasia is suspected",
+          "name": "Repeat alkaline phosphatase blood test, read with liver, pregnancy, fracture and medicine history, if hypophosphatasia is suspected",
           "urgency": "consider"
         },
         {
-          "name": "Specialist-directed serum PLP (vitamin B6), mineral, and urine phosphoethanolamine evaluation when indicated",
+          "name": "Specialist-directed vitamin B6 (PLP), mineral and urine phosphoethanolamine tests, if indicated",
           "urgency": "consider"
         },
         {
-          "name": "Validated clinical ALPL sequencing and deletion/duplication analysis when phenotype and laboratory findings warrant",
+          "name": "Ask about ALPL sequencing (reading the ALPL gene for changes, including missing or extra pieces), if symptoms and lab findings fit",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If hypophosphatasia is suspected, disclose vitamin B6 products and all bone medicines to the clinician because they can affect interpretation or management; do not self-start, stop, or change treatment from raw DNA."
+        "If hypophosphatasia is suspected, tell your clinician about vitamin B6 products and all bone medicines, because they can affect test results or care. Do not start, stop or change treatment because of raw DNA data."
       ],
       "notes": "Hypophosphatasia is evaluated using compatible clinical features, persistently low alkaline phosphatase interpreted for age and context, relevant substrate testing, and clinically interpreted ALPL testing. A consumer panel label is not a diagnosis and a single low enzyme result has multiple possible explanations.",
       "sources": [
@@ -2770,16 +2941,16 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical ALDOB sequencing with deletion/duplication analysis when the exposure-linked phenotype warrants",
+          "name": "Ask about ALDOB sequencing (reading the ALDOB gene for changes), if symptoms appear after fructose-containing foods",
           "urgency": "consider"
         },
         {
-          "name": "Clinician-directed glucose, liver-function, and metabolic evaluation after severe exposure-linked symptoms",
+          "name": "Glucose, liver and metabolic tests directed by your clinician after a severe reaction to fructose",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If hereditary fructose intolerance is suspected, tell the treating team before medicines, oral products, or nutrition plans are changed because ingredient and exposure review is clinical; do not use raw DNA to self-diagnose or manage an acute reaction."
+        "If hereditary fructose intolerance is suspected, tell your care team before medicines, oral products or nutrition plans change. Checking ingredients and past reactions needs a clinician. Do not use raw DNA data to diagnose it yourself or manage an acute reaction."
       ],
       "notes": "Hereditary fructose intolerance is rare and requires an exposure-linked clinical picture plus biallelic clinically interpreted ALDOB pathogenic or likely pathogenic variants, or specialist-directed biochemical confirmation. Fructose challenge testing can be dangerous and must not be suggested by this tool.",
       "sources": [
@@ -2811,17 +2982,17 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical TTR genotyping and variant-classification review",
+          "name": "Ask about TTR genotyping (a clinical test of the TTR gene) and an expert review of what the result means",
           "urgency": "consider",
           "requires_counselor": true
         },
         {
-          "name": "ECG, echocardiogram, cardiac biomarkers, cardiac MRI, or nuclear cardiac imaging only when cardiology indicates",
+          "name": "Heart tests (ECG, echocardiogram, heart blood markers, MRI or nuclear imaging) only if a cardiologist advises",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If the variant is clinically confirmed, cardiology should interpret it with symptoms, imaging, family history, age, and other causes of amyloidosis; do not self-start, stop, or change a heart or amyloidosis medicine from raw DNA."
+        "If a clinical test confirms the TTR variant, a cardiologist should read it with your symptoms, imaging, family history and age. They also need to consider other causes of amyloidosis (protein build-up in the heart or nerves). Do not start, stop or change a heart or amyloidosis medicine because of raw DNA data."
       ],
       "notes": "TTR p.Val142Ile is associated with late-onset hereditary transthyretin amyloidosis with age-dependent and incomplete penetrance. A consumer-array observation requires validated clinical testing and phenotype; a positive result is not proof of current disease, and a negative result does not exclude other TTR or non-TTR disease.",
       "sources": [
@@ -2863,17 +3034,17 @@
       ],
       "lab_tests": [
         {
-          "name": "Clinical cardiomyopathy gene-panel or sequencing review with expert variant classification",
+          "name": "Ask about a clinical heart-muscle (cardiomyopathy) gene panel, with expert review of the results",
           "urgency": "consider",
           "requires_counselor": true
         },
         {
-          "name": "ECG, ambulatory rhythm monitoring, echocardiogram, or cardiac MRI when cardiology indicates",
+          "name": "Heart tests (ECG, ambulatory rhythm monitoring with a wearable recorder, echocardiogram, cardiac MRI) if a cardiologist advises",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If an inherited cardiomyopathy is suspected, let the cardiology team determine activity, medication, and family-evaluation plans from phenotype, imaging, rhythm data, and clinically interpreted variants; raw DNA cannot provide exercise or treatment clearance."
+        "If an inherited heart-muscle condition (cardiomyopathy) is suspected, your cardiology team should set activity, medicine and family-testing plans. They use your symptoms, imaging and heart-rhythm data. Raw DNA data cannot clear you for exercise or treatment."
       ],
       "notes": "Arrhythmogenic cardiomyopathy is a clinical and imaging diagnosis in which variant classification, family history, rhythm findings, ventricular function, and exercise exposure may matter. This exact panel target is a route to clinical evaluation, not a positive consumer-array result.",
       "sources": [
@@ -2906,18 +3077,18 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical CHEK2 sequencing with deletion/duplication and variant-classification review",
+          "name": "Ask about CHEK2 sequencing (a clinical test that reads the CHEK2 gene for changes), with expert review of the result",
           "urgency": "consider",
           "requires_counselor": true
         },
         {
-          "name": "Genetic counseling and family-history-based screening plan after clinical confirmation",
+          "name": "Genetic counseling and a screening plan based on family history, after clinical confirmation",
           "urgency": "consider",
           "requires_counselor": true
         }
       ],
       "medication_context": [
-        "If a CHEK2 pathogenic variant is clinically confirmed, the care team should interpret screening and any cancer-treatment questions using the exact variant, family history, tumor context, and current guidelines; do not change medication from raw DNA."
+        "If a clinical test confirms a harmful CHEK2 variant, your care team should use the exact variant, family history, tumor details and current guidelines. This covers screening and any cancer treatment questions. Do not change a medicine because of raw DNA data."
       ],
       "notes": "CHEK2 risk is moderate and variant-specific. Truncating, missense, and uncertain variants must not be collapsed into one risk estimate; a consumer indel or SNP call is not a clinical classification and a negative result does not erase hereditary-cancer risk from other genes or family history.",
       "sources": [
@@ -2953,18 +3124,18 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical full-gene MUTYH sequencing with deletion/duplication, zygosity, and phase review",
+          "name": "Ask about MUTYH sequencing (a clinical test that reads the whole MUTYH gene), with expert review of the result",
           "urgency": "consider",
           "requires_counselor": true
         },
         {
-          "name": "Genetic counseling and clinician-directed colorectal screening plan after confirmation",
+          "name": "Genetic counseling and a colorectal screening plan from your clinician, after confirmation",
           "urgency": "consider",
           "requires_counselor": true
         }
       ],
       "medication_context": [
-        "If MUTYH-associated polyposis is clinically confirmed, screening and treatment decisions belong with genetics and gastroenterology teams; raw DNA cannot select a medicine or replace endoscopic and family-history context."
+        "If MUTYH-associated polyposis is confirmed by a clinical test, screening and treatment decisions belong with genetics and gastroenterology teams. Raw DNA data cannot choose a medicine or replace scope exams and family history."
       ],
       "notes": "MUTYH-associated polyposis is primarily a biallelic/compound-heterozygous question. A single consumer call may represent carrier status, a false positive, or an incomplete view of the gene; clinical sequencing and phase/zygosity interpretation are required.",
       "sources": [
@@ -2998,12 +3169,12 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical APC testing and ancestry-aware variant interpretation",
+          "name": "Ask about APC testing (a clinical gene test), with a review that takes your ancestry into account",
           "urgency": "consider",
           "requires_counselor": true
         },
         {
-          "name": "Clinician-directed colorectal screening review using family history and current guidelines",
+          "name": "Colorectal screening review with your clinician, using family history and current guidelines",
           "urgency": "consider"
         }
       ],
@@ -3039,17 +3210,17 @@
       ],
       "lab_tests": [
         {
-          "name": "Validated clinical HOXB13 testing and variant interpretation when clinically indicated",
+          "name": "Ask about HOXB13 testing (a clinical gene test), if your clinician thinks it fits",
           "urgency": "consider",
           "requires_counselor": true
         },
         {
-          "name": "Clinician-directed PSA and prostate-risk discussion when relevant to the person's anatomy, age, and family history",
+          "name": "PSA and prostate-risk discussion with your clinician, if it fits your anatomy, age and family history",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "If a clinically confirmed HOXB13 finding changes a prostate-risk discussion, the clinician should integrate age, family history, ancestry, PSA history, and shared goals; do not change hormone or cancer treatment from raw DNA."
+        "If a clinically confirmed HOXB13 finding changes a prostate-risk talk, your clinician should weigh your age, family history, ancestry, PSA history and goals. Do not change hormone or cancer treatment because of raw DNA data."
       ],
       "notes": "HOXB13 G84E is a prostate-cancer susceptibility association with ancestry-dependent frequency and risk. It is not diagnostic, does not infer anatomy or identity, and does not replace individualized PSA or clinical risk discussion.",
       "sources": [
@@ -3085,7 +3256,7 @@
         "Calling a late-luteal or menstrual symptom pattern an estrogen spike, diagnosing PMDD from a panel, or selecting an SSRI, hormone, supplement, or contraceptive change from raw DNA"
       ],
       "medication_context": [
-        "If symptoms cause meaningful impairment, discuss the prospective diary and exact medication or contraceptive label with a clinician; evidence-based options depend on the symptom pattern, goals, interactions, contraindications, and product, not on this research panel."
+        "If symptoms cause real problems, take your symptom diary and the exact name of any medicine or contraceptive to a clinician. Good options depend on your symptom pattern, goals and product, not on this research panel."
       ],
       "notes": "This panel is research context for possible sensitivity to normal ovarian-steroid change, not a measurement of estrogen, progesterone, allopregnanolone, or a PMDD diagnosis. Cyclic irritability, avoidance, anger, anxiety, depression, or pain should be evaluated as a recurring phenotype with safety review and appropriate clinical care.",
       "sources": [
@@ -3123,16 +3294,16 @@
       ],
       "lab_tests": [
         {
-          "name": "Clinician-directed cycle/ovulation and androgen evaluation when the person's symptoms and goals warrant",
+          "name": "Cycle, ovulation and androgen (male-type hormone) checks with your clinician, if symptoms or goals call for them",
           "urgency": "consider"
         },
         {
-          "name": "HbA1c, fasting glucose, lipid panel, or other metabolic testing when clinically indicated",
+          "name": "Blood sugar tests (HbA1c, fasting glucose), a lipid panel or other metabolic tests, if indicated",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "Discuss the exact hormone or metabolic product label and treatment goal with the prescriber or pharmacist; PCOS care is individualized and cannot be chosen from a consumer-array panel."
+        "Discuss the exact hormone or metabolic product and your treatment goal with your prescriber or pharmacist. PCOS care is individual and cannot be chosen from a consumer DNA panel."
       ],
       "notes": "PCOS is a clinical and laboratory diagnosis with overlapping phenotypes and different care goals. This panel is a reproductive-metabolic research context prompt and cannot establish PCOS, current hormone levels, ovulation, fertility, or medication response.",
       "sources": [
@@ -3168,7 +3339,7 @@
         "Using an endometriosis research panel to diagnose or exclude endometriosis, infer fertility, or start, stop, or choose hormonal, pain, or surgical treatment"
       ],
       "medication_context": [
-        "Bring the symptom diary and exact product labels to the clinician; pain and hormonal treatment require review of pregnancy possibility, contraindications, kidney/liver status, bleeding risk, interactions, and personal goals rather than DNA alone."
+        "Bring your symptom diary and exact product labels to your clinician. Pain and hormone treatment depend on pregnancy possibility, other conditions, bleeding risk, interactions and your goals, not on DNA alone."
       ],
       "notes": "Endometriosis susceptibility associations are not diagnostic and do not explain the cause or severity of one person's pain. Clinical history, examination, imaging when indicated, and specialist assessment lead; consumer DNA cannot substitute for that workup.",
       "sources": [
@@ -3207,16 +3378,16 @@
       ],
       "lab_tests": [
         {
-          "name": "CBC and ferritin when bleeding is heavy or prolonged or anemia symptoms are present",
+          "name": "Blood count (CBC) and ferritin (iron store) tests, if bleeding is heavy or long, or you have signs of anemia",
           "urgency": "consider"
         },
         {
-          "name": "Pelvic examination and transvaginal ultrasound or MRI when clinically indicated",
+          "name": "Pelvic exam and transvaginal ultrasound or MRI, if your clinician advises",
           "urgency": "consider"
         }
       ],
       "medication_context": [
-        "Use the exact contraceptive or hormone label and discuss benefits, bleeding effects, alternatives, and contraindications with the prescriber; raw DNA cannot identify adenomyosis or select a treatment."
+        "Use the exact contraceptive or hormone label and discuss benefits, bleeding effects, alternatives and cautions with your prescriber. Raw DNA data cannot identify adenomyosis or choose a treatment."
       ],
       "notes": "Adenomyosis remains an evidence gap for consumer SNP interpretation. Research loci and hormonally responsive tissue biology do not diagnose or exclude the structural uterine condition; symptoms, examination, imaging, and gynecology review are required.",
       "sources": [
@@ -3253,17 +3424,17 @@
       ],
       "lab_tests": [
         {
-          "name": "Baseline serum tryptase and event-related mediator testing when an allergist indicates",
+          "name": "Baseline serum tryptase and event-related mediator blood tests, if an allergist advises",
           "urgency": "consider"
         },
         {
-          "name": "Clinical TPSAB1 copy-number assessment and phenotype-focused sequencing when indicated",
+          "name": "Clinical TPSAB1 copy-number test (counts extra copies of the gene), if indicated",
           "urgency": "consider",
           "requires_counselor": true
         }
       ],
       "medication_context": [
-        "Keep a dated record of episodes, triggers, hives or swelling, breathing or gastrointestinal symptoms, and medication response; do not change epinephrine, antihistamine, mast-cell, or other medication from a consumer-array panel."
+        "Keep a dated record of episodes, triggers, hives or swelling, breathing or stomach symptoms and how medicines worked. Do not change epinephrine, antihistamine, mast-cell or other medicines because of a consumer DNA panel."
       ],
       "notes": "Mast-cell mediator disorders and hereditary alpha-tryptasemia depend on symptoms, measured mediators, copy number, and clinical interpretation. A common SNP-array result cannot establish or exclude these conditions.",
       "sources": [
@@ -3301,17 +3472,17 @@
       ],
       "lab_tests": [
         {
-          "name": "C4, C1-inhibitor protein level, and C1-inhibitor functional assay when hereditary angioedema is suspected",
+          "name": "Blood tests for C4 and C1-inhibitor (level and function), if hereditary angioedema (swelling attacks) is suspected",
           "urgency": "consider"
         },
         {
-          "name": "Clinical HAE gene-panel or sequencing review with deletion/duplication and variant classification",
+          "name": "Ask about a clinical HAE gene panel, with expert review of the results",
           "urgency": "consider",
           "requires_counselor": true
         }
       ],
       "medication_context": [
-        "Recurrent tongue or throat swelling or breathing difficulty is an emergency independent of DNA interpretation; bring the exact medication and hormone-product list to the treating clinician, and do not self-change therapy from this panel."
+        "Repeated swelling of the tongue or throat, or trouble breathing, is an emergency whatever your DNA shows. Bring your exact medicine and hormone-product list to your treating clinician. Do not change a treatment because of this panel."
       ],
       "notes": "Hereditary angioedema has bradykinin-mediated and other genetic forms that overlap with acquired or medication-related angioedema. Diagnosis requires phenotype and biochemical testing, with clinical genetics when appropriate; an array panel cannot rule it in or out.",
       "sources": [
@@ -3344,17 +3515,17 @@
       ],
       "lab_tests": [
         {
-          "name": "Serum alpha-1 antitrypsin concentration with phenotype or targeted clinical genotype testing",
+          "name": "Serum alpha-1 antitrypsin blood level, plus a protein-type or targeted gene test",
           "urgency": "consider"
         },
         {
-          "name": "Clinical SERPINA1 sequencing with deletion/duplication review when indicated",
+          "name": "Clinical SERPINA1 sequencing (reads the SERPINA1 gene), if indicated",
           "urgency": "consider",
           "requires_counselor": true
         }
       ],
       "medication_context": [
-        "A respiratory or liver clinician should integrate the exact SERPINA1 result with smoking or inhalational exposure, lung function, liver tests, imaging, and family history; do not change medication from raw DNA."
+        "A lung or liver clinician should weigh your exact SERPINA1 result with smoking or other lung irritants, lung function, liver tests, imaging and family history. Do not change a medicine because of raw DNA data."
       ],
       "notes": "Alpha-1 antitrypsin deficiency has variable lung and liver expression and depends on serum protein level, allele combination, exposures, and clinical findings. Consumer coverage of a few SNPs is incomplete.",
       "sources": [
@@ -3387,17 +3558,17 @@
       ],
       "lab_tests": [
         {
-          "name": "Creatinine/eGFR, urine albumin or protein assessment, and blood-pressure review when clinically indicated",
+          "name": "Kidney tests (creatinine/eGFR, urine albumin or protein) and a blood-pressure check, if indicated",
           "urgency": "consider"
         },
         {
-          "name": "Clinical APOL1 G1/G2 diplotype testing and genetic counseling when kidney phenotype warrants",
+          "name": "Clinical APOL1 G1/G2 gene testing and genetic counseling, if a kidney condition warrants it",
           "urgency": "consider",
           "requires_counselor": true
         }
       ],
       "medication_context": [
-        "APOL1 interpretation is ancestry-, phenotype-, and context-dependent; nephrology should integrate kidney function, urine findings, blood pressure, infections or inflammatory exposures, and family history rather than use raw DNA to select treatment."
+        "APOL1 results depend on ancestry, symptoms and other factors. A kidney specialist should weigh your kidney function, urine findings, blood pressure, infections or inflammation and family history. Raw DNA data should not be used to pick a treatment."
       ],
       "notes": "APOL1 G1/G2 risk is not a diagnosis and is not a universal ancestry label. The strongest clinical relevance is in particular kidney phenotypes and populations with recent African ancestry; many people with risk alleles do not develop kidney disease.",
       "sources": [
@@ -3435,17 +3606,17 @@
       ],
       "lab_tests": [
         {
-          "name": "Repeat electrolytes including potassium, magnesium, bicarbonate, calcium, creatinine/eGFR, and urine-electrolyte review when indicated",
+          "name": "Repeat electrolyte blood tests (potassium, magnesium, bicarbonate, calcium), creatinine/eGFR and urine electrolytes, if indicated",
           "urgency": "consider"
         },
         {
-          "name": "Clinical renal-tubulopathy sequencing with expert variant and copy-number review",
+          "name": "Clinical renal-tubulopathy gene sequencing (inherited problems with how the body handles minerals), with expert review",
           "urgency": "consider",
           "requires_counselor": true
         }
       ],
       "medication_context": [
-        "Nephrology should separate inherited tubulopathy from diuretic use, vomiting, endocrine causes, and other acquired conditions; do not change electrolyte or blood-pressure medication from an array result."
+        "A kidney specialist should sort out inherited kidney problems (tubulopathy) from other causes, such as water pills, vomiting or hormone problems. Do not change an electrolyte or blood-pressure medicine because of a DNA array result."
       ],
       "notes": "Renal salt-wasting disorders require biochemical phenotype, medication review, and clinical interpretation. Similar laboratory patterns can have different causes, and consumer SNP data cannot exclude rare pathogenic variants.",
       "sources": [
@@ -3485,21 +3656,21 @@
       ],
       "lab_tests": [
         {
-          "name": "HbA1c and fasting or clinically indicated glucose assessment",
+          "name": "HbA1c and fasting (or other) blood glucose tests",
           "urgency": "consider"
         },
         {
-          "name": "Diabetes classification review including islet autoantibodies and C-peptide when clinically indicated",
+          "name": "Diabetes type review, including islet autoantibody and C-peptide blood tests, if indicated",
           "urgency": "consider"
         },
         {
-          "name": "Clinical monogenic-diabetes sequencing with deletion/duplication and variant classification",
+          "name": "Clinical gene sequencing for inherited (monogenic) diabetes, with expert review of the results",
           "urgency": "consider",
           "requires_counselor": true
         }
       ],
       "medication_context": [
-        "Endocrinology should integrate age at onset, glucose pattern, autoantibodies, C-peptide, family history, pregnancy or life-stage context, and the confirmed gene before changing diabetes treatment; raw DNA cannot choose therapy."
+        "An endocrinologist should weigh age at onset, blood sugar pattern, autoantibodies, C-peptide, family history, pregnancy or life stage and the confirmed gene before diabetes treatment changes. Raw DNA data cannot choose therapy."
       ],
       "notes": "MODY is a group of rare disorders with overlapping type 1 and type 2 features. The candidate gene list and variant classification require current clinical genetics review; an ordinary SNP array does not diagnose monogenic diabetes.",
       "sources": [
@@ -3536,17 +3707,17 @@
       ],
       "lab_tests": [
         {
-          "name": "Repeat fasting transferrin saturation and ferritin with CBC and liver-test context when indicated",
+          "name": "Repeat fasting transferrin saturation and ferritin (iron tests) with a blood count and liver tests, if indicated",
           "urgency": "consider"
         },
         {
-          "name": "Clinical non-HFE iron-overload sequencing with liver or hematology review when biochemical overload is confirmed",
+          "name": "Clinical gene sequencing for non-HFE iron overload, with liver or blood-specialist review, if iron overload is confirmed",
           "urgency": "consider",
           "requires_counselor": true
         }
       ],
       "medication_context": [
-        "Interpret iron results with menstrual or other blood loss, inflammation, alcohol, metabolic liver disease, transfusions, pregnancy, supplements, and medication history; do not start iron or alter treatment from consumer DNA."
+        "Iron results need context: blood loss such as periods, inflammation, alcohol, fatty liver, transfusions, pregnancy, supplements and medicines. Do not start iron or change treatment because of consumer DNA data."
       ],
       "notes": "Non-HFE iron overload is rare and includes different inheritance and biochemical patterns. Transferrin saturation, ferritin, organ assessment, and clinical molecular testing are required; an array panel cannot confirm or exclude it.",
       "sources": [
@@ -3581,17 +3752,17 @@
       ],
       "lab_tests": [
         {
-          "name": "Ceruloplasmin, liver tests, serum copper, and 24-hour urinary copper when clinically indicated",
+          "name": "Ceruloplasmin, liver tests, serum copper and 24-hour urine copper tests, if indicated",
           "urgency": "consider"
         },
         {
-          "name": "Clinical ATP7B sequencing with deletion/duplication, phase, and variant-classification review",
+          "name": "Clinical ATP7B gene sequencing (the Wilson disease gene), with expert review of the result",
           "urgency": "consider",
           "requires_counselor": true
         }
       ],
       "medication_context": [
-        "Hepatology or neurology should interpret copper tests, liver or neurologic findings, age, family history, and the complete ATP7B result; do not self-treat with copper, zinc, chelation, or medication changes from raw DNA."
+        "A liver or nerve specialist should read copper tests, liver or nerve findings, age, family history and the full ATP7B result. Do not treat yourself with copper, zinc, chelation or medicine changes because of raw DNA data."
       ],
       "notes": "Wilson disease generally requires compatible clinical or biochemical findings plus appropriate ATP7B interpretation; biallelic status and variant classification matter. Most pathogenic variants are not represented on consumer arrays.",
       "sources": [
@@ -3629,17 +3800,17 @@
       ],
       "lab_tests": [
         {
-          "name": "Clinician-directed blood-count, nutrient-status, metabolic, and neurologic testing based on the observed phenotype",
+          "name": "Blood count, nutrient, metabolic and nerve tests directed by your clinician, based on your symptoms",
           "urgency": "consider"
         },
         {
-          "name": "Clinical inborn-error or phenotype-focused sequencing with biallelic and copy-number review when indicated",
+          "name": "Clinical gene sequencing for inherited nutrient-transport problems, if symptoms point that way",
           "urgency": "consider",
           "requires_counselor": true
         }
       ],
       "medication_context": [
-        "A metabolic or neurology team should decide whether a nutrient trial is appropriate only after phenotype, biochemical testing, interactions, pregnancy or life-stage context, and clinical genetics review; do not use the array to select a supplement dose or medication."
+        "A metabolic or neurology team should decide whether a nutrient trial is right. They need your symptoms, lab tests, interactions, life stage and a clinical genetics review first. Do not use a DNA array to pick a supplement dose or medicine."
       ],
       "notes": "Rare nutrient transporter disorders are high-effect, uncommon conditions that depend on phenotype and clinical biochemical/genetic testing. A common SNP array usually misses the pathogenic variants and cannot establish nutritional need.",
       "sources": [
@@ -3676,17 +3847,17 @@
       ],
       "lab_tests": [
         {
-          "name": "Neurologic examination and clinician-directed brain imaging or other urgent evaluation for new or severe neurologic symptoms",
+          "name": "Exam by a neurologist, and brain imaging or urgent care if advised, for new or severe nerve symptoms",
           "urgency": "consider"
         },
         {
-          "name": "Clinical migraine or epilepsy gene-panel sequencing with expert variant classification",
+          "name": "Clinical migraine or epilepsy gene panel, with expert review of the results",
           "urgency": "consider",
           "requires_counselor": true
         }
       ],
       "medication_context": [
-        "Neurology should integrate attack pattern, examination, family history, imaging, triggers, pregnancy or life-stage context, and a clinically interpreted variant before changing treatment; raw DNA cannot determine migraine type or medication response."
+        "A neurologist should weigh your attack pattern, exam, family history, imaging, triggers, pregnancy or life stage and a clinically reviewed result before treatment changes. Raw DNA data cannot determine migraine type or medicine response."
       ],
       "notes": "Rare CACNA1A, ATP1A2, SCN1A, and PRRT2 disorders have overlapping neurologic phenotypes and variable expression. Clinical assessment and sequencing are required; consumer SNP data cannot rule them in or out.",
       "sources": [
@@ -3723,17 +3894,17 @@
       ],
       "lab_tests": [
         {
-          "name": "Neurologic and pain examination with clinician-directed nerve, autonomic, or other testing when indicated",
+          "name": "Nerve and pain exam, with nerve or other tests your clinician directs, if indicated",
           "urgency": "consider"
         },
         {
-          "name": "Clinical pain-neuropathy sequencing with expert variant classification",
+          "name": "Clinical pain-neuropathy sequencing (a gene test for inherited pain-nerve conditions), with expert review",
           "urgency": "consider",
           "requires_counselor": true
         }
       ],
       "medication_context": [
-        "Pain treatment must account for examination, injury risk, mental health, kidney/liver function, interactions, and the confirmed diagnosis; an array result cannot establish analgesic response or justify a medication change."
+        "Pain treatment must account for your exam, injury risk, mental health, kidney and liver function, interactions and confirmed diagnosis. A DNA array result cannot show how you respond to pain medicines or justify a change."
       ],
       "notes": "Inherited pain channelopathies are rare and phenotype-specific. Consumer arrays miss many pathogenic variants and cannot replace neurologic examination, injury prevention, or clinical sequencing.",
       "sources": [

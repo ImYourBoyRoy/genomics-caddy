@@ -142,7 +142,7 @@ describe('audience-specific report exports', () => {
     expect(output).toContain('- Sex (DNA): Female');
     // A context-dependent result is one line under its area, not a full card.
     expect(output).toContain('### Other results, by area');
-    expect(output).toMatch(/^- \*\*Effect direction unavailable \(TEST1\)\*\* — No marker-specific effect direction or outcome is available to report\./m);
+    expect(output).toMatch(/^- \*\*Effect direction unavailable \(TEST1\)\*\* — The app cannot say which way this result points or which health outcome it relates to\./m);
     expect(output).not.toContain('What this might mean:');
     expect(output).not.toContain('SYNTHETIC_CALL');
     expect(output).not.toContain('Technical impact text');
@@ -479,7 +479,7 @@ describe('audience-specific report exports', () => {
       sample,
     });
 
-    expect(output).not.toContain('Borderline personality symptom-pattern research context');
+    expect(output).not.toContain('Borderline personality disorder: research only, not a test');
     expect(output).not.toContain('Potential BPD-adjacent symptom patterns');
     expect(output).not.toContain('2 of 11');
   });
@@ -774,7 +774,7 @@ describe('audience-specific report exports', () => {
         marker({ rsid: 'rs1', gene: 'AAA1', link_id: 'a', ...shared }),
         marker({ rsid: 'rs2', gene: 'BBB2', link_id: 'b', ...shared }),
       ]);
-      const sentence = 'No marker-specific effect direction or outcome is available to report.';
+      const sentence = 'The app cannot say which way this result points or which health outcome it relates to.';
 
       expect(output.split(sentence)).toHaveLength(2);
       expect(output).toContain('(AAA1, BBB2)');

@@ -436,10 +436,10 @@ describe('actionability engine safety policy', () => {
       'Olive oil, nuts, and seeds',
       'Fatty fish or another omega-3 food source',
     ]));
-    expect(plan.diet.favor).not.toContain('Protect a regular sleep opportunity and use recovery days');
+    expect(plan.diet.favor).not.toContain('Protect time for regular sleep and take recovery days');
     expect(plan.advancedGuidance.join(' ')).toContain('regular sleep opportunity');
     expect(plan.activity.relevantDomains.map((domain) => domain.id)).toContain('inflammation_recovery');
-    expect(plan.activity.recommendationItems.some((item) => item.name.includes('regular sleep opportunity'))).toBe(true);
+    expect(plan.activity.recommendationItems.some((item) => item.name.includes('regular sleep'))).toBe(true);
     expect(plan.labTests.map((test) => test.canonical_id)).toEqual(expect.arrayContaining(['hs_crp', 'crp', 'esr']));
   });
 
@@ -492,7 +492,7 @@ describe('actionability engine safety policy', () => {
 
     expect(plan.labTests.some((test) => test.name === 'Serum or plasma vitamin B12')).toBe(true);
     expect(plan.labTests.some((test) => test.name.includes('Methylmalonic acid'))).toBe(true);
-    expect(plan.labTests.some((test) => test.name === '25-hydroxyvitamin D [25(OH)D]')).toBe(true);
+    expect(plan.labTests.some((test) => test.name === 'Vitamin D level (25-hydroxyvitamin D)')).toBe(true);
     expect(plan.diet.avoid.join(' ')).not.toContain('vitamin B12 deficiency');
     expect(plan.advancedGuidance.some((item) => item.includes('vitamin B12 deficiency'))).toBe(true);
     expect(plan.supplementSafety.relevantRules.map((rule) => rule.id)).toEqual(expect.arrayContaining([
@@ -505,7 +505,7 @@ describe('actionability engine safety policy', () => {
     const a1c = canonicalizeLabName('A1c');
     const hba1c = canonicalizeLabName('HbA1c');
     expect(a1c.canonical_id).toBe(hba1c.canonical_id);
-    expect(a1c.name).toBe('HbA1c');
+    expect(a1c.name).toBe('HbA1c (average blood sugar over 2 to 3 months)');
     expect(a1c.purpose).toContain('blood-glucose');
 
     const lab = (name: string, reason: string, category = 'Metabolic'): LabTest => ({
@@ -526,9 +526,9 @@ describe('actionability engine safety policy', () => {
       lab('ApoB', 'DNA-linked lipid pathway', 'Heart & lipids'),
     ]);
 
-    expect(request).toContain('HbA1c — DNA-linked glucose pathway');
+    expect(request).toContain('HbA1c (average blood sugar over 2 to 3 months) — DNA-linked glucose pathway');
     expect(request).not.toContain('Duplicate glucose pathway');
-    expect(request).toContain('ApoB (Apolipoprotein B) — DNA-linked lipid pathway');
+    expect(request).toContain('ApoB (Apolipoprotein B), a count of cholesterol-carrying particles — DNA-linked lipid pathway');
   });
 
   it('routes alcohol and caffeine response markers to exposure-aware guardrails', () => {
@@ -545,7 +545,7 @@ describe('actionability engine safety policy', () => {
       }),
     ]));
     const avoidText = plan.diet.avoid.join(' ');
-    expect(avoidText).toContain('Alcohol when it causes adverse symptoms');
+    expect(avoidText).toContain('Alcohol when it makes you feel unwell');
     expect(avoidText).toContain('High-dose or late-day caffeine');
     expect(avoidText).not.toContain('universal caffeine limit');
     expect(plan.advancedGuidance.join(' ')).toContain('heavier drinking');
@@ -581,10 +581,10 @@ describe('actionability engine safety policy', () => {
         interpretation: 'MC4R satiety context; not diagnostic.',
       }),
     ]));
-    expect(plan.labTests.some((test) => test.name === 'HbA1c')).toBe(true);
+    expect(plan.labTests.some((test) => test.name === 'HbA1c (average blood sugar over 2 to 3 months)')).toBe(true);
     expect(plan.labTests.some((test) => test.name.includes('triglycerides'))).toBe(true);
     expect(plan.labTests.some((test) => test.name === 'Complete blood count (CBC)')).toBe(true);
-    expect(plan.labTests.some((test) => test.name === 'Ferritin and transferrin saturation')).toBe(true);
+    expect(plan.labTests.some((test) => test.name === 'Iron stores and iron transport (ferritin and transferrin saturation)')).toBe(true);
     expect(plan.supplements.some((item) => item.reason.includes('Iron supplementation only'))).toBe(true);
     expect(plan.supplementSafety.relevantRules.map((rule) => rule.id)).toContain('iron_status');
     expect(plan.diet.favor.join(' ')).toMatch(/fiber-rich foods/i);
@@ -653,7 +653,7 @@ describe('actionability engine safety policy', () => {
     expect(avoidance).toBe('');
     expect(plan.advancedGuidance.join(' ')).toContain('fructose challenge');
     expect(plan.advancedGuidance.join(' ')).toContain('osteogenesis imperfecta');
-    expect(medicationText).toContain('consumer-array panel');
+    expect(medicationText).toContain('consumer DNA panel');
     expect(medicationText).not.toContain('Start enzyme');
   });
 
@@ -982,7 +982,7 @@ describe('actionability engine safety policy', () => {
     expect(plan.labTests.some((test) => test.name.includes('CYP2C9') && test.name.includes('NSAID'))).toBe(true);
     expect(plan.labTests.some((test) => test.name.includes('Kidney function/eGFR'))).toBe(true);
     expect(medicationText).toContain('menstrual or other pain');
-    expect(medicationText).toContain('raw-array data');
+    expect(medicationText).toContain('raw DNA data');
     expect(medicationText).not.toContain('dose this NSAID');
   });
 
@@ -1259,7 +1259,7 @@ describe('actionability engine safety policy', () => {
     });
     expect(plan.medication.rules.some((item) => item.includes('whether it contains estrogen'))).toBe(true);
     expect(plan.labTests.some((test) => test.name.includes('Factor V Leiden'))).toBe(true);
-    expect(plan.medication.rules.some((item) => item.includes('do not change medication'))).toBe(true);
+    expect(plan.medication.rules.some((item) => item.includes('Do not change a medicine because of this report'))).toBe(true);
   });
 
   it('turns metabolic markers into conditional glucose and activity follow-up', () => {
@@ -1274,8 +1274,8 @@ describe('actionability engine safety policy', () => {
     });
 
     expect(plan.diet.favor.some((item) => /fiber-rich foods/i.test(item))).toBe(true);
-    expect(plan.labTests.some((test) => test.name === 'HbA1c')).toBe(true);
-    expect(plan.labTests.some((test) => test.name === 'Fasting plasma glucose')).toBe(true);
+    expect(plan.labTests.some((test) => test.name === 'HbA1c (average blood sugar over 2 to 3 months)')).toBe(true);
+    expect(plan.labTests.some((test) => test.name === 'Fasting blood sugar (fasting plasma glucose)')).toBe(true);
     expect(plan.activity.relevantDomains.some((domain) => domain.id === 'metabolic')).toBe(true);
     expect(plan.diet.avoid.join(' ')).not.toContain('diabetes diagnosis');
     expect(plan.advancedGuidance.join(' ')).toContain('diabetes diagnosis');
@@ -1302,8 +1302,8 @@ describe('actionability engine safety policy', () => {
       interpretation: 'Thyroid conversion context marker; not diagnostic.',
     })]));
 
-    expect(plan.labTests.some((test) => test.name === 'TSH')).toBe(true);
-    expect(plan.labTests.some((test) => test.name === 'Free T4')).toBe(true);
+    expect(plan.labTests.some((test) => test.name === 'TSH (thyroid-stimulating hormone)')).toBe(true);
+    expect(plan.labTests.some((test) => test.name === 'Free T4 (active thyroid hormone)')).toBe(true);
     expect(plan.diet.avoid.join(' ')).not.toContain('High-dose iodine');
     expect(plan.advancedGuidance.join(' ')).toContain('High-dose iodine');
     expect(plan.medication.rules.some((item) => item.includes('Thyroid medicine'))).toBe(true);
@@ -1321,7 +1321,7 @@ describe('actionability engine safety policy', () => {
     expect(plan.diet.favor.join(' ')).not.toContain('consistent sleep opportunity');
     expect(plan.advancedGuidance.join(' ')).toContain('consistent sleep opportunity');
     expect(plan.medication.rules.some((item) => item.includes('Sleep medicines'))).toBe(true);
-    expect(plan.medication.rules.join(' ').toLowerCase()).toContain('do not use a chronotype or sleep snp');
+    expect(plan.medication.rules.join(' ').toLowerCase()).toContain('do not use a chronotype');
   });
 
   it('keeps food-allergy actionability exposure-led rather than genotype-led', () => {
@@ -1456,7 +1456,7 @@ describe('actionability engine safety policy', () => {
     expect(plan.labTests.some((test) => test.name.includes('G6PD'))).toBe(true);
     expect(plan.labTests.some((test) => test.name.includes('RYR1/CACNA1S'))).toBe(true);
     expect(plan.medication.rules.some((item) => item.includes('fluorouracil'))).toBe(true);
-    expect(plan.medication.rules.some((item) => item.includes('thiopurine'))).toBe(true);
+    expect(plan.medication.rules.some((item) => item.includes('azathioprine'))).toBe(true);
     expect(plan.medication.rules.some((item) => item.includes('abacavir'))).toBe(true);
   });
 
@@ -1486,11 +1486,11 @@ describe('actionability engine safety policy', () => {
       interpretation: 'HLA-A*31:01 context; confirm with clinical HLA typing.',
     })]));
 
-    expect(abacavirPlan.medication.rules.some((item) => item.includes('validated clinical HLA-B*57:01 result'))).toBe(true);
+    expect(abacavirPlan.medication.rules.some((item) => item.includes('clinical HLA-B*57:01 test is positive'))).toBe(true);
     expect(abacavirPlan.labTests.some((test) => test.name.includes('HLA-B*57:01') && test.name.includes('abacavir'))).toBe(true);
-    expect(allopurinolPlan.medication.rules.some((item) => item.includes('validated HLA-B*58:01 status'))).toBe(true);
+    expect(allopurinolPlan.medication.rules.some((item) => item.includes('clinical HLA-B*58:01 result'))).toBe(true);
     expect(allopurinolPlan.labTests.some((test) => test.name.includes('HLA-B*58:01') && test.name.includes('allopurinol'))).toBe(true);
-    expect(allopurinolPlan.medication.rules.some((item) => item.includes('validated clinical HLA-B*57:01 result'))).toBe(false);
+    expect(allopurinolPlan.medication.rules.some((item) => item.includes('clinical HLA-B*57:01 test is positive'))).toBe(false);
     expect(carbamazepinePlan.medication.rules.some((item) => item.includes('carbamazepine or oxcarbazepine'))).toBe(true);
     expect(carbamazepinePlan.labTests.some((test) => test.name.includes('HLA-B*15:02') && test.name.includes('HLA-A*31:01'))).toBe(true);
   });

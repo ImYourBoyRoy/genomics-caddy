@@ -19,7 +19,7 @@ const AUDIENCES: ReportExportAudience[] = ['personal', 'clinician', 'ai'];
 // Condition routes that exist in the catalog but are unrelated to the synthetic marker below.
 const UNMATCHED_CONDITION_LABELS = [
   'PMDD-related steroid sensitivity',
-  'Atopy and allergic-inflammation context',
+  'Allergy-related conditions (atopy): DNA hints',
 ];
 
 function marker(overrides: Partial<EvaluatedMarker> = {}): EvaluatedMarker {

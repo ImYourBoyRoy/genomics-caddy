@@ -46,7 +46,7 @@
   "conditions": [
     {
       "id": "pmdd_steroid_sensitivity",
-      "label": "PMDD candidate-locus research context",
+      "label": "PMDD (severe premenstrual mood symptoms): early research only",
       "category": "reproductive_and_hormone",
       "signal_type": "research_context",
       "diagnostic_capability": "clinical_evaluation_required",
@@ -57,7 +57,7 @@
         "rs3020377",
         "rs1884051"
       ],
-      "plain_meaning": "A small prospective case-control candidate-gene study (91 PMDD cases and 56 controls) reported preliminary group differences at four ESR1 intron-4 loci, conditional on COMT genotype. These loci do not form a validated personal PMDD score, do not measure hormone levels, and cannot establish a diagnosis or symptom direction. This is population research context only, not an individual diagnosis or prediction.",
+      "plain_meaning": "A small study (91 people with PMDD and 56 without) found early group differences at four spots in the ESR1 gene, depending on COMT genotype. These spots do not form a personal PMDD score, do not measure hormone levels and cannot establish a diagnosis or symptom direction. This is population research context only, not an individual diagnosis or prediction.",
       "clinical_route": "Compare daily symptoms across at least two cycles with a clinician's PMDD evaluation.",
       "sources": [
         "pmdd_esr1_candidate_2007",
@@ -67,7 +67,7 @@
     },
     {
       "id": "type_2_diabetes_common_variant_context",
-      "label": "Type 2 diabetes susceptibility context",
+      "label": "Type 2 diabetes: DNA hints, not a risk score",
       "category": "metabolic",
       "signal_type": "susceptibility_context",
       "diagnostic_capability": "clinical_evaluation_required",
@@ -84,7 +84,7 @@
         "rs11708067",
         "rs340874"
       ],
-      "plain_meaning": "Each matched glucose or insulin marker is shown with its study direction when established. This unweighted group is not a personal type 2 diabetes risk estimate; fasting glucose and HbA1c measure current glycemia.",
+      "plain_meaning": "Each matched blood-sugar or insulin marker is shown with the direction found in studies, when one is established. This unweighted group is not a personal type 2 diabetes risk estimate. Fasting glucose and HbA1c measure your blood sugar now.",
       "clinical_route": "Review HbA1c, fasting glucose, blood pressure, waist or weight trend, and family history.",
       "sources": [
         "gwas_catalog",
@@ -93,7 +93,7 @@
     },
     {
       "id": "obesity_appetite_energy_context",
-      "label": "Appetite and weight-regulation context",
+      "label": "Appetite and weight regulation: DNA hints, not a prediction",
       "category": "metabolic",
       "signal_type": "susceptibility_context",
       "diagnostic_capability": "clinical_evaluation_required",
@@ -106,7 +106,7 @@
         "rs7498665",
         "rs10913469"
       ],
-      "plain_meaning": "Each matched appetite or energy-regulation marker is shown with its measured outcome and direction when established. This group does not measure hunger or predict an individual's weight; use observed appetite, sleep, medicines, and weight history to guide care.",
+      "plain_meaning": "Each matched appetite or energy marker is shown with its measured outcome and direction, when one is established. This group does not measure hunger or predict an individual's weight. Use your real appetite, sleep, medicines and weight history to guide care.",
       "clinical_route": "Use current appetite, sleep, weight trend, medications, and eating-pattern context to choose practical experiments.",
       "sources": [
         "gwas_catalog"
@@ -114,7 +114,7 @@
     },
     {
       "id": "atopy_allergic_inflammation_context",
-      "label": "Atopy and allergic-inflammation context",
+      "label": "Allergy-related conditions (atopy): DNA hints",
       "category": "allergy_and_immune",
       "signal_type": "susceptibility_context",
       "diagnostic_capability": "clinical_evaluation_required",
@@ -130,7 +130,7 @@
         "rs3771166",
         "rs3939286"
       ],
-      "plain_meaning": "Allergy-related directions are specific to the matched variant and studied outcome and are shown on each marker finding when established. This group does not show current IgE or diagnose allergic rhinitis, eczema, or asthma; symptoms and exposures determine clinical relevance.",
+      "plain_meaning": "Atopy means a tendency toward allergic problems such as hay fever, eczema or asthma. The direction for each matched variant is specific to the studied outcome and is shown on each marker finding when established. This group does not show current IgE (allergy antibody) levels or diagnose allergic rhinitis, eczema or asthma; your symptoms and exposures decide what matters.",
       "clinical_route": "Match the pattern to repeatable symptoms and exposures; allergy or asthma testing can clarify a real-world trigger.",
       "sources": [
         "gwas_catalog",
@@ -139,7 +139,7 @@
     },
     {
       "id": "inflammatory_bowel_disease_context",
-      "label": "Inflammatory bowel disease susceptibility context",
+      "label": "Crohn's disease and ulcerative colitis (inflammatory bowel disease): DNA hints",
       "category": "digestive_and_immune",
       "signal_type": "susceptibility_context",
       "diagnostic_capability": "clinical_evaluation_required",
@@ -150,7 +150,7 @@
         "rs2066847",
         "rs2241880"
       ],
-      "plain_meaning": "Crohn and ulcerative-colitis associations are variant- and disease-specific; each matched marker finding states its study direction when established. This group does not combine loci into a personal risk estimate or diagnose inflammatory bowel disease; persistent symptoms need clinical evaluation.",
+      "plain_meaning": "Crohn's disease and ulcerative colitis are gut-inflammation conditions. Associations depend on the variant and the disease, and each matched marker finding states its study direction when established. This group does not combine loci into a personal risk estimate or diagnose inflammatory bowel disease. Ongoing symptoms need a clinical evaluation.",
       "clinical_route": "If symptoms fit, discuss CBC, CRP, fecal calprotectin, and gastroenterology evaluation.",
       "sources": [
         "gwas_catalog",
@@ -160,7 +160,7 @@
     },
     {
       "id": "migraine_sensory_context",
-      "label": "Migraine and sensory-sensitivity context",
+      "label": "Migraine and sensory sensitivity: DNA hints",
       "category": "pain_and_neurology",
       "signal_type": "susceptibility_context",
       "diagnostic_capability": "clinical_evaluation_required",
@@ -174,7 +174,7 @@
         "rs4379368",
         "rs13208321"
       ],
-      "plain_meaning": "Each matched migraine or sensory marker is shown with its studied outcome and direction when established. This group does not estimate personal migraine risk or predict attack timing or severity.",
+      "plain_meaning": "Each matched migraine or sensory marker is shown with its studied outcome and direction, when one is established. This group does not estimate personal migraine risk or predict when attacks will happen or how severe they will be.",
       "clinical_route": "Track headache timing, sleep, meals, hydration, cycle timing, sensory triggers, and medication response.",
       "sources": [
         "gwas_catalog",
@@ -183,7 +183,7 @@
     },
     {
       "id": "autoimmune_thyroid_context",
-      "label": "Autoimmune-thyroid susceptibility context",
+      "label": "Autoimmune thyroid disease: DNA hints",
       "category": "thyroid_and_immune",
       "signal_type": "susceptibility_context",
       "diagnostic_capability": "clinical_evaluation_required",
@@ -193,7 +193,7 @@
         "rs1990760",
         "rs965513"
       ],
-      "plain_meaning": "Direction and evidence for each matched immune or thyroid-region variant appear on its individual finding when established. This group does not diagnose autoimmune thyroid disease or show current thyroid function; TSH, free T4, antibodies, symptoms, and clinical history assess current status.",
+      "plain_meaning": "Autoimmune thyroid disease is when the immune system attacks the thyroid. The direction and evidence for each matched immune or thyroid-region variant appear on its individual finding when established. This group does not diagnose autoimmune thyroid disease or show how your thyroid works now. TSH, free T4, antibodies, symptoms and history show current status.",
       "clinical_route": "Review TSH, free T4, and thyroid antibodies when symptoms or family history make it relevant.",
       "sources": [
         "gwas_catalog",
@@ -202,7 +202,7 @@
     },
     {
       "id": "depression_vulnerability_research_context",
-      "label": "Depression vulnerability research context",
+      "label": "Depression: research only, not a test",
       "category": "mood_and_stress",
       "signal_type": "research_context",
       "diagnostic_capability": "clinical_evaluation_required",
@@ -210,7 +210,7 @@
       "marker_ids": [
         "PRS_DEPRESSION_RISK_CONTEXT"
       ],
-      "plain_meaning": "The pack reserves a research slot for a future validated depression polygenic model; this app does not calculate a depression score. Common DNA findings cannot diagnose depression or explain symptoms by themselves.",
+      "plain_meaning": "Research on depression is still early. The pack keeps a place for a future validated depression polygenic model (a score built from many DNA spots), but this app does not calculate a depression score. Common DNA findings cannot diagnose depression or explain symptoms by themselves.",
       "clinical_route": "If relevant, review symptoms, duration, sleep, medications, family history, and a standard mental-health assessment.",
       "sources": [
         "gwas_catalog",
@@ -238,7 +238,7 @@
     },
     {
       "id": "anxiety_stress_reactivity_research_context",
-      "label": "Anxiety and stress-reactivity research context",
+      "label": "Anxiety and stress reactions: research only, not a test",
       "category": "mood_and_stress",
       "signal_type": "research_context",
       "diagnostic_capability": "clinical_evaluation_required",
@@ -246,7 +246,7 @@
       "marker_ids": [
         "PRS_ANXIETY_STRESS_REACTIVITY_CONTEXT"
       ],
-      "plain_meaning": "The pack reserves a research slot for a future validated anxiety polygenic model; this app does not calculate an anxiety score. Common DNA findings cannot diagnose an anxiety disorder or explain current symptoms.",
+      "plain_meaning": "Research on anxiety is still early. The pack keeps a place for a future validated anxiety polygenic model (a score built from many DNA spots), but this app does not calculate an anxiety score. Common DNA findings cannot diagnose an anxiety disorder or explain current symptoms.",
       "clinical_route": "If relevant, compare symptoms with sleep, stressors, medications, substance use, family history, and clinical assessment.",
       "sources": [
         "gwas_catalog",
@@ -257,7 +257,7 @@
     },
     {
       "id": "adhd_attention_research_context",
-      "label": "ADHD & attention research context",
+      "label": "ADHD and attention: research only, not a test",
       "category": "mood_and_stress",
       "signal_type": "research_context",
       "diagnostic_capability": "clinical_evaluation_required",
@@ -265,7 +265,7 @@
       "marker_ids": [
         "PRS_ADHD_ATTENTION_CONTEXT"
       ],
-      "plain_meaning": "The pack reserves a research slot for a future validated ADHD polygenic model; this app does not calculate an ADHD score. Common pathway markers and attention-related associations do not establish ADHD or explain an individual’s difficulties.",
+      "plain_meaning": "Research on ADHD is still early. The pack keeps a place for a future validated ADHD polygenic model (a score built from many DNA spots), but this app does not calculate an ADHD score. Common pathway markers and attention-related associations do not establish ADHD or explain an individual's difficulties.",
       "clinical_route": "If attention concerns affect daily life, discuss developmental history, symptoms across settings, sleep, learning, mood, medications, and other health factors with a clinician.",
       "sources": [
         "gwas_catalog",
@@ -293,7 +293,7 @@
     },
     {
       "id": "bipolar_spectrum_research_context",
-      "label": "Bipolar-spectrum research context",
+      "label": "Bipolar disorder: research only, not a test",
       "category": "mood_and_stress",
       "signal_type": "research_context",
       "diagnostic_capability": "clinical_evaluation_required",
@@ -302,7 +302,7 @@
         "rs1006737",
         "rs10994336"
       ],
-      "plain_meaning": "Bipolar disorder is highly polygenic. Large genome-wide association studies (GWAS) identify many population-level loci, but the common examples retained here are not a validated personal risk model and cannot diagnose bipolar disorder or predict an individual’s symptoms. A 2026 All of Us analysis found modest, ancestry-dependent PRS performance in its cohort; those study estimates are not an individual probability or a score this app calculates.",
+      "plain_meaning": "Bipolar disorder involves very many DNA spots, each with a small effect. Large genome-wide association studies (GWAS) find many population-level loci, but the common examples kept here are not a validated personal risk model and cannot diagnose bipolar disorder or predict an individual's symptoms. A 2026 All of Us analysis found modest, ancestry-dependent PRS (polygenic risk score) performance in its cohort. Those study estimates are not an individual probability or a score this app calculates.",
       "clinical_route": "Use longitudinal mood episodes, sleep and energy changes, duration, functioning, medication/substance history, and medical context in a clinician-led evaluation. Do not infer mania, bipolar subtype, or treatment from DNA.",
       "sources": [
         "bipolar_gwas_2025",
@@ -333,7 +333,7 @@
     },
     {
       "id": "bpd_symptom_research_context",
-      "label": "Borderline personality symptom-pattern research context",
+      "label": "Borderline personality disorder: research only, not a test",
       "category": "mood_and_stress",
       "signal_type": "research_context",
       "diagnostic_capability": "clinical_evaluation_required",
@@ -381,7 +381,7 @@
     },
     {
       "id": "hereditary_breast_ovarian_cancer_clinical_route",
-      "label": "BRCA1/2 and PALB2 hereditary cancer clinical route",
+      "label": "Inherited breast and ovarian cancer genes (BRCA1, BRCA2, PALB2): clinical test route",
       "category": "cancer",
       "signal_type": "clinically_actionable_variant",
       "diagnostic_capability": "clinical_variant_can_establish_when_confirmed",
@@ -395,7 +395,7 @@
         "rs80359550",
         "rs28897696"
       ],
-      "plain_meaning": "A clinically confirmed pathogenic BRCA1, BRCA2, or PALB2 variant indicates increased inherited cancer predisposition. A consumer-array observation cannot confirm the variant, and the specific gene, variant, age, personal and family history, and relevant tissues determine the implications.",
+      "plain_meaning": "A clinically confirmed pathogenic BRCA1, BRCA2, or PALB2 variant indicates increased inherited cancer predisposition. A consumer-array observation cannot confirm the variant. The specific gene and variant, your age, your personal and family history, and the tissues involved determine what it means.",
       "clinical_route": "Discuss validated clinical genetic testing and genetic counseling, especially with a personal or family history of breast, ovarian, pancreatic, or prostate cancer.",
       "cross_condition_links": [
         {
@@ -419,7 +419,7 @@
     },
     {
       "id": "lynch_colorectal_endometrial_cancer_clinical_route",
-      "label": "Lynch-spectrum colorectal/endometrial cancer clinical route",
+      "label": "Inherited colon and uterine cancer syndrome (Lynch): clinical test route",
       "category": "cancer",
       "signal_type": "clinically_actionable_variant",
       "diagnostic_capability": "clinical_variant_can_establish_when_confirmed",
@@ -430,7 +430,7 @@
         "PANEL_MSH6_PATHOGENIC_VARIANTS",
         "PANEL_PMS2_PATHOGENIC_VARIANTS"
       ],
-      "plain_meaning": "A clinically confirmed pathogenic mismatch-repair variant indicates increased inherited Lynch-syndrome cancer predisposition. A consumer-array observation cannot confirm the variant; the exact gene, variant, personal and family history, and clinical findings determine care.",
+      "plain_meaning": "A clinically confirmed pathogenic mismatch-repair variant indicates increased inherited Lynch-syndrome cancer predisposition. A consumer-array observation cannot confirm the variant. The exact gene and variant, your personal and family history, and clinical findings determine care.",
       "clinical_route": "Discuss validated clinical genetic testing and genetic counseling when personal or family history suggests colorectal, endometrial, ovarian, urinary-tract, or related cancers.",
       "sources": [
         "clinvar",
@@ -440,7 +440,7 @@
     },
     {
       "id": "breast_cancer_common_variant_context",
-      "label": "Breast-cancer susceptibility research context",
+      "label": "Breast cancer: common DNA hints, not a risk score",
       "category": "cancer",
       "signal_type": "susceptibility_context",
       "diagnostic_capability": "clinical_evaluation_required",
@@ -451,7 +451,7 @@
         "rs3803662",
         "rs889312"
       ],
-      "plain_meaning": "Each matched breast-cancer variant is shown with its study-specific direction when established. This small, unweighted set is not a complete or calibrated personal risk score and does not replace screening or family-history assessment.",
+      "plain_meaning": "Each matched breast-cancer variant is shown with the direction found in studies, when one is established. This small, unweighted set is not a complete or calibrated personal risk score and does not replace screening or a family-history review.",
       "clinical_route": "Review age, family history, ancestry, prior biopsies, and the screening plan with a clinician; use a validated risk model when appropriate.",
       "sources": [
         "gwas_catalog",
@@ -460,7 +460,7 @@
     },
     {
       "id": "prostate_cancer_susceptibility_context",
-      "label": "Prostate-cancer susceptibility context",
+      "label": "Prostate cancer: DNA hints, not a risk score",
       "category": "cancer",
       "signal_type": "susceptibility_context",
       "diagnostic_capability": "clinical_evaluation_required",
@@ -470,7 +470,7 @@
         "rs138213197",
         "rs10993994"
       ],
-      "plain_meaning": "Each matched prostate-cancer marker is shown with its variant-specific direction and evidence when established. The listed common locus, rare variant, and unscored polygenic placeholder are not combined into a calibrated personal risk estimate and do not diagnose cancer or set screening or treatment.",
+      "plain_meaning": "Each matched prostate-cancer marker is shown with its variant-specific direction and evidence, when established. The listed common locus, rare variant and unscored polygenic placeholder are not combined into a calibrated personal risk estimate, and they do not diagnose cancer or set screening or treatment.",
       "clinical_route": "Review age, family history, ancestry, urinary symptoms, and the appropriate screening discussion with a clinician.",
       "sources": [
         "gwas_catalog",
@@ -479,7 +479,7 @@
     },
     {
       "id": "colorectal_cancer_common_variant_context",
-      "label": "Colorectal-cancer susceptibility research context",
+      "label": "Colon and rectal cancer: common DNA hints, not a risk score",
       "category": "cancer",
       "signal_type": "susceptibility_context",
       "diagnostic_capability": "clinical_evaluation_required",
@@ -488,7 +488,7 @@
         "PRS_COLORECTAL_CANCER_MULTI_VARIANT",
         "rs6983267"
       ],
-      "plain_meaning": "Each matched colorectal-cancer variant is shown with its study-specific direction when established. This small, unweighted set is not a complete or calibrated personal risk score and does not replace screening.",
+      "plain_meaning": "Each matched colorectal-cancer variant is shown with the direction found in studies, when one is established. This small, unweighted set is not a complete or calibrated personal risk score and does not replace screening.",
       "clinical_route": "Review age, family history, bowel symptoms, prior polyps, and the screening plan with a clinician.",
       "sources": [
         "gwas_catalog",
@@ -497,7 +497,7 @@
     },
     {
       "id": "premenstrual_symptom_gwas_research_context",
-      "label": "Premenstrual-symptom GWAS locus research context",
+      "label": "Premenstrual symptoms: one early research finding",
       "category": "mood_and_stress",
       "signal_type": "research_context",
       "diagnostic_capability": "clinical_evaluation_required",

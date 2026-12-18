@@ -2342,12 +2342,12 @@
       ],
       "report_copy": {
         "simple_impact": "G6PD 376A>G — usually normal activity alone; A− needs a second variant",
-        "simple_meaning": "The rs1050829 c.376A>G change is generally a normal-activity G6PD A+ variant by itself; it does not show G6PD deficiency. Reduced activity in the common A− form requires c.376A>G plus c.202G>A on the same X chromosome. A consumer SNP call cannot confirm that combination or measure enzyme activity. X-linked dosage and X-inactivation can make activity especially variable in women.",
-        "simple_next_step": "If an oxidant medicine or exposure is relevant, ask a clinician about quantitative G6PD enzyme activity and validated genotype review.",
-        "plain_title": "G6PD 376A>G — normal alone; A− combination required",
-        "signal": "rs1050829 c.376A>G is generally normal-activity alone; reduced activity applies to the A− haplotype with c.202G>A in cis.",
-        "why_it_matters": "This marker alone does not show whether oxidant medicines could trigger red-cell breakdown. The full genotype, measured enzyme activity, X-linked context, and the exact exposure matter.",
-        "review_action": "If G6PD-related medicine or exposure risk is relevant, ask for quantitative enzyme testing and clinical genotype review.",
+        "simple_meaning": "This G6PD spot is usually normal on its own and does not show deficiency. The weaker A− form needs this version plus a second one (c.202G>A) on the same X chromosome. A home DNA file cannot confirm that or measure enzyme activity; a G6PD blood test can.",
+        "simple_next_step": "If you are about to take a medicine that can trigger this problem, or had a bad reaction before, ask your doctor for a G6PD blood test. Do not start, stop or change a medicine because of this result alone.",
+        "plain_title": "G6PD 376A>G — usually normal on its own; the A− form needs a second DNA spot",
+        "signal": "This G6PD spot is usually normal on its own. G6PD is an enzyme that protects red blood cells. The weaker A− form needs this version plus a second one (c.202G>A) on the same X chromosome.",
+        "why_it_matters": "A home DNA file cannot show if you have G6PD deficiency. Some medicines and other triggers can break down red blood cells in people who do. A blood test for G6PD activity gives the answer.",
+        "review_action": "If you are about to take a medicine that can trigger this problem, or had a bad reaction before, ask your doctor for a G6PD blood test. Do not start, stop or change a medicine because of this result alone.",
         "evidence_label": "Clinical review route",
         "direction": "context"
       }
@@ -2547,12 +2547,12 @@
       ],
       "report_copy": {
         "simple_impact": "NAT2 — direction unresolved from this synonymous marker",
-        "simple_meaning": "rs1041983 T (c.282C>T; p.Tyr94=) does not change the NAT2 protein. It occurs on both increased-function and decreased-function haplotypes, so this SNP alone cannot tell whether acetylation is faster or slower. A complete, phased NAT2 diplotype is needed. If that confirms a poor metabolizer, isoniazid and hydralazine can reach higher blood levels at the same dose; the clinical effect is drug-specific.",
-        "simple_next_step": "If isoniazid or hydralazine is relevant, ask a prescriber or clinical pharmacist whether clinical PGx testing can confirm the full, phased NAT2 diplotype; do not change treatment based on this SNP alone.",
-        "plain_title": "NAT2 synonymous marker — direction unresolved alone",
-        "signal": "rs1041983 is synonymous and occurs on both faster- and slower-function NAT2 haplotypes; this marker alone cannot show the direction of drug metabolism.",
-        "why_it_matters": "A full NAT2 diplotype determines acetylator status. Confirmed poor metabolizers have higher isoniazid and hydralazine exposure at the same dose; clinical implications are medicine-specific.",
-        "review_action": "If isoniazid or hydralazine is relevant, ask a prescriber or clinical pharmacist whether clinical PGx testing can confirm the full, phased NAT2 diplotype; do not change treatment based on this SNP alone.",
+        "simple_meaning": "This NAT2 spot is a silent version that appears in both faster and slower versions of the gene, so it cannot show which way it points. A full NAT2 gene test is needed. People confirmed to be slow processors can have higher isoniazid and hydralazine levels at the same dose.",
+        "simple_next_step": "If you take isoniazid or hydralazine, or may be offered them, ask your doctor or pharmacist if a gene test (PGx testing) would help. Do not start, stop or change a medicine because of this result alone.",
+        "plain_title": "NAT2 — this silent DNA version cannot show faster or slower",
+        "signal": "This NAT2 spot cannot show whether your body breaks down some medicines faster or slower. It is a silent version (called synonymous) that appears in both faster and slower versions of the NAT2 gene, so it cannot show the direction.",
+        "why_it_matters": "Only your full NAT2 gene pattern shows if you are a slow, medium or fast processor. People confirmed to be slow processors can have higher levels of isoniazid (a tuberculosis medicine) and hydralazine (a blood pressure medicine) at the same dose. The effect depends on the medicine.",
+        "review_action": "If you take isoniazid or hydralazine, or may be offered them, ask your doctor or pharmacist if a gene test (PGx testing) would help. Do not start, stop or change a medicine because of this result alone.",
         "evidence_label": "Clinical review route",
         "direction": "unresolved"
       }
@@ -2622,12 +2622,12 @@
       ],
       "report_copy": {
         "simple_impact": "NAT2*5 component — reduced enzyme activity",
-        "simple_meaning": "The C allele is a decreased-function NAT2*5 component: it lowers NAT2 acetylation activity. If a complete clinical NAT2 diplotype confirms poor-metabolizer status, slower acetylation is associated with higher isoniazid and hydralazine blood levels at the same dose. One marker cannot assign your phenotype or dose.",
-        "simple_next_step": "If isoniazid or hydralazine is relevant, ask a prescriber or clinical pharmacist whether clinical PGx testing can confirm the full, phased NAT2 diplotype; do not change treatment based on this SNP alone.",
-        "plain_title": "NAT2*5 decreased-function allele component",
-        "signal": "The NAT2 NAT2*5 C allele lowers acetylation activity; in confirmed poor metabolizers, this is associated with higher isoniazid and hydralazine exposure at the same dose.",
-        "why_it_matters": "Higher isoniazid exposure can affect efficacy and liver-toxicity risk. Higher hydralazine exposure can increase blood-pressure effect and adverse effects, including drug-induced lupus. One SNP does not establish those outcomes for you.",
-        "review_action": "If isoniazid or hydralazine is relevant, ask a prescriber or clinical pharmacist whether clinical PGx testing can confirm the full, phased NAT2 diplotype; do not change treatment based on this SNP alone.",
+        "simple_meaning": "This NAT2*5 version slows NAT2, an enzyme that helps your body break down some medicines. In people confirmed to be slow processors, it is linked to higher isoniazid and hydralazine levels in the blood at the same dose. One DNA version cannot show your NAT2 type or your dose.",
+        "simple_next_step": "If you take isoniazid or hydralazine, or may be offered them, ask your doctor or pharmacist if a gene test (PGx testing) would help. Do not start, stop or change a medicine because of this result alone.",
+        "plain_title": "NAT2*5 — slower breakdown of some medicines",
+        "signal": "This NAT2*5 version slows NAT2, an enzyme that helps your body break down some medicines (this step is called acetylation). In people confirmed to be slow processors, it is linked to higher isoniazid and hydralazine levels in the blood at the same dose.",
+        "why_it_matters": "Isoniazid treats tuberculosis, and hydralazine treats high blood pressure. Higher isoniazid levels can raise the risk of liver problems. Higher hydralazine levels can lower blood pressure more and can cause a lupus-like reaction. One DNA version cannot show whether this applies to you.",
+        "review_action": "If you take isoniazid or hydralazine, or may be offered them, ask your doctor or pharmacist if a gene test (PGx testing) would help. Do not start, stop or change a medicine because of this result alone.",
         "evidence_label": "Clinical review route",
         "direction": "reduced"
       }
@@ -2698,12 +2698,12 @@
       ],
       "report_copy": {
         "simple_impact": "NAT2*6 component — reduced enzyme activity",
-        "simple_meaning": "The A allele is a decreased-function NAT2*6 component: it lowers NAT2 acetylation activity. If a complete clinical NAT2 diplotype confirms poor-metabolizer status, slower acetylation is associated with higher isoniazid and hydralazine blood levels at the same dose. One marker cannot assign your phenotype or dose.",
-        "simple_next_step": "If isoniazid or hydralazine is relevant, ask a prescriber or clinical pharmacist whether clinical PGx testing can confirm the full, phased NAT2 diplotype; do not change treatment based on this SNP alone.",
-        "plain_title": "NAT2*6 decreased-function allele component",
-        "signal": "The NAT2 NAT2*6 A allele lowers acetylation activity; in confirmed poor metabolizers, this is associated with higher isoniazid and hydralazine exposure at the same dose.",
-        "why_it_matters": "Higher isoniazid exposure can affect efficacy and liver-toxicity risk. Higher hydralazine exposure can increase blood-pressure effect and adverse effects, including drug-induced lupus. One SNP does not establish those outcomes for you.",
-        "review_action": "If isoniazid or hydralazine is relevant, ask a prescriber or clinical pharmacist whether clinical PGx testing can confirm the full, phased NAT2 diplotype; do not change treatment based on this SNP alone.",
+        "simple_meaning": "This NAT2*6 version slows NAT2, an enzyme that helps your body break down some medicines. In people confirmed to be slow processors, it is linked to higher isoniazid and hydralazine levels in the blood at the same dose. One DNA version cannot show your NAT2 type or your dose.",
+        "simple_next_step": "If you take isoniazid or hydralazine, or may be offered them, ask your doctor or pharmacist if a gene test (PGx testing) would help. Do not start, stop or change a medicine because of this result alone.",
+        "plain_title": "NAT2*6 — slower breakdown of some medicines",
+        "signal": "This NAT2*6 version slows NAT2, an enzyme that helps your body break down some medicines (this step is called acetylation). In people confirmed to be slow processors, it is linked to higher isoniazid and hydralazine levels in the blood at the same dose.",
+        "why_it_matters": "Isoniazid treats tuberculosis, and hydralazine treats high blood pressure. Higher isoniazid levels can raise the risk of liver problems. Higher hydralazine levels can lower blood pressure more and can cause a lupus-like reaction. One DNA version cannot show whether this applies to you.",
+        "review_action": "If you take isoniazid or hydralazine, or may be offered them, ask your doctor or pharmacist if a gene test (PGx testing) would help. Do not start, stop or change a medicine because of this result alone.",
         "evidence_label": "Clinical review route",
         "direction": "reduced"
       }
@@ -2773,12 +2773,12 @@
       ],
       "report_copy": {
         "simple_impact": "NAT2*7 component — reduced enzyme activity",
-        "simple_meaning": "The A allele is a decreased-function NAT2*7 component: it lowers NAT2 acetylation activity. If a complete clinical NAT2 diplotype confirms poor-metabolizer status, slower acetylation is associated with higher isoniazid and hydralazine blood levels at the same dose. One marker cannot assign your phenotype or dose.",
-        "simple_next_step": "If isoniazid or hydralazine is relevant, ask a prescriber or clinical pharmacist whether clinical PGx testing can confirm the full, phased NAT2 diplotype; do not change treatment based on this SNP alone.",
-        "plain_title": "NAT2*7 decreased-function allele component",
-        "signal": "The NAT2 NAT2*7 A allele lowers acetylation activity; in confirmed poor metabolizers, this is associated with higher isoniazid and hydralazine exposure at the same dose.",
-        "why_it_matters": "Higher isoniazid exposure can affect efficacy and liver-toxicity risk. Higher hydralazine exposure can increase blood-pressure effect and adverse effects, including drug-induced lupus. One SNP does not establish those outcomes for you.",
-        "review_action": "If isoniazid or hydralazine is relevant, ask a prescriber or clinical pharmacist whether clinical PGx testing can confirm the full, phased NAT2 diplotype; do not change treatment based on this SNP alone.",
+        "simple_meaning": "This NAT2*7 version slows NAT2, an enzyme that helps your body break down some medicines. In people confirmed to be slow processors, it is linked to higher isoniazid and hydralazine levels in the blood at the same dose. One DNA version cannot show your NAT2 type or your dose.",
+        "simple_next_step": "If you take isoniazid or hydralazine, or may be offered them, ask your doctor or pharmacist if a gene test (PGx testing) would help. Do not start, stop or change a medicine because of this result alone.",
+        "plain_title": "NAT2*7 — slower breakdown of some medicines",
+        "signal": "This NAT2*7 version slows NAT2, an enzyme that helps your body break down some medicines (this step is called acetylation). In people confirmed to be slow processors, it is linked to higher isoniazid and hydralazine levels in the blood at the same dose.",
+        "why_it_matters": "Isoniazid treats tuberculosis, and hydralazine treats high blood pressure. Higher isoniazid levels can raise the risk of liver problems. Higher hydralazine levels can lower blood pressure more and can cause a lupus-like reaction. One DNA version cannot show whether this applies to you.",
+        "review_action": "If you take isoniazid or hydralazine, or may be offered them, ask your doctor or pharmacist if a gene test (PGx testing) would help. Do not start, stop or change a medicine because of this result alone.",
         "evidence_label": "Clinical review route",
         "direction": "reduced"
       }
@@ -3031,11 +3031,11 @@
       ],
       "report_copy": {
         "simple_impact": "IFNL4 ΔG — makes IFN-λ4; linked to lower spontaneous HCV clearance",
-        "simple_meaning": "The ΔG allele keeps IFNL4 able to make IFN-λ4; TT disrupts the reading frame. HCV studies associate ΔG with lower spontaneous viral-clearance likelihood than TT/TT. This direction is specific to HCV and study populations. It does not show that you have HCV or predict response to today’s direct-acting antivirals; consumer arrays may miss this indel.",
-        "plain_title": "IFNL4 ΔG — HCV-specific clearance association",
-        "signal": "The ΔG allele encodes IFN-λ4 and is associated with lower spontaneous HCV clearance than TT/TT in studied populations.",
-        "why_it_matters": "This is a population association about HCV clearance, not a general immunity score or current-treatment predictor. HCV RNA testing determines current infection; clinical assessment guides treatment.",
-        "review_action": "If this result is clinically relevant, confirm the indel with a validated assay and discuss it with hepatology.",
+        "simple_meaning": "The ΔG version of the IFNL4 gene makes a protein called IFN-λ4. In studies, people with it were less likely to clear the hepatitis C virus (HCV) on their own than people with the TT/TT version. This is only about hepatitis C in studied groups. It is not a general immune score and does not predict response to current treatment.",
+        "plain_title": "IFNL4 ΔG — less likely to clear hepatitis C on its own, in studies",
+        "signal": "The ΔG version of the IFNL4 gene makes a protein called IFN-λ4. In studies, people with it were less likely to clear the hepatitis C virus (HCV) on their own than people with the TT/TT version.",
+        "why_it_matters": "This is only about hepatitis C in studied groups. It is not a general immune score and does not predict response to current treatment. A virus (HCV RNA) blood test shows current infection.",
+        "review_action": "If this matters to you, ask a liver specialist about confirming this version with a lab-grade test.",
         "evidence_label": "Research context",
         "direction": "context"
       }

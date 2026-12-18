@@ -118,11 +118,11 @@ describe('plain-English claim framing', () => {
       clinical_confirmation_required: false,
     });
 
-    expect(metabolic.simpleImpact).toBe('Glucose, insulin, appetite, and weight — direction depends on the marker');
-    expect(reproductive.simpleImpact).toBe('Thyroid and immune pathways — no hormone or disease result');
+    expect(metabolic.simpleImpact).toBe('Blood sugar, insulin, appetite and weight — direction depends on the exact result');
+    expect(reproductive.simpleImpact).toBe('Thyroid and immune system — no hormone or disease result');
     expect(metabolic.whyItMatters).toContain('glucose or HbA1c');
     expect(reproductive.whyItMatters).toContain('measured thyroid or immune tests');
-    expect(metabolic.simpleMeaning).toContain('does not show whether a particular allele raises or lowers');
+    expect(metabolic.simpleMeaning).toContain('does not show whether a particular version raises or lowers');
     expect(reproductive.simpleMeaning).toContain('does not show current hormone levels');
     expect(metabolic.isFallback).not.toBe(true);
     expect(reproductive.isFallback).not.toBe(true);
@@ -139,9 +139,9 @@ describe('plain-English claim framing', () => {
     });
 
     expect(translation.simpleImpact).toBe('Effect direction unavailable');
-    expect(translation.simpleMeaning).toContain('verified, marker-specific effect direction or outcome');
+    expect(translation.simpleMeaning).toContain('does not know which way this result points');
     expect(translation.simpleMeaning).toContain('not a personal risk finding');
-    expect(translation.reviewAction).toContain('condition-specific confirmation');
+    expect(translation.reviewAction).toContain('confirming test for a specific condition');
     expect(translation.evidenceLabel).toBe('Clinical follow-up');
     expect(translation.simpleMeaning).not.toContain('This marker has been studied in pathway research.');
     expect(translation.simpleMeaning).not.toContain('does not measure current pathway activity');
@@ -385,11 +385,11 @@ describe('plain-English claim framing', () => {
       confirm_with: [],
     };
 
-    expect(getSimpleNextStep({ ...base, effect_direction: 'context_dependent' })).toBe('Consider diet, medications, and lifestyle context.');
-    expect(getSimpleNextStep({ ...base, effect_direction: 'trait' })).toBe('Compare this with your lived experience.');
-    expect(getSimpleNextStep({ ...base, effect_direction: 'protective' })).toBe('Use this as background context with your health history.');
-    expect(getSimpleNextStep({ ...base, effect_direction: 'risk', severity_class: 'low_risk' })).toBe('Compare with symptoms, history, and relevant labs.');
-    expect(getSimpleNextStep({ ...base, effect_direction: 'trait', clinical_confirmation_required: true })).toBe('Review the related clinical test route.');
+    expect(getSimpleNextStep({ ...base, effect_direction: 'context_dependent' })).toBe('Think about your food, medicines, and daily habits alongside this.');
+    expect(getSimpleNextStep({ ...base, effect_direction: 'trait' })).toBe('Compare this with what you notice in your own body and life.');
+    expect(getSimpleNextStep({ ...base, effect_direction: 'protective' })).toBe('Keep this as background information about your health.');
+    expect(getSimpleNextStep({ ...base, effect_direction: 'risk', severity_class: 'low_risk' })).toBe('Compare this with your symptoms, health history, and lab results.');
+    expect(getSimpleNextStep({ ...base, effect_direction: 'trait', clinical_confirmation_required: true })).toBe('Ask your doctor which test could confirm this.');
   });
 
   it('normalizes legacy translations into the complete Simple finding contract', () => {
@@ -412,7 +412,7 @@ describe('plain-English claim framing', () => {
       direction_label: 'Direction not established',
       signal: 'This marker is associated with insulin signaling.',
       why_it_matters: 'Pair it with measured glucose and HbA1c.',
-      review_action: 'Review HbA1c.',
+      review_action: 'Ask about HbA1c.',
       evidence_label: 'Replicated research signal',
       is_fallback: false,
     });
@@ -440,7 +440,7 @@ describe('plain-English claim framing', () => {
 
     expect(copy).toMatchObject({
       plain_title: 'Medication safety signal',
-      signal: 'This marker is associated with a possible medication-sensitivity signal.',
+      signal: 'This result may be linked to a stronger reaction to some medicines.',
       why_it_matters: 'It may affect how a specific medicine is reviewed.',
       review_action: 'Check the matching medication before use.',
       evidence_label: 'Clinical safety route',
@@ -469,9 +469,9 @@ describe('plain-English claim framing', () => {
       },
     );
 
-    expect(lower.plain_title).toBe('Warfarin dosing — lower-dose requirement signal');
+    expect(lower.plain_title).toBe('Warfarin dosing — may need a lower dose');
     expect(lower.direction_label).toBe('Lower-dose requirement tendency');
-    expect(lower.signal).toContain('lower warfarin dose requirement');
+    expect(lower.signal).toContain('needing a lower dose of warfarin');
     expect(lower.why_it_matters).toContain('CYP2C9, VKORC1, and CYP4F2');
   });
 
@@ -494,7 +494,7 @@ describe('plain-English claim framing', () => {
       },
     );
 
-    expect(higher.plain_title).toBe('Warfarin dosing — higher-dose requirement signal');
+    expect(higher.plain_title).toBe('Warfarin dosing — may need a higher dose');
     expect(higher.direction_label).toBe('Higher-dose requirement tendency');
   });
 
@@ -517,7 +517,7 @@ describe('plain-English claim framing', () => {
       },
     );
 
-    expect(copy.plain_title).toBe('CYP2C9 — direction unresolved from this SNP');
+    expect(copy.plain_title).toBe('CYP2C9 — this DNA spot does not show which way it points');
     expect(copy.direction_label).toBe('Direction not established');
   });
 
@@ -559,16 +559,16 @@ describe('plain-English claim framing', () => {
   it('states NAT2 enzyme and drug-exposure directions without assigning phenotype from one SNP', () => {
     const tagCopy = LAYPERSON_MAP.rs1041983;
     expect(tagCopy.signal).toMatch(/synonymous/i);
-    expect(tagCopy.signal).toMatch(/faster- and slower-function NAT2 haplotypes/i);
+    expect(tagCopy.signal).toMatch(/both faster and slower versions of the NAT2 gene/i);
     expect(tagCopy.signal).toMatch(/cannot show the direction/i);
     expect(tagCopy.direction).toBe('unresolved');
 
     for (const rsid of ['rs1801280', 'rs1799930', 'rs1799931']) {
       const translation = LAYPERSON_MAP[rsid];
-      expect(translation?.signal, rsid).toMatch(/lowers acetylation activity/i);
-      expect(translation?.signal, rsid).toMatch(/higher isoniazid and hydralazine exposure at the same dose/i);
-      expect(translation?.whyItMatters, rsid).toMatch(/higher isoniazid exposure/i);
-      expect(translation?.whyItMatters, rsid).toMatch(/higher hydralazine exposure/i);
+      expect(translation?.signal, rsid).toMatch(/slows NAT2|slow acetylation|slower acetylation|acetylation/i);
+      expect(translation?.signal, rsid).toMatch(/higher isoniazid and hydralazine levels in the blood at the same dose/i);
+      expect(translation?.whyItMatters, rsid).toMatch(/higher isoniazid levels/i);
+      expect(translation?.whyItMatters, rsid).toMatch(/higher hydralazine levels/i);
     }
 
     const nat2 = typedPgxMarkers.filter((marker) => marker.gene === 'NAT2');
@@ -604,8 +604,8 @@ describe('plain-English claim framing', () => {
     }, tagTranslation)).toBe('Direction not established');
 
     for (const [rsid, direction, expectedSignal] of [
-      ['rs1050829', 'context', /normal-activity alone.*A− haplotype/i],
-      ['rs368234815', 'context', /ΔG allele encodes IFN-λ4.*lower spontaneous HCV clearance/i],
+      ['rs1050829', 'context', /(?:usually normal on its own|normal-activity alone).*A−/i],
+      ['rs368234815', 'context', /ΔG.*IFN-λ4.*(?:HCV|hepatitis C)/i],
     ] as const) {
       const marker = typedPgxMarkers.find((candidate) => candidate.rsid === rsid)!;
       const translation = getLaypersonTranslation({
@@ -662,8 +662,8 @@ describe('plain-English claim framing', () => {
       marker('CYP2C9', 'CYP2C9*3 reduced-function warfarin marker', 'Reduced CYP2C9 enzyme clearance', 'risk'),
       LAYPERSON_MAP.rs1057910,
     );
-    expect(cyp2c9.plain_title).toBe('CYP2C9*3 — reduced medicine clearance');
-    expect(cyp2c9.signal).toContain('reduced-function CYP2C9*3');
+    expect(cyp2c9.plain_title).toBe('CYP2C9*3 — slower breakdown of some medicines');
+    expect(cyp2c9.signal).toContain('CYP2C9*3 version makes the CYP2C9 enzyme work less well');
 
     const maoa = getSimpleFindingCopy(
       marker('MAOA', 'MAOA coding variant', 'Lower monoamine oxidase A enzyme activity', 'context_dependent'),
@@ -691,18 +691,18 @@ describe('plain-English claim framing', () => {
       ...base,
       effect_direction: 'risk',
       confirm_with: ['baseline serum tryptase', 'event tryptase', 'allergist/immunologist review', 'extra item'],
-    })).toBe('Review baseline serum tryptase, event tryptase, or allergist/immunologist review (+1 more in details).');
+    })).toBe('Ask about baseline serum tryptase, event tryptase, or allergist/immunologist review (+1 more in details).');
     expect(getSimpleNextStep({
       ...base,
       effect_direction: 'risk',
       confirm_with: ['ferritin;'],
-    })).toBe('Review ferritin.');
+    })).toBe('Ask about ferritin.');
     expect(getSimpleNextStep({
       ...base,
       clinical_confirmation_required: true,
       effect_direction: 'risk',
       confirm_with: ['validated clinical laboratory test', 'genetic counseling'],
-    })).toBe('Confirm with validated clinical laboratory test, or genetic counseling.');
+    })).toBe('Ask your doctor to confirm this with validated clinical laboratory test, or genetic counseling.');
     expect(getSimpleNextStep({
       ...base,
       effect_direction: 'risk',

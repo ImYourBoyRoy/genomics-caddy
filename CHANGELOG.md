@@ -1,8 +1,24 @@
 # Changelog
 
-## Unreleased
+## 0.2.15 — 2026-12-18
+
+### Added
+
+- **Reference databases in the left bar.** A "Reference databases" section lists ClinVar, ClinVar submissions, GWAS Catalog, PharmGKB, ClinGen, MANE and dbSNP with what each adds, its size and its state. Each row can download, update, delete (your DNA and reports are untouched) or retry, and "Download all missing" and "Update all" run in place. A progress strip stays pinned above Settings and on the report page, with "Downloading 1 of 5 · 38%" and megabytes per file, so a long download no longer looks frozen.
+- **About 100 new curated markers** with at least two independent replicated studies each, across skin and hair, myopia and hearing, nutrients, gut, muscle, bone, respiratory, allergy, metabolic, cardiovascular, kidney, hormone, immune and thyroid traits, and sleep and pain. Rows with opposing study records say so in plain words, X-linked rows are marked men-only, and proxy and discordant loci stay out. The evidence behind each is in the research registry.
+- The importer names a vendor only when the file states it, and the README describes the formats it really reads.
+
+### Changed
+
+- **Review first** now keeps only rows that can say which way they point in the main list, with the finding as the bold headline, then a plain direction sentence, then the technical line. Rows with an unclear direction, medicine and clinical rows included, move to a collapsed "Worth knowing, but we can't tell yet which way it points" group. The Plan tab uses the same plain markers ("Ask your doctor", "Good habit to lean into", "Best to avoid").
+- Marker explanations, action lines and condition notes were rewritten for a grade 5 to 8 reader. The technical terms stay, next to a plain sentence on why the result matters to you.
+- 20 markers that claimed more than their records support were moved to the evidence band the records justify.
 
 ### Fixed
+
+- "Your result" showed the allele on the wrong strand for some markers; it now shows the forward-strand allele the engine counts.
+- Discovery, Raw Browser and Plan no longer overflow at narrow widths, and "Data controls" no longer covers the report banner.
+- The reference-database download button looked inert while GBs were downloading; progress now shows in the sidebar, the pinned strip and the report banner.
 
 - Marker packs: the Hagenaars 2017 male-pattern-baldness source carried the Pirastu paper's address and notes. Both papers are now cited separately with PubMed links, and the 20p11 hair-loss marker (rs1160312) cites each for what it reports.
 - rs16891982 (SLC45A2): the explanation said forward C encodes Phe374; ClinVar and RefSeq show forward C is Leu374 (the gene is on the reverse strand). The scored allele was already correct; the text and provenance now match. rs1805007's orientation note no longer cites an unrelated FADS2 record.

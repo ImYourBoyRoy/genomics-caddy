@@ -11,7 +11,7 @@ Notes: Wording comes from the authored plan data. This module only routes and
 tags it; evidence tiers, avoid lists, and confirmation language are preserved.
 */
 
-import type { ActionablePlan, TopFinding } from './actionabilityEngine';
+import { isStatelessDirectionLabel, type ActionablePlan, type TopFinding } from './actionabilityEngine';
 import { getCompactSupplementName, getCompactSupplementReason } from './layperson';
 
 export const ACTION_DOMAINS = ['tests', 'medicines', 'conditions', 'diet', 'exercise', 'supplements'] as const;
@@ -160,27 +160,106 @@ export function actionDomainsForFinding(items: readonly PlanActionItem[], findin
   return ACTION_DOMAINS.filter((domain) => present.has(domain));
 }
 
+export interface ReviewFirstRow {
+  finding: TopFinding;
+  /** Rank in the engine's ranked list (1 = strongest). Kept for sorting and tests. */
+  rank: number;
+  /** Number shown on screen: 1, 2, 3... in the order the rows are read. */
+  position: number;
+}
+
 export interface ReviewFirstGroup {
   /** Stable key derived from the finding section name. */
   id: string;
   label: string;
-  findings: { finding: TopFinding; rank: number }[];
+  findings: ReviewFirstRow[];
+}
+
+export type ReviewConcern = 'high' | 'moderate' | 'low';
+
+function groupRankedFindings(
+  entries: readonly { finding: TopFinding; rank: number }[],
+  firstPosition: number,
+): ReviewFirstGroup[] {
+  const groups = new Map<string, ReviewFirstGroup>();
+  for (const { finding, rank } of entries) {
+    const label = finding.section_name || 'Other findings';
+    const id = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'other';
+    const group = groups.get(id) ?? { id, label, findings: [] };
+    group.findings.push({ finding, rank, position: 0 });
+    groups.set(id, group);
+  }
+  // Numbers follow the on-screen reading order (group by group), so they never jump around.
+  let position = firstPosition;
+  const ordered = [...groups.values()];
+  for (const group of ordered) {
+    for (const row of group.findings) row.position = position++;
+  }
+  return ordered;
 }
 
 /**
  * Group the ranked top findings by report section while keeping global rank
- * order inside each group and between groups (a group sorts by its best rank).
+ * order inside each group (a group sorts by its best rank). Each row carries
+ * both its engine `rank` and a sequential reading-order `position`.
  */
-export function groupFindingsByArea(findings: readonly TopFinding[], limit = 9): ReviewFirstGroup[] {
-  const groups = new Map<string, ReviewFirstGroup>();
-  findings.slice(0, limit).forEach((finding, index) => {
-    const label = finding.section_name || 'Other findings';
-    const id = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'other';
-    const group = groups.get(id) ?? { id, label, findings: [] };
-    group.findings.push({ finding, rank: index + 1 });
-    groups.set(id, group);
-  });
-  return [...groups.values()];
+export function groupFindingsByArea(findings: readonly TopFinding[], limit = 9, firstPosition = 1): ReviewFirstGroup[] {
+  return groupRankedFindings(
+    findings.slice(0, limit).map((finding, index) => ({ finding, rank: index + 1 })),
+    firstPosition,
+  );
+}
+
+/**
+ * True when a direction label cannot say which way the result points: the engine's "stateless" labels
+ * (shared predicate), plus trait-only and context-dependent labels.
+ */
+export function isDirectionUnclear(label: string): boolean {
+  return isStatelessDirectionLabel(label) || /trait-associated|varies by context/i.test(label || '');
+}
+
+/**
+ * True when the finding belongs in the main "Review first" list: its direction is stated (a dose tendency,
+ * reduced or increased function, a higher or lower outcome association, a possible sensitivity). There is no
+ * exemption for clinical or medication findings: if the card cannot say which way it points, the row goes to
+ * the second group, where it stays visible with its count.
+ */
+export function canSayWhichWayItPoints(finding: TopFinding): boolean {
+  return !isDirectionUnclear(finding.direction_label);
+}
+
+/** Visual concern: a finding that cannot say which way it points is never drawn with the amber or red accent. */
+export function reviewConcernFor(finding: TopFinding): ReviewConcern {
+  if (!canSayWhichWayItPoints(finding)) return 'low';
+  if (finding.priority_tone === 'danger') return 'high';
+  if (finding.priority_tone === 'warning') return 'moderate';
+  return 'low';
+}
+
+export interface ReviewFirstSections {
+  /** Findings whose direction is stated. */
+  main: ReviewFirstGroup[];
+  /** Findings that cannot say yet (not established, incomplete, varies, trait-only), including medicine and clinical ones; a collapsed second group so nothing disappears. */
+  unclear: ReviewFirstGroup[];
+  mainCount: number;
+  unclearCount: number;
+}
+
+/**
+ * Split the ranked findings into the main list and the "can't tell yet" list, each grouped by area.
+ * At most `limit` findings are shown in total; fewer qualify means fewer rows. Numbers continue
+ * from the main list into the second list so they stay sequential in reading order.
+ */
+export function splitReviewFirst(findings: readonly TopFinding[], limit = 9): ReviewFirstSections {
+  const ranked = findings.slice(0, limit).map((finding, index) => ({ finding, rank: index + 1 }));
+  const mainEntries = ranked.filter((entry) => canSayWhichWayItPoints(entry.finding));
+  const unclearEntries = ranked.filter((entry) => !canSayWhichWayItPoints(entry.finding));
+  return {
+    main: groupRankedFindings(mainEntries, 1),
+    unclear: groupRankedFindings(unclearEntries, mainEntries.length + 1),
+    mainCount: mainEntries.length,
+    unclearCount: unclearEntries.length,
+  };
 }
 
 /** Segments (0-4) for the evidence meter from the best tier band among a finding's markers. */

@@ -22,6 +22,7 @@
     type ActionDomain,
     type PlanActionItem,
   } from '../../utils/planActions';
+  import { plainPolarityMark } from '../../utils/plainReviewCopy';
 
   interface Props {
     generatedReport: GeneratedReport | null;
@@ -79,9 +80,7 @@
   }
 
   function polarityLabel(item: PlanActionItem): string {
-    if (item.polarity === 'avoid') return 'Avoid';
-    if (item.polarity === 'discuss') return 'Discuss';
-    return 'Lean in';
+    return plainPolarityMark(item.polarity);
   }
 
   async function copyLabRequestList(): Promise<void> {

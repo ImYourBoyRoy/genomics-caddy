@@ -751,6 +751,15 @@ function medicationMarkerText(marker: EvaluatedMarker): string {
     .trim();
 }
 
+/**
+ * True when a direction label says the card cannot tell which way the result points
+ * ("Direction not established", "Direction incomplete", unresolved, not assessed).
+ * One definition shared by the ranking demotion and the Review-first grouping.
+ */
+export function isStatelessDirectionLabel(label: string): boolean {
+  return /not established|incomplete|unresolved|not assessed/i.test(label || '');
+}
+
 function medicationDirectionLabel(markers: EvaluatedMarker[]): string {
   const labels = markers.map((marker) => {
     const copy = getSimpleFindingCopy(marker, getLaypersonTranslation(marker));
@@ -1690,7 +1699,7 @@ export function deriveActionablePlan(
       // A row whose card cannot say which way the result points, and that is not a clinical or medication
       // safety item, tells the reader nothing about themselves: it drops one band, and an information-only
       // one leaves the first-screen queue (it stays in the full report).
-      const stateless = /not established|incomplete|unresolved|not assessed/i.test(simpleCopy.direction_label);
+      const stateless = isStatelessDirectionLabel(simpleCopy.direction_label);
       const band = stateless && priority.band < 5 ? priority.band - 1 : priority.band;
       const score = band * 100000
         + prioritySeverityScore(marker) * 1000

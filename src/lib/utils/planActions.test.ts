@@ -8,8 +8,13 @@ import {
   buildPlanActionItems,
   evidenceMeterLevel,
   groupActionsByDomain,
+  canSayWhichWayItPoints,
   groupFindingsByArea,
+  isDirectionUnclear,
+  reviewConcernFor,
+  splitReviewFirst,
 } from './planActions';
+import { isStatelessDirectionLabel } from './actionabilityEngine';
 
 const rec = (id: string, name: string, linkIds: string[], extra: Record<string, unknown> = {}) => ({
   recommendation_id: id,
@@ -103,5 +108,100 @@ describe('planActions', () => {
     expect(evidenceMeterLevel(['D_research'])).toBe(1);
     expect(evidenceMeterLevel(['E_boundary', ''])).toBe(0);
     expect(evidenceMeterLevel([])).toBe(0);
+  });
+
+  it('numbers grouped rows in on-screen reading order while keeping the engine rank', () => {
+    const groups = groupFindingsByArea([
+      finding({ finding_id: '1', section_name: 'Iron & Blood' }),
+      finding({ finding_id: '2', section_name: 'Sleep' }),
+      finding({ finding_id: '3', section_name: 'Sleep' }),
+      finding({ finding_id: '4', section_name: 'Iron & Blood' }),
+      finding({ finding_id: '5', section_name: 'Heart' }),
+    ]);
+    const reading = groups.flatMap((group) => group.findings);
+    expect(reading.map((row) => row.finding.finding_id)).toEqual(['1', '4', '2', '3', '5']);
+    expect(reading.map((row) => row.position)).toEqual([1, 2, 3, 4, 5]);
+    expect(reading.map((row) => row.rank)).toEqual([1, 4, 2, 3, 5]);
+  });
+
+  describe('which way a finding points', () => {
+    const point = (direction_label: string, extra: Partial<TopFinding> = {}) =>
+      finding({
+        direction_label,
+        priority_urgency: 'research',
+        priority_tone: 'info',
+        clinical_confirmation_required: false,
+        ...extra,
+      } as Partial<TopFinding>);
+
+    it('shares the engine predicate for stateless labels and adds trait and context labels', () => {
+      for (const label of ['Direction not established', 'Direction incomplete', 'Direction incomplete from these markers']) {
+        expect(isStatelessDirectionLabel(label)).toBe(true);
+        expect(isDirectionUnclear(label)).toBe(true);
+      }
+      expect(isStatelessDirectionLabel('Trait-associated')).toBe(false);
+      expect(isDirectionUnclear('Trait-associated')).toBe(true);
+      expect(isDirectionUnclear('Direction varies by context')).toBe(true);
+      for (const label of [
+        'Reduced-function component',
+        'Increased-function component',
+        'Possible sensitivity signal',
+        'Lower-dose requirement tendency',
+        'Higher outcome association in studies',
+        'Mixed reduced-/increased-function components',
+      ]) {
+        expect(isDirectionUnclear(label)).toBe(false);
+      }
+    });
+
+    it('sends every unclear row to the second group, including clinical and medication ones', () => {
+      for (const label of ['Direction incomplete', 'Direction not established', 'Direction varies by context', 'Trait-associated']) {
+        expect(canSayWhichWayItPoints(point(label))).toBe(false);
+        expect(canSayWhichWayItPoints(point(label, { priority_urgency: 'safety', priority_tone: 'danger' }))).toBe(false);
+        expect(canSayWhichWayItPoints(point(label, { priority_urgency: 'clinical', clinical_confirmation_required: true }))).toBe(false);
+      }
+      expect(canSayWhichWayItPoints(point('Higher outcome association in studies'))).toBe(true);
+      expect(canSayWhichWayItPoints(point('Possible sensitivity signal', { priority_urgency: 'safety' }))).toBe(true);
+    });
+
+    it('never draws an unclear, non-clinical finding with the high-concern accent', () => {
+      expect(reviewConcernFor(point('Direction not established', { priority_tone: 'danger' }))).toBe('low');
+      expect(reviewConcernFor(point('Trait-associated', { priority_tone: 'warning' }))).toBe('low');
+      expect(reviewConcernFor(point('Reduced-function component', { priority_tone: 'danger' }))).toBe('high');
+      expect(reviewConcernFor(point('Reduced-function component', { priority_tone: 'warning' }))).toBe('moderate');
+      expect(reviewConcernFor(point('Reduced-function component', { priority_tone: 'info' }))).toBe('low');
+      expect(reviewConcernFor(point('Direction incomplete', { priority_urgency: 'clinical', priority_tone: 'danger' }))).toBe('low');
+    });
+
+    it('splits the ranked list without dropping anything and numbers rows continuously', () => {
+      const list = [
+        point('Direction not established', { finding_id: 'a', section_name: 'Blood' }),
+        point('Higher outcome association in studies', { finding_id: 'b', section_name: 'Heart' }),
+        point('Trait-associated', { finding_id: 'c', section_name: 'Blood' }),
+        point('Reduced-function component', { finding_id: 'd', section_name: 'Medicines' }),
+        point('Direction incomplete', { finding_id: 'e', section_name: 'Heart', priority_urgency: 'safety' }),
+      ];
+      const split = splitReviewFirst(list);
+      expect(split.mainCount).toBe(2);
+      expect(split.unclearCount).toBe(3);
+      const main = split.main.flatMap((group) => group.findings);
+      const unclear = split.unclear.flatMap((group) => group.findings);
+      expect(main.map((row) => row.finding.finding_id)).toEqual(['b', 'd']);
+      expect(unclear.map((row) => row.finding.finding_id)).toEqual(['a', 'c', 'e']);
+      expect(main.length + unclear.length).toBe(list.length);
+      expect([...main, ...unclear].map((row) => row.position)).toEqual([1, 2, 3, 4, 5]);
+      expect(main.map((row) => row.rank)).toEqual([2, 4]);
+    });
+
+    it('shows fewer rows when fewer qualify and respects the overall limit', () => {
+      const unclearOnly = [point('Direction not established', { finding_id: 'x' }), point('Trait-associated', { finding_id: 'y' })];
+      const none = splitReviewFirst(unclearOnly);
+      expect(none.mainCount).toBe(0);
+      expect(none.main).toEqual([]);
+      expect(none.unclearCount).toBe(2);
+      const many = Array.from({ length: 12 }, (_, index) => point('Reduced-function component', { finding_id: `m${index}` }));
+      const limited = splitReviewFirst(many, 9);
+      expect(limited.mainCount + limited.unclearCount).toBe(9);
+    });
   });
 });

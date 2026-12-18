@@ -103,6 +103,8 @@ Tokens only: colors come from theme.css semantic variables.
 .review-row + .review-row { border-top: 1px solid var(--border-color); }
 .review-row[data-concern="high"] { border-left-color: var(--status-danger-border); }
 .review-row[data-concern="moderate"] { border-left-color: var(--status-warning-border); }
+/* A result that cannot say which way it points is information only: never the amber or red accent. */
+.review-row[data-unclear="true"] { border-left-color: var(--border-color); }
 
 .review-row-head {
   display: grid;
@@ -144,6 +146,7 @@ Tokens only: colors come from theme.css semantic variables.
   gap: 0.1rem;
 }
 
+/* First line of a row: the finding's own plain title. The plain sentence follows in .review-why. */
 .review-title {
   color: var(--text-primary);
   font-size: 0.88rem;
@@ -152,9 +155,22 @@ Tokens only: colors come from theme.css semantic variables.
   overflow-wrap: anywhere;
 }
 
-.review-direction {
+.review-why {
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.review-tech {
   color: var(--text-secondary);
-  font-size: 0.7rem;
+  font-size: 0.74rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.review-direction {
+  color: var(--text-muted);
+  font-size: 0.68rem;
   line-height: 1.3;
 }
 
@@ -294,6 +310,13 @@ Tokens only: colors come from theme.css semantic variables.
 li[data-polarity="avoid"] > .polarity-mark { color: var(--status-danger-strong-text); }
 li[data-polarity="discuss"] > .polarity-mark { color: var(--status-warning-text); }
 
+.review-points-row .polarity-mark {
+  min-width: 8.6rem;
+  font-size: 0.7rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 .review-more {
   display: inline-block;
   margin-top: 0.2rem;
@@ -309,6 +332,44 @@ li[data-polarity="discuss"] > .polarity-mark { color: var(--status-warning-text)
 
 .review-row-actions .jump-btn { min-height: 2rem; padding-inline: 0; }
 
+.review-detail p strong { color: var(--text-primary); }
+
+/* Second, collapsed group: results that cannot say yet which way they point. */
+.review-unclear { display: flex; flex-direction: column; gap: 0.5rem; }
+.review-unclear-heading { margin: 0; }
+
+.review-unclear-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px dashed var(--border-color);
+  border-radius: 0.7rem;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.review-unclear-toggle:hover { background: var(--surface-subtle); }
+.review-unclear-toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.review-unclear-label { flex: 1; min-width: 0; }
+.review-unclear-toggle .review-chevron[data-open="true"] { transform: rotate(-135deg); }
+
+.review-unclear-body { display: flex; flex-direction: column; gap: 0.6rem; }
+
+.review-unclear-hint {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
 .review-empty {
   display: flex;
   flex-direction: column;
@@ -323,6 +384,7 @@ li[data-polarity="discuss"] > .polarity-mark { color: var(--status-warning-text)
   .evidence-meter { display: none; }
   .review-detail { padding-left: 1rem; }
   .review-points-row { grid-template-columns: minmax(0, 1fr); }
+  .review-points-row .polarity-mark { min-width: 0; }
 }
 
 /* The person's own letters on the row, so the finding reads as theirs. */

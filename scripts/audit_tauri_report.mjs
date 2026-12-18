@@ -110,13 +110,12 @@ function validateDesktopSnapshot(snapshot, expectedMode) {
   }
   assert(layout.actionQueueItemCount <= 9, "Action queue exceeds the nine-item desktop contract");
   if (expectedMode === "simple" && layout.actionQueueItemCount > 0) {
-    const actionQueueRanks = Array.isArray(layout.actionQueueRanks)
-      ? [...layout.actionQueueRanks].sort((a, b) => a - b)
-      : [];
+    // Ranks arrive in on-screen reading order and must read 1, 2, 3... top to bottom (not sorted here).
+    const actionQueueRanks = Array.isArray(layout.actionQueueRanks) ? [...layout.actionQueueRanks] : [];
     assert(
       actionQueueRanks.length === layout.actionQueueItemCount &&
         actionQueueRanks.every((rank, index) => rank === index + 1),
-      "Simple action queue ranks are missing, duplicated, or not contiguous",
+      "Simple action queue ranks are missing, duplicated, or not sequential in reading order",
     );
     assert(
       Array.isArray(layout.actionQueueConcernTones) &&

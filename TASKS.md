@@ -291,9 +291,9 @@ legitimate to hold, and array content must never be inferred from a file's own m
   **Added (2):** skin rs2497938 (Xq12 male-pattern baldness; tier B, `trait`, `sex_scope: x_linked`, men-only wording,
   Ensembl says intergenic so the label is "Xq12 (AR region)"; Li 2012 T OR 2.04-2.37 and Hagenaars 2017 C lowers the
   score, both re-read live on V2) and allergy rs1438673 (WDR36 region, C raises allergic disease odds; Ensembl LD with
-  the existing TSLP row rs1837253 is r2 0.06-0.18, so a separate signal; every V2 record with a stated allele agrees).
+  the existing TSLP row rs1837253 is r2 0.06-0.18, so a separate signal; every allergic-disease V2 record that states an allele has C raising; an eosinophilic oesophagitis study lists C odds ratios on both sides of 1 and is not used).
   Discovery 1038 to 1040, skin 58, allergy 46. **Still held, with the reason:** rs6010620 (eczema G is also the
-  glioma allele, six glioma studies OR about 1.2-1.7, so an eczema label buries the larger association; needs a
+  glioma allele, five glioma records that state it, OR about 1.2-1.7, though their reported G frequencies split 0.23-0.26 versus 0.76-0.77, so allele labels may be swapped in some; so an eczema label buries the larger association; needs a
   disclosure design), rs13141641 (HHIP, r2 0.92 with existing rs13118928: proxy), rs102275/rs174528 (FADS cluster
   already carried by three rows), rs17050272 (INHBB: one allele moves urate, gout, LDL, total cholesterol, creatinine,
   eGFR and GGT, so no single-trait row is honest; the dossier's "discordant Zoodsma urate record" is not in the
@@ -302,11 +302,11 @@ legitimate to hold, and array content must never be inferred from a file's own m
   rs7705526 (542 bp from TERT rs2736100, cancer pleiotropy), rs13059321 (thyroxine pair fails the trait gate).
   **Metabolic outlier rule, proposal only:** for the six strong loci held for one discordant record, a frequency
   check against the concordant records finds rs35444 (SBP) clean: its lone discordant record (Giri 2018, "G raises")
-  carries a reported frequency of 0.6147, which is the frequency of the A allele in the other eight records, so the
-  record is mislabelled; promoting it needs your OK on dismissing a record whose own frequency contradicts its allele.
+  carries a reported frequency of 0.6147, close to the 0.6126-0.6131 A frequency in the Verma records (the 8 concordant records come from 5 PMIDs), so the
+  record is probably mislabelled but this is an inference; promoting it needs your OK on dismissing a record whose own frequency contradicts its allele.
   Not provable that way: rs560887 (discordant record has no frequency, CI collapsed), rs10938397 (frequency 0.26 fits
-  neither allele), rs6813195 and rs1359790 (consistent East Asian frequencies, so the direction may really differ by
-  ancestry), rs9982601 (sample size).
+  neither allele), rs6813195 and rs1359790 (East Asian records disagree; no East Asian allele frequency was retrieved, so whether direction really differs by
+  ancestry is unchecked), rs9982601 (sample size).
 - 2026-12-17 importer labels: `format` and `vendor` now name a vendor only when the file's comment lines name exactly
   one (or the header is vendor-specific); otherwise "23andMe-style layout (vendor not stated)" or
   "AncestryDNA-style layout (vendor not stated)". `source_capability` reads the allow-list from `parser.rs`.

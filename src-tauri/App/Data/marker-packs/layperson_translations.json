@@ -4479,6 +4479,17 @@
       "reviewAction": "Compare this signal with lipid and blood pressure measurements and cardiovascular history.",
       "evidenceLabel": "Research context",
       "direction": "risk"
+    },
+    {
+      "rsid": "rs1359790",
+      "simpleImpact": "LINC01080 G — higher odds of type 2 diabetes in population studies",
+      "simpleMeaning": "In population studies the G allele is associated with higher odds of type 2 diabetes. The effect of one variant is small, and it does not diagnose type 2 diabetes or predict whether a particular person will develop it.",
+      "plainTitle": "LINC01080 G — higher odds of type 2 diabetes in studies",
+      "signal": "G is associated with higher odds of type 2 diabetes in population studies.",
+      "whyItMatters": "A small, common-variant association; measured results and clinical context matter far more than this marker.",
+      "reviewAction": "Compare this signal with the relevant measurements and health history.",
+      "evidenceLabel": "Research context",
+      "direction": "trait"
     }
   ],
   "translation_groups": [

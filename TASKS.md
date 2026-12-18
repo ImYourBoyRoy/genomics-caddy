@@ -326,6 +326,11 @@ legitimate to hold, and array content must never be inferred from a file's own m
   sign-inverted at 104 of 104 comparable loci, which would clear rs1359790 (its 0.279 is the East Asian A frequency) and
   rs6813195 only under a study-level inversion test the user has not approved. The Giri 2018 record disagrees with other
   studies at 17 of 32 loci, independently supporting the rs35444 decision.
+- 2026-12-17 rs1359790 promoted (metabolic, tier B, `trait`; G is about 72% common so a risk call would label half of
+  people) after the user approved the study-level inversion rule for this locus only: Saito 2026's allele disagrees with
+  other studies at 104 of 104 comparable loci and its 0.279 frequency is the East Asian A frequency. Gene label LINC01080
+  from Ensembl VEP. Row text names the glucose/HbA1c and height associations. Discovery 1044, metabolic 81. rs6813195
+  stays held (needs the same rule plus dismissing Elashi 2024).
 - 2026-12-17 importer labels: `format` and `vendor` now name a vendor only when the file's comment lines name exactly
   one (or the header is vendor-specific); otherwise "23andMe-style layout (vendor not stated)" or
   "AncestryDNA-style layout (vendor not stated)". `source_capability` reads the allow-list from `parser.rs`.

@@ -4231,6 +4231,79 @@
           "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
         }
       ]
+    },
+    {
+      "rsid": "rs1359790",
+      "gene": "LINC01080",
+      "variant_name": "intronic lncRNA locus (Ensembl VEP: LINC01080)",
+      "effect_allele": "G",
+      "impact": "LINC01080 G — higher odds of type 2 diabetes in population studies",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs1359790 sits in an intron of the long non-coding RNA gene LINC01080 (GRCh38 13:80143021). In genome-wide association studies of European-ancestry and Chinese-ancestry cohorts, the G allele is associated with higher odds of type 2 diabetes. The Catalog also lists this variant for blood glucose and HbA1c (the A allele lower) and for adult height (the A allele taller), so the signal is not specific to diabetes. One East Asian-ancestry record lists the allele the other way round, but its reported allele frequency matches the A allele and the same study disagrees with the other studies' direction at every locus compared, so it was treated as a coding error, a judgement recorded in the project's notes. G is the common allele (about 72% of alleles in non-Finnish Europeans), so most people carry at least one copy, and the marker is entered as a trait association, not a risk call. This is a common, small-effect, population-level association; it does not diagnose type 2 diabetes or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of type 2 diabetes",
+        "a personal type 2 diabetes prediction from one variant",
+        "a prediction of adult height from this variant"
+      ],
+      "confirm_with": [
+        "fasting glucose",
+        "HbA1c"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs1359790 (chr13:80143021): G and A, each at frequency >= 0.001 (gnomAD genomes G 0.72 / A 0.28 non-Finnish European, G 0.7375 / A 0.2625 East Asian; 1000 Genomes EAS G 0.722 / A 0.278); a third listed allele, T, has no population frequency and is excluded from the set; dbSNP itself was not queried; G is the curated effect allele, checked live against GWAS Catalog V2 on 2026-12-17: type 2 diabetes records state G raising (Mahajan 2018, Morris 2012, Mahajan 2014, Shu 2010, Flannick 2019) or A lowering (Zhao 2017, Xue 2018), with reported frequencies matching Ensembl (G 0.71 to 0.73 in Europeans and Chinese; A 0.267 to 0.287); one type 2 diabetes record (Saito 2026, PMID 42816531, East Asian ancestry) states G lowering with a reported frequency of 0.279, which equals the A frequency (East Asian A 0.26 to 0.28) and not the G frequency (0.72 to 0.74), and in the Catalog release R360 that study's allele and direction disagree with the other studies at 104 of 104 comparable non-palindromic loci, so it was treated as a coding error (an inference); one cross-trait record (Guo 2022, 'COVID-19 or type 2 diabetes (pleiotropy)') was not counted as a type 2 diabetes record; non-palindromic site (A/G), so strand is unambiguous; Ensembl VEP places it in an intron of the lncRNA gene LINC01080 (ENSG00000281721)",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.09,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Type 2 diabetes (odds ratio per allele)",
+          "population": "74,124 European ancestry cases, 824,006 European ancestry controls",
+          "source_pmid": "30297969",
+          "verification_status": "unverified",
+          "ci_low": 1.07,
+          "ci_high": 1.1
+        }
+      ],
+      "sources": [
+        {
+          "name": "Fine-mapping type 2 diabetes loci to single-variant resolution using high-density imputation and islet-specific epigenome maps.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30297969/",
+          "accessed": "2026-12-17",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST009379 (European ancestry; 74,124 European ancestry cases, 824,006 European ancestry controls): effect allele G (raising); OR 1.09 [1.07-1.10]; P 2e-31, reported G frequency 0.7201. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Identification of new genetic risk variants for type 2 diabetes.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20862305/",
+          "accessed": "2026-12-17",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST000796 (Chinese ancestry; 1,019 Chinese ancestry cases, 1,710 controls, with replication in 6,184 East Asian cases and 9,853 controls and 2,591 European cases and 3,052 controls): effect allele G (raising); OR 1.15 [1.10-1.20]; P 6e-9, reported G frequency 0.71. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs1359790",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs1359790",
+          "accessed": "2026-12-17",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; 16 V2 records were read on 2026-12-17. The type 2 diabetes records state G raising or A lowering apart from the Saito 2026 record discussed in the orientation source; other records cover fasting glucose, HbA1c, diabetes-drug use (A lowering) and height (A raising)."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "none_established",
+        "basis": "Common-variant association; standard screening and care do not depend on this genotype"
+      }
     }
   ]
 }

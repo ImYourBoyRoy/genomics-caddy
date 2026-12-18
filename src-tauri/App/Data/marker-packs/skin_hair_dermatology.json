@@ -3075,6 +3075,104 @@
           "notes": "Forward-strand alleles and population frequencies used for expected_plus_alleles."
         }
       ]
+    },
+    {
+      "rsid": "rs2497938",
+      "gene": "Xq12 (AR region)",
+      "variant_name": "Xq12 male-pattern baldness association",
+      "effect_allele": "T",
+      "impact": "Replicated population association with male pattern hair loss (X-linked locus)",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "The T allele at rs2497938 (Xq12, an intergenic site that the GWAS Catalog maps to the AR region) is associated with higher odds of male-pattern baldness in European-ancestry men. It is the strongest common baldness locus in the early-onset meta-analysis and replicates in a large UK Biobank study of men. The marker is on the X chromosome and the effect was estimated in men; the effect in women has not been established. It is a population association, not a personal risk estimate, and it does not apply to ancestries in which the site is nearly monomorphic (East Asian).",
+      "do_not_claim": [
+        "hair-loss diagnosis or certainty",
+        "a personal hair-loss, thickness, density, texture, or greying prediction",
+        "a validated hair polygenic risk score",
+        "hair medicine or treatment choice, dose, safety, or response",
+        "a need for iron, biotin, or another supplement",
+        "sex, anatomy, pregnancy, postpartum state, hormone level, or reproductive status from DNA"
+      ],
+      "confirm_with": [
+        "observed hair phenotype, onset, pattern, and change over time",
+        "family history and relevant scalp or styling history",
+        "dermatologist or clinician evaluation if hair loss, scalp symptoms, or rapid change is present"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "T",
+        "C"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs2497938 (chrX:67343176): [T,C], each at frequency >= 0.001 in gnomAD genomes (T 0.816 non-Finnish European, 0.64 overall) and 1000 Genomes; dbSNP itself was not queried; T is the curated effect allele; checked live against GWAS Catalog V2 on 2026-12-17: Li 2012 reports T (OR 2.04-2.37, frequency 0.850, matching the Ensembl European frequency) and Hagenaars 2017 reports C lowering the baldness score, so T raises it in both independent studies; Brockschmidt 2011 reports an unnamed allele and is not used for direction; non-palindromic site (T/C), so strand is unambiguous",
+      "clinical_semantics": {
+        "condition_label": "Male-pattern baldness (androgenetic alopecia)",
+        "interpretation_class": "research_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 2.2,
+          "ci_low": 2.04,
+          "ci_high": 2.37,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Early-onset male-pattern baldness (men)",
+          "population": "3,891 cases and 8,915 controls, European ancestry (seven cohorts)",
+          "source_pmid": "22693459",
+          "source_doi": "10.1371/journal.pgen.1002746",
+          "verification_status": "primary_source_checked",
+          "estimate_allele": "T"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Li et al. Six novel susceptibility loci for early-onset androgenetic alopecia",
+          "url": "https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1002746",
+          "accessed": "2026-12-15",
+          "evidence_type": "Seven-cohort GWAS meta-analysis (n 12,806)",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Risk allele T, OR 2.20 (2.04-2.37), P 2.4e-91."
+        },
+        {
+          "name": "Hagenaars et al. Genetic prediction of male pattern baldness",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5308812/",
+          "accessed": "2026-12-15",
+          "evidence_type": "UK Biobank GWAS (52,874 men)",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "C allele lowers the baldness score (beta -0.53), so T raises it."
+        },
+        {
+          "name": "Liu et al. Prediction of male-pattern baldness from genotypes",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4867459/",
+          "accessed": "2026-12-15",
+          "evidence_type": "Replication in Rotterdam (OR 2.73) and Erasmus Rucphen (OR 2.35)",
+          "conflict_of_interest": "Peer-reviewed population association study",
+          "notes": "Reports replication of the locus in independent Rotterdam Study and ERF cohorts (a paper table, not a GWAS Catalog record); not used to set direction."
+        },
+        {
+          "name": "NHGRI-EBI GWAS Catalog REST API v2 (associations by rsID)",
+          "url": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations?rs_id=rs2497938",
+          "accessed": "2026-12-15",
+          "evidence_type": "Curated GWAS association records",
+          "conflict_of_interest": "Public curated database",
+          "notes": "Effect allele and direction were taken from the catalog record (beta or odds-ratio direction of the stated effect allele), not from the reported risk-allele label."
+        },
+        {
+          "name": "Ensembl REST variation record (GRCh38)",
+          "url": "https://rest.ensembl.org/variation/homo_sapiens/rs2497938?pops=1",
+          "accessed": "2026-12-15",
+          "evidence_type": "Variant database record with gnomAD and 1000 Genomes frequencies",
+          "conflict_of_interest": "Public database",
+          "notes": "Forward-strand alleles and population frequencies used for expected_plus_alleles."
+        }
+      ],
+      "sex_scope": "x_linked"
     }
   ]
 }

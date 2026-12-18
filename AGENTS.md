@@ -520,6 +520,13 @@ SQLite sidecars, and curated marker-pack source data.
   that is an r2 >= 0.9 proxy of an existing row (cross-reference it instead) and note partial
   overlap (r2 about 0.4 to 0.9) in the row text. Never leave internal coordination notes in
   shipped copy, and keep new plain-English text free of "you will" (`layperson.test.ts`).
+  Before adding a locus, list every Catalog record for the rsID without a trait filter: a variant whose
+  allele moves several unrelated traits (INHBB rs17050272: urate, LDL, creatinine, eGFR) has no honest single-trait
+  row, and a locus whose other phenotype is larger than the labelled one (RTEL1 rs6010620: glioma versus eczema)
+  needs a disclosure design first. A lone discordant record is dismissed only with evidence that it is mislabelled
+  (its reported frequency matches the other allele); otherwise the locus stays held. Check overlap with an existing
+  row by Ensembl pairwise LD before adding a neighbouring SNP. A dossier's claim that a demotion or hold is needed
+  is a lead: recount it against the Catalog first (TAS2R38 rows were dossier "no record" but have several).
 
 ## Required verification
 

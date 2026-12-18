@@ -4424,6 +4424,28 @@
       "direction": "trait",
       "evidenceLabel": "Research context",
       "reviewAction": "Compare this signal with measured TSH and free T4 and any symptoms."
+    },
+    {
+      "rsid": "rs2497938",
+      "simpleImpact": "T is associated with higher male pattern-hair-loss odds in some European-ancestry cohorts.",
+      "simpleMeaning": "The T allele has been associated with higher male pattern-hair-loss odds in European-ancestry men in more than one independent cohort. The effect in women has not been established, and this common marker does not predict an individual hair-loss pattern or treatment response.",
+      "plainTitle": "T is associated with higher male pattern-hair-loss odds in some European-ancestry cohorts.",
+      "signal": "T is associated with higher male pattern-hair-loss odds in some European-ancestry cohorts.",
+      "whyItMatters": "Use observed hair and scalp changes, family history, and clinician assessment to guide care.",
+      "reviewAction": "If you have symptoms, compare with your history and seek clinician evaluation when appropriate.",
+      "evidenceLabel": "Hair-trait research context",
+      "direction": "trait"
+    },
+    {
+      "rsid": "rs1438673",
+      "simpleImpact": "Common variant linked to slightly higher odds of allergic disease.",
+      "simpleMeaning": "The C allele, carried by about half of people, is linked to a small increase in the odds of allergic disease and asthma in population studies. It does not show whether a person has an allergy.",
+      "plainTitle": "Allergic disease locus (WDR36 region)",
+      "signal": "Small increase in allergy odds.",
+      "whyItMatters": "Context only; exposures and many other genes matter more.",
+      "direction": "risk",
+      "evidenceLabel": "Research context",
+      "reviewAction": "Use allergy testing arranged by a clinician, not this variant, to investigate symptoms."
     }
   ],
   "translation_groups": [

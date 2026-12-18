@@ -10121,6 +10121,28 @@
       "risk_allele": "G",
       "impact": "Common variant; the G allele is associated with a higher blood TSH (thyroid-stimulating hormone) level in population studies",
       "description": "In population studies of people not selected for thyroid disease, the G allele at this B4GALNT3-region variant is associated with a slightly higher blood TSH level. The effect is small and does not diagnose thyroid disease, give your TSH, or indicate any need for thyroid medicine."
+    },
+    {
+      "rsid": "rs2497938",
+      "gene": "Xq12 (AR region)",
+      "category": "skin_hair_dermatology",
+      "name": "Xq12 male-pattern baldness association",
+      "risk_allele": "T",
+      "impact": "Replicated population association with male pattern hair loss (X-linked locus)",
+      "description": "For the Xq12 male-pattern baldness association (T), population studies in more than one independent cohort associate the T allele with higher odds of male-pattern baldness in men. It is population research, not a personal risk estimate or diagnosis."
+    },
+    {
+      "rsid": "rs1438673",
+      "gene": "WDR36 region",
+      "category": "allergy_atopy_mast_cell",
+      "name": "WDR36-region (5q22) allergic disease association",
+      "risk_allele": "C",
+      "impact": "Common variant associated with modestly higher odds of allergic disease and asthma",
+      "description": "In independent European-ancestry studies (a self-reported allergy meta-analysis, an asthma-with-hay-fever study, and large UK Biobank allergic-disease analyses) the C allele at this variant just downstream of WDR36 is associated with modestly higher odds of allergic disease and asthma (odds ratios about 1.08 to 1.16). It is population research, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "allergy_atopy_mast_cell",
+        "respiratory_airway"
+      ]
     }
   ]
 }

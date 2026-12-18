@@ -120,6 +120,9 @@ describe('corrected effect alleles', () => {
     ['rs2571445', 'G', 'TNS1 G is the curated effect allele'],
     ['rs1059513', 'T', 'STAT6 T is the curated effect allele'],
     ['rs2155219', 'T', '11q13.5 T is the curated effect allele'],
+    // 2026-12-17 held-row review: rs2497938 (X-linked, men-only scope) and rs1438673 (TSLP-region neighbour, r2 below 0.2)
+    ['rs2497938', 'T', 'Xq12 T raises male-pattern baldness odds (Li 2012; Hagenaars 2017 C lowers the score)'],
+    ['rs1438673', 'C', 'WDR36-region C raises allergic disease odds in every record that states an allele'],
     // 2026-12-17 metabolic/cardiovascular/kidney expansion (docs/superpowers/specs/2026-12-15-expansion-metabolic-cardio-kidney.md; V2 re-read 2026-12-17-metabolic-v2-reread.md)
     ['rs29941', 'G', 'KCTD15 G is the curated effect allele'],
     ['rs1046896', 'T', 'FN3KRP T is the curated effect allele'],

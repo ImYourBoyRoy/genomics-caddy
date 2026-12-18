@@ -287,6 +287,29 @@ legitimate to hold, and array content must never be inferred from a file's own m
   retier, removals (rs55694368, rs2229918, rs222747, rs1800544, rs13208321, rs6139591, rs3915499), allele-set
   fixes (rs4626664, rs6265), rs704061, the nutrition section 6.4 B-tier list (trait-mapping caveat), and the
   three bone gene-label corrections. Those still need a decision.
+- 2026-12-17 held-row review (user asked for both held rows and vendor labels, "wise towards the goal").
+  **Added (2):** skin rs2497938 (Xq12 male-pattern baldness; tier B, `trait`, `sex_scope: x_linked`, men-only wording,
+  Ensembl says intergenic so the label is "Xq12 (AR region)"; Li 2012 T OR 2.04-2.37 and Hagenaars 2017 C lowers the
+  score, both re-read live on V2) and allergy rs1438673 (WDR36 region, C raises allergic disease odds; Ensembl LD with
+  the existing TSLP row rs1837253 is r2 0.06-0.18, so a separate signal; every V2 record with a stated allele agrees).
+  Discovery 1038 to 1040, skin 58, allergy 46. **Still held, with the reason:** rs6010620 (eczema G is also the
+  glioma allele, six glioma studies OR about 1.2-1.7, so an eczema label buries the larger association; needs a
+  disclosure design), rs13141641 (HHIP, r2 0.92 with existing rs13118928: proxy), rs102275/rs174528 (FADS cluster
+  already carried by three rows), rs17050272 (INHBB: one allele moves urate, gout, LDL, total cholesterol, creatinine,
+  eGFR and GGT, so no single-trait row is honest; the dossier's "discordant Zoodsma urate record" is not in the
+  Catalog release), rs17730281 (eGFR records disagree on trait and allele coding), rs10799824 (r2 1.00 proxy of the
+  array-less rs10917469; adds no evidence), rs3184504 (same SH2B3 signal as kidney rs653178, strongly pleiotropic),
+  rs7705526 (542 bp from TERT rs2736100, cancer pleiotropy), rs13059321 (thyroxine pair fails the trait gate).
+  **Metabolic outlier rule, proposal only:** for the six strong loci held for one discordant record, a frequency
+  check against the concordant records finds rs35444 (SBP) clean: its lone discordant record (Giri 2018, "G raises")
+  carries a reported frequency of 0.6147, which is the frequency of the A allele in the other eight records, so the
+  record is mislabelled; promoting it needs your OK on dismissing a record whose own frequency contradicts its allele.
+  Not provable that way: rs560887 (discordant record has no frequency, CI collapsed), rs10938397 (frequency 0.26 fits
+  neither allele), rs6813195 and rs1359790 (consistent East Asian frequencies, so the direction may really differ by
+  ancestry), rs9982601 (sample size).
+- 2026-12-17 importer labels: `format` and `vendor` now name a vendor only when the file's comment lines name exactly
+  one (or the header is vendor-specific); otherwise "23andMe-style layout (vendor not stated)" or
+  "AncestryDNA-style layout (vendor not stated)". `source_capability` reads the allow-list from `parser.rs`.
 - Next (needs approval): read Yap 2018 Supplementary Data
   for the rs10908366 sign; verify the star-allele-to-rsID mapping against PharmVar; decide
   whether `array_validated` needs a vendor- and version-specific rule; fix the pgx pack's

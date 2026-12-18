@@ -1642,6 +1642,74 @@
           "notes": "GWAS Catalog GCST001303 (cohort not listed in the Catalog record; 2,315 European ancestry cases, 10,032 European ancestry controls): reported T allele, OR 1.22 (95% CI 1.14-1.31), P 1e-8, for 'IgE grass sensitization'. After allele alignment, T is the allele associated with higher allergic disease / sensitization odds."
         }
       ]
+    },
+    {
+      "rsid": "rs1438673",
+      "gene": "WDR36 region",
+      "variant_name": "WDR36-region (5q22) allergic disease association",
+      "effect_allele": "C",
+      "impact": "Common variant associated with modestly higher odds of allergic disease and asthma",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "In independent European-ancestry studies (a self-reported allergy meta-analysis, an asthma-with-hay-fever study, and large UK Biobank allergic-disease analyses) the C allele at this variant, which lies just downstream of WDR36 in the 5q22 region about 65 kb from the TSLP marker rs1837253, is associated with modestly higher odds of allergic disease and asthma (odds ratios about 1.08 to 1.16). The two markers are not in strong linkage disequilibrium (r2 about 0.06 to 0.18 where measured), so this is treated as a separate signal. C is carried by about half of people; this does not diagnose an allergy or predict one.",
+      "clinical_semantics": {
+        "interpretation_class": "susceptibility_context",
+        "inheritance_model": "unknown",
+        "clinical_state": "unknown"
+      },
+      "do_not_claim": [
+        "an allergy diagnosis",
+        "which allergen you react to",
+        "a food-allergy or anaphylaxis risk estimate"
+      ],
+      "confirm_with": [
+        "allergy testing (skin prick or specific IgE) arranged by a clinician",
+        "your own symptom and exposure history"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Allergic disease depends on early-life exposures, infections, and many genes; this variant changes odds only slightly and does not predict symptoms in an individual.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs1438673 (chr5:111131801): [C,T], each at frequency >= 0.001 in gnomAD genomes (C 0.50 non-Finnish European, 0.39 overall) and 1000 Genomes; dbSNP itself was not queried; C is the curated effect allele; checked live against GWAS Catalog V2 on 2026-12-17: C is the reported effect allele with higher odds in Hinds 2013 (PMID 23817569), Ferreira 2013 (24388013), Johansson 2019 (31361310), Waage 2018 (30013184) and Shrine 2018 (30552067), with reported C frequencies 0.49 to 0.52 matching the Ensembl European frequency, and no record with a stated allele points the other way; non-palindromic site (C/T), so strand is unambiguous",
+      "sources": [
+        {
+          "name": "A genome-wide association meta-analysis of self-reported allergy identifies shared and allergy-specific susceptibility loci.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23817569/",
+          "accessed": "2026-12-17",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST002083 (cohort not listed in the Catalog record; 53,862 European ancestry individuals): reported C allele, 0.11 unit increase, P 2e-20, for 'Self-reported allergy'). After allele alignment, C is the allele associated with higher allergic disease odds."
+        },
+        {
+          "name": "Genome-wide association analysis identifies 11 risk variants associated with the asthma with hay fever phenotype.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24388013/",
+          "accessed": "2026-12-17",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST002322 (cohort not listed in the Catalog record; 6,685 European ancestry cases): reported C allele, OR 1.16 (95% CI 1.11-1.21), P 3e-11, for 'Asthma and hay fever'). After allele alignment, C is the allele associated with higher allergic disease odds."
+        },
+        {
+          "name": "Genome-wide association analysis of 350 000 Caucasians from the UK Biobank identifies novel loci for asthma, hay fever and eczema.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31361310/",
+          "accessed": "2026-12-17",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST009716 (cohort not listed in the Catalog record; UK Biobank-derived; 106,772 European ancestry cases): reported C allele, OR 1.09 (95% CI 1.08-1.11), P 7e-62, for 'Allergic disease (asthma, hay fever or eczema)'). After allele alignment, C is the allele associated with higher allergic disease odds."
+        },
+        {
+          "name": "Genome-wide association and HLA fine-mapping studies identify risk loci and genetic pathways underlying allergic rhinitis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30013184/",
+          "accessed": "2026-12-17",
+          "evidence_type": "Peer-reviewed GWAS",
+          "conflict_of_interest": "Review the paper’s disclosed funding and competing interests.",
+          "notes": "GWAS Catalog GCST006409 (cohort not listed in the Catalog record; 59,762 European or unknown ancestry cases): reported C allele, OR 1.08 (95% CI 1.07-1.1), P 3e-26, for 'Allergic rhinitis'). After allele alignment, C is the allele associated with higher allergic disease odds."
+        }
+      ]
     }
   ]
 }

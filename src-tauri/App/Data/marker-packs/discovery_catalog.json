@@ -10155,6 +10155,30 @@
       "categories": [
         "cardiovascular"
       ]
+    },
+    {
+      "rsid": "rs17730281",
+      "gene": "WDR72",
+      "category": "kidney_fluid_electrolytes",
+      "name": "WDR72 missense variant, kidney function locus",
+      "risk_allele": "G",
+      "impact": "Lower eGFR and higher BUN and creatinine association (G)",
+      "description": "WDR72 missense variant, kidney function locus: the G allele is associated with lower estimated glomerular filtration rate, higher blood urea nitrogen and creatinine, and higher chronic kidney disease odds in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "kidney_fluid_electrolytes"
+      ]
+    },
+    {
+      "rsid": "rs9982601",
+      "gene": "KCNE2/LINC00310/MRPS6",
+      "category": "cardiovascular",
+      "name": "intronic locus (Ensembl VEP: introns of MRPS6, LINC00310 and KCNE2 transcripts)",
+      "risk_allele": "T",
+      "impact": "Higher odds of coronary artery disease and myocardial infarction association (T)",
+      "description": "intronic locus (Ensembl VEP: introns of MRPS6, LINC00310 and KCNE2 transcripts): the T allele is associated with higher odds of coronary artery disease and myocardial infarction in replicated European-ancestry genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "cardiovascular"
+      ]
     }
   ]
 }

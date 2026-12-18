@@ -4457,6 +4457,28 @@
       "reviewAction": "Compare this signal with repeated blood pressure measurements and health history.",
       "evidenceLabel": "Research context",
       "direction": "trait"
+    },
+    {
+      "rsid": "rs17730281",
+      "simpleImpact": "WDR72 G: associated with lower kidney-function (eGFR) measures in population studies",
+      "simpleMeaning": "In population studies the G allele is associated with a slightly lower estimated kidney filtration rate, slightly higher blood urea nitrogen and creatinine, and slightly higher odds of chronic kidney disease. G is common, the effect of one variant is small, and it does not diagnose kidney disease or tell a person their measured result.",
+      "plainTitle": "WDR72 G: slightly lower kidney-function (eGFR) measures",
+      "signal": "G is associated with lower kidney function (eGFR) and higher chronic kidney disease odds in population studies.",
+      "whyItMatters": "A small, common-variant association; measured kidney tests and clinical context matter far more than this marker.",
+      "reviewAction": "Compare this signal with measured creatinine, eGFR and urine tests, and review them with a clinician if they are abnormal.",
+      "evidenceLabel": "Research context",
+      "direction": "trait"
+    },
+    {
+      "rsid": "rs9982601",
+      "simpleImpact": "KCNE2/LINC00310/MRPS6 T — higher odds of coronary artery disease and myocardial infarction in European-ancestry studies",
+      "simpleMeaning": "In studies of people of European ancestry the T allele is associated with higher odds of coronary artery disease and heart attack. The effect of one variant is small, and it does not diagnose heart disease or predict whether a particular person will have a heart attack.",
+      "plainTitle": "KCNE2/LINC00310/MRPS6 T — higher odds of coronary artery disease in European-ancestry studies",
+      "signal": "T is associated with higher odds of coronary artery disease and heart attack in European-ancestry studies.",
+      "whyItMatters": "A small, common-variant association; measured results and clinical context matter far more than this marker.",
+      "reviewAction": "Compare this signal with lipid and blood pressure measurements and cardiovascular history.",
+      "evidenceLabel": "Research context",
+      "direction": "risk"
     }
   ],
   "translation_groups": [

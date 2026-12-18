@@ -124,6 +124,8 @@ describe('corrected effect alleles', () => {
     ['rs2497938', 'T', 'Xq12 T raises male-pattern baldness odds (Li 2012; Hagenaars 2017 C lowers the score)'],
     ['rs1438673', 'C', 'WDR36-region C raises allergic disease odds in every record that states an allele'],
     ['rs35444', 'A', 'TBX3-AS1-region A raises systolic blood pressure (Giri 2018 outlier treated as a swapped label)'],
+    ['rs9982601', 'T', 'KCNE2/LINC00310/MRPS6 T raises coronary artery disease and myocardial infarction odds (European-ancestry records; Saudi study not counted)'],
+    ['rs17730281', 'G', 'WDR72 G lowers eGFR and raises BUN, creatinine and CKD odds (records coded G or A, all aligned)'],
     // 2026-12-17 metabolic/cardiovascular/kidney expansion (docs/superpowers/specs/2026-12-15-expansion-metabolic-cardio-kidney.md; V2 re-read 2026-12-17-metabolic-v2-reread.md)
     ['rs29941', 'G', 'KCTD15 G is the curated effect allele'],
     ['rs1046896', 'T', 'FN3KRP T is the curated effect allele'],

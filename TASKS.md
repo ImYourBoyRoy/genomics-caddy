@@ -313,6 +313,19 @@ legitimate to hold, and array content must never be inferred from a file's own m
   registry entry for this row is a follow-up). Gene label is the Catalog's TBX3-AS1; Ensembl VEP gives only an intron of
   the unnamed lncRNA ENSG00000305627. Array: GSA v1-3 and OE24. Discovery 1041, cardiovascular 95. The other five
   metabolic loci stay held (the approval covered rs35444 only).
+- 2026-12-17 three-agent held-locus review (live V2 re-read per locus; reports in the session scratchpad, registry entry
+  follows). **Added:** kidney rs17730281 (WDR72, tier B, `trait`: G lowers eGFR and raises BUN, creatinine, CKD odds; all
+  23 kidney records agree once allele letters are aligned, so the earlier "mixed records" note was letter coding; G is
+  about 78% common so a `risk` call would label most people) and cardiovascular rs9982601 (KCNE2/LINC00310/MRPS6, tier B,
+  `risk`, European-ancestry wording: the 2011 consortium cluster and the Million Veteran Program are two independent
+  studies, so the small Saudi partner is not needed). Discovery 1043, cardiovascular 96, kidney 35.
+  **Held:** rs560887 and rs10938397 (lone discordant records cannot be dismissed by frequency: Zoodsma has none, Wong's
+  0.2638 fits East Asian G); rs17050272 (98 records, tiny effects pointing opposite ways; INHBB is not a retrievable
+  label); rs6010620 (G is also a glioma allele; an eczema headline is not acceptable, a both-trait cancer-pack row is the
+  only honest form and needs a product decision); rs1359790 and rs6813195 (type 2 diabetes): Saito 2026 is
+  sign-inverted at 104 of 104 comparable loci, which would clear rs1359790 (its 0.279 is the East Asian A frequency) and
+  rs6813195 only under a study-level inversion test the user has not approved. The Giri 2018 record disagrees with other
+  studies at 17 of 32 loci, independently supporting the rs35444 decision.
 - 2026-12-17 importer labels: `format` and `vendor` now name a vendor only when the file's comment lines name exactly
   one (or the header is vendor-specific); otherwise "23andMe-style layout (vendor not stated)" or
   "AncestryDNA-style layout (vendor not stated)". `source_capability` reads the allow-list from `parser.rs`.

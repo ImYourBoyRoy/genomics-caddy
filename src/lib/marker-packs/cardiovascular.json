@@ -5092,6 +5092,80 @@
           "notes": "Lists every association for the variant; 46 V2 records were read on 2026-12-17. Records for systolic, diastolic and mean arterial pressure and hypertension state A raising or G lowering, apart from the Giri 2018 record discussed in the orientation source."
         }
       ]
+    },
+    {
+      "rsid": "rs9982601",
+      "gene": "KCNE2/LINC00310/MRPS6",
+      "variant_name": "intronic locus (Ensembl VEP: introns of MRPS6, LINC00310 and KCNE2 transcripts)",
+      "effect_allele": "T",
+      "impact": "KCNE2/LINC00310/MRPS6 T — higher odds of coronary artery disease and myocardial infarction in European-ancestry studies",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs9982601 sits in introns of transcripts of MRPS6, LINC00310 and KCNE2 (GRCh38 21:34226827). In genome-wide association studies of European-ancestry cohorts, including a 2011 coronary artery disease meta-analysis and the Million Veteran Program, the T allele is associated with higher odds of coronary artery disease and myocardial infarction. A small Saudi Arab study states the same direction but was not counted. The T allele is very uncommon in East Asian-ancestry populations (0.06% to 0.2% in public frequency data), so this association has not been tested there. Separate studies associate the same T allele with lower pulse pressure. This is a common, small-effect, population-level association; it does not diagnose coronary artery disease or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of coronary artery disease or heart attack",
+        "a personal heart-attack prediction from one variant",
+        "an effect in people of East Asian ancestry, where the T allele is very uncommon"
+      ],
+      "confirm_with": [
+        "lipid panel",
+        "blood pressure",
+        "clinical cardiovascular assessment"
+      ],
+      "effect_direction": "risk",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "C",
+        "T"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs9982601 (chr21:34226827): C and T, each at frequency >= 0.001 overall (gnomAD genomes T 0.150 overall, 0.134 non-Finnish European, 0.232 African; 1000 Genomes EUR T 0.122); a third listed allele, G, has no population frequency and is excluded from the set; the T allele is 0.0006 in gnomAD East Asian and 0.002 in 1000 Genomes EAS; dbSNP itself was not queried; T is the curated effect allele, checked live against GWAS Catalog V2 on 2026-12-17: Schunkert 2011 (coronary heart disease), Dichgans 2013 (coronary artery disease, identical OR and CI to Schunkert 2011), Kathiresan 2009 (early-onset myocardial infarction) and Wakil 2016 (Saudi Arab, not counted) state T raising (OR 1.18 to 1.38), and Verma 2024 (Million Veteran Program, heart attack) states C lowering (T raising); no record states the opposite direction; reported T frequencies 0.13 to 0.16 (C 0.8674 in Verma 2024, so T 0.133) match Ensembl European T 0.122 to 0.134; non-palindromic site (C/T), so strand is unambiguous; Ensembl VEP places it in introns of transcripts of MRPS6 (ENSG00000243927), LINC00310 (ENSG00000227456) and KCNE2 (ENSG00000159197)",
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.18,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Coronary heart disease (odds ratio per allele)",
+          "population": "22,233 European ancestry cases, 64,762 European ancestry controls",
+          "source_pmid": "21378990",
+          "verification_status": "unverified",
+          "ci_low": 1.12,
+          "ci_high": 1.24
+        }
+      ],
+      "sources": [
+        {
+          "name": "Large-scale association analysis identifies 13 new susceptibility loci for coronary artery disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21378990/",
+          "accessed": "2026-12-17",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST000998 (European ancestry; 22,233 European ancestry cases, 64,762 European ancestry controls, plus replication in 56,682 European ancestry cases and controls): effect allele T (raising); OR 1.18 [1.12-1.24]; P 4e-10, reported T frequency 0.15. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39024449/",
+          "accessed": "2026-12-17",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90475211 (European ancestry; 39,300 European ancestry cases, 276,368 European ancestry controls; trait 'Heart attack'): effect allele C (lowering, so T raising); 0.09859 [0.077-0.12] unit decrease; P 1e-20, reported C frequency 0.8674. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs9982601",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs9982601",
+          "accessed": "2026-12-17",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; 13 V2 records were read on 2026-12-17. The coronary artery disease and myocardial infarction records (Schunkert 2011, Dichgans 2013, Kathiresan 2009, Wakil 2016, Verma 2024) all state T raising; other records cover pulse pressure (T lowering), body shape and cross-trait analyses with no stated direction."
+        }
+      ],
+      "clinical_actionability": {
+        "level": "none_established",
+        "basis": "Common-variant association; standard screening and care do not depend on this genotype"
+      }
     }
   ]
 }

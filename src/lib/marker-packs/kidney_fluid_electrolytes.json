@@ -1479,6 +1479,136 @@
           "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
         }
       ]
+    },
+    {
+      "rsid": "rs17730281",
+      "gene": "WDR72",
+      "variant_name": "WDR72 missense variant, kidney function locus",
+      "effect_allele": "G",
+      "impact": "WDR72 G: associated with lower eGFR, higher blood urea nitrogen and creatinine, and higher chronic kidney disease odds",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs17730281 is a missense variant in WDR72 (GRCh38 15:53615751; Ensembl VEP). In genome-wide association studies of European, East Asian (Japanese, Korean) and multi-ancestry cohorts, the G allele is associated with a lower estimated glomerular filtration rate (eGFR), higher blood urea nitrogen (BUN) and serum creatinine, and higher odds of chronic kidney disease (odds ratio about 1.08 per copy in Wuttke 2019). G is the common allele (about 78% of alleles in non-Finnish Europeans), so most people carry at least one copy. Different studies name either G or A as the tested allele; each record was converted to G before comparing, and every record points the same way (A is the allele with higher eGFR). The marker is entered as a trait association, not a risk call, because G is the common allele and most people carry two copies. This is a common, small-effect, population-level association; it does not diagnose chronic kidney disease or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of chronic kidney disease",
+        "a personal eGFR, kidney-failure or dialysis prediction from one variant",
+        "medicine dosing or kidney-safety advice from one variant"
+      ],
+      "confirm_with": [
+        "measured serum creatinine and eGFR (cystatin C where a clinician advises)",
+        "blood urea nitrogen",
+        "urinalysis and blood pressure review"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Kidney-function measures are strongly modified by hydration, diet, muscle mass, medicines, blood pressure and diabetes; a common variant with a small per-copy effect is far less informative than the measured values.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs17730281 (chr15:53615751): [A,G], each at frequency >= 0.001 in gnomAD genomes (G 0.776 non-Finnish European, 0.780 overall; A 0.220) and 1000 Genomes (G 0.798 EUR); dbSNP itself was not queried; G is the curated effect allele; checked live against GWAS Catalog V2 on 2026-12-17 (24 records): after converting each record to G, all 23 kidney-function records point the same way (G raises BUN, urea, creatinine, chronic kidney disease and renal failure; G lowers eGFR; the sign of every A-coded record is the reverse of the G-coded ones); the 24th record is a chloride trait (Verma 2024, G lowers) and is not used; two Stanzick 2021 records (BUN GCST90103632 and cystatin-C eGFR GCST90103635) state G with reported frequencies of 0.25 and 0.23, which match the A frequency, so they were not relied on for direction (they are not discordant); non-palindromic site (A/G); Ensembl VEP reports a missense variant in WDR72 (ENSG00000166415), so the gene label comes from the retrieved overlap",
+      "clinical_semantics": {
+        "condition_label": "Kidney function (eGFR) and chronic kidney disease",
+        "interpretation_class": "susceptibility_context",
+        "clinical_state": "unknown",
+        "inheritance_model": "unknown"
+      },
+      "effect_evidence": [
+        {
+          "measure": "OR",
+          "estimate": 1.08,
+          "ci_low": 1.06,
+          "ci_high": 1.1,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Chronic kidney disease",
+          "population": "64,164 cases and 561,055 controls, European and unknown ancestry",
+          "source_pmid": "31152163",
+          "verification_status": "unverified",
+          "estimate_allele": "G"
+        },
+        {
+          "measure": "beta",
+          "estimate": -0.0025,
+          "ci_low": -0.0031,
+          "ci_high": -0.0019,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Estimated glomerular filtration rate from creatinine (GWAS Catalog unit; scale not stated in the record)",
+          "population": "1,004,040 European ancestry individuals",
+          "source_pmid": "34272381",
+          "verification_status": "unverified",
+          "estimate_allele": "G"
+        }
+      ],
+      "sources": [
+        {
+          "name": "A catalog of genetic loci associated with kidney function from analyses of a million individuals.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31152163/",
+          "accessed": "2026-12-17",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST008064 (64,164 European and unknown ancestry cases, 561,055 European and unknown ancestry controls): effect allele G, odds ratio 1.0817 [1.06-1.1] for chronic kidney disease; reported G frequency 0.71; P 1e-18. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Discovery and prioritization of variants and genes for kidney function in >1.2 million individuals.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34272381/",
+          "accessed": "2026-12-17",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90103634 (1,004,040 European ancestry individuals): effect allele G, 0.00250225 unit decrease [0.0019-0.0031] in creatinine-based eGFR (European); reported G frequency 0.7732; P 7e-17. The sibling trans-ancestry record GCST90103633 (G, 0.00478 unit decrease, P 6e-71, G frequency 0.7519) agrees. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39024449/",
+          "accessed": "2026-12-17",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90479599 (110,856 African American or Afro-Caribbean individuals, 55,244 Hispanic or Latin American ): effect allele G, 0.03585 unit decrease [0.03-0.042] in eGFR (inverse-normal transformed); reported G frequency 0.7797; P 6e-32. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39024449/",
+          "accessed": "2026-12-17",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90475165 (418,647 European ancestry individuals): effect allele G, 0.04089 unit increase [0.035-0.046] in blood urea nitrogen (inverse-normal transformed); reported G frequency 0.7787; P 7e-49. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Genome-wide association study and fine-mapping on Korean biobank to discover renal trait-associated variants.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37919891/",
+          "accessed": "2026-12-17",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90446493 (58,406 Korean ancestry individuals): effect allele A, 0.4563 unit increase [0.32-0.59] in eGFR (Korean ancestry; A is the opposite allele, so G lowers eGFR); P 2e-11, frequency not reported. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Meta-analysis identifies multiple loci associated with kidney function-related traits in east Asian populations.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22797727/",
+          "accessed": "2026-12-17",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST001610 (39,717 East Asian ancestry individuals): effect allele G, 0.0051 mg/dl increase [0.0035-0.0067] in blood urea nitrogen (East Asian); reported G frequency 0.58; P 3e-11. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs17730281",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs17730281",
+          "accessed": "2026-12-17",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; 24 V2 records were read on 2026-12-17. Records state G or A as the tested allele; see the orientation source."
+        },
+        {
+          "name": "Ensembl REST variation and VEP records for rs17730281 (GRCh38)",
+          "url": "https://rest.ensembl.org/variation/homo_sapiens/rs17730281?pops=1",
+          "accessed": "2026-12-17",
+          "evidence_type": "Variant database record with gnomAD and 1000 Genomes frequencies",
+          "conflict_of_interest": "Public database",
+          "notes": "Forward-strand alleles and population frequencies used for expected_plus_alleles; VEP missense_variant in WDR72."
+        }
+      ]
     }
   ]
 }

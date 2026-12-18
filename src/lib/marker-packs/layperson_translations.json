@@ -4490,6 +4490,39 @@
       "reviewAction": "Compare this signal with the relevant measurements and health history.",
       "evidenceLabel": "Research context",
       "direction": "trait"
+    },
+    {
+      "rsid": "rs560887",
+      "simpleImpact": "G6PC2 / SPC25 C — associated with higher fasting blood glucose",
+      "simpleMeaning": "In population studies the C allele is associated with slightly higher fasting blood glucose. The effect of one variant is small, and it does not diagnose diabetes or tell a person their measured result.",
+      "plainTitle": "G6PC2 / SPC25 C — slightly higher fasting glucose",
+      "signal": "C is associated with higher fasting blood glucose in population studies.",
+      "whyItMatters": "A small, common-variant association; measured glucose and HbA1c and clinical context matter far more than this marker.",
+      "reviewAction": "Compare this signal with a measured fasting glucose or HbA1c and health history.",
+      "evidenceLabel": "Research context",
+      "direction": "trait"
+    },
+    {
+      "rsid": "rs10938397",
+      "simpleImpact": "PRDX4P1 - THAP12P9 G — associated with higher body mass index",
+      "simpleMeaning": "In population studies the G allele is associated with slightly higher body mass index. The effect of one variant is small, and it does not diagnose obesity or any weight-related condition or tell a person their measured result.",
+      "plainTitle": "PRDX4P1 - THAP12P9 G — higher body mass index",
+      "signal": "G is associated with higher body mass index in population studies.",
+      "whyItMatters": "A small, common-variant association; measured results and clinical context matter far more than this marker.",
+      "reviewAction": "Compare this signal with the relevant measurements and health history.",
+      "evidenceLabel": "Research context",
+      "direction": "trait"
+    },
+    {
+      "rsid": "rs6813195",
+      "simpleImpact": "RPS3AP18 - TMEM154 C — higher odds of type 2 diabetes in population studies",
+      "simpleMeaning": "In population studies the C allele is associated with higher odds of type 2 diabetes. The effect of one variant is small, and it does not diagnose type 2 diabetes or predict whether a particular person will develop it.",
+      "plainTitle": "RPS3AP18 - TMEM154 C — higher odds of type 2 diabetes in studies",
+      "signal": "C is associated with higher odds of type 2 diabetes in population studies.",
+      "whyItMatters": "A small, common-variant association; measured results and clinical context matter far more than this marker.",
+      "reviewAction": "Compare this signal with the relevant measurements and health history.",
+      "evidenceLabel": "Research context",
+      "direction": "trait"
     }
   ],
   "translation_groups": [

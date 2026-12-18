@@ -331,6 +331,20 @@ legitimate to hold, and array content must never be inferred from a file's own m
   other studies at 104 of 104 comparable loci and its 0.279 frequency is the East Asian A frequency. Gene label LINC01080
   from Ensembl VEP. Row text names the glucose/HbA1c and height associations. Discovery 1044, metabolic 81. rs6813195
   stays held (needs the same rule plus dismissing Elashi 2024).
+- 2026-12-17 user decisions on the held metabolic loci (informed by an external review the user pasted; the review's
+  claims about papers were not re-verified here except where noted). **Added (metabolic, tier B, `trait`):** rs6813195
+  (Saito 2026 quarantined as a suspected systematic harmonization error, not proven; Elashi 2024 disclosed), rs560887
+  (fasting glucose; the Zoodsma 2025 record is a metabolomics-study glucose measure not stated to be fasting, kept in
+  view; lower glucose is not lower diabetes risk) and rs10938397 (BMI; Wong 2022 opposing direction disclosed, ancestry
+  not claimed as the explanation; the gene label stays the Catalog's PRDX4P1 - THAP12P9 because an Ensembl overlap query
+  finds only those two pseudogenes within 250 kb, while the review says the paper names a GNPDA2-GABRG1 region, which was
+  not retrieved here). Discovery 1047, metabolic 84. **Held:** rs6010620 (keep the associations in the evidence registry;
+  not shown to users; the review notes eczema ORs up to 1.17-1.25 in Sun 2011 cohorts and a possible Japanese PheWeb
+  prostate-cancer association, both leads not yet checked) and rs17050272. Earlier brief error corrected: an allele
+  frequency of 0.68 means about 90% of people carry the allele, not 68%.
+  **Design follow-up (not built):** the review proposes making the variant-phenotype pair the unit of evidence, with
+  evidence strength, directional consistency, effect size and actionability held as separate fields; the current
+  `effect_evidence` and tier fields only partly separate them.
 - 2026-12-17 importer labels: `format` and `vendor` now name a vendor only when the file's comment lines name exactly
   one (or the header is vendor-specific); otherwise "23andMe-style layout (vendor not stated)" or
   "AncestryDNA-style layout (vendor not stated)". `source_capability` reads the allow-list from `parser.rs`.

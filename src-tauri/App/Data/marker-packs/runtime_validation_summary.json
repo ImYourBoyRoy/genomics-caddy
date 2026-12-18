@@ -2,7 +2,7 @@
   "pack_counts": {
     "core": 36,
     "pgx": 76,
-    "metabolic": 81,
+    "metabolic": 84,
     "nutrients": 73,
     "neuropsych": 103,
     "sleep": 48,
@@ -26,7 +26,7 @@
     "hematology": 7,
     "research_found": 0
   },
-  "discovery_records": 1044,
+  "discovery_records": 1047,
   "manifest_packs": 25,
   "duplicate_rsids_skipped_from_discovery_catalog": 269,
   "validation_errors": [],

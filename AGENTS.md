@@ -527,6 +527,13 @@ SQLite sidecars, and curated marker-pack source data.
   (its reported frequency matches the other allele); otherwise the locus stays held. Check overlap with an existing
   row by Ensembl pairwise LD before adding a neighbouring SNP. A dossier's claim that a demotion or hold is needed
   is a lead: recount it against the Catalog first (TAS2R38 rows were dossier "no record" but have several).
+  A record that contradicts a locus's direction is never deleted and never dropped because it is outnumbered. It is
+  either quarantined as a suspected data-integrity error (evidence: the study's allele/direction disagrees with other
+  studies at nearly every comparable locus, or its reported frequency matches the other allele) with the original
+  record kept in the audit trail, or it is disclosed in the row text. Each dismissal is approved by the user per
+  locus; an approval does not extend to the next locus. Quote carrier prevalence correctly: an allele frequency p
+  gives 1-(1-p)^2 carriers under Hardy-Weinberg (0.68 gives about 0.90, not 0.68), and entering a common allele
+  as `risk` labels most people, so common-allele rows with small effects are `trait`.
 
 ## Required verification
 

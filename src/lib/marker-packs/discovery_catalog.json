@@ -10191,6 +10191,42 @@
       "categories": [
         "metabolic"
       ]
+    },
+    {
+      "rsid": "rs560887",
+      "gene": "G6PC2 / SPC25",
+      "category": "metabolic",
+      "name": "G6PC2 / SPC25 intron variant",
+      "risk_allele": "C",
+      "impact": "Higher fasting blood glucose association (C)",
+      "description": "G6PC2 / SPC25 intron variant: the C allele is associated with higher fasting blood glucose in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic"
+      ]
+    },
+    {
+      "rsid": "rs10938397",
+      "gene": "PRDX4P1 - THAP12P9",
+      "category": "metabolic",
+      "name": "intergenic region (GWAS Catalog label PRDX4P1 - THAP12P9)",
+      "risk_allele": "G",
+      "impact": "Higher body mass index association (G)",
+      "description": "Intergenic region (GWAS Catalog label PRDX4P1 - THAP12P9): the G allele is associated with higher body mass index in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic"
+      ]
+    },
+    {
+      "rsid": "rs6813195",
+      "gene": "RPS3AP18 - TMEM154",
+      "category": "metabolic",
+      "name": "intergenic locus (GWAS Catalog label)",
+      "risk_allele": "C",
+      "impact": "Higher odds of type 2 diabetes association (C)",
+      "description": "intergenic locus (GWAS Catalog label RPS3AP18 - TMEM154): the C allele is associated with higher odds of type 2 diabetes in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "metabolic"
+      ]
     }
   ]
 }

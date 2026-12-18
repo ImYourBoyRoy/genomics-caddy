@@ -111,8 +111,23 @@ source file afterward when you need mapped genomic positions.
 
 ## Import
 
-Supported inputs: AncestryDNA and 23andMe style `.txt`, `.csv`, `.tsv`, and
-ZIP. A clean local check starts the import automatically. Skipped rows,
+Supported inputs are raw DNA files from any source that uses one of these layouts:
+
+| Input | Layout the importer recognises | Notes |
+| --- | --- | --- |
+| AncestryDNA-style array export | `.txt`, `.csv` or `.tsv` with five columns: rsid, chromosome, position, allele1, allele2 | A file with five or more columns and no header is read this way |
+| 23andMe-style array export | Four columns: rsid, chromosome, position, genotype (`call` is also accepted) | Living DNA files use this layout |
+| MyHeritage / FamilyTreeDNA | Four columns with a `RESULT` genotype column, usually quoted CSV | Shown under its own vendor name |
+| ZIP | A `.zip` holding one of the array files above (up to 32 entries, 250 MB uncompressed) | A VCF inside a ZIP is not read; extract it first |
+| Sequencing VCF | `.vcf`, `.vcf.gz` or `.vcf.bgz`, exome or whole genome, GRCh37 or GRCh38 | First sample only; see the VCF notes in the main README. Curated markers need an rsID in the ID column |
+
+The importer identifies a file by its layout, not by who produced it, so an export from another
+service in the same layout is read the same way and may be shown under the nearest vendor's name
+(Living DNA files, for example, appear as 23andMe). Compressed text (`.txt.gz`), BAM, CRAM and FASTQ
+are not read. Genotypes may use `A C G T`, `N`, `I`/`D` (kept, but not matched to curated indel
+alleles) and `-`, `--` or `00` for no-calls.
+
+A clean local check starts the import automatically. Skipped rows,
 warnings, an unrecognized format/build, or an existing profile name pause for
 review; replacing an existing profile always needs explicit confirmation.
 

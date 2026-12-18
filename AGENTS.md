@@ -8,6 +8,13 @@ Human and agent operator docs: root `README.md` (download and first launch), `do
 `ARCHITECTURE.md` (file map). Durable shared backlog lives in `TASKS.md`; local
 session notes live in `MEMORY.md` and must stay untracked.
 
+Product goal (user, 2026-12-17): take raw DNA data from any source, not only AncestryDNA and
+23andMe (the importer reads array layouts and sequencing VCFs), and turn it into viable,
+honestly labelled findings that serve both biohacker exploration and disease awareness and
+lifestyle support. Evidence tiers carry that split: A and B are replicated findings, C is a
+visible low-confidence hypothesis, D is research mode. Move a row to the band its records
+support instead of deleting it, and never present weak evidence in a stronger band.
+
 Raw DNA fixtures and local app data are private; do not print genotype values,
 copy them into logs, or commit secrets.
 

@@ -6,9 +6,11 @@
 
 <p align="center">
   <strong>Local-first desktop DNA explorer.</strong><br>
-  Import AncestryDNA or 23andMe SNP files, read Simple-first trait and
-  pharmacogenomics reports on this machine, and optionally use local Ollama,
-  your ChatGPT plan, or the built-in MCP server. Nothing is uploaded to us.
+  Import raw DNA data (consumer array exports from AncestryDNA, 23andMe, MyHeritage,
+  FamilyTreeDNA, Living DNA and other files in the same layouts, or a sequencing VCF),
+  read Simple-first trait, health-context and pharmacogenomics reports on this machine
+  for lifestyle, disease awareness and self-experimentation, and optionally use local
+  Ollama, your ChatGPT plan, or the built-in MCP server. Nothing is uploaded to us.
 </p>
 
 <p align="center">
@@ -219,7 +221,7 @@ read from each seller's own page where it would load. Confirm before buying.
 
 Notes that affect accuracy:
 
-- This app reads **VCF** (`.vcf`, `.vcf.gz`). It cannot read raw reads (FASTQ, BAM) or **CRAM**, which
+- This app reads **VCF** (`.vcf`, `.vcf.gz`, `.vcf.bgz`; extract a VCF from a ZIP first). It cannot read raw reads (FASTQ, BAM) or **CRAM**, which
   some sellers supply instead (MyHeritage whole-genome kits supply a CRAM); a VCF comes from a
   variant caller.
 - A variants-only VCF lists differences from the reference, so it cannot tell "reference" from "not

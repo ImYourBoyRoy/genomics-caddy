@@ -26,8 +26,34 @@
   border-left-color: var(--accent-primary, var(--status-info-text, currentColor));
 }
 
+.catalog-strip[data-tone='busy'] {
+  border-color: var(--status-accent-border);
+  border-left-color: var(--accent);
+  background: var(--surface-card);
+}
+
 .catalog-strip-dot {
   display: none;
+}
+
+/* While something runs, the dot pulses so the strip never looks frozen. */
+.catalog-strip[data-tone='busy'] .catalog-strip-dot {
+  display: block;
+  flex: 0 0 auto;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--accent);
+  animation: gc-pulse-dot 1.2s ease-in-out infinite;
+}
+
+.catalog-strip-track {
+  flex-basis: 100%;
+  min-width: 0;
+}
+
+.catalog-strip-track .progress-track {
+  margin-top: 0.25rem;
 }
 
 .catalog-strip-copy {
@@ -79,6 +105,12 @@
 .catalog-strip-dismiss:focus-visible {
   border-color: var(--border-strong);
   color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog-strip[data-tone='busy'] .catalog-strip-dot {
+    animation: none;
+  }
 }
 
 @media (max-width: 700px) {

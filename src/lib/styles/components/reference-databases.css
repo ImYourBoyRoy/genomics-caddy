@@ -1,0 +1,415 @@
+/* ./src/lib/styles/components/reference-databases.css
+ * Sidebar "Reference databases": the summary block, the per-database rows, state chips, live progress and inline errors.
+ * Semantic status tokens only (no hard-coded colours) so every theme stays readable. State is always written in words
+ * (the chip text); colour and the dot only reinforce it.
+ */
+
+.refdb-panel {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 0.7rem 0.75rem;
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  border-radius: 0.7rem;
+  background: var(--surface-card);
+  scroll-margin-top: 0.5rem;
+}
+
+.refdb-panel:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.refdb-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.5rem;
+}
+
+.refdb-headline {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.refdb-headline[data-tone='ok'] {
+  color: var(--status-success-text);
+}
+
+.refdb-headline[data-tone='attention'] {
+  color: var(--status-warning-text);
+}
+
+.refdb-headline[data-tone='update'] {
+  color: var(--status-info-text);
+}
+
+.refdb-headline[data-tone='busy'] {
+  color: var(--status-accent-text);
+}
+
+.refdb-segments {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.refdb-segment {
+  flex: 1 1 0;
+  height: 0.3rem;
+  border-radius: 999px;
+  background: var(--control-group-bg);
+}
+
+.refdb-segment[data-tone='ok'] {
+  background: var(--status-success-text);
+}
+
+.refdb-segment[data-tone='update'] {
+  background: var(--status-info-text);
+}
+
+.refdb-segment[data-tone='attention'] {
+  background: var(--status-warning-text);
+}
+
+.refdb-segment[data-tone='busy'] {
+  background: var(--status-accent-text);
+  animation: gc-pulse-dot 1.4s ease-in-out infinite;
+}
+
+.refdb-runline {
+  margin: 0;
+  color: var(--status-accent-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.refdb-privacy,
+.refdb-auto {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.refdb-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.refdb-bulk .btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 2.35rem;
+  white-space: normal;
+}
+
+.refdb-lock,
+.refdb-notice {
+  margin: 0;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--status-info-border);
+  border-radius: 0.45rem;
+  background: var(--status-info-bg);
+  color: var(--status-info-text);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.refdb-toggle,
+.refdb-link {
+  justify-self: start;
+  padding: 0.15rem 0;
+  border: 0;
+  background: none;
+  color: var(--status-info-text);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.refdb-link {
+  display: inline;
+  text-decoration: underline;
+}
+
+.refdb-toggle:focus-visible,
+.refdb-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+.refdb-toggle-caret {
+  display: inline-block;
+  width: 0.9rem;
+}
+
+.refdb-list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---- one database ---- */
+
+.refdb-row {
+  display: grid;
+  gap: 0.28rem;
+  min-width: 0;
+  padding: 0.55rem 0.6rem;
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  border-radius: 0.55rem;
+  background: var(--surface-control);
+}
+
+.refdb-row[data-tone='attention'] {
+  border-color: var(--status-warning-border);
+  background: var(--status-warning-bg);
+}
+
+.refdb-row[data-tone='update'] {
+  border-color: var(--status-info-border);
+}
+
+.refdb-row[data-tone='busy'] {
+  border-color: var(--status-accent-border);
+}
+
+.refdb-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.25rem 0.5rem;
+  min-width: 0;
+}
+
+.refdb-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.4rem;
+  min-width: 0;
+  flex: 1 1 8rem;
+}
+
+.refdb-name {
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.refdb-tech {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  overflow-wrap: anywhere;
+}
+
+.refdb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex: 0 0 auto;
+  padding: 0.08rem 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.refdb-chip-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.refdb-chip[data-tone='ok'] {
+  border-color: var(--status-success-border);
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+}
+
+.refdb-chip[data-tone='update'] {
+  border-color: var(--status-info-border);
+  background: var(--status-info-bg);
+  color: var(--status-info-text);
+}
+
+.refdb-chip[data-tone='attention'] {
+  border-color: var(--status-warning-border);
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
+}
+
+.refdb-chip[data-tone='busy'] {
+  border-color: var(--status-accent-border);
+  background: var(--status-accent-bg);
+  color: var(--status-accent-text);
+}
+
+.refdb-chip[data-tone='busy'] .refdb-chip-dot {
+  animation: gc-pulse-dot 1.2s ease-in-out infinite;
+}
+
+.refdb-plain {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.refdb-meta,
+.refdb-note {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.refdb-meta-quiet,
+.refdb-note {
+  color: var(--text-secondary);
+}
+
+/* ---- live progress ---- */
+
+.refdb-progress {
+  display: grid;
+  gap: 0.18rem;
+  min-width: 0;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--status-accent-border);
+  border-radius: 0.5rem;
+  background: var(--surface-inset);
+}
+
+.refdb-progress .progress-track {
+  margin-top: 0.1rem;
+}
+
+.refdb-progress-file {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  overflow-wrap: anywhere;
+}
+
+.refdb-progress-line,
+.refdb-progress-sub {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-width: 0;
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.refdb-progress-sub {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+}
+
+.refdb-percent {
+  flex: 0 0 auto;
+  font-weight: 700;
+}
+
+/* ---- error ---- */
+
+.refdb-error {
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--status-danger-border);
+  border-radius: 0.5rem;
+  background: var(--status-danger-bg);
+  color: var(--status-danger-strong-text);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.refdb-error p {
+  margin: 0;
+}
+
+.refdb-error-details summary {
+  margin-top: 0.2rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.refdb-error-details pre {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---- actions ---- */
+
+.refdb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.refdb-actions .btn {
+  min-height: 2.1rem;
+}
+
+.refdb-delete {
+  margin-left: auto;
+  min-height: 2.1rem;
+  padding: 0 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.refdb-delete:hover:not(:disabled),
+.refdb-delete:focus-visible {
+  border-color: var(--status-danger-border);
+  background: var(--status-danger-bg);
+  color: var(--status-danger-strong-text);
+}
+
+.refdb-delete:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.refdb-delete:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .refdb-segment[data-tone='busy'],
+  .refdb-chip[data-tone='busy'] .refdb-chip-dot {
+    animation: none;
+  }
+}

@@ -20,6 +20,8 @@ import { onMount, onDestroy, untrack } from 'svelte';
     getGnomadReadiness,
     downloadGnomadIndexes,
     refreshGnomadFrequencyCache,
+    deleteOfflineDatabase,
+    removeOfflineDownload,
   } from '../../api/tauri';
   import type { ReferenceStatusDetails } from '../../api/tauri';
   import type { GnomadReadinessStatus } from '../../types/research';
@@ -40,10 +42,37 @@ import { onMount, onDestroy, untrack } from 'svelte';
   import ProgressTrack from './ProgressTrack.svelte';
   import SettingsDialog, { type SettingsSection } from '../settings/SettingsDialog.svelte';
   import DataStatusCard from './DataStatusCard.svelte';
+  import ReferenceDatabasesPanel from './ReferenceDatabasesPanel.svelte';
+  import ReferenceActivityBar from './ReferenceActivityBar.svelte';
+  import {
+    REFERENCE_DATABASES,
+    deleteConfirmation,
+    deriveDatabaseRow,
+    explainSyncError,
+    indexAssets,
+    missingAssetIds,
+    summarizeDatabases,
+    type ActionLock,
+    type AssetLive,
+    type DatabaseRowView,
+    type ErrorText,
+    type RowAction,
+  } from './referenceDatabases';
+  import {
+    buildActivity,
+    completeAsset,
+    noteActiveAsset,
+    startPlan,
+    type ActivityPlan,
+    type FinishingPhase,
+    type PlanKind,
+    type ReferenceActivity,
+  } from './referenceActivity';
+  import { dialogStore } from '../../utils/dialogState.svelte';
   import { packUpdateStore } from '../../utils/packUpdateState.svelte';
   import { classifyUpdateError, type ClassifiedUpdateError } from '../../utils/updateErrors';
   import { appUpdateState } from '../../utils/appUpdateState';
-  import { formatTransferEta, updateDownloadProgress, type DownloadProgressSample } from '../../utils/offlineDownloadProgress';
+  import { formatTransferEta, formatTransferSize, updateDownloadProgress, type DownloadProgressSample } from '../../utils/offlineDownloadProgress';
   import {
     emptyResourceSync,
     reduceResourceSync,
@@ -69,6 +98,8 @@ import { onMount, onDestroy, untrack } from 'svelte';
       • Error callout when a download fails.
       • Accurate file sizes from manifest display_size field.
   - Mount GenomeImportPanel and SampleList components.
+  - Own the sidebar "Reference databases" section (download, update, delete, retry per database), its live progress,
+    and the sticky activity strip, all derived from the same state the Settings panel uses.
   */
 
   interface Props {
@@ -89,8 +120,14 @@ import { onMount, onDestroy, untrack } from 'svelte';
     sweepRunning?: boolean;
     onReady?: (api: {
       syncAllMissing: () => Promise<void>;
+      /** Same download as the sidebar button: progress shows in the sidebar and report strip, no full-screen overlay. */
+      syncAllMissingInline: () => void;
+      /** Bring the databases list into view; opens Settings instead when the sidebar is hidden. */
+      showDatabases: () => void;
       openSettings: (section?: SettingsSection) => void;
     }) => void;
+    /** Real reference-data activity for the report-page strip, whichever button started it. */
+    onActivityChange?: (activity: ReferenceActivity) => void;
     onOfflineStatusChange?: (status: OfflineUpdateCheck | null, fresh: boolean) => void;
     onDownloadChain: () => void;
     onBrowseFile: () => void;
@@ -127,6 +164,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
     sweepRunning = false,
     onReady,
     onOfflineStatusChange,
+    onActivityChange,
     onDownloadChain,
     onBrowseFile,
     onImportGenome,
@@ -181,6 +219,42 @@ import { onMount, onDestroy, untrack } from 'svelte';
   let lastSuccessfulUpdateAt = $state<number | null>(null);
   let resourceSyncOverlayActive = false;
   let resourceSyncTelemetry: ResourceSyncTelemetry = emptyResourceSync();
+  /** Files the current run set out to handle; drives "Downloading 2 of 6" and the per-row "Waiting" state. */
+  let activityPlan = $state<ActivityPlan | null>(null);
+  /** Backend imports run one at a time, so a new importing file means the previous one finished. */
+  let lastImportAssetId: string | null = null;
+  /** Files installed by the run that just ended, shown as ready until the refreshed inventory arrives. */
+  let recentlyFinished = $state<string[]>([]);
+  let deletingDatabaseId = $state<string | null>(null);
+  let databaseNotice = $state('');
+  let databaseListOpen = $state(false);
+  let importPanelChoice = $state<boolean | null>(null);
+  let databasesSection = $state<HTMLElement | null>(null);
+
+  function beginPlan(kind: PlanKind, assetIds: readonly string[]): void {
+    lastImportAssetId = null;
+    recentlyFinished = [];
+    activityPlan = startPlan(kind, assetIds);
+  }
+
+  function endPlan(): void {
+    lastImportAssetId = null;
+    if (activityPlan) recentlyFinished = [...activityPlan.completed];
+    activityPlan = null;
+  }
+
+  function markPlanAssetDone(assetId: string | null): void {
+    if (assetId) activityPlan = completeAsset(activityPlan, assetId);
+  }
+
+  /** A file started importing: whichever file imported before it is done. */
+  function trackImportingAsset(assetId: string): void {
+    if (activityPlan) {
+      const next = noteActiveAsset(activityPlan, lastImportAssetId, assetId);
+      if (next !== activityPlan) activityPlan = next;
+    }
+    lastImportAssetId = assetId;
+  }
 
   /** Fold one backend event into the overlay's structured telemetry. */
   function pushResourceSyncEvent(event: ResourceSyncEvent): void {
@@ -384,6 +458,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
       const status = await checkOfflineDataUpdates();
       if (generation !== statusRefreshGeneration) return 'stale';
       offlineStatus = status;
+      recentlyFinished = [];
       offlineCheckError = null;
       // Updates found by the sources that answered stay visible even when another source could not be reached.
       offlineStatusFresh = hasTrustworthyUpdateFlags(status);
@@ -435,6 +510,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
       const status = await checkOfflineDataUpdates();
       if (generation !== statusRefreshGeneration) return 'stale';
       offlineStatus = status;
+      recentlyFinished = [];
       offlineCheckError = null;
       // Updates found by the sources that answered stay visible even when another source could not be reached.
       offlineStatusFresh = hasTrustworthyUpdateFlags(status);
@@ -488,11 +564,18 @@ import { onMount, onDestroy, untrack } from 'svelte';
   }
 
   async function runSyncAllMissing(options: { showOverlay?: boolean } = {}): Promise<void> {
-    if (syncingAll || Object.values(syncingAsset).some(Boolean)) return;
+    if (syncingAll || Object.values(syncingAsset).some(Boolean)) {
+      // Never ignore a press silently: say what is already running and where its progress is.
+      databaseNotice = 'A download is already running. Its progress is shown here.';
+      showDatabases();
+      return;
+    }
     const showOverlay = options.showOverlay === true;
     let failureMessage: string | null = null;
     let failureRetry: UpdateRetryTarget | null = null;
     syncingAll = true;
+    databaseNotice = '';
+    beginPlan('download', missingAssetIds(offlineStatus));
     resourceSyncOverlayActive = showOverlay;
     resourceSyncTelemetry = emptyResourceSync();
     if (showOverlay) {
@@ -553,6 +636,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
       setUpdateState('error', failureMessage, failureRetry);
     } finally {
       syncingAll = false;
+      endPlan();
       if (resourceSyncOverlayActive) {
         resourceSyncOverlayActive = false;
         onResourceSyncStateChange?.({ active: false, message: '', telemetry: null });
@@ -582,6 +666,8 @@ import { onMount, onDestroy, untrack } from 'svelte';
 
     onReady?.({
       syncAllMissing: startSyncAllMissing,
+      syncAllMissingInline: () => handleSyncAllMissing(),
+      showDatabases,
       openSettings: (section?: SettingsSection) => {
         if (section) settingsSection = section;
         settingsOpen = true;
@@ -643,6 +729,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
           const { [asset_id]: _, ...rest } = downloadProgress;
           downloadProgress = rest;
         }
+        trackImportingAsset(asset_id);
         if (syncingAll || updatingAllOutdated) {
           bulkActiveAssetId = asset_id;
           if (payload.message) {
@@ -677,6 +764,10 @@ import { onMount, onDestroy, untrack } from 'svelte';
         ...syncPhase,
         [asset_id]: { phase, step, total_steps, message },
       };
+      if (phase === 'import' && state === 'running') trackImportingAsset(asset_id);
+      // A tier boundary or a skipped file closes the file that was importing or not needed.
+      if (phase === 'skip') markPlanAssetDone(asset_id);
+      else if (asset_id === '__bulk__' && typeof tier === 'number') markPlanAssetDone(lastImportAssetId);
       if (syncingAll || updatingAllOutdated) {
         bulkSyncMessage = message;
         if (asset_id !== '__bulk__' && phase !== 'skip') {
@@ -738,6 +829,9 @@ import { onMount, onDestroy, untrack } from 'svelte';
     let failureRetry: UpdateRetryTarget | null = null;
     let finalStatus: StatusRefreshResult = 'ready';
     syncingAsset = { ...syncingAsset, [assetId]: true };
+    databaseNotice = '';
+    const ownsPlan = activityPlan === null;
+    if (ownsPlan) beginPlan('download', [assetId]);
     clearAssetProgress(assetId);
     const { [assetId]: _e, ...restErrors } = syncErrors;
     syncErrors = restErrors;
@@ -789,6 +883,8 @@ import { onMount, onDestroy, untrack } from 'svelte';
       // Clear busy state FIRST so other Download buttons unlock immediately.
       syncingAsset = { ...syncingAsset, [assetId]: false };
       clearAssetProgress(assetId);
+      markPlanAssetDone(assetId);
+      if (ownsPlan) endPlan();
       // Await the authoritative refresh for both single and bulk updates. This
       // keeps the visible badge and per-asset buttons synchronized with the
       // final backend status before the update flow completes.
@@ -985,6 +1081,8 @@ import { onMount, onDestroy, untrack } from 'svelte';
     const items = listOfflineUpdates(offlineStatusFresh ? offlineStatus : null);
     if (items.length === 0) return;
     updatingAllOutdated = true;
+    databaseNotice = '';
+    beginPlan('update', items.map((item) => item.asset_id));
     let failed = false;
     try {
       for (const item of items) {
@@ -992,6 +1090,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
       }
     } finally {
       updatingAllOutdated = false;
+      endPlan();
       await refreshStatusInBackground();
       if (failed) setUpdateState('error', 'Some resource updates failed. Review the error details and retry.', { kind: 'outdated' });
     }
@@ -1108,6 +1207,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
 
   async function runAutoMaintenance(download: string[], update: string[]): Promise<void> {
     autoRunning = true;
+    beginPlan(download.length > 0 ? 'download' : 'update', [...download, ...update]);
     let failed = false;
     let anySucceeded = false;
     try {
@@ -1118,6 +1218,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
       }
     } finally {
       autoRunning = false;
+      endPlan();
       await refreshStatusInBackground();
       if (anySucceeded) await onResourcesUpdated?.();
       autoFailures = failed ? autoFailures + 1 : 0;
@@ -1165,6 +1266,194 @@ import { onMount, onDestroy, untrack } from 'svelte';
     }
   }
 
+
+  // ---- Sidebar "Reference databases" section: one row per database, derived from the state above -------------
+  const assetsById = $derived(indexAssets(offlineStatus));
+
+  function planQueued(assetId: string): boolean {
+    if (!activityPlan || !(syncingAll || updatingAllOutdated || autoRunning)) return false;
+    return activityPlan.assetIds.includes(assetId) && !activityPlan.completed.includes(assetId);
+  }
+
+  function liveFor(assetId: string, bulkError: ErrorText | null): AssetLive {
+    const asset = assetsById[assetId];
+    const imp = importProgress[assetId];
+    const finishedInRun = (activityPlan?.completed ?? recentlyFinished).includes(assetId) && !syncingAsset[assetId];
+    const syncing = !finishedInRun && assetIsShowingProgress(assetId);
+    const raw = syncErrors[assetId];
+    const finished = finishedInRun && !raw;
+    const stillMissing = asset ? !asset.local_present || asset.row_count <= 0 : false;
+    return {
+      syncing,
+      queued: !syncing && !finishedInRun && planQueued(assetId),
+      finished,
+      phase: syncPhase[assetId]?.phase ?? null,
+      download: downloadProgress[assetId] ?? null,
+      indexing: imp
+        ? {
+            percent: imp.percent,
+            rowsProcessed: imp.rows_processed,
+            rowsPerSecond: imp.rows_per_second,
+            etaSeconds: imp.eta_seconds,
+            message: imp.message,
+          }
+        : null,
+      error: raw ? explainSyncError(raw) : stillMissing ? bulkError : null,
+    };
+  }
+
+  const assetLive = $derived.by(() => {
+    const bulkRaw = syncErrors.__all__;
+    const bulkError = bulkRaw && !syncingAll ? explainSyncError(bulkRaw) : null;
+    const out: Record<string, AssetLive> = {};
+    for (const db of REFERENCE_DATABASES) for (const id of db.assets) out[id] = liveFor(id, bulkError);
+    return out;
+  });
+
+  let bulkBusy = $derived(syncingAll || updatingAllOutdated);
+  /** Why the row buttons are off, or null. Single downloads may overlap; a bulk run or a removal may not. */
+  const actionLock = $derived<ActionLock | null>(
+    !runtimeAvailable ? 'no_runtime'
+      : sweepRunning ? 'sweep'
+      : !offlineStatus ? 'status_unknown'
+      : isCheckingStatus ? 'checking'
+      : bulkBusy || deletingDatabaseId !== null ? 'busy'
+      : null,
+  );
+  const deleteLock = $derived<ActionLock | null>(actionLock ?? (importingAny || autoRunning ? 'busy' : null));
+
+  const databaseRows = $derived<DatabaseRowView[]>(
+    REFERENCE_DATABASES.map((def) => deriveDatabaseRow({
+      def,
+      assets: assetsById,
+      live: assetLive,
+      statusFresh: offlineStatusFresh,
+      deleting: deletingDatabaseId === def.id,
+      lock: actionLock,
+      deleteLock,
+    })),
+  );
+  const databaseSummary = $derived(summarizeDatabases(databaseRows));
+  const missingDownloadCount = $derived(missingAssetIds(offlineStatus).length);
+  const finishingPhase = $derived<FinishingPhase>(
+    updatePhase === 'validating' || updatePhase === 'installed' || updatePhase === 'reloading' ? updatePhase : null,
+  );
+  const referenceActivity = $derived<ReferenceActivity>(buildActivity({
+    rows: databaseRows,
+    plan: activityPlan,
+    deleting: deletingDatabaseId ? (REFERENCE_DATABASES.find((db) => db.id === deletingDatabaseId)?.label ?? 'database') : null,
+    finishing: finishingPhase,
+  }));
+
+  // Tell the report page what is really happening, whichever button started it.
+  $effect(() => {
+    onActivityChange?.(referenceActivity);
+  });
+
+  // Open the list when a run starts so the first thing a person sees is progress (not for quiet automatic upkeep).
+  let activityWasTransferring = false;
+  $effect(() => {
+    const transferring = referenceActivity.active && (referenceActivity.kind === 'download' || referenceActivity.kind === 'update' || referenceActivity.kind === 'indexing');
+    if (transferring && !activityWasTransferring && !untrack(() => autoRunning)) databaseListOpen = true;
+    activityWasTransferring = transferring;
+  });
+
+  function showDatabases(): void {
+    const section = databasesSection ?? document.getElementById('reference-databases');
+    const box = section?.getBoundingClientRect();
+    // Hidden sidebar (focus mode) or a closed narrow-screen drawer: Settings is the next best place.
+    if (!section || !box || box.width === 0 || box.right <= 0 || box.left >= window.innerWidth) {
+      openSettingsAt('data');
+      return;
+    }
+    databaseListOpen = true;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+    section.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    section.focus({ preventScroll: true });
+  }
+
+  async function runDatabaseAssets(kind: PlanKind, assetIds: string[], force: boolean): Promise<void> {
+    if (assetIds.length === 0) return;
+    if (bulkBusy || deletingDatabaseId !== null) {
+      databaseNotice = 'Another download or removal is running. Try again when it finishes.';
+      return;
+    }
+    // Another run (for example automatic upkeep) may own the list; then these files just run beside it.
+    const ownsPlan = activityPlan === null;
+    if (ownsPlan) beginPlan(kind, assetIds);
+    let failed = false;
+    try {
+      for (const id of assetIds) {
+        if (!await handleSyncAsset(id, force, false)) failed = true;
+      }
+    } finally {
+      if (ownsPlan) endPlan();
+      await refreshStatusInBackground();
+      if (failed) {
+        setUpdateState(
+          'error',
+          'Some downloads did not finish. Review the details and try again.',
+          kind === 'update' ? { kind: 'outdated' } : { kind: 'missing' },
+        );
+      }
+    }
+  }
+
+  function confirmDeleteDatabase(row: DatabaseRowView): void {
+    const def = REFERENCE_DATABASES.find((db) => db.id === row.id);
+    if (!def) return;
+    const bytes = def.assets.reduce((sum, id) => sum + (assetsById[id]?.local_present ? assetsById[id]?.local_bytes ?? 0 : 0), 0);
+    dialogStore.confirm(
+      deleteConfirmation(row, bytes),
+      () => runDeleteDatabase(def.id, def.assets, row.label),
+      `Delete ${row.label}`,
+    );
+  }
+
+  async function runDeleteDatabase(databaseId: string, assetIds: readonly string[], label: string): Promise<void> {
+    if (deletingDatabaseId !== null) return;
+    deletingDatabaseId = databaseId;
+    databaseNotice = '';
+    try {
+      let freed = (await deleteOfflineDatabase(databaseId)).bytes_freed;
+      for (const assetId of assetIds) {
+        if (assetsById[assetId]?.local_present) freed += (await removeOfflineDownload(assetId)).bytes_freed;
+      }
+      databaseNotice = `Removed ${label} and freed ${formatTransferSize(freed)}. Your DNA profiles and reports were not touched.`;
+      // An old failure must not stay attached to a database that was just removed on purpose.
+      const { __all__: _bulk, ...keptErrors } = syncErrors;
+      syncErrors = Object.fromEntries(Object.entries(keptErrors).filter(([id]) => !assetIds.includes(id)));
+      await afterStorageChange([...assetIds]);
+    } catch (err) {
+      databaseNotice = `Could not remove ${label}. ${explainSyncError(err).message}`;
+    } finally {
+      deletingDatabaseId = null;
+    }
+  }
+
+  function handleRowAction(rowId: string, actionId: RowAction['id']): void {
+    const row = databaseRows.find((item) => item.id === rowId);
+    const def = REFERENCE_DATABASES.find((item) => item.id === rowId);
+    if (!row || !def) return;
+    if (actionId === 'stop') {
+      void handleCancelImport();
+    } else if (actionId === 'delete') {
+      confirmDeleteDatabase(row);
+    } else if (actionId === 'update') {
+      void runDatabaseAssets('update', row.assetsToUpdate, true);
+    } else if (row.assetsToFetch.length > 0) {
+      void runDatabaseAssets('download', row.assetsToFetch, false);
+    } else if (row.assetsToUpdate.length > 0) {
+      void runDatabaseAssets('update', row.assetsToUpdate, true);
+    } else {
+      void runDatabaseAssets('download', [...def.assets], false);
+    }
+  }
+
+  function toggleImportPanel(): void {
+    importPanelChoice = !importPanelOpen;
+  }
+
   let needsAttention = $derived(updatesAvailable > 0 || missingPrimaryCount > 0);
 
   let collapsedStatusLabel = $derived.by(() => {
@@ -1176,7 +1465,11 @@ import { onMount, onDestroy, untrack } from 'svelte';
   });
 
   // Only block the same asset or bulk sync — allow parallel downloads of other DBs.
-  let bulkBusy = $derived(syncingAll || updatingAllOutdated);
+  // The add-profile form stays folded once there is a profile (so the databases are on the first screen),
+  // but opens by itself while an import runs or fails, and when there is no profile yet.
+  let importPanelOpen = $derived(
+    isImporting || isImportPreparing || importError !== '' || (importPanelChoice ?? samples.length === 0),
+  );
   let settingsOpen = $state(false);
   let settingsSection = $state<SettingsSection>('general');
   function openSettingsAt(section: SettingsSection) {
@@ -1729,22 +2022,38 @@ import { onMount, onDestroy, untrack } from 'svelte';
         {onDeleteSample}
       />
 
-      <GenomeImportPanel
-        bind:filePath
-        bind:sampleNameInput
-        {isImportPreparing}
-        {isImporting}
-        {progressPercent}
-        {progressStatus}
-        {importError}
-        {importSuccess}
-        disabled={sweepRunning}
-        {isChainDownloaded}
-        {isDownloadingChain}
-        {onBrowseFile}
-        {onImportGenome}
-        {onDownloadChain}
-      />
+      <div class="sidebar-add-profile">
+        <button
+          type="button"
+          class="sidebar-add-profile-toggle"
+          aria-expanded={importPanelOpen}
+          aria-controls="sidebar-import-panel"
+          onclick={toggleImportPanel}
+        >
+          <span class="sidebar-add-profile-caret" aria-hidden="true">{importPanelOpen ? '▾' : '▸'}</span>
+          Add a DNA profile
+        </button>
+        {#if importPanelOpen}
+          <div id="sidebar-import-panel">
+            <GenomeImportPanel
+              bind:filePath
+              bind:sampleNameInput
+              {isImportPreparing}
+              {isImporting}
+              {progressPercent}
+              {progressStatus}
+              {importError}
+              {importSuccess}
+              disabled={sweepRunning}
+              {isChainDownloaded}
+              {isDownloadingChain}
+              {onBrowseFile}
+              {onImportGenome}
+              {onDownloadChain}
+            />
+          </div>
+        {/if}
+      </div>
     {:else}
       <div class="runtime-preview-note card" role="note">
         <h3>Desktop app needed</h3>
@@ -1754,6 +2063,26 @@ import { onMount, onDestroy, untrack } from 'svelte';
   </div>
 
   {#if runtimeAvailable}
+    <ReferenceDatabasesPanel
+      bind:element={databasesSection}
+      rows={databaseRows}
+      summary={databaseSummary}
+      activity={referenceActivity}
+      missingCount={missingDownloadCount}
+      updateCount={updatesAvailable}
+      checking={isCheckingStatus}
+      lock={actionLock}
+      {autoNote}
+      notice={databaseNotice}
+      expanded={databaseListOpen}
+      onToggle={() => (databaseListOpen = !databaseListOpen)}
+      onRowAction={handleRowAction}
+      onDownloadMissing={handleSyncAllMissing}
+      onUpdateAll={handleUpdateAllOutdated}
+      onCheck={() => void loadSettingsAndStatus()}
+      onOpenSettings={() => openSettingsAt('data')}
+    />
+
     <DataStatusCard
       databaseStatus={offlineStatus}
       databasesChecking={isCheckingStatus}
@@ -1768,6 +2097,8 @@ import { onMount, onDestroy, untrack } from 'svelte';
       autoMaintain={autoEnabled}
     />
   {/if}
+
+  <ReferenceActivityBar activity={referenceActivity} onShow={showDatabases} />
 
   </div>
 

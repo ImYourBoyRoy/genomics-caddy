@@ -324,3 +324,50 @@
   border-radius: 50%;
   background: var(--warning);
 }
+
+/* The add-profile form folds away once a profile exists, so the reference databases stay on the first screen. */
+.sidebar-add-profile {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.sidebar-add-profile-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-height: 2.4rem;
+  padding: 0 0.7rem;
+  box-sizing: border-box;
+  border: 1px dashed var(--border-strong);
+  border-radius: 0.6rem;
+  background: var(--surface-control);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sidebar-add-profile-toggle:hover {
+  border-color: var(--accent-border);
+  background: var(--surface-subtle);
+}
+
+.sidebar-add-profile-toggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.sidebar-add-profile-caret {
+  display: inline-block;
+  width: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* The toggle already names the form; the card's own heading would repeat it. */
+.sidebar-add-profile .import-card > h3 {
+  display: none;
+}

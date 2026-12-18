@@ -30,6 +30,7 @@
   import Sidebar from "#lib/components/sidebar/Sidebar.svelte";
   import EmptyState from "#lib/components/common/EmptyState.svelte";
   import CatalogStatusStrip from "#lib/components/common/CatalogStatusStrip.svelte";
+  import { IDLE_ACTIVITY, type ReferenceActivity } from "#lib/components/sidebar/referenceActivity.js";
   import ImportWorkspaceState from "#lib/components/common/ImportWorkspaceState.svelte";
   import BootstrapOverlay from "#lib/components/common/bootstrap/BootstrapOverlay.svelte";
   import {
@@ -381,8 +382,12 @@ function selectTab(tab: string) {
   );
   let sidebarApi = $state<{
     syncAllMissing: () => Promise<void>;
+    syncAllMissingInline: () => void;
+    showDatabases: () => void;
     openSettings: (section?: 'general' | 'data' | 'packs') => void;
   } | null>(null);
+  // What the app is really doing with reference data (any button, or automatic upkeep); feeds the report strip.
+  let referenceActivity = $state.raw<ReferenceActivity>(IDLE_ACTIVITY);
 
   const SEX_DIALOG_TITLE = "Profile sex";
   const USE_DNA_RESULT_CHOICE = "use-dna-result";
@@ -465,6 +470,11 @@ function selectTab(tab: string) {
   function handleWelcomeDownloadDatabases() {
     // Progress is shown by the startup overlay; Settings stays closed.
     sidebarApi?.syncAllMissing();
+  }
+
+  function handleStripDownloadMissing() {
+    // The report stays visible: progress shows in this strip and in the sidebar's databases list.
+    sidebarApi?.syncAllMissingInline();
   }
 
   function handleExploreResearch(rsid: string) {
@@ -966,6 +976,9 @@ function selectTab(tab: string) {
         offlineStatusForWelcome = status;
         offlineStatusFreshForWelcome = fresh;
       }}
+      onActivityChange={(activity) => {
+        referenceActivity = activity;
+      }}
       onDownloadChain={downloadChain}
       onBrowseFile={browseFile}
       onImportGenome={importGenome}
@@ -1061,8 +1074,10 @@ function selectTab(tab: string) {
           updates={availableReferenceCatalogUpdates}
           {runtimeAvailable}
           downloading={isResourceSyncing}
-          onDownloadMissing={handleWelcomeDownloadDatabases}
+          activity={referenceActivity}
+          onDownloadMissing={handleStripDownloadMissing}
           onOpenSettings={() => sidebarApi?.openSettings('data')}
+          onShowDatabases={() => sidebarApi?.showDatabases()}
         />
         <header class="content-header">
           <div class="content-header-top">

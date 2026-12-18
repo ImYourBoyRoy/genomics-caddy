@@ -1,0 +1,402 @@
+import { describe, expect, it } from 'vitest';
+import type { OfflineAssetStatus, OfflineUpdateCheck } from '../../types/research';
+import type { DownloadProgressSample } from '../../utils/offlineDownloadProgress';
+import { REFERENCE_CATALOG_IDS } from '../../utils/primaryCatalogs';
+import {
+  LOCK_REASON,
+  REFERENCE_DATABASES,
+  allReferenceAssetIds,
+  deleteConfirmation,
+  deriveDatabaseRow,
+  explainSyncError,
+  formatShortDate,
+  formatSpeed,
+  formatTimeLeft,
+  indexAssets,
+  isCatalogCovered,
+  missingAssetIds,
+  sourceHost,
+  summarizeDatabases,
+  type AssetLive,
+  type DatabaseRowView,
+  type DeriveInput,
+} from './referenceDatabases';
+
+function asset(id: string, over: Partial<OfflineAssetStatus> = {}): OfflineAssetStatus {
+  return {
+    asset_id: id,
+    tier: 1,
+    label: id,
+    source_url: null,
+    local_present: false,
+    local_bytes: 0,
+    row_count: 0,
+    synced_at: null,
+    downloaded_at: null,
+    indexed_at: null,
+    update_available: false,
+    remote_content_length: null,
+    version_label: null,
+    remote_version_label: null,
+    last_checked_at: null,
+    previous_row_count: null,
+    previous_version_label: null,
+    source_changed_at: null,
+    message: '',
+    display_size: '',
+    ...over,
+  };
+}
+
+const READY = { local_present: true, local_bytes: 1_200_000_000, row_count: 1_234_567 };
+
+function defOf(id: string) {
+  const found = REFERENCE_DATABASES.find((db) => db.id === id);
+  if (!found) throw new Error(`no database ${id}`);
+  return found;
+}
+
+function derive(
+  id: string,
+  assets: OfflineAssetStatus[],
+  live: Record<string, AssetLive> = {},
+  over: Partial<DeriveInput> = {},
+): DatabaseRowView {
+  return deriveDatabaseRow({
+    def: defOf(id),
+    assets: Object.fromEntries(assets.map((a) => [a.asset_id, a])),
+    live,
+    statusFresh: true,
+    deleting: false,
+    lock: null,
+    deleteLock: null,
+    locale: 'en-US',
+    timeZone: 'UTC',
+    ...over,
+  });
+}
+
+function sample(over: Partial<DownloadProgressSample> = {}): DownloadProgressSample {
+  return {
+    at: 0,
+    bytesDone: 12_400_000,
+    totalBytes: 31_000_000,
+    resumedBytes: 0,
+    transferBytes: 12_400_000,
+    speedBytesPerSecond: 2_500_000,
+    speedSamples: 3,
+    percent: 40,
+    etaSeconds: 75,
+    ...over,
+  };
+}
+
+function everyAsset(over: Record<string, Partial<OfflineAssetStatus>> = {}): OfflineAssetStatus[] {
+  return allReferenceAssetIds().map((id) => asset(id, { ...READY, ...(over[id] ?? {}) }));
+}
+
+function allRows(assets: OfflineAssetStatus[], live: Record<string, AssetLive> = {}): DatabaseRowView[] {
+  return REFERENCE_DATABASES.map((db) => derive(db.id, assets, live));
+}
+
+describe('reference database catalogue', () => {
+  it('covers every reference download exactly once and uses the backend database ids', () => {
+    expect(isCatalogCovered()).toBe(true);
+    expect(allReferenceAssetIds()).toHaveLength(REFERENCE_CATALOG_IDS.length);
+    expect(new Set(allReferenceAssetIds())).toEqual(new Set(REFERENCE_CATALOG_IDS));
+    expect(REFERENCE_DATABASES.map((db) => db.id)).toEqual([
+      'clinvar', 'clinvar_submissions', 'gwas', 'clinpgx', 'clingen', 'mane', 'dbsnp',
+    ]);
+  });
+
+  it('gives every database a plain name, a technical name as support and one short plain sentence', () => {
+    for (const db of REFERENCE_DATABASES) {
+      expect(db.label).not.toBe(db.technical);
+      expect(db.plain.endsWith('.')).toBe(true);
+      expect(db.plain.length).toBeLessThanOrEqual(110);
+      expect(db.plain.split('. ').length).toBe(1);
+      expect(db.plain).not.toMatch(/\b(allele|SNP|phenotype|genotype|locus|haplotype|diplotype)\b/i);
+    }
+  });
+});
+
+describe('formatting', () => {
+  it('formats speed, and says so when it is not measured yet', () => {
+    expect(formatSpeed(null)).toBe('Measuring speed…');
+    expect(formatSpeed(0)).toBe('Measuring speed…');
+    expect(formatSpeed(2_500_000)).toBe('2.5 MB/s');
+    expect(formatSpeed(400_000)).toBe('400 kB/s');
+  });
+
+  it('formats time left in plain words and never invents one', () => {
+    expect(formatTimeLeft(null)).toBeNull();
+    expect(formatTimeLeft(-1)).toBeNull();
+    expect(formatTimeLeft(5)).toBe('a few seconds left');
+    expect(formatTimeLeft(45)).toBe('about 45 seconds left');
+    expect(formatTimeLeft(75)).toBe('about 1 min left');
+    expect(formatTimeLeft(3600)).toBe('about 1 h left');
+    expect(formatTimeLeft(5400)).toBe('about 1 h 30 min left');
+  });
+
+  it('formats dates from seconds or milliseconds and tolerates missing values', () => {
+    expect(formatShortDate(1_765_000_000, 'en-US', 'UTC')).toBe('Dec 6, 2025');
+    expect(formatShortDate(1_765_000_000_000, 'en-US', 'UTC')).toBe('Dec 6, 2025');
+    expect(formatShortDate(null)).toBe('');
+    expect(formatShortDate(0)).toBe('');
+  });
+
+  it('shows only the host of a source address', () => {
+    expect(sourceHost('https://www.ebi.ac.uk/gwas/api/x?y=1')).toBe('ebi.ac.uk');
+    expect(sourceHost('not a url')).toBe('');
+    expect(sourceHost(null)).toBe('');
+  });
+});
+
+describe('row state, size and source line', () => {
+  it('shows Not downloaded with the download size and one Download action', () => {
+    const row = derive('gwas', [asset('gwas_catalog', { remote_content_length: 31_000_000, source_url: 'https://www.ebi.ac.uk/gwas/x' })]);
+    expect(row.state).toBe('not_downloaded');
+    expect(row.chip).toBe('Not downloaded');
+    expect(row.sizeText).toBe('Download size: about 31.0 MB');
+    expect(row.metaText).toBe('Source: ebi.ac.uk');
+    expect(row.actions.map((a) => a.id)).toEqual(['download']);
+    expect(row.actions[0].enabled).toBe(true);
+    expect(row.hasLocalData).toBe(false);
+  });
+
+  it('falls back to the manifest size text, then to a plain "not known yet"', () => {
+    expect(derive('gwas', [asset('gwas_catalog', { display_size: '~1.2 GB' })]).sizeText).toBe('Download size: about 1.2 GB');
+    expect(derive('gwas', [asset('gwas_catalog')]).sizeText).toBe('Download size: not known yet');
+  });
+
+  it('shows Ready with size on disk, source, version, date and record count', () => {
+    const row = derive('gwas', [asset('gwas_catalog', {
+      ...READY,
+      source_url: 'https://www.ebi.ac.uk/gwas/x',
+      version_label: '2025-12',
+      indexed_at: 1_765_000_000,
+    })]);
+    expect(row.state).toBe('ready');
+    expect(row.chip).toBe('Ready');
+    expect(row.sizeText).toBe('1.20 GB on disk');
+    expect(row.metaText).toBe('Source: ebi.ac.uk · Version 2025-12 · Updated Dec 6, 2025 · 1,234,567 records');
+    expect(row.actions.map((a) => a.id)).toEqual(['delete']);
+  });
+
+  it('shows Update available only when the check is fresh', () => {
+    const stale = asset('gwas_catalog', { ...READY, update_available: true, remote_content_length: 1_300_000_000 });
+    const fresh = derive('gwas', [stale]);
+    expect(fresh.state).toBe('update_available');
+    expect(fresh.chip).toBe('Update available');
+    expect(fresh.sizeText).toBe('1.20 GB on disk · update about 1.30 GB');
+    expect(fresh.assetsToUpdate).toEqual(['gwas_catalog']);
+    expect(fresh.actions.map((a) => a.id)).toEqual(['update', 'delete']);
+    const notFresh = derive('gwas', [stale], {}, { statusFresh: false });
+    expect(notFresh.state).toBe('ready');
+    expect(notFresh.assetsToUpdate).toEqual([]);
+  });
+
+  it('flags a file that is on disk but not indexed, with an Index now action', () => {
+    const row = derive('gwas', [asset('gwas_catalog', { local_present: true, local_bytes: 500_000_000, row_count: 0 })]);
+    expect(row.state).toBe('needs_attention');
+    expect(row.chip).toBe('Needs attention');
+    expect(row.note).toContain('not sorted yet');
+    expect(row.assetsToFetch).toEqual(['gwas_catalog']);
+    expect(row.actions.map((a) => a.id)).toEqual(['index', 'delete']);
+  });
+
+  it('marks a database with one of two files missing as partly downloaded', () => {
+    const row = derive('clinpgx', [
+      asset('pharmgkb_clinical_variants', READY),
+      asset('pharmgkb_genes', { remote_content_length: 20_000_000 }),
+    ]);
+    expect(row.state).toBe('partial');
+    expect(row.chip).toBe('Partly downloaded');
+    expect(row.note).toBe('One file is still missing.');
+    expect(row.assetsToFetch).toEqual(['pharmgkb_genes']);
+    expect(row.actions.map((a) => a.id)).toEqual(['download', 'delete']);
+    expect(row.actions[0].label).toBe('Finish download');
+    expect(row.fileCount).toBe(2);
+  });
+
+  it('says it is checking before the status has arrived', () => {
+    const row = derive('gwas', []);
+    expect(row.state).toBe('checking');
+    expect(row.sizeText).toBe('');
+    expect(row.actions).toEqual([]);
+  });
+
+  it('shows a file that finished earlier in the run as ready before the saved inventory refreshes', () => {
+    const row = derive('gwas', [asset('gwas_catalog')], { gwas_catalog: { finished: true } });
+    expect(row.state).toBe('ready');
+    expect(row.sizeText).toBe('Just installed. Sizes show up in a moment.');
+    expect(row.actions).toEqual([]);
+  });
+
+  it('lets removal win over every other state', () => {
+    const row = derive('gwas', [asset('gwas_catalog', READY)], {}, { deleting: true });
+    expect(row.state).toBe('deleting');
+    expect(row.progress?.stage).toBe('removing');
+    expect(row.progress?.secondary).toContain('not touched');
+  });
+});
+
+describe('live progress', () => {
+  it('shows bytes, percent, speed and time left for a measured download', () => {
+    const row = derive('gwas', [asset('gwas_catalog')], { gwas_catalog: { syncing: true, download: sample() } });
+    expect(row.state).toBe('downloading');
+    expect(row.chip).toBe('Downloading');
+    expect(row.progress).toMatchObject({
+      stage: 'download',
+      percent: 40,
+      primary: '12.4 MB of 31.0 MB',
+      secondary: '2.5 MB/s · about 1 min left',
+    });
+    expect(row.actions).toEqual([]);
+  });
+
+  it('shows a calm connecting state before the first byte instead of looking frozen', () => {
+    const row = derive('gwas', [asset('gwas_catalog')], { gwas_catalog: { syncing: true, phase: 'download' } });
+    expect(row.state).toBe('downloading');
+    expect(row.progress).toMatchObject({ stage: 'waiting', percent: null, primary: 'Connecting to the source…' });
+  });
+
+  it('never fabricates a percentage or time left when the total size is unknown', () => {
+    const row = derive('gwas', [asset('gwas_catalog')], {
+      gwas_catalog: { syncing: true, download: sample({ bytesDone: 5_000_000, totalBytes: 0, percent: -1, etaSeconds: null, speedBytesPerSecond: null }) },
+    });
+    expect(row.progress?.percent).toBeNull();
+    expect(row.progress?.primary).toBe('5.0 MB received');
+    expect(row.progress?.secondary).toBe('Measuring speed… · total size not reported');
+  });
+
+  it('says the file is being checked once every byte has arrived', () => {
+    const row = derive('gwas', [asset('gwas_catalog')], {
+      gwas_catalog: { syncing: true, download: sample({ bytesDone: 31_000_000, percent: 99, etaSeconds: null }) },
+    });
+    expect(row.progress?.secondary).toBe('Download finished. Checking the file…');
+  });
+
+  it('treats 0% with no rows processed as not measured, and offers Stop while indexing', () => {
+    const waiting = derive('gwas', [asset('gwas_catalog', READY)], {
+      gwas_catalog: { syncing: true, indexing: { percent: 0, rowsProcessed: 0 } },
+    });
+    expect(waiting.state).toBe('indexing');
+    expect(waiting.progress).toMatchObject({ stage: 'indexing', percent: null, primary: 'Getting ready to sort the file…' });
+    expect(waiting.actions.map((a) => a.id)).toEqual(['stop']);
+    expect(waiting.actions[0].enabled).toBe(true);
+
+    const running = derive('gwas', [asset('gwas_catalog', READY)], {
+      gwas_catalog: { syncing: true, indexing: { percent: 42, rowsProcessed: 1_500_000, etaSeconds: 130 } },
+    });
+    expect(running.progress).toMatchObject({ percent: 42, primary: '1,500,000 records sorted', secondary: 'about 2 min left' });
+  });
+
+  it('prefers indexing over downloading and names the file of a multi-file database', () => {
+    const row = derive(
+      'clinpgx',
+      [asset('pharmgkb_clinical_variants', { ...READY, label: 'PharmGKB clinical variants' }), asset('pharmgkb_genes', { label: 'PharmGKB genes' })],
+      {
+        pharmgkb_genes: { syncing: true, download: sample() },
+        pharmgkb_clinical_variants: { syncing: true, indexing: { percent: 10, rowsProcessed: 5 } },
+      },
+    );
+    expect(row.progress?.stage).toBe('indexing');
+    expect(row.progress?.fileLabel).toBe('PharmGKB clinical variants');
+  });
+
+  it('shows Waiting for a file that is next in the run', () => {
+    const row = derive('gwas', [asset('gwas_catalog')], { gwas_catalog: { queued: true } });
+    expect(row.state).toBe('queued');
+    expect(row.chip).toBe('Waiting');
+    expect(row.progress?.stage).toBe('queued');
+    expect(row.actions).toEqual([]);
+  });
+});
+
+describe('errors and locks', () => {
+  it('keeps a failed database visible with a plain message and Try again', () => {
+    const row = derive('gwas', [asset('gwas_catalog')], {
+      gwas_catalog: { error: explainSyncError('error sending request for url (https://example.test/file?token=abc)') },
+    });
+    expect(row.state).toBe('needs_attention');
+    expect(row.error?.message).toContain('internet connection');
+    expect(row.error?.detail).not.toContain('token=abc');
+    expect(row.actions.map((a) => a.id)).toEqual(['retry']);
+  });
+
+  it('explains common failures in plain words and says installed data keeps working', () => {
+    expect(explainSyncError('No space left on device').message).toContain('free disk space');
+    expect(explainSyncError('operation timed out').message).toContain('too long');
+    expect(explainSyncError('SHA-256 mismatch').message).toContain('did not pass its check');
+    expect(explainSyncError('import cancelled').message).toContain('stopped');
+    for (const raw of ['No space left on device', 'operation timed out', 'weird thing']) {
+      expect(explainSyncError(raw).message).toContain('still works');
+    }
+    expect(explainSyncError('weird thing').message).toContain('did not finish');
+  });
+
+  it('disables actions with a plain reason while locked, and keeps Delete on its own lock', () => {
+    const row = derive('gwas', [asset('gwas_catalog', { ...READY, update_available: true })], {}, { lock: 'checking', deleteLock: 'busy' });
+    const update = row.actions.find((a) => a.id === 'update');
+    const remove = row.actions.find((a) => a.id === 'delete');
+    expect(update).toMatchObject({ enabled: false, disabledReason: LOCK_REASON.checking });
+    expect(remove).toMatchObject({ enabled: false, disabledReason: LOCK_REASON.busy });
+    const open = derive('gwas', [asset('gwas_catalog', READY)], {}, { lock: 'busy', deleteLock: null });
+    expect(open.actions.find((a) => a.id === 'delete')?.enabled).toBe(true);
+  });
+
+  it('offers Delete only when something is on this computer', () => {
+    expect(derive('gwas', [asset('gwas_catalog')]).actions.some((a) => a.id === 'delete')).toBe(false);
+    expect(derive('gwas', [asset('gwas_catalog', READY)]).actions.some((a) => a.id === 'delete')).toBe(true);
+  });
+});
+
+describe('section summary and bulk lists', () => {
+  it('says all databases are ready, then counts what is left', () => {
+    expect(summarizeDatabases(allRows(everyAsset()))).toMatchObject({ headline: 'All 7 databases are ready', tone: 'ok', ready: 7 });
+    const withoutGwas = everyAsset({ gwas_catalog: { local_present: false, local_bytes: 0, row_count: 0 } });
+    expect(summarizeDatabases(allRows(withoutGwas))).toMatchObject({
+      headline: '6 of 7 ready · 1 to download',
+      tone: 'attention',
+      missing: 1,
+    });
+  });
+
+  it('counts updates and attention separately and reports busy rows first', () => {
+    const updates = everyAsset({ gwas_catalog: { update_available: true } });
+    expect(summarizeDatabases(allRows(updates))).toMatchObject({ headline: '7 of 7 ready · 1 to update', tone: 'update', updates: 1 });
+    const unindexed = everyAsset({ mane_select_summary: { row_count: 0 } });
+    expect(summarizeDatabases(allRows(unindexed)).headline).toBe('6 of 7 ready · 1 needs attention');
+    const busy = allRows(everyAsset(), { gwas_catalog: { syncing: true, phase: 'download' } });
+    expect(summarizeDatabases(busy)).toMatchObject({ headline: 'Working on 1 of 7', busy: 1, tone: 'busy' });
+  });
+
+  it('says it is checking while nothing is known yet', () => {
+    expect(summarizeDatabases(allRows([])).headline).toBe('Checking what is on this computer…');
+  });
+
+  it('lists the files the bulk button will fetch, in catalogue order', () => {
+    const status = {
+      checked_at: 0,
+      tiers: [{
+        tier: 0,
+        ready: true,
+        updates_available: 0,
+        assets: [asset('mane_select_summary', { local_present: true, row_count: 0 }), asset('gwas_catalog'), asset('clinvar_variant_summary', READY)],
+      }],
+    } as unknown as OfflineUpdateCheck;
+    expect(missingAssetIds(status)).toEqual(['gwas_catalog', 'mane_select_summary']);
+    expect(missingAssetIds(null)).toEqual([]);
+    expect(Object.keys(indexAssets(status)).sort()).toEqual(['clinvar_variant_summary', 'gwas_catalog', 'mane_select_summary']);
+  });
+
+  it('says what a delete removes and what it leaves alone', () => {
+    const text = deleteConfirmation({ label: 'Trait studies', technical: 'GWAS Catalog' }, 1_200_000_000);
+    expect(text).toContain('Delete Trait studies (GWAS Catalog)?');
+    expect(text).toContain('about 1.20 GB');
+    expect(text).toContain('Your DNA profiles, genotypes and reports are not touched');
+    expect(text).toContain('will not download it again on its own unless you ask');
+    expect(deleteConfirmation({ label: 'Gene map', technical: 'MANE Select' }, 0)).not.toContain('about');
+  });
+});

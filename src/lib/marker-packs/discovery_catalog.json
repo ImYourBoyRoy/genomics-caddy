@@ -10143,6 +10143,18 @@
         "allergy_atopy_mast_cell",
         "respiratory_airway"
       ]
+    },
+    {
+      "rsid": "rs35444",
+      "gene": "TBX3-AS1 region",
+      "category": "cardiovascular",
+      "name": "intronic lncRNA locus (GWAS Catalog label TBX3-AS1)",
+      "risk_allele": "A",
+      "impact": "Higher systolic blood pressure association (A)",
+      "description": "intronic lncRNA locus (GWAS Catalog label TBX3-AS1): the A allele is associated with higher systolic blood pressure in replicated genome-wide association studies. This is a population-level association, not a personal risk estimate or diagnosis.",
+      "categories": [
+        "cardiovascular"
+      ]
     }
   ]
 }

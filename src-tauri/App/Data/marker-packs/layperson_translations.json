@@ -4446,6 +4446,17 @@
       "direction": "risk",
       "evidenceLabel": "Research context",
       "reviewAction": "Use allergy testing arranged by a clinician, not this variant, to investigate symptoms."
+    },
+    {
+      "rsid": "rs35444",
+      "simpleImpact": "TBX3-AS1 region A — associated with higher systolic blood pressure",
+      "simpleMeaning": "In population studies the A allele is associated with slightly higher systolic blood pressure. The effect of one variant is small, and it does not diagnose hypertension or tell a person their measured result.",
+      "plainTitle": "TBX3-AS1 region A — slightly higher systolic blood pressure",
+      "signal": "A is associated with higher systolic blood pressure in population studies.",
+      "whyItMatters": "A small, common-variant association; measured results and clinical context matter far more than this marker.",
+      "reviewAction": "Compare this signal with repeated blood pressure measurements and health history.",
+      "evidenceLabel": "Research context",
+      "direction": "trait"
     }
   ],
   "translation_groups": [

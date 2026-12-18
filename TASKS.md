@@ -307,6 +307,12 @@ legitimate to hold, and array content must never be inferred from a file's own m
   Not provable that way: rs560887 (discordant record has no frequency, CI collapsed), rs10938397 (frequency 0.26 fits
   neither allele), rs6813195 and rs1359790 (East Asian records disagree; no East Asian allele frequency was retrieved, so whether direction really differs by
   ancestry is unchecked), rs9982601 (sample size).
+- 2026-12-17 rs35444 promoted (cardiovascular, tier B, `trait`, A raises systolic BP) after the user approved treating
+  the lone Giri 2018 record as a swapped allele label (its reported frequency 0.6147 matches A, about 0.61, not G, about
+  0.38). Live V2 re-read of all 46 records (V2 files in the scratchpad, not yet in the evidence registry; the
+  registry entry for this row is a follow-up). Gene label is the Catalog's TBX3-AS1; Ensembl VEP gives only an intron of
+  the unnamed lncRNA ENSG00000305627. Array: GSA v1-3 and OE24. Discovery 1041, cardiovascular 95. The other five
+  metabolic loci stay held (the approval covered rs35444 only).
 - 2026-12-17 importer labels: `format` and `vendor` now name a vendor only when the file's comment lines name exactly
   one (or the header is vendor-specific); otherwise "23andMe-style layout (vendor not stated)" or
   "AncestryDNA-style layout (vendor not stated)". `source_capability` reads the allow-list from `parser.rs`.

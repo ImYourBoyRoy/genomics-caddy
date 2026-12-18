@@ -5025,6 +5025,73 @@
           "notes": "Lists every association for the variant; the two records above were chosen from the 2026-12-08 release file as the independent pair (different ancestry groups, different papers)."
         }
       ]
+    },
+    {
+      "rsid": "rs35444",
+      "gene": "TBX3-AS1 region",
+      "variant_name": "intronic lncRNA locus (GWAS Catalog label TBX3-AS1)",
+      "effect_allele": "A",
+      "impact": "TBX3-AS1 region A — associated with higher systolic blood pressure",
+      "evidence_tier": "B_replicated_common_marker",
+      "interpretation": "rs35444 sits in an intron of a long non-coding RNA gene (GRCh38 12:115114632) that the GWAS Catalog labels TBX3-AS1. In genome-wide association studies of Japanese-ancestry and of European, African-ancestry and other cohorts, the A allele is associated with higher systolic blood pressure (about 0.6 mmHg per copy in the Japanese-ancestry study). One older European-ancestry record lists the allele the other way round, but its reported allele frequency matches the A allele, so it was treated as a labelling error, a judgement recorded in the project's notes. This is a common, small-effect, population-level association; it does not diagnose hypertension or predict an individual result.",
+      "do_not_claim": [
+        "a diagnosis or exclusion of hypertension",
+        "a personal blood pressure prediction from one variant"
+      ],
+      "confirm_with": [
+        "repeated blood-pressure measurements"
+      ],
+      "effect_direction": "trait",
+      "raw_dna_limitation": "Common variant with a small per-allele effect; measured values, medications, age, sex, ancestry, lifestyle and the rest of the genome usually dominate the raw genotype.",
+      "clinical_confirmation_required": false,
+      "variant_type": "snp",
+      "source_build": "GRCh38",
+      "expected_plus_alleles": [
+        "A",
+        "G"
+      ],
+      "allele_orientation_verified": true,
+      "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs35444 (chr12:115114632): [A,G], each at frequency >= 0.001 in gnomAD genomes (A 0.617 non-Finnish European, 0.618 overall) and 1000 Genomes (A 0.602 EUR); dbSNP itself was not queried; A is the curated effect allele; checked live against GWAS Catalog V2 on 2026-12-17: systolic blood pressure records state A raising (Verma 2024, Takeuchi 2018, Jee 2025) or G lowering (Keaton 2024, Teixeira 2024), with reported A frequencies 0.61 to 0.75 matching Ensembl; one record (Giri 2018, PMID 30578418) states G raising with a reported frequency of 0.6147, close to the A frequency in other records and far from the G frequency (about 0.38), so it was treated as an allele-label swap (an inference, adopted by the user on 2026-12-17); non-palindromic site (A/G), so strand is unambiguous; Ensembl VEP places it in an intron of the unnamed lncRNA gene ENSG00000305627, and the TBX3-AS1 symbol is the GWAS Catalog mapped-gene label",
+      "effect_evidence": [
+        {
+          "measure": "beta",
+          "estimate": 0.6342,
+          "contrast": "per_copy",
+          "inheritance_model": "additive",
+          "phenotype": "Systolic blood pressure (per-allele difference, GWAS Catalog unit: unit; source paper not re-read)",
+          "population": "130,777 Japanese ancestry individuals",
+          "source_pmid": "30487518",
+          "verification_status": "unverified",
+          "ci_low": 0.47,
+          "ci_high": 0.8
+        }
+      ],
+      "sources": [
+        {
+          "name": "Interethnic analyses of blood pressure loci in populations of East Asian and European descent.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30487518/",
+          "accessed": "2026-12-17",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST007703 (East Asian ancestry; 130,777 Japanese ancestry individuals): effect allele A (raising); 0.6342 [0.47-0.8] unit increase for systolic blood pressure; P 1e-13. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39024449/",
+          "accessed": "2026-12-17",
+          "evidence_type": "Peer-reviewed GWAS (record read from GWAS Catalog)",
+          "conflict_of_interest": "See the publication for disclosures.",
+          "notes": "GWAS Catalog GCST90476403 (European ancestry; 425,740 European ancestry individuals): effect allele A (raising); 0.03167 [0.027-0.037] unit increase for mean systolic blood pressure; P 3e-35, reported A frequency 0.6126. The paper text was not re-read; this is the Catalog record."
+        },
+        {
+          "name": "GWAS Catalog variant page for rs35444",
+          "url": "https://www.ebi.ac.uk/gwas/variants/rs35444",
+          "accessed": "2026-12-17",
+          "evidence_type": "Curated database (GWAS Catalog)",
+          "conflict_of_interest": "Not applicable (curated database).",
+          "notes": "Lists every association for the variant; 46 V2 records were read on 2026-12-17. Records for systolic, diastolic and mean arterial pressure and hypertension state A raising or G lowering, apart from the Giri 2018 record discussed in the orientation source."
+        }
+      ]
     }
   ]
 }

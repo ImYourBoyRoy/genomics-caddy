@@ -2850,6 +2850,14 @@ h1, h2, h3, h4, h5, h6 {
     background: var(--accent-soft);
   }
 
+  /* The floating Data controls button occupies top 0.75rem + 44px (3.5rem) at the right edge;
+     keep the first content block (e.g. the reference-data banner) below it. The focus-mode
+     selector is repeated because its 3.25rem rule is more specific than .main-content. */
+  .main-content,
+  .app-layout.focus-mode .main-content {
+    padding-top: 3.75rem;
+  }
+
   .sidebar-region {
     display: contents;
     width: 0;

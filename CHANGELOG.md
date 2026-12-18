@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Importing a DNA file whose rows are not separated the way its header suggests no longer reports every row as "malformed". The importer now checks the separator (tab, comma, or runs of spaces) on the data rows themselves, ignores a leading byte order mark and stray text before the header, tolerates a trailing empty column, no longer stops on a comment line that is not valid UTF-8, and skips macOS `__MACOSX` stub entries in zips. A malformed-row warning now says how many columns it found, and a failed import says how the file was read.
+
 ## 0.2.15 — 2026-12-18
 
 ### Added

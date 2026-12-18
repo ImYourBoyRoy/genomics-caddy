@@ -345,6 +345,12 @@ legitimate to hold, and array content must never be inferred from a file's own m
   **Design follow-up (not built):** the review proposes making the variant-phenotype pair the unit of evidence, with
   evidence strength, directional consistency, effect size and actionability held as separate fields; the current
   `effect_evidence` and tier fields only partly separate them.
+- 2026-12-17 registry re-check corrections (`affddb3`): Saito 2026 is mixed East Asian plus European (so its 0.279 also
+  fits European A; the pack text now says so and rs6813195 no longer leans on that frequency); rs1359790 has 6
+  genome-wide-significant concordant studies (Mahajan 2014 is P 6e-6); rs17730281's Sakaue records are East Asian only;
+  rs6010620 has a third allele (C, TOPMed 0.0025) above the 0.001 floor, to settle before it ever ships. The registry
+  still lists rs560887, rs10938397 and rs6813195 as held (written before they shipped): a follow-up entry records the
+  shipped decisions.
 - 2026-12-17 importer labels: `format` and `vendor` now name a vendor only when the file's comment lines name exactly
   one (or the header is vendor-specific); otherwise "23andMe-style layout (vendor not stated)" or
   "AncestryDNA-style layout (vendor not stated)". `source_capability` reads the allow-list from `parser.rs`.

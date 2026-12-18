@@ -268,6 +268,25 @@ legitimate to hold, and array content must never be inferred from a file's own m
   rs2277339 T, rs10799824 G and rs7731626 G sit just under the 90 percent guard). Registry entered in
   `684c695` (141 retrievals, 41 claims; independence stays unverified: 12 of 18 pairs have a blank cohort field). The dossier's 43 existing rows on no GSA content list and the
   three UK Biobank-only testosterone rows remain proposals.
+- 2026-12-17 overclaim demotions applied (user-approved, tier labels only; evidence-tier band moved to the
+  one the evidence supports, nothing deleted). 20 rows, both pack mirrors. To `D_research_only` (0 supporting
+  GWAS Catalog records, or none for the labelled trait): sleep rs11046205, rs5770917, rs3784709; pain rs6746030;
+  bone rs851056; nutrients rs3740393, rs6013897, rs12934922, rs7501331. To `C_candidate_OR_mechanistic`
+  (one study or one cohort family): sleep rs3756059, rs12752133, rs1823125; pain rs6790925, rs4379368,
+  rs2651899; respiratory rs2276109; hormones rs784420, rs1171617, rs590097 (four UK Biobank analyses). Nutrients
+  rs1800566 moved to `B_functional_common_marker` and `context_dependent` (no nutrient-trait record). Direction
+  also set to `context_dependent` for rs12934922 and rs7501331, and the interpretation text rewritten for
+  rs11046205, rs12934922, rs7501331, rs1800566, rs3740393 and rs6013897 so none claims more than the Catalog
+  holds. Each count was re-read against the stored Catalog release (R360), not taken from the dossiers.
+  **Dropped after the recount:** the dossier's neuro proposals for TAS2R38 rs1726866, rs10246939 and rs713598
+  (the Catalog holds genome-wide bitter-taste records for all three, including PROP/PTC for rs1726866) and for
+  rs4916723 (ten ADHD records; overlap not demonstrated). Audit effect: `replicated_snp_not_observable` 4 to 1;
+  `directional_claim_on_tier3` 20 to 24 (rs5770917, rs3784709, rs3756059, rs12752133 keep a `risk` direction at
+  tier C/D, severity at most moderate_risk (C, two copies) or low_risk (D)). **Not applied:** array-absence-only
+  rows (rs12967855, rs516134, rs113851554, rs3793577, rs4772087, rs2488401, the 43 hormone rows), rs601338
+  retier, removals (rs55694368, rs2229918, rs222747, rs1800544, rs13208321, rs6139591, rs3915499), allele-set
+  fixes (rs4626664, rs6265), rs704061, the nutrition section 6.4 B-tier list (trait-mapping caveat), and the
+  three bone gene-label corrections. Those still need a decision.
 - Next (needs approval): read Yap 2018 Supplementary Data
   for the rs10908366 sign; verify the star-allele-to-rsID mapping against PharmVar; decide
   whether `array_validated` needs a vendor- and version-specific rule; fix the pgx pack's

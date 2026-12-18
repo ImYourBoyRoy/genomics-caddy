@@ -257,7 +257,7 @@
       "variant_name": "OPG/RANKL pathway marker",
       "effect_allele": "A",
       "impact": "Bone resorption signaling context",
-      "evidence_tier": "B_replicated_common_marker",
+      "evidence_tier": "D_research_only",
       "interpretation": "Allele-specific direction unresolved for bone mineral density or fracture risk: This pack does not establish whether the counted allele is associated with higher or lower bone density or fracture risk. This cross-reference is research context, not a personal risk estimate. DXA, fracture history, and mineral/hormone labs assess those outcomes.",
       "do_not_claim": [
         "osteoporosis diagnosis",

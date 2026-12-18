@@ -440,8 +440,8 @@
       "variant_name": "ABCC9 intronic sleep-duration variant",
       "effect_allele": "study_reported_sleep-duration allele; verify orientation",
       "impact": "Usual sleep duration / KATP-channel sleep regulation",
-      "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "ABCC9 rs11046205 was reported in a GWAS of sleep duration and has biological plausibility through KATP-channel regulation. Use as a small-effect duration marker, not a determinant of sleep need.",
+      "evidence_tier": "D_research_only",
+      "interpretation": "ABCC9 rs11046205 was reported in a sleep-duration association study and has biological plausibility through KATP-channel regulation. The GWAS Catalog holds no record for it and it has not been consistently replicated, so treat it as an exploratory duration marker, not a determinant of sleep need.",
       "do_not_claim": [
         "hypersomnia",
         "narcolepsy",
@@ -473,7 +473,7 @@
       "variant_name": "PAX8 locus sleep-duration GWAS variant",
       "effect_allele": "G",
       "impact": "Longer usual sleep duration signal",
-      "evidence_tier": "B_replicated_common_marker",
+      "evidence_tier": "C_candidate_OR_mechanistic",
       "interpretation": "The rs1823125 minor allele was associated with slightly longer usual sleep duration in CHARGE sleep-duration GWAS. The effect is minutes per allele, not hours; this is not an individual prediction.",
       "do_not_claim": [
         "hypersomnia",
@@ -837,7 +837,7 @@
       "variant_name": "CPT1B-CHKB narcolepsy-associated variant",
       "effect_allele": "C",
       "impact": "Narcolepsy susceptibility in multiple ancestry cohorts",
-      "evidence_tier": "B_replicated_common_marker",
+      "evidence_tier": "D_research_only",
       "interpretation": "The CPT1B/CHKB-region allele scored by this pack has been associated with higher narcolepsy odds in population studies, first reported strongly in Japanese cohorts. It is a supporting research locus, not a standalone narcolepsy test or personal risk estimate.",
       "do_not_claim": [
         "narcolepsy diagnosis",
@@ -1039,7 +1039,7 @@
       "variant_name": "MAP2K5-SKOR1 RLS-associated variant",
       "effect_allele": "C",
       "impact": "Restless legs syndrome susceptibility",
-      "evidence_tier": "B_replicated_locus",
+      "evidence_tier": "D_research_only",
       "interpretation": "The MAP2K5/SKOR1-region allele scored by this pack has been associated with higher restless-legs-syndrome odds in population studies. It is one common research signal and cannot diagnose RLS or predict sleep quality.",
       "do_not_claim": [
         "RLS diagnosis",
@@ -1575,7 +1575,7 @@
       "variant_name": "SNCA RBD GWAS locus",
       "effect_allele": "A",
       "impact": "REM sleep behavior disorder susceptibility / alpha-synucleinopathy pathway",
-      "evidence_tier": "B_replicated_locus",
+      "evidence_tier": "C_candidate_OR_mechanistic",
       "interpretation": "The SNCA allele scored by this pack has been associated with higher REM-sleep-behavior-disorder odds in population studies. This does not establish RBD, Parkinson disease, or an individual prediction; dream-enactment symptoms need clinical assessment.",
       "do_not_claim": [
         "Parkinson's disease diagnosis",
@@ -1632,7 +1632,7 @@
       "variant_name": "GBA RBD GWAS locus",
       "effect_allele": "T",
       "impact": "REM sleep behavior disorder susceptibility / lysosomal pathway",
-      "evidence_tier": "B_replicated_locus",
+      "evidence_tier": "C_candidate_OR_mechanistic",
       "interpretation": "The GBA-region allele scored by this pack has been associated with higher REM-sleep-behavior-disorder odds in studies. It does not establish a pathogenic GBA variant, RBD, or Parkinson disease; use variant-specific clinical interpretation when symptoms warrant it.",
       "do_not_claim": [
         "Gaucher disease",

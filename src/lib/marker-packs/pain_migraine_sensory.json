@@ -134,7 +134,7 @@
       "variant_name": "Migraine GWAS locus",
       "effect_allele": "C",
       "impact": "Migraine susceptibility context",
-      "evidence_tier": "B_replicated_common_marker",
+      "evidence_tier": "C_candidate_OR_mechanistic",
       "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
@@ -218,7 +218,7 @@
       "variant_name": "Migraine-associated locus",
       "effect_allele": "A",
       "impact": "Migraine/vascular signaling context",
-      "evidence_tier": "B_replicated_common_marker",
+      "evidence_tier": "C_candidate_OR_mechanistic",
       "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
@@ -260,7 +260,7 @@
       "variant_name": "Migraine GWAS marker",
       "effect_allele": "T",
       "impact": "Migraine susceptibility context",
-      "evidence_tier": "B_replicated_common_marker",
+      "evidence_tier": "C_candidate_OR_mechanistic",
       "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",
@@ -724,7 +724,7 @@
       "variant_name": "Nav1.7 pain marker",
       "effect_allele": "A",
       "impact": "Pain sensitivity context",
-      "evidence_tier": "B_replicated_common_marker",
+      "evidence_tier": "D_research_only",
       "interpretation": "Allele-specific direction unresolved for pain sensitivity, pain threshold, or migraine susceptibility: This pack does not establish whether the counted allele increases or decreases any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptom pattern, triggers, medication response, and clinical history are more useful.",
       "do_not_claim": [
         "pain diagnosis",

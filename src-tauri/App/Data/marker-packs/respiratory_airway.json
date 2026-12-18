@@ -1006,7 +1006,7 @@
       "variant_name": "MMP12 lung-function marker",
       "effect_allele": "C",
       "impact": "Matrix remodeling/COPD context",
-      "evidence_tier": "B_replicated_common_marker",
+      "evidence_tier": "C_candidate_OR_mechanistic",
       "interpretation": "Allele-specific direction unresolved for lung function, airway-disease susceptibility, or bronchodilator response: This pack does not establish whether the counted allele raises or lowers any of those outcomes. This cross-reference is research context, not a personal risk estimate. Symptoms, exposure history, spirometry, and medication-specific clinical assessment are more useful.",
       "do_not_claim": [
         "asthma diagnosis",

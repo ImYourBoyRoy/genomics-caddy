@@ -1496,11 +1496,11 @@
     {
       "rsid": "rs6013897",
       "gene": "CYP24A1",
-      "variant_name": "Vitamin D catabolism GWAS locus",
+      "variant_name": "CYP24A1 vitamin D catabolism gene variant",
       "effect_allele": "A",
-      "impact": "CYP24A1 A has been studied for circulating 25-hydroxyvitamin D; whether it raises or lowers the level is unresolved here.",
-      "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "CYP24A1 helps break down vitamin D metabolites. This locus has been associated with circulating 25-hydroxyvitamin D, but this pack does not establish whether the scored allele raises or lowers the level. It is not a vitamin D deficiency test.",
+      "impact": "CYP24A1 vitamin D catabolism context; a vitamin D effect is not established for this variant",
+      "evidence_tier": "D_research_only",
+      "interpretation": "CYP24A1 helps break down vitamin D metabolites. The GWAS Catalog record for this variant is for femoral-neck bone mineral density, not circulating 25-hydroxyvitamin D, so this pack does not establish a vitamin D effect or its direction. It is not a vitamin D deficiency test.",
       "do_not_claim": [
         "vitamin D deficiency",
         "supplement dose requirement"
@@ -1577,9 +1577,9 @@
       "gene": "BCMO1",
       "variant_name": "BCMO1 beta-carotene conversion variant",
       "effect_allele": "T",
-      "impact": "Reduced beta-carotene to retinol conversion",
-      "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "BCMO1 rs12934922 reduces conversion of beta-carotene into retinol. Carriers may rely more on preformed vitamin A if dietary retinol is low.",
+      "impact": "Candidate-gene beta-carotene conversion context; direction not established",
+      "evidence_tier": "D_research_only",
+      "interpretation": "BCMO1 rs12934922 has been studied in candidate-gene work on how well beta-carotene is converted to retinol. The GWAS Catalog holds no association record for it, and this pack does not establish which allele lowers conversion. It is shown as research context only. Diet and measured vitamin A status matter more.",
       "do_not_claim": [
         "vitamin A deficiency diagnosis",
         "retinol supplement requirement"
@@ -1588,7 +1588,7 @@
         "dietary vitamin A intake",
         "serum retinol if clinically indicated"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Vitamin A status is also affected by fat absorption, liver stores, thyroid status, and infection.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -1615,9 +1615,9 @@
       "gene": "BCMO1",
       "variant_name": "BCMO1 R267S",
       "effect_allele": "T",
-      "impact": "Reduced beta-carotene conversion efficiency",
-      "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "The BCMO1 T allele has been associated with reduced conversion of beta-carotene to retinol in functional and nutrition studies. This marker does not establish vitamin A status or diagnose deficiency; diet and measured clinical status matter.",
+      "impact": "Candidate-gene beta-carotene conversion context; direction not established",
+      "evidence_tier": "D_research_only",
+      "interpretation": "The BCMO1 T allele (R267S) has been studied for beta-carotene to retinol conversion in small functional and nutrition studies. The GWAS Catalog holds no association record for it, so this pack treats it as a research hypothesis. It does not establish vitamin A status or diagnose deficiency; diet and measured clinical status matter.",
       "do_not_claim": [
         "vitamin A deficiency diagnosis",
         "supplement directive"
@@ -1626,7 +1626,7 @@
         "dietary retinol/carotenoid intake",
         "clinical nutrition context"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Common variant with modest effect size; phenotype, environment, medications, and lab data usually dominate raw genotype.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -2083,8 +2083,8 @@
       "variant_name": "Pro187Ser",
       "effect_allele": "T",
       "impact": "Reduced NQO1 quinone detoxification activity",
-      "evidence_tier": "B_replicated_common_marker",
-      "interpretation": "NQO1 Pro187Ser T allele reduces enzyme activity. It can contextualize quinone/oxidative stress handling but is not a detox diagnosis.",
+      "evidence_tier": "B_functional_common_marker",
+      "interpretation": "NQO1 Pro187Ser T allele reduces enzyme activity in functional studies. GWAS Catalog records for this variant concern NQO1 level, drug response and alcohol intake, not a nutrient trait, so no nutrient direction is established here. It can contextualize quinone/oxidative stress handling but is not a detox diagnosis.",
       "do_not_claim": [
         "detox impairment diagnosis",
         "cancer risk certainty"
@@ -2093,7 +2093,7 @@
         "exposure context",
         "clinical history"
       ],
-      "effect_direction": "risk",
+      "effect_direction": "context_dependent",
       "raw_dna_limitation": "Detox enzyme phenotype depends on exposure, liver function, and other phase II enzymes.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
@@ -2363,11 +2363,11 @@
     {
       "rsid": "rs3740393",
       "gene": "CNNM2",
-      "variant_name": "Serum magnesium GWAS locus",
+      "variant_name": "CNNM2-region variant (serum magnesium locus)",
       "effect_allele": "G",
-      "impact": "Magnesium homeostasis GWAS context",
-      "evidence_tier": "B_replicated_locus",
-      "interpretation": "CNNM2 is a replicated serum magnesium locus. Use as context only; it does not diagnose magnesium deficiency.",
+      "impact": "CNNM2-region context; a magnesium effect is not established for this variant",
+      "evidence_tier": "D_research_only",
+      "interpretation": "This variant lies in the CNNM2 region, a serum magnesium locus, but the GWAS Catalog records for this exact variant are for other traits. This pack does not establish a magnesium effect for it. Use as context only; it does not diagnose magnesium deficiency.",
       "do_not_claim": [
         "magnesium deficiency diagnosis"
       ],

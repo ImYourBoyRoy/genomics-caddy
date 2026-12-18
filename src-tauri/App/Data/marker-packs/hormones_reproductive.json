@@ -3603,7 +3603,7 @@
       "variant_name": "SLC16A9 region variant (total testosterone)",
       "effect_allele": "T",
       "impact": "Common variant associated with higher total testosterone levels in men and women",
-      "evidence_tier": "B_replicated_common_marker",
+      "evidence_tier": "C_candidate_OR_mechanistic",
       "interpretation": "In large UK Biobank-based studies the T allele at this SLC16A9-region variant is associated with slightly higher total testosterone levels. The effect is small, differs between men and women in size, and does not tell you your testosterone level, symptoms, fertility or how strongly your body responds to the hormone.",
       "clinical_semantics": {
         "interpretation_class": "trait_context",
@@ -3656,7 +3656,7 @@
       "variant_name": "MIR4435-2HG region variant (total testosterone)",
       "effect_allele": "G",
       "impact": "Common variant associated with higher total testosterone levels in men and women",
-      "evidence_tier": "B_replicated_common_marker",
+      "evidence_tier": "C_candidate_OR_mechanistic",
       "interpretation": "In large UK Biobank-based studies the G allele at this MIR4435-2HG-region variant is associated with slightly higher total testosterone levels. The effect is small, differs between men and women in size, and does not tell you your testosterone level, symptoms, fertility or how strongly your body responds to the hormone.",
       "clinical_semantics": {
         "interpretation_class": "trait_context",
@@ -3709,7 +3709,7 @@
       "variant_name": "LHFPL2 region variant (total testosterone)",
       "effect_allele": "G",
       "impact": "Common variant associated with higher total testosterone levels in men and women",
-      "evidence_tier": "B_replicated_common_marker",
+      "evidence_tier": "C_candidate_OR_mechanistic",
       "interpretation": "In large UK Biobank-based studies the G allele at this LHFPL2-region variant is associated with slightly higher total testosterone levels. The effect is small, differs between men and women in size, and does not tell you your testosterone level, symptoms, fertility or how strongly your body responds to the hormone.",
       "clinical_semantics": {
         "interpretation_class": "trait_context",

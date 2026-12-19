@@ -6,15 +6,15 @@
  * belongs to exactly one chapter, in reading order: what to act on first, then food, movement and labs, then
  * reference material. A chapter is a collapsible region with a count and one plain sentence saying what it is for.
  *
- * Which block lives in which chapter (every id below is an existing anchor and keeps working):
+ * Which block lives in which chapter (the section ids `allergy-guidance-group`, `nutrition-guidance-group`, `training-guidance-group`, `clinical-guidance-group` and `lab-followups-card` still exist):
  *
  * | chapter    | blocks                                                                                          |
  * | ---------- | ----------------------------------------------------------------------------------------------- |
- * | review     | Review first list, "How to use suggestions", "Use your results" jump list (always open)        |
+ * | review     | Review first list, "How to use suggestions" (always open)                                       |
  * | health     | Where your results line up, Hair health, Matched condition context, Allergy & sensitivity      |
  * | food       | Food & supplements (`nutrition-guidance-group`)                                                 |
  * | movement   | Training & recovery (`training-guidance-group`)                                                 |
- * | labs       | Tests to discuss, Medication pathways, Lab follow-ups (`clinical-guidance-group`)               |
+ * | labs       | Medication pathways, Lab follow-ups (`clinical-guidance-group`)                                 |
  * | databases  | What changed, Gene screen, Genome-wide condition discovery, Public database links              |
  * | markers    | Explore all health areas index, reading controls and filters, every marker section card         |
  * | reference  | Reference data notices, the reference index                                                     |
@@ -85,7 +85,7 @@ export const REPORT_CHAPTERS: readonly ReportChapterDefinition[] = [
     id: 'movement',
     navLabel: 'Movement',
     title: 'Movement and recovery',
-    purpose: 'Ways to train and recover that fit your DNA and how your body feels.',
+    purpose: 'Ways to train and recover that fit your DNA, using how your body feels to guide your progress.',
     unit: { one: 'area', other: 'areas' },
     collapsible: true,
     defaultOpen: false,
@@ -153,46 +153,6 @@ export function chapterBodyId(id: ReportChapterId): string {
 export function chapterCountLabel(id: ReportChapterId, count: number): string {
   const unit = chapterDefinition(id).unit;
   return `${count.toLocaleString('en-US')} ${count === 1 ? unit.one : unit.other}`;
-}
-
-/** Existing anchor ids that live inside a chapter other than the markers one. */
-const ANCHOR_CHAPTERS: Readonly<Record<string, ReportChapterId>> = {
-  'allergy-guidance-group': 'health',
-  'nutrition-guidance-group': 'food',
-  'training-guidance-group': 'movement',
-  'clinical-guidance-group': 'labs',
-  'lab-followups-card': 'labs',
-  'health-area-index-title': 'markers',
-};
-
-const PREFIX_CHAPTERS: readonly (readonly [string, ReportChapterId])[] = [
-  ['report-section-', 'markers'],
-  ['section-body-', 'markers'],
-  ['variant-', 'markers'],
-  ['reference-', 'reference'],
-];
-
-/**
- * Which chapter holds the element with this id, or null for an unknown id. Used to open the right chapter before
- * scrolling to an anchor ("View DNA basis", "Full lab list", guidance links, Plan "View proof").
- */
-export function chapterForElementId(elementId: string): ReportChapterId | null {
-  const id = elementId.replace(/^#/, '');
-  if (isReportChapterId(id)) return id;
-  if (id.startsWith('report-chapter-body-')) {
-    const chapter = id.slice('report-chapter-body-'.length);
-    return isReportChapterId(chapter) ? chapter : null;
-  }
-  if (id.startsWith('report-chapter-')) {
-    const chapter = id.slice('report-chapter-'.length);
-    return isReportChapterId(chapter) ? chapter : null;
-  }
-  const exact = ANCHOR_CHAPTERS[id];
-  if (exact) return exact;
-  for (const [prefix, chapter] of PREFIX_CHAPTERS) {
-    if (id.startsWith(prefix)) return chapter;
-  }
-  return null;
 }
 
 export function defaultChapterOpen(): ReportChapterOpenState {

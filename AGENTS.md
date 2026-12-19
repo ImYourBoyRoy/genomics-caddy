@@ -553,8 +553,9 @@ SQLite sidecars, and curated marker-pack source data.
   bodies as snippets and owns the open/closed state, saved per profile under `report-chapters-v1-<id>`.
   Rules: only Review first starts open and it never collapses; a chapter body is hidden with `hidden`, never removed
   (print CSS and `printReport` reveal it); any jump to a marker, section or anchor must open its chapter first
-  (`openChapter` / `revealAnchor`, mapping in `chapterForElementId`); a new report block needs a chapter, and a new
-  anchor id needs an entry in `reportChapters.ts` or a known prefix. Keep chapter styling in the static sheet
+  (`openChapter` in `ReportView.svelte`); a new report block needs a chapter. The chapter bar is the one way to
+  navigate between chapters: do not add a second jump list, a repeated chapter intro, or a summary block that
+  restates a chapter's own list. Keep chapter styling in the static sheet
   `styles/components/report-chapters.css`. The Food, Supplement and Training cards in the dashboard render
   `plan.diet.themes`, `plan.supplementThemes` and `plan.activity.themes` through `RecommendationThemeGroupList`; the
   Plan tab does the same from its own plan. The Tauri UI audit bridge (`agentUiBridge.ts`) measures `.theme-card`.

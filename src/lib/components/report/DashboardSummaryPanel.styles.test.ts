@@ -211,8 +211,6 @@ describe('DashboardSummaryPanel semantic styling', () => {
     expect(styleBlock).toContain('var(--report-marker-ref-text)');
     expect(styleBlock).toContain('var(--report-marker-ref-bg)');
     expect(theme).toContain('--report-marker-ref-text: #e7c27d;');
-    expect(source).toContain('lab-spotlight');
-    expect(source).toContain('Suggested lab');
   });
 
   it('keeps personal-context controls out of the report surface', () => {
@@ -222,13 +220,11 @@ describe('DashboardSummaryPanel semantic styling', () => {
     expect(source).not.toContain('reproductiveContextOptionIsSuggestedForGeneticSex');
   });
 
-  it('organizes secondary guidance into a navigable desktop reading flow', () => {
-    expect(source).toContain('class="guidance-index" aria-labelledby="guidance-index-title"');
-    expect(source).toContain('<h3 id="guidance-index-title">Use your results</h3>');
-    expect(source).toContain('href="#allergy-guidance-group"');
-    expect(source).toContain('href="#nutrition-guidance-group"');
-    expect(source).toContain('href="#training-guidance-group"');
-    expect(source).toContain('href="#clinical-guidance-group"');
+  it('keeps the guidance groups and their anchor ids, with the chapter bar as the one way to navigate', () => {
+    // The old "Use your results / Jump to a section" list duplicated the sticky chapter bar and is gone.
+    expect(source).not.toContain('guidance-index');
+    expect(source).not.toContain('Use your results');
+    expect(source).not.toContain('Jump to a section');
     expect(source).toContain('id="allergy-guidance-group"');
     expect(source).toContain('id="nutrition-guidance-group"');
     expect(source).toContain('id="training-guidance-group"');
@@ -237,8 +233,6 @@ describe('DashboardSummaryPanel semantic styling', () => {
     expect(source).toContain('let hasNutritionGuidance = $derived(');
     expect(source).toContain('let hasTrainingGuidance = $derived(');
     expect(source).toContain('let hasClinicalGuidance = $derived(');
-    expect(styleBlock).toContain('.guidance-index {');
-    expect(styleBlock).toContain('grid-template-columns: repeat(4, minmax(0, 1fr));');
     expect(styleBlock).toContain('.guidance-flow {');
     expect(styleBlock).toContain('.guidance-group {');
     expect(styleBlock).toContain('scroll-margin-top:');
@@ -266,7 +260,9 @@ describe('DashboardSummaryPanel semantic styling', () => {
   });
 
   it('sends lab links to the lab list and keeps medication gene references below their titles', () => {
-    expect(source).toContain('href="#lab-followups-card"');
+    // The chip preview of the first eight tests ("Tests to discuss") repeated the full list right below it.
+    expect(source).not.toContain('lab-spotlight');
+    expect(source).not.toContain('Full lab list');
     expect(source).toContain('id="lab-followups-card"');
     expect(source).toContain('class="medication-pathway-genes"');
     expect(source).not.toContain('href="#clinical-guidance-group">Full lab list');
@@ -418,14 +414,14 @@ describe('DashboardSummaryPanel semantic styling', () => {
       return source.slice(start, source.indexOf('</ReportChapter>', start));
     };
     expect(chapterText('review')).toContain('<ReviewFirstList');
-    expect(chapterText('review')).toContain('class="guidance-index"');
+    expect(chapterText('review')).not.toContain('guidance-index');
     expect(chapterText('health')).toContain('<ConvergencePanel');
     expect(chapterText('health')).toContain('hair-health-context');
     expect(chapterText('health')).toContain('condition-evidence');
     expect(chapterText('health')).toContain('id="allergy-guidance-group"');
     expect(chapterText('food')).toContain('id="nutrition-guidance-group"');
     expect(chapterText('movement')).toContain('id="training-guidance-group"');
-    expect(chapterText('labs')).toContain('lab-spotlight');
+    expect(chapterText('labs')).not.toContain('lab-spotlight');
     expect(chapterText('labs')).toContain('id="clinical-guidance-group"');
     expect(chapterText('labs')).toContain('id="lab-followups-card"');
     expect(chapterText('databases')).toContain('<GeneScreenPanel');
@@ -436,13 +432,20 @@ describe('DashboardSummaryPanel semantic styling', () => {
     expect(chapterText('reference')).toContain('{@render referenceChapter?.()}');
   });
 
-  it('opens the right chapter before an in-page guidance or lab link scrolls', () => {
-    for (const id of ['allergy', 'nutrition', 'training', 'clinical']) {
-      expect(source).toContain(`onclick={(event) => revealAnchor(event, '${id}-guidance-group')}`);
+  it('does not repeat a chapter intro inside single-block chapters', () => {
+    // Food, Movement and Labs chapters already carry a title and a purpose sentence; their group wrappers keep
+    // the section ids but no second heading and no second intro paragraph.
+    for (const [id, label] of [
+      ['nutrition', 'Food and supplements'],
+      ['training', 'Movement and recovery'],
+      ['clinical', 'Labs and checkups'],
+    ]) {
+      expect(source).toContain(`<section id="${id}-guidance-group" class="guidance-group" aria-label="${label}">`);
     }
-    expect(source).toContain("onclick={(event) => revealAnchor(event, 'lab-followups-card')}");
-    expect(source).toContain('function revealAnchor(event: MouseEvent, elementId: string): void');
-    expect(source).toContain('onRevealAnchor(elementId);');
+    expect(source).not.toContain('Concrete food ideas and DNA-linked supplement pathways.');
+    expect(source).not.toContain('onRevealAnchor');
+    // The allergy group shares its chapter with other blocks, so it keeps its own heading.
+    expect(source).toContain('<h3 id="allergy-guidance-group-title">Allergy &amp; sensitivity</h3>');
   });
 
   it('starts guidance cards open inside an open chapter and re-keys the stored preference', () => {
@@ -463,6 +466,6 @@ describe('DashboardSummaryPanel semantic styling', () => {
 
   it('keeps width-capped dashboard cards capped when they sit inside a chapter body', () => {
     expect(theme).toContain('.main-content .dashboard-v2 .report-chapter-body > .summary-card');
-    expect(theme).toContain('.main-content .dashboard-v2 .report-chapter-body > .guidance-index');
+    expect(theme).not.toContain('guidance-index');
   });
 });

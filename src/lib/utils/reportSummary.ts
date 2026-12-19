@@ -342,17 +342,65 @@ function candidateFrom(key: string, kind: SummaryConcernKind, findings: TopFindi
   };
 }
 
-function buildCandidates(findings: readonly TopFinding[]): Candidate[] {
-  const groups = new Map<string, { kind: SummaryConcernKind; findings: TopFinding[] }>();
-  for (const finding of findings) {
-    const kind = classifyFinding(finding);
-    if (!qualifiesAsConcern(finding, kind)) continue;
-    const key = groupKeyFor(finding, kind);
-    const group = groups.get(key) ?? { kind, findings: [] };
-    group.findings.push(finding);
-    groups.set(key, group);
+/**
+ * Keys under which a personal-risk or habit finding may merge with others of the same kind. Two findings
+ * that share any key tell the same story and become one concern: the same gene, the same plain condition
+ * and direction, or the same body-area topic, direction and advice.
+ */
+function mergeKeysFor(finding: TopFinding, kind: SummaryConcernKind, copyFor: FindingCopyResolver | undefined): string[] {
+  if (kind === 'confirm-first') return [`finding:${finding.finding_id}`];
+  if (finding.priority_group || kind === 'medicine') return [groupKeyFor(finding, kind)];
+  const keys: string[] = [];
+  const gene = cleanGeneSymbols([finding.gene ?? ''])[0];
+  if (gene) keys.push(`gene:${gene.toLowerCase()}`);
+  const direction = String(finding.direction_label ?? '').trim().toLowerCase();
+  const condition = plainConditionName(finding.condition_labels);
+  if (condition) keys.push(`${kind}:${condition.toLowerCase()}:${direction}`);
+  // The same area, the same direction and the same advice is the same story told twice.
+  const advice = firstSentences(cleanText(copyFor?.(finding)?.review_action), 1).toLowerCase();
+  if (direction && advice) {
+    for (const topic of new Set([finding.topic_id, ...(finding.topic_ids ?? [])])) {
+      if (topic) keys.push(`topic:${kind}:${topic}:${direction}:${advice}`);
+    }
   }
-  return [...groups.entries()].map(([key, group]) => candidateFrom(key, group.kind, group.findings)).sort(compareCandidates);
+  if (keys.length === 0) keys.push(`finding:${finding.finding_id}`);
+  return keys;
+}
+
+function buildCandidates(findings: readonly TopFinding[], copyFor: FindingCopyResolver | undefined): Candidate[] {
+  const qualifying = findings
+    .map((finding) => ({ finding, kind: classifyFinding(finding) }))
+    .filter(({ finding, kind }) => qualifiesAsConcern(finding, kind));
+  // Union-find over shared merge keys, so a chain (same gene, then same topic) ends in one concern.
+  const parent = qualifying.map((_, index) => index);
+  const find = (index: number): number => {
+    let root = index;
+    while (parent[root] !== root) root = parent[root];
+    parent[index] = root;
+    return root;
+  };
+  const owner = new Map<string, number>();
+  qualifying.forEach(({ finding, kind }, index) => {
+    for (const key of mergeKeysFor(finding, kind, copyFor)) {
+      const scoped = `${kind}|${key}`;
+      const seen = owner.get(scoped);
+      if (seen === undefined) owner.set(scoped, index);
+      else parent[find(index)] = find(seen);
+    }
+  });
+  const groups = new Map<number, { kind: SummaryConcernKind; findings: TopFinding[] }>();
+  qualifying.forEach(({ finding, kind }, index) => {
+    const root = find(index);
+    const group = groups.get(root) ?? { kind, findings: [] };
+    group.findings.push(finding);
+    groups.set(root, group);
+  });
+  return [...groups.values()]
+    .map((group) => {
+      const lead = [...group.findings].sort(compareFindings)[0];
+      return candidateFrom(groupKeyFor(lead, group.kind), group.kind, group.findings);
+    })
+    .sort(compareCandidates);
 }
 
 /** Rule 7: may `later` take the place of the skipped `skipped`? Same kind and at most one evidence step weaker. */
@@ -417,15 +465,65 @@ function outcomeDirection(finding: TopFinding): 'higher' | 'lower' | null {
   return label.startsWith('higher outcome') ? 'higher' : label.startsWith('lower outcome') ? 'lower' : null;
 }
 
+/** The generated "Higher in studies — <topic>" lead-in (and its siblings) in front of a topic. */
+const TITLE_LEAD_IN = /^(higher|lower) in studies\s+[—-]\s+|^(?:effect varies by situation|linked to a trait|trait-associated|direction varies by context)\s+[—-]\s+/i;
+/** A tail after the topic that only says the direction is unclear or generic; it is not part of the subject. */
+const TOPIC_BOILERPLATE_TAIL = /direction\s+(?:depends|varies|unresolved|not)|not a personal|does not show|depends on the exact/i;
+
+interface TitleSubject {
+  /** Direction read from the title lead-in or the direction label. */
+  direction: 'higher' | 'lower' | null;
+  /** A self-describing phrase ("higher diabetes odds in studies"), or '' when the title has none. */
+  claim: string;
+  /** The topic the result is about ("Blood sugar, insulin, appetite and weight"), or '' when there is none. */
+  topic: string;
+}
+
+function lowerStart(text: string): string {
+  return /^[A-Z][a-z]/.test(text) ? text.charAt(0).toLowerCase() + text.slice(1) : text;
+}
+
 /**
- * The plain sentence for the direction. With a named condition it says what the card is about
- * ("Studies link this to higher odds of <condition>."); without one the existing generic sentence is kept.
+ * What the engine's own plain title says the result is about. The real titles look like
+ * "Higher in studies — Blood sugar, insulin, appetite and weight — direction depends on the exact result",
+ * "Higher in studies — SORT1 region — lower LDL cholesterol in studies" or "SLC30A8 C — higher diabetes odds in
+ * studies". A truncated sentence, a too-long sentence, or a bare direction is not a subject.
+ */
+function titleSubject(finding: TopFinding): TitleSubject {
+  const title = cleanText(finding.plain_title);
+  const lead = title.match(TITLE_LEAD_IN);
+  const direction = lead?.[1] ? (lead[1].toLowerCase() as 'higher' | 'lower') : outcomeDirection(finding);
+  const rest = lead ? title.slice(lead[0].length).trim() : title;
+  if (!rest || /…|\.\.\.$/.test(rest) || lacksSubject(rest)) return { direction, claim: '', topic: '' };
+  const parts = rest.split(/\s+[—-]\s+/).map((part) => part.trim()).filter(Boolean);
+  const tail = parts.length > 1 ? parts[parts.length - 1] : '';
+  if (tail && TOPIC_BOILERPLATE_TAIL.test(tail)) {
+    const topic = parts.slice(0, -1).join(' — ');
+    return { direction, claim: '', topic: topic.length <= 70 && !lacksSubject(topic) ? topic : '' };
+  }
+  if (tail && /\b(?:higher|lower)\b.*\bin studies$/i.test(tail) && tail.length <= 70) {
+    return { direction, claim: tail, topic: '' };
+  }
+  if (/\b(?:higher|lower)\b.*\bin studies$/i.test(rest) && rest.length <= 70 && lead) return { direction, claim: rest, topic: '' };
+  return { direction, claim: '', topic: lead && rest.length <= 70 ? rest : '' };
+}
+
+/**
+ * The plain sentence for the direction. It names what the card is about, from the first of: the finding's
+ * condition, the claim in its own title, its topic, or its body area. Only when none exists is the existing
+ * generic sentence kept.
  */
 function directionSentence(finding: TopFinding): string {
   const condition = plainConditionName(finding.condition_labels);
-  const direction = outcomeDirection(finding);
-  if (condition && direction) {
-    return `Studies link this to ${direction} odds of ${condition}. It shifts the odds; it does not decide the outcome.`;
+  const subject = titleSubject(finding);
+  const direction = outcomeDirection(finding) ?? subject.direction;
+  const tail = 'It shifts the odds; it does not decide the outcome.';
+  if (condition && direction) return `Studies link this to ${direction} odds of ${condition}. ${tail}`;
+  if (subject.claim) return `Studies link this to ${lowerStart(subject.claim).replace(/\s+in studies$/i, '')}. ${tail}`;
+  if (direction && outcomeDirection(finding)) {
+    if (subject.topic) return `Studies link this to a ${direction} tendency for ${lowerStart(subject.topic)}. ${tail}`;
+    const area = areaNameOf(finding);
+    if (area) return `Studies link this to a ${direction} tendency in the area of ${area}. ${tail}`;
   }
   return plainDirectionSentence(finding.direction_label ?? '', condition) ?? '';
 }
@@ -474,30 +572,52 @@ function areaNameOf(finding: TopFinding): string {
 }
 
 /**
- * A headline built from the finding's own gene, condition and area when its plain title says only which way
- * it points. Never lacks a subject: gene, then area, then the variant name, then the fixed kind template.
+ * A headline built from the finding's own fields when its plain title says only which way it points. Order:
+ * gene and condition, the claim or topic in the title, gene and body area, gene alone, the variant name, and
+ * last the fixed kind template. It never lacks a subject.
  */
 function subjectHeadline(candidate: Candidate): string {
   const lead = candidate.lead;
   const gene = cleanGeneSymbols([lead.gene ?? ''])[0] ?? '';
   const condition = plainConditionName(lead.condition_labels);
-  const direction = outcomeDirection(lead);
+  const subject = titleSubject(lead);
+  const direction = outcomeDirection(lead) ?? subject.direction;
+  const way = direction ? `${direction} in studies` : '';
   if (condition) {
     const link = direction ? `${direction} odds of ${condition} in studies` : `linked to ${condition} in studies`;
     return gene ? `${gene} — ${link}` : `${link.charAt(0).toUpperCase()}${link.slice(1)}`;
   }
+  if (subject.claim) {
+    return gene && !subject.claim.toLowerCase().includes(gene.toLowerCase()) ? `${gene} — ${lowerStart(subject.claim)}` : sentenceCase(subject.claim);
+  }
+  if (subject.topic) {
+    const text = way ? `${way}: ${lowerStart(subject.topic)}` : subject.topic;
+    return gene ? `${gene} — ${text}` : sentenceCase(text);
+  }
   const area = areaNameOf(lead);
-  if (gene && area) return `${gene} — ${area} result`;
-  if (gene) return `${gene} — a result worth a closer look`;
-  if (area) return `${area} result`;
+  if (gene && area) return way ? `${gene} — ${way} (${area})` : `${gene} — ${area} result`;
+  if (gene) return way ? `${gene} — ${way}` : `${gene} — a result worth a closer look`;
+  if (area) return way ? `${sentenceCase(way)} (${area})` : `${area} result`;
   const variant = cleanText(lead.variant_name);
   return variant && !/^rs\d+$/i.test(variant) ? variant : KIND_COPY[candidate.kind].headline;
 }
 
+function sentenceCase(text: string): string {
+  return text ? `${text.charAt(0).toUpperCase()}${text.slice(1)}` : text;
+}
+
+/**
+ * The card's headline. A title that already names its subject is kept. A generated lead-in ("Higher in
+ * studies — <topic>") is read for its topic and rebuilt from the gene, because the shared headline helper
+ * only knows the older "Higher association in studies" wording and would leave a bare direction.
+ */
 function headlineFor(candidate: Candidate): string {
   const lead = candidate.lead;
   const headline = cleanText(plainHeadlineFor({ plain_title: lead.plain_title, gene: lead.gene, direction_label: lead.direction_label }));
-  const text = headline && !lacksSubject(headline) ? headline : cleanText(subjectHeadline(candidate));
+  const generated = TITLE_LEAD_IN.test(headline);
+  const text = headline && !generated && !lacksSubject(headline) && headline.length <= SUMMARY_LIMITS.maxHeadlineChars
+    ? headline
+    : cleanText(subjectHeadline(candidate));
   return capHeadline(text || KIND_COPY[candidate.kind].headline);
 }
 
@@ -621,7 +741,7 @@ function buildLenses(foodThemes: readonly RecommendationTheme[], candidates: rea
 
 /** Build the ranked summary. Pure: no input is changed and the input order does not matter. */
 export function buildReportSummary(input: ReportSummaryInput): ReportSummary {
-  const ranked = buildCandidates(input.topFindings ?? []);
+  const ranked = buildCandidates(input.topFindings ?? [], input.copyFor);
   const { selected, relaxed } = selectConcerns(ranked);
   const concerns = selected.map((candidate, index) => concernFrom(candidate, index + 1, relaxed.has(candidate.id), input.copyFor));
 

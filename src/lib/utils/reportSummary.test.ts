@@ -27,7 +27,8 @@ function finding(id: string, overrides: Partial<TopFinding> = {}): TopFinding {
     finding_id: id,
     source_marker_ids: [`link-${id}`],
     rsid: `rs-${id}`,
-    gene: 'GENEA',
+    // One gene per finding, so two findings only merge on purpose (the same gene merges them).
+    gene: `GENE${id.toUpperCase()}`,
     variant_name: `Synthetic variant ${id}`,
     severity_class: 'moderate_risk',
     interpretation: 'Synthetic interpretation.',
@@ -270,6 +271,41 @@ describe('buildReportSummary: ranking', () => {
     expect(summary.concerns).toHaveLength(2);
   });
 
+  it('merges results that share a gene, even with different titles and topics', () => {
+    const summary = summarize([
+      finding('g1', { gene: 'GENEQ', topic_id: 'cardiovascular' }),
+      finding('g2', { gene: 'GENEQ', topic_id: 'metabolic', plain_title: 'Another title' }),
+      finding('g3', { gene: 'GENER', topic_id: 'respiratory_airway' }),
+    ]);
+    expect(summary.concerns).toHaveLength(2);
+    const merged = summary.concerns.find((concern) => concern.source_finding_ids.length === 2);
+    expect(merged?.source_finding_ids).toEqual(['g1', 'g2']);
+    expect(merged?.why).toMatch(/several results/i);
+  });
+
+  it('merges results in the same area, direction and advice, and keeps different advice apart', () => {
+    const copyFor = (found: TopFinding) => ({
+      review_action: found.finding_id === 'm3' ? 'Ask your doctor about a different test.' : 'Ask your doctor about blood sugar tests.',
+    });
+    const summary = buildReportSummary({
+      topFindings: [
+        finding('m1', { topic_id: 'metabolic' }),
+        finding('m2', { topic_id: 'metabolic' }),
+        finding('m3', { topic_id: 'metabolic' }),
+        finding('m4', { topic_id: 'respiratory_airway' }),
+      ],
+      foodThemes: [],
+      copyFor,
+    });
+    expect(summary.concerns).toHaveLength(3);
+    expect(summary.concerns.find((concern) => concern.source_finding_ids.includes('m1'))?.source_finding_ids).toEqual(['m1', 'm2']);
+    const shuffledSummary = buildReportSummary({ topFindings: shuffled([
+      finding('m1', { topic_id: 'metabolic' }), finding('m2', { topic_id: 'metabolic' }),
+      finding('m3', { topic_id: 'metabolic' }), finding('m4', { topic_id: 'respiratory_airway' }),
+    ]), foodThemes: [], copyFor });
+    expect(ids(shuffledSummary)).toEqual(ids(summary));
+  });
+
   it('keeps a confirm-first result as its own concern', () => {
     const summary = summarize([
       confirmFirst('c1', { condition_labels: ['Some condition'] }),
@@ -410,7 +446,7 @@ describe('buildReportSummary: plain copy', () => {
     expect(concern.why).toBe('Studies link this to higher odds of gallstones. It shifts the odds; it does not decide the outcome.');
     expect(concern.what_to_do).toBe('Ask your doctor whether a scan makes sense.');
 
-    const [fallback] = summarize([finding('r', { plain_title: '', direction_label: 'Some label nobody mapped' })]).concerns;
+    const [fallback] = summarize([finding('r', { gene: 'GENEA', plain_title: '', direction_label: 'Some label nobody mapped' })]).concerns;
     expect(fallback.headline).toBe('GENEA — Synthetic area result');
     expect(fallback.why).toMatch(/shifts the odds/);
     expect(fallback.what_to_do).toMatch(/Talk with your doctor/);
@@ -418,7 +454,7 @@ describe('buildReportSummary: plain copy', () => {
 
   it('never shows text that looks like a genotype', () => {
     const summary = buildReportSummary({
-      topFindings: [finding('r', { plain_title: 'Gene result AG/GG here', direction_label: 'Some label nobody mapped' })],
+      topFindings: [finding('r', { gene: 'GENEA', plain_title: 'Gene result AG/GG here', direction_label: 'Some label nobody mapped' })],
       foodThemes: [],
       copyFor: () => ({ why_it_matters: 'You carry 0/1 for this.', review_action: 'Your genotype CT means act now.' }),
     });
@@ -925,9 +961,9 @@ describe('buildReportSummary: headlines, why and clinician note', () => {
 
   it('falls back to the gene and area, then the variant name, never to a headline without a subject', () => {
     const [byArea] = summarize([directionOnly('a', 'Higher in studies', { health_area_labels: ['Allergy, Atopy & Mast-Cell Context'] })]).concerns;
-    expect(byArea.headline).toBe('STAT6 — Allergy, Atopy & Mast-Cell Context result');
+    expect(byArea.headline).toBe('STAT6 — higher in studies (Allergy, Atopy & Mast-Cell Context)');
     const [byGene] = summarize([directionOnly('b', 'Higher in studies', { health_area_labels: [] })]).concerns;
-    expect(byGene.headline).toBe('STAT6 — a result worth a closer look');
+    expect(byGene.headline).toBe('STAT6 — higher in studies');
     const [byVariant] = summarize([directionOnly('c', 'Higher in studies', { gene: '-', health_area_labels: [], variant_name: 'Zinc transporter 8 change' })]).concerns;
     expect(byVariant.headline).toBe('Zinc transporter 8 change');
     const [bare] = summarize([directionOnly('d', 'Higher in studies', { gene: '-', health_area_labels: [], variant_name: 'rs123' })]).concerns;
@@ -945,7 +981,9 @@ describe('buildReportSummary: headlines, why and clinician note', () => {
     expect(named.why).toBe('Studies link this to higher odds of type 2 diabetes. It shifts the odds; it does not decide the outcome.');
     const [lower] = summarize([directionOnly('b', 'x', { condition_labels: ['Obesity'], direction_label: 'Lower outcome association in studies' })]).concerns;
     expect(lower.why).toMatch(/^Studies link this to lower odds of obesity\./);
-    const [generic] = summarize([directionOnly('c', 'Higher in studies')]).concerns;
+    const [byArea] = summarize([directionOnly('c', 'Higher in studies')]).concerns;
+    expect(byArea.why).toMatch(/^Studies link this to a higher tendency in the area of Synthetic area\./);
+    const [generic] = summarize([directionOnly('d', 'Higher in studies', { health_area_labels: [] })]).concerns;
     expect(generic.why).toMatch(/^In studies, this is linked to a higher likelihood of the condition this marker is studied for\./);
   });
 

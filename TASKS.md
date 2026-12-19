@@ -1032,3 +1032,15 @@ UX and research
   changed since last sync" in the evidence library; inline `explain_vector_match`
   in the vector atlas; saved Discovery queries and watchlists (counts only, no
   GWAS-count risk scores); show the gnomAD remote-query disclosure in setup.
+
+
+## Downloader overhaul follow-ups (2026-12-18)
+
+Landed on `integrate/downloader-overhaul`: fast local inventory and registry-only status check, resumable retrying transfer engine, parallel host-capped scheduler with per-asset `offline:asset_state` events, storage report and cleanup, update modes (Manual default), one catalog model.
+
+- Run the real nine-catalog flow once on a live connection (up to three overlapping downloads, cancel within about a second, retry and resume, disk-full preflight); the builder lane only covers compile, clippy and unit tests. The Windows lane cross-compiles; the downloader tests have not run on a native Windows host yet (CI does).
+- Measure status-check and inventory timings on Windows (the original report); the Linux numbers were 20+ s mostly from dbSNP table counts, now removed.
+- The storage report's `on_disk_bytes` is the downloaded file only, so the per-database "index" footprint in Settings stays hidden. Report per-database index size if wanted.
+- The 15 s connect timeout in the status probe may be tight for EBI (TLS handshakes of 10 to 20 s were seen); raise it if checks to EBI fail.
+- `offlineUpdates.ts` has a stale comment saying the backend clears update flags first; it no longer does.
+- Optional: show the required versus optional flag in catalog rows, and per-source Check buttons.

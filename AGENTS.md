@@ -318,13 +318,71 @@ SQLite sidecars, and curated marker-pack source data.
   Before tagging a release run `pnpm run packs:shipped-hashes` and commit the
   result (it no longer decides replacement, but keeps the release history).
   Replacement always backs the old file up first; never skip the backup.
-- Automatic reference-data upkeep (`src/lib/utils/referenceAutoMaintain.ts`,
-  `referenceAutoPrefs.ts`, wired in `Sidebar.svelte`). Pure decision function: downloads
-  missing primaries and updates outdated assets with backoff, skips anything the
-  person deleted (remembered in localStorage) and anything handled in the last 12 h.
-  Only public files; never loops on a stale remote flag. A GWAS catalog with rows but no
-  `reported_risk_allele` is flagged by `asset_semantic_refresh_required` and re-imported
-  from the local file.
+- Reference-data update mode (`src/lib/utils/referenceAutoPrefs.ts`,
+  `referenceAutoMaintain.ts`, wired in `Sidebar.svelte`). Reference data updates only when
+  the user chooses. The mode is `manual` (default), `notify` or `auto`, stored in
+  localStorage `gc.referenceData.mode`. Migration from the legacy `gc.referenceData.auto`
+  key: a stored new value wins; legacy `on` becomes `auto`; legacy `off` and no stored
+  value become `manual`; the legacy key is read only, never written. `decideAutoMaintenance`
+  acts only in `auto` (downloads missing primaries and updates outdated assets with
+  backoff, skips anything the person deleted and anything handled in the last 12 h);
+  `notify` and `manual` never download. `gc.referenceData.checkTiming` (`launch` default,
+  `manual`) controls remote checks: `launch` means at most one check per 24 h, skipped
+  when every installed asset's `last_checked_at` is newer (`launchCheckDecision`, read
+  from the local inventory first); `manual` schedules no check at all, only the Check
+  button. A one-time dismissible notice tells people with no stored choice that the
+  default changed. Only public files; never loops on a stale remote flag. A GWAS catalog
+  with rows but no `reported_risk_allele` is flagged by `asset_semantic_refresh_required`
+  and re-imported from the local file.
+- Reference-data status path (`offline/sync.rs` `check_offline_updates`,
+  `offline/inventory.rs`). The status check and `get_local_offline_inventory` use a
+  registry-only connection (`db::connect_registry_status` / `connect_registry_inventory`);
+  they never open `user_genome.db` or a profile database and never scan a table: counts
+  are the registry `row_count` (a constant-time `EXISTS` only zeroes an emptied table).
+  dbSNP merged and withdrawn share one table, so each is "indexed" by its own
+  `indexed_at`, never by the table. Probes are HEAD first on one shared client with a
+  `GenomicsCaddy/<version>` User-Agent; the ranged GET runs only when HEAD gives neither
+  ETag nor Last-Modified. Update flags are never cleared before probing: a source that
+  fails keeps its previous flag and gets a `remote_error`. Concurrent checks share one
+  run (single-flight). The locus index count is the registry value; only the sync path
+  may open sample databases.
+- Downloads (`offline/download.rs`, pure rules in `offline/transfer.rs`).
+  `download_to_path_with` sends one GET (no HEAD pre-flight); resume sends `Range` plus
+  `If-Range` from the saved `.part.meta` validators and still requires a validated byte
+  range. One shared client: 30 s connect, 60 s idle, no total timeout. Up to 5 attempts
+  with 2/4/8/16 s jittered backoff, honouring `Retry-After`; only network, timeout, 5xx
+  and 429 retry (never 404/401/403, disk full, size ceiling or cancel). A server with no
+  validator gets at most one restart from zero for files over 100 MiB. The `.md5`
+  sidecar is fetched before the body and a mismatch never deletes a good `dest`. The
+  cancel flag is process-wide (`request_download_cancel`, reset at run start) and keeps
+  `.part` files. Errors are typed (`TransferErrorKind`) with plain-language messages; the
+  gnomAD index download uses the same engine (512 MiB ceiling).
+- Sync scheduling and storage (`offline/scheduler.rs`, `asset_state.rs`, `storage.rs`,
+  `transfer_control.rs`). One run holds `resource_operation_mutex`. At most 3 downloads
+  at once and 1 per host family (`scheduler::host_family`; both NCBI hosts are one);
+  one import worker takes the lowest manifest-order file that has landed, so imports
+  never overlap. Import dependencies live in `scheduler::import_dependencies` (today only
+  the variant-locus index, which waits for the liftover chain). A failed asset never
+  stops the others. Every stage change emits `offline:asset_state` (monotonic `seq`, full
+  snapshot, built without table scans); the frontend applies a snapshot only if its `seq`
+  is higher. Free space is checked before any download (typed `disk_full`) and each
+  active download reserves its bytes. `cancel_offline_downloads` stops downloads within
+  about a second (imports finish unless `cancel_offline_import`). Storage cleanup
+  (`cleanup_offline_partials`) is user-triggered, limited to `*.part` / `*.part.meta` in
+  the known download folders, never follows symlinks and refuses while a run is active;
+  nothing is ever deleted automatically. `windows-sys` is a Windows-only dependency for
+  free space.
+- One catalog model for every count the user reads
+  (`src/lib/utils/referenceCatalogModel.ts`, exposed as `referenceInventory.catalog`).
+  The denominator is always 9 (`REFERENCE_CATALOG_IDS`); the liftover chain is the Step 1
+  gate and the gnomAD indexes are optional, both outside the 9. "Ready" means that
+  asset's own `indexed` flag, never a table row count. The welcome card, sidebar rows,
+  activity strip, `CatalogStatusStrip` and `DataStatusCard` render the model and never
+  count from the id lists (`referenceCatalogGuard.test.ts` enforces it); groups show a
+  state chip, no number. `PRIMARY_CATALOG_IDS` now only feeds Automatic upkeep. The
+  local inventory seeds the store at launch, `offline:asset_state` patches it, and the
+  remote check only merges update flags, errors and remote sizes. Remote checks never
+  lock the Download buttons.
 - Signed pack updates (`src-tauri/src/pack_update.rs`, `scripts/build_pack_bundle.mjs`,
   `.github/workflows/publish-packs.yml`). Installed apps fetch `pack-bundle.json` +
   `.sig` from the rolling `pack-channel` GitHub pre-release (a pre-release so it never
@@ -470,7 +528,9 @@ SQLite sidecars, and curated marker-pack source data.
  clinical-context routes unless validated consumer-array evidence exists.
 - Download resumes are safe only when the saved object identity and returned
   byte range validate. Progress rates exclude resumed bytes; unknown sizes or
-  row-index imports must not display fabricated percentages or ETAs.
+  row-index imports must not display fabricated percentages or ETAs. The ETA is shown
+  only after 3 s or 1 MiB were sampled, at most once a second, and aggregate ETAs
+  need every queued size known.
 - Reproductive and hormone resources must not infer anatomy, identity, current
   hormone levels, pregnancy, contraception, or adenomyosis from raw DNA.
   Route cycle symptoms, medication composition, and suspected pelvic disease to

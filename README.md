@@ -107,11 +107,16 @@ app after it starts.
    that the map can be parsed before it enables DNA import or analysis.
 2. Choose **Download all reference catalogs** on the welcome screen, or open
    **Settings → Data & updates → Sync All Missing**. Downloads work before a DNA
-   profile is imported. Wait until ClinVar, dbSNP, GWAS, PharmGKB, and companions
-   show as downloaded **and indexed** before relying on those catalog-backed
-   results. The two current ClinVar summary downloads total about 865 MB
-   compressed; the local SQLite indexes need additional disk space. The
-   downloader uses server-reported size and measured transfer rate, and resumes
+   profile is imported. The welcome card and the sidebar show one count, "N of 9
+   ready", where ready means downloaded **and indexed**; wait for 9 of 9 before
+   relying on catalog-backed results. The two current ClinVar summary downloads
+   total about 865 MB compressed; the local SQLite indexes need additional disk
+   space, and the app checks free space before it starts and says so early if
+   there is not enough. Up to three files download at once (never two from the
+   same server) and each file is indexed as soon as it lands. The downloader
+   shows size, speed and a time estimate that adjusts as the speed changes. If
+   the connection drops it reconnects and resumes by itself (five tries), and
+   **Cancel** on a downloading row keeps the partial file so a later run continues from it. It resumes
    only when the saved file and remote byte range still match. A notice in the
    workspace shows when one or more reference catalogs still need installation.
 3. After the coordinate map is installed, choose your `.txt`, `.csv`, `.tsv`, or
@@ -149,11 +154,17 @@ app version, and a manual signed-update check. Confirm before installing; app
 updates and reference-catalog updates are separate. The updater does not upload
 DNA.
 
-Reference catalogs are checked when the app starts, about once every 24 hours
-while it is open, when network access returns, and when the app becomes visible
-after a long break. Incomplete checks retry with increasing delays. These checks
-only compare local and remote status; they never download a catalog without your
-action. When a complete check finds newer installed sources, the workspace
+Reference data updates only when you choose. In **Settings → Data & updates**,
+pick **Manual** (default), **Tell me when updates are ready**, or **Update
+automatically**, and whether the app looks for updates when it opens (at most
+once a day) or only when you press **Check for updates**. Checks only compare
+local and remote status; only Automatic mode downloads, and only for files you
+have not deleted. Incomplete checks retry with increasing delays. Installed
+data shows instantly at launch from local files; the slower remote check runs
+beside it and never locks the Download buttons. **Settings → Data & updates →
+Storage** shows free disk space, the space missing databases still need, and a
+**Clean up partial downloads** button that asks first and never touches a
+download in progress. When a complete check finds newer installed sources, the workspace
 shows the available update count and the report offers a review banner;
 **Settings → Data & updates** lists the updates.
 To check reference data manually, open **Research → Offline reference data**.

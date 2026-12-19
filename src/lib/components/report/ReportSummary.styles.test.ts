@@ -82,7 +82,7 @@ describe('SummaryConcernCard', () => {
     expect(concern).toContain('<span class="summary-todo-label">What to do</span>');
     expect(concern).toContain('{#if concern.applies_when}');
     expect(concern).toContain('Applies to');
-    expect(concern).toContain('{#if concern.needs_clinician}');
+    expect(concern).toContain('{#if showClinicianNote}');
     expect(concern).toContain('Check with your doctor first.');
   });
 
@@ -110,7 +110,7 @@ describe('SummaryFoodLists', () => {
     expect(foods).toContain('({ eat: false, limit: false })');
     expect(foods).toContain('aria-expanded={generalOpen[list.key]}');
     expect(foods).toContain('({general.length})');
-    expect(foods).toContain('specific.length === 0 || generalOpen[list.key]');
+    expect(foods).toContain('{#if generalOpen[list.key]}');
   });
 
   it('shows name, concrete food chips, one line, confidence text, general nutrition and the DNA basis button', () => {
@@ -122,6 +122,47 @@ describe('SummaryFoodLists', () => {
     expect(foods).toContain('Helps with: {helps}');
     expect(foods).toContain('View DNA basis');
     expect(foods).toContain('onJumpToMarker?.([...pick.basis_marker_link_ids])');
+  });
+});
+
+describe('summary tiers and notes', () => {
+  it('shows the doctor notice for confirm-first and personal-risk concerns, not for medicine ones', () => {
+    expect(concern).toContain("let showClinicianNote = $derived(concern.needs_clinician && concern.kind !== 'medicine');");
+    expect(concern).toContain('{#if showClinicianNote}');
+    expect(concern).not.toContain('{#if concern.needs_clinician}');
+    // The medicine concern still says it twice, in the Applies to chip and the what-to-do line.
+    expect(concern).toContain('{#if concern.applies_when}');
+    const medicine = FULL_SUMMARY.concerns.find((item) => item.kind === 'medicine');
+    expect(medicine?.needs_clinician).toBe(true);
+    expect(medicine?.applies_when).toBeTruthy();
+    const confirm = FULL_SUMMARY.concerns.find((item) => item.kind === 'confirm-first');
+    expect(confirm?.needs_clinician).toBe(true);
+  });
+
+  it('shows one tier label per list: no tier heading and no per-row tag when every pick is general', () => {
+    expect(foods).toContain('{@const allGeneral = specific.length === 0}');
+    const allGeneral = foods.slice(foods.indexOf('{#if allGeneral}'), foods.indexOf('{:else}', foods.indexOf('{#if allGeneral}')));
+    expect(allGeneral).toContain('These are general healthy habits, not a specific DNA result.');
+    expect(allGeneral).toContain('{@render row(pick, false)}');
+    expect(allGeneral).not.toContain('summary-tier-title');
+    expect(allGeneral).not.toContain('General healthy habits your results lean toward');
+    // The label with the count lives only on the disclosure button, once in the whole component.
+    expect(foods.match(/General healthy habits your results lean toward/g)).toHaveLength(1);
+  });
+
+  it('keeps the per-row Helps with text and drops only the General nutrition tag when asked', () => {
+    expect(foods).toContain('{#snippet row(pick: SummaryFoodPick, showTag: boolean)}');
+    expect(foods).toContain('{#if showTag}');
+    expect(foods).toContain('Helps with: {helps}');
+    expect(foods.match(/\{@render row\(pick, true\)\}/g)).toHaveLength(2);
+  });
+
+  it('renders an empty state, not an empty list, when there are no concerns', () => {
+    expect(summary).toContain('{#if hasConcerns}');
+    expect(summary).toContain('class="summary-empty" role="status"');
+    expect(EMPTY_SUMMARY.concerns).toHaveLength(0);
+    expect(EMPTY_SUMMARY.eat).toHaveLength(0);
+    expect(summary).toContain('{#if hasFood}');
   });
 });
 
@@ -238,9 +279,15 @@ describe('report-summary.css', () => {
   });
 
   it('keeps reading lines near 70 characters', () => {
-    for (const selector of ['.summary-narrative', '.summary-concern-why,\n.summary-food-line', '.summary-disclaimer', '.summary-lens-title']) {
+    for (const selector of ['.summary-concern-why,\n.summary-food-line', '.summary-disclaimer', '.summary-lens-title']) {
       expect(rule(selector), selector).toContain('max-width: 70ch;');
     }
+  });
+
+  it('caps the story paragraphs at 68ch, on the block and on each paragraph', () => {
+    expect(rule('.summary-narrative')).toContain('max-width: 68ch;');
+    expect(rule('.summary-narrative-paragraph')).toContain('max-width: 68ch;');
+    expect(rule('.summary-general-note')).toContain('max-width: 68ch;');
   });
 
   it('gives buttons a 44px touch target and a visible keyboard focus', () => {

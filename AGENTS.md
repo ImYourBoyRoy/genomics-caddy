@@ -895,6 +895,22 @@ summary that ranked nothing is stated as such, never rendered as silence. Unit t
 `rankedSummaryTestFixture.ts`; `rankedSummary.exports.realPath.test.ts` runs real pack markers through `summaryForReport`
 and EVERY export and Ask AI path (and prints the rendered text to the test log), so extend it when an export gains a field. Reader-facing titles in the personal export and the AI `simple_impact` go through `plainReviewHeadline`, never the raw "Higher in studies — ..." `plain_title`; that test fails on a raw lead-in in any export.
 
+Ask AI layout (design round 2026-12-19, guarded by `components/ai/askAiLayout.styles.test.ts`): the shell
+(`.ai-consultation-container`, `ai-assistant-panel.css`) takes the height the main column has left, so the page does not
+scroll for the chat; only `.chat-box` scrolls and the `.chat-dock` (privacy line, then the composer) is pinned below it and
+never moved into the scroll area. The history rail is about 260px, collapsible, `inert` when collapsed, starts collapsed
+below 1100px and floats over a narrow shell. The suggested questions are a card grid whose columns follow the chat column
+width (`@container ai-chat`: 1, 2 at 700px, 3 at 1040px). The privacy disclosure (including that selected findings and raw
+genotype calls leave the device on a remote or cloud route) is ONE neutral line in `ChatPrivacyLine.svelte` above the
+composer with "Change" to the model settings; the ChatGPT plan line merges into it, and the technical context line (counts,
+tokens, omitted findings) shows only behind its "Details" control. Do not bring back an amber box, a second plan strip or
+a context banner. The rail labels consultations through `utils/consultationLabel.ts` (date and time first, then the first
+question) because auto-titles are identical; stored titles are never rewritten. The Ask AI sheets use only `--ds-*` type
+tokens and theme variables (the guard test fails on raw colours, gradients and ad-hoc font sizes). Loading, error and
+no-model states live in `WelcomeChat.svelte` (`modelsLoading`/`modelError` from the panel) and the connection-error
+card in `ChatMessages.svelte`, which keys on the "Error connecting to AI:" text the send path writes. Presentation only:
+what is sent to the model is unchanged.
+
 GRCh37 and explicit GRCh38 imports are supported under the parser's
 1-based-inclusive contract. GRCh37 sources map forward when the local chain is
 available; GRCh38 sources retain their source coordinates and use validated

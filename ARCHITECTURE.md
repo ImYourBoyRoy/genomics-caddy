@@ -4,9 +4,9 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **995**
-- Total size: **38.1 MB** (39,948,620 bytes)
-- Text lines (non-binary): **440,875**
+- Files: **1001**
+- Total size: **38.1 MB** (39,993,298 bytes)
+- Text lines (non-binary): **441,925**
 - Directories: **86**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 404.0 KB
+- [`(repository root)`](#repository-root) — 21 files, 408.0 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.8 KB
@@ -66,7 +66,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src-tauri/windows`](#src-tauri-windows) — 1 files, 2.0 KB
 - [`src/lib/api`](#src-lib-api) — 4 files, 51.2 KB
 - [`src/lib/components/agent`](#src-lib-components-agent) — 7 files, 65.9 KB
-- [`src/lib/components/ai`](#src-lib-components-ai) — 16 files, 108.1 KB
+- [`src/lib/components/ai`](#src-lib-components-ai) — 18 files, 126.1 KB
 - [`src/lib/components/ai/evidence`](#src-lib-components-ai-evidence) — 20 files, 103.4 KB
 - [`src/lib/components/ai/settings`](#src-lib-components-ai-settings) — 9 files, 65.7 KB
 - [`src/lib/components/common`](#src-lib-components-common) — 19 files, 113.9 KB
@@ -90,11 +90,11 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/marker-packs`](#src-lib-marker-packs) — 58 files, 5.6 MB
 - [`src/lib/research`](#src-lib-research) — 4 files, 13.8 KB
 - [`src/lib/stores`](#src-lib-stores) — 1 files, 6.4 KB
-- [`src/lib/styles`](#src-lib-styles) — 16 files, 198.0 KB
-- [`src/lib/styles/components`](#src-lib-styles-components) — 55 files, 307.0 KB
+- [`src/lib/styles`](#src-lib-styles) — 17 files, 202.0 KB
+- [`src/lib/styles/components`](#src-lib-styles-components) — 56 files, 319.4 KB
 - [`src/lib/types`](#src-lib-types) — 4 files, 57.1 KB
-- [`src/lib/utils`](#src-lib-utils) — 203 files, 2.0 MB
-- [`src/routes`](#src-routes) — 2 files, 54.9 KB
+- [`src/lib/utils`](#src-lib-utils) — 205 files, 2.0 MB
+- [`src/routes`](#src-routes) — 2 files, 55.0 KB
 - [`src/routes/__helix-preview`](#src-routes-__helix-preview) — 1 files, 6.4 KB
 - [`src/routes/__loading-lab`](#src-routes-__loading-lab) — 2 files, 3.1 KB
 - [`src/routes/__summary-preview`](#src-routes-__summary-preview) — 1 files, 6.1 KB
@@ -109,9 +109,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 77.4 KB | 934 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 118.6 KB | 1,527 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 46.0 KB | 179 | Tracked file `CHANGELOG.md`. |
+| `AGENTS.md` | 79.0 KB | 950 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `ARCHITECTURE.md` | 119.6 KB | 1,533 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `CHANGELOG.md` | 47.4 KB | 180 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -804,21 +804,23 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
 | `AccessibleActions.test.ts` | 1.1 KB | 34 | Tests for `AccessibleActions`. |
-| `AiAssistantPanel.svelte` | 24.3 KB | 588 | Svelte UI component `AiAssistantPanel`. |
+| `AiAssistantPanel.svelte` | 24.5 KB | 592 | Svelte UI component `AiAssistantPanel`. |
+| `askAiLayout.styles.test.ts` | 9.9 KB | 207 | Ask AI design guard (design round, 2026-12-19): the tab fills the viewport, the composer is pinned and always visible, the history rail is collapsible, suggested questions are a…. |
 | `BiohackingProfileSection.svelte` | 2.6 KB | 55 | Svelte UI component `BiohackingProfileSection`. |
-| `ChatInput.svelte` | 2.9 KB | 98 | Svelte UI component `ChatInput`. |
-| `ChatMessages.svelte` | 5.5 KB | 156 | Svelte UI component `ChatMessages`. |
+| `ChatInput.svelte` | 3.8 KB | 113 | Svelte UI component `ChatInput`. |
+| `ChatMessages.svelte` | 6.7 KB | 177 | Svelte UI component `ChatMessages`. |
 | `ChatModals.svelte` | 7.5 KB | 286 | Svelte UI component `ChatModals`. |
+| `ChatPrivacyLine.svelte` | 2.7 KB | 74 | The one calm privacy line above the composer. |
 | `ChatSettingsDrawer.svelte` | 5.5 KB | 189 | Svelte UI component `ChatSettingsDrawer`. |
 | `ChatSidebar.svelte` | 4.8 KB | 140 | Svelte UI component `ChatSidebar`. |
-| `ChatWindow.svelte` | 9.9 KB | 307 | Svelte UI component `ChatWindow`. |
+| `ChatWindow.svelte` | 10.7 KB | 326 | Svelte UI component `ChatWindow`. |
 | `CycleDiaryEditor.svelte` | 8.5 KB | 311 | Svelte UI component `CycleDiaryEditor`. |
 | `EvidenceLibraryPanel.svelte` | 14.4 KB | 440 | Svelte UI component `EvidenceLibraryPanel`. |
 | `ReproductiveContextEditor.svelte` | 6.4 KB | 219 | Svelte UI component `ReproductiveContextEditor`. |
 | `ReproductiveEditors.styles.test.ts` | 1.2 KB | 27 | CSS/layout tests for `ReproductiveEditors`. |
 | `VectorResearchCitations.svelte` | 10.1 KB | 343 | Svelte UI component `VectorResearchCitations`. |
 | `VectorResearchCitations.tooltip.test.ts` | 675 B | 14 | Tests for `VectorResearchCitations.tooltip`. |
-| `WelcomeChat.svelte` | 2.7 KB | 71 | Svelte UI component `WelcomeChat`. |
+| `WelcomeChat.svelte` | 4.9 KB | 119 | Ask AI empty state: a friendly title, one lead sentence and the suggested questions as a card grid that fills the column. |
 
 ## `src/lib/components/ai/evidence`
 
@@ -1191,6 +1193,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
 | `bootstrap-animations.css` | 2.9 KB | 148 | Keyframes and motion tokens for the bootstrap splash screen. |
+| `design-tokens.css` | 4.0 KB | 162 | External stylesheet `design-tokens.css`. |
 | `layoutOverflow.styles.test.ts` | 4.0 KB | 85 | CSS/layout tests for `layoutOverflow`. |
 | `motion.css` | 5.7 KB | 195 | Shared motion system for the main workspace. |
 | `motion.styles.test.ts` | 1.9 KB | 50 | CSS/layout tests for `motion`. |
@@ -1213,13 +1216,14 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | --- | ---: | ---: | --- |
 | `advanced-settings-section.css` | 5.6 KB | 249 | External stylesheet `advanced-settings-section.css`. |
 | `agent-research-panel.css` | 3.6 KB | 218 | External stylesheet `agent-research-panel.css`. |
-| `ai-assistant-panel.css` | 281 B | 12 | External stylesheet `ai-assistant-panel.css`. |
+| `ai-assistant-panel.css` | 1.3 KB | 42 | Ask AI shell: fills the viewport height under the page header (no page scroll for the chat itself), history rail \| chat column. |
 | `catalog-status-strip.css` | 3.2 KB | 150 | The reference-data status bar on the report page: ONE slim line (about 36px) of text, one small progress track and the action buttons. |
-| `chat-messages.css` | 8.7 KB | 147 | Ask AI transcript: bubbles, reasoning blocks, safety review, rendered markdown. |
+| `chat-messages.css` | 11.9 KB | 211 | Ask AI transcript: speaker rows, message bodies, reasoning and safety blocks, rendered markdown, loading and error states. |
+| `chat-privacy.css` | 2.2 KB | 91 | The calm privacy line above the Ask AI composer (replaces the amber box) and its "Details" panel. |
 | `chat-settings-drawer.css` | 1.8 KB | 64 | Ask AI right drawer shell and the shared accordion used by every settings section. |
-| `chat-sidebar.css` | 5.0 KB | 108 | Ask AI left rail: segmented Consults/Evidence switch and the session list. |
-| `chat-welcome.css` | 3.8 KB | 156 | Ask AI empty state: hero, privacy line and suggested-question cards. |
-| `chat-window.css` | 9.0 KB | 371 | Ask AI conversation surface: header, scope pill, scroll area, prompt rail and composer. |
+| `chat-sidebar.css` | 6.8 KB | 223 | Ask AI history rail: Consults/Evidence switch, "New consultation" and the consultation list. |
+| `chat-welcome.css` | 6.2 KB | 203 | Ask AI empty state: title and lead, model status cards, and the suggested-question card grid. |
+| `chat-window.css` | 10.7 KB | 374 | Ask AI chat column: header, scroll area, follow-up chips and the pinned dock (privacy line + composer). |
 | `chatgpt-connection.css` | 2.5 KB | 117 | "Continue with ChatGPT" connection card and the provider switch in Ask AI settings. |
 | `connections-panel.css` | 8.2 KB | 450 | Advanced → Connections: Ollama + vector DB setup, host probe, model ops. |
 | `context-panel.css` | 4.4 KB | 252 | Profile Context workspace — stacked field chrome that survives WebKitGTK first paint (do not keep these rules in a Svelte scoped <style> block). |
@@ -1320,6 +1324,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `consultationChat.ts` | 10.7 KB | 344 | Ollama consultation streaming: RAG retrieval, primary response, optional safety review. |
 | `consultationContextPack.test.ts` | 13.1 KB | 315 | Ask-scoped consultation context packer tests. |
 | `consultationContextPack.ts` | 25.8 KB | 755 | Unified ask-scoped consultation context packer for Ollama and ChatGPT. |
+| `consultationLabel.test.ts` | 2.3 KB | 53 | Tests for `consultationLabel`. |
+| `consultationLabel.ts` | 2.8 KB | 73 | Readable, distinct labels for the consultation history rail. |
 | `consultationSession.svelte.ts` | 3.6 KB | 92 | Manage active and historical chat sessions reactively. |
 | `contentQualityAudit.test.ts` | 8.1 KB | 213 | Tests for `contentQualityAudit`. |
 | `contextIndicators.test.ts` | 1.5 KB | 38 | Tests for `contextIndicators`. |
@@ -1489,7 +1495,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
 | `+layout.ts` | 295 B | 5 | SvelteKit route for the single-page desktop shell. |
-| `+page.svelte` | 54.7 KB | 1,477 | SvelteKit route for the single-page desktop shell. |
+| `+page.svelte` | 54.7 KB | 1,478 | SvelteKit route for the single-page desktop shell. |
 
 ## `src/routes/__helix-preview`
 

@@ -9,10 +9,13 @@ Outputs: PlanActionItem records, per-finding action lookups, review-first
 area groups. Pure functions; no genotype values are read or serialized.
 Notes: Wording comes from the authored plan data. This module only routes and
 tags it; evidence tiers, avoid lists, and confirmation language are preserved.
+Diet, exercise and supplement rows are one per recommendation theme (see
+recommendationThemes.ts), so one DNA finding does not fan out into many rows.
 */
 
 import { isStatelessDirectionLabel, type ActionablePlan, type TopFinding } from './actionabilityEngine';
-import { getCompactSupplementName, getCompactSupplementReason } from './layperson';
+import { buildActivityThemes, buildFoodThemes, buildSupplementThemes } from './recommendationThemes';
+import type { RecommendationTheme, RecommendationThemePolarity } from './recommendationThemes.types';
 
 export const ACTION_DOMAINS = ['tests', 'medicines', 'conditions', 'diet', 'exercise', 'supplements'] as const;
 export type ActionDomain = (typeof ACTION_DOMAINS)[number];
@@ -40,12 +43,59 @@ export interface PlanActionItem {
   genes: string[];
   /** Short evidence label for the evidence meter, when the plan provides one. */
   evidence: string;
+  /**
+   * Set on diet, exercise and supplement rows: they are one row per theme (a de-duplicated group of
+   * recommendations), not one per authored item. The fields below describe that theme.
+   */
+  themeId?: string;
+  /** Up to six distinct example lines (foods, activities, products). */
+  examples?: string[];
+  /** Number of engine recommendations merged into this row; every one stays in the exports. */
+  mergedCount?: number;
+  /** Distinct DNA markers behind the row (after de-duplication). */
+  markerCount?: number;
+  /** True when a clinician or pharmacist should be involved before acting. */
+  needsClinician?: boolean;
 }
 
 export type PlanActionsByDomain = Record<ActionDomain, PlanActionItem[]>;
 
 function uniqueStrings(values: readonly (string | undefined | null)[]): string[] {
   return [...new Set(values.map((value) => (value ?? '').trim()).filter(Boolean))];
+}
+
+/** Theme polarity to row polarity: lean in, steer away ("Best to avoid"), or ask a professional. */
+const THEME_ROW_POLARITY: Record<RecommendationThemePolarity, ActionPolarity> = {
+  do: 'do',
+  limit: 'avoid',
+  watch: 'discuss',
+};
+
+function themeRow(domain: ActionDomain, theme: RecommendationTheme, text: string, detail: string): PlanActionItem {
+  return {
+    id: `${domain}:${THEME_ROW_POLARITY[theme.polarity]}:${theme.theme_id}`,
+    domain,
+    polarity: THEME_ROW_POLARITY[theme.polarity],
+    text,
+    detail,
+    markerIds: uniqueStrings([...theme.basis_marker_link_ids, ...theme.basis_marker_ids]),
+    genes: uniqueStrings(theme.basis_genes),
+    evidence: theme.evidence_level,
+    themeId: theme.theme_id,
+    examples: [...theme.examples],
+    mergedCount: theme.merged_recommendation_ids.length,
+    markerCount: theme.basis_marker_count,
+    needsClinician: theme.needs_clinician,
+  };
+}
+
+/** The plan's themes, or themes built on the spot for a plan that predates them (older fixtures, saved plans). */
+function themesFor(plan: ActionablePlan): { food: RecommendationTheme[]; activity: RecommendationTheme[]; supplements: RecommendationTheme[] } {
+  return {
+    food: plan.diet.themes ?? buildFoodThemes(plan.diet.favorItems ?? [], plan.diet.avoidItems ?? []),
+    activity: plan.activity.themes ?? buildActivityThemes(plan.activity.recommendationItems ?? []),
+    supplements: plan.supplementThemes ?? buildSupplementThemes(plan.supplements ?? [], plan.supplementAvoid ?? []),
+  };
 }
 
 /** Flatten the plan into domain-tagged actions. Order within a domain follows the plan. */
@@ -91,48 +141,11 @@ export function buildPlanActionItems(plan: ActionablePlan): PlanActionItem[] {
     });
   }
 
-  for (const [polarity, list] of [['do', plan.diet.favorItems], ['avoid', plan.diet.avoidItems]] as const) {
-    for (const item of list) {
-      items.push({
-        id: `diet:${polarity}:${item.recommendation_id}`,
-        domain: 'diet',
-        polarity,
-        text: item.name,
-        detail: item.why_it_appears,
-        markerIds: uniqueStrings(item.basis_marker_link_ids),
-        genes: uniqueStrings(item.basis_genes),
-        evidence: item.evidence_level,
-      });
-    }
-  }
-
-  for (const item of plan.activity.recommendationItems) {
-    items.push({
-      id: `exercise:${item.recommendation_id}`,
-      domain: 'exercise',
-      polarity: item.kind === 'build' ? 'do' : item.kind === 'watch' ? 'avoid' : 'discuss',
-      text: item.name,
-      detail: item.why_it_appears,
-      markerIds: uniqueStrings(item.basis_marker_link_ids),
-      genes: uniqueStrings(item.basis_genes),
-      evidence: item.evidence_level,
-    });
-  }
-
-  for (const [polarity, list] of [['do', plan.supplements], ['avoid', plan.supplementAvoid]] as const) {
-    for (const item of list) {
-      items.push({
-        id: `supplements:${polarity}:${item.recommendation_id}`,
-        domain: 'supplements',
-        polarity,
-        text: getCompactSupplementName(item.name),
-        detail: getCompactSupplementReason(item.reason || item.why_it_appears),
-        markerIds: uniqueStrings(item.basis_marker_link_ids),
-        genes: uniqueStrings(item.basis_genes),
-        evidence: item.evidence_level,
-      });
-    }
-  }
+  // Diet, exercise and supplements are one row per theme so one finding does not fan out into many rows.
+  const themes = themesFor(plan);
+  for (const theme of themes.food) items.push(themeRow('diet', theme, theme.headline, theme.summary));
+  for (const theme of themes.activity) items.push(themeRow('exercise', theme, theme.headline, theme.summary));
+  for (const theme of themes.supplements) items.push(themeRow('supplements', theme, theme.headline, theme.summary));
 
   return items;
 }

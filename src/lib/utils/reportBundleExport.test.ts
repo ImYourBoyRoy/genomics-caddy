@@ -345,6 +345,49 @@ describe('report bundle export', () => {
     expect(JSON.stringify(dna.recommendations)).not.toContain('CALL_VALUE');
   });
 
+  it('adds de-duplicated themes next to the full item lists without losing any item', () => {
+    const base = report();
+    const files = buildReportBundleFiles({
+      audience: 'ai',
+      report: {
+        ...base,
+        sections: [{
+          ...base.sections[0],
+          name: 'Cardiovascular & Lipid Transport',
+          markers: [
+            marker({ link_id: 'test:apoe', rsid: 'rs429358', gene: 'APOE', interpretation: 'APOE4 lipid context.' }),
+            marker({ link_id: 'test:fads', rsid: 'rs174547', gene: 'FADS1', interpretation: 'FADS1 fatty-acid conversion context.' }),
+          ],
+        }],
+      },
+      sample,
+      profileContext,
+      includeRawGenotypes: false,
+    });
+    const dna = JSON.parse(files.find((file) => file.filename === 'dna_analysis.json')!.content);
+    const { food, supplements, activity, themes } = dna.recommendations as {
+      food: { favor: Array<{ recommendation_id: string }>; avoid: Array<{ recommendation_id: string }> };
+      supplements: { consider: Array<{ recommendation_id: string }>; avoid_or_confirm_first: Array<{ recommendation_id: string }> };
+      activity: Array<{ recommendation_id: string }>;
+      themes: {
+        food: { favor: Array<{ merged_recommendation_ids: string[] }>; limit: Array<{ merged_recommendation_ids: string[] }> };
+        supplements: { consider: Array<{ merged_recommendation_ids: string[] }>; avoid_or_confirm_first: Array<{ merged_recommendation_ids: string[] }> };
+        activity: Array<{ merged_recommendation_ids: string[] }>;
+      };
+    };
+    const ids = (list: Array<{ recommendation_id: string }>) => list.map((entry) => entry.recommendation_id).sort();
+    const merged = (list: Array<{ merged_recommendation_ids: string[] }>) => list.flatMap((entry) => entry.merged_recommendation_ids).sort();
+
+    expect(food.favor.length).toBeGreaterThan(0);
+    expect(merged(themes.food.favor)).toEqual(ids(food.favor));
+    expect(merged(themes.food.limit)).toEqual(ids(food.avoid));
+    expect(merged(themes.supplements.consider)).toEqual(ids(supplements.consider));
+    expect(merged(themes.supplements.avoid_or_confirm_first)).toEqual(ids(supplements.avoid_or_confirm_first));
+    expect(merged(themes.activity)).toEqual(ids(activity));
+    expect(themes.food.favor.length).toBeLessThan(food.favor.length);
+    expect(JSON.stringify(themes)).not.toContain('CALL_VALUE');
+  });
+
   it('carries canonical lab follow-ups and the grouped request list into DNA JSON', () => {
     const files = buildReportBundleFiles({
       audience: 'clinician',

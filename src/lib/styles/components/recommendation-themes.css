@@ -1,0 +1,342 @@
+/* ./src/lib/styles/components/recommendation-themes.css */
+/*
+Purpose: Styling for grouped recommendations: RecommendationThemeCard (one calm card per theme) and
+RecommendationThemeGroupList (labelled groups in a two-column responsive grid).
+Tokens only: colors come from theme.css semantic variables so dark and light themes both keep contrast.
+Overflow: every flex/grid child sets min-width: 0 and long names wrap (overflow-wrap: anywhere), so
+cards never widen the column at 640px or 1865px.
+*/
+
+.theme-groups {
+  display: flex;
+  min-width: 0;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.theme-group {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.theme-group-head {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.8rem;
+}
+
+.theme-group-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.theme-group-count {
+  padding: 0 0.45rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.theme-group-blurb {
+  min-width: 0;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* Two columns once the column is wide enough, one below that. Never wider than the container. */
+.theme-grid {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr));
+  gap: 0.7rem;
+  list-style: none;
+}
+
+.theme-grid-item {
+  min-width: 0;
+  display: flex;
+}
+
+.theme-more-button {
+  align-self: flex-start;
+  min-height: 2rem;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--surface-card);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.theme-more-button:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.theme-more-button:focus-visible,
+.theme-link-button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ===== Card ===== */
+
+.theme-card {
+  --theme-tone-bg: var(--status-success-bg);
+  --theme-tone-text: var(--status-success-text);
+  --theme-tone-border: var(--status-success-border);
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--theme-tone-border);
+  border-radius: 0.6rem;
+  background: var(--surface-card);
+  color: var(--text-primary);
+}
+
+.theme-card[data-polarity="limit"] {
+  --theme-tone-bg: var(--status-danger-bg);
+  --theme-tone-text: var(--status-danger-strong-text);
+  --theme-tone-border: var(--status-danger-border);
+}
+
+.theme-card[data-polarity="watch"] {
+  --theme-tone-bg: var(--status-info-bg);
+  --theme-tone-text: var(--status-info-text);
+  --theme-tone-border: var(--status-info-border);
+}
+
+.theme-card-head {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.theme-chip {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--theme-tone-border);
+  border-radius: 999px;
+  background: var(--theme-tone-bg);
+  color: var(--theme-tone-text);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.theme-headline {
+  min-width: 0;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.theme-summary {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.theme-examples {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.theme-example {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+  font-size: 0.74rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.theme-note {
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--status-warning-border);
+  border-radius: 0.45rem;
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
+  font-size: 0.76rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.theme-note[data-kind="conflict"] {
+  border-color: var(--status-caution-border);
+  background: var(--status-caution-bg);
+  color: var(--status-caution-text);
+}
+
+.theme-note-list {
+  margin: 0.2rem 0 0;
+  padding-left: 1.1rem;
+}
+
+/* One compact basis line plus the actions, pinned to the bottom so cards in a row line up. */
+.theme-card-foot {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2rem 0.8rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.theme-basis {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 14rem;
+  flex-wrap: wrap;
+  gap: 0.1rem 0;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.theme-basis-part {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.theme-basis-part + .theme-basis-part::before {
+  content: "\00b7";
+  padding: 0 0.4rem;
+}
+
+.theme-basis-genes { color: var(--text-secondary); font-weight: 600; }
+.theme-gene-more { color: var(--text-muted); font-weight: 800; }
+
+.theme-actions {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 0 0.3rem;
+}
+
+.theme-link-button {
+  min-height: 2rem;
+  padding: 0.2rem 0.4rem;
+  border: 0;
+  border-radius: 0.35rem;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.theme-link-button:hover {
+  background: var(--surface-subtle);
+  text-decoration: underline;
+}
+
+.theme-detail {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.45rem;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.theme-detail p { margin: 0; }
+
+.theme-detail-label {
+  display: block;
+  color: var(--text-primary);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.theme-merged {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.theme-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .theme-card { padding: 0.7rem 0.75rem; }
+  .theme-card-foot { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-card,
+  .theme-more-button,
+  .theme-link-button {
+    transition: none;
+    animation: none;
+  }
+}

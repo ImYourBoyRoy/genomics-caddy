@@ -1,11 +1,14 @@
 /* ./src/lib/styles/components/chat-sidebar.css
- * Ask AI left rail: segmented Consults/Evidence switch and the session list.
+ * Ask AI history rail: Consults/Evidence switch, "New consultation" and the consultation list.
+ * About 260px wide, collapsible. Type and spacing come from design-tokens.css; nothing here is
+ * smaller than --ds-fs-small. Narrow shells (see ai-assistant-panel.css) overlay the rail.
  */
 
 .history-sidebar {
-  flex: 0 0 250px;
-  width: 250px;
+  flex: 0 0 var(--ai-rail-width, 260px);
+  width: var(--ai-rail-width, 260px);
   height: 100%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -17,70 +20,170 @@
 
 .history-sidebar.collapsed { width: 0; flex-basis: 0; border-right-color: transparent; }
 
-.history-sidebar .sidebar-inner { width: 250px; height: 100%; display: flex; flex-direction: column; }
+.history-sidebar .sidebar-inner {
+  width: var(--ai-rail-width, 260px);
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
 
+/* Consults / Evidence: one quiet segmented switch. */
 .history-sidebar .sidebar-tabs {
   display: flex;
-  gap: 2px;
-  margin: 12px 12px 4px;
-  padding: 3px;
+  gap: var(--ds-s-1);
+  margin: var(--ds-s-4) var(--ds-s-4) var(--ds-s-2);
+  padding: var(--ds-s-1);
   border: 1px solid var(--border-color);
-  border-radius: 10px;
-  background: var(--surface-inset);
+  border-radius: var(--ds-r-sm);
+  background: var(--surface-subtle);
 }
 
 .history-sidebar .sidebar-tab-btn {
   flex: 1;
-  padding: 6px 8px;
+  min-height: 36px;
+  padding: var(--ds-s-1) var(--ds-s-2);
   border: 0;
-  border-radius: 7px;
+  border-radius: calc(var(--ds-r-sm) - 2px);
   background: transparent;
   color: var(--text-secondary);
   font: inherit;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
   cursor: pointer;
   transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease;
 }
 
 .history-sidebar .sidebar-tab-btn:hover { color: var(--text-primary); }
-.history-sidebar .sidebar-tab-btn.active { color: var(--accent-bright); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-border); }
+.history-sidebar .sidebar-tab-btn.active {
+  color: var(--text-primary);
+  background: var(--surface-card);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
 
 .history-sidebar .sidebar-tab-btn:focus-visible,
 .history-sidebar .btn-new-chat:focus-visible,
 .history-sidebar .session-item-btn:focus-visible,
 .history-sidebar .btn-session-action:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
-.history-sidebar .sidebar-header { padding: 10px 12px 12px; }
-.history-sidebar .sidebar-kicker { padding: 4px 2px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
-
-.history-sidebar .btn-new-chat {
-  width: 100%;
-  padding: 9px 12px;
-  border: 1px solid var(--accent-border);
-  border-radius: 10px;
-  background: var(--accent-soft);
-  color: var(--accent-bright);
-  font-size: 0.82rem;
-  font-weight: 650;
-  cursor: pointer;
-  transition: background-color var(--motion-fast) ease, transform var(--motion-fast) ease;
+.history-sidebar .sidebar-header { padding: var(--ds-s-2) var(--ds-s-4) var(--ds-s-3); }
+.history-sidebar .sidebar-kicker {
+  padding: var(--ds-s-1) 0;
+  font-size: var(--ds-fs-label);
+  font-weight: var(--ds-fw-semibold);
+  letter-spacing: var(--ds-tracking-label);
+  text-transform: uppercase;
+  color: var(--text-secondary);
 }
-.history-sidebar .btn-new-chat:hover { background: rgba(20, 184, 166, 0.22); transform: translateY(-1px); }
 
-.history-sidebar .sessions-list { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 0 8px 12px; overflow-y: auto; }
-.history-sidebar .empty-sessions { padding: 20px 10px; text-align: center; font-size: 0.8rem; line-height: 1.45; color: var(--text-muted); }
+/* A quiet outline button: the one primary action on this screen is "Ask". */
+.history-sidebar .btn-new-chat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-s-2);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--ds-s-2) var(--ds-s-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--ds-r-sm);
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) ease, border-color var(--motion-fast) ease;
+}
+.history-sidebar .btn-new-chat:hover { background: var(--surface-subtle); border-color: var(--accent-border); }
+.history-sidebar .btn-new-chat-plus { font-size: var(--ds-fs-lead); line-height: 1; color: var(--text-secondary); }
 
-.history-sidebar .session-item-wrapper { position: relative; display: flex; align-items: center; overflow: hidden; border: 1px solid transparent; border-radius: 10px; transition: background-color var(--motion-fast) ease, border-color var(--motion-fast) ease; }
+.history-sidebar .sessions-list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-s-1);
+  padding: 0 var(--ds-s-3) var(--ds-s-4);
+  overflow-y: auto;
+}
+
+.history-sidebar .empty-sessions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-s-1);
+  padding: var(--ds-s-4) var(--ds-s-2);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.history-sidebar .empty-sessions strong { color: var(--text-primary); font-weight: var(--ds-fw-semibold); }
+
+.history-sidebar .session-item-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--ds-r-sm);
+  transition: background-color var(--motion-fast) ease, border-color var(--motion-fast) ease;
+}
 .history-sidebar .session-item-wrapper:hover { background: var(--surface-subtle); }
-.history-sidebar .session-item-wrapper.active { border-color: var(--accent-border); background: var(--accent-soft); }
+.history-sidebar .session-item-wrapper.active { border-color: var(--border-strong); background: var(--surface-card); box-shadow: inset 3px 0 0 var(--accent); }
 
-.history-sidebar .session-item-btn { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 9px 12px; border: 0; background: none; color: var(--text-secondary); font: inherit; font-size: 0.82rem; text-align: left; cursor: pointer; }
+.history-sidebar .session-item-btn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: var(--ds-s-3);
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
 .history-sidebar .session-item-wrapper.active .session-item-btn { color: var(--text-primary); }
-.history-sidebar .session-title { width: 100%; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.3; font-weight: 550; }
-.history-sidebar .session-when { font-size: 0.68rem; color: var(--text-muted); }
+/* First line: the date and time (or your own title). Second line: what was asked. */
+.history-sidebar .session-title {
+  width: 100%;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+.history-sidebar .session-when {
+  width: 100%;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: var(--ds-fs-small);
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
 
-.history-sidebar .session-title-input { flex: 1; margin: 4px; padding: 8px 10px; border: 1px solid var(--accent-bright); border-radius: 8px; outline: none; background: var(--surface-control); color: var(--text-primary); font: inherit; font-size: 0.8rem; }
+.history-sidebar .session-title-input {
+  flex: 1;
+  margin: var(--ds-s-1);
+  padding: var(--ds-s-2) var(--ds-s-3);
+  border: 1px solid var(--accent-bright);
+  border-radius: var(--ds-r-sm);
+  outline: none;
+  background: var(--surface-control);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--ds-fs-small);
+}
 
 .history-sidebar .session-actions {
   position: absolute;
@@ -90,7 +193,7 @@
   display: flex;
   align-items: center;
   gap: 2px;
-  padding-right: 6px;
+  padding-right: var(--ds-s-1);
   opacity: 0;
   background: linear-gradient(to left, var(--bg-secondary) 70%, transparent);
   transition: opacity var(--motion-fast) ease;
@@ -98,11 +201,23 @@
 .history-sidebar .session-item-wrapper:hover .session-actions,
 .history-sidebar .session-item-wrapper:focus-within .session-actions { opacity: 1; }
 
-.history-sidebar .btn-session-action { min-width: 44px; min-height: 44px; padding: 4px; border: 0; border-radius: 8px; background: none; color: var(--text-secondary); font-size: 0.75rem; cursor: pointer; transition: background-color var(--motion-fast) ease; }
+.history-sidebar .btn-session-action {
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--ds-s-1);
+  border: 0;
+  border-radius: var(--ds-r-sm);
+  background: none;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) ease;
+}
 .history-sidebar .btn-session-action:hover { background: var(--surface-subtle); }
 .history-sidebar .delete-btn:hover { color: var(--danger); background: var(--status-danger-hover-bg); }
 
 @media (prefers-reduced-motion: reduce) {
   .history-sidebar,
-  .history-sidebar .btn-new-chat { transition: none; }
+  .history-sidebar .btn-new-chat,
+  .history-sidebar .session-actions { transition: none; }
 }

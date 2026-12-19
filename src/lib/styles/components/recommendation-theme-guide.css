@@ -29,7 +29,7 @@ page with the hidden attribute, so a printed report shows them (see the print bl
   min-width: 0;
   margin: 0;
   color: var(--text-primary);
-  font-size: 0.9rem;
+  font-size: var(--ds-fs-body);
   font-weight: 600;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -58,7 +58,7 @@ page with the hidden attribute, so a printed report shows them (see the print bl
   flex: none;
   max-width: 100%;
   color: var(--text-primary);
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   font-weight: 800;
   overflow-wrap: anywhere;
 }
@@ -82,7 +82,7 @@ page with the hidden attribute, so a printed report shows them (see the print bl
   min-width: 0;
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
@@ -96,7 +96,7 @@ page with the hidden attribute, so a printed report shows them (see the print bl
   border: 1px dashed var(--border-strong);
   border-radius: 0.35rem;
   color: var(--text-secondary);
-  font-size: 0.64rem;
+  font-size: var(--ds-fs-label);
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -130,7 +130,7 @@ page with the hidden attribute, so a printed report shows them (see the print bl
   border-radius: 0.45rem;
   background: var(--surface-subtle);
   color: var(--text-secondary);
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
@@ -177,7 +177,7 @@ page with the hidden attribute, so a printed report shows them (see the print bl
   background: var(--surface-card);
   color: var(--text-primary);
   font: inherit;
-  font-size: 0.9rem;
+  font-size: var(--ds-fs-body);
   font-weight: 800;
   text-align: left;
   cursor: pointer;

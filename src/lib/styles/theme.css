@@ -1410,9 +1410,9 @@ h1, h2, h3, h4, h5, h6 {
 .app-reference-note {
   border-top: 1px solid var(--border-color);
   color: var(--text-secondary);
-  font-size: 0.7rem;
-  line-height: 1.4;
-  padding: 0.75rem 0.25rem 0.25rem;
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  padding: var(--ds-s-4) var(--ds-s-1) var(--ds-s-1);
   text-align: center;
 }
 
@@ -1427,9 +1427,9 @@ h1, h2, h3, h4, h5, h6 {
   position: sticky;
   top: 0;
   z-index: 40;
-  gap: 0.1rem;
+  gap: var(--ds-s-1);
   border-bottom: 1px solid var(--border-color);
-  padding: 0.45rem 0 0;
+  padding: var(--ds-s-3) 0 0;
   background: var(--bg-primary);
   container-type: inline-size;
   container-name: page-header;
@@ -1439,21 +1439,23 @@ h1, h2, h3, h4, h5, h6 {
   justify-content: space-between;
   align-items: flex-end;
   flex-wrap: wrap;
-  gap: 0 1.25rem;
+  gap: 0 var(--ds-s-5);
 }
+/* Profile name: 20px semibold; the sex badge and its note sit beside it at 14px (see +page.svelte). */
 .profile-summary {
   display: flex;
   align-items: center;
   flex: 1 1 auto;
   flex-wrap: wrap;
-  gap: 0.2rem 0.7rem;
+  gap: var(--ds-s-1) var(--ds-s-3);
   min-width: 0;
-  padding-bottom: 0.45rem;
+  padding-bottom: var(--ds-s-3);
 }
 .profile-summary h2 {
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.25;
+  font-size: var(--ds-fs-heading);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+  color: var(--text-primary);
   margin: 0;
   overflow-wrap: anywhere;
 }
@@ -1464,21 +1466,24 @@ h1, h2, h3, h4, h5, h6 {
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: flex-end;
-  gap: 0.1rem;
+  gap: var(--ds-s-1);
   margin-left: auto;
   padding: 0;
   position: relative;
 }
+/* Primary tab: 15px semibold with a 2px accent underline on the current view. */
 .tab-btn {
+  --hdr-fs-tab: 0.9375rem;
   background: transparent;
   border: 0;
   border-bottom: 2px solid transparent;
-  border-radius: 6px 6px 0 0;
+  border-radius: var(--ds-r-sm) var(--ds-r-sm) 0 0;
   color: var(--text-secondary);
-  min-height: 40px;
-  padding: 0.35rem 0.8rem;
-  font-weight: 600;
-  font-size: 0.88rem;
+  min-height: 44px;
+  padding: var(--ds-s-2) var(--ds-s-4);
+  font-weight: var(--ds-fw-semibold);
+  font-size: var(--hdr-fs-tab);
+  line-height: 1.3;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
@@ -1501,10 +1506,10 @@ h1, h2, h3, h4, h5, h6 {
 .tab-btn-advanced {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: var(--ds-s-1);
 }
 .tabs-advanced-caret {
-  font-size: 0.7rem;
+  font-size: var(--ds-fs-label);
   opacity: 0.75;
 }
 
@@ -1514,24 +1519,26 @@ h1, h2, h3, h4, h5, h6 {
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: flex-end;
-  gap: 0.1rem;
+  gap: var(--ds-s-1);
   margin: 0;
   padding: 0;
 }
+/* Second level: same underline language, 14px. */
 .tabs-advanced-chip {
   background: transparent;
   border: 0;
   border-bottom: 2px solid transparent;
-  border-radius: 6px 6px 0 0;
+  border-radius: var(--ds-r-sm) var(--ds-r-sm) 0 0;
   color: var(--text-secondary);
-  min-height: 32px;
-  padding: 0.2rem 0.65rem;
-  font-size: 0.78rem;
-  font-weight: 600;
+  min-height: 36px;
+  padding: var(--ds-s-1) var(--ds-s-3);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  line-height: 1.3;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: var(--ds-s-2);
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 .tabs-advanced-chip:hover {
@@ -1560,10 +1567,10 @@ h1, h2, h3, h4, h5, h6 {
 .tab-status-pill {
   display: inline-block;
   margin-left: 2px;
-  padding: 1px 6px;
+  padding: 1px var(--ds-s-2);
   border-radius: 99px;
-  font-size: 0.65rem;
-  font-weight: 700;
+  font-size: var(--ds-fs-label);
+  font-weight: var(--ds-fw-bold);
   vertical-align: middle;
 }
 .tab-status-pill.running {

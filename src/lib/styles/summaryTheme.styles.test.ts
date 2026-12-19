@@ -152,7 +152,8 @@ describe('light theme: token-only color', () => {
     for (const { name, css } of SHEETS) {
       for (const match of css.matchAll(/var\((--[a-z0-9-]+)/g)) {
         const token = match[1];
-        if (local.test(token) || token === '--report-dashboard-surface-width') continue;
+        // Shared type, spacing and shape tokens (design-tokens.css) are the same in every theme; only colours differ.
+        if (local.test(token) || token.startsWith('--ds-') || token === '--report-dashboard-surface-width') continue;
         if (!(token in lightOnly)) missing.push(`${name}: ${token}`);
       }
     }

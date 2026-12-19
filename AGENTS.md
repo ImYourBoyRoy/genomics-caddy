@@ -631,6 +631,18 @@ SQLite sidecars, and curated marker-pack source data.
   spinner, polite status, "Try again" on failure) while their chunk loads; `+page.svelte` waits one paint before mounting a heavy panel
   and retries a failed chunk only on request.
 
+- Design standard for the quieter tabs (design round 4, user 2026-12-19: not a 10/10 for non-technical, non-medical readers). Plan,
+  Profile (Context, Diary), More (Help, Legal, Connections, MCP) and the header use the shared tokens in `styles/design-tokens.css`:
+  display 32, title 24, heading 20, card title 17, lead 18, body 16, small 14, label 12 (uppercase labels, counts and pills only),
+  spacing `--ds-s-*`, radius `--ds-r-*`. Nothing a reader has to read is under 14px (`styles/designPolish.styles.test.ts` fails on a
+  literal size below `0.875rem` in those sheets). A tab opens with the shared page header (`styles/components/page-header.css`:
+  `.pg-header` with `ds-eyebrow`, `ds-title`, `ds-lead`; `.pg-scope` sizes buttons, `.pg-card` and `.pg-helper` are the one card and
+  helper text), not its own kicker and heading. Header: name 20px semibold, sex badge 14px, primary tab 15px semibold with a 2px accent
+  underline (`--hdr-fs-tab` is the only local size token), second level 14px. Plan shows the top concerns as compact rows (rank, plain
+  headline, one short line, tags; the accent marks only the "Start here" row). Plain wording wins over database words in these
+  tabs ("Your background", "See the DNA behind this"); the raw-genotype disclosure on the Context tab is written once. Do not add
+  gradient or glow decoration, or a third surface level, to these screens.
+
 ## Research evidence registry
 
 - `research/evidence/*.jsonl` (sources, claims, retrievals, history) is the shared record of

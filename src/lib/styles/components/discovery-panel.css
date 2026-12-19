@@ -21,9 +21,7 @@
   padding: 1.35rem 1.45rem 1.6rem;
   border-radius: 14px;
   border: 1px solid var(--accent-border);
-  background:
-    radial-gradient(ellipse 70% 45% at 0% -10%, var(--accent-soft), transparent 55%),
-    var(--surface-glass);
+  background: var(--surface-glass);
   box-shadow: var(--shadow-card);
   overflow: hidden;
 }
@@ -53,7 +51,7 @@
 .discovery-kicker {
   display: block;
   margin-bottom: 0.25rem;
-  font-size: 0.68rem;
+  font-size: var(--ds-fs-label);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -61,8 +59,10 @@
 }
 
 .discovery-hero h3 {
-  margin: 0 0 0.4rem;
-  font-size: 1.2rem;
+  margin: 0 0 var(--ds-s-2);
+  font-size: var(--ds-fs-title);
+  font-weight: var(--ds-fw-bold);
+  line-height: var(--ds-lh-heading);
   letter-spacing: -0.02em;
   font-weight: 700;
   color: var(--text-primary);
@@ -71,7 +71,7 @@
 .discovery-lead {
   margin: 0;
   max-width: 40rem;
-  font-size: 0.84rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.5;
   color: var(--text-secondary);
 }
@@ -108,7 +108,7 @@
 }
 
 .discovery-stat-label {
-  font-size: 0.62rem;
+  font-size: var(--ds-fs-label);
   font-weight: 650;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -117,7 +117,7 @@
 
 .discovery-stat-cache .discovery-stat-value {
   color: var(--accent-bright);
-  font-size: 0.9rem;
+  font-size: var(--ds-fs-body);
 }
 
 .discovery-insight {
@@ -131,13 +131,13 @@
 .discovery-insight strong {
   display: block;
   margin-bottom: 0.25rem;
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-primary);
 }
 
 .discovery-insight p {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.45;
   color: var(--text-secondary);
 }
@@ -146,7 +146,7 @@
   display: inline-block;
   padding: 0.05rem 0.4rem;
   border-radius: 4px;
-  font-size: 0.68rem;
+  font-size: var(--ds-fs-small);
   font-weight: 700;
   vertical-align: baseline;
 }
@@ -187,7 +187,7 @@
 
 .seg-btn {
   font: inherit;
-  font-size: 0.72rem;
+  font-size: var(--ds-fs-small);
   font-weight: 650;
   padding: 0.35rem 0.7rem;
   border: none;
@@ -262,7 +262,7 @@
 }
 
 .toggle-label {
-  font-size: 0.76rem;
+  font-size: var(--ds-fs-small);
   font-weight: 600;
   color: var(--text-secondary);
 }
@@ -281,7 +281,7 @@
   background: var(--surface-well);
   color: var(--text-primary);
   font: inherit;
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
 }
 
 .discovery-search input::placeholder {
@@ -306,13 +306,13 @@
   border: 1px solid rgba(248, 113, 113, 0.35);
   background: rgba(248, 113, 113, 0.08);
   color: var(--status-danger-text);
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
 }
 
 .discovery-loading {
   position: relative;
   margin: 0;
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
 }
 
@@ -329,13 +329,13 @@
   display: block;
   margin-bottom: 0.35rem;
   color: var(--text-primary);
-  font-size: 0.95rem;
+  font-size: var(--ds-fs-card-title);
 }
 
 .discovery-empty p {
   margin: 0 auto;
   max-width: 28rem;
-  font-size: 0.8rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.45;
   color: var(--text-secondary);
 }
@@ -415,19 +415,19 @@
 }
 
 .discovery-rsid {
-  font-size: 0.88rem;
+  font-size: var(--ds-fs-small);
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .discovery-gene {
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
   font-weight: 700;
   color: var(--accent-bright);
 }
 
 .discovery-gt {
-  font-size: 0.72rem;
+  font-size: var(--ds-fs-small);
   padding: 0.12rem 0.4rem;
   border-radius: 5px;
   background: var(--surface-subtle);
@@ -447,7 +447,7 @@
   align-items: center;
   padding: 0.12rem 0.45rem;
   border-radius: 999px;
-  font-size: 0.65rem;
+  font-size: var(--ds-fs-small);
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -492,7 +492,7 @@
 }
 
 .discovery-assoc li {
-  font-size: 0.76rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.4;
   color: var(--text-secondary);
 }
@@ -503,7 +503,7 @@
   align-items: center;
   gap: 0.35rem 0.65rem;
   margin-top: 0.4rem;
-  font-size: 0.7rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
 }
 
@@ -524,7 +524,7 @@
   gap: 0.75rem;
   flex-wrap: wrap;
   padding: 0.55rem 0.15rem 0;
-  font-size: 0.76rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
 }
 
@@ -544,7 +544,7 @@
   display: flex;
   justify-content: space-between;
   gap: 0.75rem;
-  font-size: 0.74rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
 }
 

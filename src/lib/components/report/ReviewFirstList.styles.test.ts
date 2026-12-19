@@ -83,7 +83,7 @@ describe('Review-first rows and Plan view', () => {
   it('exposes filters as a labelled pressed-state group and keeps proof navigation', () => {
     expect(plan).toContain('role="group" aria-label="Filter plan by area"');
     expect(plan).toContain('aria-pressed={activeDomain === domain}');
-    expect(plan).toContain('View proof');
+    expect(plan).toContain('See the DNA behind this');
     expect(plan).toContain('buildLabRequestListText(plan.labTests)');
   });
 });

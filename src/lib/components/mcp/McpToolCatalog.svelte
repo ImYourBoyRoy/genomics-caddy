@@ -104,12 +104,12 @@
 
   .tools-header-area h4 {
     margin: 0;
-    font-size: 0.95rem;
+    font-size: var(--ds-fs-body);
     font-weight: 600;
   }
 
   .tools-count {
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     background: rgba(16, 185, 129, 0.1);
     color: #34d399;
     padding: 2px 8px;
@@ -118,7 +118,7 @@
   }
 
   .section-hint {
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     margin: 0 0 14px 0;
     line-height: 1.3;
@@ -158,7 +158,7 @@
   }
 
   .tool-arrow {
-    font-size: 0.6rem;
+    font-size: var(--ds-fs-small);
     transition: transform 0.2s;
     opacity: 0.5;
   }
@@ -168,7 +168,7 @@
   }
 
   .tool-name {
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
     color: #ffffff;
   }
@@ -186,28 +186,28 @@
   }
 
   .tool-desc {
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
     color: var(--text-secondary);
     margin: 8px 0;
   }
 
   .no-params {
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     margin: 0;
   }
 
   .params-table-container h5 {
     margin: 8px 0 4px 0;
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
   }
 
   .params-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     margin-top: 6px;
   }
 
@@ -223,7 +223,7 @@
   }
 
   .req-badge {
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     padding: 1px 4px;
     border-radius: 3px;
     background: rgba(255, 255, 255, 0.05);

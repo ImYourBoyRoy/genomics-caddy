@@ -26,7 +26,7 @@
 }
 
 .input-row label {
-  font-size: 0.75rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
 }
 
@@ -37,7 +37,7 @@
   color: var(--text-primary);
   padding: 10px 14px;
   border-radius: 6px;
-  font-size: 0.88rem;
+  font-size: var(--ds-fs-small);
 }
 
 .input-row input:focus,
@@ -51,7 +51,7 @@
 }
 
 .scanning-text {
-  font-size: 0.65rem;
+  font-size: var(--ds-fs-small);
   color: var(--accent);
   margin-top: 4px;
 }
@@ -62,7 +62,7 @@
 }
 
 .empty-quick-list {
-  font-size: 0.8rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
   text-align: center;
   padding: 40px;
@@ -103,13 +103,13 @@
 }
 
 .shortcut-header .rsid {
-  font-size: 0.8rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-primary);
   font-weight: 600;
 }
 
 .shortcut-header .gene {
-  font-size: 0.72rem;
+  font-size: var(--ds-fs-small);
   color: var(--accent-bright);
 }
 
@@ -117,12 +117,12 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.7rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
 }
 
 .severity-tag {
-  font-size: 0.6rem;
+  font-size: var(--ds-fs-small);
   padding: 1px 4px;
   border-radius: 3px;
   font-weight: 500;
@@ -164,7 +164,7 @@
 
 .agent-eyebrow {
   display: block;
-  font-size: 0.68rem;
+  font-size: var(--ds-fs-label);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -175,7 +175,7 @@
 .setup-config h3,
 .setup-quick-launch h3 {
   margin: 0 0 6px;
-  font-size: 1.1rem;
+  font-size: var(--ds-fs-card-title);
   letter-spacing: -0.01em;
 }
 
@@ -186,7 +186,7 @@
 }
 
 .agent-fine-print {
-  font-size: 0.72rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
   margin: 0;
   line-height: 1.4;

@@ -283,13 +283,14 @@
 
   .mcp-header h3 {
     margin: 0 0 4px 0;
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: var(--ds-fs-title);
+    font-weight: var(--ds-fw-bold);
+    line-height: var(--ds-lh-heading);
   }
 
   .subtitle {
     margin: 0;
-    font-size: 0.85rem;
+    font-size: var(--ds-fs-body);
     color: var(--text-secondary);
   }
 
@@ -305,7 +306,7 @@
   }
 
   .toggle-label {
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     font-weight: 500;
     transition: color 0.2s;
@@ -344,7 +345,7 @@
   }
 
   .mcp-description {
-    font-size: 0.88rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.5;
     color: var(--text-secondary);
     margin: 0;
@@ -357,11 +358,11 @@
     border: 1px solid rgba(251, 191, 36, 0.3);
     background: rgba(251, 191, 36, 0.08);
     color: #fde68a;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
   }
 
   .mcp-auth-note code {
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
   }
 
   .mcp-grid {

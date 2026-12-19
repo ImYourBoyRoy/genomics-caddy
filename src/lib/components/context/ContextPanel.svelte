@@ -18,6 +18,7 @@
   import { reproductiveContextOptionIsSuggestedForSex } from '../../utils/reproductiveContext';
   import { formatProfileSexLabel } from '../../utils/uiLabels';
   import '#lib/styles/components/context-panel.css';
+  import '#lib/styles/components/page-header.css';
 
   interface Props {
     selectedSample: GenomeSample;
@@ -171,24 +172,19 @@
   }
 </script>
 
-<div class="profile-context-page">
-  <header class="context-hero">
-    <div>
-      <span class="context-kicker">Optional profile workspace</span>
-      <h2>Context for Chat and handoffs</h2>
-      <p>Add only what helps an AI assistant or clinician understand this profile. The Trait Report remains DNA-focused.</p>
-    </div>
-    <div class="context-profile-badge">
-      <strong>{selectedSample.name}</strong>
-      <span>Sex: {suggestionSex}{profileContext.biologicalSexOverride ? ' · set by you' : ' · from DNA'}</span>
+<div class="profile-context-page pg-scope">
+  <header class="context-hero pg-header">
+    <div class="pg-header-text">
+      <span class="ds-eyebrow">Optional</span>
+      <h2 class="ds-title">Your background</h2>
+      <p class="ds-lead">Add only what you want the AI chat or your doctor to know. Your DNA report does not need any of it.</p>
     </div>
   </header>
 
-  <section class="context-toolbar card" aria-labelledby="context-focus-title">
-    <div>
-      <span class="context-section-kicker">Optional focus</span>
-      <h3 id="context-focus-title">What should this profile be reviewed around?</h3>
-      <p>Suggestions use the profile sex setting only to organize choices; all options remain available.</p>
+  <section class="context-toolbar pg-card" aria-labelledby="context-focus-title">
+    <div class="context-toolbar-text">
+      <h3 id="context-focus-title" class="pg-card-title">What should this profile be reviewed around?</h3>
+      <p class="pg-helper">Suggestions use the profile sex setting only to organize choices; all options remain available.</p>
     </div>
     <div class="context-toolbar-controls">
       <select aria-labelledby="context-focus-title" value={profileContext.selectedReproductiveContext} onchange={setReproductiveContext}>
@@ -213,10 +209,10 @@
   </section>
 
   {#if legacyContext}
-    <section class="legacy-context card" aria-labelledby="legacy-context-title">
+    <section class="legacy-context pg-card" aria-labelledby="legacy-context-title">
       <div>
-        <strong id="legacy-context-title">Older AI profile found</strong>
-        <p>This saved profile is not attached to a genome. Import it into {selectedSample.name} only if it belongs to this profile.</p>
+        <strong id="legacy-context-title" class="pg-card-title">Older AI profile found</strong>
+        <p class="pg-helper">This saved profile is not attached to a genome. Import it into {selectedSample.name} only if it belongs to this profile.</p>
       </div>
       <div class="legacy-context-actions">
         <button type="button" class="btn btn-secondary" onclick={importLegacyContext}>Import into this profile</button>
@@ -226,12 +222,10 @@
   {/if}
 
   <div class="context-grid">
-    <section class="context-card card" aria-labelledby="context-notes-title">
+    <section class="context-card pg-card" aria-labelledby="context-notes-title">
       <div class="context-card-heading">
-        <div>
-          <span class="context-section-kicker">Personal context</span>
-          <h3 id="context-notes-title">Goals and lived context</h3>
-        </div>
+        <h3 id="context-notes-title" class="pg-card-title">Goals and lived context</h3>
+        <p class="pg-helper">What you want to understand, and what day-to-day life is like.</p>
       </div>
       {#each noteFields as field (field.key)}
         <label class="context-field">
@@ -241,12 +235,10 @@
       {/each}
     </section>
 
-    <section class="context-card card" aria-labelledby="context-safety-title">
+    <section class="context-card pg-card" aria-labelledby="context-safety-title">
       <div class="context-card-heading">
-        <div>
-          <span class="context-section-kicker">Safety context</span>
-          <h3 id="context-safety-title">Medications and health details</h3>
-        </div>
+        <h3 id="context-safety-title" class="pg-card-title">Medications and health details</h3>
+        <p class="pg-helper">Medicines, supplements and allergies help keep any advice safe.</p>
       </div>
       {#each safetyFields as field (field.key)}
         <label class="context-field">
@@ -256,12 +248,10 @@
       {/each}
     </section>
 
-    <section class="context-card card" aria-labelledby="context-diet-title">
+    <section class="context-card pg-card" aria-labelledby="context-diet-title">
       <div class="context-card-heading">
-        <div>
-          <span class="context-section-kicker">Food context</span>
-          <h3 id="context-diet-title">Diet and exclusions</h3>
-        </div>
+        <h3 id="context-diet-title" class="pg-card-title">Diet and exclusions</h3>
+        <p class="pg-helper">Foods you avoid, cannot eat or follow by choice. Put one item on each line.</p>
       </div>
       <label class="context-field">
         <span>Diet pattern</span>
@@ -276,13 +266,10 @@
     </section>
   </div>
 
-  <section class="context-card context-reproductive card" aria-labelledby="context-reproductive-title">
+  <section class="context-card context-reproductive pg-card" aria-labelledby="context-reproductive-title">
     <div class="context-card-heading">
-      <div>
-        <span class="context-section-kicker">Optional structured details</span>
-        <h3 id="context-reproductive-title">Reproductive, hormone, and care context</h3>
-        <p>Use the structured fields when cycle timing, hormone products, fertility, pregnancy, pelvic symptoms, or androgen care is relevant.</p>
-      </div>
+      <h3 id="context-reproductive-title" class="pg-card-title">Reproductive, hormone, and care context</h3>
+      <p class="pg-helper">Use the structured fields when cycle timing, hormone products, fertility, pregnancy, pelvic symptoms, or androgen care is relevant.</p>
     </div>
     <ReproductiveContextEditor
       bind:personalSafetyContext={profileContext.safety}
@@ -292,15 +279,11 @@
     />
   </section>
 
-  <section class="context-export card" aria-labelledby="context-export-title">
-    <div>
-      <span class="context-section-kicker">Export readiness</span>
-      <h3 id="context-export-title">{hasContent ? 'Context is ready to share' : 'No context added yet'}</h3>
-      <p>When you export or enable profile context for Connected Chat, these saved details travel with {selectedSample.name}'s DNA review as separate user-provided context. AI and clinician handoffs always include the raw genotype calls needed to trace findings.</p>
+  <section class="context-export pg-card" aria-labelledby="context-export-title">
+    <div class="context-export-text">
+      <h3 id="context-export-title" class="pg-card-title">{hasContent ? 'Context is ready to share' : 'No context added yet'}</h3>
+      <p class="pg-helper" role="note">When you export or enable profile context for Connected Chat, these saved details travel with {selectedSample.name}'s DNA review as separate user-provided context. AI and clinician handoffs always include the raw genotype calls needed to trace findings.</p>
     </div>
-    <div class="context-export-controls">
-      <span class="context-raw-policy" role="note">Raw genotype calls: always included for AI and clinician handoffs</span>
-      <span class="context-status" class:context-status-ready={hasContent}>{hasContent ? 'Saved locally' : 'Optional context'}</span>
-    </div>
+    <span class="context-status" class:context-status-ready={hasContent}>{hasContent ? 'Saved locally' : 'Optional context'}</span>
   </section>
 </div>

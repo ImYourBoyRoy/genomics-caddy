@@ -199,7 +199,7 @@
     border: none;
     color: var(--text-secondary);
     padding: 12px 16px;
-    font-size: 0.82rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s;
@@ -230,7 +230,7 @@
   }
 
   .instruction-content p {
-    font-size: 0.82rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
     color: var(--text-secondary);
     margin: 0 0 12px 0;
@@ -240,7 +240,7 @@
     background: rgba(255, 255, 255, 0.05);
     padding: 6px 12px;
     border-radius: 4px;
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     color: #e5e7eb;
     margin-bottom: 12px;
     border: 1px solid rgba(255, 255, 255, 0.05);
@@ -264,7 +264,7 @@
 
   .code-container code {
     font-family: monospace;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     color: #c7d2fe;
     display: block;
     line-height: 1.4;
@@ -279,7 +279,7 @@
     color: #ffffff;
     padding: 4px 8px;
     border-radius: 4px;
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     cursor: pointer;
     transition: all 0.2s;
   }
@@ -302,7 +302,7 @@
   .inline-code-container code {
     flex: 1;
     word-break: break-all;
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
   }
 
   .copy-btn-inline {
@@ -310,7 +310,7 @@
     border: none;
     color: var(--text-secondary);
     cursor: pointer;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     padding: 2px;
   }
 
@@ -319,7 +319,7 @@
   }
 
   .step-list {
-    font-size: 0.82rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     padding-left: 20px;
     margin-bottom: 14px;
@@ -333,7 +333,7 @@
     width: 100%;
     border-collapse: collapse;
     margin-top: 10px;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
   }
 
   .config-table th, .config-table td {
@@ -353,7 +353,7 @@
     border: 1px solid rgba(20, 184, 166, 0.2);
     padding: 10px 14px;
     border-radius: 6px;
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     color: #e0e7ff;
     line-height: 1.4;
   }
@@ -366,7 +366,7 @@
   }
 
   .hint {
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
 

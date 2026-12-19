@@ -1,0 +1,85 @@
+/* ./src/lib/styles/components/page-header.css
+ * The shared page header for the quieter tabs (Plan, Profile: Context and Diary, More: Help).
+ * Markup: <header class="pg-header"><div class="pg-header-text"><span class="ds-eyebrow">...</span>
+ * <h2 class="ds-title">...</h2><p class="ds-lead">...</p></div> [<div class="pg-actions">...</div>]</header>
+ * Type and spacing come from design-tokens.css; colours from the theme variables, so light and dark follow.
+ * Also holds the small shared pieces those tabs reuse: the compact "rows" button size, the helper text
+ * and the calm surface. Keep this file token-only (no hex, no rgb).
+ */
+
+.pg-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--ds-s-3) var(--ds-s-5);
+  min-width: 0;
+}
+
+.pg-header-text {
+  display: flex;
+  flex: 1 1 24rem;
+  flex-direction: column;
+  gap: var(--ds-s-2);
+  min-width: 0;
+}
+
+/* The lead is the calm one-sentence answer under the title: readable, but quieter than the title. */
+.pg-header .ds-lead {
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.pg-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-s-2);
+}
+
+/* Buttons inside these tabs: 14px text, a comfortable 40px target, one radius. */
+.pg-scope .btn {
+  min-height: 40px;
+  padding: var(--ds-s-2) var(--ds-s-4);
+  border-radius: var(--ds-r-sm);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  line-height: 1.3;
+}
+
+.pg-scope .btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* One line of helper text under a heading or beside a field. Never below 14px. */
+.pg-helper {
+  margin: 0;
+  max-width: var(--ds-measure);
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* A calm card: the one surface level between the page and a hero. */
+.pg-card {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--ds-s-5);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-md);
+  background: var(--surface-card);
+  box-shadow: none;
+}
+
+.pg-card-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-heading);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+}
+
+@media (max-width: 720px) {
+  .pg-header { flex-direction: column; align-items: flex-start; }
+  .pg-header-text { flex-basis: auto; }
+}

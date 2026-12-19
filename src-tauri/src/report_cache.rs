@@ -280,6 +280,122 @@ pub fn profile_data_fingerprint(sample_db: &Path, sample_id: i64) -> Result<Stri
     Ok(hex::encode(hasher.finalize()))
 }
 
+// ---------------------------------------------------------------------------
+// Reusing the profile fingerprint when the profile's files have not been written
+// ---------------------------------------------------------------------------
+
+/// Where the last profile fingerprint is kept, beside the profile database (derived from private data, so it
+/// stays in the data directory like the saved report; removed with it).
+pub const FINGERPRINT_FILE_NAME: &str = "profile_fingerprint.json";
+const FINGERPRINT_FORMAT: u32 = 1;
+/// A stored fingerprint is trusted only when every profile file is older than the moment it was computed by this
+/// much. Within that window a second write could land in the same file-time tick and look unchanged.
+const RACY_MARGIN: Duration = Duration::from_secs(5);
+
+#[derive(Debug, Serialize, Deserialize)]
+struct StoredFingerprint {
+    format: u32,
+    sample_id: i64,
+    /// What the profile files looked like when the fingerprint was computed (`profile_file_facts`).
+    identity: String,
+    /// When the hashing started (nanoseconds since the Unix epoch).
+    computed_at_ns: u128,
+    fingerprint: String,
+}
+
+struct ProfileFileFacts {
+    identity: String,
+    newest_mtime_ns: u128,
+}
+
+fn sibling(path: &Path, suffix: &str) -> PathBuf {
+    let mut name = path.as_os_str().to_os_string();
+    name.push(suffix);
+    PathBuf::from(name)
+}
+
+fn read_prefix(path: &Path, length: usize) -> Option<Vec<u8>> {
+    use std::io::Read;
+    let mut buffer = vec![0u8; length];
+    fs::File::open(path).ok()?.read_exact(&mut buffer).ok()?;
+    Some(buffer)
+}
+
+/// Facts that change whenever SQLite writes the profile database: the main file's size, modified time and the
+/// two header counters SQLite bumps on a commit, and the write-ahead log's size, modified time and its first
+/// 32 bytes (the salts change every time the log restarts). `None` when anything is unusual (no file, a short
+/// header, a non-empty rollback journal): the caller then hashes the content.
+fn profile_file_facts(sample_db: &Path) -> Option<ProfileFileFacts> {
+    let main = fs::metadata(sample_db).ok().filter(Metadata::is_file)?;
+    if fs::metadata(sibling(sample_db, "-journal")).is_ok_and(|journal| journal.len() > 0) {
+        return None;
+    }
+    let header = read_prefix(sample_db, 100)?;
+    let mut newest = mtime_nanos(&main);
+    let wal_path = sibling(sample_db, "-wal");
+    let wal = match fs::metadata(&wal_path).ok().filter(|wal| wal.len() > 0) {
+        Some(wal) => {
+            newest = newest.max(mtime_nanos(&wal));
+            let start = read_prefix(&wal_path, 32)?;
+            format!("{}:{}:{}", wal.len(), mtime_nanos(&wal), hex::encode(start))
+        }
+        None => "none".to_string(),
+    };
+    Some(ProfileFileFacts {
+        identity: format!(
+            "db:{}:{}:{}:{}|wal:{wal}",
+            main.len(),
+            mtime_nanos(&main),
+            hex::encode(&header[24..28]),
+            hex::encode(&header[92..96])
+        ),
+        newest_mtime_ns: newest,
+    })
+}
+
+fn now_nanos() -> u128 {
+    SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |duration| duration.as_nanos())
+}
+
+/// `profile_data_fingerprint`, but a rehash of millions of calls (seconds on every open) is skipped when the
+/// profile's files are exactly as they were when the stored fingerprint was computed. The rule that keeps a stale
+/// report from ever being served: reuse only on an identical file identity AND only when those files are older than
+/// the computation by `RACY_MARGIN` (so no later write can share their modified time). Anything else, including a
+/// missing, unreadable or foreign stored value, hashes the content again.
+pub fn profile_data_fingerprint_cached(sample_db: &Path, sample_id: i64) -> Result<String, String> {
+    let started_ns = now_nanos();
+    let facts = profile_file_facts(sample_db);
+    let stored_path = sample_db.parent().map(|dir| dir.join(FINGERPRINT_FILE_NAME));
+    if let (Some(facts), Some(path)) = (&facts, &stored_path)
+        && let Ok(bytes) = fs::read(path)
+        && bytes.len() < 4096
+        && let Ok(stored) = serde_json::from_slice::<StoredFingerprint>(&bytes)
+        && stored.format == FINGERPRINT_FORMAT
+        && stored.sample_id == sample_id
+        && stored.identity == facts.identity
+        && facts.newest_mtime_ns.saturating_add(RACY_MARGIN.as_nanos()) < stored.computed_at_ns
+    {
+        return Ok(stored.fingerprint);
+    }
+    let fingerprint = profile_data_fingerprint(sample_db, sample_id)?;
+    if let (Some(before), Some(path)) = (facts, stored_path)
+        && profile_file_facts(sample_db).is_some_and(|after| after.identity == before.identity)
+    {
+        let stored = StoredFingerprint {
+            format: FINGERPRINT_FORMAT,
+            sample_id,
+            identity: before.identity,
+            computed_at_ns: started_ns,
+            fingerprint: fingerprint.clone(),
+        };
+        // Best effort: failing to remember only means hashing again next time.
+        if let Ok(bytes) = serde_json::to_vec(&stored) {
+            let _ = file_utils::atomic_write(&path, &bytes);
+        }
+    }
+    Ok(fingerprint)
+}
+
 fn read_genetic_sex(registry_db: &Path, sample_id: i64) -> Result<String, String> {
     let conn = open_read_only(registry_db)?;
     conn.query_row("SELECT COALESCE(genetic_sex, '') FROM samples WHERE id = ?1", [sample_id], |row| {
@@ -407,7 +523,7 @@ pub fn gather_key_inputs(
     let build_identity = file_identity(&exe)?;
     let profile_data = match known_profile_data {
         Some(known) => known,
-        None => profile_data_fingerprint(&paths::sample_db_path(data_dir, sample_id), sample_id)?,
+        None => profile_data_fingerprint_cached(&paths::sample_db_path(data_dir, sample_id), sample_id)?,
     };
     let facts = read_reference_facts(&data_dir.join("genomics_reference.db"))?;
     let chain = crate::offline::liftover_chain_path(data_dir, db_path);
@@ -564,19 +680,21 @@ fn store_in(data_dir: &Path, sample_id: i64, key: &str, report: &Value, max_byte
 /// Remove the saved report of a profile (and any half-written temporary copy). A missing entry is fine.
 pub fn delete(data_dir: &Path, sample_id: i64) -> Result<(), String> {
     let dir = paths::sample_dir(data_dir, sample_id);
-    let path = dir.join(CACHE_FILE_NAME);
-    match fs::remove_file(&path) {
-        Ok(()) => {}
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
-        Err(error) => return Err(format!("Could not remove the saved report: {error}")),
+    // The saved report and the remembered profile fingerprint are both derived from the profile's data.
+    for file_name in [CACHE_FILE_NAME, FINGERPRINT_FILE_NAME] {
+        match fs::remove_file(dir.join(file_name)) {
+            Ok(()) => {}
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => return Err(format!("Could not remove {file_name}: {error}")),
+        }
     }
     // `atomic_write` names its temporary copy `.<file>.<pid>.<n>.tmp`; a crash can leave one behind.
-    let temp_prefix = format!(".{CACHE_FILE_NAME}.");
+    let temp_prefixes = [format!(".{CACHE_FILE_NAME}."), format!(".{FINGERPRINT_FILE_NAME}.")];
     if let Ok(entries) = fs::read_dir(&dir) {
         for entry in entries.flatten() {
             let name = entry.file_name();
             let name = name.to_string_lossy();
-            if name.starts_with(&temp_prefix) && name.ends_with(".tmp") {
+            if temp_prefixes.iter().any(|prefix| name.starts_with(prefix)) && name.ends_with(".tmp") {
                 let _ = fs::remove_file(entry.path());
             }
         }
@@ -1059,5 +1177,114 @@ mod tests {
         assert_eq!(read_reference_facts(&path).unwrap().gnomad_release, "4.2.0");
         drop(conn);
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    // ---- reusing the profile fingerprint ----
+
+    fn age_file(path: &Path, seconds: u64) {
+        let file = fs::OpenOptions::new().write(true).open(path).expect("open to age");
+        file.set_modified(SystemTime::now() - Duration::from_secs(seconds)).expect("set mtime");
+    }
+
+    fn stored_fingerprint_path(db: &Path) -> PathBuf {
+        db.parent().unwrap().join(FINGERPRINT_FILE_NAME)
+    }
+
+    fn overwrite_stored_fingerprint(db: &Path, value: &str) {
+        let path = stored_fingerprint_path(db);
+        let mut stored: StoredFingerprint = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+        stored.fingerprint = value.to_string();
+        fs::write(&path, serde_json::to_vec(&stored).unwrap()).unwrap();
+    }
+
+    #[test]
+    fn an_unchanged_old_profile_reuses_its_stored_fingerprint_without_hashing_again() {
+        let dir = temp_dir("fp-reuse");
+        let path = profile_db(&dir);
+        age_file(&path, 3600);
+        let real = profile_data_fingerprint(&path, 4).unwrap();
+        assert_eq!(profile_data_fingerprint_cached(&path, 4).unwrap(), real);
+        assert!(stored_fingerprint_path(&path).is_file());
+        // A marker in the stored value proves the second call read it instead of hashing.
+        overwrite_stored_fingerprint(&path, "marker");
+        assert_eq!(profile_data_fingerprint_cached(&path, 4).unwrap(), "marker");
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_profile_written_moments_ago_is_always_hashed_again() {
+        let dir = temp_dir("fp-racy");
+        let path = profile_db(&dir);
+        let real = profile_data_fingerprint(&path, 4).unwrap();
+        assert_eq!(profile_data_fingerprint_cached(&path, 4).unwrap(), real);
+        overwrite_stored_fingerprint(&path, "marker");
+        // The file is newer than the racy margin, so the stored value is not trusted.
+        assert_eq!(profile_data_fingerprint_cached(&path, 4).unwrap(), real);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn any_write_to_the_profile_database_changes_the_identity_and_forces_a_new_hash() {
+        let dir = temp_dir("fp-write");
+        let path = profile_db(&dir);
+        age_file(&path, 3600);
+        let before = profile_data_fingerprint_cached(&path, 4).unwrap();
+        let conn = Connection::open(&path).unwrap();
+        conn.execute("UPDATE genotypes SET allele2 = 'T' WHERE sample_id = 4 AND rsid = 'rs1'", []).unwrap();
+        drop(conn);
+        let after = profile_data_fingerprint_cached(&path, 4).unwrap();
+        assert_ne!(before, after, "a changed call must never keep the old fingerprint");
+        assert_eq!(after, profile_data_fingerprint(&path, 4).unwrap());
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_write_that_stays_in_the_write_ahead_log_is_seen() {
+        let dir = temp_dir("fp-wal");
+        let path = profile_db(&dir);
+        let conn = Connection::open(&path).unwrap();
+        let _ = conn.query_row("PRAGMA journal_mode = WAL", [], |row| row.get::<_, String>(0));
+        conn.execute("INSERT INTO chat_messages (body) VALUES ('before')", []).unwrap();
+        let _ = conn.query_row("PRAGMA wal_checkpoint(TRUNCATE)", [], |row| row.get::<_, i64>(0));
+        age_file(&path, 3600);
+        let before = profile_data_fingerprint_cached(&path, 4).unwrap();
+        // The connection stays open, so this commit lives in the -wal file and the main file is untouched.
+        conn.execute("UPDATE genotypes SET allele1 = 'T' WHERE sample_id = 4 AND rsid = 'rs2'", []).unwrap();
+        let after = profile_data_fingerprint_cached(&path, 4).unwrap();
+        assert_ne!(before, after);
+        drop(conn);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_stored_fingerprint_for_another_profile_or_a_damaged_one_is_ignored() {
+        let dir = temp_dir("fp-foreign");
+        let path = profile_db(&dir);
+        age_file(&path, 3600);
+        let real = profile_data_fingerprint_cached(&path, 4).unwrap();
+        overwrite_stored_fingerprint(&path, "marker");
+        // Asked for another profile id: the stored value does not apply (and the hash differs by id).
+        assert_ne!(profile_data_fingerprint_cached(&path, 5).unwrap(), "marker");
+        fs::write(stored_fingerprint_path(&path), b"{ not json").unwrap();
+        assert_eq!(profile_data_fingerprint_cached(&path, 4).unwrap(), real);
+        fs::write(stored_fingerprint_path(&path), vec![b'x'; 10_000]).unwrap();
+        assert_eq!(profile_data_fingerprint_cached(&path, 4).unwrap(), real);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_missing_profile_database_still_means_no_fingerprint_and_deleting_the_profile_removes_the_stored_one() {
+        let data_dir = sample_data_dir("fp-delete", 4);
+        let sample_dir = paths::sample_dir(&data_dir, 4);
+        assert!(profile_data_fingerprint_cached(&sample_dir.join("genome.db"), 4).is_err());
+        let path = profile_db(&sample_dir);
+        age_file(&path, 3600);
+        profile_data_fingerprint_cached(&path, 4).unwrap();
+        assert!(stored_fingerprint_path(&path).is_file());
+        fs::write(sample_dir.join(format!(".{FINGERPRINT_FILE_NAME}.1.1.tmp")), b"half").unwrap();
+        delete(&data_dir, 4).unwrap();
+        assert!(!stored_fingerprint_path(&path).exists());
+        assert!(!sample_dir.join(format!(".{FINGERPRINT_FILE_NAME}.1.1.tmp")).exists());
+        let _ = fs::remove_dir_all(&data_dir);
     }
 }

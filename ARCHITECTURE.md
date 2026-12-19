@@ -4,17 +4,17 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **957**
-- Total size: **37.5 MB** (39,343,955 bytes)
-- Text lines (non-binary): **429,362**
-- Directories: **85**
+- Files: **982**
+- Total size: **37.8 MB** (39,675,257 bytes)
+- Text lines (non-binary): **436,418**
+- Directories: **86**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
 Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_architecture.py`.
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 371.4 KB
+- [`(repository root)`](#repository-root) — 21 files, 384.8 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.8 KB
@@ -33,7 +33,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`reference_files`](#reference_files) — 3 files, 7.4 MB
 - [`research`](#research) — 2 files, 11.2 KB
 - [`research/evidence`](#research-evidence) — 5 files, 2.4 MB
-- [`scripts`](#scripts) — 63 files, 705.1 KB
+- [`scripts`](#scripts) — 63 files, 706.2 KB
 - [`scripts/lib`](#scripts-lib) — 11 files, 53.6 KB
 - [`scripts/remote_build`](#scripts-remote_build) — 17 files, 88.4 KB
 - [`src`](#src) — 1 files, 817 B
@@ -66,7 +66,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src-tauri/windows`](#src-tauri-windows) — 1 files, 2.0 KB
 - [`src/lib/api`](#src-lib-api) — 4 files, 51.2 KB
 - [`src/lib/components/agent`](#src-lib-components-agent) — 7 files, 65.9 KB
-- [`src/lib/components/ai`](#src-lib-components-ai) — 16 files, 107.7 KB
+- [`src/lib/components/ai`](#src-lib-components-ai) — 16 files, 108.1 KB
 - [`src/lib/components/ai/evidence`](#src-lib-components-ai-evidence) — 20 files, 103.4 KB
 - [`src/lib/components/ai/settings`](#src-lib-components-ai-settings) — 9 files, 65.7 KB
 - [`src/lib/components/common`](#src-lib-components-common) — 18 files, 111.9 KB
@@ -79,24 +79,25 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/components/layout`](#src-lib-components-layout) — 2 files, 10.2 KB
 - [`src/lib/components/legal`](#src-lib-components-legal) — 2 files, 5.2 KB
 - [`src/lib/components/mcp`](#src-lib-components-mcp) — 3 files, 26.2 KB
-- [`src/lib/components/report`](#src-lib-components-report) — 47 files, 435.6 KB
+- [`src/lib/components/report`](#src-lib-components-report) — 54 files, 496.5 KB
 - [`src/lib/components/research`](#src-lib-components-research) — 21 files, 186.8 KB
 - [`src/lib/components/samples`](#src-lib-components-samples) — 1 files, 4.1 KB
 - [`src/lib/components/search`](#src-lib-components-search) — 2 files, 20.6 KB
 - [`src/lib/components/settings`](#src-lib-components-settings) — 7 files, 63.4 KB
 - [`src/lib/components/sidebar`](#src-lib-components-sidebar) — 16 files, 209.2 KB
 - [`src/lib/constants`](#src-lib-constants) — 3 files, 2.6 KB
-- [`src/lib/dev`](#src-lib-dev) — 3 files, 17.4 KB
+- [`src/lib/dev`](#src-lib-dev) — 4 files, 36.6 KB
 - [`src/lib/marker-packs`](#src-lib-marker-packs) — 58 files, 5.6 MB
 - [`src/lib/research`](#src-lib-research) — 4 files, 13.8 KB
 - [`src/lib/stores`](#src-lib-stores) — 1 files, 6.4 KB
 - [`src/lib/styles`](#src-lib-styles) — 11 files, 174.3 KB
-- [`src/lib/styles/components`](#src-lib-styles-components) — 51 files, 275.6 KB
+- [`src/lib/styles/components`](#src-lib-styles-components) — 54 files, 296.2 KB
 - [`src/lib/types`](#src-lib-types) — 4 files, 57.1 KB
-- [`src/lib/utils`](#src-lib-utils) — 186 files, 1.6 MB
+- [`src/lib/utils`](#src-lib-utils) — 199 files, 1.8 MB
 - [`src/routes`](#src-routes) — 2 files, 53.2 KB
 - [`src/routes/__helix-preview`](#src-routes-__helix-preview) — 1 files, 6.4 KB
 - [`src/routes/__loading-lab`](#src-routes-__loading-lab) — 2 files, 3.1 KB
+- [`src/routes/__summary-preview`](#src-routes-__summary-preview) — 1 files, 5.7 KB
 - [`src/routes/__themes-preview`](#src-routes-__themes-preview) — 1 files, 5.2 KB
 - [`static`](#static) — 5 files, 353.0 KB
 
@@ -108,9 +109,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 60.1 KB | 787 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 113.5 KB | 1,483 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 35.8 KB | 163 | Tracked file `CHANGELOG.md`. |
+| `AGENTS.md` | 66.7 KB | 847 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `ARCHITECTURE.md` | 117.3 KB | 1,514 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `CHANGELOG.md` | 39.0 KB | 168 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -284,7 +285,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `audit_pack_sources.mjs` | 17.5 KB | 368 | Live-check PubMed identifiers used by curated marker packs. |
 | `audit_reproducibility.mjs` | 3.5 KB | 102 | Enforce the repository's lock-free dependency contract. |
 | `audit_resource_quality.mjs` | 39.2 KB | 750 | Audit curated marker and support resources for evidence, claim-boundary, callability, actionability, and source-registry coverage. |
-| `audit_tauri_report.mjs` | 42.1 KB | 917 | Exercise the running Tauri desktop report through its local UI bridge. |
+| `audit_tauri_report.mjs` | 43.2 KB | 931 | Exercise the running Tauri desktop report through its local UI bridge. |
 | `audit_tauri_update_flow.mjs` | 10.1 KB | 305 | Exercise the desktop Tauri update path against a disposable fixture. |
 | `audit_updater_config.mjs` | 5.6 KB | 121 | Static audit of signed updater pubkey, endpoints, and release wiring. |
 | `backfill_allele_sets.py` | 23.3 KB | 508 | Backfill forward-strand allele sets for curated SNP markers from NCBI dbSNP. |
@@ -314,7 +315,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `purge_and_build.ps1` | 8.7 KB | 281 | Purges frontend/Rust *build caches* only, then compiles a production Tauri release. |
 | `purge_and_build.sh` | 6.1 KB | 209 | Purges frontend/Rust *build caches* only, then compiles a production Tauri release. |
 | `purge_git_secrets.ps1` | 3.9 KB | 110 | Safely preview (or explicitly rewrite) local Git history to remove sensitive paths. |
-| `refresh_linux_portable_ui.sh` | 4.5 KB | 162 | Refresh the FreeDesktop launcher/icon to match the current portable binary, then clear WebKit UI caches. |
+| `refresh_linux_portable_ui.sh` | 4.6 KB | 163 | Refresh the FreeDesktop launcher/icon to match the current portable binary, then clear WebKit UI caches. |
 | `research_evidence.py` | 25.3 KB | 528 | Validate and bundle the research evidence registry (stdlib only, no network). |
 | `run_benchmark_build.mjs` | 1.8 KB | 51 | Cross-platform entry for build purge/rebuild timing benchmarks. |
 | `run_release_build.mjs` | 2.1 KB | 59 | Cross-platform entry for production Tauri release builds. |
@@ -803,7 +804,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
 | `AccessibleActions.test.ts` | 1.1 KB | 34 | Tests for `AccessibleActions`. |
-| `AiAssistantPanel.svelte` | 23.9 KB | 582 | Svelte UI component `AiAssistantPanel`. |
+| `AiAssistantPanel.svelte` | 24.3 KB | 588 | Svelte UI component `AiAssistantPanel`. |
 | `BiohackingProfileSection.svelte` | 2.6 KB | 55 | Svelte UI component `BiohackingProfileSection`. |
 | `ChatInput.svelte` | 2.9 KB | 98 | Svelte UI component `ChatInput`. |
 | `ChatMessages.svelte` | 5.5 KB | 156 | Svelte UI component `ChatMessages`. |
@@ -968,8 +969,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `ContextSummary.styles.test.ts` | 1.8 KB | 36 | CSS/layout tests for `ContextSummary`. |
 | `ContextSummary.svelte` | 4.3 KB | 185 | Svelte UI component `ContextSummary`. |
 | `ConvergencePanel.svelte` | 2.6 KB | 62 | "Where your results line up": traits that several of this person's own variants, in different genes and different packs, point at in the same direction. |
-| `DashboardSummaryPanel.styles.test.ts` | 26.6 KB | 470 | CSS/layout tests for `DashboardSummaryPanel`. |
-| `DashboardSummaryPanel.svelte` | 90.1 KB | 2,827 | Svelte UI component `DashboardSummaryPanel`. |
+| `DashboardSummaryPanel.styles.test.ts` | 26.7 KB | 471 | CSS/layout tests for `DashboardSummaryPanel`. |
+| `DashboardSummaryPanel.svelte` | 91.3 KB | 2,851 | Svelte UI component `DashboardSummaryPanel`. |
 | `DiscoveredFindingsBanner.styles.test.ts` | 2.0 KB | 41 | CSS/layout tests for `DiscoveredFindingsBanner`. |
 | `DiscoveredFindingsBanner.svelte` | 7.1 KB | 265 | Svelte UI component `DiscoveredFindingsBanner`. |
 | `EffectDirectionBadge.svelte` | 1.1 KB | 34 | Badge displaying effect direction with plain-language explanation. |
@@ -979,10 +980,11 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `GenomeWideConditionDiscovery.styles.test.ts` | 2.7 KB | 48 | CSS/layout tests for `GenomeWideConditionDiscovery`. |
 | `GenomeWideConditionDiscovery.svelte` | 15.6 KB | 291 | Svelte UI component `GenomeWideConditionDiscovery`. |
 | `LinkedConditionsPanel.svelte` | 6.1 KB | 131 | Show, for one variant, which conditions, lab measures and traits published studies link it to, which way the reported allele pushes each one, how strongly, and how many copies of…. |
-| `PlanView.svelte` | 10.8 KB | 242 | Svelte UI component `PlanView`. |
-| `RecommendationThemeCard.styles.test.ts` | 9.3 KB | 211 | CSS/layout tests for `RecommendationThemeCard`. |
-| `RecommendationThemeCard.svelte` | 6.0 KB | 157 | One grouped recommendation (a RecommendationTheme) as a single calm card: a polarity chip (Lean toward / Limit / Keep an eye on), a bold action-first headline, one plain…. |
-| `RecommendationThemeGroupList.svelte` | 4.2 KB | 99 | Render grouped recommendation themes for one area (food, supplements or activity) as labelled groups of RecommendationThemeCard in a two-column responsive grid. |
+| `PlanView.svelte` | 11.9 KB | 267 | Svelte UI component `PlanView`. |
+| `RecommendationThemeCard.styles.test.ts` | 10.1 KB | 223 | CSS/layout tests for `RecommendationThemeCard`. |
+| `RecommendationThemeCard.svelte` | 9.2 KB | 245 | One grouped recommendation (a RecommendationTheme) as a single calm card: a polarity chip (Lean toward / Limit / Keep an eye on), a bold action-first headline, one plain…. |
+| `RecommendationThemeGroupList.svelte` | 7.6 KB | 169 | Render grouped recommendation themes for one area (food, supplements or activity) as labelled groups of RecommendationThemeCard in a two-column responsive grid. |
+| `RecommendationThemeGuide.styles.test.ts` | 10.3 KB | 199 | CSS/layout tests for `RecommendationThemeGuide`. |
 | `ReferenceIndex.svelte` | 5.7 KB | 208 | Svelte UI component `ReferenceIndex`. |
 | `ReportChapter.svelte` | 2.6 KB | 79 | One chapter of the Report tab. |
 | `ReportChapterNav.svelte` | 4.6 KB | 119 | Compact sticky in-page navigation for the Report tab. |
@@ -992,15 +994,21 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `ReportHeader.styles.test.ts` | 4.4 KB | 79 | CSS/layout tests for `ReportHeader`. |
 | `ReportHeader.svelte` | 14.3 KB | 481 | Report header dashboard presenting summary statistics. |
 | `ReportLoadingState.svelte` | 4.0 KB | 107 | Svelte UI component `ReportLoadingState`. |
+| `ReportSummary.styles.test.ts` | 14.8 KB | 313 | CSS/layout tests for `ReportSummary`. |
+| `ReportSummary.svelte` | 6.4 KB | 157 | "Your summary", the section at the top of the Report: a plain story of what stands out, the ranked concerns as numbered cards, what to eat and what to go easy on, goal callouts…. |
+| `ReportSummaryWiring.test.ts` | 6.4 KB | 125 | Tests for `ReportSummaryWiring`. |
 | `ReportView.controls.test.ts` | 9.0 KB | 150 | Tests for `ReportView.controls`. |
 | `ReportView.styles.test.ts` | 7.3 KB | 129 | CSS/layout tests for `ReportView`. |
-| `ReportView.svelte` | 40.0 KB | 1,146 | Svelte UI component `ReportView`. |
+| `ReportView.svelte` | 40.4 KB | 1,150 | Svelte UI component `ReportView`. |
 | `ReviewFirstList.styles.test.ts` | 4.2 KB | 89 | CSS/layout tests for `ReviewFirstList`. |
 | `ReviewFirstList.svelte` | 12.6 KB | 303 | Report "Review first" list. |
 | `SectionCard.styles.test.ts` | 5.2 KB | 91 | CSS/layout tests for `SectionCard`. |
 | `SectionCard.svelte` | 15.5 KB | 512 | Card representing a thematic section of the genetic report. |
 | `SourcesList.styles.test.ts` | 999 B | 22 | CSS/layout tests for `SourcesList`. |
 | `SourcesList.svelte` | 3.6 KB | 131 | Formatted list of academic/clinical sources for genomic markers. |
+| `SummaryConcernCard.svelte` | 4.5 KB | 124 | One ranked concern of "Your summary" as a calm numbered card: rank, plain headline, one line of why, a clearly separated "What to do" line, who it applies to, a confidence chip…. |
+| `SummaryFoodLists.svelte` | 6.5 KB | 147 | The "What to eat" and "What to go easy on" lists of "Your summary" as scannable rows: a plain name, the concrete everyday foods as chips, one plain line, a text confidence chip,…. |
+| `summaryLabels.ts` | 1.8 KB | 51 | Plain-language labels shared by the "Your summary" components and the food theme card, so the confidence, kind and benefit wording is written once. |
 | `VariantCard.styles.test.ts` | 6.9 KB | 128 | Reference enrichment chips. |
 | `VariantCard.svelte` | 32.1 KB | 953 | Svelte UI component `VariantCard`. |
 | `VectorPromotedSection.styles.test.ts` | 1.6 KB | 39 | CSS/layout tests for `VectorPromotedSection`. |
@@ -1094,6 +1102,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | --- | ---: | ---: | --- |
 | `loadingLabScenarios.test.ts` | 1.8 KB | 46 | Unit tests for the permanent loading-lab fixtures. |
 | `loadingLabScenarios.ts` | 5.4 KB | 195 | Scripted loader states for the permanent /__loading-lab route and its unit tests. |
+| `summaryPreviewFixtures.ts` | 19.2 KB | 467 | Synthetic fixtures for the dev-only /__summary-preview route and for the component tests: a full "Your summary", an empty one, a general-only one, guided food themes (with…. |
 | `themePreviewFixtures.ts` | 10.2 KB | 240 | Synthetic RecommendationTheme fixtures for the dev-only /__themes-preview route and for the component tests. |
 
 ## `src/lib/marker-packs`
@@ -1222,15 +1231,18 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `local-reference-browser.css` | 6.3 KB | 327 | Local reference catalog browser (ClinVar / PharmGKB / ClinGen / GWAS / MANE). |
 | `marker-packs-panel.css` | 3.4 KB | 181 | Marker packs section of the Settings dialog: bundle status, packs needing attention, update check, backups. |
 | `pipeline-steps.css` | 6.5 KB | 333 | Pipeline step list used by startup, reference sync, and DNA import. |
-| `plan-view.css` | 4.3 KB | 209 | Layout for the "Your plan" tab (header, domain filter chips, per-domain action lists). |
-| `recommendation-themes.css` | 7.4 KB | 361 | Styling for grouped recommendations: RecommendationThemeCard (one calm card per theme) and RecommendationThemeGroupList (labelled groups in a two-column responsive grid). |
+| `plan-view.css` | 6.1 KB | 293 | Layout for the "Your plan" tab (header, domain filter chips, per-domain action lists). |
+| `recommendation-theme-guide.css` | 4.2 KB | 196 | The plain food guide on RecommendationThemeCard (theme.guide: plain words, labelled food chips, Try this, Watch out, Why it helps tagged "General nutrition", word meanings) and…. |
+| `recommendation-themes.css` | 7.8 KB | 373 | Styling for grouped recommendations: RecommendationThemeCard (one calm card per theme) and RecommendationThemeGroupList (labelled groups in a two-column responsive grid). |
 | `reference-activity-bar.css` | 1.8 KB | 96 | The sticky activity strip at the bottom of the sidebar's scroll area. |
 | `reference-data-panel.css` | 8.5 KB | 478 | Settings > Data & updates: layout, catalog rows, readiness details, and the Liftover assembly card. |
 | `reference-data-updates.css` | 5.5 KB | 244 | Settings > Data & updates: status pills, update-state callout, newer-version list, and bulk sync progress. |
 | `reference-databases.css` | 7.8 KB | 415 | Sidebar "Reference databases": the summary block, the per-database rows, state chips, live progress and inline errors. |
 | `reference-storage-panel.css` | 2.0 KB | 118 | Settings > Data & updates > Storage and removal. |
-| `report-chapters.css` | 5.3 KB | 248 | Report tab chapters (ReportChapter.svelte) and the sticky chapter navigation (ReportChapterNav.svelte). |
+| `report-chapters.css` | 5.5 KB | 254 | Report tab chapters (ReportChapter.svelte) and the sticky chapter navigation (ReportChapterNav.svelte). |
 | `report-loading.css` | 2.4 KB | 121 | Trait-report preparation surface. |
+| `report-summary-lists.css` | 4.2 KB | 199 | The food rows of "Your summary" (SummaryFoodLists: tiers, chips, General nutrition label) and the goal callouts (lenses) in ReportSummary. |
+| `report-summary.css` | 9.7 KB | 444 | Styling for "Your summary": ReportSummary (the section), SummaryConcernCard (numbered ranked cards) and SummaryFoodLists (scannable eat / go-easy-on rows). |
 | `research-connection-card.css` | 6.1 KB | 358 | External stylesheet `research-connection-card.css`. |
 | `research-job-controls.css` | 13.4 KB | 717 | External stylesheet `research-job-controls.css`. |
 | `research-live-log.css` | 2.1 KB | 114 | External stylesheet `research-live-log.css`. |
@@ -1263,19 +1275,19 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `actionabilityEngine.ts` | 83.9 KB | 2,147 | Derive dashboard diet / supplement / lab / activity / medication-safety guidance and top findings from a report. |
 | `activityContext.ts` | 3.5 KB | 80 | Frontend logic `activityContext`. |
 | `agentApis.ts` | 13.3 KB | 361 | Frontend logic `agentApis`. |
-| `agentUiBridge.ts` | 50.5 KB | 1,231 | Dev/agent UI control surface for MCP and automated QA. |
-| `agentUiBridge.visibility.test.ts` | 16.1 KB | 253 | Tests for `agentUiBridge.visibility`. |
+| `agentUiBridge.ts` | 52.9 KB | 1,284 | Dev/agent UI control surface for MCP and automated QA. |
+| `agentUiBridge.visibility.test.ts` | 16.8 KB | 265 | Tests for `agentUiBridge.visibility`. |
 | `aiAssistantExportActions.ts` | 2.6 KB | 82 | Clipboard copy and markdown export actions for the AI consultation export modal. |
 | `aiAssistantModelActions.ts` | 3.5 KB | 105 | Ollama model scan and detail loading for AiAssistantPanel. |
 | `aiAssistantPreferences.ts` | 2.6 KB | 61 | Load persisted AI consultation UI preferences from localStorage. |
-| `aiAssistantSendActions.ts` | 7.5 KB | 215 | Consultation prompt send/stop actions for AiAssistantPanel. |
+| `aiAssistantSendActions.ts` | 7.8 KB | 219 | Consultation prompt send/stop actions for AiAssistantPanel. |
 | `aiAssistantSessionActions.test.ts` | 2.0 KB | 62 | Tests for `aiAssistantSessionActions`. |
 | `aiAssistantSessionActions.ts` | 2.5 KB | 73 | Consultation session load/create/delete actions for AiAssistantPanel. |
 | `aiAssistantVectorDiagnostics.ts` | 927 B | 29 | Vector research diagnostics loader for AiAssistantPanel. |
 | `aiExport.test.ts` | 5.7 KB | 167 | Tests for `aiExport`. |
 | `aiExport.ts` | 11.2 KB | 226 | Frontend logic `aiExport`. |
-| `aiPrompt.test.ts` | 12.9 KB | 310 | Tests for `aiPrompt`. |
-| `aiPrompt.ts` | 26.4 KB | 715 | Frontend logic `aiPrompt`. |
+| `aiPrompt.test.ts` | 16.0 KB | 369 | Tests for `aiPrompt`. |
+| `aiPrompt.ts` | 27.3 KB | 731 | Frontend logic `aiPrompt`. |
 | `appUpdateState.ts` | 833 B | 29 | Why the last check failed, when it did; null otherwise. |
 | `appVersion.test.ts` | 1.2 KB | 35 | Tests for `appVersion`. |
 | `appVersion.ts` | 825 B | 22 | Frontend fallback used by preview builds and report exports outside Tauri. |
@@ -1296,9 +1308,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `clinicianSummary.ts` | 26.7 KB | 602 | Frontend logic `clinicianSummary`. |
 | `conditionEvidence.test.ts` | 27.5 KB | 695 | Tests for `conditionEvidence`. |
 | `conditionEvidence.ts` | 47.2 KB | 1,104 | Frontend logic `conditionEvidence`. |
-| `consultationChat.ts` | 10.5 KB | 339 | Ollama consultation streaming: RAG retrieval, primary response, optional safety review. |
-| `consultationContextPack.test.ts` | 7.9 KB | 219 | Ask-scoped consultation context packer tests. |
-| `consultationContextPack.ts` | 24.0 KB | 720 | Unified ask-scoped consultation context packer for Ollama and ChatGPT. |
+| `consultationChat.ts` | 10.7 KB | 344 | Ollama consultation streaming: RAG retrieval, primary response, optional safety review. |
+| `consultationContextPack.test.ts` | 12.9 KB | 313 | Ask-scoped consultation context packer tests. |
+| `consultationContextPack.ts` | 25.8 KB | 755 | Unified ask-scoped consultation context packer for Ollama and ChatGPT. |
 | `consultationSession.svelte.ts` | 3.6 KB | 92 | Manage active and historical chat sessions reactively. |
 | `contentQualityAudit.test.ts` | 8.1 KB | 213 | Tests for `contentQualityAudit`. |
 | `contextIndicators.test.ts` | 1.5 KB | 38 | Tests for `contextIndicators`. |
@@ -1327,6 +1339,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `findingsCatalog.ts` | 2.9 KB | 86 | Non-AI findings catalog: presets, labels, and sort options for individuals vs clinicians. |
 | `findingSemantics.test.ts` | 8.5 KB | 206 | Tests for `findingSemantics`. |
 | `findingSemantics.ts` | 6.7 KB | 150 | Frontend logic `findingSemantics`. |
+| `foodGuide.test.ts` | 14.4 KB | 306 | Tests for `foodGuide`. |
+| `foodGuide.ts` | 29.5 KB | 450 | Frontend logic `foodGuide`. |
+| `foodGuide.types.ts` | 2.6 KB | 53 | Frontend logic `foodGuide.types`. |
 | `geneScreen.test.ts` | 4.4 KB | 83 | Tests for `geneScreen`. |
 | `geneScreen.ts` | 6.0 KB | 113 | Plain-language wording and search for the per-gene screen (SYNGAP1, SCN2A, BRCA1 and the other genes the marker packs flag as important but that a consumer SNP file rarely covers). |
 | `genomewideConditionDiscovery.test.ts` | 7.0 KB | 177 | Tests for `genomewideConditionDiscovery`. |
@@ -1366,7 +1381,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `plainConditionCopy.ts` | 5.8 KB | 116 | turn database labels (MedGen/HPO IDs, inheritance modes, review statuses, association types) into short sentences a non-medical reader can follow. |
 | `plainReviewCopy.test.ts` | 11.6 KB | 213 | Tests for `plainReviewCopy`. |
 | `plainReviewCopy.ts` | 10.5 KB | 208 | Plain-language display layer for the Report "Review first" list. |
-| `planActions.test.ts` | 13.6 KB | 273 | Tests for `planActions`. |
+| `planActions.test.ts` | 13.8 KB | 274 | Tests for `planActions`. |
 | `planActions.ts` | 11.8 KB | 282 | Turn the existing ActionablePlan into one flat, domain-tagged action list so the Report rows and the Plan tab describe the same next steps. |
 | `portal.ts` | 412 B | 16 | Svelte action that re-parents a node to `document.body`. |
 | `presentationPreferences.test.ts` | 1.1 KB | 31 | Tests for `presentationPreferences`. |
@@ -1378,10 +1393,13 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `promptTemplates.ts` | 658 B | 9 | Render a resource-authored prompt template without silently dropping data. |
 | `prsReadiness.ts` | 819 B | 28 | Frontend logic `prsReadiness`. |
 | `qdrantRag.ts` | 4.8 KB | 130 | Format Qdrant vector hits for AI Consultation system prompts and UI citations. |
-| `recommendationThemeRules.ts` | 13.9 KB | 339 | Frontend logic `recommendationThemeRules`. |
-| `recommendationThemes.test.ts` | 20.0 KB | 432 | Tests for `recommendationThemes`. |
-| `recommendationThemes.ts` | 21.7 KB | 520 | Group the engine's one-per-rule recommendation items into a few de-duplicated themes (RecommendationTheme) for food, supplements and activity. |
-| `recommendationThemes.types.ts` | 3.1 KB | 66 | Frontend logic `recommendationThemes.types`. |
+| `rankedSummaryContext.test.ts` | 6.2 KB | 125 | Ranked-summary rendering shared by Ask AI and the exports. |
+| `rankedSummaryContext.ts` | 12.7 KB | 257 | Turn the ranked `ReportSummary` into the pieces Ask AI and the exports share, so the ranking is the backbone of both and nobody has to paste a raw marker dump into a chatbot to…. |
+| `rankedSummaryTestFixture.ts` | 4.7 KB | 123 | a hand-written, synthetic `ReportSummary` for tests of Ask AI and the exports. |
+| `recommendationThemeRules.ts` | 21.1 KB | 472 | Frontend logic `recommendationThemeRules`. |
+| `recommendationThemes.test.ts` | 35.5 KB | 711 | Tests for `recommendationThemes`. |
+| `recommendationThemes.ts` | 28.4 KB | 659 | Group the engine's one-per-rule recommendation items into a few de-duplicated themes (RecommendationTheme) for food, supplements and activity. |
+| `recommendationThemes.types.ts` | 3.8 KB | 77 | Frontend logic `recommendationThemes.types`. |
 | `referenceAutoMaintain.test.ts` | 10.0 KB | 196 | Tests for `referenceAutoMaintain`. |
 | `referenceAutoMaintain.ts` | 5.9 KB | 119 | Frontend logic `referenceAutoMaintain`. |
 | `referenceAutoPrefs.ts` | 4.7 KB | 119 | Frontend logic `referenceAutoPrefs`. |
@@ -1393,12 +1411,12 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `referenceInventoryReducer.ts` | 24.6 KB | 626 | Pure reducer behind the single reference-data inventory store (`stores/referenceInventory.svelte.ts`). |
 | `referenceProgressText.test.ts` | 10.1 KB | 178 | Tests for `referenceProgressText`. |
 | `referenceProgressText.ts` | 8.0 KB | 214 | Pure wording for the welcome "Step 2 · Download missing catalogs" card, built from the ONE catalog model (`referenceCatalogModel.ts`, which owns the headline "N of 9 ready" and…. |
-| `reportAudienceExport.test.ts` | 38.1 KB | 858 | Tests for `reportAudienceExport`. |
-| `reportAudienceExport.ts` | 64.7 KB | 1,301 | Frontend logic `reportAudienceExport`. |
-| `reportBundleExport.test.ts` | 21.9 KB | 548 | Tests for `reportBundleExport`. |
-| `reportBundleExport.ts` | 14.3 KB | 336 | Frontend logic `reportBundleExport`. |
-| `reportChapters.test.ts` | 5.6 KB | 140 | Tests for `reportChapters`. |
-| `reportChapters.ts` | 9.6 KB | 259 | Frontend logic `reportChapters`. |
+| `reportAudienceExport.test.ts` | 41.1 KB | 913 | Tests for `reportAudienceExport`. |
+| `reportAudienceExport.ts` | 65.3 KB | 1,311 | Frontend logic `reportAudienceExport`. |
+| `reportBundleExport.test.ts` | 24.5 KB | 592 | Tests for `reportBundleExport`. |
+| `reportBundleExport.ts` | 14.7 KB | 340 | Frontend logic `reportBundleExport`. |
+| `reportChapters.test.ts` | 6.3 KB | 152 | Tests for `reportChapters`. |
+| `reportChapters.ts` | 10.1 KB | 271 | Frontend logic `reportChapters`. |
 | `reportOverview.test.ts` | 5.1 KB | 151 | Tests for `reportOverview`. |
 | `reportOverview.ts` | 3.7 KB | 97 | Unique, called signals that have a meaningful review or context route. |
 | `reportReferences.test.ts` | 4.8 KB | 149 | Tests for `reportReferences`. |
@@ -1407,6 +1425,13 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `reportReferenceScope.ts` | 3.0 KB | 65 | Markdown exports are read by people and chat models, so a finding lists its strongest sources and says how many more exist. |
 | `reportStatuses.test.ts` | 2.1 KB | 56 | Tests for `reportStatuses`. |
 | `reportStatuses.ts` | 2.4 KB | 78 | Report status compatibility helpers. |
+| `reportSummary.test.ts` | 31.6 KB | 661 | Tests for `reportSummary`. |
+| `reportSummary.ts` | 22.1 KB | 514 | build "Your summary" (ReportSummary, see reportSummary.types.ts): the top five concerns in plain language and ranked, ranked food picks, goal lenses and a short plain narrative. |
+| `reportSummary.types.ts` | 4.8 KB | 107 | Frontend logic `reportSummary.types`. |
+| `reportSummaryCache.test.ts` | 1.6 KB | 41 | Tests for `reportSummaryCache`. |
+| `reportSummaryCache.ts` | 1.7 KB | 33 | One ranked "Your summary" per generated report, shared by every tab that shows or sends it. |
+| `reportSummaryNarrative.ts` | 6.3 KB | 140 | the short plain story under "Your summary", written from fixed templates over the ranked result. |
+| `reportSummaryRules.ts` | 11.5 KB | 237 | Frontend logic `reportSummaryRules`. |
 | `reportTemplate.ts` | 1.5 KB | 43 | Builds the merged marker-pack report template for Tauri report generation. |
 | `reproductiveContext.test.ts` | 15.1 KB | 303 | Tests for `reproductiveContext`. |
 | `reproductiveContext.ts` | 14.9 KB | 379 | Frontend logic `reproductiveContext`. |
@@ -1465,6 +1490,12 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | --- | ---: | ---: | --- |
 | `+page.svelte` | 2.8 KB | 106 | Dev-only visual lab for loader states (startup, import, reference sync). |
 | `+page.ts` | 320 B | 9 | Keep the loading-lab route client-only and out of static prerender. |
+
+## `src/routes/__summary-preview`
+
+| File | Size | Lines | Role |
+| --- | ---: | ---: | --- |
+| `+page.svelte` | 5.7 KB | 166 | Dev-only visual check for "Your summary" and the plain food guide (synthetic fixtures, no DNA data). |
 
 ## `src/routes/__themes-preview`
 

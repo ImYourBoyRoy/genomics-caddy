@@ -79,9 +79,16 @@ describe('summary components: shape', () => {
     expect(summary).toContain('summary.more_concerns_count');
   });
 
-  it('ends with the fixed disclaimer and keeps the one-line honesty note under the title', () => {
+  it('ends with the fixed disclaimer and keeps the one-line honesty note under a standalone title', () => {
     expect(summary).toContain('<p class="summary-disclaimer" role="note">{summary.disclaimer}</p>');
     expect(summary).toContain('Not a diagnosis.');
+  });
+
+  it('shows one subtitle line only: inside a chapter the chapter purpose is the subtitle, so the honesty header is title-only', () => {
+    const header = summary.slice(summary.indexOf('{#if showTitle}\n    <header'), summary.indexOf('</header>'));
+    expect(header).toContain('summary-title');
+    expect(header).toContain('summary-honesty');
+    expect(summary.match(/class="summary-honesty"/g)?.length).toBe(1);
   });
 
   it('adds the blood sugar lens question and tags its blurb as general nutrition', () => {
@@ -346,9 +353,13 @@ describe('report-summary.css', () => {
     }
   });
 
-  it('caps the story paragraphs at 68ch, on the block and on each paragraph', () => {
-    expect(rule('.summary-narrative')).toContain('max-width: 68ch;');
+  it('flows the story into columns across the card, keeping a 68ch reading width per paragraph', () => {
+    const story = rule('.summary-narrative');
+    expect(story).toContain('column-width: 30rem;');
+    expect(story).toContain('max-width: 100%;');
+    expect(story).not.toContain('68ch');
     expect(rule('.summary-narrative-paragraph')).toContain('max-width: 68ch;');
+    expect(rule('.summary-narrative-paragraph')).toContain('break-inside: avoid;');
     expect(rule('.summary-general-note')).toContain('max-width: 68ch;');
   });
 

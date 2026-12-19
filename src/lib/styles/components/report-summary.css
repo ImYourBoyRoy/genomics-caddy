@@ -44,18 +44,21 @@ nothing widens the column at 640px or 1865px. Meaning is never color only: every
   overflow-wrap: anywhere;
 }
 
-/* The story: short paragraphs, never a wide wall of text. */
+/* The story fills the card: on a wide card the paragraphs flow into two columns, so lines stay readable (about 60 to
+   70 characters) and the text uses the whole width instead of sitting in the left half. A narrow card shows one
+   column, where each paragraph keeps a 68ch reading width. */
 .summary-narrative {
-  display: flex;
+  display: block;
   min-width: 0;
-  max-width: 68ch;
-  flex-direction: column;
-  gap: 0.6rem;
+  max-width: 100%;
+  column-width: 30rem;
+  column-gap: 2.5rem;
 }
 
 .summary-narrative-paragraph {
   max-width: 68ch;
-  margin: 0;
+  margin: 0 0 0.6rem;
+  break-inside: avoid;
   color: var(--text-primary);
   font-size: 0.98rem;
   line-height: 1.6;

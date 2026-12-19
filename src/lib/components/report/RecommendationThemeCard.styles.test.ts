@@ -131,6 +131,28 @@ describe('recommendation-themes.css', () => {
     expect(rule('.theme-grid')).toContain('minmax(min(100%, 27rem), 1fr)');
   });
 
+  it('keeps each card at its own content height so a short card leaves no blank gap', () => {
+    expect(rule('.theme-grid')).toContain('align-items: start;');
+    expect(rule('.theme-card')).not.toMatch(/min-height|height: 100%/);
+    // The footer still sits under the content and the basis line keeps its own wrapping row.
+    expect(rule('.theme-card-foot')).toContain('flex-wrap: wrap;');
+    expect(rule('.theme-basis')).toContain('flex: 1 1 14rem;');
+  });
+
+  it('reads well with one to three example chips and wraps them on narrow windows', () => {
+    expect(rule('.theme-examples-row')).toContain('flex-wrap: wrap;');
+    expect(rule('.theme-examples-row')).toContain('min-width: 0;');
+    expect(card).toContain("examples.length === 1 ? 'For example' : 'Examples'");
+    expect(rule('.theme-example')).toContain('max-width: 100%;');
+    // One column below the grid's two-column threshold, so 640px never needs a second column.
+    expect(rule('.theme-grid')).toContain('minmax(min(100%, 27rem), 1fr)');
+  });
+
+  it('says when more ideas are merged than the chips shown', () => {
+    expect(card).toContain('Show the ${ideaCount} ideas behind this');
+    expect(card).toContain('let canExpand = $derived(ideaCount > 1 || hiddenGeneCount > 0);');
+  });
+
   it('gives each polarity its own tone and keeps keyboard focus visible', () => {
     expect(css).toContain('.theme-card[data-polarity="limit"]');
     expect(css).toContain('.theme-card[data-polarity="watch"]');

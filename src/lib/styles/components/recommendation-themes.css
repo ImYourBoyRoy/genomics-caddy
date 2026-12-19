@@ -67,6 +67,8 @@ cards never widen the column at 640px or 1865px.
   padding: 0;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr));
   gap: 0.7rem;
+  /* Each card keeps its own content height; a short card never stretches to its taller neighbour. */
+  align-items: start;
   list-style: none;
 }
 
@@ -171,6 +173,23 @@ cards never widen the column at 640px or 1865px.
   font-size: 0.82rem;
   line-height: 1.45;
   overflow-wrap: anywhere;
+}
+
+.theme-examples-row {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+}
+
+.theme-examples-label {
+  flex: none;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .theme-examples {

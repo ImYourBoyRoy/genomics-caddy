@@ -1,0 +1,237 @@
+// ./src/lib/utils/reportSummaryRules.ts
+/*
+Module Docstring:
+The fixed, documented rules behind "Your summary" (see reportSummary.ts and reportSummary.types.ts).
+Everything that decides rank, who a concern is for, which food picks show and which lens appears lives here
+as data, so a reviewer can read the policy in one place and a test can pin it. No AI model decides anything.
+
+THE RANKING POLICY, in plain words (RANKING_RULES_PLAIN repeats it for tests and AGENTS.md):
+1. Only some results count as a concern. A result needs a stated direction (not "cannot say which way it
+   points") and at least moderate evidence (tier A or B). A result flagged "needs clinical confirmation"
+   always counts. Everything else stays in the full Report and is never padded in.
+2. Order by kind: confirm-first, then personal-risk, then medicine, then habit.
+3. Inside a kind: stronger evidence first (strong, moderate, early), then more independent markers, then
+   the concern id, so the same report always gives the same order whatever order the input arrives in.
+4. A medicine or pharmacogenomic result is never a personal risk. It is kind "medicine", says it only
+   matters if you take or are offered that medicine, and points to the doctor or pharmacist.
+5. A habit never ranks above a personal risk (the kind order guarantees it).
+6. Several results for the same condition and direction merge into one concern; one medicine topic is one
+   concern.
+7. No more than two concerns from one body area, so one area cannot fill all five slots. A skipped concern
+   keeps its place unless the one that replaces it is the same kind and at most one evidence step weaker
+   ("comparable evidence"); confirm-first is never skipped.
+8. At most five concerns are shown. The rest are counted in `more_concerns_count` and stay in the Report.
+   Fewer than five qualify means fewer are shown.
+
+Stated refinements of the starting policy: (a) merging in rule 6, which lets "number of independent
+markers" count the real evidence behind one condition; (b) the diversification substitution test in rule 7,
+which keeps a weaker or lower-kind concern from jumping a stronger one just to spread areas out.
+
+Presentation only: nothing here changes scoring, tiers, confirmation flags or gates.
+*/
+
+import type { FoodBenefitArea } from './foodGuide.types';
+import type { SummaryConcernKind, SummaryConfidence, SummaryLens } from './reportSummary.types';
+
+export const SUMMARY_LIMITS = {
+  /** Concerns shown. */
+  maxConcerns: 5,
+  /** Concerns from one body area (see rule 7). */
+  maxPerArea: 2,
+  maxEat: 6,
+  maxLimit: 5,
+  /** Foods listed on one pick. */
+  maxFoodsPerPick: 6,
+  /** Themes a lens points to. */
+  maxLensThemes: 6,
+  /** Food themes that must match a lens before it shows. */
+  minLensThemes: 2,
+  /** Longest concern headline, in characters. */
+  maxHeadlineChars: 90,
+} as const;
+
+/** Lower comes first. */
+export const KIND_RANK: Readonly<Record<SummaryConcernKind, number>> = {
+  'confirm-first': 0,
+  'personal-risk': 1,
+  medicine: 2,
+  habit: 3,
+};
+
+/** Higher is stronger. */
+export const CONFIDENCE_RANK: Readonly<Record<SummaryConfidence, number>> = {
+  strong: 2,
+  moderate: 1,
+  early: 0,
+};
+
+export const CONFIDENCE_WORD: Readonly<Record<SummaryConfidence, string>> = {
+  strong: 'strong',
+  moderate: 'moderate',
+  early: 'early',
+};
+
+/** A concern needs at least this confidence unless it is confirm-first. */
+export const MIN_QUALIFYING_CONFIDENCE: SummaryConfidence = 'moderate';
+
+export const RANKING_RULES_PLAIN: readonly string[] = [
+  'A result counts as a concern only with a stated direction and at least moderate evidence; a confirm-first result always counts; the rest stays in the full report.',
+  'Order by kind: confirm-first, then personal-risk, then medicine, then habit.',
+  'Inside a kind: stronger evidence, then more independent markers, then id.',
+  'A medicine result is never a personal risk: it only matters if you take or are offered that medicine.',
+  'A habit never ranks above a personal risk.',
+  'Results for the same condition and direction merge into one concern.',
+  'At most two concerns per body area; a skipped concern is replaced only by one of the same kind and at most one evidence step weaker; confirm-first is never skipped.',
+  'At most five concerns; the rest are counted, never padded in or dropped from the report.',
+];
+
+/** What a finding's primary topic id means for ranking. Topic ids are the research taxonomy categories. */
+export const HABIT_TOPICS: ReadonlySet<string> = new Set([
+  'nutrients',
+  'sleep',
+  'muscle_performance_recovery',
+  'core',
+  'longevity_aging_resilience',
+  'dental_oral_health',
+  'skin_hair_dermatology',
+  'hair_health',
+]);
+
+export const MEDICINE_TOPICS: ReadonlySet<string> = new Set(['pharmacogenomics', 'pgx']);
+
+/** Topic ids that belong to one body area, for the two-per-area rule. A topic not listed is its own area. */
+export const AREA_BY_TOPIC: Readonly<Record<string, string>> = {
+  cardiovascular: 'heart-and-blood',
+  hematology: 'heart-and-blood',
+  blood_groups_transfusion: 'heart-and-blood',
+  bone_density: 'bones-and-muscle',
+  connective_tissue: 'bones-and-muscle',
+  muscle_performance_recovery: 'bones-and-muscle',
+  bone_growth_mineral_density: 'bones-and-muscle',
+  neuropsych: 'brain-and-nerves',
+  neurological_conditions: 'brain-and-nerves',
+  sleep: 'brain-and-nerves',
+  pain_migraine_sensory: 'brain-and-nerves',
+  autonomic_orthostatic: 'brain-and-nerves',
+  thyroid_autoimmune: 'hormones',
+  hormones_reproductive: 'hormones',
+  immune_autoimmune_general: 'immune',
+  allergy_atopy_mast_cell: 'immune',
+  infectious_host_response: 'immune',
+  dental_oral_health: 'skin-hair-teeth',
+  skin_hair_dermatology: 'skin-hair-teeth',
+  hair_health: 'skin-hair-teeth',
+  cancer_risk: 'cancer',
+  cancer_confirmation_only: 'cancer',
+  pharmacogenomics: 'medicines',
+  pgx: 'medicines',
+};
+
+/** Medicine topics the engine groups on (`priority_group` = `clinical-medication:<key>`), plus a text fallback. */
+export interface MedicineTopic {
+  key: string;
+  pattern: RegExp;
+  /** Plain name used in "Only matters if you take or are offered ...". Never a dose. */
+  name: string;
+}
+
+export const MEDICINE_NAMES: readonly MedicineTopic[] = [
+  { key: 'warfarin', pattern: /warfarin/i, name: 'warfarin (a blood thinner)' },
+  { key: 'clopidogrel', pattern: /clopidogrel/i, name: 'clopidogrel (a blood thinner)' },
+  { key: 'statin', pattern: /statin|SLCO1B1/i, name: 'a statin (a cholesterol medicine)' },
+  { key: 'thiopurine', pattern: /thiopurine|TPMT|NUDT15/i, name: 'a thiopurine medicine (used for some bowel and immune conditions)' },
+  { key: 'fluoropyrimidine', pattern: /fluorouracil|capecitabine|fluoropyrimidine|DPYD/i, name: 'a fluoropyrimidine cancer medicine' },
+  { key: 'tacrolimus', pattern: /tacrolimus|CYP3A5/i, name: 'tacrolimus (a transplant medicine)' },
+  { key: 'HLA-drug-safety', pattern: /hypersensitivity|severe skin|HLA[-*]|drug-specific/i, name: 'some medicines that can cause severe skin reactions' },
+];
+
+/** Direction labels that mean a medicine result even when the topic is not pharmacogenomics. */
+export const MEDICINE_DIRECTION_PATTERN = /dose requirement|possible sensitivity/i;
+
+/** Plain, fixed copy per kind. Used when a finding has no usable plain fields, and for the safety lines. */
+export interface KindCopy {
+  headline: string;
+  why: string;
+  what_to_do: string;
+  applies_when?: string;
+}
+
+export const KIND_COPY: Readonly<Record<SummaryConcernKind, KindCopy>> = {
+  'confirm-first': {
+    headline: 'A result that needs a check first',
+    why: 'A doctor or lab needs to confirm this result before it means anything for you. It is not a diagnosis.',
+    what_to_do: 'Ask your doctor or a genetic counselor about a confirming test before you act on this.',
+    applies_when: 'Only matters if a doctor or lab confirms it.',
+  },
+  'personal-risk': {
+    headline: 'A result linked to a health tendency',
+    why: 'In studies, this result is linked to a health tendency. It shifts the odds. It does not decide the outcome.',
+    what_to_do: 'Talk with your doctor about whether a check or a lifestyle step makes sense for you.',
+  },
+  medicine: {
+    headline: 'A result that matters for some medicines',
+    why: 'In studies, this result changes how some people handle certain medicines.',
+    what_to_do: 'If this medicine comes up, show this result to your doctor or pharmacist. Do not start, stop or change a medicine on your own.',
+    applies_when: 'Only matters if you take or are offered this medicine.',
+  },
+  habit: {
+    headline: 'A result linked to an everyday habit',
+    why: 'In studies, this result is linked to how your body handles part of your daily routine. It is a nudge, not a warning.',
+    what_to_do: 'Try the food and activity ideas that match it, and ask your doctor before you start a supplement.',
+  },
+};
+
+/** Shown when a concern applies only in some life or body contexts (a sex or life-stage scope on the result). */
+export const SCOPED_APPLIES_WHEN = 'Only some people need to act on this. Open the details to see if it fits you.';
+
+/** Medicine line when the medicine cannot be named. */
+export const GENERIC_MEDICINE_APPLIES_WHEN = KIND_COPY.medicine.applies_when as string;
+
+export function medicineAppliesWhen(name: string | undefined): string {
+  return name ? `Only matters if you take or are offered ${name}.` : GENERIC_MEDICINE_APPLIES_WHEN;
+}
+
+export interface LensRule {
+  lens_id: SummaryLens['lens_id'];
+  label: string;
+  /** A food theme counts for the lens when its `helps_with` holds any of these. */
+  helps_with: readonly FoodBenefitArea[];
+  /** The plan needs a qualifying concern on one of these topic ids, or whose labels match the pattern. */
+  concern_topics: readonly string[];
+  concern_pattern: RegExp;
+  blurb: string;
+}
+
+export const LENS_RULES: readonly LensRule[] = [
+  {
+    lens_id: 'blood-sugar-weight',
+    label: 'Blood sugar and weight',
+    helps_with: ['blood-sugar', 'weight'],
+    concern_topics: ['metabolic'],
+    concern_pattern: /diabet|glyc|glucose|insulin|obes|weight|\bbmi\b|triglycerid|lipid|cholesterol|metabolic|fatty liver/i,
+    blurb: 'Your results include a blood sugar, weight or fat-handling signal. These foods are general nutrition that many people watching blood sugar or weight benefit from. They are not a diagnosis.',
+  },
+  {
+    lens_id: 'heart',
+    label: 'Heart',
+    helps_with: ['heart'],
+    concern_topics: ['cardiovascular'],
+    concern_pattern: /heart|cardio|cholesterol|lipid|blood pressure|hypertens|stroke|coronary|clot|thromb/i,
+    blurb: 'Your results include a heart or cholesterol signal. These foods are general nutrition that many people who care about heart health choose. They are not a diagnosis.',
+  },
+  {
+    lens_id: 'bones-and-muscle',
+    label: 'Bones and muscle',
+    helps_with: ['bones'],
+    concern_topics: ['bone_density', 'connective_tissue', 'bone_growth_mineral_density', 'muscle_performance_recovery'],
+    concern_pattern: /\bbone|osteopor|fractur|muscle|tendon|sarcopen/i,
+    blurb: 'Your results include a bone or muscle signal. These foods are general nutrition that helps keep bones strong for many people. They are not a diagnosis.',
+  },
+];
+
+/** Fixed honesty line shown with every summary. */
+export const SUMMARY_DISCLAIMER =
+  'This summary is education, not a diagnosis. DNA shows tendencies, not certainty. Talk with your doctor or pharmacist before you change a medicine, start a supplement or act on a result.';
+
+/** Matches text that looks like a genotype or a digits-and-slash call; such text is never shown. */
+export const GENOTYPE_LIKE_PATTERN = /\b[ACGTDI]{1,2}\s*[/|]\s*[ACGTDI]{1,2}\b|\d\s*[/|]\s*\d|\bgenotype\s*:?\s*[ACGTDI]{1,2}\b/i;

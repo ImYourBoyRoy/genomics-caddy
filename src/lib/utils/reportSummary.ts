@@ -1,0 +1,514 @@
+// ./src/lib/utils/reportSummary.ts
+/*
+Module Docstring:
+Purpose: build "Your summary" (ReportSummary, see reportSummary.types.ts): the top five concerns in plain
+language and ranked, ranked food picks, goal lenses and a short plain narrative.
+Run: call buildReportSummary(summaryInputFromPlan(plan, findingCopyResolverForReport(report))).
+Unit-tested by reportSummary.test.ts.
+Inputs: the engine's ranked topFindings and the food themes (plan.diet.themes), plus an optional resolver that
+returns the existing plain copy for a finding (why it matters, next step).
+Outputs: a ReportSummary. Pure and deterministic: the same findings and themes in any order give the same
+summary. No genotype value is read or written, and no AI model decides rank.
+Policy: reportSummaryRules.ts holds every rule as data with the plain-language policy; AGENTS.md lists it.
+This module only re-presents existing findings. It never changes scoring, tiers, confirmation flags or gates.
+Supplement and activity themes are not used: picks are food, and supplements always carry a clinician caveat.
+
+Note: the engine caps topFindings (9 today), so "more concerns" counts only what that list holds.
+*/
+
+import type { GeneratedReport } from '../types/genomics';
+import type { ActionablePlan, TopFinding } from './actionabilityEngine';
+import { getSimpleTierLabel } from './evidence';
+import { getCompactSimpleReviewAction, getLaypersonTranslation, getSimpleFindingCopy } from './layperson';
+import { isDirectionUnclear } from './planActions';
+import { plainConditionName, plainDirectionSentence, plainHeadlineFor } from './plainReviewCopy';
+import { cleanGeneSymbols, evidenceRank } from './recommendationThemes';
+import type { RecommendationTheme } from './recommendationThemes.types';
+import type { FoodBenefitArea } from './foodGuide.types';
+import type {
+  ReportSummary,
+  SummaryConcern,
+  SummaryConcernKind,
+  SummaryConfidence,
+  SummaryFoodPick,
+  SummaryLens,
+} from './reportSummary.types';
+import { buildSummaryNarrative } from './reportSummaryNarrative';
+import {
+  AREA_BY_TOPIC,
+  CONFIDENCE_RANK,
+  CONFIDENCE_WORD,
+  GENOTYPE_LIKE_PATTERN,
+  HABIT_TOPICS,
+  KIND_COPY,
+  KIND_RANK,
+  LENS_RULES,
+  MEDICINE_DIRECTION_PATTERN,
+  MEDICINE_NAMES,
+  MEDICINE_TOPICS,
+  MIN_QUALIFYING_CONFIDENCE,
+  SCOPED_APPLIES_WHEN,
+  SUMMARY_DISCLAIMER,
+  SUMMARY_LIMITS,
+  medicineAppliesWhen,
+  type MedicineTopic,
+} from './reportSummaryRules';
+
+/** The slice of the existing plain finding copy the summary reuses. */
+export interface FindingPlainCopy {
+  signal?: string;
+  why_it_matters?: string;
+  review_action?: string;
+}
+
+export type FindingCopyResolver = (finding: TopFinding) => FindingPlainCopy | undefined;
+
+export interface ReportSummaryInput {
+  /** The engine's top findings, in any order. Rank comes from the rules, not from this order. */
+  topFindings: readonly TopFinding[];
+  /** Food themes (plan.diet.themes). Only `do` and `limit` themes become picks. */
+  foodThemes: readonly RecommendationTheme[];
+  /** Existing plain copy for a finding. Without it every concern uses the fixed templates. */
+  copyFor?: FindingCopyResolver;
+}
+
+export function summaryInputFromPlan(plan: Pick<ActionablePlan, 'topFindings' | 'diet'>, copyFor?: FindingCopyResolver): ReportSummaryInput {
+  return { topFindings: plan.topFindings ?? [], foodThemes: plan.diet?.themes ?? [], copyFor };
+}
+
+/** Looks up the layperson copy the Review first list already uses, by the finding's marker link id. */
+export function findingCopyResolverForReport(report: Pick<GeneratedReport, 'sections'>): FindingCopyResolver {
+  const byLinkId = new Map<string, ReturnType<typeof getSimpleFindingCopy>>();
+  for (const section of report.sections ?? []) {
+    for (const marker of section.markers ?? []) {
+      if (!byLinkId.has(marker.link_id)) byLinkId.set(marker.link_id, getSimpleFindingCopy(marker, getLaypersonTranslation(marker)));
+    }
+  }
+  return (finding) => byLinkId.get(finding.link_id);
+}
+
+// ---------------------------------------------------------------------------
+// Small text helpers
+
+function compareText(left: string, right: string): number {
+  return left < right ? -1 : left > right ? 1 : 0;
+}
+
+function slug(text: string): string {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'item';
+}
+
+function sortedUnique(values: Iterable<string>): string[] {
+  return [...new Set([...values].map((value) => String(value ?? '').trim()).filter(Boolean))].sort(compareText);
+}
+
+/** Collapse spaces; returns '' for text that looks like a genotype so it can never reach the reader. */
+function cleanText(text: string | undefined | null): string {
+  const clean = String(text ?? '').replace(/\s+/g, ' ').trim();
+  return GENOTYPE_LIKE_PATTERN.test(clean) ? '' : clean;
+}
+
+function sentencesOf(text: string): string[] {
+  return text.split(/(?<=[.!?])\s+/).map((sentence) => sentence.trim()).filter(Boolean);
+}
+
+function firstSentences(text: string, count: number): string {
+  return sentencesOf(text).slice(0, count).join(' ');
+}
+
+function wordCount(text: string): number {
+  return text.split(/\s+/).filter(Boolean).length;
+}
+
+const MAX_SENTENCE_WORDS = 28;
+
+/** True when every sentence is short enough to read easily. */
+function isEasyToRead(text: string): boolean {
+  return sentencesOf(text).every((sentence) => wordCount(sentence) <= MAX_SENTENCE_WORDS);
+}
+
+function plural(count: number, one: string, many: string): string {
+  return count === 1 ? one : many;
+}
+
+function capHeadline(text: string): string {
+  const max = SUMMARY_LIMITS.maxHeadlineChars;
+  if (text.length <= max) return text;
+  const dash = text.indexOf(' — ');
+  if (dash > 0 && dash <= max) return text.slice(0, dash).trim();
+  const cut = text.slice(0, max - 3);
+  return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), 1)).trim()}...`;
+}
+
+// ---------------------------------------------------------------------------
+// Findings to concerns
+
+function bestTier(tiers: readonly string[]): string {
+  let best = '';
+  let bestScore = -1;
+  for (const tier of tiers) {
+    const band = String(tier ?? '').trim().charAt(0).toUpperCase();
+    const score = band === 'A' ? 3 : band === 'B' ? 2 : band === 'C' ? 1 : band ? 0 : -1;
+    if (score > bestScore || (score === bestScore && tier < best)) {
+      best = tier;
+      bestScore = score;
+    }
+  }
+  return best;
+}
+
+function confidenceOfTier(tier: string): SummaryConfidence {
+  const band = String(tier ?? '').trim().charAt(0).toUpperCase();
+  return band === 'A' ? 'strong' : band === 'B' ? 'moderate' : 'early';
+}
+
+function confidenceOfFinding(finding: TopFinding): SummaryConfidence {
+  return confidenceOfTier(bestTier(finding.evidence_tiers ?? []));
+}
+
+function medicineTopicFor(finding: TopFinding): MedicineTopic | undefined {
+  const group = finding.priority_group?.startsWith('clinical-medication:')
+    ? finding.priority_group.slice('clinical-medication:'.length)
+    : '';
+  const byKey = group ? MEDICINE_NAMES.find((topic) => topic.key === group) : undefined;
+  if (byKey) return byKey;
+  const text = [finding.plain_title, finding.variant_name, finding.gene, ...(finding.condition_labels ?? []), group].join(' ');
+  return MEDICINE_NAMES.find((topic) => topic.pattern.test(text));
+}
+
+function isMedicineFinding(finding: TopFinding): boolean {
+  return Boolean(finding.priority_group?.startsWith('clinical-medication:'))
+    || finding.priority_reason === 'Medication safety check'
+    || [finding.topic_id, ...(finding.topic_ids ?? [])].some((topic) => MEDICINE_TOPICS.has(topic))
+    || MEDICINE_DIRECTION_PATTERN.test(finding.direction_label ?? '');
+}
+
+function needsConfirmation(finding: TopFinding): boolean {
+  return finding.clinical_confirmation_required
+    || finding.actionability_level === 'clinical_confirmation'
+    || finding.severity_class === 'confirmation_required';
+}
+
+/** Medicine first (never a personal risk), then confirm-first, then risk versus habit. */
+export function classifyFinding(finding: TopFinding): SummaryConcernKind {
+  if (isMedicineFinding(finding)) return 'medicine';
+  if (needsConfirmation(finding)) return 'confirm-first';
+  const risk = (finding.effect_directions ?? []).includes('risk');
+  return risk && !HABIT_TOPICS.has(finding.topic_id) ? 'personal-risk' : 'habit';
+}
+
+/** Rule 1: stated direction and at least moderate evidence, unless the result needs confirmation. */
+function qualifiesAsConcern(finding: TopFinding, kind: SummaryConcernKind): boolean {
+  if (finding.priority_urgency === 'favorable' || finding.call_state === 'unknown') return false;
+  if (kind === 'confirm-first') return true;
+  if (isDirectionUnclear(finding.direction_label ?? '')) return false;
+  return CONFIDENCE_RANK[confidenceOfFinding(finding)] >= CONFIDENCE_RANK[MIN_QUALIFYING_CONFIDENCE];
+}
+
+function markerIdsOf(finding: TopFinding): string[] {
+  return sortedUnique([finding.link_id, ...(finding.source_marker_ids ?? [])]);
+}
+
+interface Candidate {
+  id: string;
+  kind: SummaryConcernKind;
+  confidence: SummaryConfidence;
+  tier: string;
+  markerCount: number;
+  area: string;
+  lead: TopFinding;
+  findings: TopFinding[];
+  medicine?: MedicineTopic;
+}
+
+function compareFindings(left: TopFinding, right: TopFinding): number {
+  return CONFIDENCE_RANK[confidenceOfFinding(right)] - CONFIDENCE_RANK[confidenceOfFinding(left)]
+    || markerIdsOf(right).length - markerIdsOf(left).length
+    || compareText(left.finding_id, right.finding_id);
+}
+
+/** Rules 2 and 3: kind, then evidence, then marker count, then id. */
+function compareCandidates(left: Candidate, right: Candidate): number {
+  return KIND_RANK[left.kind] - KIND_RANK[right.kind]
+    || CONFIDENCE_RANK[right.confidence] - CONFIDENCE_RANK[left.confidence]
+    || right.markerCount - left.markerCount
+    || compareText(left.id, right.id);
+}
+
+function groupKeyFor(finding: TopFinding, kind: SummaryConcernKind): string {
+  if (finding.priority_group) return `group:${finding.priority_group}`;
+  if (kind === 'medicine') {
+    const topic = medicineTopicFor(finding);
+    return topic ? `medicine:${topic.key}` : `finding:${finding.finding_id}`;
+  }
+  if (kind === 'confirm-first') return `finding:${finding.finding_id}`;
+  const condition = plainConditionName(finding.condition_labels);
+  return condition ? `${kind}:${condition.toLowerCase()}:${String(finding.direction_label ?? '').toLowerCase()}` : `finding:${finding.finding_id}`;
+}
+
+function candidateFrom(key: string, kind: SummaryConcernKind, findings: TopFinding[]): Candidate {
+  const ordered = [...findings].sort(compareFindings);
+  const lead = ordered[0];
+  const tier = bestTier(ordered.flatMap((finding) => finding.evidence_tiers ?? []));
+  const markerIds = new Set(ordered.flatMap(markerIdsOf));
+  const related = Math.max(0, ...ordered.map((finding) => finding.related_marker_count ?? 0));
+  const area = AREA_BY_TOPIC[lead.topic_id] ?? (lead.topic_id || 'other');
+  return {
+    id: key.startsWith('finding:') ? `concern:${lead.finding_id}` : `concern:${slug(key)}`,
+    kind,
+    confidence: confidenceOfTier(tier),
+    tier,
+    markerCount: Math.max(markerIds.size, related),
+    area,
+    lead,
+    findings: ordered,
+    medicine: kind === 'medicine' ? medicineTopicFor(lead) : undefined,
+  };
+}
+
+function buildCandidates(findings: readonly TopFinding[]): Candidate[] {
+  const groups = new Map<string, { kind: SummaryConcernKind; findings: TopFinding[] }>();
+  for (const finding of findings) {
+    const kind = classifyFinding(finding);
+    if (!qualifiesAsConcern(finding, kind)) continue;
+    const key = groupKeyFor(finding, kind);
+    const group = groups.get(key) ?? { kind, findings: [] };
+    group.findings.push(finding);
+    groups.set(key, group);
+  }
+  return [...groups.entries()].map(([key, group]) => candidateFrom(key, group.kind, group.findings)).sort(compareCandidates);
+}
+
+/** Rule 7: may `later` take the place of the skipped `skipped`? Same kind and at most one evidence step weaker. */
+function mayReplace(later: Candidate, skipped: Candidate): boolean {
+  return later.kind === skipped.kind
+    && CONFIDENCE_RANK[skipped.confidence] - CONFIDENCE_RANK[later.confidence] <= 1;
+}
+
+interface Selection {
+  selected: Candidate[];
+  /** Candidates kept past the per-area limit because nothing comparable was left. */
+  relaxed: Set<string>;
+}
+
+/** Rules 7 and 8: at most `maxPerArea` per area, a skipped concern only yields to a comparable one, five in all. */
+function selectConcerns(ranked: readonly Candidate[]): Selection {
+  const { maxConcerns, maxPerArea } = SUMMARY_LIMITS;
+  const chosen = new Set<Candidate>();
+  const relaxed = new Set<string>();
+  const areaCount = new Map<string, number>();
+  let pending: Candidate[] = [];
+
+  const take = (candidate: Candidate, overLimit: boolean): void => {
+    if (chosen.size >= maxConcerns || chosen.has(candidate)) return;
+    chosen.add(candidate);
+    areaCount.set(candidate.area, (areaCount.get(candidate.area) ?? 0) + 1);
+    if (overLimit) relaxed.add(candidate.id);
+  };
+
+  for (const candidate of ranked) {
+    if (chosen.size >= maxConcerns) break;
+    const overLimit = candidate.kind !== 'confirm-first' && (areaCount.get(candidate.area) ?? 0) >= maxPerArea;
+    if (overLimit) {
+      pending.push(candidate);
+      continue;
+    }
+    const blockers = pending.filter((skipped) => !mayReplace(candidate, skipped));
+    for (const skipped of blockers) take(skipped, true);
+    pending = pending.filter((skipped) => !blockers.includes(skipped));
+    take(candidate, false);
+  }
+  for (const skipped of pending) take(skipped, true);
+
+  return { selected: ranked.filter((candidate) => chosen.has(candidate)), relaxed };
+}
+
+function rankingReason(candidate: Candidate, relaxed: boolean): string {
+  const evidence = `${CONFIDENCE_WORD[candidate.confidence]} evidence`;
+  const markers = `${candidate.markerCount} ${plural(candidate.markerCount, 'marker', 'markers')}`;
+  const base: Record<SummaryConcernKind, string> = {
+    'confirm-first': 'Needs a clinic or lab check first, so it ranks above everything else.',
+    'personal-risk': `Personal risk with ${evidence} and ${markers}; it ranks above medicine and habit results.`,
+    medicine: `Medicine result with ${evidence}; it ranks below personal risks because it only matters if you take the medicine.`,
+    habit: `Habit result with ${evidence} and ${markers}; it ranks below risks and medicine results.`,
+  };
+  return relaxed ? `${base[candidate.kind]} Kept past the two-per-area limit because nothing comparable was left.` : base[candidate.kind];
+}
+
+function whyFor(candidate: Candidate, copy: FindingPlainCopy | undefined): string {
+  const lead = candidate.lead;
+  const direction = cleanText(plainDirectionSentence(lead.direction_label ?? '', plainConditionName(lead.condition_labels)));
+  const reused = direction || firstSentences(cleanText(copy?.why_it_matters), 2);
+  const template = KIND_COPY[candidate.kind].why;
+  let why: string;
+  if (candidate.kind === 'confirm-first') {
+    const first = firstSentences(reused, 1);
+    why = first ? `${first} It needs a check first and is not a diagnosis.` : template;
+  } else {
+    why = reused || template;
+  }
+  if (candidate.kind !== 'medicine' && candidate.findings.length > 1) why = `${why} Several results in your DNA point the same way.`;
+  return isEasyToRead(why) ? why : template;
+}
+
+function whatToDoFor(candidate: Candidate, copy: FindingPlainCopy | undefined): string {
+  const template = KIND_COPY[candidate.kind].what_to_do;
+  if (candidate.kind === 'confirm-first' || candidate.kind === 'medicine') return template;
+  const action = cleanText(copy?.review_action ? getCompactSimpleReviewAction(copy.review_action) : '');
+  const first = firstSentences(action, 1);
+  return first && isEasyToRead(first) ? first : template;
+}
+
+function headlineFor(candidate: Candidate): string {
+  const lead = candidate.lead;
+  const headline = cleanText(plainHeadlineFor({ plain_title: lead.plain_title, gene: lead.gene, direction_label: lead.direction_label }));
+  return capHeadline(headline || KIND_COPY[candidate.kind].headline);
+}
+
+function appliesWhenFor(candidate: Candidate): string | undefined {
+  if (candidate.kind === 'confirm-first') return KIND_COPY['confirm-first'].applies_when;
+  if (candidate.kind === 'medicine') return medicineAppliesWhen(candidate.medicine?.name);
+  return candidate.lead.applicability_scopes?.length ? SCOPED_APPLIES_WHEN : undefined;
+}
+
+function concernFrom(candidate: Candidate, rank: number, relaxed: boolean, copyFor: FindingCopyResolver | undefined): SummaryConcern {
+  const copy = copyFor?.(candidate.lead);
+  const appliesWhen = appliesWhenFor(candidate);
+  return {
+    rank,
+    concern_id: candidate.id,
+    kind: candidate.kind,
+    headline: headlineFor(candidate),
+    why: whyFor(candidate, copy),
+    what_to_do: whatToDoFor(candidate, copy),
+    ...(appliesWhen ? { applies_when: appliesWhen } : {}),
+    confidence: candidate.confidence,
+    evidence_label: getSimpleTierLabel(candidate.tier),
+    needs_clinician: candidate.kind === 'confirm-first'
+      || candidate.kind === 'medicine'
+      || candidate.findings.some((finding) => finding.actionability_level !== 'research_context'),
+    basis_marker_count: candidate.markerCount,
+    basis_genes: cleanGeneSymbols(candidate.findings.map((finding) => finding.gene)),
+    basis_marker_link_ids: sortedUnique(candidate.findings.flatMap(markerIdsOf)),
+    source_finding_ids: sortedUnique(candidate.findings.map((finding) => finding.finding_id)),
+    ranking_reason: rankingReason(candidate, relaxed),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Food picks and lenses
+
+function confidenceOfEvidenceLevel(level: string): SummaryConfidence {
+  const rank = evidenceRank(level);
+  return rank >= 4 ? 'strong' : rank === 3 ? 'moderate' : 'early';
+}
+
+/** Specific before general, then evidence, then marker count, then id. */
+function comparePickThemes(left: RecommendationTheme, right: RecommendationTheme): number {
+  const specificity = (theme: RecommendationTheme): number => (theme.specificity === 'specific' ? 0 : 1);
+  return specificity(left) - specificity(right)
+    || evidenceRank(right.evidence_level) - evidenceRank(left.evidence_level)
+    || right.basis_marker_count - left.basis_marker_count
+    || compareText(left.theme_id, right.theme_id);
+}
+
+/** Concrete foods: the guide's groups taken in turn (so one group cannot fill the list), else the theme's examples. */
+function foodsFor(theme: RecommendationTheme): string[] {
+  const seen = new Set<string>();
+  const foods: string[] = [];
+  const add = (food: string): void => {
+    const clean = cleanText(food);
+    const key = clean.toLowerCase();
+    if (!clean || seen.has(key) || foods.length >= SUMMARY_LIMITS.maxFoodsPerPick) return;
+    seen.add(key);
+    foods.push(clean);
+  };
+  const groups = theme.guide?.food_groups ?? [];
+  if (groups.length > 0) {
+    const longest = Math.max(...groups.map((group) => group.foods.length));
+    for (let index = 0; index < longest; index += 1) {
+      for (const group of groups) if (index < group.foods.length) add(group.foods[index]);
+    }
+  } else {
+    theme.examples.forEach(add);
+  }
+  return foods;
+}
+
+function helpsWith(theme: RecommendationTheme): FoodBenefitArea[] {
+  return [...(theme.helps_with ?? theme.guide?.helps_with ?? [])];
+}
+
+function pickFrom(theme: RecommendationTheme, polarity: 'eat' | 'limit'): SummaryFoodPick {
+  return {
+    theme_id: theme.theme_id,
+    polarity,
+    name: cleanText(theme.headline),
+    foods: foodsFor(theme),
+    one_line: cleanText(theme.guide?.in_plain_words) || cleanText(theme.summary),
+    specificity: theme.specificity ?? 'general',
+    confidence: confidenceOfEvidenceLevel(theme.evidence_level),
+    helps_with: helpsWith(theme),
+    basis_marker_link_ids: [...theme.basis_marker_link_ids],
+  };
+}
+
+function buildLenses(foodThemes: readonly RecommendationTheme[], candidates: readonly Candidate[]): SummaryLens[] {
+  const lenses: SummaryLens[] = [];
+  // A medicine result is not a blood sugar, weight, heart or bone concern, so it never switches a lens on.
+  const concernFindings = candidates.filter((candidate) => candidate.kind !== 'medicine').flatMap((candidate) => candidate.findings);
+  for (const rule of LENS_RULES) {
+    const themes = foodThemes.filter((theme) => helpsWith(theme).some((area) => rule.helps_with.includes(area)));
+    if (themes.length < SUMMARY_LIMITS.minLensThemes) continue;
+    const hasConcern = concernFindings.some((finding) => {
+      const topics = [finding.topic_id, ...(finding.topic_ids ?? [])];
+      if (topics.some((topic) => rule.concern_topics.includes(topic))) return true;
+      return rule.concern_pattern.test([...(finding.condition_labels ?? []), finding.plain_title, ...(finding.health_area_labels ?? [])].join(' '));
+    });
+    if (!hasConcern) continue;
+    lenses.push({
+      lens_id: rule.lens_id,
+      label: rule.label,
+      blurb: rule.blurb,
+      theme_ids: themes.slice(0, SUMMARY_LIMITS.maxLensThemes).map((theme) => theme.theme_id),
+    });
+  }
+  return lenses;
+}
+
+// ---------------------------------------------------------------------------
+
+/** Build the ranked summary. Pure: no input is changed and the input order does not matter. */
+export function buildReportSummary(input: ReportSummaryInput): ReportSummary {
+  const ranked = buildCandidates(input.topFindings ?? []);
+  const { selected, relaxed } = selectConcerns(ranked);
+  const concerns = selected.map((candidate, index) => concernFrom(candidate, index + 1, relaxed.has(candidate.id), input.copyFor));
+
+  const foodThemes = (input.foodThemes ?? [])
+    .filter((theme) => theme.category === 'food' && (theme.polarity === 'do' || theme.polarity === 'limit'))
+    .sort(comparePickThemes);
+  const eat = foodThemes.filter((theme) => theme.polarity === 'do').slice(0, SUMMARY_LIMITS.maxEat).map((theme) => pickFrom(theme, 'eat'));
+  const limit = foodThemes.filter((theme) => theme.polarity === 'limit').slice(0, SUMMARY_LIMITS.maxLimit).map((theme) => pickFrom(theme, 'limit'));
+  const lenses = buildLenses(foodThemes, ranked);
+
+  const medicineNames = [...new Set(
+    selected.filter((candidate) => candidate.kind === 'medicine').map((candidate) => candidate.medicine?.name ?? 'certain medicines'),
+  )];
+
+  return {
+    concerns,
+    more_concerns_count: ranked.length - selected.length,
+    eat,
+    limit,
+    lenses,
+    narrative: buildSummaryNarrative({
+      concerns,
+      eat,
+      limit,
+      lenses,
+      more_concerns_count: ranked.length - selected.length,
+      medicine_names: medicineNames,
+    }),
+    disclaimer: SUMMARY_DISCLAIMER,
+  };
+}

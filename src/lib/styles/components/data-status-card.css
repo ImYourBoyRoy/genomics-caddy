@@ -4,10 +4,16 @@
  * (every row also states its status in words).
  */
 
+/* One surface, like the profiles and reference-database groups; the rows inside are flat and divided by hairlines. */
 .data-status-card {
   display: grid;
   gap: 0.5rem;
   min-width: 0;
+  padding: 0.75rem;
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  border-radius: 0.7rem;
+  background: var(--surface-card);
 }
 
 .data-status-heading {
@@ -38,30 +44,34 @@
 
 .data-status-rows {
   display: grid;
-  gap: 0.35rem;
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--border-color);
 }
 
 .data-status-row {
   display: grid;
   gap: 0.2rem;
-  padding: 0.45rem 0.55rem;
-  border: 1px solid var(--border-color);
-  border-radius: 0.5rem;
-  background: var(--surface-control);
   min-width: 0;
+  padding: 0.5rem 0 0.5rem 0.65rem;
+  border: 0;
+  border-bottom: 1px solid var(--border-color);
+  border-radius: 0;
+  background: none;
+}
+
+.data-status-row:last-child {
+  border-bottom: 0;
 }
 
 .data-status-row[data-tone='attention'] {
-  border-color: var(--status-warning-border);
-  background: var(--status-warning-bg);
+  box-shadow: inset 3px 0 0 var(--status-warning-text);
 }
 
 .data-status-row[data-tone='update'] {
-  border-color: var(--status-info-border);
-  background: var(--status-info-bg);
+  box-shadow: inset 3px 0 0 var(--status-info-text);
 }
 
 .data-status-line {

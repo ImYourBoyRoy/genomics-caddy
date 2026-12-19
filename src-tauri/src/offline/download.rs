@@ -109,15 +109,33 @@ pub(crate) struct RemoteProbeResult {
     pub method: RemoteProbeMethod,
 }
 
+/// Honest client name for every status probe (publishers can see who is asking).
+const PROBE_USER_AGENT: &str = concat!("GenomicsCaddy/", env!("CARGO_PKG_VERSION"));
+/// TCP + TLS connect limit. Per-request limits are set on each request.
+const PROBE_CONNECT_TIMEOUT: Duration = Duration::from_secs(15);
+/// Whole-request limit for a HEAD (includes connect). Slow sources only delay themselves;
+/// the caller's whole-check deadline still bounds the run.
+const PROBE_HEAD_TIMEOUT: Duration = Duration::from_secs(40);
+/// Whole-request limit for the rare one-byte ranged GET.
+const PROBE_RANGE_TIMEOUT: Duration = Duration::from_secs(20);
+
+/// One pooled client for all probes, so repeated checks reuse connections and TLS sessions
+/// instead of building a client per URL.
+static PROBE_CLIENT: std::sync::LazyLock<Result<reqwest::Client, String>> =
+    std::sync::LazyLock::new(|| {
+        reqwest::Client::builder()
+            .user_agent(PROBE_USER_AGENT)
+            .connect_timeout(PROBE_CONNECT_TIMEOUT)
+            .pool_idle_timeout(Duration::from_secs(90))
+            .pool_max_idle_per_host(2)
+            .redirect(reqwest::redirect::Policy::limited(10))
+            .build()
+            .map_err(|e| e.to_string())
+    });
+
 fn remote_probe_client() -> Result<reqwest::Client, String> {
-    reqwest::Client::builder()
-        // Probes run in parallel, so a slow source only delays itself. EBI's HTTPS endpoint can take 10 to 20
-        // seconds just to finish the TLS handshake, so a short connect limit made a healthy source look dead.
-        .timeout(Duration::from_secs(45))
-        .connect_timeout(Duration::from_secs(30))
-        .redirect(reqwest::redirect::Policy::limited(10))
-        .build()
-        .map_err(|e| e.to_string())
+    // `reqwest::Client` is a cheap reference-counted handle.
+    PROBE_CLIENT.clone()
 }
 
 fn content_range_total(headers: &reqwest::header::HeaderMap) -> Option<u64> {
@@ -136,6 +154,7 @@ async fn range_metadata_probe(client: &reqwest::Client, url: &str) -> Result<Rem
     let response = client
         .get(url)
         .header(reqwest::header::RANGE, "bytes=0-0")
+        .timeout(PROBE_RANGE_TIMEOUT)
         .send()
         .await
         .map_err(|e| format!("Range metadata probe failed for {url}: {e}"))?;
@@ -174,10 +193,55 @@ fn merge_missing_remote_metadata(head: &mut RemoteHead, supplement: RemoteHead) 
     }
 }
 
-pub(crate) async fn probe_remote(url: &str) -> Result<RemoteProbeResult, String> {
+/// How much a HEAD answer must contain before the extra one-byte ranged GET is skipped.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum SupplementPolicy {
+    /// Status checks: ask again only when HEAD gave nothing to compare against.
+    Minimal,
+    /// Download start (unchanged behavior): ask again when any field is missing.
+    AnyMissing,
+}
+
+/// Pure decision: does this HEAD answer need a ranged GET to be useful?
+///
+/// `Minimal` (update checks): a HEAD is enough when it carries an identity (ETag or
+/// Last-Modified) and a usable size. A missing Content-Disposition is normal (only ClinGen and
+/// ClinPGx send one) and the ranged GET never supplies it for the other sources.
+fn needs_supplement(head: &RemoteHead, policy: SupplementPolicy) -> bool {
+    let has_length = head.content_length.is_some_and(|length| length > 0);
+    let has_identity = head.etag.as_deref().is_some_and(|v| !v.trim().is_empty())
+        || head
+            .last_modified
+            .as_deref()
+            .is_some_and(|v| !v.trim().is_empty());
+    match policy {
+        SupplementPolicy::Minimal => !has_length || !has_identity,
+        SupplementPolicy::AnyMissing => {
+            !has_length
+                || head.content_filename.is_none()
+                || head.etag.is_none()
+                || head.last_modified.is_none()
+        }
+    }
+}
+
+fn head_content_length(response: &reqwest::Response) -> Option<u64> {
+    response
+        .headers()
+        .get(reqwest::header::CONTENT_LENGTH)
+        .and_then(|value| value.to_str().ok())
+        .and_then(|value| value.trim().parse::<u64>().ok())
+        .or_else(|| response.content_length())
+}
+
+async fn probe_with_policy(
+    url: &str,
+    policy: SupplementPolicy,
+) -> Result<RemoteProbeResult, String> {
     let client = remote_probe_client()?;
     let response = client
         .head(url)
+        .timeout(PROBE_HEAD_TIMEOUT)
         .send()
         .await
         .map_err(|e| format!("HEAD failed for {url}: {e}"))?;
@@ -196,18 +260,14 @@ pub(crate) async fn probe_remote(url: &str) -> Result<RemoteProbeResult, String>
         return Err(format!("HEAD {url} returned HTTP {status}"));
     }
 
-    let mut head = remote_head_from_headers(response.headers(), response.content_length());
-    // Some CDNs omit Content-Length or identity headers on HEAD. A bounded
-    // ranged GET can supplement those fields, but it is never used when the
-    // server ignores Range or returns a full response.
-    if head.content_length.is_none_or(|length| length == 0)
-        || head.content_filename.is_none()
-        || head.etag.is_none()
-        || head.last_modified.is_none()
+    let mut head = remote_head_from_headers(response.headers(), head_content_length(&response));
+    // Some CDNs omit Content-Length or identity headers on HEAD. A bounded ranged GET can
+    // supplement those fields, but it is never used when the server ignores Range or
+    // returns a full response, and never when HEAD already answered what we compare.
+    if needs_supplement(&head, policy)
+        && let Ok(supplement) = range_metadata_probe(&client, url).await
     {
-        if let Ok(supplement) = range_metadata_probe(&client, url).await {
-            merge_missing_remote_metadata(&mut head, supplement);
-        }
+        merge_missing_remote_metadata(&mut head, supplement);
     }
     Ok(RemoteProbeResult {
         head,
@@ -215,8 +275,205 @@ pub(crate) async fn probe_remote(url: &str) -> Result<RemoteProbeResult, String>
     })
 }
 
+/// Update-check probe: one HEAD, plus a one-byte ranged GET only when HEAD carried no
+/// ETag/Last-Modified or no usable size (see [`needs_supplement`]).
+pub(crate) async fn probe_remote(url: &str) -> Result<RemoteProbeResult, String> {
+    probe_with_policy(url, SupplementPolicy::Minimal).await
+}
+
+/// Download-start head: keeps the earlier, more thorough supplement rule so the transfer
+/// path sees exactly the same requests as before.
 pub async fn head_remote(url: &str) -> Result<RemoteHead, String> {
-    Ok(probe_remote(url).await?.head)
+    Ok(probe_with_policy(url, SupplementPolicy::AnyMissing)
+        .await?
+        .head)
+}
+
+#[cfg(test)]
+mod probe_policy_tests {
+    use super::*;
+    use std::io::{Read, Write};
+    use std::net::TcpListener;
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::sync::{Arc, Mutex};
+    use std::thread;
+
+    fn needs_supplement_minimal(head: &RemoteHead) -> bool {
+        needs_supplement(head, SupplementPolicy::Minimal)
+    }
+
+    fn head(
+        length: Option<u64>,
+        etag: Option<&str>,
+        last_modified: Option<&str>,
+        filename: Option<&str>,
+    ) -> RemoteHead {
+        RemoteHead {
+            content_length: length,
+            etag: etag.map(str::to_string),
+            last_modified: last_modified.map(str::to_string),
+            content_filename: filename.map(str::to_string),
+        }
+    }
+
+    #[test]
+    fn head_with_identity_and_size_needs_no_ranged_get() {
+        // NCBI hosts: Last-Modified and Content-Length only.
+        assert!(!needs_supplement_minimal(&head(
+            Some(10),
+            None,
+            Some("Sat, 11 Jul 2026 00:00:00 GMT"),
+            None
+        )));
+        // EBI/UCSC: ETag and size, no Content-Disposition.
+        assert!(!needs_supplement_minimal(&head(
+            Some(10),
+            Some("\"a\""),
+            None,
+            None
+        )));
+        // ClinPGx: everything.
+        assert!(!needs_supplement_minimal(&head(
+            Some(10),
+            Some("\"a\""),
+            Some("Sat, 11 Jul 2026 00:00:00 GMT"),
+            Some("a.zip")
+        )));
+        // ClinGen: Content-Disposition and Last-Modified.
+        assert!(!needs_supplement_minimal(&head(
+            Some(10),
+            None,
+            Some("Sat, 11 Jul 2026 00:00:00 GMT"),
+            Some("a.csv")
+        )));
+    }
+
+    #[test]
+    fn head_without_identity_or_size_asks_for_a_ranged_get() {
+        assert!(needs_supplement_minimal(&head(Some(10), None, None, Some("a.csv"))));
+        assert!(needs_supplement_minimal(&head(Some(10), Some("  "), Some(""), None)));
+        assert!(needs_supplement_minimal(&head(None, Some("\"a\""), None, None)));
+        assert!(needs_supplement_minimal(&head(Some(0), Some("\"a\""), None, None)));
+    }
+
+    #[test]
+    fn download_start_keeps_the_thorough_supplement_rule() {
+        let partial = head(Some(10), Some("\"a\""), None, None);
+        assert!(!needs_supplement(&partial, SupplementPolicy::Minimal));
+        assert!(needs_supplement(&partial, SupplementPolicy::AnyMissing));
+        let full = head(Some(10), Some("\"a\""), Some("x"), Some("a.zip"));
+        assert!(!needs_supplement(&full, SupplementPolicy::AnyMissing));
+    }
+
+    /// Loopback server that answers every request and records `METHOD path [range]`.
+    struct Fixture {
+        address: std::net::SocketAddr,
+        requests: Arc<Mutex<Vec<String>>>,
+        stop: Arc<AtomicBool>,
+        worker: Option<thread::JoinHandle<()>>,
+    }
+
+    impl Fixture {
+        fn start(head_headers: &'static str) -> Self {
+            let listener = TcpListener::bind(("127.0.0.1", 0)).expect("bind probe fixture");
+            let address = listener.local_addr().expect("probe fixture address");
+            listener
+                .set_nonblocking(true)
+                .expect("set probe fixture nonblocking");
+            let requests = Arc::new(Mutex::new(Vec::new()));
+            let stop = Arc::new(AtomicBool::new(false));
+            let (log, flag) = (Arc::clone(&requests), Arc::clone(&stop));
+            let worker = thread::spawn(move || {
+                while !flag.load(Ordering::SeqCst) {
+                    let (mut stream, _) = match listener.accept() {
+                        Ok(connection) => connection,
+                        Err(_) => {
+                            thread::sleep(Duration::from_millis(5));
+                            continue;
+                        }
+                    };
+                    // Windows may hand back a nonblocking accepted socket.
+                    stream.set_nonblocking(false).expect("blocking stream");
+                    stream
+                        .set_read_timeout(Some(Duration::from_secs(2)))
+                        .expect("read timeout");
+                    let mut buffer = Vec::new();
+                    let mut chunk = [0u8; 512];
+                    while !buffer.windows(4).any(|window| window == b"\r\n\r\n") {
+                        match stream.read(&mut chunk) {
+                            Ok(0) | Err(_) => break,
+                            Ok(n) => buffer.extend_from_slice(&chunk[..n]),
+                        }
+                    }
+                    let text = String::from_utf8_lossy(&buffer).to_string();
+                    let method = text.split_whitespace().next().unwrap_or_default().to_string();
+                    let ranged = text.to_ascii_lowercase().contains("\r\nrange:");
+                    let agent = text
+                        .lines()
+                        .find(|line| line.to_ascii_lowercase().starts_with("user-agent:"))
+                        .unwrap_or_default()
+                        .to_string();
+                    log.lock()
+                        .expect("record request")
+                        .push(format!("{method} ranged={ranged} {agent}"));
+                    let response = if method == "HEAD" {
+                        format!("HTTP/1.1 200 OK\r\n{head_headers}Connection: close\r\n\r\n")
+                    } else if ranged {
+                        "HTTP/1.1 206 Partial Content\r\nContent-Range: bytes 0-0/10\r\nContent-Length: 1\r\nETag: \"ranged\"\r\nConnection: close\r\n\r\nh".to_string()
+                    } else {
+                        "HTTP/1.1 200 OK\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".to_string()
+                    };
+                    let _ = stream.write_all(response.as_bytes());
+                }
+            });
+            Self {
+                address,
+                requests,
+                stop,
+                worker: Some(worker),
+            }
+        }
+
+        fn url(&self) -> String {
+            format!("http://{}/catalog.bin", self.address)
+        }
+
+        fn finish(mut self) -> Vec<String> {
+            self.stop.store(true, Ordering::SeqCst);
+            if let Some(worker) = self.worker.take() {
+                worker.join().expect("join probe fixture");
+            }
+            self.requests.lock().expect("read requests").clone()
+        }
+    }
+
+    #[tokio::test(flavor = "current_thread")]
+    async fn probe_sends_one_head_when_the_answer_is_enough() {
+        // Same header set NCBI sends: Last-Modified and Content-Length, nothing else.
+        let fixture = Fixture::start("Content-Length: 10\r\nLast-Modified: Sat, 11 Jul 2026 00:00:00 GMT\r\n");
+        let result = probe_remote(&fixture.url()).await.expect("probe");
+        assert_eq!(result.method, RemoteProbeMethod::Head);
+        assert_eq!(result.head.content_length, Some(10));
+        assert!(result.head.last_modified.is_some());
+        let requests = fixture.finish();
+        assert_eq!(requests.len(), 1, "requests: {requests:?}");
+        assert!(requests[0].starts_with("HEAD ranged=false"));
+        assert!(
+            requests[0].contains(concat!("GenomicsCaddy/", env!("CARGO_PKG_VERSION"))),
+            "honest user agent: {requests:?}"
+        );
+    }
+
+    #[tokio::test(flavor = "current_thread")]
+    async fn probe_adds_a_ranged_get_only_when_head_has_no_identity() {
+        let fixture = Fixture::start("Content-Length: 10\r\n");
+        let result = probe_remote(&fixture.url()).await.expect("probe");
+        assert_eq!(result.head.etag.as_deref(), Some("\"ranged\""));
+        let requests = fixture.finish();
+        assert_eq!(requests.len(), 2, "requests: {requests:?}");
+        assert!(requests[0].starts_with("HEAD"));
+        assert!(requests[1].starts_with("GET ranged=true"));
+    }
 }
 
 pub fn sha256_file(path: &Path) -> Result<String, String> {

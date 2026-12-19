@@ -8,6 +8,7 @@ and serves lookups before live APIs during enrichment sweeps.
 pub mod commands;
 pub mod compress;
 pub mod discovery_export;
+pub mod inventory;
 pub mod lookup;
 pub mod manifest;
 pub mod schema;

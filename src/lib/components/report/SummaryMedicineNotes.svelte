@@ -15,6 +15,7 @@
   import '#lib/styles/components/report-summary.css';
   import '#lib/styles/components/report-summary-lists.css';
   import type { SummaryConcern } from '../../utils/reportSummary.types';
+  import { SUMMARY_TARGET_IDS } from './reportHome';
 
   interface Props {
     notes?: SummaryConcern[];
@@ -32,7 +33,7 @@
 </script>
 
 {#if notes.length > 0}
-  <section class="summary-medicine" aria-labelledby={titleId}>
+  <section id={SUMMARY_TARGET_IDS.medicine} class="summary-medicine" aria-labelledby={titleId}>
     <svelte:element this={`h${headingLevel}`} id={titleId} class="summary-section-title">
       Before you take a medicine
     </svelte:element>

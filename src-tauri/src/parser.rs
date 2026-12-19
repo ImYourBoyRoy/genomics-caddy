@@ -517,6 +517,20 @@ fn field<'a>(fields: &'a [&'a str], index: usize) -> &'a str {
     fields.get(index).copied().unwrap_or("")
 }
 
+/// A line that is only a short text heading, such as the "Pre-verification SNPs" line Ancestry writes between its
+/// main block of rows and a second block that repeats the column header. Letters, spaces and hyphens only: any
+/// digit or other punctuation means it could be a damaged data row, which must still be reported as malformed.
+fn is_section_label(fields: &[&str], delimiter: u8) -> bool {
+    let non_empty: Vec<&str> = fields.iter().map(|field| field.trim()).filter(|field| !field.is_empty()).collect();
+    if non_empty.is_empty() || (delimiter != WHITESPACE_DELIMITER && non_empty.len() != 1) {
+        return false;
+    }
+    let text = non_empty.join(" ");
+    (3..=60).contains(&text.len())
+        && text.chars().any(char::is_alphabetic)
+        && text.chars().all(|c| c.is_alphabetic() || c == ' ' || c == '-')
+}
+
 /// Drops empty fields past `keep` (a stray trailing tab or comma), so only real extra columns count.
 fn without_trailing_empty<'a>(fields: &'a [&'a str], keep: usize) -> &'a [&'a str] {
     let mut end = fields.len();
@@ -629,6 +643,10 @@ fn parse_reader_with_metadata<R: BufRead>(mut reader: R, detected: &DetectedFile
             return Ok(());
         }
         if detected.has_header && is_header() {
+            return Ok(());
+        }
+        if is_section_label(fields, detected.delimiter) {
+            // A heading between two blocks of rows (Ancestry writes "Pre-verification SNPs"); no data to lose.
             return Ok(());
         }
         total_rows += 1;
@@ -990,6 +1008,23 @@ mod tests {
         let message = parsed.diagnostics.warnings.join(" ");
         assert!(message.contains("expected five columns, found 4"));
         assert!(!message.contains("rs777") && !message.contains("303"));
+    }
+
+    #[test]
+    fn reads_an_ancestry_file_with_a_pre_verification_second_block_without_review_warnings() {
+        let input = b"#AncestryDNA raw data download\nrsid\tchromosome\tposition\tallele1\tallele2\nrs123\t1\t101\tA\tG\n\nPre-verification SNPs\nrsid\tchromosome\tposition\tallele1\tallele2\nrs124\t2\t202\tC\tT\n";
+        let parsed = parse_text(input).unwrap();
+        assert_eq!(parsed.records.len(), 2);
+        assert_eq!(parsed.diagnostics.malformed_rows, 0);
+        assert_eq!(parsed.diagnostics.total_rows, parsed.diagnostics.accepted_rows);
+        assert!(parsed.diagnostics.warnings.is_empty(), "{:?}", parsed.diagnostics.warnings);
+    }
+
+    #[test]
+    fn a_damaged_single_column_row_is_still_malformed_not_a_heading() {
+        let input = b"rsid\tchromosome\tposition\tallele1\tallele2\nrs123\t1\t101\tA\tG\nrs124\n";
+        let parsed = parse_text(input).unwrap();
+        assert_eq!(parsed.diagnostics.malformed_rows, 1);
     }
 
     #[test]

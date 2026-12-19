@@ -15,10 +15,40 @@
   line-height: 1.5;
 }
 
+/* One surface per sidebar group (profiles, reference databases, updates & data): the same border, radius, fill and
+ * padding on all three, with flat rows inside. Nothing inside draws a second box around itself. */
 .sidebar-profile-workspace {
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
+  min-width: 0;
+  padding: 0.75rem;
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  border-radius: 0.7rem;
+  background: var(--surface-card);
+}
+
+/* The cards that live inside the profiles surface lose their own box, shadow and padding. */
+.sidebar-profile-workspace .samples-card.card,
+.sidebar-profile-workspace .import-card.card,
+.sidebar-profile-workspace .runtime-preview-note.card {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* The list's heading is the group title, so it looks like the other group labels. */
+.sidebar-profile-workspace .samples-card > h3 {
+  margin: 0 0 0.3rem;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .sidebar-group-label {
@@ -29,14 +59,9 @@
   text-transform: uppercase;
 }
 
-.sidebar-profile-workspace > .samples-card,
-.sidebar-profile-workspace > .import-card {
-  margin: 0;
-}
-
 .samples-card-hint,
 .import-card-hint {
-  margin: 0 0 0.7rem;
+  margin: 0 0 0.5rem;
   color: var(--text-secondary);
   font-size: 0.75rem;
   line-height: 1.5;
@@ -103,26 +128,30 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0.15rem;
 }
 
+/* Profiles are flat rows on the group surface: no box per row. The chosen one is tinted and carries an accent bar. */
 .samples-card .sample-item {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.5rem;
-  min-height: 4rem;
+  min-height: 3rem;
   box-sizing: border-box;
-  padding: 8px 12px;
-  border-radius: 6px;
+  padding: 0.2rem 0.3rem 0.2rem 0.5rem;
+  border-radius: 0.45rem;
+  background: transparent;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.samples-card .sample-item:hover:not(.disabled) {
   background: var(--surface-subtle);
-  border: 1px solid transparent;
-  transition: background 0.2s, border-color 0.2s;
 }
 
 .samples-card .sample-item.active {
   background: var(--status-accent-bg);
-  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .samples-card .sample-name-wrap {
@@ -338,11 +367,12 @@
   gap: 0.4rem;
   width: 100%;
   min-height: 2.4rem;
-  padding: 0 0.7rem;
+  padding: 0 0.3rem;
   box-sizing: border-box;
-  border: 1px dashed var(--border-strong);
-  border-radius: 0.6rem;
-  background: var(--surface-control);
+  border: 0;
+  border-top: 1px solid var(--border-color);
+  border-radius: 0;
+  background: none;
   color: var(--text-primary);
   font: inherit;
   font-size: 0.82rem;
@@ -352,8 +382,7 @@
 }
 
 .sidebar-add-profile-toggle:hover {
-  border-color: var(--accent-border);
-  background: var(--surface-subtle);
+  color: var(--accent);
 }
 
 .sidebar-add-profile-toggle:focus-visible {

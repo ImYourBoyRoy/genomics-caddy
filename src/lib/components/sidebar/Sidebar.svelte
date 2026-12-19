@@ -2059,8 +2059,6 @@ import { onMount, onDestroy, untrack } from 'svelte';
   </div>
 
   <div class="sidebar-profile-workspace" aria-label="Genome profiles">
-    <span class="sidebar-group-label">Profiles</span>
-
     {#if runtimeAvailable}
       <SampleList
         {samples}

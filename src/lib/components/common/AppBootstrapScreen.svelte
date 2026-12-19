@@ -345,7 +345,7 @@
         caption={barCaption}
         label={barCaption}
         explanation={mode === "startup"
-          ? "An estimate across the four startup steps. The active step below shows marker-check progress; this is not the percentage of your whole DNA that was scanned."
+          ? "An estimate across the three startup steps. Building your results starts after you open a profile, and the Report tab shows that progress."
           : ""}
         {determinate}
       />

@@ -16,11 +16,12 @@ export interface BootstrapStep {
   label: string;
 }
 
+// Startup no longer builds a report (the Report tab shows its own progress once a profile is chosen), so the
+// startup checklist stops at the profile step. The "report" phase stays in PHASE_ORDER for the DNA import view.
 export const BOOTSTRAP_STEPS: BootstrapStep[] = [
   { id: "db", label: "Open database & migrations" },
   { id: "stats", label: "Index genotypes & reference catalogs" },
-  { id: "profile", label: "Load your genome profile" },
-  { id: "report", label: "Scan markers & build report" },
+  { id: "profile", label: "Load your profiles" },
 ];
 
 export const DB_TICKER_MESSAGES = [

@@ -2076,6 +2076,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
   bind:open={settingsOpen}
   bind:section={settingsSection}
   {runtimeAvailable}
+  {samples}
   version={$appUpdateState.currentVersion || ''}
   liftover={liftoverSetting}
   referenceData={referenceDataSetting}

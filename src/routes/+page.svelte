@@ -29,6 +29,8 @@
   import AppShell from "#lib/components/layout/AppShell.svelte";
   import Sidebar from "#lib/components/sidebar/Sidebar.svelte";
   import EmptyState from "#lib/components/common/EmptyState.svelte";
+  import ProfileChooser from "#lib/components/samples/ProfileChooser.svelte";
+  import { forgetRememberedProfileIf, rememberProfileId } from "#lib/utils/startupProfileChoice.js";
   import { getOfflineStorageReport, summarizeStorage, type StorageSummary } from "#lib/api/offlineStorage.js";
   import CatalogStatusStrip from "#lib/components/common/CatalogStatusStrip.svelte";
   import TabLoadingState from "#lib/components/common/TabLoadingState.svelte";
@@ -109,6 +111,9 @@
   let appPaths = $state<AppPaths | null>(null);
 
   let isBootstrapping = $state(true);
+  // Two or more profiles and no remembered choice: ask which one to open before any report is built.
+  let choosingProfile = $state(false);
+  let showProfileChooser = $derived(choosingProfile && selectedSample === null && samples.length > 0);
   let bootstrapPhase = $state<BootstrapPhase>("db");
   let bootstrapMessage = $state("Opening local database…");
   let bootstrapError = $state("");
@@ -357,10 +362,6 @@ function selectTab(tab: string) {
   let reportProgressSampleId = $state<number | null>(null);
   let reportError = $state("");
   let reportRequestGeneration = 0;
-  // While the startup report is generating, show the backend's live status instead of a static line.
-  let overlayMessage = $derived(
-    bootstrapPhase === "report" && reportProgress?.status ? reportProgress.status : bootstrapMessage,
-  );
 
   let searchRsid = $state("");
   let browseChr = $state("1");
@@ -695,7 +696,9 @@ function selectTab(tab: string) {
     bootstrapMessage = DB_TICKER_MESSAGES[0];
     bootstrapError = "";
 
-    const { pendingSample } = await runPageBootstrap({
+    // Startup only loads profile metadata and decides which profile to open. It never builds a report, so the
+    // interface appears right after the checklist; the Report tab shows its own progress while a report builds.
+    const { decision } = await runPageBootstrap({
       onPhase: (phase, message) => {
         // Startup progress only moves forward; a late ticker or event must never
         // rewind the checklist to an earlier step.
@@ -718,19 +721,13 @@ function selectTab(tab: string) {
       onError: (message) => {
         bootstrapError = message;
       },
-      warmReport,
     });
 
-    if (pendingSample) {
-      selectedSample = pendingSample;
-      // warmReport was already called inside bootstrap — only re-trigger if it
-      // failed to produce a report (e.g. due to an error path that cleared the state).
-      if (isChainDownloaded && !generatedReport && !isGeneratingReport) {
-        void triggerReport();
-      }
-    }
+    choosingProfile = decision.kind === "choose";
     isBootstrapping = false;
-    if (pendingSample) maybeOfferUnknownSexSelection(pendingSample, generatedReport != null);
+    // One profile, or the remembered one: open it now (this builds only its report, in the background).
+    // selectSample offers the unknown-sex question once that report exists.
+    if (decision.kind === "open") void selectSample(decision.sample);
   }
 
   async function refreshChainStatus() {
@@ -767,6 +764,7 @@ function selectTab(tab: string) {
   }
 
   async function selectSample(sample: GenomeSample): Promise<void> {
+    choosingProfile = false;
     selectedSample = sample;
     generatedReport = null;
     if (!isChainDownloaded) return;
@@ -781,6 +779,12 @@ function selectTab(tab: string) {
   /** Sidebar clicks on the already-open profile must not restart report generation. */
   async function selectSampleFromList(sample: GenomeSample): Promise<void> {
     if (selectedSample?.id === sample.id && (generatedReport || isGeneratingReport)) return;
+    await selectSample(sample);
+  }
+
+  /** The chooser's "Open": remember the id only when asked, then open that profile like a sidebar click. */
+  async function openChosenProfile(sample: GenomeSample, remember: boolean): Promise<void> {
+    if (remember) rememberProfileId(sample.id);
     await selectSample(sample);
   }
 
@@ -892,11 +896,6 @@ function selectTab(tab: string) {
     });
   }
 
-  async function triggerReport() {
-    if (!isChainDownloaded) return;
-    await runTriggerReport({ selectedSample, generatedReport, warmReportFn: warmReport });
-  }
-
   async function reloadReport() {
     if (!isChainDownloaded) return;
     await runReloadReport({ selectedSample, warmReportFn: warmReport });
@@ -915,6 +914,8 @@ function selectTab(tab: string) {
       refreshSamples,
       selectSample,
       removeSampleFromList: (sampleId) => {
+        // A deleted profile can no longer be the "open at start" choice.
+        forgetRememberedProfileIf(sampleId);
         samples = samples.filter((profile) => profile.id !== sampleId);
       },
     });
@@ -961,7 +962,7 @@ function selectTab(tab: string) {
 {:else if showBootstrapOverlay}
   <BootstrapOverlay
     phase={bootstrapPhase}
-    message={overlayMessage}
+    message={bootstrapMessage}
     reportProgress={reportProgress}
     resourceSync={resourceSyncTelemetry}
     status={bootstrapStatus}
@@ -1051,6 +1052,8 @@ function selectTab(tab: string) {
           {:else}
             <TabLoadingState label="Help & app info" failed={panelFailed("help")} onRetry={() => retryDeferredPanel("help")} />
           {/if}
+        {:else if showProfileChooser}
+          <ProfileChooser {samples} {profileSexOverrides} onOpen={openChosenProfile} />
         {:else}
           <EmptyState
             {appPaths}

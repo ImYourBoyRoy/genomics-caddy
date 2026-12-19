@@ -1,0 +1,221 @@
+/* ./src/lib/styles/components/profile-chooser.css
+ * "Whose results do you want to open?" (ProfileChooser.svelte). A calm, narrow screen on purpose: one column,
+ * one large selectable row per profile, a checkbox and one primary button. Tokens and theme variables only, so
+ * light and dark both follow. The chosen row is marked by a filled dot and a border, never by colour alone.
+ */
+
+.profile-chooser {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-s-5);
+  width: min(100%, 40rem);
+  margin: clamp(1rem, 6vh, 4rem) auto 0;
+  padding: var(--ds-s-6);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-lg);
+  background: var(--surface-raised);
+  box-shadow: var(--ds-shadow-card);
+  box-sizing: border-box;
+}
+
+.profile-chooser-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-s-2);
+}
+
+.profile-chooser-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-s-4);
+  min-width: 0;
+}
+
+.profile-chooser-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-s-3);
+  max-height: min(24rem, 50vh);
+  padding: 2px;
+  overflow-y: auto;
+}
+
+.profile-chooser-row {
+  display: block;
+  position: relative;
+  cursor: pointer;
+}
+
+/* The real radio stays in the page (keyboard and screen readers); the row body draws it. */
+.profile-chooser-radio {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.profile-chooser-body {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-s-3);
+  min-height: 4rem;
+  padding: var(--ds-s-3) var(--ds-s-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-md);
+  background: var(--surface-card);
+  box-sizing: border-box;
+}
+
+.profile-chooser-row:hover .profile-chooser-body {
+  border-color: var(--border-strong);
+}
+
+.profile-chooser-radio:checked + .profile-chooser-body {
+  border-color: var(--accent-bright);
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent-bright);
+}
+
+.profile-chooser-radio:focus-visible + .profile-chooser-body {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.profile-chooser-mark {
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--ds-r-pill);
+  box-sizing: border-box;
+}
+
+.profile-chooser-radio:checked + .profile-chooser-body .profile-chooser-mark {
+  border-color: var(--accent-bright);
+  background: var(--accent-bright);
+  box-shadow: inset 0 0 0 3px var(--surface-raised);
+}
+
+.profile-chooser-symbol {
+  flex: 0 0 auto;
+  width: 1.75rem;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-heading);
+  line-height: 1;
+  text-align: center;
+}
+
+.profile-chooser-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--ds-s-1);
+  min-width: 0;
+}
+
+.profile-chooser-name {
+  color: var(--text-primary);
+  font-size: var(--ds-fs-card-title);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+  overflow-wrap: anywhere;
+}
+
+.profile-chooser-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-s-1) var(--ds-s-3);
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+}
+
+.profile-chooser-remember {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-s-3);
+  color: var(--text-primary);
+  font-size: var(--ds-fs-body);
+  line-height: var(--ds-lh-body);
+  cursor: pointer;
+}
+
+.profile-chooser-remember input {
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.profile-chooser-remember input:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.profile-chooser-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.profile-chooser-actions .btn {
+  min-width: 8rem;
+  min-height: 44px;
+  font-size: var(--ds-fs-body);
+  font-weight: var(--ds-fw-semibold);
+}
+
+.profile-chooser-note {
+  max-width: var(--ds-measure);
+}
+
+@media (max-width: 640px) {
+  .profile-chooser {
+    padding: var(--ds-s-4);
+  }
+
+  .profile-chooser-actions .btn {
+    width: 100%;
+  }
+}
+
+/* Settings, General, "Open at start" (StartupProfileSetting.svelte). */
+.startup-setting {
+  display: grid;
+  gap: var(--ds-s-2);
+  min-width: 0;
+}
+
+.startup-setting-label {
+  color: var(--text-primary);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+}
+
+.startup-setting-select {
+  width: min(100%, 24rem);
+  min-height: 40px;
+  padding: var(--ds-s-2) var(--ds-s-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--ds-r-sm);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--ds-fs-small);
+}
+
+.startup-setting-select:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.startup-setting-note {
+  margin: 0;
+  max-width: var(--ds-measure);
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+}

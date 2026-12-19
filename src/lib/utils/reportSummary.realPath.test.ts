@@ -4,6 +4,7 @@ import core from '../marker-packs/core.json';
 import cancer from '../marker-packs/cancer_confirmation_only.json';
 import cardiovascular from '../marker-packs/cardiovascular.json';
 import sleep from '../marker-packs/sleep.json';
+import allergy from '../marker-packs/allergy_atopy_mast_cell.json';
 import { deriveActionablePlan } from './actionabilityEngine';
 import { buildReportSummary, findingCopyResolverForReport, summaryInputFromPlan } from './reportSummary';
 import type { EvaluatedMarker, GeneratedReport, EvaluatedSection } from '../types/genomics';
@@ -74,6 +75,12 @@ const HOXB13 = 'rs138213197';
 const CHEK2 = 'rs555607708';
 const CHRNA5 = 'rs16969968';
 const GBA = 'rs76763715';
+const KCNN3 = 'rs13376333';
+const APOE_E4 = 'rs429358';
+const STAT6 = 'rs1059513';
+const LOCUS_11Q13 = 'rs2155219';
+const WDR36 = 'rs1438673';
+const ALLERGY = 'Allergy, Atopy & Mast-Cell Context';
 const SLCO1B1 = 'rs4149056';
 
 describe('buildReportSummary: real pack markers through the real path', () => {
@@ -99,10 +106,13 @@ describe('buildReportSummary: real pack markers through the real path', () => {
     expect(finding?.plain_title).toMatch(/^Higher in studies — .*direction depends on the exact result$/);
     expect(summary.concerns).toHaveLength(1);
     const card = summary.concerns[0];
-    expect(card.headline).toBe('Blood sugar, insulin, appetite and weight: direction depends on the result (CDKN2A/B)');
-    expect(card.headline).not.toMatch(/higher in studies:|^CDKN2A/i);
+    // The subject is the headline; "which way it points depends on your exact result" lives only in why.
+    expect(card.headline).toBe('Blood sugar, insulin, appetite and weight (CDKN2A/B)');
+    expect(card.headline).not.toMatch(/higher in studies:|^CDKN2A|direction|depends/i);
     expect(card.headline.length).toBeLessThanOrEqual(90);
-    expect(card.why).toBe('Studies link this to blood sugar, insulin, appetite and weight, but which way it points depends on the exact result. It shifts the odds; it does not decide the outcome.');
+    expect(card.why).toBe('Studies link this to blood sugar, insulin, appetite and weight, but which way it points depends on your exact result. It shifts the odds; it does not decide the outcome.');
+    // The pack's own action names real tests, so it is kept (only an empty "compare this signal" action is replaced).
+    expect(card.what_to_do).toBe('Ask your doctor about blood sugar and HbA1c tests if diabetes or weight is a concern.');
     expect(card.basis_genes).toEqual(['CDKN2A/B']);
   });
 
@@ -192,5 +202,45 @@ describe('buildReportSummary: real flagged markers are shown or hidden by what t
     expect(note?.what_to_do).toBe('Tell your doctor or pharmacist about this result before you start or change a statin.');
     expect(note?.applies_when).toMatch(/^Only matters if you take or are offered a statin/);
     expect(summary.narrative.join(' ')).toMatch(/Before you take a medicine/);
+  });
+});
+
+describe('buildReportSummary: real heart and allergy loci read plainly', () => {
+  it('keeps the heart locus subject as the headline and the direction caveat in why', () => {
+    const { summary } = summaryOf(reportOf([section(CARDIO, 'cardiovascular', cardiovascular as Pack, [KCNN3])]));
+    expect(summary.concerns).toHaveLength(1);
+    const card = summary.concerns[0];
+    expect(card.headline).toBe('Heart and blood vessels (KCNN3)');
+    expect(card.headline).not.toMatch(/direction|depends/i);
+    expect(card.why).toBe('Studies link this to heart and blood vessels, but which way it points depends on your exact result. It shifts the odds; it does not decide the outcome.');
+    expect(card.what_to_do).not.toMatch(/compare this/i);
+  });
+
+  it('describes the allergy loci in plain words, never with the pack section label or a "locus" place name', () => {
+    const expected: [string, string, string][] = [
+      [STAT6, 'Allergic sensitization (STAT6)', 'Studies link this to a higher tendency related to allergy and hay fever-type reactions. '],
+      [LOCUS_11Q13, 'Allergic disease: higher in studies (EMSY)', 'Studies link this to a higher tendency for allergic disease. '],
+      [WDR36, 'Allergic disease (WDR36)', 'Studies link this to a higher tendency related to allergy and hay fever-type reactions. '],
+    ];
+    for (const [rsid, headline, why] of expected) {
+      const { summary } = summaryOf(reportOf([section(ALLERGY, 'allergy_atopy_mast_cell', allergy as Pack, [rsid])]));
+      expect(summary.concerns, rsid).toHaveLength(1);
+      const card = summary.concerns[0];
+      expect(card.headline, rsid).toBe(headline);
+      expect(card.why, rsid).toBe(`${why}It shifts the odds; it does not decide the outcome.`);
+      expect(`${card.headline} ${card.why}`).not.toMatch(/atopy|mast-cell|mast cell|in the area of|locus|region|11q13/i);
+      expect(card.what_to_do).toBe('Use allergy testing arranged by a clinician, not this variant, to investigate symptoms.');
+    }
+    // Together they are one card or a few; none carries the section label.
+    const { summary } = summaryOf(reportOf([section(ALLERGY, 'allergy_atopy_mast_cell', allergy as Pack, [STAT6, LOCUS_11Q13, WDR36])]));
+    for (const card of summary.concerns) expect(`${card.headline} ${card.why}`).not.toMatch(/atopy|mast-cell|locus/i);
+  });
+
+  it('still hides the real APOE e4 marker: its title names no condition (a known gap that a later change should flip)', () => {
+    // Tier B, a risk direction and flagged "needs confirmation" with no clinical class, but the plain title
+    // ("APOE e4 - one of two DNA spots that define it") names no condition, so isConditionRisk says no.
+    const { plan, summary } = summaryOf(reportOf([section(CARDIO, 'cardiovascular', cardiovascular as Pack, [APOE_E4])]));
+    expect((plan.reviewableFindings ?? []).length).toBeGreaterThan(0);
+    expect(summary.concerns).toEqual([]);
   });
 });

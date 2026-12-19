@@ -10,6 +10,11 @@ Reading rule: subject first, in plain nouns, then the direction in plain words a
 support at the end of the headline in brackets ("Higher diabetes odds in studies (SLC30A8)"), never the lead,
 and a slash gene such as CDKN2A/B keeps its slash (displayGenes). It re-presents the engine's own title; it
 never states more than the title or the finding's fields say.
+A headline never ends in "direction depends on the result" or "effect varies by situation": it keeps the subject
+only (withoutVagueTail) and the sentence "which way it points depends on your exact result" lives in why.
+Area words (areaNameOf) come from the finding's topic id through PLAIN_BY_TOPIC in reportSummaryRules.ts (lower-case
+plain words, every taxonomy topic covered); only an unmapped topic falls back to its section label with the jargon
+translated (AREA_LABEL_TERMS). A pack section label is never shown raw.
 Base headline: plainReviewHeadline (plainReviewCopy.ts), the same subject-first helper the Review first list uses.
 The helper cannot read a title cut off with an ellipsis, so a "was associated with <claim>" sentence is read
 for its claim here first ("modestly higher BMI"), and a title with no usable subject falls back to the
@@ -19,7 +24,7 @@ condition, the topic, the body area or the fixed kind headline.
 import type { TopFinding } from './actionabilityEngine';
 import { plainConditionName, plainDirectionSentence, plainReviewHeadline } from './plainReviewCopy';
 import { cleanGeneSymbols } from './recommendationThemes';
-import { GENOTYPE_LIKE_PATTERN, SUMMARY_LIMITS } from './reportSummaryRules';
+import { AREA_LABEL_TERMS, BROAD_TOPICS, GENOTYPE_LIKE_PATTERN, PLAIN_BY_TOPIC, SUMMARY_LIMITS, type TopicPlain } from './reportSummaryRules';
 
 // ---------------------------------------------------------------------------
 // Small text helpers
@@ -58,12 +63,16 @@ export function plainTerms(text: string): string {
 /** A gene pair written with a slash, such as CDKN2A/B. cleanGeneSymbols splits it and drops the "B". */
 const SLASH_GENE = /^[A-Z][A-Z0-9-]{1,11}\/[A-Z0-9]{1,6}$/;
 
-/** Gene symbols for display, sorted and unique, keeping a slash pair such as CDKN2A/B whole. */
+/** Words a pack puts next to a gene ("WDR36 region") that are not gene symbols. */
+const GENE_LABEL_WORDS: ReadonlySet<string> = new Set(['REGION', 'LOCUS', 'LOCI', 'GENE', 'GENES', 'VARIANT', 'AREA', 'NEAR', 'PANEL']);
+
+/** Gene symbols for display, sorted and unique, keeping a slash pair such as CDKN2A/B whole. A label word such as "region" is never a gene. */
 export function displayGenes(values: Iterable<string | undefined | null>): string[] {
   const genes = new Set<string>();
   for (const value of values) {
     for (const piece of String(value ?? '').split(/[\s,;|]+/)) {
       const token = piece.replace(/[()[\]{}<>"'.:]/g, '').toUpperCase();
+      if (GENE_LABEL_WORDS.has(token)) continue;
       if (SLASH_GENE.test(token) && !GENOTYPE_LIKE_PATTERN.test(token)) {
         genes.add(token);
         continue;
@@ -107,10 +116,43 @@ export function lacksSubject(headline: string): boolean {
   return words.every((word) => DIRECTION_ONLY_WORDS.has(word));
 }
 
-/** A readable area name from the finding's section labels, or '' when there is none. */
-export function areaNameOf(finding: Pick<TopFinding, 'health_area_labels'>): string {
+/** A pack section label ("Allergy, Atopy & Mast-Cell Context") in lower-case plain words, or '' when it is empty. */
+function plainAreaLabel(label: string): string {
+  let text = plainTerms(label).toLowerCase();
+  for (const [pattern, plain] of AREA_LABEL_TERMS) text = text.replace(pattern, plain);
+  return text
+    .replace(/\bcontext\b/g, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/^[\s,;]+|[\s,;]+$/g, '')
+    .trim();
+}
+
+/**
+ * A plain, lower-case area name for the finding, or '' when there is none. The finding's topic id comes first
+ * (PLAIN_BY_TOPIC covers every taxonomy topic, and a broad topic such as "core" yields to a specific one); only a
+ * topic nobody mapped falls back to its section label with the jargon translated. Never a raw pack section name.
+ */
+export function areaNameOf(finding: Pick<TopFinding, 'health_area_labels'> & Partial<Pick<TopFinding, 'topic_id' | 'topic_ids'>>): string {
+  const topic = plainTopicOf(finding, () => true);
+  if (topic) return topic.area;
   const label = (finding.health_area_labels ?? []).map((value) => cleanText(value)).find((value) => value.length > 0 && value.length <= 60);
-  return label ? plainTerms(label) : '';
+  return label ? plainAreaLabel(label) : '';
+}
+
+/** The area's concrete next step (a test or check to ask about), or '' when the topic is not known. */
+export function areaNextStepOf(finding: Partial<Pick<TopFinding, 'topic_id' | 'topic_ids'>>): string {
+  return plainTopicOf(finding, (plain) => Boolean(plain.next_step))?.next_step ?? '';
+}
+
+/** The first mapped topic that passes `usable`; a broad topic such as "core" only when no specific one does. */
+function plainTopicOf(finding: Partial<Pick<TopFinding, 'topic_id' | 'topic_ids'>>, usable: (plain: TopicPlain) => boolean): TopicPlain | undefined {
+  const found: { id: string; plain: TopicPlain }[] = [];
+  for (const id of [finding.topic_id, ...(finding.topic_ids ?? [])]) {
+    if (!id || !Object.prototype.hasOwnProperty.call(PLAIN_BY_TOPIC, id)) continue;
+    const plain = PLAIN_BY_TOPIC[id];
+    if (usable(plain)) found.push({ id, plain });
+  }
+  return (found.find((item) => !BROAD_TOPICS.has(item.id)) ?? found[0])?.plain;
 }
 
 /**
@@ -161,6 +203,24 @@ export interface TitleSubject {
  * sentence with no claim, a too-long sentence, or a bare direction is not a subject.
  */
 export function titleSubject(finding: TopFinding): TitleSubject {
+  const subject = rawTitleSubject(finding);
+  return { ...subject, claim: plainLocusWords(subject.claim), topic: plainLocusWords(subject.topic) };
+}
+
+/**
+ * "Allergic disease locus (11q13.5)" and "Allergic disease locus (WDR36 region)" name a place in the DNA, which
+ * a reader cannot use. The place words (locus, region, a chromosome band) go; the subject stays.
+ */
+export function plainLocusWords(text: string): string {
+  return text
+    .replace(/\s*\((?:[A-Z0-9/-]+\s+)?region\)/gi, '')
+    .replace(/\s*\(\d{1,2}[pq]\d+(?:\.\d+)?\)/gi, '')
+    .replace(/\s+(?:locus|loci)\b(?!-)/gi, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+function rawTitleSubject(finding: TopFinding): TitleSubject {
   const title = cleanText(finding.plain_title);
   const lead = title.match(TITLE_LEAD_IN);
   const direction = lead?.[1] ? (lead[1].toLowerCase() as 'higher' | 'lower') : outcomeDirection(finding);
@@ -214,11 +274,12 @@ export function directionSentence(finding: TopFinding): string {
   if (subject.claim) return `Studies link this to ${claimWithoutStudies(subject.claim)}. ${WHY_TAIL}`;
   if (direction && outcomeDirection(finding)) {
     if (subject.topic && subject.unclear) {
-      return `Studies link this to ${plainTerms(lowerStart(subject.topic))}, but which way it points depends on the exact result. ${WHY_TAIL}`;
+      return `Studies link this to ${plainTerms(lowerStart(subject.topic))}, but which way it points depends on your exact result. ${WHY_TAIL}`;
     }
     if (subject.topic) return `Studies link this to a ${direction} tendency for ${plainTerms(lowerStart(subject.topic))}. ${WHY_TAIL}`;
     const area = areaNameOf(finding);
-    if (area) return `Studies link this to a ${direction} tendency in the area of ${lowerStart(area)}. ${WHY_TAIL}`;
+    if (area && subject.unclear) return `Studies link this to ${area}, but which way it points depends on your exact result. ${WHY_TAIL}`;
+    if (area) return `Studies link this to a ${direction} tendency related to ${area}. ${WHY_TAIL}`;
   }
   const generic = plainDirectionSentence(finding.direction_label ?? '', condition) ?? '';
   return generic.replace(JARGON_CONDITION, 'a health condition');
@@ -232,7 +293,8 @@ function subjectHeadline(finding: TopFinding, kindHeadline: string): string {
   const condition = plainConditionName(finding.condition_labels);
   const subject = titleSubject(finding);
   const direction = outcomeDirection(finding) ?? subject.direction;
-  const way = direction ? `${direction} in studies` : '';
+  // A title that says the direction depends on the exact result never gets a direction back from us.
+  const way = direction && !subject.unclear ? `${direction} in studies` : '';
   if (condition) {
     return sentenceCase(direction ? `${direction} odds of ${condition} in studies` : `linked to ${condition} in studies`);
   }
@@ -248,6 +310,16 @@ function subjectHeadline(finding: TopFinding, kindHeadline: string): string {
   const variant = cleanText(finding.variant_name);
   if (variant && !/^rs\d+$/i.test(variant) && !leadGene(finding)) return variant;
   return kindHeadline;
+}
+
+/**
+ * A tail such as ": direction depends on the result" says nothing a reader can use at the top of a card, so the
+ * headline keeps the subject only. The sentence "which way it points depends on your exact result" lives in why.
+ */
+const VAGUE_TAIL = /\s*(?:[:—-])\s*(?:direction\s+(?:depends|varies|unresolved|not)\b|effect varies\b)[^()]*$/i;
+
+export function withoutVagueTail(text: string): string {
+  return text.replace(VAGUE_TAIL, '').trim();
 }
 
 function capHeadline(text: string): string {
@@ -277,14 +349,15 @@ export function buildHeadline(finding: TopFinding, kindHeadline: string): string
     const claim = sentenceCase(plainTerms(subject.claim));
     text = /\bstudies\b/i.test(claim) ? claim : `${claim} in studies`;
   } else if (!sentenceLike) {
-    const base = cleanText(plainReviewHeadline({ plain_title: finding.plain_title, gene: finding.gene, direction_label: finding.direction_label }));
+    const base = withoutVagueTail(cleanText(plainReviewHeadline({ plain_title: finding.plain_title, gene: finding.gene, direction_label: finding.direction_label })));
     if (base && !lacksSubject(base) && !TITLE_LEAD_IN.test(base) && !TRUNCATED.test(base)) text = base;
   }
   if (!text) text = cleanText(subjectHeadline(finding, kindHeadline));
 
   const geneFirst = geneFirstParts(text, finding.gene);
   if (geneFirst) text = sentenceCase(geneFirst.claim);
-  text = plainTerms(text);
+  text = withoutVagueTail(plainLocusWords(plainTerms(text)));
+  if (!text || lacksSubject(text)) text = kindHeadline;
   if (gene && !text.toUpperCase().includes(gene.split('/')[0]) && text.length + gene.length + 3 <= SUMMARY_LIMITS.maxHeadlineChars) {
     text = `${text} (${gene})`;
   }

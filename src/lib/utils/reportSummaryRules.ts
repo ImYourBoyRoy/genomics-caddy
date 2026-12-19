@@ -188,6 +188,99 @@ export const AREA_BY_TOPIC: Readonly<Record<string, string>> = {
   pgx: 'medicines',
 };
 
+/**
+ * Plain words for each topic (research taxonomy and marker-pack topic ids) that can reach a concern, and one
+ * concrete next step per body area. `area` is a lower-case plain phrase that reads after "related to" and
+ * after a capital letter at the start of a headline; it never carries a pack section label or jargon such as
+ * "atopy" or "mast-cell". `next_step` names a test or check the reader can ask about; it never gives a dose.
+ * A topic without a `next_step` uses GENERAL_NEXT_STEP. reportSummary.test.ts checks that every taxonomy id
+ * and every AREA_BY_TOPIC key has an entry.
+ */
+export interface TopicPlain {
+  area: string;
+  next_step?: string;
+}
+
+/** The next step when the topic is not known: still concrete, never "compare this signal with ...". */
+export const GENERAL_NEXT_STEP = 'Ask your doctor which test or check fits this result.';
+
+export const PLAIN_BY_TOPIC: Readonly<Record<string, TopicPlain>> = {
+  bone_density: { area: 'bone strength', next_step: 'Ask your doctor about a bone density scan and a vitamin D blood test.' },
+  bone_growth_mineral_density: { area: 'bone growth and strength', next_step: 'Ask your doctor about a bone density scan and a vitamin D blood test.' },
+  cancer_risk: { area: 'cancer risk', next_step: 'Ask your doctor about screening that fits your age and family history.' },
+  cancer_confirmation_only: { area: 'cancer risk', next_step: 'Ask your doctor about screening that fits your age and family history.' },
+  connective_tissue: { area: 'joints and the tissue that holds the body together', next_step: 'If you have joint pain or very loose joints, ask your doctor for an exam.' },
+  cardiovascular: { area: 'heart and blood vessels', next_step: 'Ask your doctor to check your cholesterol and blood pressure.' },
+  autonomic_orthostatic: { area: 'heart rate and dizziness when you stand up', next_step: 'If you feel faint when you stand up, ask your doctor to check your heart rate and blood pressure.' },
+  metabolic: { area: 'blood sugar, insulin, appetite and weight', next_step: 'Ask your doctor about an HbA1c test, which shows your average blood sugar, or a fasting glucose test.' },
+  neuropsych: { area: 'mood and brain chemistry', next_step: 'If mood or stress is a concern, talk with your doctor or a mental health professional.' },
+  neurological_conditions: { area: 'brain and nerve health', next_step: 'If you notice memory, movement or nerve symptoms, talk with your doctor.' },
+  sleep: { area: 'sleep', next_step: 'Keep a simple sleep log for two weeks, and talk with your doctor if your sleep bothers you.' },
+  thyroid_autoimmune: { area: 'the thyroid and the immune system', next_step: 'If you have symptoms such as tiredness or weight change, ask your doctor about a thyroid blood test.' },
+  nutrients: { area: 'vitamins and minerals', next_step: 'Ask your doctor about a blood test for the vitamin or mineral you are unsure about.' },
+  pharmacogenomics: { area: 'how your body handles medicines', next_step: 'Tell your doctor or pharmacist about this result before any medicine decision.' },
+  pgx: { area: 'how your body handles medicines', next_step: 'Tell your doctor or pharmacist about this result before any medicine decision.' },
+  hormones_reproductive: { area: 'hormones and reproductive health', next_step: 'If you have symptoms, ask your doctor about hormone blood tests.' },
+  allergy_atopy_mast_cell: { area: 'allergy and hay fever-type reactions', next_step: 'If symptoms keep coming back, ask about allergy testing arranged by a clinician.' },
+  digestive_gut_microbiome: { area: 'digestion and gut health', next_step: 'If you have ongoing digestive symptoms, ask your doctor which tests fit.' },
+  kidney_fluid_electrolytes: { area: 'kidneys and the body\'s fluid balance', next_step: 'Ask your doctor about kidney blood and urine tests.' },
+  respiratory_airway: { area: 'lungs and breathing', next_step: 'If breathing problems keep coming back, ask your doctor about a lung function test.' },
+  immune_autoimmune_general: { area: 'the immune system', next_step: 'If you have symptoms, ask your doctor about blood tests that check the immune system.' },
+  pain_migraine_sensory: { area: 'pain and migraine', next_step: 'Keep notes on your symptoms and triggers, and talk with your doctor if pain or migraines bother you.' },
+  skin_hair_dermatology: { area: 'skin and hair', next_step: 'Ask your doctor or a skin specialist about any skin or hair concern.' },
+  hair_health: { area: 'hair health', next_step: 'Ask your doctor or a skin specialist about any hair or scalp concern.' },
+  dental_oral_health: { area: 'teeth and mouth health', next_step: 'See your dentist for a check-up.' },
+  muscle_performance_recovery: { area: 'muscles and recovery after exercise', next_step: 'If you have muscle pain that lasts, ask your doctor which tests fit.' },
+  longevity_aging_resilience: { area: 'healthy aging', next_step: 'Ask your doctor which routine checks fit your age and family history.' },
+  infectious_host_response: { area: 'how your body fights infections', next_step: 'If you get infections often, ask your doctor for a check-up.' },
+  congenital_conditions: { area: 'body traits and inherited conditions', next_step: 'If this runs in your family, ask your doctor about genetic counseling.' },
+  hematology: { area: 'blood health', next_step: 'Ask your doctor about a complete blood count, which is a routine blood test.' },
+  blood_groups_transfusion: { area: 'blood type', next_step: 'If your exact blood type matters for your care, ask for a blood bank test.' },
+  core: { area: 'everyday body traits' },
+  research_found: { area: 'early research findings' },
+};
+
+/** Topics too broad to name an area when a more specific topic is also present. */
+export const BROAD_TOPICS: ReadonlySet<string> = new Set(['core', 'research_found', 'congenital_conditions']);
+
+/**
+ * Pack section labels and a few jargon words, in plain words, for a topic the table above does not know. The
+ * first matching rule is applied to the lower-cased label. Used only as a fallback.
+ */
+export const AREA_LABEL_TERMS: readonly (readonly [RegExp, string])[] = [
+  [/allergy,?\s*atopy\s*(?:&|and)\s*mast[- ]cell/g, 'allergy and hay fever-type reactions'],
+  [/\batopy\b/g, 'allergy'],
+  [/\bmast[- ]cell\b/g, 'histamine'],
+  [/\bhematology\b/g, 'blood health'],
+  [/\bmusculoskeletal\b/g, 'muscle and bone'],
+  [/\bpharmacogenomics(?:\s*\(pgx\))?/g, 'how your body handles medicines'],
+  [/\bmicrobiome\b/g, 'gut bacteria'],
+  [/\belectrolytes\b/g, 'body salts'],
+  [/\boxygenation\b/g, 'oxygen'],
+  [/\bdermatology\b/g, 'skin'],
+  [/\bautoimmune\b/g, 'immune'],
+  [/\bpmdd\b/g, 'severe premenstrual mood changes'],
+  [/\bt2d\b/g, 'type 2 diabetes'],
+  [/\blipid transport\b/g, 'cholesterol and fats in the blood'],
+  [/\bhypertrophy\b/g, 'muscle growth'],
+  [/\bone-carbon methylation\b/g, 'how the body uses vitamins'],
+  [/\bneurotransmitter\b/g, 'brain chemical'],
+  [/\bresiliency\b/g, 'resilience'],
+  [/\bhealthspan\b/g, 'healthy years'],
+  [/\bcirc?adian\b/g, 'body clock'],
+];
+
+/**
+ * An action that only says "compare this with ..." names no test or check, so it is not advice. It is replaced
+ * by the area's next step unless it names a concrete measurement.
+ */
+export const EMPTY_ADVICE_START = /^(?:compare (?:this signal|this|it) with\b|if the question fits you\b|ask your doctor about the related finding\b|look at your symptoms and the related\b)/i;
+export const CONCRETE_CHECK_WORDS = /\b(?:cholesterol|glucose|hba1c|a1c|tsh|t4|testosterone|creatinine|egfr|triglycerid\w*|ldl|hdl|apob|lp\(a\)|bone density|spirometry|heart rate|blood pressure|caffeine|sleep|menstrual|eating)\b/i;
+
+export function isEmptyAdvice(action: string): boolean {
+  return EMPTY_ADVICE_START.test(action.trim()) && !CONCRETE_CHECK_WORDS.test(action);
+}
+
 /** Medicine topics the engine groups on (`priority_group` = `clinical-medication:<key>`), plus a text fallback. */
 export interface MedicineTopic {
   key: string;
@@ -235,7 +328,7 @@ export const KIND_COPY: Readonly<Record<SummaryConcernKind, KindCopy>> = {
   'personal-risk': {
     headline: 'A result linked to a health tendency',
     why: 'In studies, this result is linked to a possible health tendency. It shifts the odds. It does not decide the outcome.',
-    what_to_do: 'Review this with your doctor to see if a check or a lifestyle step makes sense.',
+    what_to_do: GENERAL_NEXT_STEP,
   },
   medicine: {
     headline: 'A result that matters for some medicines',

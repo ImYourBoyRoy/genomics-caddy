@@ -272,7 +272,8 @@ describe('buildReportSummary: ranking', () => {
     const merged = summary.concerns.find((concern) => concern.source_finding_ids.length === 2);
     expect(merged?.source_finding_ids).toEqual(['t1', 't2']);
     expect(merged?.basis_marker_count).toBe(3);
-    expect(merged?.why).toMatch(/several results/i);
+    // "Points the same way" is said once in the narrative, never on a card.
+    expect(merged?.why).not.toMatch(/several results|point the same way/i);
     expect(summary.concerns).toHaveLength(2);
   });
 
@@ -285,7 +286,8 @@ describe('buildReportSummary: ranking', () => {
     expect(summary.concerns).toHaveLength(2);
     const merged = summary.concerns.find((concern) => concern.source_finding_ids.length === 2);
     expect(merged?.source_finding_ids).toEqual(['g1', 'g2']);
-    expect(merged?.why).toMatch(/several results/i);
+    // "Points the same way" is said once in the narrative, never on a card.
+    expect(merged?.why).not.toMatch(/several results|point the same way/i);
   });
 
   it('merges results in the same area, direction and advice, and keeps different advice apart', () => {
@@ -453,9 +455,9 @@ describe('buildReportSummary: plain copy', () => {
     expect(concern.what_to_do).toBe('Ask your doctor whether a scan makes sense.');
 
     const [fallback] = summarize([finding('r', { gene: 'GENEA', plain_title: '', direction_label: 'Some label nobody mapped' })]).concerns;
-    expect(fallback.headline).toBe('Synthetic area result (GENEA)');
+    expect(fallback.headline).toBe('Heart and blood vessels result (GENEA)');
     expect(fallback.why).toMatch(/shifts the odds/);
-    expect(fallback.what_to_do).toMatch(/Review this with your doctor/);
+    expect(fallback.what_to_do).toBe('Ask your doctor to check your cholesterol and blood pressure.');
   });
 
   it('never shows text that looks like a genotype', () => {
@@ -468,7 +470,7 @@ describe('buildReportSummary: plain copy', () => {
       expect(text).not.toMatch(GENOTYPE_LIKE_PATTERN);
       expect(text).not.toMatch(NO_DIGIT_SLASH);
     }
-    expect(summary.concerns[0].headline).toBe('Synthetic area result (GENEA)');
+    expect(summary.concerns[0].headline).toBe('Heart and blood vessels result (GENEA)');
   });
 
   it('keeps a headline within the length cap', () => {
@@ -659,7 +661,7 @@ describe('buildReportSummary: narrative and reading level', () => {
     expect(narrative[1]).toMatch(/^Start with number 1\. Ask your doctor or a genetic counselor/);
     expect(narrative[2]).toMatch(/^For food, good picks to start with are spinach, chia seeds, brown rice and quinoa\./);
     expect(narrative[2]).toMatch(/Go easier on soda and candy\./);
-    expect(narrative[2]).toMatch(/general nutrition, not a DNA diagnosis/);
+    expect(narrative[2]).toMatch(/general nutrition, not medical advice/);
     expect(narrative[3]).toMatch(/One result needs a check with a doctor or lab/);
     expect(narrative[3]).toMatch(/take or are offered a statin and warfarin\./);
     expect(narrative[3]).toMatch(/"Before you take a medicine" list/);
@@ -982,13 +984,14 @@ describe('buildReportSummary: headlines, why and clinician note', () => {
   });
 
   it('falls back to the gene and area, then the variant name, never to a headline without a subject', () => {
-    const [byArea] = summarize([directionOnly('a', 'Higher in studies', { health_area_labels: ['Allergy, Atopy & Mast-Cell Context'] })]).concerns;
-    expect(byArea.headline).toBe('Allergy, Atopy and Mast-Cell Context: higher in studies (STAT6)');
-    const [byGene] = summarize([directionOnly('b', 'Higher in studies', { health_area_labels: [] })]).concerns;
+    const [byArea] = summarize([directionOnly('a', 'Higher in studies', { topic_id: 'allergy_atopy_mast_cell', health_area_labels: ['Allergy, Atopy & Mast-Cell Context'] })]).concerns;
+    expect(byArea.headline).toBe('Allergy and hay fever-type reactions: higher in studies (STAT6)');
+    const noArea = { topic_id: 'synthetic_topic', health_area_labels: [] as string[] };
+    const [byGene] = summarize([directionOnly('b', 'Higher in studies', noArea)]).concerns;
     expect(byGene.headline).toBe('A result linked to a health tendency (STAT6)');
-    const [byVariant] = summarize([directionOnly('c', 'Higher in studies', { gene: '-', health_area_labels: [], variant_name: 'Zinc transporter 8 change' })]).concerns;
+    const [byVariant] = summarize([directionOnly('c', 'Higher in studies', { ...noArea, gene: '-', variant_name: 'Zinc transporter 8 change' })]).concerns;
     expect(byVariant.headline).toBe('Zinc transporter 8 change');
-    const [bare] = summarize([directionOnly('d', 'Higher in studies', { gene: '-', health_area_labels: [], variant_name: 'rs123' })]).concerns;
+    const [bare] = summarize([directionOnly('d', 'Higher in studies', { ...noArea, gene: '-', variant_name: 'rs123' })]).concerns;
     expect(bare.headline).toBe('A result linked to a health tendency');
     for (const concern of [byArea, byGene, byVariant, bare]) expect(concern.headline).not.toMatch(/^(higher|lower)\b.*\bstudies$/i);
   });
@@ -1009,9 +1012,9 @@ describe('buildReportSummary: headlines, why and clinician note', () => {
 
   it('keeps a slash gene whole in the headline support and in basis_genes', () => {
     const [concern] = summarize([finding('a', { plain_title: 'Higher in studies — Blood sugar, insulin, appetite and weight — direction depends on the exact result', gene: 'CDKN2A/B', topic_id: 'metabolic' })]).concerns;
-    expect(concern.headline).toBe('Blood sugar, insulin, appetite and weight: direction depends on the result (CDKN2A/B)');
+    expect(concern.headline).toBe('Blood sugar, insulin, appetite and weight (CDKN2A/B)');
     expect(concern.basis_genes).toEqual(['CDKN2A/B']);
-    expect(concern.why).toBe('Studies link this to blood sugar, insulin, appetite and weight, but which way it points depends on the exact result. It shifts the odds; it does not decide the outcome.');
+    expect(concern.why).toBe('Studies link this to blood sugar, insulin, appetite and weight, but which way it points depends on your exact result. It shifts the odds; it does not decide the outcome.');
   });
 
   it('reads the claim out of a cut-off sentence title and spells out BMI', () => {
@@ -1022,7 +1025,7 @@ describe('buildReportSummary: headlines, why and clinician note', () => {
   });
 
   it('never leaves the engine jargon phrase in why, and never starts a headline with a gene', () => {
-    const [generic] = summarize([finding('g', { gene: 'GENEG', plain_title: '', health_area_labels: [] })]).concerns;
+    const [generic] = summarize([finding('g', { gene: 'GENEG', plain_title: '', topic_id: 'synthetic_topic', health_area_labels: [] })]).concerns;
     expect(generic.why).not.toMatch(/condition this marker is studied for/);
     expect(generic.why).toMatch(/higher likelihood of a health condition/);
     const cases: [string, string][] = [
@@ -1043,8 +1046,8 @@ describe('buildReportSummary: headlines, why and clinician note', () => {
     const [lower] = summarize([directionOnly('b', 'x', { condition_labels: ['Obesity'], direction_label: 'Lower outcome association in studies' })]).concerns;
     expect(lower.why).toMatch(/^Studies link this to lower odds of obesity\./);
     const [byArea] = summarize([directionOnly('c', 'Higher in studies')]).concerns;
-    expect(byArea.why).toMatch(/^Studies link this to a higher tendency in the area of synthetic area\./);
-    const [generic] = summarize([directionOnly('d', 'Higher in studies', { health_area_labels: [] })]).concerns;
+    expect(byArea.why).toMatch(/^Studies link this to a higher tendency related to heart and blood vessels\./);
+    const [generic] = summarize([directionOnly('d', 'Higher in studies', { topic_id: 'synthetic_topic', health_area_labels: [] })]).concerns;
     expect(generic.why).toMatch(/^In studies, this is linked to a higher likelihood of a health condition\./);
   });
 

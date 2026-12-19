@@ -40,15 +40,17 @@ import type {
   SummaryLens,
 } from './reportSummary.types';
 import { buildSummaryNarrative } from './reportSummaryNarrative';
-import { buildHeadline, cleanText, compareText, directionSentence, displayGenes } from './reportSummaryWording';
+import { areaNextStepOf, buildHeadline, cleanText, compareText, directionSentence, displayGenes } from './reportSummaryWording';
 import {
   AREA_BY_TOPIC,
   BEHAVIOUR_TRAIT_WORDS,
   CONDITION_WORDS,
   CONFIDENCE_RANK,
   CONFIDENCE_WORD,
+  GENERAL_NEXT_STEP,
   HABIT_TOPICS,
   HIGH_STAKES_MEDICINE_KEYS,
+  isEmptyAdvice,
   KIND_COPY,
   KIND_RANK,
   LENS_RULES,
@@ -558,11 +560,16 @@ function whyFor(candidate: Candidate, copy: FindingPlainCopy | undefined): strin
   } else {
     why = reused || template;
   }
-  if (candidate.kind !== 'medicine' && candidate.findings.length > 1) why = `${why} Several results in your DNA point the same way.`;
   if (!isEasyToRead(why)) why = template;
   return candidate.needsConfirming ? `${why} ${NEEDS_CONFIRMING_WHY}` : why;
 }
 
+/**
+ * A concrete next step for a personal-risk or habit concern. The existing plain action is kept when it names a
+ * test or check; "compare this signal with ..." is not advice, so it gives way to the step for the finding's
+ * topic (a blood sugar test, cholesterol and blood pressure, allergy testing and so on), then to the general
+ * "ask which test or check fits" line. A habit with no action keeps its fixed food and activity line.
+ */
 function whatToDoFor(candidate: Candidate, copy: FindingPlainCopy | undefined): string {
   const template = KIND_COPY[candidate.kind].what_to_do;
   if (candidate.kind === 'medicine') return medicineWhatToDo(candidate.medicine?.short);
@@ -570,7 +577,11 @@ function whatToDoFor(candidate: Candidate, copy: FindingPlainCopy | undefined): 
   if (candidate.needsConfirming) return NEEDS_CONFIRMING_WHAT_TO_DO;
   const action = cleanText(copy?.review_action ? getCompactSimpleReviewAction(copy.review_action) : '');
   const first = firstSentences(action, 1);
-  return first && isEasyToRead(first) ? first : template;
+  const usable = first !== '' && isEasyToRead(first) && !isEmptyAdvice(first);
+  if (usable) return first;
+  const areaStep = areaNextStepOf(candidate.lead);
+  if (candidate.kind === 'personal-risk') return areaStep || GENERAL_NEXT_STEP;
+  return first !== '' && !usable ? areaStep || template : template;
 }
 
 function appliesWhenFor(candidate: Candidate): string | undefined {

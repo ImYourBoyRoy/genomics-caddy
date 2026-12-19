@@ -592,6 +592,18 @@ SQLite sidecars, and curated marker-pack source data.
   and the print sheets reopen it, because a class `display` beats `hidden` unless a rule says otherwise; print is black on white,
   cards never split (`break-inside: avoid`), the chip bar and buttons are hidden, and the summary chapter ends its page.
 
+- Page frame and header (layout audit, user 2026-12-19). One frame governs the page: `styles/page-frame.css` defines
+  `--page-frame-max` (1400px) and applies it once to every direct child of `.main-content` (reference bar, `.content-header`,
+  `.tab-content`, footer note) with `scrollbar-gutter: stable`, so the menu never shifts between tabs. A panel root must not set its
+  own page-level `max-width` (or the old `--report-dashboard-surface-width`); cards, grids and toolbars fill the frame and only
+  prose keeps a reading width (about 70ch) inside it. `pageFrame.styles.test.ts` guards this. The header shows the profile name
+  (`h2.profile-name`, `aria-label="Profile <name>"`), a sex badge and a keyboard-reachable Edit button; the primary menu is an unboxed
+  underline tab bar and `.tabs-advanced-*` is the same language, smaller (both keep their roles, ids, `aria-controls`, `tabindex` and
+  arrow-key handlers; `ReportChapterNav` still reads `.content-header`). Tabs and chips mark the current view with an underline
+  (`--accent-bright`), never colour alone, and wrap instead of clipping. Lazily loaded tabs render `TabLoadingState.svelte` (visible
+  spinner, polite status, "Try again" on failure) while their chunk loads; `+page.svelte` waits one paint before mounting a heavy panel
+  and retries a failed chunk only on request.
+
 ## Research evidence registry
 
 - `research/evidence/*.jsonl` (sources, claims, retrievals, history) is the shared record of

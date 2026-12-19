@@ -2,25 +2,24 @@
 <script lang="ts">
   /*
   Purpose: The sidebar's home for the downloadable reference databases. A summary that fits in the first screen
-  (how many are ready, one bulk button, the run's "2 of 6 done" line) and a list of every database with its state,
-  size, live progress and Download / Update / Delete / Try again actions.
-  Inputs: derived rows and summary, the current activity, the bulk counts, lock state, and handlers owned by Sidebar.
+  (the one catalog headline "N of 9 ready", what is happening, one bulk button) and a list of the database groups with
+  their state, size, live progress and Download / Update / Delete / Try again actions. The groups carry a state chip
+  only, never a counter. Every number here comes from the catalog model.
+  Inputs: derived rows, the catalog model, the current activity, lock state, and handlers owned by Sidebar.
   The element carries id="reference-databases" so the activity strip and the report-page strip can scroll to it.
   Styling lives in styles/components/reference-databases.css (static sheet for WebKitGTK).
   */
   import ReferenceDatabaseRow from './ReferenceDatabaseRow.svelte';
-  import { LOCK_REASON, type ActionLock, type DatabaseRowView, type DatabaseSummary, type RowAction } from './referenceDatabases';
-  import { isTransferring, type ReferenceActivity } from './referenceActivity';
+  import { isBusyState, LOCK_REASON, type ActionLock, type DatabaseRowView, type RowAction } from './referenceDatabases';
+  import type { CatalogModel } from '../../utils/referenceCatalogModel';
+  import type { ReferenceActivity } from './referenceActivity';
   import '#lib/styles/components/reference-databases.css';
 
   interface Props {
     rows: DatabaseRowView[];
-    summary: DatabaseSummary;
+    /** The one catalog model: headline, activity phrase, missing and update counts. */
+    catalog: CatalogModel;
     activity: ReferenceActivity;
-    /** Files the bulk download button would fetch. */
-    missingCount: number;
-    /** Files with a newer version. */
-    updateCount: number;
     checking: boolean;
     lock: ActionLock | null;
     /** One plain line about automatic upkeep. */
@@ -40,10 +39,8 @@
 
   let {
     rows,
-    summary,
+    catalog,
     activity,
-    missingCount,
-    updateCount,
     checking,
     lock,
     autoNote,
@@ -58,10 +55,9 @@
     element = $bindable(null),
   }: Props = $props();
 
-  const working = $derived(summary.busy > 0 || activity.active);
-  const runLine = $derived(
-    isTransferring(activity) && activity.total > 0 ? `${activity.done} of ${activity.total} done` : '',
-  );
+  const working = $derived(catalog.active || rows.some((row) => isBusyState(row.state)) || activity.active);
+  const missingCount = $derived(catalog.counts.missing);
+  const updateCount = $derived(catalog.counts.updates);
 </script>
 
 <section class="refdb-panel" id="reference-databases" aria-labelledby="refdb-title" tabindex="-1" bind:this={element}>
@@ -72,7 +68,10 @@
     </button>
   </div>
 
-  <p class="refdb-headline" data-tone={summary.tone}>{summary.headline}</p>
+  <p class="refdb-headline" data-tone={catalog.tone}>{catalog.headline}</p>
+  {#if catalog.activity}
+    <p class="refdb-runline">{catalog.activity}</p>
+  {/if}
 
   <div class="refdb-segments" aria-hidden="true">
     {#each rows as row (row.id)}
@@ -80,22 +79,18 @@
     {/each}
   </div>
 
-  {#if runLine}
-    <p class="refdb-runline">{runLine}</p>
-  {/if}
-
   <p class="refdb-privacy">These are public files. Your DNA never leaves this computer.</p>
 
   {#if missingCount > 0 || updateCount > 0}
     <div class="refdb-bulk">
       {#if missingCount > 0}
         <button type="button" class="btn btn-primary btn-sm" onclick={onDownloadMissing} disabled={lock !== null || working}>
-          {working && activity.kind === 'download' ? 'Downloading…' : `Download all missing (${missingCount})`}
+          {working && activity.kind === 'download' ? 'Downloading…' : `Download ${missingCount} missing`}
         </button>
       {/if}
       {#if updateCount > 0}
         <button type="button" class="btn btn-secondary btn-sm" onclick={onUpdateAll} disabled={lock !== null || working}>
-          {working && activity.kind === 'update' ? 'Updating…' : `Update all (${updateCount})`}
+          {working && activity.kind === 'update' ? 'Updating…' : `Update ${updateCount}`}
         </button>
       {/if}
     </div>
@@ -110,7 +105,7 @@
 
   <button type="button" class="refdb-toggle" aria-expanded={expanded} aria-controls="refdb-list" onclick={onToggle}>
     <span class="refdb-toggle-caret" aria-hidden="true">{expanded ? '▾' : '▸'}</span>
-    {expanded ? 'Hide the list' : `Show all ${rows.length} databases`}
+    {expanded ? 'Hide the list' : 'Show the list'}
   </button>
 
   {#if expanded}

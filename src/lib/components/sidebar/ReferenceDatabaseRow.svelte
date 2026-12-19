@@ -24,7 +24,7 @@
   );
   const trackPercent = $derived(progress?.stage === 'queued' ? 0 : (progress?.percent ?? -1));
   const progressLabel = $derived(
-    `${row.label} ${progress?.stage === 'indexing' ? 'indexing' : progress?.stage === 'removing' ? 'removal' : 'download'} progress`,
+    `${row.label} ${progress?.stage === 'indexing' ? 'indexing' : progress?.stage === 'removing' ? 'removal' : progress?.stage === 'retrying' ? 'reconnecting' : 'download'} progress`,
   );
   const mainActions = $derived(row.actions.filter((action) => action.id !== 'delete'));
   const deleteAction = $derived(row.actions.find((action) => action.id === 'delete') ?? null);
@@ -52,6 +52,9 @@
   {#if row.note && !progress}
     <p class="refdb-note">{row.note}</p>
   {/if}
+  {#if row.checkingNote}
+    <p class="refdb-meta refdb-meta-quiet">{row.checkingNote}</p>
+  {/if}
 
   {#if progress}
     <div class="refdb-progress" data-stage={progress.stage} role="group" aria-label={progressLabel}>
@@ -67,7 +70,12 @@
           <span class="refdb-percent" aria-hidden="true">{progress.percent}%</span>
         {/if}
       </div>
-      <div class="refdb-progress-sub">{progress.secondary}</div>
+      {#if progress.secondary}
+        <div class="refdb-progress-sub">{progress.secondary}</div>
+      {/if}
+      {#if progress.extra}
+        <div class="refdb-progress-sub">{progress.extra}</div>
+      {/if}
     </div>
   {/if}
 
@@ -92,7 +100,7 @@
           class:btn-primary={action.emphasis === 'primary'}
           class:btn-secondary={action.emphasis !== 'primary'}
           disabled={!action.enabled}
-          title={action.disabledReason ?? undefined}
+          title={action.disabledReason ?? action.hint ?? undefined}
           aria-label={`${action.label} ${row.label}`}
           onclick={() => onAction(row.id, action.id)}
         >{action.label}</button>

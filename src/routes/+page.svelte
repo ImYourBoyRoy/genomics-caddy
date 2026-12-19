@@ -30,6 +30,7 @@
   import Sidebar from "#lib/components/sidebar/Sidebar.svelte";
   import EmptyState from "#lib/components/common/EmptyState.svelte";
   import CatalogStatusStrip from "#lib/components/common/CatalogStatusStrip.svelte";
+  import { referenceInventory } from "#lib/stores/referenceInventory.svelte.js";
   import { IDLE_ACTIVITY, type ReferenceActivity } from "#lib/components/sidebar/referenceActivity.js";
   import ImportWorkspaceState from "#lib/components/common/ImportWorkspaceState.svelte";
   import BootstrapOverlay from "#lib/components/common/bootstrap/BootstrapOverlay.svelte";
@@ -72,8 +73,6 @@
 
   import type { GenomeSample, AppPaths, AppBootstrapStatus, GeneratedReport, NormalizedReport, DbSnpRecord, GenomeImportPreview, ReportGenerationProgress } from "#lib/types/genomics.js";
   import type { ResourceSyncTelemetry } from "#lib/utils/resourceSyncTelemetry.js";
-  import { REFERENCE_CATALOG_IDS } from "#lib/utils/primaryCatalogs.js";
-  import { countFreshInstalledUpdates } from "#lib/utils/offlineUpdates.js";
   import type { VariantNavTarget } from "#lib/constants/traitCategories.js";
   import {
     EMPTY_PROFILE_CONTEXT,
@@ -361,25 +360,8 @@ function selectTab(tab: string) {
   let highlightRsid = $state("");
   let mapFocusRsid = $state("");
   let activeSampleId = $state<number | null>(null);
-  let offlineStatusForWelcome = $state<import("#lib/types/research.js").OfflineUpdateCheck | null>(null);
-  let offlineStatusFreshForWelcome = $state(false);
-  let referenceCatalogSetup = $derived.by(() => {
-    const status = offlineStatusForWelcome;
-    if (!status) return null;
-    const assets = new Map(status.tiers.flatMap((tier) => tier.assets).map((asset) => [asset.asset_id, asset]));
-    let notDownloaded = 0;
-    let notIndexed = 0;
-    for (const id of REFERENCE_CATALOG_IDS) {
-      const asset = assets.get(id);
-      if (!asset?.local_present) notDownloaded += 1;
-      else if (asset.row_count <= 0) notIndexed += 1;
-    }
-    return { notDownloaded, notIndexed, needsAttention: notDownloaded + notIndexed };
-  });
-  let missingReferenceCatalogCount = $derived(referenceCatalogSetup?.needsAttention ?? null);
-  let availableReferenceCatalogUpdates = $derived(
-    countFreshInstalledUpdates(offlineStatusForWelcome, offlineStatusFreshForWelcome, REFERENCE_CATALOG_IDS),
-  );
+  // The welcome card, the report strip and the sidebar all render the ONE catalog model (referenceInventory.catalog).
+  let referenceCatalog = $derived(referenceInventory.catalog);
   let sidebarApi = $state<{
     syncAllMissing: () => Promise<void>;
     syncAllMissingInline: () => void;
@@ -972,10 +954,6 @@ function selectTab(tab: string) {
       onReady={(api) => {
         sidebarApi = api;
       }}
-      onOfflineStatusChange={(status, fresh) => {
-        offlineStatusForWelcome = status;
-        offlineStatusFreshForWelcome = fresh;
-      }}
       onActivityChange={(activity) => {
         referenceActivity = activity;
       }}
@@ -1035,8 +1013,6 @@ function selectTab(tab: string) {
         {:else}
           <EmptyState
             {appPaths}
-            offlineStatus={offlineStatusForWelcome}
-            offlineStatusFresh={offlineStatusFreshForWelcome}
             {isChainDownloaded}
             {runtimeAvailable}
             onImportGenome={handleWelcomeImport}
@@ -1044,6 +1020,7 @@ function selectTab(tab: string) {
             onOpenSettings={() => sidebarApi?.openSettings('data')}
             onDownloadChain={downloadChain}
             onOpenHelp={() => activeTab = "help"}
+            onShowProgress={() => sidebarApi?.showDatabases()}
           />
         {/if}
       {:else}
@@ -1068,10 +1045,7 @@ function selectTab(tab: string) {
           </section>
         {:else}
         <CatalogStatusStrip
-          total={REFERENCE_CATALOG_IDS.length}
-          notDownloaded={referenceCatalogSetup?.notDownloaded ?? 0}
-          notIndexed={referenceCatalogSetup?.notIndexed ?? 0}
-          updates={availableReferenceCatalogUpdates}
+          catalog={referenceCatalog}
           {runtimeAvailable}
           downloading={isResourceSyncing}
           activity={referenceActivity}

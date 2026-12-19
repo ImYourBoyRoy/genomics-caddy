@@ -28,7 +28,7 @@ function input(overrides: Partial<{ [K in keyof DataStatusInput]: Partial<DataSt
   return {
     app: { isDesktop: true, status: 'current', currentVersion: '0.2.4', availableVersion: null, error: null, ...overrides.app },
     packs: { checking: false, check: null, error: null, matchesApp: true, editedCount: 0, ...overrides.packs },
-    databases: { checking: false, status: offline([asset()]), error: null, missingPrimaryCount: 0, ...overrides.databases },
+    databases: { checking: false, status: offline([asset()]), error: null, missingCount: 0, ...overrides.databases },
     assembly: { known: true, present: true, updateAvailable: false, downloading: false, ...overrides.assembly },
   };
 }
@@ -55,11 +55,11 @@ describe('data status summary', () => {
     expect(row(summary, 'databases').headline).toBe('Updating 1 database automatically');
     expect(row(summary, 'databases').action).toBeNull();
 
-    const missing = buildDataStatus(input({ databases: { autoMaintain: true, missingPrimaryCount: 2 } }));
+    const missing = buildDataStatus(input({ databases: { autoMaintain: true, missingCount: 2, catalogHeadline: '7 of 9 ready' } }));
     expect(row(missing, 'databases').tone).toBe('update');
-    expect(row(missing, 'databases').headline).toBe('Downloading 2 missing databases automatically');
+    expect(row(missing, 'databases').headline).toBe('7 of 9 ready · downloading the rest automatically');
     // Without automatic upkeep the same state is still a request to the person.
-    expect(row(buildDataStatus(input({ databases: { missingPrimaryCount: 2 } })), 'databases').tone).toBe('attention');
+    expect(row(buildDataStatus(input({ databases: { missingCount: 2, catalogHeadline: '7 of 9 ready' } })), 'databases').tone).toBe('attention');
   });
 
   it('shows a detected database update even when another source could not be reached', () => {
@@ -105,10 +105,12 @@ describe('data status summary', () => {
     expect(packs.headline).toBe('Using the built-in set');
   });
 
-  it('flags missing required databases ahead of updates', () => {
-    const databases = row(buildDataStatus(input({ databases: { missingPrimaryCount: 2 } })), 'databases');
+  it('flags missing databases ahead of updates, with the catalog model headline', () => {
+    const databases = row(buildDataStatus(input({ databases: { missingCount: 2, catalogHeadline: '7 of 9 ready' } })), 'databases');
     expect(databases.tone).toBe('attention');
-    expect(databases.headline).toBe('2 required databases not downloaded');
+    expect(databases.headline).toBe('7 of 9 ready');
+    // Without the model headline it still says plainly what is wrong, never a 4-file "primary" count.
+    expect(row(buildDataStatus(input({ databases: { missingCount: 2 } })), 'databases').headline).toBe('2 catalogs not ready');
   });
 
   it('shows a pack update and an edited pack distinctly', () => {

@@ -42,12 +42,14 @@ describe('sidebar reference databases wiring', () => {
     expect(sidebar).toContain('syncAllMissingInline: () => handleSyncAllMissing(),');
   });
 
-  it('follows every run with a plan so any button, and automatic upkeep, shows "x of y"', () => {
-    expect(sidebar).toContain("beginPlan('download', missingAssetIds(offlineStatus));");
+  it('follows every run with a plan so any button, and automatic upkeep, shows what is happening', () => {
+    expect(sidebar).toContain("beginPlan('download', referenceInventory.catalog.missingIds);");
     expect(sidebar).toContain("beginPlan('update', items.map((item) => item.asset_id));");
     expect(sidebar).toContain("beginPlan(download.length > 0 ? 'download' : 'update', [...download, ...update]);");
     expect(sidebar).toContain('const ownsPlan = activityPlan === null;');
-    expect(sidebar).toContain('trackImportingAsset(asset_id);');
+    expect(sidebar).toContain('referenceInventory.applyImportProgress(event.payload);');
+    expect(sidebar).toContain('function planAssetSettled(assetId: string): boolean');
+    expect(sidebar).toContain("plan: planView,");
     expect(sidebar).toContain('onActivityChange?.(referenceActivity);');
   });
 
@@ -90,8 +92,12 @@ describe('sidebar reference databases presentation', () => {
     expect(bar).toContain('class="visually-hidden"');
     expect(bar).toContain('onclick={onShow}');
     expect(panel).toContain('aria-expanded={expanded}');
-    expect(panel).toContain('Download all missing (${missingCount})');
-    expect(panel).toContain('${activity.done} of ${activity.total} done');
+    expect(panel).toContain('Download ${missingCount} missing');
+    // The panel shows the model's headline and activity phrase, never the run's own "x of y done" or a group count.
+    expect(panel).toContain('{catalog.headline}');
+    expect(panel).toContain('{catalog.activity}');
+    expect(panel).not.toContain('of ${activity.total}');
+    expect(panel).not.toContain('rows.length');
   });
 
   it('uses theme tokens only and respects reduced motion', () => {

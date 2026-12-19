@@ -54,7 +54,10 @@ export interface DataStatusInput {
     checking: boolean;
     status: OfflineUpdateCheck | null;
     error: ClassifiedUpdateError | null;
-    missingPrimaryCount: number;
+    /** Missing among the nine catalogs, from the one catalog model (`referenceCatalogModel.ts`). */
+    missingCount: number;
+    /** The model's headline ("4 of 9 ready"), so this card says the same thing as every other surface. */
+    catalogHeadline?: string;
     /** Automatic upkeep is on: unreachable sources are retried, and missing or newer databases are fetched, unasked. */
     autoMaintain?: boolean;
   };
@@ -201,16 +204,15 @@ function databasesRow(input: DataStatusInput['databases']): DataStatusRow {
         ? `Could not reach ${failed} of ${checked} source${checked === 1 ? '' : 's'}${reasons.length ? `: ${reasons[0].replace(/\.$/, '')}` : ''}.`
         : '';
 
-  if (input.missingPrimaryCount > 0) {
+  if (input.missingCount > 0) {
+    const ready = input.catalogHeadline ?? `${plural(input.missingCount, 'catalog')} not ready`;
     return {
       ...base,
       tone: input.autoMaintain ? 'update' : 'attention',
-      headline: input.autoMaintain
-        ? `Downloading ${plural(input.missingPrimaryCount, 'missing database')} automatically`
-        : `${plural(input.missingPrimaryCount, 'required database')} not downloaded`,
+      headline: input.autoMaintain ? `${ready} · downloading the rest automatically` : ready,
       detail: input.autoMaintain
         ? `This happens in the background and retries if a source is down. ${couldNotReach}`.trim()
-        : `Reports need these. Download them in Settings. ${couldNotReach}`.trim(),
+        : `Reports need these. Download the missing ones in Settings. ${couldNotReach}`.trim(),
       action: 'open_settings',
     };
   }

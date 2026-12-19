@@ -114,6 +114,42 @@
   line-height: 1.4;
 }
 
+.welcome-cta-items {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.welcome-cta-items li {
+  display: grid;
+  gap: 0.05rem;
+  min-width: 0;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.welcome-cta-item-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.welcome-cta-item-line {
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.welcome-cta-warning {
+  color: var(--status-warning-text);
+}
+
+.welcome-cta[aria-disabled='true'] {
+  cursor: progress;
+}
+
 .welcome-aside {
   margin: 4px 0 0;
   font-size: 0.8rem;

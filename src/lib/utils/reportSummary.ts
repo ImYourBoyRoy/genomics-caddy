@@ -47,6 +47,10 @@ import {
   MEDICINE_DIRECTION_PATTERN,
   MEDICINE_NAMES,
   MEDICINE_TOPICS,
+  CLINICAL_INTERPRETATION_CLASSES,
+  CLINICAL_STATES,
+  NON_CONCERN_TOPICS,
+  confirmFirstWhatToDo,
   MIN_QUALIFYING_CONFIDENCE,
   NAMED_MEDICINE_GROUP_KEYS,
   PLACEHOLDER_TITLE_PATTERN,
@@ -216,22 +220,62 @@ function needsConfirmation(finding: TopFinding): boolean {
     || finding.severity_class === 'confirmation_required';
 }
 
-/** Medicine first (never a personal risk), then confirm-first, then risk versus habit. */
-export function classifyFinding(finding: TopFinding): SummaryConcernKind {
-  if (isMedicineFinding(finding)) return 'medicine';
-  if (needsConfirmation(finding)) return 'confirm-first';
-  const risk = (finding.effect_directions ?? []).includes('risk');
-  return risk && !HABIT_TOPICS.has(finding.topic_id) ? 'personal-risk' : 'habit';
+const TRAIT_EFFECTS: ReadonlySet<string> = new Set(['trait', 'no_claim', 'not_applicable']);
+
+function hasRiskDirection(finding: TopFinding): boolean {
+  return (finding.effect_directions ?? []).includes('risk');
 }
 
 /**
- * Rule 1: at least moderate evidence and a stated direction (confirm-first needs the evidence but not the
- * direction). A result whose only title is a group label ("see the exact result") is not shown: it says
- * nothing a reader can use, and it stays in the full Report.
+ * A genuinely clinical result: the pack or engine classes it as a clinically actionable variant or a carrier
+ * possibility (or the clinical state is confirmed or carrier), and it is not a blood-group or trait-only result.
+ * A marker the pack merely flags "needs confirmation" (a behaviour or trait association) is not clinical.
+ */
+function isClinicalResult(finding: TopFinding): boolean {
+  const classes = finding.interpretation_classes ?? [];
+  const states = finding.clinical_states ?? [];
+  const clinical = classes.some((value) => CLINICAL_INTERPRETATION_CLASSES.has(value)) || states.some((value) => CLINICAL_STATES.has(value));
+  if (!clinical || NON_CONCERN_TOPICS.has(finding.topic_id)) return false;
+  const effects = finding.effect_directions ?? [];
+  return effects.length === 0 || effects.some((effect) => !TRAIT_EFFECTS.has(effect));
+}
+
+/** A trait-only result, chosen by field: blood-group topic, trait-only class, or no risk direction. Never a concern. */
+function isTraitOnly(finding: TopFinding): boolean {
+  if (NON_CONCERN_TOPICS.has(finding.topic_id)) return true;
+  const classes = finding.interpretation_classes ?? [];
+  if (classes.length > 0 && classes.every((value) => value === 'trait_context')) return true;
+  return !isClinicalResult(finding) && !hasRiskDirection(finding);
+}
+
+/**
+ * A habit result sits only in lifestyle topics (nutrients, sleep and so on). A finding that also appears in a
+ * condition topic (for example a diabetes marker listed in both the core and metabolic packs) is a personal risk.
+ */
+function isHabitOnly(finding: TopFinding): boolean {
+  const topics = finding.topic_ids?.length ? finding.topic_ids : [finding.topic_id];
+  return topics.every((topic) => HABIT_TOPICS.has(topic));
+}
+
+/** Medicine first (never a personal risk), then a genuinely clinical result, then risk versus habit. */
+export function classifyFinding(finding: TopFinding): SummaryConcernKind {
+  if (isMedicineFinding(finding)) return 'medicine';
+  if (needsConfirmation(finding) && isClinicalResult(finding)) return 'confirm-first';
+  return hasRiskDirection(finding) && !isHabitOnly(finding) ? 'personal-risk' : 'habit';
+}
+
+/**
+ * Rule 1: at least moderate evidence, a risk direction and a stated direction (a clinical result needs the
+ * evidence but not a stated direction). Trait-only results and results titled only by a group label
+ * ("see the exact result") are not shown; they stay in Review first and the full Report.
  */
 function qualifiesAsConcern(finding: TopFinding, kind: SummaryConcernKind): boolean {
   if (finding.priority_urgency === 'favorable' || finding.call_state === 'unknown') return false;
   if (PLACEHOLDER_TITLE_PATTERN.test(finding.plain_title ?? '')) return false;
+  if (kind !== 'medicine' && isTraitOnly(finding)) return false;
+  // The pack flags many trait and behaviour markers "needs confirmation". Without a clinical class that is not a
+  // clinical result, so it is not a top concern; it stays in Review first and the full Report.
+  if (kind !== 'medicine' && needsConfirmation(finding) && !isClinicalResult(finding)) return false;
   if (CONFIDENCE_RANK[confidenceOfFinding(finding)] < CONFIDENCE_RANK[MIN_QUALIFYING_CONFIDENCE]) return false;
   if (kind === 'confirm-first') return true;
   return !isDirectionUnclear(finding.direction_label ?? '');
@@ -386,7 +430,7 @@ function whyFor(candidate: Candidate, copy: FindingPlainCopy | undefined): strin
 function whatToDoFor(candidate: Candidate, copy: FindingPlainCopy | undefined): string {
   const template = KIND_COPY[candidate.kind].what_to_do;
   if (candidate.kind === 'medicine') return medicineWhatToDo(candidate.medicine?.short);
-  if (candidate.kind === 'confirm-first') return template;
+  if (candidate.kind === 'confirm-first') return confirmFirstWhatToDo(plainConditionName(candidate.lead.condition_labels));
   const action = cleanText(copy?.review_action ? getCompactSimpleReviewAction(copy.review_action) : '');
   const first = firstSentences(action, 1);
   return first && isEasyToRead(first) ? first : template;

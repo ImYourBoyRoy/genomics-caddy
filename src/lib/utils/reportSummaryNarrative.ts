@@ -33,6 +33,8 @@ const MAX_LIMIT_FOODS = 3;
 const FOODS_PER_PICK = 2;
 /** Fewer than this many non-medicine concerns, with more medicine ones, reads as "mostly medicines". */
 const MOSTLY_MEDICINE_BELOW = 3;
+/** Fewer concerns than this reads as "few results stand out". */
+const FEW_CONCERNS_BELOW = 3;
 
 export const NARRATIVE_CLOSING =
   'DNA shows tendencies, not certainty. These steps come from fixed rules over the evidence in your report, and no AI model picked them. Use this as a list of questions for your doctor.';
@@ -61,7 +63,8 @@ function standsOut(input: NarrativeInput): string {
   const { concerns, more_concerns_count: more } = input;
   const top = concerns[0];
   const count = concerns.length;
-  const opening = `${count} ${plural(count, 'result stands', 'results stand')} out in your DNA.`;
+  const few = count < FEW_CONCERNS_BELOW;
+  const opening = `${few ? 'Only ' : ''}${count} ${plural(count, 'result stands', 'results stand')} out in your DNA.`;
   const head = `The top one is "${withoutEndPunctuation(top.headline)}".`;
   const sureness: Record<SummaryConcern['kind'], string> = {
     'confirm-first': 'It needs a check with a clinician first.',
@@ -70,7 +73,8 @@ function standsOut(input: NarrativeInput): string {
     habit: `The evidence for it is ${top.confidence}, and it is a nudge, not a warning.`,
   };
   const rest = more > 0 ? ` ${more} more ${plural(more, 'is', 'are')} in the full report.` : '';
-  return `${opening} ${head} ${sureness[top.kind]}${rest}`;
+  const fewNote = few ? ' Few results stand out, and the full report has more to review.' : '';
+  return `${opening} ${head} ${sureness[top.kind]}${rest}${fewNote}`;
 }
 
 function whatToDoFirst(input: NarrativeInput): string {

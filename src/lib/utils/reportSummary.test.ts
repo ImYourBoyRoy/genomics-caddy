@@ -74,6 +74,7 @@ function medicine(id: string, overrides: Partial<TopFinding> = {}): TopFinding {
 
 function confirmFirst(id: string, overrides: Partial<TopFinding> = {}): TopFinding {
   return finding(id, {
+    interpretation_classes: ['clinically_actionable_variant'],
     clinical_confirmation_required: true,
     actionability_level: 'clinical_confirmation',
     priority_reason: 'Clinical review needed',
@@ -188,7 +189,7 @@ describe('buildReportSummary: empty and small reports', () => {
 
 describe('buildReportSummary: ranking', () => {
   const mixed = (): TopFinding[] => [
-    finding('habit', { effect_directions: ['trait'], evidence_tiers: STRONG, topic_id: 'nutrients', direction_label: 'Reduced-function component' }),
+    finding('habit', { effect_directions: ['risk'], evidence_tiers: STRONG, topic_id: 'nutrients', direction_label: 'Reduced-function component' }),
     medicine('statin', { priority_group: 'clinical-medication:statin', plain_title: 'Statin muscle-pain marker' }),
     finding('risk', { evidence_tiers: MODERATE }),
     confirmFirst('confirm', { topic_id: 'cancer_risk' }),
@@ -239,7 +240,7 @@ describe('buildReportSummary: ranking', () => {
 
   it('never ranks a habit above a stronger personal risk', () => {
     const summary = summarize([
-      finding('h', { effect_directions: ['trait'], evidence_tiers: STRONG, topic_id: 'nutrients', direction_label: 'Reduced-function component' }),
+      finding('h', { effect_directions: ['risk'], evidence_tiers: STRONG, topic_id: 'nutrients', direction_label: 'Reduced-function component' }),
       finding('r', { evidence_tiers: MODERATE }),
     ]);
     expect(summary.concerns.map((concern) => concern.kind)).toEqual(['personal-risk', 'habit']);
@@ -302,7 +303,7 @@ describe('buildReportSummary: medicine and confirm-first wording', () => {
     expect(concern.kind).toBe('confirm-first');
     expect(concern.what_to_do).toMatch(/doctor or a genetic counselor/);
     expect(concern.why).toMatch(/not a diagnosis/i);
-    expect(concern.applies_when).toMatch(/confirms it/);
+    expect(concern.applies_when).toBe('Needs a doctor or lab to confirm.');
     expect(concern.needs_clinician).toBe(true);
     expect(concern.ranking_reason).toMatch(/check first/);
   });
@@ -366,7 +367,7 @@ describe('buildReportSummary: cap and diversification', () => {
       finding('h1', { evidence_tiers: STRONG }),
       finding('h2', { evidence_tiers: STRONG }),
       finding('h3', { evidence_tiers: STRONG }),
-      finding('n1', { evidence_tiers: STRONG, topic_id: 'nutrients', effect_directions: ['trait'], direction_label: 'Reduced-function component' }),
+      finding('n1', { evidence_tiers: STRONG, topic_id: 'nutrients', effect_directions: ['risk'], direction_label: 'Reduced-function component' }),
     ]);
     expect(summary.concerns.map((concern) => concern.kind)).toEqual(['personal-risk', 'personal-risk', 'personal-risk', 'habit']);
   });
@@ -599,7 +600,7 @@ describe('buildReportSummary: narrative and reading level', () => {
       finding('r', { evidence_tiers: STRONG, topic_id: 'metabolic', condition_labels: ['Type 2 diabetes'], plain_title: 'Higher association in studies — Type 2 diabetes' }),
       medicine('m', { priority_group: 'clinical-medication:warfarin', plain_title: 'Warfarin dosing' }),
       medicine('s', { priority_group: 'clinical-medication:statin', plain_title: 'Statin muscle-pain marker' }),
-      finding('h', { topic_id: 'nutrients', effect_directions: ['trait'], direction_label: 'Reduced-function component' }),
+      finding('h', { topic_id: 'nutrients', effect_directions: ['risk'], direction_label: 'Reduced-function component' }),
     ],
     [
       theme('food:fiber', { guide: GUIDE, helps_with: GUIDE.helps_with, specificity: 'general' }),
@@ -683,11 +684,12 @@ describe('buildReportSummary: medicine detection', () => {
   }
 
   it('does not treat the gene-named fallback group or the safety reason as a medicine', () => {
-    expect(classifyFinding(ftoShaped())).toBe('confirm-first');
-    const [concern] = summarize([ftoShaped()]).concerns;
-    expect(concern.kind).toBe('confirm-first');
+    expect(classifyFinding(ftoShaped())).toBe('habit');
+    // The pack flags it "needs confirmation" but it is not a clinical result, so it is not a top concern.
+    expect(summarize([ftoShaped()]).concerns).toEqual([]);
+    const [concern] = summarize([ftoShaped({ clinical_confirmation_required: false, actionability_level: 'research_context', severity_class: 'moderate_risk' })]).concerns;
+    expect(concern.kind).toBe('habit');
     for (const text of [concern.what_to_do, concern.applies_when ?? '', concern.why]) expect(text).not.toMatch(/medicine/i);
-    expect(concern.what_to_do).toMatch(/genetic counselor/);
   });
 
   it('keeps a result titled only by a group label out of the concerns', () => {
@@ -792,9 +794,122 @@ describe('buildReportSummary: specific food picks need moderate evidence', () =>
   });
 });
 
+describe('buildReportSummary: trait-like confirmation flags are not concerns', () => {
+  // Shapes of four real results the packs flag "needs confirmation" that are not clinical concerns.
+  const flaggedBase: Partial<TopFinding> = {
+    clinical_confirmation_required: true,
+    actionability_level: 'clinical_confirmation',
+    priority_reason: 'Clinical review needed',
+    priority_urgency: 'clinical',
+    priority_tone: 'danger',
+    evidence_tiers: ['A_clinical_guideline'],
+  };
+  const bloodGroup = (id: string, title: string): TopFinding => finding(id, {
+    ...flaggedBase,
+    topic_id: 'blood_groups_transfusion',
+    topic_ids: ['blood_groups_transfusion'],
+    effect_directions: ['trait'],
+    interpretation_classes: ['trait_context'],
+    clinical_states: ['not_applicable'],
+    direction_label: 'Direction not established',
+    plain_title: title,
+  });
+  const duffy = (): TopFinding => bloodGroup('duffy', 'Duffy FY*A/FY*B coding difference');
+  const kidd = (): TopFinding => bloodGroup('kidd', 'Linked to a trait — Kidd antigen component');
+  const nicotine = (): TopFinding => finding('nicotine', {
+    ...flaggedBase,
+    topic_id: 'cancer_risk',
+    topic_ids: ['cancer_risk'],
+    evidence_tiers: MODERATE,
+    interpretation_classes: ['susceptibility_context'],
+    plain_title: 'Stronger nicotine dependence in studies',
+  });
+  const performance = (): TopFinding => finding('perf', {
+    ...flaggedBase,
+    topic_id: 'muscle_performance_recovery',
+    topic_ids: ['muscle_performance_recovery'],
+    effect_directions: ['trait'],
+    interpretation_classes: ['trait_context'],
+    direction_label: 'Trait-associated',
+    plain_title: 'Muscle and performance — no ability prediction',
+  });
+  const diabetes = (): TopFinding => finding('diabetes', {
+    topic_id: 'core',
+    topic_ids: ['core', 'metabolic'],
+    evidence_tiers: MODERATE,
+    interpretation_classes: ['susceptibility_context'],
+    plain_title: 'Higher diabetes odds in studies',
+    condition_labels: ['Type 2 diabetes'],
+  });
+
+  it('keeps the four trait-like flagged findings out and shows only the diabetes concern', () => {
+    const input = [duffy(), kidd(), nicotine(), performance(), diabetes()];
+    const summary = summarize(input);
+    expect(summary.concerns.map((concern) => concern.source_finding_ids)).toEqual([['diabetes']]);
+    expect(summary.concerns[0].headline).toBe('Higher diabetes odds in studies');
+    expect(summary.concerns[0].kind).toBe('personal-risk');
+    expect(summary.more_concerns_count).toBe(0);
+    expect(summarize(shuffled(input))).toEqual(summary);
+  });
+
+  it('excludes blood-group and trait-only results by field, even with strong evidence', () => {
+    expect(summarize([duffy(), kidd()]).concerns).toEqual([]);
+    // A blood-group topic is excluded even when the class says clinical.
+    const clinicalBlood = finding('x', {
+      ...flaggedBase,
+      topic_id: 'blood_groups_transfusion',
+      topic_ids: ['blood_groups_transfusion'],
+      interpretation_classes: ['clinically_actionable_variant'],
+      clinical_states: ['clinically_confirmed'],
+    });
+    expect(summarize([clinicalBlood]).concerns).toEqual([]);
+    // A trait-only finding with no risk direction is not a concern in any topic.
+    expect(summarize([finding('t', { effect_directions: ['trait'], interpretation_classes: ['trait_context'] })]).concerns).toEqual([]);
+    expect(summarize([finding('c', { effect_directions: ['context_dependent'] })]).concerns).toEqual([]);
+  });
+
+  it('shows a genuinely clinical result first, above a stated-risk personal risk', () => {
+    const carrier = confirmFirst('carrier', { interpretation_classes: ['carrier_possibility'], clinical_states: ['carrier_possibility'], topic_id: 'hematology', topic_ids: ['hematology'], evidence_tiers: STRONG });
+    const summary = summarize([diabetes(), nicotine(), carrier]);
+    expect(summary.concerns.map((concern) => concern.source_finding_ids)).toEqual([['carrier'], ['diabetes']]);
+    expect(summary.concerns.map((concern) => concern.kind)).toEqual(['confirm-first', 'personal-risk']);
+  });
+
+  it('keeps the clinician line and a short, condition-specific next step on a clinical result', () => {
+    const [named] = summarize([confirmFirst('c1', { condition_labels: ['Hereditary hemochromatosis'], topic_id: 'hematology', topic_ids: ['hematology'] })]).concerns;
+    expect(named.what_to_do).toBe('Ask your doctor or a genetic counselor about a confirming test for hereditary hemochromatosis.');
+    expect(named.applies_when).toBe('Needs a doctor or lab to confirm.');
+    expect(named.needs_clinician).toBe(true);
+    const [unnamed] = summarize([confirmFirst('c2')]).concerns;
+    expect(unnamed.what_to_do).toBe('Ask your doctor or a genetic counselor about a confirming test before you act on this.');
+  });
+
+  it('says honestly that few results stand out when fewer than three qualify', () => {
+    const summary = summarize([duffy(), kidd(), nicotine(), performance(), diabetes()]);
+    expect(summary.narrative[0]).toMatch(/^Only 1 result stands out in your DNA\./);
+    expect(summary.narrative[0]).toMatch(/Few results stand out, and the full report has more to review\./);
+    const two = summarize([diabetes(), finding('second', { topic_id: 'thyroid_autoimmune', evidence_tiers: MODERATE })]);
+    expect(two.narrative[0]).toMatch(/^Only 2 results stand out/);
+    const three = summarize(['a', 'b', 'c'].map((id, index) => finding(id, { topic_id: ['cardiovascular', 'metabolic', 'cancer_risk'][index] })));
+    expect(three.narrative[0]).not.toMatch(/Only|Few results/);
+  });
+
+  it('still switches the blood sugar and weight lens on from the diabetes concern', () => {
+    const themes = [
+      theme('food:fiber', { helps_with: ['blood-sugar', 'heart'] }),
+      theme('food:whole-grains', { helps_with: ['weight'] }),
+    ];
+    const summary = summarize([duffy(), kidd(), nicotine(), performance(), diabetes()], themes);
+    expect(summary.lenses.map((lens) => lens.lens_id)).toContain('blood-sugar-weight');
+    // A diabetes concern shaped without the metabolic topic still matches by its condition label.
+    const byLabel = summarize([finding('d2', { topic_id: 'core', topic_ids: ['core'], condition_labels: ['Type 2 diabetes'] })], themes);
+    expect(byLabel.lenses.map((lens) => lens.lens_id)).toContain('blood-sugar-weight');
+  });
+});
+
 describe('ranking rules text', () => {
   it('lists the policy in plain language', () => {
     expect(RANKING_RULES_PLAIN).toHaveLength(8);
-    expect(RANKING_RULES_PLAIN[1]).toMatch(/confirm-first, then personal-risk, then medicine, then habit/);
+    expect(RANKING_RULES_PLAIN[1]).toMatch(/confirm-first \(genuinely clinical only\), then personal-risk, then medicine, then habit/);
   });
 });

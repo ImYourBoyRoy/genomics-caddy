@@ -15,6 +15,11 @@ Rules for editing:
 - Order matters: when two concepts match at the same spot in a name, the earlier concept wins.
 - `plantFriendly` concepts also accept generic plant-food names (leafy greens, beans, vegetables) when
   those items share most of their markers with the concept's items.
+- `definingGenes` marks a concept as a single-topic, well-studied finding (lactose, caffeine, alcohol,
+  iron, folate and B12, omega-3, calcium and vitamin D, uric acid). A food theme is shown as "specific
+  to your DNA" only when its basis genes include one of them; see themeSpecificity in
+  recommendationThemes.ts. Every listed gene was checked against the marker packs. Presentation only.
+- Each food concept has an authored plain food guide in foodGuide.ts (foods, word meanings, cautions).
 - Data only. No imports, no genotype values.
 */
 
@@ -32,6 +37,11 @@ export interface ThemeConcept {
    * and another concept, the nutrient wins ("Fish, eggs, dairy, or other B12-rich foods" is a B12 idea).
    */
   nutrient?: boolean;
+  /**
+   * Genes whose result is a named, well-studied finding for exactly this topic. Absent for broad habits
+   * (fiber, protein, olive oil and nuts, sugary drinks, refined carbs), which stay "general".
+   */
+  definingGenes?: string[];
 }
 
 export const FOOD_DO_CONCEPTS: ThemeConcept[] = [
@@ -39,17 +49,19 @@ export const FOOD_DO_CONCEPTS: ThemeConcept[] = [
     id: 'bone-foods',
     headline: 'Get calcium and vitamin D from food',
     summary: 'Calcium and vitamin D foods came up for several of your results; food comes first, so ask a clinician before taking extra pills.',
-    patterns: [/calcium/, /vitamin[- ]?d\b/, /uv-irradiated/],
+    patterns: [/calcium/, /vitamin[- ]?d\b/, /uv-irradiated/, /egg yolk/],
     plantFriendly: true,
     nutrient: true,
+    definingGenes: ['VDR', 'GC', 'CYP2R1', 'DHCR7', 'CYP24A1', 'CASR'],
   },
   {
     id: 'b-vitamin-foods',
     headline: 'Eat foods rich in folate and B12',
     summary: 'Foods rich in folate or B12 came up for your results; pick the ones that fit how you eat.',
-    patterns: [/folate/, /\bb-?12\b/, /vitamin b\b/],
+    patterns: [/folate/, /\bb-?12\b/, /vitamin b\b/, /nutritional yeast/, /fortified plant milk/],
     plantFriendly: true,
     nutrient: true,
+    definingGenes: ['MTHFR', 'CUBN', 'FUT2', 'TCN2'],
   },
   {
     id: 'iron-foods',
@@ -57,12 +69,14 @@ export const FOOD_DO_CONCEPTS: ThemeConcept[] = [
     summary: 'Iron needs differ a lot between people, and a blood test shows whether you need more.',
     patterns: [/iron-rich/, /plant-based iron/, /vitamin-c-rich/],
     nutrient: true,
+    definingGenes: ['HFE', 'TF', 'TMPRSS6'],
   },
   {
     id: 'fish-and-omega-3',
     headline: 'Eat fish or other omega-3 foods',
     summary: 'Fish and other omega-3 foods came up for several of your results; choose ones that fit your diet.',
     patterns: [/fish/, /seafood/, /omega-?3/, /dha/, /\bepa\b/, /salmon/, /sardine/],
+    definingGenes: ['FADS1', 'FADS2'],
   },
   {
     id: 'protein-foods',
@@ -95,12 +109,14 @@ export const FOOD_DO_CONCEPTS: ThemeConcept[] = [
     headline: 'Pick water or alcohol-free drinks',
     summary: 'Plain drinks came up for your results as a simple, low-risk swap.',
     patterns: [/^water$/, /alcohol-free/],
+    definingGenes: ['ADH1B', 'ALDH2'],
   },
   {
     id: 'dairy-and-lactose',
     headline: 'Choose dairy or dairy swaps that suit you',
     summary: 'Dairy or dairy swaps came up for your results; pick the options that feel good to you.',
     patterns: [/dairy/, /cheese/, /yogurt/, /kefir/, /lactose/, /\bmilk\b/],
+    definingGenes: ['LCT', 'MCM6'],
   },
 ];
 
@@ -110,12 +126,14 @@ export const FOOD_LIMIT_CONCEPTS: ThemeConcept[] = [
     headline: 'Cut back on alcohol',
     summary: 'Alcohol came up for several of your results; less is a simple, low-risk choice.',
     patterns: [/alcohol/, /\bbeer\b/, /\bwine\b/],
+    definingGenes: ['ALDH2', 'ADH1B'],
   },
   {
     id: 'caffeine',
     headline: 'Go easy on caffeine',
     summary: 'Caffeine came up for your results; keep it earlier in the day and lower if it makes you jittery or hurts your sleep.',
     patterns: [/caffeine/, /energy drink/],
+    definingGenes: ['CYP1A2', 'ADORA2A'],
   },
   {
     id: 'refined-carbs-and-sugar',
@@ -128,6 +146,7 @@ export const FOOD_LIMIT_CONCEPTS: ThemeConcept[] = [
     headline: 'Go easy on high-purine foods',
     summary: 'Organ meats and shellfish are high in purines; ask a clinician whether this matters for you.',
     patterns: [/purine/, /organ meat/],
+    definingGenes: ['ABCG2', 'SLC2A9'],
   },
   {
     id: 'processed-and-red-meat',
@@ -146,12 +165,14 @@ export const FOOD_LIMIT_CONCEPTS: ThemeConcept[] = [
     headline: 'Go easy on iron-fortified foods',
     summary: 'Extra iron is not right for everyone, so check your iron blood tests first.',
     patterns: [/iron-fortified/, /iron fortified/],
+    definingGenes: ['HFE'],
   },
   {
     id: 'dairy-and-lactose',
     headline: 'Go easy on dairy that bothers you',
     summary: 'Dairy came up for your results; cut back on the kinds that give you symptoms.',
     patterns: [/\bmilk\b/, /dairy/, /cheese/, /ice cream/, /lactose/],
+    definingGenes: ['LCT', 'MCM6'],
   },
 ];
 

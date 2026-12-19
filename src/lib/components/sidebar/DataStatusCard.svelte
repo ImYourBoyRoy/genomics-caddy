@@ -27,7 +27,7 @@
     /** Re-check the reference databases (and the genome map). */
     onCheckDatabases: () => void | Promise<unknown>;
     onOpenSettings: (section: 'general' | 'data' | 'packs') => void;
-    /** Automatic upkeep is on, so an unreachable source is retried without being asked. */
+    /** True only in the 'Update automatically' mode. Manual and 'Tell me' never download by themselves, so this stays false. */
     autoMaintain?: boolean;
   }
 

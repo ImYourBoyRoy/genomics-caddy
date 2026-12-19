@@ -165,6 +165,13 @@
   font-weight: 700;
 }
 
+.settings-section-note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
 .settings-row {
   display: flex;
   flex-wrap: wrap;

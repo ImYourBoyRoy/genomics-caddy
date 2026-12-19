@@ -29,6 +29,7 @@
   import AppShell from "#lib/components/layout/AppShell.svelte";
   import Sidebar from "#lib/components/sidebar/Sidebar.svelte";
   import EmptyState from "#lib/components/common/EmptyState.svelte";
+  import { getOfflineStorageReport, summarizeStorage, type StorageSummary } from "#lib/api/offlineStorage.js";
   import CatalogStatusStrip from "#lib/components/common/CatalogStatusStrip.svelte";
   import { IDLE_ACTIVITY, type ReferenceActivity } from "#lib/components/sidebar/referenceActivity.js";
   import ImportWorkspaceState from "#lib/components/common/ImportWorkspaceState.svelte";
@@ -361,6 +362,22 @@ function selectTab(tab: string) {
   let highlightRsid = $state("");
   let mapFocusRsid = $state("");
   let activeSampleId = $state<number | null>(null);
+  // --- storageSummary (settings/storage session): free vs needed space for the welcome screen ---
+  let storageSummary = $state<StorageSummary | null>(null);
+  let storageSummaryRequest = 0;
+  async function refreshStorageSummary(): Promise<void> {
+    const request = ++storageSummaryRequest;
+    const summary = summarizeStorage(await getOfflineStorageReport());
+    if (request === storageSummaryRequest) storageSummary = summary; // null when the command is unavailable: no banner
+  }
+  // Refresh when the welcome screen shows, after a run ends (sync flag falls), and when its status changes.
+  $effect(() => {
+    void isResourceSyncing;
+    void offlineStatusForWelcome;
+    if (runtimeAvailable && !isBootstrapping && selectedSample === null) void refreshStorageSummary();
+  });
+  // --- end storageSummary ---
+
   let offlineStatusForWelcome = $state<import("#lib/types/research.js").OfflineUpdateCheck | null>(null);
   let offlineStatusFreshForWelcome = $state(false);
   let referenceCatalogSetup = $derived.by(() => {
@@ -1037,6 +1054,7 @@ function selectTab(tab: string) {
             {appPaths}
             offlineStatus={offlineStatusForWelcome}
             offlineStatusFresh={offlineStatusFreshForWelcome}
+            {storageSummary}
             {isChainDownloaded}
             {runtimeAvailable}
             onImportGenome={handleWelcomeImport}

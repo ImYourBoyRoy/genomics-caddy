@@ -1,0 +1,107 @@
+// ./src/lib/utils/reportSummary.types.ts
+/*
+Module Docstring:
+Contract for "Your summary": the ranked, plain-language answer to "what matters most in my results,
+what should I eat, and what should I go easy on".
+
+Problem this solves: the Report lists hundreds of signals (a few higher-priority, many context) and a
+reader has to decide for themselves which ones matter. Nothing ranks them or says who each one applies
+to. People then export the data to a chatbot to get a ranked story, which has no evidence gating.
+
+Design rules (AGENTS.md applies in full):
+- Deterministic. The ranking is computed from existing evidence tiers, confirmation flags and priority
+  groups with fixed, documented rules. No AI model decides rank. The same report always gives the same
+  summary, and `ranking_reason` says why each concern sits where it does.
+- It re-presents existing findings. It never changes scoring, tiers, confirmation flags or promotion
+  gates, never invents a finding, and every concern links back to its DNA rows (`basis_marker_link_ids`).
+- Honest. Confidence labels come from the existing evidence level. A medicine marker is shown as
+  "only matters if you take this medicine", not as a personal risk. Nothing is a diagnosis. Anything that
+  needs confirmation stays marked "confirm first".
+- Plain. Grade 5 to 8 reading level, action first, technical terms kept as support.
+- No genotype values in any field.
+
+Types only. No runtime code.
+*/
+
+import type { FoodBenefitArea } from './foodGuide.types';
+
+export type SummaryConfidence = 'strong' | 'moderate' | 'early';
+
+/**
+ * What kind of thing the concern is. This drives the default rank order (see reportSummary.ts):
+ * confirm-first > personal-risk > medicine > habit.
+ */
+export type SummaryConcernKind = 'confirm-first' | 'personal-risk' | 'medicine' | 'habit';
+
+export interface SummaryConcern {
+  /** 1-based position in the ranked list. */
+  rank: number;
+  /** Stable id, for keys and tests. Example: `concern:cardio-lipid`. */
+  concern_id: string;
+  kind: SummaryConcernKind;
+  /** Plain headline, action or fact first, at most about 90 characters. */
+  headline: string;
+  /** One or two plain sentences on why this is in the list. */
+  why: string;
+  /** One plain sentence: the next step. */
+  what_to_do: string;
+  /** Who it applies to. Example: "Only matters if you take or are offered a statin." Absent when it applies to everyone. */
+  applies_when?: string;
+  confidence: SummaryConfidence;
+  /** The existing evidence wording for the strongest source (for example "Moderate evidence"). */
+  evidence_label: string;
+  needs_clinician: boolean;
+  basis_marker_count: number;
+  basis_genes: string[];
+  /** Report link ids so "View DNA basis" jumps to the rows. */
+  basis_marker_link_ids: string[];
+  /** ids of the existing findings (actionabilityEngine topFindings / finding ids) this concern re-presents. */
+  source_finding_ids: string[];
+  /** One short audit line: the rule that placed it here. Example: "Medicine marker; ranked below personal risks." */
+  ranking_reason: string;
+}
+
+/** One line in the "eat" or "limit" list of the summary. Built from a RecommendationTheme. */
+export interface SummaryFoodPick {
+  theme_id: string;
+  polarity: 'eat' | 'limit';
+  /** Plain name, action first. Example: "Eat more leafy greens and other vegetables". */
+  name: string;
+  /** Everyday foods the reader can picture, at most 6, concrete (from the theme's guide, else its examples). */
+  foods: string[];
+  /** One plain sentence. */
+  one_line: string;
+  specificity: 'specific' | 'general';
+  confidence: SummaryConfidence;
+  /** Mainstream nutrition benefit areas ("General nutrition", never a DNA prediction). */
+  helps_with: FoodBenefitArea[];
+  basis_marker_link_ids: string[];
+}
+
+/**
+ * A lens groups food picks for a reader goal. The first lens is blood sugar and weight: people with
+ * diabetes, high blood sugar or weight concerns benefit from many of the same habits, so the summary
+ * says so plainly (as general nutrition) and points to those picks.
+ */
+export interface SummaryLens {
+  lens_id: 'blood-sugar-weight' | 'heart' | 'bones-and-muscle';
+  label: string;
+  /** One plain sentence on why the lens is shown for this report. */
+  blurb: string;
+  theme_ids: string[];
+}
+
+export interface ReportSummary {
+  /** Ranked concerns, at most 5, most important first. */
+  concerns: SummaryConcern[];
+  /** How many more concerns exist beyond the five shown (the rest stay in the Report). */
+  more_concerns_count: number;
+  /** Food picks, strongest and most specific first. At most 6 eat and 5 limit. */
+  eat: SummaryFoodPick[];
+  limit: SummaryFoodPick[];
+  lenses: SummaryLens[];
+  /** The ranked story: 3 to 5 short plain paragraphs from fixed templates over the ranked findings. */
+  narrative: string[];
+  /** Fixed honesty line: not a diagnosis, what to do with it. */
+  disclaimer: string;
+}

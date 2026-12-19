@@ -85,7 +85,8 @@
   let maxTokens = $state(2048);
   let extendedThinking = $state(false);
   let showSettingsDrawer = $state(false);
-  let showHistorySidebar = $state(true);
+  // The history rail starts collapsed in a narrow window so the chat column keeps its room.
+  let showHistorySidebar = $state(typeof window === "undefined" || window.innerWidth >= 1100);
 
   let showThinkingProcess = $state(true);
   let autoCollapseThinking = $state(true);
@@ -104,7 +105,7 @@
     else if (onlyActiveFindings && contextMode === "full_selected") contextMode = "selected_pack_active";
   });
 
-  let isScanning = $state(false);
+  let isScanning = $state(true);
   let isChatting = $state(false);
   let isLoadingSession = $state(false);
   let scanError = $state("");
@@ -516,6 +517,9 @@
       ollamaUrl={ollamaUrl}
       {chatProvider}
       contextBudgetNotice={contextBudgetNotice || (liveBudgetReport ? formatBudgetNotice(liveBudgetReport) : "")}
+      modelsLoading={isScanning}
+      modelError={scanError}
+      onRetryModels={scanModels}
       vectorHits={lastVectorHits}
       vectorEvidenceCards={lastVectorEvidenceCards}
       vectorIndexBrief={lastVectorIndexBrief}

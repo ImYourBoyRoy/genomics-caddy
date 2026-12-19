@@ -2,21 +2,25 @@
 <script lang="ts">
   /*
   Purpose: "Your summary", the section at the top of the Report: a plain story of what stands out, the
-  ranked concerns as numbered cards, what to eat and what to go easy on, goal callouts (lenses), and a
-  fixed disclaimer.
+  ranked concerns as numbered cards (with one calm "review with your doctor" line), a short "Before you take a
+  medicine" block, what to eat and what to go easy on, goal callouts (lenses), and a fixed disclaimer.
   Inputs: summary (ReportSummary), onJumpToMarker(linkIds), onOpenFullReport(chapterId), headingLevel.
   Outputs: A labelled section. Renders an empty state in place of the ranked list when there are no
   concerns. Nothing is dropped: the note under the list says how many more results stay in the report
   and a button opens them.
   Notes: Plain props only, no store access, no genotype values. The ranking and every sentence are made
-  upstream (reportSummary.ts); this component only lays them out. Not wired into the Report yet.
+  upstream (reportSummary.ts); this component only lays them out. Medicine notes are optional (absent or empty
+  hides the block) and never carry a rank number. Collapsed parts stay in the page with the hidden attribute and
+  report-summary-print.css opens them for a paper copy.
   */
   import '#lib/styles/components/report-summary.css';
   import '#lib/styles/components/report-summary-lists.css';
+  import '#lib/styles/components/report-summary-print.css';
   import type { ReportSummary, SummaryLens } from '../../utils/reportSummary.types';
   import SummaryConcernCard from './SummaryConcernCard.svelte';
   import SummaryFoodLists from './SummaryFoodLists.svelte';
-  import { pluralize } from './summaryLabels';
+  import SummaryMedicineNotes from './SummaryMedicineNotes.svelte';
+  import { pluralize, REVIEW_ALL_NOTE } from './summaryLabels';
 
   interface Props {
     summary: ReportSummary;
@@ -49,6 +53,7 @@
   let concernsId = $derived(`${uid}-concerns`);
 
   let hasConcerns = $derived(summary.concerns.length > 0);
+  let medicineNotes = $derived(summary.medicine_notes ?? []);
   let hasFood = $derived(summary.eat.length > 0 || summary.limit.length > 0);
   let moreCount = $derived(Math.max(0, summary.more_concerns_count));
   let picksById = $derived(new Map([...summary.eat, ...summary.limit].map((pick) => [pick.theme_id, pick])));
@@ -88,6 +93,7 @@
       <svelte:element this={`h${sectionLevel}`} id={concernsId} class="summary-section-title">
         What matters most
       </svelte:element>
+      <p class="summary-review-note" role="note">{REVIEW_ALL_NOTE}</p>
       <ol class="summary-concerns">
         {#each summary.concerns as concern (concern.concern_id)}
           <li class="summary-concern-item">
@@ -120,6 +126,8 @@
       {/if}
     </div>
   {/if}
+
+  <SummaryMedicineNotes notes={medicineNotes} headingLevel={sectionLevel} {onJumpToMarker} />
 
   {#if hasFood}
     <SummaryFoodLists eat={summary.eat} limit={summary.limit} headingLevel={sectionLevel} {onJumpToMarker} />

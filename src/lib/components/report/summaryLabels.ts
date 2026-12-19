@@ -8,7 +8,7 @@ depends on color or on the marks alone (a11y rule in AGENTS.md).
 */
 
 import type { FoodBenefitArea } from '../../utils/foodGuide.types';
-import type { SummaryConcernKind, SummaryConfidence } from '../../utils/reportSummary.types';
+import type { SummaryConcern, SummaryConcernKind, SummaryConfidence } from '../../utils/reportSummary.types';
 
 export const CONFIDENCE_LABELS: Record<SummaryConfidence, string> = {
   strong: 'Strong evidence',
@@ -29,6 +29,24 @@ export const KIND_LABELS: Record<SummaryConcernKind, string> = {
   medicine: 'Medicine-related',
   habit: 'Everyday habit',
 };
+
+/**
+ * How big the effect is in the studies behind a result (the pack's own severity class), as plain TEXT. It is
+ * never a chance of getting anything and never color only. The engine may leave it out: use signalLabel().
+ */
+export const SIGNAL_LABELS: Record<NonNullable<SummaryConcern['signal_size']>, string> = {
+  larger: 'Larger signal in studies',
+  moderate: 'Moderate signal',
+  smaller: 'Smaller signal',
+};
+
+/** The label for a concern's signal size, or null when the engine did not send one (older callers, fixtures). */
+export function signalLabel(size: SummaryConcern['signal_size']): string | null {
+  return size && size in SIGNAL_LABELS ? SIGNAL_LABELS[size] : null;
+}
+
+/** The one calm line shown above the ranked list. Every concern is a tendency to review, not a certainty. */
+export const REVIEW_ALL_NOTE = 'These are probable tendencies, not certainties. Review all of them with your doctor.';
 
 export const BENEFIT_LABELS: Record<FoodBenefitArea, string> = {
   'blood-sugar': 'blood sugar',

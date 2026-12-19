@@ -4,19 +4,35 @@ import {
   EMPTY_SUMMARY,
   FULL_SUMMARY,
   GENERAL_ONLY_SUMMARY,
+  LEGACY_SUMMARY,
   OVERFLOW_SUMMARY,
 } from '../../dev/summaryPreviewFixtures';
-import { benefitText, CONFIDENCE_LABELS, CONFIDENCE_MARKS, KIND_LABELS, pluralize } from './summaryLabels';
+import {
+  benefitText,
+  CONFIDENCE_LABELS,
+  CONFIDENCE_MARKS,
+  KIND_LABELS,
+  pluralize,
+  REVIEW_ALL_NOTE,
+  SIGNAL_LABELS,
+  signalLabel,
+} from './summaryLabels';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const summary = read('./ReportSummary.svelte');
 const concern = read('./SummaryConcernCard.svelte');
 const foods = read('./SummaryFoodLists.svelte');
+const medicine = read('./SummaryMedicineNotes.svelte');
 const mainCss = read('../../styles/components/report-summary.css');
 const listsCss = read('../../styles/components/report-summary-lists.css');
 const css = `${mainCss}\n${listsCss}`;
 const preview = read('../../../routes/__summary-preview/+page.svelte');
-const components = { ReportSummary: summary, SummaryConcernCard: concern, SummaryFoodLists: foods };
+const components = {
+  ReportSummary: summary,
+  SummaryConcernCard: concern,
+  SummaryFoodLists: foods,
+  SummaryMedicineNotes: medicine,
+};
 
 function rule(selector: string): string {
   const start = css.indexOf(`\n${selector} {`);
@@ -45,6 +61,7 @@ describe('summary components: shape', () => {
       'Your summary',
       'summary-narrative',
       'What matters most',
+      '<SummaryMedicineNotes',
       '<SummaryFoodLists',
       'summary-lens',
       'summary-disclaimer',
@@ -89,11 +106,12 @@ describe('SummaryConcernCard', () => {
   it('collapses the ranking reason behind an accessible disclosure and shows genes once', () => {
     expect(concern).toContain('let open = $state(false);');
     expect(concern).toContain('aria-expanded={open}');
-    expect(concern).toContain('aria-controls={open ? whyId : undefined}');
+    expect(concern).toContain('aria-controls={whyId}');
+    expect(concern).toContain('<div class="summary-detail" id={whyId} hidden={!open}>');
     expect(concern).toContain('{concern.ranking_reason}');
     expect(concern).toContain('concern.basis_genes.join(');
     expect(concern.match(/basis_genes\.join/g)).toHaveLength(1);
-    expect(concern).toContain('{#if open}');
+    expect(concern).not.toContain('{#if open}');
   });
 
   it('jumps to all of the concern link ids', () => {
@@ -110,7 +128,10 @@ describe('SummaryFoodLists', () => {
     expect(foods).toContain('({ eat: false, limit: false })');
     expect(foods).toContain('aria-expanded={generalOpen[list.key]}');
     expect(foods).toContain('({general.length})');
-    expect(foods).toContain('{#if generalOpen[list.key]}');
+    // The general tier stays in the page (hidden while closed) so aria-controls is valid and print can show it.
+    expect(foods).toContain('hidden={!generalOpen[list.key]}');
+    expect(foods).toContain('aria-controls="{baseId}-general"');
+    expect(foods).not.toContain('{#if generalOpen[list.key]}');
   });
 
   it('shows name, concrete food chips, one line, confidence text, general nutrition and the DNA basis button', () => {
@@ -126,17 +147,45 @@ describe('SummaryFoodLists', () => {
 });
 
 describe('summary tiers and notes', () => {
-  it('shows the doctor notice only when the engine says needs_clinician, and never for medicine ones (they say it in applies-to)', () => {
-    expect(concern).toContain("let showClinicianNote = $derived(concern.needs_clinician && concern.kind !== 'medicine');");
+  it('shows the stronger doctor notice by kind (confirm-first and medicine), never by needs_clinician', () => {
+    // The engine sets needs_clinician on every concern, so only the kind can tell the cards apart.
+    expect(concern).toContain("let showClinicianNote = $derived(concern.kind === 'confirm-first' || concern.kind === 'medicine');");
     expect(concern).toContain('{#if showClinicianNote}');
     expect(concern).not.toContain('{#if concern.needs_clinician}');
-    // The medicine concern still says it twice, in the Applies to chip and the what-to-do line.
-    expect(concern).toContain('{#if concern.applies_when}');
-    const medicine = FULL_SUMMARY.concerns.find((item) => item.kind === 'medicine');
-    expect(medicine?.needs_clinician).toBe(true);
-    expect(medicine?.applies_when).toBeTruthy();
-    const confirm = FULL_SUMMARY.concerns.find((item) => item.kind === 'confirm-first');
-    expect(confirm?.needs_clinician).toBe(true);
+    expect(concern).not.toMatch(/showClinicianNote = \$derived\([^)]*needs_clinician/);
+    expect(concern).toContain('Do not start, stop or change a medicine because of this alone.');
+    expect(concern).toContain('A lab test should confirm this before you act on it.');
+    for (const item of [...FULL_SUMMARY.concerns, ...(FULL_SUMMARY.medicine_notes ?? [])]) {
+      expect(item.needs_clinician, item.concern_id).toBe(true);
+    }
+    expect(FULL_SUMMARY.concerns.some((item) => item.kind === 'confirm-first')).toBe(true);
+  });
+
+  it('says once, in one calm line above the ranked list, that every result is a tendency to review', () => {
+    expect(REVIEW_ALL_NOTE).toBe('These are probable tendencies, not certainties. Review all of them with your doctor.');
+    expect(summary).toContain('<p class="summary-review-note" role="note">{REVIEW_ALL_NOTE}</p>');
+    const listStart = summary.indexOf('<ol class="summary-concerns">');
+    expect(summary.indexOf('summary-review-note')).toBeGreaterThan(summary.indexOf('What matters most'));
+    expect(summary.indexOf('summary-review-note')).toBeLessThan(listStart);
+    // One line for the whole list, not one per card.
+    expect(concern).not.toContain(REVIEW_ALL_NOTE);
+    expect(summary.match(/REVIEW_ALL_NOTE/g)).toHaveLength(2);
+  });
+
+  it('shows the signal size as plain text and tolerates it being absent', () => {
+    expect(SIGNAL_LABELS).toEqual({
+      larger: 'Larger signal in studies',
+      moderate: 'Moderate signal',
+      smaller: 'Smaller signal',
+    });
+    expect(signalLabel('larger')).toBe('Larger signal in studies');
+    expect(signalLabel(undefined)).toBeNull();
+    expect(signalLabel('huge' as never)).toBeNull();
+    expect(concern).toContain('let signal = $derived(signalLabel(concern.signal_size));');
+    expect(concern).toContain('{#if signal}');
+    expect(concern).toContain('<span class="summary-signal" data-signal={concern.signal_size}>{signal}</span>');
+    // Never color only: the label is words, and the rule sets no color per size.
+    expect(css).not.toMatch(/\.summary-signal\[data-signal/);
   });
 
   it('shows one tier label per list: no tier heading and no per-row tag when every pick is general', () => {
@@ -178,6 +227,8 @@ describe('accessibility', () => {
     // The only other buttons are plain actions (View DNA basis, See all), never toggles.
     expect(foods.match(/<button\b/g)).toHaveLength(2);
     expect(concern.match(/<button\b/g)).toHaveLength(2);
+    expect(medicine.match(/<button\b/g)).toHaveLength(1);
+    expect(medicine.match(/aria-expanded=/g)).toBeNull();
   });
 
   it('never skips a heading level: section +1, card +2, tier +1, row +2', () => {
@@ -188,6 +239,8 @@ describe('accessibility', () => {
     expect(foods).toContain('Math.min(headingLevel + 1, 6)');
     expect(foods).toContain('Math.min(headingLevel + 2, 6)');
     expect(concern).toContain('<svelte:element this={`h${headingLevel}`}');
+    expect(medicine).toContain('Math.min(headingLevel + 1, 6)');
+    expect(summary).toContain('<SummaryMedicineNotes notes={medicineNotes} headingLevel={sectionLevel}');
     // The disclosure button sits inside a tier heading, so the heading tree stays intact when it is closed.
     expect(foods).toMatch(/<svelte:element this=\{`h\$\{tierLevel\}`\}[^>]*summary-tier-toggle-title">\s*<button/);
   });
@@ -226,11 +279,13 @@ describe('accessibility', () => {
 });
 
 describe('report-summary.css', () => {
-  it('is token-only and within the 500-line budget', () => {
-    expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
-    expect(css).not.toMatch(/\brgba?\(/i);
-    expect(mainCss.split('\n').length).toBeLessThanOrEqual(500);
-    expect(listsCss.split('\n').length).toBeLessThanOrEqual(500);
+  it('is token-only (no hex, rgb or hsl, print sheet included) and within the 500-line budget', () => {
+    const printCss = read('../../styles/components/report-summary-print.css');
+    for (const sheet of [mainCss, listsCss, printCss]) {
+      expect(sheet).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+      expect(sheet).not.toMatch(/\b(?:rgba?|hsla?)\(/i);
+      expect(sheet.split('\n').length).toBeLessThanOrEqual(500);
+    }
   });
 
   it('lets every flex or grid child shrink and wraps long text (no overflow at 640px or 1865px)', () => {
@@ -254,6 +309,9 @@ describe('report-summary.css', () => {
       '.summary-lens',
       '.summary-lens-picks',
       '.summary-detail',
+      '.summary-medicine',
+      '.summary-medicine-list',
+      '.summary-medicine-row',
     ]) {
       expect(rule(selector), selector).toContain('min-width: 0;');
     }
@@ -269,6 +327,10 @@ describe('report-summary.css', () => {
       '.summary-disclaimer',
       '.summary-lens-title',
       '.summary-lens-pick',
+      '.summary-medicine-headline',
+      '.summary-medicine-applies',
+      '.summary-review-note',
+      '.summary-signal',
     ]) {
       expect(rule(selector), selector).toContain('overflow-wrap: anywhere;');
     }
@@ -279,7 +341,7 @@ describe('report-summary.css', () => {
   });
 
   it('keeps reading lines near 70 characters', () => {
-    for (const selector of ['.summary-concern-why,\n.summary-food-line', '.summary-disclaimer', '.summary-lens-title']) {
+    for (const selector of ['.summary-concern-why,\n.summary-food-line', '.summary-disclaimer', '.summary-lens-title', '.summary-review-note']) {
       expect(rule(selector), selector).toContain('max-width: 70ch;');
     }
   });
@@ -310,11 +372,11 @@ describe('report-summary.css', () => {
 });
 
 describe('summary preview fixtures and route', () => {
-  const all = [FULL_SUMMARY, EMPTY_SUMMARY, GENERAL_ONLY_SUMMARY, OVERFLOW_SUMMARY];
+  const all = [FULL_SUMMARY, EMPTY_SUMMARY, GENERAL_ONLY_SUMMARY, OVERFLOW_SUMMARY, LEGACY_SUMMARY];
 
   it('keeps the dev route gated to the Vite dev server and offers every state', () => {
     expect(preview).toContain('import.meta.env.DEV');
-    for (const name of ['FULL_SUMMARY', 'EMPTY_SUMMARY', 'GENERAL_ONLY_SUMMARY', 'OVERFLOW_SUMMARY', 'GUIDED_FOOD_THEMES', 'OVERFLOW_GUIDED_THEME']) {
+    for (const name of ['FULL_SUMMARY', 'EMPTY_SUMMARY', 'GENERAL_ONLY_SUMMARY', 'OVERFLOW_SUMMARY', 'LEGACY_SUMMARY', 'GUIDED_FOOD_THEMES', 'OVERFLOW_GUIDED_THEME']) {
       expect(preview, name).toContain(name);
     }
     expect(preview).toContain("'1865px'");
@@ -336,11 +398,18 @@ describe('summary preview fixtures and route', () => {
     expect(EMPTY_SUMMARY.concerns).toHaveLength(0);
   });
 
-  it('covers a medicine concern, a confirm-first concern, both specificity tiers and a lens', () => {
+  it('covers a medicine list, a confirm-first concern, both specificity tiers and a lens', () => {
     const kinds = new Set(FULL_SUMMARY.concerns.map((item) => item.kind));
-    expect(kinds.has('medicine')).toBe(true);
     expect(kinds.has('confirm-first')).toBe(true);
-    expect(FULL_SUMMARY.concerns.find((item) => item.kind === 'medicine')?.applies_when).toBeTruthy();
+    // Medicine results are kept apart from the ranked five and never fill a ranked slot.
+    expect(kinds.has('medicine')).toBe(false);
+    const notes = FULL_SUMMARY.medicine_notes ?? [];
+    expect(notes.length).toBeGreaterThan(0);
+    expect(notes.length).toBeLessThanOrEqual(3);
+    for (const note of notes) {
+      expect(note.kind).toBe('medicine');
+      expect(note.applies_when, note.concern_id).toMatch(/^Only matters if you take or are offered /);
+    }
     expect(FULL_SUMMARY.concerns.find((item) => item.kind === 'confirm-first')?.needs_clinician).toBe(true);
     const tiers = new Set([...FULL_SUMMARY.eat, ...FULL_SUMMARY.limit].map((pick) => pick.specificity));
     expect(tiers).toEqual(new Set(['specific', 'general']));
@@ -348,6 +417,13 @@ describe('summary preview fixtures and route', () => {
     const pickIds = new Set([...FULL_SUMMARY.eat, ...FULL_SUMMARY.limit].map((pick) => pick.theme_id));
     for (const id of FULL_SUMMARY.lenses[0].theme_ids) expect(pickIds.has(id), id).toBe(true);
     expect(GENERAL_ONLY_SUMMARY.eat.every((pick) => pick.specificity === 'general')).toBe(true);
+  });
+
+  it('offers an older summary with no signal size and no medicine key, and an empty list that hides the block', () => {
+    expect('medicine_notes' in LEGACY_SUMMARY).toBe(false);
+    expect(LEGACY_SUMMARY.concerns.every((item) => item.signal_size === undefined)).toBe(true);
+    expect(EMPTY_SUMMARY.medicine_notes).toEqual([]);
+    expect(summary).toContain('summary.medicine_notes ?? []');
   });
 
   it('holds no genotype values and no cure or prevention claims', () => {

@@ -34,7 +34,8 @@
   let whyId = $derived(`${uid}-why`);
   let canJump = $derived(!!onJumpToMarker && concern.basis_marker_link_ids.length > 0);
   // A medicine concern already says "Only matters if you take..." in its Applies to chip and in what to do, so the
-  // amber notice would only repeat it. Confirm-first and personal-risk concerns keep it.
+  // amber notice would only repeat it. The engine sets needs_clinician only for confirm-first and medicine, so
+  // personal-risk and habit cards never show it.
   let showClinicianNote = $derived(concern.needs_clinician && concern.kind !== 'medicine');
   let markerWord = $derived(pluralize(concern.basis_marker_count, 'marker', 'markers'));
 </script>

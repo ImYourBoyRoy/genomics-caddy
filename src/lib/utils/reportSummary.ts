@@ -411,9 +411,28 @@ function rankingReason(candidate: Candidate, relaxed: boolean): string {
   return relaxed ? `${base[candidate.kind]} Kept past the two-per-area limit because nothing comparable was left.` : base[candidate.kind];
 }
 
+/** 'higher' or 'lower' when the direction label is an outcome association, else null. */
+function outcomeDirection(finding: TopFinding): 'higher' | 'lower' | null {
+  const label = String(finding.direction_label ?? '').trim().toLowerCase();
+  return label.startsWith('higher outcome') ? 'higher' : label.startsWith('lower outcome') ? 'lower' : null;
+}
+
+/**
+ * The plain sentence for the direction. With a named condition it says what the card is about
+ * ("Studies link this to higher odds of <condition>."); without one the existing generic sentence is kept.
+ */
+function directionSentence(finding: TopFinding): string {
+  const condition = plainConditionName(finding.condition_labels);
+  const direction = outcomeDirection(finding);
+  if (condition && direction) {
+    return `Studies link this to ${direction} odds of ${condition}. It shifts the odds; it does not decide the outcome.`;
+  }
+  return plainDirectionSentence(finding.direction_label ?? '', condition) ?? '';
+}
+
 function whyFor(candidate: Candidate, copy: FindingPlainCopy | undefined): string {
   const lead = candidate.lead;
-  const direction = cleanText(plainDirectionSentence(lead.direction_label ?? '', plainConditionName(lead.condition_labels)));
+  const direction = cleanText(directionSentence(lead));
   const reused = direction || firstSentences(cleanText(copy?.why_it_matters), 2);
   const template = KIND_COPY[candidate.kind].why;
   let why: string;
@@ -436,10 +455,50 @@ function whatToDoFor(candidate: Candidate, copy: FindingPlainCopy | undefined): 
   return first && isEasyToRead(first) ? first : template;
 }
 
+/** Words that, alone, say which way a result points but not what it is about. */
+const DIRECTION_ONLY_WORDS: ReadonlySet<string> = new Set([
+  'higher', 'lower', 'increased', 'reduced', 'raised', 'stronger', 'weaker', 'outcome', 'association', 'odds',
+  'likelihood', 'risk', 'tendency', 'signal', 'in', 'studies', 'of', 'the', 'a', 'and', 'result', '—', '-',
+]);
+
+/** True for a headline with no subject ("Higher in studies"): only direction words, or nothing. */
+function lacksSubject(headline: string): boolean {
+  const words = headline.toLowerCase().split(/[\s,.;:]+/).filter(Boolean);
+  return words.every((word) => DIRECTION_ONLY_WORDS.has(word));
+}
+
+/** A readable area name from the finding's section labels, or '' when there is none. */
+function areaNameOf(finding: TopFinding): string {
+  const label = (finding.health_area_labels ?? []).map((value) => cleanText(value)).find((value) => value.length > 0 && value.length <= 60);
+  return label ?? '';
+}
+
+/**
+ * A headline built from the finding's own gene, condition and area when its plain title says only which way
+ * it points. Never lacks a subject: gene, then area, then the variant name, then the fixed kind template.
+ */
+function subjectHeadline(candidate: Candidate): string {
+  const lead = candidate.lead;
+  const gene = cleanGeneSymbols([lead.gene ?? ''])[0] ?? '';
+  const condition = plainConditionName(lead.condition_labels);
+  const direction = outcomeDirection(lead);
+  if (condition) {
+    const link = direction ? `${direction} odds of ${condition} in studies` : `linked to ${condition} in studies`;
+    return gene ? `${gene} — ${link}` : `${link.charAt(0).toUpperCase()}${link.slice(1)}`;
+  }
+  const area = areaNameOf(lead);
+  if (gene && area) return `${gene} — ${area} result`;
+  if (gene) return `${gene} — a result worth a closer look`;
+  if (area) return `${area} result`;
+  const variant = cleanText(lead.variant_name);
+  return variant && !/^rs\d+$/i.test(variant) ? variant : KIND_COPY[candidate.kind].headline;
+}
+
 function headlineFor(candidate: Candidate): string {
   const lead = candidate.lead;
   const headline = cleanText(plainHeadlineFor({ plain_title: lead.plain_title, gene: lead.gene, direction_label: lead.direction_label }));
-  return capHeadline(headline || KIND_COPY[candidate.kind].headline);
+  const text = headline && !lacksSubject(headline) ? headline : cleanText(subjectHeadline(candidate));
+  return capHeadline(text || KIND_COPY[candidate.kind].headline);
 }
 
 function appliesWhenFor(candidate: Candidate): string | undefined {
@@ -461,9 +520,9 @@ function concernFrom(candidate: Candidate, rank: number, relaxed: boolean, copyF
     ...(appliesWhen ? { applies_when: appliesWhen } : {}),
     confidence: candidate.confidence,
     evidence_label: getSimpleTierLabel(candidate.tier),
-    needs_clinician: candidate.kind === 'confirm-first'
-      || candidate.kind === 'medicine'
-      || candidate.findings.some((finding) => finding.actionability_level !== 'research_context'),
+    // Only a confirm-first or medicine concern depends on a clinician or a lab. A personal-risk or habit card
+    // already carries its own doctor step in "what to do", so it does not raise the amber notice.
+    needs_clinician: candidate.kind === 'confirm-first' || candidate.kind === 'medicine',
     basis_marker_count: candidate.markerCount,
     basis_genes: cleanGeneSymbols(candidate.findings.map((finding) => finding.gene)),
     basis_marker_link_ids: sortedUnique(candidate.findings.flatMap(markerIdsOf)),

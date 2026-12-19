@@ -770,7 +770,7 @@ skipped one yields only to the same kind at most one evidence step weaker; confi
 shown, the rest counted in `more_concerns_count`, never padded; the narrative says plainly when most higher-priority
 results are medicines. Food picks (eat 6, limit 5) sort specific before general, then evidence, marker count, id; a
 theme is `specific` only with a defining gene AND at least moderate evidence (`themeSpecificity`); a lens
-(`LENS_RULES`) shows only when two food themes help its goal and a non-medicine concern matches. Copy reuses the
+(`LENS_RULES`) shows only when two food themes help its goal and a non-medicine concern matches. A headline that only says which way a result points ("Higher in studies") is rebuilt from the finding's gene, condition and area so it always names a subject, `why` names the condition when there is one, and `needs_clinician` is true only for confirm-first and medicine concerns. Copy reuses the
 existing plain fields, falls back to fixed templates, drops any text shaped like a genotype, and stays at grade 5 to 8
 (sentences under about 28 words). Change the policy only in `reportSummaryRules.ts` with a stated reason, and keep
 `reportSummary.test.ts` (synthetic findings only) passing.

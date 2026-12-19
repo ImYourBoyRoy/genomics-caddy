@@ -3,12 +3,13 @@
 Module Docstring:
 Purpose: the short plain story under "Your summary", written from fixed templates over the ranked result.
 Run: called by buildReportSummary (reportSummary.ts). Unit-tested by reportSummary.test.ts.
-Inputs: the ranked concerns, the food picks, the lenses and the medicine names behind medicine concerns.
+Inputs: the ranked concerns, the food picks, the lenses and the names of the medicines in the separate medicine list.
 Outputs: 3 to 5 short paragraphs (strings). Pure and deterministic. No AI model, no genotype values.
 Paragraphs: (a) what stands out and how sure we are, (b) what to do first, (c) food in one breath (only when
-there are picks), (d) what is only "if you take X" or "confirm first" (only when there are such concerns),
-(e) a closing honesty line. An empty result gets three paragraphs (nothing stood out, review the full
-report, the closing line), or four when there are food picks to mention.
+there are picks), (d) what is "confirm first" and, in one sentence, the separate medicine list (only when there
+are such results), (e) a closing line that says once that these are probable or potential tendencies, that
+nothing is guaranteed and that every result is worth reviewing with a doctor. An empty ranked list gets the
+"nothing stood out" paragraph, the review-all line, optional food and medicine paragraphs, and the closing line.
 Copy rules: grade 5 to 8, sentences under about 28 words, hedged, never a diagnosis.
 */
 
@@ -20,24 +21,20 @@ export interface NarrativeInput {
   limit: readonly SummaryFoodPick[];
   lenses: readonly SummaryLens[];
   more_concerns_count: number;
-  /** Plain names of the medicines behind medicine concerns, for example "warfarin" or "a statin". */
+  /** Plain names of the medicines in the medicine list, for example "warfarin" or "a statin". */
   medicine_names: readonly string[];
-  /** Qualifying medicine concerns in the whole report (shown or not). Optional: counted from the shown concerns when absent. */
+  /** Medicine results in the whole report (listed or not). Optional: the number of names when absent. */
   medicine_qualifying_count?: number;
-  /** Qualifying concerns that are not medicine in the whole report. */
-  other_qualifying_count?: number;
 }
 
 const MAX_EAT_FOODS = 4;
 const MAX_LIMIT_FOODS = 3;
 const FOODS_PER_PICK = 2;
-/** Fewer than this many non-medicine concerns, with more medicine ones, reads as "mostly medicines". */
-const MOSTLY_MEDICINE_BELOW = 3;
 /** Fewer concerns than this reads as "few results stand out". */
 const FEW_CONCERNS_BELOW = 3;
 
 export const NARRATIVE_CLOSING =
-  'DNA shows tendencies, not certainty. These steps come from fixed rules over the evidence in your report, and no AI model picked them. Use this as a list of questions for your doctor.';
+  'These are probable or potential tendencies, and nothing here is guaranteed. Every result is worth reviewing with your doctor. These steps come from fixed rules over the evidence in your report, and no AI model picked them.';
 
 export const NARRATIVE_EMPTY: readonly string[] = [
   'Nothing in your results stood out as a top concern.',
@@ -78,10 +75,7 @@ function standsOut(input: NarrativeInput): string {
 }
 
 function whatToDoFirst(input: NarrativeInput): string {
-  const first = input.concerns.find((concern) => concern.kind !== 'medicine');
-  if (!first) {
-    return 'Most of your higher-priority results are about medicines, so nothing needs action today unless you take or are offered one of them.';
-  }
+  const first = input.concerns[0];
   return `Start with number ${first.rank}. ${first.what_to_do}`;
 }
 
@@ -118,35 +112,32 @@ function foodInOneBreath(input: NarrativeInput): string | null {
   return parts.join(' ');
 }
 
-function onlyIfOrConfirm(input: NarrativeInput): string | null {
+function confirmParagraph(input: NarrativeInput): string | null {
   const confirm = input.concerns.filter((concern) => concern.kind === 'confirm-first').length;
+  if (confirm === 0) return null;
+  return `${plural(confirm, 'One result needs', `${confirm} results need`)} a check with a doctor or lab before anyone acts on ${plural(confirm, 'it', 'them')}. ${plural(confirm, 'It is', 'They are')} not ${plural(confirm, 'a diagnosis', 'diagnoses')}.`;
+}
+
+/** One sentence on the separate medicine list, then the shared medicine-safety lines (said once here, not on each note). */
+function medicineParagraph(input: NarrativeInput): string | null {
   const names = [...new Set(input.medicine_names)];
-  const parts: string[] = [];
-  if (confirm > 0) {
-    parts.push(
-      `${plural(confirm, 'One result needs', `${confirm} results need`)} a check with a doctor or lab before anyone acts on ${plural(confirm, 'it', 'them')}. ${plural(confirm, 'It is', 'They are')} not ${plural(confirm, 'a diagnosis', 'diagnoses')}.`,
-    );
-  }
-  if (names.length > 0) {
-    const medicineCount = input.medicine_qualifying_count ?? input.concerns.filter((concern) => concern.kind === 'medicine').length;
-    const otherCount = input.other_qualifying_count ?? input.concerns.length - medicineCount;
-    // Say plainly when the higher-priority list is mostly medicines.
-    // (The "what to do first" paragraph already says it when no other concern is shown.)
-    const saidAlready = !input.concerns.some((concern) => concern.kind !== 'medicine');
-    if (!saidAlready && otherCount < MOSTLY_MEDICINE_BELOW && medicineCount > otherCount) {
-      parts.push('Most of your higher-priority results are about medicines.');
-    }
-    parts.push(`Some results only matter if you take or are offered ${joinPlain(names)}. If that happens, show them to your doctor or pharmacist. Do not start, stop or change a medicine on your own.`);
-  }
+  if (names.length === 0) return null;
+  const total = input.medicine_qualifying_count ?? names.length;
+  const more = total > names.length ? ` ${total - names.length} more ${plural(total - names.length, 'medicine result is', 'medicine results are')} in the full report.` : '';
+  return `Some results only matter if you take or are offered ${joinPlain(names)}. They are kept in their own "Before you take a medicine" list. If that happens, show them to your doctor or pharmacist. Do not start, stop or change a medicine on your own.${more}`;
+}
+
+function onlyIfOrConfirm(input: NarrativeInput): string | null {
+  const parts = [confirmParagraph(input), medicineParagraph(input)].filter((part): part is string => part !== null);
   return parts.length > 0 ? parts.join(' ') : null;
 }
 
 /** Build the 3 to 5 paragraph story. Every string comes from a fixed template plus the ranked result. */
 export function buildSummaryNarrative(input: NarrativeInput): string[] {
   if (input.concerns.length === 0) {
-    const food = foodInOneBreath(input);
     const [stoodOut, reviewAll, closing] = NARRATIVE_EMPTY;
-    return food ? [stoodOut, reviewAll, food, closing] : [...NARRATIVE_EMPTY];
+    return [stoodOut, reviewAll, foodInOneBreath(input), medicineParagraph(input), closing]
+      .filter((paragraph): paragraph is string => paragraph !== null);
   }
   const paragraphs = [standsOut(input), whatToDoFirst(input)];
   const food = foodInOneBreath(input);

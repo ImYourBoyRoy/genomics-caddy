@@ -10,6 +10,11 @@ returns the existing plain copy for a finding (why it matters, next step).
 Outputs: a ReportSummary. Pure and deterministic: the same findings and themes in any order give the same
 summary. No genotype value is read or written, and no AI model decides rank.
 Policy: reportSummaryRules.ts holds every rule as data with the plain-language policy; AGENTS.md lists it.
+Wording: reportSummaryWording.ts builds the plain headline and the first sentence of "why".
+Ranking in one line: kind (confirm-first, personal-risk, habit), then signal size (the pack severity class), then
+evidence, then independent marker count, then id. Medicine results never take a ranked slot: the top three go to
+`medicine_notes`, high-stakes medicines and larger signals first. Every concern needs_clinician (probable or
+potential, worth reviewing with a doctor).
 This module only re-presents existing findings. It never changes scoring, tiers, confirmation flags or gates.
 Supplement and activity themes are not used: picks are food, and supplements always carry a clinician caveat.
 
@@ -22,7 +27,7 @@ import type { ActionablePlan, TopFinding } from './actionabilityEngine';
 import { getSimpleTierLabel } from './evidence';
 import { getCompactSimpleReviewAction, getLaypersonTranslation, getSimpleFindingCopy } from './layperson';
 import { isDirectionUnclear } from './planActions';
-import { plainConditionName, plainDirectionSentence, plainHeadlineFor } from './plainReviewCopy';
+import { plainConditionName } from './plainReviewCopy';
 import { cleanGeneSymbols, evidenceRank, SPECIFIC_MIN_EVIDENCE_RANK } from './recommendationThemes';
 import type { RecommendationTheme } from './recommendationThemes.types';
 import type { FoodBenefitArea } from './foodGuide.types';
@@ -35,12 +40,15 @@ import type {
   SummaryLens,
 } from './reportSummary.types';
 import { buildSummaryNarrative } from './reportSummaryNarrative';
+import { buildHeadline, cleanText, compareText, directionSentence, displayGenes } from './reportSummaryWording';
 import {
   AREA_BY_TOPIC,
+  BEHAVIOUR_TRAIT_WORDS,
+  CONDITION_WORDS,
   CONFIDENCE_RANK,
   CONFIDENCE_WORD,
-  GENOTYPE_LIKE_PATTERN,
   HABIT_TOPICS,
+  HIGH_STAKES_MEDICINE_KEYS,
   KIND_COPY,
   KIND_RANK,
   LENS_RULES,
@@ -53,13 +61,18 @@ import {
   confirmFirstWhatToDo,
   MIN_QUALIFYING_CONFIDENCE,
   NAMED_MEDICINE_GROUP_KEYS,
+  NEEDS_CONFIRMING_WHAT_TO_DO,
+  NEEDS_CONFIRMING_WHY,
   PLACEHOLDER_TITLE_PATTERN,
   SCOPED_APPLIES_WHEN,
+  SIGNAL_SIZE_RANK,
   SUMMARY_DISCLAIMER,
   SUMMARY_LIMITS,
   medicineAppliesWhen,
   medicineWhatToDo,
+  signalSizeOfSeverity,
   type MedicineTopic,
+  type SignalSize,
 } from './reportSummaryRules';
 
 /** The slice of the existing plain finding copy the summary reuses. */
@@ -101,22 +114,12 @@ export function findingCopyResolverForReport(report: Pick<GeneratedReport, 'sect
 // ---------------------------------------------------------------------------
 // Small text helpers
 
-function compareText(left: string, right: string): number {
-  return left < right ? -1 : left > right ? 1 : 0;
-}
-
 function slug(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'item';
 }
 
 function sortedUnique(values: Iterable<string>): string[] {
   return [...new Set([...values].map((value) => String(value ?? '').trim()).filter(Boolean))].sort(compareText);
-}
-
-/** Collapse spaces; returns '' for text that looks like a genotype so it can never reach the reader. */
-function cleanText(text: string | undefined | null): string {
-  const clean = String(text ?? '').replace(/\s+/g, ' ').trim();
-  return GENOTYPE_LIKE_PATTERN.test(clean) ? '' : clean;
 }
 
 function sentencesOf(text: string): string[] {
@@ -140,15 +143,6 @@ function isEasyToRead(text: string): boolean {
 
 function plural(count: number, one: string, many: string): string {
   return count === 1 ? one : many;
-}
-
-function capHeadline(text: string): string {
-  const max = SUMMARY_LIMITS.maxHeadlineChars;
-  if (text.length <= max) return text;
-  const dash = text.indexOf(' — ');
-  if (dash > 0 && dash <= max) return text.slice(0, dash).trim();
-  const cut = text.slice(0, max - 3);
-  return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), 1)).trim()}...`;
 }
 
 // ---------------------------------------------------------------------------
@@ -264,18 +258,37 @@ export function classifyFinding(finding: TopFinding): SummaryConcernKind {
   return hasRiskDirection(finding) && !isHabitOnly(finding) ? 'personal-risk' : 'habit';
 }
 
+/** A result the pack flags "needs confirmation" that has no clinical class: not clinical, but not hidden by default. */
+function isFlaggedNonClinical(finding: TopFinding): boolean {
+  return needsConfirmation(finding) && !isClinicalResult(finding);
+}
+
+/**
+ * A condition risk, as opposed to a behaviour, trait or addiction-style result, read only from existing fields:
+ * a risk direction, a non-lifestyle topic (not habit-only), no trait-only or blood-group class, no behaviour or
+ * trait word in the title or condition labels (the behaviour is the subject even when a disease is mentioned
+ * downstream, as with a nicotine-dependence marker), and a health-condition word or a named condition label.
+ */
+export function isConditionRisk(finding: TopFinding): boolean {
+  if (!hasRiskDirection(finding) || isTraitOnly(finding) || isHabitOnly(finding)) return false;
+  if ((finding.interpretation_classes ?? []).includes('trait_context')) return false;
+  const text = [finding.plain_title, ...(finding.condition_labels ?? [])].join(' ');
+  if (BEHAVIOUR_TRAIT_WORDS.test(text)) return false;
+  return plainConditionName(finding.condition_labels) !== null || CONDITION_WORDS.test(text);
+}
+
 /**
  * Rule 1: at least moderate evidence, a risk direction and a stated direction (a clinical result needs the
  * evidence but not a stated direction). Trait-only results and results titled only by a group label
- * ("see the exact result") are not shown; they stay in Review first and the full Report.
+ * ("see the exact result") are not shown; they stay in Review first and the full Report. A result the pack
+ * flags "needs confirmation" without a clinical class qualifies only as a condition risk (isConditionRisk);
+ * a behaviour, trait or addiction-style one stays hidden so it cannot take a top slot.
  */
 function qualifiesAsConcern(finding: TopFinding, kind: SummaryConcernKind): boolean {
   if (finding.priority_urgency === 'favorable' || finding.call_state === 'unknown') return false;
   if (PLACEHOLDER_TITLE_PATTERN.test(finding.plain_title ?? '')) return false;
   if (kind !== 'medicine' && isTraitOnly(finding)) return false;
-  // The pack flags many trait and behaviour markers "needs confirmation". Without a clinical class that is not a
-  // clinical result, so it is not a top concern; it stays in Review first and the full Report.
-  if (kind !== 'medicine' && needsConfirmation(finding) && !isClinicalResult(finding)) return false;
+  if (kind !== 'medicine' && isFlaggedNonClinical(finding) && !(kind === 'personal-risk' && isConditionRisk(finding))) return false;
   if (CONFIDENCE_RANK[confidenceOfFinding(finding)] < CONFIDENCE_RANK[MIN_QUALIFYING_CONFIDENCE]) return false;
   if (kind === 'confirm-first') return true;
   return !isDirectionUnclear(finding.direction_label ?? '');
@@ -290,25 +303,56 @@ interface Candidate {
   kind: SummaryConcernKind;
   confidence: SummaryConfidence;
   tier: string;
+  /** Largest signal size among the findings (the pack severity class). */
+  size: SignalSize;
   markerCount: number;
   area: string;
   lead: TopFinding;
   findings: TopFinding[];
   medicine?: MedicineTopic;
+  /** True when any finding is a pack-flagged "needs confirmation" result with no clinical class. */
+  needsConfirming: boolean;
+}
+
+function sizeOfFinding(finding: TopFinding): SignalSize {
+  return signalSizeOfSeverity(finding.severity_class);
 }
 
 function compareFindings(left: TopFinding, right: TopFinding): number {
-  return CONFIDENCE_RANK[confidenceOfFinding(right)] - CONFIDENCE_RANK[confidenceOfFinding(left)]
+  return SIGNAL_SIZE_RANK[sizeOfFinding(right)] - SIGNAL_SIZE_RANK[sizeOfFinding(left)]
+    || CONFIDENCE_RANK[confidenceOfFinding(right)] - CONFIDENCE_RANK[confidenceOfFinding(left)]
     || markerIdsOf(right).length - markerIdsOf(left).length
     || compareText(left.finding_id, right.finding_id);
 }
 
-/** Rules 2 and 3: kind, then evidence, then marker count, then id. */
-function compareCandidates(left: Candidate, right: Candidate): number {
-  return KIND_RANK[left.kind] - KIND_RANK[right.kind]
-    || CONFIDENCE_RANK[right.confidence] - CONFIDENCE_RANK[left.confidence]
+/** Everything but the signal size: evidence, then marker count, then id. */
+function compareWithoutSize(left: Candidate, right: Candidate): number {
+  return CONFIDENCE_RANK[right.confidence] - CONFIDENCE_RANK[left.confidence]
     || right.markerCount - left.markerCount
     || compareText(left.id, right.id);
+}
+
+/** Rules 2 and 3: kind, then signal size, then evidence, then marker count, then id. */
+function compareCandidates(left: Candidate, right: Candidate): number {
+  return KIND_RANK[left.kind] - KIND_RANK[right.kind]
+    || SIGNAL_SIZE_RANK[right.size] - SIGNAL_SIZE_RANK[left.size]
+    || compareWithoutSize(left, right);
+}
+
+/** A named high-stakes medicine. */
+function isHighStakesMedicine(candidate: Candidate): boolean {
+  return Boolean(candidate.medicine && HIGH_STAKES_MEDICINE_KEYS.has(candidate.medicine.key));
+}
+
+/** Rule 4: inside the medicine list a high-stakes medicine or a larger signal first, then size, evidence, markers, id. */
+function medicineFirst(candidate: Candidate): number {
+  return isHighStakesMedicine(candidate) || candidate.size === 'larger' ? 0 : 1;
+}
+
+function compareMedicine(left: Candidate, right: Candidate): number {
+  return medicineFirst(left) - medicineFirst(right)
+    || SIGNAL_SIZE_RANK[right.size] - SIGNAL_SIZE_RANK[left.size]
+    || compareWithoutSize(left, right);
 }
 
 function groupKeyFor(finding: TopFinding, kind: SummaryConcernKind): string {
@@ -334,6 +378,8 @@ function candidateFrom(key: string, kind: SummaryConcernKind, findings: TopFindi
     kind,
     confidence: confidenceOfTier(tier),
     tier,
+    size: ordered.map(sizeOfFinding).reduce((best, size) => (SIGNAL_SIZE_RANK[size] > SIGNAL_SIZE_RANK[best] ? size : best), 'smaller' as SignalSize),
+    needsConfirming: kind === 'personal-risk' && ordered.some(isFlaggedNonClinical),
     markerCount: Math.max(markerIds.size, related),
     area,
     lead,
@@ -367,7 +413,14 @@ function mergeKeysFor(finding: TopFinding, kind: SummaryConcernKind, copyFor: Fi
   return keys;
 }
 
-function buildCandidates(findings: readonly TopFinding[], copyFor: FindingCopyResolver | undefined): Candidate[] {
+interface Candidates {
+  /** Confirm-first, personal-risk and habit, in rank order. */
+  ranked: Candidate[];
+  /** Medicine results in the order of the medicine list. */
+  medicine: Candidate[];
+}
+
+function buildCandidates(findings: readonly TopFinding[], copyFor: FindingCopyResolver | undefined): Candidates {
   const qualifying = findings
     .map((finding) => ({ finding, kind: classifyFinding(finding) }))
     .filter(({ finding, kind }) => qualifiesAsConcern(finding, kind));
@@ -395,17 +448,20 @@ function buildCandidates(findings: readonly TopFinding[], copyFor: FindingCopyRe
     group.findings.push(finding);
     groups.set(root, group);
   });
-  return [...groups.values()]
-    .map((group) => {
-      const lead = [...group.findings].sort(compareFindings)[0];
-      return candidateFrom(groupKeyFor(lead, group.kind), group.kind, group.findings);
-    })
-    .sort(compareCandidates);
+  const all = [...groups.values()].map((group) => {
+    const lead = [...group.findings].sort(compareFindings)[0];
+    return candidateFrom(groupKeyFor(lead, group.kind), group.kind, group.findings);
+  });
+  return {
+    ranked: all.filter((candidate) => candidate.kind !== 'medicine').sort(compareCandidates),
+    medicine: all.filter((candidate) => candidate.kind === 'medicine').sort(compareMedicine),
+  };
 }
 
-/** Rule 7: may `later` take the place of the skipped `skipped`? Same kind and at most one evidence step weaker. */
+/** Rule 7: may `later` take the place of the skipped `skipped`? Same kind, at most one size step smaller and one evidence step weaker. */
 function mayReplace(later: Candidate, skipped: Candidate): boolean {
   return later.kind === skipped.kind
+    && SIGNAL_SIZE_RANK[skipped.size] - SIGNAL_SIZE_RANK[later.size] <= 1
     && CONFIDENCE_RANK[skipped.confidence] - CONFIDENCE_RANK[later.confidence] <= 1;
 }
 
@@ -447,87 +503,49 @@ function selectConcerns(ranked: readonly Candidate[]): Selection {
   return { selected: ranked.filter((candidate) => chosen.has(candidate)), relaxed };
 }
 
-function rankingReason(candidate: Candidate, relaxed: boolean): string {
+/**
+ * Did the signal size decide this candidate's place? True ('ahead' or 'behind') when some other candidate of the
+ * same kind has a different size and the order without the size would have been the opposite.
+ */
+function sizeDecision(candidate: Candidate, pool: readonly Candidate[]): 'ahead' | 'behind' | null {
+  let behind = false;
+  for (const other of pool) {
+    if (other === candidate || other.kind !== candidate.kind || other.size === candidate.size) continue;
+    const bySize = SIGNAL_SIZE_RANK[other.size] - SIGNAL_SIZE_RANK[candidate.size];
+    const without = compareWithoutSize(candidate, other);
+    if (bySize < 0 && without > 0) return 'ahead';
+    if (bySize > 0 && without < 0) behind = true;
+  }
+  return behind ? 'behind' : null;
+}
+
+function sizeSentence(candidate: Candidate, decision: 'ahead' | 'behind' | null): string {
+  if (decision === 'ahead') return ` Signal size decided its place: ${candidate.size} signals rank above smaller ones, even when the smaller ones have stronger evidence or more markers.`;
+  if (decision === 'behind') return ` Signal size decided its place: ${candidate.size} signals rank below larger ones, even when the larger ones have weaker evidence or fewer markers.`;
+  return '';
+}
+
+function rankingReason(candidate: Candidate, relaxed: boolean, pool: readonly Candidate[]): string {
   const evidence = `${CONFIDENCE_WORD[candidate.confidence]} evidence`;
   const markers = `${candidate.markerCount} ${plural(candidate.markerCount, 'marker', 'markers')}`;
   const base: Record<SummaryConcernKind, string> = {
     'confirm-first': 'Needs a clinic or lab check first, so it ranks above everything else.',
-    'personal-risk': `Personal risk with ${evidence} and ${markers}; it ranks above medicine and habit results.`,
-    medicine: `Medicine result with ${evidence}; it ranks below personal risks because it only matters if you take the medicine.`,
-    habit: `Habit result with ${evidence} and ${markers}; it ranks below risks and medicine results.`,
+    'personal-risk': `Personal risk with ${evidence} and ${markers}; it ranks above habit results.`,
+    medicine: `Medicine result with ${evidence}; it is listed apart from the ranked results because it only matters if you take the medicine.`,
+    habit: `Habit result with ${evidence} and ${markers}; it ranks below risks.`,
   };
-  return relaxed ? `${base[candidate.kind]} Kept past the two-per-area limit because nothing comparable was left.` : base[candidate.kind];
-}
-
-/** 'higher' or 'lower' when the direction label is an outcome association, else null. */
-function outcomeDirection(finding: TopFinding): 'higher' | 'lower' | null {
-  const label = String(finding.direction_label ?? '').trim().toLowerCase();
-  return label.startsWith('higher outcome') ? 'higher' : label.startsWith('lower outcome') ? 'lower' : null;
-}
-
-/** The generated "Higher in studies — <topic>" lead-in (and its siblings) in front of a topic. */
-const TITLE_LEAD_IN = /^(higher|lower) in studies\s+[—-]\s+|^(?:effect varies by situation|linked to a trait|trait-associated|direction varies by context)\s+[—-]\s+/i;
-/** A tail after the topic that only says the direction is unclear or generic; it is not part of the subject. */
-const TOPIC_BOILERPLATE_TAIL = /direction\s+(?:depends|varies|unresolved|not)|not a personal|does not show|depends on the exact/i;
-
-interface TitleSubject {
-  /** Direction read from the title lead-in or the direction label. */
-  direction: 'higher' | 'lower' | null;
-  /** A self-describing phrase ("higher diabetes odds in studies"), or '' when the title has none. */
-  claim: string;
-  /** The topic the result is about ("Blood sugar, insulin, appetite and weight"), or '' when there is none. */
-  topic: string;
-}
-
-function lowerStart(text: string): string {
-  return /^[A-Z][a-z]/.test(text) ? text.charAt(0).toLowerCase() + text.slice(1) : text;
-}
-
-/**
- * What the engine's own plain title says the result is about. The real titles look like
- * "Higher in studies — Blood sugar, insulin, appetite and weight — direction depends on the exact result",
- * "Higher in studies — SORT1 region — lower LDL cholesterol in studies" or "SLC30A8 C — higher diabetes odds in
- * studies". A truncated sentence, a too-long sentence, or a bare direction is not a subject.
- */
-function titleSubject(finding: TopFinding): TitleSubject {
-  const title = cleanText(finding.plain_title);
-  const lead = title.match(TITLE_LEAD_IN);
-  const direction = lead?.[1] ? (lead[1].toLowerCase() as 'higher' | 'lower') : outcomeDirection(finding);
-  const rest = lead ? title.slice(lead[0].length).trim() : title;
-  if (!rest || /…|\.\.\.$/.test(rest) || lacksSubject(rest)) return { direction, claim: '', topic: '' };
-  const parts = rest.split(/\s+[—-]\s+/).map((part) => part.trim()).filter(Boolean);
-  const tail = parts.length > 1 ? parts[parts.length - 1] : '';
-  if (tail && TOPIC_BOILERPLATE_TAIL.test(tail)) {
-    const topic = parts.slice(0, -1).join(' — ');
-    return { direction, claim: '', topic: topic.length <= 70 && !lacksSubject(topic) ? topic : '' };
+  let reason = base[candidate.kind];
+  if (candidate.kind === 'medicine') {
+    if (isHighStakesMedicine(candidate)) reason += ' It names a medicine where a mismatch can matter a lot, so it is listed first.';
+    else if (candidate.size === 'larger') reason += ' Its signal is larger, so it is listed first.';
+    return reason;
   }
-  if (tail && /\b(?:higher|lower)\b.*\bin studies$/i.test(tail) && tail.length <= 70) {
-    return { direction, claim: tail, topic: '' };
-  }
-  if (/\b(?:higher|lower)\b.*\bin studies$/i.test(rest) && rest.length <= 70 && lead) return { direction, claim: rest, topic: '' };
-  return { direction, claim: '', topic: lead && rest.length <= 70 ? rest : '' };
+  if (candidate.needsConfirming) reason += ' The pack flags it as needing confirmation, so the card says so.';
+  reason += sizeSentence(candidate, sizeDecision(candidate, pool));
+  return relaxed ? `${reason} Kept past the two-per-area limit because nothing comparable was left.` : reason;
 }
 
-/**
- * The plain sentence for the direction. It names what the card is about, from the first of: the finding's
- * condition, the claim in its own title, its topic, or its body area. Only when none exists is the existing
- * generic sentence kept.
- */
-function directionSentence(finding: TopFinding): string {
-  const condition = plainConditionName(finding.condition_labels);
-  const subject = titleSubject(finding);
-  const direction = outcomeDirection(finding) ?? subject.direction;
-  const tail = 'It shifts the odds; it does not decide the outcome.';
-  if (condition && direction) return `Studies link this to ${direction} odds of ${condition}. ${tail}`;
-  if (subject.claim) return `Studies link this to ${lowerStart(subject.claim).replace(/\s+in studies$/i, '')}. ${tail}`;
-  if (direction && outcomeDirection(finding)) {
-    if (subject.topic) return `Studies link this to a ${direction} tendency for ${lowerStart(subject.topic)}. ${tail}`;
-    const area = areaNameOf(finding);
-    if (area) return `Studies link this to a ${direction} tendency in the area of ${area}. ${tail}`;
-  }
-  return plainDirectionSentence(finding.direction_label ?? '', condition) ?? '';
-}
-
+/** Short plain text for the "why": the direction sentence, or the first sentences of the existing plain copy. */
 function whyFor(candidate: Candidate, copy: FindingPlainCopy | undefined): string {
   const lead = candidate.lead;
   const direction = cleanText(directionSentence(lead));
@@ -541,84 +559,18 @@ function whyFor(candidate: Candidate, copy: FindingPlainCopy | undefined): strin
     why = reused || template;
   }
   if (candidate.kind !== 'medicine' && candidate.findings.length > 1) why = `${why} Several results in your DNA point the same way.`;
-  return isEasyToRead(why) ? why : template;
+  if (!isEasyToRead(why)) why = template;
+  return candidate.needsConfirming ? `${why} ${NEEDS_CONFIRMING_WHY}` : why;
 }
 
 function whatToDoFor(candidate: Candidate, copy: FindingPlainCopy | undefined): string {
   const template = KIND_COPY[candidate.kind].what_to_do;
   if (candidate.kind === 'medicine') return medicineWhatToDo(candidate.medicine?.short);
   if (candidate.kind === 'confirm-first') return confirmFirstWhatToDo(plainConditionName(candidate.lead.condition_labels));
+  if (candidate.needsConfirming) return NEEDS_CONFIRMING_WHAT_TO_DO;
   const action = cleanText(copy?.review_action ? getCompactSimpleReviewAction(copy.review_action) : '');
   const first = firstSentences(action, 1);
   return first && isEasyToRead(first) ? first : template;
-}
-
-/** Words that, alone, say which way a result points but not what it is about. */
-const DIRECTION_ONLY_WORDS: ReadonlySet<string> = new Set([
-  'higher', 'lower', 'increased', 'reduced', 'raised', 'stronger', 'weaker', 'outcome', 'association', 'odds',
-  'likelihood', 'risk', 'tendency', 'signal', 'in', 'studies', 'of', 'the', 'a', 'and', 'result', '—', '-',
-]);
-
-/** True for a headline with no subject ("Higher in studies"): only direction words, or nothing. */
-function lacksSubject(headline: string): boolean {
-  const words = headline.toLowerCase().split(/[\s,.;:]+/).filter(Boolean);
-  return words.every((word) => DIRECTION_ONLY_WORDS.has(word));
-}
-
-/** A readable area name from the finding's section labels, or '' when there is none. */
-function areaNameOf(finding: TopFinding): string {
-  const label = (finding.health_area_labels ?? []).map((value) => cleanText(value)).find((value) => value.length > 0 && value.length <= 60);
-  return label ?? '';
-}
-
-/**
- * A headline built from the finding's own fields when its plain title says only which way it points. Order:
- * gene and condition, the claim or topic in the title, gene and body area, gene alone, the variant name, and
- * last the fixed kind template. It never lacks a subject.
- */
-function subjectHeadline(candidate: Candidate): string {
-  const lead = candidate.lead;
-  const gene = cleanGeneSymbols([lead.gene ?? ''])[0] ?? '';
-  const condition = plainConditionName(lead.condition_labels);
-  const subject = titleSubject(lead);
-  const direction = outcomeDirection(lead) ?? subject.direction;
-  const way = direction ? `${direction} in studies` : '';
-  if (condition) {
-    const link = direction ? `${direction} odds of ${condition} in studies` : `linked to ${condition} in studies`;
-    return gene ? `${gene} — ${link}` : `${link.charAt(0).toUpperCase()}${link.slice(1)}`;
-  }
-  if (subject.claim) {
-    return gene && !subject.claim.toLowerCase().includes(gene.toLowerCase()) ? `${gene} — ${lowerStart(subject.claim)}` : sentenceCase(subject.claim);
-  }
-  if (subject.topic) {
-    const text = way ? `${way}: ${lowerStart(subject.topic)}` : subject.topic;
-    return gene ? `${gene} — ${text}` : sentenceCase(text);
-  }
-  const area = areaNameOf(lead);
-  if (gene && area) return way ? `${gene} — ${way} (${area})` : `${gene} — ${area} result`;
-  if (gene) return way ? `${gene} — ${way}` : `${gene} — a result worth a closer look`;
-  if (area) return way ? `${sentenceCase(way)} (${area})` : `${area} result`;
-  const variant = cleanText(lead.variant_name);
-  return variant && !/^rs\d+$/i.test(variant) ? variant : KIND_COPY[candidate.kind].headline;
-}
-
-function sentenceCase(text: string): string {
-  return text ? `${text.charAt(0).toUpperCase()}${text.slice(1)}` : text;
-}
-
-/**
- * The card's headline. A title that already names its subject is kept. A generated lead-in ("Higher in
- * studies — <topic>") is read for its topic and rebuilt from the gene, because the shared headline helper
- * only knows the older "Higher association in studies" wording and would leave a bare direction.
- */
-function headlineFor(candidate: Candidate): string {
-  const lead = candidate.lead;
-  const headline = cleanText(plainHeadlineFor({ plain_title: lead.plain_title, gene: lead.gene, direction_label: lead.direction_label }));
-  const generated = TITLE_LEAD_IN.test(headline);
-  const text = headline && !generated && !lacksSubject(headline) && headline.length <= SUMMARY_LIMITS.maxHeadlineChars
-    ? headline
-    : cleanText(subjectHeadline(candidate));
-  return capHeadline(text || KIND_COPY[candidate.kind].headline);
 }
 
 function appliesWhenFor(candidate: Candidate): string | undefined {
@@ -627,27 +579,34 @@ function appliesWhenFor(candidate: Candidate): string | undefined {
   return candidate.lead.applicability_scopes?.length ? SCOPED_APPLIES_WHEN : undefined;
 }
 
-function concernFrom(candidate: Candidate, rank: number, relaxed: boolean, copyFor: FindingCopyResolver | undefined): SummaryConcern {
+function concernFrom(
+  candidate: Candidate,
+  rank: number,
+  relaxed: boolean,
+  copyFor: FindingCopyResolver | undefined,
+  pool: readonly Candidate[],
+): SummaryConcern {
   const copy = copyFor?.(candidate.lead);
   const appliesWhen = appliesWhenFor(candidate);
   return {
     rank,
     concern_id: candidate.id,
     kind: candidate.kind,
-    headline: headlineFor(candidate),
+    headline: buildHeadline(candidate.lead, KIND_COPY[candidate.kind].headline),
     why: whyFor(candidate, copy),
     what_to_do: whatToDoFor(candidate, copy),
     ...(appliesWhen ? { applies_when: appliesWhen } : {}),
     confidence: candidate.confidence,
     evidence_label: getSimpleTierLabel(candidate.tier),
-    // Only a confirm-first or medicine concern depends on a clinician or a lab. A personal-risk or habit card
-    // already carries its own doctor step in "what to do", so it does not raise the amber notice.
-    needs_clinician: candidate.kind === 'confirm-first' || candidate.kind === 'medicine',
+    // Every result is a probable or potential tendency and worth reviewing with a clinician. The UI tells the
+    // stronger "check first" treatment (confirm-first, medicine) apart by `kind`, not by this flag.
+    needs_clinician: true,
+    signal_size: candidate.size,
     basis_marker_count: candidate.markerCount,
-    basis_genes: cleanGeneSymbols(candidate.findings.map((finding) => finding.gene)),
+    basis_genes: displayGenes(candidate.findings.map((finding) => finding.gene)),
     basis_marker_link_ids: sortedUnique(candidate.findings.flatMap(markerIdsOf)),
     source_finding_ids: sortedUnique(candidate.findings.map((finding) => finding.finding_id)),
-    ranking_reason: rankingReason(candidate, relaxed),
+    ranking_reason: rankingReason(candidate, relaxed, pool),
   };
 }
 
@@ -741,9 +700,11 @@ function buildLenses(foodThemes: readonly RecommendationTheme[], candidates: rea
 
 /** Build the ranked summary. Pure: no input is changed and the input order does not matter. */
 export function buildReportSummary(input: ReportSummaryInput): ReportSummary {
-  const ranked = buildCandidates(input.topFindings ?? [], input.copyFor);
+  const { ranked, medicine } = buildCandidates(input.topFindings ?? [], input.copyFor);
   const { selected, relaxed } = selectConcerns(ranked);
-  const concerns = selected.map((candidate, index) => concernFrom(candidate, index + 1, relaxed.has(candidate.id), input.copyFor));
+  const concerns = selected.map((candidate, index) => concernFrom(candidate, index + 1, relaxed.has(candidate.id), input.copyFor, ranked));
+  const shownMedicine = medicine.slice(0, SUMMARY_LIMITS.maxMedicineNotes);
+  const medicineNotes = shownMedicine.map((candidate, index) => concernFrom(candidate, index + 1, false, input.copyFor, medicine));
 
   const foodThemes = (input.foodThemes ?? [])
     .filter((theme) => theme.category === 'food' && (theme.polarity === 'do' || theme.polarity === 'limit'))
@@ -752,14 +713,12 @@ export function buildReportSummary(input: ReportSummaryInput): ReportSummary {
   const limit = foodThemes.filter((theme) => theme.polarity === 'limit').slice(0, SUMMARY_LIMITS.maxLimit).map((theme) => pickFrom(theme, 'limit'));
   const lenses = buildLenses(foodThemes, ranked);
 
-  const medicineCount = ranked.filter((candidate) => candidate.kind === 'medicine').length;
-  const medicineNames = [...new Set(
-    selected.filter((candidate) => candidate.kind === 'medicine').map((candidate) => candidate.medicine?.short ?? 'certain medicines'),
-  )];
+  const medicineNames = [...new Set(shownMedicine.map((candidate) => candidate.medicine?.short ?? 'certain medicines'))];
 
   return {
     concerns,
     more_concerns_count: ranked.length - selected.length,
+    medicine_notes: medicineNotes,
     eat,
     limit,
     lenses,
@@ -770,8 +729,7 @@ export function buildReportSummary(input: ReportSummaryInput): ReportSummary {
       lenses,
       more_concerns_count: ranked.length - selected.length,
       medicine_names: medicineNames,
-      medicine_qualifying_count: medicineCount,
-      other_qualifying_count: ranked.length - medicineCount,
+      medicine_qualifying_count: medicine.length,
     }),
     disclaimer: SUMMARY_DISCLAIMER,
   };

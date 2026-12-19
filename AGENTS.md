@@ -92,6 +92,16 @@ SQLite sidecars, and curated marker-pack source data.
   alone is not sufficient. Enforce the gate in the native command layer as well
   as the UI. Startup may load profile metadata but must not generate a DNA
   report before the validated chain is available.
+- Start-up opens a profile only by the rule in `src/lib/utils/startupProfileChoice.ts` (pure, tested): no profile shows the
+  welcome flow, exactly one opens directly, two or more open the remembered one when it still exists and otherwise show the
+  `ProfileChooser` ("Whose results do you want to open?", remember box, Open) BEFORE any report is built; never open
+  `samples[0]` or "the newest" by position. `runPageBootstrap` only loads metadata and returns a decision: it must never
+  await a report (the window appears right after the checklist, db, stats, profile, and the Report tab shows its own progress
+  after the person chooses), and a report is built only for a profile the person chose or that is the only one. The remembered
+  choice is the profile id alone in localStorage `gc.startup.profileId` (never a name or genotype), forgotten when that
+  profile is missing at start or deleted (`forgetRememberedProfileIf` in the delete callback), and editable in Settings, General,
+  "Open at start" (`StartupProfileSetting.svelte`). `maybeOfferUnknownSexSelection` still runs only after a report exists
+  (inside `selectSample`). `ProfileChooser.styles.test.ts` and `pageBootstrap.test.ts` pin this.
 - Reference catalog downloads may run before liftover or DNA import. The local
   genotype-derived variant index must be skipped until liftover validates, and
   the UI must clearly offer the missing catalog downloads.

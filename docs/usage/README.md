@@ -161,6 +161,16 @@ entered Context/Diary. A **different name** creates a separate profile.
 **Delete** removes that profile’s genotype database and profile-scoped
 browser state.
 
+### Which profile opens at start
+
+The window opens as soon as start-up finishes; start-up never builds a report. What happens next depends on how many profiles you have:
+
+- **No profile:** the welcome and import screen.
+- **One profile:** it opens by itself.
+- **Two or more:** the app asks **Whose results do you want to open?** with one large row per profile (name, sex and imported date). Use the arrow keys or Tab to move, **Enter** or **Open** to open one. Nothing is calculated for a profile you did not pick. Tick **Remember my choice and open it next time** to skip the question on later starts.
+
+The Report tab then shows its own progress while that one profile's report builds. You can switch profiles any time from **Your DNA** in the left bar. If the remembered profile is deleted, the choice is forgotten and the app asks again. Change it under **Settings → General → Open at start**: **Ask me each time**, or **Always open** a named profile. The setting is kept on this computer as the profile number only (no name and no DNA), and it does nothing while you have a single profile.
+
 GRCh37 sources map forward when the local UCSC chain is present. Explicit
 GRCh38 sources keep source coordinates and use inverse mapping for GRCh37
 when available. Unmapped positions stay explicit.

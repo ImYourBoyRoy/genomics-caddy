@@ -128,6 +128,10 @@ app after it starts.
    marker or genome-scan counts, and exact match counts. It also shows elapsed
    time and an estimate for the active scan after enough progress has been
    measured.
+   With two or more profiles the app asks which one to open at start
+   ("Whose results do you want to open?"), with an optional "Remember my choice"
+   box; **Settings → General → Open at start** changes it. One profile opens by
+   itself, and start-up never builds a report for a profile you did not pick.
 4. Read **Simple** mode first. Use **Clinical** or **Compare** for sources and
    technical detail.
 5. Fill **Context** / **Diary** yourself if you want food, gut, cycle, menopause,

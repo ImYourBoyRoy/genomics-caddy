@@ -817,8 +817,15 @@ nobody pastes a raw marker dump into a chatbot to learn what matters. `summary?`
 (only the marker pool shrinks); the model must treat its order as authoritative and never re-rank, upgrade confidence,
 diagnose, or give doses or medicine changes, and the existing safety wording stays. AI JSON gets a top-level
 `ranked_summary`; personal Markdown opens with "Your summary"; AI Markdown carries the block first; the clinician
-handoff and print sheet ignore it (no food advice). No summary means byte-for-byte unchanged output. Tests use the
-synthetic `rankedSummaryTestFixture.ts`, never the ranking engine.
+handoff and print sheet ignore it (no food advice). No summary means byte-for-byte unchanged output. Optional
+`medicine_notes` are listed apart (personal Markdown "Before you take a medicine", AI `medicine_notes` with no rank), never
+ranked and never a personal risk; optional `signal_size` is shown in plain words and never as a chance; both fields may be
+absent. Every concern is "probable, nothing guaranteed, worth reviewing with a clinician" (`needs_clinician` is true for all),
+so the firm "a clinician or lab test needs to confirm this first" line follows `kind` (confirm-first, medicine), not
+`needs_clinician`. The model rules say plainly that nothing is guaranteed and never to give a dose or change a medicine; a
+summary that ranked nothing is stated as such, never rendered as silence. Unit tests use the hand-written
+`rankedSummaryTestFixture.ts`; `rankedSummary.exports.realPath.test.ts` runs real pack markers through `summaryForReport`
+and EVERY export and Ask AI path (and prints the rendered text to the test log), so extend it when an export gains a field.
 
 GRCh37 and explicit GRCh38 imports are supported under the parser's
 1-based-inclusive contract. GRCh37 sources map forward when the local chain is

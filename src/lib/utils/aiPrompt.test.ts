@@ -363,7 +363,7 @@ describe('system prompt with a ranked summary', () => {
     expect(withSummary).toHaveLength(plain.length + 3);
     expect(withSummary[0].text).toContain('Explain my top concerns in simple words');
     expect(withSummary[1].text).toContain('What should I eat and avoid?');
-    expect(withSummary[2].text).toContain('statin');
+    expect(withSummary[2].text).toContain('medicine notes');
     expect(withSummary.slice(3)).toEqual(plain);
   });
 });

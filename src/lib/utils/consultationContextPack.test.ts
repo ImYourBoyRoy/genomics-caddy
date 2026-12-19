@@ -257,7 +257,9 @@ describe("buildConsultationPack with a ranked summary", () => {
     expect(pack.inspectorText.indexOf("[RANKED SUMMARY]\n")).toBeLessThan(pack.inspectorText.indexOf("[SESSION CONTEXT]"));
     const json = JSON.parse(pack.summaryBlock!.replace(/^\[RANKED SUMMARY\]\n/, ""));
     expect(json.concerns.map((c: { rank: number }) => c.rank)).toEqual([1, 2, 3]);
-    expect(json.concerns[1].applies_when).toContain("statin");
+    expect(json.concerns[1].applies_when).toBeUndefined();
+    expect(json.medicine_notes[0].applies_when).toContain("statin");
+    expect(json.medicine_notes[0]).not.toHaveProperty("rank");
     expect(pack.summaryBlock).not.toMatch(GENOTYPE_LOOKING);
     expect(pack.report.charCounts.summary).toBe(pack.summaryBlock!.length);
     expect(pack.report.estimatedTokens.summary).toBeGreaterThan(0);

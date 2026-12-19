@@ -46,7 +46,7 @@ import {
 /** Items overlap enough to describe one finding when their marker sets reach this Jaccard score. */
 export const THEME_MARKER_OVERLAP = 0.6;
 /** Most examples a theme lists. */
-export const THEME_MAX_EXAMPLES = 6;
+export const THEME_MAX_EXAMPLES = 3;
 
 const EVIDENCE_RANKS: Record<string, number> = {
   'Higher evidence': 4,
@@ -197,6 +197,8 @@ function matchesAny(name: string, patterns: readonly RegExp[]): boolean {
 const EXAMPLE_STOP_WORDS = new Set([
   'and', 'or', 'the', 'other', 'another', 'foods', 'food', 'that', 'fit', 'fits', 'your', 'diet', 'with', 'for',
   'such', 'any', 'are', 'from', 'when', 'eat', 'eaten', 'meals', 'source',
+  // Filler that would make "fiber-rich" and "calcium-rich" look alike.
+  'rich', 'forward', 'high', 'containing', 'options', 'ordinary',
 ]);
 
 function nameTokens(name: string): Set<string> {
@@ -218,25 +220,41 @@ function shortExample(name: string): string {
   return `${clipped.slice(0, clipped.lastIndexOf(' ') > 40 ? clipped.lastIndexOf(' ') : 77).trim()}…`;
 }
 
-/** Distinct examples; one that only repeats the words of another is dropped. */
+/** Share of the smaller word set that the other set also holds (1 = one set contains the other). */
+function wordOverlap(left: ReadonlySet<string>, right: ReadonlySet<string>): number {
+  const smaller = Math.min(left.size, right.size);
+  if (smaller === 0) return 0;
+  let shared = 0;
+  for (const token of left) if (right.has(token)) shared += 1;
+  return shared / smaller;
+}
+
+/** An example is dropped when this much of its meaningful words an already-kept, shorter-or-equal example repeats. */
+export const EXAMPLE_OVERLAP_LIMIT = 0.5;
+
+/**
+ * A few distinct, concrete examples. Candidates are tried shortest first (fewest meaningful words, then
+ * fewest characters), so the plainer phrasing wins; one that shares about half or more of its meaningful
+ * words with an example already kept is dropped. The result keeps the input order. Everything dropped
+ * stays in the theme's merged_names.
+ */
 export function distinctExamples(names: readonly string[], limit = THEME_MAX_EXAMPLES): string[] {
   const candidates = names.map((name) => shortExample(name)).filter(Boolean);
   const tokens = candidates.map(nameTokens);
-  const kept: string[] = [];
-  candidates.forEach((candidate, index) => {
-    const mine = tokens[index];
-    const covered = candidates.some((_other, otherIndex) => {
-      if (otherIndex === index) return false;
-      const theirs = tokens[otherIndex];
-      if (mine.size === 0 || theirs.size < mine.size) return false;
-      const subset = [...mine].every((token) => theirs.has(token));
-      if (!subset) return false;
-      // A strict subset is covered; an identical word set keeps its first holder.
-      return theirs.size > mine.size || otherIndex < index;
-    });
-    if (!covered && !kept.some((existing) => existing.toLowerCase() === candidate.toLowerCase())) kept.push(candidate);
-  });
-  return kept.slice(0, limit);
+  const tryOrder = candidates
+    .map((_candidate, index) => index)
+    .sort((left, right) => tokens[left].size - tokens[right].size
+      || candidates[left].length - candidates[right].length
+      || left - right);
+  const keptIndexes: number[] = [];
+  for (const index of tryOrder) {
+    if (keptIndexes.length >= limit) break;
+    const repeats = keptIndexes.some((kept) =>
+      candidates[kept].toLowerCase() === candidates[index].toLowerCase()
+      || wordOverlap(tokens[kept], tokens[index]) >= EXAMPLE_OVERLAP_LIMIT);
+    if (!repeats) keptIndexes.push(index);
+  }
+  return keptIndexes.sort((left, right) => left - right).map((index) => candidates[index]);
 }
 
 function slugify(text: string): string {

@@ -33,9 +33,17 @@ catalogs; missing catalogs remain available through **Sync All Missing**.
 The sidebar's **Reference data** card says in one line whether everything is
 ready ("All set", "4 of 9 ready", "Downloading…") and offers one button when
 something is missing (**Download missing**) or newer (**Update**). Open
-**Details** under it to see each database with its size and **Download**,
-**Update** or **Delete** buttons, and the state of the app, the marker packs,
-the databases and the genome map in one place. **Check now** (inside Details)
+**Details** under it to see each database with its name, a state label
+(**Ready**, **Needs sorting**, **Not downloaded**, **Update available** or
+**Problem**), one plain sentence about that state with the next step (for
+example "The file is downloaded but not sorted yet. Press Index now (takes a few
+minutes)."), and its **Download**, **Update**, **Index now**, **Try again** or
+**Delete** buttons. Each database has an **About** line that starts closed.
+Open it to read what the database is, what it adds to your report, what the
+report cannot do without it, and a few quiet facts (records when the app knows
+them, size, last updated, version and who publishes it, with the source address
+behind a small disclosure). Details also shows the state of the app, the marker
+packs, the databases and the genome map in one place. **Check now** (inside Details)
 runs every check. Details opens by itself while a download runs. When
 something did not finish, the card says so and Details stays closed until you open it. When a check cannot finish, the row says why (for
 example no connection, the publisher took too long, or nothing is published at

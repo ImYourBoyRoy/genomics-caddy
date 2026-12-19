@@ -339,7 +339,6 @@
   animation: gc-pulse-dot 1.2s ease-in-out infinite;
 }
 
-.refdb-plain,
 .refdb-meta,
 .refdb-note {
   margin: 0;

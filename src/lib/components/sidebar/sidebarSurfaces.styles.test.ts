@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const sidebarCss = read('../../styles/components/sidebar.css');
 const databasesCss = read('../../styles/components/reference-databases.css');
+const aboutCss = read('../../styles/components/reference-database-about.css');
 const statusCss = read('../../styles/components/data-status-card.css');
 const stripCss = read('../../styles/components/catalog-status-strip.css');
 const strip = read('../common/CatalogStatusStrip.svelte');
@@ -125,7 +126,7 @@ describe('the Reference data card', () => {
 });
 
 describe('sidebar type and spacing follow the design tokens', () => {
-  const files = { sidebarCss, databasesCss, statusCss, stripCss };
+  const files = { sidebarCss, databasesCss, aboutCss, statusCss, stripCss };
 
   it('uses no reading text under 14px (only the short uppercase labels use the 12px label size)', () => {
     for (const [name, css] of Object.entries(files)) {

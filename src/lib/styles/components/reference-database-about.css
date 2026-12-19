@@ -1,0 +1,88 @@
+/*
+Purpose: the "About" disclosure inside one reference database row (sidebar Details). Closed by default, so the list stays
+compact: the three plain sentences first, then quiet facts, then the source address behind its own small disclosure.
+Theme tokens only (light and dark), type from design-tokens.css, nothing a reader must read under 14px.
+Loaded by ReferenceDatabaseRow.svelte as a static sheet for WebKitGTK.
+*/
+
+.refdb-about {
+  min-width: 0;
+}
+
+.refdb-about-summary,
+.refdb-source > summary {
+  width: fit-content;
+  color: var(--status-info-text);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.refdb-about-summary:hover,
+.refdb-source > summary:hover {
+  text-decoration: underline;
+}
+
+.refdb-about-summary:focus-visible,
+.refdb-source > summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--ds-s-1);
+}
+
+.refdb-about-body {
+  display: grid;
+  gap: var(--ds-s-3);
+  min-width: 0;
+  padding: var(--ds-s-2) 0 var(--ds-s-1);
+}
+
+.refdb-about-copy,
+.refdb-facts {
+  display: grid;
+  gap: var(--ds-s-2);
+  margin: 0;
+}
+
+.refdb-about-copy > div,
+.refdb-facts > div {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+}
+
+.refdb-about dt {
+  color: var(--text-muted);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  line-height: 1.5;
+}
+
+.refdb-about dd {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Facts are quiet: a label and a value on one line when there is room. */
+.refdb-facts {
+  padding-top: var(--ds-s-2);
+  border-top: 1px solid var(--border-color);
+}
+
+.refdb-facts > div {
+  grid-template-columns: minmax(6.5rem, max-content) 1fr;
+  gap: var(--ds-s-2);
+}
+
+.refdb-source p {
+  margin: var(--ds-s-1) 0 0;
+  color: var(--text-muted);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  user-select: text;
+}

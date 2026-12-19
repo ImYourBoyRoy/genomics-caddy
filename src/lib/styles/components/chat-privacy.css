@@ -1,0 +1,91 @@
+/* ./src/lib/styles/components/chat-privacy.css
+ * The calm privacy line above the Ask AI composer (replaces the amber box) and its "Details" panel.
+ * Neutral surface: the disclosure is stated plainly, with only a small status dot for the route.
+ */
+
+.chat-privacy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-s-2);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.chat-privacy-line {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ds-s-3);
+  margin: 0;
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.chat-privacy-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  align-self: center;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.chat-privacy[data-scope='local'] .chat-privacy-dot { background: var(--success); }
+.chat-privacy[data-scope='remote'] .chat-privacy-dot { background: var(--warning); }
+
+.chat-privacy-text { flex: 1 1 auto; min-width: 0; }
+.chat-privacy-plan { color: var(--text-primary); }
+
+.chat-privacy-actions {
+  flex: none;
+  display: inline-flex;
+  gap: var(--ds-s-4);
+  white-space: nowrap;
+}
+
+.chat-privacy-link {
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-bright);
+  font: inherit;
+  font-weight: var(--ds-fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.chat-privacy-link:hover { color: var(--text-primary); }
+.chat-privacy-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 2px; }
+
+.chat-privacy-details {
+  padding: var(--ds-s-3) var(--ds-s-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-sm);
+  background: var(--surface-subtle);
+}
+
+.chat-privacy-details[hidden] { display: none; }
+
+.chat-privacy-details-title {
+  margin: 0 0 var(--ds-s-1);
+  font-size: var(--ds-fs-label);
+  font-weight: var(--ds-fw-semibold);
+  letter-spacing: var(--ds-tracking-label);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.chat-privacy-details-text {
+  margin: 0;
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .chat-privacy-line { flex-wrap: wrap; }
+  .chat-privacy-actions { margin-left: calc(8px + var(--ds-s-3)); }
+}

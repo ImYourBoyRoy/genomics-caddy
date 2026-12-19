@@ -14,7 +14,12 @@
     editMessage: (index: number) => void;
     deleteMessage: (index: number) => void;
     selectedModel: string;
+    /** Opens the model settings (offered next to a failed answer). */
+    onOpenConnection?: () => void;
   }
+
+  /** The send path writes this prefix when the model could not be reached (aiAssistantSendActions). */
+  const CONNECTION_ERROR_PREFIX = "Error connecting to AI:";
 
   let {
     messages,
@@ -27,6 +32,7 @@
     editMessage,
     deleteMessage,
     selectedModel,
+    onOpenConnection,
   }: Props = $props();
 </script>
 
@@ -34,13 +40,13 @@
   {#each messages as msg, idx}
     {#if msg.role === "system"}
       <div class="message-system-notification">
-        <span class="system-icon">⚙️</span>
         <span class="system-text">{msg.content}</span>
       </div>
     {:else}
       <div class="message {msg.role}">
         <div class="message-meta-row">
           <span class="message-meta">
+            <span class="message-meta-mark" aria-hidden="true"></span>
             {msg.role === "user" ? "You" : "Genomics Caddy AI"}
           </span>
           <div class="message-actions-row">
@@ -93,9 +99,12 @@
           {@const parsed = parseThinking(msg.content)}
 
           {#if !msg.content && isChatting && idx === messages.length - 1}
-            <div class="model-loading-indicator">
-              <span class="loading-pulse-dot"></span>
-              <span class="loading-text font-mono">Loading {selectedModel} into VRAM...</span>
+            <div class="model-loading-indicator" role="status" aria-live="polite">
+              <span class="loading-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="loading-copy">
+                <span class="loading-title">Getting your answer ready</span>
+                {#if selectedModel}<span class="loading-text">Asking {selectedModel}. The first answer can take a little longer.</span>{/if}
+              </span>
             </div>
           {/if}
 
@@ -110,7 +119,7 @@
                 }}
               >
                 <summary class="thought-summary">
-                  <span>🧠 {parsed.thoughtCompleted ? "Reasoning stream" : "Reasoning stream (Thinking...)"}</span>
+                  <span>{parsed.thoughtCompleted ? "How the AI reasoned" : "Thinking it through…"}</span>
                 </summary>
                 <div class="thought-body font-mono">
                   {parsed.thought}
@@ -119,11 +128,23 @@
             {/if}
           {/if}
 
-          {#if parsed.response || (!parsed.thought && !isChatting)}
+          {#if msg.content.startsWith(CONNECTION_ERROR_PREFIX)}
+            <div class="message-error" role="alert">
+              <p class="message-error-title">The AI could not answer</p>
+              <p class="message-error-text">Check that your model is connected, then ask again.</p>
+              <details class="message-error-detail">
+                <summary>Technical detail</summary>
+                <pre>{msg.content}</pre>
+              </details>
+              {#if onOpenConnection}
+                <button type="button" class="btn btn-secondary message-error-btn" onclick={onOpenConnection}>Change model</button>
+              {/if}
+            </div>
+          {:else if parsed.response || (!parsed.thought && !isChatting)}
             <div class="message-body">
               {@html formatMarkdownSafe(parsed.response)}
               {#if !parsed.response && isChatting}
-                <span class="typing-indicator">Streaming response...</span>
+                <span class="typing-indicator">Writing the answer…</span>
               {/if}
             </div>
           {/if}
@@ -132,12 +153,12 @@
             {@const parsedSafety = parseThinking(msg.safetyReview)}
             <div class="safety-review-warning-box">
               <div class="safety-review-header">
-                <span>🛡️ Secondary Safety Review Panel</span>
+                <span>Second safety check</span>
               </div>
               {#if parsedSafety.thought}
                 <details class="safety-thought-details-block" open={true}>
                   <summary class="safety-thought-summary">
-                    <span>🧠 Safety Auditor Reasoning</span>
+                    <span>How the safety check reasoned</span>
                   </summary>
                   <div class="safety-thought-body font-mono">{parsedSafety.thought}</div>
                 </details>

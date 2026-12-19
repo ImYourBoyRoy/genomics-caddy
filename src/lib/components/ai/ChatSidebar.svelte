@@ -2,6 +2,7 @@
 <script lang="ts">
   import type { ChatSession } from "../../utils/chatSession";
   import type { ChatMessage } from "../../types/agent";
+  import { consultationLabel } from "../../utils/consultationLabel";
   import "#lib/styles/components/chat-sidebar.css";
 
   interface SidebarSession extends ChatSession {
@@ -46,16 +47,13 @@
     editingSessionId = null;
   }
 
-  const dateFormat = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-  const formatWhen = (ts: number) => (Number.isFinite(ts) && ts > 0 ? dateFormat.format(new Date(ts)) : '');
-
   function selectAllAndFocus(el: HTMLInputElement) {
     el.focus();
     el.select();
   }
 </script>
 
-<aside class="history-sidebar" class:collapsed={!showHistorySidebar}>
+<aside class="history-sidebar" class:collapsed={!showHistorySidebar} aria-label="Consultation history" inert={!showHistorySidebar}>
   <div class="sidebar-inner">
     <div class="sidebar-tabs" role="group" aria-label="Assistant workspace">
       <button type="button" class="sidebar-tab-btn" class:active={activeView === "chat"} aria-pressed={activeView === "chat"} onclick={() => activeView = "chat"}>
@@ -69,17 +67,19 @@
     {#if activeView === "chat"}
       <div class="sidebar-header">
         <button type="button" class="btn btn-new-chat" onclick={startNewSession}>
-          <span aria-hidden="true">＋</span> New consultation
+          <span class="btn-new-chat-plus" aria-hidden="true">+</span> New consultation
         </button>
       </div>
 
       <div class="sessions-list scrollable">
         {#if filteredSessions.length === 0}
           <div class="empty-sessions">
-            No previous consultations.
+            <strong>No consultations yet.</strong>
+            <span>Ask a question and it is saved here, so you can come back to it.</span>
           </div>
         {:else}
           {#each filteredSessions as session (session.id)}
+            {@const label = consultationLabel(session)}
             <div class="session-item-wrapper" class:active={currentSessionId === session.id}>
               {#if editingSessionId === session.id}
                 <input
@@ -100,8 +100,8 @@
                   onclick={() => loadSession(session.id)}
                   ondblclick={() => startEditingSession(session)}
                 >
-                  <span class="session-title">{session.title}</span>
-                  <span class="session-when">{formatWhen(session.timestamp)}</span>
+                  <span class="session-title">{label.primary}</span>
+                  <span class="session-when">{label.secondary}</span>
                 </button>
                 <div class="session-actions">
                   <button
@@ -127,12 +127,12 @@
     {:else}
       <div class="sidebar-header">
         <div class="sidebar-kicker">
-          Guideline Index
+          Reference library
         </div>
       </div>
       <div class="sessions-list scrollable">
         <div class="empty-sessions">
-          Search and browse local guideline and literature references in the panel.
+          Search and browse the guideline and research references in the main panel.
         </div>
       </div>
     {/if}

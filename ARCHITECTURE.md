@@ -5,8 +5,8 @@ untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
 - Files: **991**
-- Total size: **38.1 MB** (39,917,952 bytes)
-- Text lines (non-binary): **440,471**
+- Total size: **38.1 MB** (39,918,013 bytes)
+- Text lines (non-binary): **440,467**
 - Directories: **86**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 398.3 KB
+- [`(repository root)`](#repository-root) — 21 files, 398.5 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.8 KB
@@ -79,7 +79,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/components/layout`](#src-lib-components-layout) — 2 files, 10.2 KB
 - [`src/lib/components/legal`](#src-lib-components-legal) — 2 files, 5.2 KB
 - [`src/lib/components/mcp`](#src-lib-components-mcp) — 3 files, 26.2 KB
-- [`src/lib/components/report`](#src-lib-components-report) — 56 files, 514.7 KB
+- [`src/lib/components/report`](#src-lib-components-report) — 56 files, 514.5 KB
 - [`src/lib/components/research`](#src-lib-components-research) — 21 files, 186.8 KB
 - [`src/lib/components/samples`](#src-lib-components-samples) — 1 files, 4.1 KB
 - [`src/lib/components/search`](#src-lib-components-search) — 2 files, 20.6 KB
@@ -111,7 +111,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
 | `AGENTS.md` | 74.1 KB | 906 | Repo-local agent rules: packs, privacy, and validation gates. |
 | `ARCHITECTURE.md` | 118.4 KB | 1,523 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 43.8 KB | 174 | Tracked file `CHANGELOG.md`. |
+| `CHANGELOG.md` | 44.0 KB | 175 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -1010,7 +1010,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `SummaryFoodLists.svelte` | 7.0 KB | 154 | The "What to eat" and "What to go easy on" lists of "Your summary" as scannable rows: a plain name, the concrete everyday foods as chips, one plain line, a text confidence chip,…. |
 | `summaryLabels.ts` | 2.7 KB | 69 | Plain-language labels shared by the "Your summary" components and the food theme card, so the confidence, kind and benefit wording is written once. |
 | `SummaryMedicineNotes.styles.test.ts` | 3.9 KB | 73 | CSS/layout tests for `SummaryMedicineNotes`. |
-| `SummaryMedicineNotes.svelte` | 3.3 KB | 73 | The short "Before you take a medicine" block of "Your summary". |
+| `SummaryMedicineNotes.svelte` | 3.2 KB | 68 | The short "Before you take a medicine" block of "Your summary". |
 | `VariantCard.styles.test.ts` | 7.0 KB | 129 | Reference enrichment chips. |
 | `VariantCard.svelte` | 32.4 KB | 961 | Svelte UI component `VariantCard`. |
 | `VectorPromotedSection.styles.test.ts` | 1.6 KB | 39 | CSS/layout tests for `VectorPromotedSection`. |

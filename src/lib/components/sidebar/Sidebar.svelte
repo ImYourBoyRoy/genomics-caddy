@@ -51,7 +51,6 @@ import { onMount, onDestroy, untrack } from 'svelte';
   import SettingsDialog, { type SettingsSection } from '../settings/SettingsDialog.svelte';
   import DataStatusCard from './DataStatusCard.svelte';
   import ReferenceDatabasesPanel from './ReferenceDatabasesPanel.svelte';
-  import ReferenceActivityBar from './ReferenceActivityBar.svelte';
   import {
     REFERENCE_DATABASES,
     deleteConfirmation,
@@ -112,8 +111,9 @@ import { onMount, onDestroy, untrack } from 'svelte';
       • Error callout when a download fails.
       • Accurate file sizes from manifest display_size field.
   - Mount GenomeImportPanel and SampleList components.
-  - Own the sidebar "Reference databases" section (download, update, delete, retry per database), its live progress,
-    and the sticky activity strip, all derived from the same state the Settings panel uses.
+  - Own the sidebar "Reference databases" section (download, update, delete, retry per database) and its live progress,
+    derived from the same state the Settings panel uses. There is no second progress bar pinned over the scrolling
+    sidebar; the slim report-page strip is the only other live surface.
   */
 
   interface Props {
@@ -2149,8 +2149,6 @@ import { onMount, onDestroy, untrack } from 'svelte';
       autoMaintain={referenceMode === 'auto'}
     />
   {/if}
-
-  <ReferenceActivityBar activity={referenceActivity} onShow={showDatabases} />
 
   </div>
 

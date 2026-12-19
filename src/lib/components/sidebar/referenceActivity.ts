@@ -1,10 +1,10 @@
 // ./src/lib/components/sidebar/referenceActivity.ts
 /*
-Purpose: Pure "what is the app doing with reference data right now?" model. The sidebar's sticky activity strip and
-the report page's catalog strip both read the same summary, so a download started from any button (the sidebar, the
+Purpose: Pure "what is the app doing with reference data right now?" model. The sidebar's databases panel and
+the report page's slim status bar both read the same summary, so a download started from any button (the sidebar, the
 report strip, the welcome screen, or automatic upkeep) is visible everywhere instead of only inside Settings.
 A "plan" is the list of files one run set out to handle; it only decides whether the run is a download or an update.
-The numbers a person reads come from the one catalog model (`referenceCatalogModel.ts`): the strip says
+The numbers a person reads come from the one catalog model (`referenceCatalogModel.ts`): the headline says
 "Downloading · 4 of 9 ready" and then what is happening ("3 downloading · 1 indexing · 2 waiting"). It never shows a
 second "N of M" for the run's own list.
 Nothing here reads DNA, genotypes or profile data.

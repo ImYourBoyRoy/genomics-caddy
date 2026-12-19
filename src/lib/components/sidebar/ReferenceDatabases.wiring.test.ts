@@ -1,27 +1,29 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const sidebar = read('./Sidebar.svelte');
 const panel = read('./ReferenceDatabasesPanel.svelte');
 const row = read('./ReferenceDatabaseRow.svelte');
-const bar = read('./ReferenceActivityBar.svelte');
 const strip = read('../common/CatalogStatusStrip.svelte');
 const page = read('../../../routes/+page.svelte');
 const databasesCss = read('../../styles/components/reference-databases.css');
-const barCss = read('../../styles/components/reference-activity-bar.css');
 const stripCss = read('../../styles/components/catalog-status-strip.css');
 const sidebarCss = read('../../styles/components/sidebar.css');
+const dataStatusCss = read('../../styles/components/data-status-card.css');
 
 const COLOR_LITERAL = /(?:#[0-9a-f]{3,8}\b|rgba?\(|hsla?\()/i;
 
 describe('sidebar reference databases wiring', () => {
-  it('mounts the databases section before the status card and the activity strip last in the scroll area', () => {
+  it('mounts the databases section before the status card, with no second sticky progress bar over the list', () => {
     expect(sidebar).toContain('<ReferenceDatabasesPanel');
-    expect(sidebar).toContain('<ReferenceActivityBar activity={referenceActivity} onShow={showDatabases} />');
     expect(sidebar.indexOf('<ReferenceDatabasesPanel')).toBeLessThan(sidebar.indexOf('<DataStatusCard'));
-    // The activity strip lives inside .sidebar-scroll (sticky), so the footer contract in AppShell stays intact.
-    expect(sidebar).toMatch(/<div class="sidebar-scroll">[\s\S]*<ReferenceActivityBar[\s\S]*?\n\s*<\/div>\s*<div class="sidebar-footer/);
+    // The old bottom "Indexing - x of 9 ready" bar repeated the panel and the report strip, and let the scrolling list show through.
+    expect(sidebar).not.toContain('ReferenceActivityBar');
+    expect(sidebar).not.toContain('refact');
+    expect(existsSync(new URL('./ReferenceActivityBar.svelte', import.meta.url))).toBe(false);
+    expect(existsSync(new URL('../../styles/components/reference-activity-bar.css', import.meta.url))).toBe(false);
+    expect(sidebar).toMatch(/<DataStatusCard[\s\S]*?\/>\s*\{\/if\}\s*<\/div>\s*<div class="sidebar-footer/);
     expect(sidebar).toContain('<div class="sidebar-footer no-print" role="toolbar" aria-label="Settings and version">');
     expect(sidebar).toContain('sidebar-settings-button');
   });
@@ -66,7 +68,7 @@ describe('sidebar reference databases wiring', () => {
     expect(sidebar).toContain('Your DNA profiles and reports were not touched.');
   });
 
-  it('exposes the section to the activity strip and the report strip by id', () => {
+  it('exposes the section to the report strip by id', () => {
     expect(panel).toContain('id="reference-databases"');
     expect(panel).toContain('tabindex="-1"');
     expect(sidebar).toContain("document.getElementById('reference-databases')");
@@ -85,12 +87,10 @@ describe('sidebar reference databases presentation', () => {
     expect(row).toContain("aria-label={`Delete ${row.label}`}");
   });
 
-  it('shows progress without ever looking frozen, and the strip has a stable live region', () => {
+  it('shows progress without ever looking frozen, and the report strip has the one stable live region', () => {
     expect(row).toContain('<ProgressTrack');
     expect(row).toContain("'preparing'");
-    expect(bar).toContain('role="status" aria-live="polite"');
-    expect(bar).toContain('class="visually-hidden"');
-    expect(bar).toContain('onclick={onShow}');
+    expect(strip).toContain('<p class="visually-hidden" role="status" aria-live="polite">');
     expect(panel).toContain('aria-expanded={expanded}');
     expect(panel).toContain('Download ${missingCount} missing');
     // The panel shows the model's headline and activity phrase, never the run's own "x of y done" or a group count.
@@ -101,27 +101,25 @@ describe('sidebar reference databases presentation', () => {
   });
 
   it('uses theme tokens only and respects reduced motion', () => {
-    for (const css of [databasesCss, barCss, stripCss]) expect(css).not.toMatch(COLOR_LITERAL);
+    for (const css of [databasesCss, stripCss]) expect(css).not.toMatch(COLOR_LITERAL);
     for (const token of ['var(--status-success-text)', 'var(--status-warning-bg)', 'var(--status-accent-border)', 'var(--status-danger-border)', 'var(--focus-ring)', 'var(--surface-card)']) {
       expect(databasesCss).toContain(token);
     }
-    expect(barCss).toContain('var(--surface-sticky)');
     expect(databasesCss).toContain('@media (prefers-reduced-motion: reduce)');
-    expect(barCss).toContain('@media (prefers-reduced-motion: reduce)');
     expect(stripCss).toContain('@media (prefers-reduced-motion: reduce)');
   });
 
-  it('pins the activity strip to the bottom of the sidebar scroll area without taking space when idle', () => {
-    expect(barCss).toContain('position: sticky;');
-    expect(barCss).toContain('bottom: 0;');
-    expect(barCss).toMatch(/\.refact-host\[data-active='false'\] \{[^}]*height: 0;/);
+  it('has no sticky or overlaid progress surface left in the sidebar styles', () => {
+    for (const css of [databasesCss, sidebarCss, dataStatusCss]) {
+      expect(css).not.toMatch(/position:\s*sticky/);
+    }
+    expect(sidebar).not.toContain('surface-sticky');
   });
 
   it('lets long text wrap inside the narrow sidebar', () => {
     expect(databasesCss).toContain('overflow-wrap: anywhere;');
     expect(databasesCss).toContain('min-width: 0;');
     expect(databasesCss.split('\n').length).toBeLessThanOrEqual(450);
-    expect(barCss.split('\n').length).toBeLessThanOrEqual(450);
   });
 });
 

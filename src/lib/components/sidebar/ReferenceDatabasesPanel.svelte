@@ -6,7 +6,7 @@
   their state, size, live progress and Download / Update / Delete / Try again actions. The groups carry a state chip
   only, never a counter. Every number here comes from the catalog model.
   Inputs: derived rows, the catalog model, the current activity, lock state, and handlers owned by Sidebar.
-  The element carries id="reference-databases" so the activity strip and the report-page strip can scroll to it.
+  The element carries id="reference-databases" so the report-page strip can scroll to it.
   Styling lives in styles/components/reference-databases.css (static sheet for WebKitGTK).
   */
   import ReferenceDatabaseRow from './ReferenceDatabaseRow.svelte';
@@ -33,7 +33,7 @@
     onUpdateAll: () => void;
     onCheck: () => void;
     onOpenSettings: () => void;
-    /** The section element, so the activity strip can scroll to and focus it. */
+    /** The section element, so the report-page strip can scroll to and focus it. */
     element?: HTMLElement | null;
   }
 

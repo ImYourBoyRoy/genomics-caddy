@@ -50,7 +50,18 @@ export interface SummaryConcern {
   confidence: SummaryConfidence;
   /** The existing evidence wording for the strongest source (for example "Moderate evidence"). */
   evidence_label: string;
+  /**
+   * Every concern is a probable or potential tendency and every one is worth reviewing with a clinician,
+   * so the engine sets this true for all concerns. The UI uses `kind` (confirm-first, medicine) for the
+   * stronger "check first" treatment and shows one calm "review with your doctor" line on the rest.
+   */
   needs_clinician: boolean;
+  /**
+   * How large the signal is in the pack's own severity class (high_risk -> larger, moderate_risk ->
+   * moderate, anything else -> smaller). Optional: older callers and fixtures omit it. It orders concerns
+   * inside a kind, ahead of confidence. It is a size of effect in studies, never a diagnosis.
+   */
+  signal_size?: 'larger' | 'moderate' | 'smaller';
   basis_marker_count: number;
   basis_genes: string[];
   /** Report link ids so "View DNA basis" jumps to the rows. */
@@ -96,6 +107,12 @@ export interface ReportSummary {
   concerns: SummaryConcern[];
   /** How many more concerns exist beyond the five shown (the rest stay in the Report). */
   more_concerns_count: number;
+  /**
+   * Medicine results kept apart from the ranked five, at most 3, most relevant first. A medicine result is
+   * never a personal risk and never fills a ranked slot, but it can matter a lot for the people it applies to,
+   * so it is shown in its own short "before you take a medicine" list. Optional: absent or empty means none.
+   */
+  medicine_notes?: SummaryConcern[];
   /** Food picks, strongest and most specific first. At most 6 eat and 5 limit. */
   eat: SummaryFoodPick[];
   limit: SummaryFoodPick[];

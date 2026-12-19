@@ -654,11 +654,8 @@ mod tests {
         crate::offline::schema::migrate_offline_schema(&conn)
             .expect("create offline registry schema");
         conn.execute_batch(
-            "CREATE TABLE dbsnp.rsid_aliases (
-                rsid TEXT PRIMARY KEY, merged_into TEXT, withdrawn INTEGER NOT NULL DEFAULT 0,
-                source TEXT NOT NULL DEFAULT 'dbsnp', raw_refsnp_id TEXT
-             );
-             INSERT INTO dbsnp.rsid_aliases (rsid, merged_into, withdrawn) VALUES ('rs1', 'rs2', 0);
+            // The schema migration above already creates dbsnp.rsid_aliases.
+            "INSERT INTO dbsnp.rsid_aliases (rsid, merged_into, withdrawn) VALUES ('rs1', 'rs2', 0);
              INSERT INTO dbsnp.rsid_aliases (rsid, merged_into, withdrawn) VALUES ('rs3', NULL, 0);",
         )
         .expect("seed dbSNP rows");

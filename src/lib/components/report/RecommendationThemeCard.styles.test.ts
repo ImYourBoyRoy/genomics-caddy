@@ -139,6 +139,18 @@ describe('recommendation-themes.css', () => {
     expect(rule('.theme-basis')).toContain('flex: 1 1 14rem;');
   });
 
+  it('never turns the basis line flex-basis into a tall blank gap in the stacked footer', () => {
+    const narrow = css.slice(css.indexOf('@media (max-width: 720px)'), css.indexOf('@media (prefers-reduced-motion'));
+    // The footer becomes a column at 720px and below; a column's flex-basis is a height, so the row-only
+    // 14rem basis must be reset there (the lead saw ~200px of blank space at 640px).
+    expect(narrow).toMatch(/\.theme-card-foot \{[^}]*flex-direction: column;/);
+    expect(narrow).toMatch(/\.theme-basis \{[^}]*flex: 0 1 auto;/);
+    expect(rule('.theme-card-foot')).not.toMatch(/min-height|height:/);
+    expect(rule('.theme-card-foot')).toContain('margin-top: auto;');
+    expect(rule('.theme-card')).not.toMatch(/(?<![\w-])(?:min-)?height:/);
+    expect(rule('.theme-detail')).not.toMatch(/(?<![\w-])(?:min-)?height:/);
+  });
+
   it('reads well with one to three example chips and wraps them on narrow windows', () => {
     expect(rule('.theme-examples-row')).toContain('flex-wrap: wrap;');
     expect(rule('.theme-examples-row')).toContain('min-width: 0;');

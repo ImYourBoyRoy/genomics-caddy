@@ -91,7 +91,7 @@ describe('report chapter styles', () => {
   });
 
   it('colors the expand-all button with accent-bright (the plain accent is only 3.2:1 on the dark sticky bar)', () => {
-    expect(rule('.report-chapter-expand-all')).toContain('color: var(--accent-bright);');
+    expect(css).toMatch(/\.report-chapter-expand-all \{\s*flex: 0 0 auto;[^}]*color: var\(--accent-bright\);/);
   });
 
   it('hides the sticky bar when printing and keeps titles with their body', () => {

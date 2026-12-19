@@ -34,7 +34,7 @@ export interface RecommendationTheme {
   headline: string;
   /** One plain sentence on why this matters to the reader's DNA result. No dosage or diagnosis claims. */
   summary: string;
-  /** Distinct, de-duplicated example lines (foods, activities, supplement names). At most 6. */
+  /** Distinct, de-duplicated example lines (foods, activities, supplement names). At most 3; the rest stay in merged_names. */
   examples: string[];
   /** Highest evidence level among the merged items, using the same wording as RecommendationItem. */
   evidence_level: string;

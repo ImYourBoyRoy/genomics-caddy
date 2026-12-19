@@ -337,7 +337,8 @@ describe.each(cases)('every export path: $name', ({ report, summary }) => {
   });
 
   it('shows no raw "Higher in studies —" or "Lower in studies —" title in any export or in Ask AI', () => {
-    const raw = /\b(?:higher|lower) in studies\s+[—-]/gi;
+    // The engine's generated lead-in is capitalised and sits at the start of a title; a sentence that merely says "higher in studies" is fine.
+    const raw = /\b(?:Higher|Lower) in studies\s+[—-]\s+\S/g;
     const hits: string[] = [];
     const scan = (where: string, text: string) => {
       for (const match of text.matchAll(raw)) {

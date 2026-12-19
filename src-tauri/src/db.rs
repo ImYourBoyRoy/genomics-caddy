@@ -87,6 +87,76 @@ pub fn connect<P: AsRef<Path>>(path: P) -> Result<Connection> {
     Ok(conn)
 }
 
+/// Registry file that holds `offline_asset_registry` (attached as `reference`).
+pub fn registry_db_path(db_path: &Path) -> std::path::PathBuf {
+    db_path
+        .parent()
+        .unwrap_or_else(|| Path::new("."))
+        .join("genomics_reference.db")
+}
+
+/// Catalog sidecars a status check may read, as `(schema, file name)`. Order is irrelevant.
+const STATUS_SIDECARS: &[(&str, &str)] = &[
+    ("clinvar", "clinvar.db"),
+    ("clinvar_submissions", "clinvar_submissions.db"),
+    ("dbsnp", "dbsnp.db"),
+    ("gwas", "gwas.db"),
+    ("pharmgkb", "pharmgkb.db"),
+    ("clingen", "clingen.db"),
+    ("mane", "mane.db"),
+    ("api_cache_db", "api_cache.db"),
+];
+
+/// ATTACH one file with the path bound as a parameter (no quoting problems, Windows-safe).
+fn attach_file(conn: &Connection, file: &Path, schema: &str) -> Result<()> {
+    // `schema` is always a constant from this module, never user input.
+    let file_text = file.to_string_lossy().into_owned();
+    conn.execute(&format!("ATTACH DATABASE ?1 AS {schema}"), params![file_text])?;
+    Ok(())
+}
+
+/// Registry-only connection for reference-data status checks.
+///
+/// The whole reference status path needs the asset registry (`reference` schema,
+/// `genomics_reference.db`) and, for constant-time "has rows" checks, the catalog
+/// sidecars that already exist. This opens an in-memory main database and attaches
+/// only those files. Unlike [`connect`] it never opens the profile index
+/// (`user_genome.db`) or any sample database, sets no WAL pragma, runs no catalog
+/// migration and creates no sidecar. The registry file is created when missing so
+/// probe results can be saved.
+pub fn connect_registry_status(db_path: &Path) -> Result<Connection> {
+    let conn = Connection::open_in_memory()?;
+    conn.busy_timeout(SQLITE_BUSY_TIMEOUT)?;
+    let registry = registry_db_path(db_path);
+    if let Some(parent) = registry.parent() {
+        let _ = std::fs::create_dir_all(parent);
+    }
+    attach_file(&conn, &registry, "reference")?;
+    let dir = registry.parent().unwrap_or_else(|| Path::new("."));
+    for (schema, file) in STATUS_SIDECARS {
+        let path = dir.join(file);
+        if path.is_file() {
+            // A sidecar that cannot be attached simply reads as "no rows".
+            let _ = attach_file(&conn, &path, schema);
+        }
+    }
+    Ok(conn)
+}
+
+/// Read-only view of the registry for the network-free local inventory: attaches only
+/// `genomics_reference.db` and returns `None` when that file does not exist yet
+/// (nothing is created).
+pub fn connect_registry_inventory(db_path: &Path) -> Result<Option<Connection>> {
+    let registry = registry_db_path(db_path);
+    if !registry.is_file() {
+        return Ok(None);
+    }
+    let conn = Connection::open_in_memory()?;
+    conn.busy_timeout(SQLITE_BUSY_TIMEOUT)?;
+    attach_file(&conn, &registry, "reference")?;
+    Ok(Some(conn))
+}
+
 /// Opens an isolated sample database and attaches shared public reference databases.
 pub fn connect_sample(data_dir: &Path, sample_id: i64) -> Result<Connection> {
     std::fs::create_dir_all(crate::paths::sample_dir(data_dir, sample_id))

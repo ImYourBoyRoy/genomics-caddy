@@ -2425,6 +2425,7 @@ pub fn run() {
             research::commands::get_reference_status,
             research::commands::sync_gwas_reference,
             offline::commands::check_offline_data_updates,
+            offline::inventory::get_local_offline_inventory,
             offline::commands::remove_offline_download,
             offline::commands::delete_offline_database,
             offline::commands::purge_offline_downloads,

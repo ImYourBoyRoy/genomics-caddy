@@ -3,8 +3,8 @@ use super::compress::{
     DEFAULT_COMPRESSION_THRESHOLD_BYTES, compress_if_large, resolve_local_asset_path,
 };
 use super::download::{
-    download_to_path, head_remote, probe_remote, remote_changed, sha256_file,
-    verify_local_hash_sidecar, RemoteProbeMethod,
+    RemoteHead, RemoteProbeMethod, download_to_path, head_remote, probe_remote, remote_changed,
+    sha256_file, verify_local_hash_sidecar,
 };
 use super::import_clingen::import_clingen_gene_validity;
 use super::import_clinvar::import_clinvar_variant_summary;
@@ -17,8 +17,8 @@ use super::manifest::{
     asset_def, local_path, tier_budget_bytes,
 };
 use super::registry::{
-    clear_update_flags, read_registry, record_remote_probe, row_count_for_asset,
-    store_remote_content_length, upsert_registry,
+    ProbeWrite, RegistryRow, indexed_row_count, read_registry, record_remote_probe,
+    record_remote_probes, row_count_for_asset, table_has_rows, table_max_rowid, upsert_registry,
 };
 use super::schema::migrate_offline_schema;
 use super::tier2::{
@@ -29,9 +29,13 @@ use crate::research::references::import_gwas_from_local_files;
 use rusqlite::Connection;
 use rusqlite::OptionalExtension;
 use serde::Serialize;
+use futures_util::FutureExt;
+use futures_util::future::{BoxFuture, Shared};
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
-use std::sync::OnceLock;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::{Arc, LazyLock, OnceLock, PoisonError};
+use std::time::{Duration, Instant};
 use tauri::{AppHandle, Emitter};
 use tokio::sync::Mutex as AsyncMutex;
 use tokio::task::JoinSet;
@@ -122,14 +126,20 @@ fn emit_sync_phase_with(
 }
 
 pub(crate) fn get_custom_download_dir_from_db(db_path: &Path) -> Option<PathBuf> {
-    let conn = crate::db::connect(db_path).ok()?;
-    // Ensure offline schema exists in case table hasn't migrated yet
-    let _ = migrate_offline_schema(&conn);
-    let mut stmt = conn
-        .prepare("SELECT value FROM app_metadata WHERE key = 'custom_download_dir'")
-        .ok()?;
-    let val: Option<String> = stmt
-        .query_row([], |row| row.get(0))
+    // A plain, lightweight open of the app database: no catalog ATTACH, no WAL pragmas, no
+    // schema migration, and it never creates the file. Only the one setting is read.
+    let conn = Connection::open_with_flags(
+        db_path,
+        rusqlite::OpenFlags::SQLITE_OPEN_READ_WRITE | rusqlite::OpenFlags::SQLITE_OPEN_NO_MUTEX,
+    )
+    .ok()?;
+    let _ = conn.busy_timeout(Duration::from_millis(2_000));
+    let val: Option<String> = conn
+        .query_row(
+            "SELECT value FROM app_metadata WHERE key = 'custom_download_dir'",
+            [],
+            |row| row.get(0),
+        )
         .optional()
         .ok()
         .flatten();
@@ -179,6 +189,15 @@ pub struct OfflineUpdateCheck {
     pub indexed_summary: OfflineIndexedSummary,
     pub remote_check: OfflineRemoteCheckStatus,
     pub runtime_artifacts: OfflineRuntimeArtifactStatus,
+    /// `true` only for the network-free local inventory (`get_local_offline_inventory`):
+    /// nothing was asked of any publisher and update flags are the last saved ones.
+    /// Left out of the JSON when `false` so the existing command keeps its shape.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub inventory_only: bool,
+}
+
+fn is_false(value: &bool) -> bool {
+    !*value
 }
 
 /// Aggregate status for generated runtime artifacts.
@@ -243,10 +262,14 @@ fn display_size_for(def: &OfflineAssetDef, remote_len: Option<u64>) -> String {
     }
 }
 
+/// Rows the semantic checks look at. A healthy index answers on its first rows, and the cap keeps an
+/// old index from costing a full table scan on every status check.
+const SEMANTIC_SAMPLE_ROWS: u32 = 20_000;
+
 /// Returns true when a catalog has rows but its meaning-bearing columns are
 /// empty. This catches a silent schema drift that a row-count-only freshness
 /// check cannot see (for example, ClinPGx rows imported without chemicals or
-/// phenotypes).
+/// phenotypes). Looks at no more than [`SEMANTIC_SAMPLE_ROWS`] rows.
 fn asset_semantic_refresh_required(conn: &Connection, asset_id: OfflineAssetId) -> bool {
     if asset_id == OfflineAssetId::GwasCatalog {
         return gwas_lacks_allele_details(conn);
@@ -262,42 +285,41 @@ fn asset_semantic_refresh_required(conn: &Connection, asset_id: OfflineAssetId) 
     } else {
         "reference.pharmgkb_clinical_variants"
     };
-    conn.query_row(
-        &format!(
-            "SELECT COUNT(*), COALESCE(SUM(CASE WHEN trim(COALESCE(drug, '')) <> ''
-             OR trim(COALESCE(phenotype, '')) <> '' THEN 1 ELSE 0 END), 0)
-             FROM {table}"
-        ),
-        [],
-        |row| {
-            let rows: i64 = row.get(0)?;
-            let semantic_rows: i64 = row.get(1)?;
-            Ok(rows > 0 && semantic_rows == 0)
-        },
-    )
-    .unwrap_or(false)
+    if !table_has_rows(conn, table) {
+        return false;
+    }
+    let has_annotation: bool = conn
+        .query_row(
+            &format!(
+                "SELECT EXISTS(SELECT 1 FROM (SELECT drug, phenotype FROM {table} LIMIT {SEMANTIC_SAMPLE_ROWS})
+                 WHERE trim(COALESCE(drug, '')) <> '' OR trim(COALESCE(phenotype, '')) <> '')"
+            ),
+            [],
+            |row| row.get(0),
+        )
+        .unwrap_or(true);
+    !has_annotation
 }
 
 /// True when the GWAS catalog has rows but none of them carries the reported risk allele. Databases imported by
 /// older versions kept only the trait and p-value, so cards could not say which version of a variant a study
 /// measured or which way it pushes. One matching row is enough, so a current database answers on the first row;
-/// an old one is scanned once per status check until it is re-imported from the file already on disk.
+/// an old one is checked over a bounded sample (never the whole table) until it is re-imported from the file
+/// already on disk.
 fn gwas_lacks_allele_details(conn: &Connection) -> bool {
     let table = if super::schema::schema_attached(conn, "gwas") {
         "gwas.gwas_reference"
     } else {
         "reference.gwas_reference"
     };
-    let has_rows: bool = conn
-        .query_row(&format!("SELECT EXISTS(SELECT 1 FROM {table})"), [], |row| row.get(0))
-        .unwrap_or(false);
-    if !has_rows {
+    if !table_has_rows(conn, table) {
         return false;
     }
     let has_allele: bool = conn
         .query_row(
             &format!(
-                "SELECT EXISTS(SELECT 1 FROM {table} WHERE associations_json LIKE '%reported_risk_allele%')"
+                "SELECT EXISTS(SELECT 1 FROM (SELECT associations_json FROM {table} LIMIT {SEMANTIC_SAMPLE_ROWS})
+                 WHERE associations_json LIKE '%reported_risk_allele%')"
             ),
             [],
             |row| row.get(0),
@@ -310,14 +332,12 @@ fn gwas_lacks_allele_details(conn: &Connection) -> bool {
 /// dropped those variants, which are about one in four pathogenic variants, so a sequencing file could
 /// not be matched against them and gene coverage looked better than it was. Re-importing the file already on disk
 /// (or downloading the current one) adds them. A fresh index always contains some, so this settles after one refresh.
+/// Both queries are index lookups (`idx_clinvar_reference_rsid`), not scans.
 fn clinvar_lacks_variants_without_rsids(conn: &Connection) -> bool {
     if !super::schema::schema_attached(conn, "clinvar") {
         return false;
     }
-    let has_rows: bool = conn
-        .query_row("SELECT EXISTS(SELECT 1 FROM clinvar.clinvar_reference)", [], |row| row.get(0))
-        .unwrap_or(false);
-    if !has_rows {
+    if !table_has_rows(conn, "clinvar.clinvar_reference") {
         return false;
     }
     let has_unindexed: bool = conn
@@ -378,10 +398,21 @@ fn scan_partial_downloads(dir: &Path, remaining_depth: u8, files: &mut u32, byte
     }
 }
 
-fn collect_runtime_artifacts(
+/// Constant-time registry-side estimate of cache rows (highest row id), never a table scan.
+fn cache_row_estimate(conn: &Connection) -> u64 {
+    if super::schema::schema_attached(conn, "api_cache_db") {
+        table_max_rowid(conn, "api_cache_db.api_cache")
+            .saturating_add(table_max_rowid(conn, "api_cache_db.api_cache_entries"))
+    } else {
+        0
+    }
+}
+
+/// Runtime artifact status from file metadata only (no database access). The cache-row field
+/// is 0 here; [`collect_runtime_artifacts`] fills it from the registry connection.
+pub(super) fn collect_file_artifacts(
     data_dir: &Path,
     custom_dir: Option<&Path>,
-    conn: &Connection,
 ) -> OfflineRuntimeArtifactStatus {
     let mut bases = vec![data_dir.to_path_buf()];
     if let Some(custom) = custom_dir
@@ -428,64 +459,57 @@ fn collect_runtime_artifacts(
         .filter(|path| path.is_file())
         .count() as u32;
 
-    let rebuildable_cache_rows = if crate::offline::schema::schema_attached(conn, "api_cache_db") {
-        crate::offline::schema::table_count(conn, "api_cache_db.api_cache")
-            + crate::offline::schema::table_count(conn, "api_cache_db.api_cache_entries")
-    } else {
-        0
-    };
-
     OfflineRuntimeArtifactStatus {
         partial_download_files,
         partial_download_bytes,
         sqlite_sidecar_files,
-        rebuildable_cache_rows,
+        rebuildable_cache_rows: 0,
     }
 }
 
-/// Best-effort parallel HEAD probes for assets missing a stored remote size.
-/// Failures are ignored — UI falls back to the static estimate.
-async fn refresh_missing_remote_sizes(db_path: &Path) {
-    let mut missing: Vec<(OfflineAssetId, u8, String)> = Vec::new();
-    let _ = with_conn(db_path, |conn| {
-        for def in all_assets() {
-            if def.url.is_none() || def.kind == AssetKind::Derived {
-                continue;
-            }
-            let reg = read_registry(conn, def.id.as_str());
-            let has_len = reg
-                .as_ref()
-                .and_then(|r| r.remote_content_length)
-                .is_some_and(|n| n > 0);
-            if !has_len
-                && let Some(url) = def.url
-            {
-                missing.push((def.id, def.tier, url.to_string()));
-            }
-        }
-        Ok(())
-    });
-    if missing.is_empty() {
-        return;
-    }
+fn collect_runtime_artifacts(
+    data_dir: &Path,
+    custom_dir: Option<&Path>,
+    conn: &Connection,
+) -> OfflineRuntimeArtifactStatus {
+    let mut status = collect_file_artifacts(data_dir, custom_dir);
+    status.rebuildable_cache_rows = cache_row_estimate(conn);
+    status
+}
 
-    let mut handles = JoinSet::new();
-    for (id, tier, url) in missing {
-        handles.spawn(async move {
-            let head = head_remote(&url).await.ok()?;
-            let len = head.content_length.filter(|n| *n > 0)?;
-            Some((id, tier, url, len))
-        });
-    }
+/// One saved-or-pending remote check of one source.
+struct UpdateProbe {
+    id: OfflineAssetId,
+    tier: u8,
+    url: String,
+    etag: Option<String>,
+    last_modified: Option<String>,
+    content_length: Option<i64>,
+    version_label: Option<String>,
+    /// The asset is not installed: only its remote size is wanted (shown as "~N MB").
+    size_only: bool,
+}
 
-    let db_path = db_path.to_path_buf();
-    while let Some(result) = handles.join_next().await {
-        if let Ok(Some((id, tier, url, len))) = result {
-            let _ = with_conn(&db_path, |conn| {
-                store_remote_content_length(conn, id, tier, &url, len)
-            });
-        }
-    }
+/// A source that answered.
+struct ProbeAnswer {
+    id: OfflineAssetId,
+    tier: u8,
+    url: String,
+    newer: bool,
+    head: RemoteHead,
+    method: RemoteProbeMethod,
+    millis: u64,
+    size_only: bool,
+}
+
+/// Everything one network phase learned. Nothing here touches a database.
+#[derive(Default)]
+struct ProbeBatch {
+    answers: Vec<ProbeAnswer>,
+    /// Plain-language reason per asset id whose remote check did not complete.
+    failures: HashMap<String, String>,
+    head_fallbacks: u32,
+    checked: u32,
 }
 
 struct RemoteProbeSummary {
@@ -493,7 +517,7 @@ struct RemoteProbeSummary {
     assets_failed: u32,
     head_fallbacks: u32,
     /// Plain-language reason per asset id whose remote check did not complete.
-    failures: std::collections::HashMap<String, String>,
+    failures: HashMap<String, String>,
 }
 
 impl RemoteProbeSummary {
@@ -502,7 +526,7 @@ impl RemoteProbeSummary {
             assets_checked: 0,
             assets_failed: 0,
             head_fallbacks: 0,
-            failures: std::collections::HashMap::new(),
+            failures: HashMap::new(),
         }
     }
 }
@@ -511,6 +535,24 @@ impl RemoteProbeSummary {
 /// sometimes slow to answer a HEAD request (EBI's TLS handshake alone can take 20 s), so this is generous; checks run in
 /// parallel and stop early once every source has answered.
 const REMOTE_PROBE_DEADLINE_SECS: u64 = 50;
+
+/// Size lookups for assets that are not installed are display-only, so they get a short limit.
+const SIZE_PROBE_DEADLINE_SECS: u64 = 4;
+
+const CHECK_LOG_TAG: &str = "OFFLINE_CHECK";
+
+fn elapsed_ms(started: Instant) -> u64 {
+    u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX)
+}
+
+/// One timing line per phase in the app log. Only phase names, asset ids, counts and
+/// milliseconds: no paths, no profile or genotype data.
+fn log_phase(phase: &str, started: Instant, detail: &str) {
+    crate::app_log::log(
+        CHECK_LOG_TAG,
+        &format!("{phase} {}ms {detail}", elapsed_ms(started)).trim_end().to_string(),
+    );
+}
 
 /// Reduce a transport error to a short phrase a person can act on. The raw
 /// text can include request URLs and library internals that mean nothing to a
@@ -589,80 +631,101 @@ fn remote_file_marker(registry: &crate::offline::registry::RegistryRow) -> Optio
         })
 }
 
-/// Compare installed or indexed reference data to remote identity metadata.
-async fn probe_remote_updates(data_dir: &Path, db_path: &Path) -> RemoteProbeSummary {
-    struct UpdateProbe {
-        id: OfflineAssetId,
-        url: String,
-        etag: Option<String>,
-        last_modified: Option<String>,
-        content_length: Option<i64>,
-        version_label: Option<String>,
-    }
-
-    let custom_dir = get_custom_download_dir_from_db(db_path);
-    let mut probes: Vec<UpdateProbe> = Vec::new();
-    let _ = with_conn(db_path, |conn| {
-        for def in all_assets() {
-            let Some(url) = def.url else { continue };
-            let path = managed_asset_path(data_dir, custom_dir.as_deref(), def);
-            let local_present = asset_local_present(data_dir, custom_dir.as_deref(), def, &path);
-            let reg = read_registry(conn, def.id.as_str());
-            if !should_probe_installed_revision(local_present, reg.as_ref()) {
-                continue;
-            }
+/// Decide which sources to ask: installed or indexed assets get a revision probe; assets
+/// that are not installed and have no known size get a size-only lookup. Reads the registry
+/// and file metadata only.
+fn plan_remote_probes(
+    conn: &Connection,
+    data_dir: &Path,
+    custom_dir: Option<&Path>,
+) -> Vec<UpdateProbe> {
+    let mut probes = Vec::new();
+    for def in all_assets() {
+        let Some(url) = def.url else { continue };
+        let path = managed_asset_path(data_dir, custom_dir, def);
+        let local_present = asset_local_present(data_dir, custom_dir, def, &path);
+        let reg = read_registry(conn, def.id.as_str());
+        let known_size = reg
+            .as_ref()
+            .and_then(|r| r.remote_content_length)
+            .is_some_and(|n| n > 0);
+        if should_probe_installed_revision(local_present, reg.as_ref()) {
             probes.push(UpdateProbe {
                 id: def.id,
+                tier: def.tier,
                 url: url.to_string(),
                 etag: reg.as_ref().and_then(|r| r.remote_etag.clone()),
                 last_modified: reg.as_ref().and_then(|r| r.remote_last_modified.clone()),
                 content_length: reg.as_ref().and_then(|r| r.remote_content_length),
                 version_label: reg.as_ref().and_then(|r| r.version_label.clone()),
+                size_only: false,
+            });
+        } else if def.kind != AssetKind::Derived && !known_size {
+            probes.push(UpdateProbe {
+                id: def.id,
+                tier: def.tier,
+                url: url.to_string(),
+                etag: None,
+                last_modified: None,
+                content_length: None,
+                version_label: None,
+                size_only: true,
             });
         }
-        Ok(())
-    });
-    if probes.is_empty() {
-        return RemoteProbeSummary::empty();
     }
+    probes
+}
 
+fn probe_method_label(method: RemoteProbeMethod) -> &'static str {
+    match method {
+        RemoteProbeMethod::Head => "head",
+        RemoteProbeMethod::RangeGetFallback => "range-fallback",
+    }
+}
+
+/// Ask every source in parallel (network only, no database). A slow source only loses its own
+/// answer at the deadline; sources that already replied keep theirs. One line per source goes
+/// to the app log.
+async fn run_probe_set(probes: Vec<UpdateProbe>, deadline_secs: u64) -> ProbeBatch {
+    let mut batch = ProbeBatch::default();
+    if probes.is_empty() {
+        return batch;
+    }
     let mut handles = JoinSet::new();
-    let mut pending: std::collections::HashSet<&'static str> = std::collections::HashSet::new();
+    let mut pending: HashSet<&'static str> = HashSet::new();
     for probe in probes {
         pending.insert(probe.id.as_str());
         handles.spawn(async move {
+            let started = Instant::now();
             let id = probe.id;
-            let remote = match probe_remote(&probe.url).await {
-                Ok(remote) => remote,
-                Err(error) => return Err((id, describe_probe_failure(&error))),
-            };
-            let newer = remote_changed(
-                &remote.head,
-                probe.etag.as_deref(),
-                probe.last_modified.as_deref(),
-                probe.content_length,
-                probe.version_label.as_deref(),
-            );
-            Ok((
-                id,
-                newer,
-                remote.head.content_length,
-                remote.method,
-                probe.url,
-                remote.head,
-            ))
+            let outcome = probe_remote(&probe.url).await;
+            match outcome {
+                Err(error) => Err((id, describe_probe_failure(&error), elapsed_ms(started))),
+                Ok(remote) => {
+                    let newer = !probe.size_only
+                        && remote_changed(
+                            &remote.head,
+                            probe.etag.as_deref(),
+                            probe.last_modified.as_deref(),
+                            probe.content_length,
+                            probe.version_label.as_deref(),
+                        );
+                    Ok(ProbeAnswer {
+                        id,
+                        tier: probe.tier,
+                        url: probe.url,
+                        newer,
+                        head: remote.head,
+                        method: remote.method,
+                        millis: elapsed_ms(started),
+                        size_only: probe.size_only,
+                    })
+                }
+            }
         });
     }
-
-    let db_path = db_path.to_path_buf();
-    let assets_checked = handles.len() as u32;
-    let mut assets_succeeded = 0u32;
-    let mut head_fallbacks = 0u32;
-    let mut failures: std::collections::HashMap<String, String> = std::collections::HashMap::new();
-    // The deadline lives here, not around this function, so a slow source only
-    // loses its own answer; sources that already replied keep their result.
-    let deadline =
-        tokio::time::Instant::now() + std::time::Duration::from_secs(REMOTE_PROBE_DEADLINE_SECS);
+    batch.checked = u32::try_from(handles.len()).unwrap_or(u32::MAX);
+    let deadline = tokio::time::Instant::now() + Duration::from_secs(deadline_secs);
     loop {
         let next = tokio::time::timeout_at(deadline, handles.join_next()).await;
         let result = match next {
@@ -671,7 +734,11 @@ async fn probe_remote_updates(data_dir: &Path, db_path: &Path) -> RemoteProbeSum
             Err(_) => {
                 handles.abort_all();
                 for id in pending.drain() {
-                    failures.insert(
+                    crate::app_log::log(
+                        CHECK_LOG_TAG,
+                        &format!("probe {id} timed out after {deadline_secs}s"),
+                    );
+                    batch.failures.insert(
                         id.to_string(),
                         "The publisher took too long to answer".to_string(),
                     );
@@ -680,128 +747,125 @@ async fn probe_remote_updates(data_dir: &Path, db_path: &Path) -> RemoteProbeSum
             }
         };
         match result {
-            Ok(Err((id, reason))) => {
+            Ok(Err((id, reason, millis))) => {
                 pending.remove(id.as_str());
-                failures.insert(id.as_str().to_string(), reason);
+                crate::app_log::log(
+                    CHECK_LOG_TAG,
+                    &format!("probe {} failed {millis}ms {reason}", id.as_str()),
+                );
+                batch.failures.insert(id.as_str().to_string(), reason);
             }
             Err(_) => {}
-            Ok(Ok((id, newer, content_length, method, url, head))) => {
-                pending.remove(id.as_str());
-                if method == RemoteProbeMethod::RangeGetFallback {
-                    head_fallbacks += 1;
+            Ok(Ok(answer)) => {
+                pending.remove(answer.id.as_str());
+                if answer.method == RemoteProbeMethod::RangeGetFallback {
+                    batch.head_fallbacks += 1;
                 }
-                let persisted = with_conn(&db_path, |conn| {
-                    if let Some(len) = content_length.filter(|n| *n > 0)
-                        && let Some(def) = asset_def(id)
-                    {
-                        store_remote_content_length(conn, id, def.tier, &url, len)?;
-                    }
-                    // Persist the remote revision separately from the installed
-                    // revision so the UI can explain what is new without replacing
-                    // the identity of the currently indexed copy.
-                    record_remote_probe(conn, id.as_str(), newer, &head)
-                });
-                if persisted.is_ok() {
-                    assets_succeeded += 1;
-                } else {
-                    failures.insert(
-                        id.as_str().to_string(),
-                        "The answer could not be saved on this computer".to_string(),
-                    );
-                }
+                crate::app_log::log(
+                    CHECK_LOG_TAG,
+                    &format!(
+                        "probe {} ok {}ms method={} update={}{}",
+                        answer.id.as_str(),
+                        answer.millis,
+                        probe_method_label(answer.method),
+                        answer.newer,
+                        if answer.size_only { " size-only" } else { "" }
+                    ),
+                );
+                batch.answers.push(answer);
             }
         }
     }
-    RemoteProbeSummary {
-        assets_checked,
-        assets_failed: assets_checked.saturating_sub(assets_succeeded),
-        head_fallbacks,
-        failures,
+    // A task that panicked never reported back; count it as unreachable.
+    for id in pending {
+        batch
+            .failures
+            .entry(id.to_string())
+            .or_insert_with(|| "The publisher could not be reached".to_string());
     }
+    batch
 }
 
-pub async fn check_offline_updates(
-    data_dir: &Path,
-    db_path: &Path,
-) -> Result<OfflineUpdateCheck, String> {
-    let data_dir = data_dir.to_path_buf();
-    let db_path = db_path.to_path_buf();
-
-    with_conn(&db_path, |conn| {
-        clear_update_flags(conn)?;
-        Ok(())
-    })?;
-
-    // Probe before returning so the frontend receives one authoritative status
-    // snapshot instead of stale flags from a previous check. Missing-size
-    // enrichment is best effort and must not turn an otherwise authoritative
-    // update probe into a timeout.
-    let remote_probe_result = tokio::time::timeout(
-        std::time::Duration::from_secs(REMOTE_PROBE_DEADLINE_SECS + 5),
-        probe_remote_updates(&data_dir, &db_path),
-    )
-    .await;
-    let (remote_probe, remote_check_timed_out) = match remote_probe_result {
-        Ok(summary) => (summary, false),
-        Err(_) => (RemoteProbeSummary::empty(), true),
-    };
-
-    // Size lookup is display metadata only. Bound it separately so a slow
-    // missing resource cannot make the authoritative update state ambiguous.
-    let _ = tokio::time::timeout(
-        std::time::Duration::from_secs(4),
-        refresh_missing_remote_sizes(&db_path),
-    )
-    .await;
-
-    let custom_dir = get_custom_download_dir_from_db(&db_path);
-
-    // --- Batch all per-asset DB reads into a single spawn_blocking call ---
-    // Previously N serial spawn_blocking awaits (one per asset); now one call
-    // that reads all registry rows and row counts in a single SQLite transaction.
-    struct AssetDbRow {
-        #[allow(dead_code)]
-        asset_id: String,
-        asset_enum: OfflineAssetId,
-        #[allow(dead_code)]
-        tier: u8,
-        row_count: u64,
-        semantic_refresh_required: bool,
-        reg: Option<crate::offline::registry::RegistryRow>,
-    }
-
-    let db = db_path.clone();
-    let data_dir_for_count = data_dir.clone();
-    let all_defs_snapshot: Vec<(String, OfflineAssetId, u8)> = all_assets()
+fn probe_writes(answers: &[ProbeAnswer]) -> Vec<ProbeWrite> {
+    answers
         .iter()
-        .map(|d| (d.id.as_str().to_string(), d.id, d.tier))
-        .collect();
-
-    let db_rows: Vec<AssetDbRow> = tauri::async_runtime::spawn_blocking(move || {
-        with_conn(&db, |conn| {
-            let mut rows = Vec::new();
-            for (asset_id, asset_enum, tier) in &all_defs_snapshot {
-                let reg = read_registry(conn, asset_id);
-                let row_count = if *asset_enum == OfflineAssetId::Tier2VariantLocus {
-                    crate::offline::tier2::count_variant_locus_rows(&data_dir_for_count, conn)
-                } else {
-                    row_count_for_asset(conn, *asset_enum)
-                };
-                rows.push(AssetDbRow {
-                    asset_id: asset_id.clone(),
-                    asset_enum: *asset_enum,
-                    tier: *tier,
-                    row_count,
-                    semantic_refresh_required: asset_semantic_refresh_required(conn, *asset_enum),
-                    reg,
-                });
-            }
-            Ok(rows)
+        .map(|answer| ProbeWrite {
+            asset_id: answer.id,
+            tier: answer.tier,
+            url: answer.url.clone(),
+            content_length: answer.head.content_length,
+            // Persist the remote revision separately from the installed revision so the UI
+            // can explain what is new without replacing the identity of the indexed copy.
+            revision: (!answer.size_only).then(|| (answer.newer, answer.head.clone())),
         })
-    })
-    .await
-    .map_err(|e| format!("Status batch worker failed: {e}"))??;
+        .collect()
+}
 
+/// Per-asset facts the status builder needs. The full check fills them from the registry
+/// connection; the local inventory fills them from file metadata and the registry file alone.
+pub(super) struct AssetInput {
+    pub def: &'static OfflineAssetDef,
+    pub local_present: bool,
+    pub local_bytes: u64,
+    pub row_count: u64,
+    pub semantic_refresh_required: bool,
+    pub reg: Option<RegistryRow>,
+    pub remote_error: Option<String>,
+}
+
+/// Whether the asset's file is on disk and its size. File metadata only.
+pub(super) fn local_file_facts(
+    data_dir: &Path,
+    custom_dir: Option<&Path>,
+    def: &OfflineAssetDef,
+) -> (bool, u64) {
+    let path = managed_asset_path(data_dir, custom_dir, def);
+    let present = asset_local_present(data_dir, custom_dir, def, &path);
+    let bytes = resolve_local_asset_path(&path)
+        .and_then(|local| std::fs::metadata(local).ok())
+        .map_or(0, |metadata| metadata.len());
+    (present, bytes)
+}
+
+/// Read every asset's status inputs through the one registry connection. No table is scanned
+/// and no profile database is opened. Logs one line per asset.
+fn read_status_inputs(
+    conn: &Connection,
+    data_dir: &Path,
+    custom_dir: Option<&Path>,
+    failures: &HashMap<String, String>,
+) -> Vec<AssetInput> {
+    all_assets()
+        .iter()
+        .map(|def| {
+            let started = Instant::now();
+            let (local_present, local_bytes) = local_file_facts(data_dir, custom_dir, def);
+            let reg = read_registry(conn, def.id.as_str());
+            let row_count = indexed_row_count(conn, def.id, reg.as_ref());
+            let semantic_refresh_required = asset_semantic_refresh_required(conn, def.id);
+            log_phase(
+                &format!("asset {}", def.id.as_str()),
+                started,
+                &format!(
+                    "present={local_present} indexed={} rows={row_count}",
+                    row_count > 0
+                ),
+            );
+            AssetInput {
+                def,
+                local_present,
+                local_bytes,
+                row_count,
+                semantic_refresh_required,
+                reg,
+                remote_error: failures.get(def.id.as_str()).cloned(),
+            }
+        })
+        .collect()
+}
+
+/// Turn per-asset inputs into the tier list the frontend shows, plus the total update count.
+pub(super) fn assemble_tiers(inputs: &[AssetInput]) -> (Vec<OfflineTierStatus>, u32) {
     let mut tiers: Vec<OfflineTierStatus> = Vec::new();
     let mut total_updates = 0u32;
 
@@ -809,28 +873,18 @@ pub async fn check_offline_updates(
         let mut assets = Vec::new();
         let mut updates = 0u32;
         let mut ready_count = 0u32;
-        let defs: Vec<&OfflineAssetDef> = all_assets().iter().filter(|a| a.tier == tier).collect();
 
-        for def in defs {
-            let path = managed_asset_path(&data_dir, custom_dir.as_deref(), def);
-            let local_present = asset_local_present(&data_dir, custom_dir.as_deref(), def, &path);
-            let local_bytes = resolve_local_asset_path(&path)
-                .and_then(|local_path| std::fs::metadata(local_path).ok())
-                .map(|metadata| metadata.len())
-                .unwrap_or(0);
-
-            // Retrieve the pre-fetched row from the batch read.
-            let db_row = db_rows.iter().find(|r| r.asset_enum == def.id);
-            let (row_count, semantic_refresh_required, reg) = db_row
-                .map(|r| (r.row_count, r.semantic_refresh_required, r.reg.clone()))
-                .unwrap_or((0, false, None));
+        for input in inputs.iter().filter(|input| input.def.tier == tier) {
+            let def = input.def;
+            let reg = input.reg.as_ref();
+            let (local_present, row_count) = (input.local_present, input.row_count);
+            let semantic_refresh_required = input.semantic_refresh_required;
 
             let mut update_available = semantic_refresh_required
-                || (local_present
-                    && reg.as_ref().map(|r| r.update_available).unwrap_or(false));
+                || (local_present && reg.is_some_and(|r| r.update_available));
             // Ignore stale flags that were set from Content-Length-only probes
             // (no ETag / Last-Modified baseline means we cannot prove an update).
-            let has_identity = reg.as_ref().is_some_and(|r| {
+            let has_identity = reg.is_some_and(|r| {
                 r.remote_etag
                     .as_deref()
                     .map(str::trim)
@@ -843,7 +897,7 @@ pub async fn check_offline_updates(
             if update_available && !semantic_refresh_required && !has_identity {
                 update_available = false;
             }
-            let remote_len = reg.as_ref().and_then(|r| r.remote_content_length.map(|n| n as u64));
+            let remote_len = reg.and_then(|r| r.remote_content_length.map(|n| n as u64));
 
             if local_present && (row_count > 0 || def.kind != AssetKind::Derived) {
                 ready_count += 1;
@@ -874,27 +928,24 @@ pub async fn check_offline_updates(
                 label: def.label.to_string(),
                 source_url: def.url.map(str::to_string),
                 local_present,
-                local_bytes,
+                local_bytes: input.local_bytes,
                 row_count,
-                synced_at: reg.as_ref().map(|r| r.synced_at),
-                downloaded_at: reg.as_ref().and_then(|r| r.downloaded_at),
-                indexed_at: reg.as_ref().and_then(|r| r.indexed_at),
+                synced_at: reg.map(|r| r.synced_at),
+                downloaded_at: reg.and_then(|r| r.downloaded_at),
+                indexed_at: reg.and_then(|r| r.indexed_at),
                 update_available,
                 remote_content_length: remote_len,
-                version_label: reg.as_ref().and_then(|r| r.version_label.clone()),
-                remote_version_label: reg.as_ref().and_then(remote_file_marker),
-                last_checked_at: reg.as_ref().and_then(|r| r.checked_at),
+                version_label: reg.and_then(|r| r.version_label.clone()),
+                remote_version_label: reg.and_then(remote_file_marker),
+                last_checked_at: reg.and_then(|r| r.checked_at),
                 previous_row_count: reg
-                    .as_ref()
                     .and_then(|r| r.previous_row_count)
                     .map(|count| count.max(0) as u64),
-                previous_version_label: reg
-                    .as_ref()
-                    .and_then(|r| r.previous_version_label.clone()),
-                source_changed_at: reg.as_ref().and_then(|r| r.source_changed_at),
+                previous_version_label: reg.and_then(|r| r.previous_version_label.clone()),
+                source_changed_at: reg.and_then(|r| r.source_changed_at),
                 message,
                 display_size: display_size_for(def, remote_len),
-                remote_error: remote_probe.failures.get(def.id.as_str()).cloned(),
+                remote_error: input.remote_error.clone(),
             });
         }
 
@@ -907,39 +958,236 @@ pub async fn check_offline_updates(
         });
         total_updates += updates;
     }
+    (tiers, total_updates)
+}
 
-    let db = db_path.clone();
-    let data_dir_for_summary = data_dir.clone();
-    let indexed_summary = tauri::async_runtime::spawn_blocking(move || {
-        with_conn(&db, |conn| Ok(offline_status_summary(conn, &data_dir_for_summary)))
+/// Headline counts, taken from the per-asset values already read (registry counts only).
+pub(super) fn indexed_summary_from(inputs: &[AssetInput]) -> OfflineIndexedSummary {
+    let rows = |id: OfflineAssetId| {
+        inputs
+            .iter()
+            .find(|input| input.def.id == id)
+            .map_or(0, |input| input.row_count)
+    };
+    OfflineIndexedSummary {
+        gwas_rows: rows(OfflineAssetId::GwasCatalog),
+        clinvar_rows: rows(OfflineAssetId::ClinvarVariantSummary),
+        variant_locus_rows: rows(OfflineAssetId::Tier2VariantLocus),
+    }
+}
+
+/// Runs one future per key and lets every concurrent caller with the same key share that
+/// run's result instead of starting a second one.
+pub(super) struct SingleFlight<T: Clone + Send + Sync + 'static> {
+    slots: std::sync::Mutex<HashMap<PathBuf, (u64, Shared<BoxFuture<'static, T>>)>>,
+    next_id: AtomicU64,
+}
+
+impl<T: Clone + Send + Sync + 'static> SingleFlight<T> {
+    pub(super) fn new() -> Self {
+        Self {
+            slots: std::sync::Mutex::new(HashMap::new()),
+            next_id: AtomicU64::new(0),
+        }
+    }
+
+    pub(super) async fn run<F>(&self, key: PathBuf, make: F) -> T
+    where
+        F: FnOnce() -> BoxFuture<'static, T>,
+    {
+        let (id, shared) = {
+            let mut slots = self.slots.lock().unwrap_or_else(PoisonError::into_inner);
+            if let Some((id, shared)) = slots.get(&key) {
+                (*id, shared.clone())
+            } else {
+                let id = self.next_id.fetch_add(1, Ordering::SeqCst);
+                let shared = make().shared();
+                slots.insert(key.clone(), (id, shared.clone()));
+                (id, shared)
+            }
+        };
+        let output = shared.await;
+        let mut slots = self.slots.lock().unwrap_or_else(PoisonError::into_inner);
+        if slots.get(&key).is_some_and(|(current, _)| *current == id) {
+            slots.remove(&key);
+        }
+        output
+    }
+}
+
+type CheckOutcome = Result<Arc<OfflineUpdateCheck>, String>;
+
+fn check_flight() -> &'static SingleFlight<CheckOutcome> {
+    static FLIGHT: LazyLock<SingleFlight<CheckOutcome>> = LazyLock::new(SingleFlight::new);
+    &FLIGHT
+}
+
+/// Run a blocking closure against the one shared registry connection.
+async fn with_shared_conn<T: Send + 'static>(
+    conn: &Arc<std::sync::Mutex<Connection>>,
+    work: impl FnOnce(&Connection) -> Result<T, String> + Send + 'static,
+) -> Result<T, String> {
+    let conn = Arc::clone(conn);
+    tokio::task::spawn_blocking(move || {
+        let guard = conn.lock().unwrap_or_else(PoisonError::into_inner);
+        work(&guard)
     })
     .await
-    .map_err(|e| format!("Summary worker failed: {e}"))??;
+    .map_err(|e| format!("Status worker failed: {e}"))?
+}
 
-    let db_for_artifacts = db_path.clone();
-    let data_dir_for_artifacts = data_dir.clone();
-    let custom_dir_for_artifacts = custom_dir.clone();
-    let runtime_artifacts = tauri::async_runtime::spawn_blocking(move || {
-        with_conn(&db_for_artifacts, |conn| {
-            Ok(collect_runtime_artifacts(
-                &data_dir_for_artifacts,
-                custom_dir_for_artifacts.as_deref(),
-                conn,
-            ))
+/// Check every installed source against its publisher and report the full status.
+///
+/// Concurrent calls share one in-flight run. The check opens ONE registry-only connection
+/// (never a profile database), keeps each source's previous update flag until that source
+/// answers, and saves all answers in one transaction after the network phase.
+pub async fn check_offline_updates(
+    data_dir: &Path,
+    db_path: &Path,
+) -> Result<OfflineUpdateCheck, String> {
+    let data_dir = data_dir.to_path_buf();
+    let db_path = db_path.to_path_buf();
+    let key = db_path.clone();
+    let outcome = check_flight()
+        .run(key, move || {
+            run_offline_check(data_dir, db_path)
+                .map(|result| result.map(Arc::new))
+                .boxed()
         })
+        .await;
+    outcome.map(|shared| (*shared).clone())
+}
+
+async fn run_offline_check(
+    data_dir: PathBuf,
+    db_path: PathBuf,
+) -> Result<OfflineUpdateCheck, String> {
+    let total_started = Instant::now();
+
+    // Phase: connect (one registry-only connection plus the registry schema migration).
+    let phase_started = Instant::now();
+    let db_for_connect = db_path.clone();
+    let conn = tokio::task::spawn_blocking(move || -> Result<Connection, String> {
+        let conn = crate::db::connect_registry_status(&db_for_connect).map_err(|e| e.to_string())?;
+        migrate_offline_schema(&conn).map_err(|e| e.to_string())?;
+        Ok(conn)
     })
     .await
-    .map_err(|e| format!("Runtime artifact worker failed: {e}"))??;
+    .map_err(|e| format!("Status connect worker failed: {e}"))??;
+    let conn = Arc::new(std::sync::Mutex::new(conn));
+    log_phase("connect", phase_started, "");
+
+    // Phase: plan (previous flags stay as they are; decide which sources to ask).
+    let phase_started = Instant::now();
+    let db_for_dir = db_path.clone();
+    let custom_dir = tokio::task::spawn_blocking(move || get_custom_download_dir_from_db(&db_for_dir))
+        .await
+        .map_err(|e| format!("Status settings worker failed: {e}"))?;
+    let (plan_data_dir, plan_custom_dir) = (data_dir.clone(), custom_dir.clone());
+    let probes = with_shared_conn(&conn, move |conn| {
+        Ok(plan_remote_probes(conn, &plan_data_dir, plan_custom_dir.as_deref()))
+    })
+    .await?;
+    let (size_probes, revision_probes): (Vec<_>, Vec<_>) =
+        probes.into_iter().partition(|probe| probe.size_only);
+    log_phase(
+        "plan",
+        phase_started,
+        &format!(
+            "revision_probes={} size_probes={}",
+            revision_probes.len(),
+            size_probes.len()
+        ),
+    );
+
+    // Phase: network. Sizes for assets that are not installed run alongside, on a short leash.
+    let phase_started = Instant::now();
+    let network = tokio::time::timeout(
+        Duration::from_secs(REMOTE_PROBE_DEADLINE_SECS + 5),
+        async {
+            tokio::join!(
+                run_probe_set(revision_probes, REMOTE_PROBE_DEADLINE_SECS),
+                run_probe_set(size_probes, SIZE_PROBE_DEADLINE_SECS)
+            )
+        },
+    )
+    .await;
+    let (revision_batch, size_batch, remote_check_timed_out) = match network {
+        Ok((revision, sizes)) => (revision, sizes, false),
+        Err(_) => (ProbeBatch::default(), ProbeBatch::default(), true),
+    };
+    log_phase(
+        "probe-all",
+        phase_started,
+        &format!(
+            "answered={} failed={} sizes={} timed_out={remote_check_timed_out}",
+            revision_batch.answers.len(),
+            revision_batch.failures.len(),
+            size_batch.answers.len()
+        ),
+    );
+
+    // Phase: save. One transaction for every answer; failed sources are not written, so they
+    // keep their previous flag and check time.
+    let phase_started = Instant::now();
+    let mut writes = probe_writes(&revision_batch.answers);
+    writes.extend(probe_writes(&size_batch.answers));
+    let saved = with_shared_conn(&conn, move |conn| record_remote_probes(conn, &writes)).await;
+    let mut failures = revision_batch.failures;
+    let mut succeeded = u32::try_from(revision_batch.answers.len()).unwrap_or(u32::MAX);
+    if let Err(error) = &saved {
+        crate::app_log::log(CHECK_LOG_TAG, &format!("save failed: {error}"));
+        for answer in &revision_batch.answers {
+            failures.insert(
+                answer.id.as_str().to_string(),
+                "The answer could not be saved on this computer".to_string(),
+            );
+        }
+        succeeded = 0;
+    }
+    log_phase("save", phase_started, &format!("ok={}", saved.is_ok()));
+    let remote_probe = RemoteProbeSummary {
+        assets_checked: revision_batch.checked,
+        assets_failed: revision_batch.checked.saturating_sub(succeeded),
+        head_fallbacks: revision_batch.head_fallbacks,
+        failures,
+    };
+    let remote_probe = if remote_check_timed_out {
+        RemoteProbeSummary::empty()
+    } else {
+        remote_probe
+    };
+
+    // Phase: per-asset presence, counts and runtime artifacts, all from the same connection.
+    let phase_started = Instant::now();
+    let (read_data_dir, read_custom_dir) = (data_dir.clone(), custom_dir.clone());
+    let read_failures = remote_probe.failures.clone();
+    let (inputs, runtime_artifacts) = with_shared_conn(&conn, move |conn| {
+        let inputs = read_status_inputs(
+            conn,
+            &read_data_dir,
+            read_custom_dir.as_deref(),
+            &read_failures,
+        );
+        let runtime_artifacts =
+            collect_runtime_artifacts(&read_data_dir, read_custom_dir.as_deref(), conn);
+        Ok((inputs, runtime_artifacts))
+    })
+    .await?;
+    log_phase("assets", phase_started, &format!("count={}", inputs.len()));
+
+    // Phase: summary.
+    let phase_started = Instant::now();
+    let (tiers, total_updates) = assemble_tiers(&inputs);
+    let indexed_summary = indexed_summary_from(&inputs);
+    log_phase("summary", phase_started, &format!("updates={total_updates}"));
+    log_phase("total", total_started, "");
 
     Ok(OfflineUpdateCheck {
         checked_at: crate::research::util::unix_now(),
         tiers,
         total_updates_available: total_updates,
-        indexed_summary: OfflineIndexedSummary {
-            gwas_rows: indexed_summary.0,
-            clinvar_rows: indexed_summary.1,
-            variant_locus_rows: indexed_summary.2,
-        },
+        indexed_summary,
         remote_check: OfflineRemoteCheckStatus {
             assets_checked: remote_probe.assets_checked,
             assets_failed: remote_probe.assets_failed,
@@ -947,6 +1195,7 @@ pub async fn check_offline_updates(
             timed_out: remote_check_timed_out,
         },
         runtime_artifacts,
+        inventory_only: false,
     })
 }
 
@@ -1722,13 +1971,6 @@ fn asset_local_present(
                     .exists()))
 }
 
-pub fn offline_status_summary(conn: &Connection, data_dir: &Path) -> (u64, u64, u64) {
-    let clinvar = row_count_for_asset(conn, OfflineAssetId::ClinvarVariantSummary);
-    let gwas = row_count_for_asset(conn, OfflineAssetId::GwasCatalog);
-    let locus = crate::offline::tier2::count_variant_locus_rows(data_dir, conn);
-    (gwas, clinvar, locus)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2087,5 +2329,291 @@ mod tests {
 
         drop(conn);
         std::fs::remove_dir_all(&data_dir).expect("remove runtime artifact fixture");
+    }
+
+    // ---- status path: single connection, no profile access, flags kept, single-flight ----
+
+    fn status_registry(dir: &Path) -> Connection {
+        std::fs::create_dir_all(dir).expect("create status fixture directory");
+        let conn = crate::db::connect_registry_status(&dir.join("user_genome.db"))
+            .expect("open registry-only connection");
+        migrate_offline_schema(&conn).expect("migrate registry schema");
+        conn
+    }
+
+    fn seed_flagged_gwas(conn: &Connection, dir: &Path) {
+        let def = asset_def(OfflineAssetId::GwasCatalog).expect("gwas definition");
+        let file = local_path(dir, None, def);
+        std::fs::create_dir_all(file.parent().expect("gwas dir")).expect("create gwas dir");
+        std::fs::write(&file, b"abc").expect("write gwas file");
+        let head = RemoteHead {
+            content_length: Some(3),
+            etag: Some("\"old\"".into()),
+            last_modified: None,
+            content_filename: None,
+        };
+        upsert_registry(
+            conn,
+            OfflineAssetId::GwasCatalog,
+            def.tier,
+            &file,
+            "https://example.invalid/gwas",
+            Some(&head),
+            3,
+            None,
+            10,
+            Some("old"),
+            true,
+        )
+        .expect("seed a flagged GWAS row");
+        conn.execute("UPDATE reference.offline_asset_registry SET checked_at = 111", [])
+            .expect("seed an old check time");
+    }
+
+    /// Loopback server that answers every request with `status` until stopped.
+    fn serve_status(
+        status: &'static str,
+        extra_headers: &'static str,
+    ) -> (
+        std::net::SocketAddr,
+        Arc<AtomicBool>,
+        std::thread::JoinHandle<()>,
+    ) {
+        use std::io::{Read, Write};
+        let listener = std::net::TcpListener::bind(("127.0.0.1", 0)).expect("bind status fixture");
+        let address = listener.local_addr().expect("status fixture address");
+        listener
+            .set_nonblocking(true)
+            .expect("set status fixture nonblocking");
+        let stop = Arc::new(AtomicBool::new(false));
+        let flag = Arc::clone(&stop);
+        let worker = std::thread::spawn(move || {
+            while !flag.load(Ordering::SeqCst) {
+                let Ok((mut stream, _)) = listener.accept() else {
+                    std::thread::sleep(Duration::from_millis(5));
+                    continue;
+                };
+                // Windows may hand back a nonblocking accepted socket.
+                stream.set_nonblocking(false).expect("blocking stream");
+                stream
+                    .set_read_timeout(Some(Duration::from_secs(2)))
+                    .expect("read timeout");
+                let mut buffer = Vec::new();
+                let mut chunk = [0u8; 512];
+                while !buffer.windows(4).any(|window| window == b"\r\n\r\n") {
+                    match stream.read(&mut chunk) {
+                        Ok(0) | Err(_) => break,
+                        Ok(n) => buffer.extend_from_slice(&chunk[..n]),
+                    }
+                }
+                let response = format!(
+                    "HTTP/1.1 {status}\r\n{extra_headers}Connection: close\r\n\r\n"
+                );
+                let _ = stream.write_all(response.as_bytes());
+            }
+        });
+        (address, stop, worker)
+    }
+
+    fn gwas_probe(url: String, size_only: bool) -> UpdateProbe {
+        UpdateProbe {
+            id: OfflineAssetId::GwasCatalog,
+            tier: 0,
+            url,
+            etag: Some("\"old\"".into()),
+            last_modified: None,
+            content_length: Some(3),
+            version_label: Some("old".into()),
+            size_only,
+        }
+    }
+
+    #[test]
+    fn status_inputs_never_open_profile_databases_or_create_the_profile_index() {
+        let dir = fixture_data_dir("status_no_profile");
+        let conn = status_registry(&dir);
+        let sample = dir.join("samples").join("1");
+        std::fs::create_dir_all(&sample).expect("create sample dir");
+        std::fs::write(sample.join("sample.db"), b"private fixture").expect("write sample file");
+
+        let inputs = read_status_inputs(&conn, &dir, None, &HashMap::new());
+        let (tiers, _) = assemble_tiers(&inputs);
+        assert_eq!(inputs.len(), all_assets().len());
+        assert_eq!(tiers.len(), 3);
+        // The locus count is the registry value (nothing recorded yet), never a profile scan.
+        assert_eq!(indexed_summary_from(&inputs).variant_locus_rows, 0);
+
+        assert_eq!(
+            std::fs::read(sample.join("sample.db")).expect("read sample fixture"),
+            b"private fixture"
+        );
+        assert!(!sample.join("sample.db-wal").exists());
+        assert!(!dir.join("user_genome.db").exists());
+        drop(conn);
+        std::fs::remove_dir_all(&dir).expect("remove status fixture");
+    }
+
+    #[test]
+    fn custom_download_dir_read_is_light_and_never_creates_the_database() {
+        let dir = fixture_data_dir("custom_dir_read");
+        std::fs::create_dir_all(&dir).expect("create fixture directory");
+        let db_path = dir.join("user_genome.db");
+        assert_eq!(get_custom_download_dir_from_db(&db_path), None);
+        assert!(!db_path.exists(), "a missing database must not be created");
+
+        {
+            let conn = Connection::open(&db_path).expect("create app database fixture");
+            conn.execute_batch(
+                "CREATE TABLE app_metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+                 INSERT INTO app_metadata (key, value) VALUES ('custom_download_dir', '  /fixture/refs  ');",
+            )
+            .expect("seed custom download dir");
+        }
+        assert_eq!(
+            get_custom_download_dir_from_db(&db_path),
+            Some(PathBuf::from("/fixture/refs"))
+        );
+        std::fs::remove_dir_all(&dir).expect("remove fixture directory");
+    }
+
+    #[test]
+    fn plan_asks_installed_sources_for_a_revision_and_unknown_sizes_for_a_size_only() {
+        let dir = fixture_data_dir("probe_plan");
+        let conn = status_registry(&dir);
+        seed_flagged_gwas(&conn, &dir);
+        // ClinVar is not installed but its size is already known: no request needed.
+        store_clinvar_size(&conn);
+
+        let probes = plan_remote_probes(&conn, &dir, None);
+        let gwas = probes
+            .iter()
+            .find(|p| p.id == OfflineAssetId::GwasCatalog)
+            .expect("installed source is probed");
+        assert!(!gwas.size_only);
+        assert_eq!(gwas.etag.as_deref(), Some("\"old\""));
+        assert!(
+            !probes
+                .iter()
+                .any(|p| p.id == OfflineAssetId::ClinvarVariantSummary),
+            "known size, not installed: nothing to ask"
+        );
+        let mane = probes
+            .iter()
+            .find(|p| p.id == OfflineAssetId::ManeSelectSummary)
+            .expect("unknown size is looked up");
+        assert!(mane.size_only);
+        assert!(probes.iter().all(|p| p.id != OfflineAssetId::Tier2VariantLocus));
+        drop(conn);
+        std::fs::remove_dir_all(&dir).expect("remove fixture directory");
+    }
+
+    fn store_clinvar_size(conn: &Connection) {
+        crate::offline::registry::record_remote_probes(
+            conn,
+            &[ProbeWrite {
+                asset_id: OfflineAssetId::ClinvarVariantSummary,
+                tier: 1,
+                url: "https://example.invalid/clinvar".into(),
+                content_length: Some(5_000),
+                revision: None,
+            }],
+        )
+        .expect("store a known size");
+    }
+
+    #[tokio::test(flavor = "current_thread")]
+    async fn a_failed_source_keeps_its_previous_update_flag_and_gets_a_reason() {
+        let dir = fixture_data_dir("probe_failure");
+        let conn = status_registry(&dir);
+        seed_flagged_gwas(&conn, &dir);
+        let (address, stop, worker) = serve_status("404 Not Found", "Content-Length: 0\r\n");
+
+        let batch = run_probe_set(vec![gwas_probe(format!("http://{address}/gwas"), false)], 20).await;
+        stop.store(true, Ordering::SeqCst);
+        worker.join().expect("join status fixture");
+
+        assert!(batch.answers.is_empty());
+        assert_eq!(batch.checked, 1);
+        let reason = batch.failures.get("gwas_catalog").expect("failure recorded");
+        assert!(reason.contains("no longer lists"), "{reason}");
+
+        // Saving the (empty) answers must not clear anything first.
+        record_remote_probes(&conn, &probe_writes(&batch.answers)).expect("save answers");
+        let reg = read_registry(&conn, "gwas_catalog").expect("gwas row");
+        assert!(reg.update_available, "failed source keeps its flag");
+        assert_eq!(reg.checked_at, Some(111), "failed source keeps its check time");
+
+        // The status still shows the update, plus why the source could not be reached.
+        let inputs = read_status_inputs(&conn, &dir, None, &batch.failures);
+        let (tiers, total) = assemble_tiers(&inputs);
+        let gwas = tiers
+            .iter()
+            .flat_map(|tier| tier.assets.iter())
+            .find(|asset| asset.asset_id == "gwas_catalog")
+            .expect("gwas status");
+        assert!(gwas.update_available);
+        assert_eq!(total, 1);
+        assert_eq!(gwas.remote_error.as_deref(), Some(reason.as_str()));
+        assert_eq!(gwas.last_checked_at, Some(111));
+        drop(conn);
+        std::fs::remove_dir_all(&dir).expect("remove fixture directory");
+    }
+
+    #[tokio::test(flavor = "current_thread")]
+    async fn an_answering_source_overwrites_its_flag_in_one_transaction() {
+        let dir = fixture_data_dir("probe_answer");
+        let conn = status_registry(&dir);
+        seed_flagged_gwas(&conn, &dir);
+        // Same validator as installed: the flag must clear. A changed one would set it.
+        let (address, stop, worker) = serve_status(
+            "200 OK",
+            "Content-Length: 3\r\nETag: \"old\"\r\n",
+        );
+        let batch = run_probe_set(vec![gwas_probe(format!("http://{address}/gwas"), false)], 20).await;
+        stop.store(true, Ordering::SeqCst);
+        worker.join().expect("join status fixture");
+
+        assert!(batch.failures.is_empty(), "{:?}", batch.failures);
+        assert_eq!(batch.answers.len(), 1);
+        assert!(!batch.answers[0].newer);
+        record_remote_probes(&conn, &probe_writes(&batch.answers)).expect("save answers");
+        let reg = read_registry(&conn, "gwas_catalog").expect("gwas row");
+        assert!(!reg.update_available);
+        assert!(reg.checked_at.is_some_and(|t| t > 111));
+        drop(conn);
+        std::fs::remove_dir_all(&dir).expect("remove fixture directory");
+    }
+
+    #[tokio::test(flavor = "current_thread")]
+    async fn concurrent_callers_share_one_in_flight_run() {
+        use std::sync::atomic::AtomicUsize;
+        let flight = SingleFlight::<usize>::new();
+        let runs = Arc::new(AtomicUsize::new(0));
+        let make = |runs: Arc<AtomicUsize>| {
+            move || -> BoxFuture<'static, usize> {
+                async move {
+                    tokio::time::sleep(Duration::from_millis(30)).await;
+                    runs.fetch_add(1, Ordering::SeqCst) + 1
+                }
+                .boxed()
+            }
+        };
+        let key = PathBuf::from("same-profile");
+        let (a, b, c) = tokio::join!(
+            flight.run(key.clone(), make(Arc::clone(&runs))),
+            flight.run(key.clone(), make(Arc::clone(&runs))),
+            flight.run(key.clone(), make(Arc::clone(&runs))),
+        );
+        assert_eq!((a, b, c), (1, 1, 1));
+        assert_eq!(runs.load(Ordering::SeqCst), 1, "three callers, one run");
+
+        // Once finished, the next call starts a fresh run; another key never joins this one.
+        assert_eq!(flight.run(key.clone(), make(Arc::clone(&runs))).await, 2);
+        let (x, y) = tokio::join!(
+            flight.run(PathBuf::from("a"), make(Arc::clone(&runs))),
+            flight.run(PathBuf::from("b"), make(Arc::clone(&runs))),
+        );
+        assert_ne!(x, y);
+        assert_eq!(runs.load(Ordering::SeqCst), 4);
     }
 }

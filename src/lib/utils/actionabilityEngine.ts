@@ -310,6 +310,12 @@ export interface PersonalContextGuidance {
 
 export interface ActionablePlan {
   topFindings: TopFinding[];
+  /**
+   * Every reviewable finding in the same ranked order as `topFindings` (which is its first
+   * TOP_FINDINGS_LIMIT entries). Optional for older plan fixtures. The "Your summary" ranking reads
+   * this wider list so a medicine-heavy top nine cannot hide the personal findings below it.
+   */
+  reviewableFindings?: TopFinding[];
   /** Named condition and health-pattern summaries derived from matched DNA signals. */
   conditionEvidence: ConditionEvidenceSummary[];
   /** ClinVar, GWAS, and ClinGen relationships with their source-specific scope retained. */
@@ -1795,9 +1801,9 @@ export function deriveActionablePlan(
         } : {}),
       },
     });
-    if (uniqueFindings.length >= TOP_FINDINGS_LIMIT) break;
   }
-  topFindings.push(...uniqueFindings.map((item) => item.finding));
+  const reviewableFindings = uniqueFindings.map((item) => item.finding);
+  topFindings.push(...reviewableFindings.slice(0, TOP_FINDINGS_LIMIT));
 
   // Pack-authored guidance rules (actionability_guidance.json)
   for (const rule of ACTIONABLE_RULES) {
@@ -2098,6 +2104,7 @@ export function deriveActionablePlan(
 
   return {
     topFindings,
+    reviewableFindings,
     conditionEvidence,
     catalogAssociations,
     hairHealth,

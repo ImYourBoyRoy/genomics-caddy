@@ -29,8 +29,9 @@ in `merged_names`. A fallback food theme (no curated concept) has no guide and k
 
 Specificity rule (food themes): 'specific' only when the theme's concept lists `definingGenes` (a
 single-topic, well-studied finding: lactose, caffeine, alcohol, iron, folate and B12, omega-3, calcium
-and vitamin D, uric acid) AND the theme's cleaned basis genes include at least one of them; otherwise
-'general'. Broad habits (fiber, protein, olive oil and nuts, sugary drinks, refined carbs) and every
+and vitamin D, uric acid) AND the theme's cleaned basis genes include at least one of them AND the theme's
+evidence is at least "Moderate evidence" (tier B or better); otherwise 'general'. A defining gene on early or
+limited evidence does not earn the label, so "specific" always means a well-supported result. Broad habits (fiber, protein, olive oil and nuts, sugary drinks, refined carbs) and every
 fallback theme are 'general'. Supplement and activity themes are not classified.
 
 Invariant: every input recommendation_id appears in exactly one theme's merged_recommendation_ids,
@@ -303,16 +304,22 @@ export function cleanGeneSymbols(values: Iterable<string>): string[] {
   return [...genes].sort(compareText);
 }
 
+/** The weakest evidence level (tier B) that may carry the "specific" label. */
+export const SPECIFIC_MIN_EVIDENCE_RANK = 3;
+
 /**
- * 'specific' only when the concept names defining genes (a single-topic, well-studied finding) and the
- * theme's basis genes include at least one of them; otherwise 'general'. Gene comparison ignores case.
+ * 'specific' only when the concept names defining genes (a single-topic, well-studied finding), the
+ * theme's basis genes include at least one of them, and the evidence is at least "Moderate evidence";
+ * otherwise 'general'. Gene comparison ignores case.
  */
 export function themeSpecificity(
   concept: Pick<ThemeConcept, 'definingGenes'> | null | undefined,
   basisGenes: readonly string[],
+  evidenceLevel: string,
 ): 'specific' | 'general' {
   const defining = concept?.definingGenes;
   if (!defining?.length) return 'general';
+  if (evidenceRank(evidenceLevel) < SPECIFIC_MIN_EVIDENCE_RANK) return 'general';
   const present = new Set(basisGenes.map((gene) => gene.trim().toUpperCase()));
   return defining.some((gene) => present.has(gene.trim().toUpperCase())) ? 'specific' : 'general';
 }
@@ -416,7 +423,7 @@ function sortThemes(themes: RecommendationTheme[]): RecommendationTheme[] {
  * merged_names. Without a guide the theme keeps its sentence examples.
  */
 function withFoodGuide(theme: RecommendationTheme, concept: ThemeConcept): RecommendationTheme {
-  const specificity = themeSpecificity(concept, theme.basis_genes);
+  const specificity = themeSpecificity(concept, theme.basis_genes, theme.evidence_level);
   const guide = getFoodGuide(concept.id, theme.polarity);
   if (!guide) return { ...theme, specificity };
   const lines = guideExampleLines(guide);

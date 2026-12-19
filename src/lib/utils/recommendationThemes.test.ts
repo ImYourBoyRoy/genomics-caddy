@@ -571,11 +571,31 @@ describe('specificity', () => {
 
   it('classifies every food theme and ignores gene case', () => {
     expect(themeFor('Lactose-free alternatives', ['lct']).specificity).toBe('specific');
-    expect(themeSpecificity({ definingGenes: ['LCT'] }, ['lct'])).toBe('specific');
-    expect(themeSpecificity({ definingGenes: ['LCT'] }, [])).toBe('general');
-    expect(themeSpecificity({ definingGenes: [] }, ['LCT'])).toBe('general');
-    expect(themeSpecificity({}, ['LCT'])).toBe('general');
-    expect(themeSpecificity(null, ['LCT'])).toBe('general');
+    expect(themeSpecificity({ definingGenes: ['LCT'] }, ['lct'], 'Moderate evidence')).toBe('specific');
+    expect(themeSpecificity({ definingGenes: ['LCT'] }, [], 'Higher evidence')).toBe('general');
+    expect(themeSpecificity({ definingGenes: [] }, ['LCT'], 'Higher evidence')).toBe('general');
+    expect(themeSpecificity({}, ['LCT'], 'Higher evidence')).toBe('general');
+    expect(themeSpecificity(null, ['LCT'], 'Higher evidence')).toBe('general');
+  });
+
+  it('needs at least moderate evidence for the specific label, even with a defining gene', () => {
+    for (const [level, expected] of [
+      ['Higher evidence', 'specific'],
+      ['Moderate evidence', 'specific'],
+      ['Limited evidence', 'general'],
+      ['Research context', 'general'],
+      ['Evidence not graded', 'general'],
+      ['', 'general'],
+    ] as const) {
+      expect(themeSpecificity({ definingGenes: ['MTHFR'] }, ['MTHFR'], level), level).toBe(expected);
+    }
+    // End to end: a folate theme whose only evidence is limited is a general habit, not a specific result.
+    const early = item('Folate-rich foods (leafy greens, beans, eggs)', FOUR, { basis_genes: ['MTHFR'], evidence_level: 'Limited evidence' });
+    const [theme] = buildFoodThemes([early], []);
+    expect(theme.evidence_level).toBe('Limited evidence');
+    expect(theme.specificity).toBe('general');
+    const solid = item('Folate-rich foods (leafy greens, beans, eggs)', FOUR, { basis_genes: ['MTHFR'], evidence_level: 'Moderate evidence' });
+    expect(buildFoodThemes([solid], [])[0].specificity).toBe('specific');
   });
 
   it('lists only defining genes that the shipped recommendation rules actually use', () => {

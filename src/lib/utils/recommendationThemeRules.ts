@@ -17,7 +17,7 @@ Rules for editing:
   those items share most of their markers with the concept's items.
 - `definingGenes` marks a concept as a single-topic, well-studied finding (lactose, caffeine, alcohol,
   iron, folate and B12, omega-3, calcium and vitamin D, uric acid). A food theme is shown as "specific
-  to your DNA" only when its basis genes include one of them; see themeSpecificity in
+  to your DNA" only when its basis genes include one of them and its evidence is at least moderate; see themeSpecificity in
   recommendationThemes.ts. Every listed gene was checked against the marker packs. Presentation only.
 - Each food concept has an authored plain food guide in foodGuide.ts (foods, word meanings, cautions).
 - Data only. No imports, no genotype values.

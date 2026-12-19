@@ -6,14 +6,21 @@ Everything that decides rank, who a concern is for, which food picks show and wh
 as data, so a reviewer can read the policy in one place and a test can pin it. No AI model decides anything.
 
 THE RANKING POLICY, in plain words (RANKING_RULES_PLAIN repeats it for tests and AGENTS.md):
-1. Only some results count as a concern. A result needs a stated direction (not "cannot say which way it
-   points") and at least moderate evidence (tier A or B). A result flagged "needs clinical confirmation"
-   always counts. Everything else stays in the full Report and is never padded in.
+1. Only some results count as a concern. A result needs at least moderate evidence (tier A or B) and a
+   stated direction (not "cannot say which way it points"); a result flagged "needs clinical confirmation"
+   needs the evidence but not the direction. A result whose only title is a group label ("see the exact
+   result") says nothing a reader can use, so it stays in the full Report. Everything else is never padded in.
+   The ranking reads every reviewable finding, not just the engine's top nine.
 2. Order by kind: confirm-first, then personal-risk, then medicine, then habit.
 3. Inside a kind: stronger evidence first (strong, moderate, early), then more independent markers, then
    the concern id, so the same report always gives the same order whatever order the input arrives in.
-4. A medicine or pharmacogenomic result is never a personal risk. It is kind "medicine", says it only
-   matters if you take or are offered that medicine, and points to the doctor or pharmacist.
+4. A medicine or pharmacogenomic result is never a personal risk. It is kind "medicine" only when the
+   finding is pharmacogenomic (a pharmacogenomics topic), sits in one of the engine's NAMED medicine groups
+   (warfarin, statin and so on), or has a dose or sensitivity direction together with a named drug. The
+   engine's fallback group `clinical-medication:<gene>` and its "Medication safety check" reason do NOT make a
+   medicine, because they also tag non-drug results that merely mention an allele. A medicine concern says it
+   only matters if you take or are offered the named medicine and points to the doctor or pharmacist; with
+   no named medicine it says "a medicine this gene affects", never "this medicine".
 5. A habit never ranks above a personal risk (the kind order guarantees it).
 6. Several results for the same condition and direction merge into one concern; one medicine topic is one
    concern.
@@ -75,10 +82,10 @@ export const CONFIDENCE_WORD: Readonly<Record<SummaryConfidence, string>> = {
 export const MIN_QUALIFYING_CONFIDENCE: SummaryConfidence = 'moderate';
 
 export const RANKING_RULES_PLAIN: readonly string[] = [
-  'A result counts as a concern only with a stated direction and at least moderate evidence; a confirm-first result always counts; the rest stays in the full report.',
+  'A result counts as a concern only with at least moderate evidence and a stated direction (confirm-first needs the evidence but not the direction); group-label titles and the rest stay in the full report.',
   'Order by kind: confirm-first, then personal-risk, then medicine, then habit.',
   'Inside a kind: stronger evidence, then more independent markers, then id.',
-  'A medicine result is never a personal risk: it only matters if you take or are offered that medicine.',
+  'A medicine result needs a pharmacogenomic topic, a named medicine group or a named drug, and is never a personal risk: it only matters if you take or are offered that medicine.',
   'A habit never ranks above a personal risk.',
   'Results for the same condition and direction merge into one concern.',
   'At most two concerns per body area; a skipped concern is replaced only by one of the same kind and at most one evidence step weaker; confirm-first is never skipped.',
@@ -133,19 +140,27 @@ export interface MedicineTopic {
   pattern: RegExp;
   /** Plain name used in "Only matters if you take or are offered ...". Never a dose. */
   name: string;
+  /** Short name for the one-line next step. */
+  short: string;
 }
 
 export const MEDICINE_NAMES: readonly MedicineTopic[] = [
-  { key: 'warfarin', pattern: /warfarin/i, name: 'warfarin (a blood thinner)' },
-  { key: 'clopidogrel', pattern: /clopidogrel/i, name: 'clopidogrel (a blood thinner)' },
-  { key: 'statin', pattern: /statin|SLCO1B1/i, name: 'a statin (a cholesterol medicine)' },
-  { key: 'thiopurine', pattern: /thiopurine|TPMT|NUDT15/i, name: 'a thiopurine medicine (used for some bowel and immune conditions)' },
-  { key: 'fluoropyrimidine', pattern: /fluorouracil|capecitabine|fluoropyrimidine|DPYD/i, name: 'a fluoropyrimidine cancer medicine' },
-  { key: 'tacrolimus', pattern: /tacrolimus|CYP3A5/i, name: 'tacrolimus (a transplant medicine)' },
-  { key: 'HLA-drug-safety', pattern: /hypersensitivity|severe skin|HLA[-*]|drug-specific/i, name: 'some medicines that can cause severe skin reactions' },
+  { key: 'warfarin', pattern: /warfarin/i, name: 'warfarin (a blood thinner)', short: 'warfarin' },
+  { key: 'clopidogrel', pattern: /clopidogrel/i, name: 'clopidogrel (a blood thinner)', short: 'clopidogrel' },
+  { key: 'statin', pattern: /statin|SLCO1B1/i, name: 'a statin (a cholesterol medicine)', short: 'a statin' },
+  { key: 'thiopurine', pattern: /thiopurine|TPMT|NUDT15/i, name: 'a thiopurine medicine (used for some bowel and immune conditions)', short: 'a thiopurine medicine' },
+  { key: 'fluoropyrimidine', pattern: /fluorouracil|capecitabine|fluoropyrimidine|DPYD/i, name: 'a fluoropyrimidine cancer medicine', short: 'a fluoropyrimidine medicine' },
+  { key: 'tacrolimus', pattern: /tacrolimus|CYP3A5/i, name: 'tacrolimus (a transplant medicine)', short: 'tacrolimus' },
+  { key: 'HLA-drug-safety', pattern: /hypersensitivity|severe skin|HLA[-*]|drug-specific/i, name: 'some medicines that can cause severe skin reactions', short: 'a medicine linked to severe skin reactions' },
 ];
 
 /** Direction labels that mean a medicine result even when the topic is not pharmacogenomics. */
+/** Medicine group keys the engine names (`priority_group` = `clinical-medication:<key>`). Any other key is a gene fallback. */
+export const NAMED_MEDICINE_GROUP_KEYS: ReadonlySet<string> = new Set(MEDICINE_NAMES.map((topic) => topic.key));
+
+/** A result whose only title is a group label tells the reader nothing; it stays in the full Report. */
+export const PLACEHOLDER_TITLE_PATTERN = /see the exact result/i;
+
 export const MEDICINE_DIRECTION_PATTERN = /dose requirement|possible sensitivity/i;
 
 /** Plain, fixed copy per kind. Used when a finding has no usable plain fields, and for the safety lines. */
@@ -171,8 +186,8 @@ export const KIND_COPY: Readonly<Record<SummaryConcernKind, KindCopy>> = {
   medicine: {
     headline: 'A result that matters for some medicines',
     why: 'In studies, this result changes how some people handle certain medicines.',
-    what_to_do: 'If this medicine comes up, show this result to your doctor or pharmacist. Do not start, stop or change a medicine on your own.',
-    applies_when: 'Only matters if you take or are offered this medicine.',
+    what_to_do: 'Tell your doctor or pharmacist about this result before you start or change a medicine this gene affects.',
+    applies_when: 'Only matters if you take or are offered a medicine this gene affects.',
   },
   habit: {
     headline: 'A result linked to an everyday habit',
@@ -184,11 +199,18 @@ export const KIND_COPY: Readonly<Record<SummaryConcernKind, KindCopy>> = {
 /** Shown when a concern applies only in some life or body contexts (a sex or life-stage scope on the result). */
 export const SCOPED_APPLIES_WHEN = 'Only some people need to act on this. Open the details to see if it fits you.';
 
-/** Medicine line when the medicine cannot be named. */
+/** Medicine line when the medicine cannot be named (never "this medicine"). */
 export const GENERIC_MEDICINE_APPLIES_WHEN = KIND_COPY.medicine.applies_when as string;
 
 export function medicineAppliesWhen(name: string | undefined): string {
   return name ? `Only matters if you take or are offered ${name}.` : GENERIC_MEDICINE_APPLIES_WHEN;
+}
+
+/** Short and specific; the shared "do not start, stop or change a medicine on your own" line lives in the narrative once. */
+export function medicineWhatToDo(short: string | undefined): string {
+  return short
+    ? `Tell your doctor or pharmacist about this result before you start or change ${short}.`
+    : KIND_COPY.medicine.what_to_do;
 }
 
 export interface LensRule {

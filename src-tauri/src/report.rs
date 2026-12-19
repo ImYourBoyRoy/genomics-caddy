@@ -29,6 +29,7 @@ pub(crate) use sequencing::sequencing_hit_loci;
 
 use crate::frequency_guard::{FrequencyGuard, Plausibility, Rejection};
 use crate::offline::schema::schema_attached;
+use crate::report_timing::{log_phase, timed};
 
 #[derive(Debug, Deserialize)]
 struct ExportDisclosures {
@@ -1357,13 +1358,26 @@ fn first_non_empty(primary: Option<String>, fallback: Option<String>) -> Option<
 
 /// Fetch ClinVar and GWAS reference data for a batch of rsIDs in a single SQL query.
 /// Returns a map keyed by rsID. Missing rsIDs will simply be absent from the map.
+#[cfg(test)]
 fn fetch_local_enrichment(conn: &Connection, rsids: &[String]) -> HashMap<String, LocalEnrichment> {
     if rsids.is_empty() {
         return HashMap::new();
     }
+    fetch_local_enrichment_with(conn, rsids, &resolve_normalized_rsids(conn, rsids))
+}
 
-    // 1. Resolve normalized/current rsIDs
-    let normalized_map = resolve_normalized_rsids(conn, rsids);
+/// `fetch_local_enrichment` for a caller that already resolved the merged rsIDs of exactly these `rsids`
+/// (the report resolves them once and shares the map instead of repeating thousands of lookups).
+fn fetch_local_enrichment_with(
+    conn: &Connection,
+    rsids: &[String],
+    normalized_map: &HashMap<String, String>,
+) -> HashMap<String, LocalEnrichment> {
+    if rsids.is_empty() {
+        return HashMap::new();
+    }
+
+    // 1. Normalized/current rsIDs come from the caller.
     let mut current_rsids = Vec::new();
     for rsid in rsids {
         let curr = normalized_map.get(rsid).unwrap_or(rsid).to_lowercase();
@@ -1894,6 +1908,7 @@ fn fetch_gnomad_dbsnp_metadata(
     conn: &Connection,
     rsids: &[String],
     current_release: Option<&str>,
+    normalized_map: &HashMap<String, String>,
 ) -> HashMap<String, RawDbsnpGnomad> {
     if rsids.is_empty() {
         return HashMap::new();
@@ -1968,7 +1983,6 @@ fn fetch_gnomad_dbsnp_metadata(
         }
     }
 
-    let normalized_map = resolve_normalized_rsids(conn, rsids);
     let mut filtered_map = HashMap::new();
     for rsid in rsids {
         let rsid_lower = rsid.to_lowercase();
@@ -2101,13 +2115,13 @@ fn is_gene_on_negative_strand(conn: &Connection, gene: &str) -> bool {
 fn fetch_pharmgkb_enrichment(
     conn: &Connection,
     rsids: &[String],
+    normalized_map: &HashMap<String, String>,
 ) -> HashMap<String, Vec<PharmGkbAnnotation>> {
     if rsids.is_empty() {
         return HashMap::new();
     }
 
-    // Resolve normalized/current rsIDs
-    let normalized_map = resolve_normalized_rsids(conn, rsids);
+    // Normalized/current rsIDs come from the caller.
     let mut current_rsids = Vec::new();
     for rsid in rsids {
         let curr = normalized_map.get(rsid).unwrap_or(rsid);
@@ -2821,7 +2835,7 @@ where
         return Ok(discovery);
     };
     if !forward_strand && !reverse_strand {
-        match infer_strand_from_reference(conn, sample_id, assembly) {
+        match timed(sample_id, "verify_strand_for_scan", || infer_strand_from_reference(conn, sample_id, assembly)) {
             Some(ReferenceStrand::Forward) => {
                 discovery.allele_orientation = VERIFIED_FORWARD_LABEL.to_string();
             }
@@ -3059,7 +3073,10 @@ where
         });
     }
 
-    apply_gene_inheritance_and_relevance(conn, &mut matches, |_| hemizygous_x);
+    log_phase(sample_id, "clinvar_join_scan", scan_started.elapsed());
+    timed(sample_id, "gene_inheritance", || {
+        apply_gene_inheritance_and_relevance(conn, &mut matches, |_| hemizygous_x);
+    });
 
     if active_rsid.is_some() {
         genotypes_completed = genotypes_completed.saturating_add(1);
@@ -3095,6 +3112,7 @@ where
         },
     );
     sort_genomewide_matches(&mut matches);
+    log_phase(sample_id, "sort_matches", sort_started.elapsed());
     discovery.exact_variant_count = matched_variants.len() as u64;
     discovery.omitted_association_count = matches
         .len()
@@ -3200,6 +3218,8 @@ where
     let import_source_build = import_provenance
         .as_ref()
         .map(|provenance| provenance.diagnostics.source_build.clone());
+    log_phase(sample_id, "open_profile", initial_phase_started.elapsed());
+    let catalog_checks_started = Instant::now();
     let mut catalog_warnings = Vec::new();
     let clinvar_attached = schema_attached(conn, "clinvar");
     let dbsnp_attached = schema_attached(conn, "dbsnp");
@@ -3209,14 +3229,15 @@ where
                 .to_string(),
         );
     } else {
-        let clinvar_rows: i64 = conn
+        // Only "is it empty" matters: EXISTS stops at the first row, where COUNT(*) reads every row.
+        let clinvar_has_rows: bool = conn
             .query_row(
-                "SELECT COUNT(*) FROM clinvar.clinvar_reference",
+                "SELECT EXISTS(SELECT 1 FROM clinvar.clinvar_reference LIMIT 1)",
                 [],
                 |r| r.get(0),
             )
-            .unwrap_or(0);
-        if clinvar_rows == 0 {
+            .unwrap_or(false);
+        if !clinvar_has_rows {
             catalog_warnings.push(
                 "ClinVar database is attached but has 0 indexed rows. Raw download may exist — use Re-sync to import."
                     .to_string(),
@@ -3229,16 +3250,22 @@ where
                 .to_string(),
         );
     } else {
-        let dbsnp_rows: i64 = conn
-            .query_row("SELECT COUNT(*) FROM dbsnp.rsid_aliases", [], |r| r.get(0))
-            .unwrap_or(0);
-        if dbsnp_rows == 0 {
+        // The merge table holds one row per merged or withdrawn rsID (tens of millions): never count it.
+        let dbsnp_has_rows: bool = conn
+            .query_row(
+                "SELECT EXISTS(SELECT 1 FROM dbsnp.rsid_aliases LIMIT 1)",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap_or(false);
+        if !dbsnp_has_rows {
             catalog_warnings.push(
                 "dbSNP database is attached but has 0 merge mappings. Use Re-sync on dbSNP References."
                     .to_string(),
             );
         }
     }
+    log_phase(sample_id, "catalog_checks", catalog_checks_started.elapsed());
 
     let preparing_started = Instant::now();
     notify_report_progress(
@@ -3266,8 +3293,8 @@ where
         }
     }
 
-    // Resolve normalized/current rsIDs
-    let normalized_map = resolve_normalized_rsids(conn, &rsids);
+    // Resolve normalized/current rsIDs (once: the enrichment fetches below share this map)
+    let normalized_map = timed(sample_id, "resolve_rsid_merges", || resolve_normalized_rsids(conn, &rsids));
 
     // Construct query rsIDs: template rsIDs + their normalized versions
     let mut query_rsids = rsids.clone();
@@ -3293,8 +3320,10 @@ where
             phase_started: call_lookup_started,
         },
     );
-    let user_variants = crate::db::query_by_rsids(conn, sample_id, &query_rsids)
-        .map_err(|e| format!("Database query error: {}", e))?;
+    let user_variants = timed(sample_id, "profile_call_query", || {
+        crate::db::query_by_rsids(conn, sample_id, &query_rsids)
+    })
+    .map_err(|e| format!("Database query error: {}", e))?;
 
     let mut genotype_map = HashMap::new();
     // Chromosome and positions of each call, kept so chromosome-aware ploidy checks never guess.
@@ -3413,6 +3442,8 @@ where
         }
     }
 
+    log_phase(sample_id, "profile_call_lookup", call_lookup_started.elapsed());
+
     // 3. Batch-fetch local reference enrichment and dbSNP metadata
     let enrichment_started = Instant::now();
     notify_report_progress(
@@ -3429,7 +3460,9 @@ where
             phase_started: enrichment_started,
         },
     );
-    let enrichment_map = fetch_local_enrichment(conn, &rsids);
+    let enrichment_map = timed(sample_id, "enrich_clinvar_gwas", || {
+        fetch_local_enrichment_with(conn, &rsids, &normalized_map)
+    });
     let current_gnomad_release = conn
         .query_row(
             "SELECT release FROM reference.gnomad_config WHERE id = 1",
@@ -3437,10 +3470,15 @@ where
             |row| row.get::<_, String>(0),
         )
         .ok();
-    let dbsnp_data = fetch_gnomad_dbsnp_metadata(conn, &rsids, current_gnomad_release.as_deref());
-    let pharmgkb_map = fetch_pharmgkb_enrichment(conn, &rsids);
-    let clingen_map = fetch_clingen_enrichment(conn, &genes);
-    let mane_map = fetch_mane_enrichment(conn, &genes);
+    let dbsnp_data = timed(sample_id, "enrich_gnomad_cache", || {
+        fetch_gnomad_dbsnp_metadata(conn, &rsids, current_gnomad_release.as_deref(), &normalized_map)
+    });
+    let pharmgkb_map = timed(sample_id, "enrich_pharmgkb", || {
+        fetch_pharmgkb_enrichment(conn, &rsids, &normalized_map)
+    });
+    let clingen_map = timed(sample_id, "enrich_clingen", || fetch_clingen_enrichment(conn, &genes));
+    let mane_map = timed(sample_id, "enrich_mane", || fetch_mane_enrichment(conn, &genes));
+    log_phase(sample_id, "reference_annotations", enrichment_started.elapsed());
 
     // Initialize mappings
     let mut variants_map: HashMap<String, CanonicalVariant> = HashMap::new();
@@ -4241,6 +4279,7 @@ where
     } else {
         0.0
     };
+    log_phase(sample_id, "evaluate_markers", marker_phase_started.elapsed());
     let scan_check_started = Instant::now();
     notify_report_progress(
         &mut on_progress,
@@ -4276,16 +4315,21 @@ where
             report_started,
         )
     };
+    log_phase(sample_id, "clinvar_discovery", scan_check_started.elapsed());
     let genomewide_clinvar = match discovery_result {
         Ok(mut discovery) => {
-            attach_gene_screen(conn, sample_id, import_provenance.as_ref(), template, &mut discovery);
-            discovery.changes = crate::finding_changes::track_changes(
-                conn,
-                sample_id,
-                &discovery,
-                &crate::finding_changes::clinvar_fingerprint(conn),
-                &current_iso_8601(),
-            );
+            timed(sample_id, "gene_screen", || {
+                attach_gene_screen(conn, sample_id, import_provenance.as_ref(), template, &mut discovery);
+            });
+            discovery.changes = timed(sample_id, "track_changes", || {
+                crate::finding_changes::track_changes(
+                    conn,
+                    sample_id,
+                    &discovery,
+                    &crate::finding_changes::clinvar_fingerprint(conn),
+                    &current_iso_8601(),
+                )
+            });
             Some(discovery)
         }
         Err(error) => {
@@ -4347,6 +4391,8 @@ where
             phase_started: finalizing_started,
         },
     );
+    log_phase(sample_id, "finalize", finalizing_started.elapsed());
+    log_phase(sample_id, "report_total", report_started.elapsed());
     Ok(generated_report)
 }
 
@@ -5479,7 +5525,8 @@ mod tests {
         )
         .unwrap();
 
-        let pharmgkb = fetch_pharmgkb_enrichment(&conn, &["rs123".to_string()]);
+        let pharmgkb_rsids = ["rs123".to_string()];
+        let pharmgkb = fetch_pharmgkb_enrichment(&conn, &pharmgkb_rsids, &resolve_normalized_rsids(&conn, &pharmgkb_rsids));
         assert_eq!(pharmgkb["rs123"].len(), 2);
         assert_eq!(pharmgkb["rs123"][0].drug, "Drug A");
         assert_eq!(pharmgkb["rs123"][1].phenotype, "Phenotype B");

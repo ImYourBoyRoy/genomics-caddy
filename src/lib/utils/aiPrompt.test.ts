@@ -11,6 +11,7 @@ import { markerPacksStore } from './markerPacksState.svelte';
 import { buildMarkerPayload, buildSystemPrompt, CONSULTATION_MODES, DEFAULT_INSTRUCTIONS, getActiveCategories, getDynamicQuestions } from './aiPrompt';
 import type { EvaluatedMarker, GeneratedReport, GenomeSample } from '../types/genomics';
 import type { PersonalSafetyContext } from './personalSafetyContext';
+import { GENOTYPE_LOOKING, syntheticReportSummary } from './rankedSummaryTestFixture';
 
 describe('AI marker payload claim boundaries', () => {
   it('uses the resource-authored default policy for probability and safety language', () => {
@@ -306,5 +307,63 @@ describe('AI marker payload claim boundaries', () => {
     expect(payload.support_resources.cycle_support.active_context_ids).toEqual([]);
     expect(payload.support_resources.cycle_support.selected_context_id).toBeNull();
     expect(payload.support_resources.cycle_support.diary_review).toBeNull();
+  });
+});
+
+describe('system prompt with a ranked summary', () => {
+  const params = {
+    selectedSample: { id: 7, name: 'Example', genetic_sex: 'unknown' } as unknown as GenomeSample,
+    generatedReport: { sections: [] } as unknown as GeneratedReport,
+    selectedPacks: {},
+    onlyActiveFindings: true,
+    contextMode: 'active_findings' as const,
+    consultationMode: 'general' as const,
+    userProfile: {
+      goals: '', challenges: '', relevantBodySystems: '', reproductiveHormoneContext: '', diet: '',
+      supplements: '', medications: '', bloodwork: '', diagnoses: '', supportiveTests: '', injectProfile: false,
+    },
+    systemInstructions: 'Test instructions',
+    laypersonMap: {},
+  };
+
+  it('is unchanged when no summary is supplied', () => {
+    const plain = buildSystemPrompt(params);
+    const explicitUndefined = buildSystemPrompt({ ...params, summary: undefined });
+    expect(explicitUndefined).toBe(plain);
+    expect(plain).not.toContain('ranked_summary');
+    expect(plain).not.toContain('RANKED SUMMARY RULES');
+  });
+
+  it('puts ranked_summary first in the JSON context and says not to re-rank', () => {
+    const prompt = buildSystemPrompt({ ...params, summary: syntheticReportSummary() });
+    const json = prompt.slice(prompt.indexOf('[JSON CONTEXT]') + '[JSON CONTEXT]'.length);
+    const parsed = JSON.parse(json);
+    expect(Object.keys(parsed)[0]).toBe('ranked_summary');
+    expect(parsed.ranked_summary.concerns.map((c: { rank: number }) => c.rank)).toEqual([1, 2, 3]);
+    expect(prompt).toContain('[RANKED SUMMARY RULES]');
+    expect(prompt).toContain('Do not re-rank it');
+    expect(prompt).toContain('authoritative ordering');
+    // The existing safety wording and forbidden actions stay.
+    expect(prompt).toContain('Do not diagnose diseases or conditions.');
+    expect(prompt).toContain('Recommend discussing all findings and changes with a licensed clinician.');
+    expect(JSON.stringify(parsed.ranked_summary)).not.toMatch(GENOTYPE_LOOKING);
+  });
+
+  it('puts ranked_summary first in developer raw JSON mode too', () => {
+    const prompt = buildSystemPrompt({ ...params, contextMode: 'developer_raw_json', summary: syntheticReportSummary() });
+    const parsed = JSON.parse(prompt.slice(prompt.indexOf('[JSON CONTEXT]') + '[JSON CONTEXT]'.length));
+    expect(Object.keys(parsed)[0]).toBe('ranked_summary');
+  });
+
+  it('leads the curated questions with the summary questions and leaves them alone without one', () => {
+    const plain = getDynamicQuestions({});
+    expect(getDynamicQuestions({}, undefined)).toEqual(plain);
+    expect(getDynamicQuestions({}, null)).toEqual(plain);
+    const withSummary = getDynamicQuestions({}, syntheticReportSummary());
+    expect(withSummary).toHaveLength(plain.length + 3);
+    expect(withSummary[0].text).toContain('Explain my top concerns in simple words');
+    expect(withSummary[1].text).toContain('What should I eat and avoid?');
+    expect(withSummary[2].text).toContain('statin');
+    expect(withSummary.slice(3)).toEqual(plain);
   });
 });

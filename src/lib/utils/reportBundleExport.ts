@@ -187,6 +187,8 @@ function dnaAnalysisPayload(options: ReportBundleOptions): Record<string, unknow
   const payload: Record<string, unknown> = {
     schema_version: 2,
     audience: options.audience,
+    // The deterministic ranked summary, exactly as built. The clinician file leaves it out: it carries food picks.
+    ...(options.summary && options.audience !== 'clinician' ? { ranked_summary: options.summary } : {}),
     generated_at: options.report.generated_at,
     pack_bundle: options.report.pack_bundle ?? null,
     raw_genotypes_included: includeRawGenotypes,
@@ -279,7 +281,8 @@ function dnaAnalysisJson(options: ReportBundleOptions): string {
  * the AI ZIP bundle.
  */
 export function buildAiReviewJson(options: ReportBundleOptions): string {
-  const dnaAnalysis = dnaAnalysisPayload({ ...options, audience: 'ai' });
+  // The ranked summary sits at the top level of this file, so the nested analysis does not repeat it.
+  const dnaAnalysis = dnaAnalysisPayload({ ...options, summary: undefined, audience: 'ai' });
   return `${stringifyExport({
     schema_version: 1,
     export_kind: 'ai_review_json',
@@ -294,6 +297,7 @@ export function buildAiReviewJson(options: ReportBundleOptions): string {
     raw_genotypes_included: audienceRequiresRawGenotypes('ai'),
     privacy: aiPromptPolicy.export_disclosures.bundle_privacy_notice,
     review_instructions: [aiPromptPolicy.export_disclosures.ai_review_instructions],
+    ...(options.summary ? { ranked_summary: options.summary } : {}),
     dna_analysis: dnaAnalysis,
     context: JSON.parse(contextJson(options.sample, options.profileContext)),
     diary: diaryPayload(options.profileContext),

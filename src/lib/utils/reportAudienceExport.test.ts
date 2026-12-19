@@ -7,6 +7,7 @@ import {
 } from './reportAudienceExport';
 import type { PersonalSafetyContext } from './personalSafetyContext';
 import { reportReferenceId } from './reportReferences';
+import { GENOTYPE_LOOKING, SYNTHETIC_DISCLAIMER, syntheticReportSummary } from './rankedSummaryTestFixture';
 
 function marker(overrides: Partial<EvaluatedMarker> = {}): EvaluatedMarker {
   return {
@@ -854,5 +855,59 @@ describe('audience-specific report exports', () => {
 
   it('creates safe deterministic filenames', () => {
     expect(reportAudienceFilename('Jen Neal / Profile', 'personal')).toBe('jen_neal_profile_personal_report.md');
+  });
+});
+
+describe('ranked summary in the audience exports', () => {
+  const build = (audience: 'personal' | 'clinician' | 'ai', withSummary: boolean) => buildReportAudienceMarkdown({
+    audience,
+    report: report([marker()]),
+    sample,
+    ...(withSummary ? { summary: syntheticReportSummary() } : {}),
+  });
+
+  it('leaves every audience byte-for-byte unchanged without a summary', () => {
+    for (const audience of ['personal', 'clinician', 'ai'] as const) {
+      const plain = build(audience, false);
+      expect(buildReportAudienceMarkdown({ audience, report: report([marker()]), sample, summary: undefined })).toBe(plain);
+      expect(plain).not.toContain('Your summary');
+      expect(plain).not.toContain('Ranked summary');
+    }
+  });
+
+  it('opens the personal report with Your summary before the existing sections', () => {
+    const output = build('personal', true);
+    const summaryAt = output.indexOf('## Your summary');
+    expect(summaryAt).toBeGreaterThan(0);
+    expect(output.indexOf('## ')).toBe(summaryAt);
+    const afterSummary = output.slice(output.indexOf('\n## ', summaryAt + 5));
+    expect(afterSummary).toContain('Other results, by area');
+    expect(output.indexOf('### What matters most')).toBeLessThan(output.indexOf('### Foods to eat more of'));
+    expect(output.indexOf('### Foods to eat more of')).toBeLessThan(output.indexOf('Other results, by area'));
+    expect(output).toContain('Applies to: Only matters if you take or are offered a statin.');
+    expect(output).toContain('chia seeds, flax seeds, walnuts');
+    expect(output).toContain(SYNTHETIC_DISCLAIMER);
+    expect(output).toContain(reportExportPrivacyWarning);
+    expect(output).not.toContain('SYNTHETIC_CALL');
+  });
+
+  it('carries the same ranked block first in the AI report, after its review instructions', () => {
+    const output = build('ai', true);
+    const block = output.slice(output.indexOf('## Ranked summary'));
+    expect(output.indexOf('## AI review instructions')).toBeLessThan(output.indexOf('## Ranked summary'));
+    const nextHeading = block.indexOf('\n## ', 5);
+    const summaryText = nextHeading > 0 ? block.slice(0, nextHeading) : block;
+    expect(summaryText).toContain('Treat this order as authoritative');
+    expect(summaryText).toContain('ranking reason: Medicine marker; ranked below personal signals.');
+    expect(summaryText).not.toMatch(GENOTYPE_LOOKING);
+    // The existing AI sections still follow the ranked block.
+    expect(output.indexOf('## Ranked summary')).toBeLessThan(output.search(/\n## (?!AI review instructions|Ranked summary)/));
+  });
+
+  it('keeps the clinician handoff a clinician document: no food advice, no summary', () => {
+    const output = build('clinician', true);
+    expect(output).toBe(build('clinician', false));
+    expect(output).not.toContain('Your summary');
+    expect(output).not.toContain('Foods to eat more of');
   });
 });

@@ -74,6 +74,7 @@
   import "#lib/styles/motion.css";
   import "#lib/styles/print.css";
   import "#lib/styles/components/context-panel.css";
+  import "#lib/styles/components/page-header.css";
 
   import type { GenomeSample, AppPaths, AppBootstrapStatus, GeneratedReport, NormalizedReport, DbSnpRecord, GenomeImportPreview, ReportGenerationProgress } from "#lib/types/genomics.js";
   import type { ResourceSyncTelemetry } from "#lib/utils/resourceSyncTelemetry.js";
@@ -1389,7 +1390,7 @@ function selectTab(tab: string) {
   .liftover-required-state p {
     margin: 0.35rem 0 0;
     color: var(--text-secondary);
-    font-size: 0.86rem;
+    font-size: var(--ds-fs-body);
     line-height: 1.5;
   }
 
@@ -1400,7 +1401,7 @@ function selectTab(tab: string) {
 
   .liftover-required-kicker {
     color: var(--text-secondary);
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-label);
     font-weight: 800;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -1419,7 +1420,7 @@ function selectTab(tab: string) {
 
   .liftover-required-state .liftover-required-note {
     margin-top: 0.75rem;
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
   }
 
   .liftover-required-state button {
@@ -1430,38 +1431,38 @@ function selectTab(tab: string) {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.35rem 0.5rem;
+    gap: var(--ds-s-1) var(--ds-s-2);
     color: var(--text-secondary);
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
   }
 
   .sex-badge {
     display: inline-block;
-    padding: 0.1rem 0.55rem;
+    padding: 2px var(--ds-s-3);
     border: 1px solid var(--border-color);
-    border-radius: 999px;
+    border-radius: var(--ds-r-pill);
     background: var(--surface-subtle);
     color: var(--text-primary);
-    font-size: 0.78rem;
-    font-weight: 600;
+    font-size: var(--ds-fs-small);
+    font-weight: var(--ds-fw-semibold);
     line-height: 1.4;
   }
 
   .sex-summary-source {
     color: var(--text-secondary);
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-small);
   }
 
   .sex-edit-btn {
-    min-height: 28px;
-    padding: 0.1rem 0.5rem;
+    min-height: 32px;
+    padding: var(--ds-s-1) var(--ds-s-2);
     border: 0;
-    border-radius: 6px;
+    border-radius: var(--ds-r-sm);
     background: transparent;
     color: var(--accent-bright);
     font: inherit;
-    font-size: 0.78rem;
-    font-weight: 600;
+    font-size: var(--ds-fs-small);
+    font-weight: var(--ds-fw-semibold);
     text-decoration: underline;
     text-underline-offset: 2px;
     cursor: pointer;

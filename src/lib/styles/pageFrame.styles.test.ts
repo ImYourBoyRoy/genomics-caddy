@@ -122,7 +122,14 @@ describe('unboxed underline tab bar and matching second-level strip', () => {
   });
 
   it('makes the second level smaller than the first and removes its box', () => {
-    const size = (css: string) => Number(css.match(/font-size:\s*([\d.]+)rem/)?.[1]);
+    // Sizes come from the shared tokens (or a variable the rule declares itself), so resolve them to rem.
+    const tokens = read('./design-tokens.css');
+    const size = (css: string) => {
+      const literal = css.match(/font-size:\s*([\d.]+)rem/)?.[1];
+      if (literal) return Number(literal);
+      const name = css.match(/font-size:\s*var\((--[\w-]+)\)/)?.[1] ?? '';
+      return Number((css + tokens).match(new RegExp(`${name}:\\s*([\\d.]+)rem`))?.[1]);
+    };
     expect(size(rule(theme, '.tabs-advanced-chip'))).toBeLessThan(size(rule(theme, '.tab-btn')));
     const strip = rule(theme, '.tabs-advanced-strip');
     expect(strip).not.toMatch(/background:/);

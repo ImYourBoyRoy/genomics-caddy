@@ -7,6 +7,7 @@
  */
 import { invoke } from '@tauri-apps/api/core';
 import type { OfflineUpdateCheck } from '../types/research';
+import { getLocalOfflineInventory } from './tauri';
 
 export interface OfflineStorageAsset {
   asset_id: string;
@@ -49,13 +50,13 @@ export async function getOfflineStorageReport(): Promise<OfflineStorageReport | 
 
 /**
  * Local inventory (files and registry only, no network), used to decide whether the launch check is due. Contract:
- * `get_local_offline_inventory` returns the `OfflineUpdateCheck` shape plus `inventory_only: true`. The shared wrapper is
- * `getLocalOfflineInventory()` in `tauri.ts` (live-status session); once it lands this call can be swapped for it.
+ * `get_local_offline_inventory` returns the `OfflineUpdateCheck` shape plus `inventory_only: true`. It uses the shared
+ * `getLocalOfflineInventory()` wrapper from `tauri.ts`.
  * Resolves to null when the command is missing or fails, so the caller falls back to the normal check.
  */
 export async function getLocalInventoryForLaunch(): Promise<OfflineUpdateCheck | null> {
   try {
-    return await invoke<OfflineUpdateCheck>('get_local_offline_inventory');
+    return await getLocalOfflineInventory();
   } catch {
     return null;
   }
@@ -101,8 +102,9 @@ export interface DatabaseFootprint {
 }
 
 /**
- * Footprint for one database (one or more assets). `on_disk_bytes` covers the downloaded file and index together, so the
- * index share is what is left after the file the status already reports.
+ * Footprint for one database (one or more assets). `on_disk_bytes` from the backend is the downloaded source file only, so the
+ * index share (anything beyond the file the status already reports) is 0 today and its label stays hidden until the
+ * backend reports index sizes per database.
  */
 export function databaseFootprint(
   report: OfflineStorageReport | null,

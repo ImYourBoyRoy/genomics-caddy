@@ -598,18 +598,15 @@ static DOWNLOAD_CANCEL: AtomicBool = AtomicBool::new(false);
 
 /// Ask the active transfer to stop. It returns `Cancelled` within about a second and keeps the
 /// `.part` and `.part.meta` files so a later run can resume.
-#[allow(dead_code)]
 pub fn request_download_cancel() {
     DOWNLOAD_CANCEL.store(true, Ordering::SeqCst);
 }
 
 /// Clear the cancel flag (called at the start of a run).
-#[allow(dead_code)]
 pub fn reset_download_cancel() {
     DOWNLOAD_CANCEL.store(false, Ordering::SeqCst);
 }
 
-#[allow(dead_code)]
 pub fn download_cancelled() -> bool {
     DOWNLOAD_CANCEL.load(Ordering::SeqCst)
 }

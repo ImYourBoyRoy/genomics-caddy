@@ -130,8 +130,6 @@ impl std::fmt::Display for TransferError {
 }
 
 /// Progress and status events for the caller (the scheduler turns them into UI events).
-// Some fields are read only by the scheduler (a separate change); keep the full contract here.
-#[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub enum TransferEvent {
     /// `total_bytes` is 0 when the server did not say. `resumed_bytes` is what was already on disk

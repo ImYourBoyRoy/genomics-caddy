@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- Food, supplement and activity advice can now show as one clear card per idea instead of many near-identical cards. Each card leads with a plain headline ("Lean toward fiber-rich foods"), one sentence on why, a few examples and a single "Based on 4 markers" line with a "View DNA basis" button, so the same genes are not repeated on every card. "Show the N ideas behind this" lists every original suggestion, so nothing is hidden. The Plan tab can show these cards in place of long row lists.
+
 ### Fixed
 
 - Newer AncestryDNA files carry a second block of rows after a heading line ("Pre-verification SNPs") and a repeated column header. The heading was counted as a malformed row, which sent the import to the "Review DNA import" screen and made it look stuck at "Validate DNA export". A heading-only line is now recognised and ignored, so these files import straight away; a damaged row with digits or a partial genotype is still reported as malformed.

@@ -4,9 +4,13 @@
   Purpose: "Your plan" tab. Gathers every DNA-linked next step (tests,
   medicines, conditions, diet, exercise, supplements) in one scannable list so
   people can act without re-reading the whole report.
-  Inputs: generatedReport (or null while loading), onViewProof, onOpenReport.
+  Inputs: generatedReport (or null while loading), onViewProof, onOpenReport, and optional
+  themesByDomain (grouped food, exercise and supplement themes).
   Outputs: Domain filter chips, per-domain action rows, "View proof" links, and
-  a copyable lab request list. No genotype values are rendered.
+  a copyable lab request list. No genotype values are rendered. A domain that has grouped
+  themes shows them as cards (RecommendationThemeGroupList) with the DNA basis once per card
+  instead of one row per original recommendation; the other domains keep their rows and their
+  "Ask your doctor / Good habit to lean into / Best to avoid" markers.
   Notes: Items come from deriveActionablePlan via planActions; evidence labels
   and avoid/discuss framing are preserved. Safety copy lives in the app footer.
   */
@@ -23,6 +27,11 @@
     type PlanActionItem,
   } from '../../utils/planActions';
   import { plainPolarityMark } from '../../utils/plainReviewCopy';
+  import type { RecommendationTheme, RecommendationThemeGroup } from '../../utils/recommendationThemes.types';
+  import RecommendationThemeGroupList from './RecommendationThemeGroupList.svelte';
+
+  /** Areas whose per-item rows can be replaced by grouped themes. */
+  type ThemeDomain = Extract<ActionDomain, 'diet' | 'exercise' | 'supplements'>;
 
   interface Props {
     generatedReport: GeneratedReport | null;
@@ -30,9 +39,14 @@
     /** Reveal the proof (DNA finding) behind an action, by report link id. */
     onViewProof?: (linkId: string) => void;
     onOpenReport?: () => void;
+    /**
+     * Grouped themes per area. A flat RecommendationTheme[] is split by polarity; a
+     * RecommendationThemeGroup[] keeps its own labels. An area with no themes keeps its rows.
+     */
+    themesByDomain?: Partial<Record<ThemeDomain, RecommendationTheme[] | RecommendationThemeGroup[]>>;
   }
 
-  let { generatedReport, isGeneratingReport = false, onViewProof, onOpenReport }: Props = $props();
+  let { generatedReport, isGeneratingReport = false, onViewProof, onOpenReport, themesByDomain }: Props = $props();
 
   const DOMAIN_BLURBS: Record<ActionDomain, string> = {
     tests: 'Labs and checks worth asking about.',
@@ -47,8 +61,35 @@
   let items = $derived(plan ? buildPlanActionItems(plan) : []);
   let byDomain = $derived(groupActionsByDomain(items));
   let activeDomain = $state<ActionDomain | 'all'>('all');
+
+  /** Themes for an area, normalised to groups (flat themes are split by polarity inside the list). */
+  function themeGroupsFor(domain: ActionDomain): RecommendationThemeGroup[] | null {
+    const list = themesByDomain?.[domain as ThemeDomain];
+    if (!list || list.length === 0) return null;
+    return isGroupList(list) ? list : null;
+  }
+
+  function flatThemesFor(domain: ActionDomain): RecommendationTheme[] | null {
+    const list = themesByDomain?.[domain as ThemeDomain];
+    if (!list || list.length === 0) return null;
+    return isGroupList(list) ? null : list;
+  }
+
+  function isGroupList(list: RecommendationTheme[] | RecommendationThemeGroup[]): list is RecommendationThemeGroup[] {
+    return list.length > 0 && 'themes' in list[0];
+  }
+
+  /** What the area's filter chip counts: themes when the area is grouped, otherwise rows. */
+  function domainCount(domain: ActionDomain): number {
+    const groups = themeGroupsFor(domain);
+    if (groups) return groups.reduce((total, group) => total + group.themes.length, 0);
+    const flat = flatThemesFor(domain);
+    return flat ? flat.length : byDomain[domain].length;
+  }
+
+  let totalCount = $derived(ACTION_DOMAINS.reduce((total, domain) => total + domainCount(domain), 0));
   let visibleDomains = $derived(
-    ACTION_DOMAINS.filter((domain) => byDomain[domain].length > 0 && (activeDomain === 'all' || activeDomain === domain)),
+    ACTION_DOMAINS.filter((domain) => domainCount(domain) > 0 && (activeDomain === 'all' || activeDomain === domain)),
   );
   // Each area shows its first rows; the rest are one click away so 200+ items never become a wall.
   const INITIAL_ROWS = 6;
@@ -111,7 +152,7 @@
 
   {#if isGeneratingReport && !generatedReport}
     <div class="plan-empty" role="status">Building your plan…</div>
-  {:else if !generatedReport || items.length === 0}
+  {:else if !generatedReport || totalCount === 0}
     <div class="plan-empty" role="status">
       <strong>No plan items yet.</strong>
       <span>Import a DNA file and open the report; matching tests, foods, and options appear here.</span>
@@ -119,10 +160,10 @@
   {:else}
     <div class="plan-filters" role="group" aria-label="Filter plan by area">
       <button type="button" class="plan-filter" aria-pressed={activeDomain === 'all'} onclick={() => (activeDomain = 'all')}>
-        All <span class="plan-filter-count">{items.length}</span>
+        All <span class="plan-filter-count">{totalCount}</span>
       </button>
       {#each ACTION_DOMAINS as domain (domain)}
-        {#if byDomain[domain].length > 0}
+        {#if domainCount(domain) > 0}
           <button
             type="button"
             class="plan-filter"
@@ -130,7 +171,7 @@
             aria-pressed={activeDomain === domain}
             onclick={() => (activeDomain = domain)}
           >
-            {ACTION_DOMAIN_LABELS[domain]} <span class="plan-filter-count">{byDomain[domain].length}</span>
+            {ACTION_DOMAIN_LABELS[domain]} <span class="plan-filter-count">{domainCount(domain)}</span>
           </button>
         {/if}
       {/each}
@@ -150,33 +191,42 @@
               </button>
             {/if}
           </header>
-          <ul class="plan-items">
-            {#each rowsFor(domain) as item (item.id)}
-              {@const proofLink = proofLinkFor(item)}
-              <li class="plan-item" data-polarity={item.polarity}>
-                <span class="polarity-mark">{polarityLabel(item)}</span>
-                <div class="plan-item-body">
-                  <span class="plan-item-text">{item.text}</span>
-                  {#if usefulDetail(item)}
-                    <span class="plan-item-detail">{usefulDetail(item)}</span>
+          {#if themeGroupsFor(domain) || flatThemesFor(domain)}
+            <RecommendationThemeGroupList
+              groups={themeGroupsFor(domain) ?? undefined}
+              themes={flatThemesFor(domain) ?? []}
+              labelLevel={4}
+              onJumpToMarker={onViewProof ? (linkIds) => { if (linkIds[0]) onViewProof?.(linkIds[0]); } : undefined}
+            />
+          {:else}
+            <ul class="plan-items">
+              {#each rowsFor(domain) as item (item.id)}
+                {@const proofLink = proofLinkFor(item)}
+                <li class="plan-item" data-polarity={item.polarity}>
+                  <span class="polarity-mark">{polarityLabel(item)}</span>
+                  <div class="plan-item-body">
+                    <span class="plan-item-text">{item.text}</span>
+                    {#if usefulDetail(item)}
+                      <span class="plan-item-detail">{usefulDetail(item)}</span>
+                    {/if}
+                    <span class="plan-item-meta">
+                      {#if item.genes.length > 0}<span>{item.genes.slice(0, 4).join(' · ')}</span>{/if}
+                      {#if item.evidence}<span>{item.evidence}</span>{/if}
+                    </span>
+                  </div>
+                  {#if proofLink && onViewProof}
+                    <button type="button" class="plan-proof-link" onclick={() => onViewProof?.(proofLink)}>
+                      View proof →
+                    </button>
                   {/if}
-                  <span class="plan-item-meta">
-                    {#if item.genes.length > 0}<span>{item.genes.slice(0, 4).join(' · ')}</span>{/if}
-                    {#if item.evidence}<span>{item.evidence}</span>{/if}
-                  </span>
-                </div>
-                {#if proofLink && onViewProof}
-                  <button type="button" class="plan-proof-link" onclick={() => onViewProof?.(proofLink)}>
-                    View proof →
-                  </button>
-                {/if}
-              </li>
-            {/each}
-          </ul>
-          {#if byDomain[domain].length > INITIAL_ROWS}
-            <button type="button" class="plan-more" aria-expanded={!!expandedDomains[domain]} onclick={() => toggleDomain(domain)}>
-              {expandedDomains[domain] ? 'Show fewer' : `Show all ${byDomain[domain].length}`}
-            </button>
+                </li>
+              {/each}
+            </ul>
+            {#if byDomain[domain].length > INITIAL_ROWS}
+              <button type="button" class="plan-more" aria-expanded={!!expandedDomains[domain]} onclick={() => toggleDomain(domain)}>
+                {expandedDomains[domain] ? 'Show fewer' : `Show all ${byDomain[domain].length}`}
+              </button>
+            {/if}
           {/if}
         </section>
       {/each}

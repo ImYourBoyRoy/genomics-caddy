@@ -210,6 +210,15 @@ SQLite sidecars, and curated marker-pack source data.
   Living DNA (`genotype`) and MyHeritage/FamilyTreeDNA (`result`, labelled
   "MyHeritage / FamilyTreeDNA"). Add a new vendor by extending the header check and a test,
   not the import or report code.
+- The importer confirms the column separator from the data rows, not only the header
+  (`infer_delimiter`: tab, comma, or runs of spaces), drops a UTF-8 byte order mark, reads comment
+  text that is not valid UTF-8 without failing, ignores non-`#` text before the header (reported as
+  a warning), tolerates stray trailing empty columns, and skips `__MACOSX/._*` stubs in zips.
+  A heading-only line between row blocks (Ancestry's "Pre-verification SNPs") is not a malformed row: any
+  malformed row, duplicate or warning sends the import to the "Review DNA import" confirmation screen
+  (`pageSampleHandlers.ts` `requiresReview`), which looks like a stall at "Validate DNA export".
+  A malformed-row warning states the column count found, never a genotype; a failed import says how
+  the file was read. Test with synthetic text only.
 - New GWAS trait markers need at least two concordant independent studies
   (direction computed from the GWAS Catalog V2 OR/beta, not from the reported
   "risk allele", which can be the lower-odds allele), a non-palindromic site,

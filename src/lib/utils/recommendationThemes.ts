@@ -1,0 +1,501 @@
+// ./src/lib/utils/recommendationThemes.ts
+/*
+Module Docstring:
+Purpose: Group the engine's one-per-rule recommendation items into a few de-duplicated themes
+(RecommendationTheme) for food, supplements and activity.
+Run: called by deriveActionablePlan (actionabilityEngine.ts) and, as a fallback for plan fixtures
+without themes, by planActions.ts. Unit-tested by recommendationThemes.test.ts.
+Inputs: RecommendationItem lists (already filtered for allergies and exclusions by the engine).
+Outputs: RecommendationTheme lists. Pure and deterministic; the same items in any order give the
+same themes and ids. No genotype values are read or written.
+
+How items are grouped (food and supplements):
+1. A curated concept (recommendationThemeRules.ts) is chosen from the item name: the earliest
+   matching pattern, with specific nutrients (calcium, B12, iron) winning over general ideas.
+2. Generic plant-food names ("Leafy greens, beans, and tofu") join a plant-friendly concept when
+   they share most markers (Jaccard >= 0.6) with one of that concept's items; otherwise they fall
+   back to the fiber concept (generic names) or stay on their own (specific produce).
+3. Everything else is clustered by marker overlap (Jaccard >= 0.6 of the merged marker sets) or an
+   identical authored topic when no markers exist, with a neutral headline built from the lead item.
+Two different curated concepts are never merged, and an item that no concept names never joins a
+concept theme, so a theme never says more than the items it merges.
+Activity items group by authored domain and kind; domains whose markers overlap by 0.6 merge.
+
+Invariant: every input recommendation_id appears in exactly one theme's merged_recommendation_ids,
+and a theme's genes, markers, link ids and topics are the union of its members'.
+*/
+
+import type { RecommendationItem } from './actionabilityEngine';
+import type { RecommendationTheme, RecommendationThemePolarity } from './recommendationThemes.types';
+import {
+  ACTIVITY_DOMAIN_HEADLINES,
+  ACTIVITY_DOMAIN_SUMMARIES,
+  ACTIVITY_GENERIC_COPY,
+  FALLBACK_COPY,
+  FOOD_DO_CONCEPTS,
+  FOOD_LIMIT_CONCEPTS,
+  PLANT_ATTACH_ONLY_PATTERNS,
+  PLANT_FALLBACK_CONCEPT_ID,
+  PLANT_FOOD_PATTERNS,
+  SUPPLEMENT_DO_CONCEPTS,
+  SUPPLEMENT_LIMIT_CONCEPTS,
+  type ActivityKindKey,
+  type ThemeConcept,
+} from './recommendationThemeRules';
+
+/** Items overlap enough to describe one finding when their marker sets reach this Jaccard score. */
+export const THEME_MARKER_OVERLAP = 0.6;
+/** Most examples a theme lists. */
+export const THEME_MAX_EXAMPLES = 6;
+
+const EVIDENCE_RANKS: Record<string, number> = {
+  'Higher evidence': 4,
+  'Moderate evidence': 3,
+  'Limited evidence': 2,
+  'Research context': 1,
+  'Evidence not graded': 0,
+};
+
+export function evidenceRank(level: string): number {
+  return EVIDENCE_RANKS[level] ?? 0;
+}
+
+function compareText(left: string, right: string): number {
+  return left < right ? -1 : left > right ? 1 : 0;
+}
+
+function sortedUnique(values: Iterable<string>): string[] {
+  return [...new Set([...values].map((value) => String(value ?? '').trim()).filter(Boolean))].sort(compareText);
+}
+
+function markersOf(item: RecommendationItem): string[] {
+  const ids = item.basis_marker_ids?.length ? item.basis_marker_ids : item.basis_marker_link_ids ?? [];
+  return sortedUnique(ids);
+}
+
+export function markerJaccard(left: ReadonlySet<string>, right: ReadonlySet<string>): number {
+  if (left.size === 0 || right.size === 0) return 0;
+  let shared = 0;
+  for (const value of left) if (right.has(value)) shared += 1;
+  return shared / (left.size + right.size - shared);
+}
+
+/** Strongest first, then the broadest DNA basis, then name, so the order never depends on input order. */
+function compareItems(left: RecommendationItem, right: RecommendationItem): number {
+  return evidenceRank(right.evidence_level) - evidenceRank(left.evidence_level)
+    || markersOf(right).length - markersOf(left).length
+    || compareText(left.name.toLowerCase(), right.name.toLowerCase())
+    || compareText(left.recommendation_id, right.recommendation_id);
+}
+
+interface Cluster {
+  /** Curated concept id, when this cluster came from one. */
+  conceptId: string | null;
+  items: RecommendationItem[];
+  markers: Set<string>;
+  topics: Set<string>;
+}
+
+function newCluster(conceptId: string | null, items: RecommendationItem[]): Cluster {
+  const cluster: Cluster = { conceptId, items: [], markers: new Set(), topics: new Set() };
+  items.forEach((item) => addToCluster(cluster, item));
+  return cluster;
+}
+
+function addToCluster(cluster: Cluster, item: RecommendationItem): void {
+  cluster.items.push(item);
+  markersOf(item).forEach((marker) => cluster.markers.add(marker));
+  sortedUnique(item.basis_topic_ids ?? []).forEach((topic) => cluster.topics.add(topic));
+}
+
+function mergeInto(target: Cluster, source: Cluster): void {
+  source.items.forEach((item) => target.items.push(item));
+  source.markers.forEach((marker) => target.markers.add(marker));
+  source.topics.forEach((topic) => target.topics.add(topic));
+}
+
+function clusterSimilarity(left: Cluster, right: Cluster): number {
+  if (left.markers.size === 0 && right.markers.size === 0) {
+    const sameTopics = left.topics.size > 0
+      && left.topics.size === right.topics.size
+      && [...left.topics].every((topic) => right.topics.has(topic));
+    return sameTopics ? 1 : 0;
+  }
+  return markerJaccard(left.markers, right.markers);
+}
+
+/** Merge the most similar pair repeatedly (each merge re-measures against the union), stable for a given order. */
+function agglomerate(clusters: Cluster[], threshold: number): Cluster[] {
+  const list = clusters.slice();
+  for (;;) {
+    let best = -1;
+    let bestLeft = -1;
+    let bestRight = -1;
+    for (let left = 0; left < list.length; left += 1) {
+      for (let right = left + 1; right < list.length; right += 1) {
+        const score = clusterSimilarity(list[left], list[right]);
+        if (score >= threshold && score > best) {
+          best = score;
+          bestLeft = left;
+          bestRight = right;
+        }
+      }
+    }
+    if (bestLeft < 0) return list;
+    mergeInto(list[bestLeft], list[bestRight]);
+    list.splice(bestRight, 1);
+  }
+}
+
+/** Items that share a recommendation id are one item for the invariant, so their clusters join. */
+function joinSharedIds(clusters: Cluster[]): Cluster[] {
+  const list = clusters.slice();
+  for (;;) {
+    const owner = new Map<string, number>();
+    let joined = false;
+    for (let index = 0; index < list.length && !joined; index += 1) {
+      for (const item of list[index].items) {
+        const seen = owner.get(item.recommendation_id);
+        if (seen !== undefined && seen !== index) {
+          mergeInto(list[seen], list[index]);
+          list.splice(index, 1);
+          joined = true;
+          break;
+        }
+        owner.set(item.recommendation_id, index);
+      }
+    }
+    if (!joined) return list;
+  }
+}
+
+function classify(name: string, concepts: readonly ThemeConcept[]): ThemeConcept | null {
+  const text = name.trim().toLowerCase();
+  for (const nutrientPass of [true, false]) {
+    let best: ThemeConcept | null = null;
+    let bestIndex = Number.POSITIVE_INFINITY;
+    for (const concept of concepts) {
+      if (Boolean(concept.nutrient) !== nutrientPass) continue;
+      for (const pattern of concept.patterns) {
+        const match = pattern.exec(text);
+        if (match && match.index < bestIndex) {
+          bestIndex = match.index;
+          best = concept;
+        }
+      }
+    }
+    if (best) return best;
+  }
+  return null;
+}
+
+function matchesAny(name: string, patterns: readonly RegExp[]): boolean {
+  const text = name.trim().toLowerCase();
+  return patterns.some((pattern) => pattern.test(text));
+}
+
+const EXAMPLE_STOP_WORDS = new Set([
+  'and', 'or', 'the', 'other', 'another', 'foods', 'food', 'that', 'fit', 'fits', 'your', 'diet', 'with', 'for',
+  'such', 'any', 'are', 'from', 'when', 'eat', 'eaten', 'meals', 'source',
+]);
+
+function nameTokens(name: string): Set<string> {
+  return new Set(
+    name.toLowerCase().split(/[^a-z0-9]+/)
+      .filter((word) => word.length >= 3 && !EXAMPLE_STOP_WORDS.has(word))
+      .map((word) => (word.length > 3 ? word.replace(/s$/, '') : word)),
+  );
+}
+
+/** A long authored sentence becomes a short example; the full text stays in merged_names. */
+function shortExample(name: string): string {
+  const clean = name.trim().replace(/\s+/g, ' ');
+  if (clean.length <= 80) return clean;
+  const cut = clean.split(/;|:| only after| after reviewing/)[0].trim();
+  const base = cut.length >= 12 ? cut : clean;
+  if (base.length <= 80) return base;
+  const clipped = base.slice(0, 77);
+  return `${clipped.slice(0, clipped.lastIndexOf(' ') > 40 ? clipped.lastIndexOf(' ') : 77).trim()}…`;
+}
+
+/** Distinct examples; one that only repeats the words of another is dropped. */
+export function distinctExamples(names: readonly string[], limit = THEME_MAX_EXAMPLES): string[] {
+  const candidates = names.map((name) => shortExample(name)).filter(Boolean);
+  const tokens = candidates.map(nameTokens);
+  const kept: string[] = [];
+  candidates.forEach((candidate, index) => {
+    const mine = tokens[index];
+    const covered = candidates.some((_other, otherIndex) => {
+      if (otherIndex === index) return false;
+      const theirs = tokens[otherIndex];
+      if (mine.size === 0 || theirs.size < mine.size) return false;
+      const subset = [...mine].every((token) => theirs.has(token));
+      if (!subset) return false;
+      // A strict subset is covered; an identical word set keeps its first holder.
+      return theirs.size > mine.size || otherIndex < index;
+    });
+    if (!covered && !kept.some((existing) => existing.toLowerCase() === candidate.toLowerCase())) kept.push(candidate);
+  });
+  return kept.slice(0, limit);
+}
+
+function slugify(text: string): string {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'item';
+}
+
+const POLARITY_PREFIX: Record<RecommendationThemePolarity, string> = { do: '', limit: 'limit-', watch: 'watch-' };
+
+const CLINICIAN_NAME_PATTERN = /\b(clinician|pharmacist|doctor|physician)\b/i;
+
+function itemNeedsClinician(item: RecommendationItem, kind?: string): boolean {
+  if (item.category === 'supplement') return true;
+  if (kind === 'verify') return true;
+  return /clinical testing/i.test(item.when_relevant ?? '') || CLINICIAN_NAME_PATTERN.test(item.name);
+}
+
+interface AssembleContext {
+  category: RecommendationTheme['category'];
+  polarity: RecommendationThemePolarity;
+  concepts: readonly ThemeConcept[];
+  fallbackKey: string;
+}
+
+function highestEvidence(items: readonly RecommendationItem[]): string {
+  return [...items].sort((left, right) => evidenceRank(right.evidence_level) - evidenceRank(left.evidence_level))[0]
+    ?.evidence_level ?? 'Evidence not graded';
+}
+
+function assembleCommon(
+  members: RecommendationItem[],
+  base: Pick<RecommendationTheme, 'theme_id' | 'category' | 'polarity' | 'headline' | 'summary'>,
+  kinds: ReadonlyMap<string, string>,
+): RecommendationTheme {
+  const markerIds = sortedUnique(members.flatMap((item) => item.basis_marker_ids ?? []));
+  const linkIds = sortedUnique(members.flatMap((item) => item.basis_marker_link_ids ?? []));
+  const genes = sortedUnique(members.flatMap((item) => item.basis_genes ?? []));
+  const mergedIds: string[] = [];
+  const mergedNames: string[] = [];
+  members.forEach((item) => {
+    if (!mergedIds.includes(item.recommendation_id)) mergedIds.push(item.recommendation_id);
+    if (!mergedNames.includes(item.name)) mergedNames.push(item.name);
+  });
+  return {
+    ...base,
+    examples: distinctExamples(mergedNames),
+    evidence_level: highestEvidence(members),
+    basis_marker_count: markerIds.length || linkIds.length,
+    basis_genes: genes,
+    basis_marker_ids: markerIds,
+    basis_marker_link_ids: linkIds,
+    basis_topic_ids: sortedUnique(members.flatMap((item) => item.basis_topic_ids ?? [])),
+    merged_recommendation_ids: mergedIds,
+    merged_names: mergedNames,
+    conflicts: sortedUnique(members.flatMap((item) => item.conflicts ?? [])),
+    needs_clinician: members.some((item) => itemNeedsClinician(item, kinds.get(item.recommendation_id))),
+  };
+}
+
+function uniqueThemeIds(themes: RecommendationTheme[]): RecommendationTheme[] {
+  const used = new Set<string>();
+  return themes.map((theme) => {
+    let id = theme.theme_id;
+    for (let counter = 2; used.has(id); counter += 1) id = `${theme.theme_id}-${counter}`;
+    used.add(id);
+    return id === theme.theme_id ? theme : { ...theme, theme_id: id };
+  });
+}
+
+function sortThemes(themes: RecommendationTheme[]): RecommendationTheme[] {
+  return themes.slice().sort((left, right) =>
+    evidenceRank(right.evidence_level) - evidenceRank(left.evidence_level)
+    || right.basis_marker_count - left.basis_marker_count
+    || right.merged_recommendation_ids.length - left.merged_recommendation_ids.length
+    || compareText(left.theme_id, right.theme_id));
+}
+
+function buildConceptThemes(items: readonly RecommendationItem[], context: AssembleContext): RecommendationTheme[] {
+  const ordered = [...items].sort(compareItems);
+  const byConcept = new Map<string, RecommendationItem[]>();
+  const plantGeneric: RecommendationItem[] = [];
+  const plantSpecific: RecommendationItem[] = [];
+  const rest: RecommendationItem[] = [];
+
+  for (const item of ordered) {
+    const concept = classify(item.name, context.concepts);
+    if (concept) {
+      byConcept.set(concept.id, [...(byConcept.get(concept.id) ?? []), item]);
+    } else if (matchesAny(item.name, PLANT_FOOD_PATTERNS)) {
+      plantGeneric.push(item);
+    } else if (matchesAny(item.name, PLANT_ATTACH_ONLY_PATTERNS)) {
+      plantSpecific.push(item);
+    } else {
+      rest.push(item);
+    }
+  }
+
+  const conceptOrder = context.concepts.map((concept) => concept.id);
+  const friendly = new Set(context.concepts.filter((concept) => concept.plantFriendly).map((concept) => concept.id));
+  const snapshot = new Map(byConcept);
+
+  const bestHost = (item: RecommendationItem): string | null => {
+    const itemMarkers = new Set(markersOf(item));
+    let host: string | null = null;
+    let hostScore = 0;
+    let hostSize = 0;
+    for (const [conceptId, members] of snapshot) {
+      if (!friendly.has(conceptId)) continue;
+      const score = Math.max(...members.map((member) => markerJaccard(itemMarkers, new Set(markersOf(member)))));
+      if (score < THEME_MARKER_OVERLAP) continue;
+      const better = score > hostScore
+        || (score === hostScore && members.length > hostSize)
+        || (score === hostScore && members.length === hostSize && host !== null
+          && conceptOrder.indexOf(conceptId) < conceptOrder.indexOf(host));
+      if (better) {
+        host = conceptId;
+        hostScore = score;
+        hostSize = members.length;
+      }
+    }
+    return host;
+  };
+
+  const attachments: Array<[string, RecommendationItem]> = [];
+  for (const item of plantGeneric) {
+    const host = bestHost(item);
+    attachments.push([host ?? PLANT_FALLBACK_CONCEPT_ID, item]);
+  }
+  for (const item of plantSpecific) {
+    const host = bestHost(item);
+    if (host) attachments.push([host, item]);
+    else rest.push(item);
+  }
+  // Only a concept this spec defines may take a fallback plant food.
+  for (const [conceptId, item] of attachments) {
+    if (conceptOrder.includes(conceptId)) byConcept.set(conceptId, [...(byConcept.get(conceptId) ?? []), item]);
+    else rest.push(item);
+  }
+
+  const themes: RecommendationTheme[] = [];
+  const conceptClusters: Cluster[] = [];
+  for (const concept of context.concepts) {
+    const members = byConcept.get(concept.id);
+    if (members?.length) conceptClusters.push(newCluster(concept.id, members));
+  }
+  const looseClusters = agglomerate(rest.sort(compareItems).map((item) => newCluster(null, [item])), THEME_MARKER_OVERLAP);
+
+  for (const cluster of joinSharedIds([...conceptClusters, ...looseClusters])) {
+    const members = cluster.items.slice().sort(compareItems);
+    const concept = context.concepts.find((candidate) => candidate.id === cluster.conceptId);
+    if (concept) {
+      themes.push(assembleCommon(members, {
+        theme_id: `${context.category}:${POLARITY_PREFIX[context.polarity]}${concept.id}`,
+        category: context.category,
+        polarity: context.polarity,
+        headline: concept.headline,
+        summary: concept.summary,
+      }, new Map()));
+      continue;
+    }
+    const copy = FALLBACK_COPY[context.fallbackKey];
+    const lead = shortExample(members[0].name);
+    const extra = new Set(members.map((member) => member.recommendation_id)).size - 1;
+    themes.push(assembleCommon(members, {
+      theme_id: `${context.category}:${POLARITY_PREFIX[context.polarity]}${slugify(members[0].name)}`,
+      category: context.category,
+      polarity: context.polarity,
+      headline: `${copy.headline}: ${lead}${extra > 0 ? ` and ${extra} related ${extra === 1 ? 'idea' : 'ideas'}` : ''}`,
+      summary: copy.summary,
+    }, new Map()));
+  }
+  return uniqueThemeIds(sortThemes(themes));
+}
+
+/** Food themes: favour items become "do" themes, items to limit become "limit" themes. */
+export function buildFoodThemes(
+  favor: readonly RecommendationItem[],
+  avoid: readonly RecommendationItem[],
+): RecommendationTheme[] {
+  return [
+    ...buildConceptThemes(favor, { category: 'food', polarity: 'do', concepts: FOOD_DO_CONCEPTS, fallbackKey: 'food:do' }),
+    ...buildConceptThemes(avoid, { category: 'food', polarity: 'limit', concepts: FOOD_LIMIT_CONCEPTS, fallbackKey: 'food:limit' }),
+  ];
+}
+
+/** Supplement themes: "consider" items become "do" themes, "avoid or confirm first" items become "limit" themes. */
+export function buildSupplementThemes(
+  consider: readonly RecommendationItem[],
+  avoid: readonly RecommendationItem[],
+): RecommendationTheme[] {
+  return [
+    ...buildConceptThemes(consider, { category: 'supplement', polarity: 'do', concepts: SUPPLEMENT_DO_CONCEPTS, fallbackKey: 'supplement:do' }),
+    ...buildConceptThemes(avoid, { category: 'supplement', polarity: 'limit', concepts: SUPPLEMENT_LIMIT_CONCEPTS, fallbackKey: 'supplement:limit' }),
+  ];
+}
+
+type ActivityLike = RecommendationItem & { kind?: string };
+
+const ACTIVITY_POLARITY: Record<ActivityKindKey, RecommendationThemePolarity> = {
+  build: 'do',
+  watch: 'limit',
+  verify: 'watch',
+};
+
+function activityKind(item: ActivityLike): ActivityKindKey {
+  return item.kind === 'watch' || item.kind === 'verify' ? item.kind : 'build';
+}
+
+function activityDomain(item: ActivityLike): string {
+  const topics = sortedUnique(item.basis_topic_ids ?? []);
+  return topics.find((topic) => topic in ACTIVITY_DOMAIN_HEADLINES) ?? topics[0] ?? 'general';
+}
+
+/**
+ * Activity themes. Items group by authored domain within each kind (build = do, watch = limit,
+ * verify = watch). Domains whose markers overlap by 0.6 or more merge into one generic theme.
+ */
+export function buildActivityThemes(items: readonly ActivityLike[]): RecommendationTheme[] {
+  const themes: RecommendationTheme[] = [];
+  for (const kind of ['build', 'watch', 'verify'] as const) {
+    const polarity = ACTIVITY_POLARITY[kind];
+    const ofKind = items.filter((item) => activityKind(item) === kind).sort(compareItems);
+    const byDomain = new Map<string, ActivityLike[]>();
+    ofKind.forEach((item) => {
+      const domain = activityDomain(item);
+      byDomain.set(domain, [...(byDomain.get(domain) ?? []), item]);
+    });
+    const seeds = [...byDomain.entries()]
+      .sort(([left], [right]) => compareText(left, right))
+      .map(([domain, members]) => newCluster(domain, members));
+    const kinds = new Map(ofKind.map((item) => [item.recommendation_id, kind]));
+    const merged = agglomerate(seeds, THEME_MARKER_OVERLAP);
+    for (const cluster of joinSharedIds(merged)) {
+      const members = cluster.items.slice().sort(compareItems);
+      const domains = sortedUnique(members.map((member) => activityDomain(member)));
+      const single = domains.length === 1 ? domains[0] : null;
+      const known = single ? ACTIVITY_DOMAIN_HEADLINES[single] : undefined;
+      const slug = single ? slugify(single) : `${slugify(domains[0])}-plus-${domains.length - 1}`;
+      themes.push(assembleCommon(members, {
+        theme_id: `activity:${POLARITY_PREFIX[polarity]}${slug}`,
+        category: 'activity',
+        polarity,
+        headline: known ? known[kind] : ACTIVITY_GENERIC_COPY[kind].headline,
+        summary: known ? ACTIVITY_DOMAIN_SUMMARIES[kind] : ACTIVITY_GENERIC_COPY[kind].summary,
+      }, kinds));
+    }
+  }
+  return uniqueThemeIds(themes).sort((left, right) => {
+    const order = (theme: RecommendationTheme) => (theme.polarity === 'do' ? 0 : theme.polarity === 'limit' ? 1 : 2);
+    return order(left) - order(right)
+      || evidenceRank(right.evidence_level) - evidenceRank(left.evidence_level)
+      || right.basis_marker_count - left.basis_marker_count
+      || compareText(left.theme_id, right.theme_id);
+  });
+}
+
+/** Themes with one polarity, in their existing order. */
+export function themesWithPolarity(
+  themes: readonly RecommendationTheme[],
+  polarity: RecommendationThemePolarity,
+): RecommendationTheme[] {
+  return themes.filter((theme) => theme.polarity === polarity);
+}

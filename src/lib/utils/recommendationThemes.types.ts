@@ -45,6 +45,8 @@ export interface RecommendationTheme {
   basis_marker_ids: string[];
   /** Report link IDs so "View DNA basis" still jumps to the rows. */
   basis_marker_link_ids: string[];
+  /** Union of the merged items' authored topic ids (optional; exports print it as provenance). */
+  basis_topic_ids?: string[];
   /** Provenance: every RecommendationItem merged into this theme. */
   merged_recommendation_ids: string[];
   merged_names: string[];

@@ -12,8 +12,9 @@ import {
   buildLabRequestListText,
   deriveActionablePlan,
   deriveAllergySensitivityGuidance,
-  type RecommendationItem,
 } from './actionabilityEngine';
+import { themesWithPolarity } from './recommendationThemes';
+import type { RecommendationTheme } from './recommendationThemes.types';
 import {
   buildConditionEvidenceSummaries,
   buildConditionCoverageSummaries,
@@ -44,7 +45,7 @@ import {
 import { yourCopiesLabel } from './plainConditionCopy';
 import { formatReferenceLine, scopeReferenceLines } from './reportReferenceScope';
 import { plausibilityNote } from './genomewideConditionDiscovery';
-import { buildClinicianSummary, renderClinicianSummaryMarkdown, reportedContextRows, shortenGeneList } from './clinicianSummary';
+import { buildClinicianSummary, renderClinicianSummaryMarkdown, reportedContextRows } from './clinicianSummary';
 import {
   citedReferenceIds,
   countTiers,
@@ -783,34 +784,37 @@ function renderReferences(references: ReportReference[]): string {
   return ['## Source index', '', ...references.map(formatReferenceLine)].join('\n');
 }
 
-/** "(rs1, rs1, rs2)" → "(rs1, rs2)"; long gene slash-lists are shortened. */
-function tidyBasis(text: string): string {
-  const deduped = text.replace(/\((rs\d+(?:,\s*rs\d+)+)\)/g, (_match, list: string) =>
-    `(${[...new Set(list.split(',').map((id) => id.trim()))].join(', ')})`);
-  return shortenGeneList(deduped);
-}
-
-function renderRecommendationItems(
+/**
+ * One block per theme: the advice and examples once, then the DNA basis once (marker and gene counts,
+ * evidence level). AI and clinician-style exports also list every merged idea and the marker ids, so
+ * grouping removes the repetition without losing the original items.
+ */
+function renderRecommendationThemes(
   heading: string,
-  items: RecommendationItem[],
+  themes: RecommendationTheme[],
   includeProvenance: boolean,
 ): string[] {
-  if (items.length === 0) return [];
-  // When every item carries the same evidence wording, say it once instead of on every line.
-  const evidenceLines = [...new Set(items.map((item) => `Evidence: ${item.evidence_level}; relevant: ${item.when_relevant}`))];
-  const sharedEvidence = evidenceLines.length === 1 ? evidenceLines[0] : null;
+  if (themes.length === 0) return [];
   return [
     `### ${heading}`,
-    ...(sharedEvidence ? [`_${sharedEvidence}_`, ''] : []),
-    ...items.map((item) => [
-      `- **${item.name}** — ${tidyBasis(item.why_it_appears)}`,
-      ...(sharedEvidence ? [] : [`  - Evidence: ${item.evidence_level}; relevant: ${item.when_relevant}`]),
-      ...(includeProvenance ? [
-        `  - Basis topics: ${item.basis_topic_ids.join(', ') || 'Not recorded'}`,
-        `  - Basis markers / genes: ${item.basis_marker_ids.join(', ') || 'Not recorded'} / ${item.basis_genes.join(', ') || 'Not recorded'}`,
-      ] : []),
-      ...(item.conflicts.length > 0 ? [`  - Profile conflicts: ${item.conflicts.join('; ')}`] : []),
-    ].join('\n')),
+    ...themes.map((theme) => {
+      const markers = markerCount(theme.basis_marker_count).noun;
+      const shown = includeProvenance ? theme.basis_genes : theme.basis_genes.slice(0, 8);
+      const hidden = theme.basis_genes.length - shown.length;
+      const genes = shown.length > 0 ? ` (${shown.join(', ')}${hidden > 0 ? `, +${hidden} more` : ''})` : '';
+      return [
+        `- **${theme.headline}** — ${theme.summary}`,
+        ...(theme.examples.length > 0 ? [`  - Examples: ${theme.examples.join('; ')}`] : []),
+        `  - Based on ${markers}${genes}; ${theme.evidence_level.toLowerCase()}.`,
+        ...(theme.needs_clinician ? ['  - Check with a clinician or pharmacist before acting on this.'] : []),
+        ...(theme.conflicts.length > 0 ? [`  - Profile conflicts: ${theme.conflicts.join('; ')}`] : []),
+        ...(includeProvenance ? [
+          `  - Merged recommendations (${theme.merged_recommendation_ids.length}): ${theme.merged_names.join('; ')}`,
+          `  - Basis topics: ${(theme.basis_topic_ids ?? []).join(', ') || 'Not recorded'}`,
+          `  - Basis markers: ${theme.basis_marker_ids.join(', ') || 'Not recorded'}`,
+        ] : []),
+      ].join('\n');
+    }),
   ];
 }
 
@@ -824,11 +828,11 @@ function renderActionabilityRecommendations(report: GeneratedReport, audience: R
       ? 'Ideas to discuss, each tied to one of your results. They are not prescriptions or medical advice.'
       : 'These items are resource-linked discussion options. Their basis is retained so a reviewer can trace each item to the matched topic and marker IDs.',
     '',
-    ...renderRecommendationItems('Food ideas', plan.diet.favorItems, includeProvenance),
-    ...renderRecommendationItems('Foods to limit', plan.diet.avoidItems, includeProvenance),
-    ...renderRecommendationItems('Supplements to consider', plan.supplements, includeProvenance),
-    ...renderRecommendationItems('Supplements to avoid or confirm first', plan.supplementAvoid, includeProvenance),
-    ...renderRecommendationItems('Activity prompts', plan.activity.recommendationItems, includeProvenance),
+    ...renderRecommendationThemes('Food ideas', themesWithPolarity(plan.diet.themes, 'do'), includeProvenance),
+    ...renderRecommendationThemes('Foods to limit', themesWithPolarity(plan.diet.themes, 'limit'), includeProvenance),
+    ...renderRecommendationThemes('Supplements to consider', themesWithPolarity(plan.supplementThemes, 'do'), includeProvenance),
+    ...renderRecommendationThemes('Supplements to avoid or confirm first', themesWithPolarity(plan.supplementThemes, 'limit'), includeProvenance),
+    ...renderRecommendationThemes('Activity prompts', plan.activity.themes, includeProvenance),
   ];
   if (audience !== 'personal' && plan.labTests.length > 0) {
     sections.push(

@@ -1,6 +1,7 @@
 import type { GeneratedReport, GenomeSample } from '../types/genomics';
 import { buildLabRequestListText, deriveActionablePlan, deriveAllergySensitivityGuidance } from './actionabilityEngine';
 import { CYCLE_DIARY_SCHEMA } from './cycleDiary';
+import { themesWithPolarity } from './recommendationThemes';
 import {
   audienceRequiresRawGenotypes,
   buildReportAudienceMarkdown,
@@ -223,6 +224,20 @@ function dnaAnalysisPayload(options: ReportBundleOptions): Record<string, unknow
         avoid_or_confirm_first: actionable.supplementAvoid,
       },
       activity: actionable.activity.recommendationItems,
+      // De-duplicated view of the lists above: one entry per theme, with the DNA basis stated once and
+      // every merged recommendation id and name kept as provenance. The full item lists stay as they are.
+      themes: {
+        note: 'Each theme groups recommendations that share a DNA basis. merged_recommendation_ids and merged_names list every original item above, so no recommendation is lost.',
+        food: {
+          favor: themesWithPolarity(actionable.diet.themes, 'do'),
+          limit: themesWithPolarity(actionable.diet.themes, 'limit'),
+        },
+        supplements: {
+          consider: themesWithPolarity(actionable.supplementThemes, 'do'),
+          avoid_or_confirm_first: themesWithPolarity(actionable.supplementThemes, 'limit'),
+        },
+        activity: actionable.activity.themes,
+      },
       labs: actionable.labTests,
       clinician_request_list: buildLabRequestListText(actionable.labTests),
     },

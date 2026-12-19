@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- Food, supplement and activity advice is now grouped into a few themes instead of one card per idea. Ideas that came from the same finding (for example fiber, oats and whole grains, or alcohol and refined carbs) appear once, with a plain headline, a few examples and the DNA basis shown a single time. The Plan tab lists one row per theme, and the personal and AI reports list the themes with their merged ideas. The AI JSON still carries every original item next to the themes, so nothing is dropped.
+
 ### Fixed
 
 - Newer AncestryDNA files carry a second block of rows after a heading line ("Pre-verification SNPs") and a repeated column header. The heading was counted as a malformed row, which sent the import to the "Review DNA import" screen and made it look stuck at "Validate DNA export". A heading-only line is now recognised and ignored, so these files import straight away; a damaged row with digits or a partial genotype is still reported as malformed.

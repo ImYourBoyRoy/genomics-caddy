@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { GenomeSample } from '../../types/genomics';
+  import '#lib/styles/components/page-header.css';
 
   interface Props {
     selectedSample: GenomeSample;
@@ -9,11 +10,11 @@
 </script>
 
 <section class="legal-page" aria-labelledby="legal-page-title">
-  <div class="legal-page-header">
-    <div>
-      <p class="eyebrow">APPLICATION INFORMATION</p>
-      <h2 id="legal-page-title">Legal &amp; Privacy</h2>
-      <p class="legal-page-intro">How this local report handles sensitive genetic and profile information.</p>
+  <div class="legal-page-header pg-header">
+    <div class="pg-header-text">
+      <p class="ds-eyebrow">Application information</p>
+      <h2 id="legal-page-title" class="ds-title">Legal &amp; Privacy</h2>
+      <p class="legal-page-intro ds-lead">How this local report handles sensitive genetic and profile information.</p>
     </div>
     <span class="local-badge">Local application</span>
   </div>
@@ -60,82 +61,71 @@
 
 <style>
   .legal-page {
-    padding: 2rem 0 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-s-5);
+    padding: 0 0 var(--ds-s-6);
     color: var(--text-primary);
   }
 
   .legal-page-header {
-    display: flex;
-    justify-content: space-between;
     align-items: flex-start;
-    gap: 1.5rem;
-    padding-bottom: 1.5rem;
+    padding-bottom: var(--ds-s-5);
     border-bottom: 1px solid var(--border-color);
   }
 
-  .eyebrow {
-    margin: 0 0 0.35rem;
-    color: var(--accent);
-    font-size: 0.7rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-  }
-
-  h2, h3, p { margin-top: 0; }
-  h2 { margin-bottom: 0.35rem; font-size: clamp(1.45rem, 2vw, 2rem); }
-  h3 { margin-bottom: 0.45rem; font-size: 1rem; }
-  .legal-page-intro { margin-bottom: 0; color: var(--text-secondary); }
+  h3, p { margin-top: 0; }
+  h3 { margin-bottom: var(--ds-s-2); font-size: var(--ds-fs-card-title); font-weight: var(--ds-fw-semibold); line-height: var(--ds-lh-heading); }
 
   .local-badge {
     flex: 0 0 auto;
-    padding: 0.45rem 0.7rem;
+    padding: 2px var(--ds-s-3);
     border: 1px solid var(--status-success-border);
-    border-radius: 999px;
+    border-radius: var(--ds-r-pill);
     background: var(--status-success-bg);
     color: var(--status-success-text);
-    font-size: 0.75rem;
-    font-weight: 700;
+    font-size: var(--ds-fs-small);
+    font-weight: var(--ds-fw-semibold);
   }
 
   .legal-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    margin-top: 1.5rem;
+    gap: var(--ds-s-5);
   }
 
   .legal-card {
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: 0.8rem;
-    padding: 1.1rem;
+    gap: var(--ds-s-4);
+    padding: var(--ds-s-5);
     border: 1px solid var(--border-color);
-    border-radius: 0.75rem;
+    border-radius: var(--ds-r-md);
     background: var(--surface-card);
   }
 
   .legal-icon {
     display: grid;
-    width: 2rem;
-    height: 2rem;
+    width: 2.25rem;
+    height: 2.25rem;
     place-items: center;
-    border-radius: 0.55rem;
+    border-radius: var(--ds-r-sm);
     background: var(--status-info-bg);
     color: var(--status-info-text);
-    font-weight: 800;
+    font-size: var(--ds-fs-body);
+    font-weight: var(--ds-fw-bold);
   }
 
-  .legal-card p { margin-bottom: 0; color: var(--text-secondary); line-height: 1.5; }
+  .legal-card p { margin-bottom: 0; color: var(--text-secondary); font-size: var(--ds-fs-body); line-height: var(--ds-lh-body); }
 
   .legal-page-footer {
     display: flex;
     justify-content: space-between;
-    gap: 1rem;
-    margin-top: 1.25rem;
-    padding-top: 1rem;
+    gap: var(--ds-s-4);
+    padding-top: var(--ds-s-4);
     border-top: 1px solid var(--border-color);
-    color: var(--text-muted);
-    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-size: var(--ds-fs-small);
   }
 
   @media (max-width: 760px) {

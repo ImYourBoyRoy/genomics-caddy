@@ -38,12 +38,28 @@ describe('ReportChapter', () => {
 });
 
 describe('ReportChapterNav', () => {
-  it('is a labelled, print-hidden navigation of real buttons with a current marker', () => {
+  it('is a labelled, print-hidden "Jump to" row of real buttons with a current marker', () => {
     expect(nav).toContain('<nav class="report-chapter-nav no-print" aria-label="Report chapters"');
+    expect(nav).toContain('>Jump to</span>');
     expect(nav).toContain("aria-current={activeId === chapter.id ? 'location' : undefined}");
     expect(nav).toContain('class="report-chapter-chip"');
-    expect(nav).toContain('class="report-chapter-chip-count"');
     expect(nav).toContain("'Collapse all chapters' : 'Expand all chapters'");
+  });
+
+  it('is text only: no counts (the chapters show their own), so no database totals sit in the row', () => {
+    expect(nav).not.toContain('chip-count');
+    expect(nav).not.toContain('chapterCountLabel');
+    expect(nav).not.toContain('chapter.count');
+    expect(nav).toContain('{chapter.navLabel}');
+    expect(css).not.toContain('.report-chapter-chip-count');
+  });
+
+  it('scrolls sideways with an edge fade that shows only on a side with more to reveal, and keeps the current link in view', () => {
+    expect(nav).toContain('data-fade-start={fadeStart}');
+    expect(nav).toContain('data-fade-end={fadeEnd}');
+    expect(nav).toContain('onscroll={updateFade}');
+    expect(nav).toContain('scroller.scrollLeft + scroller.clientWidth < scroller.scrollWidth - 1');
+    expect(nav).toContain('scrollBehaviorForMotion()');
   });
 
   it('measures the app header instead of hard-coding the sticky offset', () => {
@@ -63,21 +79,45 @@ describe('report chapter styles', () => {
     expect(css).not.toContain('--report-dashboard-surface-width');
     expect(navRule).toContain('min-width: 0;');
     expect(navRule).toContain('box-sizing: border-box;');
-    const list = rule('.report-chapter-nav-list');
-    expect(list).toContain('min-width: 0;');
+    // The scroller (not the page) is what overflows; the list inside it is as wide as its chips.
+    expect(rule('.report-chapter-nav-scroller')).toContain('min-width: 0;');
+    expect(rule('.report-chapter-nav-list')).toContain('width: max-content;');
   });
 
-  it('wraps the chapter chips onto a second row instead of clipping them or hiding them in a scroller', () => {
+  it('keeps the links in ONE row that scrolls with a fade (never wrapping to a second row or clipping)', () => {
+    const scroller = rule('.report-chapter-nav-scroller');
+    expect(scroller).toContain('overflow-x: auto;');
+    expect(scroller).toContain('min-width: 0;');
+    expect(scroller).toContain('scrollbar-width: none;');
+    expect(scroller).toContain('mask-image: linear-gradient(');
+    expect(scroller).toContain('-webkit-mask-image: linear-gradient(');
+    expect(css).toContain(".report-chapter-nav-scroller[data-fade-start='true']");
+    expect(css).toContain(".report-chapter-nav-scroller[data-fade-end='true']");
     const list = rule('.report-chapter-nav-list');
-    expect(list).toContain('flex-wrap: wrap;');
-    expect(list).not.toContain('overflow');
-    expect(list).not.toContain('nowrap');
+    expect(list).toContain('flex-wrap: nowrap;');
+    expect(list).not.toContain('flex-wrap: wrap;');
     // Chip text never breaks mid-word, and the chip never ellipsizes.
     const chip = rule('.report-chapter-chip,\n.report-chapter-expand-all');
     expect(chip).toContain('white-space: nowrap;');
     expect(chip).not.toContain('text-overflow');
-    // Expand all keeps its own slot beside the chips.
-    expect(css).toMatch(/\.report-chapter-expand-all \{\s*flex: 0 0 auto;\s*align-self: flex-start;/);
+    // The current link is an underline plus a stronger text colour, never colour alone; the chips have no border or pill.
+    expect(rule(".report-chapter-chip[aria-current='location']")).toContain('border-bottom-color: var(--accent-bright);');
+    expect(chip).toContain('border-radius: 0;');
+  });
+
+  it('puts "Expand all" at the right as a quiet text button, not a pill', () => {
+    const expand = css.slice(css.indexOf('\n\n.report-chapter-expand-all {'), css.indexOf('\n}', css.indexOf('\n\n.report-chapter-expand-all {')));
+    expect(expand).toContain('flex: 0 0 auto;');
+    expect(expand).not.toMatch(/\n\s*border: 1px/);
+    expect(nav.indexOf('report-chapter-expand-all')).toBeGreaterThan(nav.indexOf('report-chapter-nav-scroller'));
+  });
+
+  it('sets chapter titles, counts and purposes on the shared type scale (no sub-14px reading text)', () => {
+    expect(rule('.report-chapter-title')).toContain('font-size: var(--ds-fs-heading);');
+    expect(rule('.report-chapter-count')).toContain('font-size: var(--ds-fs-small);');
+    expect(rule('.report-chapter-purpose')).toContain('font-size: var(--ds-fs-small);');
+    expect(rule('.report-chapter-purpose')).toContain('max-width: var(--ds-measure);');
+    expect(css.slice(0, css.indexOf('@media print'))).not.toMatch(/font-size:\s*0\.\d+rem/);
   });
 
   it('lets long chapter titles wrap beside the count', () => {

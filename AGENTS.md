@@ -768,21 +768,41 @@ rank, and it never changes scoring, tiers, confirmation flags or gates. It reads
 (`plan.reviewableFindings`, the uncapped list behind `topFindings`), so a medicine-heavy top nine cannot hide personal
 findings. Rules (`RANKING_RULES_PLAIN`): a result counts only with tier A or B evidence, a risk direction and a stated direction
 (a genuinely clinical result needs no stated direction). Trait-only results never count, chosen by field: a blood-group
-topic, a trait-only interpretation class, or no risk direction. A marker the pack flags "needs confirmation" without a
-clinical class (`clinically_actionable_variant`, `carrier_possibility` or a confirmed/carrier clinical state) is not a
-concern; `confirm-first` is only for clinical results. A title that is only a group label such as "see the exact result"
-also stays in the Report; order is kind (confirm-first, personal-risk, medicine, habit), then evidence, then independent marker count, then
-id, so shuffled input gives the same output. Medicine means a pharmacogenomics topic, one of the engine's NAMED medicine
-groups, or a dose or sensitivity direction with a named drug; the gene-named fallback group `clinical-medication:<gene>`
-and the "Medication safety check" reason also tag non-drug results and must never make a medicine. A medicine concern says
-it only matters if you take or are offered the named medicine (never "this medicine" without a name), gets a short next
-step, and the shared "do not start, stop or change a medicine on your own" line is said once in the narrative. A habit
-never outranks a personal risk; results for one condition and direction merge; at most two concerns per body area (a
-skipped one yields only to the same kind at most one evidence step weaker; confirm-first is never skipped); at most five
-shown, the rest counted in `more_concerns_count`, never padded; the narrative says plainly when most higher-priority
-results are medicines. Food picks (eat 6, limit 5) sort specific before general, then evidence, marker count, id; a
-theme is `specific` only with a defining gene AND at least moderate evidence (`themeSpecificity`); a lens
-(`LENS_RULES`) shows only when two food themes help its goal and a non-medicine concern matches. A headline that only says which way a result points ("Higher in studies") is rebuilt so it always names a subject: the real engine titles are "Higher in studies — <topic>" (the shared `plainHeadlineFor` only strips the older "Higher association in studies" lead-in, so `titleSubject` in `reportSummary.ts` reads the generated lead-in itself), and a truncated, over-long or direction-unclear title falls back to gene plus condition, topic or body area. `why` names the condition, the title's own claim or its topic or area. Findings merge into one concern when they share a gene, a plain condition and direction, or a body-area topic, direction and the same advice sentence (this last needs the real copy resolver). Pin any headline or `why` change with a test that runs real pack markers through `deriveActionablePlan` and the real resolver (`reportSummary.realPath.test.ts`), because hand-written titles hide this class of bug. `needs_clinician` is true only for confirm-first and medicine concerns, and `needs_clinician` is true only for confirm-first and medicine concerns. Copy reuses the
+topic, a trait-only interpretation class, or no risk direction. `confirm-first` is only for clinical results
+(`clinically_actionable_variant`, `carrier_possibility` or a confirmed/carrier clinical state). A marker the pack flags
+"needs confirmation" without a clinical class is NOT hidden by default: `isConditionRisk` (in `reportSummary.ts`, words in
+`reportSummaryRules.ts`) shows it as a personal risk, with the plain sentence "This result still needs confirming before it
+means anything for you" in `why` and a "ask your doctor how to confirm" next step, only when it has a risk direction, a
+non-lifestyle topic, no trait class, no behaviour or addiction word (nicotine, alcohol, caffeine, cravings and so on) in its title
+or condition labels, and a health-condition word or a named condition in them; everything else flagged stays in the Report. A
+title that is only a group label such as "see the exact result" also stays in the Report. Order is kind (confirm-first,
+personal-risk, habit), then SIGNAL SIZE (`signal_size` from the finding's `severity_class`: high_risk larger, moderate_risk
+moderate, else smaller; a merged concern takes its largest), then evidence, then independent marker count, then id, so
+severity is never outvoted by marker count and shuffled input gives the same output. The size only orders results that
+already passed the tier A or B gate, and `ranking_reason` names it only when it decided the place. Never change this order
+without a test that a strong many-marker smaller-signal concern stays below a moderate-evidence larger-signal one. Every concern
+has `needs_clinician: true` (all results are probable or potential tendencies worth reviewing with a doctor; the narrative says
+so once, cards stay short); the UI tells "check first" cards apart by `kind`. Medicine means a pharmacogenomics topic, one of the
+engine's NAMED medicine groups, or a dose or sensitivity direction with a named drug; the gene-named fallback group
+`clinical-medication:<gene>` and the "Medication safety check" reason also tag non-drug results and must never make a medicine.
+Medicine results never take a ranked slot: the top three go to `ReportSummary.medicine_notes` (named high-stakes medicines and
+larger signals first, then size, evidence, markers, id), each saying it only matters if you take or are offered the named medicine
+(never "this medicine" without a name, never a personal risk, never a dose), with a short next step; the shared "do not start,
+stop or change a medicine on your own" line and one sentence about the medicine list are said once in the narrative. A habit
+never outranks a personal risk; results for one condition and direction merge; at most two concerns per body area (a skipped one
+yields only to the same kind at most one size step smaller and one evidence step weaker; confirm-first is never skipped); at
+most five ranked concerns shown, the rest counted in `more_concerns_count`, never padded. Food picks (eat 6, limit 5) sort
+specific before general, then evidence, marker count, id; a theme is `specific` only with a defining gene AND at least moderate
+evidence (`themeSpecificity`); a lens (`LENS_RULES`) shows only when two food themes help its goal and a non-medicine concern
+matches. Wording lives in `reportSummaryWording.ts`: the headline starts from `plainReviewHeadline` (subject first, direction after
+it), reads the claim out of a cut-off "was associated with ..." title, moves a gene-first label to a bracket at the end
+("Higher diabetes odds in studies (SLC30A8)"), keeps a slash gene such as CDKN2A/B whole (`displayGenes`, because
+`cleanGeneSymbols` drops the "B"), spells out T2D and BMI, and falls back to condition, topic, area, then the fixed kind headline;
+`why` names the condition, the title's own claim or its topic or area, never the phrase "the condition this marker is studied for".
+Findings merge into one concern when they share a gene, a plain condition and direction, or a body-area topic, direction and the
+same advice sentence (this last needs the real copy resolver). Pin any headline, `why`, flagged-result or severity change with a
+test that runs real pack markers through `deriveActionablePlan` and the real resolver (`reportSummary.realPath.test.ts`), because
+hand-written titles hide this class of bug. Copy reuses the
 existing plain fields, falls back to fixed templates, drops any text shaped like a genotype, and stays at grade 5 to 8
 (sentences under about 28 words). Change the policy only in `reportSummaryRules.ts` with a stated reason, and keep
 `reportSummary.test.ts` (synthetic findings only) passing.

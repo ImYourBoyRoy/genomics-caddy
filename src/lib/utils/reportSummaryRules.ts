@@ -14,37 +14,51 @@ THE RANKING POLICY, in plain words (RANKING_RULES_PLAIN repeats it for tests and
    clinical state) needs the evidence but not a stated direction. A result whose only title is a group
    label ("see the exact result") says nothing a reader can use, so it stays in the full Report. Nothing is
    padded in. The ranking reads every reviewable finding, not just the engine's top nine.
-2. Order by kind: confirm-first, then personal-risk, then medicine, then habit. Confirm-first is only for
-   genuinely clinical results; a marker the pack flags "needs confirmation" without a clinical class (a
-   behaviour or trait association such as a nicotine-dependence marker) is not a concern at all: it stays in
-   Review first and the full Report, so a real personal risk is never pushed down by it.
-3. Inside a kind: stronger evidence first (strong, moderate, early), then more independent markers, then
-   the concern id, so the same report always gives the same order whatever order the input arrives in.
-4. A medicine or pharmacogenomic result is never a personal risk. It is kind "medicine" only when the
-   finding is pharmacogenomic (a pharmacogenomics topic), sits in one of the engine's NAMED medicine groups
-   (warfarin, statin and so on), or has a dose or sensitivity direction together with a named drug. The
-   engine's fallback group `clinical-medication:<gene>` and its "Medication safety check" reason do NOT make a
-   medicine, because they also tag non-drug results that merely mention an allele. A medicine concern says it
-   only matters if you take or are offered the named medicine and points to the doctor or pharmacist; with
-   no named medicine it says "a medicine this gene affects", never "this medicine".
+2. Order by kind: confirm-first, then personal-risk, then habit. Confirm-first is only for genuinely
+   clinical results. A marker the pack flags "needs confirmation" without a clinical class is not clinical:
+   it is hidden when it is a behaviour, trait or addiction-style result (a nicotine-dependence marker), a
+   blood-group result, a result with no risk direction or a lifestyle-topic result. It is shown as a personal
+   risk, with a plain "needs confirming" line, only when it is tier A or B, has a risk direction and a stated
+   direction, sits in a non-lifestyle topic and its own title or condition label names a health condition
+   (see isConditionRisk in reportSummary.ts and CONDITION_WORDS / BEHAVIOUR_TRAIT_WORDS below).
+3. Inside a kind: signal size first (the pack's own severity class: high_risk is larger, moderate_risk is
+   moderate, anything else smaller; a merged concern takes its largest), then stronger evidence (strong,
+   moderate, early), then more independent markers, then the concern id, so the same report always gives
+   the same order whatever order the input arrives in. A strong, many-marker, smaller-signal concern
+   therefore never outranks a larger-signal one of the same kind. The size only orders concerns that already
+   passed the evidence gate in rule 1, so a weak result never enters because it is "large".
+4. A medicine or pharmacogenomic result is never a personal risk and never takes a ranked slot. It is kind
+   "medicine" only when the finding is pharmacogenomic (a pharmacogenomics topic), sits in one of the
+   engine's NAMED medicine groups (warfarin, statin and so on), or has a dose or sensitivity direction
+   together with a named drug. The engine's fallback group `clinical-medication:<gene>` and its "Medication
+   safety check" reason do NOT make a medicine, because they also tag non-drug results that merely mention
+   an allele. Medicine results go to a separate list (`medicine_notes`, at most three). A named high-stakes
+   medicine (warfarin, clopidogrel, a statin, a thiopurine, a fluoropyrimidine, tacrolimus, a drug that can
+   cause a severe skin reaction) or a larger signal sorts first, then size, evidence, marker count and id.
+   A medicine note says it only matters if you take or are offered the named medicine and points to the
+   doctor or pharmacist; with no named medicine it says "a medicine this gene affects", never "this
+   medicine". It never gives a dose.
 5. A habit never ranks above a personal risk (the kind order guarantees it).
 6. Several results for the same condition and direction merge into one concern; one medicine topic is one
    concern.
 7. No more than two concerns from one body area, so one area cannot fill all five slots. A skipped concern
-   keeps its place unless the one that replaces it is the same kind and at most one evidence step weaker
-   ("comparable evidence"); confirm-first is never skipped.
-8. At most five concerns are shown. The rest are counted in `more_concerns_count` and stay in the Report.
-   Fewer than five qualify means fewer are shown.
+   keeps its place unless the one that replaces it is the same kind, at most one signal-size step smaller and
+   at most one evidence step weaker ("comparable"); confirm-first is never skipped.
+8. At most five ranked concerns are shown. The rest are counted in `more_concerns_count` and stay in the
+   Report. Fewer than five qualify means fewer are shown.
+9. Every concern is a probable or potential tendency worth reviewing with a clinician, so `needs_clinician`
+   is true for all of them; the narrative says so once and the cards stay short.
 
 Stated refinements of the starting policy: (a) merging in rule 6, which lets "number of independent
 markers" count the real evidence behind one condition; (b) the diversification substitution test in rule 7,
-which keeps a weaker or lower-kind concern from jumping a stronger one just to spread areas out.
+which keeps a weaker, smaller or lower-kind concern from jumping a stronger one just to spread areas out;
+(c) signal size in rule 3 (the lead's decision of 2026-12-19: severity must not lose to marker count).
 
 Presentation only: nothing here changes scoring, tiers, confirmation flags or gates.
 */
 
 import type { FoodBenefitArea } from './foodGuide.types';
-import type { SummaryConcernKind, SummaryConfidence, SummaryLens } from './reportSummary.types';
+import type { SummaryConcern, SummaryConcernKind, SummaryConfidence, SummaryLens } from './reportSummary.types';
 
 export const SUMMARY_LIMITS = {
   /** Concerns shown. */
@@ -61,6 +75,8 @@ export const SUMMARY_LIMITS = {
   minLensThemes: 2,
   /** Longest concern headline, in characters. */
   maxHeadlineChars: 90,
+  /** Medicine results kept apart from the ranked list. */
+  maxMedicineNotes: 3,
 } as const;
 
 /** Lower comes first. */
@@ -88,15 +104,40 @@ export const CONFIDENCE_WORD: Readonly<Record<SummaryConfidence, string>> = {
 export const MIN_QUALIFYING_CONFIDENCE: SummaryConfidence = 'moderate';
 
 export const RANKING_RULES_PLAIN: readonly string[] = [
-  'A result counts as a concern only with at least moderate evidence, a risk direction and a stated direction (a clinical result needs no stated direction); trait-only, blood-group, flagged-but-not-clinical and group-label results stay in the full report.',
-  'Order by kind: confirm-first (genuinely clinical only), then personal-risk, then medicine, then habit.',
-  'Inside a kind: stronger evidence, then more independent markers, then id.',
-  'A medicine result needs a pharmacogenomic topic, a named medicine group or a named drug, and is never a personal risk: it only matters if you take or are offered that medicine.',
+  'A result counts as a concern only with at least moderate evidence, a risk direction and a stated direction (a clinical result needs no stated direction); trait-only, blood-group and group-label results stay in the full report. A result the pack flags "needs confirming" counts only when it is a condition risk, and then says it needs confirming.',
+  'Order by kind: confirm-first (genuinely clinical only), then personal-risk, then habit. Medicine results never take a ranked slot.',
+  'Inside a kind: larger signal first (the pack severity class), then stronger evidence, then more independent markers, then id.',
+  'A medicine result needs a pharmacogenomic topic, a named medicine group or a named drug, is never a personal risk, goes to its own list of at most three and only matters if you take or are offered that medicine.',
   'A habit never ranks above a personal risk.',
   'Results for the same condition and direction merge into one concern.',
-  'At most two concerns per body area; a skipped concern is replaced only by one of the same kind and at most one evidence step weaker; confirm-first is never skipped.',
-  'At most five concerns; the rest are counted, never padded in or dropped from the report.',
+  'At most two concerns per body area; a skipped concern is replaced only by one of the same kind, at most one size step smaller and at most one evidence step weaker; confirm-first is never skipped.',
+  'At most five ranked concerns; the rest are counted, never padded in or dropped from the report.',
+  'Every concern is a probable or potential tendency and is worth reviewing with a clinician.',
 ];
+
+export type SignalSize = NonNullable<SummaryConcern['signal_size']>;
+
+/** Higher is larger. */
+export const SIGNAL_SIZE_RANK: Readonly<Record<SignalSize, number>> = { larger: 2, moderate: 1, smaller: 0 };
+
+/** The pack's severity class as a plain signal size: high_risk larger, moderate_risk moderate, anything else smaller. */
+export function signalSizeOfSeverity(severity: string | undefined | null): SignalSize {
+  return severity === 'high_risk' ? 'larger' : severity === 'moderate_risk' ? 'moderate' : 'smaller';
+}
+
+/** Named medicines where a mismatch can matter a lot. They sort first in the medicine list. */
+export const HIGH_STAKES_MEDICINE_KEYS: ReadonlySet<string> = new Set([
+  'warfarin', 'clopidogrel', 'statin', 'thiopurine', 'fluoropyrimidine', 'tacrolimus', 'HLA-drug-safety',
+]);
+
+/**
+ * Telling a condition risk from a behaviour or trait result, for a result the pack flags "needs confirmation"
+ * without a clinical class. Read from the finding's own title and condition labels (never from a genotype):
+ * a behaviour, trait or addiction-style word anywhere in them hides it (the behaviour is the subject even when
+ * a disease is mentioned downstream); otherwise a health-condition word, or a named condition label, shows it.
+ */
+export const BEHAVIOUR_TRAIT_WORDS = /\b(?:nicotine|smok\w*|tobacco|alcohol\w*|caffeine|cannabis|addict\w*|dependence|cravings?|binge\w*|eating|taste|preference\w*|chronotype|morningness|eveningness|athletic|endurance|sprint|performance|personality|novelty|impuls\w*)\b/i;
+export const CONDITION_WORDS = /\b(?:cancer|carcinoma|tumou?rs?|neoplas\w*|leuk(?:a)?emia|lymphoma|melanoma|polyposis|diabet\w*|obes\w*|cholesterol|lipoprotein\w*|triglycerid\w*|atheroscler\w*|coronary|cardio\w*|heart|thrombo\w*|clots?|embol\w*|stroke|infarct\w*|hypertens\w*|blood pressure|anemi\w*|hemochromatosis|iron overload|kidney|renal|liver|gout|arthritis|osteopor\w*|fractur\w*|asthma|eczema|psoria\w*|celiac|crohn\w*|colitis|alzheimer\w*|parkinson\w*|dementia|epilep\w*|migraine|thyroid|lupus|sclerosis|disease|disorder|syndrome|predisposition|myopath\w*|neuropath\w*)\b/i;
 
 /** Lifestyle topics. A risk finding is a habit only when ALL of its topics are in this set. Ids are research taxonomy categories. */
 export const HABIT_TOPICS: ReadonlySet<string> = new Set([
@@ -193,8 +234,8 @@ export const KIND_COPY: Readonly<Record<SummaryConcernKind, KindCopy>> = {
   },
   'personal-risk': {
     headline: 'A result linked to a health tendency',
-    why: 'In studies, this result is linked to a health tendency. It shifts the odds. It does not decide the outcome.',
-    what_to_do: 'Talk with your doctor about whether a check or a lifestyle step makes sense for you.',
+    why: 'In studies, this result is linked to a possible health tendency. It shifts the odds. It does not decide the outcome.',
+    what_to_do: 'Review this with your doctor to see if a check or a lifestyle step makes sense.',
   },
   medicine: {
     headline: 'A result that matters for some medicines',
@@ -215,6 +256,10 @@ export function confirmFirstWhatToDo(condition: string | null | undefined): stri
     ? `Ask your doctor or a genetic counselor about a confirming test for ${condition}.`
     : KIND_COPY['confirm-first'].what_to_do;
 }
+
+/** Added to a condition risk the pack flags "needs confirmation" (no clinical class). */
+export const NEEDS_CONFIRMING_WHY = 'This result still needs confirming before it means anything for you.';
+export const NEEDS_CONFIRMING_WHAT_TO_DO = 'Ask your doctor how to confirm this result before you act on it.';
 
 /** Shown when a concern applies only in some life or body contexts (a sex or life-stage scope on the result). */
 export const SCOPED_APPLIES_WHEN = 'Only some people need to act on this. Open the details to see if it fits you.';

@@ -1,0 +1,292 @@
+// ./src/lib/utils/reportSummaryWording.ts
+/*
+Module Docstring:
+Purpose: the plain wording of one "Your summary" card: its headline and the first sentence of its "why".
+Run: called by reportSummary.ts (buildHeadline, directionSentence). Unit-tested by reportSummary.test.ts and by
+reportSummary.realPath.test.ts, which runs real pack markers through the real engine.
+Inputs: one existing finding (TopFinding) and, for the headline, a fallback for a finding with no usable title.
+Outputs: strings only. Pure and deterministic. A genotype-looking string never gets through (cleanText).
+Reading rule: subject first, in plain nouns, then the direction in plain words after it. The gene is small
+support at the end of the headline in brackets ("Higher diabetes odds in studies (SLC30A8)"), never the lead,
+and a slash gene such as CDKN2A/B keeps its slash (displayGenes). It re-presents the engine's own title; it
+never states more than the title or the finding's fields say.
+Base headline: plainReviewHeadline (plainReviewCopy.ts), the same subject-first helper the Review first list uses.
+The helper cannot read a title cut off with an ellipsis, so a "was associated with <claim>" sentence is read
+for its claim here first ("modestly higher BMI"), and a title with no usable subject falls back to the
+condition, the topic, the body area or the fixed kind headline.
+*/
+
+import type { TopFinding } from './actionabilityEngine';
+import { plainConditionName, plainDirectionSentence, plainReviewHeadline } from './plainReviewCopy';
+import { cleanGeneSymbols } from './recommendationThemes';
+import { GENOTYPE_LIKE_PATTERN, SUMMARY_LIMITS } from './reportSummaryRules';
+
+// ---------------------------------------------------------------------------
+// Small text helpers
+
+export function compareText(left: string, right: string): number {
+  return left < right ? -1 : left > right ? 1 : 0;
+}
+
+/** Collapse spaces; returns '' for text that looks like a genotype so it can never reach the reader. */
+export function cleanText(text: string | undefined | null): string {
+  const clean = String(text ?? '').replace(/\s+/g, ' ').trim();
+  return GENOTYPE_LIKE_PATTERN.test(clean) ? '' : clean;
+}
+
+export function lowerStart(text: string): string {
+  return /^[A-Z][a-z]/.test(text) ? text.charAt(0).toLowerCase() + text.slice(1) : text;
+}
+
+export function sentenceCase(text: string): string {
+  return text ? `${text.charAt(0).toUpperCase()}${text.slice(1)}` : text;
+}
+
+/** Plain nouns for the few technical short forms that reach a title: "&" becomes "and", T2D and BMI are spelled out. */
+export function plainTerms(text: string): string {
+  return text
+    .replace(/\s*&\s*/g, ' and ')
+    .replace(/\bT2D\b/g, 'type 2 diabetes')
+    .replace(/\bBMI\b/g, (match, offset: number, whole: string) => (/body weight/i.test(whole) && offset > 0 ? match : 'body weight (BMI)'))
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+// ---------------------------------------------------------------------------
+// Genes
+
+/** A gene pair written with a slash, such as CDKN2A/B. cleanGeneSymbols splits it and drops the "B". */
+const SLASH_GENE = /^[A-Z][A-Z0-9-]{1,11}\/[A-Z0-9]{1,6}$/;
+
+/** Gene symbols for display, sorted and unique, keeping a slash pair such as CDKN2A/B whole. */
+export function displayGenes(values: Iterable<string | undefined | null>): string[] {
+  const genes = new Set<string>();
+  for (const value of values) {
+    for (const piece of String(value ?? '').split(/[\s,;|]+/)) {
+      const token = piece.replace(/[()[\]{}<>"'.:]/g, '').toUpperCase();
+      if (SLASH_GENE.test(token) && !GENOTYPE_LIKE_PATTERN.test(token)) {
+        genes.add(token);
+        continue;
+      }
+      for (const gene of cleanGeneSymbols([piece])) genes.add(gene);
+    }
+  }
+  return [...genes].sort(compareText);
+}
+
+export function leadGene(finding: Pick<TopFinding, 'gene'>): string {
+  return displayGenes([finding.gene])[0] ?? '';
+}
+
+// ---------------------------------------------------------------------------
+// What the engine's own title says
+
+export function outcomeDirection(finding: Pick<TopFinding, 'direction_label'>): 'higher' | 'lower' | null {
+  const label = String(finding.direction_label ?? '').trim().toLowerCase();
+  return label.startsWith('higher outcome') ? 'higher' : label.startsWith('lower outcome') ? 'lower' : null;
+}
+
+/** The generated "Higher in studies — <topic>" lead-in (and its siblings) in front of a topic. */
+export const TITLE_LEAD_IN = /^(higher|lower) in studies\s+[—-]\s+|^(?:effect varies by situation|linked to a trait|trait-associated|direction varies by context)\s+[—-]\s+/i;
+/** A tail after the topic that only says the direction is unclear or generic; it is not part of the subject. */
+const TOPIC_BOILERPLATE_TAIL = /direction\s+(?:depends|varies|unresolved|not)|not a personal|does not show|depends on the exact/i;
+/** A phrase that says which way a result points or how big: the shape of a claim, not of a topic. */
+const CLAIM_SHAPE = /\b(?:higher|lower|stronger|weaker|increased|reduced|raised|more|less|somewhat|slightly|moderately|modestly|slower|faster)\b|\b(?:risk|odds|chance|likelihood|tendency|breakdown|reaction)\b/i;
+const SENTENCE_TOPIC = /\b(?:is|are|was|were)\s+(?:also\s+)?(?:associated|linked)\s+with\b/i;
+const TRUNCATED = /…|\.\.\.$/;
+
+/** Words that, alone, say which way a result points but not what it is about. */
+const DIRECTION_ONLY_WORDS: ReadonlySet<string> = new Set([
+  'higher', 'lower', 'increased', 'reduced', 'raised', 'stronger', 'weaker', 'outcome', 'association', 'odds',
+  'likelihood', 'risk', 'tendency', 'signal', 'in', 'studies', 'of', 'the', 'a', 'and', 'result', '—', '-',
+]);
+
+/** True for a headline with no subject ("Higher in studies"): only direction words, or nothing. */
+export function lacksSubject(headline: string): boolean {
+  const words = headline.toLowerCase().split(/[\s,.;:]+/).filter(Boolean);
+  return words.every((word) => DIRECTION_ONLY_WORDS.has(word));
+}
+
+/** A readable area name from the finding's section labels, or '' when there is none. */
+export function areaNameOf(finding: Pick<TopFinding, 'health_area_labels'>): string {
+  const label = (finding.health_area_labels ?? []).map((value) => cleanText(value)).find((value) => value.length > 0 && value.length <= 60);
+  return label ? plainTerms(label) : '';
+}
+
+/**
+ * The claim inside a title that is a cut-off or whole sentence: "Each C copy was associated with a modestly
+ * higher BMI in a large European ancestry…" gives "modestly higher BMI". Returns '' when no claim shape is
+ * found, so nothing is invented.
+ */
+function salvageAssociation(text: string): string {
+  const match = text.match(/\b(?:associated|linked)\s+with\s+(?:an?\s+|the\s+)?(.+)$/i);
+  if (!match) return '';
+  const claim = match[1]
+    .replace(TRUNCATED, '')
+    .split(/\s+(?:in|across|among|compared|versus|vs\.?)\s+|[,;]/i)[0]
+    .trim();
+  return claim.length >= 6 && claim.length <= 60 && CLAIM_SHAPE.test(claim) && !lacksSubject(claim) ? claim : '';
+}
+
+function startsWithGene(left: string, gene: string | undefined | null): boolean {
+  const symbol = displayGenes([gene])[0] ?? '';
+  const first = symbol.split('/')[0];
+  return Boolean(first) && left.toUpperCase().startsWith(first);
+}
+
+/** "SLC30A8 C — higher diabetes odds in studies": the gene-first left part and the claim after it. */
+function geneFirstParts(title: string, gene: string | undefined | null): { claim: string } | null {
+  const match = title.match(/^(.{1,24}?)\s+[—-]\s+(.+)$/);
+  if (!match || match[1].split(/\s+/).length > 3 || !startsWithGene(match[1], gene)) return null;
+  const claim = match[2].trim();
+  return claim.length <= 80 && !TRUNCATED.test(claim) && CLAIM_SHAPE.test(claim) && !lacksSubject(claim) ? { claim } : null;
+}
+
+export interface TitleSubject {
+  /** Direction read from the title lead-in or the direction label. */
+  direction: 'higher' | 'lower' | null;
+  /** A self-describing phrase ("higher diabetes odds in studies"), or '' when the title has none. */
+  claim: string;
+  /** The topic the result is about ("Blood sugar, insulin, appetite and weight"), or '' when there is none. */
+  topic: string;
+  /** True when the title itself says the direction depends on the exact result. */
+  unclear?: boolean;
+}
+
+/**
+ * What the engine's own plain title says the result is about. The real titles look like
+ * "Higher in studies — Blood sugar, insulin, appetite and weight — direction depends on the exact result",
+ * "Higher in studies — Each C copy was associated with a modestly higher BMI in a large…" (cut off),
+ * "SLC30A8 C — higher diabetes odds in studies" or "HOXB13 G84E — higher prostate cancer chance". A truncated
+ * sentence with no claim, a too-long sentence, or a bare direction is not a subject.
+ */
+export function titleSubject(finding: TopFinding): TitleSubject {
+  const title = cleanText(finding.plain_title);
+  const lead = title.match(TITLE_LEAD_IN);
+  const direction = lead?.[1] ? (lead[1].toLowerCase() as 'higher' | 'lower') : outcomeDirection(finding);
+  const rest = lead ? title.slice(lead[0].length).trim() : title;
+  if (!rest || lacksSubject(rest)) return { direction, claim: '', topic: '' };
+  if (TRUNCATED.test(rest) || (lead && SENTENCE_TOPIC.test(rest))) {
+    return { direction, claim: salvageAssociation(rest), topic: '' };
+  }
+  if (!lead) {
+    const geneFirst = geneFirstParts(title, finding.gene);
+    if (geneFirst) return { direction, claim: geneFirst.claim, topic: '' };
+  }
+  const parts = rest.split(/\s+[—-]\s+/).map((part) => part.trim()).filter(Boolean);
+  const tail = parts.length > 1 ? parts[parts.length - 1] : '';
+  if (tail && TOPIC_BOILERPLATE_TAIL.test(tail)) {
+    const topic = parts.slice(0, -1).join(' — ');
+    return { direction, claim: '', topic: topic.length <= 70 && !lacksSubject(topic) ? topic : '', unclear: true };
+  }
+  if (tail && /\b(?:higher|lower)\b.*\bin studies$/i.test(tail) && tail.length <= 70) {
+    return { direction, claim: tail, topic: '' };
+  }
+  if (/\b(?:higher|lower)\b.*\bin studies$/i.test(rest) && rest.length <= 70 && lead) return { direction, claim: rest, topic: '' };
+  return { direction, claim: '', topic: lead && rest.length <= 70 ? rest : '' };
+}
+
+// ---------------------------------------------------------------------------
+// Why: the first sentence
+
+const WHY_TAIL = 'It shifts the odds; it does not decide the outcome.';
+/** The engine's generic fallback names "the condition this marker is studied for", which a reader cannot use. */
+const JARGON_CONDITION = /the condition this marker is studied for/i;
+
+function claimWithoutStudies(claim: string): string {
+  return plainTerms(lowerStart(claim).replace(/\s+in (?:many |several |multiple |large )?studies$/i, ''));
+}
+
+/** A condition label that leads with a gene ("CHEK2-related cancer predisposition") is not a plain condition name. */
+const GENE_LED_CONDITION = /^[A-Z][A-Z0-9/]{2,}(?:-|\s)/;
+
+/**
+ * The plain sentence for the direction. It names what the card is about, from the first of: the finding's
+ * condition, the claim in its own title, its topic, or its body area. Only when none exists is the existing
+ * generic sentence kept (with its jargon phrase made plain).
+ */
+export function directionSentence(finding: TopFinding): string {
+  const condition = plainConditionName(finding.condition_labels);
+  const subject = titleSubject(finding);
+  const direction = outcomeDirection(finding) ?? subject.direction;
+  const plainCondition = condition && !(GENE_LED_CONDITION.test(condition) && subject.claim) ? condition : null;
+  if (plainCondition && direction) return `Studies link this to ${direction} odds of ${plainCondition}. ${WHY_TAIL}`;
+  if (subject.claim) return `Studies link this to ${claimWithoutStudies(subject.claim)}. ${WHY_TAIL}`;
+  if (direction && outcomeDirection(finding)) {
+    if (subject.topic && subject.unclear) {
+      return `Studies link this to ${plainTerms(lowerStart(subject.topic))}, but which way it points depends on the exact result. ${WHY_TAIL}`;
+    }
+    if (subject.topic) return `Studies link this to a ${direction} tendency for ${plainTerms(lowerStart(subject.topic))}. ${WHY_TAIL}`;
+    const area = areaNameOf(finding);
+    if (area) return `Studies link this to a ${direction} tendency in the area of ${lowerStart(area)}. ${WHY_TAIL}`;
+  }
+  const generic = plainDirectionSentence(finding.direction_label ?? '', condition) ?? '';
+  return generic.replace(JARGON_CONDITION, 'a health condition');
+}
+
+// ---------------------------------------------------------------------------
+// Headline
+
+/** The headline from the finding's own fields when its title gives no usable subject. Never lacks a subject. */
+function subjectHeadline(finding: TopFinding, kindHeadline: string): string {
+  const condition = plainConditionName(finding.condition_labels);
+  const subject = titleSubject(finding);
+  const direction = outcomeDirection(finding) ?? subject.direction;
+  const way = direction ? `${direction} in studies` : '';
+  if (condition) {
+    return sentenceCase(direction ? `${direction} odds of ${condition} in studies` : `linked to ${condition} in studies`);
+  }
+  if (subject.claim) {
+    return sentenceCase(plainTerms(/in studies$/i.test(subject.claim) || !direction ? subject.claim : `${subject.claim} in studies`));
+  }
+  if (subject.topic) {
+    const topic = sentenceCase(plainTerms(subject.topic));
+    return way ? `${topic}: ${way}` : topic;
+  }
+  const area = areaNameOf(finding);
+  if (area) return way ? `${sentenceCase(area)}: ${way}` : `${sentenceCase(area)} result`;
+  const variant = cleanText(finding.variant_name);
+  if (variant && !/^rs\d+$/i.test(variant) && !leadGene(finding)) return variant;
+  return kindHeadline;
+}
+
+function capHeadline(text: string): string {
+  const max = SUMMARY_LIMITS.maxHeadlineChars;
+  if (text.length <= max) return text;
+  const dash = text.indexOf(' — ');
+  if (dash > 0 && dash <= max) return text.slice(0, dash).trim();
+  const cut = text.slice(0, max - 3);
+  return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), 1)).trim()}...`;
+}
+
+/**
+ * The card's headline: the finding's plain subject first (never a gene-first label), the gene in brackets at
+ * the end when it fits. A truncated "Higher in studies — <cut-off sentence>" title is read for its claim; a
+ * title with no subject falls back to the condition, topic, area or the fixed kind headline.
+ */
+export function buildHeadline(finding: TopFinding, kindHeadline: string): string {
+  const gene = leadGene(finding);
+  const title = cleanText(finding.plain_title);
+  const subject = titleSubject(finding);
+  const generatedLead = TITLE_LEAD_IN.test(title);
+  const rest = generatedLead ? title.replace(TITLE_LEAD_IN, '').trim() : title;
+  const sentenceLike = generatedLead && (TRUNCATED.test(rest) || SENTENCE_TOPIC.test(rest));
+
+  let text = '';
+  if (sentenceLike && subject.claim) {
+    const claim = sentenceCase(plainTerms(subject.claim));
+    text = /\bstudies\b/i.test(claim) ? claim : `${claim} in studies`;
+  } else if (!sentenceLike) {
+    const base = cleanText(plainReviewHeadline({ plain_title: finding.plain_title, gene: finding.gene, direction_label: finding.direction_label }));
+    if (base && !lacksSubject(base) && !TITLE_LEAD_IN.test(base) && !TRUNCATED.test(base)) text = base;
+  }
+  if (!text) text = cleanText(subjectHeadline(finding, kindHeadline));
+
+  const geneFirst = geneFirstParts(text, finding.gene);
+  if (geneFirst) text = sentenceCase(geneFirst.claim);
+  text = plainTerms(text);
+  if (gene && !text.toUpperCase().includes(gene.split('/')[0]) && text.length + gene.length + 3 <= SUMMARY_LIMITS.maxHeadlineChars) {
+    text = `${text} (${gene})`;
+  }
+  return capHeadline(text || kindHeadline);
+}

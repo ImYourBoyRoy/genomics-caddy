@@ -26,14 +26,21 @@ import { onMount, onDestroy, untrack } from 'svelte';
   import type { ReferenceStatusDetails } from '../../api/tauri';
   import type { GnomadReadinessStatus } from '../../types/research';
   import { PRIMARY_CATALOG_IDS } from '../../utils/primaryCatalogs';
-  import { autoRetryDelay, decideAutoMaintenance } from '../../utils/referenceAutoMaintain';
+  import { autoRetryDelay, decideAutoMaintenance, launchCheckDecision, referenceUpdateNote } from '../../utils/referenceAutoMaintain';
   import {
     clearAssetsRemoved,
-    isAutoMaintainEnabled,
+    dismissModeNotice,
+    getReferenceCheckTiming,
+    getReferenceUpdateMode,
     loadRemovedAssets,
     markAssetsRemoved,
-    setAutoMaintainEnabled,
+    setReferenceCheckTiming,
+    setReferenceUpdateMode,
+    shouldShowModeNotice,
+    type ReferenceCheckTiming,
+    type ReferenceUpdateMode,
   } from '../../utils/referenceAutoPrefs';
+  import { getLocalInventoryForLaunch } from '../../api/offlineStorage';
   import ReferenceStoragePanel from '../settings/ReferenceStoragePanel.svelte';
   import { clearOfflineUpdate, formatUpdateSummary, hasFreshProvenOfflineUpdate, hasTrustworthyUpdateFlags, isCompleteOfflineStatus, listOfflineUpdates, offlineStatusFailureMessage } from '../../utils/offlineUpdates';
   import ActivityPulse from '../common/loading/ActivityPulse.svelte';
@@ -280,9 +287,13 @@ import { onMount, onDestroy, untrack } from 'svelte';
   let packUpdateTimer: ReturnType<typeof setTimeout> | null = null;
   let referenceStatusFailures = 0;
   let lastReferenceStatusCheckAt = 0;
+  // When the sources are checked: 'launch' = at most one check per 24 h when the app opens, 'manual' = only the Check button.
+  let referenceCheckTiming = $state<ReferenceCheckTiming>(getReferenceCheckTiming());
 
   function scheduleReferenceStatusCheck(delayMs: number): void {
     if (referenceStatusTimer) clearTimeout(referenceStatusTimer);
+    referenceStatusTimer = null;
+    if (referenceCheckTiming === 'manual') return; // manual timing: nothing is ever scheduled
     referenceStatusTimer = setTimeout(() => {
       referenceStatusTimer = null;
       void runScheduledReferenceStatusCheck();
@@ -292,6 +303,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
   function scheduleAfterReferenceStatusCheck(result: StatusRefreshResult): void {
     if (result === 'stale') return;
     lastReferenceStatusCheckAt = Date.now();
+    if (referenceCheckTiming === 'manual') return; // a manual press never schedules the next check or a retry
     if (result === 'ready') {
       referenceStatusFailures = 0;
       scheduleReferenceStatusCheck(REFERENCE_STATUS_INTERVAL_MS);
@@ -303,7 +315,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
   }
 
   async function runScheduledReferenceStatusCheck(): Promise<void> {
-    if (!isTauri()) return;
+    if (!isTauri() || referenceCheckTiming === 'manual') return;
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
       scheduleReferenceStatusCheck(REFERENCE_STATUS_RETRY_DELAYS_MS[0]);
       return;
@@ -320,10 +332,46 @@ import { onMount, onDestroy, untrack } from 'svelte';
   }
 
   function handleReferenceNetworkOnline(): void {
+    if (referenceCheckTiming === 'manual') return;
+    // Coming back online only re-checks when a check is due or the last one failed.
+    if (referenceStatusFailures === 0 && Date.now() - lastReferenceStatusCheckAt < REFERENCE_STATUS_INTERVAL_MS) return;
     scheduleReferenceStatusCheck(0);
   }
 
+  /**
+   * The first check after launch. It reads the local inventory first (no network) and skips the remote check when every
+   * installed asset was checked in the last 24 h, or when check timing is manual. One check at a time.
+   */
+  async function startFirstReferenceStatusCheck(): Promise<void> {
+    if (isCheckingStatus) return;
+    const inventory = await getLocalInventoryForLaunch();
+    const decision = launchCheckDecision(
+      referenceCheckTiming,
+      (inventory?.tiers ?? []).flatMap((tier) => tier.assets),
+      Date.now(),
+    );
+    // No local inventory (older backend): fall back to the normal check unless the person chose manual timing.
+    if (decision.run || (!inventory && referenceCheckTiming === 'launch')) {
+      await loadSettingsAndStatus();
+      return;
+    }
+    if (!inventory) return;
+    try {
+      customDir = await getCustomDownloadDir();
+    } catch {
+      /* the folder control just shows the default */
+    }
+    offlineStatus = inventory;
+    offlineStatusFresh = false;
+    if (decision.lastCheckedMs > 0) lastReferenceStatusCheckAt = decision.lastCheckedMs;
+    setUpdateState('ready', referenceCheckTiming === 'manual'
+      ? 'Local resources loaded. Press Check for updates when you want to look for newer versions.'
+      : 'Local resources loaded. Checked within the last day.');
+    if (referenceCheckTiming === 'launch') scheduleReferenceStatusCheck(Math.max(60_000, decision.checkDueInMs));
+  }
+
   function handleReferenceVisibilityChange(): void {
+    if (referenceCheckTiming === 'manual') return;
     const elapsed = Date.now() - lastReferenceStatusCheckAt;
     if (
       document.visibilityState === 'visible'
@@ -674,7 +722,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
       },
     });
 
-    void loadSettingsAndStatus();
+    void startFirstReferenceStatusCheck();
     // Marker packs are checked once shortly after launch so the sidebar card is truthful without a click.
     if (runtimeAvailable) {
       packUpdateTimer = setTimeout(() => { packUpdateTimer = null; void packUpdateStore.run(); }, 4000);
@@ -1169,7 +1217,8 @@ import { onMount, onDestroy, untrack } from 'svelte';
   let importingAny = $derived(Object.values(syncingAsset).some(Boolean) || syncingAll);
 
   // ---- Automatic upkeep: download what is missing and update what is outdated, quietly, with backoff ----
-  let autoEnabled = $state(isAutoMaintainEnabled());
+  let referenceMode = $state<ReferenceUpdateMode>(getReferenceUpdateMode());
+  let modeNoticeVisible = $state(shouldShowModeNotice());
   let removedAssets = $state<Set<string>>(loadRemovedAssets());
   let autoRunning = $state(false);
   let autoFailures = $state(0);
@@ -1188,21 +1237,40 @@ import { onMount, onDestroy, untrack } from 'svelte';
   });
 
   /** One plain line saying what the automatic upkeep is doing or will do. */
-  let autoNote = $derived.by(() => {
-    if (!autoEnabled) return 'Automatic upkeep is off. Use the buttons to download and update.';
-    if (autoRunning) return 'Updating reference data automatically…';
-    if (autoFailures > 0 && autoRetryNotBefore > Date.now()) {
-      return `A download did not finish. Trying again automatically around ${new Date(autoRetryNotBefore).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.`;
-    }
-    return 'Kept up to date automatically. Missing and newer databases are downloaded in the background.';
-  });
+  let autoNote = $derived(
+    referenceUpdateNote({
+      mode: referenceMode,
+      running: autoRunning,
+      failures: autoFailures,
+      retryNotBefore: autoRetryNotBefore,
+      now: Date.now(),
+      updatesWaiting: pendingUpdates.filter((item) => item.asset_id !== 'liftover_chain').length,
+    }),
+  );
 
-  function setAutoEnabled(enabled: boolean): void {
-    autoEnabled = enabled;
-    setAutoMaintainEnabled(enabled);
+  function setUpdateMode(mode: ReferenceUpdateMode): void {
+    referenceMode = mode;
+    setReferenceUpdateMode(mode);
+    modeNoticeVisible = false;
     autoFailures = 0;
     autoRetryNotBefore = 0;
     autoTick += 1;
+  }
+
+  function setCheckTiming(timing: ReferenceCheckTiming): void {
+    referenceCheckTiming = timing;
+    setReferenceCheckTiming(timing);
+    if (timing === 'manual') {
+      if (referenceStatusTimer) clearTimeout(referenceStatusTimer);
+      referenceStatusTimer = null;
+    } else {
+      scheduleReferenceStatusCheck(Math.max(60_000, lastReferenceStatusCheckAt + REFERENCE_STATUS_INTERVAL_MS - Date.now()));
+    }
+  }
+
+  function dismissUpdateModeNotice(): void {
+    dismissModeNotice();
+    modeNoticeVisible = false;
   }
 
   async function runAutoMaintenance(download: string[], update: string[]): Promise<void> {
@@ -1230,7 +1298,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
   $effect(() => {
     void autoTick;
     const decision = decideAutoMaintenance({
-      enabled: autoEnabled,
+      mode: referenceMode,
       runtimeAvailable,
       busy: autoRunning || isCheckingStatus || syncingAll || updatingAllOutdated || importingAny || sweepRunning,
       statusFresh: offlineStatusFresh,
@@ -1605,13 +1673,41 @@ import { onMount, onDestroy, untrack } from 'svelte';
       <div class="db-attention-banner" role="status">Import in progress. Catalogs are processed in order while the database is busy.</div>
     {/if}
 
-    <label class="data-auto-toggle">
-      <input type="checkbox" checked={autoEnabled} onchange={(event) => setAutoEnabled((event.currentTarget as HTMLInputElement).checked)} />
-      <span>
-        <strong>Keep reference data up to date automatically</strong>
-        <small role="status" aria-live="polite">{autoNote}</small>
-      </span>
-    </label>
+    {#if modeNoticeVisible}
+      <div class="data-mode-notice" role="status">
+        <span>Reference data now updates only when you choose. You can switch on automatic updates here.</span>
+        <button type="button" class="btn btn-secondary btn-xs" onclick={dismissUpdateModeNotice}>Dismiss</button>
+      </div>
+    {/if}
+
+    <fieldset class="data-mode-group" data-auto-toggle>
+      <legend>How should reference data update?</legend>
+      <label class="data-mode-option">
+        <input type="radio" name="reference-update-mode" value="manual" checked={referenceMode === 'manual'} onchange={() => setUpdateMode('manual')} />
+        <span><strong>Manual</strong><small>Nothing downloads until you press a button.</small></span>
+      </label>
+      <label class="data-mode-option">
+        <input type="radio" name="reference-update-mode" value="notify" checked={referenceMode === 'notify'} onchange={() => setUpdateMode('notify')} />
+        <span><strong>Tell me when updates are ready</strong><small>We show a message. You choose when to download.</small></span>
+      </label>
+      <label class="data-mode-option">
+        <input type="radio" name="reference-update-mode" value="auto" checked={referenceMode === 'auto'} onchange={() => setUpdateMode('auto')} />
+        <span><strong>Update automatically</strong><small>Missing and newer databases download in the background.</small></span>
+      </label>
+      <p class="data-mode-note" role="status" aria-live="polite">{autoNote}</p>
+    </fieldset>
+
+    <fieldset class="data-mode-group">
+      <legend>When should the app look for updates?</legend>
+      <label class="data-mode-option">
+        <input type="radio" name="reference-check-timing" value="launch" checked={referenceCheckTiming === 'launch'} onchange={() => setCheckTiming('launch')} />
+        <span><strong>When the app opens</strong><small>At most once a day. It only asks the sources what is newest.</small></span>
+      </label>
+      <label class="data-mode-option">
+        <input type="radio" name="reference-check-timing" value="manual" checked={referenceCheckTiming === 'manual'} onchange={() => setCheckTiming('manual')} />
+        <span><strong>Only when I press Check for updates</strong><small>The app never looks on its own.</small></span>
+      </label>
+    </fieldset>
 
     <div class="data-actions">
       <button
@@ -2094,7 +2190,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
       assemblyDownloading={isDownloadingChain}
       onCheckDatabases={loadSettingsAndStatus}
       onOpenSettings={openSettingsAt}
-      autoMaintain={autoEnabled}
+      autoMaintain={referenceMode === 'auto'}
     />
   {/if}
 

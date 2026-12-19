@@ -81,3 +81,38 @@
 .ref-storage-error {
   color: var(--status-danger-text);
 }
+
+.ref-storage-space,
+.ref-storage-partials {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.65rem 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.ref-storage-space p {
+  margin: 0;
+}
+
+.ref-storage-space strong {
+  color: var(--text-primary);
+}
+
+.ref-storage-subtle {
+  color: var(--text-secondary);
+}
+
+.ref-storage-warning {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--status-danger-text);
+  border-radius: 0.55rem;
+  color: var(--status-danger-text);
+  font-weight: 600;
+}
+
+.ref-storage-partials {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}

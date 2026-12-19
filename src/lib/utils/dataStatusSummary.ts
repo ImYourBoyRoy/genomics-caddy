@@ -210,7 +210,7 @@ function databasesRow(input: DataStatusInput['databases']): DataStatusRow {
         : `${plural(input.missingPrimaryCount, 'required database')} not downloaded`,
       detail: input.autoMaintain
         ? `This happens in the background and retries if a source is down. ${couldNotReach}`.trim()
-        : `Reports need these. Download them in Settings. ${couldNotReach}`.trim(),
+        : `Reports need these. Nothing downloads on its own: use Step 2 on the welcome screen, or download them in Settings. ${couldNotReach}`.trim(),
       action: 'open_settings',
     };
   }

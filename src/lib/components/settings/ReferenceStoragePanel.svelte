@@ -4,11 +4,26 @@
   Purpose: Settings > Data & updates > "Storage". Shows how much each reference database takes on disk and lets the
   person free the space: delete just the downloaded source file (the indexed database keeps working) or delete the
   whole database. Anything deleted here is remembered so automatic upkeep never downloads it again until asked.
+  It also shows free disk space, the space still-missing databases will need (with a low-space warning), each database's
+  file versus index footprint, and leftover partial downloads with a user-triggered cleanup.
   Inputs: the latest reference status, whether another operation is running, and a callback after a change.
-  Outputs: calls the existing maintenance commands; never touches DNA profiles, genotypes, reports or exports.
+  Outputs: calls the existing maintenance commands and the storage report/cleanup commands; never touches DNA
+  profiles, genotypes, reports or exports. Cleanup is never silent and never runs on its own.
   Styling lives in styles/components/reference-storage-panel.css (static sheet for WebKitGTK).
   */
   import { deleteOfflineDatabase, removeOfflineDownload } from '../../api/tauri';
+  import {
+    cleanupConfirmMessage,
+    cleanupDoneMessage,
+    cleanupOfflinePartials,
+    commandErrorMessage,
+    databaseFootprint,
+    formatStorageBytes,
+    getOfflineStorageReport,
+    lowSpaceMessage,
+    summarizeStorage,
+    type OfflineStorageReport,
+  } from '../../api/offlineStorage';
   import type { OfflineAssetStatus, OfflineUpdateCheck } from '../../types/research';
   import { dialogStore } from '../../utils/dialogState.svelte';
   import '#lib/styles/components/reference-storage-panel.css';
@@ -41,20 +56,58 @@
     return map;
   });
 
-  function formatBytes(bytes: number): string {
-    if (bytes < 1024 * 1024) return `${Math.max(0, Math.round(bytes / 1024))} KB`;
-    if (bytes < 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(0)} MB`;
-    return `${(bytes / (1024 * 1024 * 1024)).toFixed(1)} GB`;
+  const formatBytes = formatStorageBytes;
+
+  // The storage report is read-only and local. It may be unavailable (older backend): then the extra figures just hide.
+  let report = $state<OfflineStorageReport | null>(null);
+  let cleaning = $state(false);
+
+  async function loadReport(): Promise<void> {
+    report = await getOfflineStorageReport();
   }
+
+  // Load on open and again after anything changes (new status) or an operation ends (busy goes false).
+  $effect(() => {
+    void status;
+    void busy;
+    void loadReport();
+  });
+
+  const summary = $derived(summarizeStorage(report));
+  const lowSpace = $derived(lowSpaceMessage(summary));
+  const partialBytes = $derived(report?.partial_total_bytes ?? 0);
 
   const rows = $derived(
     DATABASES.map((database) => {
       const assets = database.assets.map((id) => byId.get(id)).filter((asset): asset is OfflineAssetStatus => !!asset);
       const rowCount = assets.reduce((total, asset) => total + asset.row_count, 0);
       const fileBytes = assets.reduce((total, asset) => total + (asset.local_present ? asset.local_bytes : 0), 0);
-      return { ...database, rowCount, fileBytes, hasFile: fileBytes > 0, hasData: rowCount > 0 };
+      const footprint = databaseFootprint(report, database.assets, fileBytes);
+      return { ...database, rowCount, fileBytes, footprint, hasFile: fileBytes > 0, hasData: rowCount > 0 };
     }),
   );
+
+  function confirmCleanup() {
+    dialogStore.confirm(
+      cleanupConfirmMessage(partialBytes),
+      async () => {
+        cleaning = true;
+        notice = null;
+        try {
+          const result = await cleanupOfflinePartials();
+          notice = { ok: true, text: cleanupDoneMessage(result) };
+          await loadReport();
+          await onChanged([]);
+        } catch (error) {
+          // The backend refuses while a sync or import runs; its message says so in plain words.
+          notice = { ok: false, text: commandErrorMessage(error) };
+        } finally {
+          cleaning = false;
+        }
+      },
+      'Clean up partial downloads',
+    );
+  }
 
   function confirmDeleteFile(row: (typeof rows)[number]) {
     dialogStore.confirm(
@@ -103,6 +156,31 @@
   <p class="ref-storage-note">
     Free disk space here. Deleting never touches your DNA profiles, genotypes, reports or exports, and nothing you delete is downloaded again until you ask.
   </p>
+  {#if report}
+    <div class="ref-storage-space">
+      <p>
+        <strong>Free space:</strong>
+        {report.data_dir_free_bytes === null ? 'unknown' : formatBytes(report.data_dir_free_bytes)} on the app data drive{#if !report.download_dir_same_volume && report.download_dir_free_bytes !== null},
+        {formatBytes(report.download_dir_free_bytes)} on the download folder's drive{/if}.
+      </p>
+      <p>
+        <strong>Still missing:</strong>
+        {#if report.required_for_missing_bytes > 0}about {formatBytes(report.required_for_missing_bytes)} of space is needed for what is not downloaded yet.{:else}nothing, so no extra space is needed.{/if}
+        <span class="ref-storage-subtle">In use now: {formatBytes(report.installed_total_bytes)}.</span>
+      </p>
+      {#if lowSpace}
+        <p class="ref-storage-warning" role="alert" data-low-space>{lowSpace}</p>
+      {/if}
+    </div>
+    {#if partialBytes > 0}
+      <div class="ref-storage-partials" data-partials>
+        <span>Leftover partial downloads use {formatBytes(partialBytes)}. Partial files for a download in progress are never touched.</span>
+        <button type="button" class="btn btn-secondary btn-xs" disabled={busy || cleaning || working !== null} onclick={confirmCleanup}>
+          {cleaning ? 'Cleaning up…' : 'Clean up partial downloads'}
+        </button>
+      </div>
+    {/if}
+  {/if}
   <ul class="ref-storage-list">
     {#each rows as row (row.id)}
       <li class="ref-storage-row">
@@ -111,6 +189,8 @@
           <span>
             {#if row.hasData}{row.rowCount.toLocaleString()} rows{:else}No indexed data{/if}
             {#if row.hasFile} · source file {formatBytes(row.fileBytes)}{/if}
+            {#if report && row.footprint.indexBytes > 0} · index {formatBytes(row.footprint.indexBytes)}{/if}
+            {#if report && row.footprint.partialBytes > 0} · partial {formatBytes(row.footprint.partialBytes)}{/if}
           </span>
         </div>
         <div class="ref-storage-actions">

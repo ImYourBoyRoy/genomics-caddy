@@ -146,6 +146,9 @@
             {#if referenceData}
               <section class="settings-section" aria-labelledby="settings-data">
                 <h3 id="settings-data">Reference databases</h3>
+                <p class="settings-section-note">
+                  These are public files your reports read. Nothing downloads on its own unless you choose automatic updates below. On a new install, the welcome screen's Step 2 does the first download.
+                </p>
                 {@render referenceData()}
               </section>
             {/if}

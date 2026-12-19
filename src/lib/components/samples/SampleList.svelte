@@ -82,7 +82,7 @@
               class="sample-name"
               disabled={disabled || selectionDisabled}
               aria-current={selectedSample?.id === s.id ? 'true' : undefined}
-              title={selectionDisabled ? selectionDisabledReason : undefined}
+              title={selectionDisabled ? selectionDisabledReason : s.name}
               onclick={() => onSelectSample(s)}
             >
               <span class="sample-name-text">{s.name}</span>

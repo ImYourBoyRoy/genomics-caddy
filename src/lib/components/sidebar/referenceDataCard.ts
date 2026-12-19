@@ -42,9 +42,13 @@ const BUSY_TITLE: Record<ActivityKind, string> = {
   finishing: 'Finishing up…',
 };
 
-/** Whether the Details accordion should open by itself: a run in the foreground, or something that failed. */
-export function detailsShouldOpen(input: { transferring: boolean; quietUpkeep: boolean; attention: boolean }): boolean {
-  return (input.transferring && !input.quietUpkeep) || input.attention;
+/**
+ * Whether the Details accordion should open by itself: only while a run is in the foreground. A failure that
+ * stays (the publisher cannot be reached, say) is said in the card's own status line and does not push the long
+ * list of databases open every time the app starts.
+ */
+export function detailsShouldOpen(input: { transferring: boolean; quietUpkeep: boolean }): boolean {
+  return input.transferring && !input.quietUpkeep;
 }
 
 export function referenceDataCardStatus(input: ReferenceDataCardInput): ReferenceDataCardStatus {

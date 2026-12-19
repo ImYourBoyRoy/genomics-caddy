@@ -1387,16 +1387,15 @@ import { onMount, onDestroy, untrack } from 'svelte';
   const databaseNeedsAttention = $derived(databaseRows.some((row) => row.error !== null || row.state === 'needs_attention'));
   const updateCheckNeedsAttention = $derived(updatePhase === 'error' || updatePhase === 'attention' || dataChecksFailed);
 
-  // Details opens by itself while a download or update runs (not for quiet automatic upkeep) and when something needs
-  // attention, so progress and failures are the first thing a person sees. It folds away again if the app opened it and
-  // the reason is gone; a person who opened or closed it keeps their choice.
+  // Details opens by itself while a download or update runs (not for quiet automatic upkeep), so progress is the first
+  // thing a person sees. A standing failure is said in the card's status line instead. It folds away again if the app
+  // opened it and the run is done; a person who opened or closed it keeps their choice.
   let detailsWereForced = false;
   $effect(() => {
     const transferring = referenceActivity.active && (referenceActivity.kind === 'download' || referenceActivity.kind === 'update' || referenceActivity.kind === 'indexing');
     const force = detailsShouldOpen({
       transferring,
       quietUpkeep: untrack(() => autoRunning),
-      attention: databaseNeedsAttention || updateCheckNeedsAttention,
     });
     untrack(() => {
       if (force && !detailsWereForced && !databaseListOpen) {

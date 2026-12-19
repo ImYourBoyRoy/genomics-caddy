@@ -96,11 +96,9 @@ describe('referenceDataCardStatus', () => {
 });
 
 describe('detailsShouldOpen', () => {
-  it('opens for a foreground run or a failure, not for quiet automatic upkeep or an idle state', () => {
-    expect(detailsShouldOpen({ transferring: true, quietUpkeep: false, attention: false })).toBe(true);
-    expect(detailsShouldOpen({ transferring: true, quietUpkeep: true, attention: false })).toBe(false);
-    expect(detailsShouldOpen({ transferring: true, quietUpkeep: true, attention: true })).toBe(true);
-    expect(detailsShouldOpen({ transferring: false, quietUpkeep: false, attention: true })).toBe(true);
-    expect(detailsShouldOpen({ transferring: false, quietUpkeep: false, attention: false })).toBe(false);
+  it('opens only for a foreground run, not for quiet automatic upkeep, a standing failure or an idle state', () => {
+    expect(detailsShouldOpen({ transferring: true, quietUpkeep: false })).toBe(true);
+    expect(detailsShouldOpen({ transferring: true, quietUpkeep: true })).toBe(false);
+    expect(detailsShouldOpen({ transferring: false, quietUpkeep: false })).toBe(false);
   });
 });

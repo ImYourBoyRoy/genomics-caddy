@@ -36,8 +36,8 @@ something is missing (**Download missing**) or newer (**Update**). Open
 **Details** under it to see each database with its size and **Download**,
 **Update** or **Delete** buttons, and the state of the app, the marker packs,
 the databases and the genome map in one place. **Check now** (inside Details)
-runs every check. Details opens by itself while a download runs or when
-something did not finish. When a check cannot finish, the row says why (for
+runs every check. Details opens by itself while a download runs. When
+something did not finish, the card says so and Details stays closed until you open it. When a check cannot finish, the row says why (for
 example no connection, the publisher took too long, or nothing is published at
 that address) and that your installed app, packs and databases keep working. If
 one database source cannot be reached, updates found for the others are still

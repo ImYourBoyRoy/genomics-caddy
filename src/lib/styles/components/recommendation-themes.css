@@ -349,6 +349,8 @@ cards never widen the column at 640px or 1865px.
 @media (max-width: 720px) {
   .theme-card { padding: 0.7rem 0.75rem; }
   .theme-card-foot { flex-direction: column; align-items: flex-start; }
+  /* In a column footer the row's 14rem flex-basis would become a 14rem HEIGHT (a large blank gap). */
+  .theme-basis { flex: 0 1 auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -54,15 +54,30 @@ describe('ReportChapterNav', () => {
 });
 
 describe('report chapter styles', () => {
-  it('sticks below the header, keeps the shared width cap and never widens the page', () => {
+  it('sticks below the header, takes its width from the shared page frame and never widens the page', () => {
     const navRule = rule('.report-chapter-nav');
     expect(navRule).toContain('position: sticky;');
-    expect(navRule).toContain('width: min(100%, var(--report-dashboard-surface-width));');
+    expect(navRule).not.toContain('--report-dashboard-surface-width');
+    expect(navRule).not.toMatch(/\n\s*width:/);
+    expect(rule('.report-chapter')).not.toContain('--report-dashboard-surface-width');
+    expect(css).not.toContain('--report-dashboard-surface-width');
     expect(navRule).toContain('min-width: 0;');
     expect(navRule).toContain('box-sizing: border-box;');
     const list = rule('.report-chapter-nav-list');
-    expect(list).toContain('overflow-x: auto;');
     expect(list).toContain('min-width: 0;');
+  });
+
+  it('wraps the chapter chips onto a second row instead of clipping them or hiding them in a scroller', () => {
+    const list = rule('.report-chapter-nav-list');
+    expect(list).toContain('flex-wrap: wrap;');
+    expect(list).not.toContain('overflow');
+    expect(list).not.toContain('nowrap');
+    // Chip text never breaks mid-word, and the chip never ellipsizes.
+    const chip = rule('.report-chapter-chip,\n.report-chapter-expand-all');
+    expect(chip).toContain('white-space: nowrap;');
+    expect(chip).not.toContain('text-overflow');
+    // Expand all keeps its own slot beside the chips.
+    expect(css).toMatch(/\.report-chapter-expand-all \{\s*flex: 0 0 auto;\s*align-self: flex-start;/);
   });
 
   it('lets long chapter titles wrap beside the count', () => {

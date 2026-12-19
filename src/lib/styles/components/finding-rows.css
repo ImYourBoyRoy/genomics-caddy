@@ -9,8 +9,6 @@ Tokens only: colors come from theme.css semantic variables.
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
-  width: min(100%, var(--report-dashboard-surface-width));
-  margin-inline: auto;
   box-sizing: border-box;
   padding: 1rem 1.1rem;
   border-color: var(--status-accent-soft-border);

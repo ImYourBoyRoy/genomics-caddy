@@ -1724,8 +1724,6 @@ h1, h2, h3, h4, h5, h6 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: var(--space-3);
-  width: min(100%, var(--report-dashboard-surface-width));
-  margin-inline: auto;
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
@@ -3333,6 +3331,7 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* The shared page frame sets the width; these report blocks fill it (no width of their own). */
 .main-content .report-header,
 .main-content .report-export-strip,
 .main-content .dashboard-v2 > .summary-card,
@@ -3344,8 +3343,6 @@ h1, h2, h3, h4, h5, h6 {
 .main-content .report-controls,
 .main-content .sections-container,
 .main-content .reference-index {
-  width: min(100%, var(--report-dashboard-surface-width));
-  margin-inline: auto;
   box-sizing: border-box;
 }
 

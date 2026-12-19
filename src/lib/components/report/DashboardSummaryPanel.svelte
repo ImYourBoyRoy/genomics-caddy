@@ -1163,8 +1163,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin-inline: auto;
     min-width: 0;
     scroll-margin-top: 1.5rem;
   }
@@ -1197,8 +1195,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   .condition-evidence {
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin-inline: auto;
     border-color: color-mix(in srgb, var(--status-info-border) 45%, var(--border-color));
     background: var(--surface-raised);
   }
@@ -1386,8 +1382,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   .hair-health-context {
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin-inline: auto;
     padding: 0.85rem 1rem;
     border-color: color-mix(in srgb, var(--status-info-border) 45%, var(--border-color));
     background: var(--surface-raised);
@@ -1498,8 +1492,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   .catalog-associations {
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin-inline: auto;
     padding: 0.85rem 1rem;
     border-color: var(--border-color);
     background: var(--surface-raised);
@@ -1649,8 +1641,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .health-area-index {
     padding: 1rem;
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin-inline: auto;
     box-sizing: border-box;
   }
 
@@ -1788,8 +1778,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   .allergy-card {
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin-inline: auto;
     border-color: color-mix(in srgb, var(--status-info-border) 70%, var(--border-color));
     background: var(--surface-raised);
   }
@@ -1994,8 +1982,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin-inline: auto;
     min-width: 0;
     max-width: 100%;
     box-sizing: border-box;

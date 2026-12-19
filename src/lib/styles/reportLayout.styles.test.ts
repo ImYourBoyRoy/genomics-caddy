@@ -4,12 +4,12 @@ import { describe, expect, it } from 'vitest';
 const source = readFileSync(new URL('./theme.css', import.meta.url), 'utf8');
 
 describe('report card wrapping', () => {
-  it('keeps dashboard guidance cards in a readable desktop measure', () => {
+  it('lets dashboard guidance cards fill the shared page frame', () => {
     const dashboard = readFileSync(new URL('../components/report/DashboardSummaryPanel.svelte', import.meta.url), 'utf8');
     const grid = dashboard.match(/\.grid-layout \{[\s\S]*?\n  \}/)?.[0] ?? '';
 
-    expect(grid).toContain('width: min(100%, var(--report-dashboard-surface-width));');
-    expect(grid).toContain('margin-inline: auto;');
+    expect(grid).not.toContain('--report-dashboard-surface-width');
+    expect(grid).not.toContain('max-width: 80rem');
   });
 
   it('defines and applies the shared report spacing scale', () => {
@@ -52,8 +52,7 @@ describe('report card wrapping', () => {
 
     expect(grid).toContain('min-width: 0;');
     expect(grid).toContain('max-width: 100%;');
-    expect(grid).toContain('width: min(100%, var(--report-dashboard-surface-width));');
-    expect(grid).toContain('margin-inline: auto;');
+    expect(grid).not.toContain('--report-dashboard-surface-width');
     expect(grid).toContain('box-sizing: border-box;');
     expect(grid).toContain('align-items: start;');
     expect(card).toContain('min-width: 0;');

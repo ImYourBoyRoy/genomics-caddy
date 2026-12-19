@@ -70,38 +70,45 @@
   }
 
   let summaryLine = $derived(computeSummaryLine(reportStats, presentationMode));
+
+  /** Plain hover text for each tile; the visible label stays short. */
+  const STAT_HINTS: Record<'priority' | 'higher_concern' | 'context' | 'protective', string> = {
+    priority: 'Show the findings to read first',
+    higher_concern: 'Show the findings that are worth a closer look',
+    context: 'Show the background findings that add context',
+    protective: 'Show the possible positives',
+  };
 </script>
 
 <div class="report-header card" data-presentation-mode={presentationMode}>
   {#if presentationMode === 'simple'}
     <div class="simple-report-overview" aria-label="Report overview">
       <div class="simple-overview-intro">
-        <div class="overview-kicker-row">
-          <span class="quality-kicker">Report overview</span>
-          <span class="overview-queue-badge">
-            <span class="overview-queue-dot" aria-hidden="true"></span>
-            {reviewQueueCount} highlighted
-          </span>
-        </div>
         <h3>Your DNA overview</h3>
+        <span class="overview-queue-badge">
+          <span class="overview-queue-dot" aria-hidden="true"></span>
+          {reviewQueueCount} highlighted
+        </span>
       </div>
       <div class="report-stat-grid" role="group" aria-label="Report overview statistics — select one to list those findings">
-        <button type="button" class="report-stat report-stat-priority" class:report-stat-active={activeFocus === 'priority'} aria-pressed={activeFocus === 'priority'} disabled={!onSelectFocus} onclick={() => onSelectFocus?.('priority')}>
+        <button type="button" class="report-stat report-stat-priority" class:report-stat-active={activeFocus === 'priority'} aria-pressed={activeFocus === 'priority'} title={STAT_HINTS.priority} disabled={!onSelectFocus} onclick={() => onSelectFocus?.('priority')}>
           <strong><AnimatedNumber value={reviewQueueCount} /></strong>
-          <span>Review first</span>
-          <small>top {reviewQueueCount.toLocaleString()} of {reportStats.priority.toLocaleString()} reviewable signals</small>
+          <span class="report-stat-text">
+            <span class="report-stat-label">Review first</span>
+            <small>top {reviewQueueCount.toLocaleString()} of {reportStats.priority.toLocaleString()}</small>
+          </span>
         </button>
-        <button type="button" class="report-stat report-stat-high" class:report-stat-active={activeFocus === 'higher_concern'} aria-pressed={activeFocus === 'higher_concern'} disabled={!onSelectFocus} onclick={() => onSelectFocus?.('higher_concern')}>
+        <button type="button" class="report-stat report-stat-high" class:report-stat-active={activeFocus === 'higher_concern'} aria-pressed={activeFocus === 'higher_concern'} title={STAT_HINTS.higher_concern} disabled={!onSelectFocus} onclick={() => onSelectFocus?.('higher_concern')}>
           <strong><AnimatedNumber value={reportStats.higherConcern} /></strong>
-          <span>Higher-priority</span>
+          <span class="report-stat-text"><span class="report-stat-label">Worth a closer look</span></span>
         </button>
-        <button type="button" class="report-stat report-stat-context" class:report-stat-active={activeFocus === 'context'} aria-pressed={activeFocus === 'context'} disabled={!onSelectFocus} onclick={() => onSelectFocus?.('context')}>
+        <button type="button" class="report-stat report-stat-context" class:report-stat-active={activeFocus === 'context'} aria-pressed={activeFocus === 'context'} title={STAT_HINTS.context} disabled={!onSelectFocus} onclick={() => onSelectFocus?.('context')}>
           <strong><AnimatedNumber value={reportStats.context} /></strong>
-          <span>Context signals</span>
+          <span class="report-stat-text"><span class="report-stat-label">Background findings</span></span>
         </button>
-        <button type="button" class="report-stat report-stat-protective" class:report-stat-active={activeFocus === 'protective'} aria-pressed={activeFocus === 'protective'} disabled={!onSelectFocus} onclick={() => onSelectFocus?.('protective')}>
+        <button type="button" class="report-stat report-stat-protective" class:report-stat-active={activeFocus === 'protective'} aria-pressed={activeFocus === 'protective'} title={STAT_HINTS.protective} disabled={!onSelectFocus} onclick={() => onSelectFocus?.('protective')}>
           <strong><AnimatedNumber value={reportStats.protective} /></strong>
-          <span>Potentially favorable</span>
+          <span class="report-stat-text"><span class="report-stat-label">Possible positives</span></span>
         </button>
       </div>
       <details class="technical-score-details simple-overview-coverage">
@@ -163,18 +170,19 @@
 </div>
 
 <style>
+  /* No width of its own: the shared page frame sets it, so this card lines up with the blocks around it. */
   .report-header[data-presentation-mode="simple"] {
     display: block;
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin-inline: auto;
     box-sizing: border-box;
+    padding: 0.6rem 0.8rem;
   }
 
+  /* One compact row: title, four tiles, marker coverage. */
   .simple-report-overview {
     display: grid;
-    grid-template-columns: minmax(14rem, 1fr) minmax(0, 2.4fr) minmax(9rem, 13rem);
+    grid-template-columns: minmax(9rem, max-content) minmax(0, 1fr) minmax(11rem, 15rem);
     align-items: center;
-    gap: 1rem;
+    gap: 0.75rem 1rem;
   }
 
   .simple-overview-intro,
@@ -183,18 +191,18 @@
     min-width: 0;
   }
 
-  .simple-overview-intro h3 {
-    margin: 0.25rem 0 0;
-    color: var(--text-primary);
-    font-size: 1.1rem;
+  .simple-overview-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
   }
 
-  .overview-kicker-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    flex-wrap: wrap;
+  .simple-overview-intro h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1rem;
+    line-height: 1.25;
   }
 
   .overview-queue-badge {
@@ -203,11 +211,11 @@
     max-width: 100%;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.25rem 0.45rem;
+    padding: 0.15rem 0.45rem;
     border: 1px solid var(--border-color);
     border-radius: 999px;
     color: var(--text-secondary);
-    font-size: 0.64rem;
+    font-size: 0.68rem;
     font-weight: 700;
     line-height: 1.2;
     white-space: normal;
@@ -222,20 +230,29 @@
     background: var(--status-warning-border);
   }
 
+  .quality-kicker {
+    color: var(--text-primary);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
   .report-stat-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(6.5rem, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.5rem;
   }
 
   .report-stat {
     display: flex;
     min-width: 0;
-    min-height: 3.6rem;
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.15rem;
-    padding: 0.55rem 0.65rem;
+    min-height: 3rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.6rem;
+    box-sizing: border-box;
+    padding: 0.4rem 0.65rem;
     border: 1px solid var(--border-color);
     border-left: 3px solid var(--border-strong);
     border-radius: 0.55rem;
@@ -263,14 +280,22 @@
   }
 
   .report-stat strong {
+    flex: 0 0 auto;
     color: var(--text-primary);
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     line-height: 1;
   }
 
-  .report-stat span {
+  .report-stat-text {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .report-stat-label {
     color: var(--text-secondary);
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     line-height: 1.25;
     overflow-wrap: anywhere;
   }
@@ -302,6 +327,9 @@
     display: grid;
     gap: 0.15rem;
     min-width: 0;
+    color: var(--text-primary);
+    font-size: 0.78rem;
+    font-weight: 700;
   }
 
   .overview-coverage-label small {
@@ -376,14 +404,6 @@
     line-height: 1.35;
   }
 
-  .quality-kicker {
-    color: var(--text-primary);
-    font-size: 0.74rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
   .quality-note {
     margin-top: 0.25rem;
   }
@@ -448,11 +468,6 @@
       grid-template-columns: 1fr;
     }
 
-    .overview-kicker-row {
-      align-items: flex-start;
-      flex-direction: column;
-    }
-
     .report-stat-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -462,9 +477,18 @@
     }
   }
 
-  @media (min-width: 721px) and (max-width: 1200px) {
+  /* The app's sidebar takes about 320px, so below a 1500px window the main column cannot hold the title, four tiles and
+     the coverage line on one row: the title and coverage share the first row and the four tiles keep their own row. */
+  @media (min-width: 721px) and (max-width: 1500px) {
     .simple-report-overview {
       grid-template-columns: minmax(0, 1fr) minmax(11rem, 16rem);
+    }
+
+    .simple-overview-intro {
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.3rem 0.75rem;
     }
 
     .simple-overview-coverage {

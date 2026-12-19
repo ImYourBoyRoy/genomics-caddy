@@ -517,7 +517,7 @@ Notes that affect accuracy:
 - Prioritizes clinical follow-ups and expands deeper lists only when needed
 - Adds quick report search and concern filters, with a compact Clinical view
   that reveals extra fields only when requested; click a Report overview tile
-  (Review first, Higher-priority, Context signals, Potentially favorable) to
+  (Review first, Worth a closer look, Background findings, Possible positives) to
   filter the findings to that group
 - Lifestyle-linked findings offer an "Add diet, medications, or habits" button
   that opens Context, rather than asking you to interpret them unaided

@@ -15,14 +15,18 @@ describe('ReportHeader summary', () => {
 
   it('keeps Simple mode as a wide, non-sticky mini stats banner', () => {
     expect(source).toContain('<div class="simple-report-overview" aria-label="Report overview">');
-    expect(source).toContain('<span class="quality-kicker">Report overview</span>');
     expect(source).toContain('highlighted');
     expect(source).toContain('class="report-stat-grid" role="group" aria-label="Report overview statistics');
     expect(source).toContain("onclick={() => onSelectFocus?.('context')}");
     expect(source).toContain('Review first');
-    expect(source).toContain('Higher-priority');
-    expect(source).toContain('Context signals');
-    expect(source).toContain('Potentially favorable');
+    expect(source).toContain('Worth a closer look');
+    expect(source).toContain('Background findings');
+    expect(source).toContain('Possible positives');
+    // The old jargon labels stay gone from the tiles (and so do their hover hints).
+    expect(source).not.toContain('Higher-priority');
+    expect(source).not.toContain('Context signals');
+    expect(source).not.toContain('Potentially favorable');
+    expect(source).not.toContain('reviewable signals');
     expect(source).toContain('<span>Markers with a DNA result</span>');
     expect(source).toContain('of {totalMarkersChecked.toLocaleString()} report markers');
     expect(source).toContain('share of markers used in this report');
@@ -34,11 +38,29 @@ describe('ReportHeader summary', () => {
     expect(source).toContain('role="progressbar"');
     expect(source).toContain('class="overview-coverage-meter"');
     expect(source).toContain('coveragePercent');
-    expect(source).toContain('--report-dashboard-surface-width');
     expect(source).toContain('box-sizing: border-box;');
     expect(source).not.toContain('Markers Checked');
     expect(source).not.toContain('curated SNPs found');
     expect(source).not.toContain('curated association match rate');
+  });
+
+  it('keeps the overview compact: four tiles in one row, no page-level width of its own', () => {
+    const grid = styleBlock.match(/\.report-stat-grid \{[\s\S]*?\n  \}/)?.[0] ?? '';
+    expect(grid).toContain('grid-template-columns: repeat(4, minmax(0, 1fr));');
+    expect(styleBlock).not.toContain('--report-dashboard-surface-width');
+    expect(styleBlock).not.toMatch(/margin-inline: auto;/);
+    const simple = styleBlock.match(/\.report-header\[data-presentation-mode="simple"\] \{[\s\S]*?\n  \}/)?.[0] ?? '';
+    expect(simple).not.toContain('width:');
+    // Every tile keeps a text label, a hover hint and its button semantics.
+    expect(source).toContain('title={STAT_HINTS.higher_concern}');
+    expect(source.match(/class:report-stat-active/g)?.length).toBe(4);
+    expect(source.match(/aria-pressed=\{activeFocus ===/g)?.length).toBe(4);
+  });
+
+  it('keeps the tile row intact in the narrow-window layout (tiles on their own row below 1500px)', () => {
+    const mid = styleBlock.match(/@media \(min-width: 721px\) and \(max-width: 1500px\) \{[\s\S]*?\n  \}\n/)?.[0] ?? '';
+    expect(mid).toContain('grid-template-columns: repeat(4, minmax(0, 1fr));');
+    expect(mid).toContain('grid-column: 1 / -1;');
   });
 
   it('uses plain-language aggregate summary text in Simple mode', () => {
@@ -65,7 +87,7 @@ describe('ReportHeader summary', () => {
 
   it('keeps long report header content inside its flex layout', () => {
     expect(source).toContain('.simple-report-overview {');
-    expect(source).toContain('grid-template-columns: minmax(14rem, 1fr) minmax(0, 2.4fr) minmax(9rem, 13rem);');
+    expect(source).toContain('grid-template-columns: minmax(9rem, max-content) minmax(0, 1fr) minmax(11rem, 15rem);');
     expect(source).toContain('.report-desc {');
     expect(source).toContain('flex: 1 1 auto;');
     expect(source).toContain('min-width: 0;');

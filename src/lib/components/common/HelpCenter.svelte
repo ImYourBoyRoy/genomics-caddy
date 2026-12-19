@@ -53,7 +53,7 @@
         <div class="help-topic-body">
           <p>A finding is a research-backed connection between a DNA marker and a health topic. It is a clue to discuss or investigate.</p>
           <ul>
-            <li><strong>Higher concern / priority:</strong> a result the report suggests reviewing first.</li>
+            <li><strong>Review first / Worth a closer look:</strong> a result the report suggests reviewing first.</li>
             <li><strong>Evidence strength:</strong> how well the association is supported in research; it is separate from how strongly a result applies to you.</li>
             <li><strong>Uncalled / no data:</strong> the file did not provide a usable call for that marker. The result is unknown.</li>
             <li><strong>Clinical confirmation:</strong> some findings need a separate clinical test before they can guide care.</li>

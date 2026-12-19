@@ -10,7 +10,9 @@ there are picks), (d) what is "confirm first" and, in one sentence, the separate
 are such results), (e) a closing line that says once that these are probable or potential tendencies, that
 nothing is guaranteed and that every result is worth reviewing with a doctor. An empty ranked list gets the
 "nothing stood out" paragraph, the review-all line, optional food and medicine paragraphs, and the closing line.
-Copy rules: grade 5 to 8, sentences under about 28 words, hedged, never a diagnosis.
+Copy rules: grade 5 to 8, sentences under about 28 words, hedged, never a diagnosis. Each idea is said once:
+"points the same way" appears only here (never on a card), "not a diagnosis" is not repeated in the food
+paragraph, and the medicine paragraph says to tell the doctor or pharmacist before any medicine decision.
 */
 
 import type { SummaryConcern, SummaryFoodPick, SummaryLens } from './reportSummary.types';
@@ -71,7 +73,9 @@ function standsOut(input: NarrativeInput): string {
   };
   const rest = more > 0 ? ` ${more} more ${plural(more, 'is', 'are')} in the full report.` : '';
   const fewNote = few ? ' Few results stand out, and the full report has more to review.' : '';
-  return `${opening} ${head} ${sureness[top.kind]}${rest}${fewNote}`;
+  // Said once here, never on each card: some results rest on more than one DNA spot that points the same way.
+  const spots = concerns.some((concern) => concern.basis_marker_count > 1) ? ' Some of them rest on more than one DNA spot that points the same way.' : '';
+  return `${opening} ${head} ${sureness[top.kind]}${spots}${rest}${fewNote}`;
 }
 
 function whatToDoFirst(input: NarrativeInput): string {
@@ -108,7 +112,7 @@ function foodInOneBreath(input: NarrativeInput): string | null {
   if (input.lenses.some((lens) => lens.lens_id === 'blood-sugar-weight')) {
     parts.push('Many people who watch their blood sugar or weight find these habits useful.');
   }
-  parts.push('This is general nutrition, not a DNA diagnosis.');
+  parts.push('This is general nutrition, not medical advice.');
   return parts.join(' ');
 }
 
@@ -124,7 +128,7 @@ function medicineParagraph(input: NarrativeInput): string | null {
   if (names.length === 0) return null;
   const total = input.medicine_qualifying_count ?? names.length;
   const more = total > names.length ? ` ${total - names.length} more ${plural(total - names.length, 'medicine result is', 'medicine results are')} in the full report.` : '';
-  return `Some results only matter if you take or are offered ${joinPlain(names)}. They are kept in their own "Before you take a medicine" list. If that happens, show them to your doctor or pharmacist. Do not start, stop or change a medicine on your own.${more}`;
+  return `Some results only matter if you take or are offered ${joinPlain(names)}. They are kept in their own "Before you take a medicine" list. If one of them applies to you, tell your doctor or pharmacist before any medicine decision. Do not start, stop or change a medicine on your own.${more}`;
 }
 
 function onlyIfOrConfirm(input: NarrativeInput): string | null {

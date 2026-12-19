@@ -89,7 +89,7 @@ describe('Plan tab', () => {
     expect(plan).toContain('summaryForReport(generatedReport, plan)');
     expect(plan).toContain('Your top concerns');
     expect(plan).toContain('See why in Your summary');
-    expect(plan).toContain('{#each summary.concerns as concern (concern.concern_id)}');
+    expect(plan).toContain('{#each summary.concerns as concern, index (concern.concern_id)}');
     // No concerns, no strip: the whole section is behind this guard.
     expect(plan).toContain('{#if summary && summary.concerns.length > 0}');
     expect(plan).toContain('{KIND_LABELS[concern.kind]}');

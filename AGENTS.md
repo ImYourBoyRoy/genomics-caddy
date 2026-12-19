@@ -711,6 +711,9 @@ Food, supplement and activity recommendations are grouped into themes by
 topics are the union of its members; two curated concepts never merge and an item no concept names never
 joins a concept theme. The Plan tab (`planActions.ts`) renders one row per theme; the personal and AI Markdown
 list themes, and `dna_analysis.json` carries `recommendations.themes` in addition to the full item lists.
+Theme gene lists are cleaned (`cleanGeneSymbols`: marker gene fields can read "(A, B)" or "-"), activity
+domains that give one piece of advice share a curated group (`ACTIVITY_CONCEPT_GROUPS`), every activity theme
+in a group has its own summary, and examples are never clipped (only merged_names has the full list).
 Theme copy is presentation only: never change scoring, evidence levels or gates there, and add a concept
 only with plain, hedged wording (no dosage or diagnosis).
 

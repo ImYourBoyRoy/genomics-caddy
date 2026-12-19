@@ -6,6 +6,7 @@ import {
   buildActivityThemes,
   buildFoodThemes,
   buildSupplementThemes,
+  cleanGeneSymbols,
   distinctExamples,
   markerJaccard,
   THEME_MAX_EXAMPLES,
@@ -59,7 +60,7 @@ function expectInvariants(items: RecommendationItem[], themes: RecommendationThe
     const members = theme.merged_recommendation_ids.map((id) => byId.get(id) as RecommendationItem);
     const union = (pick: (member: RecommendationItem) => string[]) =>
       [...new Set(members.flatMap(pick))].sort();
-    expect(theme.basis_genes).toEqual(union((member) => member.basis_genes));
+    expect(theme.basis_genes).toEqual(cleanGeneSymbols(members.flatMap((member) => member.basis_genes)));
     expect(theme.basis_marker_ids).toEqual(union((member) => member.basis_marker_ids));
     expect(theme.basis_marker_link_ids).toEqual(union((member) => member.basis_marker_link_ids));
     expect(theme.basis_topic_ids).toEqual(union((member) => member.basis_topic_ids));
@@ -192,6 +193,11 @@ describe('what stays separate', () => {
     expect(buildFoodThemes(close, [])).toHaveLength(1);
     expect(buildFoodThemes(far, [])).toHaveLength(2);
     expect(buildFoodThemes(close, [])[0].headline).toBe('Try: Pomegranates and 1 related idea');
+    expect(buildFoodThemes(close, [])[0].summary).toBe(
+      'Pomegranates came up for your results; it is a general, low-risk habit, not a diet plan.',
+    );
+    const separate = buildFoodThemes(far, []);
+    expect(new Set(separate.map((theme) => theme.summary)).size).toBe(2);
   });
 
   it('never merges two curated concepts, even when every marker is shared', () => {
@@ -334,20 +340,90 @@ describe('activity themes', () => {
     expectInvariants(activity, themes);
   });
 
-  it('merges domains whose markers overlap into one generic theme', () => {
+  it('merges two domains that the rules treat as one idea into a named group theme', () => {
     const overlapping = [
       item('Combine regular cardio with strength training', ['link:x1', 'link:x2', 'link:x3'], {
         category: 'activity', kind: 'build', basis_topic_ids: ['metabolic'],
       }),
-      item('Build up cardio and strength work slowly', ['link:x1', 'link:x2', 'link:x3'], {
+      item('Build up cardio and strength work slowly', ['link:y1', 'link:y2'], {
         category: 'activity', kind: 'build', basis_topic_ids: ['cardiovascular'],
       }),
     ];
     const merged = buildActivityThemes(overlapping);
     expect(merged).toHaveLength(1);
-    expect(merged[0].headline).toBe('Build up activity slowly and track how you feel');
-    expect(merged[0].theme_id).toBe('activity:cardiovascular-plus-1');
+    expect(merged[0].theme_id).toBe('activity:cardio-and-strength');
+    expect(merged[0].headline).toBe('Build up cardio and strength work slowly');
+    expect(merged[0].merged_recommendation_ids).toHaveLength(2);
     expectInvariants(overlapping, merged);
+  });
+
+  it('merges different ideas only when their markers overlap, with a summary that names the areas', () => {
+    const shared = ['link:z1', 'link:z2', 'link:z3'];
+    const overlapping = [
+      item('Drink to match the heat', shared, { category: 'activity', kind: 'build', basis_topic_ids: ['kidney_fluid_electrolytes'] }),
+      item('Warm up well', shared, { category: 'activity', kind: 'build', basis_topic_ids: ['respiratory_airway'] }),
+    ];
+    const merged = buildActivityThemes(overlapping);
+    expect(merged).toHaveLength(1);
+    expect(merged[0].theme_id).toBe('activity:kidney-fluid-electrolytes-plus-1');
+    expect(merged[0].headline).toBe('Build up activity slowly and track how you feel');
+    expect(merged[0].summary).toBe('Your results in fluids and kidneys and breathing point the same way, so go step by step and track how you feel.');
+    const apart = buildActivityThemes(overlapping.map((entry, index) => ({ ...entry, basis_marker_ids: [`link:q${index}`] })));
+    expect(apart).toHaveLength(2);
+  });
+
+  it('gives every theme in a group its own summary on a profile shaped like the measured nine', () => {
+    const domains = [
+      'muscle_performance_recovery', 'connective_tissue', 'cardiovascular', 'metabolic', 'respiratory_airway',
+      'sleep_recovery', 'kidney_fluid_electrolytes', 'pain_migraine_sensory', 'inflammation_recovery', 'hormones_reproductive',
+    ];
+    const all = domains.flatMap((domain) => (['build', 'watch', 'verify'] as const).map((kind) =>
+      item(`${domain} ${kind} step`, [`link:${domain}-1`, `link:${domain}-2`], {
+        category: 'activity', kind, basis_topic_ids: [domain],
+      })));
+    const themes = buildActivityThemes(all);
+    expectInvariants(all, themes);
+    for (const polarity of ['do', 'limit', 'watch'] as const) {
+      const group = themesWithPolarity(themes, polarity);
+      expect(new Set(group.map((theme) => theme.summary)).size, polarity).toBe(group.length);
+      expect(new Set(group.map((theme) => theme.headline)).size, polarity).toBe(group.length);
+    }
+    // Cardio + metabolic and four recovery domains each collapse into one idea, so ten domains give six.
+    expect(themesWithPolarity(themes, 'do')).toHaveLength(6);
+    expect(themes.some((theme) => theme.summary === 'Your results touched this area, so go step by step and track how you feel.')).toBe(false);
+  });
+
+  it('keeps the whole sentence in an example (no ellipsis) and in the merged names', () => {
+    const sentence = 'Move regularly in ways you tolerate, and adjust effort to your symptoms and recovery';
+    const themes = buildActivityThemes([
+      item(sentence, ['link:i1'], { category: 'activity', kind: 'build', basis_topic_ids: ['inflammation_recovery'] }),
+    ]);
+    expect(themes[0].examples).toEqual([sentence]);
+    expect(distinctExamples([sentence])).toEqual([sentence]);
+    expect(JSON.stringify(themes)).not.toContain('…');
+    expect(distinctExamples(['x'.repeat(40) + ' ' + 'y'.repeat(60)])[0]).not.toContain('…');
+  });
+});
+
+describe('gene symbols', () => {
+  const junk = ['(LINC02940,', 'ZBTB40)', '-', '—', 'n/a', 'None', 'Unknown', 'abca1', 'HLA-DRB1', 'AGT', '(LINC02940, ZBTB40)', '7', 'A'];
+  const expected = ['ABCA1', 'AGT', 'HLA-DRB1', 'LINC02940', 'ZBTB40'];
+
+  it('cleans bracketed, split and placeholder gene fields', () => {
+    expect(cleanGeneSymbols(junk)).toEqual(expected);
+    expect(cleanGeneSymbols(['(LINC02940, ZBTB40)', '-, ABCA1', 'GENE1/GENE2; GENE3'])).toEqual([
+      'ABCA1', 'GENE1', 'GENE2', 'GENE3', 'LINC02940', 'ZBTB40',
+    ]);
+    expect(cleanGeneSymbols(['', '-', '—', 'N/A'])).toEqual([]);
+  });
+
+  it('applies to food, supplement and activity themes', () => {
+    const food = buildFoodThemes([item('Fiber-rich foods', FOUR, { basis_genes: junk })], []);
+    const supplements = buildSupplementThemes([item('Magnesium', FOUR, { category: 'supplement', basis_genes: junk })], []);
+    const activity = buildActivityThemes([
+      item('Build slowly', ['link:g1'], { category: 'activity', kind: 'build', basis_topic_ids: ['cardiovascular'], basis_genes: junk }),
+    ]);
+    for (const themes of [food, supplements, activity]) expect(themes[0].basis_genes).toEqual(expected);
   });
 });
 

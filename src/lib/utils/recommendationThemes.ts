@@ -28,7 +28,11 @@ and a theme's genes, markers, link ids and topics are the union of its members'.
 import type { RecommendationItem } from './actionabilityEngine';
 import type { RecommendationTheme, RecommendationThemePolarity } from './recommendationThemes.types';
 import {
+  ACTIVITY_AREA_LABELS,
+  ACTIVITY_CONCEPT_GROUPS,
   ACTIVITY_DOMAIN_HEADLINES,
+  ACTIVITY_GROUP_COPY,
+  ACTIVITY_KIND_CLAUSES,
   ACTIVITY_DOMAIN_SUMMARIES,
   ACTIVITY_GENERIC_COPY,
   FALLBACK_COPY,
@@ -209,15 +213,16 @@ function nameTokens(name: string): Set<string> {
   );
 }
 
-/** A long authored sentence becomes a short example; the full text stays in merged_names. */
+/**
+ * Examples keep the full authored sentence. Only a very long one (a legacy supplement sentence with
+ * review steps) is cut at its first clause; nothing is clipped mid-word and no ellipsis is added.
+ * The full text always stays in merged_names.
+ */
 function shortExample(name: string): string {
   const clean = name.trim().replace(/\s+/g, ' ');
   if (clean.length <= 80) return clean;
-  const cut = clean.split(/;|:| only after| after reviewing/)[0].trim();
-  const base = cut.length >= 12 ? cut : clean;
-  if (base.length <= 80) return base;
-  const clipped = base.slice(0, 77);
-  return `${clipped.slice(0, clipped.lastIndexOf(' ') > 40 ? clipped.lastIndexOf(' ') : 77).trim()}…`;
+  const cut = clean.split(/;|:| only after| after reviewing| against /)[0].trim();
+  return cut.length >= 12 ? cut : clean;
 }
 
 /** Share of the smaller word set that the other set also holds (1 = one set contains the other). */
@@ -257,6 +262,26 @@ export function distinctExamples(names: readonly string[], limit = THEME_MAX_EXA
   return keptIndexes.sort((left, right) => left - right).map((index) => candidates[index]);
 }
 
+const GENE_JUNK_WORDS = new Set(['and', 'or', 'the', 'of', 'with', 'none', 'unknown', 'n/a', 'na', 'nan', 'null']);
+
+/**
+ * Gene symbols from marker gene fields, which can hold "(LINC02940, ZBTB40)", "A/B", "-" or "n/a".
+ * Splits on commas, slashes, semicolons and spaces, strips brackets, keeps gene-like tokens only
+ * (letters, digits and hyphens, 2+ characters, at least one letter), upper-cases, dedupes and sorts.
+ */
+export function cleanGeneSymbols(values: Iterable<string>): string[] {
+  const genes = new Set<string>();
+  for (const value of values) {
+    for (const piece of String(value ?? '').split(/[\s,;/|]+/)) {
+      const token = piece.replace(/[()[\]{}<>"'.:]/g, '').replace(/^-+|-+$/g, '').toUpperCase();
+      if (token.length < 2 || GENE_JUNK_WORDS.has(token.toLowerCase())) continue;
+      if (!/^[A-Z0-9][A-Z0-9-]*$/.test(token) || !/[A-Z]/.test(token)) continue;
+      genes.add(token);
+    }
+  }
+  return [...genes].sort(compareText);
+}
+
 function slugify(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'item';
 }
@@ -291,7 +316,7 @@ function assembleCommon(
 ): RecommendationTheme {
   const markerIds = sortedUnique(members.flatMap((item) => item.basis_marker_ids ?? []));
   const linkIds = sortedUnique(members.flatMap((item) => item.basis_marker_link_ids ?? []));
-  const genes = sortedUnique(members.flatMap((item) => item.basis_genes ?? []));
+  const genes = cleanGeneSymbols(members.flatMap((item) => item.basis_genes ?? []));
   const mergedIds: string[] = [];
   const mergedNames: string[] = [];
   members.forEach((item) => {
@@ -312,6 +337,12 @@ function assembleCommon(
     conflicts: sortedUnique(members.flatMap((item) => item.conflicts ?? [])),
     needs_clinician: members.some((item) => itemNeedsClinician(item, base.category, kinds.get(item.recommendation_id))),
   };
+}
+
+/** "Alcohol" reads fine mid-sentence as "alcohol"; an acronym such as "DHA" stays as written. */
+function leadPhrase(lead: string, fallbackKey: string): string {
+  if (fallbackKey.endsWith(':do')) return lead;
+  return /^[A-Z][a-z]/.test(lead) ? `${lead.charAt(0).toLowerCase()}${lead.slice(1)}` : lead;
 }
 
 function uniqueThemeIds(themes: RecommendationTheme[]): RecommendationTheme[] {
@@ -423,7 +454,7 @@ function buildConceptThemes(items: readonly RecommendationItem[], context: Assem
       category: context.category,
       polarity: context.polarity,
       headline: `${copy.headline}: ${lead}${extra > 0 ? ` and ${extra} related ${extra === 1 ? 'idea' : 'ideas'}` : ''}`,
-      summary: copy.summary,
+      summary: copy.summary.replace('{lead}', leadPhrase(lead, context.fallbackKey)),
     }, new Map()));
   }
   return uniqueThemeIds(sortThemes(themes));
@@ -476,38 +507,78 @@ export function buildActivityThemes(items: readonly ActivityLike[]): Recommendat
   const themes: RecommendationTheme[] = [];
   for (const kind of ['build', 'watch', 'verify'] as const) {
     const polarity = ACTIVITY_POLARITY[kind];
+    const groupOf = ACTIVITY_CONCEPT_GROUPS[kind];
+    const conceptKey = (item: ActivityLike) => groupOf[activityDomain(item)] ?? activityDomain(item);
     const ofKind = items.filter((item) => activityKind(item) === kind).sort(compareItems);
-    const byDomain = new Map<string, ActivityLike[]>();
+    const byKey = new Map<string, ActivityLike[]>();
     ofKind.forEach((item) => {
-      const domain = activityDomain(item);
-      byDomain.set(domain, [...(byDomain.get(domain) ?? []), item]);
+      const key = conceptKey(item);
+      byKey.set(key, [...(byKey.get(key) ?? []), item]);
     });
-    const seeds = [...byDomain.entries()]
+    const seeds = [...byKey.entries()]
       .sort(([left], [right]) => compareText(left, right))
-      .map(([domain, members]) => newCluster(domain, members));
+      .map(([key, members]) => newCluster(key, members));
     const kinds = new Map(ofKind.map((item) => [item.recommendation_id, kind]));
     const merged = agglomerate(seeds, THEME_MARKER_OVERLAP);
     for (const cluster of joinSharedIds(merged)) {
       const members = cluster.items.slice().sort(compareItems);
       const domains = sortedUnique(members.map((member) => activityDomain(member)));
-      const single = domains.length === 1 ? domains[0] : null;
-      const known = single ? ACTIVITY_DOMAIN_HEADLINES[single] : undefined;
-      const slug = single ? slugify(single) : `${slugify(domains[0])}-plus-${domains.length - 1}`;
+      const keys = sortedUnique(members.map((member) => conceptKey(member)));
+      const prefix = `activity:${POLARITY_PREFIX[polarity]}`;
+      let slug: string;
+      let headline: string;
+      let summary: string;
+      const knownDomain = domains.length === 1 ? ACTIVITY_DOMAIN_HEADLINES[domains[0]] : undefined;
+      const group = domains.length > 1 && keys.length === 1 ? ACTIVITY_GROUP_COPY[`${kind}:${keys[0]}`] : undefined;
+      if (knownDomain) {
+        slug = slugify(domains[0]);
+        headline = knownDomain[kind];
+        summary = ACTIVITY_DOMAIN_SUMMARIES[domains[0]][kind];
+      } else if (group) {
+        slug = slugify(keys[0]);
+        headline = group.headline;
+        summary = group.summary;
+      } else {
+        // Several concepts (or an unknown domain): a generic headline, a summary that names the areas.
+        slug = domains.length === 1 ? slugify(domains[0]) : `${slugify(keys[0])}-plus-${keys.length - 1}`;
+        headline = ACTIVITY_GENERIC_COPY[kind].headline;
+        const areas = domains.filter((domain) => domain !== 'general').map((domain) => ACTIVITY_AREA_LABELS[domain] ?? domain.replace(/_/g, ' '));
+        const areaText = areas.length > 1 ? `${areas.slice(0, -1).join(', ')} and ${areas[areas.length - 1]}` : areas[0];
+        summary = areaText
+          ? `Your results in ${areaText} point the same way, ${ACTIVITY_KIND_CLAUSES[kind]}.`
+          : ACTIVITY_GENERIC_COPY[kind].summary;
+      }
       themes.push(assembleCommon(members, {
-        theme_id: `activity:${POLARITY_PREFIX[polarity]}${slug}`,
+        theme_id: `${prefix}${slug}`,
         category: 'activity',
         polarity,
-        headline: known ? known[kind] : ACTIVITY_GENERIC_COPY[kind].headline,
-        summary: known ? ACTIVITY_DOMAIN_SUMMARIES[kind] : ACTIVITY_GENERIC_COPY[kind].summary,
+        headline,
+        summary,
       }, kinds));
     }
   }
-  return uniqueThemeIds(themes).sort((left, right) => {
+  return distinctSummaries(uniqueThemeIds(themes)).sort((left, right) => {
     const order = (theme: RecommendationTheme) => (theme.polarity === 'do' ? 0 : theme.polarity === 'limit' ? 1 : 2);
     return order(left) - order(right)
       || evidenceRank(right.evidence_level) - evidenceRank(left.evidence_level)
       || right.basis_marker_count - left.basis_marker_count
       || compareText(left.theme_id, right.theme_id);
+  });
+}
+
+/** No two themes in one polarity group read alike: a repeat gets its first example appended. */
+function distinctSummaries(themes: RecommendationTheme[]): RecommendationTheme[] {
+  const seen = new Set<string>();
+  return themes.map((theme) => {
+    const key = `${theme.polarity}:${theme.summary}`;
+    if (!seen.has(key)) {
+      seen.add(key);
+      return theme;
+    }
+    const lead = theme.examples[0] ?? theme.merged_names[0] ?? theme.headline;
+    const summary = `${theme.summary.replace(/\.$/, '')}; start with: ${lead.replace(/[.!?]+$/, '')}.`;
+    seen.add(`${theme.polarity}:${summary}`);
+    return { ...theme, summary };
   });
 }
 

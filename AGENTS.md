@@ -827,7 +827,7 @@ so the firm "a clinician or lab test needs to confirm this first" line follows `
 `needs_clinician`. The model rules say plainly that nothing is guaranteed and never to give a dose or change a medicine; a
 summary that ranked nothing is stated as such, never rendered as silence. Unit tests use the hand-written
 `rankedSummaryTestFixture.ts`; `rankedSummary.exports.realPath.test.ts` runs real pack markers through `summaryForReport`
-and EVERY export and Ask AI path (and prints the rendered text to the test log), so extend it when an export gains a field.
+and EVERY export and Ask AI path (and prints the rendered text to the test log), so extend it when an export gains a field. Reader-facing titles in the personal export and the AI `simple_impact` go through `plainReviewHeadline`, never the raw "Higher in studies — ..." `plain_title`; that test fails on a raw lead-in in any export.
 
 GRCh37 and explicit GRCh38 imports are supported under the parser's
 1-based-inclusive contract. GRCh37 sources map forward when the local chain is

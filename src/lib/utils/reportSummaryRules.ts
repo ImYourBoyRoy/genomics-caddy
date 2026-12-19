@@ -6,12 +6,18 @@ Everything that decides rank, who a concern is for, which food picks show and wh
 as data, so a reviewer can read the policy in one place and a test can pin it. No AI model decides anything.
 
 THE RANKING POLICY, in plain words (RANKING_RULES_PLAIN repeats it for tests and AGENTS.md):
-1. Only some results count as a concern. A result needs at least moderate evidence (tier A or B) and a
-   stated direction (not "cannot say which way it points"); a result flagged "needs clinical confirmation"
-   needs the evidence but not the direction. A result whose only title is a group label ("see the exact
-   result") says nothing a reader can use, so it stays in the full Report. Everything else is never padded in.
-   The ranking reads every reviewable finding, not just the engine's top nine.
-2. Order by kind: confirm-first, then personal-risk, then medicine, then habit.
+1. Only some results count as a concern. A result needs at least moderate evidence (tier A or B), a risk
+   direction and a stated direction (not "cannot say which way it points"). Trait-only results never count,
+   chosen by field: a blood-group topic, a trait-only interpretation class, or no risk direction (so a
+   blood-group antigen, a performance trait or "no ability prediction" stays in Review first and the full
+   Report). A genuinely clinical result (clinically actionable variant, carrier possibility or confirmed
+   clinical state) needs the evidence but not a stated direction. A result whose only title is a group
+   label ("see the exact result") says nothing a reader can use, so it stays in the full Report. Nothing is
+   padded in. The ranking reads every reviewable finding, not just the engine's top nine.
+2. Order by kind: confirm-first, then personal-risk, then medicine, then habit. Confirm-first is only for
+   genuinely clinical results; a marker the pack flags "needs confirmation" without a clinical class (a
+   behaviour or trait association such as a nicotine-dependence marker) is not a concern at all: it stays in
+   Review first and the full Report, so a real personal risk is never pushed down by it.
 3. Inside a kind: stronger evidence first (strong, moderate, early), then more independent markers, then
    the concern id, so the same report always gives the same order whatever order the input arrives in.
 4. A medicine or pharmacogenomic result is never a personal risk. It is kind "medicine" only when the
@@ -82,8 +88,8 @@ export const CONFIDENCE_WORD: Readonly<Record<SummaryConfidence, string>> = {
 export const MIN_QUALIFYING_CONFIDENCE: SummaryConfidence = 'moderate';
 
 export const RANKING_RULES_PLAIN: readonly string[] = [
-  'A result counts as a concern only with at least moderate evidence and a stated direction (confirm-first needs the evidence but not the direction); group-label titles and the rest stay in the full report.',
-  'Order by kind: confirm-first, then personal-risk, then medicine, then habit.',
+  'A result counts as a concern only with at least moderate evidence, a risk direction and a stated direction (a clinical result needs no stated direction); trait-only, blood-group, flagged-but-not-clinical and group-label results stay in the full report.',
+  'Order by kind: confirm-first (genuinely clinical only), then personal-risk, then medicine, then habit.',
   'Inside a kind: stronger evidence, then more independent markers, then id.',
   'A medicine result needs a pharmacogenomic topic, a named medicine group or a named drug, and is never a personal risk: it only matters if you take or are offered that medicine.',
   'A habit never ranks above a personal risk.',
@@ -92,7 +98,7 @@ export const RANKING_RULES_PLAIN: readonly string[] = [
   'At most five concerns; the rest are counted, never padded in or dropped from the report.',
 ];
 
-/** What a finding's primary topic id means for ranking. Topic ids are the research taxonomy categories. */
+/** Lifestyle topics. A risk finding is a habit only when ALL of its topics are in this set. Ids are research taxonomy categories. */
 export const HABIT_TOPICS: ReadonlySet<string> = new Set([
   'nutrients',
   'sleep',
@@ -103,6 +109,13 @@ export const HABIT_TOPICS: ReadonlySet<string> = new Set([
   'skin_hair_dermatology',
   'hair_health',
 ]);
+
+/** Topics whose results are traits, never concerns (blood-group antigens). */
+export const NON_CONCERN_TOPICS: ReadonlySet<string> = new Set(['blood_groups_transfusion']);
+
+/** Interpretation classes and clinical states that make a result genuinely clinical. */
+export const CLINICAL_INTERPRETATION_CLASSES: ReadonlySet<string> = new Set(['clinically_actionable_variant', 'carrier_possibility']);
+export const CLINICAL_STATES: ReadonlySet<string> = new Set(['clinically_confirmed', 'carrier_possibility']);
 
 export const MEDICINE_TOPICS: ReadonlySet<string> = new Set(['pharmacogenomics', 'pgx']);
 
@@ -176,7 +189,7 @@ export const KIND_COPY: Readonly<Record<SummaryConcernKind, KindCopy>> = {
     headline: 'A result that needs a check first',
     why: 'A doctor or lab needs to confirm this result before it means anything for you. It is not a diagnosis.',
     what_to_do: 'Ask your doctor or a genetic counselor about a confirming test before you act on this.',
-    applies_when: 'Only matters if a doctor or lab confirms it.',
+    applies_when: 'Needs a doctor or lab to confirm.',
   },
   'personal-risk': {
     headline: 'A result linked to a health tendency',
@@ -195,6 +208,13 @@ export const KIND_COPY: Readonly<Record<SummaryConcernKind, KindCopy>> = {
     what_to_do: 'Try the food and activity ideas that match it, and ask your doctor before you start a supplement.',
   },
 };
+
+/** Next step for a confirm-first result that names its condition. */
+export function confirmFirstWhatToDo(condition: string | null | undefined): string {
+  return condition
+    ? `Ask your doctor or a genetic counselor about a confirming test for ${condition}.`
+    : KIND_COPY['confirm-first'].what_to_do;
+}
 
 /** Shown when a concern applies only in some life or body contexts (a sex or life-stage scope on the result). */
 export const SCOPED_APPLIES_WHEN = 'Only some people need to act on this. Open the details to see if it fits you.';

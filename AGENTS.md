@@ -754,9 +754,12 @@ fallback theme, is `general`. Verify any gene you add against the marker packs a
 story in `reportSummaryNarrative.ts`) ranks the engine's existing findings with fixed rules; no AI model decides
 rank, and it never changes scoring, tiers, confirmation flags or gates. It reads every reviewable finding
 (`plan.reviewableFindings`, the uncapped list behind `topFindings`), so a medicine-heavy top nine cannot hide personal
-findings. Rules (`RANKING_RULES_PLAIN`): a result counts only with tier A or B evidence and a stated direction (confirm-first
-needs the evidence but not the direction; a title that is only a group label such as "see the exact result" stays in the
-Report); order is kind (confirm-first, personal-risk, medicine, habit), then evidence, then independent marker count, then
+findings. Rules (`RANKING_RULES_PLAIN`): a result counts only with tier A or B evidence, a risk direction and a stated direction
+(a genuinely clinical result needs no stated direction). Trait-only results never count, chosen by field: a blood-group
+topic, a trait-only interpretation class, or no risk direction. A marker the pack flags "needs confirmation" without a
+clinical class (`clinically_actionable_variant`, `carrier_possibility` or a confirmed/carrier clinical state) is not a
+concern; `confirm-first` is only for clinical results. A title that is only a group label such as "see the exact result"
+also stays in the Report; order is kind (confirm-first, personal-risk, medicine, habit), then evidence, then independent marker count, then
 id, so shuffled input gives the same output. Medicine means a pharmacogenomics topic, one of the engine's NAMED medicine
 groups, or a dose or sensitivity direction with a named drug; the gene-named fallback group `clinical-medication:<gene>`
 and the "Medication safety check" reason also tag non-drug results and must never make a medicine. A medicine concern says

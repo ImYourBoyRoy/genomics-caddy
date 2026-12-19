@@ -18,6 +18,7 @@ const SHEETS = [
   'recommendation-theme-guide.css',
   'report-chapters.css',
   'report-home.css',
+  'report-nutrients.css',
 ].map((name) => ({ name, css: read(`./components/${name}`) }));
 
 type Tokens = Record<string, string>;
@@ -141,6 +142,8 @@ const PAIRS: ReadonlyArray<readonly [string, string, string[], number]> = [
   ['confidence label in an At a glance row', 'status-success-text', ['bg-primary', 'surface-raised', 'surface-subtle'], 4.5],
   ['quick card food chip', 'text-primary', onCard('surface-subtle'), 4.5],
   ['quick card small line', 'text-secondary', CARD, 4.5],
+  ['nutrient block labels and lines on a card', 'text-secondary', CARD, 4.5],
+  ['nutrient block text on a card', 'text-primary', CARD, 4.5],
   ['slim context line on the page', 'text-secondary', PAGE, 4.5],
   ['slim context line on the page wash', 'text-secondary', WASH, 4.5],
   ['active context count', 'text-primary', PAGE, 4.5],

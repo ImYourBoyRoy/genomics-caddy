@@ -16,10 +16,12 @@ import GeneScreenPanel from './GeneScreenPanel.svelte';
   import ReportSummarySection from './ReportSummary.svelte';
   import ReportHero from './ReportHero.svelte';
   import ReportQuickCards from './ReportQuickCards.svelte';
+  import NutrientAttentionCard from './NutrientAttentionCard.svelte';
   import ReportNarrative from './ReportNarrative.svelte';
   import { scrollBehaviorForMotion } from './reportHome';
   import { summaryForReport } from '../../utils/reportSummaryCache';
   import type { ReportSummary } from '../../utils/reportSummary.types';
+  import { buildNutrientInsights, markersOfReport } from '../../utils/nutrientInsights';
   import RecommendationThemeGroupList from './RecommendationThemeGroupList.svelte';
   import ReportChapterNav from './ReportChapterNav.svelte';
   import { buildConvergence } from '../../utils/linkedConditions';
@@ -79,6 +81,9 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   // The ranked "Your summary": one per report, cached by report object (utils/reportSummaryCache.ts) and reused by
   // the exports, the Plan tab and Ask AI. This panel already derived the plan, so it hands that over.
   let rankedSummary = $derived<ReportSummary>(summaryForReport(report, plan)!);
+  // The nutrients the DNA suggests paying attention to, read from the report's own markers (nutrientInsights.ts). Foods on
+  // the first screen are a byproduct of these. Presentation only: it never changes the ranking above.
+  let nutrientInsights = $derived(buildNutrientInsights(markersOfReport(report)));
 
   /** "See all results" / "See all food ideas" in Your summary: open that chapter and scroll to it. */
   function openFullReport(chapterId: string): void {
@@ -384,7 +389,13 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
        then one slim context line. Everything is built from the same ranked summary as the cards below. -->
   <div class="report-home">
     <ReportHero summary={rankedSummary} onJumpToTarget={jumpToSummaryTarget} onOpenFullReport={openFullReport} />
-    <ReportQuickCards summary={rankedSummary} onJumpToTarget={jumpToSummaryTarget} />
+    <NutrientAttentionCard nutrients={nutrientInsights} onJumpToTarget={jumpToSummaryTarget} />
+    <ReportQuickCards
+      summary={rankedSummary}
+      nutrients={nutrientInsights}
+      limitThemes={plan.diet.themes}
+      onJumpToTarget={jumpToSummaryTarget}
+    />
     <ReportNarrative paragraphs={rankedSummary.narrative} />
     {@render contextLine?.()}
   </div>
@@ -396,6 +407,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     <!-- The first screen already tells the story, so this chapter is the full cards, medicine notes, food lists and lenses. -->
     <ReportSummarySection
       summary={rankedSummary}
+      nutrients={nutrientInsights}
       showTitle={false}
       detailsOnly={true}
       headingLevel={2}

@@ -24,6 +24,8 @@ use std::sync::LazyLock;
 use std::time::Instant;
 
 mod sequencing;
+#[cfg(test)]
+mod perf_equivalence;
 
 pub(crate) use sequencing::sequencing_hit_loci;
 
@@ -1279,6 +1281,59 @@ fn gnomad_url(rsid: &str) -> String {
     format!("https://gnomad.broadinstitute.org/variant/{}", rsid)
 }
 
+/// The ClinVar read of `fetch_local_enrichment_using`. `LOWER(rsid) IN (...)` cannot use an index, so it reads
+/// all six million rows of the table (50 s on a real library). When every stored rsID is already lower case (see
+/// `stored_rsids_are_lower_case`) `rsid IN (...)` returns exactly the same rows through the rsID index. The
+/// trailing `rowid` only pins rows that tie on every other sort key to the table order the full scan produced.
+fn clinvar_enrichment_sql(rcv_accession: &str, placeholders: &str, exact_rsid: bool) -> String {
+    let (filter, tie_break) = if exact_rsid { ("rsid", ", rowid") } else { ("LOWER(rsid)", "") };
+    format!(
+        "SELECT rsid, allele_id, variation_id, {rcv_accession}, name, gene_symbol,
+                clinical_significance, clin_sig_simple, phenotype_ids,
+                phenotype_list, conditions, review_status, assembly,
+                chromosome, start, stop, last_evaluated, number_submitters,
+                reference_allele_vcf, alternate_allele_vcf
+         FROM clinvar.clinvar_reference
+         WHERE {filter} IN ({placeholders})
+         ORDER BY LOWER(rsid), variation_id, allele_id, gene_symbol,
+                  clinical_significance{tie_break}"
+    )
+}
+
+/// True when no rsID stored in `schema.table` differs from its ASCII lower-case form, so `rsid = x` and
+/// `LOWER(rsid) = x` select the same rows for a lower-case `x`. One pass over the narrow rsID index (about a
+/// second), remembered per file identity (size, modified time, write-ahead log) so it is paid once per run.
+/// Any doubt (no table, a read error, a changed file) answers `false`: the caller keeps the `LOWER(rsid)` form.
+fn stored_rsids_are_lower_case(conn: &Connection, schema: &str, table: &str) -> bool {
+    static KNOWN: std::sync::OnceLock<std::sync::Mutex<HashMap<String, bool>>> = std::sync::OnceLock::new();
+    let file: Option<String> = conn
+        .query_row("SELECT file FROM pragma_database_list WHERE name = ?1", [schema], |row| row.get(0))
+        .ok()
+        .filter(|path: &String| !path.is_empty());
+    let identity = file.as_deref().map(std::path::Path::new).and_then(|path| {
+        let name = path.file_name()?.to_str()?;
+        Some(format!("{}|{}", path.display(), crate::report_cache::sidecar_identity(path.parent()?, name)))
+    });
+    let known = KNOWN.get_or_init(Default::default);
+    if let Some(identity) = &identity
+        && let Ok(guard) = known.lock()
+        && let Some(answer) = guard.get(identity)
+    {
+        return *answer;
+    }
+    let sql = format!("SELECT EXISTS (SELECT 1 FROM {schema}.{table} WHERE rsid <> LOWER(rsid))");
+    let Ok(has_mixed_case) = conn.query_row(&sql, [], |row| row.get::<_, i64>(0)) else {
+        return false;
+    };
+    let answer = has_mixed_case == 0;
+    if let Some(identity) = identity
+        && let Ok(mut guard) = known.lock()
+    {
+        guard.insert(identity, answer);
+    }
+    answer
+}
+
 /// Fetch ClinVar and GWAS reference data for a batch of rsIDs in a single SQL query.
 /// Returns a map keyed by rsID. Missing rsIDs will simply be absent from the map.
 /// Resolves a batch of rsIDs dynamically using recursive Common Table Expressions (CTEs)
@@ -1373,6 +1428,26 @@ fn fetch_local_enrichment_with(
     rsids: &[String],
     normalized_map: &HashMap<String, String>,
 ) -> HashMap<String, LocalEnrichment> {
+    fetch_local_enrichment_using(conn, rsids, normalized_map, ClinvarRsidLookup::Auto)
+}
+
+/// How the ClinVar rows of a set of rsIDs are found. `Auto` is what reports use; the other two exist so a test can
+/// run the original `LOWER(rsid)` query (the oracle) and the index form side by side on the same data.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ClinvarRsidLookup {
+    Auto,
+    #[cfg(test)]
+    LowerCaseColumn,
+    #[cfg(test)]
+    ExactColumn,
+}
+
+fn fetch_local_enrichment_using(
+    conn: &Connection,
+    rsids: &[String],
+    normalized_map: &HashMap<String, String>,
+    lookup: ClinvarRsidLookup,
+) -> HashMap<String, LocalEnrichment> {
     if rsids.is_empty() {
         return HashMap::new();
     }
@@ -1414,18 +1489,14 @@ fn fetch_local_enrichment_with(
         } else {
             "'' AS rcv_accession"
         };
-        let sql_clinvar = format!(
-            "SELECT rsid, allele_id, variation_id, {rcv_accession}, name, gene_symbol,
-                    clinical_significance, clin_sig_simple, phenotype_ids,
-                    phenotype_list, conditions, review_status, assembly,
-                    chromosome, start, stop, last_evaluated, number_submitters,
-                    reference_allele_vcf, alternate_allele_vcf
-             FROM clinvar.clinvar_reference
-             WHERE LOWER(rsid) IN ({})
-             ORDER BY LOWER(rsid), variation_id, allele_id, gene_symbol,
-                      clinical_significance",
-            placeholders
-        );
+        let exact = match lookup {
+            ClinvarRsidLookup::Auto => stored_rsids_are_lower_case(conn, "clinvar", "clinvar_reference"),
+            #[cfg(test)]
+            ClinvarRsidLookup::LowerCaseColumn => false,
+            #[cfg(test)]
+            ClinvarRsidLookup::ExactColumn => true,
+        };
+        let sql_clinvar = clinvar_enrichment_sql(rcv_accession, &placeholders, exact);
         if let Ok(mut stmt) = conn.prepare(&sql_clinvar)
             && let Ok(rows) = stmt.query_map(params.as_slice(), |row| {
                 Ok((
@@ -2509,6 +2580,85 @@ fn genomewide_condition_relevance(
     }
 }
 
+/// Step 1 of reading a variation's submissions: only the id and the classification, which sit at the front of
+/// the row, so the long free-text columns that follow are never read for submissions that cannot qualify.
+const SUBMISSION_KINDS_SQL: &str =
+    "SELECT rowid, clinical_significance FROM clinvar_submissions.clinvar_submissions WHERE variation_id = ?1";
+/// Step 2: the full columns of one qualifying submission, by row id.
+const SUBMISSION_DETAIL_SQL: &str =
+    "SELECT scv, clinical_significance, reported_phenotype_info, submitted_phenotype_info, review_status,
+            date_last_evaluated, origin_counts, somatic_clinical_impact, oncogenicity
+     FROM clinvar_submissions.clinvar_submissions WHERE rowid = ?1";
+
+/// A variant the person carries that passed every test which needs only their call and ClinVar's variant row.
+/// Its submissions are read afterwards (`submission_candidates`).
+struct CarriedVariant {
+    rsid: String,
+    variation_id: String,
+    gene: String,
+    aggregate_classification: String,
+    copies: u8,
+    plausibility: &'static str,
+    allele_frequency: Option<f64>,
+}
+
+/// One ClinVar submission whose classification can describe a condition (`clinvar_submission_kind`).
+struct SubmissionRow {
+    association_is: &'static str,
+    scv: String,
+    clinical_significance: String,
+    reported_phenotype: String,
+    submitted_phenotype: String,
+    review_status: String,
+    last_evaluated: String,
+    origin_counts: String,
+    somatic_clinical_impact: String,
+    oncogenicity: String,
+}
+
+/// The submissions of one variation that pass the classification test, in index order (the order the former
+/// `LEFT JOIN` returned them). The remaining tests (criteria, somatic, condition text) are applied by the caller.
+fn submission_candidates(
+    kinds: &mut rusqlite::Statement<'_>,
+    detail: &mut rusqlite::Statement<'_>,
+    variation_id: &str,
+) -> Result<Vec<SubmissionRow>, String> {
+    let mut wanted: Vec<(i64, &'static str)> = Vec::new();
+    let mut rows = kinds
+        .query([variation_id])
+        .map_err(|error| format!("Run ClinVar submission lookup: {error}"))?;
+    while let Some(row) = rows.next().map_err(|error| error.to_string())? {
+        let classification: String = row.get(1).unwrap_or_default();
+        if let Some(kind) = clinvar_submission_kind(&classification) {
+            wanted.push((row.get::<_, i64>(0).map_err(|error| error.to_string())?, kind));
+        }
+    }
+    drop(rows);
+    let mut found = Vec::with_capacity(wanted.len());
+    for (rowid, association_is) in wanted {
+        let read = detail.query_row([rowid], |row| {
+            Ok(SubmissionRow {
+                association_is,
+                scv: row.get(0).unwrap_or_default(),
+                clinical_significance: row.get(1).unwrap_or_default(),
+                reported_phenotype: row.get(2).unwrap_or_default(),
+                submitted_phenotype: row.get(3).unwrap_or_default(),
+                review_status: row.get(4).unwrap_or_default(),
+                last_evaluated: row.get(5).unwrap_or_default(),
+                origin_counts: row.get(6).unwrap_or_default(),
+                somatic_clinical_impact: row.get(7).unwrap_or_default(),
+                oncogenicity: row.get(8).unwrap_or_default(),
+            })
+        });
+        match read {
+            Ok(submission) => found.push(submission),
+            Err(rusqlite::Error::QueryReturnedNoRows) => {}
+            Err(error) => return Err(format!("Read ClinVar submission: {error}")),
+        }
+    }
+    Ok(found)
+}
+
 fn clinvar_submission_kind(classification: &str) -> Option<&'static str> {
     let value = classification.trim().to_ascii_lowercase();
     if value.is_empty()
@@ -2856,24 +3006,29 @@ where
         .flatten()
         .is_some_and(|sex| sex.trim().to_ascii_lowercase().starts_with("male"));
 
+    // The profile joined to ClinVar's variant summary only. Submissions are read afterwards, for the few
+    // variants the person actually carries (see `submission_candidates`): joining them here made every one of
+    // the ~700k matched variants pay for a read of ClinVar's 4 GB submission table.
     let mut statement = conn
         .prepare(
             "SELECT g.rsid, g.allele1, g.allele2,
                     c.variation_id, c.gene_symbol, c.reference_allele_vcf,
                     c.alternate_allele_vcf, c.clinical_significance,
-                    s.scv, s.clinical_significance, s.reported_phenotype_info,
-                    s.submitted_phenotype_info, s.review_status, s.date_last_evaluated,
-                    s.origin_counts, s.somatic_clinical_impact, s.oncogenicity,
                     g.chromosome
              FROM genotypes AS g
              LEFT JOIN clinvar.clinvar_reference AS c
                ON c.rsid = g.rsid AND c.assembly = ?2
-             LEFT JOIN clinvar_submissions.clinvar_submissions AS s
-               ON s.variation_id = c.variation_id
              WHERE g.sample_id = ?1
              ORDER BY g.rsid",
         )
         .map_err(|error| format!("Prepare local ClinVar full-genome scan: {error}"))?;
+    let mut submission_kinds = conn
+        .prepare(SUBMISSION_KINDS_SQL)
+        .map_err(|error| format!("Prepare ClinVar submission lookup: {error}"))?;
+    let mut submission_detail = conn
+        .prepare(SUBMISSION_DETAIL_SQL)
+        .map_err(|error| format!("Prepare ClinVar submission detail lookup: {error}"))?;
+    let mut carried_variants: Vec<CarriedVariant> = Vec::new();
     let scan_started = Instant::now();
     notify_report_progress(
         on_progress,
@@ -2916,8 +3071,8 @@ where
                         status: "Checking profile variants against local ClinVar condition records",
                         current: genotypes_completed,
                         total: genotypes_scanned,
-                        matches: matched_variants.len() as u64,
-                        matches_label: "exact allele matches found",
+                        matches: carried_variants.len() as u64,
+                        matches_label: "carried variants found so far",
                         report_started,
                         phase_started: scan_started,
                     },
@@ -2941,8 +3096,8 @@ where
                     status: "Checking profile variants against local ClinVar condition records",
                     current: genotypes_completed,
                     total: genotypes_scanned,
-                    matches: matched_variants.len() as u64,
-                    matches_label: "exact allele matches found",
+                    matches: carried_variants.len() as u64,
+                    matches_label: "carried variants found so far",
                     report_started,
                     phase_started: scan_started,
                 },
@@ -2953,41 +3108,19 @@ where
         if variation_id.is_empty() {
             continue;
         }
-        let scv: String = row.get(8).unwrap_or_default();
-        if scv.is_empty() {
-            continue;
-        }
         let allele1: String = row.get(1).unwrap_or_default();
         let allele2: String = row.get(2).unwrap_or_default();
         let gene: String = row.get(4).unwrap_or_default();
         let reference: String = row.get(5).unwrap_or_default();
         let alternate: String = row.get(6).unwrap_or_default();
         let aggregate_classification: String = row.get(7).unwrap_or_default();
-        let clinical_significance: String = row.get(9).unwrap_or_default();
-        let reported_phenotype: String = row.get(10).unwrap_or_default();
-        let submitted_phenotype: String = row.get(11).unwrap_or_default();
-        let review_status: String = row.get(12).unwrap_or_default();
-        let last_evaluated: String = row.get(13).unwrap_or_default();
-        let origin_counts: String = row.get(14).unwrap_or_default();
-        let somatic_clinical_impact: String = row.get(15).unwrap_or_default();
-        let oncogenicity: String = row.get(16).unwrap_or_default();
 
-        let Some(association_is) = clinvar_submission_kind(&clinical_significance) else {
-            continue;
-        };
+        // Every test below depends only on the profile call and ClinVar's variant row, so a variant the person
+        // does not carry is dropped here, before any submission is read. (The tests are independent of each
+        // other and all must pass, so their order cannot change which rows survive.)
         if variant_summary_is_benign_consensus(&aggregate_classification) {
             continue;
         }
-        if !review_status_has_criteria(&review_status) {
-            continue;
-        }
-        if origin_counts.to_ascii_lowercase().contains("somatic")
-            || clinvar_field_is_present(&somatic_clinical_impact)
-            || clinvar_field_is_present(&oncogenicity)
-        {
-            continue;
-        }
-
         // ClinVar's variant summary alleles are reference-oriented already; only
         // the imported sample calls need conversion when the source is reverse-strand.
         let Some(reference_base) = orient_dna_base(&reference, false) else {
@@ -3010,7 +3143,7 @@ where
         // Haploid loci (male X/Y, mitochondrial) legitimately repeat one letter. The chromosome is
         // read only for two-copy calls, so most rows never pay for it.
         let haploid = || {
-            let chromosome: String = row.get(17).unwrap_or_default();
+            let chromosome: String = row.get(8).unwrap_or_default();
             let chromosome = chromosome.trim().to_ascii_uppercase();
             let chromosome = chromosome.trim_start_matches("CHR");
             matches!(chromosome, "MT" | "M" | "25")
@@ -3027,53 +3160,118 @@ where
             Err(Rejection::MalformedRow | Rejection::NotCarried) => continue,
         };
 
-        let condition = if clinvar_field_is_present(&submitted_phenotype) {
-            submitted_phenotype
-        } else {
-            reported_phenotype
-        };
-        if !clinvar_field_is_present(&condition) || variation_id.is_empty() || scv.is_empty() {
-            continue;
-        }
-        let unique_key = format!("{rsid}|{variation_id}|{scv}|{condition}");
-        if !seen.insert(unique_key) {
-            continue;
-        }
-        matched_variants.insert(rsid.clone());
-        discovery.association_count += 1;
-        matches.push(GenomeWideClinVarAssociation {
-            association_is: association_is.to_string(),
-            association_scope: "variant".to_string(),
-            condition: condition.trim().to_string(),
-            rsid: rsid.clone(),
-            gene_symbol: (!gene.trim().is_empty()).then_some(gene),
-            variation_id: variation_id.clone(),
-            scv_accession: scv.clone(),
-            clinical_significance,
-            variant_summary_clinical_significance: aggregate_classification.clone(),
-            review_status,
-            last_evaluated: (!last_evaluated.trim().is_empty()).then_some(last_evaluated),
-            allele_match: "matched".to_string(),
-            origin_status: if origin_counts.to_ascii_lowercase().contains("germline") {
-                "Germline observation reported".to_string()
-            } else {
-                "Origin not specified".to_string()
-            },
-            variant_summary_conflict: aggregate_classification
-                .to_ascii_lowercase()
-                .contains("conflict"),
-            source_url: format!(
-                "https://www.ncbi.nlm.nih.gov/clinvar/?term={scv}"
-            ),
-            alt_allele_copies: assessment.copies,
-            plausibility: assessment.plausibility.as_str().to_string(),
+        carried_variants.push(CarriedVariant {
+            rsid,
+            variation_id,
+            gene,
+            aggregate_classification,
+            copies: assessment.copies,
+            plausibility: assessment.plausibility.as_str(),
             allele_frequency: assessment.allele_frequency,
-            inheritance: Vec::new(),
-            relevance: RELEVANCE_UNCLEAR.to_string(),
         });
     }
-
     log_phase(sample_id, "clinvar_join_scan", scan_started.elapsed());
+
+    // Second pass: the submissions of the variants the person carries, read in variation order (so the 4 GB table
+    // is walked forward instead of at random) and then applied in the order the scan found the variants, with each
+    // variation's submissions in index order: the sequence the former three-table join produced.
+    let lookup_started = Instant::now();
+    let variation_ids: BTreeSet<&str> = carried_variants.iter().map(|item| item.variation_id.as_str()).collect();
+    let lookup_total = variation_ids.len() as u64;
+    let mut submissions_by_variation: HashMap<String, Vec<SubmissionRow>> = HashMap::new();
+    let mut last_lookup_progress = lookup_started;
+    for (index, variation_id) in variation_ids.into_iter().enumerate() {
+        let found = submission_candidates(&mut submission_kinds, &mut submission_detail, variation_id)?;
+        if !found.is_empty() {
+            submissions_by_variation.insert(variation_id.to_string(), found);
+        }
+        let looked_up = index as u64 + 1;
+        let now = Instant::now();
+        if now.duration_since(last_lookup_progress).as_millis() >= 400 {
+            notify_report_progress(
+                on_progress,
+                ReportProgressUpdate {
+                    sample_id,
+                    phase: "clinvar",
+                    status: "Reading ClinVar condition records for the variants you carry",
+                    current: looked_up,
+                    total: lookup_total,
+                    matches: matched_variants.len() as u64,
+                    matches_label: "exact allele matches found",
+                    report_started,
+                    phase_started: lookup_started,
+                },
+            );
+            last_lookup_progress = now;
+        }
+    }
+    log_phase(sample_id, "clinvar_submission_lookups", lookup_started.elapsed());
+
+    for carried in &carried_variants {
+        let Some(submissions) = submissions_by_variation.get(&carried.variation_id) else {
+            continue;
+        };
+        for submission in submissions {
+            if submission.scv.is_empty() {
+                continue;
+            }
+            if !review_status_has_criteria(&submission.review_status) {
+                continue;
+            }
+            if submission.origin_counts.to_ascii_lowercase().contains("somatic")
+                || clinvar_field_is_present(&submission.somatic_clinical_impact)
+                || clinvar_field_is_present(&submission.oncogenicity)
+            {
+                continue;
+            }
+
+            let condition = if clinvar_field_is_present(&submission.submitted_phenotype) {
+                submission.submitted_phenotype.clone()
+            } else {
+                submission.reported_phenotype.clone()
+            };
+            if !clinvar_field_is_present(&condition) || carried.variation_id.is_empty() || submission.scv.is_empty() {
+                continue;
+            }
+            let unique_key = format!("{}|{}|{}|{condition}", carried.rsid, carried.variation_id, submission.scv);
+            if !seen.insert(unique_key) {
+                continue;
+            }
+            matched_variants.insert(carried.rsid.clone());
+            discovery.association_count += 1;
+            matches.push(GenomeWideClinVarAssociation {
+                association_is: submission.association_is.to_string(),
+                association_scope: "variant".to_string(),
+                condition: condition.trim().to_string(),
+                rsid: carried.rsid.clone(),
+                gene_symbol: (!carried.gene.trim().is_empty()).then(|| carried.gene.clone()),
+                variation_id: carried.variation_id.clone(),
+                scv_accession: submission.scv.clone(),
+                clinical_significance: submission.clinical_significance.clone(),
+                variant_summary_clinical_significance: carried.aggregate_classification.clone(),
+                review_status: submission.review_status.clone(),
+                last_evaluated: (!submission.last_evaluated.trim().is_empty())
+                    .then(|| submission.last_evaluated.clone()),
+                allele_match: "matched".to_string(),
+                origin_status: if submission.origin_counts.to_ascii_lowercase().contains("germline") {
+                    "Germline observation reported".to_string()
+                } else {
+                    "Origin not specified".to_string()
+                },
+                variant_summary_conflict: carried
+                    .aggregate_classification
+                    .to_ascii_lowercase()
+                    .contains("conflict"),
+                source_url: format!("https://www.ncbi.nlm.nih.gov/clinvar/?term={}", submission.scv),
+                alt_allele_copies: carried.copies,
+                plausibility: carried.plausibility.to_string(),
+                allele_frequency: carried.allele_frequency,
+                inheritance: Vec::new(),
+                relevance: RELEVANCE_UNCLEAR.to_string(),
+            });
+        }
+    }
+
     timed(sample_id, "gene_inheritance", || {
         apply_gene_inheritance_and_relevance(conn, &mut matches, |_| hemizygous_x);
     });

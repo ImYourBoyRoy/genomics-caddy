@@ -41,7 +41,7 @@
 </script>
 
 <div class="startup-setting">
-  <label class="startup-setting-label" for="startup-profile-select">Open at start</label>
+  <label class="startup-setting-label visually-hidden" for="startup-profile-select">Open at start</label>
   <select id="startup-profile-select" class="startup-setting-select" {value} onchange={onChange}>
     <option value={ASK_EACH_TIME}>Ask me each time</option>
     {#each samples as sample (sample.id)}

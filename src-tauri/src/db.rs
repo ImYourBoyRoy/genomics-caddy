@@ -192,14 +192,16 @@ pub fn connect_sample(data_dir: &Path, sample_id: i64) -> Result<Connection> {
 }
 
 fn maybe_backfill_variant_locus(conn: &Connection, sample_id: i64) -> Result<()> {
-    let locus_count: i64 = conn
+    // Only "is there at least one row" matters. `variant_locus` has no index on `sample_id`, so a count walks the
+    // whole table (hundreds of thousands of rows) on every profile connection; EXISTS stops at the first row.
+    let has_locus_rows: bool = conn
         .query_row(
-            "SELECT COUNT(*) FROM variant_locus WHERE sample_id = ?",
+            "SELECT EXISTS(SELECT 1 FROM variant_locus WHERE sample_id = ? LIMIT 1)",
             params![sample_id],
             |row| row.get(0),
         )
-        .unwrap_or(0);
-    if locus_count > 0 {
+        .unwrap_or(false);
+    if has_locus_rows {
         return Ok(());
     }
     let genotype_count: i64 = conn
@@ -511,17 +513,18 @@ fn migrate_reference_catalogs_to_sidecars(conn: &Connection, data_dir: &Path) ->
             continue;
         }
 
-        // Only split if reference still has rows for at least one table.
+        // Only split if reference still has rows for at least one table. A row test, not a count: this runs on
+        // every connection while a catalog sidecar is not downloaded yet, and a count scans the whole table.
         let mut has_rows = false;
         for (src, _) in *tables {
-            let n: i64 = conn
+            let any_row: bool = conn
                 .query_row(
-                    &format!("SELECT COUNT(*) FROM reference.{src}"),
+                    &format!("SELECT EXISTS(SELECT 1 FROM reference.{src} LIMIT 1)"),
                     [],
                     |r| r.get(0),
                 )
-                .unwrap_or(0);
-            if n > 0 {
+                .unwrap_or(false);
+            if any_row {
                 has_rows = true;
                 break;
             }

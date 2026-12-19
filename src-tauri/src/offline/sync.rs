@@ -78,6 +78,13 @@ pub(super) fn resource_operation_mutex() -> &'static AsyncMutex<()> {
     LOCK.get_or_init(|| AsyncMutex::new(()))
 }
 
+/// True while a reference download, import, deletion or purge holds the resource lock. A try-lock: it never
+/// waits and never blocks the caller, so a report can say "reference data is still being prepared" instead
+/// of looking stuck.
+pub fn reference_work_in_progress() -> bool {
+    resource_operation_mutex().try_lock().is_err()
+}
+
 /// Sync phases are download (1) then import (2). There is no separate finalize step.
 const SYNC_TOTAL_STEPS: u8 = 2;
 

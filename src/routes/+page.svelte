@@ -880,10 +880,11 @@ function selectTab(tab: string) {
     importOverlayDismissed = true;
   }
 
-  async function warmReport(sampleId: number) {
+  async function warmReport(sampleId: number, forceRefresh = false) {
     const generation = ++reportRequestGeneration;
     await runWarmReport({
       sampleId,
+      forceRefresh,
       onState: (patch) => {
         if (generation !== reportRequestGeneration) return;
         if (patch.isGeneratingReport !== undefined) isGeneratingReport = patch.isGeneratingReport;

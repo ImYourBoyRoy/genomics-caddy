@@ -122,8 +122,20 @@ export async function queryRegion(
   return invoke<DbSnpRecord[]>("query_region", { sampleId, chromosome, start, end });
 }
 
-export async function generateReport(sampleId: number, templateJson: string): Promise<ReportPayload> {
-  const wireReport = await invoke<NormalizedReport>("generate_report", { sampleId, templateJson });
+/**
+ * Opens the report saved for this profile when nothing it reads has changed, otherwise builds a new one.
+ * `forceRefresh` skips the saved report and always rebuilds it (Refresh current report).
+ */
+export async function generateReport(
+  sampleId: number,
+  templateJson: string,
+  forceRefresh = false
+): Promise<ReportPayload> {
+  const wireReport = await invoke<NormalizedReport>("generate_report", {
+    sampleId,
+    templateJson,
+    forceRefresh,
+  });
   const raw = normalizeReportStatuses(wireReport);
   const report = denormalizeReport(raw);
   return { report, raw };

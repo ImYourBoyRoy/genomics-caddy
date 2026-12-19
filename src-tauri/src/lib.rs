@@ -90,6 +90,8 @@ pub mod pack_update;
 pub mod parser;
 pub mod paths;
 pub mod report;
+pub mod report_cache;
+pub mod report_timing;
 pub mod source_capability;
 pub mod vcf;
 #[cfg(test)]
@@ -99,7 +101,6 @@ mod service_ops;
 mod stream_control;
 
 use db::{DbSnpRecord, SampleInfo};
-use report::GeneratedReport;
 use sha2::{Digest, Sha256};
 use std::collections::HashSet;
 use std::io::{Read, Write};
@@ -1131,63 +1132,212 @@ async fn prefetch_sequencing_frequencies(
     );
 }
 
+/// How long a report waits for the public gnomAD release listing. The release only labels cached population
+/// frequencies; when the listing is slow or unreachable the stored release is used, exactly as when offline.
+const GNOMAD_RELEASE_CHECK_BUDGET: std::time::Duration = std::time::Duration::from_secs(8);
+
+/// A count-free progress line for the loading card (no genotype values, only a fixed sentence).
+fn report_status(sample_id: i64, phase: &str, status: &str, done: bool) -> report::ReportProgress {
+    report::ReportProgress {
+        sample_id,
+        phase: phase.to_string(),
+        status: status.to_string(),
+        current: u64::from(done),
+        total: u64::from(done),
+        matches: 0,
+        matches_label: String::new(),
+        elapsed_ms: 0,
+        phase_elapsed_ms: 0,
+    }
+}
+
+/// Build the report for a profile, or open the one saved the last time when nothing it reads has changed
+/// (`report_cache`: the key covers the profile's data, the marker packs, every reference database, the
+/// liftover chain, the gnomAD release and the app build). `force_refresh` always rebuilds and saves again.
+/// Per-phase durations go to the app log as `[REPORT_TIMING]` lines.
 #[tauri::command]
 async fn generate_report(
     app: AppHandle,
     sample_id: i64,
     template_json: String,
-) -> Result<GeneratedReport, String> {
+    force_refresh: Option<bool>,
+) -> Result<serde_json::Value, String> {
+    let force_refresh = force_refresh.unwrap_or(false);
+    let mut clock = report_timing::PhaseClock::new(sample_id);
     app_log::log(
         "CMD_GENERATE_REPORT",
-        &format!("Invoked for sample_id = {}", sample_id),
+        &format!("Invoked for sample_id = {sample_id} (force refresh: {force_refresh})"),
     );
     let res = config::validate_template_json(&template_json);
     if let Err(e) = &res {
         app_log::log("CMD_GENERATE_REPORT", &format!("Validation failed: {}", e));
         return Err(e.clone());
     }
+    clock.mark("validate_template");
     let data_dir = get_data_dir(&app);
     let db_path = get_db_path(&app);
     drop(load_required_liftover_engine(&data_dir, &db_path)?);
-    app.emit(
-        "report-progress",
-        report::ReportProgress {
-            sample_id,
-            phase: "preparing".to_string(),
-            status: "Preparing local report resources".to_string(),
-            current: 0,
-            total: 0,
-            matches: 0,
-            matches_label: String::new(),
-            elapsed_ms: 0,
-            phase_elapsed_ms: 0,
-        },
-    )
-    .ok();
+    clock.mark("liftover_gate");
+
+    // A saved report is served only when its key equals the key of the inputs read right now. Any doubt,
+    // including an error while reading those inputs, rebuilds and saves again.
+    let mut known_profile_data: Option<String> = None;
+    if !force_refresh {
+        app.emit("report-progress", report_status(sample_id, "preparing", "Looking for your saved report", false))
+            .ok();
+        let lookup_dir = data_dir.clone();
+        let lookup_db = db_path.clone();
+        let lookup_template = template_json.clone();
+        let checked = tauri::async_runtime::spawn_blocking(move || {
+            let inputs = report_cache::gather_key_inputs(&lookup_dir, &lookup_db, sample_id, &lookup_template, None)?;
+            let key = inputs.key();
+            let lookup = report_cache::lookup(&lookup_dir, sample_id, &key);
+            Ok::<_, String>((inputs.profile_data, lookup))
+        })
+        .await;
+        clock.mark("saved_report_check");
+        match checked {
+            Ok(Ok((_, report_cache::CacheLookup::Hit(saved)))) => {
+                app.emit("report-progress", report_status(sample_id, "finalizing", "Opened your saved report", true))
+                    .ok();
+                app_log::log("CMD_GENERATE_REPORT", "Opened the saved report (nothing it reads has changed).");
+                clock.finish();
+                return Ok(saved);
+            }
+            Ok(Ok((profile_data, report_cache::CacheLookup::Miss(miss)))) => {
+                known_profile_data = Some(profile_data);
+                app_log::log(
+                    "CMD_GENERATE_REPORT",
+                    &format!("Saved report not used ({}); building a new one.", miss.label()),
+                );
+            }
+            Ok(Err(reason)) => app_log::log(
+                "CMD_GENERATE_REPORT",
+                &format!("Saved report not used (inputs could not be verified: {reason}); building a new one."),
+            ),
+            Err(error) => app_log::log(
+                "CMD_GENERATE_REPORT",
+                &format!("Saved report not used (check did not finish: {error}); building a new one."),
+            ),
+        }
+    }
+
+    app.emit("report-progress", report_status(sample_id, "preparing", "Preparing local report resources", false))
+        .ok();
+    if offline::reference_work_in_progress() {
+        app_log::log(
+            "CMD_GENERATE_REPORT",
+            "Reference databases are downloading or indexing; this report can take longer until they finish.",
+        );
+        app.emit(
+            "report-progress",
+            report_status(
+                sample_id,
+                "preparing",
+                "Reference databases are still downloading or indexing, so this report can take longer",
+                false,
+            ),
+        )
+        .ok();
+    }
     // Resolve an auto-managed gnomAD release before the synchronous report
     // worker reads its cache, so report metadata cannot lag behind the
-    // release selected by the runtime lookup paths. Failure is best-effort:
-    // the local report remains available when the public listing is offline.
-    let _ = research::gnomad::load_effective_gnomad_config(&db_path, &data_dir).await;
+    // release selected by the runtime lookup paths. Best effort and bounded:
+    // when the public listing is offline or slow the report keeps the stored
+    // release and the local report stays available.
+    app.emit(
+        "report-progress",
+        report_status(sample_id, "preparing", "Checking which gnomAD release to use (skipped when offline)", false),
+    )
+    .ok();
+    if tokio::time::timeout(
+        GNOMAD_RELEASE_CHECK_BUDGET,
+        research::gnomad::load_effective_gnomad_config(&db_path, &data_dir),
+    )
+    .await
+    .is_err()
+    {
+        app_log::log(
+            "CMD_GENERATE_REPORT",
+            &format!(
+                "The gnomAD release check took longer than {} s; using the stored release.",
+                GNOMAD_RELEASE_CHECK_BUDGET.as_secs()
+            ),
+        );
+    }
+    clock.mark("gnomad_release_check");
     prefetch_sequencing_frequencies(&app, &data_dir, &db_path, sample_id).await;
+    clock.mark("frequency_prefetch");
+
+    // The key the new report will be saved under: read after the steps above, because they can change the
+    // gnomAD release and its frequency cache, which the report reads.
+    let key_dir = data_dir.clone();
+    let key_db = db_path.clone();
+    let key_template = template_json.clone();
+    let save_key = match tauri::async_runtime::spawn_blocking(move || {
+        report_cache::gather_key_inputs(&key_dir, &key_db, sample_id, &key_template, known_profile_data)
+            .map(|inputs| inputs.key())
+    })
+    .await
+    {
+        Ok(Ok(key)) => Some(key),
+        Ok(Err(reason)) => {
+            app_log::log(
+                "CMD_GENERATE_REPORT",
+                &format!("This report will not be saved (inputs could not be verified: {reason})."),
+            );
+            None
+        }
+        Err(error) => {
+            app_log::log(
+                "CMD_GENERATE_REPORT",
+                &format!("This report will not be saved (key check did not finish: {error})."),
+            );
+            None
+        }
+    };
+    clock.mark("cache_key");
+
     let progress_app = app.clone();
     let pack_data_dir = data_dir.clone();
     let result = tauri::async_runtime::spawn_blocking(move || {
+        let opened = std::time::Instant::now();
         let conn = db::connect_sample(&data_dir, sample_id).map_err(|e| e.to_string())?;
+        report_timing::log_phase(sample_id, "open_profile_database", opened.elapsed());
         let template: report::ReportTemplate = serde_json::from_str(&template_json)
             .map_err(|e| format!("Failed to parse report template JSON: {}", e))?;
         let mut report = report::generate_report_with_progress(&conn, sample_id, &template, |progress| {
             progress_app.emit("report-progress", progress).ok();
         })?;
         report.pack_bundle = Some(pack_bundle::pack_bundle_info(Some(&pack_data_dir)));
-        Ok(report)
+        let serializing = std::time::Instant::now();
+        let value = serde_json::to_value(&report).map_err(|e| format!("Could not prepare the report: {e}"))?;
+        drop(report);
+        report_timing::log_phase(sample_id, "serialize_report", serializing.elapsed());
+        if let Some(key) = save_key {
+            let saving = std::time::Instant::now();
+            match report_cache::store(&pack_data_dir, sample_id, &key, &value) {
+                Ok(bytes) => app_log::log(
+                    "CMD_GENERATE_REPORT",
+                    &format!("Saved the report for faster opening ({} KiB).", bytes / 1024),
+                ),
+                Err(reason) => app_log::log(
+                    "CMD_GENERATE_REPORT",
+                    &format!("The report was not saved: {reason}"),
+                ),
+            }
+            report_timing::log_phase(sample_id, "save_report", saving.elapsed());
+        }
+        Ok::<serde_json::Value, String>(value)
     })
     .await
     .map_err(|e| format!("Report worker failed: {e}"))?;
+    clock.mark("report_worker");
     match &result {
         Ok(_) => app_log::log("CMD_GENERATE_REPORT", "Report generated successfully."),
         Err(e) => app_log::log("CMD_GENERATE_REPORT", &format!("ERROR: {}", e)),
     }
+    clock.finish();
     result
 }
 
@@ -1195,6 +1345,11 @@ async fn generate_report(
 async fn delete_sample(app: AppHandle, sample_id: i64) -> Result<(), String> {
     let db_path = get_db_path(&app);
     let data_dir = get_data_dir(&app);
+    // The saved report is derived from this profile's genotype data: remove it first, so it is gone even if the
+    // profile folder cannot be removed afterwards.
+    if let Err(error) = report_cache::delete(&data_dir, sample_id) {
+        app_log::log("CMD_DELETE_SAMPLE", &error);
+    }
     let remote_vector_store_configured = db_runtime::with_connection(db_path.clone(), |conn| {
         config::load_qdrant_config(conn).map(|settings| !settings.url.trim().is_empty())
     })

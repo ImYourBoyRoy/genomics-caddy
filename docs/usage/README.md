@@ -191,6 +191,15 @@ when available. Unmapped positions stay explicit.
 | **Clinical** | Sources, claim boundaries, technical coverage |
 | **Compare** | Simple and Clinical side by side |
 
+Opening a profile you have opened before is fast: the app keeps the last report it
+built for that profile and shows it as "Opened your saved report". It builds a new
+one when your DNA data, the marker packs, a reference database, the genome map or
+the app version changed, and **Refresh current report** (right-click menu) always
+rebuilds it. A saved report that is damaged is ignored and rebuilt. While
+reference databases are downloading or indexing, a new report can take longer; the
+loading card says so. Where the time went is in the app log as
+`[REPORT_TIMING]` lines (one per step, no DNA values).
+
 Use Simple first. Filters can hide benign/uncalled markers; they do not turn
 unknown coverage into a clean bill of health. Cancer and PGx sections that
 require clinical confirmation suppress fake-precise risk percentages.
@@ -494,9 +503,11 @@ configured data root):
 
 - `user_genome.db` — profile registry and app settings
 - `samples/<id>/genome.db` — that profile’s genotypes, chat, and research
+- `samples/<id>/report_cache.json` — the last report built for that profile (derived
+  from its DNA, so as private as the database; safe to delete, it is rebuilt)
 
 Prefer full-disk encryption for at-rest protection. Deleting a profile in the
-UI removes its `samples/<id>/` folder.
+UI removes its `samples/<id>/` folder, including the saved report.
 
 ## Related
 

@@ -208,6 +208,25 @@ SQLite sidecars, and curated marker-pack source data.
   some in non-minimal form), decoys and benign controls into a public genome and runs the
   production importers, scan and gene screen. Last result: 59/59 found, 0 false positives,
   scan 5 s. Public data only.
+- Saved report (`report_cache.rs`): `generate_report` keeps the last report of each profile in
+  `<data dir>/samples/<id>/report_cache.json` so opening it again is instant ("Opened your saved report"). It is
+  derived from private genotype data: it stays in the data directory beside the profile database, never in the
+  repository, never exported, removed by `delete_sample` (`report_cache::delete`, before the DB delete) and by
+  erase-all (it sits under `samples/`, covered by a `library.rs` test). A stale report must never be served: the
+  key is a SHA-256 over every input the report reads (profile genotype/sequencing/structural/import content hash,
+  registry sex label, template hash, pack bundle, app version and executable identity, size+mtime of each
+  reference sidecar and its non-empty `-wal`, the registry rows written by imports/downloads, legacy fallback table
+  counts, the liftover chain, gnomAD release and its cached frequency table). When the report starts reading a new
+  input (a table, a sidecar, a setting), add it to `ReportKeyInputs` in the same change and extend the "any single
+  input changes the key" test. Do not key on `-shm` or on registry probe columns (`checked_*`, `update_available`),
+  which change on every read or update check. Any read error, bad checksum, other format, oversized entry
+  (256 MiB) or key difference is a miss: rebuild and overwrite, never fail the report. The Refresh path passes
+  `forceRefresh` and always rebuilds. The liftover gate still runs before the cache lookup.
+- Report timing: `generate_report` and `report.rs` write `[REPORT_TIMING] sample=<id> phase=<name> ms=<n>` lines to
+  the app log (`report_timing.rs`; phase names are `[a-z0-9_]+`, never genotype values or names). Add a phase
+  line around any new slow step. `COUNT(*)` on reference or per-sample tables is banned in the report and connect
+  paths (they scan tens of millions of rows); test presence with `EXISTS(... LIMIT 1)`. The gnomAD release check
+  in `generate_report` is bounded (8 s) and falls back to the stored release.
 - Sequencing frequency check: after the ClinVar scan the report can only use gnomAD data that is already
   cached. `generate_report` (`lib.rs`, `prefetch_sequencing_frequencies`) first calls
   `research::gnomad::prefetch_variant_frequencies` for the ClinVar-matched, GRCh38 hits (cap 250,

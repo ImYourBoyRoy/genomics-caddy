@@ -37,6 +37,7 @@ pub use sync::{
     OfflineIndexedSummary, OfflineRemoteCheckStatus, OfflineRuntimeArtifactStatus,
     OfflineSyncResult, OfflineUpdateCheck,
     build_tier2_for_sample, cancel_offline_import, check_offline_updates,
-    liftover_chain_path, reset_offline_import_cancel, sync_all_missing, sync_offline_tier,
+    liftover_chain_path, reference_work_in_progress, reset_offline_import_cancel, sync_all_missing,
+    sync_offline_tier,
     sync_single_asset,
 };

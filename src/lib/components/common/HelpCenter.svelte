@@ -151,7 +151,7 @@
 </section>
 
 <style>
-  .help-center { display: grid; gap: 1rem; max-width: 1100px; margin: 0 auto; padding: 0.2rem 0 1.5rem; color: var(--text-primary); }
+  .help-center { display: grid; gap: 1rem; padding: 0.2rem 0 1.5rem; color: var(--text-primary); }
   .help-center-header { padding: 1rem 1.15rem; border: 1px solid var(--border-color); border-radius: 0.85rem; background: var(--surface-raised); }
   .help-center-kicker, .help-card-kicker { color: var(--accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
   .help-center-header h2 { margin: 0.25rem 0 0; font-size: 1.45rem; line-height: 1.2; }

@@ -60,9 +60,7 @@
 
 <style>
   .legal-page {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 2rem 1.25rem 3rem;
+    padding: 2rem 0 3rem;
     color: var(--text-primary);
   }
 

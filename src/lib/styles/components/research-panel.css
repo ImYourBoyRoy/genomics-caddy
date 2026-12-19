@@ -11,7 +11,6 @@
   flex-direction: column;
   gap: var(--research-gap);
   min-width: 0;
-  max-width: 1400px;
 }
 
 .research-hero {

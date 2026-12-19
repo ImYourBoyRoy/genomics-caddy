@@ -113,7 +113,7 @@
 </div>
 
 <style>
-  .diary-page { display: flex; flex-direction: column; gap: 1rem; max-width: 1500px; margin: 0 auto; padding-bottom: 2rem; }
+  .diary-page { display: flex; flex-direction: column; gap: 1rem; padding-bottom: 2rem; }
   .diary-hero, .diary-context, .diary-editor-heading, .diary-empty { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
   .diary-hero { padding: 0.25rem 0 0.5rem; }
   .diary-kicker, .diary-section-kicker { color: var(--accent); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }

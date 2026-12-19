@@ -222,11 +222,40 @@ describe('what stays separate', () => {
 });
 
 describe('examples', () => {
-  it('drops an example that only repeats the words of another and caps the list at six', () => {
-    expect(distinctExamples(['Avocado', 'Asparagus, citrus, and avocado'])).toEqual(['Asparagus, citrus, and avocado']);
+  const FIBER_SENTENCES = [
+    'Fiber-rich foods, adequate protein, and minimally processed carbohydrates',
+    'Fiber-rich vegetables, beans, lentils, oats, and whole grains',
+    'Fiber-forward foods and minimally processed meals',
+    'Oats, beans, vegetables, and other high-fiber foods',
+  ];
+
+  it('prefers the shorter phrasing and drops examples that repeat about half of a kept one', () => {
+    expect(distinctExamples(FIBER_SENTENCES)).toEqual([
+      'Fiber-forward foods and minimally processed meals',
+      'Oats, beans, vegetables, and other high-fiber foods',
+    ]);
+    // A word contained in a shorter example is covered by it.
+    expect(distinctExamples(['Asparagus, citrus, and avocado', 'Avocado'])).toEqual(['Avocado']);
     expect(distinctExamples(['Oats', 'oats', 'Barley'])).toEqual(['Oats', 'Barley']);
-    const many = Array.from({ length: 9 }, (_, index) => `Food number ${index} zeta${index}`);
-    expect(distinctExamples(many)).toHaveLength(THEME_MAX_EXAMPLES);
+  });
+
+  it('does not treat "-rich" or "high-" as shared meaning', () => {
+    expect(distinctExamples(['Calcium-rich foods', 'Fiber-rich foods', 'High-protein meals'])).toHaveLength(3);
+  });
+
+  it('caps the list at three and keeps the input order', () => {
+    expect(THEME_MAX_EXAMPLES).toBe(3);
+    // Shortest first picks Apple, Dates and Cherry; the result keeps the input order.
+    expect(distinctExamples(['Elderberry', 'Cherry', 'Banana', 'Apple', 'Dates'])).toEqual(['Cherry', 'Apple', 'Dates']);
+  });
+
+  it('shows two chips for a fiber theme built from four near-duplicate sentences and keeps all four names', () => {
+    const items = FIBER_SENTENCES.map((name) => item(name, FOUR));
+    const themes = buildFoodThemes(items, []);
+    expect(themes).toHaveLength(1);
+    expect(themes[0].examples).toHaveLength(2);
+    expect([...themes[0].merged_names].sort()).toEqual([...FIBER_SENTENCES].sort());
+    expectInvariants(items, themes);
   });
 
   it('shortens a long authored sentence for the example and keeps the full text in merged_names', () => {

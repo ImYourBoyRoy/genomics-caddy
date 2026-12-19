@@ -118,6 +118,15 @@ SQLite sidecars, and curated marker-pack source data.
   control or a separate "Updates & data" panel; source URLs, versions and sizes stay inside Details.
   Sidebar type comes from `design-tokens.css` (nothing a person reads under 14px except short
   uppercase labels); `sidebarSurfaces.styles.test.ts` pins the surfaces, the accordion and the type rules.
+- The plain description of each reference database (what it is, what it adds to the report, what is
+  lost without it, who publishes it) and the one-sentence state explanations live only in
+  `src/lib/components/sidebar/referenceDatabaseInfo.ts`. The Details rows show them behind a per-row
+  "About" disclosure (closed by default; the first line stays name plus state chip) together with quiet
+  facts from the offline status (records, size, last updated, version, source address), and Settings >
+  Data & updates > Storage reads the same one-line description. Add an entry there when a database or
+  downloadable asset is added (`referenceDatabaseInfo.test.ts` checks every id, a grade-8 reading level,
+  no jargon and no result, cure or dose claims). Do not invent a "used for N findings" figure; the report
+  has no per-database count.
 - `src/lib/marker-packs/` is the curated source of marker packs and support
   resources. Never remove a marker pack for cleanup or synchronization work.
 - Keep every curated pack synchronized with its mirror under

@@ -162,7 +162,7 @@ local and remote status; only Automatic mode downloads, and only for files you
 have not deleted. Incomplete checks retry with increasing delays. Installed
 data shows instantly at launch from local files; the slower remote check runs
 beside it and never locks the Download buttons. **Settings → Data & updates →
-Storage** shows free disk space, the space missing databases still need, and a
+Storage** (which also says in one line what each database is) shows free disk space, the space missing databases still need, and a
 **Clean up partial downloads** button that asks first and never touches a
 download in progress. When a complete check finds newer installed sources, the workspace
 shows the available update count and the report offers a review banner;

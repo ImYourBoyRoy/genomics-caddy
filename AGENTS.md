@@ -716,6 +716,22 @@ domains that give one piece of advice share a curated group (`ACTIVITY_CONCEPT_G
 in a group has its own summary, and examples are never clipped (only merged_names has the full list).
 Theme copy is presentation only: never change scoring, evidence levels or gates there, and add a concept
 only with plain, hedged wording (no dosage or diagnosis).
+Every food concept has a plain food guide in `foodGuide.ts` (`FOOD_GUIDE`, `getFoodGuide(conceptId, polarity)`; limit
+concepts are keyed `limit:<id>` because `dairy-and-lactose` is both a lean-in and a go-easy idea). A guide holds
+everyday foods in at most 4 groups of at most 8 (plant, animal and budget options, leafy greens naming spinach, kale,
+romaine, arugula and collard greens), one-line meanings for every technical word the concept copy uses, a plain reason,
+`helps_with` areas and `watch_out` cautions (vitamin K and blood thinners, nut and seed allergy, grapefruit, iron,
+alcohol, diabetes medicine). It is general nutrition, never a DNA result: no dose, no cure, prevention or treatment
+claim. Add a food concept only with a guide; `foodGuide.test.ts` fails on a missing guide, an empty group, a term not
+used or a technical word without a term, a long sentence, or a claim or dose. A themed food card gets `guide`,
+`helps_with` and group-line `examples` ("Leafy greens: spinach, kale, ..."); the authored sentences stay in
+`merged_names`. A fallback food theme (no curated concept) has no guide.
+`specificity` rule (presentation only, evidence tiers untouched): a food theme is `specific` only when its concept
+lists `definingGenes` in `recommendationThemeRules.ts` (a single-topic, well-studied finding: lactose, caffeine,
+alcohol, iron, folate and B12, omega-3, calcium and vitamin D, uric acid) AND the theme's cleaned basis genes include
+one of them; everything else, including fiber, protein, olive oil and nuts, sugary drinks, refined carbs and every
+fallback theme, is `general`. Verify any gene you add against the marker packs and the recommendation rules first.
+`cleanGeneSymbols` also drops chromosome bands such as 1P36, 21Q22 and 2Q14.
 
 Every export classifies markers with `exportTiers.ts` (notable, quiet,
 not_evaluated, no_data) and gives full detail only to notable findings;

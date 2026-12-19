@@ -21,11 +21,25 @@ Two different curated concepts are never merged, and an item that no concept nam
 concept theme, so a theme never says more than the items it merges.
 Activity items group by authored domain and kind; domains whose markers overlap by 0.6 merge.
 
+Food guide (presentation only, never changes tiers or evidence): a food theme built from a curated
+concept carries `guide` (foodGuide.ts: everyday foods, word meanings, cautions) and `helps_with` (a copy
+of the guide's general-nutrition benefit areas). Its `examples` become up to three food-group lines such
+as "Leafy greens: spinach, kale, romaine lettuce, arugula" instead of the authored sentences, which stay
+in `merged_names`. A fallback food theme (no curated concept) has no guide and keeps its sentences.
+
+Specificity rule (food themes): 'specific' only when the theme's concept lists `definingGenes` (a
+single-topic, well-studied finding: lactose, caffeine, alcohol, iron, folate and B12, omega-3, calcium
+and vitamin D, uric acid) AND the theme's cleaned basis genes include at least one of them; otherwise
+'general'. Broad habits (fiber, protein, olive oil and nuts, sugary drinks, refined carbs) and every
+fallback theme are 'general'. Supplement and activity themes are not classified.
+
 Invariant: every input recommendation_id appears in exactly one theme's merged_recommendation_ids,
 and a theme's genes, markers, link ids and topics are the union of its members'.
 */
 
 import type { RecommendationItem } from './actionabilityEngine';
+import type { FoodGuideEntry } from './foodGuide.types';
+import { getFoodGuide } from './foodGuide';
 import type { RecommendationTheme, RecommendationThemePolarity } from './recommendationThemes.types';
 import {
   ACTIVITY_AREA_LABELS,
@@ -51,6 +65,8 @@ import {
 export const THEME_MARKER_OVERLAP = 0.6;
 /** Most examples a theme lists. */
 export const THEME_MAX_EXAMPLES = 3;
+/** Foods named on each food-group example line; the full list stays in the theme's guide. */
+export const GUIDE_EXAMPLE_FOODS_PER_LINE = 4;
 
 const EVIDENCE_RANKS: Record<string, number> = {
   'Higher evidence': 4,
@@ -264,10 +280,14 @@ export function distinctExamples(names: readonly string[], limit = THEME_MAX_EXA
 
 const GENE_JUNK_WORDS = new Set(['and', 'or', 'the', 'of', 'with', 'none', 'unknown', 'n/a', 'na', 'nan', 'null']);
 
+/** A chromosome band such as 1P36, 21Q22, 2Q14, XQ28 or 1P363 (from "1p36.3"): a place on a chromosome, not a gene. */
+const CHROMOSOME_BAND = /^(?:\d{1,2}|X|Y)[PQ]\d+(?:-(?:[PQ]\d+|\d+))*$/;
+
 /**
  * Gene symbols from marker gene fields, which can hold "(LINC02940, ZBTB40)", "A/B", "-" or "n/a".
  * Splits on commas, slashes, semicolons and spaces, strips brackets, keeps gene-like tokens only
- * (letters, digits and hyphens, 2+ characters, at least one letter), upper-cases, dedupes and sorts.
+ * (letters, digits and hyphens, 2+ characters, at least one letter), drops chromosome bands such as
+ * 1P36, 21Q22 or 2Q14 (a place on a chromosome, not a gene), upper-cases, dedupes and sorts.
  */
 export function cleanGeneSymbols(values: Iterable<string>): string[] {
   const genes = new Set<string>();
@@ -276,10 +296,37 @@ export function cleanGeneSymbols(values: Iterable<string>): string[] {
       const token = piece.replace(/[()[\]{}<>"'.:]/g, '').replace(/^-+|-+$/g, '').toUpperCase();
       if (token.length < 2 || GENE_JUNK_WORDS.has(token.toLowerCase())) continue;
       if (!/^[A-Z0-9][A-Z0-9-]*$/.test(token) || !/[A-Z]/.test(token)) continue;
+      if (CHROMOSOME_BAND.test(token)) continue;
       genes.add(token);
     }
   }
   return [...genes].sort(compareText);
+}
+
+/**
+ * 'specific' only when the concept names defining genes (a single-topic, well-studied finding) and the
+ * theme's basis genes include at least one of them; otherwise 'general'. Gene comparison ignores case.
+ */
+export function themeSpecificity(
+  concept: Pick<ThemeConcept, 'definingGenes'> | null | undefined,
+  basisGenes: readonly string[],
+): 'specific' | 'general' {
+  const defining = concept?.definingGenes;
+  if (!defining?.length) return 'general';
+  const present = new Set(basisGenes.map((gene) => gene.trim().toUpperCase()));
+  return defining.some((gene) => present.has(gene.trim().toUpperCase())) ? 'specific' : 'general';
+}
+
+/** Up to three food-group lines, such as "Leafy greens: spinach, kale, romaine lettuce, arugula". */
+export function guideExampleLines(
+  guide: FoodGuideEntry,
+  maxLines = THEME_MAX_EXAMPLES,
+  foodsPerLine = GUIDE_EXAMPLE_FOODS_PER_LINE,
+): string[] {
+  return guide.food_groups
+    .filter((group) => group.foods.length > 0)
+    .slice(0, maxLines)
+    .map((group) => `${group.label}: ${group.foods.slice(0, foodsPerLine).join(', ')}`);
 }
 
 function slugify(text: string): string {
@@ -363,6 +410,25 @@ function sortThemes(themes: RecommendationTheme[]): RecommendationTheme[] {
     || compareText(left.theme_id, right.theme_id));
 }
 
+/**
+ * Attaches the plain food guide, its benefit areas and the specificity to a food theme built from a
+ * curated concept. With a guide the examples become food-group lines; the original sentences stay in
+ * merged_names. Without a guide the theme keeps its sentence examples.
+ */
+function withFoodGuide(theme: RecommendationTheme, concept: ThemeConcept): RecommendationTheme {
+  const specificity = themeSpecificity(concept, theme.basis_genes);
+  const guide = getFoodGuide(concept.id, theme.polarity);
+  if (!guide) return { ...theme, specificity };
+  const lines = guideExampleLines(guide);
+  return {
+    ...theme,
+    examples: lines.length > 0 ? lines : theme.examples,
+    specificity,
+    guide,
+    helps_with: [...guide.helps_with],
+  };
+}
+
 function buildConceptThemes(items: readonly RecommendationItem[], context: AssembleContext): RecommendationTheme[] {
   const ordered = [...items].sort(compareItems);
   const byConcept = new Map<string, RecommendationItem[]>();
@@ -437,25 +503,27 @@ function buildConceptThemes(items: readonly RecommendationItem[], context: Assem
     const members = cluster.items.slice().sort(compareItems);
     const concept = context.concepts.find((candidate) => candidate.id === cluster.conceptId);
     if (concept) {
-      themes.push(assembleCommon(members, {
+      const theme = assembleCommon(members, {
         theme_id: `${context.category}:${POLARITY_PREFIX[context.polarity]}${concept.id}`,
         category: context.category,
         polarity: context.polarity,
         headline: concept.headline,
         summary: concept.summary,
-      }, new Map()));
+      }, new Map());
+      themes.push(context.category === 'food' ? withFoodGuide(theme, concept) : theme);
       continue;
     }
     const copy = FALLBACK_COPY[context.fallbackKey];
     const lead = shortExample(members[0].name);
     const extra = new Set(members.map((member) => member.recommendation_id)).size - 1;
-    themes.push(assembleCommon(members, {
+    const fallback = assembleCommon(members, {
       theme_id: `${context.category}:${POLARITY_PREFIX[context.polarity]}${slugify(members[0].name)}`,
       category: context.category,
       polarity: context.polarity,
       headline: `${copy.headline}: ${lead}${extra > 0 ? ` and ${extra} related ${extra === 1 ? 'idea' : 'ideas'}` : ''}`,
       summary: copy.summary.replace('{lead}', leadPhrase(lead, context.fallbackKey)),
-    }, new Map()));
+    }, new Map());
+    themes.push(context.category === 'food' ? { ...fallback, specificity: 'general' } : fallback);
   }
   return uniqueThemeIds(sortThemes(themes));
 }

@@ -2,14 +2,18 @@
 import { describe, expect, it } from 'vitest';
 import guidance from '../marker-packs/actionability_guidance.json';
 import type { RecommendationItem } from './actionabilityEngine';
+import { FOOD_GUIDE, getFoodGuide } from './foodGuide';
+import { FOOD_DO_CONCEPTS, FOOD_LIMIT_CONCEPTS } from './recommendationThemeRules';
 import {
   buildActivityThemes,
   buildFoodThemes,
   buildSupplementThemes,
   cleanGeneSymbols,
   distinctExamples,
+  guideExampleLines,
   markerJaccard,
   THEME_MAX_EXAMPLES,
+  themeSpecificity,
   themesWithPolarity,
 } from './recommendationThemes';
 import type { RecommendationTheme } from './recommendationThemes.types';
@@ -123,7 +127,13 @@ describe('food themes on the measured shape', () => {
         'food:oats-beans-vegetables-and-other-high-fiber-foods',
       ],
     });
+    // The authored sentences stay in merged_names; the examples are concrete food-group lines.
     expect(fiber?.examples).toEqual([
+      'Leafy greens: spinach, kale, romaine lettuce, arugula',
+      'Green and other vegetables: asparagus, broccoli, green beans, Brussels sprouts',
+      'Beans and lentils (legumes): black beans, chickpeas, lentils, kidney beans',
+    ]);
+    expect(fiber?.merged_names).toEqual([
       'Fiber-forward foods and minimally processed meals',
       'Oats, beans, vegetables, and other high-fiber foods',
     ]);
@@ -255,11 +265,11 @@ describe('examples', () => {
     expect(distinctExamples(['Elderberry', 'Cherry', 'Banana', 'Apple', 'Dates'])).toEqual(['Cherry', 'Apple', 'Dates']);
   });
 
-  it('shows two chips for a fiber theme built from four near-duplicate sentences and keeps all four names', () => {
+  it('shows three food-group lines for a fiber theme built from four near-duplicate sentences and keeps all four names', () => {
     const items = FIBER_SENTENCES.map((name) => item(name, FOUR));
     const themes = buildFoodThemes(items, []);
     expect(themes).toHaveLength(1);
-    expect(themes[0].examples).toHaveLength(2);
+    expect(themes[0].examples).toHaveLength(3);
     expect([...themes[0].merged_names].sort()).toEqual([...FIBER_SENTENCES].sort());
     expectInvariants(items, themes);
   });
@@ -405,6 +415,190 @@ describe('activity themes', () => {
   });
 });
 
+describe('food guide on food themes', () => {
+  const favor = [
+    item('Fiber-forward foods and minimally processed meals', FOUR),
+    item('Olive oil, nuts, and seeds', ['rs-f1', 'rs-f2']),
+    item('Tart cherry juice', ['rs-t1']),
+  ];
+  const avoid = [
+    item('Sugar-sweetened beverages', FOUR),
+    item('Cow\'s milk', ['rs-m1']),
+  ];
+  const themes = buildFoodThemes(favor, avoid);
+  const byId = (id: string) => themes.find((theme) => theme.theme_id === id) as RecommendationTheme;
+
+  it('attaches the concept guide, its benefit areas and food-group examples', () => {
+    const fiber = byId('food:fiber-and-whole-foods');
+    expect(fiber.guide).toBe(getFoodGuide('fiber-and-whole-foods'));
+    expect(fiber.helps_with).toEqual(fiber.guide?.helps_with);
+    expect(fiber.helps_with).toEqual(expect.arrayContaining(['blood-sugar', 'weight']));
+    expect(fiber.helps_with).not.toBe(fiber.guide?.helps_with);
+    const fats = byId('food:healthy-fats');
+    expect(fats.examples).toEqual([
+      'Oils and avocado: extra-virgin olive oil, avocado, avocado oil, canola oil',
+      'Nuts: walnuts, almonds, pistachios, peanuts',
+      'Seeds: chia seeds, ground flax seeds, hemp seeds, pumpkin seeds',
+    ]);
+    expect(fats.merged_names).toEqual(['Olive oil, nuts, and seeds']);
+    expectInvariants([...favor, ...avoid], themes);
+  });
+
+  it('uses the go-easy guide for a limit theme and the lean-in guide for a do theme of the same concept', () => {
+    const sugar = byId('food:limit-refined-carbs-and-sugar');
+    expect(sugar.guide?.concept_id).toBe('refined-carbs-and-sugar');
+    expect(sugar.examples[0]).toBe('Sweet drinks: soda, sweet tea, fruit juice, energy drinks');
+    expect(sugar.guide?.easy_start).toMatch(/water/);
+    const milkLimit = byId('food:limit-dairy-and-lactose');
+    expect(milkLimit.guide).toBe(getFoodGuide('dairy-and-lactose', 'limit'));
+    const milkDo = buildFoodThemes([item('Lactose-free alternatives', ['rs-d1'])], [])[0];
+    expect(milkDo.guide).toBe(getFoodGuide('dairy-and-lactose', 'do'));
+    expect(milkDo.guide).not.toBe(milkLimit.guide);
+  });
+
+  it('gives a fallback theme no guide, keeps its sentence and marks it general', () => {
+    const cherry = themes.find((theme) => theme.merged_names.includes('Tart cherry juice')) as RecommendationTheme;
+    expect(cherry.guide).toBeUndefined();
+    expect(cherry.helps_with).toBeUndefined();
+    expect(cherry.specificity).toBe('general');
+    expect(cherry.examples).toEqual(['Tart cherry juice']);
+  });
+
+  it('leaves supplement and activity themes without a guide or a specificity', () => {
+    const supplements = buildSupplementThemes([item('Magnesium', FOUR, { category: 'supplement' })], []);
+    const activity = buildActivityThemes([item('Build slowly', ['link:g1'], { category: 'activity', kind: 'build', basis_topic_ids: ['cardiovascular'] })]);
+    for (const theme of [...supplements, ...activity]) {
+      expect(theme.guide).toBeUndefined();
+      expect(theme.helps_with).toBeUndefined();
+      expect(theme.specificity).toBeUndefined();
+    }
+  });
+
+  it('writes every guided example as "Food group: foods", never a sentence, and keeps the full provenance', () => {
+    const themed = buildFoodThemes(
+      FOOD_DO_CONCEPTS.map((concept, index) => item(`${concept.headline}`, [`rs-do-${index}`])),
+      FOOD_LIMIT_CONCEPTS.map((concept, index) => item(`${concept.headline}`, [`rs-limit-${index}`])),
+    );
+    for (const theme of themed.filter((entry) => entry.guide)) {
+      expect(theme.examples.length).toBeGreaterThan(0);
+      expect(theme.examples.length).toBeLessThanOrEqual(THEME_MAX_EXAMPLES);
+      theme.examples.forEach((line) => expect(line).toMatch(/^[^:]{3,40}: [^:]+$/));
+      expect(theme.examples).toEqual(guideExampleLines(theme.guide as NonNullable<RecommendationTheme['guide']>));
+      // Nothing is dropped: the authored sentence is still on the theme.
+      expect(theme.merged_names.length).toBeGreaterThan(0);
+      expect(theme.merged_recommendation_ids.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('lists the first three groups with at most four foods each', () => {
+    const guide = FOOD_GUIDE['fiber-and-whole-foods'];
+    const lines = guideExampleLines(guide);
+    expect(lines).toHaveLength(3);
+    expect(lines[0]).toBe('Leafy greens: spinach, kale, romaine lettuce, arugula');
+    expect(guideExampleLines(guide, 1, 2)).toEqual(['Leafy greens: spinach, kale']);
+  });
+
+  const guidedNames = (field: 'dietary_favor' | 'dietary_avoid') =>
+    [...new Set((guidance as { rules: Array<{ dietary_favor?: string[]; dietary_avoid?: string[] }> }).rules.flatMap((rule) => rule[field] ?? []))].sort();
+
+  it('gives every shipped food recommendation a guide, except the single-food ideas that stay as written', () => {
+    // These name one food and join a concept only when their markers overlap one, so alone they keep a sentence.
+    const SINGLE_FOOD_IDEAS = new Set([
+      'Asparagus, citrus, and avocado',
+      'Avocado',
+      'Beetroot or beet juice',
+      'Pomegranates',
+      'Green or black tea with meals',
+      'Tart cherry juice',
+    ]);
+    const unguided: string[] = [];
+    guidedNames('dietary_favor').forEach((name, index) => {
+      const [theme] = buildFoodThemes([item(name, [`rs-solo-${index}`])], []);
+      if (!theme.guide) unguided.push(name);
+    });
+    guidedNames('dietary_avoid').forEach((name, index) => {
+      const [theme] = buildFoodThemes([], [item(name, [`rs-solo-${index}`])]);
+      if (!theme.guide) unguided.push(name);
+    });
+    expect(unguided.sort()).toEqual([...SINGLE_FOOD_IDEAS].sort());
+  });
+});
+
+describe('specificity', () => {
+  function themeFor(name: string, genes: string[], polarity: 'do' | 'limit' = 'do'): RecommendationTheme {
+    const entry = item(name, FOUR, { basis_genes: genes });
+    const [theme] = polarity === 'do' ? buildFoodThemes([entry], []) : buildFoodThemes([], [entry]);
+    return theme;
+  }
+
+  it('is specific only for a single-topic concept with one of its defining genes', () => {
+    expect(themeFor('Lactose-free alternatives', ['MCM6/LCT']).specificity).toBe('specific');
+    expect(themeFor('Cow\'s milk', ['LCT'], 'limit').specificity).toBe('specific');
+    expect(themeFor('Caffeine after noon', ['CYP1A2'], 'limit').specificity).toBe('specific');
+    expect(themeFor('Alcohol', ['ALDH2'], 'limit').specificity).toBe('specific');
+    expect(themeFor('Alcohol-free options', ['ADH1B']).specificity).toBe('specific');
+    expect(themeFor('Iron-rich foods, if they fit your diet', ['HFE']).specificity).toBe('specific');
+    expect(themeFor('Folate-rich foods (leafy greens, beans, eggs)', ['MTHFR']).specificity).toBe('specific');
+    expect(themeFor('Fish, eggs, dairy, or other B12-rich foods', ['CUBN', 'GENE1']).specificity).toBe('specific');
+    expect(themeFor('Low-mercury fish that fits your diet', ['FADS2']).specificity).toBe('specific');
+    expect(themeFor('Vitamin-D-fortified milk or non-dairy alternatives', ['VDR']).specificity).toBe('specific');
+    expect(themeFor('High-purine foods (organ meats, shellfish)', ['SLC2A9'], 'limit').specificity).toBe('specific');
+    expect(themeFor('Iron-fortified cereals', ['HFE'], 'limit').specificity).toBe('specific');
+  });
+
+  it('is general for the same concept when no defining gene is present', () => {
+    expect(themeFor('Lactose-free alternatives', ['GENE1']).specificity).toBe('general');
+    expect(themeFor('Excessive caffeine', ['COMT'], 'limit').specificity).toBe('general');
+    expect(themeFor('Frequent alcohol use', ['PNPLA3', 'GCKR'], 'limit').specificity).toBe('general');
+    // Calcium advice that only came from an iron gene is not a calcium or vitamin D finding.
+    expect(themeFor('Calcium-rich foods', ['HFE']).specificity).toBe('general');
+    expect(themeFor('Calcium-rich foods', ['LRP5', 'WNT16']).specificity).toBe('general');
+  });
+
+  it('keeps broad habits general even when a strong gene is on the theme', () => {
+    for (const [name, polarity] of [
+      ['Fiber-forward foods and minimally processed meals', 'do'],
+      ['Protein with meals', 'do'],
+      ['Olive oil, nuts, and seeds', 'do'],
+      ['Sugar-sweetened beverages', 'limit'],
+      ['Highly refined carbohydrate-heavy meals', 'limit'],
+      ['Saturated fats (butter, coconut oil)', 'limit'],
+      ['Red meat', 'limit'],
+    ] as const) {
+      expect(themeFor(name, ['CYP1A2', 'HFE', 'LCT', 'MTHFR', 'ALDH2'], polarity).specificity, name).toBe('general');
+    }
+  });
+
+  it('classifies every food theme and ignores gene case', () => {
+    expect(themeFor('Lactose-free alternatives', ['lct']).specificity).toBe('specific');
+    expect(themeSpecificity({ definingGenes: ['LCT'] }, ['lct'])).toBe('specific');
+    expect(themeSpecificity({ definingGenes: ['LCT'] }, [])).toBe('general');
+    expect(themeSpecificity({ definingGenes: [] }, ['LCT'])).toBe('general');
+    expect(themeSpecificity({}, ['LCT'])).toBe('general');
+    expect(themeSpecificity(null, ['LCT'])).toBe('general');
+  });
+
+  it('lists only defining genes that the shipped recommendation rules actually use', () => {
+    const ruleGenes = new Set((guidance as { rules: Array<{ genes: string[] }> }).rules.flatMap((rule) => rule.genes));
+    const concepts = [...FOOD_DO_CONCEPTS, ...FOOD_LIMIT_CONCEPTS].filter((concept) => concept.definingGenes);
+    expect(concepts.length).toBeGreaterThanOrEqual(8);
+    for (const concept of concepts) {
+      for (const gene of concept.definingGenes ?? []) expect(ruleGenes.has(gene), `${concept.id}: ${gene}`).toBe(true);
+    }
+  });
+
+  it('never changes the evidence level, markers or genes of a theme', () => {
+    const entry = item('Caffeine after noon', FOUR, { basis_genes: ['CYP1A2'], evidence_level: 'Limited evidence' });
+    const [theme] = buildFoodThemes([], [entry]);
+    expect(theme).toMatchObject({
+      evidence_level: 'Limited evidence',
+      basis_marker_ids: FOUR,
+      basis_genes: ['CYP1A2'],
+      needs_clinician: false,
+    });
+  });
+});
+
 describe('gene symbols', () => {
   const junk = ['(LINC02940,', 'ZBTB40)', '-', '—', 'n/a', 'None', 'Unknown', 'abca1', 'HLA-DRB1', 'AGT', '(LINC02940, ZBTB40)', '7', 'A'];
   const expected = ['ABCA1', 'AGT', 'HLA-DRB1', 'LINC02940', 'ZBTB40'];
@@ -415,6 +609,15 @@ describe('gene symbols', () => {
       'ABCA1', 'GENE1', 'GENE2', 'GENE3', 'LINC02940', 'ZBTB40',
     ]);
     expect(cleanGeneSymbols(['', '-', '—', 'N/A'])).toEqual([]);
+  });
+
+  it('rejects chromosome bands such as 1P36, 21Q22 and 2Q14', () => {
+    expect(cleanGeneSymbols(['1P36', '21Q22', '2Q14', 'XQ28', 'YP11', '1p36.3', '12q24.31', '6p21.3-p22.1', 'TP53'])).toEqual(['TP53']);
+    expect(cleanGeneSymbols(['(2Q14, ABCA1)', '1P36/MTHFR'])).toEqual(['ABCA1', 'MTHFR']);
+    // Real symbols that merely resemble a band stay.
+    expect(cleanGeneSymbols(['P2RY12', 'Q2', 'C1QA', 'PQBP1', 'HLA-DQB1'])).toEqual(['C1QA', 'HLA-DQB1', 'P2RY12', 'PQBP1', 'Q2']);
+    const themes = buildFoodThemes([item('Fiber-rich foods', FOUR, { basis_genes: ['1P36', '21Q22', 'GENE1'] })], []);
+    expect(themes[0].basis_genes).toEqual(['GENE1']);
   });
 
   it('applies to food, supplement and activity themes', () => {

@@ -1305,7 +1305,9 @@ where
 /// `on_progress(bytes_written, total_bytes, resumed_bytes)` is called at most every ~250 ms.
 /// `total_bytes` is 0 when the server did not send a size. `max_bytes` is an absolute ceiling
 /// (enforced while streaming, not only from Content-Length); pass 0 to disable. Errors are the
-/// plain-language `message` of the [`TransferError`].
+/// plain-language `message` of the [`TransferError`]. Only the engine tests use this wrapper; the
+/// scheduler calls [`download_to_path_with`] directly.
+#[cfg(test)]
 pub async fn download_to_path<F>(
     url: &str,
     dest: &Path,

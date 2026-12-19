@@ -561,7 +561,7 @@ fn elapsed_ms(started: Instant) -> u64 {
 fn log_phase(phase: &str, started: Instant, detail: &str) {
     crate::app_log::log(
         CHECK_LOG_TAG,
-        &format!("{phase} {}ms {detail}", elapsed_ms(started)).trim_end().to_string(),
+        format!("{phase} {}ms {detail}", elapsed_ms(started)).trim_end(),
     );
 }
 
@@ -987,10 +987,13 @@ pub(super) fn indexed_summary_from(inputs: &[AssetInput]) -> OfflineIndexedSumma
     }
 }
 
+/// One in-flight run: its id and the shared future every caller awaits.
+type FlightSlot<T> = (u64, Shared<BoxFuture<'static, T>>);
+
 /// Runs one future per key and lets every concurrent caller with the same key share that
 /// run's result instead of starting a second one.
 pub(super) struct SingleFlight<T: Clone + Send + Sync + 'static> {
-    slots: std::sync::Mutex<HashMap<PathBuf, (u64, Shared<BoxFuture<'static, T>>)>>,
+    slots: std::sync::Mutex<HashMap<PathBuf, FlightSlot<T>>>,
     next_id: AtomicU64,
 }
 
@@ -1454,7 +1457,7 @@ impl JobFailure {
 
 /// Result of one import attempt.
 enum ImportDisposition {
-    Imported(ImportOutcome),
+    Imported(Box<ImportOutcome>),
     /// Not run, on purpose (for example the variant index without a chain).
     Skipped(String),
 }
@@ -2214,7 +2217,7 @@ fn import_job_blocking(
         }
         let mut outcome = import_asset_outcome(conn, data_dir, db_path, id, sample_id, app.as_ref())?;
         outcome.registry = read_registry(conn, id.as_str());
-        Ok(ImportDisposition::Imported(outcome))
+        Ok(ImportDisposition::Imported(Box::new(outcome)))
     })
 }
 

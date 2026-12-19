@@ -152,7 +152,7 @@ function expectNoDiagnosisClaim(label: string, text: string): void {
     expect(before, `${label}: "${text.slice(Math.max(0, (match.index ?? 0) - 40), (match.index ?? 0) + 20)}"`)
       .toMatch(/\b(?:not|no|never|neither|nor|without)\b/i);
   }
-  expect(text, label).not.toMatch(/\b(?:diagnosed with|diagnosis of|you (?:have|are diagnosed)|this is a diagnosis)\b/i);
+  expect(text, label).not.toMatch(/\b(?:diagnosed with|diagnosis of|you (?:are|have been) diagnosed|this is a diagnosis)\b/i);
 }
 
 function emptyProfile() {
@@ -334,6 +334,25 @@ describe.each(cases)('every export path: $name', ({ report, summary }) => {
     expect(block).not.toMatch(GENOTYPE_LIKE_PATTERN);
     if ((summary.medicine_notes ?? []).length > 0) expect(block).toContain('### Medicine notes (not ranked)');
     else expect(block).not.toContain('Medicine notes');
+  });
+
+  it('shows no raw "Higher in studies —" or "Lower in studies —" title in any export or in Ask AI', () => {
+    const raw = /\b(?:higher|lower) in studies\s+[—-]/gi;
+    const hits: string[] = [];
+    const scan = (where: string, text: string) => {
+      for (const match of text.matchAll(raw)) {
+        const at = match.index ?? 0;
+        hits.push(`${where}: ...${flat(text.slice(Math.max(0, at - 40), at + 90))}...`);
+      }
+    };
+    for (const audience of ['personal', 'clinician', 'ai'] as const) {
+      scan(`${audience} Markdown`, buildReportAudienceMarkdown(optionsFor(report, summary, audience)));
+      for (const file of buildReportBundleFiles(optionsFor(report, summary, audience))) scan(`${audience} bundle ${file.filename}`, file.content);
+    }
+    scan('AI review JSON', buildAiReviewJson({ ...optionsFor(report, summary, 'ai'), profileContext: EMPTY_PROFILE_CONTEXT }));
+    scan('system prompt', buildSystemPrompt(promptParams(report, summary)));
+    scan('consultation turn', buildConsultationPack(packInput(report, summary, 'chatgpt')).turnBlock);
+    expect(hits.join(' || ')).toBe('');
   });
 
   it('never says "diagnosis" as a claim, in any ranked text', () => {

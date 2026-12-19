@@ -22,6 +22,7 @@ import {
   type ConditionEvidenceSummary,
 } from './conditionEvidence';
 import { getLaypersonTranslation, getSimpleFindingCopy } from './layperson';
+import { plainReviewHeadline } from './plainReviewCopy';
 import { formatProfileSexLabel } from './uiLabels';
 import {
   clinicalStateLabel,
@@ -189,6 +190,12 @@ function uncertaintyFor(marker: EvaluatedMarker): string {
   return '';
 }
 
+/** The reader headline: names the subject first, so a raw "Higher in studies — ..." lead-in never reaches a person. */
+function readerTitle(marker: EvaluatedMarker, simpleCopy: ReturnType<typeof getSimpleFindingCopy>): string {
+  return plainReviewHeadline({ plain_title: simpleCopy.plain_title, gene: marker.gene, direction_label: simpleCopy.direction_label })
+    || simpleCopy.plain_title;
+}
+
 function findingFor(
   section: string,
   marker: EvaluatedMarker,
@@ -203,7 +210,7 @@ function findingFor(
   const finding: ExportFinding = {
     referenceIds,
     section,
-    title: audience === 'personal' ? simpleCopy.plain_title : `${marker.gene} ${clean(marker.variant_name, marker.rsid)}`,
+    title: audience === 'personal' ? readerTitle(marker, simpleCopy) : `${marker.gene} ${clean(marker.variant_name, marker.rsid)}`,
     direction: notEvaluated ? 'Not evaluated' : simpleCopy.direction_label,
     plainMeaning: notEvaluated
       ? 'This assertion was not scored because the current evaluator does not have a matchable allele or assay-specific rule for it.'

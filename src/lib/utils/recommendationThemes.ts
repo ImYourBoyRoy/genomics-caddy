@@ -247,8 +247,9 @@ const POLARITY_PREFIX: Record<RecommendationThemePolarity, string> = { do: '', l
 
 const CLINICIAN_NAME_PATTERN = /\b(clinician|pharmacist|doctor|physician)\b/i;
 
-function itemNeedsClinician(item: RecommendationItem, kind?: string): boolean {
-  if (item.category === 'supplement') return true;
+function itemNeedsClinician(item: RecommendationItem, category: string, kind?: string): boolean {
+  // Every supplement idea says to check with a clinician or pharmacist first.
+  if (category === 'supplement') return true;
   if (kind === 'verify') return true;
   return /clinical testing/i.test(item.when_relevant ?? '') || CLINICIAN_NAME_PATTERN.test(item.name);
 }
@@ -291,7 +292,7 @@ function assembleCommon(
     merged_recommendation_ids: mergedIds,
     merged_names: mergedNames,
     conflicts: sortedUnique(members.flatMap((item) => item.conflicts ?? [])),
-    needs_clinician: members.some((item) => itemNeedsClinician(item, kinds.get(item.recommendation_id))),
+    needs_clinician: members.some((item) => itemNeedsClinician(item, base.category, kinds.get(item.recommendation_id))),
   };
 }
 

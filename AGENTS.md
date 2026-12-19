@@ -546,6 +546,12 @@ SQLite sidecars, and curated marker-pack source data.
   user-supplied context, labs, clinical history, and appropriate care.
 - Research-found drafts may target only the protected `research_found` pack;
   curated packs are not valid draft-merge targets.
+- Grouped recommendations (`RecommendationTheme`, contract in `src/lib/utils/recommendationThemes.types.ts`) render through
+  `RecommendationThemeCard.svelte` and `RecommendationThemeGroupList.svelte` (plain props, no store access, styles in
+  `recommendation-themes.css`, token-only). A card shows the DNA basis once (markers, at most three genes then "+N", evidence)
+  and must keep every merged idea reachable behind "Show the N ideas behind this"; never hide `merged_names`, `conflicts` or
+  the `needs_clinician` note. Check layout at 640 px and 1865 px on the dev route `/__themes-preview` (synthetic fixtures in
+  `src/lib/dev/themePreviewFixtures.ts`).
 
 ## Research evidence registry
 

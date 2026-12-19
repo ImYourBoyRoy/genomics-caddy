@@ -5,6 +5,7 @@
 ### Changed
 
 - Food, supplement and activity advice is now grouped into a few themes instead of one card per idea. Ideas that came from the same finding (for example fiber, oats and whole grains, or alcohol and refined carbs) appear once, with a plain headline, a few examples and the DNA basis shown a single time. The Plan tab lists one row per theme, and the personal and AI reports list the themes with their merged ideas. The AI JSON still carries every original item next to the themes, so nothing is dropped.
+- Food, supplement and activity advice can now show as one clear card per idea instead of many near-identical cards. Each card leads with a plain headline ("Lean toward fiber-rich foods"), one sentence on why, a few examples and a single "Based on 4 markers" line with a "View DNA basis" button, so the same genes are not repeated on every card. "Show the N ideas behind this" lists every original suggestion, so nothing is hidden. The Plan tab can show these cards in place of long row lists.
 
 ### Fixed
 

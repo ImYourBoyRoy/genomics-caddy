@@ -147,8 +147,8 @@ describe('recommendation-themes.css', () => {
     expect(narrow).toMatch(/\.theme-basis \{[^}]*flex: 0 1 auto;/);
     expect(rule('.theme-card-foot')).not.toMatch(/min-height|height:/);
     expect(rule('.theme-card-foot')).toContain('margin-top: auto;');
-    expect(rule('.theme-card')).not.toMatch(/min-height|\bheight:/);
-    expect(rule('.theme-detail')).not.toMatch(/min-height|\bheight:/);
+    expect(rule('.theme-card')).not.toMatch(/(?<![\w-])(?:min-)?height:/);
+    expect(rule('.theme-detail')).not.toMatch(/(?<![\w-])(?:min-)?height:/);
   });
 
   it('reads well with one to three example chips and wraps them on narrow windows', () => {

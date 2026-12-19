@@ -67,6 +67,11 @@
   font-size: 0.74rem;
 }
 
+.ref-storage-copy .ref-storage-what {
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+}
+
 .ref-storage-actions {
   display: flex;
   flex-wrap: wrap;

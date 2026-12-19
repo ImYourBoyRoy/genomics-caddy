@@ -2,8 +2,10 @@
 /*
 Purpose: Pure state model for the sidebar's "Reference databases" section. One row per downloadable database
 (the same seven groups Settings > Storage and the backend maintenance commands use), each reduced to one plain state
-(Not downloaded / Downloading / Indexing / Ready / Update available / Needs attention ...), its size, a source and
-version line, live progress, a plain error, and which actions are allowed right now.
+(Not downloaded / Downloading / Indexing / Ready / Update available / Needs sorting / Problem ...), a plain sentence about
+that state with the next step, quiet facts (records, size, last updated, version, source), live progress, a plain error,
+and which actions are allowed right now. The plain "what it is / what it adds / without it" copy is not here: it lives in
+`referenceDatabaseInfo.ts`, the single source, and is attached to each row as `info`.
 Why pure: Sidebar.svelte owns the event listeners and the sync functions; everything a person reads here is derived in
 one place so each state, each lock reason and each number format can be unit-tested.
 Honesty rules (AGENTS.md): speed and time left come from `updateDownloadProgress` (resumed bytes excluded); an
@@ -25,6 +27,7 @@ import {
 import { REFERENCE_CATALOG_IDS } from '../../utils/primaryCatalogs';
 import { assetIndexedFlag, type AssetStage, type TransferErrorKind } from '../../utils/referenceInventoryReducer';
 import { failureMessage, isTransferErrorKind, KEEPS_WORKING, retryLine, STOPPED_TEXT } from '../../utils/transferErrorText';
+import { attentionChip, FALLBACK_INFO, referenceInfoFor, stateExplanation, type ReferenceDatabaseInfo } from './referenceDatabaseInfo';
 
 export interface ReferenceDatabaseDef {
   /** Backend database id (`delete_offline_database`). */
@@ -33,8 +36,6 @@ export interface ReferenceDatabaseDef {
   label: string;
   /** The technical name, kept as support. */
   technical: string;
-  /** One plain sentence: what it adds to the report. */
-  plain: string;
   /** Asset ids (files) that make up this database. */
   assets: readonly string[];
 }
@@ -44,49 +45,42 @@ export const REFERENCE_DATABASES: readonly ReferenceDatabaseDef[] = [
     id: 'clinvar',
     label: 'Disease-linked variants',
     technical: 'ClinVar',
-    plain: 'Helps match your DNA to spots that labs and doctors have linked to health conditions.',
     assets: ['clinvar_variant_summary'],
   },
   {
     id: 'clinvar_submissions',
     label: 'Condition details',
     technical: 'ClinVar submissions',
-    plain: 'Adds the notes behind each ClinVar result, so a condition match can be checked.',
     assets: ['clinvar_submission_summary'],
   },
   {
     id: 'gwas',
     label: 'Trait studies',
     technical: 'GWAS Catalog',
-    plain: 'Links common DNA spots to traits and conditions found in large studies.',
     assets: ['gwas_catalog'],
   },
   {
     id: 'clinpgx',
     label: 'Medicine and gene links',
     technical: 'PharmGKB',
-    plain: 'Shows how some genes may change the way your body handles certain medicines.',
     assets: ['pharmgkb_clinical_variants', 'pharmgkb_genes'],
   },
   {
     id: 'clingen',
     label: 'Gene proof ratings',
     technical: 'ClinGen',
-    plain: 'Rates how strong the proof is that a gene is linked to a condition.',
     assets: ['clingen_gene_validity'],
   },
   {
     id: 'mane',
     label: 'Gene map',
     technical: 'MANE Select',
-    plain: 'Picks the main version of each gene so names and positions line up.',
     assets: ['mane_select_summary'],
   },
   {
     id: 'dbsnp',
     label: 'Old and new variant IDs',
     technical: 'dbSNP',
-    plain: 'Matches older rsID numbers to current ones so a result is not missed.',
     assets: ['dbsnp_merged_json', 'dbsnp_withdrawn_json'],
   },
 ];
@@ -210,11 +204,18 @@ export interface RowAction {
   hint?: string;
 }
 
+/** One quiet fact shown inside a row's About disclosure. */
+export interface DatabaseFact {
+  label: string;
+  value: string;
+}
+
 export interface DatabaseRowView {
   id: string;
   label: string;
   technical: string;
-  plain: string;
+  /** What it is, what it adds to the report, what is lost without it, and who publishes it. */
+  info: ReferenceDatabaseInfo;
   state: DatabaseState;
   chip: string;
   tone: DatabaseTone;
@@ -224,10 +225,11 @@ export interface DatabaseRowView {
   /** Files with a newer remote version. */
   assetsToUpdate: string[];
   hasLocalData: boolean;
-  sizeText: string;
-  /** Source, version and last-updated, joined; empty when none is known. */
-  metaText: string;
-  /** One extra plain sentence about the state; empty when there is nothing to add. */
+  /** Quiet facts for the About disclosure: records, size, last updated, version. Only the ones that are known. */
+  facts: DatabaseFact[];
+  /** The address the file comes from, shown behind a "Source address" disclosure; null when not known. */
+  sourceUrl: string | null;
+  /** One plain sentence about the state with the next step; empty while live progress or a failure box says it. */
   note: string;
   /** Small secondary note while a remote update check runs; never a reason to disable a button. */
   checkingNote: string;
@@ -488,47 +490,50 @@ function progressFor(def: ReferenceDatabaseDef, state: DatabaseState, live: Read
   };
 }
 
-function sizeTextFor(state: DatabaseState, present: OfflineAssetStatus[], missing: Array<OfflineAssetStatus | undefined>, updating: OfflineAssetStatus[]): string {
-  const localBytes = present.reduce((sum, asset) => sum + Math.max(0, asset.local_bytes), 0);
-  if (present.length > 0 && localBytes > 0) {
-    const onDisk = `${formatTransferSize(localBytes)} on disk`;
-    if (state === 'update_available') {
-      const sizes = updating.map(remoteSize).filter((s): s is string => Boolean(s));
-      return sizes.length > 0 ? `${onDisk} · update about ${sizes.join(' + ')}` : onDisk;
-    }
-    return onDisk;
-  }
+/** "about 74 MB" for what still has to be downloaded; null when the size is not known yet (never invented). */
+function downloadSizeFor(missing: Array<OfflineAssetStatus | undefined>): string | null {
   const lengths = missing.map((asset) => asset?.remote_content_length ?? 0);
   if (lengths.length > 0 && lengths.every((n) => n > 0)) {
-    return `Download size: about ${formatTransferSize(lengths.reduce((a, b) => a + b, 0))}`;
+    return `about ${formatTransferSize(lengths.reduce((a, b) => a + b, 0))}`;
   }
   const labels = missing.map(remoteSize).filter((s): s is string => Boolean(s));
-  return labels.length > 0 ? `Download size: about ${labels.join(' + ')}` : 'Download size: not known yet';
+  return labels.length > 0 ? `about ${labels.join(' + ')}` : null;
 }
 
-function metaTextFor(first: OfflineAssetStatus | undefined, rows: number, options: DeriveOptions): string {
-  if (!first) return '';
-  const parts: string[] = [];
-  const host = sourceHost(first.source_url);
-  if (host) parts.push(`Source: ${host}`);
-  const version = (first.version_label ?? '').trim();
-  if (version && version.length <= 40) parts.push(`Version ${version}`);
-  const when = formatShortDate(first.indexed_at ?? first.synced_at ?? first.downloaded_at, options.locale, options.timeZone);
-  if (when) parts.push(`Updated ${when}`);
-  if (rows > 0) parts.push(`${rows.toLocaleString(options.locale ?? 'en-US')} records`);
-  return parts.join(' · ');
+interface FactsInput {
+  state: DatabaseState;
+  present: OfflineAssetStatus[];
+  missing: Array<OfflineAssetStatus | undefined>;
+  updating: OfflineAssetStatus[];
+  first: OfflineAssetStatus | undefined;
+  rows: number;
+  justInstalled: boolean;
+  options: DeriveOptions;
 }
 
-function noteFor(state: DatabaseState, hasError: boolean, partialCount: number, cancelled: boolean): string {
-  if (hasError) return '';
-  if (cancelled && (state === 'partial' || state === 'not_downloaded' || state === 'needs_attention')) return STOPPED_TEXT;
-  switch (state) {
-    case 'partial': return partialCount === 1 ? 'One file is still missing.' : 'Some files are still missing.';
-    case 'needs_attention': return 'The file is on this computer but is not sorted yet, so reports cannot use it.';
-    case 'update_available': return 'A newer version is available. The version you have keeps working.';
-    case 'checking': return 'Checking what is on this computer…';
-    default: return '';
+/** The quiet facts, in a fixed order. A fact that is not known is left out, never guessed. */
+function factsFor(input: FactsInput): DatabaseFact[] {
+  const { state, present, missing, updating, first, rows, justInstalled, options } = input;
+  if (state === 'checking') return [];
+  const facts: DatabaseFact[] = [];
+  if (rows > 0) facts.push({ label: 'Records', value: rows.toLocaleString(options.locale ?? 'en-US') });
+  const localBytes = present.reduce((sum, asset) => sum + Math.max(0, asset.local_bytes), 0);
+  if (justInstalled) {
+    facts.push({ label: 'Installed size', value: 'Shows up in a moment' });
+  } else if (present.length > 0 && localBytes > 0) {
+    const sizes = state === 'update_available' ? updating.map(remoteSize).filter((s): s is string => Boolean(s)) : [];
+    facts.push({
+      label: 'Installed size',
+      value: sizes.length > 0 ? `${formatTransferSize(localBytes)} (update about ${sizes.join(' + ')})` : formatTransferSize(localBytes),
+    });
+  } else {
+    facts.push({ label: 'Download size', value: downloadSizeFor(missing) ?? 'Not known yet' });
   }
+  const when = formatShortDate(first?.indexed_at ?? first?.synced_at ?? first?.downloaded_at, options.locale, options.timeZone);
+  if (when) facts.push({ label: 'Last updated', value: when });
+  const version = (first?.version_label ?? '').trim();
+  if (version && version.length <= 40) facts.push({ label: 'Version', value: version });
+  return facts;
 }
 
 export function rowActionsFor(
@@ -585,23 +590,33 @@ export function deriveDatabaseRow(input: DeriveInput): DatabaseRowView {
   const chip = STATE_CHIP[state];
   // A file that finished during this run is installed, but the saved inventory is refreshed only when the run ends.
   const justInstalled = state === 'ready' && def.assets.some((id) => live[id]?.finished && !assets[id]?.local_present);
+  const missing = missingAssets.length > 0 ? missingAssets : [];
+  const first = list.find(isPresent) ?? list[0];
+  // Every real id has copy (unit-tested); an unknown id shows a neutral line rather than breaking the sidebar.
+  const info = referenceInfoFor(def.id) ?? FALLBACK_INFO;
   return {
     id: def.id,
     label: def.label,
     technical: def.technical,
-    plain: def.plain,
+    info,
     state,
-    chip: chip.label,
+    chip: state === 'needs_attention' ? attentionChip(error !== null) : chip.label,
     tone: chip.tone,
     fileCount: def.assets.length,
     assetsToFetch,
     assetsToUpdate,
     hasLocalData,
-    sizeText: justInstalled
-      ? 'Just installed. Sizes show up in a moment.'
-      : list.every((a) => !a) ? '' : sizeTextFor(state, present, missingAssets.length > 0 ? missingAssets : [], assetsToUpdate.map((id) => assets[id]!)),
-    metaText: metaTextFor(list.find(isPresent) ?? list[0], rows, input),
-    note: noteFor(state, error !== null, missingAssets.length, cancelled),
+    facts: list.every((a) => !a)
+      ? []
+      : factsFor({ state, present, missing, updating: assetsToUpdate.map((id) => assets[id]!), first, rows, justInstalled, options: input }),
+    sourceUrl: first?.source_url?.trim().replace(/[?#].*$/, '') || null,
+    note: stateExplanation(state, {
+      hasError: error !== null,
+      missingCount: missingAssets.length,
+      cancelled,
+      downloadSize: downloadSizeFor(missing),
+      stoppedText: STOPPED_TEXT,
+    }),
     checkingNote: input.remoteChecking && !isBusyState(state) && state !== 'checking' ? 'Checking for updates…' : '',
     progress: progressFor(def, state, live, assets),
     error,

@@ -25,6 +25,7 @@
     type OfflineStorageReport,
   } from '../../api/offlineStorage';
   import type { OfflineAssetStatus, OfflineUpdateCheck } from '../../types/research';
+  import { referenceInfoFor } from '../sidebar/referenceDatabaseInfo';
   import { dialogStore } from '../../utils/dialogState.svelte';
   import '#lib/styles/components/reference-storage-panel.css';
 
@@ -83,7 +84,9 @@
       const rowCount = assets.reduce((total, asset) => total + asset.row_count, 0);
       const fileBytes = assets.reduce((total, asset) => total + (asset.local_present ? asset.local_bytes : 0), 0);
       const footprint = databaseFootprint(report, database.assets, fileBytes);
-      return { ...database, rowCount, fileBytes, footprint, hasFile: fileBytes > 0, hasData: rowCount > 0 };
+      // The one plain sentence on what this database is comes from the shared copy, never written here.
+      const what = referenceInfoFor(database.id)?.what ?? '';
+      return { ...database, what, rowCount, fileBytes, footprint, hasFile: fileBytes > 0, hasData: rowCount > 0 };
     }),
   );
 
@@ -186,6 +189,7 @@
       <li class="ref-storage-row">
         <div class="ref-storage-copy">
           <strong>{row.label}</strong>
+          {#if row.what}<span class="ref-storage-what">{row.what}</span>{/if}
           <span>
             {#if row.hasData}{row.rowCount.toLocaleString()} rows{:else}No indexed data{/if}
             {#if row.hasFile} · source file {formatBytes(row.fileBytes)}{/if}

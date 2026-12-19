@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { REFERENCE_DATABASE_INFO } from './referenceDatabaseInfo';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const sidebar = read('./Sidebar.svelte');
@@ -12,6 +13,10 @@ const databasesCss = read('../../styles/components/reference-databases.css');
 const stripCss = read('../../styles/components/catalog-status-strip.css');
 const sidebarCss = read('../../styles/components/sidebar.css');
 const dataStatusCss = read('../../styles/components/data-status-card.css');
+const aboutCss = read('../../styles/components/reference-database-about.css');
+const infoText = read('./referenceDatabaseInfo.ts');
+const modelText = read('./referenceDatabases.ts');
+const storagePanel = read('../settings/ReferenceStoragePanel.svelte');
 
 const COLOR_LITERAL = /(?:#[0-9a-f]{3,8}\b|rgba?\(|hsla?\()/i;
 
@@ -125,6 +130,57 @@ describe('sidebar reference databases presentation', () => {
     expect(databasesCss).toContain('overflow-wrap: anywhere;');
     expect(databasesCss).toContain('min-width: 0;');
     expect(databasesCss.split('\n').length).toBeLessThanOrEqual(500);
+  });
+});
+
+describe('reference database About disclosure', () => {
+  it('keeps each row compact: name and chip first, one About disclosure that is closed by default, after the actions', () => {
+    expect(row.match(/<details class="refdb-about"/g)).toHaveLength(1);
+    expect(row).not.toMatch(/<details class="refdb-about"[^>]*\bopen\b/);
+    expect(row.indexOf('class="refdb-head"')).toBeLessThan(row.indexOf('class="refdb-note"'));
+    expect(row.indexOf('class="refdb-actions"')).toBeLessThan(row.indexOf('<details class="refdb-about"'));
+    expect(row).toContain('<summary class="refdb-about-summary" aria-label={`About ${row.label}`}>About</summary>');
+    // The old always-visible purpose line and the size and source lines are gone from the row's first view.
+    for (const gone of ['refdb-plain', '{row.plain}', '{row.sizeText}', '{row.metaText}']) expect(row).not.toContain(gone);
+  });
+
+  it('shows what it is, what it adds, what is lost without it, the quiet facts and the source address inside it', () => {
+    for (const piece of ['row.info[key]', 'INFO_SENTENCE_LABELS', '{#each facts as fact', 'row.facts', 'row.info.sourceName', '<details class="refdb-source">', 'Source address', '{row.sourceUrl}']) {
+      expect(row, piece).toContain(piece);
+    }
+    // It never opens the address (a file download); it only shows it.
+    expect(row).not.toContain('openUrl');
+    expect(row).not.toMatch(/<a\s/);
+  });
+
+  it('keeps every existing action, the failure box and the live progress', () => {
+    for (const piece of ['mainActions', "aria-label={`${action.label} ${row.label}`}", '>Delete…</button>', 'role="alert"', '<summary>Details</summary>', '<ProgressTrack']) {
+      expect(row, piece).toContain(piece);
+    }
+  });
+
+  it('writes the database copy in one place only', () => {
+    expect(modelText).not.toMatch(/^\s+plain:/m);
+    for (const info of Object.values(REFERENCE_DATABASE_INFO)) {
+      for (const sentence of [info.what, info.adds, info.without]) {
+        for (const [name, text] of [['row', row], ['model', modelText], ['storage panel', storagePanel], ['card text', cardText]] as const) {
+          expect(text.includes(sentence), `${name} repeats: ${sentence}`).toBe(false);
+        }
+        expect(infoText).toContain(sentence);
+      }
+    }
+    // Settings > Data & updates reads the same copy.
+    expect(storagePanel).toContain("import { referenceInfoFor } from '../sidebar/referenceDatabaseInfo';");
+    expect(storagePanel).toContain('referenceInfoFor(database.id)');
+    expect(storagePanel).toContain('class="ref-storage-what"');
+  });
+
+  it('uses theme tokens, no sub-14px text and a visible focus ring', () => {
+    expect(aboutCss).not.toMatch(COLOR_LITERAL);
+    expect(aboutCss).not.toMatch(/font-size:\s*(?!var\(--ds-fs-small\))/);
+    expect(aboutCss).toContain('var(--focus-ring)');
+    expect(aboutCss).toContain('overflow-wrap: anywhere;');
+    expect(row).toContain("import '#lib/styles/components/reference-database-about.css';");
   });
 });
 

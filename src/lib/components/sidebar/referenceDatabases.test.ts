@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { OfflineAssetStatus, OfflineUpdateCheck } from '../../types/research';
 import type { DownloadProgressSample } from '../../utils/offlineDownloadProgress';
 import { REFERENCE_CATALOG_IDS } from '../../utils/primaryCatalogs';
+import { referenceInfoFor } from './referenceDatabaseInfo';
 import {
   LOCK_REASON,
   REFERENCE_DATABASES,
@@ -110,13 +111,11 @@ describe('reference database catalogue', () => {
     ]);
   });
 
-  it('gives every database a plain name, a technical name as support and one short plain sentence', () => {
+  it('gives every database a plain name and a technical name as support; the sentences live in referenceDatabaseInfo.ts', () => {
     for (const db of REFERENCE_DATABASES) {
       expect(db.label).not.toBe(db.technical);
-      expect(db.plain.endsWith('.')).toBe(true);
-      expect(db.plain.length).toBeLessThanOrEqual(110);
-      expect(db.plain.split('. ').length).toBe(1);
-      expect(db.plain).not.toMatch(/\b(allele|SNP|phenotype|genotype|locus|haplotype|diplotype)\b/i);
+      expect(Object.keys(db)).not.toContain('plain');
+      expect(referenceInfoFor(db.id), db.id).not.toBeNull();
     }
   });
 });
@@ -158,19 +157,23 @@ describe('row state, size and source line', () => {
     const row = derive('gwas', [asset('gwas_catalog', { remote_content_length: 31_000_000, source_url: 'https://www.ebi.ac.uk/gwas/x' })]);
     expect(row.state).toBe('not_downloaded');
     expect(row.chip).toBe('Not downloaded');
-    expect(row.sizeText).toBe('Download size: about 31.0 MB');
-    expect(row.metaText).toBe('Source: ebi.ac.uk');
+    expect(row.facts).toEqual([{ label: 'Download size', value: 'about 31.0 MB' }]);
+    expect(row.sourceUrl).toBe('https://www.ebi.ac.uk/gwas/x');
+    expect(row.info.what).toBe(referenceInfoFor('gwas')?.what);
+    expect(row.note).toBe('Not on this computer yet. Press Download to get it (about 31.0 MB).');
     expect(row.actions.map((a) => a.id)).toEqual(['download']);
     expect(row.actions[0].enabled).toBe(true);
     expect(row.hasLocalData).toBe(false);
   });
 
   it('falls back to the manifest size text, then to a plain "not known yet"', () => {
-    expect(derive('gwas', [asset('gwas_catalog', { display_size: '~1.2 GB' })]).sizeText).toBe('Download size: about 1.2 GB');
-    expect(derive('gwas', [asset('gwas_catalog')]).sizeText).toBe('Download size: not known yet');
+    expect(derive('gwas', [asset('gwas_catalog', { display_size: '~1.2 GB' })]).facts).toEqual([{ label: 'Download size', value: 'about 1.2 GB' }]);
+    const unknown = derive('gwas', [asset('gwas_catalog')]);
+    expect(unknown.facts).toEqual([{ label: 'Download size', value: 'Not known yet' }]);
+    expect(unknown.note).toBe('Not on this computer yet. Press Download to get it.');
   });
 
-  it('shows Ready with size on disk, source, version, date and record count', () => {
+  it('shows Ready with records, size on disk, last updated and version as quiet facts, and what the state means', () => {
     const row = derive('gwas', [asset('gwas_catalog', {
       ...READY,
       source_url: 'https://www.ebi.ac.uk/gwas/x',
@@ -179,8 +182,14 @@ describe('row state, size and source line', () => {
     })]);
     expect(row.state).toBe('ready');
     expect(row.chip).toBe('Ready');
-    expect(row.sizeText).toBe('1.20 GB on disk');
-    expect(row.metaText).toBe('Source: ebi.ac.uk · Version 2025-12 · Updated Dec 6, 2025 · 1,234,567 records');
+    expect(row.facts).toEqual([
+      { label: 'Records', value: '1,234,567' },
+      { label: 'Installed size', value: '1.20 GB' },
+      { label: 'Last updated', value: 'Dec 6, 2025' },
+      { label: 'Version', value: '2025-12' },
+    ]);
+    expect(row.sourceUrl).toBe('https://www.ebi.ac.uk/gwas/x');
+    expect(row.note).toBe('Installed and ready. Your reports use it from this computer.');
     expect(row.actions.map((a) => a.id)).toEqual(['delete']);
   });
 
@@ -189,7 +198,8 @@ describe('row state, size and source line', () => {
     const fresh = derive('gwas', [stale]);
     expect(fresh.state).toBe('update_available');
     expect(fresh.chip).toBe('Update available');
-    expect(fresh.sizeText).toBe('1.20 GB on disk · update about 1.30 GB');
+    expect(fresh.facts.find((fact) => fact.label === 'Installed size')?.value).toBe('1.20 GB (update about 1.30 GB)');
+    expect(fresh.note).toContain('Press Update');
     expect(fresh.assetsToUpdate).toEqual(['gwas_catalog']);
     expect(fresh.actions.map((a) => a.id)).toEqual(['update', 'delete']);
     const notFresh = derive('gwas', [stale], {}, { statusFresh: false });
@@ -200,8 +210,8 @@ describe('row state, size and source line', () => {
   it('flags a file that is on disk but not indexed, with an Index now action', () => {
     const row = derive('gwas', [asset('gwas_catalog', { local_present: true, local_bytes: 500_000_000, row_count: 0 })]);
     expect(row.state).toBe('needs_attention');
-    expect(row.chip).toBe('Needs attention');
-    expect(row.note).toContain('not sorted yet');
+    expect(row.chip).toBe('Needs sorting');
+    expect(row.note).toBe('The file is downloaded but not sorted yet. Press Index now (takes a few minutes).');
     expect(row.assetsToFetch).toEqual(['gwas_catalog']);
     expect(row.actions.map((a) => a.id)).toEqual(['index', 'delete']);
   });
@@ -213,7 +223,7 @@ describe('row state, size and source line', () => {
     ]);
     expect(row.state).toBe('partial');
     expect(row.chip).toBe('Partly downloaded');
-    expect(row.note).toBe('One file is still missing.');
+    expect(row.note).toBe('One file is still missing. Press Finish download to get it.');
     expect(row.assetsToFetch).toEqual(['pharmgkb_genes']);
     expect(row.actions.map((a) => a.id)).toEqual(['download', 'delete']);
     expect(row.actions[0].label).toBe('Finish download');
@@ -223,14 +233,14 @@ describe('row state, size and source line', () => {
   it('says it is checking before the status has arrived', () => {
     const row = derive('gwas', []);
     expect(row.state).toBe('checking');
-    expect(row.sizeText).toBe('');
+    expect(row.facts).toEqual([]);
     expect(row.actions).toEqual([]);
   });
 
   it('shows a file that finished earlier in the run as ready before the saved inventory refreshes', () => {
     const row = derive('gwas', [asset('gwas_catalog')], { gwas_catalog: { finished: true } });
     expect(row.state).toBe('ready');
-    expect(row.sizeText).toBe('Just installed. Sizes show up in a moment.');
+    expect(row.facts).toEqual([{ label: 'Installed size', value: 'Shows up in a moment' }]);
     expect(row.actions).toEqual([]);
   });
 
@@ -322,6 +332,8 @@ describe('errors and locks', () => {
       gwas_catalog: { error: explainSyncError('error sending request for url (https://example.test/file?token=abc)') },
     });
     expect(row.state).toBe('needs_attention');
+    expect(row.chip).toBe('Problem');
+    expect(row.note).toBe('');
     expect(row.error?.message).toContain('internet connection');
     expect(row.error?.detail).not.toContain('token=abc');
     expect(row.actions.map((a) => a.id)).toEqual(['retry']);
@@ -395,7 +407,7 @@ describe('strict ready (the asset\'s own indexed flag)', () => {
       asset('dbsnp_merged_json', { ...READY, row_count: 10, indexed: true, source_url: 'https://ftp.ncbi.nih.gov/x' }),
       asset('dbsnp_withdrawn_json', { ...READY, row_count: 10, indexed: false }),
     ]);
-    expect(row.metaText).toContain('10 records');
+    expect(row.facts.find((fact) => fact.label === 'Records')?.value).toBe('10');
   });
 });
 

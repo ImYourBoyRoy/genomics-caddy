@@ -1,15 +1,20 @@
 <!-- ./src/lib/components/sidebar/ReferenceDatabaseRow.svelte -->
 <script lang="ts">
   /*
-  Purpose: One reference database in the sidebar: plain name (technical name as support), one sentence on what it adds
-  to the report, a state chip, size and source lines, live progress that never looks frozen, an inline plain error
-  with Details, and the actions allowed right now.
-  Inputs: a derived row view and one callback. All wording is derived in referenceDatabases.ts and unit-tested.
+  Purpose: One reference database in the sidebar. The first line is the plain name (technical name as support) and a
+  state chip; under it one plain sentence about the state with the next step, live progress that never looks frozen,
+  an inline plain error with Details, and the actions allowed right now. One "About" disclosure (closed by default)
+  holds what it is, what it adds to the report, what is lost without it, and the quiet facts (records, size, last
+  updated, version, source), so the list is not a wall of text.
+  Inputs: a derived row view and one callback. State wording is derived in referenceDatabases.ts and the about copy
+  comes from referenceDatabaseInfo.ts (single source); both are unit-tested.
   Styling lives in styles/components/reference-databases.css (static sheet for WebKitGTK).
   */
   import ProgressTrack from './ProgressTrack.svelte';
-  import type { DatabaseRowView, RowAction } from './referenceDatabases';
+  import { sourceHost, type DatabaseRowView, type RowAction } from './referenceDatabases';
+  import { INFO_SENTENCE_LABELS } from './referenceDatabaseInfo';
   import '#lib/styles/components/reference-databases.css';
+  import '#lib/styles/components/reference-database-about.css';
 
   interface Props {
     row: DatabaseRowView;
@@ -28,6 +33,13 @@
   );
   const mainActions = $derived(row.actions.filter((action) => action.id !== 'delete'));
   const deleteAction = $derived(row.actions.find((action) => action.id === 'delete') ?? null);
+  const aboutCopy = $derived(
+    (['what', 'adds', 'without'] as const)
+      .map((key) => ({ key, label: INFO_SENTENCE_LABELS[key], text: row.info[key] }))
+      .filter((item) => item.text !== ''),
+  );
+  const facts = $derived(row.info.sourceName ? [...row.facts, { label: 'Source', value: row.info.sourceName }] : row.facts);
+  const sourceAddressHost = $derived(sourceHost(row.sourceUrl));
 </script>
 
 <li class="refdb-row" id={`refdb-${row.id}`} data-state={row.state} data-tone={row.tone} aria-busy={row.tone === 'busy'}>
@@ -41,14 +53,6 @@
     </span>
   </div>
 
-  <p class="refdb-plain">{row.plain}</p>
-
-  {#if row.sizeText}
-    <p class="refdb-meta">{row.sizeText}</p>
-  {/if}
-  {#if row.metaText}
-    <p class="refdb-meta refdb-meta-quiet">{row.metaText}</p>
-  {/if}
   {#if row.note && !progress}
     <p class="refdb-note">{row.note}</p>
   {/if}
@@ -117,4 +121,34 @@
       {/if}
     </div>
   {/if}
+
+  <details class="refdb-about">
+    <summary class="refdb-about-summary" aria-label={`About ${row.label}`}>About</summary>
+    <div class="refdb-about-body">
+      <dl class="refdb-about-copy">
+        {#each aboutCopy as item (item.key)}
+          <div>
+            <dt>{item.label}</dt>
+            <dd>{item.text}</dd>
+          </div>
+        {/each}
+      </dl>
+      {#if facts.length > 0}
+        <dl class="refdb-facts">
+          {#each facts as fact (fact.label)}
+            <div>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          {/each}
+        </dl>
+      {/if}
+      {#if row.sourceUrl}
+        <details class="refdb-source">
+          <summary>Source address{sourceAddressHost ? ` (${sourceAddressHost})` : ''}</summary>
+          <p>{row.sourceUrl}</p>
+        </details>
+      {/if}
+    </div>
+  </details>
 </li>

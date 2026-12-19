@@ -4,9 +4,9 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **1021**
-- Total size: **38.3 MB** (40,146,242 bytes)
-- Text lines (non-binary): **445,146**
+- Files: **1024**
+- Total size: **38.3 MB** (40,174,462 bytes)
+- Text lines (non-binary): **445,715**
 - Directories: **86**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 420.0 KB
+- [`(repository root)`](#repository-root) — 21 files, 422.2 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.8 KB
@@ -29,7 +29,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`docs/images`](#docs-images) — 7 files, 1.5 MB
 - [`docs/mcp`](#docs-mcp) — 1 files, 5.5 KB
 - [`docs/superpowers/specs`](#docs-superpowers-specs) — 14 files, 1.9 MB
-- [`docs/usage`](#docs-usage) — 1 files, 31.3 KB
+- [`docs/usage`](#docs-usage) — 1 files, 31.9 KB
 - [`reference_files`](#reference_files) — 3 files, 7.4 MB
 - [`research`](#research) — 2 files, 11.2 KB
 - [`research/evidence`](#research-evidence) — 5 files, 2.4 MB
@@ -81,17 +81,17 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/components/mcp`](#src-lib-components-mcp) — 3 files, 26.6 KB
 - [`src/lib/components/report`](#src-lib-components-report) — 63 files, 567.7 KB
 - [`src/lib/components/research`](#src-lib-components-research) — 21 files, 186.8 KB
-- [`src/lib/components/samples`](#src-lib-components-samples) — 3 files, 14.4 KB
+- [`src/lib/components/samples`](#src-lib-components-samples) — 3 files, 14.5 KB
 - [`src/lib/components/search`](#src-lib-components-search) — 2 files, 20.6 KB
-- [`src/lib/components/settings`](#src-lib-components-settings) — 8 files, 65.9 KB
-- [`src/lib/components/sidebar`](#src-lib-components-sidebar) — 18 files, 229.4 KB
+- [`src/lib/components/settings`](#src-lib-components-settings) — 8 files, 66.2 KB
+- [`src/lib/components/sidebar`](#src-lib-components-sidebar) — 20 files, 251.7 KB
 - [`src/lib/constants`](#src-lib-constants) — 3 files, 2.6 KB
 - [`src/lib/dev`](#src-lib-dev) — 4 files, 39.1 KB
 - [`src/lib/marker-packs`](#src-lib-marker-packs) — 58 files, 5.6 MB
 - [`src/lib/research`](#src-lib-research) — 4 files, 13.8 KB
 - [`src/lib/stores`](#src-lib-stores) — 1 files, 6.4 KB
 - [`src/lib/styles`](#src-lib-styles) — 18 files, 216.3 KB
-- [`src/lib/styles/components`](#src-lib-styles-components) — 60 files, 348.9 KB
+- [`src/lib/styles/components`](#src-lib-styles-components) — 61 files, 350.9 KB
 - [`src/lib/types`](#src-lib-types) — 4 files, 57.1 KB
 - [`src/lib/utils`](#src-lib-utils) — 208 files, 2.0 MB
 - [`src/routes`](#src-routes) — 2 files, 55.8 KB
@@ -109,9 +109,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 83.7 KB | 991 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 123.0 KB | 1,553 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 51.1 KB | 184 | Tracked file `CHANGELOG.md`. |
+| `AGENTS.md` | 84.6 KB | 1,000 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `ARCHITECTURE.md` | 123.2 KB | 1,556 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `CHANGELOG.md` | 52.2 KB | 185 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -120,7 +120,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `paths.md` | 9.7 KB | 168 | Internal research-agent pathway map. |
 | `plan.md` | 1.2 KB | 19 | Legacy enhancement checklist kept in the tree. |
 | `pnpm-workspace.yaml` | 832 B | 23 | pnpm workspace definition. |
-| `README.md` | 37.5 KB | 573 | GitHub-facing product page: badges, per-OS install, first launch, screenshot tour. |
+| `README.md` | 37.6 KB | 573 | GitHub-facing product page: badges, per-OS install, first launch, screenshot tour. |
 | `TASKS.md` | 83.7 KB | 1,046 | Tracked file `TASKS.md`. |
 | `tsconfig.json` | 754 B | 21 | TypeScript compiler options for the Svelte app. |
 | `vite.config.js` | 3.3 KB | 105 | Vite bundler config for the Tauri webview. |
@@ -241,7 +241,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `README.md` | 31.3 KB | 496 | How to import DNA, read reports, and share exports. |
+| `README.md` | 31.9 KB | 504 | How to import DNA, read reports, and share exports. |
 
 ## `reference_files`
 
@@ -1058,8 +1058,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `ProfileChooser.styles.test.ts` | 5.3 KB | 95 | CSS/layout tests for `ProfileChooser`. |
-| `ProfileChooser.svelte` | 5.0 KB | 119 | The calm "Whose results do you want to open?" screen shown at start when two or more profiles exist and no remembered choice applies. |
+| `ProfileChooser.styles.test.ts` | 5.4 KB | 96 | CSS/layout tests for `ProfileChooser`. |
+| `ProfileChooser.svelte` | 5.0 KB | 120 | The calm "Whose results do you want to open?" screen shown at start when two or more profiles exist and no remembered choice applies. |
 | `SampleList.svelte` | 4.1 KB | 108 | Displays a list of active imported genomic profiles. |
 
 ## `src/lib/components/search`
@@ -1077,7 +1077,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `ConnectionsPanel.svelte` | 29.2 KB | 883 | Advanced Connections hub for Ollama + multi-provider vector DB. |
 | `MarkerPacksPanel.styles.test.ts` | 1.4 KB | 28 | CSS/layout tests for `MarkerPacksPanel`. |
 | `MarkerPacksPanel.svelte` | 12.7 KB | 309 | Settings panel for the marker packs installed on this computer. |
-| `ReferenceStoragePanel.svelte` | 9.4 KB | 210 | Settings > Data & updates > "Storage". |
+| `ReferenceStoragePanel.svelte` | 9.7 KB | 214 | Settings > Data & updates > "Storage". |
 | `ReferenceStoragePanel.test.ts` | 3.4 KB | 65 | Tests for `ReferenceStoragePanel`. |
 | `SettingsDialog.svelte` | 6.9 KB | 179 | One home for app-level preferences, split into three pages so nothing is a long scroll: General (appearance, library folder, connections), Data & updates (genome assembly and…. |
 | `StartupProfileSetting.svelte` | 2.0 KB | 54 | Settings, General, "Open at start": ask which profile to open each time, or always open one. |
@@ -1094,16 +1094,18 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `ProgressTrack.svelte` | 1.4 KB | 46 | Svelte UI component `ProgressTrack`. |
 | `referenceActivity.test.ts` | 10.7 KB | 239 | Tests for `referenceActivity`. |
 | `referenceActivity.ts` | 9.6 KB | 215 | Pure "what is the app doing with reference data right now?" model. |
-| `ReferenceDatabaseRow.svelte` | 4.5 KB | 120 | One reference database in the sidebar: plain name (technical name as support), one sentence on what it adds to the report, a state chip, size and source lines, live progress that…. |
-| `referenceDatabases.test.ts` | 21.2 KB | 475 | Tests for `referenceDatabases`. |
-| `referenceDatabases.ts` | 28.4 KB | 628 | Pure state model for the sidebar's "Reference databases" section. |
-| `ReferenceDatabases.wiring.test.ts` | 8.4 KB | 152 | Tests for `ReferenceDatabases.wiring`. |
+| `referenceDatabaseInfo.test.ts` | 8.0 KB | 167 | Tests for `referenceDatabaseInfo`. |
+| `referenceDatabaseInfo.ts` | 8.3 KB | 165 | The ONE source of plain copy about each reference database: what it is, what it adds to the report, what is lost without it, and who publishes it. |
+| `ReferenceDatabaseRow.svelte` | 6.0 KB | 154 | One reference database in the sidebar. |
+| `referenceDatabases.test.ts` | 22.0 KB | 487 | Tests for `referenceDatabases`. |
+| `referenceDatabases.ts` | 28.8 KB | 643 | Pure state model for the sidebar's "Reference databases" section. |
+| `ReferenceDatabases.wiring.test.ts` | 11.6 KB | 208 | Tests for `ReferenceDatabases.wiring`. |
 | `ReferenceDatabasesPanel.svelte` | 6.1 KB | 151 | The sidebar's ONE "Reference data" card. |
 | `referenceDataCard.test.ts` | 4.9 KB | 104 | Tests for `referenceDataCard`. |
 | `referenceDataCard.ts` | 3.8 KB | 102 | The plain wording of the sidebar's one "Reference data" card: a one-line status ("All set", "4 of 9 ready", "Downloading…"), one calm sentence under it, and the single primary…. |
 | `Sidebar.svelte` | 93.5 KB | 2,206 | Svelte UI component `Sidebar`. |
 | `Sidebar.update-state.test.ts` | 8.1 KB | 116 | Tests for `Sidebar.update-state`. |
-| `sidebarSurfaces.styles.test.ts` | 9.9 KB | 197 | CSS/layout tests for `sidebarSurfaces`. |
+| `sidebarSurfaces.styles.test.ts` | 10.0 KB | 198 | CSS/layout tests for `sidebarSurfaces`. |
 
 ## `src/lib/constants`
 
@@ -1264,8 +1266,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `recommendation-themes.css` | 8.1 KB | 375 | Styling for grouped recommendations: RecommendationThemeCard (one calm card per theme) and RecommendationThemeGroupList (labelled groups in a two-column responsive grid). |
 | `reference-data-panel.css` | 8.5 KB | 478 | Settings > Data & updates: layout, catalog rows, readiness details, and the Liftover assembly card. |
 | `reference-data-updates.css` | 5.5 KB | 244 | Settings > Data & updates: status pills, update-state callout, newer-version list, and bulk sync progress. |
-| `reference-databases.css` | 10.1 KB | 478 | The sidebar's ONE "Reference data" card: a plain status line, one calm sentence, a single primary action and a "Details" accordion (closed by default) holding the per-database…. |
-| `reference-storage-panel.css` | 2.0 KB | 118 | Settings > Data & updates > Storage and removal. |
+| `reference-database-about.css` | 1.9 KB | 88 | the "About" disclosure inside one reference database row (sidebar Details). |
+| `reference-databases.css` | 10.1 KB | 477 | The sidebar's ONE "Reference data" card: a plain status line, one calm sentence, a single primary action and a "Details" accordion (closed by default) holding the per-database…. |
+| `reference-storage-panel.css` | 2.1 KB | 123 | Settings > Data & updates > Storage and removal. |
 | `report-chapters.css` | 7.5 KB | 315 | Report tab chapters (ReportChapter.svelte) and the sticky chapter navigation (ReportChapterNav.svelte). |
 | `report-home.css` | 10.7 KB | 475 | The first screen of the Report tab: the title row (ReportHeader), the hero card with "Start here" and the "At a glance" list (ReportHero), the three quick cards…. |
 | `report-loading.css` | 2.4 KB | 121 | Trait-report preparation surface. |

@@ -34,7 +34,8 @@
   let scrollerEl = $state<HTMLElement | null>(null);
   let fadeStart = $state(false);
   let fadeEnd = $state(false);
-  let activeId = $state<ReportChapterId>('review');
+  // The first chapter in reading order; the observer below moves it as the reader scrolls.
+  let activeId = $state<ReportChapterId>('summary');
   let everythingOpen = $derived(
     allCollapsibleOpen(chapterOpen, chapters.map((chapter) => chapter.id)),
   );
@@ -117,7 +118,13 @@
           else inBand.delete(id);
         }
         const current = order.find((id) => inBand.has(id));
-        if (current) activeId = current;
+        if (current) {
+          activeId = current;
+        } else if (order.length > 0) {
+          // Above the first chapter (the hero is on screen): nothing is "being read" yet, so mark the first one.
+          const first = document.querySelector<HTMLElement>('[data-report-chapter]');
+          if (first && first.getBoundingClientRect().top > window.innerHeight * 0.2) activeId = order[0];
+        }
       },
       { rootMargin: '-20% 0px -65% 0px' },
     );

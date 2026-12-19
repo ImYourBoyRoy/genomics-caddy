@@ -34,6 +34,8 @@
 </script>
 
 <div class="chat-privacy" data-scope={scope}>
+  <!-- The same text as Details, announced politely when it changes, so a trimmed or partial context is not silent. -->
+  <p class="visually-hidden" role="status" aria-live="polite">{contextDetails}</p>
   <div
     class="chat-privacy-details"
     id="chat-privacy-details"

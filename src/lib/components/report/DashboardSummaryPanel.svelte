@@ -93,7 +93,12 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   async function jumpToSummaryTarget(domId: string): Promise<void> {
     if (!chapterOpen.summary) onChapterToggle('summary', true);
     await tick();
-    document.getElementById(domId)?.scrollIntoView({ behavior: scrollBehaviorForMotion(), block: 'start' });
+    const target = document.getElementById(domId);
+    if (!target) return;
+    target.scrollIntoView({ behavior: scrollBehaviorForMotion(), block: 'start' });
+    // Move focus too, so a keyboard or screen-reader user lands on the card they asked for, not back in the hero.
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
   }
   const hairSourceRecords = sourceRegistry.sources as unknown as Record<string, { name: string; url: string }>;
   let otherConditionEvidence = $derived(plan.conditionEvidence);

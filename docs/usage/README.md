@@ -81,7 +81,7 @@ source file afterward when you need mapped genomic positions.
   karyotype. Mixed X/Y calls do
   not diagnose mosaicism or chimerism and do not establish anatomy, fertility,
   pregnancy, or hormone status.
-- Select **Edit sex** in the header or profile list to correct a DNA result that
+- Select **Edit** next to the sex in the header (or the profile list) to correct a DNA result that
   is wrong for the profile. Choose **Male**, **Female**, or **Use DNA result**.
   A correction is stored as user-provided profile context, affects sex-based
   suggestion ordering, and never changes the underlying DNA calls. If the DNA

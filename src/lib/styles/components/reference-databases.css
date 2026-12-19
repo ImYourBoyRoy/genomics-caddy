@@ -186,6 +186,10 @@
   min-width: 0;
 }
 
+.refdb-details[hidden] {
+  display: none;
+}
+
 .refdb-sublabel {
   color: var(--text-muted);
   font-size: var(--ds-fs-label);

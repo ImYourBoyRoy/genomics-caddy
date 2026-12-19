@@ -5,6 +5,7 @@ RecommendationThemeGroupList (labelled groups in a two-column responsive grid).
 Tokens only: colors come from theme.css semantic variables so dark and light themes both keep contrast.
 Overflow: every flex/grid child sets min-width: 0 and long names wrap (overflow-wrap: anywhere), so
 cards never widen the column at 640px or 1865px.
+The food guide and two-tier rules live in recommendation-theme-guide.css (kept apart for the 500-line budget).
 */
 
 .theme-groups {
@@ -79,7 +80,7 @@ cards never widen the column at 640px or 1865px.
 
 .theme-more-button {
   align-self: flex-start;
-  min-height: 2rem;
+  min-height: 2.5rem;
   padding: 0.25rem 0.8rem;
   border: 1px solid var(--border-color);
   border-radius: 999px;
@@ -140,6 +141,15 @@ cards never widen the column at 640px or 1865px.
   flex-direction: column;
   align-items: flex-start;
   gap: 0.35rem;
+}
+
+.theme-chip-row {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.35rem;
 }
 
 .theme-chip {
@@ -284,12 +294,12 @@ cards never widen the column at 640px or 1865px.
 }
 
 .theme-link-button {
-  min-height: 2rem;
+  min-height: 2.5rem;
   padding: 0.2rem 0.4rem;
   border: 0;
   border-radius: 0.35rem;
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-bright);
   font: inherit;
   font-size: 0.74rem;
   font-weight: 700;

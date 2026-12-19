@@ -97,7 +97,7 @@ describe('RecommendationThemeGroupList', () => {
 
   it('labels each group and renders nothing for an empty list', () => {
     expect(list).toContain('aria-labelledby="{gridId}-label"');
-    expect(list).toContain('{#if shownGroups.length > 0}');
+    expect(list).toContain('{:else if shownGroups.length > 0}');
     expect(list).toContain('group.themes.length > 0');
   });
 });

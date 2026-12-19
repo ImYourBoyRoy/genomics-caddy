@@ -1,21 +1,23 @@
 /* ./src/lib/styles/components/reference-databases.css
- * Sidebar "Reference databases": the summary block, the per-database rows, state chips, live progress and inline errors.
- * Semantic status tokens only (no hard-coded colours) so every theme stays readable. State is always written in words
- * (the chip text); colour and the dot only reinforce it.
+ * The sidebar's ONE "Reference data" card: a plain status line, one calm sentence, a single primary action and a
+ * "Details" accordion (closed by default) holding the per-database rows and the update checks.
+ * Type and spacing come from design-tokens.css (--ds-*); nothing a person reads is under 14px except the short
+ * uppercase labels. Semantic status tokens only (no hard-coded colours) so every theme stays readable. State is always
+ * written in words (the status line and the chips); colour and the dot only reinforce it.
  */
 
-/* The panel is one surface (same border, radius, fill and padding as the profiles and updates groups); the database
- * rows inside it are flat, divided by hairlines, and never draw a box of their own. */
+/* The card is one surface (same border, radius, fill and padding as the "Your DNA" group); the rows inside it are flat,
+ * divided by hairlines, and never draw a box of their own. */
 .refdb-panel {
   display: grid;
-  gap: 0.45rem;
+  gap: var(--ds-s-3);
   min-width: 0;
-  padding: 0.75rem;
+  padding: var(--ds-s-4);
   box-sizing: border-box;
   border: 1px solid var(--border-color);
-  border-radius: 0.7rem;
+  border-radius: var(--ds-r-md);
   background: var(--surface-card);
-  scroll-margin-top: 0.5rem;
+  scroll-margin-top: var(--ds-s-2);
 }
 
 .refdb-panel:focus-visible {
@@ -23,47 +25,62 @@
   outline-offset: 2px;
 }
 
-.refdb-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.35rem 0.5rem;
+/* Buttons inside the card follow the type scale, not the compact global sizes. */
+.refdb-panel .btn {
+  font-size: var(--ds-fs-small);
+  line-height: 1.3;
+}
+
+/* ---- the collapsed card: status, sentence, one action ---- */
+
+.refdb-status {
+  display: grid;
+  gap: var(--ds-s-1);
+  min-width: 0;
 }
 
 .refdb-headline {
   margin: 0;
   color: var(--text-primary);
-  font-size: 0.84rem;
-  font-weight: 700;
-  line-height: 1.35;
+  font-size: var(--ds-fs-card-title);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
 }
 
-.refdb-headline[data-tone='ok'] {
+.refdb-status[data-tone='ok'] .refdb-headline {
   color: var(--status-success-text);
 }
 
-.refdb-headline[data-tone='attention'] {
+.refdb-status[data-tone='attention'] .refdb-headline {
   color: var(--status-warning-text);
 }
 
-.refdb-headline[data-tone='update'] {
+.refdb-status[data-tone='update'] .refdb-headline {
   color: var(--status-info-text);
 }
 
-.refdb-headline[data-tone='busy'] {
+.refdb-status[data-tone='busy'] .refdb-headline {
   color: var(--status-accent-text);
+}
+
+.refdb-sub {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
 .refdb-segments {
   display: flex;
-  gap: 0.2rem;
+  gap: var(--ds-s-1);
 }
 
 .refdb-segment {
   flex: 1 1 0;
-  height: 0.3rem;
-  border-radius: 999px;
+  height: 0.25rem;
+  border-radius: var(--ds-r-pill);
   background: var(--control-group-bg);
 }
 
@@ -84,75 +101,116 @@
   animation: gc-pulse-dot 1.4s ease-in-out infinite;
 }
 
-.refdb-runline {
-  margin: 0;
-  color: var(--status-accent-text);
-  font-size: 0.78rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+/* The single primary action. It is the only accent-filled control in the sidebar. */
+.refdb-primary,
+.refdb-secondary {
+  width: 100%;
+  min-height: 2.5rem;
+  white-space: normal;
+}
+
+.refdb-primary {
+  font-weight: var(--ds-fw-semibold);
 }
 
 .refdb-privacy,
 .refdb-auto {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.72rem;
-  line-height: 1.45;
-}
-
-.refdb-bulk {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.refdb-bulk .btn {
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: 2.35rem;
-  white-space: normal;
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
 }
 
 .refdb-lock,
 .refdb-notice {
   margin: 0;
-  padding: 0.35rem 0.5rem;
+  padding: var(--ds-s-2) var(--ds-s-3);
   border: 1px solid var(--status-info-border);
-  border-radius: 0.45rem;
+  border-radius: var(--ds-r-sm);
   background: var(--status-info-bg);
   color: var(--status-info-text);
-  font-size: 0.72rem;
-  line-height: 1.4;
+  font-size: var(--ds-fs-small);
+  line-height: 1.45;
 }
 
-.refdb-toggle,
-.refdb-link {
-  justify-self: start;
-  padding: 0.15rem 0;
+/* ---- the Details accordion ---- */
+
+.refdb-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-s-2);
+  width: 100%;
+  min-height: 2.5rem;
+  margin: 0;
+  padding: var(--ds-s-2) 0 0;
+  box-sizing: border-box;
   border: 0;
+  border-top: 1px solid var(--border-color);
+  border-radius: 0;
   background: none;
-  color: var(--status-info-text);
+  color: var(--text-primary);
   font: inherit;
-  font-size: 0.76rem;
-  font-weight: 700;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  text-align: left;
   cursor: pointer;
 }
 
-.refdb-link {
-  display: inline;
-  text-decoration: underline;
+.refdb-toggle:hover {
+  color: var(--accent);
 }
 
 .refdb-toggle:focus-visible,
 .refdb-link:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
-  border-radius: 0.25rem;
+  border-radius: var(--ds-s-1);
 }
 
 .refdb-toggle-caret {
   display: inline-block;
-  width: 0.9rem;
+  width: 1rem;
+  color: var(--text-secondary);
+}
+
+.refdb-toggle-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--ds-r-pill);
+  background: var(--status-warning-text);
+}
+
+.refdb-details {
+  display: grid;
+  gap: var(--ds-s-3);
+  min-width: 0;
+}
+
+.refdb-sublabel {
+  color: var(--text-muted);
+  font-size: var(--ds-fs-label);
+  font-weight: var(--ds-fw-bold);
+  letter-spacing: var(--ds-tracking-label);
+  text-transform: uppercase;
+}
+
+.refdb-updates {
+  display: grid;
+  gap: var(--ds-s-2);
+  padding-top: var(--ds-s-3);
+  border-top: 1px solid var(--border-color);
+}
+
+.refdb-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--status-info-text);
+  font: inherit;
+  font-weight: var(--ds-fw-semibold);
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .refdb-list {
@@ -169,9 +227,9 @@
 /* A flat row. The state is written in the chip; the thin bar on the left only reinforces it. */
 .refdb-row {
   display: grid;
-  gap: 0.28rem;
+  gap: var(--ds-s-1);
   min-width: 0;
-  padding: 0.6rem 0 0.6rem 0.65rem;
+  padding: var(--ds-s-3) 0 var(--ds-s-3) var(--ds-s-3);
   box-sizing: border-box;
   border: 0;
   border-bottom: 1px solid var(--border-color);
@@ -200,50 +258,52 @@
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.25rem 0.5rem;
+  gap: var(--ds-s-1) var(--ds-s-2);
   min-width: 0;
 }
 
 .refdb-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 0.4rem;
+  display: grid;
+  gap: 0;
   min-width: 0;
   flex: 1 1 8rem;
 }
 
 .refdb-name {
   color: var(--text-primary);
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
 .refdb-tech {
   color: var(--text-muted);
-  font-size: 0.7rem;
+  font-size: var(--ds-fs-small);
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
 .refdb-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: var(--ds-s-1);
   flex: 0 0 auto;
-  padding: 0.08rem 0.5rem;
+  padding: 0 var(--ds-s-2);
   border: 1px solid var(--border-strong);
-  border-radius: 999px;
+  border-radius: var(--ds-r-pill);
   background: var(--surface-subtle);
   color: var(--text-secondary);
-  font-size: 0.68rem;
-  font-weight: 700;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-medium);
+  line-height: 1.6;
   white-space: nowrap;
 }
 
 .refdb-chip-dot {
   width: 0.4rem;
   height: 0.4rem;
-  border-radius: 999px;
+  border-radius: var(--ds-r-pill);
   background: currentColor;
 }
 
@@ -275,25 +335,23 @@
   animation: gc-pulse-dot 1.2s ease-in-out infinite;
 }
 
-.refdb-plain {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 0.75rem;
-  line-height: 1.45;
-}
-
+.refdb-plain,
 .refdb-meta,
 .refdb-note {
   margin: 0;
-  color: var(--text-primary);
-  font-size: 0.72rem;
-  line-height: 1.4;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
-.refdb-meta-quiet,
-.refdb-note {
-  color: var(--text-secondary);
+/* Size is for the person who opened Details; source and version are quieter still. */
+.refdb-meta {
+  color: var(--text-primary);
+}
+
+.refdb-meta-quiet {
+  color: var(--text-muted);
 }
 
 /* ---- live progress ---- */
@@ -301,18 +359,14 @@
 /* Live progress is plain lines inside the row, not a box inside a box. */
 .refdb-progress {
   display: grid;
-  gap: 0.18rem;
+  gap: var(--ds-s-1);
   min-width: 0;
-  padding: 0.1rem 0;
-}
-
-.refdb-progress .progress-track {
-  margin-top: 0.1rem;
+  padding: var(--ds-s-1) 0;
 }
 
 .refdb-progress-file {
   color: var(--text-muted);
-  font-size: 0.68rem;
+  font-size: var(--ds-fs-small);
   overflow-wrap: anywhere;
 }
 
@@ -320,11 +374,11 @@
 .refdb-progress-sub {
   display: flex;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: var(--ds-s-2);
   min-width: 0;
   color: var(--text-primary);
-  font-size: 0.72rem;
-  line-height: 1.35;
+  font-size: var(--ds-fs-small);
+  line-height: 1.45;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
@@ -332,24 +386,23 @@
 .refdb-progress-sub {
   display: block;
   color: var(--text-secondary);
-  font-size: 0.7rem;
 }
 
 .refdb-percent {
   flex: 0 0 auto;
-  font-weight: 700;
+  font-weight: var(--ds-fw-semibold);
 }
 
 /* ---- error ---- */
 
 .refdb-error {
-  padding: 0.4rem 0.5rem;
+  padding: var(--ds-s-2) var(--ds-s-3);
   border: 1px solid var(--status-danger-border);
-  border-radius: 0.5rem;
+  border-radius: var(--ds-r-sm);
   background: var(--status-danger-bg);
   color: var(--status-danger-strong-text);
-  font-size: 0.74rem;
-  line-height: 1.45;
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
 }
 
 .refdb-error p {
@@ -357,15 +410,15 @@
 }
 
 .refdb-error-details summary {
-  margin-top: 0.2rem;
+  margin-top: var(--ds-s-1);
   cursor: pointer;
-  font-weight: 700;
+  font-weight: var(--ds-fw-semibold);
 }
 
 .refdb-error-details pre {
-  margin: 0.25rem 0 0;
+  margin: var(--ds-s-1) 0 0;
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.68rem;
+  font-size: var(--ds-fs-small);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -376,23 +429,23 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
+  gap: var(--ds-s-2);
 }
 
 .refdb-actions .btn {
-  min-height: 2.1rem;
+  min-height: 2.25rem;
 }
 
 .refdb-delete {
   margin-left: auto;
-  min-height: 2.1rem;
-  padding: 0 0.5rem;
+  min-height: 2.25rem;
+  padding: 0 var(--ds-s-2);
   border: 1px solid transparent;
-  border-radius: 0.4rem;
+  border-radius: var(--ds-r-sm);
   background: transparent;
   color: var(--text-secondary);
   font: inherit;
-  font-size: 0.74rem;
+  font-size: var(--ds-fs-small);
   cursor: pointer;
 }
 

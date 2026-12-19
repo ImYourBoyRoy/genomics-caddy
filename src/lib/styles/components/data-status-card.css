@@ -1,33 +1,35 @@
 /* ./src/lib/styles/components/data-status-card.css
- * Sidebar "Updates & data" card: one row each for the app, marker packs, reference databases and genome map.
+ * The update checks inside the sidebar's "Reference data" card (Details): one row each for the app, marker packs,
+ * reference databases and genome map. It has no surface of its own (the card around it is the one box), so the rows are
+ * flat and divided by hairlines. Type and spacing come from design-tokens.css; nothing is under 14px.
  * Semantic status tokens only so every theme stays readable; tone is carried by data-tone, never by colour alone
  * (every row also states its status in words).
  */
 
-/* One surface, like the profiles and reference-database groups; the rows inside are flat and divided by hairlines. */
 .data-status-card {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--ds-s-2);
   min-width: 0;
-  padding: 0.75rem;
-  box-sizing: border-box;
-  border: 1px solid var(--border-color);
-  border-radius: 0.7rem;
-  background: var(--surface-card);
 }
 
 .data-status-heading {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: var(--ds-s-2);
+}
+
+.data-status-card .btn {
+  font-size: var(--ds-fs-small);
 }
 
 .data-status-headline {
   margin: 0;
   color: var(--text-primary);
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  line-height: 1.4;
 }
 
 .data-status-headline[data-tone='attention'] {
@@ -53,9 +55,9 @@
 
 .data-status-row {
   display: grid;
-  gap: 0.2rem;
+  gap: var(--ds-s-1);
   min-width: 0;
-  padding: 0.5rem 0 0.5rem 0.65rem;
+  padding: var(--ds-s-3) 0 var(--ds-s-3) var(--ds-s-3);
   border: 0;
   border-bottom: 1px solid var(--border-color);
   border-radius: 0;
@@ -78,7 +80,7 @@
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 0.2rem 0.45rem;
+  gap: var(--ds-s-1) var(--ds-s-2);
   min-width: 0;
 }
 
@@ -87,7 +89,7 @@
   flex: none;
   width: 0.5rem;
   height: 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--ds-r-pill);
   background: var(--text-muted);
 }
 
@@ -122,13 +124,13 @@
 
 .data-status-label {
   color: var(--text-primary);
-  font-size: 0.8rem;
-  font-weight: 700;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
 }
 
 .data-status-state {
   color: var(--text-secondary);
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   overflow-wrap: anywhere;
 }
 
@@ -136,26 +138,25 @@
 .data-status-technical {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.75rem;
-  line-height: 1.45;
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 .data-status-technical {
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.7rem;
 }
 
 .data-status-action,
 .data-status-more {
   justify-self: start;
-  padding: 0.1rem 0;
+  padding: var(--ds-s-1) 0;
   border: 0;
   background: none;
   color: var(--status-info-text);
   font: inherit;
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
   text-decoration: underline;
   cursor: pointer;
 }
@@ -164,5 +165,5 @@
 .data-status-more:focus-visible {
   outline: 2px solid var(--status-info-text);
   outline-offset: 2px;
-  border-radius: 0.25rem;
+  border-radius: var(--ds-s-1);
 }

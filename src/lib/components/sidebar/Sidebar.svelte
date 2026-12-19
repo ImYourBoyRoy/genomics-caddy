@@ -51,6 +51,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
   import SettingsDialog, { type SettingsSection } from '../settings/SettingsDialog.svelte';
   import DataStatusCard from './DataStatusCard.svelte';
   import ReferenceDatabasesPanel from './ReferenceDatabasesPanel.svelte';
+  import { detailsShouldOpen } from './referenceDataCard';
   import {
     REFERENCE_DATABASES,
     deleteConfirmation,
@@ -111,9 +112,10 @@ import { onMount, onDestroy, untrack } from 'svelte';
       • Error callout when a download fails.
       • Accurate file sizes from manifest display_size field.
   - Mount GenomeImportPanel and SampleList components.
-  - Own the sidebar "Reference databases" section (download, update, delete, retry per database) and its live progress,
-    derived from the same state the Settings panel uses. There is no second progress bar pinned over the scrolling
-    sidebar; the slim report-page strip is the only other live surface.
+  - Own the sidebar "Reference data" card (status line, one primary action, and the Details accordion with the
+    per-database rows and the update checks: download, update, delete, retry) and its live progress, derived from the
+    same state the Settings panel uses. Details opens itself during a foreground run or a failure. There is no second
+    progress bar pinned over the scrolling sidebar; the slim report-page strip is the only other live surface.
   */
 
   interface Props {
@@ -236,7 +238,12 @@ import { onMount, onDestroy, untrack } from 'svelte';
   const planBaseline: Record<string, number> = {};
   let deletingDatabaseId = $state<string | null>(null);
   let databaseNotice = $state('');
+  /** The "Details" accordion of the Reference data card. Closed until a run starts, something fails, or the person opens it. */
   let databaseListOpen = $state(false);
+  /** The last update check (app, marker packs or databases) failed; reported by the embedded update checks. */
+  let dataChecksFailed = $state(false);
+  /** Details was opened by the app (not the person), so it folds away again when the run ends. */
+  let detailsAutoOpened = false;
   let importPanelChoice = $state<boolean | null>(null);
   let databasesSection = $state<HTMLElement | null>(null);
 
@@ -1376,13 +1383,37 @@ import { onMount, onDestroy, untrack } from 'svelte';
     onActivityChange?.(referenceActivity);
   });
 
-  // Open the list when a run starts so the first thing a person sees is progress (not for quiet automatic upkeep).
-  let activityWasTransferring = false;
+  /** A database failed or needs another try. Missing or newer files are not failures: the card's action handles those. */
+  const databaseNeedsAttention = $derived(databaseRows.some((row) => row.error !== null || row.state === 'needs_attention'));
+  const updateCheckNeedsAttention = $derived(updatePhase === 'error' || updatePhase === 'attention' || dataChecksFailed);
+
+  // Details opens by itself while a download or update runs (not for quiet automatic upkeep) and when something needs
+  // attention, so progress and failures are the first thing a person sees. It folds away again if the app opened it and
+  // the reason is gone; a person who opened or closed it keeps their choice.
+  let detailsWereForced = false;
   $effect(() => {
     const transferring = referenceActivity.active && (referenceActivity.kind === 'download' || referenceActivity.kind === 'update' || referenceActivity.kind === 'indexing');
-    if (transferring && !activityWasTransferring && !untrack(() => autoRunning)) databaseListOpen = true;
-    activityWasTransferring = transferring;
+    const force = detailsShouldOpen({
+      transferring,
+      quietUpkeep: untrack(() => autoRunning),
+      attention: databaseNeedsAttention || updateCheckNeedsAttention,
+    });
+    untrack(() => {
+      if (force && !detailsWereForced && !databaseListOpen) {
+        databaseListOpen = true;
+        detailsAutoOpened = true;
+      } else if (!force && detailsWereForced && detailsAutoOpened) {
+        databaseListOpen = false;
+        detailsAutoOpened = false;
+      }
+    });
+    detailsWereForced = force;
   });
+
+  function toggleDatabaseDetails(): void {
+    detailsAutoOpened = false;
+    databaseListOpen = !databaseListOpen;
+  }
 
   function showDatabases(): void {
     const section = databasesSection ?? document.getElementById('reference-databases');
@@ -1392,6 +1423,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
       openSettingsAt('data');
       return;
     }
+    detailsAutoOpened = false;
     databaseListOpen = true;
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
     section.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -2081,7 +2113,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
           aria-controls="sidebar-import-panel"
           onclick={toggleImportPanel}
         >
-          <span class="sidebar-add-profile-caret" aria-hidden="true">{importPanelOpen ? '▾' : '▸'}</span>
+          <span class="sidebar-add-profile-caret" aria-hidden="true">{importPanelOpen ? '−' : '+'}</span>
           Add a DNA profile
         </button>
         {#if importPanelOpen}
@@ -2124,28 +2156,30 @@ import { onMount, onDestroy, untrack } from 'svelte';
       {autoNote}
       notice={databaseNotice}
       expanded={databaseListOpen}
-      onToggle={() => (databaseListOpen = !databaseListOpen)}
+      attention={databaseNeedsAttention}
+      checkIssue={updateCheckNeedsAttention}
+      onToggle={toggleDatabaseDetails}
       onRowAction={handleRowAction}
       onDownloadMissing={handleSyncAllMissing}
       onUpdateAll={() => void handleUpdateAllOutdated(catalog.updateIds)}
-      onCheck={() => void loadSettingsAndStatus()}
       onOpenSettings={() => openSettingsAt('data')}
-    />
-
-    <DataStatusCard
-      databaseStatus={offlineStatus}
-      databasesChecking={isCheckingStatus}
-      databaseError={offlineCheckError}
-      missingCount={catalog.counts.missing}
-      catalogHeadline={catalog.headline}
-      assemblyKnown={true}
-      assemblyPresent={isChainDownloaded}
-      assemblyUpdateAvailable={liftoverUpdateAvailable}
-      assemblyDownloading={isDownloadingChain}
-      onCheckDatabases={loadSettingsAndStatus}
-      onOpenSettings={openSettingsAt}
-      autoMaintain={referenceMode === 'auto'}
-    />
+    >
+      <DataStatusCard
+        bind:needsRetry={dataChecksFailed}
+        databaseStatus={offlineStatus}
+        databasesChecking={isCheckingStatus}
+        databaseError={offlineCheckError}
+        missingCount={catalog.counts.missing}
+        catalogHeadline={catalog.headline}
+        assemblyKnown={true}
+        assemblyPresent={isChainDownloaded}
+        assemblyUpdateAvailable={liftoverUpdateAvailable}
+        assemblyDownloading={isDownloadingChain}
+        onCheckDatabases={loadSettingsAndStatus}
+        onOpenSettings={openSettingsAt}
+        autoMaintain={referenceMode === 'auto'}
+      />
+    </ReferenceDatabasesPanel>
   {/if}
 
   </div>

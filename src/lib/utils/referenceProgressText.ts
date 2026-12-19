@@ -147,8 +147,8 @@ export interface WelcomeCatalogCard {
   catalog: CatalogModel;
 }
 
-export const RUNNING_REASON = 'A download is running. Its progress is shown here and in the Reference databases list.';
-export const RUNNING_PRESS_NOTE = 'A download is already running. Its progress is shown on this card and in the Reference databases list on the left.';
+export const RUNNING_REASON = 'A download is running. Its progress is shown here and in Details under Reference data.';
+export const RUNNING_PRESS_NOTE = 'A download is already running. Its progress is shown on this card and in Details under Reference data on the left.';
 
 export function welcomeCatalogCard(
   state: InventoryState,

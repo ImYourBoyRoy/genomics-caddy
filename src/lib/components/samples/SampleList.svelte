@@ -53,15 +53,15 @@
 </script>
 
 <div class="samples-card card">
-  <h3>Active profiles</h3>
-  <p class="samples-card-hint">Select a genome to view its report.</p>
+  <h3>Your DNA</h3>
+  <p class="samples-card-hint">Choose a profile to see its results.</p>
   {#if disabled}
     <p class="samples-actions-note" role="status">{disabledReason}</p>
   {:else if selectionDisabled}
     <p class="samples-actions-note" role="status">{selectionDisabledReason} You can still remove an existing profile.</p>
   {/if}
   {#if samples.length === 0}
-    <p class="empty-hint">No genomes imported yet.</p>
+    <p class="empty-hint">No DNA added yet. Add a file below to get started.</p>
   {:else}
     <ul class="sample-list">
       {#each samples as s}

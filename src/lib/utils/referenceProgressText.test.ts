@@ -52,10 +52,10 @@ describe('welcome Step 2 card text for each state', () => {
     // A file that is downloaded and waiting for its turn to be indexed is one of the waiting ones.
     expect(card.segments).toBe('3 downloading · 1 indexing · 4 waiting');
     expect(card.segments).toBe(card.catalog.activity);
-    expect(card.reason).toBe('A download is running. Its progress is shown here and in the Reference databases list.');
+    expect(card.reason).toBe('A download is running. Its progress is shown here and in Details under Reference data.');
     expect(card.pressNote).toBe(RUNNING_PRESS_NOTE);
     expect(card.pressNote).toContain('already running');
-    expect(card.pressNote).toContain('Reference databases');
+    expect(card.pressNote).toContain('Reference data');
     const withPercent = card.items.find((i) => i.id === ids[3])!;
     expect(withPercent.percent).toBe(33);
     expect(withPercent.line).toBe('40.1 MB of 120.0 MB · resumed 8.0 MB');

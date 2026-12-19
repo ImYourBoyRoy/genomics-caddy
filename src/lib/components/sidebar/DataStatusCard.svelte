@@ -19,7 +19,10 @@
     databaseStatus: OfflineUpdateCheck | null;
     databasesChecking: boolean;
     databaseError: ClassifiedUpdateError | null;
-    missingPrimaryCount: number;
+    /** Missing among the nine catalogs (the catalog model's count). */
+    missingCount: number;
+    /** The catalog model's headline, "4 of 9 ready". */
+    catalogHeadline?: string;
     assemblyKnown: boolean;
     assemblyPresent: boolean;
     assemblyUpdateAvailable: boolean;
@@ -35,7 +38,8 @@
     databaseStatus,
     databasesChecking,
     databaseError,
-    missingPrimaryCount,
+    missingCount,
+    catalogHeadline,
     assemblyKnown,
     assemblyPresent,
     assemblyUpdateAvailable,
@@ -61,7 +65,7 @@
         matchesApp: packUpdateStore.installed ? packUpdateStore.installed.bundle.status === 'matches_app' : null,
         editedCount: (packUpdateStore.installed?.packs ?? []).filter((pack) => pack.status === 'edited').length,
       },
-      databases: { checking: databasesChecking, status: databaseStatus, error: databaseError, missingPrimaryCount, autoMaintain },
+      databases: { checking: databasesChecking, status: databaseStatus, error: databaseError, missingCount, catalogHeadline, autoMaintain },
       assembly: { known: assemblyKnown, present: assemblyPresent, updateAvailable: assemblyUpdateAvailable, downloading: assemblyDownloading },
     }),
   );

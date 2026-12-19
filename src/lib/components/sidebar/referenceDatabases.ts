@@ -13,8 +13,18 @@ Nothing here reads DNA, genotypes or profile data.
 */
 
 import type { OfflineAssetStatus, OfflineUpdateCheck } from '../../types/research';
-import { formatTransferSize, type DownloadProgressSample } from '../../utils/offlineDownloadProgress';
+import {
+  formatEtaLeft,
+  formatFileProgress,
+  formatResumed,
+  formatSpeedText,
+  formatTransferSize,
+  speedReadout,
+  type DownloadProgressSample,
+} from '../../utils/offlineDownloadProgress';
 import { REFERENCE_CATALOG_IDS } from '../../utils/primaryCatalogs';
+import { assetIndexedFlag, type AssetStage, type TransferErrorKind } from '../../utils/referenceInventoryReducer';
+import { failureMessage, isTransferErrorKind, KEEPS_WORKING, retryLine, STOPPED_TEXT } from '../../utils/transferErrorText';
 
 export interface ReferenceDatabaseDef {
   /** Backend database id (`delete_offline_database`). */
@@ -97,6 +107,7 @@ export type DatabaseState =
   | 'partial'
   | 'queued'
   | 'downloading'
+  | 'retrying'
   | 'indexing'
   | 'deleting'
   | 'ready'
@@ -111,6 +122,7 @@ export const STATE_CHIP: Record<DatabaseState, { label: string; tone: DatabaseTo
   partial: { label: 'Partly downloaded', tone: 'attention' },
   queued: { label: 'Waiting', tone: 'busy' },
   downloading: { label: 'Downloading', tone: 'busy' },
+  retrying: { label: 'Reconnecting…', tone: 'busy' },
   indexing: { label: 'Indexing', tone: 'busy' },
   deleting: { label: 'Removing', tone: 'busy' },
   ready: { label: 'Ready', tone: 'ok' },
@@ -118,20 +130,22 @@ export const STATE_CHIP: Record<DatabaseState, { label: string; tone: DatabaseTo
   needs_attention: { label: 'Needs attention', tone: 'attention' },
 };
 
-export const BUSY_STATES: readonly DatabaseState[] = ['queued', 'downloading', 'indexing', 'deleting'];
+export const BUSY_STATES: readonly DatabaseState[] = ['queued', 'downloading', 'retrying', 'indexing', 'deleting'];
 
 export function isBusyState(state: DatabaseState): boolean {
   return BUSY_STATES.includes(state);
 }
 
-/** Why a row's buttons are off right now, in plain words. */
-export type ActionLock = 'no_runtime' | 'sweep' | 'checking' | 'status_unknown' | 'busy';
+/**
+ * Why a row's buttons are off right now, in plain words. A running remote update check is NOT a reason: it never
+ * locks a button. `inventory` lasts only until the local files have been read (under a second).
+ */
+export type ActionLock = 'no_runtime' | 'sweep' | 'inventory' | 'busy';
 
 export const LOCK_REASON: Record<ActionLock, string> = {
   no_runtime: 'Open the desktop app to manage databases.',
   sweep: 'Paused while a research sweep is running.',
-  checking: 'Wait for the update check to finish.',
-  status_unknown: 'Still checking what is on this computer.',
+  inventory: 'Reading what is on this computer…',
   busy: 'Another download or removal is running. Try again when it finishes.',
 };
 
@@ -152,6 +166,14 @@ export interface AssetLive {
   finished?: boolean;
   /** Backend phase for this file, e.g. `check`, `download`, `import`, `prepare`. */
   phase?: string | null;
+  /** Stage from the shared inventory (`offline:asset_state`); wins over the older fields when present. */
+  stage?: AssetStage | null;
+  /** The download stopped because the user cancelled; the partial file is kept. */
+  cancelled?: boolean;
+  /** A dropped connection is being retried (a calm line, not an error). */
+  retry?: { kind: TransferErrorKind | null; attempt: number | null; maxAttempts: number | null; secondsLeft: number | null } | null;
+  /** The time left as it is displayed (once a second, smoothed); null falls back to the sample's own estimate. */
+  etaShownSeconds?: number | null;
   download?: DownloadProgressSample | null;
   indexing?: {
     percent?: number | null;
@@ -163,7 +185,7 @@ export interface AssetLive {
   error?: ErrorText | null;
 }
 
-export type ProgressStage = 'queued' | 'waiting' | 'download' | 'indexing' | 'removing';
+export type ProgressStage = 'queued' | 'waiting' | 'download' | 'retrying' | 'indexing' | 'removing';
 
 export interface RowProgress {
   stage: ProgressStage;
@@ -173,14 +195,19 @@ export interface RowProgress {
   percent: number | null;
   primary: string;
   secondary: string;
+  /** Other files of the same database working at the same time ("1 more file is downloading too."). */
+  extra: string;
 }
 
 export interface RowAction {
-  id: 'download' | 'update' | 'retry' | 'index' | 'delete' | 'stop';
+  /** `stop` stops an import; `cancel` stops downloads (partial files are kept). */
+  id: 'download' | 'update' | 'retry' | 'index' | 'delete' | 'stop' | 'cancel';
   label: string;
   emphasis: 'primary' | 'secondary' | 'subtle';
   enabled: boolean;
   disabledReason: string | null;
+  /** Plain tooltip when the action is enabled. */
+  hint?: string;
 }
 
 export interface DatabaseRowView {
@@ -202,6 +229,8 @@ export interface DatabaseRowView {
   metaText: string;
   /** One extra plain sentence about the state; empty when there is nothing to add. */
   note: string;
+  /** Small secondary note while a remote update check runs; never a reason to disable a button. */
+  checkingNote: string;
   progress: RowProgress | null;
   error: ErrorText | null;
   actions: RowAction[];
@@ -213,6 +242,8 @@ export interface DeriveOptions {
   lock: ActionLock | null;
   /** Deleting needs the data files to be idle, so it has its own lock. */
   deleteLock: ActionLock | null;
+  /** A remote update check is running: shown as a small note only. */
+  remoteChecking?: boolean;
   locale?: string;
   timeZone?: string;
 }
@@ -225,10 +256,23 @@ export interface DeriveInput extends DeriveOptions {
 
 // ---- formatting ---------------------------------------------------------------------------------------------
 
+/** Speed text, or a short calm "Measuring…" when there is no number yet. Prefer `downloadReadout` for a download. */
 export function formatSpeed(bytesPerSecond: number | null | undefined): string {
-  if (bytesPerSecond == null || !Number.isFinite(bytesPerSecond) || bytesPerSecond <= 0) return 'Measuring speed…';
-  if (bytesPerSecond >= 1_000_000) return `${(bytesPerSecond / 1_000_000).toFixed(1)} MB/s`;
-  return `${Math.max(1, Math.round(bytesPerSecond / 1000))} kB/s`;
+  return formatSpeedText(bytesPerSecond) ?? 'Measuring…';
+}
+
+/**
+ * The speed and time-left line of one download: nothing before the first sample, a calm "Measuring…" during the
+ * first 3 s or 1 MiB, then real numbers. `shownEta` is the smoothed, once-a-second value when the store has one.
+ */
+export function downloadReadout(sample: DownloadProgressSample, shownEta?: number | null): string {
+  const state = speedReadout(sample);
+  if (state === 'hidden') return sample.totalBytes > 0 ? '' : 'Total size not reported';
+  if (state === 'measuring') return 'Measuring…';
+  const speed = formatSpeedText(sample.speedBytesPerSecond);
+  const left = sample.totalBytes > 0 ? formatEtaLeft(shownEta ?? sample.etaSeconds) : null;
+  if (sample.totalBytes <= 0) return [speed, 'total size not reported'].filter(Boolean).join(' · ');
+  return [speed, left].filter(Boolean).join(' · ');
 }
 
 /** "about 2 min left"; null input means the time is not known yet (never a made-up number). */
@@ -266,8 +310,13 @@ function isPresent(asset: OfflineAssetStatus | undefined): asset is OfflineAsset
   return Boolean(asset?.local_present);
 }
 
+/** This asset's own import is recorded. Never `row_count > 0`: dbSNP merged and withdrawn share one table. */
+function isIndexed(asset: OfflineAssetStatus): boolean {
+  return assetIndexedFlag(asset) || (asset.indexed === undefined && asset.indexed_at == null && asset.row_count > 0);
+}
+
 function needsIndex(asset: OfflineAssetStatus): boolean {
-  return asset.local_present && asset.row_count <= 0;
+  return asset.local_present && !isIndexed(asset);
 }
 
 function remoteSize(asset: OfflineAssetStatus | undefined): string | null {
@@ -280,19 +329,21 @@ function remoteSize(asset: OfflineAssetStatus | undefined): string | null {
 // ---- errors -------------------------------------------------------------------------------------------------
 
 /** Turn a raw download or import failure into one plain sentence plus what to do. Pure; keeps the raw text for Details. */
-export function explainSyncError(raw: unknown): ErrorText {
+export function explainSyncError(raw: unknown, kind?: TransferErrorKind | string | null): ErrorText {
   const detail = (typeof raw === 'string' ? raw : raw instanceof Error ? raw.message : String(raw))
     .replace(/\?[^\s)'"]*/g, '')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 300);
   const text = detail.toLowerCase();
-  const keeps = 'What you already have still works.';
+  const keeps = KEEPS_WORKING;
+  // The backend names the kind of failure: use it before guessing from the words.
+  if (isTransferErrorKind(kind)) return { message: failureMessage(kind), detail };
   if (/no space|disk full|enospc|not enough space|out of space/.test(text)) {
     return { message: `There is not enough free disk space. Free some space, then try again. ${keeps}`, detail };
   }
   if (/cancel/.test(text)) {
-    return { message: `This was stopped. You can start it again; a partly saved download picks up where it left off. ${keeps}`, detail };
+    return { message: STOPPED_TEXT, detail };
   }
   if (/timed out|timeout|deadline/.test(text)) {
     return { message: `The server took too long to answer. Try again in a moment. ${keeps}`, detail };
@@ -311,9 +362,19 @@ export function explainSyncError(raw: unknown): ErrorText {
 
 // ---- derivation ---------------------------------------------------------------------------------------------
 
-type AssetPhase = 'unknown' | 'missing' | 'unindexed' | 'update' | 'ready' | 'queued' | 'waiting' | 'downloading' | 'indexing';
+type AssetPhase = 'unknown' | 'missing' | 'unindexed' | 'update' | 'ready' | 'queued' | 'waiting' | 'downloading' | 'retrying' | 'indexing';
 
 function assetPhase(asset: OfflineAssetStatus | undefined, live: AssetLive | undefined, statusFresh: boolean): AssetPhase {
+  // The shared inventory's stage is the truth when the backend sends one.
+  switch (live?.stage) {
+    case 'indexing': return 'indexing';
+    case 'retrying': return 'retrying';
+    case 'downloading': return live.download ? 'downloading' : 'waiting';
+    case 'checking': return 'waiting';
+    case 'queued':
+    case 'downloaded': return 'queued';
+    default: break;
+  }
   if (live?.syncing) {
     if (live.indexing || live.phase === 'import') return 'indexing';
     if (live.download) return 'downloading';
@@ -323,7 +384,7 @@ function assetPhase(asset: OfflineAssetStatus | undefined, live: AssetLive | und
   if (live?.finished) return 'ready';
   if (!asset) return 'unknown';
   if (!asset.local_present) return 'missing';
-  if (asset.row_count <= 0) return 'unindexed';
+  if (!isIndexed(asset)) return 'unindexed';
   if (statusFresh && asset.update_available) return 'update';
   return 'ready';
 }
@@ -332,6 +393,7 @@ function combineState(phases: AssetPhase[], hasError: boolean, deleting: boolean
   if (deleting) return 'deleting';
   if (phases.includes('indexing')) return 'indexing';
   if (phases.includes('downloading') || phases.includes('waiting')) return 'downloading';
+  if (phases.includes('retrying')) return 'retrying';
   if (phases.includes('queued')) return 'queued';
   if (hasError) return 'needs_attention';
   if (phases.every((p) => p === 'unknown')) return 'checking';
@@ -344,28 +406,54 @@ function combineState(phases: AssetPhase[], hasError: boolean, deleting: boolean
 
 function progressFor(def: ReferenceDatabaseDef, state: DatabaseState, live: Readonly<Record<string, AssetLive | undefined>>, assets: DeriveInput['assets']): RowProgress | null {
   if (state === 'deleting') {
-    return { stage: 'removing', fileLabel: null, percent: null, primary: 'Removing files…', secondary: 'Your DNA profiles and reports are not touched.' };
+    return { stage: 'removing', fileLabel: null, percent: null, primary: 'Removing files…', secondary: 'Your DNA profiles and reports are not touched.', extra: '' };
   }
   if (state === 'queued') {
-    return { stage: 'queued', fileLabel: null, percent: null, primary: 'Waiting for its turn', secondary: 'It starts when the one before it finishes.' };
+    const downloaded = def.assets.some((id) => live[id]?.stage === 'downloaded');
+    return downloaded
+      ? { stage: 'queued', fileLabel: null, percent: null, primary: 'Downloaded. Waiting to be indexed', secondary: 'Indexing starts when the one before it finishes.', extra: '' }
+      : { stage: 'queued', fileLabel: null, percent: null, primary: 'Waiting for its turn', secondary: 'It starts when a download slot is free.', extra: '' };
   }
-  if (state !== 'downloading' && state !== 'indexing') return null;
-  // Prefer indexing, then a measured download, then the quiet "connecting" state.
+  if (state !== 'downloading' && state !== 'indexing' && state !== 'retrying') return null;
+  // Prefer indexing, then a measured download, then a reconnecting one, then the quiet "connecting" state.
   const order = def.assets.filter((id) => live[id]?.syncing);
-  const pick = order.find((id) => live[id]?.indexing || live[id]?.phase === 'import')
-    ?? order.find((id) => live[id]?.download)
+  const isIndexing = (id: string) => live[id]?.indexing || live[id]?.phase === 'import' || live[id]?.stage === 'indexing';
+  const pick = order.find(isIndexing)
+    ?? order.find((id) => live[id]?.download && live[id]?.stage !== 'retrying')
+    ?? order.find((id) => live[id]?.stage === 'retrying')
     ?? order[0];
   if (!pick) return null;
   const entry = live[pick];
   const fileLabel = def.assets.length > 1 ? (assets[pick]?.label || null) : null;
-  if (entry?.indexing || entry?.phase === 'import') {
-    const idx = entry.indexing;
+  const others = order.filter((id) => id !== pick).length;
+  const extra = others === 0 ? '' : others === 1 ? 'Another file in this group is working at the same time.' : 'Other files in this group are working at the same time.';
+  if (entry?.stage === 'retrying' || (state === 'retrying' && entry?.retry)) {
+    const sample = entry?.download;
+    const line = retryLine({
+      kind: entry?.retry?.kind ?? null,
+      attempt: entry?.retry?.attempt ?? null,
+      maxAttempts: entry?.retry?.maxAttempts ?? null,
+      secondsLeft: entry?.retry?.secondsLeft ?? null,
+      resumePercent: sample && sample.totalBytes > 0 && sample.percent >= 0 ? sample.percent : null,
+    });
+    return {
+      stage: 'retrying',
+      fileLabel,
+      percent: null,
+      primary: line,
+      secondary: sample && sample.bytesDone > 0 ? `${formatFileProgress(sample)} saved so far. It picks up where it stopped.` : 'Nothing is lost; it picks up where it stopped.',
+      extra,
+    };
+  }
+  if (isIndexing(pick)) {
+    const idx = entry?.indexing;
     const reported = idx?.percent;
     const rows = idx?.rowsProcessed ?? 0;
     // The backend reports 0% before it has measured anything; that is "not known yet", not progress.
     const percent = typeof reported === 'number' && Number.isFinite(reported) && !(reported === 0 && rows === 0)
       ? Math.max(0, Math.min(100, Math.round(reported)))
       : null;
+    // No made-up time left: only the backend's own estimate is shown, and only when it sends one.
     const left = formatTimeLeft(idx?.etaSeconds ?? null);
     return {
       stage: 'indexing',
@@ -373,24 +461,21 @@ function progressFor(def: ReferenceDatabaseDef, state: DatabaseState, live: Read
       percent,
       primary: rows > 0 ? `${rows.toLocaleString('en-US')} records sorted` : 'Getting ready to sort the file…',
       secondary: left ?? 'Sorting the file so reports can search it quickly.',
+      extra,
     };
   }
   const sample = entry?.download;
   if (sample) {
     const finished = sample.totalBytes > 0 && sample.bytesDone >= sample.totalBytes;
-    const sizeLine = sample.totalBytes > 0
-      ? `${formatTransferSize(sample.bytesDone)} of ${formatTransferSize(sample.totalBytes)}`
-      : `${formatTransferSize(sample.bytesDone)} received`;
-    const left = formatTimeLeft(sample.etaSeconds);
-    const secondary = finished
-      ? 'Download finished. Checking the file…'
-      : `${formatSpeed(sample.speedBytesPerSecond)} · ${left ?? (sample.totalBytes > 0 ? 'working out the time left…' : 'total size not reported')}`;
+    const resumed = formatResumed(sample);
+    const readout = finished ? 'Download finished. Checking the file…' : downloadReadout(sample, entry?.etaShownSeconds);
     return {
       stage: 'download',
       fileLabel,
       percent: sample.totalBytes > 0 && sample.percent >= 0 ? sample.percent : null,
-      primary: sizeLine,
-      secondary,
+      primary: formatFileProgress(sample),
+      secondary: [readout, resumed].filter(Boolean).join(' · '),
+      extra,
     };
   }
   return {
@@ -399,6 +484,7 @@ function progressFor(def: ReferenceDatabaseDef, state: DatabaseState, live: Read
     percent: null,
     primary: 'Connecting to the source…',
     secondary: 'Checking for a partly saved download so it can pick up where it left off.',
+    extra,
   };
 }
 
@@ -433,10 +519,11 @@ function metaTextFor(first: OfflineAssetStatus | undefined, rows: number, option
   return parts.join(' · ');
 }
 
-function noteFor(state: DatabaseState, hasError: boolean, partialCount: number): string {
+function noteFor(state: DatabaseState, hasError: boolean, partialCount: number, cancelled: boolean): string {
   if (hasError) return '';
+  if (cancelled && (state === 'partial' || state === 'not_downloaded' || state === 'needs_attention')) return STOPPED_TEXT;
   switch (state) {
-    case 'partial': return partialCount === 1 ? 'One file is still missing.' : `${partialCount} files are still missing.`;
+    case 'partial': return partialCount === 1 ? 'One file is still missing.' : 'Some files are still missing.';
     case 'needs_attention': return 'The file is on this computer but is not sorted yet, so reports cannot use it.';
     case 'update_available': return 'A newer version is available. The version you have keeps working.';
     case 'checking': return 'Checking what is on this computer…';
@@ -453,9 +540,17 @@ export function rowActionsFor(
   const main = (id: RowAction['id'], label: string, emphasis: RowAction['emphasis']): RowAction => ({
     id, label, emphasis, enabled: ctx.lock === null, disabledReason: lockReason,
   });
+  // Stopping a transfer is always allowed, even while another run holds the buttons.
+  const cancelAction: RowAction = {
+    id: 'cancel', label: 'Cancel', emphasis: 'secondary', enabled: true, disabledReason: null,
+    hint: 'Stops every download that is running or waiting. Partly saved files are kept and resume later.',
+  };
   const remove: RowAction = { id: 'delete', label: 'Delete', emphasis: 'subtle', enabled: ctx.deleteLock === null, disabledReason: deleteReason };
   const withDelete = (list: RowAction[]) => (ctx.hasLocalData ? [...list, remove] : list);
   switch (state) {
+    case 'downloading':
+    case 'retrying':
+    case 'queued': return [cancelAction];
     case 'not_downloaded': return [main('download', 'Download', 'primary')];
     case 'partial': return withDelete([main('download', ctx.hasError ? 'Try again' : 'Finish download', 'primary')]);
     case 'update_available': return withDelete([main('update', 'Update', 'primary')]);
@@ -483,7 +578,9 @@ export function deriveDatabaseRow(input: DeriveInput): DatabaseRowView {
     return input.statusFresh && Boolean(asset?.local_present && asset.update_available);
   });
   const missingAssets = def.assets.filter((id) => assets[id] && !assets[id]!.local_present).map((id) => assets[id]);
-  const rows = present.reduce((sum, asset) => sum + Math.max(0, asset.row_count), 0);
+  // Counts come from each asset's own indexed flag; a shared table's row count would double count dbSNP.
+  const rows = present.reduce((sum, asset) => sum + (isIndexed(asset) ? Math.max(0, asset.row_count) : 0), 0);
+  const cancelled = def.assets.some((id) => live[id]?.cancelled === true);
   const hasLocalData = present.length > 0 || rows > 0;
   const chip = STATE_CHIP[state];
   // A file that finished during this run is installed, but the saved inventory is refreshed only when the run ends.
@@ -504,68 +601,16 @@ export function deriveDatabaseRow(input: DeriveInput): DatabaseRowView {
       ? 'Just installed. Sizes show up in a moment.'
       : list.every((a) => !a) ? '' : sizeTextFor(state, present, missingAssets.length > 0 ? missingAssets : [], assetsToUpdate.map((id) => assets[id]!)),
     metaText: metaTextFor(list.find(isPresent) ?? list[0], rows, input),
-    note: noteFor(state, error !== null, missingAssets.length),
+    note: noteFor(state, error !== null, missingAssets.length, cancelled),
+    checkingNote: input.remoteChecking && !isBusyState(state) && state !== 'checking' ? 'Checking for updates…' : '',
     progress: progressFor(def, state, live, assets),
     error,
     actions: rowActionsFor(state, { hasLocalData, hasError: error !== null, lock: input.lock, deleteLock: input.deleteLock }),
   };
 }
 
-// ---- section summary ----------------------------------------------------------------------------------------
-
-export interface DatabaseSummary {
-  total: number;
-  ready: number;
-  missing: number;
-  updates: number;
-  attention: number;
-  busy: number;
-  headline: string;
-  tone: DatabaseTone;
-}
-
-export function summarizeDatabases(rows: readonly DatabaseRowView[]): DatabaseSummary {
-  const total = rows.length;
-  const count = (states: DatabaseState[]) => rows.filter((row) => states.includes(row.state)).length;
-  const ready = count(['ready', 'update_available']);
-  const missing = count(['not_downloaded', 'partial']);
-  const updates = count(['update_available']);
-  const attention = count(['needs_attention', 'partial']);
-  const busy = rows.filter((row) => isBusyState(row.state)).length;
-  const checking = count(['checking']);
-  let headline: string;
-  let tone: DatabaseTone;
-  if (total > 0 && checking === total) {
-    headline = 'Checking what is on this computer…';
-    tone = 'busy';
-  } else if (busy > 0) {
-    headline = `Working on ${busy} of ${total}`;
-    tone = 'busy';
-  } else if (missing === 0 && attention === 0 && updates === 0) {
-    headline = `All ${total} databases are ready`;
-    tone = 'ok';
-  } else {
-    const parts = [`${ready} of ${total} ready`];
-    if (missing > 0) parts.push(`${missing} to download`);
-    if (updates > 0) parts.push(`${updates} to update`);
-    const fixes = rows.filter((row) => row.state === 'needs_attention').length;
-    if (fixes > 0) parts.push(`${fixes} need${fixes === 1 ? 's' : ''} attention`);
-    headline = parts.join(' · ');
-    tone = missing > 0 || fixes > 0 ? 'attention' : 'update';
-  }
-  return { total, ready, missing, updates, attention, busy, headline, tone };
-}
-
-/** Files the bulk "Download all missing" button will fetch: nothing on disk, or on disk but not sorted yet. */
-export function missingAssetIds(status: OfflineUpdateCheck | null): string[] {
-  if (!status) return [];
-  const byId = new Map<string, OfflineAssetStatus>();
-  for (const tier of status.tiers) for (const asset of tier.assets) byId.set(asset.asset_id, asset);
-  return REFERENCE_CATALOG_IDS.filter((id) => {
-    const asset = byId.get(id);
-    return Boolean(asset) && (!asset!.local_present || asset!.row_count <= 0);
-  });
-}
+// The section summary ("N of 9 ready") is NOT computed here: it comes from the one catalog model
+// (`utils/referenceCatalogModel.ts`). Rows keep a state chip only; there is no per-group or per-section counter.
 
 /** Index the status payload by asset id. */
 export function indexAssets(status: OfflineUpdateCheck | null): Record<string, OfflineAssetStatus> {

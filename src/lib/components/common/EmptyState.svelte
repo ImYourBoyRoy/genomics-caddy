@@ -1,72 +1,69 @@
 <!-- ./src/lib/components/common/EmptyState.svelte -->
 <script lang="ts">
   import type { AppPaths } from '../../types/genomics';
-  import type { OfflineUpdateCheck } from '../../types/research';
-  import { REFERENCE_CATALOG_IDS } from '../../utils/primaryCatalogs';
-  import { countFreshInstalledUpdates } from '../../utils/offlineUpdates';
+  import { referenceInventory } from '../../stores/referenceInventory.svelte';
+  import { welcomeCatalogCard, type StorageSummary } from '../../utils/referenceProgressText';
   import '#lib/styles/components/empty-state.css';
 
   /*
   Purpose: Welcome / onboarding screen when no genome profile is selected.
   Responsibilities:
   - Brand intro + ordered setup: install the coordinate map, download catalogs, then import DNA.
+  - Step 2 reads the single reference inventory store, the same one the sidebar rows read, so "N of 9 ready", the
+    stage counts, the files working now, speed and time left move together with the sidebar. A catalog counts as
+    ready only when its own import is recorded (never because a shared table has rows).
+  - The Step 2 button is off while a run is active (with a one-line reason); a press that still arrives says a
+    download is already running and where its progress is.
   - Optional path diagnostics for troubleshooting.
   */
 
   interface Props {
     appPaths: AppPaths | null;
-    offlineStatus?: OfflineUpdateCheck | null;
-    offlineStatusFresh?: boolean;
     isChainDownloaded?: boolean;
     runtimeAvailable?: boolean;
+    /** Free space and what the missing catalogs need; filled by the storage settings. Shown as a plain line. */
+    storageSummary?: StorageSummary | null;
     onImportGenome?: () => void;
     onDownloadDatabases?: () => void;
     onOpenSettings?: () => void;
     onDownloadChain?: () => void;
     onOpenHelp?: () => void;
+    /** Bring the sidebar's databases list into view (where the run's progress is). */
+    onShowProgress?: () => void;
   }
 
   let {
     appPaths,
-    offlineStatus = null,
-    offlineStatusFresh = false,
     isChainDownloaded = false,
     runtimeAvailable = true,
+    storageSummary = null,
     onImportGenome,
     onDownloadDatabases,
     onOpenSettings,
     onDownloadChain,
     onOpenHelp,
+    onShowProgress,
   }: Props = $props();
 
-  function assetReady(asset: { local_present: boolean; row_count: number }): boolean {
-    if (!asset.local_present) return false;
-    // A catalog is ready only when its local index contains rows.
-    return asset.row_count > 0;
+  // `referenceInventory.now` ticks once a second only while something runs, which keeps countdowns moving.
+  let card = $derived(
+    welcomeCatalogCard(referenceInventory.state, { storage: storageSummary, now: referenceInventory.now, catalog: referenceInventory.catalog }),
+  );
+  let pressNote = $state('');
+
+  function handleStep2() {
+    if (card.disabled) {
+      pressNote = card.pressNote;
+      onShowProgress?.();
+      return;
+    }
+    pressNote = '';
+    if (card.mode !== 'unknown' && card.catalog.counts.missing === 0) onOpenSettings?.();
+    else onDownloadDatabases?.();
   }
 
-  let catalogSummary = $derived.by(() => {
-    if (!offlineStatus) return null;
-    const byId = new Map<string, { local_present: boolean; row_count: number; local_bytes: number; update_available: boolean }>();
-    for (const tier of offlineStatus.tiers) {
-      for (const asset of tier.assets) {
-        byId.set(asset.asset_id, asset);
-      }
-    }
-    let ready = 0;
-    for (const id of REFERENCE_CATALOG_IDS) {
-      const asset = byId.get(id);
-      if (asset && assetReady(asset)) ready += 1;
-    }
-    // A persisted update flag is actionable only after a complete fresh probe.
-    // Missing files remain part of the download/attention path instead.
-    const updates = countFreshInstalledUpdates(offlineStatus, offlineStatusFresh, REFERENCE_CATALOG_IDS);
-    return {
-      ready,
-      total: REFERENCE_CATALOG_IDS.length,
-      missing: REFERENCE_CATALOG_IDS.length - ready,
-      updates,
-    };
+  $effect(() => {
+    if (!card.disabled) pressNote = '';
   });
 </script>
 
@@ -95,34 +92,44 @@
     <button
       type="button"
       class="welcome-cta"
-      class:primary={isChainDownloaded && (catalogSummary === null || catalogSummary.missing > 0)}
-      onclick={() => catalogSummary !== null && catalogSummary.missing === 0 ? onOpenSettings?.() : onDownloadDatabases?.()}
+      class:primary={isChainDownloaded && (card.mode === 'unknown' || card.mode === 'missing')}
+      onclick={handleStep2}
       disabled={!runtimeAvailable}
+      aria-disabled={card.disabled ? 'true' : undefined}
+      aria-busy={card.disabled}
+      aria-describedby="welcome-step2-detail"
     >
       <span class="welcome-cta-kicker">Step 2</span>
-      <strong>
-        {#if catalogSummary === null || catalogSummary.missing > 0}
-          Download missing catalogs
-        {:else if catalogSummary.updates > 0}
-          Review catalog updates
-        {:else}
-          Manage reference catalogs
-        {/if}
-      </strong>
-      <span class="welcome-cta-hint">
-        {#if catalogSummary === null}
-          ClinVar, GWAS, ClinPGx, ClinGen, MANE, and dbSNP reference files
-        {:else if catalogSummary.missing > 0}
-          {catalogSummary.ready}/{catalogSummary.total} catalogs ready · {catalogSummary.missing} still missing
-        {:else if catalogSummary.updates > 0}
-          {catalogSummary.total}/{catalogSummary.total} ready · {catalogSummary.updates} update{catalogSummary.updates === 1 ? '' : 's'} available; downloads happen only after you choose them
-        {:else}
-          {catalogSummary.total}/{catalogSummary.total} catalogs ready
-        {/if}
+      <strong>{card.title}</strong>
+      <span class="welcome-cta-hint" id="welcome-step2-detail">
+        {card.headline}
+        {#if card.segments}<br />{card.segments}{/if}
       </span>
+      {#if card.items.length > 0}
+        <ul class="welcome-cta-items" aria-label="Files working now">
+          {#each card.items as item (item.id)}
+            <li>
+              <span class="welcome-cta-item-name">{item.label}{#if item.percent != null} · {item.percent}%{/if}</span>
+              <span class="welcome-cta-item-line">{item.line}</span>
+            </li>
+          {/each}
+        </ul>
+      {/if}
+      {#if card.speedAndEta}
+        <span class="welcome-cta-hint">{card.speedAndEta}</span>
+      {/if}
+      {#if card.disabled}
+        <span class="welcome-cta-hint">{card.reason}</span>
+      {/if}
+      {#if card.storage}
+        <span class="welcome-cta-hint" class:welcome-cta-warning={card.storage.warning}>{card.storage.text}</span>
+      {/if}
     </button>
+    {#if pressNote}
+      <p class="welcome-data-note" role="status">{pressNote}</p>
+    {/if}
 
-    <button type="button" class="welcome-cta" class:primary={isChainDownloaded && catalogSummary !== null && catalogSummary.missing === 0} onclick={() => onImportGenome?.()} disabled={!runtimeAvailable || !isChainDownloaded} title={!isChainDownloaded ? 'Install the coordinate map before importing DNA.' : undefined}>
+    <button type="button" class="welcome-cta" class:primary={isChainDownloaded && card.mode !== 'unknown' && card.catalog.counts.missing === 0} onclick={() => onImportGenome?.()} disabled={!runtimeAvailable || !isChainDownloaded} title={!isChainDownloaded ? 'Install the coordinate map before importing DNA.' : undefined}>
       <span class="welcome-cta-kicker">Step 3</span>
       <strong>Import DNA file</strong>
       <span class="welcome-cta-hint">

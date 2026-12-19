@@ -26,10 +26,10 @@ describe('Sidebar update-state ordering', () => {
 
   it('ignores stale status probes and waits for one final bulk-update refresh', () => {
     expect(sidebarSource).toContain('let statusRefreshGeneration = 0;');
-    expect(sidebarSource).toContain('let offlineStatusFresh = $state(false);');
+    expect(sidebarSource).toContain('const offlineStatusFresh = $derived(referenceInventory.state.remote.fresh);');
     expect(sidebarSource).toContain("type StatusRefreshResult = 'ready' | 'stale' | 'error';");
-    expect(sidebarSource).toContain('offlineStatusFresh = false;');
-    expect(sidebarSource).toContain('offlineStatusFresh = hasTrustworthyUpdateFlags(status);');
+    expect(sidebarSource).toContain('referenceInventory.beginRemoteCheck();');
+    expect(sidebarSource).toContain('referenceInventory.mergeRemote(status, hasTrustworthyUpdateFlags(status));');
     expect(sidebarSource).toContain('offlineStatusFailureMessage(status)');
     expect(sidebarSource).toContain('offlineStatusFresh ? listOfflineUpdates(offlineStatus) : []');
     expect(sidebarSource).toContain('listOfflineUpdates(offlineStatusFresh ? offlineStatus : null)');
@@ -44,16 +44,32 @@ describe('Sidebar update-state ordering', () => {
     expect(sidebarSource).toContain('onOfflineStatusChange?.(offlineStatus, offlineStatusFresh);');
   });
 
-  it('does not leave row actions enabled while a fresh status probe is running', () => {
-    expect(sidebarSource).toContain('isCheckingStatus || !offlineStatus');
-    expect(sidebarSource).toContain('isCheckingStatus || !offlineStatus || sweepRunning');
+  it('never locks a row action while the remote check runs; only the first read of local files waits', () => {
+    const lock = sidebarSource.slice(sidebarSource.indexOf('const actionLock = $derived'), sidebarSource.indexOf('const deleteLock = $derived'));
+    expect(lock).toContain("!referenceInventory.seeded ? 'inventory'");
+    expect(lock).not.toContain('isCheckingStatus');
+    expect(lock).not.toContain("'checking'");
+    expect(lock).not.toContain("'status_unknown'");
+    expect(sidebarSource).toContain('remoteChecking: isCheckingStatus || referenceInventory.state.remote.checking');
+  });
+
+  it('re-reads only the local inventory after a run, never the full remote check', () => {
+    const refresh = sidebarSource.slice(
+      sidebarSource.indexOf('async function refreshStatusInBackground()'),
+      sidebarSource.indexOf('function clearAssetProgress'),
+    );
+    expect(refresh).toContain('referenceInventory.refreshLocal()');
+    expect(refresh).toContain('referenceInventory.settleRun()');
+    const handleSync = sidebarSource.slice(sidebarSource.indexOf('async function handleSyncAsset'), sidebarSource.indexOf('$effect(() => {\n    onOfflineStatusChange'));
+    expect(handleSync).not.toContain('loadSettingsAndStatus');
+    expect(handleSync).not.toContain('checkOfflineDataUpdates');
   });
 
   it('shows a concise collapsed-row status after the authoritative probe settles', () => {
     expect(sidebarSource).toContain("if (isCheckingStatus || updatePhase === 'checking') return 'Checking…';");
     expect(sidebarSource).toContain("if (updatePhase === 'attention' && updateRetry?.kind === 'status') return 'Remote check incomplete';");
     expect(sidebarSource).toContain("if (updatePhase === 'error') return 'Update issue';");
-    expect(sidebarSource).toContain("if (offlineStatusFresh && updatesAvailable === 0 && missingPrimaryCount === 0) return 'Current';");
+    expect(sidebarSource).toContain("if (offlineStatusFresh && updatesAvailable === 0 && !catalog.unknown && catalog.counts.missing === 0) return 'Current';");
     expect(sidebarSource).toContain('class="resource-status-pill"');
     expect(sidebarSource).toContain('class:resource-status-current={collapsedStatusLabel === \'Current\'}');
     expect(sidebarSource).toContain('class:resource-status-incomplete={collapsedStatusLabel === \'Remote check incomplete\'}');
@@ -62,7 +78,8 @@ describe('Sidebar update-state ordering', () => {
   });
 
   it('distinguishes local catalog availability from remote freshness', () => {
-    expect(sidebarSource).toContain('let localPrimarySummary = $derived.by(() => {');
+    expect(sidebarSource).toContain('const catalog = $derived(referenceInventory.catalog);');
+    expect(sidebarSource).toContain('<strong>Local catalogs:</strong> {catalog.summary}');
     expect(sidebarSource).toContain('<strong>Local catalogs:</strong>');
     expect(sidebarSource).toContain('Imported DNA profiles and remote freshness are checked separately.');
     expect(sidebarSource).not.toContain('asset.local_bytes < 64 * 1024');

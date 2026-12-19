@@ -283,6 +283,7 @@ import type {
   ReferenceStatus,
   GwasSyncResult,
   OfflineUpdateCheck,
+  LocalOfflineInventory,
   OfflineSyncResult,
   DatabaseCachePurgeResult,
   PurgeCollectionResult,
@@ -319,6 +320,7 @@ export type {
   ReferenceStatus,
   GwasSyncResult,
   OfflineUpdateCheck,
+  LocalOfflineInventory,
   OfflineSyncResult,
   PurgeCollectionResult,
   ConnectionActivity,
@@ -1006,6 +1008,16 @@ export async function syncGwasReference(): Promise<GwasSyncResult> {
 
 export async function checkOfflineDataUpdates(): Promise<OfflineUpdateCheck> {
   return invoke<OfflineUpdateCheck>("check_offline_data_updates");
+}
+
+/** Local files and registry only: instant, no network. Seeds the reference inventory at launch. */
+export async function getLocalOfflineInventory(): Promise<LocalOfflineInventory> {
+  return invoke<LocalOfflineInventory>("get_local_offline_inventory");
+}
+
+/** Stop active and queued downloads (partial files are kept and resume later). Does not stop an import. */
+export async function cancelOfflineDownloads(): Promise<void> {
+  return invoke<void>("cancel_offline_downloads");
 }
 
 export interface OfflineMaintenanceResult {

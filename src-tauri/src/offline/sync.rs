@@ -1465,7 +1465,7 @@ enum ImportDisposition {
 enum Msg {
     Downloaded {
         idx: usize,
-        result: Result<DownloadDone, JobFailure>,
+        result: Box<Result<DownloadDone, JobFailure>>,
     },
     Imported {
         idx: usize,
@@ -1947,7 +1947,7 @@ impl Run {
                     message: format!("The download worker stopped unexpectedly: {error}"),
                 }),
             };
-            let _ = tx.send(Msg::Downloaded { idx, result });
+            let _ = tx.send(Msg::Downloaded { idx, result: Box::new(result) });
         });
     }
 
@@ -2166,7 +2166,7 @@ impl Run {
                 break;
             }
             match tokio::time::timeout(std::time::Duration::from_millis(250), rx.recv()).await {
-                Ok(Some(Msg::Downloaded { idx, result })) => self.on_downloaded(idx, result),
+                Ok(Some(Msg::Downloaded { idx, result })) => self.on_downloaded(idx, *result),
                 Ok(Some(Msg::Imported { idx, result })) => self.on_imported(idx, result),
                 // Every task holds a sender and `self.tx` lives on, so the
                 // channel never closes while jobs remain; a timeout is just

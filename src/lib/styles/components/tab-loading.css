@@ -1,0 +1,86 @@
+/* ./src/lib/styles/components/tab-loading.css
+ * Loading and failed states for a lazily loaded tab (TabLoadingState.svelte).
+ * Tokens only. Motion stops when the reader asks for reduced motion; the text still says "Loading".
+ */
+
+.tab-loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: min(60vh, 26rem);
+  padding: 2rem 1.5rem;
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.tab-loading-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.tab-loading-note {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.tab-loading-spinner {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--accent-bright);
+  border-radius: 50%;
+  animation: tab-loading-spin 0.9s linear infinite;
+}
+
+.tab-loading-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: min(100%, 28rem);
+  margin-top: 0.5rem;
+}
+
+.tab-loading-bar {
+  display: block;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: var(--border-color);
+  opacity: 0.6;
+  width: 82%;
+  animation: tab-loading-pulse 1.4s ease-in-out infinite;
+}
+
+.tab-loading-bar-wide {
+  width: 100%;
+}
+
+.tab-loading-bar-short {
+  width: 56%;
+}
+
+@keyframes tab-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tab-loading-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-loading-spinner,
+  .tab-loading-bar {
+    animation: none;
+  }
+}

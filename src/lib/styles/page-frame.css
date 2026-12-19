@@ -1,0 +1,42 @@
+/* ./src/lib/styles/page-frame.css
+ * The one page frame. Every direct child of the main column (reference banner, profile header
+ * with the tab bar and sub-tab strip, tab content, footer note) takes the same width and is
+ * centred, so all of them share the same left and right edges on every tab.
+ *
+ * Rules for panels:
+ * - Do not set a page-level max-width on a panel root. Cards, grids, toolbars and panels fill
+ *   the frame. Only prose keeps a reading width (about 70ch) inside it.
+ * - A screen that is meant to be narrow on purpose (welcome, import review) sets its own width
+ *   on its root class and is loaded after this sheet.
+ *
+ * The scrollbar gutter is reserved, so the frame (and the menu) does not shift sideways when a
+ * tab is tall enough to need a scrollbar and the next one is not. Where the browser engine has no
+ * `scrollbar-gutter`, a permanent vertical scrollbar gives the same stability.
+ */
+
+:root {
+  --page-frame-max: 1400px;
+  --page-frame-width: min(100%, var(--page-frame-max));
+}
+
+.main-content {
+  scrollbar-gutter: stable;
+}
+
+@supports not (scrollbar-gutter: stable) {
+  .main-content {
+    overflow-y: scroll;
+  }
+}
+
+.main-content > * {
+  width: var(--page-frame-width);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+/* The slim reference-data bar is part of the frame, not a narrower strip inside it. */
+.main-content > .catalog-strip {
+  width: var(--page-frame-width);
+  max-width: none;
+}

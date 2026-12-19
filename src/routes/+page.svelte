@@ -31,6 +31,7 @@
   import EmptyState from "#lib/components/common/EmptyState.svelte";
   import { getOfflineStorageReport, summarizeStorage, type StorageSummary } from "#lib/api/offlineStorage.js";
   import CatalogStatusStrip from "#lib/components/common/CatalogStatusStrip.svelte";
+  import TabLoadingState from "#lib/components/common/TabLoadingState.svelte";
   import { referenceInventory } from "#lib/stores/referenceInventory.svelte.js";
   import { IDLE_ACTIVITY, type ReferenceActivity } from "#lib/components/sidebar/referenceActivity.js";
   import ImportWorkspaceState from "#lib/components/common/ImportWorkspaceState.svelte";
@@ -68,6 +69,7 @@
 
   // Stylesheet imports
   import "#lib/styles/theme.css";
+  import "#lib/styles/page-frame.css";
   import "#lib/styles/motion.css";
   import "#lib/styles/print.css";
   import "#lib/styles/components/context-panel.css";
@@ -207,8 +209,21 @@ const NAV_LAST_TAB_PREFIX = "genomics_caddy_last_tab_";
   let deferredPanelLoading = $state<string | null>(null);
   let deferredPanelErrors = $state<Record<string, string>>({});
 
-  async function loadDeferredPanel(tab: string): Promise<void> {
+  /** Lets the browser paint the loading state once before a heavy panel mounts and blocks the thread. */
+  function nextPaint(): Promise<void> {
+    return new Promise((resolve) => {
+      const fallback = setTimeout(resolve, 80);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        clearTimeout(fallback);
+        resolve();
+      }));
+    });
+  }
+
+  async function loadDeferredPanel(tab: string, retry = false): Promise<void> {
     if (deferredPanels[tab] || deferredPanelLoading === tab) return;
+    // A failed chunk is retried on request (Try again, or selecting the tab again), never in a tight loop.
+    if (deferredPanelErrors[tab] && !retry) return;
     const deferredTabs = new Set([
       "report",
       "plan",
@@ -249,7 +264,10 @@ const NAV_LAST_TAB_PREFIX = "genomics_caddy_last_tab_";
           default: return null;
         }
       })();
-      if (module) deferredPanels[tab] = module.default as DeferredPanel;
+      if (module) {
+        await nextPaint();
+        deferredPanels[tab] = module.default as DeferredPanel;
+      }
     } catch (error) {
       deferredPanelErrors[tab] = error instanceof Error ? error.message : String(error);
     } finally {
@@ -261,11 +279,14 @@ const NAV_LAST_TAB_PREFIX = "genomics_caddy_last_tab_";
     void loadDeferredPanel(activeTab);
   });
 
-  function deferredPanelStatus(tab: string, label: string): string {
-    if (deferredPanelErrors[tab] && deferredPanelLoading === null) {
-      return `Could not load ${label}. Select it again to retry.`;
-    }
-    return `Loading ${label}…`;
+  /** True when the chunk for this tab failed to load and nothing is loading now. */
+  function panelFailed(tab: string): boolean {
+    return Boolean(deferredPanelErrors[tab]) && deferredPanelLoading === null;
+  }
+
+  function retryDeferredPanel(tab: string): void {
+    delete deferredPanelErrors[tab];
+    void loadDeferredPanel(tab, true);
   }
 
   $effect(() => {
@@ -276,6 +297,7 @@ const NAV_LAST_TAB_PREFIX = "genomics_caddy_last_tab_";
   });
 
 function selectTab(tab: string) {
+    if (deferredPanelErrors[tab]) delete deferredPanelErrors[tab];
     activeTab = tab;
     const group = NAV_GROUPS.find((g) => g.tabs.some((t) => t.id === tab));
     if (group && group.tabs.length > 1) {
@@ -1025,7 +1047,7 @@ function selectTab(tab: string) {
             {@const WelcomeHelpPanel = deferredPanels.help}
             <WelcomeHelpPanel />
           {:else}
-            <div class="tab-loading-state" role="status">{deferredPanelStatus("help", "Help & app info")}</div>
+            <TabLoadingState label="Help & app info" failed={panelFailed("help")} onRetry={() => retryDeferredPanel("help")} />
           {/if}
         {:else}
           <EmptyState
@@ -1074,26 +1096,24 @@ function selectTab(tab: string) {
         <header class="content-header">
           <div class="content-header-top">
             <div class="profile-summary">
-              <h2>Profile: {selectedSample.name}</h2>
+              <h2 class="profile-name" aria-label="Profile {selectedSample.name}">{selectedSample.name}</h2>
               <div class="sex-summary">
-                <span class="sex-summary-value">
-                  Sex: <strong>{headerProfileSex}</strong>
-                  <span class="sex-summary-source">{headerProfileSexIsManual ? "set by you" : "from DNA"}</span>
-                </span>
+                <span class="sex-badge">{headerProfileSex}</span>
+                <span class="sex-summary-source">{headerProfileSexIsManual ? "set by you" : "from DNA"}</span>
                 <button
                   type="button"
-                  class="btn btn-secondary btn-sm sex-change-btn"
+                  class="sex-edit-btn"
                   aria-haspopup="dialog"
                   aria-label="Edit profile sex"
                   onclick={() => {
                     if (selectedSample) openSexDialog(selectedSample);
                   }}
                 >
-                  ✎ Edit sex
+                  Edit
                 </button>
               </div>
             </div>
-<div class="tabs" role="tablist" aria-label="Primary views">
+            <div class="tabs" role="tablist" aria-label="Primary views">
               {#each NAV_GROUPS as group (group.id)}
                 {@const single = group.tabs.length === 1}
                 {@const groupActive = activeGroup?.id === group.id}
@@ -1181,7 +1201,7 @@ function selectTab(tab: string) {
                 onJumpHandled={() => (pendingReportJump = "")}
               />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("report", "Trait Report")}</div>
+              <TabLoadingState label="Trait Report" failed={panelFailed("report")} onRetry={() => retryDeferredPanel("report")} />
             {/if}
           {:else if activeTab === "plan"}
             {#if deferredPanels.plan}
@@ -1196,7 +1216,7 @@ function selectTab(tab: string) {
                 onOpenReport={() => selectTab("report")}
               />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("plan", "Plan")}</div>
+              <TabLoadingState label="Plan" failed={panelFailed("plan")} onRetry={() => retryDeferredPanel("plan")} />
             {/if}
           {:else if activeTab === "context"}
             {#if deferredPanels.context}
@@ -1207,7 +1227,7 @@ function selectTab(tab: string) {
                 onOpenDiary={() => selectTab("diary")}
               />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("context", "Context")}</div>
+              <TabLoadingState label="Context" failed={panelFailed("context")} onRetry={() => retryDeferredPanel("context")} />
             {/if}
           {:else if activeTab === "diary"}
             {#if deferredPanels.diary}
@@ -1218,14 +1238,14 @@ function selectTab(tab: string) {
                 onOpenContext={() => selectTab("context")}
               />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("diary", "Diary")}</div>
+              <TabLoadingState label="Diary" failed={panelFailed("diary")} onRetry={() => retryDeferredPanel("diary")} />
             {/if}
           {:else if activeTab === "map"}
             {#if deferredPanels.map}
               {@const GenomeMapPanel = deferredPanels.map}
               <GenomeMapPanel {selectedSample} {generatedReport} focusRsid={mapFocusRsid} onNavigateToVariant={navigateToVariant} />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("map", "Chromosome Map")}</div>
+              <TabLoadingState label="Chromosome Map" failed={panelFailed("map")} onRetry={() => retryDeferredPanel("map")} />
             {/if}
           {:else if activeTab === "discovery"}
             {#if deferredPanels.discovery}
@@ -1235,21 +1255,21 @@ function selectTab(tab: string) {
                 onNavigate={(rsid: string) => navigateToVariant(rsid, "report")}
               />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("discovery", "Discovery")}</div>
+              <TabLoadingState label="Discovery" failed={panelFailed("discovery")} onRetry={() => retryDeferredPanel("discovery")} />
             {/if}
           {:else if activeTab === "help"}
             {#if deferredPanels.help}
               {@const HelpPanel = deferredPanels.help}
               <HelpPanel />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("help", "Help & app info")}</div>
+              <TabLoadingState label="Help & app info" failed={panelFailed("help")} onRetry={() => retryDeferredPanel("help")} />
             {/if}
           {:else if activeTab === "legal"}
             {#if deferredPanels.legal}
               {@const LegalPrivacyPanel = deferredPanels.legal}
               <LegalPrivacyPanel {selectedSample} />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("legal", "Legal & Privacy")}</div>
+              <TabLoadingState label="Legal & Privacy" failed={panelFailed("legal")} onRetry={() => retryDeferredPanel("legal")} />
             {/if}
           {:else if activeTab === "connections"}
             {#if deferredPanels.connections}
@@ -1259,7 +1279,7 @@ function selectTab(tab: string) {
                 bind:ollamaToken={aiOllamaToken}
               />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("connections", "Connections")}</div>
+              <TabLoadingState label="Connections" failed={panelFailed("connections")} onRetry={() => retryDeferredPanel("connections")} />
             {/if}
           {:else if activeTab === "browser"}
             {#if deferredPanels.browser}
@@ -1277,14 +1297,14 @@ function selectTab(tab: string) {
                 onNavigateToVariant={navigateToVariant}
               />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("browser", "Variant browser")}</div>
+              <TabLoadingState label="Variant browser" failed={panelFailed("browser")} onRetry={() => retryDeferredPanel("browser")} />
             {/if}
           {:else if activeTab === "mcp"}
             {#if deferredPanels.mcp}
               {@const McpPanel = deferredPanels.mcp}
               <McpPanel {appPaths} />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("mcp", "MCP Integration")}</div>
+              <TabLoadingState label="MCP Integration" failed={panelFailed("mcp")} onRetry={() => retryDeferredPanel("mcp")} />
             {/if}
           {:else if activeTab === "agent"}
             {#if deferredPanels.agent}
@@ -1297,7 +1317,7 @@ function selectTab(tab: string) {
                 bind:selectedModel={aiSelectedModel}
               />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("agent", "Research Agent")}</div>
+              <TabLoadingState label="Research Agent" failed={panelFailed("agent")} onRetry={() => retryDeferredPanel("agent")} />
             {/if}
           {:else if activeTab === "research"}
             {#if deferredPanels.research}
@@ -1309,7 +1329,7 @@ function selectTab(tab: string) {
                 bind:job={researchJob}
               />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("research", "Vector Research")}</div>
+              <TabLoadingState label="Vector Research" failed={panelFailed("research")} onRetry={() => retryDeferredPanel("research")} />
             {/if}
           {:else if activeTab === "ai"}
             {#if deferredPanels.ai}
@@ -1331,7 +1351,7 @@ function selectTab(tab: string) {
                 onNavigateToVariant={navigateToVariant}
               />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("ai", "AI Consultation")}</div>
+              <TabLoadingState label="Ask AI" failed={panelFailed("ai")} onRetry={() => retryDeferredPanel("ai")} />
             {/if}
           {/if}
         </div>
@@ -1409,18 +1429,49 @@ function selectTab(tab: string) {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.35rem 0.5rem;
     color: var(--text-secondary);
+    font-size: 0.8rem;
   }
 
-  .sex-summary-value strong {
+  .sex-badge {
+    display: inline-block;
+    padding: 0.1rem 0.55rem;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--surface-subtle);
     color: var(--text-primary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.4;
   }
 
   .sex-summary-source {
-    margin-left: 0.35rem;
-    font-size: 0.8em;
     color: var(--text-secondary);
-    opacity: 0.8;
+    font-size: 0.76rem;
+  }
+
+  .sex-edit-btn {
+    min-height: 28px;
+    padding: 0.1rem 0.5rem;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--accent-bright);
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+
+  .sex-edit-btn:hover {
+    background: var(--control-hover-bg);
+  }
+
+  .sex-edit-btn:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
   }
 </style>

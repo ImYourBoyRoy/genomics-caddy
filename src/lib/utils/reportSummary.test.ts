@@ -407,11 +407,11 @@ describe('buildReportSummary: plain copy', () => {
     });
     const [concern] = reused.concerns;
     expect(concern.headline).toBe('Gallstone tendency');
-    expect(concern.why).toMatch(/higher likelihood of gallstones/);
+    expect(concern.why).toBe('Studies link this to higher odds of gallstones. It shifts the odds; it does not decide the outcome.');
     expect(concern.what_to_do).toBe('Ask your doctor whether a scan makes sense.');
 
     const [fallback] = summarize([finding('r', { plain_title: '', direction_label: 'Some label nobody mapped' })]).concerns;
-    expect(fallback.headline).toBe('A result linked to a health tendency');
+    expect(fallback.headline).toBe('GENEA — Synthetic area result');
     expect(fallback.why).toMatch(/shifts the odds/);
     expect(fallback.what_to_do).toMatch(/Talk with your doctor/);
   });
@@ -426,7 +426,7 @@ describe('buildReportSummary: plain copy', () => {
       expect(text).not.toMatch(GENOTYPE_LIKE_PATTERN);
       expect(text).not.toMatch(NO_DIGIT_SLASH);
     }
-    expect(summary.concerns[0].headline).toBe('A result linked to a health tendency');
+    expect(summary.concerns[0].headline).toBe('GENEA — Synthetic area result');
   });
 
   it('keeps a headline within the length cap', () => {
@@ -904,6 +904,67 @@ describe('buildReportSummary: trait-like confirmation flags are not concerns', (
     // A diabetes concern shaped without the metabolic topic still matches by its condition label.
     const byLabel = summarize([finding('d2', { topic_id: 'core', topic_ids: ['core'], condition_labels: ['Type 2 diabetes'] })], themes);
     expect(byLabel.lenses.map((lens) => lens.lens_id)).toContain('blood-sugar-weight');
+  });
+});
+
+describe('buildReportSummary: headlines, why and clinician note', () => {
+  const directionOnly = (id: string, title: string, overrides: Partial<TopFinding> = {}): TopFinding => finding(id, {
+    plain_title: title,
+    gene: 'STAT6',
+    ...overrides,
+  });
+
+  it('builds a headline with a subject when the plain title only says which way it points', () => {
+    for (const title of ['Higher in studies', 'Lower in studies', 'Higher outcome association', 'Higher outcome association in studies', 'Higher association in studies — Higher in studies', '']) {
+      const [concern] = summarize([directionOnly('a', title, { condition_labels: ['Asthma'] })]).concerns;
+      expect(concern.headline, title).toBe('STAT6 — higher odds of asthma in studies');
+    }
+    const [lower] = summarize([directionOnly('b', 'Lower in studies', { condition_labels: ['Asthma'], direction_label: 'Lower outcome association in studies' })]).concerns;
+    expect(lower.headline).toBe('STAT6 — lower odds of asthma in studies');
+  });
+
+  it('falls back to the gene and area, then the variant name, never to a headline without a subject', () => {
+    const [byArea] = summarize([directionOnly('a', 'Higher in studies', { health_area_labels: ['Allergy, Atopy & Mast-Cell Context'] })]).concerns;
+    expect(byArea.headline).toBe('STAT6 — Allergy, Atopy & Mast-Cell Context result');
+    const [byGene] = summarize([directionOnly('b', 'Higher in studies', { health_area_labels: [] })]).concerns;
+    expect(byGene.headline).toBe('STAT6 — a result worth a closer look');
+    const [byVariant] = summarize([directionOnly('c', 'Higher in studies', { gene: '-', health_area_labels: [], variant_name: 'Zinc transporter 8 change' })]).concerns;
+    expect(byVariant.headline).toBe('Zinc transporter 8 change');
+    const [bare] = summarize([directionOnly('d', 'Higher in studies', { gene: '-', health_area_labels: [], variant_name: 'rs123' })]).concerns;
+    expect(bare.headline).toBe('A result linked to a health tendency');
+    for (const concern of [byArea, byGene, byVariant, bare]) expect(concern.headline).not.toMatch(/^(higher|lower)\b.*\bstudies$/i);
+  });
+
+  it('keeps a headline that already names its subject', () => {
+    const [concern] = summarize([directionOnly('a', 'Higher diabetes odds in studies', { condition_labels: ['Type 2 diabetes'] })]).concerns;
+    expect(concern.headline).toBe('Higher diabetes odds in studies');
+  });
+
+  it('names the condition in why, and keeps the generic sentence when there is none', () => {
+    const [named] = summarize([directionOnly('a', 'Higher in studies', { condition_labels: ['Type 2 diabetes'] })]).concerns;
+    expect(named.why).toBe('Studies link this to higher odds of type 2 diabetes. It shifts the odds; it does not decide the outcome.');
+    const [lower] = summarize([directionOnly('b', 'x', { condition_labels: ['Obesity'], direction_label: 'Lower outcome association in studies' })]).concerns;
+    expect(lower.why).toMatch(/^Studies link this to lower odds of obesity\./);
+    const [generic] = summarize([directionOnly('c', 'Higher in studies')]).concerns;
+    expect(generic.why).toMatch(/^In studies, this is linked to a higher likelihood of the condition this marker is studied for\./);
+  });
+
+  it('keeps every new sentence short and free of genotype patterns', () => {
+    const summary = summarize([
+      directionOnly('a', 'Higher in studies', { condition_labels: ['Type 2 diabetes'] }),
+      directionOnly('b', 'Lower in studies', { topic_id: 'metabolic', topic_ids: ['metabolic'], health_area_labels: ['Metabolic Health & T2D'] }),
+    ]);
+    for (const text of allStrings(summary)) {
+      for (const sentence of text.split(/(?<=[.!?])\s+/)) expect(sentence.split(/\s+/).filter(Boolean).length).toBeLessThanOrEqual(28);
+      expect(text).not.toMatch(GENOTYPE_LIKE_PATTERN);
+    }
+  });
+
+  it('raises the clinician flag only for confirm-first and medicine concerns', () => {
+    const withFollowUp = finding('p', { actionability_level: 'symptom_or_lab_conditioned', condition_labels: ['Type 2 diabetes'] });
+    const summary = summarize([withFollowUp, confirmFirst('c'), medicine('m', { priority_group: 'clinical-medication:warfarin' })]);
+    const byKind = Object.fromEntries(summary.concerns.map((concern) => [concern.kind, concern.needs_clinician]));
+    expect(byKind).toEqual({ 'confirm-first': true, 'personal-risk': false, medicine: true });
   });
 });
 

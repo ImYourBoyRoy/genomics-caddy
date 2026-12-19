@@ -126,7 +126,7 @@ describe('SummaryFoodLists', () => {
 });
 
 describe('summary tiers and notes', () => {
-  it('shows the doctor notice for confirm-first and personal-risk concerns, not for medicine ones', () => {
+  it('shows the doctor notice only when the engine says needs_clinician, and never for medicine ones (they say it in applies-to)', () => {
     expect(concern).toContain("let showClinicianNote = $derived(concern.needs_clinician && concern.kind !== 'medicine');");
     expect(concern).toContain('{#if showClinicianNote}');
     expect(concern).not.toContain('{#if concern.needs_clinician}');

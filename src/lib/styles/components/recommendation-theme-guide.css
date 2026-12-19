@@ -3,8 +3,11 @@
 Purpose: The plain food guide on RecommendationThemeCard (theme.guide: plain words, labelled food chips,
 Try this, Watch out, Why it helps tagged "General nutrition", word meanings) and the two-tier layout of
 RecommendationThemeGroupList (specific first, general healthy habits collapsed).
-Loaded after recommendation-themes.css, which owns the base card and grid. Tokens only; every flex child
-sets min-width: 0 and long text wraps, so nothing overflows at 640px or 1865px. Meaning is never color only.
+Loaded after recommendation-themes.css, which owns the base card and grid. Tokens only (no hex or rgb; the
+print block uses the named colors black and white); every flex child sets min-width: 0 and long text wraps, so
+nothing overflows at 640px or 1865px. Meaning is never color only.
+Collapsed parts (word meanings, the ideas behind a card, cards past "Show N more", the general tier) stay in the
+page with the hidden attribute, so a printed report shows them (see the print block at the end).
 */
 
 /* ===== Food guide (theme.guide) ===== */
@@ -193,4 +196,59 @@ sets min-width: 0 and long text wraps, so nothing overflows at 640px or 1865px. 
     transition: none;
     animation: none;
   }
+}
+
+/* ===== Collapsed parts: closed on screen, open on paper ===== */
+
+/* A class display value beats the hidden attribute, so each collapsed part says so. */
+.theme-grid-item[hidden],
+.theme-terms[hidden],
+.theme-detail[hidden],
+.theme-tier-body[hidden] { display: none; }
+
+@media print {
+  .theme-grid-item[hidden],
+  .theme-terms[hidden],
+  .theme-detail[hidden],
+  .theme-tier-body[hidden] { display: flex !important; }
+
+  /* Black on white whatever the theme (the caution yellow has no print value); a card never splits across pages. */
+  .theme-card,
+  .theme-card * {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+  }
+
+  .theme-card {
+    border: 1px solid black !important;
+    border-left-width: 4px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .theme-chip,
+  .theme-example,
+  .theme-note { border: 1px solid black !important; }
+
+  .theme-general-tag { border: 1px dashed black !important; }
+
+  /* Buttons that open something on screen mean nothing on paper; the group "Show N more" button goes too. */
+  .theme-link-button,
+  .theme-more-button,
+  .theme-card-foot .theme-actions { display: none !important; }
+
+  .theme-tier-toggle {
+    min-height: 0;
+    padding: 0;
+    border: 0 !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  .theme-tier-caret { display: none !important; }
+
+  .theme-tier-title,
+  .theme-group-head,
+  .theme-headline { break-after: avoid; page-break-after: avoid; }
 }

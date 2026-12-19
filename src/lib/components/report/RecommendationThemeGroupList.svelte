@@ -73,8 +73,9 @@
   let cardLevel = $derived(Math.min(groupLevel + 1, 6) as 3 | 4 | 5 | 6);
   let limit = $derived(Math.max(1, Math.floor(maxPerGroup)));
 
-  function visibleThemes(group: RecommendationThemeGroup): RecommendationTheme[] {
-    return expanded[group.group_id] ? group.themes : group.themes.slice(0, limit);
+  // Cards past the limit stay in the page with the hidden attribute (never removed), so a printed report lists all.
+  function isHiddenCard(group: RecommendationThemeGroup, index: number): boolean {
+    return !expanded[group.group_id] && index >= limit;
   }
 
   function toggle(groupId: string): void {
@@ -96,8 +97,8 @@
       {/if}
     </header>
     <ul class="theme-grid" id={gridId}>
-      {#each visibleThemes(group) as theme (theme.theme_id)}
-        <li class="theme-grid-item">
+      {#each group.themes as theme, index (theme.theme_id)}
+        <li class="theme-grid-item" hidden={isHiddenCard(group, index)}>
           <RecommendationThemeCard {theme} {onJumpToMarker} headingLevel={cardLevel} />
         </li>
       {/each}
@@ -137,7 +138,7 @@
               type="button"
               class="theme-tier-toggle"
               aria-expanded={generalOpen}
-              aria-controls={generalOpen ? `${uid}-tier-general-body` : undefined}
+              aria-controls="{uid}-tier-general-body"
               onclick={() => (generalOpen = !generalOpen)}
             >
               <span class="theme-tier-caret" aria-hidden="true">{generalOpen ? '\u25BE' : '\u25B8'}</span>
@@ -150,13 +151,12 @@
             <span class="theme-group-count">{generalThemes.length}</span>
           </svelte:element>
         {/if}
-        {#if showGeneral}
-          <div class="theme-tier-body" id="{uid}-tier-general-body">
-            {#each generalGroups as group (group.group_id)}
-              {@render groupSection(group)}
-            {/each}
-          </div>
-        {/if}
+        <!-- Always in the page (hidden while closed) so a printed report shows the general habits too. -->
+        <div class="theme-tier-body" id="{uid}-tier-general-body" hidden={!showGeneral}>
+          {#each generalGroups as group (group.group_id)}
+            {@render groupSection(group)}
+          {/each}
+        </div>
       </section>
     {/if}
   </div>

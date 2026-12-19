@@ -66,7 +66,9 @@ min-width: 0 so nothing widens the page at 640px or 1865px.
 .report-chapter-expand-all {
   flex: 0 0 auto;
   border-radius: 0.5rem;
-  color: var(--accent);
+  /* accent-bright, not accent: on the dark sticky bar the plain accent is only 3.2:1, accent-bright is 5:1 or more
+     in both themes (it equals the accent in light). */
+  color: var(--accent-bright);
 }
 
 .report-chapter-chip:hover,
@@ -231,6 +233,13 @@ min-width: 0 so nothing widens the page at 640px or 1865px.
 
 /* Printing shows every chapter, whatever was collapsed on screen (printReport also opens them in state). */
 @media print {
+  /* The sticky chip bar is a screen control: no bar, no sticky box, no buttons (it also carries no-print). */
+  .report-chapter-nav,
+  .report-chapter-expand-all {
+    display: none !important;
+    position: static;
+  }
+
   .report-chapter-body[hidden] {
     display: flex !important;
   }
@@ -244,6 +253,23 @@ min-width: 0 so nothing widens the page at 640px or 1865px.
 
   .report-chapter-chevron {
     display: none;
+  }
+
+  .report-chapter-title,
+  .report-chapter-purpose {
+    color: black;
+  }
+
+  .report-chapter-count {
+    border-color: black;
+    background: white;
+    color: black;
+  }
+
+  /* A chapter title stays with the first thing under it. */
+  .report-chapter-heading {
+    break-after: avoid;
+    page-break-after: avoid;
   }
 
   /* "Your summary" is the first page: it ends the page so Review first starts on the next one. */

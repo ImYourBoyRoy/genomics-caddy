@@ -196,7 +196,7 @@ function personalConcern(concern: SummaryConcern, index: number | null): string[
     `   - Why: ${line(concern.why)}`,
     `   - What to do: ${line(concern.what_to_do)}`,
     ...(concern.applies_when ? [`   - Applies to: ${line(concern.applies_when)}`] : []),
-    ...(concern.signal_size && SIGNAL_SIZE_PLAIN[concern.signal_size] ? [`   - Signal size: ${SIGNAL_SIZE_PLAIN[concern.signal_size]}`] : []),
+    ...(concern.kind !== 'medicine' && concern.signal_size && SIGNAL_SIZE_PLAIN[concern.signal_size] ? [`   - Signal size: ${SIGNAL_SIZE_PLAIN[concern.signal_size]}`] : []),
     `   - How sure: ${howSure(concern)}`,
   ];
 }

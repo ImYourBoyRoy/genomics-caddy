@@ -6,7 +6,7 @@
   here, after the ranked concerns and before the food lists.
   Inputs: notes (SummaryConcern[], at most three, most relevant first), headingLevel, onJumpToMarker(linkIds).
   Outputs: One labelled section with one calm row per note: headline, who it applies to ("Only matters if you
-  take or are offered ..."), the next step, an optional signal-size label and a "View DNA basis" button.
+  take or are offered ..."), the next step and a "View DNA basis" button. No signal-size label: "smaller signal" would read as "safe to ignore" for a medicine-safety note.
   Renders nothing when there are no notes.
   Notes: Plain props only, no store access, no genotype values. A row never shows a rank number. The block says
   once, in plain words, not to start, stop or change a medicine because of this alone. The tone is calm
@@ -15,7 +15,6 @@
   import '#lib/styles/components/report-summary.css';
   import '#lib/styles/components/report-summary-lists.css';
   import type { SummaryConcern } from '../../utils/reportSummary.types';
-  import { signalLabel } from './summaryLabels';
 
   interface Props {
     notes?: SummaryConcern[];
@@ -43,7 +42,6 @@
     </p>
     <ul class="summary-medicine-list" aria-label="Medicine notes">
       {#each notes as note (note.concern_id)}
-        {@const signal = signalLabel(note.signal_size)}
         <li class="summary-medicine-row" data-signal={note.signal_size}>
           <svelte:element this={`h${rowLevel}`} class="summary-medicine-headline">{note.headline}</svelte:element>
           {#if note.applies_when}
@@ -53,9 +51,6 @@
             <span class="summary-todo-label">What to do</span>
             <span class="summary-todo-text">{note.what_to_do}</span>
           </p>
-          {#if signal}
-            <p class="summary-signal" data-signal={note.signal_size}>{signal}</p>
-          {/if}
           {#if onJumpToMarker && note.basis_marker_link_ids.length > 0}
             <button
               type="button"

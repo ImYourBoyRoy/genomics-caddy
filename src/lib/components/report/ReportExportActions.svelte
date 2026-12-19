@@ -111,7 +111,7 @@
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
     gap: 0.35rem 0.9rem;
-    margin: 0;
+    margin: 0.5rem 0 0.6rem;
     padding: 0.4rem 0.75rem;
     box-sizing: border-box;
     border-color: var(--border-strong);

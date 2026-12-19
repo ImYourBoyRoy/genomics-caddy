@@ -68,6 +68,7 @@ describe('report export actions', () => {
     const strip = styleBlock.match(/\.report-export-strip \{[\s\S]*?\n  \}/)?.[0] ?? '';
     expect(strip).not.toMatch(/\n\s*width:/);
     expect(strip).not.toContain('margin-inline');
+    expect(strip).toContain('margin: 0.5rem 0 0.6rem;');
     expect(strip).toContain('box-sizing: border-box;');
     expect(styleBlock).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i);
   });

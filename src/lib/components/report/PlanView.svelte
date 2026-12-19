@@ -16,6 +16,7 @@
   */
   import '#lib/styles/components/finding-rows.css';
   import '#lib/styles/components/plan-view.css';
+  import '#lib/styles/components/page-header.css';
   import type { GeneratedReport } from '../../types/genomics';
   import { buildLabRequestListText, deriveActionablePlan } from '../../utils/actionabilityEngine';
   import {
@@ -149,15 +150,17 @@
   }
 </script>
 
-<div class="plan-view">
-  <header class="plan-header">
-    <div>
-      <span class="review-first-kicker">Your plan</span>
-      <h2>What your DNA points you to</h2>
-      <p>Every suggested next step from your report, grouped by what you would do with it.</p>
+<div class="plan-view pg-scope">
+  <header class="pg-header plan-header">
+    <div class="pg-header-text">
+      <span class="ds-eyebrow">Your plan</span>
+      <h2 class="ds-title">What your DNA points you to</h2>
+      <p class="ds-lead">Every next step from your report, grouped by what you would do with it.</p>
     </div>
     {#if onOpenReport}
-      <button type="button" class="btn btn-secondary btn-sm" onclick={() => onOpenReport?.()}>Back to report</button>
+      <div class="pg-actions">
+        <button type="button" class="btn btn-secondary btn-sm" onclick={() => onOpenReport?.()}>Back to report</button>
+      </div>
     {/if}
   </header>
 
@@ -170,9 +173,12 @@
     </div>
   {:else}
     {#if summary && summary.concerns.length > 0}
-      <section class="plan-concerns" aria-labelledby="plan-concerns-title">
+      <section class="plan-concerns pg-card" aria-labelledby="plan-concerns-title">
         <div class="plan-concerns-head">
-          <h3 id="plan-concerns-title">Your top concerns</h3>
+          <div>
+            <h3 id="plan-concerns-title" class="pg-card-title">Your top concerns</h3>
+            <p class="pg-helper">Start with number 1. Each one is explained in full in your report.</p>
+          </div>
           {#if onOpenReport}
             <button type="button" class="plan-concerns-link" onclick={() => onOpenReport?.()}>
               See why in Your summary
@@ -180,10 +186,17 @@
           {/if}
         </div>
         <ol class="plan-concerns-list">
-          {#each summary.concerns as concern (concern.concern_id)}
-            <li class="plan-concern">
-              <span class="plan-concern-kind">{KIND_LABELS[concern.kind]}</span>
-              <span class="plan-concern-headline">{concern.headline}</span>
+          {#each summary.concerns as concern, index (concern.concern_id)}
+            <li class="plan-concern" data-start={index === 0 ? 'true' : undefined}>
+              <div class="plan-concern-main">
+                <span class="plan-concern-headline">{concern.headline}</span>
+                {#if concern.what_to_do}<span class="plan-concern-action">{concern.what_to_do}</span>{/if}
+              </div>
+              <span class="plan-concern-tags">
+                {#if index === 0}<span class="plan-concern-start">Start here</span>{/if}
+                <span class="plan-concern-kind ds-pill">{KIND_LABELS[concern.kind]}</span>
+                {#if concern.evidence_label}<span class="ds-pill">{concern.evidence_label}</span>{/if}
+              </span>
             </li>
           {/each}
         </ol>
@@ -211,7 +224,7 @@
 
     <div class="plan-sections">
       {#each visibleDomains as domain (domain)}
-        <section class="plan-section card" aria-labelledby="plan-{domain}-title">
+        <section class="plan-section pg-card" aria-labelledby="plan-{domain}-title">
           <header class="plan-section-head">
             <div>
               <h3 id="plan-{domain}-title"><span class="domain-tag" data-domain={domain}>{ACTION_DOMAIN_LABELS[domain]}</span></h3>
@@ -248,7 +261,7 @@
                   </div>
                   {#if proofLink && onViewProof}
                     <button type="button" class="plan-proof-link" onclick={() => onViewProof?.(proofLink)}>
-                      View proof →
+                      See the DNA behind this →
                     </button>
                   {/if}
                 </li>

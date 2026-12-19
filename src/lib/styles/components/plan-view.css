@@ -1,8 +1,11 @@
 /* ./src/lib/styles/components/plan-view.css */
 /*
-Purpose: Layout for the "Your plan" tab (header, domain filter chips, per-domain
-action lists). Domain tags and polarity marks live in finding-rows.css.
-Tokens only: colors come from theme.css semantic variables.
+Purpose: Layout for the "Your plan" tab: page header (shared page-header.css), the top-concerns rows,
+one tidy row of area filters, and one card per area with calm, readable action rows.
+Type and spacing come from design-tokens.css (nothing a reader has to read is under 14px); colours come
+from theme.css semantic variables. The top-concerns rows keep the look of the Report "at a glance" rows
+(large rank number, plain title, one short line, evidence pill) by using the same tokens.
+Domain tags and polarity marks live in finding-rows.css; they are restyled for this tab only.
 */
 
 .plan-view {
@@ -11,48 +14,31 @@ Tokens only: colors come from theme.css semantic variables.
   min-width: 0;
   box-sizing: border-box;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--ds-s-5);
+  padding-bottom: var(--ds-s-6);
 }
 
-.plan-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.plan-header h2 {
-  margin: 0;
-  color: var(--text-primary);
-  font-size: 1.35rem;
-  line-height: 1.25;
-}
-
-.plan-header p {
-  margin: 0.3rem 0 0;
-  color: var(--text-secondary);
-  font-size: 0.85rem;
-}
+/* ---------- Area filters: one tidy row of chips ---------- */
 
 .plan-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: var(--ds-s-2);
 }
 
 .plan-filter {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  min-height: 2rem;
-  padding: 0.25rem 0.75rem;
+  gap: var(--ds-s-2);
+  min-height: 40px;
+  padding: var(--ds-s-1) var(--ds-s-4);
   border: 1px solid var(--border-color);
-  border-radius: 999px;
+  border-radius: var(--ds-r-pill);
   background: var(--surface-card);
   color: var(--text-secondary);
   font: inherit;
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
   cursor: pointer;
 }
 
@@ -60,29 +46,30 @@ Tokens only: colors come from theme.css semantic variables.
 .plan-filter:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 .plan-filter[aria-pressed="true"] {
-  border-color: var(--status-accent-soft-border);
-  background: var(--status-accent-bg);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
   color: var(--text-primary);
 }
 
 .plan-filter-count {
   color: var(--text-muted);
-  font-size: 0.68rem;
-  font-weight: 800;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-medium);
 }
+
+/* ---------- One card per area ---------- */
 
 .plan-sections {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: var(--ds-s-5);
 }
 
 .plan-section {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 0.6rem;
-  padding: 0.9rem 1rem;
+  gap: var(--ds-s-4);
 }
 
 .plan-section-head {
@@ -90,18 +77,51 @@ Tokens only: colors come from theme.css semantic variables.
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
+  gap: var(--ds-s-2) var(--ds-s-4);
 }
 
 .plan-section-head > div { min-width: 0; }
 
-.plan-section-head h3 { margin: 0; }
+/* The area name is the card's title, not a tiny tag: the tag keeps its tone only as a quiet dot. */
+.plan-section-head h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-s-2);
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-heading);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+}
+
+.plan-section-head .domain-tag {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.plan-section-head .domain-tag::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: var(--ds-s-2);
+  border: 1px solid var(--tag-border, var(--border-color));
+  border-radius: var(--ds-r-pill);
+  background: var(--tag-bg, var(--surface-subtle));
+}
 
 .plan-section-head p {
-  margin: 0.3rem 0 0;
+  margin: var(--ds-s-1) 0 0;
   color: var(--text-secondary);
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
 }
+
+/* ---------- Action rows ---------- */
 
 .plan-items {
   display: flex;
@@ -114,45 +134,47 @@ Tokens only: colors come from theme.css semantic variables.
 
 .plan-item {
   display: grid;
-  grid-template-columns: 4.2rem minmax(0, 1fr) auto;
+  grid-template-columns: 8.5rem minmax(0, 1fr) auto;
   align-items: start;
-  gap: 0.7rem;
+  gap: var(--ds-s-4);
   min-width: 0;
-  padding: 0.6rem 0;
+  padding: var(--ds-s-4) 0;
   border-top: 1px solid var(--border-color);
 }
 
-.plan-item:first-child { border-top: 0; }
+.plan-item:first-child { border-top: 0; padding-top: 0; }
 
 .plan-item-body {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: var(--ds-s-1);
 }
 
 .plan-item-text {
   color: var(--text-primary);
-  font-size: 0.86rem;
-  font-weight: 700;
-  line-height: 1.35;
+  font-size: var(--ds-fs-body);
+  font-weight: var(--ds-fw-semibold);
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
 .plan-item-detail {
+  max-width: var(--ds-measure);
   color: var(--text-secondary);
-  font-size: 0.76rem;
-  line-height: 1.45;
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
   /* Long unbroken tokens (rsID lists, gene/allele strings) must wrap, not widen the row. */
   overflow-wrap: anywhere;
 }
 
+/* Genes and evidence stay available but quiet: muted, still 14px. */
 .plan-item-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2rem 0.7rem;
+  gap: var(--ds-s-1) var(--ds-s-4);
   color: var(--text-muted);
-  font-size: 0.66rem;
+  font-size: var(--ds-fs-small);
 }
 
 .plan-item-meta > span {
@@ -160,21 +182,29 @@ Tokens only: colors come from theme.css semantic variables.
   overflow-wrap: anywhere;
 }
 
-.plan-item .polarity-mark { padding-top: 0.15rem; }
+/* What to do with the row, in words: 14px semibold, never an uppercase micro label. */
+.plan-item .polarity-mark {
+  min-width: 0;
+  padding-top: 2px;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  letter-spacing: 0;
+  text-transform: none;
+}
 .plan-item[data-polarity="avoid"] .polarity-mark { color: var(--status-danger-strong-text); }
 .plan-item[data-polarity="discuss"] .polarity-mark { color: var(--status-warning-text); }
 
 .plan-proof-link,
 .plan-more {
-  min-height: 2rem;
-  padding: 0.2rem 0.4rem;
+  min-height: 40px;
+  padding: var(--ds-s-1) var(--ds-s-3);
   border: 0;
-  border-radius: 0.35rem;
+  border-radius: var(--ds-r-sm);
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-bright);
   font: inherit;
-  font-size: 0.74rem;
-  font-weight: 700;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -188,23 +218,25 @@ Tokens only: colors come from theme.css semantic variables.
 .plan-empty {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  padding: 1.5rem;
+  gap: var(--ds-s-1);
+  padding: var(--ds-s-5);
   border: 1px dashed var(--border-strong);
-  border-radius: 0.7rem;
+  border-radius: var(--ds-r-md);
   color: var(--text-secondary);
-  font-size: 0.85rem;
+  font-size: var(--ds-fs-body);
+  line-height: var(--ds-lh-body);
 }
 
+.plan-empty strong { color: var(--text-primary); font-size: var(--ds-fs-card-title); }
+
 @media (max-width: 720px) {
-  .plan-item { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
+  .plan-item { grid-template-columns: minmax(0, 1fr); gap: var(--ds-s-2); }
   .plan-proof-link {
     justify-self: start;
     max-width: 100%;
     text-align: left;
     white-space: normal;
   }
-  .plan-header { flex-direction: column; }
 }
 
 /* ---------- Your top concerns (ranked headlines from Your summary) ---------- */
@@ -214,79 +246,121 @@ Tokens only: colors come from theme.css semantic variables.
   min-width: 0;
   box-sizing: border-box;
   flex-direction: column;
-  gap: 0.4rem;
-  padding: 0.7rem 0.85rem;
-  border: 1px solid var(--border-color);
-  border-left: 3px solid var(--accent-border);
-  border-radius: 0.6rem;
-  background: var(--surface-card);
+  gap: var(--ds-s-4);
 }
 
 .plan-concerns-head {
   display: flex;
   min-width: 0;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 0.2rem 0.8rem;
+  gap: var(--ds-s-2) var(--ds-s-4);
 }
 
-.plan-concerns-head h3 {
-  margin: 0;
-  color: var(--text-primary);
-  font-size: 0.95rem;
-  font-weight: 800;
-}
+.plan-concerns-head > div { min-width: 0; }
+.plan-concerns-head .pg-helper { margin-top: var(--ds-s-1); }
 
 .plan-concerns-link {
-  min-height: 2.5rem;
-  padding: 0.2rem 0.5rem;
+  min-height: 40px;
+  padding: var(--ds-s-1) var(--ds-s-3);
   border: 0;
-  border-radius: 0.4rem;
+  border-radius: var(--ds-r-sm);
   background: transparent;
   color: var(--accent-bright);
   font: inherit;
-  font-size: 0.8rem;
-  font-weight: 700;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
   cursor: pointer;
 }
 
 .plan-concerns-link:hover { background: var(--surface-subtle); text-decoration: underline; }
 .plan-concerns-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
+/* Compact rows: a large rank number, the plain title with one short line, then the tags. */
 .plan-concerns-list {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 0.3rem;
   margin: 0;
-  padding-left: 1.3rem;
-  color: var(--text-primary);
-  font-size: 0.86rem;
-  line-height: 1.4;
+  padding: 0;
+  list-style: none;
+  counter-reset: plan-rank;
 }
 
 .plan-concern {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--ds-s-4);
   min-width: 0;
+  padding: var(--ds-s-3) 0;
+  border-top: 1px solid var(--border-color);
+  counter-increment: plan-rank;
   overflow-wrap: anywhere;
 }
 
-/* The kind is spelled out in text; the list number carries the rank. */
-.plan-concern-kind {
-  display: inline-block;
-  margin-right: 0.4rem;
-  padding: 0 0.45rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  color: var(--text-secondary);
-  font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.plan-concern:first-child { border-top: 0; }
+
+.plan-concern::before {
+  content: counter(plan-rank);
+  color: var(--text-muted);
+  font-size: var(--ds-fs-title);
+  font-weight: var(--ds-fw-bold);
+  line-height: 1.1;
+  text-align: center;
 }
 
-.plan-concern-headline { font-weight: 650; }
+/* The accent marks the one "start here" item and nothing else. */
+.plan-concern[data-start="true"]::before { color: var(--accent-bright); }
+
+.plan-concern-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ds-s-1);
+}
+
+.plan-concern-headline {
+  color: var(--text-primary);
+  font-size: var(--ds-fs-card-title);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+}
+
+.plan-concern-action {
+  max-width: var(--ds-measure);
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+}
+
+.plan-concern-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ds-s-2);
+}
+
+/* The kind is spelled out in text; the rank number carries the order. */
+.plan-concern-start {
+  padding: 2px var(--ds-s-3);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--ds-r-pill);
+  background: var(--accent-soft);
+  color: var(--text-primary);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  line-height: 1.4;
+}
+
+@media (max-width: 720px) {
+  .plan-concern { grid-template-columns: 2rem minmax(0, 1fr); }
+  .plan-concern-tags { grid-column: 2; justify-content: flex-start; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .plan-concerns-link { transition: none; animation: none; }
+  .plan-concerns-link,
+  .plan-filter { transition: none; animation: none; }
 }

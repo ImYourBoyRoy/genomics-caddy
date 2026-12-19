@@ -10,6 +10,7 @@
   import Tooltip from '../common/Tooltip.svelte';
   import { getEffectCount, getEffectAllele, isCallableGenotype } from '../../utils/genotype';
   import { getClaimFrame, getSeverityInfo } from '../../utils/evidence';
+  import { plainReviewHeadline } from '../../utils/plainReviewCopy';
   import { getCompactSimpleReviewAction, getLaypersonTranslation, getSimpleFindingCopy, getSimpleFindingTitle, getReportEffectDirection } from '../../utils/layperson';
   import {
     clinicalStateLabel,
@@ -54,7 +55,14 @@
   let laypersonTranslation = $derived(getLaypersonTranslation(marker));
   let simpleCopy = $derived(getSimpleFindingCopy(marker, laypersonTranslation));
   let reportEffectDirection = $derived(getReportEffectDirection(marker, laypersonTranslation));
-  let simpleFindingTitle = $derived(simpleCopy.plain_title || getSimpleFindingTitle(laypersonTranslation.simpleImpact));
+  // Subject first and short: "Higher in studies — <long topic>" reads as "<Topic>: higher in studies".
+  let simpleFindingTitle = $derived(
+    plainReviewHeadline({
+      plain_title: simpleCopy.plain_title || getSimpleFindingTitle(laypersonTranslation.simpleImpact),
+      gene: marker.gene,
+      direction_label: simpleCopy.direction_label,
+    }),
+  );
   let findingSemantics = $derived(normalizeFindingSemantics(marker));
   let showSimpleDirection = $derived(
     simpleCopy.direction_label !== ''

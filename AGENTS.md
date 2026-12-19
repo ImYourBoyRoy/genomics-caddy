@@ -555,8 +555,9 @@ SQLite sidecars, and curated marker-pack source data.
   (print CSS and `printReport` reveal it); any jump to a marker, section or anchor must open its chapter first
   (`openChapter` / `revealAnchor`, mapping in `chapterForElementId`); a new report block needs a chapter, and a new
   anchor id needs an entry in `reportChapters.ts` or a known prefix. Keep chapter styling in the static sheet
-  `styles/components/report-chapters.css`. `PHASE2-SLOT:<food|supplements|activity>` comments in the dashboard mark the
-  card grids that the grouped recommendation theme list replaces; keep them until that swap lands.
+  `styles/components/report-chapters.css`. The Food, Supplement and Training cards in the dashboard render
+  `plan.diet.themes`, `plan.supplementThemes` and `plan.activity.themes` through `RecommendationThemeGroupList`; the
+  Plan tab does the same from its own plan. The Tauri UI audit bridge (`agentUiBridge.ts`) measures `.theme-card`.
 - Grouped recommendations (`RecommendationTheme`, contract in `src/lib/utils/recommendationThemes.types.ts`) render through
   `RecommendationThemeCard.svelte` and `RecommendationThemeGroupList.svelte` (plain props, no store access, styles in
   `recommendation-themes.css`, token-only). A card shows the DNA basis once (markers, at most three genes then "+N", evidence)

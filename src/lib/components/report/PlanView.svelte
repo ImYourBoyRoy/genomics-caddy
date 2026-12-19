@@ -61,16 +61,23 @@
   let items = $derived(plan ? buildPlanActionItems(plan) : []);
   let byDomain = $derived(groupActionsByDomain(items));
   let activeDomain = $state<ActionDomain | 'all'>('all');
+  // The Plan tab is mounted without props for themes, so it groups its own plan; a caller can still pass themes in.
+  let effectiveThemes = $derived(
+    themesByDomain
+      ?? (plan
+        ? { diet: plan.diet.themes, exercise: plan.activity.themes, supplements: plan.supplementThemes }
+        : undefined),
+  );
 
   /** Themes for an area, normalised to groups (flat themes are split by polarity inside the list). */
   function themeGroupsFor(domain: ActionDomain): RecommendationThemeGroup[] | null {
-    const list = themesByDomain?.[domain as ThemeDomain];
+    const list = effectiveThemes?.[domain as ThemeDomain];
     if (!list || list.length === 0) return null;
     return isGroupList(list) ? list : null;
   }
 
   function flatThemesFor(domain: ActionDomain): RecommendationTheme[] | null {
-    const list = themesByDomain?.[domain as ThemeDomain];
+    const list = effectiveThemes?.[domain as ThemeDomain];
     if (!list || list.length === 0) return null;
     return isGroupList(list) ? null : list;
   }

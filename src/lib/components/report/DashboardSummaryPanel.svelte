@@ -13,6 +13,7 @@ import GeneScreenPanel from './GeneScreenPanel.svelte';
   import ReviewFirstList from './ReviewFirstList.svelte';
   import ConvergencePanel from './ConvergencePanel.svelte';
   import ReportChapter from './ReportChapter.svelte';
+  import RecommendationThemeGroupList from './RecommendationThemeGroupList.svelte';
   import ReportChapterNav from './ReportChapterNav.svelte';
   import { buildConvergence } from '../../utils/linkedConditions';
   import { buildReportReferenceRegistry } from '../../utils/reportReferences';
@@ -22,7 +23,6 @@ import GeneScreenPanel from './GeneScreenPanel.svelte';
     type ReportChapterId,
     type ReportChapterOpenState,
   } from '../../utils/reportChapters';
-import { getCompactGuidanceText, getCompactSupplementName, getCompactSupplementReason, getLaypersonTranslation, getSimpleFindingCopy } from '../../utils/layperson';
 import type { PresentationMode } from '../../utils/presentationPreferences';
 
   interface Props {
@@ -132,7 +132,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     }
   }
 
-
   function conditionMatchLabel(summary: ConditionEvidenceSummary): string {
     if (summary.genetic_combination) {
       return `Matched DNA pattern: ${summary.genetic_combination.matched_pattern_label}`;
@@ -191,24 +190,12 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     return domain.label || domain.id.replaceAll('_', ' ');
   }
 
-  function recommendationBasis(item: { evidence_level: string; basis_marker_count?: number }): string {
-    const markerCount = item.basis_marker_count || 0;
-    const markerLabel = markerCount
-      ? `${markerCount} linked ${markerCount === 1 ? 'marker' : 'markers'}`
-      : 'Curated pathway';
-    const evidence = item.evidence_level.trim() || 'Evidence not graded';
-    return `${markerLabel} · ${evidence}`;
-  }
-
-  function recommendationGenes(item: { basis_genes: string[] }): string {
-    return [...new Set(item.basis_genes.filter(Boolean))].join(' · ');
-  }
-
-  function viewRecommendationMarkers(item: { basis_marker_link_ids?: string[] }): void {
-    const markerIds = (item.basis_marker_link_ids || []).filter(Boolean);
-    if (markerIds.length === 0) return;
-    onJumpToMarkers?.(markerIds);
-    if (!onJumpToMarkers) onJumpToMarker?.(markerIds[0]);
+  /** A theme carries several link ids; jump to all of them (the first one is highlighted). */
+  function jumpToThemeMarkers(linkIds: string[]): void {
+    const ids = linkIds.filter(Boolean);
+    if (ids.length === 0) return;
+    if (onJumpToMarkers) onJumpToMarkers(ids);
+    else onJumpToMarker?.(ids[0]);
   }
 
   type ActivityDomain = ActionablePlan['activity']['relevantDomains'][number];
@@ -335,11 +322,8 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
           + plan.allergy.dnaContexts.length
           + plan.allergy.medicationSafety.length
           + convergenceCount,
-        food:
-          plan.diet.favorItems.length
-          + plan.diet.avoidItems.length
-          + plan.supplements.length
-          + plan.supplementAvoid.length,
+        // Themes are what the chapter shows; every original idea stays reachable inside its theme.
+        food: plan.diet.themes.length + plan.supplementThemes.length,
         movement: plan.activity.relevantDomains.length,
         labs: plan.labTests.length + plan.medicationPathways.length,
         databases: readableCatalogAssociations.length + genomeWideGroupCount,
@@ -778,91 +762,9 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
                   </div>
                 </details>
               {/if}
-<!-- PHASE2-SLOT:food - Phase 2 replaces this card grid with the grouped theme list; nothing else here changes. -->
-{#snippet foodItemsSlot()}
-              <div class="diet-section">
-                {#if plan.diet.favor.length > 0}
-                  <div class="diet-column favor">
-                    <div class="diet-column-heading">
-                      <h4><span aria-hidden="true">👍</span> Food ideas</h4>
-                      <span class="diet-column-count">{plan.diet.favorItems.length}</span>
-                    </div>
-                    <div class="dietary-items">
-                      {#each plan.diet.favorItems as item (item.recommendation_id)}
-                        <article class="insight-tile insight-tile-favor dietary-item recommendation-row">
-                          <span class="insight-tile-indicator" aria-hidden="true">＋</span>
-                          <span class="insight-tile-content">
-                            <span class="insight-tile-text dietary-item-text">{getCompactGuidanceText(item.name)}</span>
-                            <span class="recommendation-basis" aria-label={`DNA basis: ${recommendationBasis(item)}`}>
-                              <span class="recommendation-basis-label">DNA basis</span>
-                              <span>{recommendationBasis(item)}</span>
-                            </span>
-                            {#if recommendationGenes(item)}
-                              <span class="recommendation-genes" aria-label={`Genes: ${recommendationGenes(item)}`}>
-                                <span class="recommendation-genes-label">Genes</span>
-                                <span>{recommendationGenes(item)}</span>
-                              </span>
-                            {/if}
-                            {#if presentationMode !== 'simple'}
-                              <details class="recommendation-provenance">
-                                <summary>Evidence details</summary>
-                                <span>{item.why_it_appears} · Topics: {item.basis_topic_ids.join(' / ')}</span>
-                              </details>
-                            {/if}
-                            {#if (onJumpToMarkers || onJumpToMarker) && item.basis_marker_link_ids.length > 0}
-                              <button class="btn btn-xs btn-link recommendation-link" type="button" onclick={() => viewRecommendationMarkers(item)}>
-                                View DNA basis →
-                              </button>
-                            {/if}
-                          </span>
-                        </article>
-                      {/each}
-                    </div>
-                  </div>
-                {/if}
-
-                {#if plan.diet.avoid.length > 0}
-                  <div class="diet-column avoid">
-                    <div class="diet-column-heading">
-                      <h4><span aria-hidden="true">👎</span> Foods to limit</h4>
-                      <span class="diet-column-count">{plan.diet.avoidItems.length}</span>
-                    </div>
-                    <div class="dietary-items">
-                      {#each plan.diet.avoidItems as item (item.recommendation_id)}
-                        <article class="insight-tile insight-tile-avoid dietary-item recommendation-row">
-                          <span class="insight-tile-indicator" aria-hidden="true">!</span>
-                          <span class="insight-tile-content">
-                            <span class="insight-tile-text dietary-item-text">{getCompactGuidanceText(item.name)}</span>
-                            <span class="recommendation-basis" aria-label={`DNA basis: ${recommendationBasis(item)}`}>
-                              <span class="recommendation-basis-label">DNA basis</span>
-                              <span>{recommendationBasis(item)}</span>
-                            </span>
-                            {#if recommendationGenes(item)}
-                              <span class="recommendation-genes" aria-label={`Genes: ${recommendationGenes(item)}`}>
-                                <span class="recommendation-genes-label">Genes</span>
-                                <span>{recommendationGenes(item)}</span>
-                              </span>
-                            {/if}
-                            {#if presentationMode !== 'simple'}
-                              <details class="recommendation-provenance">
-                                <summary>Evidence details</summary>
-                                <span>{item.why_it_appears} · Topics: {item.basis_topic_ids.join(' / ')}</span>
-                              </details>
-                            {/if}
-                            {#if (onJumpToMarkers || onJumpToMarker) && item.basis_marker_link_ids.length > 0}
-                              <button class="btn btn-xs btn-link recommendation-link" type="button" onclick={() => viewRecommendationMarkers(item)}>
-                                View DNA basis →
-                              </button>
-                            {/if}
-                          </span>
-                        </article>
-                      {/each}
-                    </div>
-                  </div>
-                {/if}
+              <div class="theme-slot food-theme-slot">
+                <RecommendationThemeGroupList themes={plan.diet.themes} labelLevel={4} onJumpToMarker={jumpToThemeMarkers} />
               </div>
-{/snippet}
-{@render foodItemsSlot()}
             </div>
           {/if}
         </div>
@@ -882,86 +784,9 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
           {:else}
             <div class="card-body" id="supplements-body">
               <p class="section-hint">Options linked to the pathways found in this profile.</p>
-<!-- PHASE2-SLOT:supplements - Phase 2 replaces this card grid with the grouped theme list; nothing else here changes. -->
-{#snippet supplementItemsSlot()}
-              <div class="supplement-columns">
-                {#if plan.supplements.length > 0}
-                  <div class="supplement-column">
-                    <h4>👍 Consider</h4>
-                    <div class="supplements-list">
-                      {#each plan.supplements as s (`${s.name}:${s.reason}`)}
-                        <article class="insight-tile insight-tile-consider supplement-item recommendation-row">
-                          <span class="insight-tile-indicator" aria-hidden="true">＋</span>
-                          <span class="insight-tile-content">
-                            <span class="supp-name">{getCompactSupplementName(s.name)}</span>
-                            <span class="supp-reason">{getCompactSupplementReason(s.reason)}</span>
-                            <span class="recommendation-basis" aria-label={`DNA basis: ${recommendationBasis(s)}`}>
-                              <span class="recommendation-basis-label">DNA basis</span>
-                              <span>{recommendationBasis(s)}</span>
-                            </span>
-                            {#if recommendationGenes(s)}
-                              <span class="recommendation-genes" aria-label={`Genes: ${recommendationGenes(s)}`}>
-                                <span class="recommendation-genes-label">Genes</span>
-                                <span>{recommendationGenes(s)}</span>
-                              </span>
-                            {/if}
-                            {#if presentationMode !== 'simple'}
-                              <details class="recommendation-provenance">
-                                <summary>Evidence details</summary>
-                                <span>{s.why_it_appears} · Topics: {s.basis_topic_ids.join(' / ')}</span>
-                              </details>
-                            {/if}
-                            {#if (onJumpToMarkers || onJumpToMarker) && s.basis_marker_link_ids.length > 0}
-                              <button class="btn btn-xs btn-link recommendation-link" type="button" onclick={() => viewRecommendationMarkers(s)}>
-                                View DNA basis →
-                              </button>
-                            {/if}
-                          </span>
-                        </article>
-                      {/each}
-                    </div>
-                  </div>
-                {/if}
-                {#if plan.supplementAvoid.length > 0}
-                  <div class="supplement-column avoid">
-                    <h4>👎 Avoid / confirm first</h4>
-                    <div class="supplements-list">
-                      {#each plan.supplementAvoid as s (s.name)}
-                        <article class="insight-tile insight-tile-avoid supplement-item recommendation-row">
-                          <span class="insight-tile-indicator" aria-hidden="true">!</span>
-                          <span class="insight-tile-content">
-                            <span class="supp-name">{s.name}</span>
-                            {#if s.reason}<span class="supp-reason">{s.reason}</span>{/if}
-                            <span class="recommendation-basis" aria-label={`DNA basis: ${recommendationBasis(s)}`}>
-                              <span class="recommendation-basis-label">DNA basis</span>
-                              <span>{recommendationBasis(s)}</span>
-                            </span>
-                            {#if recommendationGenes(s)}
-                              <span class="recommendation-genes" aria-label={`Genes: ${recommendationGenes(s)}`}>
-                                <span class="recommendation-genes-label">Genes</span>
-                                <span>{recommendationGenes(s)}</span>
-                              </span>
-                            {/if}
-                            {#if presentationMode !== 'simple'}
-                              <details class="recommendation-provenance">
-                                <summary>Evidence details</summary>
-                                <span>{s.why_it_appears} · Topics: {s.basis_topic_ids.join(' / ')}</span>
-                              </details>
-                            {/if}
-                            {#if (onJumpToMarkers || onJumpToMarker) && s.basis_marker_link_ids.length > 0}
-                              <button class="btn btn-xs btn-link recommendation-link" type="button" onclick={() => viewRecommendationMarkers(s)}>
-                                View DNA basis →
-                              </button>
-                            {/if}
-                          </span>
-                        </article>
-                      {/each}
-                    </div>
-                  </div>
-                {/if}
-              </div>
-{/snippet}
-{@render supplementItemsSlot()}
+            <div class="theme-slot supplement-theme-slot">
+              <RecommendationThemeGroupList themes={plan.supplementThemes} labelLevel={4} onJumpToMarker={jumpToThemeMarkers} />
+            </div>
               {#if plan.supplementSafety.relevantRules.length > 0}
                 <details class="supplement-safety-details">
                   <summary>Safety details</summary>
@@ -1041,8 +866,11 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
                 {/each}
               </ul>
             {/if}
-<!-- PHASE2-SLOT:activity - Phase 2 replaces this card grid with the grouped theme list; nothing else here changes. -->
-{#snippet activityItemsSlot()}
+            {#if plan.activity.themes.length > 0}
+              <div class="theme-slot activity-theme-slot">
+                <RecommendationThemeGroupList themes={plan.activity.themes} labelLevel={4} onJumpToMarker={jumpToThemeMarkers} />
+              </div>
+            {/if}
             <div class:activity-domain-grid={presentationMode === 'simple'}>
               {#each plan.activity.relevantDomains as domain (domain.id)}
                 <div class="activity-domain">
@@ -1077,21 +905,9 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
                       </ul>
                     </div>
                   </div>
-                  {#if plan.activity.recommendationItems.some((item) => item.basis_topic_ids.includes(domain.id))}
-                    <details class="recommendation-provenance activity-provenance-details">
-                      <summary>Why these prompts appear</summary>
-                      <div class="activity-provenance-list">
-                        {#each plan.activity.recommendationItems.filter((item) => item.basis_topic_ids.includes(domain.id)) as item (item.recommendation_id)}
-                          <span><strong>{item.kind}:</strong> {item.name} — {item.why_it_appears} · Basis: {item.basis_marker_ids.join(' / ')}</span>
-                        {/each}
-                      </div>
-                    </details>
-                  {/if}
                 </div>
               {/each}
             </div>
-{/snippet}
-{@render activityItemsSlot()}
             {#if presentationMode === 'simple'}
               <div class="activity-stop-list activity-stop-compact">
                 <strong>Pause and get prompt care for</strong>
@@ -2289,11 +2105,10 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   .insight-tile-info { border-left: 3px solid var(--status-info-border); }
-  .insight-tile-consider,
-  .insight-tile-favor { border-left: 3px solid var(--status-success-border); }
+  
   .insight-tile-review { border-left: 3px solid var(--status-warning-border); }
   .insight-tile-alert { border-left: 3px solid var(--status-danger-border); }
-  .insight-tile-avoid { border-left: 3px solid var(--status-danger-border); }
+  
 
   .insight-tile-heading {
     display: flex;
@@ -2379,43 +2194,13 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     padding: 0;
   }
 
-  .insight-tile-indicator {
-    display: inline-flex;
-    flex: 0 0 auto;
-    width: 1.05rem;
-    height: 1.05rem;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--status-success-border);
-    border-radius: 50%;
-    background: var(--status-success-bg);
-    color: var(--status-success-text);
-    font-size: 0.72rem;
-    font-weight: 800;
-    line-height: 1;
-  }
+  
 
-  .insight-tile-avoid .insight-tile-indicator {
-    border-color: var(--status-danger-border);
-    background: var(--status-danger-bg);
-    color: var(--status-danger-strong-text);
-  }
+  
 
-  .insight-tile-text {
-    min-width: 0;
-    color: var(--text-primary);
-    font-size: 0.68rem;
-    line-height: 1.3;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
+  
 
-  .insight-tile-content {
-    display: flex;
-    flex-direction: column;
-    gap: 0.12rem;
-    min-width: 0;
-  }
+  
 
   .insight-tile-meta {
     color: var(--text-muted);
@@ -2424,44 +2209,17 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     overflow-wrap: anywhere;
   }
 
-  .recommendation-provenance {
-    margin-top: 0.22rem;
-    color: var(--text-muted);
-    font-size: 0.58rem;
-    line-height: 1.3;
-  }
+  
 
-  .recommendation-provenance summary {
-    display: inline-block;
-    min-height: 1.35rem;
-    color: var(--status-info-text);
-    cursor: pointer;
-    font-weight: 700;
-  }
+  
 
-  .recommendation-provenance summary:focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
-    border-radius: 3px;
-  }
+  
 
-  .recommendation-provenance > span,
-  .activity-provenance-list {
-    display: block;
-    margin-top: 0.18rem;
-    overflow-wrap: anywhere;
-  }
+  
 
-  .activity-provenance-details {
-    margin-top: 0.55rem;
-    padding-top: 0.35rem;
-    border-top: 1px solid var(--border-color);
-  }
+  
 
-  .activity-provenance-list {
-    display: grid;
-    gap: 0.2rem;
-  }
+  
 
   .allergy-medication-section {
     margin-top: 1rem;
@@ -2934,12 +2692,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     text-decoration: underline;
   }
 
-  .diet-section {
-    display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(13rem, 0.75fr);
-    gap: 0.9rem;
-    align-items: start;
-  }
+  
 
   .dietary-profile-safety,
   .dietary-resource-rules {
@@ -3020,127 +2773,36 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     color: var(--status-warning-text);
   }
 
-  .diet-column {
-    min-width: 0;
-  }
+  
 
-  .diet-column-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.45rem;
-  }
+  
 
-  .diet-column h4 {
-    display: flex;
-    min-width: 0;
-    align-items: center;
-    gap: 0.3rem;
-    margin: 0;
-    font-size: 0.75rem;
-    font-weight: 800;
-    line-height: 1.25;
-  }
+  
 
-  .diet-column.favor h4 { color: var(--status-success-text); }
-  .diet-column.avoid h4 { color: var(--status-danger-strong-text); }
+  
+  
 
-  .diet-column-count {
-    flex: 0 0 auto;
-    min-width: 1.35rem;
-    padding: 0.12rem 0.35rem;
-    border: 1px solid var(--border-color);
-    border-radius: 999px;
-    color: var(--text-muted);
-    font-size: 0.6rem;
-    font-weight: 800;
-    line-height: 1.2;
-    text-align: center;
-  }
+  
 
-  .dietary-items {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.4rem;
-    min-width: 0;
-  }
+  
 
-  .diet-column.avoid .dietary-items {
-    grid-template-columns: 1fr;
-  }
+  
 
-  .recommendation-row {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    gap: 0.45rem;
-    min-width: 0;
-    padding: 0.48rem 0.55rem;
-    border: 1px solid var(--border-color);
-    border-left: 2px solid var(--status-success-border);
-    border-radius: 0.42rem;
-    background: var(--surface-subtle);
-    box-sizing: border-box;
-  }
+  
 
-  .recommendation-row.insight-tile-avoid {
-    border-left-color: var(--status-danger-border);
-  }
+  
 
-  .recommendation-row .insight-tile-indicator {
-    width: 0.92rem;
-    height: 0.92rem;
-    margin-top: 0.08rem;
-    font-size: 0.62rem;
-  }
+  
 
-  .recommendation-basis {
-    display: flex;
-    min-width: 0;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.25rem;
-    color: var(--text-muted);
-    font-size: 0.58rem;
-    line-height: 1.25;
-    overflow-wrap: anywhere;
-  }
+  
 
-  .recommendation-basis-label {
-    color: var(--status-info-text);
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-  }
+  
 
-  .recommendation-genes {
-    display: flex;
-    min-width: 0;
-    align-items: baseline;
-    gap: 0.35rem;
-    flex-wrap: wrap;
-    color: var(--report-marker-ref-text);
-    font-size: 0.64rem;
-    line-height: 1.35;
-    overflow-wrap: anywhere;
-  }
+  
 
-  .recommendation-genes-label {
-    color: var(--text-muted);
-    font-size: 0.56rem;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
+  
 
-  .recommendation-link {
-    align-self: flex-start;
-    margin-top: 0.1rem;
-    padding: 0;
-    color: var(--status-info-text);
-    font-size: 0.62rem;
-  }
+  
   .guidance-details {
     margin-top: 0.55rem;
     min-width: 0;
@@ -3166,39 +2828,14 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .guidance-details-body {
     min-width: 0;
   }
-  .supplements-list {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.4rem;
-    min-width: 0;
-    max-width: 100%;
-  }
-  .supplement-columns {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 0.75rem;
-    min-width: 0;
-  }
-  .supplement-column {
-    min-width: 0;
-  }
-  .supplement-column h4 {
-    margin: 0 0 0.45rem;
-    color: var(--status-success-text);
-    font-size: 0.75rem;
-  }
-  .supplement-column.avoid h4 {
-    color: var(--status-danger-strong-text);
-  }
-  .supp-name {
-    color: var(--status-accent-soft-text);
-    font-size: 0.75rem;
-    font-weight: 800;
-    line-height: 1.3;
-    overflow-wrap: anywhere;
-  }
+  
+  
+  
+  
+  
+  
 
-  .supplement-column.avoid .supp-name { color: var(--status-danger-strong-text); }
+  
 
   .supp-reason {
     display: block;
@@ -3458,9 +3095,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     .findings-list {
       grid-template-columns: 1fr;
     }
-    .diet-section {
-      grid-template-columns: 1fr;
-    }
+    
     .activity-columns,
     .medication-pathways {
       grid-template-columns: 1fr;
@@ -3497,9 +3132,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   @media (max-width: 760px) {
-    .nutrition-action-row,
-    .diet-section,
-    .supplement-columns {
+    .nutrition-action-row {
       grid-template-columns: 1fr;
     }
 
@@ -3507,9 +3140,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
       grid-template-columns: 1fr;
     }
 
-    .dietary-items {
-      grid-template-columns: 1fr;
-    }
+    
 
     .condition-evidence-grid {
       grid-template-columns: 1fr;

@@ -3684,7 +3684,6 @@ h1, h2, h3, h4, h5, h6 {
   padding-inline: 0;
 }
 
-.main-content .dashboard-v2 .recommendation-link,
 .main-content .dashboard-v2 .jump-btn,
 .main-content .dashboard-v2 .condition-evidence-link,
 .main-content .dashboard-v2 .insight-tile-link {
@@ -3710,7 +3709,6 @@ h1, h2, h3, h4, h5, h6 {
   cursor: pointer;
 }
 
-.main-content .dashboard-v2 .recommendation-link:hover,
 .main-content .dashboard-v2 .jump-btn:hover,
 .main-content .dashboard-v2 .condition-evidence-link:hover,
 .main-content .dashboard-v2 .insight-tile-link:hover {
@@ -3719,7 +3717,6 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--status-info-text);
 }
 
-.main-content .dashboard-v2 .recommendation-link:focus-visible,
 .main-content .dashboard-v2 .jump-btn:focus-visible,
 .main-content .dashboard-v2 .condition-evidence-link:focus-visible,
 .main-content .dashboard-v2 .insight-tile-link:focus-visible {
@@ -4068,8 +4065,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .main-content .dashboard-v2 .allergy-context-grid,
 .main-content .dashboard-v2 .allergy-medication-grid,
-.main-content .dashboard-v2 .action-row,
-.main-content .dashboard-v2 .supplement-columns {
+.main-content .dashboard-v2 .action-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
@@ -4092,7 +4088,6 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .main-content .dashboard-v2 .insight-tile-count,
-.main-content .dashboard-v2 .diet-column-count,
 .main-content .dashboard-v2 .lab-tier-count {
   flex: 0 0 auto;
   padding: 0.16rem 0.34rem;
@@ -4116,170 +4111,15 @@ h1, h2, h3, h4, h5, h6 {
   border-top: 1px solid var(--border-color);
 }
 
-.main-content .dashboard-v2 .diet-section {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(16rem, 0.85fr);
-  gap: 0.9rem;
-  align-items: start;
-}
-
 .main-content .dashboard-v2 .nutrition-action-row {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.main-content .dashboard-v2 .diet-column,
-.main-content .dashboard-v2 .supplement-column {
-  min-width: 0;
-}
-
-.main-content .dashboard-v2 .diet-column-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.45rem;
-  color: var(--text-primary);
-}
-
-.main-content .dashboard-v2 .diet-column-heading h4,
-.main-content .dashboard-v2 .supplement-column > h4 {
-  margin: 0;
-  font-size: 0.78rem;
-}
-
-.main-content .dashboard-v2 .dietary-items,
-.main-content .dashboard-v2 .supplements-list,
 .main-content .dashboard-v2 .activity-domain-grid,
 .main-content .dashboard-v2 .medication-pathways,
 .main-content .dashboard-v2 .lab-tier-stack {
   display: grid;
   gap: 0.55rem;
-}
-
-.main-content .dashboard-v2 .dietary-items {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  align-items: start;
-}
-
-.main-content .dashboard-v2 .supplements-list {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  align-items: start;
-}
-
-.main-content .dashboard-v2 .diet-column.avoid .dietary-items {
-  grid-template-columns: 1fr;
-}
-
-.main-content .dashboard-v2 .recommendation-row {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: 0.55rem;
-  min-width: 0;
-  padding: 0.75rem 0.8rem;
-  border-left: 3px solid var(--status-success-border);
-  background: var(--surface-subtle);
-  box-sizing: border-box;
-}
-
-.main-content .dashboard-v2 .recommendation-row.insight-tile-avoid {
-  border-left-color: var(--status-danger-border);
-}
-
-.main-content .dashboard-v2 .recommendation-row .insight-tile-indicator {
-  display: inline-flex;
-  width: 1.15rem;
-  height: 1.15rem;
-  align-items: center;
-  justify-content: center;
-  margin-top: 0.08rem;
-  border: 1px solid var(--status-success-border);
-  border-radius: 50%;
-  background: var(--status-success-bg);
-  color: var(--status-success-text);
-  font-size: 0.7rem;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.main-content .dashboard-v2 .recommendation-row.insight-tile-avoid .insight-tile-indicator {
-  border-color: var(--status-danger-border);
-  background: var(--status-danger-bg);
-  color: var(--status-danger-strong-text);
-}
-
-.main-content .dashboard-v2 .recommendation-row .insight-tile-content {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.45rem;
-}
-
-.main-content .dashboard-v2 .recommendation-row .insight-tile-text {
-  min-width: 0;
-  color: var(--text-primary);
-  font-size: 0.84rem;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-  word-break: normal;
-}
-
-.main-content .dashboard-v2 .recommendation-basis {
-  display: flex;
-  min-width: 0;
-  align-items: baseline;
-  gap: 0.3rem 0.45rem;
-  flex-wrap: wrap;
-  color: var(--text-secondary);
-  font-size: 0.68rem;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
-}
-
-.main-content .dashboard-v2 .recommendation-basis-label {
-  color: var(--status-info-soft-text);
-  font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.main-content .dashboard-v2 .recommendation-genes {
-  display: flex;
-  min-width: 0;
-  align-items: baseline;
-  gap: 0.35rem;
-  flex-wrap: wrap;
-  color: var(--report-marker-ref-text);
-  font-size: 0.64rem;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-
-.main-content .dashboard-v2 .recommendation-genes-label {
-  color: var(--text-muted);
-  font-size: 0.56rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.main-content .dashboard-v2 .recommendation-provenance {
-  max-width: 100%;
-  color: var(--text-secondary);
-  font-size: 0.68rem;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
-
-.main-content .dashboard-v2 .recommendation-provenance summary {
-  display: inline-flex;
-  min-height: 2rem;
-  align-items: center;
-  color: var(--status-info-soft-text);
-  font-weight: 700;
-  cursor: pointer;
 }
 
 .main-content .dashboard-v2 .activity-domain-grid {
@@ -4923,8 +4763,6 @@ h1, h2, h3, h4, h5, h6 {
   .main-content .dashboard-v2 .allergy-context-grid,
   .main-content .dashboard-v2 .allergy-medication-grid,
   .main-content .dashboard-v2 .action-row,
-  .main-content .dashboard-v2 .supplement-columns,
-  .main-content .dashboard-v2 .diet-section,
   .main-content .sections-container .markers-grid {
     grid-template-columns: 1fr;
   }

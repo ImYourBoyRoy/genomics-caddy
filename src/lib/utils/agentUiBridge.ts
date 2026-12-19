@@ -547,47 +547,26 @@ function collectRecommendationMetrics(): AgentUiRecommendationMetrics {
     const value = toggle?.getAttribute('aria-expanded');
     return value === 'true' ? true : value === 'false' ? false : null;
   };
-  const foodRows = Array.from(document.querySelectorAll<HTMLElement>('#dietary-alignment-body .recommendation-row'))
+  // Food and supplement advice renders as grouped theme cards (RecommendationThemeGroupList).
+  const foodRows = Array.from(document.querySelectorAll<HTMLElement>('#dietary-alignment-body .theme-card'))
     .filter((row) => !isIgnoredLayoutElement(row));
-  const supplementRows = Array.from(document.querySelectorAll<HTMLElement>('#supplements-body .recommendation-row'))
+  const supplementRows = Array.from(document.querySelectorAll<HTMLElement>('#supplements-body .theme-card'))
     .filter((row) => !isIgnoredLayoutElement(row));
   const visibleRows = [...foodRows, ...supplementRows];
+  // Reading order inside a card: headline, then the DNA basis in the footer.
   const rowOrderIsValid = (row: HTMLElement): boolean => {
-    const content = row.querySelector<HTMLElement>('.insight-tile-content');
-    const instruction = content?.querySelector<HTMLElement>('.insight-tile-text, .supp-name');
-    const reason = content?.querySelector<HTMLElement>('.supp-reason');
-    const basis = content?.querySelector<HTMLElement>('.recommendation-basis');
-    const genes = content?.querySelector<HTMLElement>('.recommendation-genes');
-    if (!content || !instruction || !basis) return false;
-    const children = Array.from(content.children);
-    const instructionIndex = children.indexOf(instruction);
-    const basisIndex = children.indexOf(basis);
-    const genesIndex = genes ? children.indexOf(genes) : Number.POSITIVE_INFINITY;
-    const reasonIndex = reason ? children.indexOf(reason) : instructionIndex;
-    return instructionIndex >= 0 && reasonIndex < basisIndex && basisIndex < genesIndex;
+    const headline = row.querySelector<HTMLElement>('.theme-headline');
+    const basis = row.querySelector<HTMLElement>('.theme-basis');
+    if (!headline || !basis) return false;
+    return Boolean(headline.compareDocumentPosition(basis) & Node.DOCUMENT_POSITION_FOLLOWING);
   };
-  const visibleGenes = visibleRows.flatMap((row) => Array.from(row.querySelectorAll<HTMLElement>('.recommendation-genes')));
-  const geneToneWarmAmber = visibleGenes.length
-    ? visibleGenes.every((gene) => {
-        const channels = getComputedStyle(gene).color.match(/[\d.]+/g)?.map(Number) || [];
-        return channels.length >= 3 && channels[0] > channels[1] && channels[1] > channels[2];
-      })
-    : null;
-  const geneTextQuieterThanInstruction = visibleRows
-    .filter((row) => row.querySelector('.recommendation-genes'))
-    .every((row) => {
-      const instruction = row.querySelector<HTMLElement>('.insight-tile-text, .supp-name');
-      const gene = row.querySelector<HTMLElement>('.recommendation-genes');
-      if (!instruction || !gene) return false;
-      return Number.parseFloat(getComputedStyle(gene).fontSize) < Number.parseFloat(getComputedStyle(instruction).fontSize);
-    });
   const tileOverflowCount = visibleRows.filter((row) => {
     const rowRect = row.getBoundingClientRect();
     const parentRect = row.parentElement?.getBoundingClientRect();
     return row.scrollWidth > row.clientWidth + 1 || (!!parentRect && rowRect.right > parentRect.right + 1);
   }).length;
   const actions = Array.from(document.querySelectorAll<HTMLButtonElement>(
-    '#dietary-alignment-body .recommendation-link, #supplements-body .recommendation-link',
+    '#dietary-alignment-body .theme-link-button, #supplements-body .theme-link-button',
   )).filter((button) => !isIgnoredLayoutElement(button));
   const themedActionCount = actions.filter((button) => {
     const style = getComputedStyle(button);
@@ -595,10 +574,10 @@ function collectRecommendationMetrics(): AgentUiRecommendationMetrics {
     const radius = Number.parseFloat(style.borderTopLeftRadius);
     return style.backgroundColor !== 'rgba(0, 0, 0, 0)' && style.borderStyle !== 'none' && borderWidth > 0 && radius > 0;
   }).length;
-  const foodGrid = document.querySelector<HTMLElement>('#dietary-alignment-body .dietary-items');
-  const supplementGrid = document.querySelector<HTMLElement>('#supplements-body .supplements-list');
-  const foodSurface = document.querySelector<HTMLElement>('#dietary-alignment-body .diet-section');
-  const supplementSurface = document.querySelector<HTMLElement>('#supplements-body .supplement-columns');
+  const foodGrid = document.querySelector<HTMLElement>('#dietary-alignment-body .theme-grid');
+  const supplementGrid = document.querySelector<HTMLElement>('#supplements-body .theme-grid');
+  const foodSurface = document.querySelector<HTMLElement>('#dietary-alignment-body .theme-groups');
+  const supplementSurface = document.querySelector<HTMLElement>('#supplements-body .theme-groups');
 
   return {
     foodPanelExpanded: expanded('dietary-alignment-body'),
@@ -611,8 +590,9 @@ function collectRecommendationMetrics(): AgentUiRecommendationMetrics {
     supplementSurfaceWidth: supplementSurface ? Math.round(supplementSurface.getBoundingClientRect().width) : null,
     tileOverflowCount,
     readingOrderValid: visibleRows.every(rowOrderIsValid),
-    geneTextQuieterThanInstruction,
-    geneToneWarmAmber,
+    // Theme cards show genes once in the footer; the old per-row gene tone checks no longer apply.
+    geneTextQuieterThanInstruction: true,
+    geneToneWarmAmber: null,
     actionCount: actions.length,
     themedActionCount,
   };

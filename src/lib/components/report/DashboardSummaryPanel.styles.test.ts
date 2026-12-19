@@ -81,41 +81,37 @@ describe('DashboardSummaryPanel semantic styling', () => {
     expect(source).not.toContain('ReproductiveContextEditor');
   });
 
-  it('compacts repeated supplement review prefixes without changing the underlying plan', () => {
-    expect(source).toContain('getCompactSupplementName');
-    expect(source).toContain('getCompactSupplementReason');
-    expect(source).toContain('{getCompactSupplementName(s.name)}');
-    expect(source).toContain('{getCompactSupplementReason(s.reason)}');
+  it('renders supplement ideas as grouped themes without the per-idea card markup', () => {
+    expect(source).toContain('<RecommendationThemeGroupList themes={plan.supplementThemes}');
+    expect(source).not.toContain('getCompactSupplementName');
+    expect(source).not.toContain('supplement-item');
+    expect(source).toContain('plan.supplementAvoid');
   });
 
-  it('keeps Simple dietary lists focused on authored food content', () => {
-    expect(source).toContain('getCompactGuidanceText');
-    expect(source).toContain('{#each plan.diet.favorItems as item (item.recommendation_id)}');
-    expect(source).toContain('{#each plan.diet.avoidItems as item (item.recommendation_id)}');
-    expect(source).toContain('{#each plan.supplements as s (`${s.name}:${s.reason}`)}');
-    expect(source).toContain('{#each plan.supplementAvoid as s (s.name)}');
-    expect(source).toContain('plan.supplementAvoid');
-    expect(source).not.toContain('getCompactDietNotes');
-    expect(source).not.toContain('diet-notes');
-    expect(source).not.toContain('compact-notes');
-    expect(source).toContain('<h4><span aria-hidden="true">👍</span> Food ideas</h4>');
-    expect(source).toContain('<h4><span aria-hidden="true">👎</span> Foods to limit</h4>');
-    expect(source).toContain('<h4>👍 Consider</h4>');
-    expect(source).toContain('<h4>👎 Avoid / confirm first</h4>');
-    expect(source).toContain('class="dietary-items"');
-    expect(source).toContain('class="insight-tile insight-tile-favor dietary-item recommendation-row"');
-    expect(source).toContain('class="insight-tile insight-tile-avoid dietary-item recommendation-row"');
-    expect(source).toContain('class="recommendation-basis"');
-    expect(source).toContain('recommendationBasis(item)');
-    expect(source).toContain('linked ${markerCount === 1 ? \'marker\' : \'markers\'}');
-    expect(source).toContain('recommendationGenes(item)');
-    expect(source).toContain('class="recommendation-genes"');
-    expect(source).toContain('recommendationGenes(s)');
-    expect(source).toContain('Evidence details');
-    expect(source).not.toContain('DNA-linked · {item.basis_genes.join');
-    expect(source).not.toContain('Why this appears');
-    expect(source).toContain('class="insight-tile-text dietary-item-text"');
+  it('renders food ideas and foods to limit as grouped themes, one card per theme', () => {
+    expect(source).toContain("import RecommendationThemeGroupList from './RecommendationThemeGroupList.svelte';");
+    expect(source).toContain('<RecommendationThemeGroupList themes={plan.diet.themes}');
+    expect(source).toContain('onJumpToMarker={jumpToThemeMarkers}');
+    expect(source).toContain('function jumpToThemeMarkers(linkIds: string[]): void');
+    // The old per-idea card markup, helpers and styles are gone.
+    for (const dead of [
+      'getCompactGuidanceText',
+      'recommendationBasis',
+      'recommendationGenes',
+      'viewRecommendationMarkers',
+      'recommendation-row',
+      'dietary-items',
+      'diet-column',
+      'supplement-columns',
+      '{#each plan.diet.favorItems',
+      '{#each plan.diet.avoidItems',
+      '{#each plan.supplements as s',
+      '{#each plan.supplementAvoid as s',
+    ]) {
+      expect(source, dead).not.toContain(dead);
+    }
     expect(source).toContain('<summary>Food safety checks ({plan.foodSafety.relevantRules.length})</summary>');
+    expect(source).toContain('<summary>Safety details</summary>');
   });
 
   it('renders a compact DNA-linked allergy map without the generic exposure checklist', () => {
@@ -296,19 +292,13 @@ describe('DashboardSummaryPanel semantic styling', () => {
     const cardBody = styleBlock.match(/\.card-body \{[\s\S]*?\n  \}/)?.[0] ?? '';
     const dietaryProfile = styleBlock.match(/\.dietary-profile-list span \{[\s\S]*?\n  \}/)?.[0] ?? '';
     const insightTile = styleBlock.match(/\.insight-tile \{[\s\S]*?\n  \}/)?.[0] ?? '';
-    const supplementItem = styleBlock.match(/\.supplement-item \{[\s\S]*?\n  \}/)?.[0] ?? '';
     const supplementReason = styleBlock.match(/\.supp-reason \{[\s\S]*?\n  \}/)?.[0] ?? '';
     const supplementSafetyDetails = styleBlock.match(/\.supplement-safety-details > summary \{[\s\S]*?\n  \}/)?.[0] ?? '';
 
     expect(cardBody).toContain('min-width: 0;');
     expect(dietaryProfile).toContain('overflow-wrap: anywhere;');
     expect(dietaryProfile).toContain('word-break: break-word;');
-    expect(styleBlock).toContain('.dietary-items {');
     expect(styleBlock).toContain('grid-template-columns: repeat(2, minmax(0, 1fr));');
-    expect(styleBlock).toContain('border-left: 2px solid var(--status-success-border);');
-    expect(styleBlock).toContain('.recommendation-row {');
-    expect(styleBlock).toContain('grid-template-columns: auto minmax(0, 1fr);');
-    expect(styleBlock).toContain('.recommendation-basis {');
     expect(styleBlock).toContain('word-break: break-word;');
     expect(insightTile).toContain('box-sizing: border-box;');
     expect(supplementReason).toContain('display: block;');
@@ -389,13 +379,12 @@ describe('DashboardSummaryPanel semantic styling', () => {
     expect(theme).toContain('@media screen and (max-width: 720px)');
   });
 
-  it('gives food recommendations room and themes their native-renderer controls', () => {
+  it('gives the food chapter a one-column body and themes its native-renderer controls', () => {
     expect(source).toContain('grid-template-columns: minmax(0, 1fr);');
     expect(theme).toContain('.main-content .dashboard-v2 .nutrition-action-row');
-    expect(theme).toContain('.main-content .dashboard-v2 .recommendation-row');
-    expect(theme).toContain('.main-content .dashboard-v2 .recommendation-link');
+    expect(theme).not.toContain('.main-content .dashboard-v2 .recommendation-row');
+    expect(theme).not.toContain('.main-content .dashboard-v2 .recommendation-link');
     expect(theme).toContain('-webkit-appearance: none;');
-    expect(theme).toContain('background: var(--status-info-soft-bg);');
   });
 
   it('leaves context labels and stable context IDs to the Context workspace', () => {
@@ -462,16 +451,14 @@ describe('DashboardSummaryPanel semantic styling', () => {
     expect(source).not.toContain('collapsed_v3_');
   });
 
-  it('marks the Phase 2 swap slots for food, supplements and activity cards', () => {
-    for (const [tag, snippet] of [
-      ['food', 'foodItemsSlot'],
-      ['supplements', 'supplementItemsSlot'],
-      ['activity', 'activityItemsSlot'],
-    ]) {
-      expect(source).toContain(`PHASE2-SLOT:${tag}`);
-      expect(source).toContain(`{#snippet ${snippet}()}`);
-      expect(source).toContain(`{@render ${snippet}()}`);
-    }
+  it('replaces the three card grids with the grouped theme list, keeping every theme reachable', () => {
+    expect(source).not.toContain('PHASE2-SLOT');
+    expect(source).toContain('<RecommendationThemeGroupList themes={plan.activity.themes}');
+    expect(source).toContain('<RecommendationThemeGroupList themes={plan.diet.themes}');
+    expect(source).toContain('<RecommendationThemeGroupList themes={plan.supplementThemes}');
+    expect(source).not.toContain('activity-provenance-details');
+    // The domain guidance lists (build around, watch for, verify) stay.
+    expect(source).toContain("activityItems(domain, 'favor')");
   });
 
   it('keeps width-capped dashboard cards capped when they sit inside a chapter body', () => {

@@ -540,7 +540,13 @@ an external AI or research service, selected findings or raw calls may be sent
 to that provider. Profile deletion removes the local profile, but copies in a
 connected external vector database must be cleared there separately. Review the
 [AI chat data-flow notes](docs/ai-chat/README.md) before sending selected
-findings or raw calls to an AI provider. Do not put DNA exports, local
+findings or raw calls to an AI provider. To open a profile quickly, the app
+also saves the last report it built for each profile (`report_cache.json`, in
+that profile's folder under `samples/`). It is derived from your DNA, so it is
+as private as the profile database: it stays in the data folder, is not
+encrypted, is removed when you delete the profile or erase all data, and is
+rebuilt automatically whenever your data, the marker packs, a reference database
+or the app changes. "Refresh current report" always rebuilds it. Do not put DNA exports, local
 databases, `.env` values, or access tokens in GitHub commits. Development setup
 and repository-secret handling are documented in
 [Development](docs/development/README.md).

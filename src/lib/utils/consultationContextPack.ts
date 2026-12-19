@@ -32,6 +32,8 @@ import {
   buildConditionCoverageSummaries,
   buildConditionEvidenceSummaries,
 } from "./conditionEvidence";
+import type { ReportSummary } from "./reportSummary.types";
+import { buildRankedSummaryBlock, rankedSummaryRulesBlock } from "./rankedSummaryContext";
 
 /** Rough token estimate; chars/4 is good enough until a real tokenizer is wired. */
 export function estimateTokens(text: string): number {
@@ -82,6 +84,8 @@ export interface ContextBudgetReport {
     turn: number;
     history: number;
     ask: number;
+    /** Present only when a ranked summary was sent. */
+    summary?: number;
     total: number;
   };
   charCounts: {
@@ -90,6 +94,8 @@ export interface ContextBudgetReport {
     turn: number;
     history: number;
     ask: number;
+    /** Present only when a ranked summary was sent. */
+    summary?: number;
   };
   notices: string[];
   dropCounts: Partial<Record<ContextDropReason, number>>;
@@ -103,6 +109,11 @@ export interface RankedFinding extends CandidateFinding {
 export interface ConsultationPack {
   instructions: string;
   sessionBlock: string;
+  /**
+   * The ranked summary, sent first and never trimmed by the budget. Absent without a summary, in which
+   * case the pack is exactly what it was before the summary existed.
+   */
+  summaryBlock?: string;
   turnBlock: string;
   history: ChatMessage[];
   ask: ChatMessage;
@@ -132,6 +143,12 @@ export interface BuildConsultationPackInput {
   /** Optional Ollama context window to scale the ollama turn budget. */
   contextWindow?: number;
   pinnedLinkIds?: string[];
+  /**
+   * The app's deterministic ranked summary. It leads the context, the system prompt tells the model to
+   * treat its order as authoritative, and the budget never drops it: the marker pool below it is what
+   * shrinks. Absent: behavior is unchanged.
+   */
+  summary?: ReportSummary;
 }
 
 function tokenizeAsk(ask: string): string[] {
@@ -404,6 +421,9 @@ function fitFindingsToBudget(
 export function buildConsultationPack(input: BuildConsultationPackInput): ConsultationPack {
   const provider = input.provider;
   const budget = resolveBudget(provider, input.contextWindow);
+  // The ranked summary is small and is the last thing to trim: reserve its size, shrink only the marker pool.
+  const summaryBlock = input.summary ? buildRankedSummaryBlock(input.summary) : "";
+  const turnBudgetChars = Math.max(0, budget.turnContextChars - summaryBlock.length);
   const notices: string[] = [];
   const dropCounts: Partial<Record<ContextDropReason, number>> = {};
   const todayStr = new Date().toDateString();
@@ -516,7 +536,7 @@ export function buildConsultationPack(input: BuildConsultationPackInput): Consul
         input.vectorSearchMeta ?? { query: input.askText, enabled: false },
       ),
     });
-    if (rawTurn.length <= budget.turnContextChars) {
+    if (rawTurn.length <= turnBudgetChars) {
       turnJson = rawTurn;
       notices.push("Developer raw JSON included for local Ollama (fits budget).");
     } else {
@@ -537,14 +557,14 @@ export function buildConsultationPack(input: BuildConsultationPackInput): Consul
         input.qdrantHits ?? [],
         input.pinnedLinkIds ?? [],
       );
-      const fit = fitFindingsToBudget(remappedRanked, buildTurnJson, budget.turnContextChars);
+      const fit = fitFindingsToBudget(remappedRanked, buildTurnJson, turnBudgetChars);
       selected = fit.selected;
       includeHeavy = fit.includeHeavy;
       droppedForBudget = fit.droppedForBudget;
       turnJson = buildTurnJson(selected, includeHeavy);
     }
   } else {
-    const fit = fitFindingsToBudget(ranked, buildTurnJson, budget.turnContextChars);
+    const fit = fitFindingsToBudget(ranked, buildTurnJson, turnBudgetChars);
     selected = fit.selected;
     includeHeavy = fit.includeHeavy;
     droppedForBudget = fit.droppedForBudget;
@@ -573,10 +593,14 @@ export function buildConsultationPack(input: BuildConsultationPackInput): Consul
     input.consultationMode,
     todayStr,
   );
-  if (instructions.length > budget.instructionsMaxChars) {
-    instructions = instructions.slice(0, budget.instructionsMaxChars - 80) + "\n…[instructions truncated]";
+  // The ranked-summary rules are appended after any truncation so they are never the part that is cut.
+  const summaryRules = input.summary ? `\n\n${rankedSummaryRulesBlock()}` : "";
+  if (instructions.length + summaryRules.length > budget.instructionsMaxChars) {
+    const room = Math.max(0, budget.instructionsMaxChars - 80 - summaryRules.length);
+    instructions = instructions.slice(0, room) + "\n…[instructions truncated]";
     notices.push("Static instructions were truncated to the provider instructions budget.");
   }
+  instructions += summaryRules;
 
   const sessionObject = {
     app_context: {
@@ -630,13 +654,15 @@ export function buildConsultationPack(input: BuildConsultationPackInput): Consul
     turn: turnBlock.length,
     history: historyKept.reduce((n, m) => n + (m.content?.length ?? 0), 0),
     ask: ask.content.length,
+    ...(summaryBlock ? { summary: summaryBlock.length } : {}),
   };
-  const estimatedTokens = {
+  const estimatedTokens: ContextBudgetReport["estimatedTokens"] = {
     instructions: estimateTokens(instructions),
     session: estimateTokens(sessionBlock),
     turn: estimateTokens(turnBlock),
     history: estimateTokens(historyKept.map((m) => m.content).join("\n")),
     ask: estimateTokens(ask.content),
+    ...(summaryBlock ? { summary: estimateTokens(summaryBlock) } : {}),
     total: 0,
   };
   estimatedTokens.total =
@@ -644,7 +670,8 @@ export function buildConsultationPack(input: BuildConsultationPackInput): Consul
     estimatedTokens.session +
     estimatedTokens.turn +
     estimatedTokens.history +
-    estimatedTokens.ask;
+    estimatedTokens.ask +
+    (estimatedTokens.summary ?? 0);
 
   const report: ContextBudgetReport = {
     provider,
@@ -665,6 +692,7 @@ export function buildConsultationPack(input: BuildConsultationPackInput): Consul
   const inspectorText = [
     instructions,
     "",
+    ...(summaryBlock ? [summaryBlock, ""] : []),
     sessionBlock,
     "",
     turnBlock,
@@ -679,6 +707,7 @@ export function buildConsultationPack(input: BuildConsultationPackInput): Consul
   return {
     instructions,
     sessionBlock,
+    ...(summaryBlock ? { summaryBlock } : {}),
     turnBlock,
     history: historyKept,
     ask,
@@ -691,6 +720,12 @@ export function buildConsultationPack(input: BuildConsultationPackInput): Consul
 export function toProviderMessages(pack: ConsultationPack): ChatMessage[] {
   return [
     { role: "system", content: pack.instructions },
+    ...(pack.summaryBlock
+      ? [{
+          role: "user" as const,
+          content: `Ranked summary of this report, produced by the app's fixed rules (not a user question):\n\n${pack.summaryBlock}`,
+        }]
+      : []),
     {
       role: "user",
       content: `Reference session context for this consultation (not a user question):\n\n${pack.sessionBlock}`,

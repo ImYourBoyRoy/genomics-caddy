@@ -781,6 +781,17 @@ secret and no API key; tokens stay in the OS credential manager and never
 enter the webview. Do not invent ChatGPT env secrets for release. Session context mode is persisted with chat
 history so reopening a session cannot silently change its genotype scope.
 
+The ranked `ReportSummary` (`reportSummary.types.ts`, "Your summary") is the backbone of Ask AI and the exports, so
+nobody pastes a raw marker dump into a chatbot to learn what matters. `summary?` is optional on `buildSystemPrompt`,
+`getDynamicQuestions`, `buildConsultationPack` and `ReportExportOptions` (read by `buildReportAudienceMarkdown`,
+`buildReportBundleFiles`, `buildAiReviewJson`); shared rendering and the model rules live in `rankedSummaryContext.ts`
+(not in the mirrored `ai_prompt_policy.json`). The ranked block leads the context and the token budget never trims it
+(only the marker pool shrinks); the model must treat its order as authoritative and never re-rank, upgrade confidence,
+diagnose, or give doses or medicine changes, and the existing safety wording stays. AI JSON gets a top-level
+`ranked_summary`; personal Markdown opens with "Your summary"; AI Markdown carries the block first; the clinician
+handoff and print sheet ignore it (no food advice). No summary means byte-for-byte unchanged output. Tests use the
+synthetic `rankedSummaryTestFixture.ts`, never the ranking engine.
+
 GRCh37 and explicit GRCh38 imports are supported under the parser's
 1-based-inclusive contract. GRCh37 sources map forward when the local chain is
 available; GRCh38 sources retain their source coordinates and use validated

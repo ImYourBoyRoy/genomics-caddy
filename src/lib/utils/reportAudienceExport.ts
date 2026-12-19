@@ -62,6 +62,8 @@ const RELEVANCE_EXPORT_LABELS: Record<string, string> = {
   unclear: 'Unclear or mixed evidence',
 };
 import aiPromptPolicy from '../marker-packs/ai_prompt_policy.json';
+import type { ReportSummary } from './reportSummary.types';
+import { renderAiSummaryMarkdown, renderPersonalSummaryMarkdown } from './rankedSummaryContext';
 import {
   buildAssertionKey,
   callabilityStateForResult,
@@ -87,6 +89,12 @@ export interface ReportExportOptions {
   personalSafetyContext?: PersonalSafetyContext;
   /** Canonical profile dossier; used by bundled exports and Connected Chat. */
   profileContext?: ProfileContext;
+  /**
+   * The ranked "Your summary". Personal Markdown opens with it; AI Markdown carries the same ranked block
+   * first; the AI JSON gets it as `ranked_summary`. The clinician handoff ignores it on purpose: it stays a
+   * clinician document with no food advice. Absent: every export is unchanged.
+   */
+  summary?: ReportSummary;
 }
 
 interface ExportFinding {
@@ -1236,6 +1244,7 @@ export function buildReportAudienceMarkdown(options: ReportExportOptions): strin
 
   if (options.audience === 'personal') {
     return finish(header, [
+      options.summary ? renderPersonalSummaryMarkdown(options.summary) : '',
       renderPersonalContext(options),
       renderConditionEvidence(options.report, options.audience),
       renderCatalogAssociations(options.report, options.audience),
@@ -1280,6 +1289,7 @@ export function buildReportAudienceMarkdown(options: ReportExportOptions): strin
   return finish(
     [...header, '', '## AI review instructions', '', AI_REVIEW_INSTRUCTIONS],
     [
+      options.summary ? renderAiSummaryMarkdown(options.summary) : '',
       renderImportProvenance(options.report).join('\n'),
       renderPersonalContext(options),
       renderConditionEvidence(options.report, options.audience),

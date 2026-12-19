@@ -3,6 +3,7 @@ import type { EvaluatedMarker, GeneratedReport, GenomeSample } from '../types/ge
 import { CYCLE_DIARY_SCHEMA } from './cycleDiary';
 import { EMPTY_PROFILE_CONTEXT, type ProfileContext } from './profileContext';
 import { buildAiReviewJson, buildReportBundleFiles, stringifyExport } from './reportBundleExport';
+import { GENOTYPE_LOOKING, syntheticReportSummary } from './rankedSummaryTestFixture';
 
 function marker(overrides: Partial<EvaluatedMarker> = {}): EvaluatedMarker {
   return {
@@ -544,5 +545,48 @@ describe('report bundle export', () => {
     expect(aiJson.diary.fields).toEqual(expect.any(Array));
     expect(aiJson.diary.entries).toHaveLength(1);
     expect(aiJson.dna_analysis.sections[0].markers[0]).toHaveProperty('user_genotype');
+  });
+});
+
+describe('ranked summary in the JSON exports', () => {
+  const opts = { audience: 'ai' as const, report: report(), sample, profileContext, includeRawGenotypes: false };
+
+  it('leaves the AI JSON and the bundle files unchanged without a summary', () => {
+    expect(buildAiReviewJson({ ...opts, summary: undefined })).toBe(buildAiReviewJson(opts));
+    expect(buildAiReviewJson(opts)).not.toContain('ranked_summary');
+    const plain = buildReportBundleFiles(opts).find((f) => f.filename === 'dna_analysis.json')!.content;
+    expect(plain).not.toContain('ranked_summary');
+    expect(buildReportBundleFiles({ ...opts, summary: undefined }).find((f) => f.filename === 'dna_analysis.json')!.content).toBe(plain);
+  });
+
+  it('adds ranked_summary at the top level of the AI JSON and keeps every old key', () => {
+    const summary = syntheticReportSummary();
+    const before = JSON.parse(buildAiReviewJson(opts));
+    const after = JSON.parse(buildAiReviewJson({ ...opts, summary }));
+    expect(after.ranked_summary).toEqual(summary);
+    expect(Object.keys(after)).toEqual([...Object.keys(before).slice(0, Object.keys(before).indexOf('dna_analysis')), 'ranked_summary', 'dna_analysis', 'context', 'diary']);
+    for (const key of Object.keys(before)) expect(after).toHaveProperty(key);
+    expect(after.dna_analysis).toEqual(before.dna_analysis);
+    expect(after.dna_analysis).not.toHaveProperty('ranked_summary');
+    expect(after.dna_analysis.sections[0].markers[0]).toHaveProperty('user_genotype');
+    expect(JSON.stringify(after.ranked_summary)).not.toMatch(GENOTYPE_LOOKING);
+  });
+
+  it('adds it to the personal and AI bundle analysis, but not the clinician one', () => {
+    const summary = syntheticReportSummary();
+    const analysis = (audience: 'personal' | 'clinician' | 'ai') => JSON.parse(
+      buildReportBundleFiles({ ...opts, audience, summary }).find((f) => f.filename === 'dna_analysis.json')!.content,
+    );
+    expect(analysis('ai').ranked_summary).toEqual(summary);
+    expect(analysis('personal').ranked_summary).toEqual(summary);
+    expect(analysis('clinician')).not.toHaveProperty('ranked_summary');
+    expect(Object.keys(analysis('ai'))[2]).toBe('ranked_summary');
+    expect(analysis('ai')).toHaveProperty('recommendations.themes');
+  });
+
+  it('opens the bundle personal report with Your summary', () => {
+    const report = buildReportBundleFiles({ ...opts, audience: 'personal', summary: syntheticReportSummary() }).find((f) => f.filename === 'report.md')!.content;
+    expect(report).toContain('## Your summary');
+    expect(report.indexOf('## ')).toBe(report.indexOf('## Your summary'));
   });
 });

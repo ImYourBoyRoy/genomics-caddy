@@ -682,6 +682,21 @@ mod tests {
     }
 
     #[test]
+    fn erase_removes_each_profiles_saved_report() {
+        // The saved report is derived from private genotype data and lives in the profile folder, so the
+        // erase-all path must take it away together with the profile database.
+        let data_dir = temp_dir("erase_report");
+        let sample_dir = crate::paths::sample_dir(&data_dir, 3);
+        fs::create_dir_all(&sample_dir).expect("sample dir");
+        fs::write(sample_dir.join("genome.db"), b"synthetic").expect("db stand-in");
+        fs::write(sample_dir.join(crate::report_cache::CACHE_FILE_NAME), b"synthetic").expect("saved report");
+        erase_library_leaves(&data_dir).expect("erase");
+        assert!(!sample_dir.join(crate::report_cache::CACHE_FILE_NAME).exists());
+        assert!(!sample_dir.exists());
+        let _ = fs::remove_dir_all(&data_dir);
+    }
+
+    #[test]
     fn env_override_wins_over_pointer_and_defaults() {
         let root = temp_dir("env");
         let mut inputs = base_inputs(root);

@@ -4,7 +4,7 @@ use super::compress::{
 };
 use super::asset_state::{
     AssetStage, SnapshotInput, StageDetail, build_snapshot, emit_asset_state, known_error_kind,
-    local_file_facts,
+    local_file_facts as stat_file_facts,
 };
 use super::download::{
     DownloadOptions, RemoteHead, RemoteProbeMethod, TransferEvent, download_cancelled,
@@ -23,7 +23,7 @@ use super::manifest::{
 };
 use super::registry::{
     ProbeWrite, RegistryRow, indexed_row_count, read_registry, record_remote_probe,
-    record_remote_probes, row_count_for_asset, store_remote_content_length, table_has_rows,
+    record_remote_probes, row_count_for_asset, table_has_rows,
     table_max_rowid, upsert_registry,
 };
 use super::scheduler::{self, ByteBudget, Job, JobState, MAX_PARALLEL_DOWNLOADS};
@@ -1395,7 +1395,7 @@ fn emit_view(app: Option<&AppHandle>, view: &JobView, stage: AssetStage, detail:
         // Nothing is listening (tests, MCP): skip the file stat and the event.
         return;
     }
-    let (mut present, bytes) = local_file_facts(&view.path);
+    let (mut present, bytes) = stat_file_facts(&view.path);
     if !present && view.def.id == OfflineAssetId::GwasCatalog {
         present = asset_local_present(
             &view.data_dir,
@@ -3724,7 +3724,7 @@ mod tests {
         };
         // The inputs are a registry row, a file and the run's own row count:
         // no database handle exists in this test, so no table can be scanned.
-        let (present, bytes) = local_file_facts(&view.path);
+        let (present, bytes) = stat_file_facts(&view.path);
         let snapshot = build_snapshot(&SnapshotInput {
             def: view.def,
             stage: AssetStage::Downloaded,

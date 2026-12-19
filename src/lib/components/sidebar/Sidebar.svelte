@@ -359,8 +359,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
     } catch {
       /* the folder control just shows the default */
     }
-    offlineStatus = inventory;
-    offlineStatusFresh = false;
+    // The local files are already in the shared inventory store (seeded at mount), so there is nothing to assign here.
     if (decision.lastCheckedMs > 0) lastReferenceStatusCheckAt = decision.lastCheckedMs;
     setUpdateState('ready', referenceCheckTiming === 'manual'
       ? 'Local resources loaded. Press Check for updates when you want to look for newer versions.'

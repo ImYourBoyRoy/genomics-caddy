@@ -232,25 +232,26 @@ export const PLANT_FALLBACK_CONCEPT_ID = 'fiber-and-whole-foods';
 export interface FallbackCopy {
   /** Headline prefix; the lead item's name follows. */
   headline: string;
+  /** One sentence; `{lead}` is replaced by the lead item's short name so each theme reads differently. */
   summary: string;
 }
 
 export const FALLBACK_COPY: Record<string, FallbackCopy> = {
   'food:do': {
     headline: 'Try',
-    summary: 'This food idea came up for your results; it is a general, low-risk habit, not a diet plan.',
+    summary: '{lead} came up for your results; it is a general, low-risk habit, not a diet plan.',
   },
   'food:limit': {
     headline: 'Go easy on',
-    summary: 'Going easy on this came up for your results; it is a gentle suggestion, not a strict rule.',
+    summary: 'Going easy on {lead} came up for your results; it is a gentle suggestion, not a strict rule.',
   },
   'supplement:do': {
     headline: 'Ask about',
-    summary: 'A product to talk about, not to start on your own; ask a clinician or pharmacist first.',
+    summary: '{lead} is something to talk about, not to start on your own; ask a clinician or pharmacist first.',
   },
   'supplement:limit': {
     headline: 'Check before taking',
-    summary: 'Ask a clinician or pharmacist before taking this, because more is not always better.',
+    summary: 'Ask a clinician or pharmacist before taking {lead}, because more is not always better.',
   },
 };
 
@@ -332,8 +333,119 @@ export const ACTIVITY_GENERIC_COPY: Record<ActivityKindKey, { headline: string; 
   },
 };
 
-export const ACTIVITY_DOMAIN_SUMMARIES: Record<ActivityKindKey, string> = {
-  build: 'Your results touched this area, so go step by step and track how you feel.',
-  watch: 'Your results touched this area, so a little caution is wise.',
-  verify: 'DNA cannot answer this alone; a clinician can check it properly.',
+/** One specific sentence per authored domain and kind, so two themes never read alike. */
+export const ACTIVITY_DOMAIN_SUMMARIES: Record<string, DomainCopy> = {
+  muscle_performance_recovery: {
+    build: 'Muscle and recovery results are about pacing, so add effort slowly and give your body rest days.',
+    watch: 'All-out efforts are a poor fit when you are not recovering, so ease off on those days.',
+    verify: 'Unusual tiredness, cramps or dark urine with exercise deserve a real check; DNA cannot explain them alone.',
+  },
+  connective_tissue: {
+    build: 'Joint and tissue results point to control over speed, so add load slowly and keep your form clean.',
+    watch: 'Joints that feel loose or sore need a break from hard stretching and heavy lifts.',
+    verify: 'A physical therapist can check how your joints move; DNA cannot show whether a joint is unstable.',
+  },
+  cardiovascular: {
+    build: 'Heart-related results favor steady progress, so build cardio and strength a little at a time.',
+    watch: 'All-out tests put extra strain on the heart, so wait for a clinician to clear you first.',
+    verify: 'Blood pressure and heart checks tell you far more than DNA about how your heart handles exercise.',
+  },
+  metabolic: {
+    build: 'Blood sugar and weight results fit a mix of cardio and strength work that you build up slowly.',
+    watch: 'Fast weight loss or training that ignores symptoms and medicines can backfire, so keep changes gentle.',
+    verify: 'Blood sugar and cholesterol tests show your real numbers; DNA only hints.',
+  },
+  respiratory_airway: {
+    build: 'Breathing-related results favor a good warm-up and training that fits your symptoms and the air around you.',
+    watch: 'Wheezing or breathlessness is a signal to stop, not to push through.',
+    verify: 'Breathing tests show how your lungs really work; DNA cannot rule out trouble.',
+  },
+  sleep_recovery: {
+    build: 'Sleep-related results favor a steady wake-up time so your body can recover from training.',
+    watch: 'Hard workouts when you are short on sleep can set back recovery, so keep them easy.',
+    verify: 'If you snore loudly or feel very sleepy by day, a sleep check is worth asking about.',
+  },
+  kidney_fluid_electrolytes: {
+    build: 'Fluid and mineral results favor drinking and training to match the heat, your body and your medicines.',
+    watch: 'Drying out on purpose or cutting weight fast puts stress on your kidneys.',
+    verify: 'Kidney and electrolyte tests give real answers that DNA cannot.',
+  },
+  pain_migraine_sensory: {
+    build: 'Pain and headache results favor small steps up in activity while you keep a symptom log.',
+    watch: 'A new severe headache or nerve symptom is a reason to stop and get checked, not to push on.',
+    verify: 'New or changing headaches should be checked by a clinician rather than guessed from DNA.',
+  },
+  inflammation_recovery: {
+    build: 'Inflammation-related results favor recovery days and movement your body tolerates.',
+    watch: 'DNA does not prove inflammation, so rest during a flare instead of pushing through.',
+    verify: 'Inflammation blood tests show what is going on now; DNA alone cannot.',
+  },
+  hormones_reproductive: {
+    build: 'Cycle and hormone results favor fitting training, sleep and recovery to your cycle or life stage.',
+    watch: 'DNA cannot tell your hormone levels or set exercise limits, and it is no reason to change hormone medicine.',
+    verify: 'Writing down your medicines and cycle gives a clinician what they need; DNA cannot replace that.',
+  },
+};
+
+/** Short area names, used when one theme spans several domains. */
+export const ACTIVITY_AREA_LABELS: Record<string, string> = {
+  muscle_performance_recovery: 'strength and recovery',
+  connective_tissue: 'joints',
+  cardiovascular: 'heart health',
+  metabolic: 'blood sugar and weight',
+  respiratory_airway: 'breathing',
+  sleep_recovery: 'sleep',
+  kidney_fluid_electrolytes: 'fluids and kidneys',
+  pain_migraine_sensory: 'pain and headaches',
+  inflammation_recovery: 'inflammation',
+  hormones_reproductive: 'cycle and hormones',
+};
+
+export const ACTIVITY_KIND_CLAUSES: Record<ActivityKindKey, string> = {
+  build: 'so go step by step and track how you feel',
+  watch: 'so keep effort easy when you are not recovering or notice warning signs',
+  verify: 'and a clinician can check what DNA cannot',
+};
+
+/**
+ * Domains that give the same advice for a kind are one concept (curated here, never guessed):
+ * kind -> domain -> group id. A group has its own headline and summary below.
+ */
+export const ACTIVITY_CONCEPT_GROUPS: Record<ActivityKindKey, Record<string, string>> = {
+  build: {
+    cardiovascular: 'cardio-and-strength',
+    metabolic: 'cardio-and-strength',
+    muscle_performance_recovery: 'steady-steps-and-recovery',
+    sleep_recovery: 'steady-steps-and-recovery',
+    inflammation_recovery: 'steady-steps-and-recovery',
+    pain_migraine_sensory: 'steady-steps-and-recovery',
+  },
+  watch: {
+    muscle_performance_recovery: 'no-all-out-when-run-down',
+    sleep_recovery: 'no-all-out-when-run-down',
+    inflammation_recovery: 'no-all-out-when-run-down',
+  },
+  verify: {
+    cardiovascular: 'heart-and-sugar-checks',
+    metabolic: 'heart-and-sugar-checks',
+  },
+};
+
+export const ACTIVITY_GROUP_COPY: Record<string, { headline: string; summary: string }> = {
+  'build:cardio-and-strength': {
+    headline: 'Build up cardio and strength work slowly',
+    summary: 'Your heart and blood sugar results fit regular cardio mixed with strength training that grows a little at a time.',
+  },
+  'build:steady-steps-and-recovery': {
+    headline: 'Raise effort in small steps and protect your recovery',
+    summary: 'Several recovery-related results favor rest days, steady sleep and small steps up while you track how you feel.',
+  },
+  'watch:no-all-out-when-run-down': {
+    headline: 'Skip all-out efforts when you are not recovering',
+    summary: 'When you are short on sleep, sore or in a flare, easy sessions protect your recovery better than pushing hard.',
+  },
+  'verify:heart-and-sugar-checks': {
+    headline: 'Ask about blood pressure, blood sugar and cholesterol checks',
+    summary: 'These checks show your real numbers, which matter more for exercise planning than DNA does.',
+  },
 };

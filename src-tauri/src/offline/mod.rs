@@ -11,7 +11,10 @@ pub mod discovery_export;
 pub mod lookup;
 pub mod manifest;
 pub mod schema;
+pub mod storage;
+pub mod transfer_control;
 
+mod asset_state;
 mod maintenance;
 mod download;
 pub(crate) mod import_clingen;
@@ -21,6 +24,7 @@ mod import_dbsnp;
 mod import_mane;
 mod import_pharmgkb;
 mod registry;
+mod scheduler;
 mod sync;
 pub mod tier2;
 

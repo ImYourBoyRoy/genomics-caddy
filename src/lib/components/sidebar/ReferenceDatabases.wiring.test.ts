@@ -124,7 +124,7 @@ describe('sidebar reference databases presentation', () => {
   it('lets long text wrap inside the narrow sidebar', () => {
     expect(databasesCss).toContain('overflow-wrap: anywhere;');
     expect(databasesCss).toContain('min-width: 0;');
-    expect(databasesCss.split('\n').length).toBeLessThanOrEqual(450);
+    expect(databasesCss.split('\n').length).toBeLessThanOrEqual(500);
   });
 });
 

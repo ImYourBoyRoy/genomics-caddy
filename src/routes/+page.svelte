@@ -69,6 +69,7 @@
 
   // Stylesheet imports
   import "#lib/styles/theme.css";
+  import "#lib/styles/design-tokens.css";
   import "#lib/styles/page-frame.css";
   import "#lib/styles/motion.css";
   import "#lib/styles/print.css";

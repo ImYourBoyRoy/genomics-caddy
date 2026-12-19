@@ -1,0 +1,162 @@
+/* ./src/lib/styles/design-tokens.css
+ * Shared design tokens and a handful of primitives for the reader-facing screens.
+ *
+ * Audience: people who are not technical and not medical. The type scale below is the ONLY scale
+ * the Report summary, Ask AI, sidebar, Plan, Profile and Help screens should use. Colours come from
+ * the existing theme variables (--text-primary, --surface-card, --border-color, --accent, ...), so
+ * light and dark themes both follow without extra rules here.
+ *
+ * Rules:
+ * - Body copy is 1rem (16px) with a 1.6 line height and a reading width of about 68ch.
+ * - Nothing a reader has to read is smaller than --ds-fs-small (0.875rem). --ds-fs-label (0.75rem) is for
+ *   short UPPERCASE labels only (never sentences).
+ * - Spacing comes from --ds-s-*; radius from --ds-r-*; one elevation (--ds-shadow-card).
+ * - The accent colour marks the one primary action and the "start here" item; it is not decoration.
+ */
+
+:root {
+  /* Type scale (rem; 1rem = 16px) */
+  --ds-fs-display: 2rem;
+  --ds-fs-title: 1.5rem;
+  --ds-fs-heading: 1.25rem;
+  --ds-fs-card-title: 1.0625rem;
+  --ds-fs-lead: 1.125rem;
+  --ds-fs-body: 1rem;
+  --ds-fs-small: 0.875rem;
+  --ds-fs-label: 0.75rem;
+
+  --ds-lh-tight: 1.2;
+  --ds-lh-heading: 1.3;
+  --ds-lh-body: 1.6;
+
+  --ds-fw-regular: 400;
+  --ds-fw-medium: 500;
+  --ds-fw-semibold: 600;
+  --ds-fw-bold: 700;
+
+  --ds-tracking-label: 0.06em;
+  --ds-measure: 68ch;
+
+  /* Spacing (4px base) */
+  --ds-s-1: 0.25rem;
+  --ds-s-2: 0.5rem;
+  --ds-s-3: 0.75rem;
+  --ds-s-4: 1rem;
+  --ds-s-5: 1.5rem;
+  --ds-s-6: 2rem;
+  --ds-s-7: 3rem;
+  --ds-s-8: 4rem;
+
+  /* Shape and elevation */
+  --ds-r-sm: 8px;
+  --ds-r-md: 12px;
+  --ds-r-lg: 16px;
+  --ds-r-pill: 999px;
+  --ds-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.18), 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+:root[data-theme="light"] {
+  --ds-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] {
+    --ds-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+}
+
+/* Primitives */
+.ds-eyebrow {
+  margin: 0;
+  font-size: var(--ds-fs-label);
+  font-weight: var(--ds-fw-semibold);
+  letter-spacing: var(--ds-tracking-label);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.ds-display {
+  margin: 0;
+  font-size: var(--ds-fs-display);
+  font-weight: var(--ds-fw-bold);
+  line-height: var(--ds-lh-tight);
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.ds-title {
+  margin: 0;
+  font-size: var(--ds-fs-title);
+  font-weight: var(--ds-fw-bold);
+  line-height: var(--ds-lh-heading);
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.ds-heading {
+  margin: 0;
+  font-size: var(--ds-fs-heading);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+  color: var(--text-primary);
+}
+
+.ds-card-title {
+  margin: 0;
+  font-size: var(--ds-fs-card-title);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+  color: var(--text-primary);
+}
+
+.ds-lead {
+  margin: 0;
+  max-width: var(--ds-measure);
+  font-size: var(--ds-fs-lead);
+  line-height: var(--ds-lh-body);
+  color: var(--text-primary);
+}
+
+.ds-body {
+  margin: 0;
+  max-width: var(--ds-measure);
+  font-size: var(--ds-fs-body);
+  line-height: var(--ds-lh-body);
+  color: var(--text-primary);
+}
+
+.ds-small {
+  margin: 0;
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.ds-card {
+  box-sizing: border-box;
+  padding: var(--ds-s-5);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-md);
+  background: var(--surface-card);
+}
+
+.ds-card--hero {
+  padding: var(--ds-s-6);
+  border-radius: var(--ds-r-lg);
+  background: var(--surface-raised);
+  box-shadow: var(--ds-shadow-card);
+}
+
+.ds-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-s-1);
+  padding: 2px var(--ds-s-3);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-pill);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-medium);
+  line-height: 1.4;
+  color: var(--text-secondary);
+  background: var(--surface-subtle);
+}

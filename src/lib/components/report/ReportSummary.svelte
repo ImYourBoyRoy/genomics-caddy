@@ -71,14 +71,16 @@
   aria-labelledby={showTitle ? titleId : undefined}
   aria-label={showTitle ? undefined : 'Your summary'}
 >
-  <header class="summary-header">
-    {#if showTitle}
+  <!-- One subtitle line only: inside the report chapter the chapter's own purpose line is the subtitle, so this
+       header (title and honesty line) shows only when the section stands alone. -->
+  {#if showTitle}
+    <header class="summary-header">
       <svelte:element this={`h${headingLevel}`} id={titleId} class="summary-title">Your summary</svelte:element>
-    {/if}
-    <p class="summary-honesty">
-      Plain-language notes from your DNA results. Not a diagnosis. Start with the first card.
-    </p>
-  </header>
+      <p class="summary-honesty">
+        Plain-language notes from your DNA results. Not a diagnosis. Start with the first card.
+      </p>
+    </header>
+  {/if}
 
   {#if summary.narrative.length > 0}
     <div class="summary-narrative">

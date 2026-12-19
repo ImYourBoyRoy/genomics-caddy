@@ -91,7 +91,10 @@ describe('ReportView Help Guide surface', () => {
 
   it('surfaces quick concern filters and report search outside the advanced disclosure', () => {
     expect(source).toContain('Find a gene, marker, or condition');
-    expect(source).toContain('Higher concern');
+    expect(source).toContain('Worth a closer look');
+    expect(source).toContain('Background findings');
+    expect(source).toContain('Possible positives');
+    expect(source).not.toContain('Context signals');
     expect(source).toContain('Review first');
     expect(source).toContain('showClinicalExtraColumns={showClinicalExtraColumns}');
     expect(source).toContain('Clear filters');

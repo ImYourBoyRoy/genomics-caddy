@@ -350,19 +350,15 @@ describe('DashboardSummaryPanel semantic styling', () => {
     expect(source).toContain('Other database links for curated markers');
   });
 
-  it('uses the available desktop report pane without exceeding the shared surface cap', () => {
+  it('fills the shared page frame: no report-specific page-level width on the dashboard surfaces', () => {
     const grid = styleBlock.match(/\.grid-layout \{[\s\S]*?\n  \}/)?.[0] ?? '';
 
-    expect(grid).toContain('width: min(100%, var(--report-dashboard-surface-width));');
-    expect(grid).toContain('margin-inline: auto;');
-  });
-
-  it('uses the shared desktop dashboard width token for secondary surfaces', () => {
-    expect(theme).toContain('--report-dashboard-surface-width: 80rem;');
+    expect(grid).not.toContain('--report-dashboard-surface-width');
+    expect(grid).not.toContain('margin-inline: auto;');
+    expect(styleBlock).not.toContain('--report-dashboard-surface-width');
     const healthAreaIndex = styleBlock.match(/\.health-area-index \{[\s\S]*?\n  \}/)?.[0] ?? '';
 
-    expect(healthAreaIndex).toContain('width: min(100%, var(--report-dashboard-surface-width));');
-    expect(healthAreaIndex).toContain('margin-inline: auto;');
+    expect(healthAreaIndex).not.toContain('width:');
     expect(healthAreaIndex).toContain('box-sizing: border-box;');
   });
 
@@ -370,7 +366,7 @@ describe('DashboardSummaryPanel semantic styling', () => {
     expect(theme).toContain('.main-content .report-header');
     expect(theme).toContain('.main-content .dashboard-v2 .condition-evidence-item');
     expect(theme).toContain('.main-content .sections-container .marker-card');
-    expect(theme).toContain('width: min(100%, var(--report-dashboard-surface-width));');
+    expect(theme).not.toMatch(/\.main-content \.reference-index \{[^}]*--report-dashboard-surface-width/);
     expect(theme).toContain('@media screen and (max-width: 720px)');
   });
 

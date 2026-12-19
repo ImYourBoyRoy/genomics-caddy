@@ -597,6 +597,16 @@ SQLite sidecars, and curated marker-pack source data.
   needs 4.5:1, focus ring and icons 3:1. Anything collapsed on screen stays in the page with the `hidden` attribute (never `{#if}`)
   and the print sheets reopen it, because a class `display` beats `hidden` unless a rule says otherwise; print is black on white,
   cards never split (`break-inside: avoid`), the chip bar and buttons are hidden, and the summary chapter ends its page.
+- Report top and page frame (2026-12-19). Report blocks set no page-level width of their own: the shared page frame (applied once in
+  `+page.svelte`) sets it, so `ReportHeader`, `ReportExportActions`, `ReportChapterNav`, chapters, `.review-first` and the dashboard cards
+  must not use `min(100%, var(--report-dashboard-surface-width))` or `margin-inline: auto` (`styles/reportFrame.styles.test.ts` and the
+  component style tests fail on it). Prose keeps a reading width inside the frame (`ch`/`rem` caps on text only). The overview tiles and the export bar are styled only
+  by their own components; `theme.css` holds no second copy. Tile labels are plain ("Review first", "Worth a closer look", "Background
+  findings", "Possible positives") and the Markers filter buttons in `ReportView.svelte` use the same words. Export order: "Personal report"
+  is the single primary button, then "Clinician PDF" and "Report PDF"; the clinician handoff, AI-ready JSON, AI review bundle and the
+  technical files live under "More", and the raw-genotype privacy line stays visible beside the exports and inside the menu. The chapter
+  chips wrap (never `overflow` or ellipsis); `ReportChapterNav` still reads `.content-header`. Inside the chapter "Your summary" has one
+  subtitle (the chapter purpose); the honesty header in `ReportSummary.svelte` shows only with `showTitle`, and its story flows in columns.
 
 - Page frame and header (layout audit, user 2026-12-19). One frame governs the page: `styles/page-frame.css` defines
   `--page-frame-max` (1400px) and applies it once to every direct child of `.main-content` (reference bar, `.content-header`,

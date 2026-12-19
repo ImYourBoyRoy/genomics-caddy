@@ -1729,8 +1729,6 @@ h1, h2, h3, h4, h5, h6 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: var(--space-3);
-  width: min(100%, var(--report-dashboard-surface-width));
-  margin-inline: auto;
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
@@ -3336,6 +3334,7 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* The shared page frame sets the width; these report blocks fill it (no width of their own). */
 .main-content .report-header,
 .main-content .report-export-strip,
 .main-content .dashboard-v2 > .summary-card,
@@ -3347,44 +3346,9 @@ h1, h2, h3, h4, h5, h6 {
 .main-content .report-controls,
 .main-content .sections-container,
 .main-content .reference-index {
-  width: min(100%, var(--report-dashboard-surface-width));
-  margin-inline: auto;
   box-sizing: border-box;
 }
 
-.main-content .report-header {
-  padding: 1rem 1.15rem;
-}
-
-.main-content .simple-report-overview {
-  display: grid;
-  grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.25fr) minmax(11rem, 13rem);
-  align-items: center;
-  gap: 1rem;
-}
-
-.main-content .simple-overview-intro,
-.main-content .report-stat-grid,
-.main-content .simple-overview-coverage {
-  min-width: 0;
-}
-
-.main-content .simple-overview-intro h3 {
-  margin: 0.25rem 0 0;
-  color: var(--text-primary);
-  font-size: 1.1rem;
-  line-height: 1.25;
-}
-
-.main-content .overview-kicker-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.main-content .overview-queue-badge,
 .main-content .condition-evidence-count {
   display: inline-flex;
   min-width: 0;
@@ -3399,7 +3363,6 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.2;
 }
 
-.main-content .overview-queue-dot,
 .main-content .concern-dot {
   display: inline-block;
   width: 0.45rem;
@@ -3409,199 +3372,8 @@ h1, h2, h3, h4, h5, h6 {
   background: currentColor;
 }
 
-.main-content .overview-queue-dot {
-  background: var(--status-warning-border);
-}
-
-.main-content .simple-overview-intro p {
-  margin: 0.35rem 0 0;
-  color: var(--text-secondary);
-  font-size: 0.75rem;
-  line-height: 1.35;
-}
-
-.main-content .report-stat-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.5rem;
-}
-
-.main-content .report-stat {
-  display: flex;
-  min-width: 0;
-  min-height: 3.6rem;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.15rem;
-  padding: 0.55rem 0.65rem;
-  border: 1px solid var(--border-color);
-  border-left: 3px solid var(--border-strong);
-  border-radius: 0.55rem;
-  background: var(--surface-subtle);
-}
-
-.main-content .report-stat strong {
-  color: var(--text-primary);
-  font-size: 1.2rem;
-  line-height: 1;
-}
-
-.main-content .report-stat span,
-.main-content .report-stat small {
-  color: var(--text-secondary);
-  font-size: 0.64rem;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-}
-
-.main-content .report-stat small {
-  color: var(--text-muted);
-  font-size: 0.58rem;
-}
-
-.main-content .report-stat-priority { border-left-color: var(--status-warning-border); }
-.main-content .report-stat-high { border-left-color: var(--status-danger-border); }
-.main-content .report-stat-context { border-left-color: var(--status-caution-border); }
-.main-content .report-stat-protective { border-left-color: var(--status-success-border); }
-
-.main-content .simple-overview-coverage {
-  margin: 0;
-}
-
-.main-content .simple-overview-coverage summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem;
-}
-
-.main-content .overview-coverage-label {
-  display: grid;
-  gap: 0.15rem;
-  min-width: 0;
-  color: var(--text-primary);
-  font-size: 0.76rem;
-  font-weight: 700;
-}
-
-.main-content .overview-coverage-label small {
-  color: var(--text-muted);
-  font-size: 0.62rem;
-  font-weight: 500;
-}
-
-.main-content .simple-overview-coverage summary > strong {
-  color: var(--accent);
-  font-size: 1.2rem;
-  line-height: 1;
-}
-
-.main-content .overview-coverage-meter {
-  height: 0.35rem;
-  margin-top: 0.65rem;
-  overflow: hidden;
-  border-radius: 999px;
-  background: var(--surface-subtle);
-}
-
-.main-content .overview-coverage-meter span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--accent);
-}
-
-.main-content .simple-overview-coverage p {
-  margin: 0.5rem 0 0;
-  color: var(--text-secondary);
-  font-size: 0.68rem;
-  line-height: 1.35;
-}
-
-.main-content .report-export-strip {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 0.35rem 1rem;
-  margin-top: 0.5rem;
-  margin-bottom: 0.6rem;
-  padding: 0.5rem 0.85rem;
-  border-color: var(--border-strong);
-  background: var(--surface-subtle);
-}
-
-.main-content .report-export-intro {
-  min-width: 0;
-}
-
-.main-content .report-export-intro h3 {
-  margin: 0;
-  color: var(--text-primary);
-  font-size: 0.95rem;
-  line-height: 1.25;
-}
-
-.main-content .report-export-note {
-  grid-column: 1 / -1;
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 0.7rem;
-  line-height: 1.4;
-}
-
-.main-content .report-export-primary {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-}
-
-.main-content .report-export-primary .btn,
-.main-content .report-export-more > summary {
-  min-height: 2.25rem;
-}
-
-.main-content .report-export-more {
-  position: relative;
-}
-
-.main-content .report-export-more > summary {
-  display: inline-flex;
-  align-items: center;
-  padding: 0 0.7rem;
-  border: 1px solid var(--border-color);
-  border-radius: 0.4rem;
-  color: var(--text-secondary);
-  cursor: pointer;
-  font-size: 0.76rem;
-  font-weight: 700;
-  list-style: none;
-}
-
-.main-content .report-export-more > summary::-webkit-details-marker {
-  display: none;
-}
-
-.main-content .report-export-more > summary::after {
-  content: '⌄';
-  margin-left: 0.35rem;
-}
-
-.main-content .report-export-more-menu {
-  position: absolute;
-  right: 0;
-  z-index: 5;
-  display: grid;
-  min-width: 13rem;
-  gap: 0.35rem;
-  margin-top: 0.35rem;
-  padding: 0.45rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 0.55rem;
-  background: var(--surface-raised);
-  box-shadow: 0 0.8rem 2rem var(--shadow-floating);
-}
+/* The report overview tiles and the export bar are styled by their own components (ReportHeader.svelte,
+   ReportExportActions.svelte); no second copy lives here. */
 
 .main-content .dashboard-v2 {
   display: flex;
@@ -4647,20 +4419,6 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media screen and (min-width: 721px) and (max-width: 1200px) {
-  .main-content .simple-report-overview {
-    grid-template-columns: minmax(0, 1fr) minmax(11rem, 16rem);
-  }
-
-  .main-content .simple-overview-coverage {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .main-content .report-stat-grid {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
   .main-content .dashboard-v2 .condition-evidence-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -4672,23 +4430,15 @@ h1, h2, h3, h4, h5, h6 {
     grid-template-columns: 1fr;
   }
 
-  .main-content .report-export-primary {
-    justify-content: flex-start;
-  }
 }
 
 @media screen and (max-width: 720px) {
-  .main-content .simple-report-overview,
   .main-content .dashboard-v2 .condition-evidence-grid,
   .main-content .dashboard-v2 .allergy-context-grid,
   .main-content .dashboard-v2 .allergy-medication-grid,
   .main-content .dashboard-v2 .action-row,
   .main-content .sections-container .markers-grid {
     grid-template-columns: 1fr;
-  }
-
-  .main-content .simple-overview-coverage {
-    grid-column: auto;
   }
 
   .main-content .dashboard-v2 .condition-evidence-header {

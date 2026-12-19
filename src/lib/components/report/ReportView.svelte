@@ -812,16 +812,16 @@
             All findings <span>{quickFilterCounts.all}</span>
           </button>
           <button type="button" class:quick-filter-active={severityFilter === 'higher_concern'} aria-pressed={severityFilter === 'higher_concern'} onclick={() => severityFilter = 'higher_concern'}>
-            Higher concern <span>{quickFilterCounts.higherConcern}</span>
+            Worth a closer look <span>{quickFilterCounts.higherConcern}</span>
           </button>
           <button type="button" class:quick-filter-active={severityFilter === 'priority'} aria-pressed={severityFilter === 'priority'} onclick={() => severityFilter = 'priority'}>
             Review first <span>{quickFilterCounts.priority}</span>
           </button>
           <button type="button" class:quick-filter-active={severityFilter === 'context'} aria-pressed={severityFilter === 'context'} onclick={() => severityFilter = 'context'}>
-            Context signals <span>{quickFilterCounts.context}</span>
+            Background findings <span>{quickFilterCounts.context}</span>
           </button>
           <button type="button" class:quick-filter-active={severityFilter === 'protective'} aria-pressed={severityFilter === 'protective'} onclick={() => severityFilter = 'protective'}>
-            Potentially favorable <span>{quickFilterCounts.protective}</span>
+            Possible positives <span>{quickFilterCounts.protective}</span>
           </button>
         </div>
       </div>

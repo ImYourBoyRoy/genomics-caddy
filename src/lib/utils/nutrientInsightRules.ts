@@ -173,7 +173,7 @@ export const NUTRIENTS: readonly NutrientDefinition[] = [
     ],
     foods_note: 'Fish gives you EPA and DHA directly. Plant foods give a different omega-3 that your body turns into EPA and DHA only in small amounts.',
     go_easy: [],
-    caution: 'If you take a blood thinner, ask your doctor or pharmacist before you use fish oil pills.',
+    caution: 'On a blood thinner? Ask your doctor or pharmacist before you use fish oil pills.',
   },
   {
     id: 'iron',

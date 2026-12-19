@@ -177,7 +177,7 @@ describe('reference database About disclosure', () => {
 
   it('uses theme tokens, no sub-14px text and a visible focus ring', () => {
     expect(aboutCss).not.toMatch(COLOR_LITERAL);
-    expect(aboutCss).not.toMatch(/font-size:\s*(?!var\(--ds-fs-small\))/);
+    expect(aboutCss).not.toMatch(/font-size:(?!\s*var\(--ds-fs-small\))/);
     expect(aboutCss).toContain('var(--focus-ring)');
     expect(aboutCss).toContain('overflow-wrap: anywhere;');
     expect(row).toContain("import '#lib/styles/components/reference-database-about.css';");

@@ -4,7 +4,7 @@ Purpose: The ONE source of plain copy about each reference database: what it is,
 lost without it, and who publishes it. It also holds the plain sentence for each row state, with the next step.
 Used by: the sidebar rows (`referenceDatabases.ts` -> `ReferenceDatabaseRow.svelte`, behind the "About" disclosure) and
 the Settings > Data & updates storage list. Do not write database descriptions anywhere else.
-Keys: the seven database ids the backend maintenance commands use (the same ids as `REFERENCE_DATABASES`), plus the three
+Keys: the seven database ids the backend maintenance commands use (the same ids as the sidebar database table), plus the three
 asset ids that are not downloadable rows in the sidebar: `liftover_chain`, `gnomad_index_manifest`, `tier2_variant_locus`.
 Rules: reading grade 5 to 8, short sentences, no genotype or profile data, no medical advice. The sentences describe what
 the report does with the file; they never claim a result for the person. Unit-tested in `referenceDatabaseInfo.test.ts`.
@@ -151,7 +151,7 @@ export function stateExplanation(state: DatabaseState, ctx: StateExplanationCont
     case 'needs_attention':
       return 'The file is downloaded but not sorted yet. Press Index now (takes a few minutes).';
     case 'update_available':
-      return 'A newer version is available. The version you have keeps working. Press Update when it suits you.';
+      return 'A newer version is available. Your current version keeps working. Press Update when it suits you.';
     case 'ready':
       return 'Installed and ready. Your reports use it from this computer.';
     default:

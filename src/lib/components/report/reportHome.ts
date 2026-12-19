@@ -4,19 +4,21 @@ three quick cards and the slim context line). Presentation only: every value is 
 and the existing overview counts. Nothing here ranks, scores or rewrites a finding.
 Inputs: ReportSummary pieces (concerns, food picks, medicine notes) and the overview counts.
 Outputs: strings and small lists. No store access, no genotype values.
-Notes: The display sentence is built from the count of ranked concerns, with singular and plural kept correct and a
-kind sentence when nothing was ranked. The one-line text on a glance row is the first sentence of the concern's own
+Notes: The display sentence is built from the REAL total (the ranked concerns shown plus `more_concerns_count`), never from
+the cap of five alone: "We found 15 results worth knowing about. Start with these 5." Singular and plural are kept
+correct, there is no "start with" split when everything found is shown, and a kind sentence covers nothing ranked. The one-line text on a glance row is the first sentence of the concern's own
 `why` (never new claims). Jump targets are stable DOM ids so a link can open the summary chapter and scroll to them.
 */
 
 import type { ReportSummary, SummaryConcern, SummaryFoodPick } from '../../utils/reportSummary.types';
-import { pluralize } from './summaryLabels';
+import { CONFIDENCE_LABELS, pluralize } from './summaryLabels';
 
 /** DOM ids inside the "Details for each result" chapter that the first screen links to. */
 export const SUMMARY_TARGET_IDS = {
   eat: 'summary-foods-eat',
   limit: 'summary-foods-limit',
   medicine: 'summary-medicine',
+  nutrients: 'summary-nutrients',
 } as const;
 
 /** DOM id of the full card for one ranked concern (ranks are unique and 1-based). */
@@ -24,10 +26,20 @@ export function concernCardId(concern: Pick<SummaryConcern, 'rank'>): string {
   return `summary-concern-${concern.rank}`;
 }
 
-/** The big sentence of the hero. "5 things are worth talking to your doctor about." */
-export function heroHeadline(count: number): string {
-  if (count <= 0) return 'Nothing stood out as a top priority.';
-  return `${count} ${pluralize(count, 'thing is', 'things are')} worth talking to your doctor about.`;
+/**
+ * The big sentence of the hero. `shown` is how many ranked concerns the hero lists (at most five); `more` is
+ * `more_concerns_count`, the results found beyond them. The sentence counts everything found, so a cap of five is never
+ * presented as the count: "We found 15 results worth knowing about. Start with these 5."
+ */
+export function heroHeadline(shown: number, more = 0): string {
+  const listed = Math.max(0, Math.trunc(shown) || 0);
+  const extra = Math.max(0, Math.trunc(more) || 0);
+  const total = listed + extra;
+  if (total <= 0) return 'Nothing stood out as a top priority.';
+  const found = `We found ${total} ${pluralize(total, 'result', 'results')} worth knowing about.`;
+  // Everything found is on the screen: no "start with" split.
+  if (extra <= 0 || listed <= 0) return found;
+  return `${found} ${listed === 1 ? 'Start with this one.' : `Start with these ${listed}.`}`;
 }
 
 /** The calm line under the hero sentence. Never a diagnosis, and kind when nothing was ranked. */
@@ -79,6 +91,57 @@ export function foodExamples(picks: readonly SummaryFoodPick[], limit = 4): stri
     if (!added) break;
   }
   return out;
+}
+
+/** One "go easy on" idea for the quick card: its name, a couple of everyday foods and the reason it is there. */
+export interface LimitGroup {
+  theme_id: string;
+  name: string;
+  foods: string[];
+  reason: string;
+}
+
+/** "ALDH2", "ALDH2 and ADH1B", "A, B and C", "A, B, C and 2 more". */
+function genesText(genes: readonly string[]): string {
+  const clean = [...new Set(genes.map((gene) => String(gene ?? '').trim()).filter(Boolean))];
+  if (clean.length <= 1) return clean.join('');
+  const shown = clean.slice(0, 3);
+  const rest = clean.length - shown.length;
+  if (rest > 0) return `${shown.join(', ')} and ${rest} more`;
+  return `${shown.slice(0, -1).join(', ')} and ${shown[shown.length - 1]}`;
+}
+
+/**
+ * The "Go easy on" card, with WHY for each idea. The reason names the existing result it comes from (the genes already on the
+ * food theme, with its evidence label), or says plainly that it is a general habit many results lean toward. The foods
+ * themselves are general nutrition. `themes` is the plan's food themes, only to read their gene lists; a pick with no theme
+ * falls back to the general-habit sentence for a general pick and to "your results" for a specific one.
+ */
+export function limitGroups(
+  picks: readonly SummaryFoodPick[],
+  themes: readonly { theme_id: string; basis_genes: readonly string[] }[] = [],
+  limit = 3,
+  foodsEach = 2,
+): LimitGroup[] {
+  const genesById = new Map(themes.map((theme) => [theme.theme_id, theme.basis_genes]));
+  const groups: LimitGroup[] = [];
+  for (const pick of picks) {
+    if (groups.length >= limit) break;
+    const foods: string[] = [];
+    for (const raw of pick.foods) {
+      const food = raw.trim();
+      if (food && foods.length < foodsEach && !foods.some((known) => known.toLocaleLowerCase() === food.toLocaleLowerCase())) foods.push(food);
+    }
+    if (foods.length === 0) continue;
+    const genes = genesText(genesById.get(pick.theme_id) ?? []);
+    const evidence = CONFIDENCE_LABELS[pick.confidence];
+    const reason =
+      pick.specificity === 'specific'
+        ? `${genes ? `From your results for ${genes}` : 'From a specific result of yours'}. ${evidence}.`
+        : `A general habit that several of your results lean toward, not one specific result. ${evidence}.`;
+    groups.push({ theme_id: pick.theme_id, name: pick.name, foods, reason });
+  }
+  return groups;
 }
 
 /** "3 medicine notes" / "1 medicine note". */

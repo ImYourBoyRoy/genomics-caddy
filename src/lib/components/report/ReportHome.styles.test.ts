@@ -9,6 +9,7 @@ the folded paragraph, the slim context line, and the way DashboardSummaryPanel a
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const hero = read('./ReportHero.svelte');
 const quick = read('./ReportQuickCards.svelte');
+const nutrientCard = read('./NutrientAttentionCard.svelte');
 const narrative = read('./ReportNarrative.svelte');
 const context = read('./ReportContextLine.svelte');
 const panel = read('./DashboardSummaryPanel.svelte');
@@ -24,10 +25,11 @@ function rule(selector: string): string {
 }
 
 describe('first screen: order and wiring', () => {
-  it('puts title row, hero, quick cards, folded paragraph, context line, then "Jump to", then the chapters', () => {
+  it('puts title row, hero, nutrient card, quick cards, folded paragraph, context line, then "Jump to", then the chapters', () => {
     const order = [
       '<div class="report-home">',
       '<ReportHero',
+      '<NutrientAttentionCard',
       '<ReportQuickCards',
       '<ReportNarrative',
       '{@render contextLine?.()}',
@@ -43,7 +45,7 @@ describe('first screen: order and wiring', () => {
 
   it('builds everything from the one ranked summary the panel already holds (nothing is derived twice)', () => {
     expect(panel).toContain('<ReportHero summary={rankedSummary}');
-    expect(panel).toContain('<ReportQuickCards summary={rankedSummary}');
+    expect(panel).toMatch(/<ReportQuickCards\s+summary=\{rankedSummary\}\s+nutrients=\{nutrientInsights\}/);
     expect(panel).toContain('<ReportNarrative paragraphs={rankedSummary.narrative} />');
     for (const source of [hero, quick, narrative, context]) {
       expect(source).not.toMatch(/deriveActionablePlan|summaryForReport|buildReportSummary/);
@@ -73,7 +75,7 @@ describe('ReportHero', () => {
     const markup = markupOf(hero);
     expect(markup).toContain('class="ds-card ds-card--hero report-hero-card"');
     expect(markup).toContain('<p class="ds-eyebrow">The short version</p>');
-    expect(markup).toContain('class="ds-display report-hero-headline">{heroHeadline(count)}</h3>');
+    expect(markup).toContain('class="ds-display report-hero-headline">{heroHeadline(count, moreCount)}</h3>');
     expect(markup).toContain('class="ds-lead report-hero-lead">{heroLead(count)}</p>');
     expect(markup).toContain('Start here');
     expect(markup).toContain('{start.todo}');
@@ -108,7 +110,7 @@ describe('ReportHero', () => {
   });
 
   it('uses real buttons only, each typed', () => {
-    for (const source of [hero, quick, context]) {
+    for (const source of [hero, quick, context, nutrientCard]) {
       const buttons = markupOf(source).match(/<button\b/g)?.length ?? 0;
       const typed = markupOf(source).match(/<button\b[^>]*?type="button"/gs)?.length ?? 0;
       expect(typed).toBe(buttons);
@@ -118,15 +120,17 @@ describe('ReportHero', () => {
   it('never skips a heading level (title row h2, hero h3, At a glance h4, quick cards h3)', () => {
     expect(markupOf(hero)).toContain('<h3 id={headlineId}');
     expect(markupOf(hero)).toContain('<h4 id={glanceId}');
-    expect(markupOf(quick).match(/<h3 class="ds-card-title">/g)).toHaveLength(3);
+    // Quick cards: the first card has two faces (nutrient foods, or the general list), so four titles for three cards.
+    expect(markupOf(quick).match(/<h3 class="ds-card-title">/g)).toHaveLength(4);
+    expect(markupOf(nutrientCard)).toContain('<h3 id={titleId} class="report-nutrients-title">Nutrients worth attention</h3>');
     expect(read('./ReportHeader.svelte')).toContain('<h2 class="ds-display report-top-heading">');
   });
 });
 
 describe('ReportQuickCards', () => {
-  it('shows three cards: Foods to lean on, Go easy on, Before you take a medicine', () => {
+  it('shows three cards: foods (from the nutrients, or the general list), Go easy on, Before you take a medicine', () => {
     const markup = markupOf(quick);
-    const order = ['Foods to lean on', 'Go easy on', 'Before you take a medicine'].map((label) => markup.indexOf(`>${label}</h3>`));
+    const order = ['Foods that supply these', 'Foods to lean on', 'Go easy on', 'Before you take a medicine'].map((label) => markup.indexOf(`>${label}</h3>`));
     expect(order.every((index) => index > -1)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(markup).toContain('data-card="eat"');

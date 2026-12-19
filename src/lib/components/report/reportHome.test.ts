@@ -9,6 +9,7 @@ import {
   foodTargetId,
   heroHeadline,
   heroLead,
+  limitGroups,
   medicineCardLine,
   medicineCountText,
   startHere,
@@ -16,27 +17,54 @@ import {
 } from './reportHome';
 
 describe('hero wording', () => {
-  it('builds the display sentence from the count, singular and plural', () => {
-    expect(heroHeadline(5)).toBe('5 things are worth talking to your doctor about.');
-    expect(heroHeadline(2)).toBe('2 things are worth talking to your doctor about.');
-    expect(heroHeadline(1)).toBe('1 thing is worth talking to your doctor about.');
+  it('counts what was really found, never the cap of five, and says where to start', () => {
+    expect(heroHeadline(5, 10)).toBe('We found 15 results worth knowing about. Start with these 5.');
+    expect(heroHeadline(5, 1)).toBe('We found 6 results worth knowing about. Start with these 5.');
+    // Fewer than five shown can still leave more behind (two concerns per body area): the total is the real one.
+    expect(heroHeadline(3, 4)).toBe('We found 7 results worth knowing about. Start with these 3.');
+    expect(heroHeadline(1, 2)).toBe('We found 3 results worth knowing about. Start with this one.');
+  });
+
+  it('has no "start with" split when everything found is on screen, and keeps singular and plural right', () => {
+    expect(heroHeadline(5)).toBe('We found 5 results worth knowing about.');
+    expect(heroHeadline(5, 0)).toBe('We found 5 results worth knowing about.');
+    expect(heroHeadline(2)).toBe('We found 2 results worth knowing about.');
+    expect(heroHeadline(1)).toBe('We found 1 result worth knowing about.');
+    for (const shown of [1, 2, 3, 4, 5]) expect(heroHeadline(shown, 0)).not.toContain('Start with');
+  });
+
+  it('never presents the cap of five as the number found when more exist', () => {
+    for (const more of [1, 2, 10, 100]) {
+      const text = heroHeadline(5, more);
+      expect(text).toContain(`We found ${5 + more} results`);
+      expect(text).not.toMatch(/^5 /);
+      expect(text).not.toContain('We found 5 results');
+    }
+    expect(heroHeadline(5, 10)).not.toContain('worth talking to your doctor about');
   });
 
   it('handles zero concerns kindly, without a number and without a diagnosis claim', () => {
     expect(heroHeadline(0)).toBe('Nothing stood out as a top priority.');
+    expect(heroHeadline(0, 0)).toBe('Nothing stood out as a top priority.');
     expect(heroLead(0)).toContain('does not mean nothing is there');
     expect(heroLead(0)).toContain('none of it is a diagnosis');
     expect(heroHeadline(-1)).toBe(heroHeadline(0));
+    expect(heroHeadline(Number.NaN, -3)).toBe(heroHeadline(0));
   });
 
   it('says once, calmly, that these are possibilities and not diagnoses', () => {
     expect(heroLead(5)).toBe('These are possibilities from your DNA, not diagnoses.');
   });
 
-  it('reads the count from the real ranked summary (never more than five)', () => {
-    expect(heroHeadline(FULL_SUMMARY.concerns.length)).toBe('5 things are worth talking to your doctor about.');
-    expect(heroHeadline(EMPTY_SUMMARY.concerns.length)).toBe('Nothing stood out as a top priority.');
-    expect(heroHeadline(GENERAL_ONLY_SUMMARY.concerns.length)).toContain('things are worth');
+  it('reads the real totals from the ranked summary', () => {
+    expect(heroHeadline(FULL_SUMMARY.concerns.length, FULL_SUMMARY.more_concerns_count)).toBe(
+      FULL_SUMMARY.more_concerns_count > 0
+        ? `We found ${FULL_SUMMARY.concerns.length + FULL_SUMMARY.more_concerns_count} results worth knowing about. Start with these ${FULL_SUMMARY.concerns.length}.`
+        : `We found ${FULL_SUMMARY.concerns.length} results worth knowing about.`,
+    );
+    expect(heroHeadline(EMPTY_SUMMARY.concerns.length, EMPTY_SUMMARY.more_concerns_count)).toBe('Nothing stood out as a top priority.');
+    expect(heroHeadline(OVERFLOW_SUMMARY.concerns.length, 7)).toContain(`We found ${OVERFLOW_SUMMARY.concerns.length + 7} results`);
+    expect(heroHeadline(GENERAL_ONLY_SUMMARY.concerns.length, GENERAL_ONLY_SUMMARY.more_concerns_count)).toContain('results worth knowing about');
   });
 });
 
@@ -117,7 +145,50 @@ describe('quick cards', () => {
     expect(foodTargetId(FULL_SUMMARY, 'limit')).toBe(SUMMARY_TARGET_IDS.limit);
     expect(foodTargetId(EMPTY_SUMMARY, 'eat')).toBeNull();
     expect(foodTargetId(EMPTY_SUMMARY, 'limit')).toBeNull();
-    expect(Object.values(SUMMARY_TARGET_IDS)).toEqual(['summary-foods-eat', 'summary-foods-limit', 'summary-medicine']);
+    expect(Object.values(SUMMARY_TARGET_IDS)).toEqual(['summary-foods-eat', 'summary-foods-limit', 'summary-medicine', 'summary-nutrients']);
+  });
+});
+
+describe('go easy on, with why', () => {
+  const limit = FULL_SUMMARY.limit;
+
+  it('gives each idea its name, a couple of foods and a reason, at most three ideas', () => {
+    const groups = limitGroups(limit, []);
+    expect(groups.length).toBeGreaterThan(0);
+    expect(groups.length).toBeLessThanOrEqual(3);
+    for (const group of groups) {
+      expect(group.name.length).toBeGreaterThan(0);
+      expect(group.foods.length).toBeGreaterThan(0);
+      expect(group.foods.length).toBeLessThanOrEqual(2);
+      expect(group.reason.length).toBeGreaterThan(20);
+    }
+    expect(limitGroups(limit, [], 1)).toHaveLength(1);
+    expect(limitGroups([], [])).toEqual([]);
+  });
+
+  it('names the genes already on the food theme for a specific pick, with its evidence label', () => {
+    const pick = { ...limit[0], specificity: 'specific' as const, confidence: 'moderate' as const };
+    const [group] = limitGroups([pick], [{ theme_id: pick.theme_id, basis_genes: ['ALDH2', 'ADH1B'] }]);
+    expect(group.reason).toBe('From your results for ALDH2 and ADH1B. Moderate evidence.');
+    const many = limitGroups([pick], [{ theme_id: pick.theme_id, basis_genes: ['A', 'B', 'C', 'D', 'E'] }])[0];
+    expect(many.reason).toBe('From your results for A, B, C and 2 more. Moderate evidence.');
+    const noTheme = limitGroups([pick], [])[0];
+    expect(noTheme.reason).toBe('From a specific result of yours. Moderate evidence.');
+  });
+
+  it('says plainly that a general pick is a habit several results lean toward, not one result', () => {
+    const pick = { ...limit[0], specificity: 'general' as const, confidence: 'early' as const };
+    const [group] = limitGroups([pick], [{ theme_id: pick.theme_id, basis_genes: ['ALDH2'] }]);
+    expect(group.reason).toBe('A general habit that several of your results lean toward, not one specific result. Early evidence.');
+    expect(group.reason).not.toContain('ALDH2');
+  });
+
+  it('skips a pick with no foods and trims blanks and repeats', () => {
+    const empty = { ...limit[0], theme_id: 'empty', foods: [' ', ''] };
+    const full = { ...limit[1], foods: ['Soda', 'soda', ' Juice ', 'Candy'] };
+    const groups = limitGroups([empty, full], []);
+    expect(groups.map((group) => group.theme_id)).toEqual([full.theme_id]);
+    expect(groups[0].foods).toEqual(['Soda', 'Juice']);
   });
 });
 

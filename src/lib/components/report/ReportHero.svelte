@@ -1,8 +1,9 @@
 <!-- ./src/lib/components/report/ReportHero.svelte -->
 <script lang="ts">
   /*
-  Purpose: The first card of the Report tab. One display sentence that answers "what matters most" ("5 things are worth
-  talking to your doctor about."), one calm line saying these are possibilities and not diagnoses, a "Start here"
+  Purpose: The first card of the Report tab. One display sentence that answers "what matters most" and counts what was
+  really found ("We found 15 results worth knowing about. Start with these 5."), one calm line saying these are
+  possibilities and not diagnoses, a "Start here"
   callout with the first concern's next step, and an "At a glance" list of the ranked concerns that is readable in
   five seconds (rank, plain title, one short line, evidence label, a Details link to the full card).
   Inputs: summary (ReportSummary), onJumpToTarget(domId) to open the full card, onOpenFullReport(chapterId).
@@ -40,7 +41,7 @@
 
 <section class="ds-card ds-card--hero report-hero-card" aria-labelledby={headlineId} data-state={count > 0 ? 'ranked' : 'empty'}>
   <p class="ds-eyebrow">The short version</p>
-  <h3 id={headlineId} class="ds-display report-hero-headline">{heroHeadline(count)}</h3>
+  <h3 id={headlineId} class="ds-display report-hero-headline">{heroHeadline(count, moreCount)}</h3>
   <p class="ds-lead report-hero-lead">{heroLead(count)}</p>
 
   {#if start}

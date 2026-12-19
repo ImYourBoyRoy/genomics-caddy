@@ -1,0 +1,332 @@
+/* ./src/lib/styles/components/report-nutrients.css */
+/*
+Purpose: The nutrient-first parts of the Report: the "Nutrients worth attention" card on the first screen
+(NutrientAttentionCard), the extra lines on the quick cards ("Foods that supply these" with the nutrient on each chip,
+and "Go easy on" with why), and the fuller "Nutrients" block inside "Details for each result" (NutrientDetails).
+Type, spacing and radius come from design-tokens.css (--ds-*); colours come from the theme variables, so dark and light
+both follow. Static sheet for WebKitGTK first paint; do not move these rules into a Svelte scoped <style> block.
+No accent colour here: the accent marks the "Start here" item only. Evidence and "general nutrition" are always text.
+Every flex or grid child sets min-width: 0 and long words wrap, so nothing widens the page between 900px and 1900px.
+No hex or rgb here (the print block uses the named colours black and white).
+*/
+
+/* ---------- "Nutrients worth attention" card ---------- */
+
+.report-nutrients {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ds-s-3);
+  container-type: inline-size;
+  color: var(--text-primary);
+}
+
+.report-nutrients-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-heading);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+  overflow-wrap: anywhere;
+}
+
+.report-nutrients-honesty,
+.report-nutrients-more,
+.report-nutrients-caveat {
+  max-width: var(--ds-measure);
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.report-nutrients-more {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--ds-s-2);
+}
+
+.report-nutrients-caveat {
+  padding-top: var(--ds-s-3);
+  border-top: 1px solid var(--border-color);
+}
+
+.report-nutrients-none {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-lead);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-body);
+  overflow-wrap: anywhere;
+}
+
+.report-nutrient-list {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  list-style: none;
+}
+
+.report-nutrient-row {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--ds-s-2) var(--ds-s-4);
+  padding: var(--ds-s-3) 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.report-nutrient-row:first-child { border-top: 0; }
+
+.report-nutrient-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ds-s-1);
+}
+
+.report-nutrient-name {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-card-title);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+  overflow-wrap: anywhere;
+}
+
+.report-nutrient-line {
+  max-width: var(--ds-measure);
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.report-nutrient-side {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ds-s-2) var(--ds-s-3);
+}
+
+/* A narrow card stacks the evidence label and the Details link under the text. */
+@container (max-width: 40rem) {
+  .report-nutrient-row { grid-template-columns: minmax(0, 1fr); }
+  .report-nutrient-side { justify-content: flex-start; }
+}
+
+/* ---------- Quick cards: the nutrient on each chip, and why for "Go easy on" ---------- */
+
+.report-quick-tag {
+  max-width: var(--ds-measure);
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.report-quick-reasons {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  gap: var(--ds-s-3);
+  list-style: none;
+}
+
+.report-quick-reason {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ds-s-1);
+  overflow-wrap: anywhere;
+}
+
+.report-quick-reason-name {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-body);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+  overflow-wrap: anywhere;
+}
+
+.report-quick-why {
+  max-width: var(--ds-measure);
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- "Nutrients" block inside Details for each result ---------- */
+
+.nutrient-details { scroll-margin-top: var(--report-chapter-scroll-offset, 7.5rem); }
+
+.nutrient-detail-list {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr));
+  gap: var(--ds-s-4);
+  align-items: start;
+  list-style: none;
+}
+
+.nutrient-detail {
+  display: flex;
+  min-width: 0;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: var(--ds-s-3);
+  padding: var(--ds-s-5);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-md);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  scroll-margin-top: var(--report-chapter-scroll-offset, 7.5rem);
+}
+
+.nutrient-detail:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.nutrient-detail-head {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-s-2) var(--ds-s-3);
+}
+
+.nutrient-detail-name {
+  min-width: 0;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-card-title);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+  overflow-wrap: anywhere;
+}
+
+.nutrient-detail-facts {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  flex-direction: column;
+  gap: var(--ds-s-3);
+}
+
+.nutrient-detail-fact {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ds-s-1);
+}
+
+.nutrient-detail-fact dt {
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-label);
+  font-weight: var(--ds-fw-semibold);
+  letter-spacing: var(--ds-tracking-label);
+  text-transform: uppercase;
+}
+
+.nutrient-detail-fact dd {
+  max-width: var(--ds-measure);
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-body);
+  line-height: var(--ds-lh-body);
+  overflow-wrap: anywhere;
+}
+
+.nutrient-detail-basis,
+.nutrient-detail-note,
+.nutrient-detail-caution,
+.nutrient-looked-at {
+  display: flex;
+  min-width: 0;
+  max-width: var(--ds-measure);
+  margin: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--ds-s-2);
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.nutrient-detail-caution {
+  padding-top: var(--ds-s-3);
+  border-top: 1px solid var(--border-color);
+}
+
+.nutrient-detail-foods {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ds-s-2);
+}
+
+.nutrient-detail-none {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-lead);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-body);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Small windows and motion ---------- */
+
+@media (max-width: 900px) {
+  .nutrient-detail { padding: var(--ds-s-4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .report-nutrients *,
+  .nutrient-detail * { transition: none; animation: none; }
+}
+
+/* ---------- Paper ---------- */
+
+@media print {
+  .report-nutrients,
+  .nutrient-detail {
+    border: 1px solid black !important;
+    background: white !important;
+    box-shadow: none !important;
+    color: black !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-nutrients *,
+  .nutrient-detail * {
+    background: white !important;
+    color: black !important;
+  }
+
+  .report-nutrient-row {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-top-color: black !important;
+  }
+
+  .report-nutrients .report-link-button { display: none !important; }
+}

@@ -2,11 +2,12 @@
 <script lang="ts">
   /*
   Purpose: "Your summary" in full: a plain story of what stands out, the ranked concerns as numbered cards (with one
-  calm "review with your doctor" line), a short "Before you take a medicine" block, what to eat and what to go easy on,
-  goal callouts (lenses), and a fixed disclaimer. In the Report tab it is shown with `detailsOnly`: the first screen
+  calm "review with your doctor" line), a short "Before you take a medicine" block, a "Nutrients" block (when the report's
+  nutrient insights are passed), what to eat and what to go easy on, goal callouts (lenses), and a fixed disclaimer. In the Report tab it is shown with `detailsOnly`: the first screen
   (ReportHero, ReportQuickCards, ReportNarrative) already shows the short version, so this section is the "Details for
-  each result" chapter: the full cards, the medicine notes, the food lists and the lenses, with no story above them.
-  Inputs: summary (ReportSummary), onJumpToMarker(linkIds), onOpenFullReport(chapterId), headingLevel, showTitle, detailsOnly.
+  each result" chapter: the full cards, the medicine notes, the nutrients, the food lists and the lenses, with no story above them.
+  Inputs: summary (ReportSummary), nutrients (NutrientInsights, optional), onJumpToMarker(linkIds), onOpenFullReport(chapterId),
+  headingLevel, showTitle, detailsOnly.
   Outputs: A labelled section. Renders an empty state in place of the ranked list when there are no
   concerns. Nothing is dropped: the note under the list says how many more results stay in the report
   and a button opens them.
@@ -19,6 +20,8 @@
   import '#lib/styles/components/report-summary-lists.css';
   import '#lib/styles/components/report-summary-print.css';
   import type { ReportSummary, SummaryLens } from '../../utils/reportSummary.types';
+  import type { NutrientInsights } from '../../utils/nutrientInsights';
+  import NutrientDetails from './NutrientDetails.svelte';
   import SummaryConcernCard from './SummaryConcernCard.svelte';
   import SummaryFoodLists from './SummaryFoodLists.svelte';
   import SummaryMedicineNotes from './SummaryMedicineNotes.svelte';
@@ -26,6 +29,8 @@
 
   interface Props {
     summary: ReportSummary;
+    /** The nutrients the DNA suggests paying attention to. Absent hides the "Nutrients" block (older callers). */
+    nutrients?: NutrientInsights;
     /** Reveal the marker rows behind a concern or a food pick, by report link ids. */
     onJumpToMarker?: (linkIds: string[]) => void;
     /** Open a report chapter by id ('review' lists every result, 'food' every food idea). */
@@ -46,6 +51,7 @@
 
   let {
     summary,
+    nutrients,
     onJumpToMarker,
     onOpenFullReport,
     headingLevel = 2,
@@ -144,6 +150,10 @@
   {/if}
 
   <SummaryMedicineNotes notes={medicineNotes} headingLevel={sectionLevel} {onJumpToMarker} />
+
+  {#if nutrients}
+    <NutrientDetails {nutrients} headingLevel={sectionLevel} {onJumpToMarker} />
+  {/if}
 
   {#if hasFood}
     <SummaryFoodLists eat={summary.eat} limit={summary.limit} headingLevel={sectionLevel} {onJumpToMarker} />

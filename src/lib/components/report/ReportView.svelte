@@ -6,6 +6,7 @@
   import ReportHeader from './ReportHeader.svelte';
   import ReportLoadingState from './ReportLoadingState.svelte';
   import ReportExportActions from './ReportExportActions.svelte';
+  import ReportContextLine from './ReportContextLine.svelte';
   import ClinicianPrintSheet from './ClinicianPrintSheet.svelte';
   import ReferenceIndex from './ReferenceIndex.svelte';
   import SectionCard from './SectionCard.svelte';
@@ -664,34 +665,35 @@
     <ReportLoadingState sampleName={selectedSample.name} progress={reportProgress} />
   {/key}
 {:else if generatedReport}
-  <!-- Start with profile/data quality, then the bounded action queue. -->
+  <!-- Title row: "Your results", the display title, one primary "Save personal report" button and a quiet "Share or
+       export" menu. The first screen (hero, quick cards, context line) and the chapters follow inside the dashboard panel. -->
   <ReportHeader
     {generatedReport}
     {foundMarkersCount}
     {totalMarkersChecked}
     presentationMode={presentationMode}
-    activeFocus={severityFilter}
-    onSelectFocus={focusFindings}
-  />
+  >
+    {#snippet actions()}
+      <ReportExportActions
+        {audienceExportBusy}
+        {aiJsonBusy}
+        {discoveryExportBusy}
+        {isPreparingPrint}
+        {audienceExportHint}
+        {discoveryExportHint}
+        onExportAiJson={exportAiReviewJson}
+        onExportAudience={exportAudienceReport}
+        onExportCuratedJson={exportCuratedJson}
+        onExportFullCatalogJson={exportFullCatalogJson}
+        onPrintReport={printReport}
+        onPrintClinician={printClinicianSummary}
+      />
+    {/snippet}
+  </ReportHeader>
 
   {#if clinicianPrintSummary}
     <ClinicianPrintSheet summary={clinicianPrintSummary} />
   {/if}
-
-  <ReportExportActions
-    {audienceExportBusy}
-    {aiJsonBusy}
-    {discoveryExportBusy}
-    {isPreparingPrint}
-    {audienceExportHint}
-    {discoveryExportHint}
-    onExportAiJson={exportAiReviewJson}
-    onExportAudience={exportAudienceReport}
-    onExportCuratedJson={exportCuratedJson}
-    onExportFullCatalogJson={exportFullCatalogJson}
-    onPrintReport={printReport}
-    onPrintClinician={printClinicianSummary}
-  />
 
   {#if generatedReport}
     <DashboardSummaryPanel
@@ -708,6 +710,17 @@
       onSetAllChapters={setAllChapters}
       markerCount={visibleMarkerCount}
     >
+      <!-- The slim context line: how many markers were checked and the four finding counts as plain links. -->
+      {#snippet contextLine()}
+        <ReportContextLine
+          {generatedReport}
+          {foundMarkersCount}
+          {totalMarkersChecked}
+          activeFocus={severityFilter}
+          onSelectFocus={focusFindings}
+        />
+      {/snippet}
+
       <!-- Chapter 7, "All markers by area": the reading controls, filters and every marker section card. -->
       {#snippet markersChapter()}
 
@@ -974,7 +987,7 @@
   .quick-search-label > span,
   .quick-filter-block > .filter-label {
     color: var(--text-secondary);
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-label);
     font-weight: 650;
   }
 
@@ -1013,7 +1026,7 @@
     background: var(--surface-raised);
     color: var(--text-secondary);
     font: inherit;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     font-weight: 650;
     cursor: pointer;
   }
@@ -1042,7 +1055,7 @@
     border-radius: 999px;
     background: var(--surface-subtle);
     color: var(--text-secondary);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-label);
     text-align: center;
   }
 
@@ -1053,7 +1066,7 @@
     gap: 0.2rem 0.55rem;
     margin: -0.1rem 0 0;
     color: var(--text-secondary);
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
   }
 
 
@@ -1067,7 +1080,7 @@
     background: transparent;
     color: var(--accent);
     font: inherit;
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-small);
     font-weight: 650;
     cursor: pointer;
   }
@@ -1080,7 +1093,7 @@
     align-items: center;
     gap: 0.45rem;
     color: var(--text-secondary);
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
   }
 
   .clinical-extra-columns-toggle input { width: 1rem; height: 1rem; accent-color: var(--accent); }
@@ -1102,7 +1115,7 @@
     border-radius: 0.6rem;
     background: var(--surface-subtle);
     color: var(--text-secondary);
-    font-size: 0.82rem;
+    font-size: var(--ds-fs-small);
   }
 
   .clinical-empty-hint strong {
@@ -1116,7 +1129,7 @@
     border-radius: 0.55rem;
     background: var(--surface-subtle);
     color: var(--text-secondary);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-label);
   }
 
   .clinical-provenance summary {

@@ -17,6 +17,7 @@ const SHEETS = [
   'recommendation-themes.css',
   'recommendation-theme-guide.css',
   'report-chapters.css',
+  'report-home.css',
 ].map((name) => ({ name, css: read(`./components/${name}`) }));
 
 type Tokens = Record<string, string>;
@@ -128,9 +129,24 @@ const PAIRS: ReadonlyArray<readonly [string, string, string[], number]> = [
   ['guide: card chip, eat', 'status-success-text', onCard('status-success-bg'), 4.5],
   ['guide: card chip, limit', 'status-danger-strong-text', onCard('status-danger-bg'), 4.5],
   ['guide: card chip, watch', 'status-info-text', onCard('status-info-bg'), 4.5],
-  ['chapter chips on the sticky bar', 'text-secondary', ['bg-primary', 'surface-sticky', 'surface-raised'], 4.5],
-  ['chapter current chip', 'text-primary', ['bg-primary', 'surface-sticky', 'accent-soft'], 4.5],
-  ['chapter expand-all button', 'accent-bright', ['bg-primary', 'surface-sticky', 'surface-raised'], 4.5],
+  ['Jump to links on the sticky bar', 'text-secondary', ['bg-primary', 'surface-sticky'], 4.5],
+  ['Jump to current link', 'text-primary', ['bg-primary', 'surface-sticky'], 4.5],
+  ['Jump to expand-all button', 'accent-bright', ['bg-primary', 'surface-sticky'], 4.5],
+  ['Jump to underline of the current link', 'accent-bright', ['bg-primary', 'surface-sticky'], 3],
+  ['hero display sentence and lead on the raised hero', 'text-primary', ['bg-primary', 'surface-raised'], 4.5],
+  ['hero small lines and At a glance label', 'text-secondary', ['bg-primary', 'surface-raised'], 4.5],
+  ['Start here label on its accent callout', 'accent-bright', ['bg-primary', 'surface-raised', 'accent-soft'], 4.5],
+  ['Start here text on its accent callout', 'text-primary', ['bg-primary', 'surface-raised', 'accent-soft'], 4.5],
+  ['first rank number and Details links on the hero', 'accent-bright', ['bg-primary', 'surface-raised'], 4.5],
+  ['confidence label in an At a glance row', 'status-success-text', ['bg-primary', 'surface-raised', 'surface-subtle'], 4.5],
+  ['quick card food chip', 'text-primary', onCard('surface-subtle'), 4.5],
+  ['quick card small line', 'text-secondary', CARD, 4.5],
+  ['slim context line on the page', 'text-secondary', PAGE, 4.5],
+  ['slim context line on the page wash', 'text-secondary', WASH, 4.5],
+  ['active context count', 'text-primary', PAGE, 4.5],
+  ['Share or export menu items', 'text-primary', ['bg-primary', 'surface-raised'], 4.5],
+  ['Share or export menu notes and group labels', 'text-secondary', ['bg-primary', 'surface-raised'], 4.5],
+  ['Save personal report button', 'text-on-accent', ['accent'], 4.5],
   ['chapter count on a toggle', 'text-secondary', ['bg-primary', 'surface-subtle', 'surface-card'], 4.5],
   ['chapter purpose line', 'text-secondary', PAGE, 4.5],
   ['focus ring on the page', 'focus-ring', PAGE, 3],
@@ -147,7 +163,8 @@ describe('light theme: token-only color', () => {
   });
 
   it('defines every token those sheets read in the light theme itself (no dark value inherited by accident)', () => {
-    const local = /^--(?:summary-tone-|theme-tone-|report-chapter-)/;
+    // --ds-* are the shared design tokens (theme-independent sizes; colours stay on the theme variables above).
+    const local = /^--(?:summary-tone-|theme-tone-|report-chapter-|report-nav-|ds-)/;
     const missing: string[] = [];
     for (const { name, css } of SHEETS) {
       for (const match of css.matchAll(/var\((--[a-z0-9-]+)/g)) {

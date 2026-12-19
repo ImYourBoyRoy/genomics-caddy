@@ -1,6 +1,6 @@
 <!-- ./src/lib/components/report/DashboardSummaryPanel.svelte -->
 <script lang="ts">
-import type { Snippet } from 'svelte';
+import { tick, type Snippet } from 'svelte';
 import type { GeneratedReport } from '../../types/genomics';
 import allergySensitivityCatalog from '../../marker-packs/allergy_sensitivity_catalog.json';
 import sourceRegistry from '../../marker-packs/source_registry.json';
@@ -14,6 +14,10 @@ import GeneScreenPanel from './GeneScreenPanel.svelte';
   import ConvergencePanel from './ConvergencePanel.svelte';
   import ReportChapter from './ReportChapter.svelte';
   import ReportSummarySection from './ReportSummary.svelte';
+  import ReportHero from './ReportHero.svelte';
+  import ReportQuickCards from './ReportQuickCards.svelte';
+  import ReportNarrative from './ReportNarrative.svelte';
+  import { scrollBehaviorForMotion } from './reportHome';
   import { summaryForReport } from '../../utils/reportSummaryCache';
   import type { ReportSummary } from '../../utils/reportSummary.types';
   import RecommendationThemeGroupList from './RecommendationThemeGroupList.svelte';
@@ -49,6 +53,8 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     markersChapter?: Snippet;
     /** Content of the "Reference" chapter (data notices and the reference index), from ReportView. */
     referenceChapter?: Snippet;
+    /** The slim "N markers checked" line (ReportContextLine), placed between the first screen and the "Jump to" row. */
+    contextLine?: Snippet;
   }
 
   let {
@@ -66,6 +72,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     markerCount,
     markersChapter,
     referenceChapter,
+    contextLine,
   }: Props = $props();
 
   let plan = $derived<ActionablePlan>(deriveActionablePlan(report));
@@ -76,6 +83,17 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   /** "See all results" / "See all food ideas" in Your summary: open that chapter and scroll to it. */
   function openFullReport(chapterId: string): void {
     onSelectChapter(isReportChapterId(chapterId) ? chapterId : 'review');
+  }
+
+  /**
+   * A link on the first screen (a "Details" link, a food card, the medicine card): open "Details for each result" if it is
+   * folded, wait for it to lay out, then scroll to the card or block with that id. The scroll margin on chapter
+   * anchors keeps it clear of the sticky bars.
+   */
+  async function jumpToSummaryTarget(domId: string): Promise<void> {
+    if (!chapterOpen.summary) onChapterToggle('summary', true);
+    await tick();
+    document.getElementById(domId)?.scrollIntoView({ behavior: scrollBehaviorForMotion(), block: 'start' });
   }
   const hairSourceRecords = sourceRegistry.sources as unknown as Record<string, { name: string; url: string }>;
   let otherConditionEvidence = $derived(plan.conditionEvidence);
@@ -357,14 +375,24 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 </script>
 
 <div class="dashboard-v2">
-  <!-- Reading order: Your summary, Review first, then health, food, movement, labs, databases, all markers, reference (see utils/reportChapters.ts). -->
+  <!-- First screen: the short version (hero with "Start here" and "At a glance"), three quick cards, the story folded away,
+       then one slim context line. Everything is built from the same ranked summary as the cards below. -->
+  <div class="report-home">
+    <ReportHero summary={rankedSummary} onJumpToTarget={jumpToSummaryTarget} onOpenFullReport={openFullReport} />
+    <ReportQuickCards summary={rankedSummary} onJumpToTarget={jumpToSummaryTarget} />
+    <ReportNarrative paragraphs={rankedSummary.narrative} />
+    {@render contextLine?.()}
+  </div>
+
+  <!-- Reading order: the first screen, "Jump to", Details for each result, Review first, then health, food, movement, labs, databases, all markers, reference (see utils/reportChapters.ts). -->
   <ReportChapterNav chapters={chapterList} {chapterOpen} onSelect={onSelectChapter} onSetAll={onSetAllChapters} />
 
   <ReportChapter id="summary" open={chapterOpen.summary} count={countFor('summary')} onToggle={(open) => onChapterToggle('summary', open)}>
-    <!-- The chapter heading already says "Your summary", so the section does not repeat it. -->
+    <!-- The first screen already tells the story, so this chapter is the full cards, medicine notes, food lists and lenses. -->
     <ReportSummarySection
       summary={rankedSummary}
       showTitle={false}
+      detailsOnly={true}
       headingLevel={2}
       onJumpToMarker={jumpToThemeMarkers}
       onOpenFullReport={openFullReport}

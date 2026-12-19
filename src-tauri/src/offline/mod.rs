@@ -13,7 +13,7 @@ pub mod manifest;
 pub mod schema;
 
 mod maintenance;
-mod download;
+pub(crate) mod download;
 pub(crate) mod import_clingen;
 pub(crate) mod import_clinvar;
 pub(crate) mod import_clinvar_submission;
@@ -23,6 +23,7 @@ mod import_pharmgkb;
 mod registry;
 mod sync;
 pub mod tier2;
+pub(crate) mod transfer;
 
 pub use lookup::*;
 pub use maintenance::OfflineMaintenanceResult;

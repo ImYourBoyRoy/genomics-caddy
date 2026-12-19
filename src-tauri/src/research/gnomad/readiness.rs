@@ -7,7 +7,7 @@ use super::types::{
     GnomadConfig, GnomadHttpsProvider, GnomadIndexSyncResult, GnomadMissingItem,
     GnomadReadinessStatus, GnomadSourceMode,
 };
-use crate::research::http::HTTP_CLIENT;
+use crate::offline::download::{DownloadOptions, DEFAULT_MAX_ATTEMPTS, download_to_path_with};
 use std::path::{Path, PathBuf};
 
 const GNOMAD_DOWNLOADS_URL: &str = "https://gnomad.broadinstitute.org/downloads";
@@ -490,22 +490,20 @@ fn queue_download(
     }));
 }
 
+/// Largest tabix index the app accepts (the biggest real ones are well under 100 MiB).
+const INDEX_MAX_BYTES: u64 = 512 * 1024 * 1024;
+
+/// Stream one tabix index to `<dest>.part` and rename it into place, with the shared transfer
+/// engine's retries, resume and size ceiling. Nothing is buffered in memory.
 async fn download_index_file(url: &str, dest: &Path) -> Result<(), String> {
-    let bytes = HTTP_CLIENT
-        .get(url)
-        .send()
+    let options = DownloadOptions {
+        max_bytes: INDEX_MAX_BYTES,
+        max_attempts: DEFAULT_MAX_ATTEMPTS,
+    };
+    download_to_path_with(url, dest, &options, |_| {})
         .await
-        .map_err(|e| e.to_string())?
-        .error_for_status()
-        .map_err(|e| e.to_string())?
-        .bytes()
-        .await
-        .map_err(|e| e.to_string())?;
-    if let Some(parent) = dest.parent() {
-        std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
-    }
-    std::fs::write(dest, &bytes).map_err(|e| e.to_string())?;
-    Ok(())
+        .map(|_| ())
+        .map_err(|error| error.message)
 }
 
 fn provider_label(provider: GnomadHttpsProvider) -> String {

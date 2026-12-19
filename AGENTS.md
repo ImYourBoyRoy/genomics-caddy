@@ -733,6 +733,20 @@ one of them; everything else, including fiber, protein, olive oil and nuts, suga
 fallback theme, is `general`. Verify any gene you add against the marker packs and the recommendation rules first.
 `cleanGeneSymbols` also drops chromosome bands such as 1P36, 21Q22 and 2Q14.
 
+"Your summary" (`reportSummary.ts`, contract `reportSummary.types.ts`, rules as data in `reportSummaryRules.ts`,
+story in `reportSummaryNarrative.ts`) ranks the engine's existing top findings with fixed rules; no AI model decides
+rank, and it never changes scoring, tiers, confirmation flags or gates. Rules (`RANKING_RULES_PLAIN`): a result counts
+only with a stated direction and tier A or B evidence (a confirm-first result always counts); order is kind (confirm-first,
+personal-risk, medicine, habit), then evidence, then independent marker count, then id, so shuffled input gives the same
+output; a medicine or pharmacogenomic result is never a personal risk ("only matters if you take or are offered it",
+doctor or pharmacist line); a habit never outranks a personal risk; results for one condition and direction merge; at most
+two concerns per body area (a skipped one yields only to the same kind at most one evidence step weaker; confirm-first is
+never skipped); at most five shown, the rest counted in `more_concerns_count`, never padded. Food picks (eat 6, limit 5)
+sort specific before general, then evidence, marker count, id; a lens (`LENS_RULES`) shows only when two food themes help
+its goal and a non-medicine concern matches. Copy reuses the existing plain fields, falls back to fixed templates, drops
+any text shaped like a genotype, and stays at grade 5 to 8 (sentences under about 28 words). Change the policy only in
+`reportSummaryRules.ts` with a stated reason, and keep `reportSummary.test.ts` (synthetic findings only) passing.
+
 Every export classifies markers with `exportTiers.ts` (notable, quiet,
 not_evaluated, no_data) and gives full detail only to notable findings;
 unscored and absent markers are counted (and listed by ID where a model can use

@@ -5,7 +5,7 @@ import taxonomy from '../marker-packs/research_taxonomy.json';
 import type { TopFinding } from './actionabilityEngine';
 import { buildReportSummary, type FindingPlainCopy } from './reportSummary';
 import type { ReportSummary } from './reportSummary.types';
-import { areaNameOf, areaNextStepOf, withoutVagueTail } from './reportSummaryWording';
+import { areaNameOf, areaNextStepOf, plainLocusWords, withoutVagueTail } from './reportSummaryWording';
 import {
   AREA_BY_TOPIC,
   GENERAL_NEXT_STEP,
@@ -112,6 +112,22 @@ describe('summary headlines keep the subject and never end in "direction depends
   });
 });
 
+describe('place names in the DNA are dropped from a subject', () => {
+  it('removes locus, region and chromosome-band words and keeps the subject', () => {
+    expect(plainLocusWords('Allergic disease locus (11q13.5)')).toBe('Allergic disease');
+    expect(plainLocusWords('Allergic disease locus (WDR36 region)')).toBe('Allergic disease');
+    expect(plainLocusWords('Allergic sensitization locus')).toBe('Allergic sensitization');
+    expect(plainLocusWords('Blood sugar, insulin, appetite and weight')).toBe('Blood sugar, insulin, appetite and weight');
+    expect(plainLocusWords('')).toBe('');
+  });
+
+  it('keeps a locus word out of a card headline and why', () => {
+    const [concern] = summarize([finding('a', { gene: 'GENEA', plain_title: 'Higher in studies — Allergic disease locus (11q13.5)', topic_id: 'allergy_atopy_mast_cell' })]).concerns;
+    expect(concern.headline).toBe('Allergic disease: higher in studies (GENEA)');
+    expect(concern.why).toBe('Studies link this to a higher tendency for allergic disease. It shifts the odds; it does not decide the outcome.');
+  });
+});
+
 describe('area words are plain, lower-case and cover the whole topic taxonomy', () => {
   const taxonomyIds = [
     ...taxonomy.categories.map((category) => category.id),
@@ -174,8 +190,13 @@ describe('the "what to do" line is concrete, by area, with a general fallback', 
     expect(concern.what_to_do).toBe(GENERAL_NEXT_STEP);
     const [none] = summarize([finding('n', { topic_id: 'synthetic_topic' })]).concerns;
     expect(none.what_to_do).toBe(GENERAL_NEXT_STEP);
+    // A lifestyle (habit) topic with no area step keeps its fixed food and activity line.
     const [core] = summarize([finding('c', { topic_id: 'core' })], { review_action: EMPTY }).concerns;
-    expect(core.what_to_do).toBe(GENERAL_NEXT_STEP);
+    expect(core.kind).toBe('habit');
+    expect(core.what_to_do).toBe('Try the food and activity ideas that match it, and ask your doctor before you start a supplement.');
+    const [habit] = summarize([finding('h', { topic_id: 'nutrients' })], { review_action: EMPTY }).concerns;
+    expect(habit.kind).toBe('habit');
+    expect(habit.what_to_do).toBe('Ask your doctor about a blood test for the vitamin or mineral you are unsure about.');
   });
 
   it('keeps a specific action the pack already wrote', () => {
@@ -215,10 +236,10 @@ describe('the narrative says each thing once, in plain words', () => {
   it('never puts "point the same way" on a card, and says it at most once in the narrative', () => {
     const merged = summarize([finding('a', { gene: 'GENEX' }), finding('b', { gene: 'GENEX' }), finding('c', { topic_id: 'metabolic' })]);
     expect(merged.concerns.some((concern) => concern.basis_marker_count > 1)).toBe(true);
-    for (const concern of merged.concerns) expect(concern.why).not.toMatch(/Several results|point the same way/);
-    expect(merged.narrative.join(' ').match(/point the same way/g)).toHaveLength(1);
+    for (const concern of merged.concerns) expect(concern.why).not.toMatch(/Several results|points? the same way/);
+    expect(merged.narrative.join(' ').match(/points? the same way/g)).toHaveLength(1);
     const single = summarize([finding('a'), finding('c', { topic_id: 'metabolic' })]);
-    expect(single.narrative.join(' ')).not.toMatch(/point the same way/);
+    expect(single.narrative.join(' ')).not.toMatch(/points? the same way/);
   });
 
   it('repeats no sentence inside the narrative and keeps each sentence at grade 5 to 8 length', () => {

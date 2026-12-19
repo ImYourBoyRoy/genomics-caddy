@@ -263,7 +263,7 @@ export const AREA_LABEL_TERMS: readonly (readonly [RegExp, string])[] = [
   [/\bt2d\b/g, 'type 2 diabetes'],
   [/\blipid transport\b/g, 'cholesterol and fats in the blood'],
   [/\bhypertrophy\b/g, 'muscle growth'],
-  [/\bone-carbon methylation\b/g, 'how the body uses B vitamins'],
+  [/\bone-carbon methylation\b/g, 'how the body uses vitamins'],
   [/\bneurotransmitter\b/g, 'brain chemical'],
   [/\bresiliency\b/g, 'resilience'],
   [/\bhealthspan\b/g, 'healthy years'],

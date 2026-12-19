@@ -199,6 +199,24 @@ export interface TitleSubject {
  * sentence with no claim, a too-long sentence, or a bare direction is not a subject.
  */
 export function titleSubject(finding: TopFinding): TitleSubject {
+  const subject = rawTitleSubject(finding);
+  return { ...subject, claim: plainLocusWords(subject.claim), topic: plainLocusWords(subject.topic) };
+}
+
+/**
+ * "Allergic disease locus (11q13.5)" and "Allergic disease locus (WDR36 region)" name a place in the DNA, which
+ * a reader cannot use. The place words (locus, region, a chromosome band) go; the subject stays.
+ */
+export function plainLocusWords(text: string): string {
+  return text
+    .replace(/\s*\((?:[A-Z0-9/-]+\s+)?region\)/gi, '')
+    .replace(/\s*\(\d{1,2}[pq]\d+(?:\.\d+)?\)/gi, '')
+    .replace(/\s+(?:locus|loci)\b(?!-)/gi, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+function rawTitleSubject(finding: TopFinding): TitleSubject {
   const title = cleanText(finding.plain_title);
   const lead = title.match(TITLE_LEAD_IN);
   const direction = lead?.[1] ? (lead[1].toLowerCase() as 'higher' | 'lower') : outcomeDirection(finding);
@@ -334,7 +352,7 @@ export function buildHeadline(finding: TopFinding, kindHeadline: string): string
 
   const geneFirst = geneFirstParts(text, finding.gene);
   if (geneFirst) text = sentenceCase(geneFirst.claim);
-  text = withoutVagueTail(plainTerms(text));
+  text = withoutVagueTail(plainLocusWords(plainTerms(text)));
   if (!text || lacksSubject(text)) text = kindHeadline;
   if (gene && !text.toUpperCase().includes(gene.split('/')[0]) && text.length + gene.length + 3 <= SUMMARY_LIMITS.maxHeadlineChars) {
     text = `${text} (${gene})`;

@@ -272,7 +272,8 @@ describe('buildReportSummary: ranking', () => {
     const merged = summary.concerns.find((concern) => concern.source_finding_ids.length === 2);
     expect(merged?.source_finding_ids).toEqual(['t1', 't2']);
     expect(merged?.basis_marker_count).toBe(3);
-    expect(merged?.why).toMatch(/several results/i);
+    // "Points the same way" is said once in the narrative, never on a card.
+    expect(merged?.why).not.toMatch(/several results|point the same way/i);
     expect(summary.concerns).toHaveLength(2);
   });
 
@@ -285,7 +286,8 @@ describe('buildReportSummary: ranking', () => {
     expect(summary.concerns).toHaveLength(2);
     const merged = summary.concerns.find((concern) => concern.source_finding_ids.length === 2);
     expect(merged?.source_finding_ids).toEqual(['g1', 'g2']);
-    expect(merged?.why).toMatch(/several results/i);
+    // "Points the same way" is said once in the narrative, never on a card.
+    expect(merged?.why).not.toMatch(/several results|point the same way/i);
   });
 
   it('merges results in the same area, direction and advice, and keeps different advice apart', () => {

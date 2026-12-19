@@ -581,6 +581,16 @@ SQLite sidecars, and curated marker-pack source data.
   line is general nutrition and is labelled so, never a DNA claim; every disclosure has `aria-expanded`; headings never skip
   a level; guide and tier styles live in `recommendation-theme-guide.css` (the base sheet has a 500-line budget). Check
   640 px and 1865 px, dark and light, on `/__summary-preview` (fixtures in `src/lib/dev/summaryPreviewFixtures.ts`, synthetic).
+  Medicine results render in their own calm "Before you take a medicine" block (`SummaryMedicineNotes.svelte`, from the optional
+  `medicine_notes`; hidden when absent or empty; never a rank number, never the amber notice). Every concern is a tendency to
+  review with a clinician, so `needs_clinician` is true on all of them and is never used to pick the card style: one calm line
+  (`REVIEW_ALL_NOTE`) sits above the ranked list, and the amber "Check with your doctor first" notice follows `kind`
+  (confirm-first, medicine). `signal_size` shows as a text label (`SIGNAL_LABELS`) and is simply absent when missing. Light and print
+  (`styles/summaryTheme.styles.test.ts` measures contrast in light, system-light and dark; `styles/printSummary.styles.test.ts`):
+  the summary, food-guide and chapter sheets use theme tokens only (no hex or rgb, print sheet uses named black and white); text
+  needs 4.5:1, focus ring and icons 3:1. Anything collapsed on screen stays in the page with the `hidden` attribute (never `{#if}`)
+  and the print sheets reopen it, because a class `display` beats `hidden` unless a rule says otherwise; print is black on white,
+  cards never split (`break-inside: avoid`), the chip bar and buttons are hidden, and the summary chapter ends its page.
 
 ## Research evidence registry
 

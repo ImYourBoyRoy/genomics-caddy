@@ -120,6 +120,8 @@ The food guide and two-tier rules live in recommendation-theme-guide.css (kept a
   border-left: 3px solid var(--theme-tone-border);
   border-radius: 0.6rem;
   background: var(--surface-card);
+  /* Light theme: a white card on a pale page needs a soft shadow to read as a card (empty in dark theme). */
+  box-shadow: var(--shadow-card);
   color: var(--text-primary);
 }
 

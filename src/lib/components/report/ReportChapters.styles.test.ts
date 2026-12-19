@@ -89,4 +89,15 @@ describe('report chapter styles', () => {
     expect(printCss).toContain('.report-chapter-body[hidden]');
     expect(printCss).toContain('display: flex !important;');
   });
+
+  it('colors the expand-all button with accent-bright (the plain accent is only 3.2:1 on the dark sticky bar)', () => {
+    expect(rule('.report-chapter-expand-all')).toContain('color: var(--accent-bright);');
+  });
+
+  it('hides the sticky bar when printing and keeps titles with their body', () => {
+    const printCss = css.slice(css.indexOf('@media print'));
+    expect(printCss).toMatch(/\.report-chapter-nav,\s*\.report-chapter-expand-all \{\s*display: none !important;/);
+    expect(printCss).toContain('.report-chapter-heading {');
+    expect(printCss).toContain('break-after: avoid;');
+  });
 });

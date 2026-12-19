@@ -9,7 +9,6 @@ import {
   chapterCountLabel,
   chapterDefinition,
   chapterDomId,
-  chapterForElementId,
   chapterStorageKey,
   defaultChapterOpen,
   parseChapterOpen,
@@ -61,32 +60,6 @@ describe('report chapter map', () => {
     expect(chapterCountLabel('markers', 1)).toBe('1 marker');
     expect(chapterCountLabel('markers', 1234)).toBe('1,234 markers');
     expect(chapterCountLabel('food', 0)).toBe('0 ideas');
-  });
-});
-
-describe('chapter for an anchor', () => {
-  it('maps the guidance anchors the report already uses to their chapters', () => {
-    expect(chapterForElementId('allergy-guidance-group')).toBe('health');
-    expect(chapterForElementId('nutrition-guidance-group')).toBe('food');
-    expect(chapterForElementId('training-guidance-group')).toBe('movement');
-    expect(chapterForElementId('clinical-guidance-group')).toBe('labs');
-    expect(chapterForElementId('lab-followups-card')).toBe('labs');
-    expect(chapterForElementId('#lab-followups-card')).toBe('labs');
-  });
-
-  it('sends marker, health-area and variant jump targets to the markers chapter', () => {
-    expect(chapterForElementId('report-section-cardiovascular')).toBe('markers');
-    expect(chapterForElementId('section-body-cardiovascular')).toBe('markers');
-    expect(chapterForElementId('variant-rs12345')).toBe('markers');
-    expect(chapterForElementId('health-area-index-title')).toBe('markers');
-  });
-
-  it('knows the chapter regions themselves and reference entries', () => {
-    expect(chapterForElementId('report-chapter-labs')).toBe('labs');
-    expect(chapterForElementId('report-chapter-body-databases')).toBe('databases');
-    expect(chapterForElementId('reference-pmid-1')).toBe('reference');
-    expect(chapterForElementId('report-chapter-nonsense')).toBeNull();
-    expect(chapterForElementId('something-else')).toBeNull();
   });
 });
 

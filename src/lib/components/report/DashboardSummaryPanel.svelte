@@ -39,8 +39,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     /** Chapter chip pressed: open that chapter and scroll to it. */
     onSelectChapter: (id: ReportChapterId) => void;
     onSetAllChapters: (open: boolean) => void;
-    /** Open the chapter that holds this element id, then scroll to it (guidance and lab links). */
-    onRevealAnchor?: (elementId: string) => void;
     /** Markers shown in the "All markers" chapter (after the report filters). */
     markerCount?: number;
     /** Content of the "All markers by area" chapter (reading controls and the marker cards), from ReportView. */
@@ -61,7 +59,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     onChapterToggle,
     onSelectChapter,
     onSetAllChapters,
-    onRevealAnchor,
     markerCount,
     markersChapter,
     referenceChapter,
@@ -344,17 +341,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   function countFor(id: ReportChapterId): number | null {
     return chapterList.find((chapter) => chapter.id === id)?.count ?? null;
   }
-
-  /**
-   * In-page link to a block inside a chapter (guidance index, "Full lab list"). A collapsed chapter has no layout to
-   * scroll to, so ReportView opens it first. Without that callback the native anchor jump still runs.
-   */
-  function revealAnchor(event: MouseEvent, elementId: string): void {
-    if (!onRevealAnchor) return;
-    event.preventDefault();
-    if (elementId === 'lab-followups-card' && collapsed.labTests) toggle('labTests');
-    onRevealAnchor(elementId);
-  }
 </script>
 
 <div class="dashboard-v2">
@@ -375,31 +361,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     </details>
   {/if}
 
-  {#if hasAllergyGuidance || hasNutritionGuidance || hasTrainingGuidance || hasClinicalGuidance}
-    <nav class="guidance-index" aria-labelledby="guidance-index-title">
-      <div class="guidance-index-heading">
-        <div>
-          <span class="section-kicker">Personalized guidance</span>
-          <h3 id="guidance-index-title">Use your results</h3>
-        </div>
-        <span>Jump to a section</span>
-      </div>
-      <div class="guidance-index-links">
-        {#if hasAllergyGuidance}
-          <a href="#allergy-guidance-group" onclick={(event) => revealAnchor(event, 'allergy-guidance-group')}>Allergy &amp; sensitivity <span>→</span></a>
-        {/if}
-        {#if hasNutritionGuidance}
-          <a href="#nutrition-guidance-group" onclick={(event) => revealAnchor(event, 'nutrition-guidance-group')}>Food &amp; supplements <span>→</span></a>
-        {/if}
-        {#if hasTrainingGuidance}
-          <a href="#training-guidance-group" onclick={(event) => revealAnchor(event, 'training-guidance-group')}>Training &amp; recovery <span>→</span></a>
-        {/if}
-        {#if hasClinicalGuidance}
-          <a href="#clinical-guidance-group" onclick={(event) => revealAnchor(event, 'clinical-guidance-group')}>Medication &amp; labs <span>→</span></a>
-        {/if}
-      </div>
-    </nav>
-  {/if}
   </ReportChapter>
 
   {#if hasHealthChapter}
@@ -673,14 +634,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   <ReportChapter id="food" open={chapterOpen.food} count={countFor('food')} onToggle={(open) => onChapterToggle('food', open)}>
   <div class="guidance-flow">
     {#if hasNutritionGuidance}
-    <section id="nutrition-guidance-group" class="guidance-group" aria-labelledby="nutrition-guidance-group-title">
-      <div class="guidance-group-heading">
-        <div>
-          <span class="section-kicker">Build your baseline</span>
-          <h3 id="nutrition-guidance-group-title">Food &amp; supplements</h3>
-          <p>Concrete food ideas and DNA-linked supplement pathways.</p>
-        </div>
-      </div>
+    <section id="nutrition-guidance-group" class="guidance-group" aria-label="Food and supplements">
 
   <div class="grid-layout">
     <div class="action-row nutrition-action-row">
@@ -827,14 +781,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   <ReportChapter id="movement" open={chapterOpen.movement} count={countFor('movement')} onToggle={(open) => onChapterToggle('movement', open)}>
   <div class="guidance-flow">
     {#if hasTrainingGuidance}
-    <section id="training-guidance-group" class="guidance-group" aria-labelledby="training-guidance-group-title">
-      <div class="guidance-group-heading">
-        <div>
-          <span class="section-kicker">Move with feedback</span>
-          <h3 id="training-guidance-group-title">Training &amp; recovery</h3>
-          <p>Use your current ability, symptoms, and recovery signals to guide progression.</p>
-        </div>
-      </div>
+    <section id="training-guidance-group" class="guidance-group" aria-label="Movement and recovery">
 
     <div class="grid-layout">
     {#if plan.activity.relevantDomains.length > 0}
@@ -934,40 +881,10 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   {#if hasClinicalGuidance}
   <ReportChapter id="labs" open={chapterOpen.labs} count={countFor('labs')} onToggle={(open) => onChapterToggle('labs', open)}>
-  {#if plan.labTests.length > 0}
-    <section class="lab-spotlight summary-card card" aria-labelledby="lab-spotlight-title">
-      <div class="lab-spotlight-header">
-        <div>
-          <span class="section-kicker lab-kicker">Tests to discuss</span>
-          <h3 id="lab-spotlight-title">Suggested lab &amp; screening follow-ups</h3>
-          <p>DNA-linked tests to bring up with your clinician.</p>
-        </div>
-        <a class="lab-spotlight-jump" href="#lab-followups-card" onclick={(event) => revealAnchor(event, 'lab-followups-card')}>Full lab list →</a>
-      </div>
-      <div class="lab-spotlight-chips">
-        {#each plan.labTests.slice(0, 8) as lt (labKey(lt))}
-          <span class="lab-spotlight-chip">
-            <span class="lab-spotlight-name">{lt.name}</span>
-            <span class="lab-chip-badge {getTierBadgeClass(lt.tier)}">{getTierChipLabel(lt.tier)}</span>
-          </span>
-        {/each}
-        {#if plan.labTests.length > 8}
-          <span class="lab-spotlight-more">+{plan.labTests.length - 8} more below</span>
-        {/if}
-      </div>
-    </section>
-  {/if}
 
   <div class="guidance-flow">
     {#if hasClinicalGuidance}
-    <section id="clinical-guidance-group" class="guidance-group" aria-labelledby="clinical-guidance-group-title">
-      <div class="guidance-group-heading">
-        <div>
-          <span class="section-kicker">Clarify with care</span>
-          <h3 id="clinical-guidance-group-title">Medication &amp; clinical follow-up</h3>
-          <p>DNA-linked medication topics and focused labs that can clarify a genetic finding.</p>
-        </div>
-      </div>
+    <section id="clinical-guidance-group" class="guidance-group" aria-label="Labs and checkups">
 
     <div class="grid-layout clinical-guidance-grid">
     {#if hasMedicationGuidance}
@@ -1251,177 +1168,8 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     line-height: 1.4;
   }
 
-  .guidance-index {
-    display: grid;
-    grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 2fr);
-    align-items: center;
-    gap: 1rem;
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin: 0 auto;
-    padding: 0.7rem 0.85rem;
-    border-top: 1px solid var(--border-color);
-    border-bottom: 1px solid var(--border-color);
-    box-sizing: border-box;
-  }
-
-  .guidance-index-heading {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.75rem;
-    min-width: 0;
-  }
-
-  .guidance-index-heading h3 {
-    margin: 0;
-    color: var(--text-primary);
-    font-size: 0.9rem;
-    line-height: 1.25;
-  }
-
-  .guidance-index-heading > span {
-    flex: 0 0 auto;
-    color: var(--text-muted);
-    font-size: 0.68rem;
-    white-space: nowrap;
-  }
-
-  .guidance-index-links {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.45rem;
-    min-width: 0;
-  }
-
-  .guidance-index-links a {
-    display: flex;
-    min-width: 0;
-    min-height: 2.35rem;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.35rem;
-    padding: 0.45rem 0.55rem;
-    border: 1px solid var(--border-color);
-    border-radius: 0.45rem;
-    background: var(--surface-subtle);
-    color: var(--text-primary);
-    font-size: 0.68rem;
-    font-weight: 700;
-    line-height: 1.25;
-    text-decoration: none;
-  }
-
-  .guidance-index-links a:hover,
-  .guidance-index-links a:focus-visible {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
-
-  .guidance-index-links a:focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
-  }
-
-  .guidance-index-links a:first-child {
-    border-left: 2px solid var(--status-info-border);
-  }
-
-  .guidance-index-links a:nth-child(2) {
-    border-left: 2px solid var(--status-success-border);
-  }
-
-  .guidance-index-links a:nth-child(3) {
-    border-left: 2px solid var(--status-accent-soft-border);
-  }
-
-  .guidance-index-links a:nth-child(4) {
-    border-left: 2px solid var(--status-warning-border);
-  }
-
-  .guidance-index-links a > span {
-    flex: 0 0 auto;
-    color: var(--accent);
-    font-size: 0.8rem;
-  }
-
-  .lab-spotlight {
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin: 0.85rem auto 0;
-    padding: 0.85rem 1rem;
-    border-color: color-mix(in srgb, var(--report-marker-ref-text) 35%, var(--border-color));
-    background: linear-gradient(180deg, var(--report-marker-ref-bg), var(--surface-raised));
-    box-sizing: border-box;
-  }
-
-  .lab-spotlight-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
-  .lab-kicker {
-    color: var(--report-marker-ref-text);
-  }
-
-  .lab-spotlight-header h3 {
-    margin: 0.2rem 0 0;
-    color: var(--text-primary);
-    font-size: 1rem;
-  }
-
-  .lab-spotlight-header p {
-    margin: 0.3rem 0 0;
-    color: var(--text-secondary);
-    font-size: 0.72rem;
-    line-height: 1.4;
-  }
-
-  .lab-spotlight-jump {
-    flex: 0 0 auto;
-    color: var(--report-marker-ref-text);
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-decoration: none;
-  }
-
   #lab-followups-card {
     scroll-margin-top: 7.5rem;
-  }
-
-  .lab-spotlight-jump:hover {
-    text-decoration: underline;
-  }
-
-  .lab-spotlight-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-top: 0.75rem;
-  }
-
-  .lab-spotlight-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    max-width: 100%;
-    padding: 0.35rem 0.55rem;
-    border: 1px solid var(--border-color);
-    border-radius: 999px;
-    background: var(--surface-subtle);
-  }
-
-  .lab-spotlight-name {
-    color: var(--text-primary);
-    font-size: 0.72rem;
-    font-weight: 600;
-    line-height: 1.25;
-  }
-
-  .lab-spotlight-more {
-    align-self: center;
-    color: var(--text-secondary);
-    font-size: 0.7rem;
   }
 
   .condition-evidence {
@@ -2105,10 +1853,8 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   .insight-tile-info { border-left: 3px solid var(--status-info-border); }
-  
   .insight-tile-review { border-left: 3px solid var(--status-warning-border); }
   .insight-tile-alert { border-left: 3px solid var(--status-danger-border); }
-  
 
   .insight-tile-heading {
     display: flex;
@@ -2194,32 +1940,12 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     padding: 0;
   }
 
-  
-
-  
-
-  
-
-  
-
   .insight-tile-meta {
     color: var(--text-muted);
     font-size: 0.58rem;
     line-height: 1.25;
     overflow-wrap: anywhere;
   }
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
 
   .allergy-medication-section {
     margin-top: 1rem;
@@ -2692,8 +2418,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     text-decoration: underline;
   }
 
-  
-
   .dietary-profile-safety,
   .dietary-resource-rules {
     margin-bottom: 0.85rem;
@@ -2775,34 +2499,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   
 
-  
-
-  
-
-  
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
   .guidance-details {
     margin-top: 0.55rem;
     min-width: 0;
@@ -2832,9 +2528,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   
   
   
-  
-  
-
   
 
   .supp-reason {
@@ -3077,13 +2770,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   @media (max-width: 1100px) {
-    .guidance-index {
-      grid-template-columns: 1fr;
-    }
-
-    .guidance-index-links {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 
     .clinical-guidance-grid {
       grid-template-columns: 1fr;
@@ -3095,7 +2781,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     .findings-list {
       grid-template-columns: 1fr;
     }
-    
     .activity-columns,
     .medication-pathways {
       grid-template-columns: 1fr;
@@ -3125,22 +2810,10 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   }
 
-  @media (min-width: 1101px) and (max-width: 1400px) {
-    .guidance-index-links {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
   @media (max-width: 760px) {
     .nutrition-action-row {
       grid-template-columns: 1fr;
     }
-
-    .guidance-index-links {
-      grid-template-columns: 1fr;
-    }
-
-    
 
     .condition-evidence-grid {
       grid-template-columns: 1fr;

@@ -516,11 +516,13 @@ async function assertAllergySurface() {
 
 async function assertReportOrganization() {
   for (const text of [
-    "Use your results",
-    "Allergy & sensitivity",
+    // The sticky chapter bar (reportChapters.ts) is the one way to move between report areas.
+    "Review first",
+    "Health & medicines",
     "Food & supplements",
-    "Training & recovery",
-    "Medication & clinical follow-up",
+    "Movement",
+    "Labs & checkups",
+    "All markers",
     "Explore all health areas",
   ]) {
     const result = await request("/ui/queryText", {

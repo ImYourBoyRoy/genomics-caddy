@@ -3336,9 +3336,7 @@ h1, h2, h3, h4, h5, h6 {
 .main-content .report-header,
 .main-content .report-export-strip,
 .main-content .dashboard-v2 > .summary-card,
-.main-content .dashboard-v2 > .guidance-index,
 .main-content .dashboard-v2 .report-chapter-body > .summary-card,
-.main-content .dashboard-v2 .report-chapter-body > .guidance-index,
 .main-content .guidance-group,
 .main-content .health-area-index,
 .main-content .report-hero,
@@ -3724,57 +3722,11 @@ h1, h2, h3, h4, h5, h6 {
   outline-offset: 2px;
 }
 
-.main-content .dashboard-v2 .lab-spotlight {
-  margin-top: 0;
-  padding: 0.9rem 1rem;
-  border-color: var(--report-marker-ref-border);
-  background: var(--report-marker-ref-bg);
-}
-
-.main-content .dashboard-v2 .lab-spotlight-header,
 .main-content .dashboard-v2 .allergy-section-heading {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 0.75rem;
-}
-
-.main-content .dashboard-v2 .lab-spotlight-header h3 {
-  margin: 0.2rem 0 0;
-  color: var(--text-primary);
-  font-size: 1rem;
-}
-
-.main-content .dashboard-v2 .lab-spotlight-header p {
-  margin: 0.3rem 0 0;
-  color: var(--text-secondary);
-  font-size: 0.72rem;
-  line-height: 1.4;
-}
-
-.main-content .dashboard-v2 .lab-spotlight-chips {
-  display: flex;
-  gap: 0.45rem;
-  flex-wrap: wrap;
-  margin-top: 0.75rem;
-}
-
-.main-content .dashboard-v2 .lab-spotlight-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  max-width: 100%;
-  padding: 0.35rem 0.55rem;
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
-  background: var(--surface-subtle);
-}
-
-.main-content .dashboard-v2 .lab-spotlight-name {
-  color: var(--text-primary);
-  font-size: 0.7rem;
-  font-weight: 600;
-  line-height: 1.25;
 }
 
 .main-content .dashboard-v2 .condition-evidence-grid {
@@ -3890,31 +3842,6 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.4;
 }
 
-.main-content .dashboard-v2 .guidance-index {
-  display: grid;
-  grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 2fr);
-  align-items: center;
-  gap: 1rem;
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--border-color);
-  border-radius: 0.7rem;
-  background: var(--surface-raised);
-}
-
-.main-content .dashboard-v2 .guidance-index-heading h3 {
-  margin: 0;
-  color: var(--text-primary);
-  font-size: 0.95rem;
-}
-
-.main-content .dashboard-v2 .guidance-index-links {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.45rem;
-  min-width: 0;
-}
-
-.main-content .dashboard-v2 .guidance-index-links a,
 .main-content .dashboard-v2 .health-area-index-list a {
   display: flex;
   min-width: 0;
@@ -3934,8 +3861,6 @@ h1, h2, h3, h4, h5, h6 {
   text-decoration: none;
 }
 
-.main-content .dashboard-v2 .guidance-index-links a:hover,
-.main-content .dashboard-v2 .guidance-index-links a:focus-visible,
 .main-content .dashboard-v2 .health-area-index-list a:hover,
 .main-content .dashboard-v2 .health-area-index-list a:focus-visible {
   border-color: var(--accent);
@@ -4739,14 +4664,6 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media screen and (max-width: 900px) {
-  .main-content .dashboard-v2 .guidance-index {
-    grid-template-columns: 1fr;
-  }
-
-  .main-content .dashboard-v2 .guidance-index-links {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .main-content .dashboard-v2 .condition-evidence-grid,
   .main-content .dashboard-v2 .activity-domain-grid {
     grid-template-columns: 1fr;
@@ -4771,11 +4688,7 @@ h1, h2, h3, h4, h5, h6 {
     grid-column: auto;
   }
 
-  .main-content .dashboard-v2 .guidance-index-links {
-    grid-template-columns: 1fr;
-  }
-  .main-content .dashboard-v2 .condition-evidence-header,
-  .main-content .dashboard-v2 .lab-spotlight-header {
+  .main-content .dashboard-v2 .condition-evidence-header {
     flex-direction: column;
   }
 }

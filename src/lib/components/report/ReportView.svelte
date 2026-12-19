@@ -41,7 +41,6 @@
   import {
     allChaptersOpen,
     chapterDomId,
-    chapterForElementId,
     defaultChapterOpen,
     readChapterOpen,
     withAllChapters,
@@ -216,15 +215,6 @@
     openChapter(id);
     await tick();
     scrollToElement(chapterDomId(id));
-  }
-
-  /** Open the chapter that holds this element id (guidance and lab links), then scroll to the element. */
-  async function revealAnchor(elementId: string): Promise<void> {
-    const id = elementId.replace(/^#/, '');
-    const chapter = chapterForElementId(id);
-    if (chapter) openChapter(chapter);
-    await tick();
-    scrollToElement(id);
   }
 
   function handleJumpToSection(sectionName: string) {
@@ -712,7 +702,6 @@
       onChapterToggle={setChapterOpen}
       onSelectChapter={jumpToChapter}
       onSetAllChapters={setAllChapters}
-      onRevealAnchor={revealAnchor}
       markerCount={visibleMarkerCount}
     >
       <!-- Chapter 7, "All markers by area": the reading controls, filters and every marker section card. -->
@@ -722,11 +711,6 @@
     <header class="report-hero no-print">
       <div>
         <span class="report-kicker">Curated packs · on-device</span>
-        <h3 class="report-hero-title">Trait report</h3>
-        <p class="report-hero-lead">
-          Curated genetic context for <strong>{selectedSample.name}</strong>.
-          Technical marker symbols and raw calls are available in the detailed view.
-        </p>
         {#if onOpenDiscovery}
           <p class="report-hero-cta">
             Looking beyond packs?

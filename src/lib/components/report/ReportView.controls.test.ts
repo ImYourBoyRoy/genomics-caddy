@@ -95,7 +95,7 @@ describe('Simple-first report controls', () => {
     expect(source).toContain('onChapterToggle={setChapterOpen}');
     expect(source).toContain('onSelectChapter={jumpToChapter}');
     expect(source).toContain('onSetAllChapters={setAllChapters}');
-    expect(source).toContain('onRevealAnchor={revealAnchor}');
+    expect(source).not.toContain('revealAnchor');
     expect(source).toContain('markerCount={visibleMarkerCount}');
   });
 
@@ -139,5 +139,12 @@ describe('Simple-first report controls', () => {
     expect(print).toContain('chapterOpen = allChaptersOpen();');
     expect(print).toContain('chapterOpen = previousChapterOpen;');
     expect(print).not.toContain('writeChapterOpen');
+  });
+
+  it('does not restate the chapter title and purpose in the markers chapter hero', () => {
+    expect(source).not.toContain('report-hero-title');
+    expect(source).not.toContain('Curated genetic context for');
+    expect(source).toContain('Looking beyond packs?');
+    expect(source).toContain('Open Discovery');
   });
 });

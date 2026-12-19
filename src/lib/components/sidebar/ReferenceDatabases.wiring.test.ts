@@ -5,6 +5,7 @@ const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf
 const sidebar = read('./Sidebar.svelte');
 const panel = read('./ReferenceDatabasesPanel.svelte');
 const row = read('./ReferenceDatabaseRow.svelte');
+const cardText = read('./referenceDataCard.ts');
 const strip = read('../common/CatalogStatusStrip.svelte');
 const page = read('../../../routes/+page.svelte');
 const databasesCss = read('../../styles/components/reference-databases.css');
@@ -15,15 +16,16 @@ const dataStatusCss = read('../../styles/components/data-status-card.css');
 const COLOR_LITERAL = /(?:#[0-9a-f]{3,8}\b|rgba?\(|hsla?\()/i;
 
 describe('sidebar reference databases wiring', () => {
-  it('mounts the databases section before the status card, with no second sticky progress bar over the list', () => {
+  it('mounts the update checks inside the one Reference data card, with no second sticky progress bar over the list', () => {
     expect(sidebar).toContain('<ReferenceDatabasesPanel');
     expect(sidebar.indexOf('<ReferenceDatabasesPanel')).toBeLessThan(sidebar.indexOf('<DataStatusCard'));
+    expect(sidebar.indexOf('<DataStatusCard')).toBeLessThan(sidebar.indexOf('</ReferenceDatabasesPanel>'));
     // The old bottom "Indexing - x of 9 ready" bar repeated the panel and the report strip, and let the scrolling list show through.
     expect(sidebar).not.toContain('ReferenceActivityBar');
     expect(sidebar).not.toContain('refact');
     expect(existsSync(new URL('./ReferenceActivityBar.svelte', import.meta.url))).toBe(false);
     expect(existsSync(new URL('../../styles/components/reference-activity-bar.css', import.meta.url))).toBe(false);
-    expect(sidebar).toMatch(/<DataStatusCard[\s\S]*?\/>\s*\{\/if\}\s*<\/div>\s*<div class="sidebar-footer/);
+    expect(sidebar).toMatch(/<\/ReferenceDatabasesPanel>\s*\{\/if\}\s*<\/div>\s*<div class="sidebar-footer/);
     expect(sidebar).toContain('<div class="sidebar-footer no-print" role="toolbar" aria-label="Settings and version">');
     expect(sidebar).toContain('sidebar-settings-button');
   });
@@ -92,10 +94,13 @@ describe('sidebar reference databases presentation', () => {
     expect(row).toContain("'preparing'");
     expect(strip).toContain('<p class="visually-hidden" role="status" aria-live="polite">');
     expect(panel).toContain('aria-expanded={expanded}');
-    expect(panel).toContain('Download ${missingCount} missing');
-    // The panel shows the model's headline and activity phrase, never the run's own "x of y done" or a group count.
-    expect(panel).toContain('{catalog.headline}');
-    expect(panel).toContain('{catalog.activity}');
+    // The card shows the model's headline and activity phrase (through referenceDataCard.ts), never the run's own
+    // "x of y done" or a group count.
+    expect(panel).toContain('referenceDataCardStatus({');
+    expect(panel).toContain('{status.title}');
+    expect(cardText).toContain('catalog.headline');
+    expect(cardText).toContain('catalog.activity');
+    expect(cardText).toContain("label: 'Download missing'");
     expect(panel).not.toContain('of ${activity.total}');
     expect(panel).not.toContain('rows.length');
   });

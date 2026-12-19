@@ -104,7 +104,8 @@ describe('one catalog model guard', () => {
     // The slim report bar never repeats the sidebar's "N of 9 ready" line; it still reads the model's missing and update counts.
     expect(byName('common/CatalogStatusStrip.svelte')).not.toContain('catalog.headline');
     expect(byName('common/CatalogStatusStrip.svelte')).toContain('catalog.counts.missing');
-    expect(byName('sidebar/ReferenceDatabasesPanel.svelte')).toContain('{catalog.headline}');
+    expect(byName('sidebar/referenceDataCard.ts')).toContain('title: catalog.headline,');
+    expect(byName('sidebar/ReferenceDatabasesPanel.svelte')).toContain('referenceDataCardStatus({ catalog,');
     expect(byName('sidebar/Sidebar.svelte')).toContain('const catalog = $derived(referenceInventory.catalog);');
     expect(byName('sidebar/Sidebar.svelte')).toContain('`Download ${catalog.counts.missing} missing`');
     expect(byName('sidebar/Sidebar.svelte')).toContain('catalogHeadline={catalog.headline}');

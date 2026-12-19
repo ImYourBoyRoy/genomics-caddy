@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-// Layout guards for the sidebar and the report-page status bar (layout audit 2026-12-19): one surface per sidebar group,
-// flat rows inside it, and a slim one-line reference-data bar that is gone when everything is ready.
+// Layout guards for the sidebar and the report-page status bar (layout audit and design pass 2026-12-19): one surface per
+// sidebar group ("Your DNA" and "Reference data"), flat rows inside it, a Details accordion that is closed by default and
+// holds the per-database rows and the update checks, type from the design tokens, and a slim one-line reference-data bar
+// that is gone when everything is ready.
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const sidebarCss = read('../../styles/components/sidebar.css');
 const databasesCss = read('../../styles/components/reference-databases.css');
@@ -11,6 +13,8 @@ const stripCss = read('../../styles/components/catalog-status-strip.css');
 const strip = read('../common/CatalogStatusStrip.svelte');
 const sidebar = read('./Sidebar.svelte');
 const sampleList = read('../samples/SampleList.svelte');
+const panel = read('./ReferenceDatabasesPanel.svelte');
+const statusCard = read('./DataStatusCard.svelte');
 
 /** The declarations of the first rule whose selector line is exactly `selector`, or '' when there is none. */
 function rule(css: string, selector: string): string {
@@ -21,23 +25,26 @@ function rule(css: string, selector: string): string {
 }
 
 const SURFACE = [
-  'padding: 0.75rem;',
+  'padding: var(--ds-s-4);',
   'border: 1px solid var(--border-color);',
-  'border-radius: 0.7rem;',
+  'border-radius: var(--ds-r-md);',
   'background: var(--surface-card);',
   'box-sizing: border-box;',
 ];
 
 describe('sidebar groups are one surface each', () => {
-  it('gives profiles, reference databases and updates the same surface', () => {
+  it('gives the profiles and the Reference data card the same surface, and the update checks none of their own', () => {
     const surfaces = {
       profiles: rule(sidebarCss, '.sidebar-profile-workspace'),
-      databases: rule(databasesCss, '.refdb-panel'),
-      updates: rule(statusCss, '.data-status-card'),
+      referenceData: rule(databasesCss, '.refdb-panel'),
     };
     for (const [name, css] of Object.entries(surfaces)) {
       for (const line of SURFACE) expect(css, `${name}: ${line}`).toContain(line);
     }
+    // The updates live inside the card's Details, so they are flat: no border, radius or fill of their own.
+    const updates = rule(statusCss, '.data-status-card');
+    expect(updates).toBeTruthy();
+    expect(updates).not.toMatch(/border|background|padding/);
   });
 
   it('flattens the cards that sit inside the profiles surface', () => {
@@ -47,7 +54,8 @@ describe('sidebar groups are one surface each', () => {
 
   it('shows one title for the profiles group, not a label plus a second heading', () => {
     expect(sidebar).not.toContain('<span class="sidebar-group-label">Profiles</span>');
-    expect(sampleList).toContain('<h3>Active profiles</h3>');
+    expect(sampleList).toContain('<h3>Your DNA</h3>');
+    expect(sampleList).not.toContain('Active profiles');
     expect(sidebarCss).toContain('.sidebar-profile-workspace .samples-card > h3');
   });
 
@@ -74,6 +82,80 @@ describe('sidebar groups are one surface each', () => {
     expect(sampleList).toContain('onclick={() => onSelectSample(s)}');
     expect(sampleList).toContain('onclick={() => onOpenSexEditor(s)}');
     expect(sampleList).toContain('onclick={() => onDeleteSample(s.id)}');
+  });
+});
+
+describe('the Reference data card', () => {
+  it('is one card: a status line, one primary action, and a Details accordion that is closed by default', () => {
+    expect(panel).toContain('>Reference data</span>');
+    expect(panel).not.toContain('Reference databases');
+    expect(panel).toContain('class="refdb-headline"');
+    expect(panel.match(/btn-primary/g) ?? []).toHaveLength(1);
+    expect(panel).toContain('aria-expanded={expanded}');
+    expect(panel).toContain('aria-controls="refdb-details"');
+    expect(panel).toContain('<span>Details</span>');
+    // Rows, update checks and the automatic-upkeep line sit inside the accordion body, after the toggle.
+    const body = panel.slice(panel.indexOf('{#if expanded}'));
+    for (const piece of ['<ReferenceDatabaseRow', '{@render children()}', '{autoNote}']) {
+      expect(panel.indexOf('{#if expanded}')).toBeGreaterThan(-1);
+      expect(body).toContain(piece);
+    }
+    expect(panel.slice(0, panel.indexOf('{#if expanded}'))).not.toContain('<ReferenceDatabaseRow');
+    expect(sidebar).toContain('let databaseListOpen = $state(false);');
+  });
+
+  it('opens Details by itself during a foreground run or when something fails, and folds it again afterwards', () => {
+    expect(sidebar).toContain('detailsShouldOpen({');
+    expect(sidebar).toContain('quietUpkeep: untrack(() => autoRunning),');
+    expect(sidebar).toContain('databaseRows.some((row) => row.error !== null || row.state === \'needs_attention\')');
+    expect(sidebar).toContain('detailsAutoOpened');
+    expect(sidebar).toContain('onToggle={toggleDatabaseDetails}');
+  });
+
+  it('shows no source, version or size line outside Details', () => {
+    const collapsed = panel.slice(0, panel.indexOf('{#if expanded}'));
+    for (const text of ['sizeText', 'metaText', 'source_url', 'version', 'Source:', 'https://']) expect(collapsed).not.toContain(text);
+  });
+
+  it('holds the update checks (app, marker packs, databases, genome map) inside the card, with one Check now', () => {
+    expect(sidebar).toMatch(/<ReferenceDatabasesPanel[\s\S]*?<DataStatusCard[\s\S]*?<\/ReferenceDatabasesPanel>/);
+    expect(statusCard).not.toContain('Updates &amp; data');
+    expect(statusCard.match(/'Check now'/g)?.length).toBe(1);
+  });
+});
+
+describe('sidebar type and spacing follow the design tokens', () => {
+  const files = { sidebarCss, databasesCss, statusCss, stripCss };
+
+  it('uses no reading text under 14px (only the short uppercase labels use the 12px label size)', () => {
+    for (const [name, css] of Object.entries(files)) {
+      for (const match of css.matchAll(/font-size:\s*([^;]+);/g)) {
+        const value = match[1].trim();
+        if (value.startsWith('var(')) {
+          expect(['var(--ds-fs-small)', 'var(--ds-fs-body)', 'var(--ds-fs-card-title)', 'var(--ds-fs-label)'], `${name}: ${value}`).toContain(value);
+          continue;
+        }
+        const rem = value.endsWith('rem') ? Number.parseFloat(value) : value.endsWith('px') ? Number.parseFloat(value) / 16 : Number.NaN;
+        expect(rem, `${name}: ${value}`).toBeGreaterThanOrEqual(0.875);
+      }
+    }
+  });
+
+  it('keeps the 12px label size for uppercase labels only', () => {
+    for (const [name, css] of Object.entries(files)) {
+      for (const block of css.split('\n}')) {
+        if (!block.includes('font-size: var(--ds-fs-label);')) continue;
+        expect(block, `${name}: ${block.slice(0, 60)}`).toContain('text-transform: uppercase;');
+      }
+    }
+  });
+
+  it('takes its spacing and radius from the tokens in the card and its rows', () => {
+    for (const css of [databasesCss, statusCss]) {
+      expect(css).toContain('var(--ds-s-3)');
+      expect(css).not.toMatch(/border-radius:\s*0\.\d+rem/);
+    }
+    expect(databasesCss).toContain('var(--ds-fs-card-title)');
   });
 });
 

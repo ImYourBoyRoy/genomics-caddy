@@ -25,6 +25,7 @@ mod import_dbsnp;
 mod import_mane;
 mod import_pharmgkb;
 mod registry;
+pub(crate) mod report_indexes;
 mod scheduler;
 mod sync;
 pub mod tier2;
@@ -38,6 +39,7 @@ pub use sync::{
     OfflineSyncResult, OfflineUpdateCheck,
     build_tier2_for_sample, cancel_offline_import, check_offline_updates,
     liftover_chain_path, reference_work_in_progress, reset_offline_import_cancel, sync_all_missing,
+    try_begin_reference_work,
     sync_offline_tier,
     sync_single_asset,
 };

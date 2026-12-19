@@ -1132,6 +1132,62 @@ async fn prefetch_sequencing_frequencies(
     );
 }
 
+/// Longest a report waits for the one-time ClinVar optimization before it simply goes ahead.
+const CLINVAR_OPTIMIZATION_WAIT: std::time::Duration = std::time::Duration::from_secs(600);
+
+/// One-time step for a ClinVar file built before the report indexes existed (`offline::report_indexes`): runs in
+/// the background from start-up, never while a download, import or deletion holds the reference-work lock, and
+/// never blocks the window. A report that starts while it runs says so and waits for it (`wait_for_clinvar_optimization`),
+/// because both would otherwise fight over the same multi-gigabyte file and the report would be slower than either alone.
+fn start_clinvar_report_index_step(data_dir: PathBuf) {
+    std::thread::spawn(move || {
+        let Some(_work) = offline::try_begin_reference_work() else {
+            app_log::log("REPORT_INDEXES", "Skipped: a reference download or import is running; trying again at the next start.");
+            return;
+        };
+        let path = data_dir.join("clinvar.db");
+        let free = offline::storage::available_bytes(&path).ok();
+        let started = std::time::Instant::now();
+        match offline::report_indexes::optimize_clinvar_file(&path, free, |line| {
+            app_log::log("REPORT_INDEXES", line);
+        }) {
+            Ok(offline::report_indexes::Optimization::Built(built)) => {
+                for (name, ms) in built {
+                    app_log::log("REPORT_INDEXES", &format!("Built {name} in {ms} ms."));
+                }
+                app_log::log("REPORT_INDEXES", &format!("ClinVar optimization finished in {} ms.", started.elapsed().as_millis()));
+            }
+            Ok(offline::report_indexes::Optimization::NoRoom { needed_bytes, free_bytes }) => app_log::log(
+                "REPORT_INDEXES",
+                &format!(
+                    "Not enough free disk space to speed up reports ({} needed, {} free); reports still work, just slower.",
+                    offline::storage::format_bytes(needed_bytes),
+                    offline::storage::format_bytes(free_bytes)
+                ),
+            ),
+            Ok(_) => {}
+            Err(error) => app_log::log("REPORT_INDEXES", &format!("ClinVar optimization did not finish: {error}")),
+        }
+    });
+}
+
+/// While the one-time ClinVar optimization runs, say so on the report's progress card and wait for it (bounded).
+async fn wait_for_clinvar_optimization(app: &AppHandle, sample_id: i64) {
+    if !offline::report_indexes::optimizing() {
+        return;
+    }
+    app_log::log("CMD_GENERATE_REPORT", "Waiting for the one-time ClinVar optimization to finish.");
+    let started = std::time::Instant::now();
+    while offline::report_indexes::optimizing() && started.elapsed() < CLINVAR_OPTIMIZATION_WAIT {
+        app.emit(
+            "report-progress",
+            report_status(sample_id, "preparing", offline::report_indexes::OPTIMIZING_STATUS, false),
+        )
+        .ok();
+        tokio::time::sleep(std::time::Duration::from_millis(750)).await;
+    }
+}
+
 /// How long a report waits for the public gnomAD release listing. The release only labels cached population
 /// frequencies; when the listing is slow or unreachable the stored release is used, exactly as when offline.
 const GNOMAD_RELEASE_CHECK_BUDGET: std::time::Duration = std::time::Duration::from_secs(8);
@@ -1222,6 +1278,8 @@ async fn generate_report(
         }
     }
 
+    wait_for_clinvar_optimization(&app, sample_id).await;
+    clock.mark("clinvar_optimization_wait");
     app.emit("report-progress", report_status(sample_id, "preparing", "Preparing local report resources", false))
         .ok();
     if offline::reference_work_in_progress() {
@@ -2443,6 +2501,7 @@ pub fn run() {
             let _ = pack_refresh::refresh_installed_packs(&data_dir);
             let _ = research::pack_draft::ensure_research_found_pack(&data_dir);
             agent_ui::start_http_bridge(app.handle().clone());
+            start_clinvar_report_index_step(data_dir.clone());
             // Apply window icon + ensure Linux/GNOME can match our .desktop (app id = identifier).
             if let Some(window) = app.get_webview_window("main") {
                 let mut applied = false;

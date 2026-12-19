@@ -222,6 +222,22 @@ SQLite sidecars, and curated marker-pack source data.
   which change on every read or update check. Any read error, bad checksum, other format, oversized entry
   (256 MiB) or key difference is a miss: rebuild and overwrite, never fail the report. The Refresh path passes
   `forceRefresh` and always rebuilds. The liftover gate still runs before the cache lookup.
+- Report queries must be index-backed, and a report is never allowed to scan a large reference table. No
+  `LOWER(col) IN (...)`, `LIKE`-only filter, `COUNT(*)` or other function-wrapped predicate on a ClinVar, GWAS,
+  dbSNP or submission table: SQLite cannot use an index for it, so it reads millions of wide rows (the report took
+  126 s in the gene screen, 81 s in the ClinVar join and 50 s in the marker lookup before this was fixed). Compare the
+  stored column directly (`rsid IN (...)`, guarded by `stored_rsids_are_lower_case` when the stored case is not
+  guaranteed), keep `+c.assembly = ?` where an index on a different column should drive the plan, join from the small
+  side (the profile) and read wide tables only for rows that already passed every test that does not need them
+  (ClinVar submissions are read per carried variant, `submission_candidates`). Extra indexes the report relies on live
+  in `src-tauri/src/offline/report_indexes.rs` (`idx_clinvar_reference_screen` partial covering,
+  `idx_clinvar_reference_join` covering): the importer builds them, `optimize_clinvar_file` adds them once to an older
+  file in the background at start-up (never in `db.rs` on connect: a build takes a minute), and every query that uses
+  one must also be correct, only slower, without it. A new report query needs an `EXPLAIN QUERY PLAN` test and, when it
+  replaces another, an equivalence test against the old query kept as the oracle (`report/perf_equivalence.rs`,
+  `gene_screen.rs` tests). The saved-report check reuses the profile hash only when the profile's files are
+  unchanged and older than the hash by the racy margin (`profile_data_fingerprint_cached`); never shorten that to a
+  file time alone.
 - Report timing: `generate_report` and `report.rs` write `[REPORT_TIMING] sample=<id> phase=<name> ms=<n>` lines to
   the app log (`report_timing.rs`; phase names are `[a-z0-9_]+`, never genotype values or names). Add a phase
   line around any new slow step. `COUNT(*)` on reference or per-sample tables is banned in the report and connect

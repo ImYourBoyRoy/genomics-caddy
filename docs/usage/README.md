@@ -200,6 +200,15 @@ reference databases are downloading or indexing, a new report can take longer; t
 loading card says so. Where the time went is in the app log as
 `[REPORT_TIMING]` lines (one per step, no DNA values).
 
+A ClinVar file indexed by an older version gets two small extra indexes once, in
+the background, at the next start. If you open a report while that runs, the
+loading card says "Optimizing the ClinVar file for faster reports (runs once, takes
+a minute or two)" and the report starts when it finishes; the step is skipped (and
+reports still work, only slower) when the disk is nearly full or a download is
+running, and tried again at the next start. Saved reports are rebuilt once after
+it, because the ClinVar file changed. New or re-indexed ClinVar files get the
+indexes as part of **Index now**.
+
 Use Simple first. Filters can hide benign/uncalled markers; they do not turn
 unknown coverage into a clean bill of health. Cancer and PGx sections that
 require clinical confirmation suppress fake-precise risk percentages.

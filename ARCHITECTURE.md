@@ -4,9 +4,9 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **1033**
-- Total size: **38.5 MB** (40,347,442 bytes)
-- Text lines (non-binary): **449,358**
+- Files: **1035**
+- Total size: **38.6 MB** (40,439,154 bytes)
+- Text lines (non-binary): **451,091**
 - Directories: **86**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 430.1 KB
+- [`(repository root)`](#repository-root) — 21 files, 434.3 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.8 KB
@@ -29,7 +29,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`docs/images`](#docs-images) — 7 files, 1.5 MB
 - [`docs/mcp`](#docs-mcp) — 1 files, 5.5 KB
 - [`docs/superpowers/specs`](#docs-superpowers-specs) — 14 files, 1.9 MB
-- [`docs/usage`](#docs-usage) — 1 files, 32.7 KB
+- [`docs/usage`](#docs-usage) — 1 files, 33.3 KB
 - [`reference_files`](#reference_files) — 3 files, 7.4 MB
 - [`research`](#research) — 2 files, 11.2 KB
 - [`research/evidence`](#research-evidence) — 5 files, 2.4 MB
@@ -53,8 +53,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src-tauri/icons/ios`](#src-tauri-icons-ios) — 18 files, 1.4 MB
 - [`src-tauri/linux`](#src-tauri-linux) — 2 files, 949 B
 - [`src-tauri/src`](#src-tauri-src) — 36 files, 1.2 MB
-- [`src-tauri/src/offline`](#src-tauri-src-offline) — 24 files, 596.3 KB
-- [`src-tauri/src/report`](#src-tauri-src-report) — 1 files, 53.4 KB
+- [`src-tauri/src/offline`](#src-tauri-src-offline) — 25 files, 610.4 KB
+- [`src-tauri/src/report`](#src-tauri-src-report) — 2 files, 86.6 KB
 - [`src-tauri/src/research`](#src-tauri-src-research) — 25 files, 410.9 KB
 - [`src-tauri/src/research/evidence`](#src-tauri-src-research-evidence) — 22 files, 234.5 KB
 - [`src-tauri/src/research/gnomad`](#src-tauri-src-research-gnomad) — 17 files, 156.5 KB
@@ -109,9 +109,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 88.1 KB | 1,029 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 124.4 KB | 1,565 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 54.9 KB | 188 | Tracked file `CHANGELOG.md`. |
+| `AGENTS.md` | 89.8 KB | 1,045 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `ARCHITECTURE.md` | 124.7 KB | 1,567 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `CHANGELOG.md` | 57.0 KB | 189 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -241,7 +241,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `README.md` | 32.7 KB | 515 | How to import DNA, read reports, and share exports. |
+| `README.md` | 33.3 KB | 524 | How to import DNA, read reports, and share exports. |
 
 ## `reference_files`
 
@@ -595,9 +595,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `file_utils.rs` | 2.9 KB | 83 | Rust backend `file_utils`. |
 | `finding_changes.rs` | 16.1 KB | 370 | "What changed since last time" for a profile's ClinVar findings. |
 | `frequency_guard.rs` | 15.7 KB | 350 | Keep ClinVar "pathogenic" matches honest by checking them against population frequency. |
-| `gene_screen.rs` | 28.6 KB | 611 | Per-gene "rare syndrome" screen for genes the marker packs flag as clinically important but that an ordinary SNP file rarely covers (for example SYNGAP1, SCN2A, CHD8, BRCA1, TSC2). |
+| `gene_screen.rs` | 42.8 KB | 878 | Per-gene "rare syndrome" screen for genes the marker packs flag as clinically important but that an ordinary SNP file rarely covers (for example SYNGAP1, SCN2A, CHD8, BRCA1, TSC2). |
 | `inference_host.rs` | 21.3 KB | 635 | Dynamic inference-host and Ollama model capability discovery. |
-| `lib.rs` | 104.7 KB | 2,727 | Tauri library entry point and command handler declarations. |
+| `lib.rs` | 107.9 KB | 2,786 | Tauri library entry point and command handler declarations. |
 | `library.rs` | 32.2 KB | 911 | Resolve, display, and relocate the personal Genomics Caddy library folder. |
 | `liftover.rs` | 15.8 KB | 435 | Memory-efficient coordinate liftover (GRCh37 → GRCh38) using UCSC chain files. |
 | `main.rs` | 3.1 KB | 84 | Entry point for the Tauri app. |
@@ -608,8 +608,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `parser.rs` | 49.1 KB | 1,189 | Validated parser for raw genomic data files (AncestryDNA and 23andMe formats), including CSV/TSV files and ZIP archives. |
 | `paths.rs` | 9.2 KB | 274 | Resolve portable application data paths for Genomics Caddy. |
 | `portable_update.rs` | 15.9 KB | 442 | Rust backend `portable_update`. |
-| `report.rs` | 269.1 KB | 6,510 | Direction-aware, template-based report generator for genetic trait profiling. |
-| `report_cache.rs` | 45.9 KB | 1,063 | Keep the last generated report for each profile so opening it again is instant. |
+| `report.rs` | 278.6 KB | 6,708 | Direction-aware, template-based report generator for genetic trait profiling. |
+| `report_cache.rs` | 56.5 KB | 1,290 | Keep the last generated report for each profile so opening it again is instant. |
 | `report_marker_fixtures.rs` | 12.3 KB | 288 | Rust backend `report_marker_fixtures`. |
 | `report_timing.rs` | 3.5 KB | 105 | Per-phase duration lines for report generation, written to the app log. |
 | `service_ops.rs` | 15.2 KB | 428 | Ollama / vector-DB service operations for Advanced → Connections. |
@@ -628,7 +628,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `discovery_export.rs` | 24.1 KB | 712 | Export marker-pack coverage vs genome-wide catalog hits for pack authoring. |
 | `download.rs` | 104.0 KB | 2,752 | Rust offline catalog/update `download`. |
 | `import_clingen.rs` | 7.9 KB | 215 | Import ClinGen gene–disease validity CSV into the clingen catalog DB. |
-| `import_clinvar.rs` | 27.8 KB | 665 | Rust offline catalog/update `import_clinvar`. |
+| `import_clinvar.rs` | 28.0 KB | 667 | Rust offline catalog/update `import_clinvar`. |
 | `import_clinvar_submission.rs` | 16.7 KB | 417 | Rust offline catalog/update `import_clinvar_submission`. |
 | `import_dbsnp.rs` | 22.7 KB | 675 | Import NCBI dbSNP merged/withdrawn RefSNP JSON into dbsnp.db. |
 | `import_mane.rs` | 5.8 KB | 156 | Import MANE Select summary TSV into the mane catalog DB. |
@@ -637,12 +637,13 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `lookup.rs` | 10.4 KB | 333 | Rust offline catalog/update `lookup`. |
 | `maintenance.rs` | 24.6 KB | 654 | Rust offline catalog/update `maintenance`. |
 | `manifest.rs` | 15.1 KB | 401 | Rust offline catalog/update `manifest`. |
-| `mod.rs` | 1.2 KB | 43 | Offline genomics reference layer (Tiers 0–2). |
+| `mod.rs` | 1.3 KB | 45 | Offline genomics reference layer (Tiers 0–2). |
 | `registry.rs` | 35.0 KB | 932 | Rust offline catalog/update `registry`. |
+| `report_indexes.rs` | 13.5 KB | 298 | The two extra ClinVar indexes that keep a report's reads index-backed, and the one-time step that adds them to a ClinVar file that was built before they existed. |
 | `scheduler.rs` | 21.4 KB | 587 | Rust offline catalog/update `scheduler`. |
 | `schema.rs` | 7.7 KB | 225 | Offline/reference SQLite schema migrations that are safe when catalog DBs are absent. |
 | `storage.rs` | 43.1 KB | 1,174 | Rust offline catalog/update `storage`. |
-| `sync.rs` | 138.4 KB | 3,782 | Rust offline catalog/update `sync`. |
+| `sync.rs` | 138.9 KB | 3,789 | Rust offline catalog/update `sync`. |
 | `tier2.rs` | 4.1 KB | 123 | Rust offline catalog/update `tier2`. |
 | `transfer.rs` | 26.4 KB | 711 | Rust offline catalog/update `transfer`. |
 | `transfer_control.rs` | 650 B | 15 | Rust offline catalog/update `transfer_control`. |
@@ -651,6 +652,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
+| `perf_equivalence.rs` | 33.3 KB | 645 | Prove that the faster report queries return exactly what the slow ones returned. |
 | `sequencing.rs` | 53.4 KB | 1,077 | Indel-aware ClinVar scan for profiles imported from a sequencing VCF (exome or genome). |
 
 ## `src-tauri/src/research`

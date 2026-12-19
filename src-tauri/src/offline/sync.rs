@@ -85,6 +85,13 @@ pub fn reference_work_in_progress() -> bool {
     resource_operation_mutex().try_lock().is_err()
 }
 
+/// Takes the reference-work lock when nobody holds it, for work that rewrites a reference file in the background
+/// (the one-time ClinVar report-index step). `None` means a download, import or deletion is running: skip and
+/// try again on the next start rather than queueing behind it or fighting it for the same file.
+pub fn try_begin_reference_work() -> Option<tokio::sync::MutexGuard<'static, ()>> {
+    resource_operation_mutex().try_lock().ok()
+}
+
 /// Sync phases are download (1) then import (2). There is no separate finalize step.
 const SYNC_TOTAL_STEPS: u8 = 2;
 

@@ -559,6 +559,8 @@ pub fn import_clinvar_variant_summary(
             ",
         )
         .map_err(|e| format!("ClinVar index create failed: {e}"))?;
+    // The report's gene screen and profile join read through these two (see `report_indexes.rs`).
+    super::report_indexes::create_all(&staging_conn)?;
 
     if let Some(handle) = app {
         let _ = handle.emit(

@@ -8,7 +8,9 @@ import {
   SECOND_GROUP_TITLE,
   plainConditionName,
   plainDirectionFor,
+  READER_HEADLINE_MAX_CHARS,
   plainHeadlineFor,
+  plainReviewHeadline,
   plainDirectionSentence,
   plainPolarityMark,
   technicalLine,
@@ -182,6 +184,71 @@ describe('plain headline', () => {
     const a = headline('ADRB2 Arg16Gly — direction varies by outcome', 'ADRB2', 'Direction not established');
     const b = headline('Medication processing — direction incomplete from this result', 'NAT2', 'Direction incomplete');
     expect(a).not.toBe(b);
+  });
+});
+
+describe('reader headline for generated "Higher in studies" titles', () => {
+  const read = (plain_title: string, gene = '', direction_label = '') => plainReviewHeadline({ plain_title, gene, direction_label });
+
+  it('puts the topic first and the direction after, in plain words', () => {
+    expect(read('Higher in studies — Gallstone tendency', 'ABCG8')).toBe('Gallstone tendency: higher in studies');
+    expect(read('Lower in studies — Type 2 diabetes', 'TCF7L2')).toBe('Type 2 diabetes: lower in studies');
+    expect(read('Higher in studies - Bone density', 'X')).toBe('Bone density: higher in studies');
+    expect(read('Effect varies by situation — Sleep timing', 'X')).toBe('Sleep timing: effect varies by situation');
+    expect(read('Linked to a trait — Earwax type', 'ABCC11')).toBe('Earwax type: linked to a trait');
+  });
+
+  it('never states more than the title: an unclear direction stays unclear', () => {
+    const out = read('Higher in studies — Blood sugar, insulin, appetite and weight — direction depends on the exact result', 'CDKN2A');
+    expect(out).toBe('Blood sugar, insulin, appetite and weight: direction depends on the result');
+    expect(out).not.toMatch(/higher/i);
+  });
+
+  it('shortens a long or already truncated topic at a word, keeps the direction, and stays within the limit', () => {
+    const long = 'Higher in studies — Blood sugar, insulin, appetite, weight, body fat, waist size, hunger and appetite control after meals';
+    const out = read(long, 'MC4R');
+    expect(out.length).toBeLessThanOrEqual(READER_HEADLINE_MAX_CHARS);
+    expect(out).toMatch(/^Blood sugar, insulin, appetite.*… — higher in studies$/);
+    const truncated = read('Higher in studies — Obesity, body mass, appetite, hunger, snacking, and the way the brain senses feeling full after a…', 'MC4R');
+    expect(truncated.length).toBeLessThanOrEqual(READER_HEADLINE_MAX_CHARS);
+    expect(truncated).toMatch(/….*higher in studies$/);
+    expect(truncated).not.toMatch(/\b(?:and|the|a|of)…/);
+  });
+
+  it('uses the title\'s own short claim and drops a gene-only topic into the support line', () => {
+    expect(read('Higher in studies — SORT1 region — lower LDL cholesterol in studies', 'SORT1')).toBe('Lower LDL cholesterol in studies');
+    expect(read('Higher in studies — Heart health — lower LDL cholesterol in studies', 'SORT1')).toBe(
+      'Heart health: lower LDL cholesterol in studies',
+    );
+  });
+
+  it('leaves gene-first and dash-free titles as the shared headline helper returns them', () => {
+    for (const title of ['FTO — higher body mass index', 'SLC30A8 C — higher diabetes odds in studies', 'Higher diabetes odds in studies', 'Research finding']) {
+      expect(read(title, 'GENE')).toBe(plainHeadlineFor({ plain_title: title, gene: 'GENE' }));
+    }
+    expect(read('Higher association in studies — prostate cancer', 'X')).toBe('Prostate cancer');
+    expect(read('NAT2*5 decreased-function allele component', 'NAT2')).toBe('NAT2*5 — slower breakdown of some medicines');
+  });
+
+  it('never returns blank for a real title and never returns a bare direction when the topic is missing', () => {
+    expect(read('Higher in studies', 'X')).toBe('Higher in studies');
+    expect(read('Higher in studies — higher in studies', 'X')).toBe('Higher in studies — higher in studies');
+    expect(read('', 'X')).toBe('');
+    expect(plainReviewHeadline({})).toBe('');
+    for (const title of [
+      'Higher in studies — A',
+      'Lower in studies — ' + 'word '.repeat(60),
+      'Higher in studies — ' + 'x'.repeat(200),
+      'Linked to a trait — Hair curl — direction not established',
+    ]) {
+      const out = read(title, 'G');
+      expect(out.trim().length, title).toBeGreaterThan(0);
+      expect(out.length, title).toBeLessThanOrEqual(Math.max(READER_HEADLINE_MAX_CHARS, 1));
+    }
+  });
+
+  it('keeps the unchanged shared helper for the summary engine', () => {
+    expect(plainHeadlineFor({ plain_title: 'Higher in studies — Gallstone tendency', gene: 'ABCG8' })).toBe('Higher in studies — Gallstone tendency');
   });
 });
 

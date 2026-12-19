@@ -41,7 +41,7 @@ describe('Review-first rows and Plan view', () => {
     expect(why).toBeGreaterThan(headline);
     expect(tech).toBeGreaterThan(why);
     expect(term).toBeGreaterThan(tech);
-    expect(rows).toContain('plainHeadlineFor({ plain_title: titleFor(finding)');
+    expect(rows).toContain('plainReviewHeadline({ plain_title: titleFor(finding)');
     expect(rows).toContain('plainDirectionFor(directionFor(finding), plainConditionName(finding.condition_labels)).plain');
     expect(rows).toContain('Why this matters to you');
     expect(rows).not.toContain('The strongest DNA-linked signals');

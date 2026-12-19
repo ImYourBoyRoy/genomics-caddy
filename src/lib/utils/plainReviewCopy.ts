@@ -3,7 +3,7 @@
 Purpose: Plain-language display layer for the Report "Review first" list. It maps the engine's technical
 direction labels and the action markers (Discuss / Lean in / Avoid) to short, grade 5-6 sentences that say
 what the label means for the person. The technical label stays visible next to it; this only explains it.
-Run: imported by ReviewFirstList.svelte; unit-tested by plainReviewCopy.test.ts.
+Run: imported by ReviewFirstList.svelte and VariantCard.svelte (Simple title); unit-tested by plainReviewCopy.test.ts.
 Inputs: a direction label string from layperson.getSimpleDirectionLabel / the actionability engine, or an
 action polarity from planActions.
 Outputs: display strings only. Pure and deterministic; engine labels and other tests keep their own values.
@@ -170,6 +170,85 @@ export function plainHeadlineFor(input: HeadlineInput): string {
     return `${left} — a possible stronger reaction`;
   }
   return original;
+}
+
+/** A headline longer than this wraps into three lines in a row and stops reading as a headline. */
+export const READER_HEADLINE_MAX_CHARS = 80;
+
+/** The generated lead-in the engine puts in front of a topic: "Higher in studies — <topic>" and its siblings. */
+const GENERATED_LEAD_IN = /^(?:(higher|lower) in studies|(effect varies by situation)|(linked to a trait))\s+[—-]\s+(.+)$/i;
+/** A tail that only says the direction is unclear; it is not part of the subject. */
+const UNCLEAR_TAIL = /direction\s+(?:depends|varies|unresolved|not|incomplete)|does not show|not a personal|depends on the exact/i;
+/** A tail that restates the finding as its own short claim ("lower LDL cholesterol in studies"). */
+const CLAIM_TAIL = /\b(?:higher|lower)\b.*\bin studies$/i;
+/** A gene symbol, optionally with "region" or an allele letter: it names a place in the DNA, not a topic. */
+const GENE_ONLY_TOPIC = /^[A-Z][A-Z0-9-]{1,9}(?:\s+(?:region|locus|gene|variant|[ACGT]))?$/;
+const DANGLING_WORD = /[\s,;:]+(?:and|or|of|the|with|in|to|for|a|an|on|by)$/i;
+
+function lowerStart(text: string): string {
+  return /^[A-Z][a-z]/.test(text) ? text.charAt(0).toLowerCase() + text.slice(1) : text;
+}
+
+/** Cut text to at most `max` characters at a word boundary, never ending on a dangling joiner, with an ellipsis. */
+function shortenAtWord(text: string, max: number): string {
+  const clean = text.replace(/\s*(?:…|\.\.\.)\s*$/, '').trim();
+  if (clean.length <= max && clean.length === text.trim().length) return clean;
+  if (clean.length <= max - 1) return `${clean}…`;
+  let cut = clean.slice(0, Math.max(1, max - 1));
+  const space = cut.lastIndexOf(' ');
+  if (space > 12) cut = cut.slice(0, space);
+  cut = cut.replace(/[\s,;:.\-—]+$/, '');
+  while (DANGLING_WORD.test(cut)) cut = cut.replace(DANGLING_WORD, '');
+  return `${cut}…`;
+}
+
+/**
+ * The headline a reader sees for a finding: subject first, direction in plain words after, at most about 80
+ * characters. It rewrites the engine's generated "Higher in studies — <topic>" lead-in (and "Lower in studies",
+ * "Effect varies by situation", "Linked to a trait") into "<Topic>: higher in studies", keeps the direction
+ * wording the title itself carried, and never states more than the title did: a title that also says the
+ * direction depends on the result becomes "<Topic>: direction depends on the result". A title with no
+ * lead-in goes through plainHeadlineFor unchanged, so a gene-first title stays as the engine wrote it. The
+ * result is never blank when the title is not blank, and the original title stays available to the caller
+ * for a small support line.
+ */
+export function plainReviewHeadline(input: HeadlineInput): string {
+  const base = plainHeadlineFor(input);
+  const original = String(input.plain_title ?? '').trim().replace(/\s+/g, ' ');
+  const lead = original.match(GENERATED_LEAD_IN);
+  if (!lead) return base;
+
+  const parts = lead[4].split(/\s+[—-]\s+/).map((part) => part.trim()).filter(Boolean);
+  let unclear = false;
+  let claim = '';
+  const last = parts.length > 1 ? parts[parts.length - 1] : '';
+  if (last && UNCLEAR_TAIL.test(last)) {
+    unclear = true;
+    parts.pop();
+  } else if (last && CLAIM_TAIL.test(last) && last.length <= 70) {
+    claim = last;
+    parts.pop();
+  }
+  const topic = parts.join(' — ').replace(/\s+/g, ' ').trim();
+  if (!topic || /^(?:higher|lower|outcome|association|in|studies|—|-|\s)+$/i.test(topic)) return base;
+
+  const geneOnly = GENE_ONLY_TOPIC.test(topic.replace(/\s*(?:…|\.\.\.)$/, ''));
+  if (claim && geneOnly) return sentenceStart(shortenAtWord(claim, READER_HEADLINE_MAX_CHARS));
+
+  const way = claim
+    ? lowerStart(claim)
+    : unclear
+      ? 'direction depends on the result'
+      : lead[1]
+        ? `${lead[1].toLowerCase()} in studies`
+        : lead[2]
+          ? 'effect varies by situation'
+          : 'linked to a trait';
+  const room = READER_HEADLINE_MAX_CHARS - way.length - 3;
+  if (claim && room < 24) return sentenceStart(shortenAtWord(claim, READER_HEADLINE_MAX_CHARS));
+  const shortTopic = shortenAtWord(topic, room);
+  const joiner = shortTopic.endsWith('…') ? ' — ' : ': ';
+  return sentenceStart(`${shortTopic}${joiner}${way}`);
 }
 
 const PLAIN_POLARITY: Record<ActionPolarity, string> = {

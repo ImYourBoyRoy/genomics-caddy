@@ -41,6 +41,7 @@ describe('VariantCard enrichment surface', () => {
 
   it('keeps technical gene identifiers out of the Simple card heading', () => {
     expect(source).toContain('simpleCopy.plain_title');
+    expect(source).toContain('plainReviewHeadline({');
     expect(source).toContain('<strong>{simpleFindingTitle}</strong>');
     expect(source).toContain('if (viewMode === \'simple\') return simpleFindingTitle;');
   });

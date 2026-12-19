@@ -16,6 +16,7 @@
 
 ### Fixed
 
+- Long "Higher in studies — ..." and "Lower in studies — ..." titles in the Review first list and on the Simple marker cards now lead with the subject and carry the direction after it in plain words, for example "Gallstone tendency: higher in studies". A long topic is shortened at a word to about 80 characters, a title that also says the direction depends on the result stays that cautious, and the full original title remains in the small line under the row.
 - Newer AncestryDNA files carry a second block of rows after a heading line ("Pre-verification SNPs") and a repeated column header. The heading was counted as a malformed row, which sent the import to the "Review DNA import" screen and made it look stuck at "Validate DNA export". A heading-only line is now recognised and ignored, so these files import straight away; a damaged row with digits or a partial genotype is still reported as malformed.
 - Importing a DNA file whose rows are not separated the way its header suggests no longer reports every row as "malformed". The importer now checks the separator (tab, comma, or runs of spaces) on the data rows themselves, ignores a leading byte order mark and stray text before the header, tolerates a trailing empty column, no longer stops on a comment line that is not valid UTF-8, and skips macOS `__MACOSX` stub entries in zips. A malformed-row warning now says how many columns it found, and a failed import says how the file was read.
 

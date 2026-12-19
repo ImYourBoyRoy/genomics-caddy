@@ -637,7 +637,9 @@ SQLite sidecars, and curated marker-pack source data.
   the action lines in `actionability_guidance.json`, `activity_guardrails.json` and `condition_integrations.json`.
   `pgx.json` `report_copy` overrides translations at runtime, so edit both. Display-only label mapping for the
   Review-first rows lives in `plainReviewCopy.ts` (engine labels such as "Direction not established" must not change:
-  the engine matches them). Lab names carry category keywords (`planActions`/engine derive the lab category from the
+  the engine matches them). A reader-facing finding headline goes through `plainReviewHeadline` (the Review-first rows and the
+  Simple marker card), which turns the generated "Higher in studies — <topic>" title into "<Topic>: higher in studies" within
+  80 characters and never states more than the title did; `plainHeadlineFor` stays unchanged because the summary engine reads it. Lab names carry category keywords (`planActions`/engine derive the lab category from the
   name), so check the category after renaming one; `audit_directional_copy.mjs` rejects the noun "change" or
   "higher chance" in directional clauses (use "version"/"spot" and "risk").
   The "You:" line (`yourResult.ts`) must count the forward-strand allele exactly as `report.rs`

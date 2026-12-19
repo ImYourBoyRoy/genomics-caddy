@@ -30,12 +30,17 @@ checks do not download data automatically. A report banner points to
 **Settings → Data & updates** when a complete check finds newer installed
 catalogs; missing catalogs remain available through **Sync All Missing**.
 
-The sidebar's **Updates & data** card shows the state of the app, the marker
-packs, the reference databases and the genome map in one place. **Check now**
-runs every check. When a check cannot finish, the row says why (for example no
-connection, the publisher took too long, or nothing is published at that
-address) and that your installed app, packs and databases keep working. If one
-database source cannot be reached, updates found for the others are still
+The sidebar's **Reference data** card says in one line whether everything is
+ready ("All set", "4 of 9 ready", "Downloading…") and offers one button when
+something is missing (**Download missing**) or newer (**Update**). Open
+**Details** under it to see each database with its size and **Download**,
+**Update** or **Delete** buttons, and the state of the app, the marker packs,
+the databases and the genome map in one place. **Check now** (inside Details)
+runs every check. Details opens by itself while a download runs or when
+something did not finish. When a check cannot finish, the row says why (for
+example no connection, the publisher took too long, or nothing is published at
+that address) and that your installed app, packs and databases keep working. If
+one database source cannot be reached, updates found for the others are still
 listed. **Open in Settings** goes to the panel where that item is changed.
 
 If a profile was imported before the coordinate map was installed, reimport its

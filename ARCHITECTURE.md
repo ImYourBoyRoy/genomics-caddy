@@ -4,9 +4,9 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **995**
-- Total size: **38.1 MB** (39,948,620 bytes)
-- Text lines (non-binary): **440,875**
+- Files: **998**
+- Total size: **38.1 MB** (39,976,413 bytes)
+- Text lines (non-binary): **441,487**
 - Directories: **86**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 404.0 KB
+- [`(repository root)`](#repository-root) — 21 files, 406.6 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.8 KB
@@ -29,7 +29,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`docs/images`](#docs-images) — 7 files, 1.5 MB
 - [`docs/mcp`](#docs-mcp) — 1 files, 5.5 KB
 - [`docs/superpowers/specs`](#docs-superpowers-specs) — 14 files, 1.9 MB
-- [`docs/usage`](#docs-usage) — 1 files, 29.8 KB
+- [`docs/usage`](#docs-usage) — 1 files, 30.2 KB
 - [`reference_files`](#reference_files) — 3 files, 7.4 MB
 - [`research`](#research) — 2 files, 11.2 KB
 - [`research/evidence`](#research-evidence) — 5 files, 2.4 MB
@@ -84,17 +84,17 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/components/samples`](#src-lib-components-samples) — 1 files, 4.1 KB
 - [`src/lib/components/search`](#src-lib-components-search) — 2 files, 20.6 KB
 - [`src/lib/components/settings`](#src-lib-components-settings) — 7 files, 63.4 KB
-- [`src/lib/components/sidebar`](#src-lib-components-sidebar) — 16 files, 212.5 KB
+- [`src/lib/components/sidebar`](#src-lib-components-sidebar) — 18 files, 229.2 KB
 - [`src/lib/constants`](#src-lib-constants) — 3 files, 2.6 KB
 - [`src/lib/dev`](#src-lib-dev) — 4 files, 39.1 KB
 - [`src/lib/marker-packs`](#src-lib-marker-packs) — 58 files, 5.6 MB
 - [`src/lib/research`](#src-lib-research) — 4 files, 13.8 KB
 - [`src/lib/stores`](#src-lib-stores) — 1 files, 6.4 KB
-- [`src/lib/styles`](#src-lib-styles) — 16 files, 198.0 KB
-- [`src/lib/styles/components`](#src-lib-styles-components) — 55 files, 307.0 KB
+- [`src/lib/styles`](#src-lib-styles) — 17 files, 202.0 KB
+- [`src/lib/styles/components`](#src-lib-styles-components) — 55 files, 310.3 KB
 - [`src/lib/types`](#src-lib-types) — 4 files, 57.1 KB
 - [`src/lib/utils`](#src-lib-utils) — 203 files, 2.0 MB
-- [`src/routes`](#src-routes) — 2 files, 54.9 KB
+- [`src/routes`](#src-routes) — 2 files, 55.0 KB
 - [`src/routes/__helix-preview`](#src-routes-__helix-preview) — 1 files, 6.4 KB
 - [`src/routes/__loading-lab`](#src-routes-__loading-lab) — 2 files, 3.1 KB
 - [`src/routes/__summary-preview`](#src-routes-__summary-preview) — 1 files, 6.1 KB
@@ -109,9 +109,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 77.4 KB | 934 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 118.6 KB | 1,527 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 46.0 KB | 179 | Tracked file `CHANGELOG.md`. |
+| `AGENTS.md` | 78.4 KB | 945 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `ARCHITECTURE.md` | 119.1 KB | 1,530 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `CHANGELOG.md` | 47.2 KB | 180 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -241,7 +241,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `README.md` | 29.8 KB | 481 | How to import DNA, read reports, and share exports. |
+| `README.md` | 30.2 KB | 486 | How to import DNA, read reports, and share exports. |
 
 ## `reference_files`
 
@@ -1074,7 +1074,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `DataStatusCard.svelte` | 6.4 KB | 153 | One always-visible answer in the sidebar to "is everything up to date?" for the app, the marker packs, the reference databases and the genome map, with a single "Check now"…. |
+| `DataStatusCard.svelte` | 6.8 KB | 160 | The update checks inside the sidebar's "Reference data" card (Details): one answer to "is everything up to date?" for the app, the marker packs, the reference databases and the…. |
 | `DownloadProgressDetails.styles.test.ts` | 1.5 KB | 31 | CSS/layout tests for `DownloadProgressDetails`. |
 | `DownloadProgressDetails.svelte` | 4.3 KB | 150 | Svelte UI component `DownloadProgressDetails`. |
 | `LibraryPanel.styles.test.ts` | 1.3 KB | 34 | CSS/layout tests for `LibraryPanel`. |
@@ -1085,11 +1085,13 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `ReferenceDatabaseRow.svelte` | 4.5 KB | 120 | One reference database in the sidebar: plain name (technical name as support), one sentence on what it adds to the report, a state chip, size and source lines, live progress that…. |
 | `referenceDatabases.test.ts` | 21.2 KB | 475 | Tests for `referenceDatabases`. |
 | `referenceDatabases.ts` | 28.4 KB | 628 | Pure state model for the sidebar's "Reference databases" section. |
-| `ReferenceDatabases.wiring.test.ts` | 8.1 KB | 147 | Tests for `ReferenceDatabases.wiring`. |
-| `ReferenceDatabasesPanel.svelte` | 4.7 KB | 123 | The sidebar's home for the downloadable reference databases. |
-| `Sidebar.svelte` | 91.7 KB | 2,172 | Svelte UI component `Sidebar`. |
+| `ReferenceDatabases.wiring.test.ts` | 8.4 KB | 152 | Tests for `ReferenceDatabases.wiring`. |
+| `ReferenceDatabasesPanel.svelte` | 5.8 KB | 147 | The sidebar's ONE "Reference data" card. |
+| `referenceDataCard.test.ts` | 5.2 KB | 106 | Tests for `referenceDataCard`. |
+| `referenceDataCard.ts` | 3.6 KB | 98 | The plain wording of the sidebar's one "Reference data" card: a one-line status ("All set", "4 of 9 ready", "Downloading…"), one calm sentence under it, and the single primary…. |
+| `Sidebar.svelte` | 93.5 KB | 2,206 | Svelte UI component `Sidebar`. |
 | `Sidebar.update-state.test.ts` | 8.1 KB | 116 | Tests for `Sidebar.update-state`. |
-| `sidebarSurfaces.styles.test.ts` | 5.6 KB | 115 | CSS/layout tests for `sidebarSurfaces`. |
+| `sidebarSurfaces.styles.test.ts` | 9.9 KB | 197 | CSS/layout tests for `sidebarSurfaces`. |
 
 ## `src/lib/constants`
 
@@ -1191,6 +1193,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
 | `bootstrap-animations.css` | 2.9 KB | 148 | Keyframes and motion tokens for the bootstrap splash screen. |
+| `design-tokens.css` | 4.0 KB | 162 | External stylesheet `design-tokens.css`. |
 | `layoutOverflow.styles.test.ts` | 4.0 KB | 85 | CSS/layout tests for `layoutOverflow`. |
 | `motion.css` | 5.7 KB | 195 | Shared motion system for the main workspace. |
 | `motion.styles.test.ts` | 1.9 KB | 50 | CSS/layout tests for `motion`. |
@@ -1214,7 +1217,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `advanced-settings-section.css` | 5.6 KB | 249 | External stylesheet `advanced-settings-section.css`. |
 | `agent-research-panel.css` | 3.6 KB | 218 | External stylesheet `agent-research-panel.css`. |
 | `ai-assistant-panel.css` | 281 B | 12 | External stylesheet `ai-assistant-panel.css`. |
-| `catalog-status-strip.css` | 3.2 KB | 150 | The reference-data status bar on the report page: ONE slim line (about 36px) of text, one small progress track and the action buttons. |
+| `catalog-status-strip.css` | 3.3 KB | 151 | The reference-data status bar on the report page: ONE slim line (about 36px) of text, one small progress track and the action buttons. |
 | `chat-messages.css` | 8.7 KB | 147 | Ask AI transcript: bubbles, reasoning blocks, safety review, rendered markdown. |
 | `chat-settings-drawer.css` | 1.8 KB | 64 | Ask AI right drawer shell and the shared accordion used by every settings section. |
 | `chat-sidebar.css` | 5.0 KB | 108 | Ask AI left rail: segmented Consults/Evidence switch and the session list. |
@@ -1223,7 +1226,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `chatgpt-connection.css` | 2.5 KB | 117 | "Continue with ChatGPT" connection card and the provider switch in Ask AI settings. |
 | `connections-panel.css` | 8.2 KB | 450 | Advanced → Connections: Ollama + vector DB setup, host probe, model ops. |
 | `context-panel.css` | 4.4 KB | 252 | Profile Context workspace — stacked field chrome that survives WebKitGTK first paint (do not keep these rules in a Svelte scoped <style> block). |
-| `data-status-card.css` | 3.5 KB | 168 | Sidebar "Updates & data" card: one row each for the app, marker packs, reference databases and genome map. |
+| `data-status-card.css` | 3.7 KB | 169 | The update checks inside the sidebar's "Reference data" card (Details): one row each for the app, marker packs, reference databases and genome map. |
 | `discovery-panel.css` | 11.6 KB | 608 | Catalog discovery — premium findings browser. |
 | `empty-state.css` | 5.8 KB | 305 | External stylesheet `empty-state.css`. |
 | `evidence-corpus-overview.css` | 2.2 KB | 139 | External stylesheet `evidence-corpus-overview.css`. |
@@ -1244,7 +1247,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `recommendation-themes.css` | 7.9 KB | 375 | Styling for grouped recommendations: RecommendationThemeCard (one calm card per theme) and RecommendationThemeGroupList (labelled groups in a two-column responsive grid). |
 | `reference-data-panel.css` | 8.5 KB | 478 | Settings > Data & updates: layout, catalog rows, readiness details, and the Liftover assembly card. |
 | `reference-data-updates.css` | 5.5 KB | 244 | Settings > Data & updates: status pills, update-state callout, newer-version list, and bulk sync progress. |
-| `reference-databases.css` | 8.1 KB | 421 | Sidebar "Reference databases": the summary block, the per-database rows, state chips, live progress and inline errors. |
+| `reference-databases.css` | 10.0 KB | 474 | The sidebar's ONE "Reference data" card: a plain status line, one calm sentence, a single primary action and a "Details" accordion (closed by default) holding the per-database…. |
 | `reference-storage-panel.css` | 2.0 KB | 118 | Settings > Data & updates > Storage and removal. |
 | `report-chapters.css` | 6.3 KB | 278 | Report tab chapters (ReportChapter.svelte) and the sticky chapter navigation (ReportChapterNav.svelte). |
 | `report-loading.css` | 2.4 KB | 121 | Trait-report preparation surface. |
@@ -1260,7 +1263,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `sequencingHelix.styles.test.ts` | 1.3 KB | 33 | CSS/layout tests for `sequencingHelix`. |
 | `settings-dialog.css` | 4.3 KB | 209 | App settings modal (appearance, assembly, connections, library folder). |
 | `sidebar-progress.css` | 1.7 KB | 85 | Progress track/fill, indexing and import status lines shared by the profile import card and the reference-data panel. |
-| `sidebar.css` | 8.6 KB | 402 | Sidebar shell: profile workspace, active profile list, and the footer (settings button + version). |
+| `sidebar.css` | 9.7 KB | 419 | Sidebar shell: the "Your DNA" profile list, the add-profile row and the footer (settings button + version). |
 | `tab-loading.css` | 1.6 KB | 86 | Loading and failed states for a lazily loaded tab (TabLoadingState.svelte). |
 | `theme-toggle.css` | 1.8 KB | 79 | Sidebar appearance switcher. |
 | `update-banner.css` | 1.4 KB | 70 | Update banner and app-shell stack layout using theme tokens. |
@@ -1413,7 +1416,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `referenceAutoMaintain.test.ts` | 10.0 KB | 196 | Tests for `referenceAutoMaintain`. |
 | `referenceAutoMaintain.ts` | 5.9 KB | 119 | Frontend logic `referenceAutoMaintain`. |
 | `referenceAutoPrefs.ts` | 4.7 KB | 119 | Frontend logic `referenceAutoPrefs`. |
-| `referenceCatalogGuard.test.ts` | 6.4 KB | 113 | Guard: one catalog model, one denominator. |
+| `referenceCatalogGuard.test.ts` | 6.5 KB | 114 | Guard: one catalog model, one denominator. |
 | `referenceCatalogModel.test.ts` | 18.3 KB | 339 | Tests for `referenceCatalogModel`. |
 | `referenceCatalogModel.ts` | 13.9 KB | 330 | THE one catalog model. |
 | `referenceInventory.testkit.ts` | 2.8 KB | 84 | Frontend logic `referenceInventory.testkit`. |
@@ -1489,7 +1492,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
 | `+layout.ts` | 295 B | 5 | SvelteKit route for the single-page desktop shell. |
-| `+page.svelte` | 54.7 KB | 1,477 | SvelteKit route for the single-page desktop shell. |
+| `+page.svelte` | 54.7 KB | 1,478 | SvelteKit route for the single-page desktop shell. |
 
 ## `src/routes/__helix-preview`
 

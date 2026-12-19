@@ -96,17 +96,28 @@ SQLite sidecars, and curated marker-pack source data.
   genotype-derived variant index must be skipped until liftover validates, and
   the UI must clearly offer the missing catalog downloads.
 - Reference-data progress (download, update, index, delete) must stay visible outside
-  Settings, on two surfaces only: the left bar's "Reference databases" panel (the detailed
+  Settings, on two surfaces only: the left bar's "Reference data" card (the detailed
   place) and the report-page `CatalogStatusStrip`, a slim one-line bar (about 36 px: text,
   one small progress track, the existing buttons) that is not rendered when everything is
-  ready and never repeats the panel's "N of 9 ready" line. Both derive their state from
+  ready and never repeats the card's "N of 9 ready" line. Both derive their state from
   `src/lib/components/sidebar/referenceDatabases.ts` and `referenceActivity.ts`. The old
   sticky `ReferenceActivityBar` at the bottom of the sidebar was removed because it let the
   scrolling list show through; never pin a second progress surface over the sidebar, and do not
   add a download path that shows progress only in a dialog. A press on a download button while a
-  sync runs must say so, never return silently. Sidebar groups (profiles, reference databases,
-  updates & data) are one surface each with flat rows inside (`sidebarSurfaces.styles.test.ts`
-  pins the shared surface values); do not box a row or a progress line inside its panel.
+  sync runs must say so, never return silently. The left bar has two groups, each one surface with
+  flat rows inside: "Your DNA" (profile list, select, delete, add) and ONE "Reference data" card
+  (`ReferenceDatabasesPanel.svelte`). The card's collapsed view is a plain status line ("All set",
+  "4 of 9 ready", "Downloading…"; wording in the pure, tested `referenceDataCard.ts`), one calm
+  sentence and a single primary action ("Download missing", or "Update" when only updates are
+  waiting). Everything technical (per-database rows with sizes, source and version, live
+  progress, delete, and the app/marker-pack/database/genome-map update checks from
+  `DataStatusCard.svelte`, which has no surface of its own) sits in the "Details" accordion, closed
+  by default. `Sidebar.svelte` opens it by itself while a download or update runs (not for quiet
+  automatic upkeep) and when a database failed or an update check did not finish, and folds it
+  again when the app opened it and the reason is gone. Do not add a second "Check for updates"
+  control or a separate "Updates & data" panel; source URLs, versions and sizes stay inside Details.
+  Sidebar type comes from `design-tokens.css` (nothing a person reads under 14px except short
+  uppercase labels); `sidebarSurfaces.styles.test.ts` pins the surfaces, the accordion and the type rules.
 - `src/lib/marker-packs/` is the curated source of marker packs and support
   resources. Never remove a marker pack for cleanup or synchronization work.
 - Keep every curated pack synchronized with its mirror under

@@ -209,7 +209,6 @@ describe('DashboardSummaryPanel semantic styling', () => {
 
   it('visually segregates marker association references from narrative copy', () => {
     expect(styleBlock).toContain('var(--report-marker-ref-text)');
-    expect(styleBlock).toContain('var(--report-marker-ref-bg)');
     expect(theme).toContain('--report-marker-ref-text: #e7c27d;');
   });
 

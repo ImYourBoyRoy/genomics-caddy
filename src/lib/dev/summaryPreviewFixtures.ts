@@ -20,7 +20,9 @@ export function makeConcern(
     what_to_do: 'A short plain next step.',
     confidence: 'moderate',
     evidence_label: 'Moderate evidence',
-    needs_clinician: false,
+    // The engine sets this on every concern: each one is a probable tendency worth reviewing with a clinician.
+    needs_clinician: true,
+    signal_size: 'moderate',
     basis_marker_count: genes.length,
     basis_genes: genes,
     basis_marker_link_ids: genes.map((gene) => `link-${gene.toLowerCase()}`),
@@ -54,7 +56,7 @@ const concerns: SummaryConcern[] = [
     what_to_do: 'Ask your doctor whether a confirmation test makes sense for you.',
     confidence: 'strong',
     evidence_label: 'Strong evidence',
-    needs_clinician: true,
+    signal_size: 'larger',
     basis_genes: ['GENEA'],
     ranking_reason: 'Needs confirmation; ranked first because it should be checked before anything else.',
   }),
@@ -66,22 +68,21 @@ const concerns: SummaryConcern[] = [
     why: 'Several of your results lean the same way on how the body handles sugar. This is a tendency, not a diagnosis.',
     what_to_do: 'Ask for a routine blood sugar check at your next visit, and favor fiber-rich foods.',
     confidence: 'moderate',
+    signal_size: 'moderate',
     basis_genes: ['GCKR', 'TCF7L2', 'PPARG', 'MTNR1B'],
     ranking_reason: 'Personal result with moderate evidence from four markers.',
   }),
   makeConcern({
     rank: 3,
-    concern_id: 'concern:statin-medicine',
-    kind: 'medicine',
-    headline: 'Tell your pharmacist about this medicine result',
-    why: 'One result can change how some people respond to a cholesterol medicine.',
-    what_to_do: 'If you are ever offered one, show this result to your doctor or pharmacist first.',
-    applies_when: 'Only matters if you take or are offered a statin.',
-    confidence: 'strong',
-    evidence_label: 'Strong evidence',
-    needs_clinician: true,
-    basis_genes: ['SLCO1B1'],
-    ranking_reason: 'Medicine marker; ranked below personal results because it only applies with that medicine.',
+    concern_id: 'concern:cholesterol',
+    kind: 'personal-risk',
+    headline: 'Keep an eye on your cholesterol',
+    why: 'A few of your results lean toward how your body handles fats in the blood. This is a tendency, not a diagnosis.',
+    what_to_do: 'Ask for a routine cholesterol check at your next visit, and eat more oily fish and beans.',
+    confidence: 'moderate',
+    signal_size: 'moderate',
+    basis_genes: ['APOE', 'LDLR', 'PCSK9'],
+    ranking_reason: 'Personal result with moderate evidence from three markers.',
   }),
   makeConcern({
     rank: 4,
@@ -91,6 +92,7 @@ const concerns: SummaryConcern[] = [
     why: 'Fiber fits what several of your results point toward, and it is an easy habit to start.',
     what_to_do: 'Add beans, oats or leafy greens to one meal a day.',
     confidence: 'moderate',
+    signal_size: 'smaller',
     basis_genes: ['GCKR', 'MBOAT7', 'PNPLA3', 'TM6SF2', 'APOE'],
     ranking_reason: 'Everyday habit supported by five markers.',
   }),
@@ -103,8 +105,40 @@ const concerns: SummaryConcern[] = [
     what_to_do: 'Swap one sweet drink a day for water or unsweetened tea.',
     confidence: 'early',
     evidence_label: 'Early evidence',
+    signal_size: 'smaller',
     basis_genes: ['GCKR'],
     ranking_reason: 'Everyday habit with early evidence from one marker.',
+  }),
+];
+
+/** Medicine results kept apart from the ranked five: no rank number is ever shown for these. */
+const medicineNotes: SummaryConcern[] = [
+  makeConcern({
+    rank: 1,
+    concern_id: 'concern:statin-medicine',
+    kind: 'medicine',
+    headline: 'Tell your pharmacist about this cholesterol medicine result',
+    why: 'One result can change how some people respond to a cholesterol medicine.',
+    what_to_do: 'If you are ever offered one, show this result to your doctor or pharmacist first.',
+    applies_when: 'Only matters if you take or are offered a statin.',
+    confidence: 'strong',
+    evidence_label: 'Strong evidence',
+    signal_size: 'larger',
+    basis_genes: ['SLCO1B1'],
+    ranking_reason: 'Medicine result; kept in its own list because it only applies with that medicine.',
+  }),
+  makeConcern({
+    rank: 2,
+    concern_id: 'concern:warfarin-medicine',
+    kind: 'medicine',
+    headline: 'Tell your doctor about this result before a blood thinner',
+    why: 'This result can change how quickly the body clears warfarin, a blood thinner.',
+    what_to_do: 'If warfarin is ever suggested, show this result to your doctor first. They decide if anything should change.',
+    applies_when: 'Only matters if you take or are offered warfarin.',
+    confidence: 'moderate',
+    signal_size: 'moderate',
+    basis_genes: ['CYP2C9', 'VKORC1'],
+    ranking_reason: 'Medicine result; kept in its own list because it only applies with that medicine.',
   }),
 ];
 
@@ -197,6 +231,7 @@ const limit: SummaryFoodPick[] = [
 export const FULL_SUMMARY: ReportSummary = {
   concerns,
   more_concerns_count: 7,
+  medicine_notes: medicineNotes,
   eat,
   limit,
   lenses: [
@@ -220,6 +255,7 @@ export const FULL_SUMMARY: ReportSummary = {
 export const EMPTY_SUMMARY: ReportSummary = {
   concerns: [],
   more_concerns_count: 0,
+  medicine_notes: [],
   eat: [],
   limit: [],
   lenses: [],
@@ -232,9 +268,27 @@ export const GENERAL_ONLY_SUMMARY: ReportSummary = {
   ...FULL_SUMMARY,
   concerns: concerns.slice(3).map((item, index) => ({ ...item, rank: index + 1 })),
   more_concerns_count: 0,
+  medicine_notes: [],
   eat: eat.filter((pick) => pick.specificity === 'general'),
   limit: limit.filter((pick) => pick.specificity === 'general'),
   lenses: [],
+};
+
+function withoutSignal(item: SummaryConcern): SummaryConcern {
+  const copy = { ...item };
+  delete copy.signal_size;
+  return copy;
+}
+
+/** An older summary: no signal size and no medicine_notes key at all. Both must simply be absent on screen. */
+export const LEGACY_SUMMARY: ReportSummary = {
+  concerns: concerns.slice(0, 3).map(withoutSignal),
+  more_concerns_count: 0,
+  eat,
+  limit,
+  lenses: FULL_SUMMARY.lenses,
+  narrative: FULL_SUMMARY.narrative,
+  disclaimer: FULL_SUMMARY.disclaimer,
 };
 
 /** Stress case: very long unbroken strings, to prove nothing widens the column. */
@@ -244,17 +298,27 @@ export const OVERFLOW_SUMMARY: ReportSummary = {
     makeConcern({
       rank: 1,
       concern_id: 'concern:overflow',
-      kind: 'medicine',
+      kind: 'personal-risk',
       headline: 'Superlongconcernheadlinewithnospacesthatkeepsgoingandgoingandgoingtotestwrappingonnarrowscreens',
       why: 'Why with an unbroken token: ' + 'abcdefghij'.repeat(12),
       what_to_do: 'Do with an unbroken token: ' + 'klmnopqrst'.repeat(12),
-      applies_when: 'Only if you take Averyveryveryverylongmedicinenamethatcannotbreakanywhere' + 'x'.repeat(60),
-      needs_clinician: true,
+      signal_size: 'larger',
       basis_genes: ['VERYLONGGENENAMEONE', 'VERYLONGGENENAMETWO', 'VERYLONGGENENAMETHREE', 'GENE4', 'GENE5'],
       ranking_reason: 'Reason with an unbroken token: ' + 'uvwxyzabcd'.repeat(10),
     }),
   ],
   more_concerns_count: 1,
+  medicine_notes: [
+    makeConcern({
+      rank: 1,
+      concern_id: 'concern:overflow-medicine',
+      kind: 'medicine',
+      headline: 'Superlongmedicineheadlinewithnospacesthatkeepsgoingandgoingandgoingtotestwrappingonnarrowscreens',
+      what_to_do: 'Do with an unbroken token: ' + 'klmnopqrst'.repeat(12),
+      applies_when: 'Only if you take Averyveryveryverylongmedicinenamethatcannotbreakanywhere' + 'x'.repeat(60),
+      signal_size: 'larger',
+    }),
+  ],
   eat: [
     makePick({
       theme_id: 'food:overflow-pick',

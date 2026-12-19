@@ -7,14 +7,17 @@
   Inputs: concern (SummaryConcern), onJumpToMarker(linkIds), headingLevel.
   Outputs: An article with a "View DNA basis" button and a disclosure that shows the ranking reason,
   marker count and genes once.
-  Notes: Plain props only, no store access, no genotype values. Confidence is always a text chip. A
-  medicine or confirm-first concern keeps its "applies to" and "check with your doctor" wording and is
-  never worded as a diagnosis or a personal risk. The amber "Check with your doctor first" notice shows for
-  confirm-first and personal-risk concerns, not for medicine ones (their Applies to chip says it).
+  Notes: Plain props only, no store access, no genotype values. Confidence and signal size are always text
+  (never color only); the signal size is optional and simply absent when the engine does not send it. Every
+  concern needs a clinician's review, so the section above the list says so once in a calm line; this card
+  keeps the stronger amber "Check with your doctor first" notice only for confirm-first and medicine
+  concerns (by kind, never by needs_clinician, which is true for all). A medicine or confirm-first concern is
+  never worded as a diagnosis or a personal risk. The "Why it ranks here" panel stays in the page with the
+  hidden attribute so print can show it.
   */
   import '#lib/styles/components/report-summary.css';
   import type { SummaryConcern } from '../../utils/reportSummary.types';
-  import { CONFIDENCE_LABELS, CONFIDENCE_MARKS, KIND_LABELS, pluralize } from './summaryLabels';
+  import { CONFIDENCE_LABELS, CONFIDENCE_MARKS, KIND_LABELS, pluralize, signalLabel } from './summaryLabels';
 
   interface Props {
     concern: SummaryConcern;
@@ -33,10 +36,11 @@
   let titleId = $derived(`${uid}-title`);
   let whyId = $derived(`${uid}-why`);
   let canJump = $derived(!!onJumpToMarker && concern.basis_marker_link_ids.length > 0);
-  // A medicine concern already says "Only matters if you take..." in its Applies to chip and in what to do, so the
-  // amber notice would only repeat it. The engine sets needs_clinician only for confirm-first and medicine, so
-  // personal-risk and habit cards never show it.
-  let showClinicianNote = $derived(concern.needs_clinician && concern.kind !== 'medicine');
+  // The engine sets needs_clinician on every concern (all are probable tendencies worth reviewing), so it cannot tell
+  // the cards apart. The stronger amber notice follows the kind: a result that needs a lab to confirm it, or one
+  // that depends on a medicine. Everything else is covered by the calm line above the list.
+  let showClinicianNote = $derived(concern.kind === 'confirm-first' || concern.kind === 'medicine');
+  let signal = $derived(signalLabel(concern.signal_size));
   let markerWord = $derived(pluralize(concern.basis_marker_count, 'marker', 'markers'));
 </script>
 
@@ -57,6 +61,9 @@
           <span class="summary-confidence-marks" aria-hidden="true">{CONFIDENCE_MARKS[concern.confidence]}</span>
           {CONFIDENCE_LABELS[concern.confidence]}
         </span>
+        {#if signal}
+          <span class="summary-signal" data-signal={concern.signal_size}>{signal}</span>
+        {/if}
       </p>
       <svelte:element this={`h${headingLevel}`} id={titleId} class="summary-concern-headline">
         {concern.headline}
@@ -83,7 +90,11 @@
   {#if showClinicianNote}
     <p class="summary-note" data-kind="clinician">
       <strong>Check with your doctor first.</strong>
-      This depends on a medicine, a dose or a lab result.
+      {#if concern.kind === 'medicine'}
+        Do not start, stop or change a medicine because of this alone.
+      {:else}
+        A lab test should confirm this before you act on it.
+      {/if}
     </p>
   {/if}
 
@@ -102,28 +113,27 @@
       type="button"
       class="summary-link-button"
       aria-expanded={open}
-      aria-controls={open ? whyId : undefined}
+      aria-controls={whyId}
       onclick={() => (open = !open)}
     >
       {open ? 'Hide why it ranks here' : 'Why it ranks here'}
     </button>
   </footer>
 
-  {#if open}
-    <div class="summary-detail" id={whyId}>
-      <p class="summary-detail-line">
-        <span class="summary-detail-label">Why it ranks here</span>
-        {concern.ranking_reason}
-      </p>
-      <p class="summary-detail-line">
-        <span class="summary-detail-label">Evidence</span>
-        {concern.evidence_label}
-      </p>
-      <p class="summary-detail-line">
-        <span class="summary-detail-label">DNA basis</span>
-        {concern.basis_marker_count}
-        {markerWord}{#if concern.basis_genes.length > 0}. Genes: {concern.basis_genes.join(', ')}{/if}
-      </p>
-    </div>
-  {/if}
+  <!-- Always in the page (hidden while closed) so a printed report shows it; see report-summary-print.css. -->
+  <div class="summary-detail" id={whyId} hidden={!open}>
+    <p class="summary-detail-line">
+      <span class="summary-detail-label">Why it ranks here</span>
+      {concern.ranking_reason}
+    </p>
+    <p class="summary-detail-line">
+      <span class="summary-detail-label">Evidence</span>
+      {concern.evidence_label}
+    </p>
+    <p class="summary-detail-line">
+      <span class="summary-detail-label">DNA basis</span>
+      {concern.basis_marker_count}
+      {markerWord}{#if concern.basis_genes.length > 0}. Genes: {concern.basis_genes.join(', ')}{/if}
+    </p>
+  </div>
 </article>

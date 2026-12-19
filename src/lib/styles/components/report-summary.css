@@ -4,7 +4,8 @@ Purpose: Styling for "Your summary": ReportSummary (the section), SummaryConcern
 cards) and SummaryFoodLists (scannable eat / go-easy-on rows).
 Food rows and lens callouts live in report-summary-lists.css (kept apart for the 500-line budget).
 Static sheet for WebKitGTK first paint; do not move these rules into a Svelte scoped <style> block.
-Tokens only: colors come from theme.css semantic variables so dark and light themes both keep contrast.
+Tokens only: colors come from theme.css semantic variables so dark and light themes both keep contrast
+(no hex or rgb anywhere in this sheet; report-summary-print.css holds the paper rules).
 Overflow: every flex/grid child sets min-width: 0 and long words wrap (overflow-wrap: anywhere), so
 nothing widens the column at 640px or 1865px. Meaning is never color only: every chip carries a text label.
 */
@@ -120,6 +121,8 @@ nothing widens the column at 640px or 1865px. Meaning is never color only: every
   border-left: 3px solid var(--summary-tone-border);
   border-radius: 0.6rem;
   background: var(--surface-card);
+  /* Light theme: a white card on a pale page needs a soft shadow to read as a card (dark theme token is empty). */
+  box-shadow: var(--shadow-card);
   color: var(--text-primary);
 }
 
@@ -225,6 +228,17 @@ nothing widens the column at 640px or 1865px. Meaning is never color only: every
   color: var(--status-caution-text);
 }
 
+/* Signal size is text, not color: "Larger signal in studies", "Moderate signal", "Smaller signal". */
+.summary-signal {
+  min-width: 0;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
 .summary-concern-headline {
   min-width: 0;
   margin: 0;
@@ -311,6 +325,18 @@ nothing widens the column at 640px or 1865px. Meaning is never color only: every
   overflow-wrap: anywhere;
 }
 
+/* One calm line above the ranked list: every result is a tendency to review with a doctor, none is a certainty. */
+.summary-review-note {
+  max-width: 70ch;
+  margin: 0;
+  padding: 0.1rem 0 0.1rem 0.65rem;
+  border-left: 3px solid var(--status-info-border);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
 .summary-concern-foot {
   display: flex;
   min-width: 0;
@@ -363,6 +389,10 @@ nothing widens the column at 640px or 1865px. Meaning is never color only: every
 }
 
 .summary-detail-line { margin: 0; }
+
+/* A class display value beats the hidden attribute, so say it. Print opens both (report-summary-print.css). */
+.summary-detail[hidden],
+.summary-collapsed[hidden] { display: none; }
 .summary-detail-label { display: block; color: var(--text-primary); }
 
 .summary-more {
@@ -431,9 +461,11 @@ nothing widens the column at 640px or 1865px. Meaning is never color only: every
 }
 
 @media print {
-  /* A card, a food row or a callout never splits across pages; the cards print on white with dark text. */
+  /* A card, a food row or a callout never splits across pages; colors, hidden panels and the rest of the paper
+     rules are in report-summary-print.css. */
   .summary-concern,
   .summary-food-row,
+  .summary-medicine-row,
   .summary-lens,
   .summary-empty {
     break-inside: avoid;

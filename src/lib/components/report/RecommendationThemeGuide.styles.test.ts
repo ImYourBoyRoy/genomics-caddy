@@ -45,7 +45,8 @@ describe('RecommendationThemeCard with a food guide', () => {
   it('puts the word meanings behind an accessible disclosure, one line each', () => {
     expect(card).toContain('What do these words mean?');
     expect(card).toContain('aria-expanded={termsOpen}');
-    expect(card).toContain('aria-controls={termsOpen ? termsId : undefined}');
+    expect(card).toContain('aria-controls={termsId}');
+    expect(card).toContain('<dl class="theme-terms" id={termsId} hidden={!termsOpen}>');
     expect(card).toContain('<dl class="theme-terms"');
     expect(card).toContain('<dt>{entry.term}</dt>');
     expect(card).toContain('<dd>{entry.plain}</dd>');
@@ -102,7 +103,7 @@ describe('RecommendationThemeGroupList two tiers', () => {
     );
     expect(list).toContain('let generalOpen = $state(false);');
     expect(list).toContain('aria-expanded={generalOpen}');
-    expect(list).toContain('aria-controls={generalOpen ? `${uid}-tier-general-body` : undefined}');
+    expect(list).toContain('aria-controls="{uid}-tier-general-body"');
     expect(list).toContain('let showGeneral = $derived(generalOpen || specificThemes.length === 0);');
   });
 

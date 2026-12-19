@@ -12,6 +12,7 @@
     FULL_SUMMARY,
     GENERAL_ONLY_SUMMARY,
     GUIDED_FOOD_THEMES,
+    LEGACY_SUMMARY,
     OVERFLOW_GUIDED_THEME,
     OVERFLOW_SUMMARY,
   } from '#lib/dev/summaryPreviewFixtures.js';
@@ -56,7 +57,7 @@
   <main class="preview-page">
     <header class="preview-header">
       <h1>Your summary and the food guide</h1>
-      <p>Synthetic fixtures only. Check dark and light at 640 px and 1865 px.</p>
+      <p>Synthetic fixtures only. Check dark and light at 640 px and 1865 px, and the browser print preview (black on white, everything open).</p>
       <div class="preview-controls">
         <div role="group" aria-label="Color scheme">
           <button type="button" aria-pressed={scheme === 'dark'} onclick={() => (scheme = 'dark')}>Dark</button>
@@ -73,8 +74,13 @@
 
     <div class="preview-frame" style:max-width={frameWidth}>
       <section class="preview-section">
-        <h2>Full summary (5 concerns, specific and general food picks, blood sugar lens)</h2>
+        <h2>Full summary (5 concerns with signal sizes, medicine list, specific and general food picks, blood sugar lens)</h2>
         <ReportSummary summary={FULL_SUMMARY} onJumpToMarker={onJump} onOpenFullReport={onOpen} />
+      </section>
+
+      <section class="preview-section">
+        <h2>Older summary (no signal size, no medicine list: both stay out)</h2>
+        <ReportSummary summary={LEGACY_SUMMARY} onJumpToMarker={onJump} onOpenFullReport={onOpen} />
       </section>
 
       <section class="preview-section">

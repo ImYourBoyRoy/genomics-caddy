@@ -58,7 +58,8 @@ describe('RecommendationThemeCard', () => {
   it('keeps every merged idea reachable behind an accessible expander', () => {
     expect(card).toContain('Show the ${ideaCount} ideas behind this');
     expect(card).toContain('aria-expanded={open}');
-    expect(card).toContain('aria-controls={open ? detailId : undefined}');
+    expect(card).toContain('aria-controls={detailId}');
+    expect(card).toContain('hidden={!open}');
     expect(card).toContain('{#each theme.merged_names as name');
     expect(card).toContain('theme.basis_genes.join(');
   });

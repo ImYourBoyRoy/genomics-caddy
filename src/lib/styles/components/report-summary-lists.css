@@ -1,7 +1,7 @@
 /* ./src/lib/styles/components/report-summary-lists.css */
 /*
-Purpose: The food rows of "Your summary" (SummaryFoodLists: tiers, chips, General nutrition label) and the
-goal callouts (lenses) in ReportSummary. Loaded after report-summary.css, which owns the section, the
+Purpose: The food rows of "Your summary" (SummaryFoodLists: tiers, chips, General nutrition label), the short
+"Before you take a medicine" block (SummaryMedicineNotes) and the goal callouts (lenses) in ReportSummary. Loaded after report-summary.css, which owns the section, the
 ranked concern cards and the shared buttons and chips.
 Tokens only; every flex child sets min-width: 0 and long text wraps, so nothing overflows at 640px or
 1865px. Meaning is never color only: confidence, tier and general-nutrition labels are text.
@@ -66,6 +66,7 @@ Tokens only; every flex child sets min-width: 0 and long text wraps, so nothing 
   border-left: 3px solid var(--status-success-border);
   border-radius: 0.6rem;
   background: var(--surface-card);
+  box-shadow: var(--shadow-card);
 }
 
 .summary-food-row[data-polarity="limit"] { border-left-color: var(--status-danger-border); }
@@ -140,6 +141,70 @@ Tokens only; every flex child sets min-width: 0 and long text wraps, so nothing 
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+
+/* ===== Before you take a medicine (calm: neutral card, info tint, no rank number, no amber) ===== */
+
+.summary-medicine {
+  display: flex;
+  min-width: 0;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.summary-medicine-list {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr));
+  gap: 0.7rem;
+  align-items: start;
+  list-style: none;
+}
+
+.summary-medicine-row {
+  display: flex;
+  min-width: 0;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--status-info-border);
+  border-radius: 0.6rem;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+}
+
+.summary-medicine-headline {
+  min-width: 0;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.summary-medicine-applies {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--status-info-border);
+  border-radius: 0.5rem;
+  background: var(--status-info-bg);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.summary-medicine-row .summary-todo { width: 100%; box-sizing: border-box; }
 
 /* ===== Lenses ===== */
 

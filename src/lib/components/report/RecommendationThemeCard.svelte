@@ -143,21 +143,20 @@
         type="button"
         class="theme-link-button"
         aria-expanded={termsOpen}
-        aria-controls={termsOpen ? termsId : undefined}
+        aria-controls={termsId}
         onclick={() => (termsOpen = !termsOpen)}
       >
         {termsOpen ? 'Hide word meanings' : 'What do these words mean?'}
       </button>
-      {#if termsOpen}
-        <dl class="theme-terms" id={termsId}>
-          {#each terms as entry, index (`${index}:${entry.term}`)}
-            <div class="theme-term">
-              <dt>{entry.term}</dt>
-              <dd>{entry.plain}</dd>
-            </div>
-          {/each}
-        </dl>
-      {/if}
+      <!-- Always in the page (hidden while closed) so a printed report shows the word meanings. -->
+      <dl class="theme-terms" id={termsId} hidden={!termsOpen}>
+        {#each terms as entry, index (`${index}:${entry.term}`)}
+          <div class="theme-term">
+            <dt>{entry.term}</dt>
+            <dd>{entry.plain}</dd>
+          </div>
+        {/each}
+      </dl>
     </div>
   {/if}
 
@@ -215,7 +214,7 @@
           type="button"
           class="theme-link-button"
           aria-expanded={open}
-          aria-controls={open ? detailId : undefined}
+          aria-controls={detailId}
           onclick={() => (open = !open)}
         >
           {open ? 'Hide details' : expandLabel}
@@ -224,8 +223,9 @@
     </div>
   </footer>
 
-  {#if open && canExpand}
-    <div class="theme-detail" id={detailId}>
+  {#if canExpand}
+    <!-- Always in the page (hidden while closed) so a printed report lists every merged idea. -->
+    <div class="theme-detail" id={detailId} hidden={!open}>
       {#if theme.basis_genes.length > 0}
         <p class="theme-detail-genes">
           <span class="theme-detail-label">All genes in the DNA basis</span>

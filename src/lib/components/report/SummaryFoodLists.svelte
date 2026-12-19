@@ -10,7 +10,9 @@
   Notes: Plain props only, no store access, no genotype values. The "Helps with" line is general
   nutrition and is visibly labelled so; it is never a DNA claim. When a list has no specific picks, there is no
   tier heading: one line says the picks are general healthy habits, the rows drop the per-row tag (the Helps with
-  text stays) and the picks are shown open (a closed disclosure would hide the whole list).
+  text stays) and the picks are shown open (a closed disclosure would hide the whole list). The general tier stays
+  in the page with the hidden attribute while closed, so aria-controls always points at it and a printed report
+  shows it (report-summary-print.css).
   */
   import '#lib/styles/components/report-summary.css';
   import '#lib/styles/components/report-summary-lists.css';
@@ -128,20 +130,20 @@
                     type="button"
                     class="summary-tier-toggle"
                     aria-expanded={generalOpen[list.key]}
-                    aria-controls={generalOpen[list.key] ? `${baseId}-general` : undefined}
+                    aria-controls="{baseId}-general"
                     onclick={() => (generalOpen = { ...generalOpen, [list.key]: !generalOpen[list.key] })}
                   >
                     <span class="summary-tier-caret" aria-hidden="true">{generalOpen[list.key] ? '▾' : '▸'}</span>
                     General healthy habits your results lean toward ({general.length})
                   </button>
                 </svelte:element>
-                {#if generalOpen[list.key]}
-                  <ul class="summary-food-rows" id="{baseId}-general">
+                <div class="summary-collapsed" id="{baseId}-general" hidden={!generalOpen[list.key]}>
+                  <ul class="summary-food-rows">
                     {#each general as pick (pick.theme_id)}
                       {@render row(pick, true)}
                     {/each}
                   </ul>
-                {/if}
+                </div>
               </div>
             {/if}
           {/if}

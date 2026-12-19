@@ -1,0 +1,430 @@
+/* ./src/lib/styles/components/report-summary.css */
+/*
+Purpose: Styling for "Your summary": ReportSummary (the section), SummaryConcernCard (numbered ranked
+cards) and SummaryFoodLists (scannable eat / go-easy-on rows).
+Food rows and lens callouts live in report-summary-lists.css (kept apart for the 500-line budget).
+Static sheet for WebKitGTK first paint; do not move these rules into a Svelte scoped <style> block.
+Tokens only: colors come from theme.css semantic variables so dark and light themes both keep contrast.
+Overflow: every flex/grid child sets min-width: 0 and long words wrap (overflow-wrap: anywhere), so
+nothing widens the column at 640px or 1865px. Meaning is never color only: every chip carries a text label.
+*/
+
+.report-summary {
+  display: flex;
+  min-width: 0;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 1.1rem;
+  color: var(--text-primary);
+}
+
+.summary-header {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.summary-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.summary-honesty,
+.summary-section-blurb {
+  max-width: 70ch;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* The story: short paragraphs, never a wide wall of text. */
+.summary-narrative {
+  display: flex;
+  min-width: 0;
+  max-width: 70ch;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.summary-narrative-paragraph {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.summary-block,
+.summary-food-lists,
+.summary-food-list,
+.summary-tier {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.summary-food-lists { gap: 1.1rem; }
+
+.summary-section-title {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* ===== Ranked concerns ===== */
+
+.summary-concerns,
+.summary-food-rows {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr));
+  gap: 0.7rem;
+  /* Each card keeps its own content height. */
+  align-items: start;
+  list-style: none;
+}
+
+.summary-concern-item {
+  display: flex;
+  min-width: 0;
+}
+
+.summary-concern {
+  --summary-tone-bg: var(--accent-soft);
+  --summary-tone-text: var(--text-primary);
+  --summary-tone-border: var(--accent-border);
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--summary-tone-border);
+  border-radius: 0.6rem;
+  background: var(--surface-card);
+  color: var(--text-primary);
+}
+
+.summary-concern[data-kind="confirm-first"] {
+  --summary-tone-bg: var(--status-warning-bg);
+  --summary-tone-text: var(--status-warning-text);
+  --summary-tone-border: var(--status-warning-border);
+}
+
+.summary-concern[data-kind="medicine"] {
+  --summary-tone-bg: var(--status-accent-soft-bg);
+  --summary-tone-text: var(--status-accent-soft-text);
+  --summary-tone-border: var(--status-accent-soft-border);
+}
+
+.summary-concern[data-kind="habit"] {
+  --summary-tone-bg: var(--status-success-bg);
+  --summary-tone-text: var(--status-success-text);
+  --summary-tone-border: var(--status-success-border);
+}
+
+.summary-concern-head {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.summary-rank {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--summary-tone-border);
+  border-radius: 999px;
+  background: var(--summary-tone-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.summary-concern-title {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.summary-chip-row {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.35rem;
+  margin: 0;
+}
+
+.summary-chip {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.summary-kind-chip {
+  border-color: var(--summary-tone-border);
+  background: var(--summary-tone-bg);
+  color: var(--summary-tone-text);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.summary-confidence-chip { flex: none; }
+
+.summary-confidence-marks { font-size: 0.6rem; letter-spacing: 0.08em; }
+
+.summary-confidence-chip[data-confidence="strong"] {
+  border-color: var(--status-success-border);
+  color: var(--status-success-text);
+}
+
+.summary-confidence-chip[data-confidence="moderate"] {
+  border-color: var(--status-info-border);
+  color: var(--status-info-text);
+}
+
+.summary-confidence-chip[data-confidence="early"] {
+  border-color: var(--status-caution-border);
+  color: var(--status-caution-text);
+}
+
+.summary-concern-headline {
+  min-width: 0;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.summary-concern-why,
+.summary-food-line {
+  max-width: 70ch;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* "What to do" is the point of the card: set apart with a rule and its own label. */
+.summary-todo {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  border-left: 3px solid var(--accent-bright);
+  border-radius: 0.35rem;
+  background: var(--accent-soft);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.summary-todo-label,
+.summary-applies-label,
+.summary-detail-label {
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.summary-todo-text { min-width: 0; color: var(--text-primary); font-weight: 600; }
+
+.summary-applies {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+
+.summary-applies-chips {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary-applies-chip {
+  border-radius: 0.5rem;
+  border-color: var(--status-accent-soft-border);
+  background: var(--status-accent-soft-bg);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.summary-note {
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--status-warning-border);
+  border-radius: 0.45rem;
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.summary-concern-foot {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.summary-link-button,
+.summary-tier-toggle {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.5rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--accent-bright);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.summary-link-button:hover,
+.summary-tier-toggle:hover {
+  background: var(--surface-subtle);
+  text-decoration: underline;
+}
+
+.summary-link-button:focus-visible,
+.summary-tier-toggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.summary-detail {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.45rem;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.summary-detail-line { margin: 0; }
+.summary-detail-label { display: block; color: var(--text-primary); }
+
+.summary-more {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.4rem;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+/* ===== Empty state ===== */
+
+.summary-empty {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: 0.6rem;
+  background: var(--surface-subtle);
+}
+
+.summary-empty-title { margin: 0; font-size: 1rem; font-weight: 800; overflow-wrap: anywhere; }
+.summary-empty-text { max-width: 70ch; margin: 0; color: var(--text-secondary); font-size: 0.86rem; line-height: 1.5; overflow-wrap: anywhere; }
+
+.summary-disclaimer {
+  max-width: 70ch;
+  margin: 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.summary-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .summary-concern { padding: 0.75rem 0.8rem; }
+  .summary-title { font-size: 1.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summary-concern,
+  .summary-link-button,
+  .summary-tier-toggle {
+    transition: none;
+    animation: none;
+  }
+}

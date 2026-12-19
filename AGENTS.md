@@ -565,6 +565,16 @@ SQLite sidecars, and curated marker-pack source data.
   and must keep every merged idea reachable behind "Show the N ideas behind this"; never hide `merged_names`, `conflicts` or
   the `needs_clinician` note. Check layout at 640 px and 1865 px on the dev route `/__themes-preview` (synthetic fixtures in
   `src/lib/dev/themePreviewFixtures.ts`).
+- Plain summary and food guide components (presentation only, contracts `reportSummary.types.ts` and `foodGuide.types.ts`):
+  `ReportSummary.svelte` (ranked concerns, food lists, lens callouts, disclaimer), `SummaryConcernCard.svelte` and
+  `SummaryFoodLists.svelte` in `components/report/`, styled by `report-summary.css` and `report-summary-lists.css`; labels live in `summaryLabels.ts`.
+  `RecommendationThemeCard.svelte` renders `theme.guide` (plain words, labelled food chips, Try this, Watch out, a
+  "General nutrition" Why it helps, word meanings) and falls back to the example chips without one;
+  `RecommendationThemeGroupList.svelte` goes two-tier (specific first, general collapsed) only for a flat list whose themes
+  carry `specificity`. Rules: confidence, specificity and kind are always a text label (never color only); the "Helps with"
+  line is general nutrition and is labelled so, never a DNA claim; every disclosure has `aria-expanded`; headings never skip
+  a level; guide and tier styles live in `recommendation-theme-guide.css` (the base sheet has a 500-line budget). Check
+  640 px and 1865 px, dark and light, on `/__summary-preview` (fixtures in `src/lib/dev/summaryPreviewFixtures.ts`, synthetic).
 
 ## Research evidence registry
 

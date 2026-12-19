@@ -799,6 +799,14 @@ it), reads the claim out of a cut-off "was associated with ..." title, moves a g
 ("Higher diabetes odds in studies (SLC30A8)"), keeps a slash gene such as CDKN2A/B whole (`displayGenes`, because
 `cleanGeneSymbols` drops the "B"), spells out T2D and BMI, and falls back to condition, topic, area, then the fixed kind headline;
 `why` names the condition, the title's own claim or its topic or area, never the phrase "the condition this marker is studied for".
+A headline never ends in "direction depends on the result" or "effect varies by situation" (`withoutVagueTail`): it keeps
+the subject and "which way it points depends on your exact result" lives only in `why`. Area words come from the topic id
+through `PLAIN_BY_TOPIC` in `reportSummaryRules.ts` (lower-case plain words, one entry per taxonomy, discovery and
+`AREA_BY_TOPIC` id, checked by `reportSummaryPolish.test.ts`; add an entry with any new topic) and only an unmapped topic falls
+back to its section label with the jargon translated; a pack section name such as "Allergy, Atopy & Mast-Cell Context" is never
+shown raw. A "compare this signal with ..." next step is not advice (`isEmptyAdvice`): it is replaced by the topic's concrete
+step (a blood sugar test, cholesterol and blood pressure, allergy testing arranged by a clinician) or "Ask your doctor which test
+or check fits this result.". The narrative says each idea once ("point the same way" only there, never on a card).
 Findings merge into one concern when they share a gene, a plain condition and direction, or a body-area topic, direction and the
 same advice sentence (this last needs the real copy resolver). Pin any headline, `why`, flagged-result or severity change with a
 test that runs real pack markers through `deriveActionablePlan` and the real resolver (`reportSummary.realPath.test.ts`), because

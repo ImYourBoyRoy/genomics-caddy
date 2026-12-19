@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Changed
+
+- **The Report tab is now organised into chapters.** The overview and "Review first" stay at the top. Below them, a bar that stays on screen as you scroll lists the chapters with a count on each: Health and medicines, Food and supplements, Movement, Labs and checkups, Databases, All markers and Reference. Each chapter has one plain sentence saying what it is for and opens or closes with one click. Only "Review first" starts open. A chapter opens by itself when you press its button, follow a "View DNA basis" or "Full lab list" link, or come from the Plan tab, and "Expand all" and "Collapse all" open or close everything. The Report remembers which chapters you left open for each profile. Printing shows every chapter. Nothing was removed or reworded.
+- The food, supplement, medicine and training cards start open inside an open chapter (they used to start closed). If you folded one before, it opens again once.
+
 ### Fixed
 
 - Newer AncestryDNA files carry a second block of rows after a heading line ("Pre-verification SNPs") and a repeated column header. The heading was counted as a malformed row, which sent the import to the "Review DNA import" screen and made it look stuck at "Validate DNA export". A heading-only line is now recognised and ignored, so these files import straight away; a damaged row with digits or a partial genotype is still reported as malformed.

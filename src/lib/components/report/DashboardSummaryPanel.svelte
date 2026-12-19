@@ -1,5 +1,6 @@
 <!-- ./src/lib/components/report/DashboardSummaryPanel.svelte -->
 <script lang="ts">
+import type { Snippet } from 'svelte';
 import type { GeneratedReport } from '../../types/genomics';
 import allergySensitivityCatalog from '../../marker-packs/allergy_sensitivity_catalog.json';
 import sourceRegistry from '../../marker-packs/source_registry.json';
@@ -11,6 +12,16 @@ import FindingChangesPanel from './FindingChangesPanel.svelte';
 import GeneScreenPanel from './GeneScreenPanel.svelte';
   import ReviewFirstList from './ReviewFirstList.svelte';
   import ConvergencePanel from './ConvergencePanel.svelte';
+  import ReportChapter from './ReportChapter.svelte';
+  import ReportChapterNav from './ReportChapterNav.svelte';
+  import { buildConvergence } from '../../utils/linkedConditions';
+  import { buildReportReferenceRegistry } from '../../utils/reportReferences';
+  import { groupGenomeWideConditionAssociations } from '../../utils/genomewideConditionDiscovery';
+  import {
+    buildChapterList,
+    type ReportChapterId,
+    type ReportChapterOpenState,
+  } from '../../utils/reportChapters';
 import { getCompactGuidanceText, getCompactSupplementName, getCompactSupplementReason, getLaypersonTranslation, getSimpleFindingCopy } from '../../utils/layperson';
 import type { PresentationMode } from '../../utils/presentationPreferences';
 
@@ -22,6 +33,20 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     onJumpToSection?: (sectionName: string) => void;
     onOpenPlan?: () => void;
     presentationMode?: PresentationMode;
+    /** Open/closed state of every report chapter. Owned and persisted per profile by ReportView. */
+    chapterOpen: ReportChapterOpenState;
+    onChapterToggle: (id: ReportChapterId, open: boolean) => void;
+    /** Chapter chip pressed: open that chapter and scroll to it. */
+    onSelectChapter: (id: ReportChapterId) => void;
+    onSetAllChapters: (open: boolean) => void;
+    /** Open the chapter that holds this element id, then scroll to it (guidance and lab links). */
+    onRevealAnchor?: (elementId: string) => void;
+    /** Markers shown in the "All markers" chapter (after the report filters). */
+    markerCount?: number;
+    /** Content of the "All markers by area" chapter (reading controls and the marker cards), from ReportView. */
+    markersChapter?: Snippet;
+    /** Content of the "Reference" chapter (data notices and the reference index), from ReportView. */
+    referenceChapter?: Snippet;
   }
 
   let {
@@ -32,21 +57,29 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     onJumpToSection,
     onOpenPlan,
     presentationMode = 'simple',
+    chapterOpen,
+    onChapterToggle,
+    onSelectChapter,
+    onSetAllChapters,
+    onRevealAnchor,
+    markerCount,
+    markersChapter,
+    referenceChapter,
   }: Props = $props();
 
   let plan = $derived<ActionablePlan>(deriveActionablePlan(report));
   const hairSourceRecords = sourceRegistry.sources as unknown as Record<string, { name: string; url: string }>;
   let otherConditionEvidence = $derived(plan.conditionEvidence);
 
-  // Fresh profile defaults keep Review-first + lab follow-ups open; other
-  // guidance panels stay collapsed until the user expands them.
+  // The report chapters now hold the collapsing layer (a chapter opens when the reader asks for it), so the
+  // guidance cards inside an open chapter start open too. A reader can still fold any card, per profile.
   let collapsed = $state({
     topFindings: false,
-    allergy: true,
-    diet: true,
-    supplements: true,
-    activity: true,
-    medication: true,
+    allergy: false,
+    diet: false,
+    supplements: false,
+    activity: false,
+    medication: false,
     labTests: false,
   });
   let loadedCollapseProfileId = $state<number | null>(null);
@@ -57,19 +90,20 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   let readableCatalogAssociations = $derived(plan.catalogAssociations.filter(catalogLabelIsReadable));
 
   function dashboardCollapseStorageKey(profileId: number): string {
-    // v3: labs + review queue open by default; prior keys forced everything closed.
-    return `genomics_dashboard_collapsed_v3_${profileId}`;
+    // v4: chapters own the first collapse layer, so cards inside an open chapter start open. v3 and older kept
+    // most cards closed by default and would hide them behind a second click.
+    return `genomics_dashboard_collapsed_v4_${profileId}`;
   }
 
   $effect(() => {
     if (!sampleId || loadedCollapseProfileId === sampleId) return;
     const defaults = {
       topFindings: false,
-      allergy: true,
-      diet: true,
-      supplements: true,
-      activity: true,
-      medication: true,
+      allergy: false,
+      diet: false,
+      supplements: false,
+      activity: false,
+      medication: false,
       // Keep the lab/test follow-up list visible by default — users look for it first.
       labTests: false,
     };
@@ -266,36 +300,127 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     plan.medicationPathways.length > 0,
   );
   let hasClinicalGuidance = $derived(hasMedicationGuidance || plan.labTests.length > 0);
+
+  // ---- Report chapters (map and rationale in utils/reportChapters.ts) ----
+  let convergenceCount = $derived(
+    buildConvergence(report.sections.flatMap((section) => section.markers)).length,
+  );
+  let referenceCount = $derived(buildReportReferenceRegistry(report).references.length);
+  let genomeWideGroupCount = $derived(
+    report.genomewide_clinvar
+      ? groupGenomeWideConditionAssociations(report.genomewide_clinvar.associations).length
+      : 0,
+  );
+  let hasHealthChapter = $derived(
+    otherConditionEvidence.length > 0
+      || plan.hairHealth.hasDnaSignal
+      || convergenceCount > 0
+      || hasAllergyGuidance,
+  );
+  let hasDatabasesChapter = $derived(
+    Boolean(report.genomewide_clinvar) || readableCatalogAssociations.length > 0,
+  );
+  let hasReferenceChapter = $derived(
+    referenceCount > 0
+      || (report.catalog_warnings?.length ?? 0) > 0
+      || (report.import_provenance?.liftover_unmapped_rows ?? 0) > 0,
+  );
+  let chapterList = $derived(
+    buildChapterList(
+      {
+        review: plan.topFindings.length,
+        health:
+          otherConditionEvidence.length
+          + (plan.hairHealth.hasDnaSignal ? plan.hairHealth.matches.length : 0)
+          + plan.allergy.dnaContexts.length
+          + plan.allergy.medicationSafety.length
+          + convergenceCount,
+        food:
+          plan.diet.favorItems.length
+          + plan.diet.avoidItems.length
+          + plan.supplements.length
+          + plan.supplementAvoid.length,
+        movement: plan.activity.relevantDomains.length,
+        labs: plan.labTests.length + plan.medicationPathways.length,
+        databases: readableCatalogAssociations.length + genomeWideGroupCount,
+        markers: markerCount ?? null,
+        reference: referenceCount,
+      },
+      {
+        health: hasHealthChapter,
+        food: hasNutritionGuidance,
+        movement: hasTrainingGuidance,
+        labs: hasClinicalGuidance,
+        databases: hasDatabasesChapter,
+        reference: hasReferenceChapter,
+      },
+    ),
+  );
+
+  function countFor(id: ReportChapterId): number | null {
+    return chapterList.find((chapter) => chapter.id === id)?.count ?? null;
+  }
+
+  /**
+   * In-page link to a block inside a chapter (guidance index, "Full lab list"). A collapsed chapter has no layout to
+   * scroll to, so ReportView opens it first. Without that callback the native anchor jump still runs.
+   */
+  function revealAnchor(event: MouseEvent, elementId: string): void {
+    if (!onRevealAnchor) return;
+    event.preventDefault();
+    if (elementId === 'lab-followups-card' && collapsed.labTests) toggle('labTests');
+    onRevealAnchor(elementId);
+  }
 </script>
 
 <div class="dashboard-v2">
-  <ReviewFirstList {report} {plan} {onJumpToMarker} {onOpenPlan} />
+  <!-- Reading order: Review first, then health, food, movement, labs, databases, all markers, reference (see utils/reportChapters.ts). -->
+  <ReportChapterNav chapters={chapterList} {chapterOpen} onSelect={onSelectChapter} onSetAll={onSetAllChapters} />
 
-  <ConvergencePanel {report} />
+  <ReportChapter id="review" open={chapterOpen.review} count={countFor('review')} onToggle={(open) => onChapterToggle('review', open)}>
+    <ReviewFirstList {report} {plan} {onJumpToMarker} {onOpenPlan} />
 
-  {#if plan.labTests.length > 0}
-    <section class="lab-spotlight summary-card card" aria-labelledby="lab-spotlight-title">
-      <div class="lab-spotlight-header">
-        <div>
-          <span class="section-kicker lab-kicker">Tests to discuss</span>
-          <h3 id="lab-spotlight-title">Suggested lab &amp; screening follow-ups</h3>
-          <p>DNA-linked tests to bring up with your clinician.</p>
-        </div>
-        <a class="lab-spotlight-jump" href="#lab-followups-card">Full lab list →</a>
-      </div>
-      <div class="lab-spotlight-chips">
-        {#each plan.labTests.slice(0, 8) as lt (labKey(lt))}
-          <span class="lab-spotlight-chip">
-            <span class="lab-spotlight-name">{lt.name}</span>
-            <span class="lab-chip-badge {getTierBadgeClass(lt.tier)}">{getTierChipLabel(lt.tier)}</span>
-          </span>
+  {#if presentationMode !== 'simple' && plan.safetyNotes.length > 0}
+    <details class="actionability-safety">
+      <summary>🧭 How to use suggestions</summary>
+      <ul>
+        {#each plan.safetyNotes as note (note)}
+          <li>{note}</li>
         {/each}
-        {#if plan.labTests.length > 8}
-          <span class="lab-spotlight-more">+{plan.labTests.length - 8} more below</span>
+      </ul>
+    </details>
+  {/if}
+
+  {#if hasAllergyGuidance || hasNutritionGuidance || hasTrainingGuidance || hasClinicalGuidance}
+    <nav class="guidance-index" aria-labelledby="guidance-index-title">
+      <div class="guidance-index-heading">
+        <div>
+          <span class="section-kicker">Personalized guidance</span>
+          <h3 id="guidance-index-title">Use your results</h3>
+        </div>
+        <span>Jump to a section</span>
+      </div>
+      <div class="guidance-index-links">
+        {#if hasAllergyGuidance}
+          <a href="#allergy-guidance-group" onclick={(event) => revealAnchor(event, 'allergy-guidance-group')}>Allergy &amp; sensitivity <span>→</span></a>
+        {/if}
+        {#if hasNutritionGuidance}
+          <a href="#nutrition-guidance-group" onclick={(event) => revealAnchor(event, 'nutrition-guidance-group')}>Food &amp; supplements <span>→</span></a>
+        {/if}
+        {#if hasTrainingGuidance}
+          <a href="#training-guidance-group" onclick={(event) => revealAnchor(event, 'training-guidance-group')}>Training &amp; recovery <span>→</span></a>
+        {/if}
+        {#if hasClinicalGuidance}
+          <a href="#clinical-guidance-group" onclick={(event) => revealAnchor(event, 'clinical-guidance-group')}>Medication &amp; labs <span>→</span></a>
         {/if}
       </div>
-    </section>
+    </nav>
   {/if}
+  </ReportChapter>
+
+  {#if hasHealthChapter}
+  <ReportChapter id="health" open={chapterOpen.health} count={countFor('health')} onToggle={(open) => onChapterToggle('health', open)}>
+  <ConvergencePanel {report} />
 
   {#if plan.hairHealth.hasDnaSignal}
     <section class="hair-health-context summary-card card" aria-labelledby="hair-health-context-title">
@@ -444,112 +569,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     </section>
   {/if}
 
-  {#if report.genomewide_clinvar?.changes}
-    <FindingChangesPanel changes={report.genomewide_clinvar.changes} />
-  {/if}
-  {#if report.genomewide_clinvar?.gene_screen}
-    <GeneScreenPanel screen={report.genomewide_clinvar.gene_screen} />
-  {/if}
-  {#if report.genomewide_clinvar}
-    <GenomeWideConditionDiscovery discovery={report.genomewide_clinvar} />
-  {/if}
-
-  {#if readableCatalogAssociations.length > 0}
-    <details class="catalog-associations summary-card card">
-      <summary class="catalog-associations-summary">
-        <span class="catalog-associations-heading">
-          <span class="section-kicker">Public databases</span>
-          <span class="catalog-associations-title">Other database links for curated markers</span>
-          <span class="catalog-associations-hint">Broader condition, trait, and medicine-response references</span>
-        </span>
-        <span class="catalog-associations-count">{readableCatalogAssociations.length} links</span>
-      </summary>
-      <p class="catalog-associations-explainer">
-        These links come from curated research references. Some describe a gene or DNA position broadly and may not identify a lab report for the exact condition.
-      </p>
-      <ul class="catalog-associations-list">
-        {#each (showAllCatalogAssociations ? readableCatalogAssociations : readableCatalogAssociations.slice(0, 6)) as association (association.id)}
-          <li class="catalog-association-row">
-            <div class="catalog-association-top">
-              <h4>{cleanConditionName(association.label) ?? association.label}</h4>
-              <span class="catalog-association-kind">{catalogKindLabel(association.association_is)}</span>
-            </div>
-            <p class="catalog-association-copy">{catalogPlainSummary(association)}</p>
-            <details class="catalog-association-details">
-              <summary>Source details</summary>
-              <div>
-                <span>{association.source_type} · {association.marker_count} {association.marker_count === 1 ? 'marker' : 'markers'}</span>
-                <span>Genes: {association.genes.join(' · ') || 'Not recorded'}</span>
-                <span>Markers: {association.rsids.join(' · ') || 'Not recorded'}</span>
-                {#if association.clinical_significance}<span>Classification: {association.clinical_significance}</span>{/if}
-                {#if association.review_statuses?.length}<span>Review: {association.review_statuses.join(' · ')}</span>{/if}
-                {#if association.allele_match}<span>{catalogAlleleMatchLabel(association.allele_match)}</span>{/if}
-                {#if association.classification}<span>{association.source_type === 'ClinPGx' ? `Evidence ${association.classification}` : association.classification}</span>{/if}
-                {#if association.best_p_value != null}<span>p={association.best_p_value.toExponential(1)}</span>{/if}
-                {#if association.inheritance_models?.length}<span>Inheritance: {association.inheritance_models.join(' · ')}</span>{/if}
-                <span>Relationship: <code>{association.association_is}</code> ({association.association_scope}-level)</span>
-                <span>{association.evidence_summary}</span>
-                {#if association.record_ids.length}<span>Record IDs: {association.record_ids.join(' · ')}</span>{/if}
-                {#if association.rcv_accessions?.length}<span>RCV accessions: {association.rcv_accessions.join(' · ')}</span>{/if}
-                {#if association.study_accessions?.length}<span>Studies: {association.study_accessions.join(' · ')}</span>{/if}
-                {#each association.source_urls.slice(0, 2) as url (url)}
-                  <a href={url} target="_blank" rel="noopener noreferrer">Open {association.source_type} record</a>
-                {/each}
-              </div>
-            </details>
-            {#if (onJumpToMarkers || onJumpToMarker) && association.matched_marker_link_ids.length > 0}
-              <button class="btn btn-xs btn-link catalog-association-link" type="button" onclick={() => viewCatalogAssociation(association)}>
-                View linked DNA →
-              </button>
-            {/if}
-          </li>
-        {/each}
-      </ul>
-      {#if readableCatalogAssociations.length > 6}
-        <button class="catalog-associations-more" type="button" onclick={() => (showAllCatalogAssociations = !showAllCatalogAssociations)}>
-          {showAllCatalogAssociations ? 'Show fewer links' : `Show all ${readableCatalogAssociations.length} links`}
-        </button>
-      {/if}
-    </details>
-  {/if}
-
-  {#if presentationMode !== 'simple' && plan.safetyNotes.length > 0}
-    <details class="actionability-safety">
-      <summary>🧭 How to use suggestions</summary>
-      <ul>
-        {#each plan.safetyNotes as note (note)}
-          <li>{note}</li>
-        {/each}
-      </ul>
-    </details>
-  {/if}
-
-  {#if hasAllergyGuidance || hasNutritionGuidance || hasTrainingGuidance || hasClinicalGuidance}
-    <nav class="guidance-index" aria-labelledby="guidance-index-title">
-      <div class="guidance-index-heading">
-        <div>
-          <span class="section-kicker">Personalized guidance</span>
-          <h3 id="guidance-index-title">Use your results</h3>
-        </div>
-        <span>Jump to a section</span>
-      </div>
-      <div class="guidance-index-links">
-        {#if hasAllergyGuidance}
-          <a href="#allergy-guidance-group">Allergy &amp; sensitivity <span>→</span></a>
-        {/if}
-        {#if hasNutritionGuidance}
-          <a href="#nutrition-guidance-group">Food &amp; supplements <span>→</span></a>
-        {/if}
-        {#if hasTrainingGuidance}
-          <a href="#training-guidance-group">Training &amp; recovery <span>→</span></a>
-        {/if}
-        {#if hasClinicalGuidance}
-          <a href="#clinical-guidance-group">Medication &amp; labs <span>→</span></a>
-        {/if}
-      </div>
-    </nav>
-  {/if}
-
   <div class="guidance-flow">
     {#if hasAllergyGuidance}
     <section id="allergy-guidance-group" class="guidance-group" aria-labelledby="allergy-guidance-group-title">
@@ -662,7 +681,13 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
     </section>
     {/if}
+  </div>
+  </ReportChapter>
+  {/if}
 
+  {#if hasNutritionGuidance}
+  <ReportChapter id="food" open={chapterOpen.food} count={countFor('food')} onToggle={(open) => onChapterToggle('food', open)}>
+  <div class="guidance-flow">
     {#if hasNutritionGuidance}
     <section id="nutrition-guidance-group" class="guidance-group" aria-labelledby="nutrition-guidance-group-title">
       <div class="guidance-group-heading">
@@ -753,6 +778,8 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
                   </div>
                 </details>
               {/if}
+<!-- PHASE2-SLOT:food - Phase 2 replaces this card grid with the grouped theme list; nothing else here changes. -->
+{#snippet foodItemsSlot()}
               <div class="diet-section">
                 {#if plan.diet.favor.length > 0}
                   <div class="diet-column favor">
@@ -834,6 +861,8 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
                   </div>
                 {/if}
               </div>
+{/snippet}
+{@render foodItemsSlot()}
             </div>
           {/if}
         </div>
@@ -853,6 +882,8 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
           {:else}
             <div class="card-body" id="supplements-body">
               <p class="section-hint">Options linked to the pathways found in this profile.</p>
+<!-- PHASE2-SLOT:supplements - Phase 2 replaces this card grid with the grouped theme list; nothing else here changes. -->
+{#snippet supplementItemsSlot()}
               <div class="supplement-columns">
                 {#if plan.supplements.length > 0}
                   <div class="supplement-column">
@@ -929,6 +960,8 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
                   </div>
                 {/if}
               </div>
+{/snippet}
+{@render supplementItemsSlot()}
               {#if plan.supplementSafety.relevantRules.length > 0}
                 <details class="supplement-safety-details">
                   <summary>Safety details</summary>
@@ -961,7 +994,13 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   </div>
     </section>
     {/if}
+  </div>
+  </ReportChapter>
+  {/if}
 
+  {#if hasTrainingGuidance}
+  <ReportChapter id="movement" open={chapterOpen.movement} count={countFor('movement')} onToggle={(open) => onChapterToggle('movement', open)}>
+  <div class="guidance-flow">
     {#if hasTrainingGuidance}
     <section id="training-guidance-group" class="guidance-group" aria-labelledby="training-guidance-group-title">
       <div class="guidance-group-heading">
@@ -1002,6 +1041,8 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
                 {/each}
               </ul>
             {/if}
+<!-- PHASE2-SLOT:activity - Phase 2 replaces this card grid with the grouped theme list; nothing else here changes. -->
+{#snippet activityItemsSlot()}
             <div class:activity-domain-grid={presentationMode === 'simple'}>
               {#each plan.activity.relevantDomains as domain (domain.id)}
                 <div class="activity-domain">
@@ -1049,6 +1090,8 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
                 </div>
               {/each}
             </div>
+{/snippet}
+{@render activityItemsSlot()}
             {#if presentationMode === 'simple'}
               <div class="activity-stop-list activity-stop-compact">
                 <strong>Pause and get prompt care for</strong>
@@ -1069,7 +1112,37 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     </div>
     </section>
     {/if}
+  </div>
+  </ReportChapter>
+  {/if}
 
+  {#if hasClinicalGuidance}
+  <ReportChapter id="labs" open={chapterOpen.labs} count={countFor('labs')} onToggle={(open) => onChapterToggle('labs', open)}>
+  {#if plan.labTests.length > 0}
+    <section class="lab-spotlight summary-card card" aria-labelledby="lab-spotlight-title">
+      <div class="lab-spotlight-header">
+        <div>
+          <span class="section-kicker lab-kicker">Tests to discuss</span>
+          <h3 id="lab-spotlight-title">Suggested lab &amp; screening follow-ups</h3>
+          <p>DNA-linked tests to bring up with your clinician.</p>
+        </div>
+        <a class="lab-spotlight-jump" href="#lab-followups-card" onclick={(event) => revealAnchor(event, 'lab-followups-card')}>Full lab list →</a>
+      </div>
+      <div class="lab-spotlight-chips">
+        {#each plan.labTests.slice(0, 8) as lt (labKey(lt))}
+          <span class="lab-spotlight-chip">
+            <span class="lab-spotlight-name">{lt.name}</span>
+            <span class="lab-chip-badge {getTierBadgeClass(lt.tier)}">{getTierChipLabel(lt.tier)}</span>
+          </span>
+        {/each}
+        {#if plan.labTests.length > 8}
+          <span class="lab-spotlight-more">+{plan.labTests.length - 8} more below</span>
+        {/if}
+      </div>
+    </section>
+  {/if}
+
+  <div class="guidance-flow">
     {#if hasClinicalGuidance}
     <section id="clinical-guidance-group" class="guidance-group" aria-labelledby="clinical-guidance-group-title">
       <div class="guidance-group-heading">
@@ -1196,7 +1269,83 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     </section>
     {/if}
   </div>
+  </ReportChapter>
+  {/if}
 
+  {#if hasDatabasesChapter}
+  <ReportChapter id="databases" open={chapterOpen.databases} count={countFor('databases')} onToggle={(open) => onChapterToggle('databases', open)}>
+  {#if report.genomewide_clinvar?.changes}
+    <FindingChangesPanel changes={report.genomewide_clinvar.changes} />
+  {/if}
+  {#if report.genomewide_clinvar?.gene_screen}
+    <GeneScreenPanel screen={report.genomewide_clinvar.gene_screen} />
+  {/if}
+  {#if report.genomewide_clinvar}
+    <GenomeWideConditionDiscovery discovery={report.genomewide_clinvar} />
+  {/if}
+
+  {#if readableCatalogAssociations.length > 0}
+    <details class="catalog-associations summary-card card">
+      <summary class="catalog-associations-summary">
+        <span class="catalog-associations-heading">
+          <span class="section-kicker">Public databases</span>
+          <span class="catalog-associations-title">Other database links for curated markers</span>
+          <span class="catalog-associations-hint">Broader condition, trait, and medicine-response references</span>
+        </span>
+        <span class="catalog-associations-count">{readableCatalogAssociations.length} links</span>
+      </summary>
+      <p class="catalog-associations-explainer">
+        These links come from curated research references. Some describe a gene or DNA position broadly and may not identify a lab report for the exact condition.
+      </p>
+      <ul class="catalog-associations-list">
+        {#each (showAllCatalogAssociations ? readableCatalogAssociations : readableCatalogAssociations.slice(0, 6)) as association (association.id)}
+          <li class="catalog-association-row">
+            <div class="catalog-association-top">
+              <h4>{cleanConditionName(association.label) ?? association.label}</h4>
+              <span class="catalog-association-kind">{catalogKindLabel(association.association_is)}</span>
+            </div>
+            <p class="catalog-association-copy">{catalogPlainSummary(association)}</p>
+            <details class="catalog-association-details">
+              <summary>Source details</summary>
+              <div>
+                <span>{association.source_type} · {association.marker_count} {association.marker_count === 1 ? 'marker' : 'markers'}</span>
+                <span>Genes: {association.genes.join(' · ') || 'Not recorded'}</span>
+                <span>Markers: {association.rsids.join(' · ') || 'Not recorded'}</span>
+                {#if association.clinical_significance}<span>Classification: {association.clinical_significance}</span>{/if}
+                {#if association.review_statuses?.length}<span>Review: {association.review_statuses.join(' · ')}</span>{/if}
+                {#if association.allele_match}<span>{catalogAlleleMatchLabel(association.allele_match)}</span>{/if}
+                {#if association.classification}<span>{association.source_type === 'ClinPGx' ? `Evidence ${association.classification}` : association.classification}</span>{/if}
+                {#if association.best_p_value != null}<span>p={association.best_p_value.toExponential(1)}</span>{/if}
+                {#if association.inheritance_models?.length}<span>Inheritance: {association.inheritance_models.join(' · ')}</span>{/if}
+                <span>Relationship: <code>{association.association_is}</code> ({association.association_scope}-level)</span>
+                <span>{association.evidence_summary}</span>
+                {#if association.record_ids.length}<span>Record IDs: {association.record_ids.join(' · ')}</span>{/if}
+                {#if association.rcv_accessions?.length}<span>RCV accessions: {association.rcv_accessions.join(' · ')}</span>{/if}
+                {#if association.study_accessions?.length}<span>Studies: {association.study_accessions.join(' · ')}</span>{/if}
+                {#each association.source_urls.slice(0, 2) as url (url)}
+                  <a href={url} target="_blank" rel="noopener noreferrer">Open {association.source_type} record</a>
+                {/each}
+              </div>
+            </details>
+            {#if (onJumpToMarkers || onJumpToMarker) && association.matched_marker_link_ids.length > 0}
+              <button class="btn btn-xs btn-link catalog-association-link" type="button" onclick={() => viewCatalogAssociation(association)}>
+                View linked DNA →
+              </button>
+            {/if}
+          </li>
+        {/each}
+      </ul>
+      {#if readableCatalogAssociations.length > 6}
+        <button class="catalog-associations-more" type="button" onclick={() => (showAllCatalogAssociations = !showAllCatalogAssociations)}>
+          {showAllCatalogAssociations ? 'Show fewer links' : `Show all ${readableCatalogAssociations.length} links`}
+        </button>
+      {/if}
+    </details>
+  {/if}
+  </ReportChapter>
+  {/if}
+
+  <ReportChapter id="markers" open={chapterOpen.markers} count={countFor('markers')} onToggle={(open) => onChapterToggle('markers', open)}>
   {#if healthAreaSections.length > 0}
     <details class="health-area-index summary-card card">
       <summary class="health-area-index-heading">
@@ -1221,6 +1370,16 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
       </nav>
     </details>
   {/if}
+
+    {@render markersChapter?.()}
+  </ReportChapter>
+
+  {#if hasReferenceChapter}
+  <ReportChapter id="reference" open={chapterOpen.reference} count={countFor('reference')} onToggle={(open) => onChapterToggle('reference', open)}>
+    {@render referenceChapter?.()}
+  </ReportChapter>
+  {/if}
+
 </div>
 
 <style>

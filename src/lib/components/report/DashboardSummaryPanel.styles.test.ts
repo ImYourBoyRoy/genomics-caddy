@@ -203,7 +203,7 @@ describe('DashboardSummaryPanel semantic styling', () => {
   it('scopes collapsed dashboard preferences per profile and keeps review/labs open', () => {
     expect(source).toContain('sampleId: number;');
     expect(source).toContain('let loadedCollapseProfileId = $state<number | null>(null);');
-    expect(source).toContain('genomics_dashboard_collapsed_v3_${profileId}');
+    expect(source).toContain('genomics_dashboard_collapsed_v4_${profileId}');
     expect(source).toContain('labTests: false');
     expect(source).toContain('topFindings: false');
     expect(source).toContain('const defaults = {');
@@ -416,5 +416,66 @@ describe('DashboardSummaryPanel semantic styling', () => {
     ]) {
       expect(source).toContain(`id="${id}" hidden aria-hidden="true"`);
     }
+  });
+  it('places every dashboard block in exactly one report chapter, in reading order', () => {
+    const order = ['review', 'health', 'food', 'movement', 'labs', 'databases', 'markers', 'reference'];
+    const positions = order.map((id) => source.indexOf(`<ReportChapter id="${id}"`));
+    expect(positions.every((position) => position > -1)).toBe(true);
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+    expect(source).toContain('<ReportChapterNav chapters={chapterList}');
+
+    const chapterText = (id: string): string => {
+      const start = source.indexOf(`<ReportChapter id="${id}"`);
+      return source.slice(start, source.indexOf('</ReportChapter>', start));
+    };
+    expect(chapterText('review')).toContain('<ReviewFirstList');
+    expect(chapterText('review')).toContain('class="guidance-index"');
+    expect(chapterText('health')).toContain('<ConvergencePanel');
+    expect(chapterText('health')).toContain('hair-health-context');
+    expect(chapterText('health')).toContain('condition-evidence');
+    expect(chapterText('health')).toContain('id="allergy-guidance-group"');
+    expect(chapterText('food')).toContain('id="nutrition-guidance-group"');
+    expect(chapterText('movement')).toContain('id="training-guidance-group"');
+    expect(chapterText('labs')).toContain('lab-spotlight');
+    expect(chapterText('labs')).toContain('id="clinical-guidance-group"');
+    expect(chapterText('labs')).toContain('id="lab-followups-card"');
+    expect(chapterText('databases')).toContain('<GeneScreenPanel');
+    expect(chapterText('databases')).toContain('<GenomeWideConditionDiscovery');
+    expect(chapterText('databases')).toContain('catalog-associations');
+    expect(chapterText('markers')).toContain('Explore all health areas');
+    expect(chapterText('markers')).toContain('{@render markersChapter?.()}');
+    expect(chapterText('reference')).toContain('{@render referenceChapter?.()}');
+  });
+
+  it('opens the right chapter before an in-page guidance or lab link scrolls', () => {
+    for (const id of ['allergy', 'nutrition', 'training', 'clinical']) {
+      expect(source).toContain(`onclick={(event) => revealAnchor(event, '${id}-guidance-group')}`);
+    }
+    expect(source).toContain("onclick={(event) => revealAnchor(event, 'lab-followups-card')}");
+    expect(source).toContain('function revealAnchor(event: MouseEvent, elementId: string): void');
+    expect(source).toContain('onRevealAnchor(elementId);');
+  });
+
+  it('starts guidance cards open inside an open chapter and re-keys the stored preference', () => {
+    const defaults = source.match(/let collapsed = \$state\(\{[\s\S]*?\n  \}\);/)?.[0] ?? '';
+    expect(defaults).not.toContain('true');
+    expect(source).not.toContain('collapsed_v3_');
+  });
+
+  it('marks the Phase 2 swap slots for food, supplements and activity cards', () => {
+    for (const [tag, snippet] of [
+      ['food', 'foodItemsSlot'],
+      ['supplements', 'supplementItemsSlot'],
+      ['activity', 'activityItemsSlot'],
+    ]) {
+      expect(source).toContain(`PHASE2-SLOT:${tag}`);
+      expect(source).toContain(`{#snippet ${snippet}()}`);
+      expect(source).toContain(`{@render ${snippet}()}`);
+    }
+  });
+
+  it('keeps width-capped dashboard cards capped when they sit inside a chapter body', () => {
+    expect(theme).toContain('.main-content .dashboard-v2 .report-chapter-body > .summary-card');
+    expect(theme).toContain('.main-content .dashboard-v2 .report-chapter-body > .guidance-index');
   });
 });

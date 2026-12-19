@@ -546,6 +546,17 @@ SQLite sidecars, and curated marker-pack source data.
   user-supplied context, labs, clinical history, and appropriate care.
 - Research-found drafts may target only the protected `research_found` pack;
   curated packs are not valid draft-merge targets.
+- Report tab layout (user, 2026-12-18: "chaotic when reviewing results"). Every block belongs to one chapter
+  in `src/lib/utils/reportChapters.ts` (the file holds the block-to-chapter table): review, health, food,
+  movement, labs, databases, markers, reference. `DashboardSummaryPanel.svelte` renders the sticky
+  `ReportChapterNav` and the `ReportChapter` regions; `ReportView.svelte` supplies the markers and reference chapter
+  bodies as snippets and owns the open/closed state, saved per profile under `report-chapters-v1-<id>`.
+  Rules: only Review first starts open and it never collapses; a chapter body is hidden with `hidden`, never removed
+  (print CSS and `printReport` reveal it); any jump to a marker, section or anchor must open its chapter first
+  (`openChapter` / `revealAnchor`, mapping in `chapterForElementId`); a new report block needs a chapter, and a new
+  anchor id needs an entry in `reportChapters.ts` or a known prefix. Keep chapter styling in the static sheet
+  `styles/components/report-chapters.css`. `PHASE2-SLOT:<food|supplements|activity>` comments in the dashboard mark the
+  card grids that the grouped recommendation theme list replaces; keep them until that swap lands.
 
 ## Research evidence registry
 

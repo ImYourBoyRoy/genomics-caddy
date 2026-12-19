@@ -38,6 +38,18 @@
   } from '../../utils/reportOverview';
   import { getRuntimeAppVersion } from '../../utils/appVersion';
   import { formatGeneticSexLabel, formatProfileSexLabel } from '../../utils/uiLabels';
+  import {
+    allChaptersOpen,
+    chapterDomId,
+    chapterForElementId,
+    defaultChapterOpen,
+    readChapterOpen,
+    withAllChapters,
+    withChapterOpen,
+    writeChapterOpen,
+    type ReportChapterId,
+    type ReportChapterOpenState,
+  } from '../../utils/reportChapters';
 
   /*
   Module Docstring:
@@ -45,6 +57,8 @@
   Responsibilities:
   - Display disclaimer banner, export actions, and a color legend.
   - Mount ReportHeader and loop through SectionCard instances.
+  - Own the open/closed state of the report chapters (utils/reportChapters.ts), persist it per profile, and open the
+    right chapter before any jump, "View DNA basis" or print.
   - Show loader state when reports are generating.
   Key Inputs: generatedReport, isGeneratingReport, selectedSample, foundMarkersCount, totalMarkersChecked.
   Key Outputs: Full HTML report template.
@@ -106,6 +120,9 @@
   let loadedPresentationModeKey = $state("");
   let collapsedSections = $state<Record<string, boolean>>({});
   let loadedCollapseProfileId = $state<number | null>(null);
+  // Report chapters: only Review first starts open. Read per profile, like the section collapse state.
+  let chapterOpen = $state<ReportChapterOpenState>(defaultChapterOpen());
+  let loadedChapterProfileId = $state<number | null>(null);
   let isPreparingPrint = $state(false);
   let clinicianPrintSummary = $state<ClinicianSummary | null>(null);
   let printRestore: (() => void) | null = null;
@@ -165,8 +182,54 @@
     }
   }
 
+  $effect(() => {
+    const profileId = selectedSample?.id;
+    if (!browser || !profileId || loadedChapterProfileId === profileId) return;
+    loadedChapterProfileId = profileId;
+    chapterOpen = readChapterOpen(localStorage, profileId);
+  });
+
+  function persistChapters(next: ReportChapterOpenState): void {
+    chapterOpen = next;
+    if (browser && selectedSample?.id) writeChapterOpen(localStorage, selectedSample.id, next);
+  }
+
+  function setChapterOpen(id: ReportChapterId, open: boolean): void {
+    persistChapters(withChapterOpen(chapterOpen, id, open));
+  }
+
+  /** Open a chapter if it is closed (no-op when already open) so a jump target inside it has layout. */
+  function openChapter(id: ReportChapterId): void {
+    if (!chapterOpen[id]) setChapterOpen(id, true);
+  }
+
+  function setAllChapters(open: boolean): void {
+    persistChapters(withAllChapters(chapterOpen, open));
+  }
+
+  function scrollToElement(elementId: string, block: ScrollLogicalPosition = 'start'): void {
+    document.getElementById(elementId)?.scrollIntoView({ behavior: 'smooth', block });
+  }
+
+  /** Chapter chip pressed: open that chapter, wait for it to lay out, then scroll to its heading. */
+  async function jumpToChapter(id: ReportChapterId): Promise<void> {
+    openChapter(id);
+    await tick();
+    scrollToElement(chapterDomId(id));
+  }
+
+  /** Open the chapter that holds this element id (guidance and lab links), then scroll to the element. */
+  async function revealAnchor(elementId: string): Promise<void> {
+    const id = elementId.replace(/^#/, '');
+    const chapter = chapterForElementId(id);
+    if (chapter) openChapter(chapter);
+    await tick();
+    scrollToElement(id);
+  }
+
   function handleJumpToSection(sectionName: string) {
     if (!generatedReport?.sections.some((section) => section.name === sectionName)) return;
+    openChapter('markers');
     setSectionCollapsed(sectionName, false);
     void tick().then(() => {
       document.getElementById(sectionAnchorId(sectionName))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -186,6 +249,7 @@
       }
     }
     if (foundSectionName && foundRsid) {
+      openChapter('markers');
       setSectionCollapsed(foundSectionName, false);
       highlightRsid = foundRsid;
       setTimeout(() => {
@@ -247,6 +311,7 @@
       return marker ? [{ sectionName: section.name, rsid: marker.rsid }] : [];
     }));
     const uniqueSections = Array.from(new Set(targets.map((target) => target.sectionName)));
+    if (targets.length > 0) openChapter('markers');
     uniqueSections.forEach((sectionName) => setSectionCollapsed(sectionName, false));
     const first = targets[0];
     if (!first) return;
@@ -271,12 +336,14 @@
     if (!browser || !generatedReport || isPreparingPrint) return;
 
     const previousCollapsedSections = { ...collapsedSections };
+    const previousChapterOpen = { ...chapterOpen };
     const previousClinicalProvenanceExpanded = clinicalProvenanceExpanded;
     isPreparingPrint = true;
     const restore = () => {
       if (printRestore !== restore) return;
       window.removeEventListener('afterprint', restore);
       collapsedSections = previousCollapsedSections;
+      chapterOpen = previousChapterOpen;
       clinicalProvenanceExpanded = previousClinicalProvenanceExpanded;
       printRestore = null;
       isPreparingPrint = false;
@@ -288,6 +355,8 @@
       ...collapsedSections,
       ...Object.fromEntries(filteredSections.map((section) => [section.name, false])),
     };
+    // Print shows every chapter; the on-screen choice is restored afterwards (and never written to storage).
+    chapterOpen = allChaptersOpen();
     if (presentationMode === 'clinical') clinicalProvenanceExpanded = true;
 
     await tick();
@@ -385,6 +454,7 @@
     findingSearch = '';
     sectionFilter = 'all';
     severityFilter = focus;
+    openChapter('markers');
     await tick();
     for (const sec of filteredSections) setSectionCollapsed(sec.name, false);
     await tick();
@@ -638,8 +708,15 @@
       onJumpToMarkers={handleJumpToMarkers}
       onJumpToSection={handleJumpToSection}
       {onOpenPlan}
-      />
-  {/if}
+      chapterOpen={chapterOpen}
+      onChapterToggle={setChapterOpen}
+      onSelectChapter={jumpToChapter}
+      onSetAllChapters={setAllChapters}
+      onRevealAnchor={revealAnchor}
+      markerCount={visibleMarkerCount}
+    >
+      <!-- Chapter 7, "All markers by area": the reading controls, filters and every marker section card. -->
+      {#snippet markersChapter()}
 
   {#if presentationMode !== 'simple'}
     <header class="report-hero no-print">
@@ -672,30 +749,6 @@
         <span><strong>Clinician-entered data</strong> Not included unless separately documented.</span>
       </div>
     </details>
-  {/if}
-
-  {#if generatedReport.catalog_warnings?.length}
-    <details class="catalog-warnings-banner" aria-label="Reference catalog status">
-      <summary>
-        <span>Reference data needs attention</span>
-        <span class="catalog-warnings-count">
-          {generatedReport.catalog_warnings.length} {generatedReport.catalog_warnings.length === 1 ? 'detail' : 'details'}
-        </span>
-      </summary>
-      <ul>
-        {#each generatedReport.catalog_warnings as warning}
-          <li>{warning}</li>
-        {/each}
-      </ul>
-    </details>
-  {/if}
-
-  {#if generatedReport.import_provenance && generatedReport.import_provenance.liftover_unmapped_rows > 0}
-    <p class="report-coverage-note">
-      {generatedReport.import_provenance.liftover_unmapped_rows.toLocaleString()} of
-      {generatedReport.import_provenance.diagnostics.accepted_rows.toLocaleString()} imported records have no GRCh38 position
-      and are skipped by build-specific database lookups.
-    </p>
   {/if}
 
   <details class="report-chrome-details report-legend-details">
@@ -862,7 +915,40 @@
     {/each}
   </div>
 
+      {/snippet}
+
+      <!-- Chapter 8, "Reference": reference-data notices and the reference index. -->
+      {#snippet referenceChapter()}
+
+  {#if generatedReport.catalog_warnings?.length}
+    <details class="catalog-warnings-banner" aria-label="Reference catalog status">
+      <summary>
+        <span>Reference data needs attention</span>
+        <span class="catalog-warnings-count">
+          {generatedReport.catalog_warnings.length} {generatedReport.catalog_warnings.length === 1 ? 'detail' : 'details'}
+        </span>
+      </summary>
+      <ul>
+        {#each generatedReport.catalog_warnings as warning}
+          <li>{warning}</li>
+        {/each}
+      </ul>
+    </details>
+  {/if}
+
+  {#if generatedReport.import_provenance && generatedReport.import_provenance.liftover_unmapped_rows > 0}
+    <p class="report-coverage-note">
+      {generatedReport.import_provenance.liftover_unmapped_rows.toLocaleString()} of
+      {generatedReport.import_provenance.diagnostics.accepted_rows.toLocaleString()} imported records have no GRCh38 position
+      and are skipped by build-specific database lookups.
+    </p>
+  {/if}
+
   <ReferenceIndex report={generatedReport} />
+
+      {/snippet}
+    </DashboardSummaryPanel>
+  {/if}
 
   <!-- Secondary research surfaces stay below the core report and remain optional. -->
   <VectorPromotedSection {selectedSample} {presentationMode} {highlightRsid} {onExploreResearch} onNavigate={onNavigateToVariant} />

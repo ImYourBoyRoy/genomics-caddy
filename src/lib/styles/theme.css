@@ -3337,6 +3337,8 @@ h1, h2, h3, h4, h5, h6 {
 .main-content .report-export-strip,
 .main-content .dashboard-v2 > .summary-card,
 .main-content .dashboard-v2 > .guidance-index,
+.main-content .dashboard-v2 .report-chapter-body > .summary-card,
+.main-content .dashboard-v2 .report-chapter-body > .guidance-index,
 .main-content .guidance-group,
 .main-content .health-area-index,
 .main-content .report-hero,
@@ -3610,7 +3612,8 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 1.75rem;
 }
 
-.main-content .dashboard-v2 > .summary-card {
+.main-content .dashboard-v2 > .summary-card,
+.main-content .dashboard-v2 .report-chapter-body > .summary-card {
   box-sizing: border-box;
   padding: 1rem;
   background: var(--surface-raised);

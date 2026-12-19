@@ -63,12 +63,16 @@ export function plainTerms(text: string): string {
 /** A gene pair written with a slash, such as CDKN2A/B. cleanGeneSymbols splits it and drops the "B". */
 const SLASH_GENE = /^[A-Z][A-Z0-9-]{1,11}\/[A-Z0-9]{1,6}$/;
 
-/** Gene symbols for display, sorted and unique, keeping a slash pair such as CDKN2A/B whole. */
+/** Words a pack puts next to a gene ("WDR36 region") that are not gene symbols. */
+const GENE_LABEL_WORDS: ReadonlySet<string> = new Set(['REGION', 'LOCUS', 'LOCI', 'GENE', 'GENES', 'VARIANT', 'AREA', 'NEAR', 'PANEL']);
+
+/** Gene symbols for display, sorted and unique, keeping a slash pair such as CDKN2A/B whole. A label word such as "region" is never a gene. */
 export function displayGenes(values: Iterable<string | undefined | null>): string[] {
   const genes = new Set<string>();
   for (const value of values) {
     for (const piece of String(value ?? '').split(/[\s,;|]+/)) {
       const token = piece.replace(/[()[\]{}<>"'.:]/g, '').toUpperCase();
+      if (GENE_LABEL_WORDS.has(token)) continue;
       if (SLASH_GENE.test(token) && !GENOTYPE_LIKE_PATTERN.test(token)) {
         genes.add(token);
         continue;

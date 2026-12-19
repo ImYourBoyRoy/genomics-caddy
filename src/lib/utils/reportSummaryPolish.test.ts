@@ -5,7 +5,7 @@ import taxonomy from '../marker-packs/research_taxonomy.json';
 import type { TopFinding } from './actionabilityEngine';
 import { buildReportSummary, type FindingPlainCopy } from './reportSummary';
 import type { ReportSummary } from './reportSummary.types';
-import { areaNameOf, areaNextStepOf, plainLocusWords, withoutVagueTail } from './reportSummaryWording';
+import { areaNameOf, areaNextStepOf, displayGenes, plainLocusWords, withoutVagueTail } from './reportSummaryWording';
 import {
   AREA_BY_TOPIC,
   GENERAL_NEXT_STEP,
@@ -125,6 +125,14 @@ describe('place names in the DNA are dropped from a subject', () => {
     const [concern] = summarize([finding('a', { gene: 'GENEA', plain_title: 'Higher in studies — Allergic disease locus (11q13.5)', topic_id: 'allergy_atopy_mast_cell' })]).concerns;
     expect(concern.headline).toBe('Allergic disease: higher in studies (GENEA)');
     expect(concern.why).toBe('Studies link this to a higher tendency for allergic disease. It shifts the odds; it does not decide the outcome.');
+  });
+});
+
+describe('gene display', () => {
+  it('never takes a label word such as "region" for a gene symbol', () => {
+    expect(displayGenes(['WDR36 region'])).toEqual(['WDR36']);
+    expect(displayGenes(['11q13.5 (EMSY/LINC02757 region)'])).not.toContain('REGION');
+    expect(displayGenes(['CDKN2A/B'])).toEqual(['CDKN2A/B']);
   });
 });
 

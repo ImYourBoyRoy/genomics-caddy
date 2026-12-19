@@ -557,11 +557,11 @@ SQLite sidecars, and curated marker-pack source data.
   movement, labs, databases, markers, reference. `DashboardSummaryPanel.svelte` renders the sticky
   `ReportChapterNav` and the `ReportChapter` regions; `ReportView.svelte` supplies the markers and reference chapter
   bodies as snippets and owns the open/closed state, saved per profile under `report-chapters-v1-<id>`.
-  Rules: Your summary (first, foldable) and Review first start open and Review first never collapses; a chapter body is hidden with `hidden`, never removed
+  Rules: Details for each result (the `summary` chapter, first, foldable) and Review first start open and Review first never collapses; a chapter body is hidden with `hidden`, never removed
   (print CSS and `printReport` reveal it); any jump to a marker, section or anchor must open its chapter first
   (`openChapter` in `ReportView.svelte`); a new report block needs a chapter. The chapter bar is the one way to
   navigate between chapters: do not add a second jump list, a repeated chapter intro, or a summary block that
-  restates a chapter's own list (Your summary is the one ranked view; it adds no list of its own beyond the ranking). Keep chapter styling in the static sheet
+  restates a chapter's own list (the hero and "Details for each result" are the one ranked view; they add no list of their own beyond the ranking). Keep chapter styling in the static sheet
   `styles/components/report-chapters.css`. The Food, Supplement and Training cards in the dashboard render
   `plan.diet.themes`, `plan.supplementThemes` and `plan.activity.themes` through `RecommendationThemeGroupList`; the
   Plan tab does the same from its own plan. The Tauri UI audit bridge (`agentUiBridge.ts`) measures `.theme-card`.
@@ -597,16 +597,24 @@ SQLite sidecars, and curated marker-pack source data.
   needs 4.5:1, focus ring and icons 3:1. Anything collapsed on screen stays in the page with the `hidden` attribute (never `{#if}`)
   and the print sheets reopen it, because a class `display` beats `hidden` unless a rule says otherwise; print is black on white,
   cards never split (`break-inside: avoid`), the chip bar and buttons are hidden, and the summary chapter ends its page.
-- Report top and page frame (2026-12-19). Report blocks set no page-level width of their own: the shared page frame (applied once in
-  `+page.svelte`) sets it, so `ReportHeader`, `ReportExportActions`, `ReportChapterNav`, chapters, `.review-first` and the dashboard cards
+- Report first screen and page frame (2026-12-19). Report blocks set no page-level width of their own: the shared page frame (applied once in
+  `+page.svelte`) sets it, so `ReportHeader`, `ReportExportActions`, `ReportChapterNav`, chapters, `.review-first`, the hero and the dashboard cards
   must not use `min(100%, var(--report-dashboard-surface-width))` or `margin-inline: auto` (`styles/reportFrame.styles.test.ts` and the
-  component style tests fail on it). Prose keeps a reading width inside the frame (`ch`/`rem` caps on text only). The overview tiles and the export bar are styled only
-  by their own components; `theme.css` holds no second copy. Tile labels are plain ("Review first", "Worth a closer look", "Background
-  findings", "Possible positives") and the Markers filter buttons in `ReportView.svelte` use the same words. Export order: "Personal report"
-  is the single primary button, then "Clinician PDF" and "Report PDF"; the clinician handoff, AI-ready JSON, AI review bundle and the
-  technical files live under "More", and the raw-genotype privacy line stays visible beside the exports and inside the menu. The chapter
-  chips wrap (never `overflow` or ellipsis); `ReportChapterNav` still reads `.content-header`. Inside the chapter "Your summary" has one
-  subtitle (the chapter purpose); the honesty header in `ReportSummary.svelte` shows only with `showTitle`, and its story flows in columns.
+  component style tests fail on it). Prose keeps `var(--ds-measure)` inside the frame (text only). Top to bottom the Report shows: the title row
+  (`ReportHeader`, class `report-top`, not the global `.report-header`; eyebrow "Your results", display title, one primary "Save personal report"
+  and a quiet "Share or export" menu from `ReportExportActions`); the hero (`ReportHero`: "The short version" sentence from `heroHeadline`,
+  "Start here" callout from the first concern, "At a glance" rows with "Details" links); `ReportQuickCards` (foods to lean on, go easy on, before you
+  take a medicine); `ReportNarrative` (the story in a closed `<details>` "Read this as a paragraph" that opens itself for print); the slim
+  `ReportContextLine` ("N of M markers checked", tooltip, four counts as buttons that set the Markers filter); then the sticky "Jump to" row; then
+  the chapters, the first being "Details for each result". Everything on the first screen is built from the same ranked `ReportSummary` the cards
+  use (pure helpers in `reportHome.ts`, styles in `styles/components/report-home.css`); never rank, score or reword there, never derive the
+  plan a second time. Links from the hero and cards go through `jumpToSummaryTarget` in `DashboardSummaryPanel.svelte` (opens the summary chapter,
+  awaits `tick()`, then scrolls; ids come from `concernCardId` and `SUMMARY_TARGET_IDS`). The export menu holds Clinician PDF, Report PDF, clinician
+  handoff, AI-ready JSON, AI review bundle and the technical files; the raw-genotype privacy line stays visible under the buttons, beside the
+  technical files and inside the menu. The "Jump to" row is one text-only row (no database counts) that scrolls sideways with an edge fade and
+  never wraps; `ReportChapterNav` still reads `.content-header`. `ReportSummary` takes `detailsOnly` inside the chapter (no story, no repeated
+  "more results" line); its honesty header shows only with `showTitle`. Sizes in these files come from the `--ds-*` type scale (nothing under 14px
+  except 12px uppercase labels).
 
 - Page frame and header (layout audit, user 2026-12-19). One frame governs the page: `styles/page-frame.css` defines
   `--page-frame-max` (1400px) and applies it once to every direct child of `.main-content` (reference bar, `.content-header`,

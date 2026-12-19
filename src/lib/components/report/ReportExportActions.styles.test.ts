@@ -46,7 +46,7 @@ describe('report export actions', () => {
 
   it('closes the More menu after a choice and on Escape, returning focus to its summary', () => {
     expect(markup).toContain('bind:this={moreEl}');
-    expect(markup).toContain('onkeydown={closeMoreOnEscape}');
+    expect(markup).toContain('<svelte:window onkeydown={closeMoreOnEscape} />');
     expect(source).toContain("event.key !== 'Escape'");
     expect(source).toContain("moreEl.querySelector('summary')?.focus();");
     expect(source).toContain('if (moreEl) moreEl.open = false;');

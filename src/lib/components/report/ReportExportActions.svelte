@@ -43,10 +43,13 @@
 
   function closeMoreOnEscape(event: KeyboardEvent) {
     if (event.key !== 'Escape' || !moreEl?.open) return;
+    const focusWasInside = moreEl.contains(document.activeElement);
     moreEl.open = false;
-    moreEl.querySelector('summary')?.focus();
+    if (focusWasInside) moreEl.querySelector('summary')?.focus();
   }
 </script>
+
+<svelte:window onkeydown={closeMoreOnEscape} />
 
 <section class="report-export-strip card no-print" aria-labelledby="report-export-title">
   <h3 id="report-export-title" class="report-export-title">Export</h3>
@@ -68,7 +71,7 @@
       {isPreparingPrint ? 'Preparing PDF…' : 'Report PDF'}
     </button>
 
-    <details class="report-export-more" bind:this={moreEl} onkeydown={closeMoreOnEscape}>
+    <details class="report-export-more" bind:this={moreEl}>
       <summary>More</summary>
       <div class="report-export-more-menu" role="group" aria-label="More exports, including technical files">
         <button type="button" class="btn btn-secondary btn-sm" onclick={() => runAndClose(() => onExportAudience('clinician'))} disabled={Boolean(audienceExportBusy)}>

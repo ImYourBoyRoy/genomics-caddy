@@ -18,7 +18,7 @@
   border-radius: 0.5rem;
   background: var(--surface-subtle);
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  font-size: var(--ds-fs-small);
 }
 
 .catalog-strip[data-tone='attention'] {
@@ -63,7 +63,8 @@
 .catalog-strip-lead {
   flex: 0 0 auto;
   color: var(--text-primary);
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
 }
 
 .catalog-strip-detail {
@@ -92,7 +93,7 @@
 .catalog-strip .btn {
   min-height: 1.75rem;
   padding: 0.15rem 0.7rem;
-  font-size: 0.74rem;
+  font-size: var(--ds-fs-small);
   white-space: nowrap;
 }
 

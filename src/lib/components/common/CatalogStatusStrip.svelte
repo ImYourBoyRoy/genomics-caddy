@@ -1,7 +1,7 @@
 <script lang="ts">
   /*
   Purpose: One slim, single-line status bar on the report page for the reference databases. It is the only live
-  reference-data surface outside the sidebar's "Reference databases" panel, and it never repeats that panel's
+  reference-data surface outside the sidebar's "Reference data" card, and it never repeats that card's
   "N of 9 ready" line: it says what is happening or what to do, with one small progress track and the action buttons.
   While anything downloads, updates, indexes or is removed it shows the real state ("Downloading" and the file's own
   line), whichever button started it, with a polite screen-reader announcement, so a press never looks like nothing
@@ -51,7 +51,7 @@
   const ACTIVITY_LEAD: Partial<Record<ReferenceActivity['kind'], string>> = {
     download: 'Downloading',
     update: 'Updating',
-    indexing: 'Indexing',
+    indexing: 'Getting ready',
   };
   /** The short bold lead. It carries the verb only: the sidebar panel owns the "N of 9 ready" line. */
   const lead = $derived.by(() => {
@@ -61,7 +61,7 @@
   });
   const detail = $derived.by(() => {
     if (activity.active) return activity.detail;
-    if (downloading) return 'Reference databases';
+    if (downloading) return 'Reference data';
     const parts: string[] = [];
     if (missing > 0) parts.push(`${missing} not downloaded, so your report finds fewer matches.`);
     if (updates > 0) parts.push(`${updates} newer ${updates === 1 ? 'version is' : 'versions are'} available.`);
@@ -71,7 +71,7 @@
     activity.active || downloading
       ? 'Reference data keeps working while this runs.'
       : missing > 0
-        ? 'Missing databases mean fewer ClinVar, GWAS, drug-gene and population-frequency matches in your report.'
+        ? 'Missing databases mean fewer matches in your report.'
         : 'Your downloaded databases keep working. Update when it suits you.',
   );
   const buttonLabel = $derived(

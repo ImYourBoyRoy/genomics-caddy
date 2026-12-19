@@ -608,18 +608,28 @@ SQLite sidecars, and curated marker-pack source data.
   needs 4.5:1, focus ring and icons 3:1. Anything collapsed on screen stays in the page with the `hidden` attribute (never `{#if}`)
   and the print sheets reopen it, because a class `display` beats `hidden` unless a rule says otherwise; print is black on white,
   cards never split (`break-inside: avoid`), the chip bar and buttons are hidden, and the summary chapter ends its page.
+- Nutrients on the Report (2026-12-19). `utils/nutrientInsights.ts` (pure) builds the ranked nutrient list from the report's evaluated markers
+  through the rsID rule table in `utils/nutrientInsightRules.ts`; it never changes ranking, tiers or scoring and never re-scores evidence: the
+  label comes from the marker's existing tier (A strong, B moderate, C early; D and E never single a nutrient out). A nutrient is singled out
+  only by a marker with a STATED direction (a lower level, or iron overload) that the person carries (`effect_count` at least 1, two copies where
+  the rule says so, `interpretation_allowed`); `unclear` rows (most nutrient markers, FUT2, VDR, FADS, magnesium, selenium, zinc, choline,
+  vitamin A) only appear in a "looked at, not singled out" note. Copy is plain (reading grade 8 or lower), says "your DNA suggests", never a
+  deficiency, cure, dose or supplement recommendation; iron overload gives foods to go easy on and "do not take iron pills unless a blood test
+  shows you need them", never "eat more iron". Foods come only from `foodGuide.ts` groups named in the rule table (the test fails on an unknown
+  group or food). Add a nutrient or rule only with a pack row that states its direction. `NutrientDetails` ("Nutrients", id
+  `SUMMARY_TARGET_IDS.nutrients`) sits in "Details for each result"; styles in `styles/components/report-nutrients.css`.
 - Report first screen and page frame (2026-12-19). Report blocks set no page-level width of their own: the shared page frame (applied once in
   `+page.svelte`) sets it, so `ReportHeader`, `ReportExportActions`, `ReportChapterNav`, chapters, `.review-first`, the hero and the dashboard cards
   must not use `min(100%, var(--report-dashboard-surface-width))` or `margin-inline: auto` (`styles/reportFrame.styles.test.ts` and the
   component style tests fail on it). Prose keeps `var(--ds-measure)` inside the frame (text only). Top to bottom the Report shows: the title row
   (`ReportHeader`, class `report-top`, not the global `.report-header`; eyebrow "Your results", display title, one primary "Save personal report"
   and a quiet "Share or export" menu from `ReportExportActions`); the hero (`ReportHero`: "The short version" sentence from `heroHeadline`,
-  "Start here" callout from the first concern, "At a glance" rows with "Details" links); `ReportQuickCards` (foods to lean on, go easy on, before you
-  take a medicine); `ReportNarrative` (the story in a closed `<details>` "Read this as a paragraph" that opens itself for print); the slim
+  "Start here" callout from the first concern, "At a glance" rows with "Details" links); `NutrientAttentionCard` ("Nutrients worth attention");
+  `ReportQuickCards` (foods that supply those nutrients, go easy on with why, before you take a medicine); `ReportNarrative` (the story in a closed `<details>` "Read this as a paragraph" that opens itself for print); the slim
   `ReportContextLine` ("N of M markers checked", tooltip, four counts as buttons that set the Markers filter); then the sticky "Jump to" row; then
   the chapters, the first being "Details for each result". Everything on the first screen is built from the same ranked `ReportSummary` the cards
   use (pure helpers in `reportHome.ts`, styles in `styles/components/report-home.css`); never rank, score or reword there, never derive the
-  plan a second time. Links from the hero and cards go through `jumpToSummaryTarget` in `DashboardSummaryPanel.svelte` (opens the summary chapter,
+  plan a second time. The hero headline counts real totals (`concerns.length + more_concerns_count`, never the cap of five). Links from the hero and cards go through `jumpToSummaryTarget` in `DashboardSummaryPanel.svelte` (opens the summary chapter,
   awaits `tick()`, then scrolls; ids come from `concernCardId` and `SUMMARY_TARGET_IDS`). The export menu holds Clinician PDF, Report PDF, clinician
   handoff, AI-ready JSON, AI review bundle and the technical files; the raw-genotype privacy line stays visible under the buttons, beside the
   technical files and inside the menu. The "Jump to" row is one text-only row (no database counts) that scrolls sideways with an edge fade and

@@ -13,6 +13,8 @@ export const SYNTHETIC_APPLIES_WHEN = 'Only matters if you take or are offered a
 
 export function syntheticReportSummary(): ReportSummary {
   return {
+    // Every concern is a probable or potential tendency worth reviewing with a clinician, so every one has
+    // needs_clinician true. A medicine result is kept apart from the ranked list in `medicine_notes`.
     concerns: [
       {
         rank: 1,
@@ -24,6 +26,7 @@ export function syntheticReportSummary(): ReportSummary {
         confidence: 'moderate',
         evidence_label: 'Moderate evidence',
         needs_clinician: true,
+        signal_size: 'larger',
         basis_marker_count: 1,
         basis_genes: ['GENEA'],
         basis_marker_link_ids: ['link:example-a'],
@@ -32,20 +35,20 @@ export function syntheticReportSummary(): ReportSummary {
       },
       {
         rank: 2,
-        concern_id: 'concern:example-medicine',
-        kind: 'medicine',
-        headline: 'Tell your pharmacist if you take a statin',
-        why: 'This result can change how some people respond to one cholesterol medicine.',
-        what_to_do: 'Mention it to your pharmacist or doctor before any medicine change.',
-        applies_when: SYNTHETIC_APPLIES_WHEN,
-        confidence: 'moderate',
-        evidence_label: 'Moderate evidence',
+        concern_id: 'concern:example-risk',
+        kind: 'personal-risk',
+        headline: 'Blood sugar tends to run higher in studies',
+        why: 'Studies link this result to a higher tendency for blood sugar to run high. It is a tendency, not a diagnosis.',
+        what_to_do: 'Ask your doctor whether a blood sugar test is worth doing.',
+        confidence: 'strong',
+        evidence_label: 'Strong evidence',
         needs_clinician: true,
-        basis_marker_count: 2,
-        basis_genes: ['GENEB', 'GENEC'],
-        basis_marker_link_ids: ['link:example-b', 'link:example-c'],
-        source_finding_ids: ['finding:example-b', 'finding:example-c'],
-        ranking_reason: 'Medicine marker; ranked below personal signals.',
+        signal_size: 'moderate',
+        basis_marker_count: 4,
+        basis_genes: ['GENEB'],
+        basis_marker_link_ids: ['link:example-e'],
+        source_finding_ids: ['finding:example-e'],
+        ranking_reason: 'Personal risk with a medium signal; ranked after confirm-first results.',
       },
       {
         rank: 3,
@@ -56,7 +59,8 @@ export function syntheticReportSummary(): ReportSummary {
         what_to_do: 'Add one fiber-rich food to each meal.',
         confidence: 'early',
         evidence_label: 'Early evidence',
-        needs_clinician: false,
+        needs_clinician: true,
+        signal_size: 'smaller',
         basis_marker_count: 3,
         basis_genes: ['GENED'],
         basis_marker_link_ids: ['link:example-d'],
@@ -65,6 +69,26 @@ export function syntheticReportSummary(): ReportSummary {
       },
     ],
     more_concerns_count: 4,
+    medicine_notes: [
+      {
+        rank: 1,
+        concern_id: 'concern:example-medicine',
+        kind: 'medicine',
+        headline: 'Tell your pharmacist if you take a statin',
+        why: 'This result can change how some people respond to one cholesterol medicine.',
+        what_to_do: 'Mention it to your pharmacist or doctor before any medicine change.',
+        applies_when: SYNTHETIC_APPLIES_WHEN,
+        confidence: 'moderate',
+        evidence_label: 'Moderate evidence',
+        needs_clinician: true,
+        signal_size: 'larger',
+        basis_marker_count: 2,
+        basis_genes: ['GENEC', 'GENEF'],
+        basis_marker_link_ids: ['link:example-b', 'link:example-c'],
+        source_finding_ids: ['finding:example-b', 'finding:example-c'],
+        ranking_reason: 'Medicine result; kept apart from the ranked list.',
+      },
+    ],
     eat: [
       {
         theme_id: 'theme:example-greens',

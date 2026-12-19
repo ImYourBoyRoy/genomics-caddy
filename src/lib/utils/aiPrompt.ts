@@ -28,6 +28,7 @@ import {
   buildConditionEvidenceSummaries,
 } from './conditionEvidence';
 import { getLaypersonTranslation, getSimpleFindingCopy, type LaypersonTranslation } from "./layperson";
+import { plainReviewHeadline } from "./plainReviewCopy";
 import { normalizeFindingSemantics } from './findingSemantics';
 import { isCallableGenotype } from './genotype';
 import {
@@ -267,7 +268,7 @@ export function buildMarkerPayload(
     source_names: (m.sources || []).map((source) => source.name),
     layperson_summary: layperson
       ? {
-          simple_impact: simpleCopy.plain_title,
+          simple_impact: plainReviewHeadline({ plain_title: simpleCopy.plain_title, gene: m.gene, direction_label: simpleCopy.direction_label }) || simpleCopy.plain_title,
           direction: simpleCopy.direction_label,
           simple_meaning: simpleCopy.signal,
           why_it_matters: simpleCopy.why_it_matters,

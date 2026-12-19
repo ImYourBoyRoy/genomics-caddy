@@ -898,7 +898,8 @@ describe('ranked summary in the audience exports', () => {
     const nextHeading = block.indexOf('\n## ', 5);
     const summaryText = nextHeading > 0 ? block.slice(0, nextHeading) : block;
     expect(summaryText).toContain('Treat this order as authoritative');
-    expect(summaryText).toContain('ranking reason: Medicine marker; ranked below personal signals.');
+    expect(summaryText).toContain('ranking reason: Needs confirmation; ranked above personal signals.');
+    expect(summaryText).toContain('### Medicine notes (not ranked)');
     expect(summaryText).not.toMatch(GENOTYPE_LOOKING);
     // The existing AI sections still follow the ranked block.
     expect(output.indexOf('## Ranked summary')).toBeLessThan(output.search(/\n## (?!AI review instructions|Ranked summary)/));

@@ -63,11 +63,14 @@
   {/if}
 
   {#if examples.length > 0}
-    <ul class="theme-examples" aria-label="Examples">
-      {#each examples as example, index (`${index}:${example}`)}
-        <li class="theme-example">{example}</li>
-      {/each}
-    </ul>
+    <div class="theme-examples-row">
+      <span class="theme-examples-label" aria-hidden="true">{examples.length === 1 ? 'For example' : 'Examples'}</span>
+      <ul class="theme-examples" aria-label="Examples">
+        {#each examples as example, index (`${index}:${example}`)}
+          <li class="theme-example">{example}</li>
+        {/each}
+      </ul>
+    </div>
   {/if}
 
   {#if theme.needs_clinician}

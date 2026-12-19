@@ -8,8 +8,9 @@
   Outputs: Up to two sections. Inside each, picks that rest on a specific DNA result come first; broad
   healthy habits sit behind a collapsed disclosure with a count. Renders nothing when both lists are empty.
   Notes: Plain props only, no store access, no genotype values. The "Helps with" line is general
-  nutrition and is visibly labelled so; it is never a DNA claim. When a list has no specific picks, its
-  general picks are shown open (a closed disclosure would hide the whole list).
+  nutrition and is visibly labelled so; it is never a DNA claim. When a list has no specific picks, there is no
+  tier heading: one line says the picks are general healthy habits, the rows drop the per-row tag (the Helps with
+  text stays) and the picks are shown open (a closed disclosure would hide the whole list).
   */
   import '#lib/styles/components/report-summary.css';
   import '#lib/styles/components/report-summary-lists.css';
@@ -45,7 +46,7 @@
   const generalOf = (picks: SummaryFoodPick[]) => picks.filter((pick) => pick.specificity !== 'specific');
 </script>
 
-{#snippet row(pick: SummaryFoodPick)}
+{#snippet row(pick: SummaryFoodPick, showTag: boolean)}
   {@const helps = benefitText(pick.helps_with)}
   <li class="summary-food-row" data-polarity={pick.polarity} data-specificity={pick.specificity}>
     <div class="summary-food-main">
@@ -65,7 +66,9 @@
     <p class="summary-food-line">{pick.one_line}</p>
     {#if helps}
       <p class="summary-general">
-        <span class="summary-general-tag">General nutrition</span>
+        {#if showTag}
+          <span class="summary-general-tag">General nutrition</span>
+        {/if}
         <span class="summary-general-text">Helps with: {helps}</span>
       </p>
     {/if}
@@ -90,13 +93,22 @@
         {@const specific = specificOf(picks)}
         {@const general = generalOf(picks)}
         {@const baseId = `${uid}-${list.key}`}
+        {@const allGeneral = specific.length === 0}
         <section class="summary-food-list" data-polarity={list.key} aria-labelledby="{baseId}-title">
           <svelte:element this={`h${headingLevel}`} id="{baseId}-title" class="summary-section-title">
             {list.title}
           </svelte:element>
           <p class="summary-section-blurb">{list.blurb}</p>
 
-          {#if specific.length > 0}
+          {#if allGeneral}
+            <!-- Nothing here rests on a specific DNA result: say so once, with no tier heading and no per-row tag. -->
+            <p class="summary-general-note">These are general healthy habits, not a specific DNA result.</p>
+            <ul class="summary-food-rows" aria-label="{list.title}: general healthy habits">
+              {#each general as pick (pick.theme_id)}
+                {@render row(pick, false)}
+              {/each}
+            </ul>
+          {:else}
             <div class="summary-tier">
               <svelte:element this={`h${tierLevel}`} class="summary-tier-title">
                 Based on a specific DNA result
@@ -104,15 +116,13 @@
               </svelte:element>
               <ul class="summary-food-rows">
                 {#each specific as pick (pick.theme_id)}
-                  {@render row(pick)}
+                  {@render row(pick, true)}
                 {/each}
               </ul>
             </div>
-          {/if}
 
-          {#if general.length > 0}
-            <div class="summary-tier" data-tier="general">
-              {#if specific.length > 0}
+            {#if general.length > 0}
+              <div class="summary-tier" data-tier="general">
                 <svelte:element this={`h${tierLevel}`} class="summary-tier-title summary-tier-toggle-title">
                   <button
                     type="button"
@@ -125,20 +135,15 @@
                     General healthy habits your results lean toward ({general.length})
                   </button>
                 </svelte:element>
-              {:else}
-                <svelte:element this={`h${tierLevel}`} class="summary-tier-title">
-                  General healthy habits your results lean toward
-                  <span class="summary-count">{general.length}</span>
-                </svelte:element>
-              {/if}
-              {#if specific.length === 0 || generalOpen[list.key]}
-                <ul class="summary-food-rows" id="{baseId}-general">
-                  {#each general as pick (pick.theme_id)}
-                    {@render row(pick)}
-                  {/each}
-                </ul>
-              {/if}
-            </div>
+                {#if generalOpen[list.key]}
+                  <ul class="summary-food-rows" id="{baseId}-general">
+                    {#each general as pick (pick.theme_id)}
+                      {@render row(pick, true)}
+                    {/each}
+                  </ul>
+                {/if}
+              </div>
+            {/if}
           {/if}
         </section>
       {/if}

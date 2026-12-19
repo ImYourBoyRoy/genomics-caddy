@@ -9,7 +9,8 @@
   marker count and genes once.
   Notes: Plain props only, no store access, no genotype values. Confidence is always a text chip. A
   medicine or confirm-first concern keeps its "applies to" and "check with your doctor" wording and is
-  never worded as a diagnosis or a personal risk.
+  never worded as a diagnosis or a personal risk. The amber "Check with your doctor first" notice shows for
+  confirm-first and personal-risk concerns, not for medicine ones (their Applies to chip says it).
   */
   import '#lib/styles/components/report-summary.css';
   import type { SummaryConcern } from '../../utils/reportSummary.types';
@@ -32,6 +33,9 @@
   let titleId = $derived(`${uid}-title`);
   let whyId = $derived(`${uid}-why`);
   let canJump = $derived(!!onJumpToMarker && concern.basis_marker_link_ids.length > 0);
+  // A medicine concern already says "Only matters if you take..." in its Applies to chip and in what to do, so the
+  // amber notice would only repeat it. Confirm-first and personal-risk concerns keep it.
+  let showClinicianNote = $derived(concern.needs_clinician && concern.kind !== 'medicine');
   let markerWord = $derived(pluralize(concern.basis_marker_count, 'marker', 'markers'));
 </script>
 
@@ -75,7 +79,7 @@
     </div>
   {/if}
 
-  {#if concern.needs_clinician}
+  {#if showClinicianNote}
     <p class="summary-note" data-kind="clinician">
       <strong>Check with your doctor first.</strong>
       This depends on a medicine, a dose or a lab result.

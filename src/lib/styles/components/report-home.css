@@ -1,0 +1,475 @@
+/* ./src/lib/styles/components/report-home.css */
+/*
+Purpose: The first screen of the Report tab: the title row (ReportHeader), the hero card with "Start here" and the "At a
+glance" list (ReportHero), the three quick cards (ReportQuickCards), the folded paragraph (ReportNarrative) and the slim
+context line (ReportContextLine).
+Type, spacing, radius and elevation come from design-tokens.css (--ds-*); colours come from the theme variables, so dark
+and light both follow. Static sheet for WebKitGTK first paint; do not move these rules into a Svelte scoped <style> block.
+The accent colour marks the "Start here" callout and the first rank number only. Meaning is always text, never colour alone.
+Every flex or grid child sets min-width: 0 and long words wrap, so nothing widens the page between 900px and 1900px.
+No hex or rgb here (the print block uses the named colours black and white).
+*/
+
+/* ---------- Layout of the whole first screen ---------- */
+
+.report-home {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ds-s-5);
+  margin-bottom: var(--ds-s-3);
+}
+
+/* ---------- Title row ---------- */
+
+.report-top {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--ds-s-4) var(--ds-s-5);
+  margin: 0 0 var(--ds-s-5);
+}
+
+.report-top-title {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ds-s-1);
+}
+
+.report-top-heading {
+  overflow-wrap: anywhere;
+}
+
+.report-top-actions {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 1 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--ds-s-2);
+}
+
+/* ---------- Hero card ---------- */
+
+.report-hero-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ds-s-4);
+  container-type: inline-size;
+  color: var(--text-primary);
+}
+
+.report-hero-headline {
+  max-width: 36ch;
+  overflow-wrap: anywhere;
+}
+
+.report-hero-lead {
+  overflow-wrap: anywhere;
+}
+
+.report-hero-more { margin: 0; }
+
+/* "Start here": the one accent-marked callout. */
+.report-start {
+  display: flex;
+  min-width: 0;
+  max-width: var(--ds-measure);
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: var(--ds-s-1);
+  padding: var(--ds-s-4) var(--ds-s-5);
+  border-left: 4px solid var(--accent-bright);
+  border-radius: var(--ds-r-sm);
+  background: var(--accent-soft);
+}
+
+.report-start-label {
+  margin: 0;
+  color: var(--accent-bright);
+  font-size: var(--ds-fs-label);
+  font-weight: var(--ds-fw-bold);
+  letter-spacing: var(--ds-tracking-label);
+  text-transform: uppercase;
+}
+
+.report-start-todo {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-lead);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-body);
+  overflow-wrap: anywhere;
+}
+
+.report-start-about {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- At a glance ---------- */
+
+.report-glance {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ds-s-2);
+  padding-top: var(--ds-s-5);
+  border-top: 1px solid var(--border-color);
+}
+
+.report-glance-title {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-label);
+  font-weight: var(--ds-fw-semibold);
+  letter-spacing: var(--ds-tracking-label);
+  text-transform: uppercase;
+}
+
+.report-glance-list {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  list-style: none;
+}
+
+.report-glance-row {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--ds-s-4);
+  padding: var(--ds-s-3) 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.report-glance-row:first-child { border-top: 0; }
+
+.report-glance-rank {
+  color: var(--text-primary);
+  font-size: var(--ds-fs-display);
+  font-weight: var(--ds-fw-bold);
+  line-height: var(--ds-lh-tight);
+  text-align: center;
+}
+
+/* The first rank is the "Start here" item, so it carries the accent too. */
+.report-glance-row:first-child .report-glance-rank { color: var(--accent-bright); }
+
+.report-glance-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ds-s-1);
+}
+
+.report-glance-name {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-card-title);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+  overflow-wrap: anywhere;
+}
+
+.report-glance-line {
+  max-width: var(--ds-measure);
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.report-glance-side {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ds-s-2) var(--ds-s-3);
+}
+
+.report-glance-more {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--ds-s-2);
+  margin: 0;
+  padding-top: var(--ds-s-2);
+  border-top: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  overflow-wrap: anywhere;
+}
+
+/* A narrow card (a narrow window, or the sidebar open) stacks the label chips under the text. */
+@container (max-width: 44rem) {
+  .report-glance-row {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    row-gap: var(--ds-s-2);
+  }
+
+  .report-glance-rank {
+    font-size: var(--ds-fs-title);
+  }
+
+  .report-glance-side {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- Quiet text link (Details, See all ...) ---------- */
+
+.report-link-button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: var(--ds-s-1) var(--ds-s-2);
+  border: 0;
+  border-radius: var(--ds-r-sm);
+  background: transparent;
+  color: var(--accent-bright);
+  font: inherit;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  text-align: left;
+  cursor: pointer;
+}
+
+.report-link-button:hover { background: var(--surface-subtle); text-decoration: underline; }
+
+.report-link-button:focus-visible,
+.report-context-link:focus-visible,
+.report-context-info:focus-visible,
+.report-narrative-summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- Three quick cards ---------- */
+
+.report-quick-grid {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--ds-s-4);
+  align-items: stretch;
+  list-style: none;
+}
+
+.report-quick-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-s-3);
+  overflow-wrap: anywhere;
+}
+
+.report-quick-chips {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  gap: var(--ds-s-2);
+  list-style: none;
+}
+
+.report-quick-chip {
+  min-width: 0;
+  max-width: 100%;
+  padding: 2px var(--ds-s-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--ds-r-pill);
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.report-quick-count {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-lead);
+  font-weight: var(--ds-fw-semibold);
+}
+
+.report-quick-line {
+  max-width: var(--ds-measure);
+}
+
+.report-quick-card > .report-link-button {
+  margin-top: auto;
+  padding-left: 0;
+}
+
+/* ---------- Read this as a paragraph ---------- */
+
+.report-narrative { min-width: 0; }
+
+.report-narrative-summary {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: var(--ds-s-2);
+  color: var(--accent-bright);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  cursor: pointer;
+  list-style: none;
+}
+
+.report-narrative-summary::-webkit-details-marker { display: none; }
+.report-narrative-summary::before { content: '▸'; font-size: var(--ds-fs-small); }
+.report-narrative[open] > .report-narrative-summary::before { content: '▾'; }
+.report-narrative-summary:hover { text-decoration: underline; }
+
+.report-narrative-body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ds-s-3);
+  padding: var(--ds-s-2) 0 var(--ds-s-2) var(--ds-s-4);
+  border-left: 2px solid var(--border-color);
+}
+
+.report-narrative-paragraph {
+  max-width: var(--ds-measure);
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-body);
+  line-height: var(--ds-lh-body);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Slim context line ---------- */
+
+.report-context {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-s-1) var(--ds-s-5);
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+}
+
+.report-context-coverage {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--ds-s-2);
+  margin: 0;
+}
+
+.report-context-info {
+  display: inline-grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--ds-fs-small);
+  line-height: 1;
+  cursor: help;
+}
+
+.report-context-counts {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  gap: 0 var(--ds-s-4);
+  list-style: none;
+}
+
+.report-context-counts > li + li {
+  padding-left: var(--ds-s-4);
+  border-left: 1px solid var(--border-color);
+}
+
+.report-context-link {
+  min-height: 2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.report-context-link:hover:not(:disabled),
+.report-context-link.report-context-active { color: var(--text-primary); }
+.report-context-link.report-context-active { font-weight: var(--ds-fw-semibold); }
+.report-context-link:disabled { cursor: default; text-decoration: none; }
+
+/* ---------- Small windows and motion ---------- */
+
+@media (max-width: 900px) {
+  .report-top,
+  .report-top-actions { align-items: flex-start; }
+  .report-hero-card { padding: var(--ds-s-5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .report-link-button,
+  .report-context-link { transition: none; animation: none; }
+}
+
+/* ---------- Paper ---------- */
+
+@media print {
+  .report-hero-card,
+  .report-quick-card {
+    border: 1px solid black !important;
+    background: white !important;
+    box-shadow: none !important;
+    color: black !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-hero-card *,
+  .report-quick-card * {
+    background: white !important;
+    color: black !important;
+  }
+
+  .report-start { border-left: 4px solid black !important; }
+
+  .report-link-button,
+  .report-narrative-summary,
+  .report-context { display: none !important; }
+
+  .report-glance-row {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-top-color: black !important;
+  }
+}

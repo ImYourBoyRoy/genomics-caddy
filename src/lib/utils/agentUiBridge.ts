@@ -435,7 +435,7 @@ function collectLayoutMetrics(): AgentUiLayoutMetrics {
   const actionQueueItemWidths = getWidthBounds('.review-row');
   const actionQueueItems = Array.from(document.querySelectorAll<HTMLElement>('.review-row'));
   const actionQueueShell = document.querySelector<HTMLElement>('.action-queue');
-  const reportOverview = document.querySelector<HTMLElement>('.report-header[data-presentation-mode="simple"]');
+  const reportOverview = document.querySelector<HTMLElement>('.report-top');
   const dashboardGuidance = document.querySelector<HTMLElement>('.grid-layout');
   const dashboardGuidanceCardWidths = getWidthBounds('.grid-layout .summary-card');
   const expandedSectionNames = Array.from(

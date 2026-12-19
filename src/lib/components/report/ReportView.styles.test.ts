@@ -106,13 +106,16 @@ describe('ReportView Help Guide surface', () => {
     expect(source).toContain('onJumpToSection={handleJumpToSection}');
   });
 
-  it('places the common export strip before the report reading flow', () => {
+  it('places the export actions in the title row, before the report reading flow', () => {
     const headerIndex = source.indexOf('<ReportHeader');
     const exportIndex = source.indexOf('<ReportExportActions');
     const summaryIndex = source.indexOf('<DashboardSummaryPanel');
 
+    // The actions are a snippet of the title row, so they sit between the header's open and close tags.
     expect(exportIndex).toBeGreaterThan(headerIndex);
-    expect(exportIndex).toBeLessThan(summaryIndex);
+    expect(exportIndex).toBeLessThan(source.indexOf('</ReportHeader>'));
+    expect(source.indexOf('</ReportHeader>')).toBeLessThan(summaryIndex);
+    expect(source).toContain('{#snippet actions()}');
     expect(source).toContain("import ReportExportActions from './ReportExportActions.svelte';");
     expect(source).toContain('onExportAiJson={exportAiReviewJson}');
     expect(source).not.toContain('<summary>Report actions</summary>');

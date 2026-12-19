@@ -10,7 +10,7 @@
  *
  * | chapter    | blocks                                                                                          |
  * | ---------- | ----------------------------------------------------------------------------------------------- |
- * | summary    | "Your summary": ranked concerns, what to eat and go easy on, lens callouts (open by default)   |
+ * | summary    | "Details for each result": concern cards, medicine notes, food lists, lens callouts (open)      |
  * | review     | Review first list, "How to use suggestions" (always open)                                       |
  * | health     | Where your results line up, Hair health, Matched condition context, Allergy & sensitivity      |
  * | food       | Food & supplements (`nutrition-guidance-group`)                                                 |
@@ -19,6 +19,9 @@
  * | databases  | What changed, Gene screen, Genome-wide condition discovery, Public database links              |
  * | markers    | Explore all health areas index, reading controls and filters, every marker section card         |
  * | reference  | Reference data notices, the reference index                                                     |
+ *
+ * The first screen (title row, the short version with "At a glance", three quick cards, the folded paragraph and the
+ * slim context line) sits above the "Jump to" row and belongs to no chapter; its links open the summary chapter.
  *
  * This module is pure: the open/closed state lives in ReportView, which persists it per profile in
  * localStorage (same pattern as the per-section collapse state) through the helpers below.
@@ -58,9 +61,9 @@ export interface ReportChapterDefinition {
 export const REPORT_CHAPTERS: readonly ReportChapterDefinition[] = [
   {
     id: 'summary',
-    navLabel: 'Your summary',
-    title: 'Your summary',
-    purpose: 'What matters most in your results, in plain words, with what to eat and what to go easy on.',
+    navLabel: 'Each result',
+    title: 'Details for each result',
+    purpose: 'One card for each top result: why it is on the list and what to do, then the medicine notes and food lists.',
     unit: { one: 'concern', other: 'concerns' },
     // Open by default but foldable. A saved v1 state has no `summary` key, so it reads as open (no key bump needed).
     collapsible: true,
@@ -178,7 +181,7 @@ export function chapterStorageKey(sampleId: number): string {
   return `report-chapters-v1-${sampleId}`;
 }
 
-/** Tolerant parse: unknown ids and non-boolean values are ignored; Review first always stays open and Your summary defaults to open. */
+/** Tolerant parse: unknown ids and non-boolean values are ignored; Review first always stays open and the first chapter (Details for each result) defaults to open. */
 export function parseChapterOpen(raw: string | null | undefined): ReportChapterOpenState {
   const state = defaultChapterOpen();
   if (!raw) return state;

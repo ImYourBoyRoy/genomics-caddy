@@ -17,6 +17,7 @@
   import '#lib/styles/components/report-summary.css';
   import '#lib/styles/components/report-summary-lists.css';
   import type { SummaryFoodPick } from '../../utils/reportSummary.types';
+  import { SUMMARY_TARGET_IDS } from './reportHome';
   import { benefitText, CONFIDENCE_LABELS, CONFIDENCE_MARKS } from './summaryLabels';
 
   interface Props {
@@ -96,7 +97,12 @@
         {@const general = generalOf(picks)}
         {@const baseId = `${uid}-${list.key}`}
         {@const allGeneral = specific.length === 0}
-        <section class="summary-food-list" data-polarity={list.key} aria-labelledby="{baseId}-title">
+        <section
+          id={SUMMARY_TARGET_IDS[list.key]}
+          class="summary-food-list"
+          data-polarity={list.key}
+          aria-labelledby="{baseId}-title"
+        >
           <svelte:element this={`h${headingLevel}`} id="{baseId}-title" class="summary-section-title">
             {list.title}
           </svelte:element>

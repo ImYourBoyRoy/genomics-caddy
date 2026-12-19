@@ -6,32 +6,78 @@ Tokens only: colors come from theme.css semantic variables. Every flex/grid chil
 min-width: 0 so nothing widens the page at 640px or 1865px.
 */
 
-/* ---------- Sticky chapter navigation ---------- */
+/* ---------- Sticky "Jump to" row ---------- */
 
+/* One short row, text only. It never wraps: the links scroll sideways inside the scroller, with a soft fade on a side that
+   has more to reveal. The sticky offset is measured by ReportChapterNav (the height of the app header). */
 .report-chapter-nav {
   position: sticky;
   top: 0; /* ReportChapterNav replaces this with the measured height of the app header. */
   z-index: 30;
   display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
+  align-items: center;
+  gap: var(--ds-s-3);
   /* No width of its own: the shared page frame sets the width, so the bar lines up with every other block. */
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
-  padding: 0.35rem 0.5rem;
+  padding: 0 var(--ds-s-4);
   border: 1px solid var(--border-color);
-  border-radius: 0.7rem;
+  border-radius: var(--ds-r-md);
   background: var(--surface-sticky);
 }
 
-/* Chips wrap onto a second row instead of scrolling or clipping, so every chapter is always visible. */
+.report-chapter-nav-label {
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-label);
+  font-weight: var(--ds-fw-semibold);
+  letter-spacing: var(--ds-tracking-label);
+  text-transform: uppercase;
+}
+
+.report-chapter-nav-scroller {
+  --report-nav-fade-start: 0px;
+  --report-nav-fade-end: 0px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black var(--report-nav-fade-start),
+    black calc(100% - var(--report-nav-fade-end)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black var(--report-nav-fade-start),
+    black calc(100% - var(--report-nav-fade-end)),
+    transparent 100%
+  );
+}
+
+.report-chapter-nav-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.report-chapter-nav-scroller[data-fade-start='true'] {
+  --report-nav-fade-start: var(--ds-s-6);
+}
+
+.report-chapter-nav-scroller[data-fade-end='true'] {
+  --report-nav-fade-end: var(--ds-s-6);
+}
+
 .report-chapter-nav-list {
   display: flex;
-  flex: 1 1 auto;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-  min-width: 0;
+  flex-wrap: nowrap;
+  gap: var(--ds-s-1);
+  width: max-content;
+  min-width: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -39,24 +85,22 @@ min-width: 0 so nothing widens the page at 640px or 1865px.
 
 .report-chapter-nav-list > li {
   flex: 0 0 auto;
-  min-width: 0;
-  max-width: 100%;
 }
 
 .report-chapter-chip,
 .report-chapter-expand-all {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  min-height: 2.25rem;
-  padding: 0.2rem 0.65rem;
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
-  background: var(--surface-raised);
+  min-height: 2.75rem;
+  padding: 0 var(--ds-s-3);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
   color: var(--text-secondary);
   font: inherit;
-  font-size: 0.8rem;
-  font-weight: 650;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
@@ -64,8 +108,7 @@ min-width: 0 so nothing widens the page at 640px or 1865px.
 
 .report-chapter-expand-all {
   flex: 0 0 auto;
-  align-self: flex-start;
-  border-radius: 0.5rem;
+  border-radius: var(--ds-r-sm);
   /* accent-bright, not accent: on the dark sticky bar the plain accent is only 3.2:1, accent-bright is 5:1 or more
      in both themes (it equals the accent in light). */
   color: var(--accent-bright);
@@ -73,31 +116,24 @@ min-width: 0 so nothing widens the page at 640px or 1865px.
 
 .report-chapter-chip:hover,
 .report-chapter-expand-all:hover {
-  border-color: var(--accent);
   color: var(--text-primary);
+}
+
+.report-chapter-expand-all:hover {
+  text-decoration: underline;
 }
 
 .report-chapter-chip:focus-visible,
 .report-chapter-expand-all:focus-visible,
 .report-chapter-toggle:focus-visible {
   outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
+/* The current chapter is marked with an underline and a stronger text colour, never colour alone. */
 .report-chapter-chip[aria-current='location'] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+  border-bottom-color: var(--accent-bright);
   color: var(--text-primary);
-}
-
-.report-chapter-chip-count {
-  min-width: 1.35rem;
-  padding: 0.08rem 0.3rem;
-  border-radius: 999px;
-  background: var(--surface-subtle);
-  color: var(--text-secondary);
-  font-size: 0.72rem;
-  text-align: center;
 }
 
 /* ---------- Chapter ---------- */
@@ -107,6 +143,7 @@ min-width: 0 so nothing widens the page at 640px or 1865px.
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
+  margin-top: var(--ds-s-4);
   scroll-margin-top: var(--report-chapter-scroll-offset, 7.5rem);
 }
 
@@ -118,7 +155,7 @@ min-width: 0 so nothing widens the page at 640px or 1865px.
 .report-chapter-static {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--ds-s-4);
 }
 
 .report-chapter-heading {
@@ -129,14 +166,14 @@ min-width: 0 so nothing widens the page at 640px or 1865px.
 .report-chapter-toggle {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: var(--ds-s-3);
   width: 100%;
   min-width: 0;
-  min-height: 2.75rem;
+  min-height: 3.25rem;
   box-sizing: border-box;
-  padding: 0.55rem 0.85rem;
+  padding: var(--ds-s-3) var(--ds-s-4);
   border: 1px solid var(--border-color);
-  border-radius: 0.65rem;
+  border-radius: var(--ds-r-md);
   background: var(--surface-subtle);
   color: var(--text-primary);
   font: inherit;
@@ -174,39 +211,40 @@ min-width: 0 so nothing widens the page at 640px or 1865px.
 .report-chapter-title {
   flex: 1 1 auto;
   min-width: 0;
-  font-size: 1.05rem;
-  font-weight: 750;
+  font-size: var(--ds-fs-heading);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
   overflow-wrap: anywhere;
 }
 
 .report-chapter-count {
   flex: 0 1 auto;
-  padding: 0.2rem 0.55rem;
+  padding: 2px var(--ds-s-3);
   border: 1px solid var(--border-color);
-  border-radius: 999px;
+  border-radius: var(--ds-r-pill);
   background: var(--surface-card);
   color: var(--text-secondary);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-medium);
   white-space: nowrap;
 }
 
 .report-chapter-purpose {
-  margin: 0.35rem 0.2rem 0;
-  max-width: 44rem;
+  margin: var(--ds-s-2) var(--ds-s-1) 0;
+  max-width: var(--ds-measure);
   color: var(--text-secondary);
-  font-size: 0.8rem;
-  line-height: 1.45;
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 .report-chapter-body {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--ds-s-5);
   min-width: 0;
   max-width: 100%;
-  padding-top: 0.85rem;
+  padding-top: var(--ds-s-4);
 }
 
 .report-chapter-body[hidden] {
@@ -215,13 +253,12 @@ min-width: 0 so nothing widens the page at 640px or 1865px.
 
 @media (max-width: 720px) {
   .report-chapter-nav {
-    gap: 0.4rem;
-    padding: 0.3rem 0.4rem;
+    gap: var(--ds-s-2);
+    padding: 0 var(--ds-s-2);
   }
 
-  .report-chapter-chip,
-  .report-chapter-expand-all {
-    min-height: 2.75rem;
+  .report-chapter-nav-label {
+    display: none;
   }
 
   .report-chapter-count {

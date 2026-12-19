@@ -1,10 +1,12 @@
 <!-- ./src/lib/components/report/ReportSummary.svelte -->
 <script lang="ts">
   /*
-  Purpose: "Your summary", the section at the top of the Report: a plain story of what stands out, the
-  ranked concerns as numbered cards (with one calm "review with your doctor" line), a short "Before you take a
-  medicine" block, what to eat and what to go easy on, goal callouts (lenses), and a fixed disclaimer.
-  Inputs: summary (ReportSummary), onJumpToMarker(linkIds), onOpenFullReport(chapterId), headingLevel.
+  Purpose: "Your summary" in full: a plain story of what stands out, the ranked concerns as numbered cards (with one
+  calm "review with your doctor" line), a short "Before you take a medicine" block, what to eat and what to go easy on,
+  goal callouts (lenses), and a fixed disclaimer. In the Report tab it is shown with `detailsOnly`: the first screen
+  (ReportHero, ReportQuickCards, ReportNarrative) already shows the short version, so this section is the "Details for
+  each result" chapter: the full cards, the medicine notes, the food lists and the lenses, with no story above them.
+  Inputs: summary (ReportSummary), onJumpToMarker(linkIds), onOpenFullReport(chapterId), headingLevel, showTitle, detailsOnly.
   Outputs: A labelled section. Renders an empty state in place of the ranked list when there are no
   concerns. Nothing is dropped: the note under the list says how many more results stay in the report
   and a button opens them.
@@ -35,9 +37,21 @@
      * so the page does not repeat it; the heading levels below it stay the same (no level is skipped).
      */
     showTitle?: boolean;
+    /**
+     * The Report tab's "Details for each result" chapter: no story paragraphs (they are folded under the hero) and no
+     * "more results" line (the hero says it once). The cards, medicine notes, food lists and lenses stay.
+     */
+    detailsOnly?: boolean;
   }
 
-  let { summary, onJumpToMarker, onOpenFullReport, headingLevel = 2, showTitle = true }: Props = $props();
+  let {
+    summary,
+    onJumpToMarker,
+    onOpenFullReport,
+    headingLevel = 2,
+    showTitle = true,
+    detailsOnly = false,
+  }: Props = $props();
 
   const uid = $props.id();
 
@@ -82,7 +96,7 @@
     </header>
   {/if}
 
-  {#if summary.narrative.length > 0}
+  {#if !detailsOnly && summary.narrative.length > 0}
     <div class="summary-narrative">
       {#each summary.narrative as paragraph, index (`${index}:${paragraph}`)}
         <p class="summary-narrative-paragraph">{paragraph}</p>
@@ -93,7 +107,7 @@
   {#if hasConcerns}
     <section class="summary-block" aria-labelledby={concernsId}>
       <svelte:element this={`h${sectionLevel}`} id={concernsId} class="summary-section-title">
-        What matters most
+        {detailsOnly ? 'Top results, in order' : 'What matters most'}
       </svelte:element>
       <p class="summary-review-note" role="note">{REVIEW_ALL_NOTE}</p>
       <ol class="summary-concerns">
@@ -103,7 +117,7 @@
           </li>
         {/each}
       </ol>
-      {#if moreCount > 0}
+      {#if moreCount > 0 && !detailsOnly}
         <p class="summary-more">
           {moreCount} more {pluralize(moreCount, 'result', 'results')} {pluralize(moreCount, 'is', 'are')} in the full
           report.

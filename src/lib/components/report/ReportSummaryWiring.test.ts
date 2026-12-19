@@ -25,15 +25,17 @@ describe('Your summary chapter in the Report', () => {
   it('is the first chapter, open by default, and Review first is the second', () => {
     expect(REPORT_CHAPTER_IDS.slice(0, 2)).toEqual(['summary', 'review']);
     expect(chapterDefinition('summary').defaultOpen).toBe(true);
-    expect(chapterDefinition('summary').navLabel).toBe('Your summary');
+    expect(chapterDefinition('summary').navLabel).toBe('Each result');
+    expect(chapterDefinition('summary').title).toBe('Details for each result');
     expect(chapterDefinition('review').collapsible).toBe(false);
     expect(panel.indexOf('<ReportChapter id="summary"')).toBeLessThan(panel.indexOf('<ReportChapter id="review"'));
   });
 
-  it('renders the section without a second "Your summary" heading and counts the concerns', () => {
+  it('renders the details section without a second heading or the story, and counts the concerns', () => {
     const text = chapterText('summary');
     expect(text).toContain('<ReportSummarySection');
     expect(text).toContain('showTitle={false}');
+    expect(text).toContain('detailsOnly={true}');
     expect(text).toContain('onJumpToMarker={jumpToThemeMarkers}');
     expect(text).toContain('onOpenFullReport={openFullReport}');
     expect(panel).toContain('summary: rankedSummary.concerns.length,');
@@ -120,8 +122,8 @@ describe('Ask AI', () => {
 });
 
 describe('UI audit', () => {
-  it('expects the Your summary chip and checks its aggregate metrics', () => {
-    expect(audit).toContain('"Your summary",');
+  it('expects the Each result chip and checks the summary aggregate metrics', () => {
+    expect(audit).toContain('"Each result",');
     expect(audit).toContain('assertSummaryPresentation(ready.summaryMetrics)');
   });
 });

@@ -17,6 +17,7 @@
   */
   import '#lib/styles/components/report-summary.css';
   import type { SummaryConcern } from '../../utils/reportSummary.types';
+  import { concernCardId } from './reportHome';
   import { CONFIDENCE_LABELS, CONFIDENCE_MARKS, KIND_LABELS, pluralize, signalLabel } from './summaryLabels';
 
   interface Props {
@@ -45,6 +46,7 @@
 </script>
 
 <article
+  id={concernCardId(concern)}
   class="summary-concern"
   data-kind={concern.kind}
   data-confidence={concern.confidence}

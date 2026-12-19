@@ -222,7 +222,7 @@ describe('agent UI bridge visibility boundary', () => {
     expect(source).toContain("document.querySelectorAll<HTMLElement>('.samples-card .sample-name-text')");
     expect(source).toContain('profileNameWidths.length ? Math.min(...profileNameWidths) : null');
     expect(source).toContain("document.querySelector<HTMLElement>('.action-queue')");
-    expect(source).toContain(".report-header[data-presentation-mode=\"simple\"]");
+    expect(source).toContain("document.querySelector<HTMLElement>('.report-top')");
     expect(source).toContain("document.querySelector<HTMLElement>('.grid-layout')");
     expect(source).toContain("document.querySelector('.sidebar-footer .sidebar-settings-button') !== null");
     expect(source).toContain("document.querySelector('.focus-toolbar') !== null");

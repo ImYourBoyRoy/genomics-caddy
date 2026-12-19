@@ -91,6 +91,20 @@ describe('summary components: shape', () => {
     expect(summary.match(/class="summary-honesty"/g)?.length).toBe(1);
   });
 
+  it('has a details-only variant for the Report chapter: no story, no repeated "more results" line, same cards', () => {
+    expect(summary).toContain('detailsOnly?: boolean;');
+    expect(summary).toContain('detailsOnly = false,');
+    expect(summary).toContain('{#if !detailsOnly && summary.narrative.length > 0}');
+    expect(summary).toContain('{#if moreCount > 0 && !detailsOnly}');
+    expect(summary).toContain("detailsOnly ? 'Top results, in order' : 'What matters most'");
+  });
+
+  it('gives each block a stable id the first screen links to (card, food lists, medicine notes)', () => {
+    expect(concern).toContain('id={concernCardId(concern)}');
+    expect(foods).toContain('id={SUMMARY_TARGET_IDS[list.key]}');
+    expect(medicine).toContain('id={SUMMARY_TARGET_IDS.medicine}');
+  });
+
   it('adds the blood sugar lens question and tags its blurb as general nutrition', () => {
     expect(summary).toContain('Watching blood sugar or weight? These habits help most.');
     const lens = summary.slice(summary.indexOf('<aside class="summary-lens"'));
@@ -347,10 +361,36 @@ describe('report-summary.css', () => {
     expect(rule('.summary-concerns,\n.summary-food-rows')).toContain('align-items: start;');
   });
 
-  it('keeps reading lines near 70 characters', () => {
+  it('keeps reading lines at the shared reading width (about 68 characters)', () => {
     for (const selector of ['.summary-concern-why,\n.summary-food-line', '.summary-disclaimer', '.summary-lens-title', '.summary-review-note']) {
-      expect(rule(selector), selector).toContain('max-width: 70ch;');
+      expect(rule(selector), selector).toContain('max-width: var(--ds-measure);');
     }
+  });
+
+  it('sets every reading size on the shared type scale: body 16, small 14, uppercase labels 12, nothing smaller', () => {
+    const printCss = read('../../styles/components/report-summary-print.css');
+    for (const sheet of [mainCss, listsCss]) {
+      expect(sheet).not.toMatch(/font-size:\s*0\.\d+rem/);
+      expect(sheet).not.toMatch(/font-size:\s*\d*\.?\d+px/);
+    }
+    expect(printCss).not.toMatch(/font-size:\s*0\.\d+rem/);
+    expect(rule('.summary-concern-why,\n.summary-food-line')).toContain('font-size: var(--ds-fs-body);');
+    expect(rule('.summary-concern-headline')).toContain('font-size: var(--ds-fs-card-title);');
+    expect(rule('.summary-section-title')).toContain('font-size: var(--ds-fs-heading);');
+    expect(rule('.summary-chip')).toContain('font-size: var(--ds-fs-small);');
+    // Only the short UPPERCASE labels use the 12px label size.
+    for (const selector of ['.summary-kind-chip', '.summary-general-tag']) {
+      const label = rule(selector) || css.slice(css.indexOf(selector));
+      expect(label, selector).toContain('font-size: var(--ds-fs-label);');
+      expect(label.slice(0, label.indexOf('}')), selector).toContain('text-transform: uppercase;');
+    }
+  });
+
+  it('spaces cards on the shared rhythm: 24px card padding, 16px between cards, 24px between groups', () => {
+    expect(rule('.summary-concern')).toContain('padding: var(--ds-s-5);');
+    expect(rule('.summary-concern')).toContain('border-radius: var(--ds-r-md);');
+    expect(rule('.summary-concerns,\n.summary-food-rows')).toContain('gap: var(--ds-s-4);');
+    expect(rule('.report-summary')).toContain('gap: var(--ds-s-5);');
   });
 
   it('flows the story into columns across the card, keeping a 68ch reading width per paragraph', () => {
@@ -358,9 +398,9 @@ describe('report-summary.css', () => {
     expect(story).toContain('column-width: 30rem;');
     expect(story).toContain('max-width: 100%;');
     expect(story).not.toContain('68ch');
-    expect(rule('.summary-narrative-paragraph')).toContain('max-width: 68ch;');
+    expect(rule('.summary-narrative-paragraph')).toContain('max-width: var(--ds-measure);');
     expect(rule('.summary-narrative-paragraph')).toContain('break-inside: avoid;');
-    expect(rule('.summary-general-note')).toContain('max-width: 68ch;');
+    expect(rule('.summary-general-note')).toContain('max-width: var(--ds-measure);');
   });
 
   it('gives buttons a 44px touch target and a visible keyboard focus', () => {

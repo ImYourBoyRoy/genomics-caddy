@@ -684,6 +684,17 @@ handoff (`aiExport.ts`) lists raw calls only for the findings it shows, labels
 assistant replies as AI-generated text, and must not carry informal or
 outdated model framing.
 
+Food, supplement and activity recommendations are grouped into themes by
+`recommendationThemes.ts` (curated concepts and plain copy in `recommendationThemeRules.ts`; type in
+`recommendationThemes.types.ts`). The engine exposes `plan.diet.themes`, `plan.supplementThemes` and
+`plan.activity.themes` next to the unchanged item lists. Invariant (property-tested): every
+`recommendation_id` is in exactly one theme's `merged_recommendation_ids`, and a theme's genes, markers and
+topics are the union of its members; two curated concepts never merge and an item no concept names never
+joins a concept theme. The Plan tab (`planActions.ts`) renders one row per theme; the personal and AI Markdown
+list themes, and `dna_analysis.json` carries `recommendations.themes` in addition to the full item lists.
+Theme copy is presentation only: never change scoring, evidence levels or gates there, and add a concept
+only with plain, hedged wording (no dosage or diagnosis).
+
 Every export classifies markers with `exportTiers.ts` (notable, quiet,
 not_evaluated, no_data) and gives full detail only to notable findings;
 unscored and absent markers are counted (and listed by ID where a model can use

@@ -747,6 +747,25 @@ describe('audience-specific report exports', () => {
     expect(output).not.toContain('Basis topics:');
   });
 
+  it('prints each recommendation theme once, with examples and the DNA basis, and merged ideas only for the AI export', () => {
+    const markers = [
+      marker({ rsid: 'rs429358', gene: 'APOE', link_id: 'test:apoe', interpretation: 'APOE4 lipid context.' }),
+      marker({ rsid: 'rs174547', gene: 'FADS1', link_id: 'test:fads', interpretation: 'FADS1 fatty-acid conversion context.' }),
+    ];
+    const withSection = { ...report(markers), sections: [{ name: 'Cardiovascular & Lipid Transport', markers, section_signal_score: 0, summary: {} as never }] };
+    const personal = buildReportAudienceMarkdown({ audience: 'personal', report: withSection, sample });
+    const ai = buildReportAudienceMarkdown({ audience: 'ai', report: withSection, sample });
+
+    expect(personal).toContain('### Food ideas');
+    expect(personal).toMatch(/^- \*\*.+\*\* — .+$/m);
+    expect(personal).toMatch(/^ {2}- Examples: /m);
+    expect(personal).toMatch(/^ {2}- Based on \d+ markers? /m);
+    expect(personal).not.toContain('Merged recommendations');
+    expect(ai).toMatch(/^ {2}- Merged recommendations \(\d+\): /m);
+    expect(ai).toMatch(/^ {2}- Basis markers: /m);
+    expect(personal).not.toContain('Based on your');
+  });
+
   describe('signal tiers in the personal report', () => {
     function personalOutput(markers: EvaluatedMarker[]): string {
       return buildReportAudienceMarkdown({ audience: 'personal', report: report(markers), sample });

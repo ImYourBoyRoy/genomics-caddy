@@ -26,9 +26,14 @@
     onOpenFullReport?: (chapterId: string) => void;
     /** Level of "Your summary". Section titles use the next level, cards the one after. */
     headingLevel?: 2 | 3;
+    /**
+     * Show the "Your summary" heading. Turn it off inside a report chapter that already carries the same title,
+     * so the page does not repeat it; the heading levels below it stay the same (no level is skipped).
+     */
+    showTitle?: boolean;
   }
 
-  let { summary, onJumpToMarker, onOpenFullReport, headingLevel = 2 }: Props = $props();
+  let { summary, onJumpToMarker, onOpenFullReport, headingLevel = 2, showTitle = true }: Props = $props();
 
   const uid = $props.id();
 
@@ -56,9 +61,15 @@
   }
 </script>
 
-<section class="report-summary" aria-labelledby={titleId}>
+<section
+  class="report-summary"
+  aria-labelledby={showTitle ? titleId : undefined}
+  aria-label={showTitle ? undefined : 'Your summary'}
+>
   <header class="summary-header">
-    <svelte:element this={`h${headingLevel}`} id={titleId} class="summary-title">Your summary</svelte:element>
+    {#if showTitle}
+      <svelte:element this={`h${headingLevel}`} id={titleId} class="summary-title">Your summary</svelte:element>
+    {/if}
     <p class="summary-honesty">
       Plain-language notes from your DNA results. Not a diagnosis. Start with the first card.
     </p>

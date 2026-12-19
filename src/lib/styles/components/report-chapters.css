@@ -245,4 +245,10 @@ min-width: 0 so nothing widens the page at 640px or 1865px.
   .report-chapter-chevron {
     display: none;
   }
+
+  /* "Your summary" is the first page: it ends the page so Review first starts on the next one. */
+  .report-chapter[data-report-chapter="summary"] {
+    break-after: page;
+    page-break-after: always;
+  }
 }

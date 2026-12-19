@@ -184,6 +184,22 @@ export interface AgentUiRecommendationMetrics {
   themedActionCount: number;
 }
 
+/** Aggregate counts for "Your summary" (never its text): how much rendered, and whether anything overflows. */
+export interface AgentUiSummaryMetrics {
+  summaryPresent: boolean;
+  concernCount: number;
+  /** Food rows currently rendered (the collapsed general tier renders none). */
+  foodRowCount: number;
+  generalTierToggleCount: number;
+  /** Cards and rows wider than their parent. */
+  overflowCount: number;
+  confidenceChipCount: number;
+  /** Confidence chips with no text label; must stay 0 (confidence is never color only). */
+  confidenceChipsWithoutText: number;
+  /** Disclosure buttons inside the summary without aria-expanded; must stay 0. */
+  disclosureWithoutAriaExpanded: number;
+}
+
 export interface AgentUiSnapshot {
   title: string;
   activeTab: string;
@@ -209,6 +225,7 @@ export interface AgentUiSnapshot {
   simpleCardContract: AgentUiSimpleCardContractMetrics;
   warningMetrics: AgentUiWarningMetrics;
   recommendationMetrics: AgentUiRecommendationMetrics;
+  summaryMetrics: AgentUiSummaryMetrics;
   layout: AgentUiLayoutMetrics;
   href: string;
   capturedAt: string;
@@ -595,6 +612,41 @@ function collectRecommendationMetrics(): AgentUiRecommendationMetrics {
     geneToneWarmAmber: null,
     actionCount: actions.length,
     themedActionCount,
+  };
+}
+
+function collectSummaryMetrics(): AgentUiSummaryMetrics {
+  const root = document.querySelector<HTMLElement>('.report-summary');
+  if (!root) {
+    return {
+      summaryPresent: false,
+      concernCount: 0,
+      foodRowCount: 0,
+      generalTierToggleCount: 0,
+      overflowCount: 0,
+      confidenceChipCount: 0,
+      confidenceChipsWithoutText: 0,
+      disclosureWithoutAriaExpanded: 0,
+    };
+  }
+  const concerns = Array.from(root.querySelectorAll<HTMLElement>('.summary-concern'));
+  const foodRows = Array.from(root.querySelectorAll<HTMLElement>('.summary-food-row'));
+  const chips = Array.from(root.querySelectorAll<HTMLElement>('.summary-confidence-chip'));
+  const overflowCount = [...concerns, ...foodRows].filter((row) => {
+    const parentRect = row.parentElement?.getBoundingClientRect();
+    return row.scrollWidth > row.clientWidth + 1 || (!!parentRect && row.getBoundingClientRect().right > parentRect.right + 1);
+  }).length;
+  return {
+    summaryPresent: true,
+    concernCount: concerns.length,
+    foodRowCount: foodRows.length,
+    generalTierToggleCount: root.querySelectorAll('.summary-tier-toggle').length,
+    overflowCount,
+    confidenceChipCount: chips.length,
+    confidenceChipsWithoutText: chips.filter((chip) => !(chip.textContent ?? '').replace(/[\u25CF\u25CB\s]/g, '')).length,
+    disclosureWithoutAriaExpanded: root.querySelectorAll('.summary-tier-toggle:not([aria-expanded])').length
+      + Array.from(root.querySelectorAll<HTMLButtonElement>('.summary-concern-foot button'))
+        .filter((button) => /why it ranks here/i.test(button.textContent ?? '') && !button.hasAttribute('aria-expanded')).length,
   };
 }
 
@@ -1051,6 +1103,7 @@ export function installAgentUiBridge(controllers: AgentUiControllers): () => voi
         simpleCardContract: collectSimpleCardContractMetrics(),
         warningMetrics: collectWarningMetrics(),
         recommendationMetrics: collectRecommendationMetrics(),
+        summaryMetrics: collectSummaryMetrics(),
         layout: collectLayoutMetrics(),
         href: location.href,
         capturedAt: new Date().toISOString(),

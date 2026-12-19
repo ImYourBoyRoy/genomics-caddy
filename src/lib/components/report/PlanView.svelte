@@ -29,6 +29,8 @@
   import { plainPolarityMark } from '../../utils/plainReviewCopy';
   import type { RecommendationTheme, RecommendationThemeGroup } from '../../utils/recommendationThemes.types';
   import RecommendationThemeGroupList from './RecommendationThemeGroupList.svelte';
+  import { summaryForReport } from '../../utils/reportSummaryCache';
+  import { KIND_LABELS } from './summaryLabels';
 
   /** Areas whose per-item rows can be replaced by grouped themes. */
   type ThemeDomain = Extract<ActionDomain, 'diet' | 'exercise' | 'supplements'>;
@@ -58,6 +60,8 @@
   };
 
   let plan = $derived(generatedReport ? deriveActionablePlan(generatedReport) : null);
+  // The ranked headlines for the strip at the top. One per report, shared with the Report and Ask AI tabs.
+  let summary = $derived(generatedReport && plan ? summaryForReport(generatedReport, plan) : null);
   let items = $derived(plan ? buildPlanActionItems(plan) : []);
   let byDomain = $derived(groupActionsByDomain(items));
   let activeDomain = $state<ActionDomain | 'all'>('all');
@@ -165,6 +169,27 @@
       <span>Import a DNA file and open the report; matching tests, foods, and options appear here.</span>
     </div>
   {:else}
+    {#if summary && summary.concerns.length > 0}
+      <section class="plan-concerns" aria-labelledby="plan-concerns-title">
+        <div class="plan-concerns-head">
+          <h3 id="plan-concerns-title">Your top concerns</h3>
+          {#if onOpenReport}
+            <button type="button" class="plan-concerns-link" onclick={() => onOpenReport?.()}>
+              See why in Your summary
+            </button>
+          {/if}
+        </div>
+        <ol class="plan-concerns-list">
+          {#each summary.concerns as concern (concern.concern_id)}
+            <li class="plan-concern">
+              <span class="plan-concern-kind">{KIND_LABELS[concern.kind]}</span>
+              <span class="plan-concern-headline">{concern.headline}</span>
+            </li>
+          {/each}
+        </ol>
+      </section>
+    {/if}
+
     <div class="plan-filters" role="group" aria-label="Filter plan by area">
       <button type="button" class="plan-filter" aria-pressed={activeDomain === 'all'} onclick={() => (activeDomain = 'all')}>
         All <span class="plan-filter-count">{totalCount}</span>

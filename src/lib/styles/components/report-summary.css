@@ -428,3 +428,17 @@ nothing widens the column at 640px or 1865px. Meaning is never color only: every
     animation: none;
   }
 }
+
+@media print {
+  /* A card, a food row or a callout never splits across pages; the cards print on white with dark text. */
+  .summary-concern,
+  .summary-food-row,
+  .summary-lens,
+  .summary-empty {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Buttons that open something on screen mean nothing on paper. */
+  .summary-link-button { display: none; }
+}

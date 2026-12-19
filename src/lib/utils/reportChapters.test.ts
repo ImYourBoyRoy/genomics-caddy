@@ -31,7 +31,7 @@ describe('report chapter map', () => {
   it('lists the chapters in reading order with one plain sentence each', () => {
     expect(REPORT_CHAPTERS.map((chapter) => chapter.id)).toEqual([...REPORT_CHAPTER_IDS]);
     expect(REPORT_CHAPTER_IDS).toEqual([
-      'review', 'health', 'food', 'movement', 'labs', 'databases', 'markers', 'reference',
+      'summary', 'review', 'health', 'food', 'movement', 'labs', 'databases', 'markers', 'reference',
     ]);
     for (const chapter of REPORT_CHAPTERS) {
       expect(chapter.purpose.trim().length, chapter.id).toBeGreaterThan(10);
@@ -40,10 +40,14 @@ describe('report chapter map', () => {
     }
   });
 
-  it('opens only Review first by default and never lets it collapse', () => {
+  it('opens only Your summary and Review first by default, and never lets Review first collapse', () => {
     const open = defaultChapterOpen();
     expect(open.review).toBe(true);
-    for (const chapter of REPORT_CHAPTERS.filter((entry) => entry.id !== 'review')) {
+    expect(open.summary).toBe(true);
+    expect(chapterDefinition('summary').collapsible).toBe(true);
+    expect(REPORT_CHAPTER_IDS[0]).toBe('summary');
+    expect(REPORT_CHAPTER_IDS[1]).toBe('review');
+    for (const chapter of REPORT_CHAPTERS.filter((entry) => entry.id !== 'review' && entry.id !== 'summary')) {
       expect(open[chapter.id], chapter.id).toBe(false);
       expect(chapter.collapsible, chapter.id).toBe(true);
     }
@@ -77,6 +81,7 @@ describe('chapter open state', () => {
     const closed = withAllChapters(open, false);
     expect(closed.review).toBe(true);
     expect(REPORT_CHAPTERS.filter((c) => c.id !== 'review').every((c) => closed[c.id] === false)).toBe(true);
+    expect(closed.summary).toBe(false);
     expect(allChaptersOpen()).toEqual(open);
   });
 
@@ -117,6 +122,12 @@ describe('chapter persistence per profile', () => {
     expect(parseChapterOpen('{"food":true}').food).toBe(true);
   });
 
+  it('reads a state saved before Your summary existed with the summary open, and keeps a saved fold', () => {
+    expect(parseChapterOpen('{"food":true}').summary).toBe(true);
+    expect(parseChapterOpen('{"summary":false}').summary).toBe(false);
+    expect(chapterStorageKey(2)).toBe('report-chapters-v1-2');
+  });
+
   it('survives storage that throws', () => {
     const broken = {
       getItem: () => { throw new Error('blocked'); },
@@ -129,10 +140,11 @@ describe('chapter persistence per profile', () => {
 
 describe('chapter list', () => {
   it('keeps reading order, attaches counts and drops chapters this profile has no content for', () => {
-    const list = buildChapterList({ review: 5, food: 12, markers: 80 }, { food: false, labs: false });
+    const list = buildChapterList({ summary: 4, review: 5, food: 12, markers: 80 }, { food: false, labs: false });
     expect(list.map((chapter) => chapter.id)).toEqual([
-      'review', 'health', 'movement', 'databases', 'markers', 'reference',
+      'summary', 'review', 'health', 'movement', 'databases', 'markers', 'reference',
     ]);
+    expect(list.find((chapter) => chapter.id === 'summary')?.count).toBe(4);
     expect(list.find((chapter) => chapter.id === 'review')?.count).toBe(5);
     expect(list.find((chapter) => chapter.id === 'health')?.count).toBeNull();
     expect(list.find((chapter) => chapter.id === 'markers')?.count).toBe(80);

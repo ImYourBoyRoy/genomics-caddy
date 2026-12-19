@@ -13,6 +13,9 @@ import GeneScreenPanel from './GeneScreenPanel.svelte';
   import ReviewFirstList from './ReviewFirstList.svelte';
   import ConvergencePanel from './ConvergencePanel.svelte';
   import ReportChapter from './ReportChapter.svelte';
+  import ReportSummarySection from './ReportSummary.svelte';
+  import { summaryForReport } from '../../utils/reportSummaryCache';
+  import type { ReportSummary } from '../../utils/reportSummary.types';
   import RecommendationThemeGroupList from './RecommendationThemeGroupList.svelte';
   import ReportChapterNav from './ReportChapterNav.svelte';
   import { buildConvergence } from '../../utils/linkedConditions';
@@ -20,6 +23,7 @@ import GeneScreenPanel from './GeneScreenPanel.svelte';
   import { groupGenomeWideConditionAssociations } from '../../utils/genomewideConditionDiscovery';
   import {
     buildChapterList,
+    isReportChapterId,
     type ReportChapterId,
     type ReportChapterOpenState,
   } from '../../utils/reportChapters';
@@ -65,6 +69,14 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }: Props = $props();
 
   let plan = $derived<ActionablePlan>(deriveActionablePlan(report));
+  // The ranked "Your summary": one per report, cached by report object (utils/reportSummaryCache.ts) and reused by
+  // the exports, the Plan tab and Ask AI. This panel already derived the plan, so it hands that over.
+  let rankedSummary = $derived<ReportSummary>(summaryForReport(report, plan)!);
+
+  /** "See all results" / "See all food ideas" in Your summary: open that chapter and scroll to it. */
+  function openFullReport(chapterId: string): void {
+    onSelectChapter(isReportChapterId(chapterId) ? chapterId : 'review');
+  }
   const hairSourceRecords = sourceRegistry.sources as unknown as Record<string, { name: string; url: string }>;
   let otherConditionEvidence = $derived(plan.conditionEvidence);
 
@@ -312,6 +324,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   let chapterList = $derived(
     buildChapterList(
       {
+        summary: rankedSummary.concerns.length,
         review: plan.topFindings.length,
         health:
           otherConditionEvidence.length
@@ -344,8 +357,19 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 </script>
 
 <div class="dashboard-v2">
-  <!-- Reading order: Review first, then health, food, movement, labs, databases, all markers, reference (see utils/reportChapters.ts). -->
+  <!-- Reading order: Your summary, Review first, then health, food, movement, labs, databases, all markers, reference (see utils/reportChapters.ts). -->
   <ReportChapterNav chapters={chapterList} {chapterOpen} onSelect={onSelectChapter} onSetAll={onSetAllChapters} />
+
+  <ReportChapter id="summary" open={chapterOpen.summary} count={countFor('summary')} onToggle={(open) => onChapterToggle('summary', open)}>
+    <!-- The chapter heading already says "Your summary", so the section does not repeat it. -->
+    <ReportSummarySection
+      summary={rankedSummary}
+      showTitle={false}
+      headingLevel={2}
+      onJumpToMarker={jumpToThemeMarkers}
+      onOpenFullReport={openFullReport}
+    />
+  </ReportChapter>
 
   <ReportChapter id="review" open={chapterOpen.review} count={countFor('review')} onToggle={(open) => onChapterToggle('review', open)}>
     <ReviewFirstList {report} {plan} {onJumpToMarker} {onOpenPlan} />

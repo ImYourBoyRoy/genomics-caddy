@@ -110,6 +110,7 @@ verify_frontend_markers() {
     "bootstrap-content"
     "bootstrap-helix-slot"
     "report-chapter-nav"
+    "report-summary"
     "report-marker-ref-text"
   )
   local missing=0

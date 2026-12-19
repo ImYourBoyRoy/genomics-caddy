@@ -547,15 +547,15 @@ SQLite sidecars, and curated marker-pack source data.
 - Research-found drafts may target only the protected `research_found` pack;
   curated packs are not valid draft-merge targets.
 - Report tab layout (user, 2026-12-18: "chaotic when reviewing results"). Every block belongs to one chapter
-  in `src/lib/utils/reportChapters.ts` (the file holds the block-to-chapter table): review, health, food,
+  in `src/lib/utils/reportChapters.ts` (the file holds the block-to-chapter table): summary, review, health, food,
   movement, labs, databases, markers, reference. `DashboardSummaryPanel.svelte` renders the sticky
   `ReportChapterNav` and the `ReportChapter` regions; `ReportView.svelte` supplies the markers and reference chapter
   bodies as snippets and owns the open/closed state, saved per profile under `report-chapters-v1-<id>`.
-  Rules: only Review first starts open and it never collapses; a chapter body is hidden with `hidden`, never removed
+  Rules: Your summary (first, foldable) and Review first start open and Review first never collapses; a chapter body is hidden with `hidden`, never removed
   (print CSS and `printReport` reveal it); any jump to a marker, section or anchor must open its chapter first
   (`openChapter` in `ReportView.svelte`); a new report block needs a chapter. The chapter bar is the one way to
   navigate between chapters: do not add a second jump list, a repeated chapter intro, or a summary block that
-  restates a chapter's own list. Keep chapter styling in the static sheet
+  restates a chapter's own list (Your summary is the one ranked view; it adds no list of its own beyond the ranking). Keep chapter styling in the static sheet
   `styles/components/report-chapters.css`. The Food, Supplement and Training cards in the dashboard render
   `plan.diet.themes`, `plan.supplementThemes` and `plan.activity.themes` through `RecommendationThemeGroupList`; the
   Plan tab does the same from its own plan. The Tauri UI audit bridge (`agentUiBridge.ts`) measures `.theme-card`.
@@ -565,6 +565,12 @@ SQLite sidecars, and curated marker-pack source data.
   and must keep every merged idea reachable behind "Show the N ideas behind this"; never hide `merged_names`, `conflicts` or
   the `needs_clinician` note. Check layout at 640 px and 1865 px on the dev route `/__themes-preview` (synthetic fixtures in
   `src/lib/dev/themePreviewFixtures.ts`).
+- One ranked summary per report: `summaryForReport(report, plan?)` in `utils/reportSummaryCache.ts` (cached by report object)
+  is what the Report chapter, the Plan tab's "Your top concerns" strip, Ask AI (`buildConsultationPack`,
+  `getDynamicQuestions`, `sendConsultationPrompt`) and the personal/AI exports (`audienceBundleOptions`) all read; never
+  rebuild it per component, and never import it in `+page.svelte` (the panels are lazy chunks). Without a summary every
+  consumer behaves as before. Print makes the summary the first page. The UI audit reads aggregate counts from
+  `agentUiBridge.ts` `summaryMetrics` (no text).
 - Plain summary and food guide components (presentation only, contracts `reportSummary.types.ts` and `foodGuide.types.ts`):
   `ReportSummary.svelte` (ranked concerns, food lists, lens callouts, disclaimer), `SummaryConcernCard.svelte` and
   `SummaryFoodLists.svelte` in `components/report/`, styled by `report-summary.css` and `report-summary-lists.css`; labels live in `summaryLabels.ts`.

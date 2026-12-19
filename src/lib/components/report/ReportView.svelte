@@ -10,6 +10,7 @@
   import ReferenceIndex from './ReferenceIndex.svelte';
   import SectionCard from './SectionCard.svelte';
   import DashboardSummaryPanel from './DashboardSummaryPanel.svelte';
+  import { summaryForReport } from '../../utils/reportSummaryCache';
   import DiscoveredFindingsBanner from './DiscoveredFindingsBanner.svelte';
   import VectorPromotedSection from './VectorPromotedSection.svelte';
   import type { VariantNavTarget } from '../../constants/traitCategories';
@@ -119,7 +120,7 @@
   let loadedPresentationModeKey = $state("");
   let collapsedSections = $state<Record<string, boolean>>({});
   let loadedCollapseProfileId = $state<number | null>(null);
-  // Report chapters: only Review first starts open. Read per profile, like the section collapse state.
+  // Report chapters: Your summary and Review first start open. Read per profile, like the section collapse state.
   let chapterOpen = $state<ReportChapterOpenState>(defaultChapterOpen());
   let loadedChapterProfileId = $state<number | null>(null);
   let isPreparingPrint = $state(false);
@@ -601,6 +602,9 @@
       reproductiveContext: profileContext?.selectedReproductiveContext,
       personalSafetyContext: profileContext?.safety,
       profileContext: profileContext || EMPTY_PROFILE_CONTEXT,
+      // The same ranked summary the reader sees. Personal and AI exports lead with it; the clinician handoff ignores it.
+      // Cached per report (utils/reportSummaryCache.ts): the dashboard already built it, so this costs nothing.
+      summary: summaryForReport(generatedReport) ?? undefined,
     };
   }
 

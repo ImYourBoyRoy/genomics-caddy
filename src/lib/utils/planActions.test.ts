@@ -73,7 +73,8 @@ describe('planActions', () => {
     expect(diet[0]).toMatchObject({
       text: 'Eat more fiber-rich plant foods',
       polarity: 'do',
-      examples: ['Leafy greens'],
+      // The food guide now writes examples as "Group: foods" lines, so match the group name, not the whole line.
+      examples: expect.arrayContaining([expect.stringContaining('Leafy greens')]),
       mergedCount: 1,
       markerCount: 1,
       genes: ['GENEA'],

@@ -10,6 +10,7 @@
  *
  * | chapter    | blocks                                                                                          |
  * | ---------- | ----------------------------------------------------------------------------------------------- |
+ * | summary    | "Your summary": ranked concerns, what to eat and go easy on, lens callouts (open by default)   |
  * | review     | Review first list, "How to use suggestions" (always open)                                       |
  * | health     | Where your results line up, Hair health, Matched condition context, Allergy & sensitivity      |
  * | food       | Food & supplements (`nutrition-guidance-group`)                                                 |
@@ -24,6 +25,7 @@
  */
 
 export const REPORT_CHAPTER_IDS = [
+  'summary',
   'review',
   'health',
   'food',
@@ -54,6 +56,16 @@ export interface ReportChapterDefinition {
 }
 
 export const REPORT_CHAPTERS: readonly ReportChapterDefinition[] = [
+  {
+    id: 'summary',
+    navLabel: 'Your summary',
+    title: 'Your summary',
+    purpose: 'What matters most in your results, in plain words, with what to eat and what to go easy on.',
+    unit: { one: 'concern', other: 'concerns' },
+    // Open by default but foldable. A saved v1 state has no `summary` key, so it reads as open (no key bump needed).
+    collapsible: true,
+    defaultOpen: true,
+  },
   {
     id: 'review',
     navLabel: 'Review first',
@@ -166,7 +178,7 @@ export function chapterStorageKey(sampleId: number): string {
   return `report-chapters-v1-${sampleId}`;
 }
 
-/** Tolerant parse: unknown ids and non-boolean values are ignored; Review first always stays open. */
+/** Tolerant parse: unknown ids and non-boolean values are ignored; Review first always stays open and Your summary defaults to open. */
 export function parseChapterOpen(raw: string | null | undefined): ReportChapterOpenState {
   const state = defaultChapterOpen();
   if (!raw) return state;

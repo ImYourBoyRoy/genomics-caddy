@@ -22,6 +22,7 @@
   } from "../../utils/aiAssistantPreferences";
   import { fetchVectorResearchDiagnostics } from "../../utils/aiAssistantVectorDiagnostics";
   import { sendConsultationPrompt, stopConsultationGeneration } from "../../utils/aiAssistantSendActions";
+  import { summaryForReport } from "../../utils/reportSummaryCache";
   import { saveOllamaUrl, loadOllamaUrl } from "../../utils/ollamaSettings";
   import { dialogStore } from "../../utils/dialogState.svelte";
   import { ConsultationSessionStore } from "../../utils/consultationSession.svelte";
@@ -259,6 +260,7 @@
       reproductiveContext: profileContext.selectedReproductiveContext,
       personalSafetyContext: profileContext.safety,
       systemInstructions,
+      summary: rankedSummary,
       alert: (message) => dialogStore.alert(message),
       onExportModal: () => { showExportModal = true; },
       onPromptInspector: () => { showPromptInspector = true; },
@@ -371,6 +373,9 @@
 
   $effect(() => { if (checkReasoningModel(selectedModel) && !extendedThinking) extendedThinking = true; });
 
+  // The ranked "Your summary", one per report (shared with the Report and Plan tabs). It leads the AI context.
+  let rankedSummary = $derived(summaryForReport(generatedReport));
+
   let previewContextPack = $derived.by(() => {
     if (!selectedSample || !generatedReport) return null;
     return buildConsultationPack({
@@ -388,6 +393,7 @@
       laypersonMap: LAYPERSON_MAP,
       history: messages.filter((m) => m.role === "user" || m.role === "assistant"),
       contextWindow,
+      summary: rankedSummary ?? undefined,
     });
   });
   let liveBudgetReport = $derived(contextBudgetReport ?? previewContextPack?.report ?? null);
@@ -411,7 +417,7 @@
     return { included: 0, total: 0 };
   });
   let activeCategories = $derived(generatedReport ? getActiveCategories(generatedReport, selectedPacks) : {});
-  let dynamicCuratedQuestions = $derived(getDynamicQuestions(activeCategories));
+  let dynamicCuratedQuestions = $derived(getDynamicQuestions(activeCategories, rankedSummary));
 
   let lastContextSignature = $state("");
   $effect(() => {

@@ -402,7 +402,7 @@ describe('DashboardSummaryPanel semantic styling', () => {
     }
   });
   it('places every dashboard block in exactly one report chapter, in reading order', () => {
-    const order = ['review', 'health', 'food', 'movement', 'labs', 'databases', 'markers', 'reference'];
+    const order = ['summary', 'review', 'health', 'food', 'movement', 'labs', 'databases', 'markers', 'reference'];
     const positions = order.map((id) => source.indexOf(`<ReportChapter id="${id}"`));
     expect(positions.every((position) => position > -1)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
@@ -412,6 +412,7 @@ describe('DashboardSummaryPanel semantic styling', () => {
       const start = source.indexOf(`<ReportChapter id="${id}"`);
       return source.slice(start, source.indexOf('</ReportChapter>', start));
     };
+    expect(chapterText('summary')).toContain('<ReportSummarySection');
     expect(chapterText('review')).toContain('<ReviewFirstList');
     expect(chapterText('review')).not.toContain('guidance-index');
     expect(chapterText('health')).toContain('<ConvergencePanel');

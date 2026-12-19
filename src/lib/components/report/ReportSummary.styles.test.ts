@@ -152,7 +152,9 @@ describe('accessibility', () => {
   });
 
   it('labels every region and list', () => {
-    expect(summary).toContain('aria-labelledby={titleId}');
+    expect(summary).toContain('aria-labelledby={showTitle ? titleId : undefined}');
+    expect(summary).toContain("aria-label={showTitle ? undefined : 'Your summary'}");
+    expect(summary).toContain('{#if showTitle}');
     expect(concern).toContain('aria-labelledby={titleId}');
     expect(foods).toContain('aria-labelledby="{baseId}-title"');
     expect(foods).toContain('aria-label="Everyday foods for {pick.name}"');

@@ -162,6 +162,18 @@ describe('agent UI bridge visibility boundary', () => {
     expect(source).not.toContain('recommendationMetrics.innerText');
   });
 
+  it('exposes only aggregate counts for Your summary, never its text', () => {
+    expect(source).toContain('export interface AgentUiSummaryMetrics');
+    expect(source).toContain('summaryMetrics: AgentUiSummaryMetrics;');
+    expect(source).toContain('summaryMetrics: collectSummaryMetrics(),');
+    expect(source).toContain("root.querySelectorAll<HTMLElement>('.summary-concern')");
+    expect(source).toContain("'.summary-food-row'");
+    expect(source).toContain('confidenceChipsWithoutText');
+    expect(source).toContain('disclosureWithoutAriaExpanded');
+    const body = source.slice(source.indexOf('function collectSummaryMetrics'), source.indexOf('function collectTooltipMetrics'));
+    expect(body).not.toContain('innerText');
+  });
+
   it('exposes aggregate focus geometry without exposing report content', () => {
     expect(source).toContain('focusControlOverlapsContent: boolean;');
     expect(source).toContain('focusControlBottom: number | null;');

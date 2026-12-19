@@ -745,23 +745,32 @@ used or a technical word without a term, a long sentence, or a claim or dose. A 
 `specificity` rule (presentation only, evidence tiers untouched): a food theme is `specific` only when its concept
 lists `definingGenes` in `recommendationThemeRules.ts` (a single-topic, well-studied finding: lactose, caffeine,
 alcohol, iron, folate and B12, omega-3, calcium and vitamin D, uric acid) AND the theme's cleaned basis genes include
-one of them; everything else, including fiber, protein, olive oil and nuts, sugary drinks, refined carbs and every
+one of them AND the theme's evidence is at least "Moderate evidence" (tier B; early or limited evidence is `general`
+even with a defining gene); everything else, including fiber, protein, olive oil and nuts, sugary drinks, refined carbs and every
 fallback theme, is `general`. Verify any gene you add against the marker packs and the recommendation rules first.
 `cleanGeneSymbols` also drops chromosome bands such as 1P36, 21Q22 and 2Q14.
 
 "Your summary" (`reportSummary.ts`, contract `reportSummary.types.ts`, rules as data in `reportSummaryRules.ts`,
-story in `reportSummaryNarrative.ts`) ranks the engine's existing top findings with fixed rules; no AI model decides
-rank, and it never changes scoring, tiers, confirmation flags or gates. Rules (`RANKING_RULES_PLAIN`): a result counts
-only with a stated direction and tier A or B evidence (a confirm-first result always counts); order is kind (confirm-first,
-personal-risk, medicine, habit), then evidence, then independent marker count, then id, so shuffled input gives the same
-output; a medicine or pharmacogenomic result is never a personal risk ("only matters if you take or are offered it",
-doctor or pharmacist line); a habit never outranks a personal risk; results for one condition and direction merge; at most
-two concerns per body area (a skipped one yields only to the same kind at most one evidence step weaker; confirm-first is
-never skipped); at most five shown, the rest counted in `more_concerns_count`, never padded. Food picks (eat 6, limit 5)
-sort specific before general, then evidence, marker count, id; a lens (`LENS_RULES`) shows only when two food themes help
-its goal and a non-medicine concern matches. Copy reuses the existing plain fields, falls back to fixed templates, drops
-any text shaped like a genotype, and stays at grade 5 to 8 (sentences under about 28 words). Change the policy only in
-`reportSummaryRules.ts` with a stated reason, and keep `reportSummary.test.ts` (synthetic findings only) passing.
+story in `reportSummaryNarrative.ts`) ranks the engine's existing findings with fixed rules; no AI model decides
+rank, and it never changes scoring, tiers, confirmation flags or gates. It reads every reviewable finding
+(`plan.reviewableFindings`, the uncapped list behind `topFindings`), so a medicine-heavy top nine cannot hide personal
+findings. Rules (`RANKING_RULES_PLAIN`): a result counts only with tier A or B evidence and a stated direction (confirm-first
+needs the evidence but not the direction; a title that is only a group label such as "see the exact result" stays in the
+Report); order is kind (confirm-first, personal-risk, medicine, habit), then evidence, then independent marker count, then
+id, so shuffled input gives the same output. Medicine means a pharmacogenomics topic, one of the engine's NAMED medicine
+groups, or a dose or sensitivity direction with a named drug; the gene-named fallback group `clinical-medication:<gene>`
+and the "Medication safety check" reason also tag non-drug results and must never make a medicine. A medicine concern says
+it only matters if you take or are offered the named medicine (never "this medicine" without a name), gets a short next
+step, and the shared "do not start, stop or change a medicine on your own" line is said once in the narrative. A habit
+never outranks a personal risk; results for one condition and direction merge; at most two concerns per body area (a
+skipped one yields only to the same kind at most one evidence step weaker; confirm-first is never skipped); at most five
+shown, the rest counted in `more_concerns_count`, never padded; the narrative says plainly when most higher-priority
+results are medicines. Food picks (eat 6, limit 5) sort specific before general, then evidence, marker count, id; a
+theme is `specific` only with a defining gene AND at least moderate evidence (`themeSpecificity`); a lens
+(`LENS_RULES`) shows only when two food themes help its goal and a non-medicine concern matches. Copy reuses the
+existing plain fields, falls back to fixed templates, drops any text shaped like a genotype, and stays at grade 5 to 8
+(sentences under about 28 words). Change the policy only in `reportSummaryRules.ts` with a stated reason, and keep
+`reportSummary.test.ts` (synthetic findings only) passing.
 
 Every export classifies markers with `exportTiers.ts` (notable, quiet,
 not_evaluated, no_data) and gives full detail only to notable findings;

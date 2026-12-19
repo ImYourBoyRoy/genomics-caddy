@@ -13,7 +13,8 @@ Policy: reportSummaryRules.ts holds every rule as data with the plain-language p
 This module only re-presents existing findings. It never changes scoring, tiers, confirmation flags or gates.
 Supplement and activity themes are not used: picks are food, and supplements always carry a clinician caveat.
 
-Note: the engine caps topFindings (9 today), so "more concerns" counts only what that list holds.
+Note: the ranking reads every reviewable finding (plan.reviewableFindings, falling back to the capped
+topFindings for older plan fixtures), so a medicine-heavy top nine cannot hide the personal findings below it.
 */
 
 import type { GeneratedReport } from '../types/genomics';
@@ -22,7 +23,7 @@ import { getSimpleTierLabel } from './evidence';
 import { getCompactSimpleReviewAction, getLaypersonTranslation, getSimpleFindingCopy } from './layperson';
 import { isDirectionUnclear } from './planActions';
 import { plainConditionName, plainDirectionSentence, plainHeadlineFor } from './plainReviewCopy';
-import { cleanGeneSymbols, evidenceRank } from './recommendationThemes';
+import { cleanGeneSymbols, evidenceRank, SPECIFIC_MIN_EVIDENCE_RANK } from './recommendationThemes';
 import type { RecommendationTheme } from './recommendationThemes.types';
 import type { FoodBenefitArea } from './foodGuide.types';
 import type {
@@ -47,10 +48,13 @@ import {
   MEDICINE_NAMES,
   MEDICINE_TOPICS,
   MIN_QUALIFYING_CONFIDENCE,
+  NAMED_MEDICINE_GROUP_KEYS,
+  PLACEHOLDER_TITLE_PATTERN,
   SCOPED_APPLIES_WHEN,
   SUMMARY_DISCLAIMER,
   SUMMARY_LIMITS,
   medicineAppliesWhen,
+  medicineWhatToDo,
   type MedicineTopic,
 } from './reportSummaryRules';
 
@@ -64,7 +68,7 @@ export interface FindingPlainCopy {
 export type FindingCopyResolver = (finding: TopFinding) => FindingPlainCopy | undefined;
 
 export interface ReportSummaryInput {
-  /** The engine's top findings, in any order. Rank comes from the rules, not from this order. */
+  /** Every reviewable finding, in any order. Rank comes from the rules, not from this order. */
   topFindings: readonly TopFinding[];
   /** Food themes (plan.diet.themes). Only `do` and `limit` themes become picks. */
   foodThemes: readonly RecommendationTheme[];
@@ -72,8 +76,11 @@ export interface ReportSummaryInput {
   copyFor?: FindingCopyResolver;
 }
 
-export function summaryInputFromPlan(plan: Pick<ActionablePlan, 'topFindings' | 'diet'>, copyFor?: FindingCopyResolver): ReportSummaryInput {
-  return { topFindings: plan.topFindings ?? [], foodThemes: plan.diet?.themes ?? [], copyFor };
+export function summaryInputFromPlan(
+  plan: Pick<ActionablePlan, 'topFindings' | 'diet'> & Partial<Pick<ActionablePlan, 'reviewableFindings'>>,
+  copyFor?: FindingCopyResolver,
+): ReportSummaryInput {
+  return { topFindings: plan.reviewableFindings ?? plan.topFindings ?? [], foodThemes: plan.diet?.themes ?? [], copyFor };
 }
 
 /** Looks up the layperson copy the Review first list already uses, by the finding's marker link id. */
@@ -166,21 +173,41 @@ function confidenceOfFinding(finding: TopFinding): SummaryConfidence {
   return confidenceOfTier(bestTier(finding.evidence_tiers ?? []));
 }
 
+/** The medicine the finding is about: the engine's named group first, then a drug named in its own text. */
 function medicineTopicFor(finding: TopFinding): MedicineTopic | undefined {
-  const group = finding.priority_group?.startsWith('clinical-medication:')
+  return namedGroupTopic(finding) ?? textNamedMedicine(finding);
+}
+
+function groupKeyOf(finding: TopFinding): string {
+  return finding.priority_group?.startsWith('clinical-medication:')
     ? finding.priority_group.slice('clinical-medication:'.length)
     : '';
-  const byKey = group ? MEDICINE_NAMES.find((topic) => topic.key === group) : undefined;
-  if (byKey) return byKey;
-  const text = [finding.plain_title, finding.variant_name, finding.gene, ...(finding.condition_labels ?? []), group].join(' ');
+}
+
+/** Only the engine's named medicine groups count. `clinical-medication:<gene>` is a fallback for any clinical-confirmation marker. */
+function namedGroupTopic(finding: TopFinding): MedicineTopic | undefined {
+  const key = groupKeyOf(finding);
+  return key && NAMED_MEDICINE_GROUP_KEYS.has(key) ? MEDICINE_NAMES.find((topic) => topic.key === key) : undefined;
+}
+
+function textNamedMedicine(finding: TopFinding): MedicineTopic | undefined {
+  const text = [finding.plain_title, finding.variant_name, finding.gene, ...(finding.condition_labels ?? [])].join(' ');
   return MEDICINE_NAMES.find((topic) => topic.pattern.test(text));
 }
 
+/**
+ * A real medicine finding: pharmacogenomic (primary topic), in a named medicine group, or a dose or
+ * sensitivity direction together with a named drug (or any pharmacogenomic topic plus a named drug).
+ * The engine's "Medication safety check" reason and its gene-named fallback group are NOT enough: they also
+ * tag results that only mention an allele or an allergy word.
+ */
 function isMedicineFinding(finding: TopFinding): boolean {
-  return Boolean(finding.priority_group?.startsWith('clinical-medication:'))
-    || finding.priority_reason === 'Medication safety check'
-    || [finding.topic_id, ...(finding.topic_ids ?? [])].some((topic) => MEDICINE_TOPICS.has(topic))
-    || MEDICINE_DIRECTION_PATTERN.test(finding.direction_label ?? '');
+  if (MEDICINE_TOPICS.has(finding.topic_id)) return true;
+  if (namedGroupTopic(finding)) return true;
+  const named = textNamedMedicine(finding);
+  if (!named) return false;
+  const anyPgxTopic = (finding.topic_ids ?? []).some((topic) => MEDICINE_TOPICS.has(topic));
+  return anyPgxTopic || MEDICINE_DIRECTION_PATTERN.test(finding.direction_label ?? '');
 }
 
 function needsConfirmation(finding: TopFinding): boolean {
@@ -197,12 +224,17 @@ export function classifyFinding(finding: TopFinding): SummaryConcernKind {
   return risk && !HABIT_TOPICS.has(finding.topic_id) ? 'personal-risk' : 'habit';
 }
 
-/** Rule 1: stated direction and at least moderate evidence, unless the result needs confirmation. */
+/**
+ * Rule 1: at least moderate evidence and a stated direction (confirm-first needs the evidence but not the
+ * direction). A result whose only title is a group label ("see the exact result") is not shown: it says
+ * nothing a reader can use, and it stays in the full Report.
+ */
 function qualifiesAsConcern(finding: TopFinding, kind: SummaryConcernKind): boolean {
   if (finding.priority_urgency === 'favorable' || finding.call_state === 'unknown') return false;
+  if (PLACEHOLDER_TITLE_PATTERN.test(finding.plain_title ?? '')) return false;
+  if (CONFIDENCE_RANK[confidenceOfFinding(finding)] < CONFIDENCE_RANK[MIN_QUALIFYING_CONFIDENCE]) return false;
   if (kind === 'confirm-first') return true;
-  if (isDirectionUnclear(finding.direction_label ?? '')) return false;
-  return CONFIDENCE_RANK[confidenceOfFinding(finding)] >= CONFIDENCE_RANK[MIN_QUALIFYING_CONFIDENCE];
+  return !isDirectionUnclear(finding.direction_label ?? '');
 }
 
 function markerIdsOf(finding: TopFinding): string[] {
@@ -353,7 +385,8 @@ function whyFor(candidate: Candidate, copy: FindingPlainCopy | undefined): strin
 
 function whatToDoFor(candidate: Candidate, copy: FindingPlainCopy | undefined): string {
   const template = KIND_COPY[candidate.kind].what_to_do;
-  if (candidate.kind === 'confirm-first' || candidate.kind === 'medicine') return template;
+  if (candidate.kind === 'medicine') return medicineWhatToDo(candidate.medicine?.short);
+  if (candidate.kind === 'confirm-first') return template;
   const action = cleanText(copy?.review_action ? getCompactSimpleReviewAction(copy.review_action) : '');
   const first = firstSentences(action, 1);
   return first && isEasyToRead(first) ? first : template;
@@ -403,9 +436,14 @@ function confidenceOfEvidenceLevel(level: string): SummaryConfidence {
   return rank >= 4 ? 'strong' : rank === 3 ? 'moderate' : 'early';
 }
 
+/** 'specific' needs the engine's label and at least moderate evidence; everything else is a general habit. */
+function effectiveSpecificity(theme: RecommendationTheme): 'specific' | 'general' {
+  return theme.specificity === 'specific' && evidenceRank(theme.evidence_level) >= SPECIFIC_MIN_EVIDENCE_RANK ? 'specific' : 'general';
+}
+
 /** Specific before general, then evidence, then marker count, then id. */
 function comparePickThemes(left: RecommendationTheme, right: RecommendationTheme): number {
-  const specificity = (theme: RecommendationTheme): number => (theme.specificity === 'specific' ? 0 : 1);
+  const specificity = (theme: RecommendationTheme): number => (effectiveSpecificity(theme) === 'specific' ? 0 : 1);
   return specificity(left) - specificity(right)
     || evidenceRank(right.evidence_level) - evidenceRank(left.evidence_level)
     || right.basis_marker_count - left.basis_marker_count
@@ -446,7 +484,7 @@ function pickFrom(theme: RecommendationTheme, polarity: 'eat' | 'limit'): Summar
     name: cleanText(theme.headline),
     foods: foodsFor(theme),
     one_line: cleanText(theme.guide?.in_plain_words) || cleanText(theme.summary),
-    specificity: theme.specificity ?? 'general',
+    specificity: effectiveSpecificity(theme),
     confidence: confidenceOfEvidenceLevel(theme.evidence_level),
     helps_with: helpsWith(theme),
     basis_marker_link_ids: [...theme.basis_marker_link_ids],
@@ -491,8 +529,9 @@ export function buildReportSummary(input: ReportSummaryInput): ReportSummary {
   const limit = foodThemes.filter((theme) => theme.polarity === 'limit').slice(0, SUMMARY_LIMITS.maxLimit).map((theme) => pickFrom(theme, 'limit'));
   const lenses = buildLenses(foodThemes, ranked);
 
+  const medicineCount = ranked.filter((candidate) => candidate.kind === 'medicine').length;
   const medicineNames = [...new Set(
-    selected.filter((candidate) => candidate.kind === 'medicine').map((candidate) => candidate.medicine?.name ?? 'certain medicines'),
+    selected.filter((candidate) => candidate.kind === 'medicine').map((candidate) => candidate.medicine?.short ?? 'certain medicines'),
   )];
 
   return {
@@ -508,6 +547,8 @@ export function buildReportSummary(input: ReportSummaryInput): ReportSummary {
       lenses,
       more_concerns_count: ranked.length - selected.length,
       medicine_names: medicineNames,
+      medicine_qualifying_count: medicineCount,
+      other_qualifying_count: ranked.length - medicineCount,
     }),
     disclaimer: SUMMARY_DISCLAIMER,
   };

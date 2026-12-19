@@ -178,9 +178,11 @@ describe('buildReportSummary: empty and small reports', () => {
     expect(summary.more_concerns_count).toBe(0);
   });
 
-  it('keeps a confirm-first result even with early evidence or an unclear direction', () => {
-    const summary = summarize([confirmFirst('c', { evidence_tiers: EARLY, direction_label: 'Direction not established' })]);
-    expect(summary.concerns.map((concern) => concern.kind)).toEqual(['confirm-first']);
+  it('keeps a confirm-first result with an unclear direction, but not one on early evidence', () => {
+    const unclear = summarize([confirmFirst('c', { evidence_tiers: MODERATE, direction_label: 'Direction not established' })]);
+    expect(unclear.concerns.map((concern) => concern.kind)).toEqual(['confirm-first']);
+    const early = summarize([confirmFirst('e', { evidence_tiers: EARLY })]);
+    expect(early.concerns).toEqual([]);
   });
 });
 
@@ -245,7 +247,9 @@ describe('buildReportSummary: ranking', () => {
 
   it('classifies a pharmacogenomic finding as medicine whatever its labels say', () => {
     expect(classifyFinding(finding('p', { topic_id: 'pharmacogenomics', topic_ids: ['pharmacogenomics'] }))).toBe('medicine');
-    expect(classifyFinding(finding('d', { direction_label: 'Lower-dose requirement tendency' }))).toBe('medicine');
+    expect(classifyFinding(finding('d', { direction_label: 'Lower-dose requirement tendency', plain_title: 'Warfarin dosing' }))).toBe('medicine');
+    // A dose-style label with no named drug and no pharmacogenomic topic is not enough.
+    expect(classifyFinding(finding('u', { direction_label: 'Lower-dose requirement tendency' }))).toBe('personal-risk');
     expect(classifyFinding(medicine('g', { priority_group: 'clinical-medication:clopidogrel' }))).toBe('medicine');
     expect(classifyFinding(confirmFirst('c'))).toBe('confirm-first');
     expect(classifyFinding(finding('r'))).toBe('personal-risk');
@@ -281,15 +285,16 @@ describe('buildReportSummary: medicine and confirm-first wording', () => {
     ]).concerns;
     expect(concern.kind).toBe('medicine');
     expect(concern.applies_when).toMatch(/^Only matters if you take or are offered a statin/);
-    expect(concern.what_to_do).toMatch(/doctor or pharmacist/);
-    expect(concern.what_to_do).toMatch(/Do not start, stop or change a medicine/);
+    expect(concern.what_to_do).toBe('Tell your doctor or pharmacist about this result before you start or change a statin.');
     expect(concern.needs_clinician).toBe(true);
     expect(concern.ranking_reason).toMatch(/only matters if you take the medicine/);
   });
 
   it('uses a generic medicine line when the medicine cannot be named', () => {
     const [concern] = summarize([medicine('x')]).concerns;
-    expect(concern.applies_when).toBe('Only matters if you take or are offered this medicine.');
+    expect(concern.applies_when).toBe('Only matters if you take or are offered a medicine this gene affects.');
+    expect(concern.what_to_do).toMatch(/before you start or change a medicine this gene affects/);
+    expect(`${concern.applies_when} ${concern.what_to_do}`).not.toMatch(/this medicine/);
   });
 
   it('shows a confirm-first result as confirm first with a clinician line, never as a diagnosis', () => {
@@ -474,7 +479,7 @@ describe('buildReportSummary: food picks', () => {
   it('puts specific before general, then evidence, then marker count, then id', () => {
     const summary = summarize([], [
       theme('food:b', { specificity: 'general', evidence_level: 'Higher evidence' }),
-      theme('food:a', { specificity: 'specific', evidence_level: 'Limited evidence' }),
+      theme('food:a', { specificity: 'specific', evidence_level: 'Moderate evidence' }),
       theme('food:c', { specificity: 'general', evidence_level: 'Higher evidence', basis_marker_count: 5 }),
       theme('food:d', { specificity: 'general', evidence_level: 'Higher evidence', basis_marker_count: 5 }),
       theme('food:e'),
@@ -613,7 +618,7 @@ describe('buildReportSummary: narrative and reading level', () => {
     expect(narrative[2]).toMatch(/Go easier on soda and candy\./);
     expect(narrative[2]).toMatch(/general nutrition, not a DNA diagnosis/);
     expect(narrative[3]).toMatch(/One result needs a check with a doctor or lab/);
-    expect(narrative[3]).toMatch(/take or are offered a statin \(a cholesterol medicine\) and warfarin \(a blood thinner\)/);
+    expect(narrative[3]).toMatch(/take or are offered a statin and warfarin\./);
     expect(narrative[narrative.length - 1]).toMatch(/no AI model picked them/);
   });
 
@@ -631,7 +636,8 @@ describe('buildReportSummary: narrative and reading level', () => {
 
   it('says nothing needs action when only medicine concerns exist', () => {
     const { narrative } = summarize([medicine('m', { priority_group: 'clinical-medication:warfarin' })]);
-    expect(narrative[1]).toMatch(/None of these needs action today/);
+    expect(narrative[1]).toMatch(/^Most of your higher-priority results are about medicines/);
+    expect(narrative.join(' ')).not.toMatch(/None of these needs action/);
     expect(narrative.join(' ')).toMatch(/only matter if you take or are offered warfarin/);
   });
 
@@ -650,6 +656,139 @@ describe('buildReportSummary: narrative and reading level', () => {
   it('is deterministic', () => {
     expect(rich()).toEqual(rich());
     expect(buildSummaryNarrative({ concerns: [], eat: [], limit: [], lenses: [], more_concerns_count: 0, medicine_names: [] })).toHaveLength(3);
+  });
+});
+
+describe('buildReportSummary: medicine detection', () => {
+  // Shaped like the sleep-group marker that the engine tags with its gene-named fallback medicine group:
+  // clinical confirmation required, "Medication safety check", a gene-named group, a non-drug topic.
+  function ftoShaped(overrides: Partial<TopFinding> = {}): TopFinding {
+    return finding('fto', {
+      gene: 'FTO',
+      variant_name: 'FTO obesity/OSA-associated variant',
+      topic_id: 'sleep',
+      topic_ids: ['sleep'],
+      health_area_labels: ['Sleep & Circadian Rhythms'],
+      evidence_tiers: ['B_common_marker_indirect'],
+      clinical_confirmation_required: true,
+      actionability_level: 'clinical_confirmation',
+      priority_group: 'clinical-medication:FTO',
+      priority_reason: 'Medication safety check',
+      priority_urgency: 'safety',
+      priority_tone: 'danger',
+      plain_title: 'Obesity and sleep apnea link in studies',
+      direction_label: 'Higher outcome association in studies',
+      ...overrides,
+    });
+  }
+
+  it('does not treat the gene-named fallback group or the safety reason as a medicine', () => {
+    expect(classifyFinding(ftoShaped())).toBe('confirm-first');
+    const [concern] = summarize([ftoShaped()]).concerns;
+    expect(concern.kind).toBe('confirm-first');
+    for (const text of [concern.what_to_do, concern.applies_when ?? '', concern.why]) expect(text).not.toMatch(/medicine/i);
+    expect(concern.what_to_do).toMatch(/genetic counselor/);
+  });
+
+  it('keeps a result titled only by a group label out of the concerns', () => {
+    const placeholder = ftoShaped({ plain_title: 'Sleep and body clock research — see the exact result' });
+    const summary = summarize([placeholder, finding('real')]);
+    expect(ids(summary)).toEqual(['concern:real']);
+  });
+
+  it('classifies a non-confirm trait result in the same shape as a personal risk, never a medicine', () => {
+    const kind = classifyFinding(ftoShaped({ clinical_confirmation_required: false, actionability_level: 'research_context', priority_reason: 'Review this signal', topic_id: 'metabolic', topic_ids: ['metabolic'] }));
+    expect(kind).toBe('personal-risk');
+  });
+
+  it('does not let a sensitivity word alone make a medicine', () => {
+    expect(classifyFinding(finding('s', { direction_label: 'Possible sensitivity signal', plain_title: 'Gluten sensitivity marker' }))).toBe('personal-risk');
+  });
+
+  it('still recognises the engine named medicine groups, pharmacogenomic topics and named drugs', () => {
+    expect(classifyFinding(finding('g', { priority_group: 'clinical-medication:warfarin' }))).toBe('medicine');
+    expect(classifyFinding(finding('t', { topic_id: 'pharmacogenomics', topic_ids: ['pharmacogenomics'] }))).toBe('medicine');
+    expect(classifyFinding(finding('n', { topic_ids: ['cardiovascular', 'pharmacogenomics'], plain_title: 'Statin muscle-pain marker' }))).toBe('medicine');
+  });
+
+  it('gives each medicine concern a short next step that names the medicine', () => {
+    const summary = summarize([
+      medicine('w', { priority_group: 'clinical-medication:warfarin' }),
+      medicine('c', { priority_group: 'clinical-medication:clopidogrel' }),
+    ]);
+    expect(summary.concerns.map((concern) => concern.what_to_do)).toEqual([
+      'Tell your doctor or pharmacist about this result before you start or change clopidogrel.',
+      'Tell your doctor or pharmacist about this result before you start or change warfarin.',
+    ]);
+    for (const concern of summary.concerns) expect(concern.what_to_do).not.toMatch(/on your own/);
+    // The shared safety sentence appears once, in the narrative.
+    expect(summary.narrative.join(' ').match(/Do not start, stop or change a medicine on your own\./g)).toHaveLength(1);
+  });
+});
+
+describe('buildReportSummary: wide input and medicine-heavy profiles', () => {
+  const nineMedicines = (): TopFinding[] => [
+    'warfarin', 'clopidogrel', 'statin', 'thiopurine', 'fluoropyrimidine', 'tacrolimus', 'HLA-drug-safety', 'g1', 'g2',
+  ].map((key, index) => medicine(`med${index}`, { priority_group: `clinical-medication:${key}`, plain_title: `Medicine result ${index}` }));
+  const fourRisks = (): TopFinding[] => ['cardiovascular', 'metabolic', 'cancer_risk', 'thyroid_autoimmune'].map(
+    (topic, index) => finding(`risk${index}`, { topic_id: topic, topic_ids: [topic], evidence_tiers: MODERATE }),
+  );
+
+  it('puts personal risks first when nine medicine findings come before them', () => {
+    const input = [...nineMedicines(), ...fourRisks()];
+    const summary = summarize(input);
+    expect(summary.concerns.map((concern) => concern.kind)).toEqual([
+      'personal-risk', 'personal-risk', 'personal-risk', 'personal-risk', 'medicine',
+    ]);
+    expect(summary.concerns[0].rank).toBe(1);
+    // 9 medicine + 4 risk qualify; 5 are shown, the rest are counted.
+    expect(summary.more_concerns_count).toBe(8);
+    expect(summarize(shuffled(input))).toEqual(summary);
+  });
+
+  it('says plainly when most of the higher-priority results are about medicines', () => {
+    const summary = summarize([...nineMedicines(), ...fourRisks().slice(0, 1)]);
+    expect(summary.narrative.join(' ')).toMatch(/Most of your higher-priority results are about medicines/);
+    expect(summary.narrative.join(' ')).not.toMatch(/None of these needs action/);
+    expect(summary.narrative[1]).toMatch(/^Start with number 1\./);
+  });
+
+  it('keeps the first concern useful when only medicine findings qualify', () => {
+    const summary = summarize(nineMedicines());
+    expect(summary.concerns.every((concern) => concern.kind === 'medicine')).toBe(true);
+    expect(summary.narrative[1]).toMatch(/^Most of your higher-priority results are about medicines/);
+  });
+
+  it('reads the wider reviewable list from a plan and falls back to the capped list', () => {
+    const top = nineMedicines();
+    const reviewable = [...top, ...fourRisks()];
+    const wide = buildReportSummary(summaryInputFromPlan({ topFindings: top, reviewableFindings: reviewable, diet: { themes: [] } } as never));
+    expect(wide.concerns[0].kind).toBe('personal-risk');
+    const narrow = buildReportSummary(summaryInputFromPlan({ topFindings: top, diet: { themes: [] } } as never));
+    expect(narrow.concerns.every((concern) => concern.kind === 'medicine')).toBe(true);
+  });
+
+  it('lets a moderate-evidence directional risk appear, and keeps early evidence out', () => {
+    const summary = summarize([...nineMedicines(), finding('b', { evidence_tiers: MODERATE }), finding('c', { evidence_tiers: EARLY, topic_id: 'metabolic' })]);
+    expect(summary.concerns[0].concern_id).toBe('concern:b');
+    expect(summary.concerns.some((concern) => concern.concern_id === 'concern:c')).toBe(false);
+  });
+});
+
+describe('buildReportSummary: specific food picks need moderate evidence', () => {
+  it('shows a pick as specific only with moderate or better evidence', () => {
+    const picks = summarize([], [
+      theme('food:a', { specificity: 'specific', evidence_level: 'Higher evidence' }),
+      theme('food:b', { specificity: 'specific', evidence_level: 'Moderate evidence' }),
+      theme('food:c', { specificity: 'specific', evidence_level: 'Limited evidence' }),
+      theme('food:d', { specificity: 'specific', evidence_level: 'Evidence not graded' }),
+    ]).eat;
+    expect(Object.fromEntries(picks.map((pick) => [pick.theme_id, pick.specificity]))).toEqual({
+      'food:a': 'specific',
+      'food:b': 'specific',
+      'food:c': 'general',
+      'food:d': 'general',
+    });
   });
 });
 

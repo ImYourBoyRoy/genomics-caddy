@@ -19,7 +19,7 @@ const cache = new WeakMap<object, ReportSummary>();
 
 export function summaryForReport(
   report: GeneratedReport | null | undefined,
-  plan?: Pick<ActionablePlan, 'topFindings' | 'diet'>,
+  plan?: Pick<ActionablePlan, 'topFindings' | 'diet'> & Partial<Pick<ActionablePlan, 'reviewableFindings'>>,
 ): ReportSummary | null {
   if (!report) return null;
   let summary = cache.get(report);

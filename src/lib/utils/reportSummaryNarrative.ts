@@ -20,13 +20,19 @@ export interface NarrativeInput {
   limit: readonly SummaryFoodPick[];
   lenses: readonly SummaryLens[];
   more_concerns_count: number;
-  /** Plain names of the medicines behind medicine concerns, for example "warfarin (a blood thinner)". */
+  /** Plain names of the medicines behind medicine concerns, for example "warfarin" or "a statin". */
   medicine_names: readonly string[];
+  /** Qualifying medicine concerns in the whole report (shown or not). Optional: counted from the shown concerns when absent. */
+  medicine_qualifying_count?: number;
+  /** Qualifying concerns that are not medicine in the whole report. */
+  other_qualifying_count?: number;
 }
 
 const MAX_EAT_FOODS = 4;
 const MAX_LIMIT_FOODS = 3;
 const FOODS_PER_PICK = 2;
+/** Fewer than this many non-medicine concerns, with more medicine ones, reads as "mostly medicines". */
+const MOSTLY_MEDICINE_BELOW = 3;
 
 export const NARRATIVE_CLOSING =
   'DNA shows tendencies, not certainty. These steps come from fixed rules over the evidence in your report, and no AI model picked them. Use this as a list of questions for your doctor.';
@@ -70,7 +76,7 @@ function standsOut(input: NarrativeInput): string {
 function whatToDoFirst(input: NarrativeInput): string {
   const first = input.concerns.find((concern) => concern.kind !== 'medicine');
   if (!first) {
-    return 'None of these needs action today unless you take or are offered one of these medicines. If that happens, show this to your doctor or pharmacist.';
+    return 'Most of your higher-priority results are about medicines, so nothing needs action today unless you take or are offered one of them.';
   }
   return `Start with number ${first.rank}. ${first.what_to_do}`;
 }
@@ -118,7 +124,15 @@ function onlyIfOrConfirm(input: NarrativeInput): string | null {
     );
   }
   if (names.length > 0) {
-    parts.push(`Some results only matter if you take or are offered ${joinPlain(names)}. If that happens, show them to your doctor or pharmacist.`);
+    const medicineCount = input.medicine_qualifying_count ?? input.concerns.filter((concern) => concern.kind === 'medicine').length;
+    const otherCount = input.other_qualifying_count ?? input.concerns.length - medicineCount;
+    // Say plainly when the higher-priority list is mostly medicines.
+    // (The "what to do first" paragraph already says it when no other concern is shown.)
+    const saidAlready = !input.concerns.some((concern) => concern.kind !== 'medicine');
+    if (!saidAlready && otherCount < MOSTLY_MEDICINE_BELOW && medicineCount > otherCount) {
+      parts.push('Most of your higher-priority results are about medicines.');
+    }
+    parts.push(`Some results only matter if you take or are offered ${joinPlain(names)}. If that happens, show them to your doctor or pharmacist. Do not start, stop or change a medicine on your own.`);
   }
   return parts.length > 0 ? parts.join(' ') : null;
 }

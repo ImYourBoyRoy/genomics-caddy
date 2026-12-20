@@ -106,6 +106,21 @@ describe('report bundle export', () => {
     }
   });
 
+  it('never writes the chosen ancestry background into any exported file', () => {
+    const files = buildReportBundleFiles({
+      audience: 'ai',
+      report: report(),
+      sample,
+      profileContext: { ...profileContext, ancestry: 'EAS' },
+      includeRawGenotypes: true,
+    });
+
+    for (const file of files) {
+      expect(file.content).not.toMatch(/ancestry/i);
+      expect(file.content).not.toContain('"EAS"');
+    }
+  });
+
   it('omits GWAS statistics for a common context-dependent variant and counts the omission', () => {
     const sourceReport: GeneratedReport = {
       ...report(),

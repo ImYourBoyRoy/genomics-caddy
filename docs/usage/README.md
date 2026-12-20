@@ -390,6 +390,14 @@ cycle/menopause/postpartum notes, diet, and product labels) stay per-profile.
 They inform chat and dashboard prompts.
 They never become genotype evidence.
 
+**Ancestry background** (Context tab, optional, default **Not sure**) lets you pick
+European, African, East Asian, South Asian, or Latin American or mixed. It is used
+only to show how common a result is for people like you, so the summary can say
+whether a version of a gene is common in your group. It is your own choice, is
+never guessed from your DNA, is saved only on this computer with the rest of
+that profile's context, is not included in any export, and is removed when you
+delete the profile. Changing it recomputes the summary right away.
+
 ## Exports and sharing
 
 Use **Share this report** under the report header.

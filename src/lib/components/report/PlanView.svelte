@@ -31,6 +31,7 @@
   import type { RecommendationTheme, RecommendationThemeGroup } from '../../utils/recommendationThemes.types';
   import RecommendationThemeGroupList from './RecommendationThemeGroupList.svelte';
   import { summaryForReport } from '../../utils/reportSummaryCache';
+  import type { AncestryGroup } from '../../utils/ancestryGroup';
   import { KIND_LABELS } from './summaryLabels';
 
   /** Areas whose per-item rows can be replaced by grouped themes. */
@@ -47,9 +48,11 @@
      * RecommendationThemeGroup[] keeps its own labels. An area with no themes keeps its rows.
      */
     themesByDomain?: Partial<Record<ThemeDomain, RecommendationTheme[] | RecommendationThemeGroup[]>>;
+    /** The population group the person chose for this profile (Context tab), or null. Keeps this tab's summary the same as the Report tab's. */
+    ancestry?: AncestryGroup | null;
   }
 
-  let { generatedReport, isGeneratingReport = false, onViewProof, onOpenReport, themesByDomain }: Props = $props();
+  let { generatedReport, isGeneratingReport = false, onViewProof, onOpenReport, themesByDomain, ancestry = null }: Props = $props();
 
   const DOMAIN_BLURBS: Record<ActionDomain, string> = {
     tests: 'Labs and checks worth asking about.',
@@ -62,7 +65,7 @@
 
   let plan = $derived(generatedReport ? deriveActionablePlan(generatedReport) : null);
   // The ranked headlines for the strip at the top. One per report, shared with the Report and Ask AI tabs.
-  let summary = $derived(generatedReport && plan ? summaryForReport(generatedReport, plan) : null);
+  let summary = $derived(generatedReport && plan ? summaryForReport(generatedReport, plan, ancestry) : null);
   let items = $derived(plan ? buildPlanActionItems(plan) : []);
   let byDomain = $derived(groupActionsByDomain(items));
   let activeDomain = $state<ActionDomain | 'all'>('all');

@@ -23,6 +23,7 @@
   import { fetchVectorResearchDiagnostics } from "../../utils/aiAssistantVectorDiagnostics";
   import { sendConsultationPrompt, stopConsultationGeneration } from "../../utils/aiAssistantSendActions";
   import { summaryForReport } from "../../utils/reportSummaryCache";
+  import { ancestryGroupFor } from "../../utils/ancestryGroup";
   import { saveOllamaUrl, loadOllamaUrl } from "../../utils/ollamaSettings";
   import { dialogStore } from "../../utils/dialogState.svelte";
   import { ConsultationSessionStore } from "../../utils/consultationSession.svelte";
@@ -375,7 +376,7 @@
   $effect(() => { if (checkReasoningModel(selectedModel) && !extendedThinking) extendedThinking = true; });
 
   // The ranked "Your summary", one per report (shared with the Report and Plan tabs). It leads the AI context.
-  let rankedSummary = $derived(summaryForReport(generatedReport));
+  let rankedSummary = $derived(summaryForReport(generatedReport, undefined, ancestryGroupFor(profileContext.ancestry)));
 
   let previewContextPack = $derived.by(() => {
     if (!selectedSample || !generatedReport) return null;

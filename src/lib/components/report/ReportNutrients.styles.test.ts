@@ -36,7 +36,7 @@ describe('wiring on the first screen', () => {
   });
 
   it('does not touch the ranking: the summary is still the one cached object and the plan is derived once', () => {
-    expect(panel).toContain('summaryForReport(report, plan)');
+    expect(panel).toContain('summaryForReport(report, plan, ancestry)');
     expect(panel.match(/deriveActionablePlan\(report\)/g)).toHaveLength(1);
     for (const source of [card, details, quick, insights, rules]) {
       expect(source).not.toMatch(/buildReportSummary|summaryForReport|deriveActionablePlan|rankConcerns|selectConcerns/);

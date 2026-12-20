@@ -517,8 +517,8 @@ describe('noisy gene labels', () => {
       expect(displayGenes([label]), label).toEqual([GENE_POOR_REGION_LABEL]);
     }
     // A real gene beside one is kept; a band beside one is named in plain words.
-    expect(displayGenes(['MIR3142HG - TNFAIP3'])).toEqual(['TNFAIP3']);
-    expect(displayGenes(['TNFAIP3 (MIR146A region)'])).toEqual(['TNFAIP3']);
+    expect(displayGenes(['MIR3142HG - BANK1'])).toEqual(['BANK1']);
+    expect(displayGenes(['BANK1 (MIR146A region)'])).toEqual(['BANK1']);
     expect(displayGenes(['5q33.3 (MIR146A region)'])).toEqual(['5q33.3 region']);
     expect(displayGenes(['MIRO1'])).toEqual(['MIRO1']);
   });

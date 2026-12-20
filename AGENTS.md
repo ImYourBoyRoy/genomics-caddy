@@ -591,6 +591,12 @@ SQLite sidecars, and curated marker-pack source data.
   individual genotype or calibrated model result exists. Direction-bearing
   non-RSID HLA, rare-variant, and repeat entries still need explicit measured
   direction or an explicit uncertainty statement.
+- A specific pack statement must not be hidden behind a catch-all translation group. `layperson_translations.json`
+  `translation_groups` (for example `cardiovascular_context`) serve only rows whose own text states no outcome or
+  direction; a row that says "higher atrial-fibrillation odds" or similar gets its own `translations` entry in the
+  row's words (the 2026-12-20 KCNN3 card read "heart and blood vessels, direction depends" until it was split out).
+  The summary also lists a card that names only a body area and says its direction depends on the exact result after
+  same-size cards that name a condition (`VAGUE_SUBJECT_ORDER`, `vagueSubjectOf`); never hide it.
 - `condition_integrations.json` entries with `signal_type: research_context`
   are population research, not personal condition evidence. Exclude them from
   personalized condition summaries, reports, AI handoffs, and exports unless

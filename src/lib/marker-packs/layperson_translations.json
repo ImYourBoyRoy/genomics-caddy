@@ -4555,7 +4555,7 @@
       "whyItMatters": "This is a group pattern, not your own odds. It does not show that you have AFib; symptoms and a heart test do.",
       "reviewAction": "Ask your doctor about a heart rhythm check if you notice a racing, fluttering or skipping heartbeat.",
       "evidenceLabel": "Research context",
-      "direction": "risk"
+      "direction": "higher"
     },
     {
       "rsid": "rs9818870",

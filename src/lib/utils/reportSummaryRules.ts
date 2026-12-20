@@ -106,8 +106,8 @@ export const MIN_QUALIFYING_CONFIDENCE: SummaryConfidence = 'moderate';
 export const RANKING_RULES_PLAIN: readonly string[] = [
   'A result counts as a concern only with at least moderate evidence, a risk direction and a stated direction (a clinical result needs no stated direction); trait-only, blood-group and group-label results stay in the full report. A result the pack flags "needs confirming" counts only when it is a condition risk, and then says it needs confirming.',
   'Order by kind: confirm-first (genuinely clinical only), then personal-risk, then habit. Medicine results never take a ranked slot.',
-  'Inside a kind: larger signal first (the pack severity class), then stronger evidence, then more independent markers, then id.',
-  'A medicine result needs a pharmacogenomic topic, a named medicine group or a named drug, is never a personal risk, goes to its own list of at most three and only matters if you take or are offered that medicine.',
+  'Inside a kind: larger signal first (the pack severity class; a clinically flagged result the curator marked as a large effect counts as larger once you carry the copies its own row names), then stronger evidence, then more independent markers, then id.',
+  'A medicine result needs a pharmacogenomic topic, a named medicine group or a drug named in its own title, is never a personal risk, goes to its own list of at most three and only matters if you take or are offered that medicine.',
   'A habit never ranks above a personal risk.',
   'Results for the same condition and direction merge into one concern.',
   'At most two concerns per body area; a skipped concern is replaced only by one of the same kind, at most one size step smaller and at most one evidence step weaker; confirm-first is never skipped.',
@@ -123,6 +123,50 @@ export const SIGNAL_SIZE_RANK: Readonly<Record<SignalSize, number>> = { larger: 
 /** The pack's severity class as a plain signal size: high_risk larger, moderate_risk moderate, anything else smaller. */
 export function signalSizeOfSeverity(severity: string | undefined | null): SignalSize {
   return severity === 'high_risk' ? 'larger' : severity === 'moderate_risk' ? 'moderate' : 'smaller';
+}
+
+/**
+ * Clinically flagged results with a curator-confirmed large effect are sized "larger" by COPY COUNT, not by the
+ * flag alone (the pack severity of a clinical-confirmation row is `confirmation_required`, which reads as
+ * "smaller"). The table lists, for each such row, the fewest effect-allele copies at which the row's own text
+ * and checked effect evidence say the clinically relevant state is reached. Each entry was read from the row:
+ *   - rs1800562 HFE C282Y: two copies. The row says the iron-overload risk is "primarily when two copies are
+ *     present" and "one copy alone does not diagnose"; its only checked odds ratio is two copies versus none.
+ *   - rs1799963 F2 prothrombin G20210A: one copy. Checked odds ratios exist for one copy (2.79) and two (6.74).
+ *   - rs6025 F5 Factor V Leiden: one copy. Checked odds ratios exist for one copy (4.22) and two (11.45).
+ * A flagged-large row that is not listed here is never promoted (it stays at the severity size), so a new
+ * `large` row needs a reviewed entry. PTPN22 rs2476601 is flagged large but is not clinically flagged and its
+ * estimate is for one disease only, so it is deliberately absent. `reportSummary.packRules.test.ts` checks this
+ * table against the shipped packs.
+ */
+export const LARGER_BY_COPY_COUNT: Readonly<Record<string, { minCopies: 1 | 2 }>> = {
+  rs1800562: { minCopies: 2 },
+  rs1799963: { minCopies: 1 },
+  rs6025: { minCopies: 1 },
+};
+
+/** The slice of an evaluated marker the copy-count rule reads. */
+export interface LargerByCopyCountMarker {
+  rsid?: string | null;
+  effect_magnitude?: string | null;
+  effect_count?: number | null;
+  evidence_tier?: string | null;
+  severity_class?: string | null;
+  clinical_confirmation_required?: boolean | null;
+}
+
+/**
+ * True only when ALL hold: the row is clinically flagged (confirmation required), the pack row carries the curator
+ * flag `effect_magnitude: "large"`, its evidence tier is A or B, it is in the table above, and the person carries
+ * at least the table's number of effect-allele copies. Pure; reads no genotype letters, only the copy count.
+ */
+export function largerByCopyCount(marker: LargerByCopyCountMarker): boolean {
+  const flagged = marker.clinical_confirmation_required === true || marker.severity_class === 'confirmation_required';
+  if (!flagged || String(marker.effect_magnitude ?? '').trim().toLowerCase() !== 'large') return false;
+  if (!/^[AB]/i.test(String(marker.evidence_tier ?? '').trim())) return false;
+  const rule = LARGER_BY_COPY_COUNT[String(marker.rsid ?? '').trim().toLowerCase()];
+  const copies = marker.effect_count;
+  return Boolean(rule) && typeof copies === 'number' && copies >= rule.minCopies;
 }
 
 /** Named medicines where a mismatch can matter a lot. They sort first in the medicine list. */
@@ -300,6 +344,19 @@ export const MEDICINE_NAMES: readonly MedicineTopic[] = [
   { key: 'tacrolimus', pattern: /tacrolimus|CYP3A5/i, name: 'tacrolimus (a transplant medicine)', short: 'tacrolimus' },
   { key: 'HLA-drug-safety', pattern: /hypersensitivity|severe skin|HLA[-*]|drug-specific/i, name: 'some medicines that can cause severe skin reactions', short: 'a medicine linked to severe skin reactions' },
 ];
+
+/**
+ * Drug names for a finding whose OWN title or variant name names the medicine, even when its topic is not
+ * pharmacogenomics (the cancer pack's TPMT rows are thiopurine safety notes). It is `MEDICINE_NAMES` without the
+ * broad `HLA-drug-safety` entry (its words also fit allergy and celiac HLA results), and the thiopurine class also
+ * knows its common drug names. Read from `plain_title` and `variant_name` only, never from a gene field or a
+ * condition label, and never from a genotype.
+ */
+export const MEDICINE_OWN_TITLE_NAMES: readonly MedicineTopic[] = MEDICINE_NAMES
+  .filter((topic) => topic.key !== 'HLA-drug-safety')
+  .map((topic) => (topic.key === 'thiopurine'
+    ? { ...topic, pattern: /thiopurine|TPMT|NUDT15|azathioprine|mercaptopurine|thioguanine/i }
+    : topic));
 
 /** Direction labels that mean a medicine result even when the topic is not pharmacogenomics. */
 /** Medicine group keys the engine names (`priority_group` = `clinical-medication:<key>`). Any other key is a gene fallback. */

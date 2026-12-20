@@ -54,6 +54,7 @@ import {
 } from './conditionEvidence';
 import { isCallableGenotype } from './genotype';
 import { getLaypersonTranslation, getSimpleFindingCopy } from './layperson';
+import { largerByCopyCount } from './reportSummaryRules';
 import { isVerifiedAssertionStatus } from './reportStatuses';
 import { derivePgxComponentCoverage, type PgxComponentCoverage } from './pgxCoverage';
 import { buildActivityThemes, buildFoodThemes, buildSupplementThemes } from './recommendationThemes';
@@ -100,6 +101,12 @@ export interface TopFinding {
   priority_group?: string;
   /** Number of DNA findings represented by the queue item. */
   related_marker_count?: number;
+  /**
+   * Set (true) only when a clinically flagged source marker with the curator flag `effect_magnitude: "large"`,
+   * evidence tier A or B and enough effect-allele copies exists (`largerByCopyCount`). The summary then sizes the
+   * card "larger"; absent means the severity class decides the size as before.
+   */
+  larger_by_copy_count?: true;
 }
 
 export interface DietaryGuidance {
@@ -1756,6 +1763,7 @@ export function deriveActionablePlan(
           priority_reason: priority.reason,
           priority_urgency: priority.urgency,
           priority_tone: priority.tone,
+          ...(eligibleSources.some(({ marker: source }) => largerByCopyCount(source)) ? { larger_by_copy_count: true as const } : {}),
         },
       };
     })

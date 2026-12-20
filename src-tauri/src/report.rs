@@ -665,6 +665,11 @@ pub struct VariantCategoryLink {
     pub orientation_source: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub effect_evidence: Option<Vec<EffectEvidence>>,
+    /// The curator's `effect_magnitude` flag, passed through unchanged. Scoring never reads this copy
+    /// (severity is already computed); the report summary reads it, with the copy count, to size a
+    /// clinically flagged card (`reportSummaryRules.ts` `largerByCopyCount`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effect_magnitude: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub clinical_actionability: Option<ClinicalActionability>,
     pub category_id: String,
@@ -4363,6 +4368,7 @@ where
                 hgvs: m.hgvs.clone(),
                 orientation_source: m.orientation_source.clone(),
                 effect_evidence: m.effect_evidence.clone(),
+                effect_magnitude: m.effect_magnitude.clone(),
                 clinical_actionability: m.clinical_actionability.clone(),
                 category_id: category_id.clone(),
                 category_label: sec.name.clone(),
@@ -5007,6 +5013,42 @@ mod tests {
 
         assert_eq!(link.assertion_status, AssertionStatus::Verified);
         assert_eq!(link.effect_count, Some(1));
+    }
+
+    #[test]
+    fn the_curator_effect_magnitude_flag_is_passed_to_the_link_without_changing_severity() {
+        let conn = setup_test_db();
+        insert_test_genotype(&conn, "rsFlagged", "G", "G");
+        insert_test_genotype(&conn, "rsPlain", "G", "G");
+        let mut flagged = score_test_risk_marker("rsFlagged", Some(true));
+        flagged.effect_magnitude = Some("large".to_string());
+        let plain = score_test_risk_marker("rsPlain", Some(true));
+        let template = ReportTemplate {
+            title: "Magnitude passthrough".to_string(),
+            description: "Synthetic test".to_string(),
+            sections: vec![SectionDefinition {
+                name: "Risk markers".to_string(),
+                markers: vec![flagged, plain],
+            }],
+        };
+
+        let report = generate_report(&conn, 1, &template).unwrap();
+        let links: Vec<_> = report.sections[0]
+            .link_ids
+            .iter()
+            .map(|id| report.category_links.get(id).unwrap())
+            .collect();
+        let flagged_link = links.iter().find(|link| link.rsid == "rsFlagged").unwrap();
+        let plain_link = links.iter().find(|link| link.rsid == "rsPlain").unwrap();
+
+        assert_eq!(flagged_link.effect_magnitude.as_deref(), Some("large"));
+        assert_eq!(plain_link.effect_magnitude, None);
+        // The flag is information for the summary only: a clinical-confirmation marker keeps its class.
+        assert_eq!(flagged_link.severity_class, "confirmation_required");
+        assert_eq!(plain_link.severity_class, "confirmation_required");
+        let json = serde_json::to_value(flagged_link).unwrap();
+        assert_eq!(json["effect_magnitude"], "large");
+        assert!(serde_json::to_value(plain_link).unwrap().get("effect_magnitude").is_none());
     }
 
     #[test]

@@ -56,6 +56,7 @@ import {
   LENS_RULES,
   MEDICINE_DIRECTION_PATTERN,
   MEDICINE_NAMES,
+  MEDICINE_OWN_TITLE_NAMES,
   MEDICINE_TOPICS,
   CLINICAL_INTERPRETATION_CLASSES,
   CLINICAL_STATES,
@@ -173,9 +174,9 @@ function confidenceOfFinding(finding: TopFinding): SummaryConfidence {
   return confidenceOfTier(bestTier(finding.evidence_tiers ?? []));
 }
 
-/** The medicine the finding is about: the engine's named group first, then a drug named in its own text. */
+/** The medicine the finding is about: the engine's named group first, then a drug named in its own text or title. */
 function medicineTopicFor(finding: TopFinding): MedicineTopic | undefined {
-  return namedGroupTopic(finding) ?? textNamedMedicine(finding);
+  return namedGroupTopic(finding) ?? textNamedMedicine(finding) ?? titleNamedMedicine(finding);
 }
 
 function groupKeyOf(finding: TopFinding): string {
@@ -195,15 +196,23 @@ function textNamedMedicine(finding: TopFinding): MedicineTopic | undefined {
   return MEDICINE_NAMES.find((topic) => topic.pattern.test(text));
 }
 
+/** A drug or drug class named by the finding's OWN title or variant name (not its gene or condition labels). */
+function titleNamedMedicine(finding: TopFinding): MedicineTopic | undefined {
+  const text = [finding.plain_title, finding.variant_name].join(' ');
+  return MEDICINE_OWN_TITLE_NAMES.find((topic) => topic.pattern.test(text));
+}
+
 /**
- * A real medicine finding: pharmacogenomic (primary topic), in a named medicine group, or a dose or
- * sensitivity direction together with a named drug (or any pharmacogenomic topic plus a named drug).
+ * A real medicine finding: pharmacogenomic (primary topic), in a named medicine group, a drug or drug class named
+ * in its own title or variant name (a thiopurine safety row filed under cancer is still a medicine note), or a
+ * dose or sensitivity direction together with a named drug (or any pharmacogenomic topic plus a named drug).
  * The engine's "Medication safety check" reason and its gene-named fallback group are NOT enough: they also
  * tag results that only mention an allele or an allergy word.
  */
 function isMedicineFinding(finding: TopFinding): boolean {
   if (MEDICINE_TOPICS.has(finding.topic_id)) return true;
   if (namedGroupTopic(finding)) return true;
+  if (titleNamedMedicine(finding)) return true;
   const named = textNamedMedicine(finding);
   if (!named) return false;
   const anyPgxTopic = (finding.topic_ids ?? []).some((topic) => MEDICINE_TOPICS.has(topic));
@@ -316,8 +325,9 @@ interface Candidate {
   needsConfirming: boolean;
 }
 
+/** The pack severity class as a size, except a clinically flagged, curator-large row at its table copy count (rules file). */
 function sizeOfFinding(finding: TopFinding): SignalSize {
-  return signalSizeOfSeverity(finding.severity_class);
+  return finding.larger_by_copy_count ? 'larger' : signalSizeOfSeverity(finding.severity_class);
 }
 
 function compareFindings(left: TopFinding, right: TopFinding): number {

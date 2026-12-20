@@ -332,6 +332,8 @@ export interface VariantCategoryLink {
   hgvs?: string | null;
   orientation_source?: string | null;
   effect_evidence?: EffectEvidence[] | null;
+  /** The curator's `effect_magnitude` flag ("large"), passed through unchanged; scoring never reads this copy. */
+  effect_magnitude?: string | null;
   clinical_actionability?: ClinicalActionability | null;
   category_id: string;
   category_label: string;
@@ -553,6 +555,8 @@ export interface DisplayMarker {
   link_id: string;
   assertion_key?: string;
   effect_evidence?: EffectEvidence[] | null;
+  /** The curator's `effect_magnitude` flag ("large"); read only to size a clinically flagged summary card. */
+  effect_magnitude?: string | null;
   clinical_actionability?: ClinicalActionability | null;
   report_copy?: MarkerReportCopy | null;
   rsid: string;

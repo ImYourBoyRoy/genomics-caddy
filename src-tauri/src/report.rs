@@ -500,6 +500,8 @@ pub struct MarkerDefinition {
     pub effect_allele_strand_evidence: Option<String>,
     /// Published, source-checked effect sizes; `effect_magnitude: "large"` must be backed by one.
     pub effect_evidence: Option<Vec<EffectEvidence>>,
+    /// Public effect-allele frequency per population group (optional; ordering and wording only).
+    pub effect_allele_frequency: Option<EffectAlleleFrequency>,
     /// Separate from effect size and evidence tier: what the result lets someone do.
     pub clinical_actionability: Option<ClinicalActionability>,
     /// Explicit disease/inheritance semantics; never inferred from a gene name.
@@ -508,6 +510,34 @@ pub struct MarkerDefinition {
     pub genetic_models: Option<Vec<GeneticCombinationModel>>,
     /// Optional plain-language explanation that travels with this marker pack.
     pub report_copy: Option<MarkerReportCopy>,
+}
+
+/// Public frequency of a row's counted effect allele in each of the five population groups, as a
+/// fraction from 0 to 1. Optional pack data that only orders and words results (the report summary
+/// never hides a clinically flagged row with it); a row without it has an unknown frequency.
+#[derive(Debug, Deserialize, Serialize, Clone, PartialEq)]
+#[serde(deny_unknown_fields)]
+pub struct EffectAlleleFrequency {
+    pub populations: EffectAlleleFrequencyPopulations,
+    /// Where the numbers come from, for example "1000 Genomes Phase 3 via Ensembl REST".
+    pub source: String,
+    /// Date the numbers were fetched (YYYY-MM-DD).
+    pub retrieved: Option<String>,
+}
+
+#[derive(Debug, Deserialize, Serialize, Clone, PartialEq)]
+#[serde(deny_unknown_fields)]
+pub struct EffectAlleleFrequencyPopulations {
+    #[serde(rename = "EUR")]
+    pub eur: f64,
+    #[serde(rename = "AFR")]
+    pub afr: f64,
+    #[serde(rename = "EAS")]
+    pub eas: f64,
+    #[serde(rename = "SAS")]
+    pub sas: f64,
+    #[serde(rename = "AMR")]
+    pub amr: f64,
 }
 
 /// One published, source-checked effect size for an assertion. Unknown magnitude stays unknown:
@@ -665,6 +695,10 @@ pub struct VariantCategoryLink {
     pub orientation_source: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub effect_evidence: Option<Vec<EffectEvidence>>,
+    /// The pack row's public effect-allele frequency per population group, passed through unchanged;
+    /// scoring never reads it. The report summary uses it to order and word cards.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effect_allele_frequency: Option<EffectAlleleFrequency>,
     /// The curator's `effect_magnitude` flag, passed through unchanged. Scoring never reads this copy
     /// (severity is already computed); the report summary reads it, with the copy count, to size a
     /// clinically flagged card (`reportSummaryRules.ts` `largerByCopyCount`).
@@ -4368,6 +4402,7 @@ where
                 hgvs: m.hgvs.clone(),
                 orientation_source: m.orientation_source.clone(),
                 effect_evidence: m.effect_evidence.clone(),
+                effect_allele_frequency: m.effect_allele_frequency.clone(),
                 effect_magnitude: m.effect_magnitude.clone(),
                 clinical_actionability: m.clinical_actionability.clone(),
                 category_id: category_id.clone(),
@@ -4820,6 +4855,7 @@ mod tests {
             effect_allele_strand_basis: None,
             effect_allele_strand_evidence: None,
             effect_evidence: None,
+            effect_allele_frequency: None,
             clinical_actionability: None,
             clinical_semantics: None,
             genetic_models: None,
@@ -5049,6 +5085,72 @@ mod tests {
         let json = serde_json::to_value(flagged_link).unwrap();
         assert_eq!(json["effect_magnitude"], "large");
         assert!(serde_json::to_value(plain_link).unwrap().get("effect_magnitude").is_none());
+    }
+
+    #[test]
+    fn the_optional_effect_allele_frequency_is_read_and_passed_to_the_link_without_changing_severity() {
+        let conn = setup_test_db();
+        insert_test_genotype(&conn, "rsWithFrequency", "G", "G");
+        insert_test_genotype(&conn, "rsWithoutFrequency", "G", "G");
+        let mut with_frequency = score_test_risk_marker("rsWithFrequency", Some(true));
+        with_frequency.effect_allele_frequency = Some(EffectAlleleFrequency {
+            populations: EffectAlleleFrequencyPopulations { eur: 0.37, afr: 0.12, eas: 0.55, sas: 0.3, amr: 0.33 },
+            source: "1000 Genomes Phase 3 via Ensembl REST".to_string(),
+            retrieved: Some("2026-12-19".to_string()),
+        });
+        let without_frequency = score_test_risk_marker("rsWithoutFrequency", Some(true));
+        let template = ReportTemplate {
+            title: "Frequency passthrough".to_string(),
+            description: "Synthetic test".to_string(),
+            sections: vec![SectionDefinition {
+                name: "Risk markers".to_string(),
+                markers: vec![with_frequency, without_frequency],
+            }],
+        };
+
+        let report = generate_report(&conn, 1, &template).unwrap();
+        let links: Vec<_> = report.sections[0]
+            .link_ids
+            .iter()
+            .map(|id| report.category_links.get(id).unwrap())
+            .collect();
+        let with_link = links.iter().find(|link| link.rsid == "rsWithFrequency").unwrap();
+        let without_link = links.iter().find(|link| link.rsid == "rsWithoutFrequency").unwrap();
+
+        assert_eq!(with_link.severity_class, without_link.severity_class);
+        let json = serde_json::to_value(with_link).unwrap();
+        assert_eq!(json["effect_allele_frequency"]["populations"]["EAS"], 0.55);
+        assert_eq!(json["effect_allele_frequency"]["source"], "1000 Genomes Phase 3 via Ensembl REST");
+        assert!(serde_json::to_value(without_link).unwrap().get("effect_allele_frequency").is_none());
+    }
+
+    #[test]
+    fn the_effect_allele_frequency_field_is_optional_and_strict_in_pack_json() {
+        let base = |extra: &str| {
+            format!(
+                r#"{{"rsid":"rs1","gene":"G","effect_allele":"A","impact":"i","evidence_tier":"B_x","interpretation":"t","do_not_claim":[],"confirm_with":[],"effect_direction":"risk"{extra}}}"#
+            )
+        };
+        let plain: MarkerDefinition = serde_json::from_str(&base("")).unwrap();
+        assert!(plain.effect_allele_frequency.is_none());
+
+        let with: MarkerDefinition = serde_json::from_str(&base(
+            r#","effect_allele_frequency":{"populations":{"EUR":0.37,"AFR":0.12,"EAS":0.55,"SAS":0.3,"AMR":0.33},"source":"1000 Genomes Phase 3 via Ensembl REST","retrieved":"2026-12-19"}"#,
+        ))
+        .unwrap();
+        let frequency = with.effect_allele_frequency.unwrap();
+        assert_eq!(frequency.populations.eas, 0.55);
+        assert_eq!(frequency.retrieved.as_deref(), Some("2026-12-19"));
+
+        // A missing group or an unknown key is a pack error, never a silent partial value.
+        let missing_group = base(
+            r#","effect_allele_frequency":{"populations":{"EUR":0.37},"source":"s"}"#,
+        );
+        assert!(serde_json::from_str::<MarkerDefinition>(&missing_group).is_err());
+        let unknown_key = base(
+            r#","effect_allele_frequency":{"populations":{"EUR":0.37,"AFR":0.12,"EAS":0.55,"SAS":0.3,"AMR":0.33},"source":"s","extra":1}"#,
+        );
+        assert!(serde_json::from_str::<MarkerDefinition>(&unknown_key).is_err());
     }
 
     #[test]
@@ -5885,6 +5987,7 @@ mod tests {
             effect_allele_strand_basis: basis.map(str::to_string),
             effect_allele_strand_evidence: basis.map(|_| "synthetic evidence".to_string()),
             effect_evidence: None,
+            effect_allele_frequency: None,
             clinical_actionability: None,
             clinical_semantics: None,
             genetic_models: None,
@@ -5961,6 +6064,7 @@ mod tests {
             effect_allele_strand_basis: None,
             effect_allele_strand_evidence: None,
             effect_evidence: None,
+            effect_allele_frequency: None,
             clinical_actionability: None,
             clinical_semantics: None,
             genetic_models: None,
@@ -6195,6 +6299,7 @@ mod tests {
             effect_allele_strand_basis: None,
             effect_allele_strand_evidence: None,
             effect_evidence: None,
+            effect_allele_frequency: None,
             clinical_actionability: None,
             clinical_semantics: Some(ClinicalSemantics {
                 condition_label: Some("DPYD fluoropyrimidine toxicity context".to_string()),
@@ -6361,6 +6466,7 @@ mod tests {
                     effect_allele_strand_basis: None,
                     effect_allele_strand_evidence: None,
                     effect_evidence: None,
+                    effect_allele_frequency: None,
                     clinical_actionability: None,
                     clinical_semantics: None,
                     genetic_models: None,
@@ -6439,6 +6545,7 @@ mod tests {
                         effect_allele_strand_basis: None,
                         effect_allele_strand_evidence: None,
                         effect_evidence: None,
+                        effect_allele_frequency: None,
                         clinical_actionability: None,
                         clinical_semantics: None,
                         genetic_models: None,
@@ -6563,6 +6670,7 @@ mod tests {
             effect_allele_strand_basis: Some("primary_source".to_string()),
             effect_allele_strand_evidence: None,
             effect_evidence: None,
+            effect_allele_frequency: None,
             clinical_actionability: None,
             clinical_semantics: None,
             genetic_models: None,
@@ -6597,6 +6705,7 @@ mod tests {
             effect_allele_strand_basis: Some("primary_source".to_string()),
             effect_allele_strand_evidence: None,
             effect_evidence: None,
+            effect_allele_frequency: None,
             clinical_actionability: None,
             clinical_semantics: None,
             genetic_models: None,
@@ -6631,6 +6740,7 @@ mod tests {
             effect_allele_strand_basis: None,
             effect_allele_strand_evidence: None,
             effect_evidence: None,
+            effect_allele_frequency: None,
             clinical_actionability: None,
             clinical_semantics: None,
             genetic_models: None,

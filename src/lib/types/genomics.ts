@@ -106,6 +106,22 @@ export interface EffectEvidence {
   verification_status: 'primary_source_checked' | 'unverified';
 }
 
+/** The five population groups a pack row states an effect-allele frequency for. */
+export type AncestryGroupCode = 'EUR' | 'AFR' | 'EAS' | 'SAS' | 'AMR';
+
+/**
+ * Public frequency of a row's counted effect allele (a fraction from 0 to 1) per population group. Optional pack
+ * data that only orders and words results; a row without it has an unknown frequency and no frequency rule ever
+ * hides it. Values are for the allele the engine counts, whichever strand the row is written on.
+ */
+export interface EffectAlleleFrequency {
+  populations: Record<AncestryGroupCode, number>;
+  /** Where the numbers come from, for example "1000 Genomes Phase 3 via Ensembl REST". */
+  source: string;
+  /** Date the numbers were fetched (YYYY-MM-DD). */
+  retrieved?: string | null;
+}
+
 /**
  * What a result lets someone do, kept separate from effect size and evidence strength: a small effect can be
  * actionable (a dosing guideline) and a large one may not be.
@@ -256,6 +272,8 @@ export interface MarkerDefinition {
   effect_allele_strand_evidence?: string | null;
   /** Published, source-checked effect sizes; effect_magnitude "large" must be backed by one. */
   effect_evidence?: EffectEvidence[] | null;
+  /** Optional public effect-allele frequency per population group (ordering and wording only; never hides a row). */
+  effect_allele_frequency?: EffectAlleleFrequency | null;
   clinical_actionability?: ClinicalActionability | null;
   /** Explicit disease/inheritance semantics; never inferred from a gene name. */
   clinical_semantics?: ClinicalSemantics | null;
@@ -332,6 +350,8 @@ export interface VariantCategoryLink {
   hgvs?: string | null;
   orientation_source?: string | null;
   effect_evidence?: EffectEvidence[] | null;
+  /** The pack row's effect-allele frequency per population group, passed through unchanged; scoring never reads it. */
+  effect_allele_frequency?: EffectAlleleFrequency | null;
   /** The curator's `effect_magnitude` flag ("large"), passed through unchanged; scoring never reads this copy. */
   effect_magnitude?: string | null;
   clinical_actionability?: ClinicalActionability | null;
@@ -555,6 +575,8 @@ export interface DisplayMarker {
   link_id: string;
   assertion_key?: string;
   effect_evidence?: EffectEvidence[] | null;
+  /** The pack row's effect-allele frequency per population group; read only to order and word summary cards. */
+  effect_allele_frequency?: EffectAlleleFrequency | null;
   /** The curator's `effect_magnitude` flag ("large"); read only to size a clinically flagged summary card. */
   effect_magnitude?: string | null;
   clinical_actionability?: ClinicalActionability | null;

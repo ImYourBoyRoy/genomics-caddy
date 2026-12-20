@@ -223,6 +223,44 @@ for (const fileName of fs.readdirSync(sourceDir).filter((name) => name.endsWith(
           }
         }
       }
+      if (marker.effect_allele_frequency !== undefined) {
+        // Optional public frequency of the counted effect allele per population group. It orders and
+        // words results (never hides a clinical row), so it must be complete, in range and sourced.
+        const where = `${location} ${marker.rsid || '(unknown)'} effect_allele_frequency`;
+        const frequency = marker.effect_allele_frequency;
+        const groups = ['EUR', 'AFR', 'EAS', 'SAS', 'AMR'];
+        if (!frequency || typeof frequency !== 'object' || Array.isArray(frequency)) {
+          errors.push(`${where}: must be an object when present`);
+        } else {
+          rejectUnknownFields(frequency, new Set(['populations', 'source', 'retrieved']), where);
+          const populations = frequency.populations;
+          if (!populations || typeof populations !== 'object' || Array.isArray(populations)) {
+            errors.push(`${where}: populations must be an object with ${groups.join(', ')}`);
+          } else {
+            rejectUnknownFields(populations, new Set(groups), `${where} populations`);
+            for (const group of groups) {
+              const value = populations[group];
+              if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 1) {
+                errors.push(`${where}: populations.${group} must be a number from 0 to 1`);
+              }
+            }
+          }
+          if (typeof frequency.source !== 'string' || frequency.source.trim() === '') {
+            errors.push(`${where}: source is required`);
+          }
+          if (frequency.retrieved !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(String(frequency.retrieved))) {
+            errors.push(`${where}: retrieved must be a YYYY-MM-DD date when present`);
+          }
+        }
+        // A frequency only means something for a row the engine can count.
+        if (unscoredResearchGap) errors.push(`${where}: research_gap rows have no counted allele`);
+        const alleleSet = marker.expected_plus_alleles;
+        if (Array.isArray(alleleSet) && alleleSet.length === 2
+          && (alleleSet.includes('A') && alleleSet.includes('T') || alleleSet.includes('C') && alleleSet.includes('G'))
+          && !(typeof marker.effect_allele_strand_basis === 'string' && marker.effect_allele_strand_basis.trim() !== '')) {
+          errors.push(`${where}: a palindromic (A/T or C/G) row needs effect_allele_strand_basis before it may state a frequency`);
+        }
+      }
       if (marker.clinical_actionability !== undefined) {
         const levels = new Set(['guideline_action', 'confirm_then_discuss', 'monitoring_context', 'none_established']);
         const actionability = marker.clinical_actionability || {};

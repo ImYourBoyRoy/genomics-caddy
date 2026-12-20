@@ -563,6 +563,9 @@ SQLite sidecars, and curated marker-pack source data.
   personal evidence. Do not surface unrelated catalog-wide conditions, gaps,
   or generic recommendations as personalized guidance. General education is
   shown only on request and labeled as general.
+- The card's direction label is read from the row's own `interpretation` text (`layperson.ts` `findingDirection`), not from `impact`:
+  write "higher" or "lower" next to "risk" or "odds" ("is associated with higher venous clot risk"). "It increases venous clot risk" reads
+  as no direction, and a risk row whose direction is not read is dropped from "Your summary" (Factor V Leiden was, until 2026-12-19).
 - Every personalized marker interpretation must give the direction for the
   measured outcome (for example, higher/lower level or odds, reduced/increased
   activity or exposure) or plainly say that the allele-specific direction is
@@ -900,13 +903,22 @@ non-lifestyle topic, no trait class, no behaviour or addiction word (nicotine, a
 or condition labels, and a health-condition word or a named condition in them; everything else flagged stays in the Report. A
 title that is only a group label such as "see the exact result" also stays in the Report. Order is kind (confirm-first,
 personal-risk, habit), then SIGNAL SIZE (`signal_size` from the finding's `severity_class`: high_risk larger, moderate_risk
-moderate, else smaller; a merged concern takes its largest), then evidence, then independent marker count, then id, so
+moderate, else smaller; a merged concern takes its largest; ONE exception: a clinically flagged row (`confirmation_required`, which reads
+as smaller) whose pack row carries the curator flag `effect_magnitude: "large"` at evidence tier A or B is larger once the person carries the
+copies its own row names, from the table `LARGER_BY_COPY_COUNT` in `reportSummaryRules.ts` (HFE C282Y two copies, prothrombin G20210A and
+Factor V Leiden one). `report.rs` passes the flag through unchanged on the link (`effect_magnitude`, never read by scoring), the engine sets
+`TopFinding.larger_by_copy_count` through `largerByCopyCount`, and the card stays a "needs confirming" card, never a diagnosis. A `large`
+row that is not in the table is never promoted (fail closed), so a new `large` and flagged row needs a reviewed entry
+(`reportSummary.accuracy.realPath.test.ts` compares the table with the shipped packs and each row's checked effect evidence; PTPN22 is
+`large` but not clinically flagged, LPA and APOE e4 are not `large`, so none is promoted), then evidence, then independent marker count, then id, so
 severity is never outvoted by marker count and shuffled input gives the same output. The size only orders results that
 already passed the tier A or B gate, and `ranking_reason` names it only when it decided the place. Never change this order
 without a test that a strong many-marker smaller-signal concern stays below a moderate-evidence larger-signal one. Every concern
 has `needs_clinician: true` (all results are probable or potential tendencies worth reviewing with a doctor; the narrative says
 so once, cards stay short); the UI tells "check first" cards apart by `kind`. Medicine means a pharmacogenomics topic, one of the
-engine's NAMED medicine groups, or a dose or sensitivity direction with a named drug; the gene-named fallback group
+engine's NAMED medicine groups, a drug or drug class named in the finding's OWN title or variant name (`MEDICINE_OWN_TITLE_NAMES`: never
+its gene or condition labels, and without the broad HLA-drug-safety words, so the cancer pack's TPMT thiopurine rows are medicine notes
+and never ranked), or a dose or sensitivity direction with a named drug; the gene-named fallback group
 `clinical-medication:<gene>` and the "Medication safety check" reason also tag non-drug results and must never make a medicine.
 Medicine results never take a ranked slot: the top three go to `ReportSummary.medicine_notes` (named high-stakes medicines and
 larger signals first, then size, evidence, markers, id), each saying it only matters if you take or are offered the named medicine
@@ -920,7 +932,9 @@ evidence (`themeSpecificity`); a lens (`LENS_RULES`) shows only when two food th
 matches. Wording lives in `reportSummaryWording.ts`: the headline starts from `plainReviewHeadline` (subject first, direction after
 it), reads the claim out of a cut-off "was associated with ..." title, moves a gene-first label to a bracket at the end
 ("Higher diabetes odds in studies (SLC30A8)"), keeps a slash gene such as CDKN2A/B whole (`displayGenes`, because
-`cleanGeneSymbols` drops the "B"), spells out T2D and BMI, and falls back to condition, topic, area, then the fixed kind headline;
+`cleanGeneSymbols` drops the "B"; it shows real gene symbols only: "Catalog", LINC/LOC/RN7S names and, inside a compound catalog label,
+pseudogene names are dropped when a real symbol shares the label, and a label with none names its region, "10q21 region"; display only,
+grouping keys still use `cleanGeneSymbols`), spells out T2D and BMI, and falls back to condition, topic, area, then the fixed kind headline;
 `why` names the condition, the title's own claim or its topic or area, never the phrase "the condition this marker is studied for".
 A headline never ends in "direction depends on the result" or "effect varies by situation" (`withoutVagueTail`): it keeps
 the subject and "which way it points depends on your exact result" lives only in `why`. Area words come from the topic id

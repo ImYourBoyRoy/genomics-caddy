@@ -54,10 +54,10 @@ describe('Your summary chapter in the Report', () => {
   });
 
   it('takes the summary from the per-report cache so it is built once', () => {
-    expect(panel).toContain('summaryForReport(report, plan)');
-    expect(view).toContain('summaryForReport(generatedReport)');
-    expect(cache).toContain('new WeakMap<object, ReportSummary>()');
-    expect(cache).toContain('cache.set(report, summary);');
+    expect(panel).toContain('summaryForReport(report, plan, ancestry)');
+    expect(view).toContain('summaryForReport(generatedReport, undefined, ancestryGroupFor(profileContext?.ancestry))');
+    expect(cache).toContain('new WeakMap<object, Map<string, ReportSummary>>()');
+    expect(cache).toContain('byGroup.set(key, summary);');
   });
 
   it('keeps the page from importing the plan engine just to build a summary (panels stay lazy)', () => {
@@ -81,14 +81,14 @@ describe('Your summary chapter in the Report', () => {
 describe('exports', () => {
   it('pass the ranked summary through audienceBundleOptions and still work without one', () => {
     const options = view.slice(view.indexOf('function audienceBundleOptions'), view.indexOf('async function exportAiReviewJson'));
-    expect(options).toContain('summary: summaryForReport(generatedReport) ?? undefined,');
+    expect(options).toContain('summary: summaryForReport(generatedReport, undefined, ancestryGroupFor(profileContext?.ancestry)) ?? undefined,');
     expect(options).toContain('profileContext: profileContext || EMPTY_PROFILE_CONTEXT,');
   });
 });
 
 describe('Plan tab', () => {
   it('shows a compact top-concerns strip that links back to Your summary', () => {
-    expect(plan).toContain('summaryForReport(generatedReport, plan)');
+    expect(plan).toContain('summaryForReport(generatedReport, plan, ancestry)');
     expect(plan).toContain('Your top concerns');
     expect(plan).toContain('See why in Your summary');
     expect(plan).toContain('{#each summary.concerns as concern, index (concern.concern_id)}');
@@ -110,7 +110,7 @@ describe('Plan tab', () => {
 
 describe('Ask AI', () => {
   it('feeds the ranked summary to the context preview, the starter questions and every sent turn', () => {
-    expect(ai).toContain('let rankedSummary = $derived(summaryForReport(generatedReport));');
+    expect(ai).toContain('let rankedSummary = $derived(summaryForReport(generatedReport, undefined, ancestryGroupFor(profileContext.ancestry)));');
     expect(ai).toContain('summary: rankedSummary ?? undefined,');
     expect(ai).toContain('getDynamicQuestions(activeCategories, rankedSummary)');
     expect(ai).toContain('summary: rankedSummary,');
@@ -125,5 +125,14 @@ describe('UI audit', () => {
   it('expects the Each result chip and checks the summary aggregate metrics', () => {
     expect(audit).toContain('"Each result",');
     expect(audit).toContain('assertSummaryPresentation(ready.summaryMetrics)');
+  });
+});
+
+describe('Ancestry background', () => {
+  it('reaches every consumer of the summary so the Report, Plan, Ask AI and exports agree', () => {
+    expect(view).toContain('ancestry={ancestryGroupFor(profileContext?.ancestry)}');
+    expect(page).toContain('ancestry={ancestryGroupFor(profileContext.ancestry)}');
+    expect(panel).toContain('ancestry?: AncestryGroup | null;');
+    expect(plan).toContain('ancestry?: AncestryGroup | null;');
   });
 });

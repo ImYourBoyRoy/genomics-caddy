@@ -32,6 +32,22 @@ describe('profile context workspaces', () => {
     expect(diarySource).toContain('saveProfileContext(selectedSample.id, profileContext)');
   });
 
+  it('offers an optional, accessible Ancestry background choice saved with the profile context', () => {
+    expect(contextSource).toContain('id="context-ancestry-title"');
+    expect(contextSource).toContain('>Ancestry background</h3>');
+    expect(contextSource).toContain('<p id="context-ancestry-hint" class="pg-helper">{ANCESTRY_HINT}</p>');
+    // Native select: keyboard and screen-reader support come with it; it is named and described.
+    expect(contextSource).toContain('aria-labelledby="context-ancestry-title"');
+    expect(contextSource).toContain('aria-describedby="context-ancestry-hint"');
+    expect(contextSource).toContain('{#each ANCESTRY_OPTIONS as option (option.value)}');
+    expect(contextSource).toContain('value={profileContext.ancestry}');
+    expect(contextSource).toContain('ancestry: normalizeStoredAncestry((event.currentTarget as HTMLSelectElement).value),');
+    expect(contextSource.slice(contextSource.indexOf('function setAncestry'))).toMatch(/^[\s\S]*?persist\(\);/);
+    expect(contextSource).toContain('onchange={setAncestry}');
+    // It reuses the existing toolbar card styling, so no new CSS or colours.
+    expect(contextSource).toContain('<section class="context-toolbar pg-card" aria-labelledby="context-ancestry-title">');
+  });
+
   it('registers Context and Diary as primary tabs and renders both workspaces', () => {
     expect(pageSource).toContain('{ id: "context", label: "Context" }');
     expect(pageSource).toContain('{ id: "diary", label: "Diary" }');

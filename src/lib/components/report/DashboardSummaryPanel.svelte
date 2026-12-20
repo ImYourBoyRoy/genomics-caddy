@@ -20,6 +20,7 @@ import GeneScreenPanel from './GeneScreenPanel.svelte';
   import ReportNarrative from './ReportNarrative.svelte';
   import { scrollBehaviorForMotion } from './reportHome';
   import { summaryForReport } from '../../utils/reportSummaryCache';
+  import type { AncestryGroup } from '../../utils/ancestryGroup';
   import type { ReportSummary } from '../../utils/reportSummary.types';
   import { buildNutrientInsights, markersOfReport } from '../../utils/nutrientInsights';
   import RecommendationThemeGroupList from './RecommendationThemeGroupList.svelte';
@@ -57,6 +58,8 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     referenceChapter?: Snippet;
     /** The slim "N markers checked" line (ReportContextLine), placed between the first screen and the "Jump to" row. */
     contextLine?: Snippet;
+    /** The population group the person chose for this profile (Context tab), or null. Changes the summary's "how common" wording. */
+    ancestry?: AncestryGroup | null;
   }
 
   let {
@@ -75,12 +78,13 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     markersChapter,
     referenceChapter,
     contextLine,
+    ancestry = null,
   }: Props = $props();
 
   let plan = $derived<ActionablePlan>(deriveActionablePlan(report));
   // The ranked "Your summary": one per report, cached by report object (utils/reportSummaryCache.ts) and reused by
   // the exports, the Plan tab and Ask AI. This panel already derived the plan, so it hands that over.
-  let rankedSummary = $derived<ReportSummary>(summaryForReport(report, plan)!);
+  let rankedSummary = $derived<ReportSummary>(summaryForReport(report, plan, ancestry)!);
   // The nutrients the DNA suggests paying attention to, read from the report's own markers (nutrientInsights.ts). Foods on
   // the first screen are a byproduct of these. Presentation only: it never changes the ranking above.
   let nutrientInsights = $derived(buildNutrientInsights(markersOfReport(report)));

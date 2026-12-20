@@ -718,6 +718,15 @@ SQLite sidecars, and curated marker-pack source data.
   tabs ("Your background", "See the DNA behind this"); the raw-genotype disclosure on the Context tab is written once. Do not add
   gradient or glow decoration, or a third surface level, to these screens.
 
+Ancestry background (Context tab, `ContextPanel.svelte`): an optional per-profile select ("Not sure", European, African, East
+Asian, South Asian, Latin American or mixed) stored as `ProfileContext.ancestry` (`''` or `EUR|AFR|EAS|SAS|AMR`,
+`utils/ancestryGroup.ts`) in the existing local profile context. It is only the person's own choice: never infer it from
+genotypes, never export it (export code picks profile-context fields by name; `reportBundleExport.test.ts` fails if it
+appears), and it does not count as shareable context (`profileContextHasContent`). `summaryForReport(report, plan,
+ancestry)` keys its per-report cache by group and passes it to the summary builder as `ancestry`, so every consumer
+(`DashboardSummaryPanel`, `ReportView` exports, `PlanView`, `AiAssistantPanel`) must pass `ancestryGroupFor(profileContext.ancestry)`
+or the tabs and exports would show different summaries (`ReportSummaryWiring.test.ts` pins this).
+
 ## Research evidence registry
 
 - `research/evidence/*.jsonl` (sources, claims, retrievals, history) is the shared record of

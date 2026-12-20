@@ -16,6 +16,7 @@
     type PersonalSafetyContext,
   } from '../../utils/personalSafetyContext';
   import { reproductiveContextOptionIsSuggestedForSex } from '../../utils/reproductiveContext';
+  import { ANCESTRY_HINT, ANCESTRY_OPTIONS, normalizeStoredAncestry } from '../../utils/ancestryGroup';
   import { formatProfileSexLabel } from '../../utils/uiLabels';
   import '#lib/styles/components/context-panel.css';
   import '#lib/styles/components/page-header.css';
@@ -130,6 +131,14 @@
     persist();
   }
 
+  function setAncestry(event: Event): void {
+    profileContext = {
+      ...profileContext,
+      ancestry: normalizeStoredAncestry((event.currentTarget as HTMLSelectElement).value),
+    };
+    persist();
+  }
+
   function importLegacyContext(): void {
     if (!legacyContext) return;
     const mergedSafety: PersonalSafetyContext = {
@@ -205,6 +214,26 @@
       {#if onOpenDiary}
         <button type="button" class="btn btn-secondary" onclick={() => onOpenDiary?.()}>Open Diary</button>
       {/if}
+    </div>
+  </section>
+
+  <section class="context-toolbar pg-card" aria-labelledby="context-ancestry-title">
+    <div class="context-toolbar-text">
+      <h3 id="context-ancestry-title" class="pg-card-title">Ancestry background</h3>
+      <p id="context-ancestry-hint" class="pg-helper">{ANCESTRY_HINT}</p>
+    </div>
+    <div class="context-toolbar-controls">
+      <select
+        id="context-ancestry"
+        aria-labelledby="context-ancestry-title"
+        aria-describedby="context-ancestry-hint"
+        value={profileContext.ancestry}
+        onchange={setAncestry}
+      >
+        {#each ANCESTRY_OPTIONS as option (option.value)}
+          <option value={option.value}>{option.label}</option>
+        {/each}
+      </select>
     </div>
   </section>
 

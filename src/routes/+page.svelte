@@ -88,6 +88,7 @@
     type BiologicalSexOverride,
     type ProfileContext,
   } from "#lib/utils/profileContext.js";
+  import { ancestryGroupFor } from "#lib/utils/ancestryGroup.js";
   import {
     importPhaseForProgress,
     importStepForPhase,
@@ -1215,6 +1216,7 @@ function selectTab(tab: string) {
               <PlanPanel
                 {generatedReport}
                 {isGeneratingReport}
+                ancestry={ancestryGroupFor(profileContext.ancestry)}
                 onViewProof={(linkId: string) => {
                   pendingReportJump = linkId;
                   selectTab("report");

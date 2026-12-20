@@ -55,6 +55,8 @@ import {
 import { isCallableGenotype } from './genotype';
 import { getLaypersonTranslation, getSimpleFindingCopy } from './layperson';
 import { largerByCopyCount } from './reportSummaryRules';
+import type { SelectionMarker } from './reportSummary.types';
+import { selectionMarkersOf } from './reportSummarySelection';
 import { isVerifiedAssertionStatus } from './reportStatuses';
 import { derivePgxComponentCoverage, type PgxComponentCoverage } from './pgxCoverage';
 import { buildActivityThemes, buildFoodThemes, buildSupplementThemes } from './recommendationThemes';
@@ -107,6 +109,12 @@ export interface TopFinding {
    * card "larger"; absent means the severity class decides the size as before.
    */
   larger_by_copy_count?: true;
+  /**
+   * The carried source markers as the summary's selection rules read them (copy count, the pack's effect-allele
+   * frequency, a comparable curated odds ratio, the curator `large` flag, European-only evidence text). Present only
+   * when some marker has such data; absent means "unknown", which no selection rule holds back. No genotype letters.
+   */
+  selection_markers?: SelectionMarker[];
 }
 
 export interface DietaryGuidance {
@@ -970,6 +978,11 @@ export function priorityMetadataForMarker(marker: EvaluatedMarker): PriorityMeta
   };
 }
 
+function selectionMarkersField(sources: readonly EvaluatedMarker[]): { selection_markers?: SelectionMarker[] } {
+  const markers = selectionMarkersOf(sources);
+  return markers ? { selection_markers: markers } : {};
+}
+
 function hasKnownMarkerCall(marker: EvaluatedMarker): boolean {
   return isVerifiedAssertionStatus(marker.assertion_status)
     && isCallableGenotype(marker.user_genotype);
@@ -1764,6 +1777,7 @@ export function deriveActionablePlan(
           priority_urgency: priority.urgency,
           priority_tone: priority.tone,
           ...(eligibleSources.some(({ marker: source }) => largerByCopyCount(source)) ? { larger_by_copy_count: true as const } : {}),
+          ...selectionMarkersField(eligibleSources.map(({ marker: source }) => source)),
         },
       };
     })

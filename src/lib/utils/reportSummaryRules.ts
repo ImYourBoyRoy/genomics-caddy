@@ -48,6 +48,15 @@ THE RANKING POLICY, in plain words (RANKING_RULES_PLAIN repeats it for tests and
    Report. Fewer than five qualify means fewer are shown.
 9. Every concern is a probable or potential tendency worth reviewing with a clinician, so `needs_clinician`
    is true for all of them; the narrative says so once and the cards stay short.
+10. Typical-person gate, effect-size floor and burden order (SELECTION_RULES, below). They only decide which
+   of the already qualifying personal-risk and habit cards may fill one of the five slots, and the order of
+   personal-risk cards of the same size; they never decide whether a result exists and never change a
+   tier, `impact` or flag. A merged concern is built from the findings that pass, so a typical or small-effect
+   marker lends it no marker count or lead; a concern none of whose findings pass goes to "more results" (it is
+   still counted and stays in the full report). A clinically flagged, confirm-first, curator-`large` or high-risk card is never gated.
+   A marker with no frequency or no comparable curated odds ratio is "unknown" and is never gated by it.
+   The order is ONLY an order: no number from it (and none from allele counts times an odds ratio) is ever shown,
+   and it is not a risk estimate or a score.
 
 Stated refinements of the starting policy: (a) merging in rule 6, which lets "number of independent
 markers" count the real evidence behind one condition; (b) the diversification substitution test in rule 7,
@@ -58,7 +67,7 @@ Presentation only: nothing here changes scoring, tiers, confirmation flags or ga
 */
 
 import type { FoodBenefitArea } from './foodGuide.types';
-import type { SummaryConcern, SummaryConcernKind, SummaryConfidence, SummaryLens } from './reportSummary.types';
+import type { AncestryGroup, SummaryConcern, SummaryConcernKind, SummaryConfidence, SummaryLens } from './reportSummary.types';
 
 export const SUMMARY_LIMITS = {
   /** Concerns shown. */
@@ -168,6 +177,45 @@ export function largerByCopyCount(marker: LargerByCopyCountMarker): boolean {
   const copies = marker.effect_count;
   return Boolean(rule) && typeof copies === 'number' && copies >= rule.minCopies;
 }
+
+/** The population groups a person may choose and a pack frequency is stored for. */
+export const ANCESTRY_GROUPS: readonly AncestryGroup[] = ['EUR', 'AFR', 'EAS', 'SAS', 'AMR'];
+
+/**
+ * Selection thresholds (rule 10). Data, so a reviewer reads them in one place and a test pins them.
+ * - typicalPersonMinExcess: a carried marker counts toward a ranked card only when the person's effect-allele copies
+ *   exceed what a typical person in their group carries (2 x the allele frequency) by at least this much
+ *   (`copies - 2p >= 0.5`). One copy of an allele at 50% frequency is typical; two copies of a 25% allele are not.
+ * - minPerAlleleOddsRatio: a marker whose comparable curated per-allele (or additive) odds ratio is below this is a
+ *   small effect and does not count toward a ranked card.
+ * - commonAlleleFrequency: at or above this frequency (in the person's group) the card says most people carry it.
+ * - gatedKinds: the card kinds the gate and the floor apply to. Clinical, confirm-first and large rows never are.
+ * Without an ancestry choice the frequency used is the AVERAGE of the groups the row lists, never EUR.
+ */
+export const SELECTION_RULES = {
+  typicalPersonMinExcess: 0.5,
+  minPerAlleleOddsRatio: 1.2,
+  commonAlleleFrequency: 0.5,
+  gatedKinds: ['personal-risk', 'habit'] as readonly SummaryConcernKind[],
+} as const;
+
+/** Added once to a card's `why` when its lead marker is common in the person's group. Never a probability. */
+export const MOST_PEOPLE_CARRY_LINE = 'Most people carry this version.';
+
+/** Added once when the person's group is not European and the lead row's own evidence text names European ancestry only. */
+export const EUROPEAN_STUDIES_LINE = 'Most of the studies behind this were in people of European ancestry.';
+
+/** Shown in place of a gene label that holds only catalog noise (LINC and LOC names, RNA genes, pseudogenes). */
+export const GENE_POOR_REGION_LABEL = 'a gene-poor region';
+
+/** The selection rules in plain words, for tests and AGENTS.md. */
+export const SELECTION_RULES_PLAIN: readonly string[] = [
+  'A personal-risk or habit card fills one of the five slots only if, for at least one carried marker on it, the copies you carry are at least half a copy above what a typical person in your group carries (copies minus twice the allele frequency is 0.5 or more). With no ancestry choice the average of the listed groups is used. A marker with no frequency is never held back.',
+  'A marker whose comparable curated per-allele odds ratio is below 1.2 does not count toward a ranked card; a marker with no usable curated odds ratio is never held back, and a GWAS Catalog median is never used.',
+  'A merged card is built from the markers that pass; a card with none passing goes to more results: it is still counted and stays in the full report. A clinically flagged, confirm-first, curator-large or high-risk card is never held back, and fewer than five cards means fewer are shown.',
+  'Personal-risk cards of the same size are ordered by how far the carried copies are above typical times the log of the curated odds ratio; cards with no such figure come after. This is an order only: it is never shown and is not a risk estimate.',
+  'When the lead marker is common in your group the card says "Most people carry this version." and when you chose a non-European group and the row\'s own evidence text names European ancestry only, it says most studies were in people of European ancestry.',
+];
 
 /** Named medicines where a mismatch can matter a lot. They sort first in the medicine list. */
 export const HIGH_STAKES_MEDICINE_KEYS: ReadonlySet<string> = new Set([

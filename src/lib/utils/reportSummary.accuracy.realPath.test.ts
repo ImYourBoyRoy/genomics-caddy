@@ -135,7 +135,7 @@ const TPMT_3C = 'rs1142345';
 const TPMT_3B = 'rs1800460';
 // Common-allele cards from different body areas, each carried twice: the usual "moderate" fillers of a real report.
 // Ten of them give five cards plus a few "more results", so a smaller card cannot reach the five by default.
-const COMMON = ['rs13266634', 'rs17782313', 'rs9939609', 'rs10757278', 'rs501120', 'rs883079', 'rs12190287', 'rs143383', 'rs3923809', 'rs7754840'];
+const COMMON = ['rs13266634', 'rs17782313', 'rs9939609', 'rs10757278', 'rs501120', 'rs883079', 'rs12190287', 'rs143383', 'rs3923809', 'rs1111875'];
 const commonTwice = Object.fromEntries(COMMON.map((rsid) => [rsid, 2]));
 
 const leadsWith = (summary: ReturnType<typeof summaryOf>['summary'], gene: string) =>

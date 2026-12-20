@@ -952,8 +952,9 @@ matches. Wording lives in `reportSummaryWording.ts`: the headline starts from `p
 it), reads the claim out of a cut-off "was associated with ..." title, moves a gene-first label to a bracket at the end
 ("Higher diabetes odds in studies (SLC30A8)"), keeps a slash gene such as CDKN2A/B whole (`displayGenes`, because
 `cleanGeneSymbols` drops the "B"; it shows real gene symbols only: "Catalog", LINC/LOC/RN7S names and, inside a compound catalog label,
-pseudogene names are dropped when a real symbol shares the label, and a label with none names its region, "10q21 region"; display only,
-grouping keys still use `cleanGeneSymbols`), spells out T2D and BMI, and falls back to condition, topic, area, then the fixed kind headline;
+pseudogene names are dropped when a real symbol shares the label, a label with none names its region, "10q21 region", and a label made
+only of noise symbols with no band ("LINC01808 - CISD1P1") is "a gene-poor region" (`GENE_POOR_REGION_LABEL`, never printed as a bracketed
+gene); display only, grouping keys still use `cleanGeneSymbols`), spells out T2D and BMI, and falls back to condition, topic, area, then the fixed kind headline;
 `why` names the condition, the title's own claim or its topic or area, never the phrase "the condition this marker is studied for".
 A headline never ends in "direction depends on the result" or "effect varies by situation" (`withoutVagueTail`): it keeps
 the subject and "which way it points depends on your exact result" lives only in `why`. Area words come from the topic id
@@ -963,6 +964,26 @@ back to its section label with the jargon translated; a pack section name such a
 shown raw. A "compare this signal with ..." next step is not advice (`isEmptyAdvice`): it is replaced by the topic's concrete
 step (a blood sugar test, cholesterol and blood pressure, allergy testing arranged by a clinician) or "Ask your doctor which test
 or check fits this result.". The narrative says each idea once ("point the same way" only there, never on a card).
+Selection rules (`SELECTION_RULES`, `SELECTION_RULES_PLAIN`, helpers in `reportSummarySelection.ts`) decide which qualifying personal-risk and
+habit cards may fill a slot and in what order; they never decide whether a result exists and never change a tier, `impact`, flag or gate.
+Inputs are optional pack data read through `TopFinding.selection_markers` (copy count, the row's `effect_allele_frequency`, a comparable
+curated odds ratio, the curator `large` flag, European-only evidence text; the engine emits it only when some marker has such data, and a
+finding without it is "unknown"): (a) typical-person gate: a card is ranked only if some carried marker has `copies - 2p >= 0.5`, p being the
+frequency in the person's `ancestry` group (the AVERAGE of the listed groups when none is chosen, never EUR assumed); (b) effect-size floor: a
+marker whose checked per-copy or one-copy curated OR (measure OR, `primary_source_checked`, own allele, above 1, no "more_than", not recessive,
+never a GWAS Catalog median) is below 1.2 does not count; a marker must pass both together. A merged concern is built only from the findings
+that pass (a typical or small-effect marker lends it neither marker count, evidence nor lead; the full report still lists every marker), and
+when none pass the group is ONE card that is not offered a slot. A marker with no frequency or no usable OR is never held back. A card that
+is not offered a slot stays in `more_concerns_count` and the full report,
+fewer than five is shown as fewer (never padded), and a confirm-first, flagged ("needs confirmation"), `larger_by_copy_count`, curator-`large`
+or high-risk card is NEVER gated. (c) Among personal-risk cards of one size the order is excess copies x ln(OR) (rows with both a frequency and
+an OR first, then the old order): ORDERING ONLY, not a risk estimate or polygenic score; never display, export or word any number from it and
+never add one to the summary types. (d) "Most people carry this version." is added once to `why` when the lead marker's frequency in the
+person's group is 0.5 or more; (e) "Most of the studies behind this were in people of European ancestry." only when the person chose a non-EUR
+group and the lead row's OWN evidence text (study populations, source names and notes) names European ancestry only (`studiesEuropeanOnly`, fails
+closed on any other or mixed ancestry word). `ancestry?: 'EUR'|'AFR'|'EAS'|'SAS'|'AMR'|null` on `ReportSummaryInput` is the person's own choice,
+never guessed from DNA, and must be part of the summary cache key. Change a threshold only in `reportSummaryRules.ts` with a stated reason and
+a synthetic-population check; pin changes in `reportSummary.selection.test.ts` and `reportSummary.selection.realPath.test.ts`.
 Findings merge into one concern when they share a gene, a plain condition and direction, or a body-area topic, direction and the
 same advice sentence (this last needs the real copy resolver). Pin any headline, `why`, flagged-result or severity change with a
 test that runs real pack markers through `deriveActionablePlan` and the real resolver (`reportSummary.realPath.test.ts`), because

@@ -24,7 +24,7 @@ condition, the topic, the body area or the fixed kind headline.
 import type { TopFinding } from './actionabilityEngine';
 import { plainConditionName, plainDirectionSentence, plainReviewHeadline } from './plainReviewCopy';
 import { cleanGeneSymbols } from './recommendationThemes';
-import { AREA_LABEL_TERMS, BROAD_TOPICS, GENOTYPE_LIKE_PATTERN, PLAIN_BY_TOPIC, SUMMARY_LIMITS, type TopicPlain } from './reportSummaryRules';
+import { AREA_LABEL_TERMS, BROAD_TOPICS, GENE_POOR_REGION_LABEL, GENOTYPE_LIKE_PATTERN, PLAIN_BY_TOPIC, SUMMARY_LIMITS, type TopicPlain } from './reportSummaryRules';
 
 // ---------------------------------------------------------------------------
 // Small text helpers
@@ -102,7 +102,8 @@ function symbolsOfLabel(label: string, compound: boolean): string[] {
  * What to show for one pack gene label. Real gene symbols only: "HNF4A region (Catalog: LINC01620)" is HNF4A,
  * "RN7SKP15 - PTHLH" is PTHLH, "1p36 (ZBTB40 region; Catalog: PPIAP34/ZBTB40)" is ZBTB40. When no real symbol is
  * left ("10q21 (LINC02929/ALDH7A1P4 region)") the label's own region is named in plain words ("10q21 region");
- * a label with no region keeps its symbols rather than inventing one. "Catalog" is never a gene.
+ * a label made only of noise symbols with no band ("LINC01808 - CISD1P1", "ZNF646P1 - LINC00558", "LINC01080") is
+ * "a gene-poor region", never the raw symbols. "Catalog" is never a gene.
  */
 function displayGenesOfLabel(label: string): string[] {
   const compound = /\s-\s|[()]/.test(label);
@@ -110,7 +111,8 @@ function displayGenesOfLabel(label: string): string[] {
   const real = all.filter((symbol) => !isNoiseSymbol(symbol, compound));
   if (real.length > 0) return real;
   const band = label.match(BAND_IN_LABEL)?.[0];
-  return band ? [`${band.replace(/[pq]/i, (letter) => letter.toLowerCase())} region`] : all;
+  if (band) return [`${band.replace(/[pq]/i, (letter) => letter.toLowerCase())} region`];
+  return all.length > 0 ? [GENE_POOR_REGION_LABEL] : [];
 }
 
 /**
@@ -412,7 +414,7 @@ export function buildHeadline(finding: TopFinding, kindHeadline: string): string
   if (geneFirst) text = sentenceCase(geneFirst.claim);
   text = withoutVagueTail(plainLocusWords(plainTerms(text)));
   if (!text || lacksSubject(text)) text = kindHeadline;
-  if (gene && !text.toUpperCase().includes(gene.split('/')[0]) && text.length + gene.length + 3 <= SUMMARY_LIMITS.maxHeadlineChars) {
+  if (gene && gene !== GENE_POOR_REGION_LABEL && !text.toUpperCase().includes(gene.split('/')[0]) && text.length + gene.length + 3 <= SUMMARY_LIMITS.maxHeadlineChars) {
     text = `${text} (${gene})`;
   }
   return capHeadline(text || kindHeadline);

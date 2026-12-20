@@ -4,9 +4,9 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **1039**
-- Total size: **38.6 MB** (40,501,240 bytes)
-- Text lines (non-binary): **452,169**
+- Files: **1041**
+- Total size: **39.1 MB** (40,987,530 bytes)
+- Text lines (non-binary): **469,697**
 - Directories: **86**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 440.1 KB
+- [`(repository root)`](#repository-root) — 21 files, 443.2 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.8 KB
@@ -33,12 +33,12 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`reference_files`](#reference_files) — 3 files, 7.4 MB
 - [`research`](#research) — 2 files, 11.2 KB
 - [`research/evidence`](#research-evidence) — 5 files, 2.4 MB
-- [`scripts`](#scripts) — 63 files, 706.2 KB
+- [`scripts`](#scripts) — 63 files, 708.6 KB
 - [`scripts/lib`](#scripts-lib) — 11 files, 53.6 KB
-- [`scripts/remote_build`](#scripts-remote_build) — 17 files, 88.4 KB
+- [`scripts/remote_build`](#scripts-remote_build) — 17 files, 88.5 KB
 - [`src`](#src) — 1 files, 817 B
 - [`src-tauri`](#src-tauri) — 5 files, 5.3 KB
-- [`src-tauri/App/Data/marker-packs`](#src-tauri-app-data-marker-packs) — 58 files, 5.6 MB
+- [`src-tauri/App/Data/marker-packs`](#src-tauri-app-data-marker-packs) — 58 files, 5.8 MB
 - [`src-tauri/capabilities`](#src-tauri-capabilities) — 1 files, 284 B
 - [`src-tauri/dev-bins`](#src-tauri-dev-bins) — 1 files, 800 B
 - [`src-tauri/dev-bins/src`](#src-tauri-dev-bins-src) — 3 files, 7.3 KB
@@ -87,13 +87,13 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/components/sidebar`](#src-lib-components-sidebar) — 20 files, 251.7 KB
 - [`src/lib/constants`](#src-lib-constants) — 3 files, 2.6 KB
 - [`src/lib/dev`](#src-lib-dev) — 4 files, 39.1 KB
-- [`src/lib/marker-packs`](#src-lib-marker-packs) — 58 files, 5.6 MB
+- [`src/lib/marker-packs`](#src-lib-marker-packs) — 58 files, 5.8 MB
 - [`src/lib/research`](#src-lib-research) — 4 files, 13.8 KB
 - [`src/lib/stores`](#src-lib-stores) — 1 files, 6.4 KB
 - [`src/lib/styles`](#src-lib-styles) — 18 files, 216.5 KB
 - [`src/lib/styles/components`](#src-lib-styles-components) — 62 files, 358.5 KB
-- [`src/lib/types`](#src-lib-types) — 4 files, 57.4 KB
-- [`src/lib/utils`](#src-lib-utils) — 215 files, 2.1 MB
+- [`src/lib/types`](#src-lib-types) — 4 files, 58.6 KB
+- [`src/lib/utils`](#src-lib-utils) — 217 files, 2.1 MB
 - [`src/routes`](#src-routes) — 2 files, 56.0 KB
 - [`src/routes/__helix-preview`](#src-routes-__helix-preview) — 1 files, 6.4 KB
 - [`src/routes/__loading-lab`](#src-routes-__loading-lab) — 2 files, 3.1 KB
@@ -109,9 +109,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 92.6 KB | 1,068 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 125.1 KB | 1,571 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 59.6 KB | 191 | Tracked file `CHANGELOG.md`. |
+| `AGENTS.md` | 93.9 KB | 1,078 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `ARCHITECTURE.md` | 125.5 KB | 1,573 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `CHANGELOG.md` | 61.1 KB | 192 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -332,7 +332,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `ui_capture_timeline.mjs` | 4.6 KB | 109 | Capture periodic PNG frames of the running Tauri window through the loopback agent UI bridge (POST /ui/capture) and optionally tile them into one labelled contact sheet for…. |
 | `uninstall_linux_desktop.sh` | 1.5 KB | 44 | Remove FreeDesktop launcher + icons and clear WebKit asset caches so the portable DNA-Tools binary is not shadowed by a stale desktop registration. |
 | `update_all.mjs` | 13.1 KB | 386 | One-shot “Update All” for Genomics Caddy toolchains and project dependencies. |
-| `validate_marker_packs.mjs` | 101.6 KB | 1,840 | Validate the curated marker-pack contract and source/runtime parity. |
+| `validate_marker_packs.mjs` | 104.0 KB | 1,878 | Validate the curated marker-pack contract and source/runtime parity. |
 | `vcf_spike_test.py` | 15.6 KB | 314 | Spike-in test for sequencing (VCF) import: plant known ClinVar pathogenic variants in a public genome and check the. |
 | `verify_vite_css_load.mjs` | 5.3 KB | 162 | Fail if Vite emits "failed to load virtual css module" for our Svelte components. |
 
@@ -361,7 +361,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `cache.py` | 7.6 KB | 252 | Remote build cache purge. |
 | `checks.py` | 3.1 KB | 82 | Run the repository's frontend tests, type checks, pack validation, audits, and Python script. |
 | `collect.py` | 7.4 KB | 227 | Artifact download helpers. |
-| `lint.py` | 9.9 KB | 281 | Lint runner for remote build pipelines. |
+| `lint.py` | 10.0 KB | 282 | Lint runner for remote build pipelines. |
 | `linux.py` | 5.5 KB | 145 | Linux x86_64 build phase. |
 | `macos.py` | 7.1 KB | 189 | macOS Universal (arm64 + x86_64) build phase. |
 | `rusttests.py` | 1.8 KB | 46 | Run the Rust unit tests on the Ubuntu builder. |
@@ -399,58 +399,58 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `agent_research_prompts.json` | 5.1 KB | 49 | Runtime mirror of curated pack `agent_research_prompts`: Agent Research Prompt Policy. |
 | `ai_prompt_helpers.json` | 3.4 KB | 88 | Runtime mirror of curated pack `ai_prompt_helpers`: Dynamic AI Helper Prompts. |
 | `ai_prompt_policy.json` | 14.6 KB | 69 | Runtime mirror: default AI instructions and forbidden-action policy. |
-| `allergy_atopy_mast_cell.json` | 96.4 KB | 1,715 | Runtime mirror of curated pack `allergy_atopy_mast_cell`: Allergy, Atopy & Mast-Cell Context. |
+| `allergy_atopy_mast_cell.json` | 102.2 KB | 1,935 | Runtime mirror of curated pack `allergy_atopy_mast_cell`: Allergy, Atopy & Mast-Cell Context. |
 | `allergy_sensitivity_catalog.json` | 16.4 KB | 456 | Runtime mirror of curated pack `allergy_sensitivity_catalog`: Allergy & Sensitivity Guidance Catalog. |
-| `blood_groups_transfusion.json` | 83.8 KB | 1,392 | Runtime mirror: selected ABO and red-cell antigen loci with transfusion confirmation guardrails. |
-| `bone_growth_mineral_density.json` | 83.3 KB | 1,506 | Runtime mirror of curated pack `bone_growth_mineral_density`: Bone Growth, Mineral Density & Skeletal Development. |
+| `blood_groups_transfusion.json` | 88.1 KB | 1,557 | Runtime mirror: selected ABO and red-cell antigen loci with transfusion confirmation guardrails. |
+| `bone_growth_mineral_density.json` | 91.7 KB | 1,825 | Runtime mirror of curated pack `bone_growth_mineral_density`: Bone Growth, Mineral Density & Skeletal Development. |
 | `bpd_symptom_context.json` | 10.8 KB | 209 | Runtime mirror of curated pack `bpd_symptom_context`: BPD symptom research context. |
 | `callability_rules.json` | 11.6 KB | 326 | Runtime mirror: when a consumer-array row can or cannot score an assertion. |
-| `cancer_confirmation_only.json` | 257.5 KB | 4,978 | Runtime mirror of curated pack `cancer_confirmation_only`: High-Stakes Cancer Predisposition. |
-| `cardiovascular.json` | 258.4 KB | 5,171 | Runtime mirror of curated pack `cardiovascular`: Cardiovascular & Lipid Transport. |
+| `cancer_confirmation_only.json` | 264.1 KB | 5,231 | Runtime mirror of curated pack `cancer_confirmation_only`: High-Stakes Cancer Predisposition. |
+| `cardiovascular.json` | 276.9 KB | 5,875 | Runtime mirror of curated pack `cardiovascular`: Cardiovascular & Lipid Transport. |
 | `clinvar_frequency_guard.json` | 601.2 KB | 1 | Runtime mirror of curated pack `clinvar_frequency_guard`: ClinVar population-frequency guard. |
 | `condition_integrations.json` | 27.7 KB | 517 | Runtime mirror of curated pack `condition_integrations`: condition_integrations. |
-| `connective_tissue.json` | 131.1 KB | 2,706 | Runtime mirror of curated pack `connective_tissue`: Connective Tissue Laxity. |
+| `connective_tissue.json` | 133.9 KB | 2,816 | Runtime mirror of curated pack `connective_tissue`: Connective Tissue Laxity. |
 | `consultation_modes.json` | 6.8 KB | 82 | Runtime mirror: specialty-mode labels and routing for Connected Chat. |
-| `core.json` | 86.4 KB | 1,878 | Runtime mirror of curated pack `core`: Core Physiology Traits. |
+| `core.json` | 96.3 KB | 2,252 | Runtime mirror of curated pack `core`: Core Physiology Traits. |
 | `cycle_support_guidance.json` | 92.1 KB | 1,838 | Runtime mirror of support resource `cycle_support_guidance`: Provide cycle-, hormone-, androgen-, pelvic-, and fertility-context questions, local symptom tracking, low-risk support options, safety escalation, and clinical follow-up prompts…. |
-| `dental_oral_health.json` | 54.5 KB | 1,011 | Runtime mirror of curated pack `dental_oral_health`: Dental, Oral Health & Taste Context. |
+| `dental_oral_health.json` | 60.6 KB | 1,242 | Runtime mirror of curated pack `dental_oral_health`: Dental, Oral Health & Taste Context. |
 | `diet_pattern_profiles.json` | 12.3 KB | 502 | Runtime mirror of support resource `diet_pattern_profiles`: Reusable diet-pattern templates for user-declared values, medical constraints, allergies/intolerances, and biohacking goals. |
 | `dietary_requirements.json` | 62.8 KB | 2,042 | Runtime mirror of support resource `dietary_requirements`: Convert genetics, labs, symptoms, medical conditions, allergies, medications, values, religion/culture and user preference into food-level allow/avoid/emphasize/substitute…. |
-| `digestive_gut_microbiome.json` | 151.3 KB | 2,518 | Runtime mirror of curated pack `digestive_gut_microbiome`: Digestive, Gut & Microbiome Context. |
+| `digestive_gut_microbiome.json` | 160.3 KB | 2,859 | Runtime mirror of curated pack `digestive_gut_microbiome`: Digestive, Gut & Microbiome Context. |
 | `discovery_catalog.json` | 616.0 KB | 10,232 | Runtime mirror: curated discovery targets for catalog scans and research UI. |
 | `evidence_policy.json` | 19.3 KB | 386 | Runtime mirror: shared evidence-tier, severity, and claim-frame wording. |
 | `food_nutrient_matrix.json` | 27.0 KB | 1,169 | Runtime mirror of support resource `food_nutrient_matrix`: Provide food-group tags, nutrient strengths, caution flags, and substitution logic for local meal filtering and food requirement reasoning. |
 | `food_requirement_prompts.json` | 4.9 KB | 171 | Runtime mirror of support resource `food_requirement_prompts`: Structured questions to capture hard food requirements, values, allergies, symptoms, labs and goals before generating diet guidance. |
 | `hair_health_guidance.json` | 40.9 KB | 665 | Runtime mirror: matched hair-trait context and symptom-led clinical follow-up boundaries. |
-| `hematology.json` | 24.6 KB | 380 | Runtime mirror: hbS marker plus hemoglobinopathy, bleeding, thrombophilia, and hemolytic-disorder testing limits. |
-| `hormones_reproductive.json` | 249.1 KB | 4,322 | Runtime mirror of curated pack `hormones_reproductive`: Hormones, Reproductive Biology & PMDD Context. |
-| `immune_autoimmune_general.json` | 133.9 KB | 2,295 | Runtime mirror of curated pack `immune_autoimmune_general`: Immune & Autoimmune General Susceptibility. |
+| `hematology.json` | 25.5 KB | 413 | Runtime mirror: hbS marker plus hemoglobinopathy, bleeding, thrombophilia, and hemolytic-disorder testing limits. |
+| `hormones_reproductive.json` | 264.4 KB | 4,905 | Runtime mirror of curated pack `hormones_reproductive`: Hormones, Reproductive Biology & PMDD Context. |
+| `immune_autoimmune_general.json` | 144.4 KB | 2,691 | Runtime mirror of curated pack `immune_autoimmune_general`: Immune & Autoimmune General Susceptibility. |
 | `inflammation_support_guidance.json` | 12.2 KB | 399 | Runtime mirror of support resource `inflammation_support_guidance`: Connect inflammatory-pathway markers to plain-language context, a short set of foundational food and routine cues, and measured follow-up without treating DNA as a measure of…. |
-| `kidney_fluid_electrolytes.json` | 88.0 KB | 1,614 | Runtime mirror of curated pack `kidney_fluid_electrolytes`: Kidney, Fluid Balance & Electrolytes. |
+| `kidney_fluid_electrolytes.json` | 96.6 KB | 1,944 | Runtime mirror of curated pack `kidney_fluid_electrolytes`: Kidney, Fluid Balance & Electrolytes. |
 | `lab_overlays.json` | 6.6 KB | 226 | Runtime mirror of curated pack `lab_overlays`: Lab Overlay Map. |
 | `layperson_translations.json` | 410.5 KB | 5,178 | Runtime mirror: plain-English marker copy for Simple mode. |
-| `longevity_aging_resilience.json` | 101.6 KB | 1,784 | Runtime mirror of curated pack `longevity_aging_resilience`: Longevity, Aging Resilience & Healthspan Context. |
+| `longevity_aging_resilience.json` | 110.3 KB | 2,114 | Runtime mirror of curated pack `longevity_aging_resilience`: Longevity, Aging Resilience & Healthspan Context. |
 | `manifest.json` | 9.7 KB | 179 | Runtime mirror: pack catalog: ids, titles, and which JSON files load at runtime. |
 | `meal_planning_rules.json` | 5.0 KB | 156 | Runtime mirror of support resource `meal_planning_rules`: Score, filter, and explain meal/food recommendations using hard requirements, soft goals, genetic context, lab context, and user preferences. |
-| `metabolic.json` | 239.0 KB | 4,533 | Runtime mirror of curated pack `metabolic`: Metabolic Health & T2D. |
-| `muscle_performance_recovery.json` | 100.5 KB | 1,891 | Runtime mirror of curated pack `muscle_performance_recovery`: Muscle Performance, Hypertrophy & Recovery. |
-| `neuropsych.json` | 175.0 KB | 3,133 | Runtime mirror of curated pack `neuropsych`: Neurotransmitter & Mood Resiliency. |
-| `nutrients.json` | 159.3 KB | 3,021 | Runtime mirror of curated pack `nutrients`: Nutrients & One-Carbon Methylation. |
-| `pain_migraine_sensory.json` | 89.7 KB | 1,645 | Runtime mirror of curated pack `pain_migraine_sensory`: Pain, Migraine & Sensory Processing. |
-| `pgx.json` | 193.2 KB | 3,335 | Runtime mirror of curated pack `pgx`: Pharmacogenomics (PGx). |
+| `metabolic.json` | 260.7 KB | 5,358 | Runtime mirror of curated pack `metabolic`: Metabolic Health & T2D. |
+| `muscle_performance_recovery.json` | 107.4 KB | 2,155 | Runtime mirror of curated pack `muscle_performance_recovery`: Muscle Performance, Hypertrophy & Recovery. |
+| `neuropsych.json` | 180.2 KB | 3,331 | Runtime mirror of curated pack `neuropsych`: Neurotransmitter & Mood Resiliency. |
+| `nutrients.json` | 173.2 KB | 3,549 | Runtime mirror of curated pack `nutrients`: Nutrients & One-Carbon Methylation. |
+| `pain_migraine_sensory.json` | 98.9 KB | 1,997 | Runtime mirror of curated pack `pain_migraine_sensory`: Pain, Migraine & Sensory Processing. |
+| `pgx.json` | 208.9 KB | 3,929 | Runtime mirror of curated pack `pgx`: Pharmacogenomics (PGx). |
 | `pgx_diplotype_guidance.json` | 21.9 KB | 394 | Runtime mirror of support resource `pgx_diplotype_guidance`: Explain when the curated PGx marker components are incomplete and identify the clinical inputs required before a drug-specific phenotype or prescribing decision can be considered. |
 | `phenotype_prompts.json` | 40.3 KB | 885 | Runtime mirror of curated pack `phenotype_prompts`: Phenotype Prompt Library. |
 | `prs_registry.json` | 3.8 KB | 146 | Runtime mirror of curated pack `prs_registry`: PRS Registry. |
 | `research_found.json` | 69 B | 4 | Runtime mirror: protected pack for research-found drafts only. |
 | `research_taxonomy.json` | 27.0 KB | 1,103 | Runtime mirror: shared discovery labels, keyword routing, pack links, consultation hints. |
-| `respiratory_airway.json` | 93.8 KB | 1,568 | Runtime mirror of curated pack `respiratory_airway`: Respiratory, Airway & Oxygenation Context. |
+| `respiratory_airway.json` | 101.3 KB | 1,854 | Runtime mirror of curated pack `respiratory_airway`: Respiratory, Airway & Oxygenation Context. |
 | `runtime_validation_summary.json` | 6.1 KB | 150 | Runtime mirror of `runtime_validation_summary.json`. |
 | `safety_guardrails.json` | 9.2 KB | 216 | Runtime mirror of curated pack `safety_guardrails`: Global Safety Guardrails. |
-| `skin_hair_dermatology.json` | 181.2 KB | 3,178 | Runtime mirror of curated pack `skin_hair_dermatology`: Skin, Hair & Dermatology Context. |
-| `sleep.json` | 83.3 KB | 1,878 | Runtime mirror of curated pack `sleep`: Sleep & Circadian Rhythms. |
+| `skin_hair_dermatology.json` | 195.9 KB | 3,739 | Runtime mirror of curated pack `skin_hair_dermatology`: Skin, Hair & Dermatology Context. |
+| `sleep.json` | 88.5 KB | 2,076 | Runtime mirror of curated pack `sleep`: Sleep & Circadian Rhythms. |
 | `source_registry.json` | 150.3 KB | 2,045 | Runtime mirror: registered citation sources for packs and support resources. |
 | `supplement_safety.json` | 24.4 KB | 737 | Runtime mirror of support resource `supplement_safety`: Keep genotype-informed supplement prompts food-first, lab-aware, medication-aware, and bounded by nutrient safety limits. |
-| `thyroid_autoimmune.json` | 149.1 KB | 3,151 | Runtime mirror of curated pack `thyroid_autoimmune`: Thyroid Hormone & Autoimmune Risk. |
+| `thyroid_autoimmune.json` | 158.6 KB | 3,514 | Runtime mirror of curated pack `thyroid_autoimmune`: Thyroid Hormone & Autoimmune Risk. |
 | `user_diet_profile_schema.json` | 3.6 KB | 159 | Runtime mirror of curated pack `user_diet_profile_schema`: User Diet Profile Schema. |
 
 ## `src-tauri/capabilities`
@@ -608,7 +608,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `parser.rs` | 49.1 KB | 1,189 | Validated parser for raw genomic data files (AncestryDNA and 23andMe formats), including CSV/TSV files and ZIP archives. |
 | `paths.rs` | 9.2 KB | 274 | Resolve portable application data paths for Genomics Caddy. |
 | `portable_update.rs` | 15.9 KB | 442 | Rust backend `portable_update`. |
-| `report.rs` | 280.8 KB | 6,750 | Direction-aware, template-based report generator for genetic trait profiling. |
+| `report.rs` | 286.3 KB | 6,860 | Direction-aware, template-based report generator for genetic trait profiling. |
 | `report_cache.rs` | 56.5 KB | 1,290 | Keep the last generated report for each profile so opening it again is instant. |
 | `report_marker_fixtures.rs` | 12.3 KB | 288 | Rust backend `report_marker_fixtures`. |
 | `report_timing.rs` | 3.5 KB | 105 | Per-phase duration lines for report generation, written to the app log. |
@@ -1140,58 +1140,58 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `agent_research_prompts.json` | 5.1 KB | 49 | Curated marker pack `agent_research_prompts`: Agent Research Prompt Policy. |
 | `ai_prompt_helpers.json` | 3.4 KB | 88 | Curated marker pack `ai_prompt_helpers`: Dynamic AI Helper Prompts. |
 | `ai_prompt_policy.json` | 14.6 KB | 69 | Default AI instructions and forbidden-action policy. |
-| `allergy_atopy_mast_cell.json` | 96.4 KB | 1,715 | Curated marker pack `allergy_atopy_mast_cell`: Allergy, Atopy & Mast-Cell Context. |
+| `allergy_atopy_mast_cell.json` | 102.2 KB | 1,935 | Curated marker pack `allergy_atopy_mast_cell`: Allergy, Atopy & Mast-Cell Context. |
 | `allergy_sensitivity_catalog.json` | 16.4 KB | 456 | Curated marker pack `allergy_sensitivity_catalog`: Allergy & Sensitivity Guidance Catalog. |
-| `blood_groups_transfusion.json` | 83.8 KB | 1,392 | Selected ABO and red-cell antigen loci with transfusion confirmation guardrails. |
-| `bone_growth_mineral_density.json` | 83.3 KB | 1,506 | Curated marker pack `bone_growth_mineral_density`: Bone Growth, Mineral Density & Skeletal Development. |
+| `blood_groups_transfusion.json` | 88.1 KB | 1,557 | Selected ABO and red-cell antigen loci with transfusion confirmation guardrails. |
+| `bone_growth_mineral_density.json` | 91.7 KB | 1,825 | Curated marker pack `bone_growth_mineral_density`: Bone Growth, Mineral Density & Skeletal Development. |
 | `bpd_symptom_context.json` | 10.8 KB | 209 | Curated marker pack `bpd_symptom_context`: BPD symptom research context. |
 | `callability_rules.json` | 11.6 KB | 326 | When a consumer-array row can or cannot score an assertion. |
-| `cancer_confirmation_only.json` | 257.5 KB | 4,978 | Curated marker pack `cancer_confirmation_only`: High-Stakes Cancer Predisposition. |
-| `cardiovascular.json` | 258.4 KB | 5,171 | Curated marker pack `cardiovascular`: Cardiovascular & Lipid Transport. |
+| `cancer_confirmation_only.json` | 264.1 KB | 5,231 | Curated marker pack `cancer_confirmation_only`: High-Stakes Cancer Predisposition. |
+| `cardiovascular.json` | 276.9 KB | 5,875 | Curated marker pack `cardiovascular`: Cardiovascular & Lipid Transport. |
 | `clinvar_frequency_guard.json` | 601.2 KB | 1 | Curated marker pack `clinvar_frequency_guard`: ClinVar population-frequency guard. |
 | `condition_integrations.json` | 27.7 KB | 517 | Curated marker pack `condition_integrations`: condition_integrations. |
-| `connective_tissue.json` | 131.1 KB | 2,706 | Curated marker pack `connective_tissue`: Connective Tissue Laxity. |
+| `connective_tissue.json` | 133.9 KB | 2,816 | Curated marker pack `connective_tissue`: Connective Tissue Laxity. |
 | `consultation_modes.json` | 6.8 KB | 82 | Specialty-mode labels and routing for Connected Chat. |
-| `core.json` | 86.4 KB | 1,878 | Curated marker pack `core`: Core Physiology Traits. |
+| `core.json` | 96.3 KB | 2,252 | Curated marker pack `core`: Core Physiology Traits. |
 | `cycle_support_guidance.json` | 92.1 KB | 1,838 | Support resource `cycle_support_guidance`: Provide cycle-, hormone-, androgen-, pelvic-, and fertility-context questions, local symptom tracking, low-risk support options, safety escalation, and clinical follow-up prompts…. |
-| `dental_oral_health.json` | 54.5 KB | 1,011 | Curated marker pack `dental_oral_health`: Dental, Oral Health & Taste Context. |
+| `dental_oral_health.json` | 60.6 KB | 1,242 | Curated marker pack `dental_oral_health`: Dental, Oral Health & Taste Context. |
 | `diet_pattern_profiles.json` | 12.3 KB | 502 | Support resource `diet_pattern_profiles`: Reusable diet-pattern templates for user-declared values, medical constraints, allergies/intolerances, and biohacking goals. |
 | `dietary_requirements.json` | 62.8 KB | 2,042 | Support resource `dietary_requirements`: Convert genetics, labs, symptoms, medical conditions, allergies, medications, values, religion/culture and user preference into food-level allow/avoid/emphasize/substitute…. |
-| `digestive_gut_microbiome.json` | 151.3 KB | 2,518 | Curated marker pack `digestive_gut_microbiome`: Digestive, Gut & Microbiome Context. |
+| `digestive_gut_microbiome.json` | 160.3 KB | 2,859 | Curated marker pack `digestive_gut_microbiome`: Digestive, Gut & Microbiome Context. |
 | `discovery_catalog.json` | 616.0 KB | 10,232 | Curated discovery targets for catalog scans and research UI. |
 | `evidence_policy.json` | 19.3 KB | 386 | Shared evidence-tier, severity, and claim-frame wording. |
 | `food_nutrient_matrix.json` | 27.0 KB | 1,169 | Support resource `food_nutrient_matrix`: Provide food-group tags, nutrient strengths, caution flags, and substitution logic for local meal filtering and food requirement reasoning. |
 | `food_requirement_prompts.json` | 4.9 KB | 171 | Support resource `food_requirement_prompts`: Structured questions to capture hard food requirements, values, allergies, symptoms, labs and goals before generating diet guidance. |
 | `hair_health_guidance.json` | 40.9 KB | 665 | Matched hair-trait context and symptom-led clinical follow-up boundaries. |
-| `hematology.json` | 24.6 KB | 380 | HbS marker plus hemoglobinopathy, bleeding, thrombophilia, and hemolytic-disorder testing limits. |
-| `hormones_reproductive.json` | 249.1 KB | 4,322 | Curated marker pack `hormones_reproductive`: Hormones, Reproductive Biology & PMDD Context. |
-| `immune_autoimmune_general.json` | 133.9 KB | 2,295 | Curated marker pack `immune_autoimmune_general`: Immune & Autoimmune General Susceptibility. |
+| `hematology.json` | 25.5 KB | 413 | HbS marker plus hemoglobinopathy, bleeding, thrombophilia, and hemolytic-disorder testing limits. |
+| `hormones_reproductive.json` | 264.4 KB | 4,905 | Curated marker pack `hormones_reproductive`: Hormones, Reproductive Biology & PMDD Context. |
+| `immune_autoimmune_general.json` | 144.4 KB | 2,691 | Curated marker pack `immune_autoimmune_general`: Immune & Autoimmune General Susceptibility. |
 | `inflammation_support_guidance.json` | 12.2 KB | 399 | Support resource `inflammation_support_guidance`: Connect inflammatory-pathway markers to plain-language context, a short set of foundational food and routine cues, and measured follow-up without treating DNA as a measure of…. |
-| `kidney_fluid_electrolytes.json` | 88.0 KB | 1,614 | Curated marker pack `kidney_fluid_electrolytes`: Kidney, Fluid Balance & Electrolytes. |
+| `kidney_fluid_electrolytes.json` | 96.6 KB | 1,944 | Curated marker pack `kidney_fluid_electrolytes`: Kidney, Fluid Balance & Electrolytes. |
 | `lab_overlays.json` | 6.6 KB | 226 | Curated marker pack `lab_overlays`: Lab Overlay Map. |
 | `layperson_translations.json` | 410.5 KB | 5,178 | Plain-English marker copy for Simple mode. |
-| `longevity_aging_resilience.json` | 101.6 KB | 1,784 | Curated marker pack `longevity_aging_resilience`: Longevity, Aging Resilience & Healthspan Context. |
+| `longevity_aging_resilience.json` | 110.3 KB | 2,114 | Curated marker pack `longevity_aging_resilience`: Longevity, Aging Resilience & Healthspan Context. |
 | `manifest.json` | 9.7 KB | 179 | Pack catalog: ids, titles, and which JSON files load at runtime. |
 | `meal_planning_rules.json` | 5.0 KB | 156 | Support resource `meal_planning_rules`: Score, filter, and explain meal/food recommendations using hard requirements, soft goals, genetic context, lab context, and user preferences. |
-| `metabolic.json` | 239.0 KB | 4,533 | Curated marker pack `metabolic`: Metabolic Health & T2D. |
-| `muscle_performance_recovery.json` | 100.5 KB | 1,891 | Curated marker pack `muscle_performance_recovery`: Muscle Performance, Hypertrophy & Recovery. |
-| `neuropsych.json` | 175.0 KB | 3,133 | Curated marker pack `neuropsych`: Neurotransmitter & Mood Resiliency. |
-| `nutrients.json` | 159.3 KB | 3,021 | Curated marker pack `nutrients`: Nutrients & One-Carbon Methylation. |
-| `pain_migraine_sensory.json` | 89.7 KB | 1,645 | Curated marker pack `pain_migraine_sensory`: Pain, Migraine & Sensory Processing. |
-| `pgx.json` | 193.2 KB | 3,335 | Curated marker pack `pgx`: Pharmacogenomics (PGx). |
+| `metabolic.json` | 260.7 KB | 5,358 | Curated marker pack `metabolic`: Metabolic Health & T2D. |
+| `muscle_performance_recovery.json` | 107.4 KB | 2,155 | Curated marker pack `muscle_performance_recovery`: Muscle Performance, Hypertrophy & Recovery. |
+| `neuropsych.json` | 180.2 KB | 3,331 | Curated marker pack `neuropsych`: Neurotransmitter & Mood Resiliency. |
+| `nutrients.json` | 173.2 KB | 3,549 | Curated marker pack `nutrients`: Nutrients & One-Carbon Methylation. |
+| `pain_migraine_sensory.json` | 98.9 KB | 1,997 | Curated marker pack `pain_migraine_sensory`: Pain, Migraine & Sensory Processing. |
+| `pgx.json` | 208.9 KB | 3,929 | Curated marker pack `pgx`: Pharmacogenomics (PGx). |
 | `pgx_diplotype_guidance.json` | 21.9 KB | 394 | Support resource `pgx_diplotype_guidance`: Explain when the curated PGx marker components are incomplete and identify the clinical inputs required before a drug-specific phenotype or prescribing decision can be considered. |
 | `phenotype_prompts.json` | 40.3 KB | 885 | Curated marker pack `phenotype_prompts`: Phenotype Prompt Library. |
 | `prs_registry.json` | 3.8 KB | 146 | Curated marker pack `prs_registry`: PRS Registry. |
 | `research_found.json` | 69 B | 4 | Protected pack for research-found drafts only. |
 | `research_taxonomy.json` | 27.0 KB | 1,103 | Shared discovery labels, keyword routing, pack links, consultation hints. |
-| `respiratory_airway.json` | 93.8 KB | 1,568 | Curated marker pack `respiratory_airway`: Respiratory, Airway & Oxygenation Context. |
+| `respiratory_airway.json` | 101.3 KB | 1,854 | Curated marker pack `respiratory_airway`: Respiratory, Airway & Oxygenation Context. |
 | `runtime_validation_summary.json` | 6.1 KB | 150 | Curated source resource `runtime_validation_summary.json`. |
 | `safety_guardrails.json` | 9.2 KB | 216 | Curated marker pack `safety_guardrails`: Global Safety Guardrails. |
-| `skin_hair_dermatology.json` | 181.2 KB | 3,178 | Curated marker pack `skin_hair_dermatology`: Skin, Hair & Dermatology Context. |
-| `sleep.json` | 83.3 KB | 1,878 | Curated marker pack `sleep`: Sleep & Circadian Rhythms. |
+| `skin_hair_dermatology.json` | 195.9 KB | 3,739 | Curated marker pack `skin_hair_dermatology`: Skin, Hair & Dermatology Context. |
+| `sleep.json` | 88.5 KB | 2,076 | Curated marker pack `sleep`: Sleep & Circadian Rhythms. |
 | `source_registry.json` | 150.3 KB | 2,045 | Registered citation sources for packs and support resources. |
 | `supplement_safety.json` | 24.4 KB | 737 | Support resource `supplement_safety`: Keep genotype-informed supplement prompts food-first, lab-aware, medication-aware, and bounded by nutrient safety limits. |
-| `thyroid_autoimmune.json` | 149.1 KB | 3,151 | Curated marker pack `thyroid_autoimmune`: Thyroid Hormone & Autoimmune Risk. |
+| `thyroid_autoimmune.json` | 158.6 KB | 3,514 | Curated marker pack `thyroid_autoimmune`: Thyroid Hormone & Autoimmune Risk. |
 | `user_diet_profile_schema.json` | 3.6 KB | 159 | Curated marker pack `user_diet_profile_schema`: User Diet Profile Schema. |
 
 ## `src/lib/research`
@@ -1305,7 +1305,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | --- | ---: | ---: | --- |
 | `agent.ts` | 2.5 KB | 104 | TypeScript interface definitions for Genomics Research Agent and Evidence-Grade Validation. |
 | `api.ts` | 1.8 KB | 77 | Typed IPC payloads for Tauri commands in tauri.ts. |
-| `genomics.ts` | 29.5 KB | 933 | Centralized TypeScript interface definitions for genetic data structures. |
+| `genomics.ts` | 30.7 KB | 955 | Centralized TypeScript interface definitions for genetic data structures. |
 | `research.ts` | 23.6 KB | 900 | TypeScript types for the Qdrant research loop and autonomous marker enrichment. |
 
 ## `src/lib/utils`
@@ -1404,6 +1404,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `loadingTelemetry.test.ts` | 3.0 KB | 73 | Unit tests for the loading telemetry formatters, ETA smoother, and step builders. |
 | `loadingTelemetry.ts` | 6.3 KB | 165 | Pure helpers behind the loading telemetry UI (clock text, step durations, smoothed time-remaining estimates, and the monotonic report-step progress model). |
 | `markerPackAlleles.test.ts` | 28.3 KB | 481 | Regression tests for effect alleles that were curated backwards and later corrected against primary sources (GWAS Catalog, CPIC, ClinVar, dbSNP). |
+| `markerPackDirections.test.ts` | 4.0 KB | 69 | Direction wording for tier A/B and clinically flagged pack rows that used to read "Direction not established". |
+| `markerPackFrequencies.test.ts` | 8.3 KB | 156 | Pack data contract for the optional `effect_allele_frequency` field: the public frequency of the allele the engine COUNTS (the forward-strand effect allele), per population group. |
 | `markerPacksState.svelte.ts` | 1.9 KB | 67 | Frontend logic `markerPacksState.svelte`. |
 | `nutrientInsightRules.ts` | 18.9 KB | 388 | Frontend logic `nutrientInsightRules`. |
 | `nutrientInsights.test.ts` | 22.7 KB | 455 | Tests for `nutrientInsights`. |
@@ -1521,8 +1523,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `urlSafety.ts` | 974 B | 26 | Safe URL helpers for dynamic href attributes in the Tauri webview. |
 | `userFinding.ts` | 7.2 KB | 173 | Converts normalized evidence cards into user-facing finding summaries. |
 | `variantNavigation.ts` | 2.4 KB | 82 | Cross-tab variant navigation helpers for the main dashboard. |
-| `viewModels.test.ts` | 4.8 KB | 136 | Tests for `viewModels`. |
-| `viewModels.ts` | 7.9 KB | 211 | Derived view-model selector for genomics reports. |
+| `viewModels.test.ts` | 5.0 KB | 138 | Tests for `viewModels`. |
+| `viewModels.ts` | 8.0 KB | 212 | Derived view-model selector for genomics reports. |
 | `warningTaxonomy.test.ts` | 2.1 KB | 49 | Tests for `warningTaxonomy`. |
 | `warningTaxonomy.ts` | 3.9 KB | 109 | Presentation policy for caveats carried by genomic resources. |
 | `yourResult.test.ts` | 10.6 KB | 188 | Tests for `yourResult`. |

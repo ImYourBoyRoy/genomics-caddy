@@ -5,7 +5,7 @@ untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
 - Files: **1037**
-- Total size: **38.6 MB** (40,485,189 bytes)
+- Total size: **38.6 MB** (40,485,311 bytes)
 - Text lines (non-binary): **451,875**
 - Directories: **86**
 
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 437.9 KB
+- [`(repository root)`](#repository-root) — 21 files, 438.0 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.8 KB
@@ -111,7 +111,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
 | `AGENTS.md` | 91.7 KB | 1,059 | Repo-local agent rules: packs, privacy, and validation gates. |
 | `ARCHITECTURE.md` | 124.9 KB | 1,569 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 58.6 KB | 190 | Tracked file `CHANGELOG.md`. |
+| `CHANGELOG.md` | 58.7 KB | 190 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |

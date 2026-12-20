@@ -31,6 +31,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1801133 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3648,
+          "AFR": 0.09,
+          "EAS": 0.2956,
+          "SAS": 0.1186,
+          "AMR": 0.4741
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "The impact of MTHFR 677 C/T genotypes on folate status markers: a meta-analysis of folic acid intervention studies.",
@@ -78,6 +89,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1801131 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3131,
+          "AFR": 0.1513,
+          "EAS": 0.2192,
+          "SAS": 0.4172,
+          "AMR": 0.1513
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "The 677C→T variant of MTHFR is the major genetic modifier of biomarkers of folate status in a young, healthy Irish population.",
@@ -127,6 +149,17 @@
       "orientation_source": "NCBI dbSNP rs1800795 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "effect_allele_strand_basis": "gene_strand_nomenclature",
       "effect_allele_strand_evidence": "IL6 lies on the forward (+) strand (Ensembl), so the published gene-strand letters in -174G>C equal the forward-strand letters",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5845,
+          "AFR": 0.9818,
+          "EAS": 0.999,
+          "SAS": 0.8609,
+          "AMR": 0.8156
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genetic polymorphism directs IL-6 expression in fibroblasts but not selected other cell types.",
@@ -274,6 +307,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0427,
+          "AFR": 0.0023,
+          "EAS": 0.0,
+          "SAS": 0.002,
+          "AMR": 0.0216
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "effect_magnitude": "large",
       "sources": [
         {
@@ -336,6 +380,17 @@
       "orientation_source": "NCBI dbSNP rs1799945 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Asp, alternative His; matches the named amino-acid change",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.172,
+          "AFR": 0.0113,
+          "EAS": 0.0288,
+          "SAS": 0.0706,
+          "AMR": 0.1153
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Iron overload is rare in patients homozygous for the H63D mutation.",
@@ -382,6 +437,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1805087 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.173,
+          "AFR": 0.2844,
+          "EAS": 0.1052,
+          "SAS": 0.3211,
+          "AMR": 0.1772
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "A polymorphism of the methionine synthase gene: association with plasma folate, vitamin B12, homocyst(e)ine, and colorectal cancer risk.",
@@ -427,6 +493,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1801394 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5229,
+          "AFR": 0.2458,
+          "EAS": 0.2629,
+          "SAS": 0.5245,
+          "AMR": 0.281
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Association of genetic and epigenetic variants in one-carbon metabolism gene with folate treatment response in hyperhomocysteinaemia.",
@@ -474,6 +551,17 @@
       "orientation_source": "NCBI dbSNP rs1801198 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Arg, alternative Pro; matches the named amino-acid change",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4284,
+          "AFR": 0.2186,
+          "EAS": 0.5556,
+          "SAS": 0.591,
+          "AMR": 0.3559
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Environmental influence on the worldwide prevalence of a 776C->G variant in the transcobalamin gene (TCN2).",
@@ -512,6 +600,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs602662 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4682,
+          "AFR": 0.4924,
+          "EAS": 0.004,
+          "SAS": 0.2832,
+          "AMR": 0.3516
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genetic architecture of vitamin B12 and folate levels uncovered applying deeply sequenced large datasets.",
@@ -594,6 +693,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2236225 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4294,
+          "AFR": 0.1581,
+          "EAS": 0.1984,
+          "SAS": 0.5041,
+          "AMR": 0.5447
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genetic impairments in folate enzymes increase dependence on dietary choline for phosphatidylcholine production at the expense of betaine synthesis.",
@@ -631,6 +741,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2228570 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3777,
+          "AFR": 0.1891,
+          "EAS": 0.4177,
+          "SAS": 0.2648,
+          "AMR": 0.4827
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "VDR polymorphism overview",
@@ -676,6 +797,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1544410 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4036,
+          "AFR": 0.2716,
+          "EAS": 0.0645,
+          "SAS": 0.4847,
+          "AMR": 0.2565
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "VDR polymorphisms FokI/BsmI/ApaI/TaqI context",
@@ -712,6 +844,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2282679 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2465,
+          "AFR": 0.0499,
+          "EAS": 0.2609,
+          "SAS": 0.2965,
+          "AMR": 0.2089
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide association study of circulating vitamin D levels.",
@@ -772,6 +915,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs10741657 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the forward-strand allele associated with modestly lower 25(OH)D in several population studies; a 2026 older-adult trial did not find a response association.",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6193,
+          "AFR": 0.7814,
+          "EAS": 0.6806,
+          "SAS": 0.6421,
+          "AMR": 0.7161
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Common genetic determinants of vitamin D insufficiency: a genome-wide association study.",
@@ -825,6 +979,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs12785878 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the 25(OH)D-lowering allele (Jiang 2018 Nat Commun; Wang 2010 Lancet). Corrected from T on 2026-11-28",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2992,
+          "AFR": 0.8298,
+          "EAS": 0.62,
+          "SAS": 0.8487,
+          "AMR": 0.5504
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Common genetic determinants of vitamin D insufficiency: a genome-wide association study.",
@@ -966,6 +1131,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1051266 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4513,
+          "AFR": 0.6732,
+          "EAS": 0.5258,
+          "SAS": 0.4059,
+          "AMR": 0.4179
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CDC MTHFR Gene Variant and Folic Acid Facts",
@@ -1004,6 +1180,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1979277 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3082,
+          "AFR": 0.3313,
+          "EAS": 0.0605,
+          "SAS": 0.1483,
+          "AMR": 0.2695
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CDC MTHFR Gene Variant and Folic Acid Facts",
@@ -1043,6 +1230,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs3733890 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3231,
+          "AFR": 0.2035,
+          "EAS": 0.3155,
+          "SAS": 0.2883,
+          "AMR": 0.3775
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Common genetic polymorphisms affect the human requirement for the nutrient choline.",
@@ -1081,6 +1279,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs234706 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3062,
+          "AFR": 0.2201,
+          "EAS": 0.0327,
+          "SAS": 0.229,
+          "AMR": 0.1844
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CDC MTHFR Gene Variant and Folic Acid Facts",
@@ -1119,6 +1328,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1801181 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3857,
+          "AFR": 0.0204,
+          "EAS": 0.5744,
+          "SAS": 0.363,
+          "AMR": 0.1888
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CDC MTHFR Gene Variant and Folic Acid Facts",
@@ -1251,6 +1471,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs601338 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4414,
+          "AFR": 0.4909,
+          "EAS": 0.004,
+          "SAS": 0.2832,
+          "AMR": 0.3415
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "The FUT2 secretor variant p.Trp154Ter influences serum vitamin B12 concentration via holo-haptocorrin, but not holo-transcobalamin, and is associated with haptocorrin glycosylation.",
@@ -1360,7 +1591,18 @@
           "source_doi": "10.1007/s00125-025-06655-5",
           "verification_status": "primary_source_checked"
         }
-      ]
+      ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2893,
+          "AFR": 0.1944,
+          "EAS": 0.1528,
+          "SAS": 0.1677,
+          "AMR": 0.2003
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      }
     },
     {
       "rsid": "rs1801223",
@@ -1444,6 +1686,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs731236 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3996,
+          "AFR": 0.2852,
+          "EAS": 0.0675,
+          "SAS": 0.3691,
+          "AMR": 0.255
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide association study of vitamin D insufficiency",
@@ -1482,6 +1735,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs7975232 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5547,
+          "AFR": 0.6407,
+          "EAS": 0.2907,
+          "SAS": 0.59,
+          "AMR": 0.4409
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide association study of vitamin D insufficiency",
@@ -1522,6 +1786,17 @@
       "orientation_source": "NCBI dbSNP rs6013897 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "effect_allele_strand_basis": "reported_allele_frequency",
       "effect_allele_strand_evidence": "GWAS Catalog reports an effect-allele frequency of 0.20 for A (one association); Ensembl REST/VEP (GRCh38 forward strand, 1000 Genomes phase 3 EUR) gives A 0.242 and T 0.758, so forward A is the minor allele reported, not its complement (single-report basis)",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2416,
+          "AFR": 0.2602,
+          "EAS": 0.1488,
+          "SAS": 0.3303,
+          "AMR": 0.366
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide association study of vitamin D insufficiency",
@@ -1561,6 +1836,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs10877012 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3171,
+          "AFR": 0.0794,
+          "EAS": 0.6429,
+          "SAS": 0.5061,
+          "AMR": 0.2579
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide association study of vitamin D insufficiency",
@@ -1637,6 +1923,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs7501331 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2316,
+          "AFR": 0.0091,
+          "EAS": 0.1875,
+          "SAS": 0.2117,
+          "AMR": 0.1744
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "BCMO1 variants and beta-carotene conversion",
@@ -1712,6 +2009,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0348,
+          "AFR": 0.0749,
+          "EAS": 0.0139,
+          "SAS": 0.0143,
+          "AMR": 0.0216
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genetic variation at the SLC23A1 locus is associated with circulating concentrations of L-ascorbic acid (vitamin C): evidence from 5 independent studies with >15,000 participants.",
@@ -1781,6 +2089,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs855791 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3877,
+          "AFR": 0.1006,
+          "EAS": 0.5655,
+          "SAS": 0.5429,
+          "AMR": 0.513
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "TMPRSS6 variant and iron status GWAS",
@@ -1820,6 +2139,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs3811647 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3479,
+          "AFR": 0.1921,
+          "EAS": 0.4266,
+          "SAS": 0.408,
+          "AMR": 0.3934
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "TMPRSS6 variant and iron status GWAS",
@@ -1955,6 +2285,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1050450 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.336,
+          "AFR": 0.2716,
+          "EAS": 0.0724,
+          "SAS": 0.2025,
+          "AMR": 0.1744
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Association between GPx1 Pro198Leu polymorphism, GPx1 activity and plasma selenium concentration in humans.",
@@ -2045,6 +2386,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4880 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4662,
+          "AFR": 0.4236,
+          "EAS": 0.125,
+          "SAS": 0.5082,
+          "AMR": 0.5836
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "The manganese superoxide dismutase Ala16Val dimorphism modulates both mitochondrial import and mRNA stability.",
@@ -2104,6 +2456,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800566 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2107,
+          "AFR": 0.1755,
+          "EAS": 0.4187,
+          "SAS": 0.3579,
+          "AMR": 0.3329
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "FAD binding overcomes defects in activity and stability displayed by cancer-associated variants of human NQO1.",
@@ -2150,6 +2513,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1695 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.331,
+          "AFR": 0.4803,
+          "EAS": 0.1786,
+          "SAS": 0.2945,
+          "AMR": 0.4755
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "GSTP1 Ile105Val functional effect",
@@ -2231,6 +2605,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs174547 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3469,
+          "AFR": 0.0227,
+          "EAS": 0.5665,
+          "SAS": 0.137,
+          "AMR": 0.5879
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Association between FADS1 rs174547 and levels of long-chain PUFA: a meta-analysis.",
@@ -2289,6 +2674,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1535 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6501,
+          "AFR": 0.8911,
+          "EAS": 0.4335,
+          "SAS": 0.864,
+          "AMR": 0.4063
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-Wide Association Study for Serum Omega-3 and Omega-6 Polyunsaturated Fatty Acids: Exploratory Analysis of the Sex-Specific Effects and Dietary Modulation in Mediterranean Subjects with Metabolic Syndrome.",
@@ -2328,6 +2724,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1801725 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1451,
+          "AFR": 0.0098,
+          "EAS": 0.0367,
+          "SAS": 0.2065,
+          "AMR": 0.1066
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide meta-analysis for serum calcium identifies significantly associated SNPs near the calcium-sensing receptor (CASR) gene.",
@@ -2388,6 +2795,17 @@
       "orientation_source": "NCBI dbSNP rs3740393 GRCh38.p14 forward alleles (global frequency >= 0.001) [G,C], confirmed in Ensembl REST (GRCh38 10:102876898, GRCh37 10:104636655); G is the study coded allele (Meyer 2010, PMID 20700443, Table 4: CNNM2 lead SNP rs3740393, coded/other allele G/C, coded-allele frequency 0.86, beta -0.006 mmol/L serum magnesium, P 8.58E-07, reported for the magnesium-lowering allele). Replaced the placeholder label study_reported_trait_allele on 2026-12-14. The association is a candidate-region result in one consortium (not genome-wide significant), and the GWAS Catalog holds no magnesium record for this rsID",
       "effect_allele_strand_basis": "reported_allele_frequency",
       "effect_allele_strand_evidence": "Meyer 2010 (PMID 20700443) Table 4 reports a coded-allele frequency of 0.86 for G in European-ancestry cohorts; Ensembl REST (GRCh38 forward strand) gives G 0.851 and C 0.149 in 1000 Genomes phase 3 EUR (gnomAD genomes G 0.836, C 0.164), so the reported G is forward G, not its complement (single-study basis)",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.8509,
+          "AFR": 0.8321,
+          "EAS": 0.7133,
+          "SAS": 0.7618,
+          "AMR": 0.7709
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide association study of serum magnesium",
@@ -2426,6 +2844,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs13266634 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.7167,
+          "AFR": 0.9259,
+          "EAS": 0.5427,
+          "SAS": 0.7454,
+          "AMR": 0.7334
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -2486,6 +2915,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs225014 GRCh38.p14 forward alleles (global frequency >= 0.001); forward C encodes Ala92 (NM_000793.6 c.274A>G is G on the gene strand, C on the forward strand). Corrected on 2026-11-28: the curated letter A was the amino acid Ala, not the base A, and had been counting Thr92",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3449,
+          "AFR": 0.4629,
+          "EAS": 0.4405,
+          "SAS": 0.546,
+          "AMR": 0.5144
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Type 2 Deiodinase Thr92Ala Polymorphism and Aging Are Associated with a Decreased Pituitary Sensitivity to Thyroid Hormone.",
@@ -2578,6 +3018,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs838133 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 35585065, 34426670, 36477530): A is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4254,
+          "AFR": 0.261,
+          "EAS": 0.006,
+          "SAS": 0.1933,
+          "AMR": 0.2522
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Large-scale GWAS of food liking reveals genetic determinants and genetic correlations with distinct neurophysiological traits.",
@@ -2638,6 +3089,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs2472297 (dbSNP-derived; chr15:74735539): [C,T], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; T is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 25288136, 21357676, 33287642, 27702941): T is the allele associated with higher habitual coffee/caffeine intake, the same direction in every cited study after aligning the reported alleles; non-palindromic site (C/T), so strand is unambiguous",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2147,
+          "AFR": 0.0144,
+          "EAS": 0.0,
+          "SAS": 0.0327,
+          "AMR": 0.0893
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide meta-analysis identifies six novel loci associated with habitual coffee consumption.",
@@ -2706,6 +3168,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs4410790 (dbSNP-derived; chr7:17244953): [C,T], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; T is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 21490707, 25288136, 33287642, 32193382): T is the allele associated with lower habitual coffee/caffeine intake, the same direction in every cited study after aligning the reported alleles; non-palindromic site (C/T), so strand is unambiguous",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3847,
+          "AFR": 0.5598,
+          "EAS": 0.5863,
+          "SAS": 0.5276,
+          "AMR": 0.6268
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide meta-analysis identifies regions on 7p21 (AHR) and 15q24 (CYP1A2) as determinants of habitual caffeine consumption.",
@@ -2774,6 +3247,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs34324219 (dbSNP-derived; chr11:59855905): [A,C], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; A is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 39414775, 25147783, 28334792): A is the allele associated with lower serum vitamin B12, the same direction in every cited study after aligning the reported alleles; non-palindromic site (A/C), so strand is unambiguous",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1153,
+          "AFR": 0.0454,
+          "EAS": 0.0,
+          "SAS": 0.0409,
+          "AMR": 0.0663
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genetic architecture of routinely acquired blood tests in a British South Asian cohort.",
@@ -2834,6 +3318,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs3925584 (dbSNP-derived; chr11:30738788): [C,T], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; T is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 20700443, 39024449): T is the allele associated with higher serum magnesium, the same direction in every cited study after aligning the reported alleles; non-palindromic site (C/T), so strand is unambiguous",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5099,
+          "AFR": 0.9365,
+          "EAS": 0.6716,
+          "SAS": 0.7434,
+          "AMR": 0.585
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide association studies of serum magnesium, potassium, and sodium concentrations identify six Loci influencing serum magnesium levels.",
@@ -2886,6 +3381,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs13146355 (dbSNP-derived; chr4:76490987): [A,G], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; A is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 20700443, 39024449): A is the allele associated with higher serum magnesium, the same direction in every cited study after aligning the reported alleles; non-palindromic site (A/G), so strand is unambiguous",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4324,
+          "AFR": 0.0908,
+          "EAS": 0.2034,
+          "SAS": 0.1411,
+          "AMR": 0.3487
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide association studies of serum magnesium, potassium, and sodium concentrations identify six Loci influencing serum magnesium levels.",
@@ -2938,6 +3444,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs4072037 (dbSNP-derived; chr1:155192276): [C,T], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; T is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 20700443, 26058915): T is the allele associated with higher serum magnesium, the same direction in every cited study after aligning the reported alleles; non-palindromic site (C/T), so strand is unambiguous",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5477,
+          "AFR": 0.6044,
+          "EAS": 0.7619,
+          "SAS": 0.5481,
+          "AMR": 0.7133
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide association studies of serum magnesium, potassium, and sodium concentrations identify six Loci influencing serum magnesium levels.",
@@ -2990,6 +3507,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "Ensembl REST variation GRCh38 forward alleles for rs2229738 (dbSNP-derived; chr11:68794860): [C,T], each at frequency >= 0.001 in gnomAD genomes or 1000 Genomes; dbSNP itself was not queried directly; T is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 38448586, 41044249, 35213538): T is the allele associated with lower omega-3 share of total blood fatty acids, the same direction in every cited study after aligning the reported alleles; non-palindromic site (C/T), so strand is unambiguous",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0865,
+          "AFR": 0.0,
+          "EAS": 0.0,
+          "SAS": 0.0133,
+          "AMR": 0.0274
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide characterization of circulating metabolic biomarkers.",

@@ -120,6 +120,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI ClinVar rs1805007 VCV000014312: GRCh38 NC_000016.10:g.89919709C>T; NM_002386.4:c.451C>T (p.Arg151Cys). This confirms forward T as the Arg151Cys allele.",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0716,
+          "AFR": 0.003,
+          "EAS": 0.001,
+          "SAS": 0.0051,
+          "AMR": 0.0159
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -168,6 +179,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1805008 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0616,
+          "AFR": 0.0038,
+          "EAS": 0.0,
+          "SAS": 0.0041,
+          "AMR": 0.0029
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -210,6 +232,17 @@
       "orientation_source": "NCBI dbSNP rs1805009 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward C encodes His, alternative Asp; matches the named amino-acid change",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.008,
+          "AFR": 0.0015,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0101
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -250,6 +283,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2228479 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0686,
+          "AFR": 0.0038,
+          "EAS": 0.2887,
+          "SAS": 0.0184,
+          "AMR": 0.0231
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -290,6 +334,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs885479 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0696,
+          "AFR": 0.0068,
+          "EAS": 0.6161,
+          "SAS": 0.0399,
+          "AMR": 0.3156
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -330,6 +385,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1426654 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.997,
+          "AFR": 0.0741,
+          "EAS": 0.0119,
+          "SAS": 0.6851,
+          "AMR": 0.5893
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -372,6 +438,17 @@
       "orientation_source": "NCBI ClinVar rs16891982, GRCh38 NC_000005.10:g.33951588C>G and NM_016180.5:c.1122G>C; forward C is the Leu374 allele. See PMID 18563784 for the pigmentation association in transcript nomenclature.",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "NCBI ClinVar rs16891982: NC_000005.10:g.33951588C>G corresponds to NM_016180.5:c.1122G>C (p.Leu374Phe); genomic forward C encodes Leu374 and G encodes Phe374.",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0616,
+          "AFR": 0.9644,
+          "EAS": 0.994,
+          "SAS": 0.9407,
+          "AMR": 0.536
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -428,6 +505,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs12913832 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6362,
+          "AFR": 0.028,
+          "EAS": 0.002,
+          "SAS": 0.0706,
+          "AMR": 0.2017
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -468,6 +556,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1129038 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6352,
+          "AFR": 0.028,
+          "EAS": 0.001,
+          "SAS": 0.0695,
+          "AMR": 0.2032
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -504,6 +603,17 @@
       "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1163,
+          "AFR": 0.0083,
+          "EAS": 0.0,
+          "SAS": 0.0061,
+          "AMR": 0.072
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Adhikari et al. GWAS of scalp and facial hair features in admixed Latin Americans",
@@ -566,6 +676,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs6059655 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0417,
+          "AFR": 0.003,
+          "EAS": 0.0,
+          "SAS": 0.0123,
+          "AMR": 0.0072
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -606,6 +727,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1042602 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3718,
+          "AFR": 0.0121,
+          "EAS": 0.001,
+          "SAS": 0.0634,
+          "AMR": 0.2378
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -646,6 +778,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1393350 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2435,
+          "AFR": 0.0083,
+          "EAS": 0.003,
+          "SAS": 0.0542,
+          "AMR": 0.1225
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -686,6 +829,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1126809 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2525,
+          "AFR": 0.0091,
+          "EAS": 0.001,
+          "SAS": 0.0542,
+          "AMR": 0.1254
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -726,6 +880,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800407 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0755,
+          "AFR": 0.0015,
+          "EAS": 0.001,
+          "SAS": 0.0266,
+          "AMR": 0.0317
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -766,6 +931,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs11209026 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0616,
+          "AFR": 0.003,
+          "EAS": 0.0,
+          "SAS": 0.0123,
+          "AMR": 0.0519
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -806,6 +982,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs12191877 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1431,
+          "AFR": 0.084,
+          "EAS": 0.0526,
+          "SAS": 0.1963,
+          "AMR": 0.0836
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -846,6 +1033,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4085613 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6451,
+          "AFR": 0.4221,
+          "EAS": 0.6329,
+          "SAS": 0.6247,
+          "AMR": 0.6095
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -886,6 +1084,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs17728338 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0696,
+          "AFR": 0.1029,
+          "EAS": 0.1042,
+          "SAS": 0.1534,
+          "AMR": 0.049
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -926,6 +1135,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs610604 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.338,
+          "AFR": 0.6823,
+          "EAS": 0.1002,
+          "SAS": 0.3262,
+          "AMR": 0.3948
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -966,6 +1186,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs61816761 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0099,
+          "AFR": 0.0015,
+          "EAS": 0.0,
+          "SAS": 0.001,
+          "AMR": 0.0058
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1006,6 +1237,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs20541 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2068,
+          "AFR": 0.1899,
+          "EAS": 0.3601,
+          "SAS": 0.272,
+          "AMR": 0.3804
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1046,6 +1288,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs7521902 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2058,
+          "AFR": 0.1165,
+          "EAS": 0.5099,
+          "SAS": 0.3446,
+          "AMR": 0.245
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1086,6 +1339,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800012 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1889,
+          "AFR": 0.0635,
+          "EAS": 0.001,
+          "SAS": 0.0971,
+          "AMR": 0.1239
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1126,6 +1390,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs3918242 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.173,
+          "AFR": 0.1172,
+          "EAS": 0.1567,
+          "SAS": 0.2434,
+          "AMR": 0.0749
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1201,6 +1476,17 @@
       "orientation_source": "NCBI dbSNP rs1800795 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "effect_allele_strand_basis": "gene_strand_nomenclature",
       "effect_allele_strand_evidence": "IL6 lies on the forward (+) strand (Ensembl), so the published gene-strand letters in -174G>C equal the forward-strand letters",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5845,
+          "AFR": 0.9818,
+          "EAS": 0.999,
+          "SAS": 0.8609,
+          "AMR": 0.8156
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1241,6 +1527,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800629 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1342,
+          "AFR": 0.1195,
+          "EAS": 0.0585,
+          "SAS": 0.0532,
+          "AMR": 0.0692
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1281,6 +1578,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs11568818 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5606,
+          "AFR": 0.5484,
+          "EAS": 0.9147,
+          "SAS": 0.5573,
+          "AMR": 0.6599
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1321,6 +1629,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2228570 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3777,
+          "AFR": 0.1891,
+          "EAS": 0.4177,
+          "SAS": 0.2648,
+          "AMR": 0.4827
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1357,6 +1676,17 @@
       "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.8577,
+          "AFR": 0.35,
+          "EAS": 0.9974,
+          "SAS": 0.9067,
+          "AMR": 0.8645
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Zhuo et al. Androgen receptor polymorphisms and androgenetic alopecia: meta-analysis",
@@ -1412,6 +1742,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs174594 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3897,
+          "AFR": 0.9493,
+          "EAS": 0.5794,
+          "SAS": 0.2096,
+          "AMR": 0.6772
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Teder-Laving et al. Genome-wide meta-analysis identifies novel loci conferring risk of acne vulgaris",
@@ -1464,6 +1805,17 @@
       "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.8042,
+          "AFR": 0.0439,
+          "EAS": 0.9987,
+          "SAS": 0.9053,
+          "AMR": 0.8378
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Prodi et al. AR/EDA2R haplotype and male-pattern baldness",
@@ -1522,6 +1874,17 @@
       "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5308,
+          "AFR": 0.2693,
+          "EAS": 0.3254,
+          "SAS": 0.4714,
+          "AMR": 0.3127
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Richards et al. Male-pattern baldness susceptibility locus at 20p11",
@@ -1589,6 +1952,17 @@
       "raw_dna_limitation": "Hair traits are polygenic and vary with ancestry, age, hormones, illness, medications, scalp conditions, nutrition, styling, and hair-care exposures. A matched common SNP is a population association, not a measurement, diagnosis, personal risk estimate, or treatment selector.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1153,
+          "AFR": 0.0893,
+          "EAS": 0.2113,
+          "SAS": 0.2362,
+          "AMR": 0.1196
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Androgenetic alopecia GWAS, PMID 23358095",
@@ -1762,6 +2136,17 @@
         "clinical_state": "unknown",
         "inheritance_model": "unknown"
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.8797,
+          "AFR": 0.9123,
+          "EAS": 0.4256,
+          "SAS": 0.7975,
+          "AMR": 0.8761
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Adhikari et al. GWAS of scalp and facial hair features in admixed Latin Americans",
@@ -1812,6 +2197,17 @@
         "interpretation_class": "trait_context",
         "clinical_state": "unknown",
         "inheritance_model": "unknown"
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2286,
+          "AFR": 0.0045,
+          "EAS": 0.001,
+          "SAS": 0.0634,
+          "AMR": 0.0937
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {
@@ -1887,6 +2283,17 @@
         "clinical_state": "unknown",
         "inheritance_model": "unknown"
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0109,
+          "AFR": 0.003,
+          "EAS": 0.873,
+          "SAS": 0.0133,
+          "AMR": 0.3919
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Adhikari et al. GWAS of scalp and facial hair features in admixed Latin Americans",
@@ -1961,6 +2368,17 @@
         "clinical_state": "unknown",
         "inheritance_model": "unknown"
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0338,
+          "AFR": 0.0053,
+          "EAS": 0.7639,
+          "SAS": 0.0164,
+          "AMR": 0.2061
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Adhikari et al. GWAS of scalp and facial hair features in admixed Latin Americans",
@@ -2018,6 +2436,17 @@
         "interpretation_class": "trait_context",
         "clinical_state": "unknown",
         "inheritance_model": "unknown"
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0,
+          "AFR": 0.0,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {
@@ -2077,6 +2506,17 @@
         "clinical_state": "unknown",
         "inheritance_model": "unknown"
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.8668,
+          "AFR": 0.6604,
+          "EAS": 0.5397,
+          "SAS": 0.5808,
+          "AMR": 0.8314
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Qian et al. Genetic and environmental factors affecting hair density in East Asian populations",
@@ -2126,6 +2566,17 @@
         "interpretation_class": "trait_context",
         "clinical_state": "unknown",
         "inheritance_model": "unknown"
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3529,
+          "AFR": 0.093,
+          "EAS": 0.3413,
+          "SAS": 0.4744,
+          "AMR": 0.366
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {
@@ -2227,6 +2678,17 @@
           "estimate_allele": "A"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.7624,
+          "AFR": 0.4667,
+          "EAS": 0.7103,
+          "SAS": 0.7863,
+          "AMR": 0.7262
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Li et al. Six novel susceptibility loci for early-onset androgenetic alopecia",
@@ -2324,6 +2786,17 @@
           "estimate_allele": "G"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3897,
+          "AFR": 0.5159,
+          "EAS": 0.4911,
+          "SAS": 0.592,
+          "AMR": 0.3934
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Li et al. Six novel susceptibility loci for early-onset androgenetic alopecia",
@@ -2500,6 +2973,17 @@
           "estimate_allele": "C"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4533,
+          "AFR": 0.0703,
+          "EAS": 0.0337,
+          "SAS": 0.2587,
+          "AMR": 0.2896
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Li et al. Six novel susceptibility loci for early-onset androgenetic alopecia",
@@ -2588,6 +3072,17 @@
           "estimate_allele": "C"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.7386,
+          "AFR": 0.4902,
+          "EAS": 0.8333,
+          "SAS": 0.8129,
+          "AMR": 0.6643
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Li et al. Six novel susceptibility loci for early-onset androgenetic alopecia",
@@ -2673,6 +3168,17 @@
           "estimate_allele": "C"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1213,
+          "AFR": 0.0023,
+          "EAS": 0.0,
+          "SAS": 0.0164,
+          "AMR": 0.0259
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Sulem et al. Genetic determinants of hair, eye and skin pigmentation in Europeans",
@@ -2768,6 +3274,17 @@
           "estimate_allele": "T"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0855,
+          "AFR": 0.143,
+          "EAS": 0.004,
+          "SAS": 0.0583,
+          "AMR": 0.1196
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Huffmeier et al. Common variants at TRAF3IP2 are associated with susceptibility to psoriatic arthritis and psoriasis",
@@ -2862,6 +3379,17 @@
           "estimate_allele": "T"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6461,
+          "AFR": 0.6952,
+          "EAS": 0.494,
+          "SAS": 0.6002,
+          "AMR": 0.5403
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Yin et al. Genome-wide meta-analysis identifies multiple novel associations and ethnic heterogeneity of psoriasis susceptibility",
@@ -2949,6 +3477,17 @@
           "estimate_allele": "G"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2187,
+          "AFR": 0.1082,
+          "EAS": 0.4107,
+          "SAS": 0.4458,
+          "AMR": 0.4726
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Paternoster et al. Multi-ancestry genome-wide association study of 21,000 cases and 95,000 controls identifies new risk loci for atopic dermatitis",
@@ -3033,6 +3572,17 @@
           "estimate_allele": "G"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5567,
+          "AFR": 0.1657,
+          "EAS": 0.2679,
+          "SAS": 0.5389,
+          "AMR": 0.3314
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Paternoster et al. Meta-analysis of genome-wide association studies identifies three new risk loci for atopic dermatitis",
@@ -3130,6 +3680,17 @@
           "estimate_allele": "T"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.8238,
+          "AFR": 0.0479,
+          "EAS": 0.9974,
+          "SAS": 0.9123,
+          "AMR": 0.8263
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Li et al. Six novel susceptibility loci for early-onset androgenetic alopecia",

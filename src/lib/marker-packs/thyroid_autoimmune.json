@@ -31,6 +31,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs225014 GRCh38.p14 forward alleles (global frequency >= 0.001); forward C encodes Ala92 (NM_000793.6:c.274A>G is G on the gene strand, C on the forward strand).",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3449,
+          "AFR": 0.4629,
+          "EAS": 0.4405,
+          "SAS": 0.546,
+          "AMR": 0.5144
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "DIO2 Thr92Ala and thyroid-hormone traits",
@@ -79,6 +90,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1050450 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.336,
+          "AFR": 0.2716,
+          "EAS": 0.0724,
+          "SAS": 0.2025,
+          "AMR": 0.1744
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "ClinVar GPX1 variant entry",
@@ -117,6 +139,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs231775 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3588,
+          "AFR": 0.388,
+          "EAS": 0.6369,
+          "SAS": 0.3098,
+          "AMR": 0.4625
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CTLA4 rs231775 and autoimmune thyroid disease: meta-analysis",
@@ -208,6 +241,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0944,
+          "AFR": 0.003,
+          "EAS": 0.0,
+          "SAS": 0.0133,
+          "AMR": 0.036
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "PTPN22 R620W and Graves/Hashimoto disease: meta-analysis",
@@ -267,6 +311,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs179247 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.503,
+          "AFR": 0.851,
+          "EAS": 0.6052,
+          "SAS": 0.4254,
+          "AMR": 0.572
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "TSHR rs179247 and Graves disease: meta-analysis",
@@ -305,6 +360,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2235544 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4751,
+          "AFR": 0.8374,
+          "EAS": 0.5387,
+          "SAS": 0.3333,
+          "AMR": 0.3588
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "DIO1 rs2235544 and thyroid-hormone conversion traits",
@@ -905,6 +971,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4704397 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4046,
+          "AFR": 0.8722,
+          "EAS": 0.8244,
+          "SAS": 0.6002,
+          "AMR": 0.5937
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Phosphodiesterase 8B gene variants and serum TSH",
@@ -954,6 +1031,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs965513 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.337,
+          "AFR": 0.1067,
+          "EAS": 0.129,
+          "SAS": 0.1871,
+          "AMR": 0.3026
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genetic variants associated with serum TSH levels",
@@ -1002,6 +1090,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs10917469 GRCh38.p14 forward alleles (global frequency >= 0.001) [A,G], confirmed in Ensembl REST (GRCh38 1:19517082, GRCh37 1:19843576); G is the minor allele named by the cited study (Panicker 2010, PMID 20826269, abstract: TSH differs between wild-type individuals and those homozygous for the minor G allele; the full text could not be retrieved). Direction read from GWAS Catalog V2: rs10917469-A is associated with higher TSH (GCST90319321, PMID 39067062, beta 0.11) and lower goitre risk (PMID 39024449), and rs10917469-G with higher goitre risk (PMID 41644669), so G is the lower-TSH allele. Replaced the placeholder label study_reported_TSH_allele on 2026-12-14; non-palindromic site, so strand is unambiguous",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1421,
+          "AFR": 0.2557,
+          "EAS": 0.131,
+          "SAS": 0.1084,
+          "AMR": 0.1945
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "A Locus on Chromosome 1p36 Is Associated with Thyrotropin",
@@ -1083,6 +1182,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs3087243 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5298,
+          "AFR": 0.8238,
+          "EAS": 0.7371,
+          "SAS": 0.3732,
+          "AMR": 0.6196
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Immunogenetics of Autoimmune Thyroid Diseases",
@@ -1122,6 +1232,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs5742909 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0845,
+          "AFR": 0.003,
+          "EAS": 0.0972,
+          "SAS": 0.0286,
+          "AMR": 0.0634
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Immunogenetics of Autoimmune Thyroid Diseases",
@@ -1323,6 +1444,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs7528684 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4751,
+          "AFR": 0.9418,
+          "EAS": 0.4365,
+          "SAS": 0.2843,
+          "AMR": 0.4568
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Immunogenetics of Autoimmune Thyroid Diseases",
@@ -1362,6 +1494,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1990760 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6054,
+          "AFR": 0.1256,
+          "EAS": 0.1865,
+          "SAS": 0.5644,
+          "AMR": 0.3905
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-Wide Association Studies of Autoimmune Thyroid Diseases",
@@ -1401,6 +1544,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs7574865 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2296,
+          "AFR": 0.1165,
+          "EAS": 0.3472,
+          "SAS": 0.2996,
+          "AMR": 0.3617
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Immunogenetics of Autoimmune Thyroid Diseases",
@@ -1440,6 +1594,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800872 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2396,
+          "AFR": 0.4365,
+          "EAS": 0.6756,
+          "SAS": 0.4581,
+          "AMR": 0.3329
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Immunogenetics of Autoimmune Thyroid Diseases",
@@ -1479,6 +1644,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800896 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the opposite strand, so the forward-strand allele counted is C",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4533,
+          "AFR": 0.3124,
+          "EAS": 0.0516,
+          "SAS": 0.2423,
+          "AMR": 0.2954
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Immunogenetics of Autoimmune Thyroid Diseases",
@@ -1520,6 +1696,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1143634 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2475,
+          "AFR": 0.1225,
+          "EAS": 0.0228,
+          "SAS": 0.1472,
+          "AMR": 0.1254
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Immunogenetics of Autoimmune Thyroid Diseases",
@@ -1558,6 +1745,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2069762 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the opposite strand, so the forward-strand allele counted is C",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2922,
+          "AFR": 0.031,
+          "EAS": 0.3224,
+          "SAS": 0.5,
+          "AMR": 0.2997
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Immunogenetics of Autoimmune Thyroid Diseases",
@@ -1730,6 +1928,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2234693 GRCh38.p14 forward alleles (global frequency >= 0.001); the forward-strand allele counted is T. Aligned with the neuropsych, hormones and bone packs on 2026-11-28 so one SNP is not counted on opposite alleles",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5775,
+          "AFR": 0.4304,
+          "EAS": 0.6002,
+          "SAS": 0.5787,
+          "AMR": 0.6513
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Risk for PMDD is associated with genetic variation in ESR1",
@@ -1777,6 +1986,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs9340799 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3082,
+          "AFR": 0.2648,
+          "EAS": 0.1935,
+          "SAS": 0.3732,
+          "AMR": 0.2723
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Risk for PMDD is associated with genetic variation in ESR1",
@@ -1824,6 +2044,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1042838 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1789,
+          "AFR": 0.0061,
+          "EAS": 0.0099,
+          "SAS": 0.0665,
+          "AMR": 0.1369
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
@@ -1873,6 +2104,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4680 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5,
+          "AFR": 0.2806,
+          "EAS": 0.2798,
+          "SAS": 0.4407,
+          "AMR": 0.3775
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
@@ -1913,6 +2155,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs6265 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1968,
+          "AFR": 0.0106,
+          "EAS": 0.4881,
+          "SAS": 0.2025,
+          "AMR": 0.1527
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.",
@@ -2296,6 +2549,17 @@
       "orientation_source": "NCBI dbSNP rs1800795 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "effect_allele_strand_basis": "gene_strand_nomenclature",
       "effect_allele_strand_evidence": "IL6 lies on the forward (+) strand (Ensembl), so the published gene-strand letters in -174G>C equal the forward-strand letters",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5845,
+          "AFR": 0.9818,
+          "EAS": 0.999,
+          "SAS": 0.8609,
+          "AMR": 0.8156
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Immunogenetics of Autoimmune Thyroid Diseases",
@@ -2336,6 +2600,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800629 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1342,
+          "AFR": 0.1195,
+          "EAS": 0.0585,
+          "SAS": 0.0532,
+          "AMR": 0.0692
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Immunogenetics of Autoimmune Thyroid Diseases",
@@ -2376,6 +2651,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs713041 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4493,
+          "AFR": 0.3185,
+          "EAS": 0.4613,
+          "SAS": 0.4417,
+          "AMR": 0.3429
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genetics of Thyroid Function: Relevance for Biology and Medicine",
@@ -2416,6 +2702,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs28665122 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1342,
+          "AFR": 0.5968,
+          "EAS": 0.1032,
+          "SAS": 0.0501,
+          "AMR": 0.1873
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genetics of Thyroid Function: Relevance for Biology and Medicine",
@@ -2667,6 +2964,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs780094 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4105,
+          "AFR": 0.1316,
+          "EAS": 0.4762,
+          "SAS": 0.1984,
+          "AMR": 0.3602
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genetics of Thyroid Function: Relevance for Biology and Medicine",
@@ -2725,6 +3033,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2256,
+          "AFR": 0.118,
+          "EAS": 0.3502,
+          "SAS": 0.2464,
+          "AMR": 0.4841
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genetics of Thyroid Function: Relevance for Biology and Medicine",
@@ -2809,6 +3128,17 @@
           "verification_status": "unverified"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4245,
+          "AFR": 0.0983,
+          "EAS": 0.3383,
+          "SAS": 0.271,
+          "AMR": 0.2925
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -2904,6 +3234,17 @@
           "verification_status": "unverified"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.7157,
+          "AFR": 0.4796,
+          "EAS": 0.5327,
+          "SAS": 0.7413,
+          "AMR": 0.598
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -2991,6 +3332,17 @@
           "verification_status": "unverified"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.659,
+          "AFR": 0.739,
+          "EAS": 0.7341,
+          "SAS": 0.8988,
+          "AMR": 0.7983
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -3104,6 +3456,17 @@
           "verification_status": "unverified"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6034,
+          "AFR": 0.382,
+          "EAS": 0.3869,
+          "SAS": 0.4918,
+          "AMR": 0.6441
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

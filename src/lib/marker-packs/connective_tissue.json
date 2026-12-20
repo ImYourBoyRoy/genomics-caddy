@@ -29,6 +29,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800012 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1889,
+          "AFR": 0.0635,
+          "EAS": 0.001,
+          "SAS": 0.0971,
+          "AMR": 0.1239
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Polymorphisms in the 5' flank of COL1A1 gene and osteoporosis: meta-analysis of published studies.",
@@ -84,6 +95,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs12722 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5855,
+          "AFR": 0.1452,
+          "EAS": 0.2202,
+          "SAS": 0.4479,
+          "AMR": 0.4452
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "COL5A1 rs12722 and ligament injury meta-analysis",
@@ -138,6 +160,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800255 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2624,
+          "AFR": 0.1051,
+          "EAS": 0.2331,
+          "SAS": 0.2873,
+          "AMR": 0.2522
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genetic variants and ACL injury: systematic review",
@@ -176,6 +209,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs143383 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6282,
+          "AFR": 0.031,
+          "EAS": 0.7133,
+          "SAS": 0.41,
+          "AMR": 0.6888
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "GDF5 rs143383 and knee osteoarthritis: meta-analysis",
@@ -284,6 +328,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1815739 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4344,
+          "AFR": 0.115,
+          "EAS": 0.4435,
+          "SAS": 0.5869,
+          "AMR": 0.572
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "ACTN3 genotype and athletic performance",
@@ -321,6 +376,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs970547 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.7744,
+          "AFR": 0.6831,
+          "EAS": 0.6796,
+          "SAS": 0.6759,
+          "AMR": 0.7738
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "COL12A1 rs970547 and ACL rupture meta-analysis",
@@ -399,6 +465,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1107946 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1382,
+          "AFR": 0.3071,
+          "EAS": 0.3036,
+          "SAS": 0.2362,
+          "AMR": 0.2997
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Osteogenesis Imperfecta Overview - GeneReviews",
@@ -480,6 +557,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs13946 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.7753,
+          "AFR": 0.8502,
+          "EAS": 0.6349,
+          "SAS": 0.8098,
+          "AMR": 0.6153
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "COL5A1 rs12722 and tendon/ligament injury meta-analysis",
@@ -529,6 +617,17 @@
       "orientation_source": "NCBI dbSNP rs2104772 GRCh38.p14 forward alleles (global frequency >= 0.001); A/T is strand-ambiguous, so the allele follows Saunders 2013 and Gibbon 2018 (A reported as the risk-haplotype allele). Corrected from T on 2026-11-28",
       "effect_allele_strand_basis": "primary_source",
       "effect_allele_strand_evidence": "Letter taken from the primary tendinopathy studies (Saunders 2013; Gibbon 2018), which report A as the susceptibility allele; frequency alone cannot separate A/T here (A 0.47, T 0.53)",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4503,
+          "AFR": 0.6006,
+          "EAS": 0.4514,
+          "SAS": 0.3855,
+          "AMR": 0.4755
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Tenascin-C-Matrix Metalloproteinase-3 Phenotype and the Risk of Tendinopathy in High-Performance Athletes: A Case-Control Study",
@@ -1076,6 +1175,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800449 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.162,
+          "AFR": 0.1437,
+          "EAS": 0.1875,
+          "SAS": 0.135,
+          "AMR": 0.1599
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Clinical validity of genes for heritable thoracic aortic aneurysm and dissection",

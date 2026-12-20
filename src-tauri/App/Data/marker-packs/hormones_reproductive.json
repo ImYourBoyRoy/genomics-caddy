@@ -66,6 +66,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2234693 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5775,
+          "AFR": 0.4304,
+          "EAS": 0.6002,
+          "SAS": 0.5787,
+          "AMR": 0.6513
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -158,6 +169,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs9340799 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3082,
+          "AFR": 0.2648,
+          "EAS": 0.1935,
+          "SAS": 0.3732,
+          "AMR": 0.2723
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -242,6 +264,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4986938 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3767,
+          "AFR": 0.2542,
+          "EAS": 0.1319,
+          "SAS": 0.2812,
+          "AMR": 0.2565
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -291,6 +324,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1256049 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0358,
+          "AFR": 0.1029,
+          "EAS": 0.4028,
+          "SAS": 0.0481,
+          "AMR": 0.0346
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -340,6 +384,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1042838 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1789,
+          "AFR": 0.0061,
+          "EAS": 0.0099,
+          "SAS": 0.0665,
+          "AMR": 0.1369
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -389,6 +444,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs10895068 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0487,
+          "AFR": 0.0015,
+          "EAS": 0.0,
+          "SAS": 0.0061,
+          "AMR": 0.0173
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -464,6 +530,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4680 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5,
+          "AFR": 0.2806,
+          "EAS": 0.2798,
+          "SAS": 0.4407,
+          "AMR": 0.3775
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -513,6 +590,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs10046 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4881,
+          "AFR": 0.2118,
+          "EAS": 0.5218,
+          "SAS": 0.2873,
+          "AMR": 0.3444
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -562,6 +650,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs700519 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0288,
+          "AFR": 0.1823,
+          "EAS": 0.1706,
+          "SAS": 0.2372,
+          "AMR": 0.0389
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -611,6 +710,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs743572 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3936,
+          "AFR": 0.326,
+          "EAS": 0.5873,
+          "SAS": 0.3558,
+          "AMR": 0.4164
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -660,6 +770,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs6259 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1024,
+          "AFR": 0.0091,
+          "EAS": 0.1161,
+          "SAS": 0.0542,
+          "AMR": 0.0605
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -709,6 +830,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1799941 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2555,
+          "AFR": 0.0393,
+          "EAS": 0.001,
+          "SAS": 0.0828,
+          "AMR": 0.1499
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -758,6 +890,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs6166 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the opposite strand, so the forward-strand allele counted is C",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4493,
+          "AFR": 0.4047,
+          "EAS": 0.3224,
+          "SAS": 0.4448,
+          "AMR": 0.4222
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -807,6 +950,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs6165 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the opposite strand, so the forward-strand allele counted is C",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4513,
+          "AFR": 0.7625,
+          "EAS": 0.3403,
+          "SAS": 0.456,
+          "AMR": 0.4207
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -856,6 +1010,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2293275 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the opposite strand, so the forward-strand allele counted is C",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6402,
+          "AFR": 0.2352,
+          "EAS": 0.9276,
+          "SAS": 0.6217,
+          "AMR": 0.6657
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -909,6 +1074,17 @@
       "orientation_source": "NCBI dbSNP rs523349 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Leu, alternative Val; matches the named amino-acid change",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2793,
+          "AFR": 0.2307,
+          "EAS": 0.5208,
+          "SAS": 0.407,
+          "AMR": 0.3357
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -976,6 +1152,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs9282858 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0318,
+          "AFR": 0.0015,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0159
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1083,6 +1270,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4646903 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1074,
+          "AFR": 0.2345,
+          "EAS": 0.4296,
+          "SAS": 0.3395,
+          "AMR": 0.4107
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1183,6 +1381,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800440 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1958,
+          "AFR": 0.0068,
+          "EAS": 0.005,
+          "SAS": 0.2014,
+          "AMR": 0.1311
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1232,6 +1441,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1048943 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the opposite strand, so the forward-strand allele counted is C",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0348,
+          "AFR": 0.0068,
+          "EAS": 0.252,
+          "SAS": 0.1268,
+          "AMR": 0.3545
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1285,6 +1505,17 @@
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: UGT1A1 and Atazanavir (PMID 26417955, 2015). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2982,
+          "AFR": 0.4932,
+          "EAS": 0.13,
+          "SAS": 0.4366,
+          "AMR": 0.379
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1337,6 +1568,17 @@
       "clinical_actionability": {
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: UGT1A1 and Atazanavir (PMID 26417955, 2015). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.007,
+          "AFR": 0.0008,
+          "EAS": 0.1379,
+          "SAS": 0.0174,
+          "AMR": 0.0115
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {
@@ -1429,6 +1671,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs6258 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.007,
+          "AFR": 0.0,
+          "EAS": 0.0,
+          "SAS": 0.001,
+          "AMR": 0.0
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1500,6 +1753,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2883,
+          "AFR": 0.0272,
+          "EAS": 0.4226,
+          "SAS": 0.4264,
+          "AMR": 0.1931
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1557,6 +1821,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1799971 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.162,
+          "AFR": 0.0091,
+          "EAS": 0.3929,
+          "SAS": 0.4182,
+          "AMR": 0.2003
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1606,6 +1881,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs324420 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2107,
+          "AFR": 0.3676,
+          "EAS": 0.1756,
+          "SAS": 0.1953,
+          "AMR": 0.3516
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1655,6 +1941,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs6265 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1968,
+          "AFR": 0.0106,
+          "EAS": 0.4881,
+          "SAS": 0.2025,
+          "AMR": 0.1527
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -1704,6 +2001,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1360780 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3062,
+          "AFR": 0.4213,
+          "EAS": 0.246,
+          "SAS": 0.3333,
+          "AMR": 0.2882
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -2175,6 +2483,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs184700 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3588,
+          "AFR": 0.5567,
+          "EAS": 0.2589,
+          "SAS": 0.4765,
+          "AMR": 0.5202
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Multi-ancestry genome-wide association and integrated multi-omics analyses of endometriosis and its clinical manifestations",
@@ -2215,6 +2534,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs7521902 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2058,
+          "AFR": 0.1165,
+          "EAS": 0.5099,
+          "SAS": 0.3446,
+          "AMR": 0.245
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -2257,6 +2587,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs12700667 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.7227,
+          "AFR": 0.3835,
+          "EAS": 0.1845,
+          "SAS": 0.4591,
+          "AMR": 0.6441
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide association meta-analysis identifies new endometriosis risk loci",
@@ -2299,6 +2640,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs13394619 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4722,
+          "AFR": 0.084,
+          "EAS": 0.5119,
+          "SAS": 0.5317,
+          "AMR": 0.4107
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide association meta-analysis identifies new endometriosis risk loci",
@@ -2341,6 +2693,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4141819 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3072,
+          "AFR": 0.2799,
+          "EAS": 0.1171,
+          "SAS": 0.182,
+          "AMR": 0.2061
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide association meta-analysis identifies new endometriosis risk loci",
@@ -2383,6 +2746,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs7739264 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5298,
+          "AFR": 0.9009,
+          "EAS": 0.746,
+          "SAS": 0.5818,
+          "AMR": 0.4179
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide association meta-analysis identifies new endometriosis risk loci",
@@ -2425,6 +2799,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1537377 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3797,
+          "AFR": 0.6188,
+          "EAS": 0.3175,
+          "SAS": 0.589,
+          "AMR": 0.464
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide association meta-analysis identifies new endometriosis risk loci",
@@ -2467,6 +2852,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs10859871 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3062,
+          "AFR": 0.5802,
+          "EAS": 0.25,
+          "SAS": 0.3978,
+          "AMR": 0.3429
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide association meta-analysis identifies new endometriosis risk loci",
@@ -2508,6 +2904,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs6269 GRCh38.p14 forward alleles (global frequency >= 0.001); the forward-strand allele counted is G. Aligned with the neuropsych and pain packs on 2026-11-28 so one SNP is not counted on opposite alleles",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4125,
+          "AFR": 0.3714,
+          "EAS": 0.3423,
+          "SAS": 0.3252,
+          "AMR": 0.3141
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -2548,6 +2955,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4633 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.499,
+          "AFR": 0.2935,
+          "EAS": 0.2698,
+          "SAS": 0.4448,
+          "AMR": 0.3804
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -2919,6 +3337,17 @@
       "allele_orientation_verified": true,
       "orientation_source": "2019 GWAS Table 2 EFF/OTH alleles cross-checked against Ensembl GRCh37 forward-strand mapping",
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.7584,
+          "AFR": 0.2118,
+          "EAS": 0.7034,
+          "SAS": 0.7403,
+          "AMR": 0.7118
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "A Trans-Ethnic Genome-Wide Association Study of Uterine Fibroids (Table 2)",
@@ -2972,6 +3401,17 @@
       "allele_orientation_verified": true,
       "orientation_source": "2019 GWAS Table 2 EFF/OTH alleles cross-checked against Ensembl GRCh37 forward-strand mapping",
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5994,
+          "AFR": 0.7708,
+          "EAS": 0.2817,
+          "SAS": 0.6053,
+          "AMR": 0.4654
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "A Trans-Ethnic Genome-Wide Association Study of Uterine Fibroids (Table 2)",
@@ -3025,6 +3465,17 @@
       "allele_orientation_verified": true,
       "orientation_source": "2019 GWAS Table 2 EFF/OTH alleles cross-checked against Ensembl GRCh37 forward-strand mapping",
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.8439,
+          "AFR": 0.4554,
+          "EAS": 0.8224,
+          "SAS": 0.8139,
+          "AMR": 0.7983
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "A Trans-Ethnic Genome-Wide Association Study of Uterine Fibroids (Table 2)",
@@ -3078,6 +3529,17 @@
       "allele_orientation_verified": true,
       "orientation_source": "2019 GWAS Table 2 EFF/OTH alleles cross-checked against Ensembl GRCh37 forward-strand mapping",
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1173,
+          "AFR": 0.4191,
+          "EAS": 0.1587,
+          "SAS": 0.1442,
+          "AMR": 0.134
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "A Trans-Ethnic Genome-Wide Association Study of Uterine Fibroids (Table 2)",
@@ -3131,6 +3593,17 @@
       "allele_orientation_verified": true,
       "orientation_source": "2019 GWAS Table 2 EFF/OTH alleles cross-checked against Ensembl GRCh37 forward-strand mapping",
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1441,
+          "AFR": 0.4032,
+          "EAS": 0.0615,
+          "SAS": 0.2106,
+          "AMR": 0.1009
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "A Trans-Ethnic Genome-Wide Association Study of Uterine Fibroids (Table 2)",
@@ -3360,6 +3833,17 @@
       "impact": "Preeclampsia/gestational-hypertension GWAS context; small population effect",
       "interpretation": "The T allele was the lead allele at the FLT1 locus in a large maternal GWAS of preeclampsia/eclampsia; the locus also showed a strong fetal association in prior pregnancy GWAS. This single lead SNP is not a clinical preeclampsia test and does not capture the full maternal, placental, fetal, or clinical risk picture.",
       "raw_dna_limitation": "The published study derived multi-variant scores, not a single-SNP clinical screen. Clinical history, blood pressure, urine/lab findings, gestational age, and obstetric assessment are more actionable; common-array data do not establish placental sFLT1 levels or pregnancy status.",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5388,
+          "AFR": 0.6157,
+          "EAS": 0.5308,
+          "SAS": 0.455,
+          "AMR": 0.4035
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Polygenic prediction of preeclampsia and gestational hypertension",
@@ -3412,6 +3896,17 @@
       "impact": "Preeclampsia and gestational-hypertension GWAS context; not a clinical risk result",
       "interpretation": "The T allele at rs16998073 was associated with modestly higher odds in the published maternal GWAS of preeclampsia/eclampsia and gestational hypertension. A lead-variant association does not predict whether an individual will develop either condition, and it must not be interpreted as a standalone marker or treatment trigger.",
       "raw_dna_limitation": "The reported odds ratios are small population effects from a multi-locus study, primarily European-ancestry data. This pack does not calculate a validated PRS, incorporate clinical risk factors, or assess pregnancy-specific blood pressure.",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2684,
+          "AFR": 0.0817,
+          "EAS": 0.3601,
+          "SAS": 0.2434,
+          "AMR": 0.2666
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Polygenic prediction of preeclampsia and gestational hypertension",
@@ -3631,6 +4126,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1171617 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 32042192, 34321204): T is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.7565,
+          "AFR": 0.7655,
+          "EAS": 0.999,
+          "SAS": 0.864,
+          "AMR": 0.8473
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Using human genetics to understand the disease impacts of testosterone in men and women.",
@@ -3684,6 +4190,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs590097 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 32042192, 34321204): G is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6213,
+          "AFR": 0.9304,
+          "EAS": 0.8581,
+          "SAS": 0.4969,
+          "AMR": 0.4971
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Using human genetics to understand the disease impacts of testosterone in men and women.",
@@ -3737,6 +4254,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs784420 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 32042192, 40229599): G is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2863,
+          "AFR": 0.0121,
+          "EAS": 0.0079,
+          "SAS": 0.2147,
+          "AMR": 0.3977
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Using human genetics to understand the disease impacts of testosterone in men and women.",
@@ -3843,6 +4371,17 @@
           "verification_status": "unverified"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1421,
+          "AFR": 0.0076,
+          "EAS": 0.4931,
+          "SAS": 0.2106,
+          "AMR": 0.2824
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -3951,6 +4490,17 @@
           "verification_status": "unverified"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.675,
+          "AFR": 0.5408,
+          "EAS": 0.5823,
+          "SAS": 0.817,
+          "AMR": 0.6499
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -4043,6 +4593,17 @@
           "verification_status": "unverified"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6282,
+          "AFR": 0.7504,
+          "EAS": 0.4425,
+          "SAS": 0.4254,
+          "AMR": 0.6254
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -4161,6 +4722,17 @@
           "verification_status": "unverified"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3469,
+          "AFR": 0.5915,
+          "EAS": 0.3056,
+          "SAS": 0.3037,
+          "AMR": 0.2795
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",
@@ -4283,6 +4855,17 @@
           "verification_status": "unverified"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.8887,
+          "AFR": 0.8011,
+          "EAS": 0.7937,
+          "SAS": 0.9264,
+          "AMR": 0.8732
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NHGRI-EBI GWAS Catalog",

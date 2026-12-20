@@ -908,7 +908,10 @@ mod tests {
         assert!(existing > 0);
         // A folder that does not exist yet is answered by its nearest parent.
         let future = dir.join("not").join("created").join("yet");
-        assert_eq!(available_bytes(&future).expect("future folder"), existing);
+        // Two reads a moment apart can differ by whatever else writes to the disk (parallel tests, the OS), so the
+        // check is "the same volume answered", not "the same byte count".
+        let future_free = available_bytes(&future).expect("future folder");
+        assert!(future_free.abs_diff(existing) < 256 * MB, "{existing} vs {future_free}");
         assert!(same_volume(&dir, &future));
         std::fs::remove_dir_all(&dir).expect("remove fixture");
     }

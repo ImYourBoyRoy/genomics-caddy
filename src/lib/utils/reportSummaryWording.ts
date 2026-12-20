@@ -410,6 +410,23 @@ export function withoutVagueTail(text: string): string {
   return text.replace(VAGUE_TAIL, '').trim();
 }
 
+/**
+ * Some plain titles carry the catalog's RNA-gene name in brackets ("Lupus (SLE) locus (MIR3142HG)", "TSH level locus
+ * (LINC01229, MAFTRR)"). Drop the noise symbols from any bracket; a bracket with nothing real left goes entirely, a real
+ * symbol beside the noise stays. Display only.
+ */
+export function withoutNoiseBrackets(text: string): string {
+  return text
+    .replace(/\s*\(([^()]*)\)/g, (whole, inner: string) => {
+      const parts = inner.split(/\s*[,;/]\s*/).map((part) => part.trim()).filter(Boolean);
+      if (parts.length === 0 || !parts.some((part) => ALWAYS_NOISE_SYMBOL.test(part.toUpperCase()))) return whole;
+      const kept = parts.filter((part) => !ALWAYS_NOISE_SYMBOL.test(part.toUpperCase()));
+      return kept.length > 0 ? ` (${kept.join(', ')})` : '';
+    })
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
 function capHeadline(text: string): string {
   const max = SUMMARY_LIMITS.maxHeadlineChars;
   if (text.length <= max) return text;
@@ -444,7 +461,7 @@ export function buildHeadline(finding: TopFinding, kindHeadline: string): string
 
   const geneFirst = geneFirstParts(text, finding.gene);
   if (geneFirst) text = sentenceCase(geneFirst.claim);
-  text = withoutVagueTail(plainLocusWords(plainTerms(text)));
+  text = withoutNoiseBrackets(withoutVagueTail(plainLocusWords(plainTerms(text))));
   if (!text || lacksSubject(text)) text = kindHeadline;
   if (gene && gene !== GENE_POOR_REGION_LABEL && !text.toUpperCase().includes(gene.split('/')[0]) && text.length + gene.length + 3 <= SUMMARY_LIMITS.maxHeadlineChars) {
     text = `${text} (${gene})`;

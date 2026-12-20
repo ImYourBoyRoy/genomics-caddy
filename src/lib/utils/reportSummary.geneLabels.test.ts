@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   displayGenes,
+  withoutNoiseBrackets,
   KNOWN_PSEUDOGENE_SYMBOLS,
   REAL_GENES_LIKE_PSEUDOGENES,
 } from './reportSummaryWording';
@@ -44,5 +45,20 @@ describe('gene labels: real genes that end like pseudogenes', () => {
 
   it('never lists a gene as both real and pseudogene', () => {
     for (const symbol of REAL_GENES_LIKE_PSEUDOGENES) expect(KNOWN_PSEUDOGENE_SYMBOLS.has(symbol)).toBe(false);
+  });
+});
+
+describe('plain titles that carry an RNA-gene name in brackets', () => {
+  it('drops a bracket that holds only noise symbols', () => {
+    expect(withoutNoiseBrackets('Lupus (SLE) locus (MIR3142HG)')).toBe('Lupus (SLE) locus');
+    expect(withoutNoiseBrackets('Age-at-first-period locus (LINC01505)')).toBe('Age-at-first-period locus');
+    expect(withoutNoiseBrackets('ADHD and externalizing locus (MIR9-2HG)')).toBe('ADHD and externalizing locus');
+    expect(withoutNoiseBrackets('Testosterone level locus (MIR4435-2HG)')).toBe('Testosterone level locus');
+  });
+
+  it('keeps a real symbol that sits beside the noise, and leaves other brackets alone', () => {
+    expect(withoutNoiseBrackets('TSH level locus (LINC01229, MAFTRR)')).toBe('TSH level locus (MAFTRR)');
+    expect(withoutNoiseBrackets('Higher heart rate risk in studies (KCNN3)')).toBe('Higher heart rate risk in studies (KCNN3)');
+    expect(withoutNoiseBrackets('Lupus (SLE) locus')).toBe('Lupus (SLE) locus');
   });
 });

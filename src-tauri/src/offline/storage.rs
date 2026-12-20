@@ -39,7 +39,7 @@ fn platform_available_bytes(path: &Path) -> Result<u64, String> {
     // SAFETY: `statvfs` only writes into the zeroed struct we pass and reads the
     // NUL-terminated path, which stays alive for the call.
     let mut stat: libc::statvfs = unsafe { std::mem::zeroed() };
-    let status = unsafe { libc::statvfs(c_path.as_ptr(), &mut stat) };
+    let status = unsafe { libc::statvfs(c_path.as_ptr(), &raw mut stat) };
     if status != 0 {
         return Err(format!(
             "Could not read the free space: {}",

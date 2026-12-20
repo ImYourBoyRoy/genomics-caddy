@@ -390,7 +390,7 @@ pub fn inventory_row_count(
             if catalog_table_for(asset_id).is_some()
                 && (!sidecar_present
                     || (shares_catalog_table(asset_id)
-                        && !registry.is_some_and(|r| r.indexed_at.is_some())))
+                        && registry.is_none_or(|r| r.indexed_at.is_none())))
             {
                 return 0;
             }

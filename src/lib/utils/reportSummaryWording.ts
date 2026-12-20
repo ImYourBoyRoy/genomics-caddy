@@ -63,22 +63,65 @@ export function plainTerms(text: string): string {
 /** A gene pair written with a slash, such as CDKN2A/B. cleanGeneSymbols splits it and drops the "B". */
 const SLASH_GENE = /^[A-Z][A-Z0-9-]{1,11}\/[A-Z0-9]{1,6}$/;
 
-/** Words a pack puts next to a gene ("WDR36 region") that are not gene symbols. */
-const GENE_LABEL_WORDS: ReadonlySet<string> = new Set(['REGION', 'LOCUS', 'LOCI', 'GENE', 'GENES', 'VARIANT', 'AREA', 'NEAR', 'PANEL']);
+/** Words a pack puts next to a gene ("WDR36 region", "Catalog: LINC01620") that are not gene symbols. */
+const GENE_LABEL_WORDS: ReadonlySet<string> = new Set(['REGION', 'LOCUS', 'LOCI', 'GENE', 'GENES', 'VARIANT', 'AREA', 'NEAR', 'PANEL', 'CATALOG']);
 
-/** Gene symbols for display, sorted and unique, keeping a slash pair such as CDKN2A/B whole. A label word such as "region" is never a gene. */
+/** RNA-gene and unnamed-locus noise that GWAS Catalog labels add beside the real gene: LINC01620, LOC105375949, RN7SKP15, RN7SL198P. */
+const ALWAYS_NOISE_SYMBOL = /^(?:LINC\d+|LOC\d+|RN7S[KL]\w*)$/;
+/**
+ * A pseudogene symbol (parent gene plus P and digits: ALDH7A1P4, RPL23AP12, PPIAP34). Real genes end the same way
+ * (GSTP1, FKBP5, SYNGAP1), so it is applied only inside a compound catalog label ("A - B", "(... region)"), where a
+ * lone symbol such as FKBP5 is never read as noise.
+ */
+const PSEUDOGENE_SYMBOL = /^[A-Z][A-Z0-9]{2,}P\d{1,3}$/;
+/** A chromosome band written in a label ("10q21", "16q24.1", "Xq12"). */
+const BAND_IN_LABEL = /(?<![A-Za-z0-9_])(?:\d{1,2}|X|Y)[pq]\d{1,2}(?:\.\d+)?(?![A-Za-z0-9_])/i;
+
+function isNoiseSymbol(symbol: string, compound: boolean): boolean {
+  const base = symbol.split('/')[0];
+  return ALWAYS_NOISE_SYMBOL.test(base) || (compound && PSEUDOGENE_SYMBOL.test(base));
+}
+
+/** The symbols one pack gene label names, before noise is removed. */
+function symbolsOfLabel(label: string, compound: boolean): string[] {
+  const symbols: string[] = [];
+  for (const piece of label.split(/[\s,;|]+/)) {
+    const token = piece.replace(/[()[\]{}<>"'.:]/g, '').toUpperCase();
+    if (GENE_LABEL_WORDS.has(token)) continue;
+    // CDKN2A/B stays whole, but a slash pair that holds noise (PPIAP34/ZBTB40) is split so the noise can go.
+    if (SLASH_GENE.test(token) && !GENOTYPE_LIKE_PATTERN.test(token) && !token.split('/').some((part) => isNoiseSymbol(part, compound))) {
+      symbols.push(token);
+      continue;
+    }
+    symbols.push(...cleanGeneSymbols([piece]).filter((symbol) => !GENE_LABEL_WORDS.has(symbol)));
+  }
+  return symbols;
+}
+
+/**
+ * What to show for one pack gene label. Real gene symbols only: "HNF4A region (Catalog: LINC01620)" is HNF4A,
+ * "RN7SKP15 - PTHLH" is PTHLH, "1p36 (ZBTB40 region; Catalog: PPIAP34/ZBTB40)" is ZBTB40. When no real symbol is
+ * left ("10q21 (LINC02929/ALDH7A1P4 region)") the label's own region is named in plain words ("10q21 region");
+ * a label with no region keeps its symbols rather than inventing one. "Catalog" is never a gene.
+ */
+function displayGenesOfLabel(label: string): string[] {
+  const compound = /\s-\s|[()]/.test(label);
+  const all = symbolsOfLabel(label, compound);
+  const real = all.filter((symbol) => !isNoiseSymbol(symbol, compound));
+  if (real.length > 0) return real;
+  const band = label.match(BAND_IN_LABEL)?.[0];
+  return band ? [`${band.replace(/[pq]/i, (letter) => letter.toLowerCase())} region`] : all;
+}
+
+/**
+ * Gene symbols for display, sorted and unique, keeping a slash pair such as CDKN2A/B whole. A label word such as
+ * "region" or "Catalog" is never a gene, and catalog-region artefacts (LINC*, LOC*, RN7SK*, pseudogenes) are dropped
+ * when a real symbol is in the same label. Display only: grouping keys use cleanGeneSymbols, not this.
+ */
 export function displayGenes(values: Iterable<string | undefined | null>): string[] {
   const genes = new Set<string>();
   for (const value of values) {
-    for (const piece of String(value ?? '').split(/[\s,;|]+/)) {
-      const token = piece.replace(/[()[\]{}<>"'.:]/g, '').toUpperCase();
-      if (GENE_LABEL_WORDS.has(token)) continue;
-      if (SLASH_GENE.test(token) && !GENOTYPE_LIKE_PATTERN.test(token)) {
-        genes.add(token);
-        continue;
-      }
-      for (const gene of cleanGeneSymbols([piece])) genes.add(gene);
-    }
+    for (const gene of displayGenesOfLabel(String(value ?? ''))) genes.add(gene);
   }
   return [...genes].sort(compareText);
 }
@@ -176,12 +219,23 @@ function startsWithGene(left: string, gene: string | undefined | null): boolean 
   return Boolean(first) && left.toUpperCase().startsWith(first);
 }
 
-/** "SLC30A8 C — higher diabetes odds in studies": the gene-first left part and the claim after it. */
+/**
+ * "SLC30A8 C — higher diabetes odds in studies": the gene-first left part and the claim after it. A title may lead
+ * with the whole pack gene label ("RN7SKP15 - PTHLH C — higher odds of type 2 diabetes in studies"), so that label,
+ * with at most one short variant word after it, counts as the gene-first part too.
+ */
 function geneFirstParts(title: string, gene: string | undefined | null): { claim: string } | null {
+  const usable = (claim: string): { claim: string } | null =>
+    claim.length <= 80 && !TRUNCATED.test(claim) && CLAIM_SHAPE.test(claim) && !lacksSubject(claim) ? { claim } : null;
+  const label = cleanText(gene);
+  if (label && title.slice(0, label.length).toUpperCase() === label.toUpperCase()) {
+    const labelled = title.slice(label.length).match(/^(?:\s+[^\s—-]{1,12})?\s+[—-]\s+(.+)$/);
+    const found = labelled ? usable(labelled[1].trim()) : null;
+    if (found) return found;
+  }
   const match = title.match(/^(.{1,24}?)\s+[—-]\s+(.+)$/);
   if (!match || match[1].split(/\s+/).length > 3 || !startsWithGene(match[1], gene)) return null;
-  const claim = match[2].trim();
-  return claim.length <= 80 && !TRUNCATED.test(claim) && CLAIM_SHAPE.test(claim) && !lacksSubject(claim) ? { claim } : null;
+  return usable(match[2].trim());
 }
 
 export interface TitleSubject {

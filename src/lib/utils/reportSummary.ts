@@ -45,7 +45,7 @@ import type {
   SummaryLens,
 } from './reportSummary.types';
 import { buildSummaryNarrative } from './reportSummaryNarrative';
-import { areaNextStepOf, buildHeadline, cleanText, compareText, directionSentence, displayGenes } from './reportSummaryWording';
+import { areaNextStepOf, buildHeadline, cleanText, compareText, directionSentence, displayGenes, vagueSubjectOf } from './reportSummaryWording';
 import { burdenOrder, cardQualifiesAsRanked, isAncestryGroup, isCommonInGroup } from './reportSummarySelection';
 import {
   AREA_BY_TOPIC,
@@ -80,6 +80,7 @@ import {
   SIGNAL_SIZE_RANK,
   SUMMARY_DISCLAIMER,
   SUMMARY_LIMITS,
+  VAGUE_SUBJECT_ORDER,
   medicineAppliesWhen,
   medicineWhatToDo,
   signalSizeOfSeverity,
@@ -343,6 +344,8 @@ interface Candidate {
   eligible: boolean;
   /** Ordering number for personal-risk cards (excess copies x ln OR), or null. Compared only, never shown. */
   burden: number | null;
+  /** Names only a body area and says the direction depends on the exact result (VAGUE_SUBJECT_ORDER); ordered after specific cards of the same size. */
+  vague: boolean;
 }
 
 /** The pack severity class as a size, except a clinically flagged, curator-large row at its table copy count (rules file). */
@@ -365,9 +368,15 @@ function compareBurden(left: Candidate, right: Candidate): number {
   return right.burden - left.burden;
 }
 
-/** Everything but the signal size: burden order (personal risks of one size), evidence, then marker count, then id. */
+/** A card that names only a body area and says its direction depends on the exact result comes after one that names a condition or claim. */
+function compareVagueness(left: Candidate, right: Candidate): number {
+  return Number(left.vague) - Number(right.vague);
+}
+
+/** Everything but the signal size: vagueness, burden order (personal risks of one size), evidence, then marker count, then id. */
 function compareWithoutSize(left: Candidate, right: Candidate): number {
-  return compareBurden(left, right)
+  return compareVagueness(left, right)
+    || compareBurden(left, right)
     || CONFIDENCE_RANK[right.confidence] - CONFIDENCE_RANK[left.confidence]
     || right.markerCount - left.markerCount
     || compareText(left.id, right.id);
@@ -450,6 +459,7 @@ function candidateFrom(key: string, kind: SummaryConcernKind, findings: TopFindi
     medicine: kind === 'medicine' ? medicineTopicFor(lead) : undefined,
     eligible: cardQualifiesAsRanked(cardSelectionMarkers(ordered), ancestry, isExemptFromSelectionGates(kind, ordered)),
     burden: kind === 'personal-risk' ? burdenOrder(cardSelectionMarkers(ordered), ancestry) : null,
+    vague: VAGUE_SUBJECT_ORDER.kinds.includes(kind) && vagueSubjectOf(lead) !== null,
   };
 }
 
@@ -612,6 +622,9 @@ function rankingReason(candidate: Candidate, relaxed: boolean, pool: readonly Ca
   }
   if (candidate.needsConfirming) reason += ' The pack flags it as needing confirmation, so the card says so.';
   if (candidate.burden !== null) reason += ' Among results of the same size, results further above typical come first. This only sets the order; it is not a risk estimate.';
+  if (candidate.vague && pool.some((other) => other !== candidate && other.kind === candidate.kind && other.size === candidate.size && !other.vague)) {
+    reason += ' It names only a body area and says which way it points depends on your exact result, so it is listed after results of the same size that name a condition.';
+  }
   reason += sizeSentence(candidate, sizeDecision(candidate, pool));
   return relaxed ? `${reason} Kept past the two-per-area limit because nothing comparable was left.` : reason;
 }

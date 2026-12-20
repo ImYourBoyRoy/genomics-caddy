@@ -66,8 +66,12 @@ const SLASH_GENE = /^[A-Z][A-Z0-9-]{1,11}\/[A-Z0-9]{1,6}$/;
 /** Words a pack puts next to a gene ("WDR36 region", "Catalog: LINC01620") that are not gene symbols. */
 const GENE_LABEL_WORDS: ReadonlySet<string> = new Set(['REGION', 'LOCUS', 'LOCI', 'GENE', 'GENES', 'VARIANT', 'AREA', 'NEAR', 'PANEL', 'CATALOG']);
 
-/** RNA-gene and unnamed-locus noise that GWAS Catalog labels add beside the real gene: LINC01620, LOC105375949, RN7SKP15, RN7SL198P. */
-const ALWAYS_NOISE_SYMBOL = /^(?:LINC\d+|LOC\d+|RN7S[KL]\w*)$/;
+/**
+ * RNA-gene and unnamed-locus noise that GWAS Catalog labels add beside the real gene: LINC01620, LOC105375949, RN7SKP15,
+ * RN7SL198P, and microRNA genes or their host genes (MIR3142HG, MIR146A, MIR17HG, MIR4435-2HG). A real gene beside
+ * one is kept; a label with nothing else gets the plain fallback.
+ */
+const ALWAYS_NOISE_SYMBOL = /^(?:LINC\d+|LOC\d+|RN7S[KL]\w*|MIR\d+[A-Z]{0,2}(?:-\d+[A-Z]{0,2})?)$/;
 /**
  * A pseudogene symbol (parent gene plus P and digits: ALDH7A1P4, RPL23AP12, PPIAP34). Real genes end the same way
  * (GSTP1, FKBP5, SYNGAP1), so it is applied only inside a compound catalog label ("A - B", "(... region)"), where a
@@ -328,17 +332,30 @@ export function directionSentence(finding: TopFinding): string {
   const plainCondition = condition && !(GENE_LED_CONDITION.test(condition) && subject.claim) ? condition : null;
   if (plainCondition && direction) return `Studies link this to ${direction} odds of ${plainCondition}. ${WHY_TAIL}`;
   if (subject.claim) return `Studies link this to ${claimWithoutStudies(subject.claim)}. ${WHY_TAIL}`;
+  const vague = vagueSubjectOf(finding);
+  if (vague) return `Studies link this to ${vague}, but which way it points depends on your exact result. ${WHY_TAIL}`;
   if (direction && outcomeDirection(finding)) {
-    if (subject.topic && subject.unclear) {
-      return `Studies link this to ${plainTerms(lowerStart(subject.topic))}, but which way it points depends on your exact result. ${WHY_TAIL}`;
-    }
     if (subject.topic) return `Studies link this to a ${direction} tendency for ${plainTerms(lowerStart(subject.topic))}. ${WHY_TAIL}`;
     const area = areaNameOf(finding);
-    if (area && subject.unclear) return `Studies link this to ${area}, but which way it points depends on your exact result. ${WHY_TAIL}`;
     if (area) return `Studies link this to a ${direction} tendency related to ${area}. ${WHY_TAIL}`;
   }
   const generic = plainDirectionSentence(finding.direction_label ?? '', condition) ?? '';
   return generic.replace(JARGON_CONDITION, 'a health condition');
+}
+
+/**
+ * The topic or body area a card is about when that is ALL it says: no named condition, no claim in its title, a
+ * stated outcome direction, and a title that itself says the direction depends on the exact result ("Studies link
+ * this to heart and blood vessels, but which way it points depends on your exact result"). Null for a card that
+ * names a condition or a specific claim. directionSentence reads this same value, so the ordering rule and the card
+ * wording can never disagree about which cards are vague.
+ */
+export function vagueSubjectOf(finding: TopFinding): string | null {
+  if (plainConditionName(finding.condition_labels)) return null;
+  const subject = titleSubject(finding);
+  if (subject.claim || !subject.unclear || !outcomeDirection(finding)) return null;
+  if (subject.topic) return plainTerms(lowerStart(subject.topic));
+  return areaNameOf(finding) || null;
 }
 
 // ---------------------------------------------------------------------------

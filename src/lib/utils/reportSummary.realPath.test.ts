@@ -8,6 +8,7 @@ import allergy from '../marker-packs/allergy_atopy_mast_cell.json';
 import { deriveActionablePlan } from './actionabilityEngine';
 import { buildReportSummary, findingCopyResolverForReport, summaryInputFromPlan } from './reportSummary';
 import type { EvaluatedMarker, GeneratedReport, EvaluatedSection } from '../types/genomics';
+import { LAYPERSON_MAP } from './layperson';
 
 /**
  * The REAL path: public marker metadata from the shipped packs (no person's data), run through the real
@@ -59,6 +60,10 @@ function reportOf(sections: EvaluatedSection[]): GeneratedReport {
 function summaryOf(report: GeneratedReport) {
   const plan = deriveActionablePlan(report);
   return { plan, summary: buildReportSummary(summaryInputFromPlan(plan, findingCopyResolverForReport(report))) };
+}
+
+function laypersonCopyFor(rsid: string) {
+  return LAYPERSON_MAP[rsid];
 }
 
 const METABOLIC = 'Metabolic Health & T2D';
@@ -206,14 +211,35 @@ describe('buildReportSummary: real flagged markers are shown or hidden by what t
 });
 
 describe('buildReportSummary: real heart and allergy loci read plainly', () => {
-  it('keeps the heart locus subject as the headline and the direction caveat in why', () => {
+  it('names atrial fibrillation for the KCNN3 locus, not a vague heart group (its own row states the outcome)', () => {
+    // The shipped row says "higher atrial-fibrillation odds in population studies". A catch-all "heart and blood
+    // vessels" translation group once overrode that and the card read "which way it points depends on your exact result".
     const { summary } = summaryOf(reportOf([section(CARDIO, 'cardiovascular', cardiovascular as Pack, [KCNN3])]));
     expect(summary.concerns).toHaveLength(1);
     const card = summary.concerns[0];
-    expect(card.headline).toBe('Heart and blood vessels (KCNN3)');
-    expect(card.headline).not.toMatch(/direction|depends/i);
-    expect(card.why).toBe('Studies link this to heart and blood vessels, but which way it points depends on your exact result. It shifts the odds; it does not decide the outcome.');
-    expect(card.what_to_do).not.toMatch(/compare this/i);
+    expect(card.headline).toBe('Higher atrial fibrillation odds in studies (KCNN3)');
+    expect(card.headline).not.toMatch(/heart and blood vessels|direction|depends/i);
+    expect(card.why).toBe('Studies link this to higher atrial fibrillation odds. It shifts the odds; it does not decide the outcome.');
+    expect(card.why).not.toMatch(/which way it points/i);
+    expect(card.what_to_do).not.toMatch(/cholesterol|compare this/i);
+    expect(card.what_to_do).toMatch(/heart rhythm/i);
+  });
+
+  it('names the condition or outcome on every cardiovascular row whose own text states one, and keeps the vague group for the rest', () => {
+    const named: [string, RegExp][] = [
+      ['rs13376333', /atrial fibrillation/i], ['rs2106261', /atrial fibrillation/i], ['rs2200733', /atrial fibrillation/i],
+      ['rs9818870', /coronary artery disease/i], ['rs501120', /coronary artery disease/i], ['rs2107595', /stroke/i],
+      ['rs10494366', /QT interval/i], ['rs1799889', /PAI-1/], ['rs12916', /LDL cholesterol/i],
+    ];
+    for (const [rsid, subject] of named) {
+      const title = laypersonCopyFor(rsid)?.plainTitle ?? '';
+      expect(title, rsid).toMatch(subject);
+      expect(title, rsid).not.toMatch(/heart and blood vessels|not a personal heart risk/i);
+    }
+    // Rows whose own text states no direction or outcome stay in the catch-all group.
+    for (const rsid of ['rs9349379', 'rs579459', 'rs11191548', 'rs13333226', 'rs699', 'rs6795970']) {
+      expect(laypersonCopyFor(rsid)?.isGroup, rsid).toBe(true);
+    }
   });
 
   it('describes the allergy loci in plain words, never with the pack section label or a "locus" place name', () => {

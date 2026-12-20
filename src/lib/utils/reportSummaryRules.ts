@@ -55,6 +55,8 @@ THE RANKING POLICY, in plain words (RANKING_RULES_PLAIN repeats it for tests and
    marker lends it no marker count or lead; a concern none of whose findings pass goes to "more results" (it is
    still counted and stays in the full report). A clinically flagged, confirm-first, curator-`large` or high-risk card is never gated.
    A marker with no frequency or no comparable curated odds ratio is "unknown" and is never gated by it.
+   Rule 10b: inside one kind and one size, a card that names only a body area and says which way it points
+   depends on the exact result (VAGUE_SUBJECT_ORDER) comes after the cards that name a condition or claim.
    The order is ONLY an order: no number from it (and none from allele counts times an odds ratio) is ever shown,
    and it is not a risk estimate or a score.
 
@@ -197,6 +199,17 @@ export const SELECTION_RULES = {
   minPerAlleleOddsRatio: 1.2,
   commonAlleleFrequency: 0.5,
   gatedKinds: ['personal-risk', 'habit'] as readonly SummaryConcernKind[],
+} as const;
+
+/**
+ * A card whose headline is only a body-area group label ("Heart and blood vessels", no named condition) and whose
+ * own wording says which way it points depends on the exact result comes AFTER a card of the same kind and the same
+ * size that names a condition or a specific claim. It is never hidden, gated or resized: this is an order only.
+ * `kinds` are the card kinds it applies to; clinical, confirm-first and medicine cards are never reordered by it.
+ */
+export const VAGUE_SUBJECT_ORDER = {
+  kinds: ['personal-risk', 'habit'] as readonly SummaryConcernKind[],
+  plain: 'A personal-risk or habit card that names only a body area ("heart and blood vessels") and says which way it points depends on the exact result is listed after cards of the same size that name a condition. It is never hidden.',
 } as const;
 
 /** Added once to a card's `why` when its lead marker is common in the person's group. Never a probability. */

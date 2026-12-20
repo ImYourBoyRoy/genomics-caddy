@@ -22,8 +22,9 @@ import {
   MOST_PEOPLE_CARRY_LINE,
   SELECTION_RULES,
   SELECTION_RULES_PLAIN,
+  VAGUE_SUBJECT_ORDER,
 } from './reportSummaryRules';
-import { displayGenes } from './reportSummaryWording';
+import { displayGenes, vagueSubjectOf } from './reportSummaryWording';
 
 /*
 The selection rules (rule 10 in reportSummaryRules.ts) as pure tests on synthetic findings: the typical-person gate,
@@ -511,6 +512,24 @@ describe('noisy gene labels', () => {
     expect(GENE_POOR_REGION_LABEL).toBe('a gene-poor region');
   });
 
+  it('treats microRNA genes and their host genes as noise (MIR3142HG, MIR146A, MIR17HG, MIR4435-2HG)', () => {
+    for (const label of ['MIR3142HG', 'MIR146A', 'MIR17HG', 'MIR4435-2HG', 'MIR3142HG - MIR146A']) {
+      expect(displayGenes([label]), label).toEqual([GENE_POOR_REGION_LABEL]);
+    }
+    // A real gene beside one is kept; a band beside one is named in plain words.
+    expect(displayGenes(['MIR3142HG - TNFAIP3'])).toEqual(['TNFAIP3']);
+    expect(displayGenes(['TNFAIP3 (MIR146A region)'])).toEqual(['TNFAIP3']);
+    expect(displayGenes(['5q33.3 (MIR146A region)'])).toEqual(['5q33.3 region']);
+    expect(displayGenes(['MIRO1'])).toEqual(['MIRO1']);
+  });
+
+  it('never prints a microRNA host gene in a headline or anywhere on the card', () => {
+    const lupus = finding('lupus', { gene: 'MIR3142HG', plain_title: 'Higher in studies — Synthetic condition risk' });
+    const [card] = build([lupus]).concerns;
+    expect(card.basis_genes).toEqual([GENE_POOR_REGION_LABEL]);
+    expect(`${card.headline} ${card.why} ${card.what_to_do}`).not.toMatch(/MIR3142|HG\b|gene-poor/);
+  });
+
   it('still names a real gene, a band, or a lone pseudogene-looking real symbol', () => {
     expect(displayGenes(['BCDIN3D - RPL35AP28'])).toEqual(['BCDIN3D']);
     expect(displayGenes(['RPS3AP18 - TMEM154'])).toEqual(['TMEM154']);
@@ -524,5 +543,61 @@ describe('noisy gene labels', () => {
     const [card] = build([noisy]).concerns;
     expect(card.basis_genes).toEqual([GENE_POOR_REGION_LABEL]);
     expect(`${card.headline} ${card.why} ${card.what_to_do}`).not.toMatch(/LINC|CISD1P1|gene-poor/);
+  });
+});
+
+describe('a card that names only a body area is listed after a same-size card that names a condition', () => {
+  const VAGUE_TITLE = 'Higher in studies — Heart and blood vessels — direction depends on the exact result';
+  const SPECIFIC_TITLE = 'SLC30A8 C — higher diabetes odds in studies';
+  // Same size (moderate_risk), same evidence tier, same kind; the vague card has the BIGGER burden number.
+  const vague = () => carried('vague', { frequency: ALL(0.1), copies: 2, odds_ratio: 1.8 }, { plain_title: VAGUE_TITLE });
+  const specific = () => carried('specific', { frequency: ALL(0.1), copies: 2, odds_ratio: 1.25 }, { plain_title: SPECIFIC_TITLE });
+
+  it('recognises the vague card and its plain sentence, and nothing else', () => {
+    expect(vagueSubjectOf(vague())).toBe('heart and blood vessels');
+    expect(vagueSubjectOf(specific())).toBeNull();
+    expect(vagueSubjectOf(carried('named', null, { plain_title: VAGUE_TITLE, condition_labels: ['Coronary artery disease'] }))).toBeNull();
+    expect(vagueSubjectOf(carried('stated', null, { plain_title: VAGUE_TITLE, direction_label: 'Direction depends on the exact result' }))).toBeNull();
+    expect([...VAGUE_SUBJECT_ORDER.kinds]).toEqual(['personal-risk', 'habit']);
+    const card = build([vague()]).concerns[0];
+    expect(card.why).toMatch(/^Studies link this to heart and blood vessels, but which way it points depends on your exact result\./);
+  });
+
+  it('puts the specific card first even when the vague card has the larger burden, and hides neither', () => {
+    for (const order of [[vague(), specific()], [specific(), vague()]]) {
+      const summary = build(order);
+      expect(ids(summary)).toEqual(['specific', 'vague']);
+      expect(summary.more_concerns_count).toBe(0);
+    }
+    const reason = build([vague(), specific()]).concerns[1].ranking_reason;
+    expect(reason).toMatch(/names only a body area .* listed after results of the same size that name a condition/);
+  });
+
+  it('keeps the plain burden order between two vague cards and between two specific cards', () => {
+    const smallVague = carried('vague-small', { frequency: ALL(0.1), copies: 2, odds_ratio: 1.3 }, { plain_title: VAGUE_TITLE });
+    expect(ids(build([smallVague, vague()]))).toEqual(['vague', 'vague-small']);
+    const bigSpecific = carried('specific-big', { frequency: ALL(0.1), copies: 2, odds_ratio: 2 }, { plain_title: SPECIFIC_TITLE });
+    expect(ids(build([specific(), bigSpecific]))).toEqual(['specific-big', 'specific']);
+  });
+
+  it('never lets vagueness beat size: a larger vague card still outranks a smaller specific one', () => {
+    const larger = carried('large-vague', { frequency: ALL(0.1), copies: 2, odds_ratio: 1.3 }, { plain_title: VAGUE_TITLE, severity_class: 'high_risk' });
+    const smaller = carried('small-specific', { frequency: ALL(0.1), copies: 2, odds_ratio: 1.9 }, { plain_title: SPECIFIC_TITLE, severity_class: 'low_risk' });
+    expect(ids(build([smaller, larger]))).toEqual(['large-vague', 'small-specific']);
+  });
+
+  it('never reorders a clinical card: a confirm-first card stays ahead of every vague or specific card', () => {
+    const clinical = carried('clinical', null, {
+      plain_title: VAGUE_TITLE,
+      severity_class: 'confirmation_required',
+      clinical_confirmation_required: true,
+      actionability_level: 'clinical_confirmation',
+      interpretation_classes: ['clinically_actionable_variant'],
+      evidence_tiers: STRONG,
+    });
+    const summary = build([specific(), vague(), clinical]);
+    expect(summary.concerns).toHaveLength(3);
+    expect(summary.concerns[0].source_finding_ids[0]).toBe('clinical');
+    expect(summary.concerns[0].kind).toBe('confirm-first');
   });
 });

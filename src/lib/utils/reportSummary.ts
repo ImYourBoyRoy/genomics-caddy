@@ -16,6 +16,9 @@ evidence, then independent marker count, then id. Medicine results never take a 
 `medicine_notes`, high-stakes medicines and larger signals first. Every concern needs_clinician (probable or
 potential, worth reviewing with a doctor).
 This module only re-presents existing findings. It never changes scoring, tiers, confirmation flags or gates.
+Selection (rule 10 in reportSummaryRules.ts, helpers in reportSummarySelection.ts): which qualifying personal-risk and
+habit cards may fill a slot (typical-person gate, effect-size floor) and the order of personal risks of one size
+(an ordering only, never shown). Cards not offered a slot stay in more_concerns_count.
 Supplement and activity themes are not used: picks are food, and supplements always carry a clinician caveat.
 
 Note: the ranking reads every reviewable finding (plan.reviewableFindings, falling back to the capped
@@ -32,7 +35,9 @@ import { cleanGeneSymbols, evidenceRank, SPECIFIC_MIN_EVIDENCE_RANK } from './re
 import type { RecommendationTheme } from './recommendationThemes.types';
 import type { FoodBenefitArea } from './foodGuide.types';
 import type {
+  AncestryGroup,
   ReportSummary,
+  SelectionMarker,
   SummaryConcern,
   SummaryConcernKind,
   SummaryConfidence,
@@ -41,12 +46,14 @@ import type {
 } from './reportSummary.types';
 import { buildSummaryNarrative } from './reportSummaryNarrative';
 import { areaNextStepOf, buildHeadline, cleanText, compareText, directionSentence, displayGenes } from './reportSummaryWording';
+import { burdenOrder, cardQualifiesAsRanked, isAncestryGroup, isCommonInGroup } from './reportSummarySelection';
 import {
   AREA_BY_TOPIC,
   BEHAVIOUR_TRAIT_WORDS,
   CONDITION_WORDS,
   CONFIDENCE_RANK,
   CONFIDENCE_WORD,
+  EUROPEAN_STUDIES_LINE,
   GENERAL_NEXT_STEP,
   HABIT_TOPICS,
   HIGH_STAKES_MEDICINE_KEYS,
@@ -58,6 +65,7 @@ import {
   MEDICINE_NAMES,
   MEDICINE_OWN_TITLE_NAMES,
   MEDICINE_TOPICS,
+  MOST_PEOPLE_CARRY_LINE,
   CLINICAL_INTERPRETATION_CLASSES,
   CLINICAL_STATES,
   NON_CONCERN_TOPICS,
@@ -68,6 +76,7 @@ import {
   NEEDS_CONFIRMING_WHY,
   PLACEHOLDER_TITLE_PATTERN,
   SCOPED_APPLIES_WHEN,
+  SELECTION_RULES,
   SIGNAL_SIZE_RANK,
   SUMMARY_DISCLAIMER,
   SUMMARY_LIMITS,
@@ -94,13 +103,20 @@ export interface ReportSummaryInput {
   foodThemes: readonly RecommendationTheme[];
   /** Existing plain copy for a finding. Without it every concern uses the fixed templates. */
   copyFor?: FindingCopyResolver;
+  /**
+   * The person's own ancestry background, when they chose one (never guessed from DNA). It only decides how typical
+   * a result is for people like them (frequency in their group, SELECTION_RULES). Null or absent: the average of the
+   * groups a row lists is used, never EUR.
+   */
+  ancestry?: AncestryGroup | null;
 }
 
 export function summaryInputFromPlan(
   plan: Pick<ActionablePlan, 'topFindings' | 'diet'> & Partial<Pick<ActionablePlan, 'reviewableFindings'>>,
   copyFor?: FindingCopyResolver,
+  ancestry?: AncestryGroup | null,
 ): ReportSummaryInput {
-  return { topFindings: plan.reviewableFindings ?? plan.topFindings ?? [], foodThemes: plan.diet?.themes ?? [], copyFor };
+  return { topFindings: plan.reviewableFindings ?? plan.topFindings ?? [], foodThemes: plan.diet?.themes ?? [], copyFor, ...(ancestry ? { ancestry } : {}) };
 }
 
 /** Looks up the layperson copy the Review first list already uses, by the finding's marker link id. */
@@ -323,6 +339,10 @@ interface Candidate {
   medicine?: MedicineTopic;
   /** True when any finding is a pack-flagged "needs confirmation" result with no clinical class. */
   needsConfirming: boolean;
+  /** May fill a ranked slot (rule 10: typical-person gate and effect-size floor). False goes to "more results". */
+  eligible: boolean;
+  /** Ordering number for personal-risk cards (excess copies x ln OR), or null. Compared only, never shown. */
+  burden: number | null;
 }
 
 /** The pack severity class as a size, except a clinically flagged, curator-large row at its table copy count (rules file). */
@@ -337,9 +357,18 @@ function compareFindings(left: TopFinding, right: TopFinding): number {
     || compareText(left.finding_id, right.finding_id);
 }
 
-/** Everything but the signal size: evidence, then marker count, then id. */
+/** Personal-risk cards with a burden number first (larger first), cards without one after; a tie or a pair with neither is 0. */
+function compareBurden(left: Candidate, right: Candidate): number {
+  if (left.burden === null && right.burden === null) return 0;
+  if (left.burden === null) return 1;
+  if (right.burden === null) return -1;
+  return right.burden - left.burden;
+}
+
+/** Everything but the signal size: burden order (personal risks of one size), evidence, then marker count, then id. */
 function compareWithoutSize(left: Candidate, right: Candidate): number {
-  return CONFIDENCE_RANK[right.confidence] - CONFIDENCE_RANK[left.confidence]
+  return compareBurden(left, right)
+    || CONFIDENCE_RANK[right.confidence] - CONFIDENCE_RANK[left.confidence]
     || right.markerCount - left.markerCount
     || compareText(left.id, right.id);
 }
@@ -378,7 +407,29 @@ function groupKeyFor(finding: TopFinding, kind: SummaryConcernKind): string {
   return condition ? `${kind}:${condition.toLowerCase()}:${String(finding.direction_label ?? '').toLowerCase()}` : `finding:${finding.finding_id}`;
 }
 
-function candidateFrom(key: string, kind: SummaryConcernKind, findings: TopFinding[]): Candidate {
+/** The carried markers of a card as the selection rules read them. A finding with no data counts as one unknown marker. */
+function cardSelectionMarkers(findings: readonly TopFinding[]): SelectionMarker[] {
+  return findings.flatMap((finding) => finding.selection_markers ?? [{ rsid: finding.rsid, copies: null }]);
+}
+
+/**
+ * Never held back by the selection rules: any kind but the gated ones, and any clinically flagged, curator-large,
+ * promoted-by-copy-count or high-risk result. Fails closed toward showing the result.
+ */
+function isExemptFromSelectionGates(kind: SummaryConcernKind, findings: readonly TopFinding[]): boolean {
+  if (!SELECTION_RULES.gatedKinds.includes(kind)) return true;
+  return findings.some((finding) => Boolean(finding.larger_by_copy_count)
+    || needsConfirmation(finding)
+    || finding.severity_class === 'high_risk'
+    || (finding.selection_markers ?? []).some((marker) => marker.large));
+}
+
+/** One finding against rule 10 on its own: exempt, or at least one of its carried markers qualifies. */
+function findingQualifiesAsRanked(finding: TopFinding, kind: SummaryConcernKind, ancestry: AncestryGroup | null): boolean {
+  return cardQualifiesAsRanked(cardSelectionMarkers([finding]), ancestry, isExemptFromSelectionGates(kind, [finding]));
+}
+
+function candidateFrom(key: string, kind: SummaryConcernKind, findings: TopFinding[], ancestry: AncestryGroup | null): Candidate {
   const ordered = [...findings].sort(compareFindings);
   const lead = ordered[0];
   const tier = bestTier(ordered.flatMap((finding) => finding.evidence_tiers ?? []));
@@ -397,6 +448,8 @@ function candidateFrom(key: string, kind: SummaryConcernKind, findings: TopFindi
     lead,
     findings: ordered,
     medicine: kind === 'medicine' ? medicineTopicFor(lead) : undefined,
+    eligible: cardQualifiesAsRanked(cardSelectionMarkers(ordered), ancestry, isExemptFromSelectionGates(kind, ordered)),
+    burden: kind === 'personal-risk' ? burdenOrder(cardSelectionMarkers(ordered), ancestry) : null,
   };
 }
 
@@ -432,7 +485,7 @@ interface Candidates {
   medicine: Candidate[];
 }
 
-function buildCandidates(findings: readonly TopFinding[], copyFor: FindingCopyResolver | undefined): Candidates {
+function buildCandidates(findings: readonly TopFinding[], copyFor: FindingCopyResolver | undefined, ancestry: AncestryGroup | null): Candidates {
   const qualifying = findings
     .map((finding) => ({ finding, kind: classifyFinding(finding) }))
     .filter(({ finding, kind }) => qualifiesAsConcern(finding, kind));
@@ -461,8 +514,13 @@ function buildCandidates(findings: readonly TopFinding[], copyFor: FindingCopyRe
     groups.set(root, group);
   });
   const all = [...groups.values()].map((group) => {
-    const lead = [...group.findings].sort(compareFindings)[0];
-    return candidateFrom(groupKeyFor(lead, group.kind), group.kind, group.findings);
+    // Rule 10: a merged concern is built from the findings that pass the selection rules, so a typical-person or
+    // small-effect marker does not lend its marker count or lead to a card another marker carries. When none pass,
+    // the whole group stays together as one card that is not offered a slot (counted in "more results").
+    const passing = group.findings.filter((finding) => findingQualifiesAsRanked(finding, group.kind, ancestry));
+    const used = passing.length > 0 ? passing : group.findings;
+    const lead = [...used].sort(compareFindings)[0];
+    return candidateFrom(groupKeyFor(lead, group.kind), group.kind, used, ancestry);
   });
   return {
     ranked: all.filter((candidate) => candidate.kind !== 'medicine').sort(compareCandidates),
@@ -553,12 +611,13 @@ function rankingReason(candidate: Candidate, relaxed: boolean, pool: readonly Ca
     return reason;
   }
   if (candidate.needsConfirming) reason += ' The pack flags it as needing confirmation, so the card says so.';
+  if (candidate.burden !== null) reason += ' Among results of the same size, results further above typical come first. This only sets the order; it is not a risk estimate.';
   reason += sizeSentence(candidate, sizeDecision(candidate, pool));
   return relaxed ? `${reason} Kept past the two-per-area limit because nothing comparable was left.` : reason;
 }
 
 /** Short plain text for the "why": the direction sentence, or the first sentences of the existing plain copy. */
-function whyFor(candidate: Candidate, copy: FindingPlainCopy | undefined): string {
+function whyFor(candidate: Candidate, copy: FindingPlainCopy | undefined, ancestry: AncestryGroup | null): string {
   const lead = candidate.lead;
   const direction = cleanText(directionSentence(lead));
   const reused = direction || firstSentences(cleanText(copy?.why_it_matters), 2);
@@ -571,6 +630,9 @@ function whyFor(candidate: Candidate, copy: FindingPlainCopy | undefined): strin
     why = reused || template;
   }
   if (!isEasyToRead(why)) why = template;
+  const leadMarker = candidate.lead.selection_markers?.find((marker) => marker.rsid === candidate.lead.rsid);
+  if (isCommonInGroup(leadMarker, ancestry)) why = `${why} ${MOST_PEOPLE_CARRY_LINE}`;
+  if (ancestry && ancestry !== 'EUR' && leadMarker?.european_only) why = `${why} ${EUROPEAN_STUDIES_LINE}`;
   return candidate.needsConfirming ? `${why} ${NEEDS_CONFIRMING_WHY}` : why;
 }
 
@@ -606,6 +668,7 @@ function concernFrom(
   relaxed: boolean,
   copyFor: FindingCopyResolver | undefined,
   pool: readonly Candidate[],
+  ancestry: AncestryGroup | null,
 ): SummaryConcern {
   const copy = copyFor?.(candidate.lead);
   const appliesWhen = appliesWhenFor(candidate);
@@ -614,7 +677,7 @@ function concernFrom(
     concern_id: candidate.id,
     kind: candidate.kind,
     headline: buildHeadline(candidate.lead, KIND_COPY[candidate.kind].headline),
-    why: whyFor(candidate, copy),
+    why: whyFor(candidate, copy, ancestry),
     what_to_do: whatToDoFor(candidate, copy),
     ...(appliesWhen ? { applies_when: appliesWhen } : {}),
     confidence: candidate.confidence,
@@ -721,11 +784,14 @@ function buildLenses(foodThemes: readonly RecommendationTheme[], candidates: rea
 
 /** Build the ranked summary. Pure: no input is changed and the input order does not matter. */
 export function buildReportSummary(input: ReportSummaryInput): ReportSummary {
-  const { ranked, medicine } = buildCandidates(input.topFindings ?? [], input.copyFor);
-  const { selected, relaxed } = selectConcerns(ranked);
-  const concerns = selected.map((candidate, index) => concernFrom(candidate, index + 1, relaxed.has(candidate.id), input.copyFor, ranked));
+  const ancestry = isAncestryGroup(input.ancestry) ? input.ancestry : null;
+  const { ranked, medicine } = buildCandidates(input.topFindings ?? [], input.copyFor, ancestry);
+  // Rule 10: a card the typical-person gate or effect-size floor does not pass is not offered a slot, but it stays in
+  // `ranked`, so it is counted in more_concerns_count and remains in the full report.
+  const { selected, relaxed } = selectConcerns(ranked.filter((candidate) => candidate.eligible));
+  const concerns = selected.map((candidate, index) => concernFrom(candidate, index + 1, relaxed.has(candidate.id), input.copyFor, ranked, ancestry));
   const shownMedicine = medicine.slice(0, SUMMARY_LIMITS.maxMedicineNotes);
-  const medicineNotes = shownMedicine.map((candidate, index) => concernFrom(candidate, index + 1, false, input.copyFor, medicine));
+  const medicineNotes = shownMedicine.map((candidate, index) => concernFrom(candidate, index + 1, false, input.copyFor, medicine, ancestry));
 
   const foodThemes = (input.foodThemes ?? [])
     .filter((theme) => theme.category === 'food' && (theme.polarity === 'do' || theme.polarity === 'limit'))

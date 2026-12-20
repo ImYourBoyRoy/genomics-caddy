@@ -23,9 +23,35 @@ Design rules (AGENTS.md applies in full):
 Types only. No runtime code.
 */
 
+import type { AncestryGroupCode } from '../types/genomics';
 import type { FoodBenefitArea } from './foodGuide.types';
 
 export type SummaryConfidence = 'strong' | 'moderate' | 'early';
+
+/**
+ * The ancestry background a person may choose for themselves (never guessed from DNA): the five 1000 Genomes
+ * super-population groups. It is used only to say how common a result is for people like them.
+ */
+export type AncestryGroup = AncestryGroupCode;
+
+/**
+ * What the selection rules read from one carried source marker of a finding (reportSummarySelection.ts). Copy count,
+ * allele frequency and a checked odds ratio only: no genotype letters. A marker with no frequency or odds ratio is
+ * "unknown" and is never hidden by a rule about them.
+ */
+export interface SelectionMarker {
+  rsid: string;
+  /** Effect-allele copies the person carries (0 to 2), or null when unknown. */
+  copies: number | null;
+  /** Effect-allele frequency per population group, from the pack row's `effect_allele_frequency`. */
+  frequency?: Partial<Record<AncestryGroup, number>>;
+  /** The highest comparable curated per-allele or additive odds ratio on the row (always above 1). */
+  odds_ratio?: number;
+  /** The curator flagged this row's effect as large. */
+  large?: true;
+  /** The row's own evidence text names European ancestry only. */
+  european_only?: true;
+}
 
 /**
  * What kind of thing the concern is. This drives the default rank order (see reportSummary.ts):

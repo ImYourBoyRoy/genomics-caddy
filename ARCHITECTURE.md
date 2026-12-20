@@ -4,9 +4,9 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **1041**
-- Total size: **39.1 MB** (40,987,530 bytes)
-- Text lines (non-binary): **469,697**
+- Files: **1044**
+- Total size: **39.2 MB** (41,055,947 bytes)
+- Text lines (non-binary): **470,816**
 - Directories: **86**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 443.2 KB
+- [`(repository root)`](#repository-root) — 21 files, 449.4 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.8 KB
@@ -93,7 +93,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/styles`](#src-lib-styles) — 18 files, 216.5 KB
 - [`src/lib/styles/components`](#src-lib-styles-components) — 62 files, 358.5 KB
 - [`src/lib/types`](#src-lib-types) — 4 files, 58.6 KB
-- [`src/lib/utils`](#src-lib-utils) — 217 files, 2.1 MB
+- [`src/lib/utils`](#src-lib-utils) — 220 files, 2.2 MB
 - [`src/routes`](#src-routes) — 2 files, 56.0 KB
 - [`src/routes/__helix-preview`](#src-routes-__helix-preview) — 1 files, 6.4 KB
 - [`src/routes/__loading-lab`](#src-routes-__loading-lab) — 2 files, 3.1 KB
@@ -109,9 +109,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 93.9 KB | 1,078 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 125.5 KB | 1,573 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 61.1 KB | 192 | Tracked file `CHANGELOG.md`. |
+| `AGENTS.md` | 96.7 KB | 1,099 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `ARCHITECTURE.md` | 125.9 KB | 1,576 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `CHANGELOG.md` | 64.0 KB | 193 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -1313,7 +1313,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
 | `actionabilityEngine.test.ts` | 66.7 KB | 1,545 | Tests for `actionabilityEngine`. |
-| `actionabilityEngine.ts` | 84.8 KB | 2,162 | Derive dashboard diet / supplement / lab / activity / medication-safety guidance and top findings from a report. |
+| `actionabilityEngine.ts` | 85.6 KB | 2,176 | Derive dashboard diet / supplement / lab / activity / medication-safety guidance and top findings from a report. |
 | `activityContext.ts` | 3.5 KB | 80 | Frontend logic `activityContext`. |
 | `agentApis.ts` | 13.3 KB | 361 | Frontend logic `agentApis`. |
 | `agentUiBridge.ts` | 52.9 KB | 1,284 | Dev/agent UI control surface for MCP and automated QA. |
@@ -1480,15 +1480,18 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `reportSummary.accuracy.realPath.test.ts` | 17.1 KB | 326 | Tests for `reportSummary.accuracy.realPath`. |
 | `reportSummary.accuracy.test.ts` | 13.8 KB | 263 | Tests for `reportSummary.accuracy`. |
 | `reportSummary.realPath.test.ts` | 15.2 KB | 246 | Tests for `reportSummary.realPath`. |
+| `reportSummary.selection.realPath.test.ts` | 13.3 KB | 232 | Tests for `reportSummary.selection.realPath`. |
+| `reportSummary.selection.test.ts` | 26.2 KB | 528 | Tests for `reportSummary.selection`. |
 | `reportSummary.test.ts` | 76.4 KB | 1,378 | Tests for `reportSummary`. |
-| `reportSummary.ts` | 35.3 KB | 757 | build "Your summary" (ReportSummary, see reportSummary.types.ts): the top five concerns in plain language and ranked, ranked food picks, goal lenses and a short plain narrative. |
-| `reportSummary.types.ts` | 5.8 KB | 124 | Frontend logic `reportSummary.types`. |
+| `reportSummary.ts` | 39.8 KB | 823 | build "Your summary" (ReportSummary, see reportSummary.types.ts): the top five concerns in plain language and ranked, ranked food picks, goal lenses and a short plain narrative. |
+| `reportSummary.types.ts` | 7.0 KB | 150 | Frontend logic `reportSummary.types`. |
 | `reportSummaryCache.test.ts` | 3.0 KB | 78 | Tests for `reportSummaryCache`. |
 | `reportSummaryCache.ts` | 2.6 KB | 50 | One ranked "Your summary" per generated report, shared by every tab that shows or sends it. |
 | `reportSummaryNarrative.ts` | 8.0 KB | 153 | the short plain story under "Your summary", written from fixed templates over the ranked result. |
 | `reportSummaryPolish.test.ts` | 14.9 KB | 259 | Tests for `reportSummaryPolish`. |
-| `reportSummaryRules.ts` | 30.2 KB | 474 | Frontend logic `reportSummaryRules`. |
-| `reportSummaryWording.ts` | 22.4 KB | 419 | the plain wording of one "Your summary" card: its headline and the first sentence of its "why". |
+| `reportSummaryRules.ts` | 34.5 KB | 522 | Frontend logic `reportSummaryRules`. |
+| `reportSummarySelection.ts` | 10.0 KB | 178 | the pure helpers behind the "typical person" gate, the effect-size floor, the burden order and the two calm wording lines of "Your summary" (policy and thresholds:…. |
+| `reportSummaryWording.ts` | 22.6 KB | 421 | the plain wording of one "Your summary" card: its headline and the first sentence of its "why". |
 | `reportTemplate.ts` | 1.5 KB | 43 | Builds the merged marker-pack report template for Tauri report generation. |
 | `reproductiveContext.test.ts` | 15.1 KB | 303 | Tests for `reproductiveContext`. |
 | `reproductiveContext.ts` | 14.9 KB | 379 | Frontend logic `reproductiveContext`. |

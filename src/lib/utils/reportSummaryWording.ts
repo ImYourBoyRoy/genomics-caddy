@@ -78,12 +78,27 @@ const ALWAYS_NOISE_SYMBOL = /^(?:LINC\d+|LOC\d+|RN7S[KL]\w*|MIR\d+[A-Z]{0,2}(?:-
  * lone symbol such as FKBP5 is never read as noise.
  */
 const PSEUDOGENE_SYMBOL = /^[A-Z][A-Z0-9]{2,}P\d{1,3}$/;
+/**
+ * Real genes the pattern above would wrongly drop from a compound label ("rs1234 - BRIP1", "FOXP3 region"). The pack
+ * test `reportSummary.geneLabels.test.ts` fails when a pack names another gene of this shape that is neither here nor
+ * a known pseudogene, so the list cannot silently fall behind.
+ */
+export const REAL_GENES_LIKE_PSEUDOGENES: ReadonlySet<string> = new Set([
+  'AEBP1', 'ARAP1', 'BRIP1', 'CNTNAP2', 'DUSP6', 'EFEMP2', 'FKBP10', 'FKBP14', 'FKBP5', 'FOXP1', 'FOXP2', 'FOXP3',
+  'GSTP1', 'IGF2BP2', 'LDLRAP1', 'LTBP4', 'MECP2', 'MFAP5', 'RABEP1', 'SECISBP2', 'STXBP1', 'SYNGAP1', 'TIMP2',
+  'TNFAIP3', 'TNIP1', 'TRAF3IP2',
+]);
+/** Pseudogene symbols the packs' catalog labels carry; the pack test keeps this and the real-gene list complete. */
+export const KNOWN_PSEUDOGENE_SYMBOLS: ReadonlySet<string> = new Set([
+  'ALDH7A1P4', 'CISD1P1', 'PPIAP34', 'PRDX4P1', 'RPL23AP12', 'RPL35AP28', 'RPS3AP18', 'THAP12P9', 'ZNF646P1',
+]);
 /** A chromosome band written in a label ("10q21", "16q24.1", "Xq12"). */
 const BAND_IN_LABEL = /(?<![A-Za-z0-9_])(?:\d{1,2}|X|Y)[pq]\d{1,2}(?:\.\d+)?(?![A-Za-z0-9_])/i;
 
 function isNoiseSymbol(symbol: string, compound: boolean): boolean {
   const base = symbol.split('/')[0];
-  return ALWAYS_NOISE_SYMBOL.test(base) || (compound && PSEUDOGENE_SYMBOL.test(base));
+  return ALWAYS_NOISE_SYMBOL.test(base)
+    || (compound && PSEUDOGENE_SYMBOL.test(base) && !REAL_GENES_LIKE_PSEUDOGENES.has(base));
 }
 
 /** The symbols one pack gene label names, before noise is removed. */

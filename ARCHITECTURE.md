@@ -4,9 +4,9 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **1037**
-- Total size: **38.6 MB** (40,485,311 bytes)
-- Text lines (non-binary): **451,875**
+- Files: **1040**
+- Total size: **38.7 MB** (40,562,172 bytes)
+- Text lines (non-binary): **453,167**
 - Directories: **86**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 438.0 KB
+- [`(repository root)`](#repository-root) — 21 files, 443.0 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.8 KB
@@ -33,7 +33,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`reference_files`](#reference_files) — 3 files, 7.4 MB
 - [`research`](#research) — 2 files, 11.2 KB
 - [`research/evidence`](#research-evidence) — 5 files, 2.4 MB
-- [`scripts`](#scripts) — 63 files, 706.2 KB
+- [`scripts`](#scripts) — 63 files, 708.6 KB
 - [`scripts/lib`](#scripts-lib) — 11 files, 53.6 KB
 - [`scripts/remote_build`](#scripts-remote_build) — 17 files, 88.4 KB
 - [`src`](#src) — 1 files, 817 B
@@ -92,8 +92,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/stores`](#src-lib-stores) — 1 files, 6.4 KB
 - [`src/lib/styles`](#src-lib-styles) — 18 files, 216.5 KB
 - [`src/lib/styles/components`](#src-lib-styles-components) — 62 files, 358.5 KB
-- [`src/lib/types`](#src-lib-types) — 4 files, 57.4 KB
-- [`src/lib/utils`](#src-lib-utils) — 213 files, 2.1 MB
+- [`src/lib/types`](#src-lib-types) — 4 files, 58.6 KB
+- [`src/lib/utils`](#src-lib-utils) — 216 files, 2.2 MB
 - [`src/routes`](#src-routes) — 2 files, 55.9 KB
 - [`src/routes/__helix-preview`](#src-routes-__helix-preview) — 1 files, 6.4 KB
 - [`src/routes/__loading-lab`](#src-routes-__loading-lab) — 2 files, 3.1 KB
@@ -109,9 +109,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 91.7 KB | 1,059 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 124.9 KB | 1,569 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 58.7 KB | 190 | Tracked file `CHANGELOG.md`. |
+| `AGENTS.md` | 94.5 KB | 1,080 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `ARCHITECTURE.md` | 125.3 KB | 1,572 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `CHANGELOG.md` | 60.5 KB | 191 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -332,7 +332,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `ui_capture_timeline.mjs` | 4.6 KB | 109 | Capture periodic PNG frames of the running Tauri window through the loopback agent UI bridge (POST /ui/capture) and optionally tile them into one labelled contact sheet for…. |
 | `uninstall_linux_desktop.sh` | 1.5 KB | 44 | Remove FreeDesktop launcher + icons and clear WebKit asset caches so the portable DNA-Tools binary is not shadowed by a stale desktop registration. |
 | `update_all.mjs` | 13.1 KB | 386 | One-shot “Update All” for Genomics Caddy toolchains and project dependencies. |
-| `validate_marker_packs.mjs` | 101.6 KB | 1,840 | Validate the curated marker-pack contract and source/runtime parity. |
+| `validate_marker_packs.mjs` | 104.0 KB | 1,878 | Validate the curated marker-pack contract and source/runtime parity. |
 | `vcf_spike_test.py` | 15.6 KB | 314 | Spike-in test for sequencing (VCF) import: plant known ClinVar pathogenic variants in a public genome and check the. |
 | `verify_vite_css_load.mjs` | 5.3 KB | 162 | Fail if Vite emits "failed to load virtual css module" for our Svelte components. |
 
@@ -608,7 +608,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `parser.rs` | 49.1 KB | 1,189 | Validated parser for raw genomic data files (AncestryDNA and 23andMe formats), including CSV/TSV files and ZIP archives. |
 | `paths.rs` | 9.2 KB | 274 | Resolve portable application data paths for Genomics Caddy. |
 | `portable_update.rs` | 15.9 KB | 442 | Rust backend `portable_update`. |
-| `report.rs` | 280.8 KB | 6,750 | Direction-aware, template-based report generator for genetic trait profiling. |
+| `report.rs` | 286.3 KB | 6,860 | Direction-aware, template-based report generator for genetic trait profiling. |
 | `report_cache.rs` | 56.5 KB | 1,290 | Keep the last generated report for each profile so opening it again is instant. |
 | `report_marker_fixtures.rs` | 12.3 KB | 288 | Rust backend `report_marker_fixtures`. |
 | `report_timing.rs` | 3.5 KB | 105 | Per-phase duration lines for report generation, written to the app log. |
@@ -1305,7 +1305,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | --- | ---: | ---: | --- |
 | `agent.ts` | 2.5 KB | 104 | TypeScript interface definitions for Genomics Research Agent and Evidence-Grade Validation. |
 | `api.ts` | 1.8 KB | 77 | Typed IPC payloads for Tauri commands in tauri.ts. |
-| `genomics.ts` | 29.5 KB | 933 | Centralized TypeScript interface definitions for genetic data structures. |
+| `genomics.ts` | 30.7 KB | 955 | Centralized TypeScript interface definitions for genetic data structures. |
 | `research.ts` | 23.6 KB | 900 | TypeScript types for the Qdrant research loop and autonomous marker enrichment. |
 
 ## `src/lib/utils`
@@ -1313,7 +1313,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
 | `actionabilityEngine.test.ts` | 66.7 KB | 1,545 | Tests for `actionabilityEngine`. |
-| `actionabilityEngine.ts` | 84.8 KB | 2,162 | Derive dashboard diet / supplement / lab / activity / medication-safety guidance and top findings from a report. |
+| `actionabilityEngine.ts` | 85.6 KB | 2,176 | Derive dashboard diet / supplement / lab / activity / medication-safety guidance and top findings from a report. |
 | `activityContext.ts` | 3.5 KB | 80 | Frontend logic `activityContext`. |
 | `agentApis.ts` | 13.3 KB | 361 | Frontend logic `agentApis`. |
 | `agentUiBridge.ts` | 52.9 KB | 1,284 | Dev/agent UI control surface for MCP and automated QA. |
@@ -1476,15 +1476,18 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `reportSummary.accuracy.realPath.test.ts` | 17.1 KB | 326 | Tests for `reportSummary.accuracy.realPath`. |
 | `reportSummary.accuracy.test.ts` | 13.8 KB | 263 | Tests for `reportSummary.accuracy`. |
 | `reportSummary.realPath.test.ts` | 15.2 KB | 246 | Tests for `reportSummary.realPath`. |
+| `reportSummary.selection.realPath.test.ts` | 13.3 KB | 232 | Tests for `reportSummary.selection.realPath`. |
+| `reportSummary.selection.test.ts` | 26.2 KB | 528 | Tests for `reportSummary.selection`. |
 | `reportSummary.test.ts` | 76.4 KB | 1,378 | Tests for `reportSummary`. |
-| `reportSummary.ts` | 35.3 KB | 757 | build "Your summary" (ReportSummary, see reportSummary.types.ts): the top five concerns in plain language and ranked, ranked food picks, goal lenses and a short plain narrative. |
-| `reportSummary.types.ts` | 5.8 KB | 124 | Frontend logic `reportSummary.types`. |
+| `reportSummary.ts` | 39.8 KB | 823 | build "Your summary" (ReportSummary, see reportSummary.types.ts): the top five concerns in plain language and ranked, ranked food picks, goal lenses and a short plain narrative. |
+| `reportSummary.types.ts` | 7.0 KB | 150 | Frontend logic `reportSummary.types`. |
 | `reportSummaryCache.test.ts` | 1.6 KB | 41 | Tests for `reportSummaryCache`. |
 | `reportSummaryCache.ts` | 1.8 KB | 33 | One ranked "Your summary" per generated report, shared by every tab that shows or sends it. |
 | `reportSummaryNarrative.ts` | 8.0 KB | 153 | the short plain story under "Your summary", written from fixed templates over the ranked result. |
 | `reportSummaryPolish.test.ts` | 14.9 KB | 259 | Tests for `reportSummaryPolish`. |
-| `reportSummaryRules.ts` | 30.2 KB | 474 | Frontend logic `reportSummaryRules`. |
-| `reportSummaryWording.ts` | 22.4 KB | 419 | the plain wording of one "Your summary" card: its headline and the first sentence of its "why". |
+| `reportSummaryRules.ts` | 34.5 KB | 522 | Frontend logic `reportSummaryRules`. |
+| `reportSummarySelection.ts` | 10.0 KB | 178 | the pure helpers behind the "typical person" gate, the effect-size floor, the burden order and the two calm wording lines of "Your summary" (policy and thresholds:…. |
+| `reportSummaryWording.ts` | 22.6 KB | 421 | the plain wording of one "Your summary" card: its headline and the first sentence of its "why". |
 | `reportTemplate.ts` | 1.5 KB | 43 | Builds the merged marker-pack report template for Tauri report generation. |
 | `reproductiveContext.test.ts` | 15.1 KB | 303 | Tests for `reproductiveContext`. |
 | `reproductiveContext.ts` | 14.9 KB | 379 | Frontend logic `reproductiveContext`. |
@@ -1519,8 +1522,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `urlSafety.ts` | 974 B | 26 | Safe URL helpers for dynamic href attributes in the Tauri webview. |
 | `userFinding.ts` | 7.2 KB | 173 | Converts normalized evidence cards into user-facing finding summaries. |
 | `variantNavigation.ts` | 2.4 KB | 82 | Cross-tab variant navigation helpers for the main dashboard. |
-| `viewModels.test.ts` | 4.8 KB | 136 | Tests for `viewModels`. |
-| `viewModels.ts` | 7.9 KB | 211 | Derived view-model selector for genomics reports. |
+| `viewModels.test.ts` | 5.0 KB | 138 | Tests for `viewModels`. |
+| `viewModels.ts` | 8.0 KB | 212 | Derived view-model selector for genomics reports. |
 | `warningTaxonomy.test.ts` | 2.1 KB | 49 | Tests for `warningTaxonomy`. |
 | `warningTaxonomy.ts` | 3.9 KB | 109 | Presentation policy for caveats carried by genomic resources. |
 | `yourResult.test.ts` | 10.6 KB | 188 | Tests for `yourResult`. |

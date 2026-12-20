@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { MarkerDefinition } from '../types/genomics';
 import { getSimpleDirectionLabel, getLaypersonTranslation } from './layperson';
 import { isStatelessDirectionLabel } from './actionabilityEngine';
 
@@ -17,11 +16,13 @@ const readPack = (name: string) => JSON.parse(readFileSync(join(PACK_DIR, `${nam
 const row = (pack: string, rsid: string) => {
   const found = readPack(pack).markers.find((marker) => marker.rsid === rsid);
   if (!found) throw new Error(`${pack} ${rsid} missing`);
-  return found as unknown as MarkerDefinition;
+  return found;
 };
+type LabelMarker = Parameters<typeof getSimpleDirectionLabel>[0];
+type TranslationMarker = Parameters<typeof getLaypersonTranslation>[0];
 const labelOf = (pack: string, rsid: string) => {
   const marker = row(pack, rsid);
-  return getSimpleDirectionLabel(marker, getLaypersonTranslation(marker));
+  return getSimpleDirectionLabel(marker as LabelMarker, getLaypersonTranslation(marker as TranslationMarker));
 };
 
 describe('pack rows whose own sources state a direction', () => {

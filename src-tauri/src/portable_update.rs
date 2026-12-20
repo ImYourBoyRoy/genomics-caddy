@@ -239,7 +239,7 @@ fn spawn_replacer(payload: &Path, dest: &Path, exe_name: &str) -> Result<(), Str
         .ok_or_else(|| "portable update staging is missing".to_string())?;
     let script = work.join("apply.ps1");
     let pid = std::process::id();
-    let script_body = r#"param($WaitPid, $Payload, $Dest, $ExeName)
+    let script_body = r"param($WaitPid, $Payload, $Dest, $ExeName)
 while (Get-Process -Id $WaitPid -ErrorAction SilentlyContinue) { Start-Sleep -Seconds 1 }
 Get-ChildItem -LiteralPath $Payload -File | ForEach-Object {
   Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $Dest $_.Name) -Force
@@ -249,7 +249,7 @@ Get-ChildItem -LiteralPath $Payload -Directory | Where-Object { $_.Name -ne 'Dat
 }
 Start-Process -FilePath (Join-Path $Dest $ExeName) -WorkingDirectory $Dest
 Remove-Item -LiteralPath (Split-Path $Payload -Parent) -Recurse -Force -ErrorAction SilentlyContinue
-"#;
+";
     fs::write(&script, script_body).map_err(|error| format!("update helper: {error}"))?;
     Command::new("powershell.exe")
         .args([

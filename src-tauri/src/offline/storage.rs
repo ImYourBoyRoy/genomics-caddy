@@ -65,7 +65,12 @@ fn platform_available_bytes(path: &Path) -> Result<u64, String> {
     // SAFETY: `wide` is NUL-terminated and outlives the call; the three out
     // pointers reference live `u64`s.
     let ok = unsafe {
-        GetDiskFreeSpaceExW(wide.as_ptr(), &mut free_to_caller, &mut total, &mut total_free)
+        GetDiskFreeSpaceExW(
+            wide.as_ptr(),
+            &raw mut free_to_caller,
+            &raw mut total,
+            &raw mut total_free,
+        )
     };
     if ok == 0 {
         return Err(format!(

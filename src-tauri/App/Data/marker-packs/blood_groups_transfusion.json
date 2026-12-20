@@ -102,6 +102,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs8176746 GRCh38.p14 forward alleles [G,T]; primary blood-group nomenclature maps forward T to ABO coding c.796A, a B-associated base",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0845,
+          "AFR": 0.1694,
+          "EAS": 0.1935,
+          "SAS": 0.2331,
+          "AMR": 0.0476
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NCBI dbSNP rs8176746",
@@ -185,6 +196,17 @@
       "orientation_source": "NCBI dbSNP rs8176747 GRCh38.p14 forward alleles [C,G]; primary blood-group nomenclature maps forward G to ABO coding c.803C, the B-associated base",
       "effect_allele_strand_basis": "primary_source",
       "effect_allele_strand_evidence": "ISBT ABO allele nomenclature and sequencing studies identify coding c.803C on the B-associated haplotype; because this is a palindromic C/G site, that primary coding consequence establishes that the counted GRCh38 forward base is G.",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0845,
+          "AFR": 0.1694,
+          "EAS": 0.1935,
+          "SAS": 0.2331,
+          "AMR": 0.0476
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NCBI dbSNP rs8176747",
@@ -268,6 +290,17 @@
       "orientation_source": "NCBI dbSNP rs7853989 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "effect_allele_strand_basis": "primary_source",
       "effect_allele_strand_evidence": "NCBI ClinVar NM_020469.4(ABO):c.526C>G (p.Arg176Gly), rs7853989, maps to GRCh38 NC_000009.12:g.133256205G>C. On the reverse-strand ABO transcript, the B-associated coding G is therefore the forward-strand C allele.",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1143,
+          "AFR": 0.174,
+          "EAS": 0.1944,
+          "SAS": 0.2413,
+          "AMR": 0.0648
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NCBI dbSNP rs7853989",
@@ -341,6 +374,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs8176743 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0845,
+          "AFR": 0.1694,
+          "EAS": 0.1944,
+          "SAS": 0.2331,
+          "AMR": 0.0476
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NCBI dbSNP rs8176743",
@@ -413,6 +457,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs12075 GRCh38.p14 forward alleles [G,A]; primary ACKR1 nomenclature identifies coding c.125G as FY*A/Fy(a)",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3976,
+          "AFR": 0.0189,
+          "EAS": 0.9226,
+          "SAS": 0.6401,
+          "AMR": 0.4611
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NCBI dbSNP rs12075",
@@ -481,6 +536,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2814778 GRCh38.p14 forward alleles [T,C]; forward C is the primary-source promoter variant c.-67T>C",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.006,
+          "AFR": 0.9637,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0778
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NCBI dbSNP rs2814778",
@@ -562,6 +628,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs8176058 GRCh38.p14 forward alleles [G,A]; ISBT KEL nomenclature maps forward A (coding c.578T) to KEL:1/K antigen",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0378,
+          "AFR": 0.0023,
+          "EAS": 0.0,
+          "SAS": 0.0061,
+          "AMR": 0.0216
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NCBI dbSNP rs8176058",
@@ -626,6 +703,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1058396 GRCh38.p14 forward alleles [G,A]; ISBT JK nomenclature identifies c.838G as JK*01/Jk(a) and c.838G>A as JK*02/Jk(b)",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.499,
+          "AFR": 0.7723,
+          "EAS": 0.4742,
+          "SAS": 0.6288,
+          "AMR": 0.4813
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NCBI dbSNP rs1058396",
@@ -690,6 +778,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs7683365 GRCh38.p14 forward alleles [G,A]; primary GYPB nomenclature maps forward A to coding c.143T and the S-associated sequence",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.339,
+          "AFR": 0.1853,
+          "EAS": 0.0347,
+          "SAS": 0.3252,
+          "AMR": 0.3444
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NCBI dbSNP rs7683365",
@@ -762,6 +861,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs7682260 GRCh38.p14 forward alleles [A,G]; AABB's 2024 public-comment draft maps GYPA:c.59C>T to GRCh38 4:g.144120567G>A, so forward A is the coding change; ISBT lists the site in the relevant MNS allele definitions.",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.7187,
+          "AFR": 0.8056,
+          "EAS": 0.6875,
+          "SAS": 0.6656,
+          "AMR": 0.6455
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NCBI dbSNP rs7682260",
@@ -834,6 +944,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs7687256 GRCh38.p14 forward alleles [T,C]; AABB's 2024 public-comment draft maps GYPA:c.71G>A to GRCh38 4:g.144120555C>T, so forward T is the coding change; ISBT lists the site in the relevant MNS allele definitions.",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.8141,
+          "AFR": 0.8495,
+          "EAS": 0.7629,
+          "SAS": 0.7638,
+          "AMR": 0.7406
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NCBI dbSNP rs7687256",
@@ -906,6 +1027,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs7658293 GRCh38.p14 common forward alleles [C,A] (global frequency >= 0.001); current NCBI RefSeq NM_002099.8:c.72G maps to forward C, and ISBT lists the c.72 site in GYPA*02/N and GYPA*08/Mc definitions.",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.8161,
+          "AFR": 0.8684,
+          "EAS": 0.7629,
+          "SAS": 0.7689,
+          "AMR": 0.7406
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NCBI dbSNP rs7658293",
@@ -974,6 +1106,17 @@
       "orientation_source": "NCBI dbSNP rs609320 GRCh38.p14 forward alleles [C,G]; AABB molecular-testing standards map genomic 1:25390874 C>G to RHCE c.676G>C; ISBT identifies c.676C in RHCE*cE (E-associated).",
       "effect_allele_strand_basis": "primary_source",
       "effect_allele_strand_evidence": "AABB maps GRCh38 1:25390874 C>G at rs609320 to RHCE:c.676G>C; ISBT RHCE allele nomenclature identifies the c.676C (Pro226) sequence in RHCE*03/cE (E-associated), while c.676G is the common ce/e sequence. The dbSNP C/G pair is palindromic, so orientation is anchored to the genomic-to-cDNA mapping.",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.16,
+          "AFR": 0.0802,
+          "EAS": 0.2024,
+          "SAS": 0.09,
+          "AMR": 0.232
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NCBI dbSNP rs609320",
@@ -1117,6 +1260,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1053878 GRCh38.p14 forward alleles [G,A]; current ISBT ABO nomenclature maps c.467C>T to GRCh38 chr9:133256264G>A. Forward A is the c.467T allele found in several A2-associated variants, but is not A2-specific.",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0994,
+          "AFR": 0.2557,
+          "EAS": 0.1508,
+          "SAS": 0.0286,
+          "AMR": 0.0677
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NCBI dbSNP rs1053878",
@@ -1190,6 +1344,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs41302905 GRCh38.p14 forward alleles [C,T]; current ISBT ABO nomenclature maps c.802G>A (p.Gly268Arg) to GRCh38 chr9:133255929C>T. Forward T is the O2-associated coding c.802A allele.",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0288,
+          "AFR": 0.003,
+          "EAS": 0.0,
+          "SAS": 0.0082,
+          "AMR": 0.0173
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NCBI dbSNP rs41302905",

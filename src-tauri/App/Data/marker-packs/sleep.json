@@ -29,6 +29,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs73598374 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0616,
+          "AFR": 0.0023,
+          "EAS": 0.0635,
+          "SAS": 0.1166,
+          "AMR": 0.0202
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "ADA rs73598374 and sleep pressure/EEG",
@@ -154,7 +165,7 @@
       "effect_allele": "C",
       "impact": "Familial delayed sleep phase / prolonged circadian period",
       "evidence_tier": "A_rare_high_effect_when_confirmed",
-      "interpretation": "A rare splice-altering CRY1 variant has been reported with delayed sleep phase in families. It is usually absent from consumer SNP arrays, and a matching sequence call requires clinical confirmation; this is not a common chronotype score.",
+      "interpretation": "A rare splice-altering CRY1 variant is associated with a higher likelihood of delayed sleep phase in families. It is usually absent from consumer SNP arrays, and a matching sequence call requires clinical confirmation; this is not a common chronotype score.",
       "do_not_claim": [
         "generic insomnia",
         "proof someone is a night owl",
@@ -211,6 +222,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs516134 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0239,
+          "AFR": 0.1982,
+          "EAS": 0.0,
+          "SAS": 0.0072,
+          "AMR": 0.0317
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide association analyses of chronotype in 697,828 individuals",
@@ -497,6 +519,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1823125 GRCh38.p14 forward alleles (global frequency >= 0.001) [A,G], confirmed in Ensembl REST (GRCh38 2:113332835, GRCh37 2:114090412); G is the study effect allele and the minor allele (gnomAD genomes 0.19): Gottlieb 2015 (PMID 25469926) Table 2 gives effect allele G, frequency 0.26, 3.01 minutes longer usual sleep duration per copy, P 1.71E-09, and Table 3 gives the African-American replication (G, frequency 0.12, 7.28 minutes longer, P 6.35E-03); GWAS Catalog V2 lists rs1823125-G with the same direction (GCST002711). Replaced the non-base label (minor allele) on 2026-12-14; non-palindromic site, so strand is unambiguous",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2167,
+          "AFR": 0.1059,
+          "EAS": 0.1716,
+          "SAS": 0.2669,
+          "AMR": 0.1571
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Novel loci associated with usual sleep duration",
@@ -607,6 +640,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs113851554 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0527,
+          "AFR": 0.0045,
+          "EAS": 0.0,
+          "SAS": 0.0276,
+          "AMR": 0.0216
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "GWAS of insomnia in 1,331,010 individuals",
@@ -648,6 +692,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs5751876 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6093,
+          "AFR": 0.3185,
+          "EAS": 0.4722,
+          "SAS": 0.3364,
+          "AMR": 0.5418
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "ADORA2A genetic variation and caffeine/sleep",
@@ -689,6 +744,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs762551 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6799,
+          "AFR": 0.562,
+          "EAS": 0.6726,
+          "SAS": 0.5348,
+          "AMR": 0.7579
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CYP1A2 inducibility and caffeine response: meta-analysis",
@@ -861,6 +927,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs5770917 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0378,
+          "AFR": 0.0484,
+          "EAS": 0.2619,
+          "SAS": 0.1616,
+          "AMR": 0.1484
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPT1B/CHKB rs5770917 and narcolepsy",
@@ -918,6 +995,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2475,
+          "AFR": 0.1127,
+          "EAS": 0.2897,
+          "SAS": 0.273,
+          "AMR": 0.2161
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "RLS variants in MEIS1, BTBD9, MAP2K5/SKOR1",
@@ -974,6 +1062,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6899,
+          "AFR": 0.7201,
+          "EAS": 0.3661,
+          "SAS": 0.5665,
+          "AMR": 0.6527
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "BTBD9 and RLS/PLMS association",
@@ -1022,6 +1121,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs9296249 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.7366,
+          "AFR": 0.5802,
+          "EAS": 0.4851,
+          "SAS": 0.6636,
+          "AMR": 0.6686
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "BTBD9 RLS variants in Korean population",
@@ -1063,6 +1173,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs3784709 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6481,
+          "AFR": 0.6536,
+          "EAS": 0.3075,
+          "SAS": 0.5532,
+          "AMR": 0.415
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "MEIS1-SKOR1 interaction and RLS locus",
@@ -1141,6 +1262,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800629 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1342,
+          "AFR": 0.1195,
+          "EAS": 0.0585,
+          "SAS": 0.0532,
+          "AMR": 0.0692
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Review of genetic association studies of obstructive sleep apnea",
@@ -1191,6 +1323,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs8050136 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4135,
+          "AFR": 0.4327,
+          "EAS": 0.1657,
+          "SAS": 0.2894,
+          "AMR": 0.255
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "PheWAS showing FTO rs8050136 association with sleep apnea",
@@ -1250,6 +1393,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4135,
+          "AFR": 0.4939,
+          "EAS": 0.1687,
+          "SAS": 0.2883,
+          "AMR": 0.2622
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "FTO rs9939609 and obesity-related traits",
@@ -1523,6 +1677,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1360780 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3062,
+          "AFR": 0.4213,
+          "EAS": 0.246,
+          "SAS": 0.3333,
+          "AMR": 0.2882
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Nightmares share genetic risk factors with sleep and psychiatric traits.",
@@ -1615,6 +1780,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4891,
+          "AFR": 0.7579,
+          "EAS": 0.8472,
+          "SAS": 0.6053,
+          "AMR": 0.5893
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide association study of REM sleep behavior disorder identifies polygenic risk and brain expression effects.",
@@ -1672,6 +1848,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0209,
+          "AFR": 0.0008,
+          "EAS": 0.0,
+          "SAS": 0.002,
+          "AMR": 0.0014
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide association study of REM sleep behavior disorder identifies polygenic risk and brain expression effects.",
@@ -1728,6 +1915,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.002,
+          "AFR": 0.0,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0014
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "GWAS Catalog RBD association for rs76763715",

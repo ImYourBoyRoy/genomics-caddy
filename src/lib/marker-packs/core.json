@@ -29,6 +29,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs10156191 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2654,
+          "AFR": 0.5613,
+          "EAS": 0.122,
+          "SAS": 0.2699,
+          "AMR": 0.2464
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "AOC1 rs10156191 and diamine oxidase activity",
@@ -67,6 +78,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs11558538 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1044,
+          "AFR": 0.003,
+          "EAS": 0.0317,
+          "SAS": 0.1053,
+          "AMR": 0.0778
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Two polymorphic forms of human histamine methyltransferase: structural, thermal, and kinetic comparisons",
@@ -105,6 +127,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4988235 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.492,
+          "AFR": 0.9728,
+          "EAS": 1.0,
+          "SAS": 0.8865,
+          "AMR": 0.7839
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Identification of a variant associated with adult-type hypolactasia",
@@ -147,6 +180,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs671 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0,
+          "AFR": 0.0015,
+          "EAS": 0.1736,
+          "SAS": 0.0,
+          "AMR": 0.0029
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "ALDH2 rs671 and alcohol flushing/acetaldehyde",
@@ -189,6 +233,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1229984 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0288,
+          "AFR": 0.0015,
+          "EAS": 0.6974,
+          "SAS": 0.0204,
+          "AMR": 0.0576
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "ADH1B rs1229984 and alcohol dependence",
@@ -238,6 +293,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs762551 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6799,
+          "AFR": 0.562,
+          "EAS": 0.6726,
+          "SAS": 0.5348,
+          "AMR": 0.7579
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CYP1A2/ADORA2A caffeine pharmacogenetics review",
@@ -279,6 +345,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs5751876 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6093,
+          "AFR": 0.3185,
+          "EAS": 0.4722,
+          "SAS": 0.3364,
+          "AMR": 0.5418
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "ADORA2A genetic variation and caffeine/sleep",
@@ -320,6 +397,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs601338 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4414,
+          "AFR": 0.4909,
+          "EAS": 0.004,
+          "SAS": 0.2832,
+          "AMR": 0.3415
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "FUT2 rs601338 and vitamin B12 fractions",
@@ -456,6 +544,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0427,
+          "AFR": 0.0023,
+          "EAS": 0.0,
+          "SAS": 0.002,
+          "AMR": 0.0216
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "effect_magnitude": "large",
       "sources": [
         {
@@ -506,6 +605,17 @@
       "orientation_source": "NCBI dbSNP rs1799945 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Asp, alternative His; matches the named amino-acid change",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.172,
+          "AFR": 0.0113,
+          "EAS": 0.0288,
+          "SAS": 0.0706,
+          "AMR": 0.1153
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "HFE-Related Hemochromatosis GeneReviews",
@@ -550,6 +660,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1801133 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3648,
+          "AFR": 0.09,
+          "EAS": 0.2956,
+          "SAS": 0.1186,
+          "AMR": 0.4741
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CDC MTHFR gene variant and folic acid facts",
@@ -593,6 +714,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1801131 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3131,
+          "AFR": 0.1513,
+          "EAS": 0.2192,
+          "SAS": 0.4172,
+          "AMR": 0.1513
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CDC MTHFR gene variant and folic acid facts",
@@ -635,6 +767,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1801394 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5229,
+          "AFR": 0.2458,
+          "EAS": 0.2629,
+          "SAS": 0.5245,
+          "AMR": 0.281
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "MTRR A66G and homocysteine",
@@ -685,6 +828,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1805087 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.173,
+          "AFR": 0.2844,
+          "EAS": 0.1052,
+          "SAS": 0.3211,
+          "AMR": 0.1772
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "MTR A2756G and homocysteine context",
@@ -737,6 +891,17 @@
       "orientation_source": "NCBI dbSNP rs1801198 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Arg, alternative Pro; matches the named amino-acid change",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4284,
+          "AFR": 0.2186,
+          "EAS": 0.5556,
+          "SAS": 0.591,
+          "AMR": 0.3559
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "TCN2 rs1801198 and vitamin B12 markers",
@@ -827,6 +992,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs174547 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3469,
+          "AFR": 0.0227,
+          "EAS": 0.5665,
+          "SAS": 0.137,
+          "AMR": 0.5879
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "FADS1 rs174547 and long-chain PUFA levels",
@@ -876,6 +1052,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2228570 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3777,
+          "AFR": 0.1891,
+          "EAS": 0.4177,
+          "SAS": 0.2648,
+          "AMR": 0.4827
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "VDR polymorphism overview",
@@ -925,6 +1112,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1544410 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4036,
+          "AFR": 0.2716,
+          "EAS": 0.0645,
+          "SAS": 0.4847,
+          "AMR": 0.2565
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "VDR polymorphisms FokI/BsmI/ApaI/TaqI context",
@@ -985,6 +1183,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3171,
+          "AFR": 0.2602,
+          "EAS": 0.0228,
+          "SAS": 0.2986,
+          "AMR": 0.2349
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "TCF7L2 and type 2 diabetes review",
@@ -1060,6 +1269,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4135,
+          "AFR": 0.4939,
+          "EAS": 0.1687,
+          "SAS": 0.2883,
+          "AMR": 0.2622
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "FTO rs9939609 appetite/satiety response",
@@ -1124,6 +1344,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2396,
+          "AFR": 0.2776,
+          "EAS": 0.1865,
+          "SAS": 0.32,
+          "AMR": 0.134
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "MC4R rs17782313 and obesity risk meta-analysis context",
@@ -1175,6 +1406,17 @@
       "orientation_source": "NCBI dbSNP rs1801282 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Ala, alternative Pro; matches the named amino-acid change",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1203,
+          "AFR": 0.0053,
+          "EAS": 0.0258,
+          "SAS": 0.1196,
+          "AMR": 0.1167
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "PPARG Pro12Ala common variant review",
@@ -1232,6 +1474,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs13266634 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.7167,
+          "AFR": 0.9259,
+          "EAS": 0.5427,
+          "SAS": 0.7454,
+          "AMR": 0.7334
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "SLC30A8 rs13266634 C allele and T2D risk",
@@ -1299,6 +1552,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2256,
+          "AFR": 0.118,
+          "EAS": 0.3502,
+          "SAS": 0.2464,
+          "AMR": 0.4841
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "PNPLA3 rs738409 C>G and hepatic fibrosis/HCC risk",
@@ -1349,6 +1613,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs225014 GRCh38.p14 forward alleles (global frequency >= 0.001); forward C encodes Ala92 (NM_000793.6 c.274A>G is G on the gene strand, C on the forward strand). Corrected on 2026-11-28: the curated letter A was the amino acid Ala, not the base A, and had been counting Thr92",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3449,
+          "AFR": 0.4629,
+          "EAS": 0.4405,
+          "SAS": 0.546,
+          "AMR": 0.5144
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "The Physiological Functions and Polymorphisms of Type II Deiodinase.",
@@ -1443,6 +1718,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0944,
+          "AFR": 0.003,
+          "EAS": 0.0,
+          "SAS": 0.0133,
+          "AMR": 0.036
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "PTPN22 R620W and rheumatoid-factor-positive rheumatoid arthritis",
@@ -1484,6 +1770,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4880 GRCh38.p14 forward alleles (global frequency >= 0.001); forward G encodes Ala16 (NM_000636.4 c.47T>C is C on the gene strand and G on the forward strand). Changed from T (Val16) on 2026-11-28 to match the nutrients, muscle, respiratory and longevity packs",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4662,
+          "AFR": 0.4236,
+          "EAS": 0.125,
+          "SAS": 0.5082,
+          "AMR": 0.5836
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "SOD2 Ala16Val mitochondrial targeting review",
@@ -1533,6 +1830,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1050450 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.336,
+          "AFR": 0.2716,
+          "EAS": 0.0724,
+          "SAS": 0.2025,
+          "AMR": 0.1744
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "GPX1 Pro198Leu and reduced enzyme activity",
@@ -1581,6 +1889,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800566 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2107,
+          "AFR": 0.1755,
+          "EAS": 0.4187,
+          "SAS": 0.3579,
+          "AMR": 0.3329
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NQO1 C609T functional activity",
@@ -1622,6 +1941,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1695 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.331,
+          "AFR": 0.4803,
+          "EAS": 0.1786,
+          "SAS": 0.2945,
+          "AMR": 0.4755
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "GSTP1 Ile105Val and substrate-specific enzyme activity",
@@ -1663,6 +1993,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4986790 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0567,
+          "AFR": 0.0711,
+          "EAS": 0.0,
+          "SAS": 0.1258,
+          "AMR": 0.0375
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "TLR4 Asp299Gly signaling consequences",
@@ -1714,6 +2055,17 @@
       "orientation_source": "NCBI dbSNP rs1800795 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "effect_allele_strand_basis": "gene_strand_nomenclature",
       "effect_allele_strand_evidence": "IL6 lies on the forward (+) strand (Ensembl), so the published gene-strand letters in -174G>C equal the forward-strand letters",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5845,
+          "AFR": 0.9818,
+          "EAS": 0.999,
+          "SAS": 0.8609,
+          "AMR": 0.8156
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "IL-6 polymorphisms: a useful genetic tool for inflammation research?",
@@ -1755,6 +2107,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800629 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1342,
+          "AFR": 0.1195,
+          "EAS": 0.0585,
+          "SAS": 0.0532,
+          "AMR": 0.0692
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "TNF gene function summary",
@@ -1796,6 +2159,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4343 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5646,
+          "AFR": 0.1952,
+          "EAS": 0.3204,
+          "SAS": 0.3732,
+          "AMR": 0.3934
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "ACE rs4343 as ACE I/D proxy",

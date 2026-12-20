@@ -369,6 +369,16 @@ SQLite sidecars, and curated marker-pack source data.
   explicit disclosure design before any automatic escalation. Keep the measured
   phenotype in the record (PTPN22's OR 4.57 is rheumatoid-factor-positive
   rheumatoid arthritis only; PNPLA3's twofold is hepatic fat, not disease risk).
+- `effect_allele_frequency` (optional pack row field): `{populations: {EUR, AFR, EAS, SAS, AMR}, source, retrieved}` is the public
+  frequency (0 to 1) of the allele the engine COUNTS (the forward-strand effect allele: the curated letter if it is in
+  `expected_plus_alleles`, else its complement), never of the other allele and never of the letter as written on a reverse-strand gene.
+  Take it from a public population source (1000 Genomes Phase 3 via Ensembl REST; gnomAD genomes only where 1000 Genomes has none) and
+  say which in `source`. A/T and C/G rows get it only with `effect_allele_strand_basis`; when orientation, multi-allelic status or
+  agreement with independent studies is doubtful, omit the field rather than guess (a row without it is "frequency unknown" and no
+  frequency rule hides it). It orders and words results only: it never changes severity, tier, `impact` or a clinically flagged row's
+  visibility, and it is never shown as a risk number. The validator checks the five keys (0..1), a source and a date;
+  `markerPackFrequencies.test.ts` checks orientation anchors, cross-pack agreement and the known omissions. The Rust `MarkerDefinition`
+  (`deny_unknown_fields`) and the TypeScript pack types carry it as optional; `report.rs` passes it to the link unchanged.
 - `clinical_actionability` (`guideline_action` needs a named guideline with PMID,
   `confirm_then_discuss`, `monitoring_context`, `none_established`, plus a basis)
   is separate from effect size and evidence tier; never infer it from either.

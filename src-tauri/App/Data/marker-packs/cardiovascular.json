@@ -60,6 +60,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1551,
+          "AFR": 0.2678,
+          "EAS": 0.0863,
+          "SAS": 0.0869,
+          "AMR": 0.1037
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Association of apolipoprotein E genotypes with lipid levels and coronary risk.",
@@ -267,6 +278,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0626,
+          "AFR": 0.1029,
+          "EAS": 0.1002,
+          "SAS": 0.044,
+          "AMR": 0.0476
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "APOE variant molecular classification",
@@ -306,6 +328,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs10757278 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4742,
+          "AFR": 0.1589,
+          "EAS": 0.5437,
+          "SAS": 0.5041,
+          "AMR": 0.4553
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "9p21 rs10757278 and myocardial infarction",
@@ -345,6 +378,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1799983 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3439,
+          "AFR": 0.0703,
+          "EAS": 0.13,
+          "SAS": 0.1677,
+          "AMR": 0.2147
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NOS3 Glu298Asp and vascular function",
@@ -409,6 +453,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs10455872 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0736,
+          "AFR": 0.0023,
+          "EAS": 0.005,
+          "SAS": 0.0061,
+          "AMR": 0.0331
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "LPA variants and lipoprotein(a)/coronary disease",
@@ -458,6 +513,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs3798220 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0099,
+          "AFR": 0.0045,
+          "EAS": 0.0883,
+          "SAS": 0.002,
+          "AMR": 0.2161
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "LPA variants and lipoprotein(a)/coronary disease",
@@ -508,6 +574,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs11591147 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0209,
+          "AFR": 0.0,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0159
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "PCSK9 SNP rs11591147 is associated with low cholesterol and lower CHD risk",
@@ -557,6 +634,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs6511720 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1103,
+          "AFR": 0.1467,
+          "EAS": 0.0119,
+          "SAS": 0.0787,
+          "AMR": 0.0937
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Identification of functional variants behind LDLR rs6511720 association",
@@ -608,6 +696,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs599839 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2217,
+          "AFR": 0.8215,
+          "EAS": 0.0655,
+          "SAS": 0.2618,
+          "AMR": 0.2522
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "The rs599839 A>G Variant Disentangles Cardiovascular Risk and Hepatocellular Carcinoma in NAFLD Patients",
@@ -656,6 +755,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs12916 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5875,
+          "AFR": 0.7655,
+          "EAS": 0.4891,
+          "SAS": 0.4417,
+          "AMR": 0.5706
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Association between LDL-cholesterol lowering genetic variants and metabolic effects",
@@ -706,6 +816,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs662799 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0835,
+          "AFR": 0.1157,
+          "EAS": 0.2877,
+          "SAS": 0.1912,
+          "AMR": 0.147
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "APOA5 rs662799 and triglycerides: meta-analysis",
@@ -758,6 +879,17 @@
       "orientation_source": "NCBI dbSNP rs328 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Ter, alternative Ser; matches the named amino-acid change",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1302,
+          "AFR": 0.0613,
+          "EAS": 0.122,
+          "SAS": 0.0859,
+          "AMR": 0.0634
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "S447X variant of the lipoprotein lipase gene, lipids, and risk of coronary heart disease in 3 prospective cohort studies",
@@ -808,6 +940,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1260326 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4105,
+          "AFR": 0.0938,
+          "EAS": 0.4812,
+          "SAS": 0.2004,
+          "AMR": 0.3617
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "GCKR P446L and fasting glucose/triglycerides",
@@ -850,6 +993,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs708272 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4254,
+          "AFR": 0.2466,
+          "EAS": 0.375,
+          "SAS": 0.4479,
+          "AMR": 0.4625
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CETP TaqIB and HDL cholesterol",
@@ -891,6 +1045,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs116843064 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0258,
+          "AFR": 0.003,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0245
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "ANGPTL4 loss-of-function and coronary disease",
@@ -1327,6 +1492,17 @@
       "orientation_source": "NCBI dbSNP rs12190287 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "effect_allele_strand_basis": "reported_allele_frequency",
       "effect_allele_strand_evidence": "GWAS Catalog effect-allele frequencies (31 associations, median difference 0.03) match the dbSNP frequency of C (0.66), not its complement (0.34)",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6123,
+          "AFR": 0.9607,
+          "EAS": 0.5903,
+          "SAS": 0.4724,
+          "AMR": 0.536
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CAD genetics review: TCF21 and vascular wall biology",
@@ -1376,6 +1552,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs9349379 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4006,
+          "AFR": 0.0303,
+          "EAS": 0.6855,
+          "SAS": 0.5061,
+          "AMR": 0.3761
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "PHACTR1 rs9349379 and vascular phenotypes",
@@ -1440,6 +1627,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1431,
+          "AFR": 0.1006,
+          "EAS": 0.0258,
+          "SAS": 0.091,
+          "AMR": 0.0692
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide association of early-onset myocardial infarction",
@@ -1489,6 +1687,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs501120 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.8539,
+          "AFR": 0.4977,
+          "EAS": 0.6577,
+          "SAS": 0.637,
+          "AMR": 0.7767
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CXCL12 locus and coronary artery disease",
@@ -1530,6 +1739,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs579459 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2137,
+          "AFR": 0.1286,
+          "EAS": 0.1895,
+          "SAS": 0.1401,
+          "AMR": 0.1369
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Influence of 23 coronary artery disease variants on recurrent myocardial infarction or cardiac death: the GRACE Genetics Study.",
@@ -1616,6 +1836,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs11191548 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0885,
+          "AFR": 0.025,
+          "EAS": 0.2887,
+          "SAS": 0.2209,
+          "AMR": 0.1931
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Blood pressure loci including CYP17A1",
@@ -1708,6 +1939,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs13333226 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2018,
+          "AFR": 0.3381,
+          "EAS": 0.0843,
+          "SAS": 0.2996,
+          "AMR": 0.2493
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "UMOD rs13333226 and hypertension",
@@ -1749,6 +1991,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs699 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4115,
+          "AFR": 0.9032,
+          "EAS": 0.8532,
+          "SAS": 0.636,
+          "AMR": 0.6354
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "AGT M235T and angiotensinogen levels",
@@ -1853,6 +2106,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0119,
+          "AFR": 0.0,
+          "EAS": 0.0,
+          "SAS": 0.0112,
+          "AMR": 0.0101
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "effect_magnitude": "large",
       "sources": [
         {
@@ -2013,6 +2277,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.008,
+          "AFR": 0.0,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0144
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "effect_magnitude": "large",
       "sources": [
         {
@@ -2108,6 +2383,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1801133 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3648,
+          "AFR": 0.09,
+          "EAS": 0.2956,
+          "SAS": 0.1186,
+          "AMR": 0.4741
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CDC MTHFR Gene Variant and Folic Acid Facts",
@@ -2158,6 +2444,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1801131 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3131,
+          "AFR": 0.1513,
+          "EAS": 0.2192,
+          "SAS": 0.4172,
+          "AMR": 0.1513
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CDC MTHFR Gene Variant and Folic Acid Facts",
@@ -2291,6 +2588,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1551,
+          "AFR": 0.2315,
+          "EAS": 0.4514,
+          "SAS": 0.1309,
+          "AMR": 0.2767
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Chromosome 4q25 variants and atrial fibrillation",
@@ -2341,6 +2649,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2106261 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1789,
+          "AFR": 0.2905,
+          "EAS": 0.2778,
+          "SAS": 0.2393,
+          "AMR": 0.2392
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "ZFHX3 rs2106261 and atrial fibrillation in Chinese Han participants",
@@ -2406,6 +2725,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3042,
+          "AFR": 0.3003,
+          "EAS": 0.0308,
+          "SAS": 0.2014,
+          "AMR": 0.1744
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "KCNN3 rs13376333 and atrial fibrillation",
@@ -2455,6 +2785,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs6795970 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4095,
+          "AFR": 0.0522,
+          "EAS": 0.1806,
+          "SAS": 0.3088,
+          "AMR": 0.3559
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide association study of PR interval",
@@ -2504,6 +2845,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs10494366 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the QT-lengthening effect allele (Aarnoudse 2007; Newton-Cheh 2009). Corrected from T on 2026-11-28",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3608,
+          "AFR": 0.6846,
+          "EAS": 0.6607,
+          "SAS": 0.7035,
+          "AMR": 0.438
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NOS1AP rs10494366 and QTc in the Rotterdam Study",
@@ -2855,6 +3207,17 @@
         "inheritance_model": "autosomal_dominant",
         "clinical_state": "unknown"
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0,
+          "AFR": 0.0197,
+          "EAS": 0.001,
+          "SAS": 0.0,
+          "AMR": 0.0014
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "ClinVar TTR Val142Ile/V122I",
@@ -3112,6 +3475,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2107595 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.168,
+          "AFR": 0.2103,
+          "EAS": 0.3581,
+          "SAS": 0.3139,
+          "AMR": 0.2161
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "HDAC9 and large-artery ischemic stroke",
@@ -3285,6 +3659,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0427,
+          "AFR": 0.0023,
+          "EAS": 0.0,
+          "SAS": 0.002,
+          "AMR": 0.0216
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "effect_magnitude": "large",
       "sources": [
         {
@@ -3340,6 +3725,17 @@
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.161,
+          "AFR": 0.0136,
+          "EAS": 0.123,
+          "SAS": 0.0429,
+          "AMR": 0.134
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC guideline for SLCO1B1, ABCG2, CYP2C9 and statin-associated musculoskeletal symptoms",
@@ -3393,6 +3789,17 @@
       "clinical_actionability": {
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0944,
+          "AFR": 0.0129,
+          "EAS": 0.2907,
+          "SAS": 0.0971,
+          "AMR": 0.1412
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {
@@ -3448,6 +3855,17 @@
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023) (+4 more CPIC guidelines for CYP2C19). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1451,
+          "AFR": 0.1702,
+          "EAS": 0.3125,
+          "SAS": 0.3579,
+          "AMR": 0.1052
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC guideline for CYP2C19 and clopidogrel therapy",
@@ -3501,6 +3919,17 @@
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023) (+4 more CPIC guidelines for CYP2C19). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0,
+          "AFR": 0.0023,
+          "EAS": 0.0556,
+          "SAS": 0.0123,
+          "AMR": 0.0
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC CYP2C19-clopidogrel guideline portal",
@@ -3553,6 +3982,17 @@
       "clinical_actionability": {
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023) (+4 more CPIC guidelines for CYP2C19). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2237,
+          "AFR": 0.2352,
+          "EAS": 0.0149,
+          "SAS": 0.136,
+          "AMR": 0.1196
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {
@@ -3610,6 +4050,17 @@
         "basis": "CPIC guideline: CYP2C9, VKORC1, CYP4F2 and Warfarin (PMID 28198005, 2017). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3877,
+          "AFR": 0.0545,
+          "EAS": 0.8849,
+          "SAS": 0.1452,
+          "AMR": 0.4107
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC warfarin dosing guideline 2017 update",
@@ -3663,6 +4114,17 @@
       "clinical_actionability": {
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022) (+3 more CPIC guidelines for CYP2C9). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1243,
+          "AFR": 0.0083,
+          "EAS": 0.001,
+          "SAS": 0.0348,
+          "AMR": 0.0994
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {
@@ -3718,6 +4180,17 @@
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022) (+3 more CPIC guidelines for CYP2C9). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0726,
+          "AFR": 0.0023,
+          "EAS": 0.0337,
+          "SAS": 0.1094,
+          "AMR": 0.0375
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC warfarin dosing guideline",
@@ -3772,6 +4245,17 @@
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: CYP2C9, VKORC1, CYP4F2 and Warfarin (PMID 28198005, 2017). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2903,
+          "AFR": 0.0825,
+          "EAS": 0.2143,
+          "SAS": 0.4131,
+          "AMR": 0.2378
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC warfarin dosing guideline",
@@ -3825,6 +4309,17 @@
       "orientation_source": "NCBI dbSNP rs1800795 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "effect_allele_strand_basis": "gene_strand_nomenclature",
       "effect_allele_strand_evidence": "IL6 lies on the forward (+) strand (Ensembl), so the published gene-strand letters in -174G>C equal the forward-strand letters",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5845,
+          "AFR": 0.9818,
+          "EAS": 0.999,
+          "SAS": 0.8609,
+          "AMR": 0.8156
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "IL-6 polymorphisms: a useful genetic tool for inflammation research?",
@@ -3867,6 +4362,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1205 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3101,
+          "AFR": 0.1702,
+          "EAS": 0.5665,
+          "SAS": 0.3333,
+          "AMR": 0.3746
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "DNA variants, plasma levels and variability of C-reactive protein in myocardial infarction survivors: results from the AIRGENE study.",
@@ -3917,6 +4423,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs671 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0,
+          "AFR": 0.0015,
+          "EAS": 0.1736,
+          "SAS": 0.0,
+          "AMR": 0.0029
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "ALDH2 rs671 and acetaldehyde response to alcohol exposure",
@@ -4055,6 +4572,17 @@
           "ci_high": 0.064
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2177,
+          "AFR": 0.1241,
+          "EAS": 0.7192,
+          "SAS": 0.5654,
+          "AMR": 0.2493
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "The power of genetic diversity in genome-wide association studies of lipids.",
@@ -4122,6 +4650,17 @@
           "ci_high": 0.04
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3569,
+          "AFR": 0.1649,
+          "EAS": 0.6359,
+          "SAS": 0.3978,
+          "AMR": 0.513
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
@@ -4189,6 +4728,17 @@
           "ci_high": 1.12
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.7147,
+          "AFR": 0.6619,
+          "EAS": 0.4157,
+          "SAS": 0.5133,
+          "AMR": 0.5058
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Biobank-driven genomic discovery yields new insight into atrial fibrillation biology.",
@@ -4258,6 +4808,17 @@
           "verification_status": "unverified"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5805,
+          "AFR": 0.795,
+          "EAS": 0.6607,
+          "SAS": 0.6125,
+          "AMR": 0.5908
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genetic variants in novel pathways influence blood pressure and cardiovascular disease risk.",
@@ -4325,6 +4886,17 @@
           "ci_high": 0.38
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4622,
+          "AFR": 0.4939,
+          "EAS": 0.5417,
+          "SAS": 0.4898,
+          "AMR": 0.2637
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "PMID 27618452",
@@ -4390,6 +4962,17 @@
           "verification_status": "unverified"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.7604,
+          "AFR": 0.6513,
+          "EAS": 0.7569,
+          "SAS": 0.5869,
+          "AMR": 0.7277
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Discovery and refinement of loci associated with lipid levels.",
@@ -4457,6 +5040,17 @@
           "ci_high": 1.31
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2207,
+          "AFR": 0.3517,
+          "EAS": 0.4415,
+          "SAS": 0.2423,
+          "AMR": 0.2118
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "PMID 25772935",
@@ -4528,6 +5122,17 @@
           "ci_high": 0.059
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5139,
+          "AFR": 0.7428,
+          "EAS": 0.2083,
+          "SAS": 0.3098,
+          "AMR": 0.5331
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
@@ -4595,6 +5200,17 @@
           "ci_high": 0.099
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.674,
+          "AFR": 0.9274,
+          "EAS": 0.7331,
+          "SAS": 0.7628,
+          "AMR": 0.7882
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
@@ -4660,6 +5276,17 @@
           "verification_status": "unverified"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6014,
+          "AFR": 0.0567,
+          "EAS": 0.2292,
+          "SAS": 0.3947,
+          "AMR": 0.5403
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Discovery and refinement of loci associated with lipid levels.",
@@ -4727,6 +5354,17 @@
           "ci_high": 0.25
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5398,
+          "AFR": 0.9864,
+          "EAS": 0.5238,
+          "SAS": 0.6309,
+          "AMR": 0.5965
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genetic analysis of over 1 million people identifies 535 new loci associated with blood pressure traits.",
@@ -4794,6 +5432,17 @@
           "ci_high": 0.138
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0537,
+          "AFR": 0.1437,
+          "EAS": 0.4187,
+          "SAS": 0.0838,
+          "AMR": 0.1513
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genetic architecture of routinely acquired blood tests in a British South Asian cohort.",
@@ -4859,6 +5508,17 @@
           "verification_status": "unverified"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.7167,
+          "AFR": 0.1188,
+          "EAS": 0.4911,
+          "SAS": 0.5348,
+          "AMR": 0.6527
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Discovery and refinement of loci associated with lipid levels.",
@@ -4928,6 +5588,17 @@
           "ci_high": 1.105
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0885,
+          "AFR": 0.1589,
+          "EAS": 0.3472,
+          "SAS": 0.1861,
+          "AMR": 0.17
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Discovery and systematic characterization of risk variants and genes for coronary artery disease in over a million participants.",
@@ -4999,6 +5670,17 @@
           "ci_high": 0.66
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2227,
+          "AFR": 0.059,
+          "EAS": 0.1359,
+          "SAS": 0.2986,
+          "AMR": 0.1571
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Novel Blood Pressure Locus and Gene Discovery Using Genome-Wide Association Study and Expression Data Sets From Blood and the Kidney.",
@@ -5066,6 +5748,17 @@
           "ci_high": 0.8
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6024,
+          "AFR": 0.5756,
+          "EAS": 0.753,
+          "SAS": 0.5225,
+          "AMR": 0.6686
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Interethnic analyses of blood pressure loci in populations of East Asian and European descent.",
@@ -5136,6 +5829,17 @@
           "ci_high": 1.24
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1223,
+          "AFR": 0.2284,
+          "EAS": 0.002,
+          "SAS": 0.0542,
+          "AMR": 0.1023
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Large-scale association analysis identifies 13 new susceptibility loci for coronary artery disease.",

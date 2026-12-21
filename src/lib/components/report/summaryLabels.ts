@@ -32,7 +32,7 @@ export const CONFIDENCE_PILL_LABELS: Record<SummaryConfidence, string> = {
  */
 export const CONFIDENCE_MEANINGS: Record<SummaryConfidence, string> = {
   strong: 'Many studies agree and the link has held up when others checked it. It is still a tendency, not a certainty.',
-  moderate: 'Several studies agree, but the link is not yet strong. Treat it as a tendency, not a certainty.',
+  moderate: 'Several studies agree, but the link is not yet strong. Take it as a tendency, not a certainty.',
   early: 'Only a few studies so far, or an early idea. It is a first sign that needs more research.',
 };
 

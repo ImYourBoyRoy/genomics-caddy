@@ -20,23 +20,9 @@
   box-sizing: border-box;
   padding: 1.35rem 1.45rem 1.6rem;
   border-radius: 14px;
-  border: 1px solid var(--accent-border);
-  background: var(--surface-glass);
-  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-color);
+  background: var(--surface-card);
   overflow: hidden;
-}
-
-.discovery-panel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.28;
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 70%);
 }
 
 .discovery-hero {
@@ -70,9 +56,9 @@
 
 .discovery-lead {
   margin: 0;
-  max-width: 40rem;
-  font-size: var(--ds-fs-small);
-  line-height: 1.5;
+  max-width: var(--ds-measure);
+  font-size: var(--ds-fs-body);
+  line-height: var(--ds-lh-body);
   color: var(--text-secondary);
 }
 
@@ -288,10 +274,9 @@
   color: var(--text-secondary);
 }
 
-.discovery-search input:focus {
-  outline: none;
-  border-color: rgba(45, 212, 191, 0.45);
-  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.12);
+.discovery-search input:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .discovery-toolbar-actions {
@@ -564,7 +549,7 @@
 
 .discovery-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #2dd4bf, #38bdf8);
+  background: var(--accent-bright);
   transition: width 0.25s ease;
 }
 
@@ -605,4 +590,48 @@
   .discovery-open {
     align-self: stretch;
   }
+}
+
+/* Example searches under the search box: each names what it looks for, so the chip explains itself. */
+.discovery-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-s-2);
+}
+
+.discovery-examples-label {
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+}
+
+.discovery-example {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--ds-s-2);
+  min-height: 2.25rem;
+  padding: var(--ds-s-1) var(--ds-s-3);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-pill);
+  background: var(--surface-inset);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--ds-fs-small);
+  cursor: pointer;
+}
+
+.discovery-example-kind {
+  color: var(--text-secondary);
+}
+
+.discovery-example:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.discovery-example:focus-visible {
+  border-color: var(--accent-border);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }

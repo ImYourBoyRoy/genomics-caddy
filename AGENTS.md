@@ -719,6 +719,15 @@ SQLite sidecars, and curated marker-pack source data.
   "more results" line); its honesty header shows only with `showTitle`. Sizes in these files come from the `--ds-*` type scale (nothing under 14px
   except 12px uppercase labels).
 
+- One sticky strip (round 9, user 2026-12-21: the stuck profile header, tab bar and "Jump to" row took about 200px at 900x1000). On the
+  Report tab only the "Jump to" row (`ReportChapterNav`, `report-chapters.css`) stays stuck: `+page.svelte` adds `content-header-scrolls`
+  to the header there, so the name row and menu scroll away; other tabs keep the sticky `.content-header`. Never add a second sticky bar
+  to the report. `ReportChapterNav` adds the header height only when the header is itself sticky and publishes the room the bars take as
+  `--report-chapter-scroll-offset` on `.dashboard-v2`; EVERY `scroll-margin-top` on the Report must use that variable (no literal rem
+  left over from an older stack). The strip thins to 40px under 900px wide and 36px under 800px tall. The narrow "Data controls" button
+  has its own 3.25rem band (`--data-toggle-band`, the top padding of `.main-slot`, which does not scroll), so it never covers content or
+  the strip. `styles/stickyStack.styles.test.ts` and `layoutOverflow.styles.test.ts` pin this.
+
 - Page frame and header (layout audit, user 2026-12-19). One frame governs the page: `styles/page-frame.css` defines
   `--page-frame-max` (1400px) and applies it once to every direct child of `.main-content` (reference bar, `.content-header`,
   `.tab-content`, footer note) with `scrollbar-gutter: stable`, so the menu never shifts between tabs. A panel root must not set its

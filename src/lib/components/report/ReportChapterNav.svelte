@@ -6,10 +6,12 @@
   button on the right expands or collapses every chapter. The link for the chapter being read is marked with aria-current.
   Inputs: the chapters to show, which are open, select and set-all callbacks. No counts are shown here (the chapters
   show their own).
-  Notes: Sticks below the app's own sticky header; the offset is measured, not hard-coded, because that header's
-  height changes with the window width. It also publishes the same offset as --report-chapter-scroll-offset on its
-  parent so anchors inside chapters scroll clear of both sticky bars. The row never wraps: it scrolls (no visible
-  scrollbar), and the fade shows only on a side that has more to reveal. Hidden when printing.
+  Notes: This is the ONE sticky strip of the Report tab: the profile header scrolls away there (theme.css,
+  .content-header-scrolls), so the row sticks at the top. If the app header is sticky anyway (another layout), the row
+  sticks just below it; the header is measured, not hard-coded, because its height changes with the window width. The
+  row publishes the room the sticky bars take as --report-chapter-scroll-offset on its parent so every anchor on the
+  Report scrolls clear of them. The row never wraps: it scrolls (no visible scrollbar), the fade shows only on a side
+  that has more to reveal, and every link stays a real button in the tab order. Hidden when printing.
   Styling lives in styles/components/report-chapters.css (static sheet for WebKitGTK).
   */
   import '#lib/styles/components/report-chapters.css';
@@ -45,14 +47,16 @@
     onSelect(id);
   }
 
-  // Stick just below the app header and tell the page how much room the two sticky bars take.
+  // Stick at the top, or just below the app header when that header is itself sticky, and tell the page how much room the
+  // sticky bars take. A header that scrolls away (the Report tab) takes no room.
   $effect(() => {
     const nav = navEl;
     if (!nav) return;
     const header = document.querySelector<HTMLElement>('.content-header');
     const host = nav.parentElement;
     const update = () => {
-      const headerHeight = header ? Math.round(header.getBoundingClientRect().height) : 0;
+      const headerIsSticky = !!header && ['sticky', 'fixed'].includes(getComputedStyle(header).position);
+      const headerHeight = header && headerIsSticky ? Math.round(header.getBoundingClientRect().height) : 0;
       nav.style.top = `${headerHeight}px`;
       const navHeight = Math.round(nav.getBoundingClientRect().height);
       host?.style.setProperty('--report-chapter-scroll-offset', `${headerHeight + navHeight + 12}px`);

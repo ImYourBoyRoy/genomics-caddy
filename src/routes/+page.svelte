@@ -1100,7 +1100,7 @@ function selectTab(tab: string) {
           onOpenSettings={() => sidebarApi?.openSettings('data')}
           onShowDatabases={() => sidebarApi?.showDatabases()}
         />
-        <header class="content-header">
+        <header class="content-header" class:content-header-scrolls={activeTab === "report"}>
           <div class="content-header-top">
             <div class="profile-summary">
               <h2 class="profile-name" aria-label="Profile {selectedSample.name}">{selectedSample.name}</h2>

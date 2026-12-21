@@ -71,7 +71,7 @@ describe('SectionCard semantic status styling', () => {
   it('gives each section a stable anchor for the dashboard health-area index', () => {
     expect(source).toContain('let sectionAnchorId = $derived(`report-section-${section.name.toLowerCase()');
     expect(source).toContain('id={sectionAnchorId}');
-    expect(styleBlock).toContain('scroll-margin-top: 1rem;');
+    expect(styleBlock).toContain('scroll-margin-top: var(--report-chapter-scroll-offset, 7.5rem);');
   });
 
   it('keeps the section title as a heading outside the expandable button content', () => {

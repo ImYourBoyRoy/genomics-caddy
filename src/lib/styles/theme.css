@@ -1432,6 +1432,11 @@ h1, h2, h3, h4, h5, h6 {
   container-type: inline-size;
   container-name: page-header;
 }
+/* The Report tab keeps ONE thin sticky strip, the "Jump to" row (report-chapters.css). The profile name and the menu scroll
+   away with the page, so the reading space is not eaten by three stuck bars. Other tabs keep the sticky header. */
+.content-header.content-header-scrolls {
+  position: static;
+}
 .content-header-top {
   display: flex;
   justify-content: space-between;
@@ -2792,6 +2797,7 @@ h1, h2, h3, h4, h5, h6 {
 @media (max-width: 900px) {
   :root {
     --sidebar-width: 280px;
+    --data-toggle-band: 3.25rem;
   }
 
   .app-layout {
@@ -2826,9 +2832,17 @@ h1, h2, h3, h4, h5, h6 {
     cursor: pointer;
   }
 
+  /* The Data controls button lives in its own band above the scrolling page (the band is the top padding of .main-slot, which
+     does not scroll), so it never covers content or the sticky "Jump to" strip. 0.25rem + 44px (2.75rem) = 3rem, inside the
+     3.25rem band. */
+  .main-slot {
+    box-sizing: border-box;
+    padding-top: var(--data-toggle-band);
+  }
+
   .mobile-sidebar-toggle {
     position: fixed;
-    top: 0.75rem;
+    top: 0.25rem;
     right: 0.75rem;
     z-index: 120;
     display: inline-flex;
@@ -2840,8 +2854,8 @@ h1, h2, h3, h4, h5, h6 {
     background: var(--surface-raised);
     color: var(--text-primary);
     font: inherit;
-    font-size: 0.72rem;
-    font-weight: 700;
+    font-size: var(--ds-fs-small);
+    font-weight: var(--ds-fw-semibold);
     cursor: pointer;
     box-shadow: 0 0.5rem 1.25rem var(--shadow-floating);
   }
@@ -2852,12 +2866,11 @@ h1, h2, h3, h4, h5, h6 {
     background: var(--accent-soft);
   }
 
-  /* The floating Data controls button occupies top 0.75rem + 44px (3.5rem) at the right edge;
-     keep the first content block (e.g. the reference-data banner) below it. The focus-mode
-     selector is repeated because its 3.25rem rule is more specific than .main-content. */
+  /* The band above holds the button, so the page itself starts flush at the top. The focus-mode selector is repeated
+     because its 3.25rem rule is more specific than .main-content. */
   .main-content,
   .app-layout.focus-mode .main-content {
-    padding-top: 3.75rem;
+    padding-top: 0;
   }
 
   .sidebar-region {
@@ -3651,7 +3664,7 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
-  scroll-margin-top: 1.5rem;
+  scroll-margin-top: var(--report-chapter-scroll-offset, 7.5rem);
 }
 
 .main-content .dashboard-v2 .guidance-group-heading {
@@ -4039,7 +4052,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .main-content .dashboard-v2 #lab-followups-card {
-  scroll-margin-top: 7.5rem;
+  scroll-margin-top: var(--report-chapter-scroll-offset, 7.5rem);
 }
 
 .main-content .dashboard-v2 .health-area-index {
@@ -4471,6 +4484,7 @@ h1, h2, h3, h4, h5, h6 {
     display: block;
     width: auto;
     height: auto;
+    padding: 0;
     overflow: visible;
   }
 

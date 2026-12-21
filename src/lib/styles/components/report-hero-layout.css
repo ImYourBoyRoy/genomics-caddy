@@ -138,5 +138,11 @@ gradient, no glow, no transitions. Every flex or grid child sets min-width: 0 an
   .report-hero-layout { display: block; }
   .report-hero-actions,
   .report-button { display: none !important; }
-  .report-howto { margin-top: var(--ds-s-4); border: 1px solid black !important; }
+  /* "How to read this" prints with the result (it explains the labels on the page) and never splits across two pages. */
+  .report-howto {
+    margin-top: var(--ds-s-4);
+    border: 1px solid black !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }

@@ -82,5 +82,8 @@ transitions. Meaning is always the words; the dots and the caret are decoration.
   /* Collapsed on screen, open on paper. */
   .evidence-pill-meaning[hidden] { display: block !important; }
   .evidence-pill-caret { display: none !important; }
+  /* The pill is a button on screen; on paper it is a plain outlined label with its note open under it. */
+  .summary-chip.evidence-pill { border: 1px solid black !important; text-decoration: none !important; }
+  .evidence-legend-marks { color: black !important; }
   .evidence-pill-meaning { border-left: 2px solid black !important; }
 }

@@ -1,6 +1,6 @@
 // ./src/lib/components/sidebar/referenceDataCard.ts
 /*
-Purpose: The plain wording of the sidebar's one "Reference data" card: a one-line status ("All set", "4 of 9 ready",
+Purpose: The plain wording of the sidebar's one "Reference data" card: a one-line status ("All set", "4 of 9 databases ready",
 "Downloading…"), one calm sentence under it, and the single primary action when something is missing or newer.
 Every number comes from the one catalog model (`referenceCatalogModel.ts`); this file counts nothing itself.
 Why pure: so each state and its wording can be unit-tested without the sidebar.

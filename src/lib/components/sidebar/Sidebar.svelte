@@ -1042,7 +1042,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
     }
     if (hasFreshProvenOfflineUpdate(offlineStatusFresh, asset)) {
       // Only show Update when the server has a newer identity (not merely force-checked).
-      return { label: '🔄 Update', variant: 'warning', isForce: true };
+      return { label: 'Update', variant: 'warning', isForce: true };
     }
     if (forceRedownload) {
       return { label: '⬇ Re-download', variant: 'warning', isForce: true };
@@ -1554,9 +1554,9 @@ import { onMount, onDestroy, untrack } from 'svelte';
     <div class="liftover-status-copy">
       <strong>Liftover assembly</strong>
       {#if isChainDownloaded}
-        <span class="badge success">🟢 GRCh38 Active</span>
+        <span class="badge success">GRCh38 Active</span>
       {:else}
-        <span class="badge warning">⚠️ GRCh37 Only</span>
+        <span class="badge warning">GRCh37 Only</span>
       {/if}
     </div>
     <div class="liftover-status-actions">
@@ -1762,7 +1762,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
 
     {#if syncErrors.__all__}
       <div class="sync-error-block">
-        <strong>⚠️ Sync errors:</strong>
+        <strong>Sync errors:</strong>
         <pre class="sidebar-error-detail">{syncErrors.__all__}</pre>
       </div>
     {/if}
@@ -1903,7 +1903,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
           <!-- Per-asset error display -->
           {#if syncErrors[db.assetId]}
             <div class="sync-error-block asset-feedback">
-              <strong>⚠️ Error:</strong>
+              <strong>Error:</strong>
               <span>{syncErrors[db.assetId]}</span>
             </div>
           {/if}
@@ -1911,7 +1911,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
           <!-- Per-asset success message -->
           {#if syncMessages[db.assetId] && !isActive}
             <div class="sync-ok-block asset-feedback">
-              <span>✅ {syncMessages[db.assetId].split('\n')[0]}</span>
+              <span>{syncMessages[db.assetId].split('\n')[0]}</span>
             </div>
           {/if}
         </div>

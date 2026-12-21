@@ -26,10 +26,10 @@ describe('welcome Step 2 card text for each state', () => {
     expect(card.headline).toContain('ClinVar, GWAS');
   });
 
-  it('says "N of 9 ready" and how many are still missing', () => {
+  it('says "N of 9 databases ready" and how many are still missing', () => {
     const card = welcomeCatalogCard(seeded(installed(3)), { now: 0 });
     expect(card).toMatchObject({ mode: 'missing', title: 'Download missing catalogs', disabled: false });
-    expect(card.headline).toBe('3 of 9 ready · 6 still missing');
+    expect(card.headline).toBe('3 of 9 databases ready · 6 still missing');
     expect(card.catalog.counts.ready).toBe(3);
   });
 
@@ -48,7 +48,7 @@ describe('welcome Step 2 card text for each state', () => {
     state = applyDownloadProgress(state, { asset_id: ids[4], bytes_downloaded: 5_000_000, total_bytes: 0 }, 100);
     state = applyImportProgress(state, { asset_id: ids[2], rows_processed: 1200, message: 'x', percent: 12.4 }, 100);
     const card = welcomeCatalogCard(state, { now: 200 });
-    expect(card).toMatchObject({ mode: 'running', title: 'Downloading catalogs', headline: '1 of 9 ready', disabled: true });
+    expect(card).toMatchObject({ mode: 'running', title: 'Downloading catalogs', headline: '1 of 9 databases ready', disabled: true });
     // A file that is downloaded and waiting for its turn to be indexed is one of the waiting ones.
     expect(card.segments).toBe('3 downloading · 1 indexing · 4 waiting');
     expect(card.segments).toBe(card.catalog.activity);
@@ -85,7 +85,7 @@ describe('welcome Step 2 card text for each state', () => {
     );
     // Update flags count only after a remote check answered.
     expect(updates.mode).toBe('all_ready');
-    expect(updates.headline).toBe('9 of 9 ready');
+    expect(updates.headline).toBe('9 of 9 databases ready');
     expect(updates.title).toBe('Manage reference catalogs');
     expect(updates.disabled).toBe(false);
   });

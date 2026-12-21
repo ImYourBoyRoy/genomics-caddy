@@ -299,9 +299,8 @@
   }
   .finding-label {
     display: inline-block;
-    font-size: 0.62rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-size: var(--ds-fs-small);
+    letter-spacing: 0;
     color: #7dd3fc;
     margin-bottom: 4px;
   }
@@ -314,7 +313,7 @@
     flex-shrink: 0;
     border-radius: 999px;
     padding: 3px 8px;
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     background: rgba(255, 255, 255, 0.08);
   }
   .finding-status-stack {
@@ -328,19 +327,19 @@
   .impact-chip {
     border-radius: 999px;
     padding: 3px 8px;
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
     color: #dbeafe;
     background: rgba(59, 130, 246, 0.14);
   }
   .ev-user-finding p {
     margin: 8px 0;
-    font-size: 0.86rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.45;
   }
   .impact-description {
     color: #bfdbfe;
-    font-size: 0.78rem !important;
+    font-size: var(--ds-fs-small) !important;
   }
   .finding-badges {
     display: flex;
@@ -348,14 +347,14 @@
     gap: 6px;
   }
   .finding-badges span {
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     border-radius: 999px;
     padding: 2px 7px;
     background: rgba(255, 255, 255, 0.08);
   }
   .safety-boundary {
     color: #fcd34d;
-    font-size: 0.74rem !important;
+    font-size: var(--ds-fs-small) !important;
   }
   .next-action-callout {
     display: grid;
@@ -367,13 +366,12 @@
     background: rgba(14, 165, 233, 0.08);
   }
   .next-action-callout strong {
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-size: var(--ds-fs-small);
+    letter-spacing: 0;
     color: #7dd3fc;
   }
   .next-action-callout span {
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
   .finding-detail-grid {
@@ -384,15 +382,14 @@
   }
   .finding-detail-grid h5 {
     margin: 0 0 5px;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-size: var(--ds-fs-small);
+    letter-spacing: 0;
     opacity: 0.8;
   }
   .finding-detail-grid ul {
     margin: 0;
     padding-left: 18px;
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
   .ev-card-header {
@@ -409,7 +406,7 @@
     align-items: center;
   }
   .gene-badge, .rsid-badge, .genotype-badge, .score-chip, .source-tag, .trait-cat {
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     padding: 2px 8px;
     border-radius: 999px;
     background: rgba(120, 160, 255, 0.12);
@@ -425,31 +422,30 @@
   }
   .ev-section h5 {
     margin: 0 0 6px;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-size: var(--ds-fs-small);
+    letter-spacing: 0;
     opacity: 0.75;
   }
   .synthesis, .direction-label { margin: 4px 0; font-size: 0.9rem; }
-  .direction-code { font-size: 0.75rem; opacity: 0.8; }
+  .direction-code { font-size: var(--ds-fs-small); opacity: 0.8; }
   .ledger-table-wrap { overflow-x: auto; }
-  .ledger-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+  .ledger-table { width: 100%; border-collapse: collapse; font-size: var(--ds-fs-small); }
   .ledger-table th, .ledger-table td {
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     padding: 4px 6px;
     text-align: left;
   }
   .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
-  .flag-list { margin: 0; padding-left: 18px; font-size: 0.82rem; }
+  .flag-list { margin: 0; padding-left: 18px; font-size: var(--ds-fs-small); }
   .flag-list.missing { color: #e8a85a; }
   .flag-list.positive { color: #7fd4a0; }
-  .muted { opacity: 0.65; font-size: 0.85rem; }
+  .muted { opacity: 0.65; font-size: var(--ds-fs-small); }
   .ev-card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
   .raw-payload {
     margin-top: 10px;
     max-height: 240px;
     overflow: auto;
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     background: rgba(0, 0, 0, 0.35);
     padding: 8px;
     border-radius: 6px;

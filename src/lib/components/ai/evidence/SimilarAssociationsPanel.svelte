@@ -79,10 +79,10 @@
 <style>
   .similar-panel { margin-top: 12px; }
   .similar-header h4 { margin: 0 0 4px; }
-  .hint { margin: 0 0 10px; font-size: 0.82rem; opacity: 0.75; }
+  .hint { margin: 0 0 10px; font-size: var(--ds-fs-small); opacity: 0.75; }
   .mode-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
   .mode-chip {
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     padding: 4px 10px;
     border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -90,6 +90,6 @@
     cursor: pointer;
   }
   .mode-chip.active { background: rgba(120, 160, 255, 0.2); }
-  .status, .error { font-size: 0.85rem; }
+  .status, .error { font-size: var(--ds-fs-small); }
   .error { color: #f08080; }
 </style>

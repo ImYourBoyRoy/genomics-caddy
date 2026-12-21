@@ -15,7 +15,7 @@
   color: var(--text-secondary);
   border-radius: 999px;
   padding: 0.35rem 0.85rem;
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   font-weight: 600;
   letter-spacing: 0.02em;
   cursor: pointer;
@@ -59,13 +59,13 @@
 .vector-workbench-lead {
   margin: 0;
   max-width: 44rem;
-  font-size: 0.84rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.45;
   color: var(--text-secondary);
 }
 
 .vector-workbench-lead code {
-  font-size: 0.85em;
+  font-size: 1em;
   padding: 0.05rem 0.25rem;
   border-radius: 4px;
   background: var(--surface-subtle);
@@ -83,7 +83,7 @@
   margin-left: 0.35rem;
   padding: 0.1rem 0.45rem;
   border-radius: 4px;
-  font-size: 0.7rem;
+  font-size: var(--ds-fs-small);
   font-weight: 600;
   color: var(--accent-bright);
   border: 1px solid var(--accent-border);
@@ -96,7 +96,7 @@
   color: var(--text-primary);
   border-radius: 6px;
   padding: 0.4rem 0.55rem;
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
 }
 
 .viewer-layout {
@@ -121,7 +121,7 @@
 .viewer-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.8rem;
+  font-size: var(--ds-fs-small);
 }
 
 .viewer-table th,
@@ -136,9 +136,8 @@
   top: 0;
   background: var(--surface-panel);
   color: var(--text-secondary);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: var(--ds-fs-small);
+  letter-spacing: 0;
 }
 
 .viewer-table tbody tr {
@@ -169,7 +168,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 0.35rem 0.75rem;
   margin: 0 0 0.75rem;
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
 }
 
 .detail-grid dt {
@@ -183,7 +182,7 @@
 }
 
 .detail-text {
-  font-size: 0.8rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.45;
   color: var(--text-secondary);
   max-height: 12rem;
@@ -198,7 +197,7 @@
 }
 
 .detail-tags .tag {
-  font-size: 0.68rem;
+  font-size: var(--ds-fs-small);
   padding: 0.15rem 0.4rem;
   border-radius: 4px;
   background: rgba(139, 92, 246, 0.15);
@@ -207,25 +206,25 @@
 
 .vector-workbench-note {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--ds-fs-small);
   color: var(--status-warning-text);
 }
 
 .vector-workbench-error {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
   color: var(--status-danger-strong-text);
 }
 
 .vector-workbench-empty {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
 }
 
 .vector-workbench-path {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
   word-break: break-all;
 }
@@ -245,10 +244,9 @@
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  font-size: 0.72rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
 }
 
 .pack-draft-controls .field.grow {
@@ -264,7 +262,7 @@
   color: var(--text-primary);
   border-radius: 6px;
   padding: 0.4rem 0.5rem;
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
 }
 
 .pack-merge-block {
@@ -294,7 +292,7 @@
   color: var(--text-primary);
   border-radius: 6px;
   padding: 0.4rem 0.5rem;
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
 }
 
 .warn-chip {
@@ -309,7 +307,7 @@
   border: 1px solid var(--accent-border);
   background: var(--accent-soft);
   color: var(--text-primary);
-  font-size: 0.85rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.45;
 }
 
@@ -326,7 +324,7 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
   text-transform: none;
   letter-spacing: 0;
@@ -335,20 +333,20 @@
 .pack-draft-steps {
   margin: 0;
   padding-left: 1.2rem;
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.5;
   color: var(--text-secondary);
 }
 
 .pack-draft-steps code {
-  font-size: 0.85em;
+  font-size: 1em;
 }
 
 .draft-list {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.72rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
 }
 
@@ -360,7 +358,7 @@
 
 .vector-workbench-card .subhead {
   margin: 0.25rem 0 0;
-  font-size: 0.85rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
 }
 
@@ -381,7 +379,7 @@
 
 .workbench-boot-banner p {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--ds-fs-small);
   color: var(--accent-bright);
   line-height: 1.4;
 }
@@ -404,9 +402,8 @@
 }
 
 .atlas-method {
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-size: 0.72em;
+  letter-spacing: 0;
+  font-size: var(--ds-fs-small);
   opacity: 0.8;
 }
 
@@ -432,7 +429,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  font-size: 0.68rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
   min-width: 160px;
 }
@@ -459,7 +456,7 @@
 
 .atlas-panel .hint,
 .atlas-panel .footnote {
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-muted, #94a3b8);
   margin: 0;
 }
@@ -467,13 +464,13 @@
 .atlas-panel .warning {
   color: var(--warning, #fbbf24);
   margin: 0;
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
 }
 
 .atlas-panel .info {
   color: var(--text-muted, #94a3b8);
   margin: 0;
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
 }
 
 .atlas-panel .error {
@@ -507,7 +504,7 @@
 .atlas-progress-meta {
   display: flex;
   justify-content: space-between;
-  font-size: 0.65rem;
+  font-size: var(--ds-fs-small);
   opacity: 0.8;
   font-family: var(--font-mono), monospace;
 }
@@ -579,7 +576,7 @@
   border-radius: 12px;
   border: 1px solid rgba(56, 189, 248, 0.25);
   background: var(--surface-panel);
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
   min-height: 7.5rem;
 }
@@ -600,7 +597,7 @@
 
 .atlas-tooltip-hint {
   margin-top: 0.35rem;
-  font-size: 0.68rem;
+  font-size: var(--ds-fs-small);
   color: var(--status-info-text);
 }
 
@@ -618,7 +615,7 @@
   grid-template-columns: 10px 1fr auto;
   gap: 0.45rem;
   align-items: center;
-  font-size: 0.7rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
 }
 
@@ -662,7 +659,7 @@
 .atlas-empty p {
   margin: 0;
   max-width: 28rem;
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
   line-height: 1.45;
 }

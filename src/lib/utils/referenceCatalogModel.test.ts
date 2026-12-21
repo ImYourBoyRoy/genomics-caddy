@@ -74,7 +74,7 @@ describe('the one catalog model: states and counts', () => {
     expect(states).toEqual(['ready', 'queued', 'downloading', 'retrying', 'downloaded', 'indexing', 'failed', 'cancelled', 'not_downloaded']);
     expect(model.counts).toMatchObject({ ready: 1, downloading: 2, retrying: 1, indexing: 1, waiting: 2, failed: 1, cancelled: 1, missing: 8 });
     expect(model.activity).toBe('1 downloading · 1 reconnecting · 1 indexing · 2 waiting · 1 needs another try · 1 stopped');
-    expect(model.headline).toBe('1 of 9 ready');
+    expect(model.headline).toBe('1 of 9 databases ready');
     expect(model.active).toBe(true);
   });
 
@@ -91,7 +91,7 @@ describe('the one catalog model: states and counts', () => {
     const updating = buildCatalogModel(applyAssetState(state, event(ids[0], 1, 'downloading', { local_present: true, indexed: true, indexed_at: 1, update_available: true }), 5));
     expect(updating.catalogs[0].state).toBe('downloading');
     expect(updating.counts.ready).toBe(9);
-    expect(updating.headline).toBe('9 of 9 ready');
+    expect(updating.headline).toBe('9 of 9 databases ready');
   });
 
   it('treats a failed or stopped update of a ready file as still ready', () => {
@@ -257,9 +257,9 @@ describe('the headline is consistent everywhere, for every state combination', (
     for (const { state, seed } of combinations(600)) {
       const model = buildCatalogModel(state);
       expect(model.counts.total, String(seed)).toBe(9);
-      expect(model.headline, String(seed)).toMatch(/^\d of 9 ready$/);
+      expect(model.headline, String(seed)).toMatch(/^\d of 9 databases ready$/);
       expect(model.counts.ready + model.counts.missing, String(seed)).toBe(9);
-      expect(model.headline).toBe(`${model.counts.ready} of 9 ready`);
+      expect(model.headline).toBe(`${model.counts.ready} of 9 databases ready`);
       expect(model.catalogs).toHaveLength(9);
       expect(model.activity).not.toMatch(/\bof\b/);
       expect(model.missingIds).toHaveLength(model.counts.missing);
@@ -291,7 +291,7 @@ describe('the headline is consistent everywhere, for every state combination', (
   it('does not change shape or denominator when run activity starts, progresses and finishes', () => {
     let state = seeded(ready(ids[0], ids[1], ids[2], ids[3]));
     const before = buildCatalogModel(state);
-    expect(before.headline).toBe('4 of 9 ready');
+    expect(before.headline).toBe('4 of 9 databases ready');
     expect(before.activity).toBe('');
     const steps: Array<ReturnType<typeof event>> = [
       event(ids[4], 1, 'queued'), event(ids[5], 1, 'queued'), event(ids[6], 1, 'queued'), event(ids[7], 1, 'queued'), event(ids[8], 1, 'queued'),
@@ -302,7 +302,7 @@ describe('the headline is consistent everywhere, for every state combination', (
       state = applyAssetState(state, step, 10);
       const model = buildCatalogModel(state);
       // While files are being fetched and indexed the same headline stays; only the activity phrase moves.
-      expect(model.headline).toBe('4 of 9 ready');
+      expect(model.headline).toBe('4 of 9 databases ready');
       expect(model.counts.total).toBe(9);
       expect(model.active).toBe(true);
       expect(model.activity).not.toBe('');
@@ -311,10 +311,10 @@ describe('the headline is consistent everywhere, for every state combination', (
     expect(mid.activity).toBe('2 downloading · 1 indexing · 2 waiting');
     // A file becoming ready moves only the number.
     state = applyAssetState(state, event(ids[4], 5, 'ready'), 11);
-    expect(buildCatalogModel(state).headline).toBe('5 of 9 ready');
+    expect(buildCatalogModel(state).headline).toBe('5 of 9 databases ready');
     for (const id of ids.slice(5)) state = applyAssetState(state, event(id, 6, 'ready'), 12);
     const done = buildCatalogModel(state);
-    expect(done).toMatchObject({ headline: '9 of 9 ready', activity: '', active: false, tone: 'ok' });
+    expect(done).toMatchObject({ headline: '9 of 9 databases ready', activity: '', active: false, tone: 'ok' });
   });
 
   it('activityPhrase is the only place the activity wording lives', () => {

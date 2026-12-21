@@ -28,6 +28,7 @@
     type PlanActionItem,
   } from '../../utils/planActions';
   import { plainPolarityMark } from '../../utils/plainReviewCopy';
+  import { plainGeneLine } from '../../utils/planRowCopy';
   import type { RecommendationTheme, RecommendationThemeGroup } from '../../utils/recommendationThemes.types';
   import RecommendationThemeGroupList from './RecommendationThemeGroupList.svelte';
   import { summaryForReport } from '../../utils/reportSummaryCache';
@@ -144,6 +145,8 @@
   }
 
   function polarityLabel(item: PlanActionItem): string {
+    // A test that is only optional is not a "habit to lean into": say what it is.
+    if (item.domain === 'tests' && item.polarity === 'do') return 'Optional check';
     return plainPolarityMark(item.polarity);
   }
 
@@ -287,8 +290,8 @@
                       <span class="plan-item-detail">{usefulDetail(item)}</span>
                     {/if}
                     <span class="plan-item-meta">
-                      {#if item.genes.length > 0}<span>{item.genes.slice(0, 4).join(' · ')}</span>{/if}
-                      {#if item.evidence}<span>{item.evidence}</span>{/if}
+                      {#if item.evidence}<span class="plan-item-tag">{item.evidenceText ?? item.evidence}</span>{/if}
+                      {#if item.genes.length > 0}<span>{plainGeneLine(item.genes)}</span>{/if}
                     </span>
                   </div>
                   {#if proofLink && onViewProof}

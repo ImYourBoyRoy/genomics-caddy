@@ -109,14 +109,14 @@
                     onclick={() => startEditingSession(session)}
                     aria-label="Rename consultation"
                   >
-                    ✏️
+                    Rename
                   </button>
                   <button
                     type="button" class="btn-session-action delete-btn"
                     onclick={() => deleteSession(session.id)}
                     aria-label="Delete consultation"
                   >
-                    🗑
+                    Delete
                   </button>
                 </div>
               {/if}

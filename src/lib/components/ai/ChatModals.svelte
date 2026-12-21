@@ -46,7 +46,7 @@
           class="btn btn-secondary" 
           onclick={() => triggerAlert("System prompt copied to clipboard!")}
         >
-          📋 Copy System Prompt
+          Copy System Prompt
         </button>
         <button class="btn btn-accent" onclick={() => showPromptInspector = false}>
           Close
@@ -72,7 +72,6 @@
           class="btn-export-option"
           onclick={() => triggerExport("standard")}
         >
-          <div class="export-option-icon">📄</div>
           <div class="export-option-details">
             <strong>Standard Conversation Log</strong>
             <span>Markdown file containing only the chat questions and AI responses.</span>
@@ -84,7 +83,6 @@
           class="btn-export-option"
           onclick={() => triggerExport("clinical")}
         >
-          <div class="export-option-icon">🏥</div>
           <div class="export-option-details">
             <strong>Clinical Handoff &amp; Frontier LLM Bundle</strong>
             <span>Includes user health profile (goals, diet, medications), clinical summary of active variants, copy-pasteable JSON prompt context for external models (Claude/GPT-4o), and full chat transcript.</span>
@@ -181,7 +179,7 @@
   }
 
   .modal-description {
-    font-size: 0.85rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     line-height: 1.4;
     margin: 0;
@@ -194,7 +192,7 @@
     border-radius: 6px;
     overflow-y: auto;
     font-family: monospace;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     color: var(--accent-bright);
     line-height: 1.4;
     white-space: pre-wrap;
@@ -259,13 +257,6 @@
     border-color: rgba(20, 184, 166, 0.35);
   }
 
-  .export-option-icon {
-    font-size: 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
   .export-option-details {
     display: flex;
     flex-direction: column;
@@ -274,12 +265,12 @@
   }
 
   .export-option-details strong {
-    font-size: 0.85rem;
+    font-size: var(--ds-fs-small);
     color: #ffffff;
   }
 
   .export-option-details span {
-    font-size: 0.74rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     line-height: 1.3;
   }

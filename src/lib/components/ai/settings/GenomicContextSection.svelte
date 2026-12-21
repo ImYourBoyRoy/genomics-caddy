@@ -36,7 +36,7 @@
 </script>
 
 <details class="settings-details-group">
-  <summary class="settings-details-summary">🧬 Genomic Data Context</summary>
+  <summary class="settings-details-summary">Genomic Data Context</summary>
   <div class="settings-details-content">
     <p class="card-hint">Select which marker packs the model is allowed to read:</p>
     <div class="packs-list scrollable">
@@ -54,7 +54,7 @@
     </label>
     
     <div class="context-pill mt-2">
-      📊 Pool <strong>{contextStats.total}</strong> · sending <strong>{contextStats.included}</strong>
+      Pool <strong>{contextStats.total}</strong> · sending <strong>{contextStats.included}</strong>
       {#if contextStats.estimatedTokens != null}
         · ~<strong>{contextStats.estimatedTokens.toLocaleString()}</strong> tokens
       {/if}
@@ -73,7 +73,7 @@
       </ul>
     {/if}
     <p class="raw-data-note" role="note">
-      🔒 Raw genotype calls are always included for the findings sent to AI. Context mode sets the candidate pool; ask-scoped ranking and provider budgets choose what is actually sent. Review the endpoint disclosure in Connection &amp; Model before connecting to a remote host.
+      Raw genotype calls are always included for the findings sent to AI. Context mode sets the candidate pool; ask-scoped ranking and provider budgets choose what is actually sent. Review the endpoint disclosure in Connection &amp; Model before connecting to a remote host.
     </p>
   </div>
 </details>
@@ -95,7 +95,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     cursor: pointer;
     user-select: none;
@@ -116,7 +116,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
     cursor: pointer;
   }
@@ -126,7 +126,7 @@
     border: 1px solid rgba(20, 184, 166, 0.25);
     padding: 6px 10px;
     border-radius: 6px;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     display: block;
     line-height: 1.4;
@@ -139,7 +139,7 @@
   .context-budget-line,
   .context-drop-line {
     margin: 6px 0 0;
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-muted);
     line-height: 1.35;
   }
@@ -147,13 +147,13 @@
   .context-notice-list {
     margin: 6px 0 0;
     padding-left: 1.1rem;
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     color: var(--warning, #d4a017);
     line-height: 1.35;
   }
 
   .card-hint {
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-muted);
     margin-bottom: 6px;
   }
@@ -161,7 +161,7 @@
   .raw-data-note {
     margin: 8px 0 0;
     color: var(--text-secondary);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 </style>

@@ -5,7 +5,7 @@ the report page's slim status bar both read the same summary, so a download star
 report strip, the welcome screen, or automatic upkeep) is visible everywhere instead of only inside Settings.
 A "plan" is the list of files one run set out to handle; it only decides whether the run is a download or an update.
 The numbers a person reads come from the one catalog model (`referenceCatalogModel.ts`): the headline says
-"Downloading · 4 of 9 ready" and then what is happening ("3 downloading · 1 indexing · 2 waiting"). It never shows a
+"Downloading · 4 of 9 databases ready" and then what is happening ("3 downloading · 1 indexing · 2 waiting"). It never shows a
 second "N of M" for the run's own list.
 Nothing here reads DNA, genotypes or profile data.
 */
@@ -47,7 +47,7 @@ export type ActivityKind = 'idle' | 'download' | 'update' | 'indexing' | 'delete
 export interface ReferenceActivity {
   active: boolean;
   kind: ActivityKind;
-  /** "Downloading · 4 of 9 ready": the verb plus the one catalog headline. */
+  /** "Downloading · 4 of 9 databases ready": the verb plus the one catalog headline. */
   headline: string;
   /** "Disease-linked variants · 38%". */
   detail: string;
@@ -117,7 +117,7 @@ export interface ActivityInput {
   rows: readonly DatabaseRowView[];
   /** All files working right now (from the inventory store); drives the parallel summary line. */
   parallel?: ParallelSummary | null;
-  /** The one catalog model; its headline ("4 of 9 ready") is part of the strip's headline. */
+  /** The one catalog model; its headline ("4 of 9 databases ready") is part of the strip's headline. */
   catalog?: CatalogModel | null;
   plan: ActivityPlan | null;
   /** Label of the database being removed, if any. */
@@ -167,7 +167,7 @@ export function buildActivity(input: ActivityInput): ReferenceActivity {
   const kind: ActivityKind = plan?.kind === 'update' ? 'update' : current?.state === 'indexing' ? 'indexing' : 'download';
   const verb = kind === 'update' ? 'Updating' : kind === 'indexing' ? 'Indexing' : 'Downloading';
   const parallel = input.parallel && input.parallel.total > 0 ? input.parallel : null;
-  // The same headline as every other surface ("4 of 9 ready"); what is happening goes in the detail line.
+  // The same headline as every other surface ("4 of 9 databases ready"); what is happening goes in the detail line.
   const headline = input.catalog && !input.catalog.unknown ? `${verb} · ${input.catalog.headline}` : verb;
   const percent = parallel && parallel.multi ? null : current?.progress?.percent ?? null;
   let detail: string;

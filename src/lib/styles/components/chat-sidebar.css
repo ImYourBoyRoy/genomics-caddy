@@ -69,10 +69,9 @@
 .history-sidebar .sidebar-header { padding: var(--ds-s-2) var(--ds-s-4) var(--ds-s-3); }
 .history-sidebar .sidebar-kicker {
   padding: var(--ds-s-1) 0;
-  font-size: var(--ds-fs-label);
+  font-size: var(--ds-fs-small);
   font-weight: var(--ds-fw-semibold);
-  letter-spacing: var(--ds-tracking-label);
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--text-secondary);
 }
 

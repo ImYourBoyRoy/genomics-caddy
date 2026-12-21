@@ -36,7 +36,7 @@
 </script>
 
 <details class="settings-details-group">
-  <summary class="settings-details-summary">⚙️ Inference Settings</summary>
+  <summary class="settings-details-summary">Inference Settings</summary>
   <div class="settings-details-content">
     <div class="slider-header">
       <label for="temperature-slider">Model Temperature</label>
@@ -53,7 +53,7 @@
 
     <!-- Context Mode Selector -->
     <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.08);">
-      <label for="context-mode-select" class="highlight-text font-bold" style="font-size: 0.78rem; display: block; margin-bottom: 4px;">AI Context Mode</label>
+      <label for="context-mode-select" class="highlight-text font-bold" style="font-size: var(--ds-fs-small); display: block; margin-bottom: 4px;">AI Context Mode</label>
       <select id="context-mode-select" bind:value={contextMode} class="settings-select">
         <option value="active_findings">Active findings (All packs)</option>
         <option value="active_context_dependent">Active + context-dependent</option>
@@ -67,7 +67,7 @@
 
     <!-- Specialty Consultation Mode Selector -->
     <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.08);">
-      <label for="consultation-mode-select" class="highlight-text font-bold" style="font-size: 0.78rem; display: block; margin-bottom: 4px;">Specialty Mode</label>
+      <label for="consultation-mode-select" class="highlight-text font-bold" style="font-size: var(--ds-fs-small); display: block; margin-bottom: 4px;">Specialty Mode</label>
       <select id="consultation-mode-select" bind:value={consultationMode} class="settings-select">
         {#each Object.entries(CONSULTATION_MODES) as [modeId, mode] (modeId)}
           <option value={modeId}>{mode.icon} {mode.label}</option>
@@ -90,7 +90,7 @@
       <input id="max-tokens-slider" type="range" min="512" max="8192" step="256" bind:value={maxTokens} class="slider-input" />
     {:else}
       <div class="thinking-mode-active-info">
-        🧠 Extended thinking active (max 8,192 tokens). Required for reasoning models (DeepSeek R1, Qwen).
+        Extended thinking active (max 8,192 tokens). Required for reasoning models (DeepSeek R1, Qwen).
       </div>
     {/if}
 
@@ -136,7 +136,7 @@
         </div>
         {#if pct > 75}
           <div class="token-warning-box">
-            ⚠️ Context utilization is high. Consider clearing chat history to maintain factual responses.
+            Context utilization is high. Consider clearing chat history to maintain factual responses.
           </div>
         {/if}
       {/if}
@@ -152,7 +152,7 @@
   }
 
   .slider-value {
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     background: rgba(20, 184, 166, 0.15);
     color: var(--accent-bright);
     padding: 2px 6px;
@@ -192,7 +192,7 @@
     align-items: center;
     gap: 8px;
     cursor: pointer;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-primary);
   }
   .extended-thinking-toggle input {
@@ -200,7 +200,7 @@
   }
 
   .thinking-mode-active-info {
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     background: rgba(20, 184, 166, 0.1);
     border: 1px solid rgba(20, 184, 166, 0.25);
     color: var(--accent-bright);
@@ -223,7 +223,7 @@
   .token-stat-row {
     display: flex;
     justify-content: space-between;
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
   .token-stat-row.total-row {
@@ -251,13 +251,13 @@
   .token-gauge-labels {
     display: flex;
     justify-content: space-between;
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     color: #6b7280;
     margin-top: 2px;
   }
   .token-warning-box {
     margin-top: 8px;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     color: #fca5a5;
     background: rgba(239, 68, 68, 0.1);
     border: 1px solid rgba(239, 68, 68, 0.25);
@@ -267,7 +267,7 @@
   }
 
   .card-hint {
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     line-height: 1.3;
     margin: 0;

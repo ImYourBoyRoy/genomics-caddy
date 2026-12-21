@@ -82,7 +82,7 @@
   .pathway-panel { padding: 4px 0; }
   .pp-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .pp-header h4 { margin: 0; }
-  .hint, .muted { font-size: 0.82rem; opacity: 0.75; }
+  .hint, .muted { font-size: var(--ds-fs-small); opacity: 0.75; }
   .error { color: #f08080; }
   .flow-list { display: flex; flex-direction: column; gap: 10px; }
   .flow-row {
@@ -95,9 +95,9 @@
     border: 1px solid rgba(255, 255, 255, 0.08);
     background: rgba(0, 0, 0, 0.12);
   }
-  .gene-col { font-weight: 600; font-size: 0.85rem; }
+  .gene-col { font-weight: 600; font-size: var(--ds-fs-small); }
   .arrow { opacity: 0.5; padding-top: 2px; }
-  .pathway-col { margin: 0; padding-left: 16px; font-size: 0.8rem; }
+  .pathway-col { margin: 0; padding-left: 16px; font-size: var(--ds-fs-small); }
   .rsid-link {
     margin-left: 6px;
     background: none;
@@ -105,7 +105,7 @@
     color: inherit;
     opacity: 0.7;
     cursor: pointer;
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     text-decoration: underline;
   }
 </style>

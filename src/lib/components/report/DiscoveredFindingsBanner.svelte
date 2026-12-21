@@ -55,7 +55,6 @@
 {:else if activeFindings.length > 0}
   <div class="discoveries-banner no-print">
     <div class="banner-header">
-      <span class="banner-icon">🕵️</span>
       <div>
         <strong>{activeFindings.length} active variant{activeFindings.length === 1 ? "" : "s"}</strong>
         from Research Agent scans not in the curated trait report.
@@ -109,8 +108,8 @@
               {/if}
             {/if}
             <span class="mini-nav">
-              <button type="button" class="mini-btn" aria-label="Open on genome map" onclick={() => onNavigate?.(item.rsid, "map")}>🗺️</button>
-              <button type="button" class="mini-btn" aria-label="Open in raw browser" onclick={() => onNavigate?.(item.rsid, "browser")}>🔍</button>
+              <button type="button" class="mini-btn" aria-label="Open on genome map" onclick={() => onNavigate?.(item.rsid, "map")}></button>
+              <button type="button" class="mini-btn" aria-label="Open in raw browser" onclick={() => onNavigate?.(item.rsid, "browser")}></button>
             </span>
           </li>
         {/each}
@@ -143,10 +142,6 @@
     display: flex;
     align-items: center;
     gap: 10px;
-  }
-
-  .banner-icon {
-    font-size: 1.1rem;
   }
 
   .toggle-btn {

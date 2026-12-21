@@ -40,7 +40,7 @@
       {#if isSearching}
         <span class="spinner-small"></span> Searching...
       {:else}
-        🔍 Search
+        Search
       {/if}
     </button>
   </form>
@@ -107,7 +107,7 @@
     border: none;
     color: var(--text-secondary);
     cursor: pointer;
-    font-size: 0.85rem;
+    font-size: var(--ds-fs-small);
     padding: 2px;
   }
 
@@ -164,7 +164,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-small);
   }
 
   .status-indicator .dot {

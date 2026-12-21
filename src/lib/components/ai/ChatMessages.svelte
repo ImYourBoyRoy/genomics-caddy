@@ -57,7 +57,7 @@
                 onclick={() => editMessage(idx)}
                 aria-label="Edit question and branch chat"
               >
-                ✏️
+                Edit
               </button>
             {/if}
             {#if !isChatting}
@@ -67,7 +67,7 @@
                 onclick={() => deleteMessage(idx)}
                 aria-label="Delete message"
               >
-                🗑
+                Delete
               </button>
             {/if}
             {#if msg.role === "assistant" && msg.content}
@@ -77,7 +77,7 @@
                 onclick={() => copyToClipboard(msg.content, idx)}
                 aria-label={copiedMsgId === idx ? "Copied response text" : "Copy response text"}
               >
-                {copiedMsgId === idx ? "✓ Copied!" : "📋 Copy"}
+                {copiedMsgId === idx ? "✓ Copied!" : "Copy"}
               </button>
             {/if}
           </div>

@@ -166,7 +166,7 @@ describe('sidebar status theme tokens', () => {
   });
 
   it('keeps sidebar help readable and prevents import guidance from overlapping the liftover notice', () => {
-    expect(source).toContain('font-size: 0.75rem;');
+    expect(source).toContain('font-size: var(--ds-fs-small);');
     expect(source).toContain('line-height: 1.5;');
     expect(source).toContain('margin-top: 0.65rem;');
     expect(source).not.toContain('margin-top: -0.65rem;');

@@ -70,10 +70,9 @@
 
 .chat-privacy-details-title {
   margin: 0 0 var(--ds-s-1);
-  font-size: var(--ds-fs-label);
+  font-size: var(--ds-fs-small);
   font-weight: var(--ds-fw-semibold);
-  letter-spacing: var(--ds-tracking-label);
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--text-secondary);
 }
 

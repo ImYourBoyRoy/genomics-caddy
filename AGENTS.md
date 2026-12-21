@@ -109,7 +109,7 @@ SQLite sidecars, and curated marker-pack source data.
   Settings, on two surfaces only: the left bar's "Reference data" card (the detailed
   place) and the report-page `CatalogStatusStrip`, a slim one-line bar (about 36 px: text,
   one small progress track, the existing buttons) that is not rendered when everything is
-  ready and never repeats the card's "N of 9 ready" line. Both derive their state from
+  ready and never repeats the card's "N of 9 databases ready" line. Both derive their state from
   `src/lib/components/sidebar/referenceDatabases.ts` and `referenceActivity.ts`. The old
   sticky `ReferenceActivityBar` at the bottom of the sidebar was removed because it let the
   scrolling list show through; never pin a second progress surface over the sidebar, and do not
@@ -117,7 +117,7 @@ SQLite sidecars, and curated marker-pack source data.
   sync runs must say so, never return silently. The left bar has two groups, each one surface with
   flat rows inside: "Your DNA" (profile list, select, delete, add) and ONE "Reference data" card
   (`ReferenceDatabasesPanel.svelte`). The card's collapsed view is a plain status line ("All set",
-  "4 of 9 ready", "Downloading…"; wording in the pure, tested `referenceDataCard.ts`), one calm
+  "4 of 9 databases ready", "Downloading…"; wording in the pure, tested `referenceDataCard.ts`), one calm
   sentence that says the progress in words (no segmented bar: seven segments against "of 9" confused) and a
   single primary action ("Download missing", or "Update" when only updates are waiting). The "public files, nothing of
   your DNA is sent" note (`REFERENCE_PRIVACY_NOTE`) sits inside Details. Everything technical (per-database rows with sizes, source and version, live
@@ -742,6 +742,11 @@ SQLite sidecars, and curated marker-pack source data.
   the Report) holding compact rows (rank, plain headline, one short line, tags; the accent marks only the "Start here" row). Plain wording wins over database words in these
   tabs ("Your background", "See the DNA behind this"); the raw-genotype disclosure on the Context tab is written once. Do not add
   gradient or glow decoration, or a third surface level, to these screens.
+
+- Polish round 8 (user, 2026-12-21). The 14px floor now covers Settings, Ask AI, the Explore tabs and the More tabs, not only the quieter tabs: the shared `.btn`, `.btn-sm`, `.btn-xs`, `.badge`, `.pill`,
+  `.card-hint` and form labels use `--ds-fs-small`, and `styles/polishRound8.styles.test.ts` fails on a literal font size under 14px in those sheets and components, on a tiny all-capital label, and on any emoji under
+  `src/lib/components` (text symbols such as a check mark are fine; icon-only buttons say what they do in words). Test names on the Plan tab come from `utils/planRowCopy.ts` (`plainTestName`, `plainLabTier`,
+  `plainGeneLine`): add an entry there when a short lab name reads as jargon; never change which actions appear or their order from the display layer.
 
 - Detail pages ("All markers by area", detail round 7, user 2026-12-20). A Simple marker card is three levels in order: what it is (title
   and chips), `What your DNA says`, `What to do` (the next step and `ConfirmWithList`, titled "Ways to check this"), then ONE

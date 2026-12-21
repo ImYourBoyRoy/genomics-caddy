@@ -2,7 +2,7 @@
   /*
   Purpose: One slim, single-line status bar on the report page for the reference databases. It is the only live
   reference-data surface outside the sidebar's "Reference data" card, and it never repeats that card's
-  "N of 9 ready" line: it says what is happening or what to do, with one small progress track and the action buttons.
+  "N of 9 databases ready" line: it says what is happening or what to do, with one small progress track and the action buttons.
   While anything downloads, updates, indexes or is removed it shows the real state ("Downloading" and the file's own
   line), whichever button started it, with a polite screen-reader announcement, so a press never looks like nothing
   happened.
@@ -53,7 +53,7 @@
     update: 'Updating',
     indexing: 'Getting ready',
   };
-  /** The short bold lead. It carries the verb only: the sidebar panel owns the "N of 9 ready" line. */
+  /** The short bold lead. It carries the verb only: the sidebar panel owns the "N of 9 databases ready" line. */
   const lead = $derived.by(() => {
     if (activity.active) return ACTIVITY_LEAD[activity.kind] ?? activity.headline;
     if (downloading) return 'Downloading';

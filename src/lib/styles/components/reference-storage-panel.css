@@ -11,7 +11,7 @@
 .ref-storage > summary {
   padding: 0.55rem 0.75rem;
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  font-size: var(--ds-fs-small);
   font-weight: 600;
   cursor: pointer;
 }
@@ -28,7 +28,7 @@
 
 .ref-storage-note {
   color: var(--text-secondary);
-  font-size: 0.76rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.45;
 }
 
@@ -59,12 +59,12 @@
 
 .ref-storage-copy strong {
   color: var(--text-primary);
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
 }
 
 .ref-storage-copy span {
   color: var(--text-secondary);
-  font-size: 0.74rem;
+  font-size: var(--ds-fs-small);
 }
 
 .ref-storage-copy .ref-storage-what {
@@ -80,7 +80,7 @@
 
 .ref-storage-notice {
   color: var(--status-success-text);
-  font-size: 0.8rem;
+  font-size: var(--ds-fs-small);
 }
 
 .ref-storage-error {
@@ -93,7 +93,7 @@
   gap: 0.3rem;
   margin: 0.65rem 0.75rem;
   color: var(--text-secondary);
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.45;
 }
 

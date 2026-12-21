@@ -69,7 +69,6 @@
 {:else if displayItems.length > 0}
   <section class="vector-promoted no-print">
     <div class="header">
-      <span class="icon">🧬</span>
       <div>
         <strong>{displayItems.length} vector-indexed highlight{displayItems.length === 1 ? "" : "s"}</strong>
         <p class="hint">
@@ -130,10 +129,10 @@
               {/if}
             {/if}
             <div class="actions">
-              <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigate?.(item.rsid, "report")}>📋 Report</button>
-              <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigate?.(item.rsid, "map")}>🗺️ Map</button>
-              <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigate?.(item.rsid, "browser")}>🔍 Browser</button>
-              <button type="button" class="btn btn-secondary btn-xs" onclick={() => onExploreResearch?.(item.rsid)}>🔬 Evidence</button>
+              <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigate?.(item.rsid, "report")}>Report</button>
+              <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigate?.(item.rsid, "map")}>Map</button>
+              <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigate?.(item.rsid, "browser")}>Browser</button>
+              <button type="button" class="btn btn-secondary btn-xs" onclick={() => onExploreResearch?.(item.rsid)}>Evidence</button>
             </div>
           </article>
         {/each}
@@ -155,7 +154,6 @@
     align-items: flex-start;
     gap: 10px;
   }
-  .icon { font-size: 1.2rem; }
   .hint {
     margin: 2px 0 0;
     font-size: 0.78rem;

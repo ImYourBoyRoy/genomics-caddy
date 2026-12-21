@@ -44,28 +44,24 @@
   <!-- Top Stat Cards -->
   <div class="stats-grid">
     <div class="stat-card">
-      <span class="stat-icon">🧬</span>
       <div class="stat-info">
         <span class="stat-label">Variant Target</span>
         <span class="stat-val font-mono">{rsid}</span>
       </div>
     </div>
     <div class="stat-card">
-      <span class="stat-icon">📚</span>
       <div class="stat-info">
         <span class="stat-label">PubMed Papers</span>
         <span class="stat-val font-mono">{stats.pubmedCount}</span>
       </div>
     </div>
     <div class="stat-card">
-      <span class="stat-icon">🔬</span>
       <div class="stat-info">
         <span class="stat-label">Clinical Trials</span>
         <span class="stat-val font-mono">{stats.trialsCount}</span>
       </div>
     </div>
     <div class="stat-card">
-      <span class="stat-icon">💊</span>
       <div class="stat-info">
         <span class="stat-label">ChEMBL Compounds</span>
         <span class="stat-val font-mono">{stats.drugsCount}</span>
@@ -76,16 +72,16 @@
   <!-- Main Report Panel -->
   <div class="report-panel card">
     <div class="report-header">
-      <h4>🕵️ Agent Analysis Report (Synthesized by {modelName})</h4>
+      <h4>Agent Analysis Report (Synthesized by {modelName})</h4>
       <div class="report-actions">
         <button class="btn btn-secondary btn-sm" onclick={copyToClipboard}>
-          {copied ? "✓ Copied!" : "📋 Copy"}
+          {copied ? "✓ Copied!" : "Copy"}
         </button>
         <button class="btn btn-secondary btn-sm" onclick={onExport}>
-          💾 Save Markdown
+          Save Markdown
         </button>
         <button class="btn btn-primary btn-sm" onclick={onReset}>
-          🔄 Research New Topic
+          Research New Topic
         </button>
       </div>
     </div>
@@ -94,7 +90,7 @@
     {#if parsed.thought}
       <details class="thought-details-block" open={true}>
         <summary class="thought-summary">
-          <span>🧠 Agent Reasoning Stream</span>
+          <span>Agent Reasoning Stream</span>
         </summary>
         <div class="thought-body font-mono">
           {parsed.thought}
@@ -111,22 +107,22 @@
   {#if validation}
     <div class="audit-panel card" class:approved={validation.approved}>
       <div class="audit-header">
-        <span>🛡️ Personal QA Quality Audit Log</span>
+        <span>Personal QA Quality Audit Log</span>
         <span class="audit-badge" class:badge-success={validation.approved} class:badge-warning={!validation.approved}>
           {validation.approved ? "APPROVED & VERIFIED" : "WARNING - REVISIONS RECOMMENDED"}
         </span>
       </div>
       <div class="audit-checklist">
         <div class="checklist-item">
-          <span class="check-icon">{validation.medicalClaimingFree ? "✅" : "❌"}</span>
+          <span class="check-icon">{validation.medicalClaimingFree ? "Pass" : "Review"}</span>
           <span>No Unreasonable Medical/Diagnosing Claims Detected</span>
         </div>
         <div class="checklist-item">
-          <span class="check-icon">{validation.disclaimerPresent ? "✅" : "❌"}</span>
+          <span class="check-icon">{validation.disclaimerPresent ? "Pass" : "Review"}</span>
           <span>Supportive Medical Disclaimer Included</span>
         </div>
         <div class="checklist-item">
-          <span class="check-icon">{validation.structureOk ? "✅" : "❌"}</span>
+          <span class="check-icon">{validation.structureOk ? "Pass" : "Review"}</span>
           <span>Genomic Markdown Report Structure Validated</span>
         </div>
       </div>
@@ -160,15 +156,12 @@
     align-items: center;
     gap: 12px;
   }
-  .stat-icon {
-    font-size: 1.5rem;
-  }
   .stat-info {
     display: flex;
     flex-direction: column;
   }
   .stat-label {
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
   .stat-val {
@@ -195,7 +188,7 @@
   }
   .btn-sm {
     padding: 4px 10px;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
   }
   .report-body {
     max-height: 500px;
@@ -223,12 +216,12 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
     color: var(--text-secondary);
   }
   .audit-badge {
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     padding: 2px 6px;
     border-radius: 4px;
   }
@@ -251,16 +244,16 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
   }
   .check-icon {
-    font-size: 0.85rem;
+    font-size: var(--ds-fs-small);
   }
   .audit-comments {
     padding: 8px 12px;
     background: rgba(0, 0, 0, 0.2);
     border-radius: 4px;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     border-left: 2px solid var(--accent);
   }

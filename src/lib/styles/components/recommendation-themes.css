@@ -162,11 +162,10 @@ The food guide and two-tier rules live in recommendation-theme-guide.css (kept a
   border-radius: 999px;
   background: var(--theme-tone-bg);
   color: var(--theme-tone-text);
-  font-size: var(--ds-fs-label);
+  font-size: var(--ds-fs-small);
   font-weight: 800;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
   line-height: 1.5;
-  text-transform: uppercase;
 }
 
 .theme-headline {
@@ -198,10 +197,9 @@ The food guide and two-tier rules live in recommendation-theme-guide.css (kept a
 .theme-examples-label {
   flex: none;
   color: var(--text-muted);
-  font-size: var(--ds-fs-label);
+  font-size: var(--ds-fs-small);
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0;
 }
 
 .theme-examples {
@@ -333,10 +331,9 @@ The food guide and two-tier rules live in recommendation-theme-guide.css (kept a
 .theme-detail-label {
   display: block;
   color: var(--text-primary);
-  font-size: var(--ds-fs-label);
+  font-size: var(--ds-fs-small);
   font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0;
 }
 
 .theme-merged {

@@ -23,7 +23,7 @@
     databaseError: ClassifiedUpdateError | null;
     /** Missing among the nine catalogs (the catalog model's count). */
     missingCount: number;
-    /** The catalog model's headline, "4 of 9 ready". */
+    /** The catalog model's headline, "4 of 9 databases ready". */
     catalogHeadline?: string;
     assemblyKnown: boolean;
     assemblyPresent: boolean;

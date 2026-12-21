@@ -108,19 +108,19 @@ describe('buildActivity', () => {
     expect(isTransferring(IDLE_ACTIVITY)).toBe(false);
   });
 
-  it('reads "Downloading · 2 of 9 ready" with the current database and its real percent, never a second "N of M"', () => {
+  it('reads "Downloading · 2 of 9 databases ready" with the current database and its real percent, never a second "N of M"', () => {
     const plan = { ...startPlan('download', SIX), completed: ['a'] };
     const catalog = modelWithReady(2);
     const activity = buildActivity({ rows: [clinvarRow(download(38))], catalog, plan, deleting: null, finishing: null });
     expect(activity).toMatchObject({
       active: true,
       kind: 'download',
-      headline: 'Downloading · 2 of 9 ready',
+      headline: 'Downloading · 2 of 9 databases ready',
       detail: 'Disease-linked variants · 38%',
       currentId: 'clinvar',
       percent: 38,
       buttonLabel: 'Downloading · 38%',
-      liveText: 'Downloading · 2 of 9 ready. Disease-linked variants.',
+      liveText: 'Downloading · 2 of 9 databases ready. Disease-linked variants.',
     });
     expect(activity.headline).toContain(catalog.headline);
     // The run's own list is not a second counter.
@@ -154,7 +154,7 @@ describe('buildActivity', () => {
 
   it('uses just the verb until the catalog model has read the inventory', () => {
     const activity = buildActivity({ rows: [clinvarRow(download(5))], catalog: buildCatalogModel(seeded()), plan: startPlan('download', ['a']), deleting: null, finishing: null });
-    expect(activity.headline).toBe('Downloading · 0 of 9 ready');
+    expect(activity.headline).toBe('Downloading · 0 of 9 databases ready');
     const unknown = buildActivity({ rows: [clinvarRow(download(5))], plan: startPlan('download', ['a']), deleting: null, finishing: null });
     expect(unknown.headline).toBe('Downloading');
   });
@@ -212,8 +212,8 @@ describe('parallel summary for the activity strip', () => {
     expect(parallel.etaText).toBe('about 9 s left');
     const activity = buildActivity({ rows: [], parallel, catalog, plan: startPlan('download', ids), deleting: null, finishing: null });
     expect(activity.active).toBe(true);
-    // The headline stays "N of 9 ready"; the activity phrase moves to the detail line.
-    expect(activity.headline).toBe('Downloading · 0 of 9 ready');
+    // The headline stays "N of 9 databases ready"; the activity phrase moves to the detail line.
+    expect(activity.headline).toBe('Downloading · 0 of 9 databases ready');
     expect(activity.detail).toBe('3 downloading · 1 indexing · 4 waiting · 3.0 MB/s · about 9 s left');
     expect(activity.percent).toBeNull();
     expect(activity.buttonLabel).toBe('Working on 8 files');

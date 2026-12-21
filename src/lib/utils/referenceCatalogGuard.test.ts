@@ -101,7 +101,7 @@ describe('one catalog model guard', () => {
   it('wires every surface to the one model', () => {
     const byName = (suffix: string) => files.find((file) => file.path.endsWith(suffix))!.text;
     expect(byName('common/EmptyState.svelte')).toContain('catalog: referenceInventory.catalog');
-    // The slim report bar never repeats the sidebar's "N of 9 ready" line; it still reads the model's missing and update counts.
+    // The slim report bar never repeats the sidebar's "N of 9 databases ready" line; it still reads the model's missing and update counts.
     expect(byName('common/CatalogStatusStrip.svelte')).not.toContain('catalog.headline');
     expect(byName('common/CatalogStatusStrip.svelte')).toContain('catalog.counts.missing');
     expect(byName('sidebar/referenceDataCard.ts')).toContain('title: catalog.headline,');

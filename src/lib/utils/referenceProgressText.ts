@@ -1,7 +1,7 @@
 // ./src/lib/utils/referenceProgressText.ts
 /*
 Purpose: Pure wording for the welcome "Step 2 · Download missing catalogs" card, built from the ONE catalog model
-(`referenceCatalogModel.ts`, which owns the headline "N of 9 ready" and the activity phrase) and the inventory store:
+(`referenceCatalogModel.ts`, which owns the headline "N of 9 databases ready" and the activity phrase) and the inventory store:
 the files working now (percent only when their total is known), combined
 speed and time left, the one-line reason when the button is off, and the optional storage line.
 Honesty rules (AGENTS.md): unknown totals get no percent and no time; resumed bytes are shown apart from live speed;
@@ -132,7 +132,7 @@ export interface WelcomeCatalogCard {
   /** Which wording the card uses. */
   mode: 'unknown' | 'running' | 'missing' | 'updates' | 'all_ready';
   title: string;
-  /** "3 of 9 ready", then the rest of the hint line. */
+  /** "3 of 9 databases ready", then the rest of the hint line. */
   headline: string;
   segments: string;
   items: ActiveItem[];

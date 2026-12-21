@@ -197,7 +197,6 @@
   <!-- Header Banner -->
   <div class="mcp-header">
     <div class="mcp-title-area">
-      <span class="mcp-icon">🤖</span>
       <div>
         <h3>Model Context Protocol (MCP) Integration</h3>
         <p class="subtitle">Securely expose your genomic database to local AI agents and coding tools.</p>
@@ -275,10 +274,6 @@
     display: flex;
     align-items: center;
     gap: 16px;
-  }
-
-  .mcp-icon {
-    font-size: 2.5rem;
   }
 
   .mcp-header h3 {

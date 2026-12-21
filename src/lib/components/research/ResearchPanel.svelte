@@ -613,7 +613,6 @@
 
 <div class="research-panel">
   <header class="research-hero">
-    <div class="research-hero-icon">🔬</div>
     <div>
       <h1>Vector Research</h1>
       <p>
@@ -642,7 +641,6 @@
 
     {#if !selectedSample}
       <div class="glass-card empty-state">
-        <div class="empty-icon">🧬</div>
         <h3>No Genome Loaded</h3>
         <p>Load a genomic sample in the sidebar to configure sweep scopes and run enrichment.</p>
       </div>

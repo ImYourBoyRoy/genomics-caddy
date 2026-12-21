@@ -1,11 +1,12 @@
 // ./src/lib/utils/reportSummaryPolish.test.ts
 import { describe, expect, it } from 'vitest';
+import laypersonTranslations from '../marker-packs/layperson_translations.json';
 import manifest from '../marker-packs/manifest.json';
 import taxonomy from '../marker-packs/research_taxonomy.json';
 import type { TopFinding } from './actionabilityEngine';
 import { buildReportSummary, type FindingPlainCopy } from './reportSummary';
 import type { ReportSummary } from './reportSummary.types';
-import { areaNameOf, areaNextStepOf, directionKeyOf, displayGenes, plainLocusWords, riskWhy, specificAreaOf, subjectKeyOf, withoutVagueTail } from './reportSummaryWording';
+import { areaNameOf, areaNextStepOf, conditionPhraseFrom, directionKeyOf, displayGenes, plainLocusWords, riskWhy, specificAreaOf, subjectKeyOf, withoutVagueTail } from './reportSummaryWording';
 import {
   AREA_BY_TOPIC,
   GENERAL_NEXT_STEP,
@@ -406,5 +407,65 @@ describe('the ranking reason is plain sentence case', () => {
       expect(reason).toMatch(/^[A-Z]/);
       for (const sentence of sentencesOf(reason)) expect(WORDS(sentence), sentence).toBeLessThanOrEqual(28);
     }
+  });
+});
+
+describe('the sub-line says the condition the row\'s own translation names in full', () => {
+  const LUPUS_TEXT = 'The T allele is linked to slightly higher odds of systemic lupus erythematosus in large studies. It does not mean you have or will develop lupus.';
+  const lupus = (): TopFinding => finding('lupus', { plain_title: 'Lupus (SLE) locus (MIR3142HG)', gene: 'MIR3142HG', topic_id: 'immune_autoimmune_general' });
+
+  it('reads only the claim from the translation: no allele letter, no study setting, nothing added', () => {
+    expect(conditionPhraseFrom([LUPUS_TEXT])?.sentence).toBe('Linked to slightly higher odds of systemic lupus erythematosus.');
+    expect(conditionPhraseFrom(['The C allele has been associated with higher odds of hyperemesis gravidarum in population studies.'])?.sentence)
+      .toBe('Linked to higher odds of hyperemesis gravidarum.');
+    expect(conditionPhraseFrom(['It is linked to a higher risk of blood clots in the veins (venous thromboembolism).'])?.sentence)
+      .toBe('Linked to higher risk of blood clots in the veins (venous thromboembolism).');
+    expect(conditionPhraseFrom([undefined, LUPUS_TEXT])?.condition).toBe('systemic lupus erythematosus');
+    // An aside after a comma is not part of the condition; a list of conditions is kept whole.
+    expect(conditionPhraseFrom(['One version is linked to higher odds of atrial fibrillation (AFib), a common irregular heartbeat.'])?.sentence)
+      .toBe('Linked to higher odds of atrial fibrillation (AFib).');
+    expect(conditionPhraseFrom(['It is linked to a higher risk of breast, ovarian, prostate and pancreatic cancer that runs in families.'])?.condition)
+      .toBe('breast, ovarian, prostate and pancreatic cancer that runs in families');
+  });
+
+  it('says nothing for a side effect, a figure, a copy count or text with no such claim', () => {
+    expect(conditionPhraseFrom(['Linked to a higher risk of side effects from irinotecan.'])).toBeNull();
+    expect(conditionPhraseFrom(['Linked to slightly higher odds of hearing loss with age (about 4 to 5 percent more per copy).'])).toBeNull();
+    expect(conditionPhraseFrom(['Linked to higher odds of two copies than no copies.'])).toBeNull();
+    expect(conditionPhraseFrom(['This version slows an enzyme that breaks down some medicines.', ''])).toBeNull();
+  });
+
+  it('puts the full condition first, then the common-version line, and keeps the closing honesty line', () => {
+    const copy: FindingPlainCopy = { condition_phrase: conditionPhraseFrom([LUPUS_TEXT]) };
+    const [card] = summarize([lupus()], copy).concerns;
+    expect(card.headline).toContain('Lupus (SLE)');
+    expect(card.why).toMatch(/^Linked to slightly higher odds of systemic lupus erythematosus\. /);
+    expect(card.why).toContain('It does not decide the outcome.');
+    expect(card.why).not.toContain('Area of health');
+    expect(card.why).not.toMatch(/\bT allele\b/);
+  });
+
+  it('prefers the translation condition to the generic "Area of health" fallback and never repeats the headline', () => {
+    const base = summarize([lupus()]).concerns[0].why;
+    const withPhrase = summarize([lupus()], { condition_phrase: conditionPhraseFrom([LUPUS_TEXT]) }).concerns[0].why;
+    expect(withPhrase).not.toBe(base);
+    // A headline that already names the condition keeps the old sub-line.
+    const named = finding('lupus2', { plain_title: 'GENEQ T — higher systemic lupus erythematosus odds in studies', gene: 'GENEQ' });
+    const [card] = summarize([named], { condition_phrase: conditionPhraseFrom([LUPUS_TEXT]) }).concerns;
+    expect(card.headline.toLowerCase()).toContain('systemic lupus erythematosus');
+    expect(card.why.toLowerCase()).not.toContain('linked to slightly higher odds of systemic lupus erythematosus');
+  });
+
+  it('keeps the shift sentence when the translation gives no size word', () => {
+    const phrase = conditionPhraseFrom(['It is linked to higher risk of heart disease.']);
+    const [card] = summarize([lupus()], { condition_phrase: phrase }).concerns;
+    expect(card.why).toMatch(/^Linked to higher risk of heart disease\. /);
+    expect(card.why).toMatch(/In studies it (?:nudges|moves)/);
+  });
+
+  it('is built from the shipped translation of a real lupus row through the report resolver', () => {
+    const translation = laypersonTranslations.translations.find((row) => row.rsid === 'rs2431697');
+    expect(conditionPhraseFrom([translation?.simpleMeaning, translation?.simpleImpact, translation?.signal])?.sentence)
+      .toBe('Linked to slightly higher odds of systemic lupus erythematosus.');
   });
 });

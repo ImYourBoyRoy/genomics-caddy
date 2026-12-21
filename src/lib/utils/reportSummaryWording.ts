@@ -430,9 +430,55 @@ function countWord(count: number): string {
   return sentenceCase(COUNT_WORDS[count] ?? String(count));
 }
 
+/** "linked to slightly higher odds of <condition>": the translation's own claim sentence, with an optional size word. */
+const CONDITION_CLAIM = /\b(?:linked to|associated with|tied to)\s+(?:an?\s+)?((?:slightly|somewhat|modestly|moderately|a little|small|a small)\s+)?(higher|lower|increased|reduced|raised)\s+(odds|risk|chance|likelihood)\s+of\s+([^.;:]+)/i;
+/** Where the condition ends and the study setting starts ("... lupus in large studies", "... psoriasis in more people"). */
+const CONDITION_TAIL = /\s+in\s+(?=[^.;]*\b(?:studies|study|people|cohorts?|populations?|more|ancestry|adults|trials)\b).*$|\s+(?:when|if|compared|than|after|especially|but|though|while|because)\b.*$|,\s+(?:an?|the|which|that|often|usually|where|including|mostly|mainly)\b.*$/i;
+/** Not a condition name: a side effect, a copy count or a figure. */
+const NOT_A_CONDITION = /^(?:it|them|this|that|these|those|two copies|one copy)\b|side effects|\bcopies\b|percent|%|\bper copy\b|\d+ to \d+/i;
+
+export interface ConditionPhrase {
+  /** "Linked to slightly higher odds of systemic lupus erythematosus." */
+  sentence: string;
+  /** The condition words alone, lower case as the text wrote them ("systemic lupus erythematosus"). */
+  condition: string;
+  /** True when the text itself says how big the shift is ("slightly", "modestly"). */
+  sized: boolean;
+}
+
+/**
+ * The condition a translation names in full, in the translation's own words: "The T allele is linked to slightly higher
+ * odds of systemic lupus erythematosus in large studies." gives "Linked to slightly higher odds of systemic lupus
+ * erythematosus." The allele letter, the study setting and any figure are dropped; nothing is added. Null when no text
+ * has a "linked to higher/lower odds or risk of <condition>" claim, or the condition is a side effect or a figure.
+ */
+export function conditionPhraseFrom(texts: readonly (string | undefined | null)[]): ConditionPhrase | null {
+  for (const raw of texts) {
+    const match = CONDITION_CLAIM.exec(cleanText(raw));
+    if (!match) continue;
+    const condition = match[4].replace(CONDITION_TAIL, '').trim().replace(/[\s,]+$/, '');
+    if (condition.length < 4 || condition.length > 70 || NOT_A_CONDITION.test(condition) || GENOTYPE_LIKE_PATTERN.test(condition)) continue;
+    const size = (match[1] ?? '').trim().toLowerCase();
+    const wording = `${size ? `${size} ` : ''}${match[2].toLowerCase()} ${match[3].toLowerCase()}`;
+    return { sentence: `Linked to ${wording} of ${condition}.`, condition: condition.toLowerCase(), sized: size !== '' };
+  }
+  return null;
+}
+
+/** True when the headline already says this condition: every longer word of it (outside a bracket) is in the headline. */
+function headlineNamesCondition(headline: string, condition: string): boolean {
+  const words = condition.replace(/\([^)]*\)/g, ' ').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const long = words.filter((word) => word.length >= 5);
+  const key = long.length > 0 ? long : words.filter((word) => word.length >= 3);
+  const text = headline.toLowerCase();
+  return key.length > 0 && key.every((word) => text.includes(word));
+}
+
 export interface RiskWhyInput {
   /** The card's final headline, so the sub-line never repeats a body area the headline already names. */
   headline: string;
+  /** The condition the row's own plain translation names in full (conditionPhraseFrom), when it does. */
+  conditionPhrase?: ConditionPhrase | null;
   size: SignalSize | undefined;
   /** Independent markers behind the card. */
   markerCount: number;
@@ -461,18 +507,24 @@ export function riskWhy(finding: TopFinding, input: RiskWhyInput): RiskWhy | nul
   const direction = outcomeDirection(finding) ?? subject.direction ?? claimWay ?? null;
   const vague = vagueSubjectOf(finding) !== null;
   const area = specificAreaOf(finding);
+  // The row's own translation names the condition in full and the headline does not say it yet: say it here, in its words.
+  const phrase = !vague && input.conditionPhrase && !headlineNamesCondition(input.headline, input.conditionPhrase.condition) ? input.conditionPhrase : null;
   const named = Boolean(plainConditionName(finding.condition_labels) || subject.claim || subject.topic || vague
-    || (outcomeDirection(finding) && areaNameOf(finding)));
+    || (outcomeDirection(finding) && areaNameOf(finding)) || phrase);
   if (!named) return null;
   const sentences: string[] = [];
   let usedCommonLine = false;
+  if (phrase) sentences.push(phrase.sentence);
   if (input.markerCount >= 2) sentences.push(`${countWord(input.markerCount)} spots in your DNA are linked to this.`);
   else if (vague) sentences.push('Which way it points depends on your exact result.');
   else if (input.common) {
     sentences.push(MOST_PEOPLE_CARRY_LINE);
     usedCommonLine = true;
-  } else if (area && !input.headline.toLowerCase().includes(area.toLowerCase())) sentences.push(`Area of health: ${area}.`);
-  sentences.push(input.kind === 'habit' ? 'In studies it is a nudge, not a warning.' : shiftSentence(input.size, vague ? null : direction));
+  } else if (!phrase && area && !input.headline.toLowerCase().includes(area.toLowerCase())) sentences.push(`Area of health: ${area}.`);
+  // The translation's own size word ("slightly higher odds") already says how big the shift is; the closing line stays.
+  if (input.kind === 'habit') sentences.push('In studies it is a nudge, not a warning.');
+  else if (phrase?.sized) sentences.push('It does not decide the outcome.');
+  else sentences.push(shiftSentence(input.size, vague ? null : direction));
   return { text: sentences.join(' '), usedCommonLine };
 }
 

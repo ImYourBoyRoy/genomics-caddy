@@ -45,7 +45,7 @@ import type {
   SummaryLens,
 } from './reportSummary.types';
 import { buildSummaryNarrative } from './reportSummaryNarrative';
-import { areaNextStepOf, buildHeadline, cleanText, compareText, directionKeyOf, directionSentence, displayGenes, riskWhy, subjectKeyOf, vagueSubjectOf } from './reportSummaryWording';
+import { areaNextStepOf, buildHeadline, cleanText, compareText, conditionPhraseFrom, type ConditionPhrase, directionKeyOf, directionSentence, displayGenes, riskWhy, subjectKeyOf, vagueSubjectOf } from './reportSummaryWording';
 import { burdenOrder, cardQualifiesAsRanked, isAncestryGroup, isCommonInGroup } from './reportSummarySelection';
 import {
   AREA_BY_TOPIC,
@@ -90,6 +90,8 @@ import {
 
 /** The slice of the existing plain finding copy the summary reuses. */
 export interface FindingPlainCopy {
+  /** The condition the row's own plain translation names in full (conditionPhraseFrom); never invented. */
+  condition_phrase?: ConditionPhrase | null;
   signal?: string;
   why_it_matters?: string;
   review_action?: string;
@@ -122,10 +124,16 @@ export function summaryInputFromPlan(
 
 /** Looks up the layperson copy the Review first list already uses, by the finding's marker link id. */
 export function findingCopyResolverForReport(report: Pick<GeneratedReport, 'sections'>): FindingCopyResolver {
-  const byLinkId = new Map<string, ReturnType<typeof getSimpleFindingCopy>>();
+  const byLinkId = new Map<string, FindingPlainCopy>();
   for (const section of report.sections ?? []) {
     for (const marker of section.markers ?? []) {
-      if (!byLinkId.has(marker.link_id)) byLinkId.set(marker.link_id, getSimpleFindingCopy(marker, getLaypersonTranslation(marker)));
+      if (byLinkId.has(marker.link_id)) continue;
+      const translation = getLaypersonTranslation(marker);
+      byLinkId.set(marker.link_id, {
+        ...getSimpleFindingCopy(marker, translation),
+        // A fallback template says nothing about this row, so only authored copy may name a condition.
+        condition_phrase: translation.isFallback || translation.isTemplate ? null : conditionPhraseFrom([translation.simpleMeaning, translation.simpleImpact, translation.signal]),
+      });
     }
   }
   return (finding) => byLinkId.get(finding.link_id);
@@ -650,7 +658,7 @@ function whyFor(candidate: Candidate, copy: FindingPlainCopy | undefined, ancest
   if (candidate.kind === 'confirm-first') {
     why = template;
   } else {
-    const risk = candidate.kind === 'medicine' ? null : riskWhy(lead, { headline, size: candidate.size, markerCount: candidate.markerCount, common, kind: candidate.kind });
+    const risk = candidate.kind === 'medicine' ? null : riskWhy(lead, { headline, conditionPhrase: copy?.condition_phrase, size: candidate.size, markerCount: candidate.markerCount, common, kind: candidate.kind });
     if (risk) {
       why = risk.text;
       commonSaid = risk.usedCommonLine;

@@ -5,6 +5,7 @@ import cancer from '../marker-packs/cancer_confirmation_only.json';
 import cardiovascular from '../marker-packs/cardiovascular.json';
 import sleep from '../marker-packs/sleep.json';
 import allergy from '../marker-packs/allergy_atopy_mast_cell.json';
+import immune from '../marker-packs/immune_autoimmune_general.json';
 import { deriveActionablePlan } from './actionabilityEngine';
 import { buildReportSummary, findingCopyResolverForReport, summaryInputFromPlan } from './reportSummary';
 import type { EvaluatedMarker, GeneratedReport, EvaluatedSection } from '../types/genomics';
@@ -286,5 +287,22 @@ describe('buildReportSummary: real heart and allergy loci read plainly', () => {
     const { plan, summary } = summaryOf(reportOf([section(CARDIO, 'cardiovascular', cardiovascular as Pack, [APOE_E4])]));
     expect((plan.reviewableFindings ?? []).length).toBeGreaterThan(0);
     expect(summary.concerns).toEqual([]);
+  });
+});
+
+describe('buildReportSummary: a short label gets the full condition from the row\'s own translation', () => {
+  it('says systemic lupus erythematosus in the sub-line of a lupus locus whose headline is only "Lupus (SLE)"', () => {
+    const { summary } = summaryOf(reportOf([section('Immune & Autoimmune General Susceptibility', 'immune_autoimmune_general', immune as Pack, ['rs2431697'])]));
+    expect(summary.concerns).toHaveLength(1);
+    const [card] = summary.concerns;
+    expect(card.headline).toMatch(/^Lupus \(SLE\)/);
+    expect(card.why).toMatch(/^Linked to slightly higher odds of systemic lupus erythematosus\. /);
+    expect(card.why).not.toMatch(/Area of health|related to the immune system|\ballele\b/i);
+    expect(card.why).toContain('It does not decide the outcome.');
+  });
+
+  it('never repeats a condition the headline already names (atrial fibrillation keeps its area line)', () => {
+    const { summary } = summaryOf(reportOf([section(CARDIO, 'cardiovascular', cardiovascular as Pack, [KCNN3])]));
+    expect(summary.concerns[0].why).not.toMatch(/^Linked to/);
   });
 });

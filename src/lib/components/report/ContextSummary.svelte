@@ -74,7 +74,7 @@
     align-items: center;
     box-sizing: border-box;
     color: var(--text-secondary);
-    font-size: 0.67rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.25;
   }
 
@@ -145,17 +145,15 @@
     padding: 0.1rem 0 0.1rem 0.65rem;
     border-left: 2px solid var(--report-scope-border);
     color: var(--text-secondary);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 
   .context-overflow-panel p {
     margin: 0 0 0.45rem;
     color: var(--text-muted);
-    font-size: 0.64rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
   }
 
   .context-overflow-panel ul {

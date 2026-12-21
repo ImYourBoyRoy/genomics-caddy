@@ -14,7 +14,7 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
 <script lang="ts">
   import { getVariantEvidence, queryRegion, fetchExternalApi, selectSavePath } from "../../api/tauri";
   import { asApiJson } from "../../types/api";
-  import ActivityPulse from "../common/loading/ActivityPulse.svelte";
+  import CalmProgress from "../common/loading/CalmProgress.svelte";
   import type { GenomeSample } from "../../types/genomics";
   import type { VariantEvidence } from "../../types/agent";
   import { dialogStore } from "../../utils/dialogState.svelte";
@@ -344,13 +344,12 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
 <!-- Progress Indicator -->
 {#if isScanningDb && totalToScan > 0}
   <div class="scan-progress-bar-container">
-    <div class="progress-bar-label font-mono">
-      <ActivityPulse message={scanProgressMsg} accent="var(--status-info-text)" maxWidth="100%" />
-      <span class="progress-count">{currentProgress}/{totalToScan}</span>
-    </div>
-    <div class="progress-track">
-      <div class="progress-fill" style="width: {(currentProgress / totalToScan) * 100}%"></div>
-    </div>
+    <CalmProgress
+      message={`${scanProgressMsg || "Scanning your variants…"} (${currentProgress} of ${totalToScan})`}
+      percent={(currentProgress / totalToScan) * 100}
+      accent="var(--status-info-text)"
+      maxWidth="100%"
+    />
   </div>
 {/if}
 
@@ -511,32 +510,6 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
     border: 1px solid var(--border-color);
     padding: 10px;
     border-radius: 6px;
-  }
-  .progress-bar-label {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: var(--ds-fs-small);
-    color: var(--accent);
-    margin-bottom: 6px;
-  }
-  .progress-count {
-    flex-shrink: 0;
-    font-size: var(--ds-fs-small);
-    color: var(--text-secondary);
-  }
-  .progress-track {
-    background: rgba(0, 0, 0, 0.4);
-    height: 6px;
-    border-radius: 3px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    background: var(--accent);
-    height: 100%;
-    border-radius: 3px;
-    transition: width 0.2s ease-out;
   }
 
   .font-mono { font-family: monospace; }

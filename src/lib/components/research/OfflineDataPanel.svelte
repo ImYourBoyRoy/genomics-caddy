@@ -1,6 +1,6 @@
 <!-- ./src/lib/components/research/OfflineDataPanel.svelte -->
 <script lang="ts">
-  import ActivityPulse from "../common/loading/ActivityPulse.svelte";
+  import CalmProgress from "../common/loading/CalmProgress.svelte";
   import {
     checkOfflineDataUpdates,
     syncOfflineDataTier,
@@ -380,7 +380,7 @@
   <div class="offline-header">
     <h3 class="subcard-title">Offline reference data</h3>
     {#if loading}
-      <ActivityPulse message="Checking sources…" accent="var(--status-success-text)" maxWidth="180px" />
+      <CalmProgress message="Checking sources…" accent="var(--status-success-text)" maxWidth="180px" />
     {:else if status && !statusStale}
       <span class="update-badge" class:has-updates={updateAssets.length > 0}>
         {updateAssets.length > 0

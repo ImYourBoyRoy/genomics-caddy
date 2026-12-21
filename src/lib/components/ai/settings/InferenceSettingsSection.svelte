@@ -70,7 +70,7 @@
       <label for="consultation-mode-select" class="highlight-text font-bold" style="font-size: var(--ds-fs-small); display: block; margin-bottom: 4px;">Specialty Mode</label>
       <select id="consultation-mode-select" bind:value={consultationMode} class="settings-select">
         {#each Object.entries(CONSULTATION_MODES) as [modeId, mode] (modeId)}
-          <option value={modeId}>{mode.icon} {mode.label}</option>
+          <option value={modeId}>{mode.label}</option>
         {/each}
       </select>
     </div>

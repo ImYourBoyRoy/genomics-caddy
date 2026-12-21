@@ -99,7 +99,7 @@
   .gene-screen-headline-found { color: var(--accent-strong, var(--accent-primary)); }
   .gene-screen-caveat { margin: 0; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.45; }
   .gene-screen-search { display: grid; gap: 0.3rem; }
-  .gene-screen-search-label { color: var(--text-secondary); font-size: 0.82rem; }
+  .gene-screen-search-label { color: var(--text-secondary); font-size: var(--ds-fs-small); }
   .gene-screen-search input {
     width: 100%;
     min-width: 0;
@@ -111,7 +111,7 @@
     font: inherit;
   }
   .gene-screen-search input:focus-visible { outline: 2px solid var(--accent-strong, var(--accent-primary)); outline-offset: 2px; }
-  .gene-screen-live { margin: 0; min-height: 1.1em; color: var(--text-secondary); font-size: 0.82rem; }
+  .gene-screen-live { margin: 0; min-height: 1.1em; color: var(--text-secondary); font-size: var(--ds-fs-small); }
   .gene-screen-list { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
   .gene-screen-item {
     display: grid;
@@ -132,10 +132,10 @@
     border: 1px solid var(--border-subtle, rgba(120, 130, 145, 0.3));
     border-radius: 999px;
     color: var(--text-secondary);
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
   }
   .gene-screen-chip[data-tone='found'] { color: var(--text-primary); border-color: var(--accent-strong, var(--accent-primary)); }
-  .gene-screen-conditions { margin: 0; color: var(--text-secondary); font-size: 0.84rem; }
+  .gene-screen-conditions { margin: 0; color: var(--text-secondary); font-size: var(--ds-fs-small); }
   .gene-screen-detail { margin: 0; color: var(--text-primary); font-size: 0.88rem; line-height: 1.45; }
   .gene-screen-more {
     justify-self: start;

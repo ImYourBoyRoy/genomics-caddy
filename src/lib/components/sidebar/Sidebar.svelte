@@ -44,7 +44,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
   import { getLocalInventoryForLaunch } from '../../api/offlineStorage';
   import ReferenceStoragePanel from '../settings/ReferenceStoragePanel.svelte';
   import { formatUpdateSummary, hasFreshProvenOfflineUpdate, hasTrustworthyUpdateFlags, isCompleteOfflineStatus, listOfflineUpdates, offlineStatusFailureMessage } from '../../utils/offlineUpdates';
-  import ActivityPulse from '../common/loading/ActivityPulse.svelte';
+  import CalmProgress from '../common/loading/CalmProgress.svelte';
   import Tooltip from '../common/Tooltip.svelte';
   import DownloadProgressDetails from './DownloadProgressDetails.svelte';
   import ProgressTrack from './ProgressTrack.svelte';
@@ -1735,8 +1735,8 @@ import { onMount, onDestroy, untrack } from 'svelte';
     {/if}
 
     {#if syncingAll}
-      <div class="bulk-sync-panel" role="status" aria-live="polite">
-        <ActivityPulse message={bulkSyncMessage || 'Sync All Missing · working…'} accent="var(--status-success-text)" />
+      <div class="bulk-sync-panel">
+        <CalmProgress message={bulkSyncMessage || 'Sync All Missing · working…'} accent="var(--status-success-text)" />
         {#if bulkActiveAssetId && downloadProgress[bulkActiveAssetId]}
           {@const prog = downloadProgress[bulkActiveAssetId]}
           <DownloadProgressDetails progress={prog} compact label="Bulk download" />

@@ -361,7 +361,7 @@ function isIgnoredLayoutElement(element: HTMLElement): boolean {
   // not be treated as report-content overflow.
   if (style.position === 'fixed') return true;
   // Decorative absolute layers are intentionally clipped by their layout
-  // parent (for example the animated border inside ActivityPulse). Their
+  // parent (for example the sliding bar inside CalmProgress). Their
   // transformed visual bounds are not scrollable report content.
   const parentStyle = element.parentElement ? getComputedStyle(element.parentElement) : null;
   if (style.position === 'absolute' && parentStyle && ['hidden', 'clip'].includes(parentStyle.overflow)) {

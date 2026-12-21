@@ -28,7 +28,7 @@
 
 .tab-loading-note {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--ds-fs-small);
 }
 
 .tab-loading-spinner {

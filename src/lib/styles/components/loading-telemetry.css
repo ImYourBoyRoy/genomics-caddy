@@ -42,16 +42,14 @@
 
 .lt-progress-caption {
   color: var(--text-secondary);
-  font-size: 0.66rem;
+  font-size: var(--ds-fs-small);
   font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
 }
 
 .lt-progress-info {
   display: inline-grid;
-  width: 1rem;
-  height: 1rem;
+  width: 1.375rem;
+  height: 1.375rem;
   flex: 0 0 auto;
   place-items: center;
   padding: 0;
@@ -60,7 +58,7 @@
   background: transparent;
   color: var(--text-secondary);
   font: inherit;
-  font-size: 0.64rem;
+  font-size: var(--ds-fs-small);
   font-weight: 700;
   line-height: 1;
   cursor: help;
@@ -103,20 +101,12 @@
   background: color-mix(in srgb, var(--text-primary) 9%, transparent);
 }
 
-.lt-seg-active {
-  box-shadow: 0 0 14px color-mix(in srgb, var(--seg-accent) 38%, transparent);
-}
-
 .lt-seg-fill {
   position: absolute;
   inset: 0;
   overflow: hidden;
   border-radius: inherit;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--seg-accent) 62%, transparent),
-    var(--seg-accent)
-  );
+  background: var(--seg-accent);
   transform: scaleX(var(--seg-fill, 0));
   transform-origin: left center;
   transition: transform 700ms var(--lt-ease);
@@ -132,31 +122,12 @@
   transform: scaleX(1);
 }
 
-.lt-seg-active .lt-seg-fill::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    100deg,
-    transparent 25%,
-    color-mix(in srgb, white 42%, transparent) 50%,
-    transparent 75%
-  );
-  transform: translateX(-100%);
-  animation: lt-sheen 1.7s ease-in-out infinite;
-}
-
 .lt-seg-indeterminate .lt-seg-fill {
   inset: 0 auto 0 0;
   width: 38%;
   transform: none;
   transition: none;
   animation: lt-sweep 1.5s ease-in-out infinite;
-}
-
-.lt-seg-indeterminate .lt-seg-fill::after {
-  animation: none;
-  opacity: 0;
 }
 
 /* --- Elapsed / step / remaining strip ------------------------------------ */
@@ -188,10 +159,8 @@
 
 .lt-cell dt {
   color: var(--text-secondary);
-  font-size: 0.6rem;
+  font-size: var(--ds-fs-small);
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .lt-cell dd {
@@ -237,7 +206,7 @@
 .lt-sub {
   overflow: hidden;
   color: var(--text-secondary);
-  font-size: 0.66rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.3;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -302,16 +271,6 @@
   animation-delay: 0.32s;
 }
 
-@keyframes lt-sheen {
-  0% {
-    transform: translateX(-100%);
-  }
-  60%,
-  100% {
-    transform: translateX(100%);
-  }
-}
-
 @keyframes lt-sweep {
   0% {
     transform: translateX(-105%);
@@ -358,16 +317,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .lt-seg-fill,
-  .lt-seg-active .lt-seg-fill::after,
   .lt-seg-indeterminate .lt-seg-fill,
   .lt-dial-hand,
   .lt-dots i {
     animation: none;
     transition: none;
-  }
-
-  .lt-seg-active .lt-seg-fill::after {
-    opacity: 0;
   }
 
   .lt-seg-indeterminate .lt-seg-fill {

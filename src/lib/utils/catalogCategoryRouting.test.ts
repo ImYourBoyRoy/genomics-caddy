@@ -21,9 +21,9 @@ describe("catalog category routing", () => {
 
   it("derives every present category with stable counts and labels", () => {
     expect(buildCatalogCategories(markers)).toEqual([
-      { id: "core", label: "🧬 Core Traits", count: 1 },
-      { id: "hormones_reproductive", label: "🌙 Hormones & Reproductive", count: 2 },
-      { id: "new_domain", label: "🔬 New Domain", count: 1 }
+      { id: "core", label: "Core Traits", count: 1 },
+      { id: "hormones_reproductive", label: "Hormones & Reproductive", count: 2 },
+      { id: "new_domain", label: "New Domain", count: 1 }
     ]);
   });
 
@@ -55,8 +55,8 @@ describe("catalog category routing", () => {
 
     expect(catalogMarkerCategories(marker)).toEqual(["neuropsych", "hormones_reproductive"]);
     expect(buildCatalogCategories([marker])).toEqual([
-      { id: "neuropsych", label: "🧠 Neurotype & Mood", count: 1 },
-      { id: "hormones_reproductive", label: "🌙 Hormones & Reproductive", count: 1 }
+      { id: "neuropsych", label: "Neurotype & Mood", count: 1 },
+      { id: "hormones_reproductive", label: "Hormones & Reproductive", count: 1 }
     ]);
   });
 

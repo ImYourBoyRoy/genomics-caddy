@@ -280,10 +280,8 @@
   .import-workspace-kicker {
     margin: 0 0 0.35rem;
     color: var(--accent);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
 
   .import-workspace-heading h1 {
@@ -308,7 +306,7 @@
     border-radius: 999px;
     color: var(--status-success-text);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
     white-space: nowrap;
   }
@@ -323,7 +321,7 @@
     border-radius: 0.6rem;
     background: var(--status-info-soft-bg);
     color: var(--text-primary);
-    font-size: 0.82rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
   }
 
@@ -347,7 +345,7 @@
     border-radius: 0.6rem;
     background: var(--status-warning-bg);
     color: var(--text-secondary);
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.45;
   }
 
@@ -401,7 +399,7 @@
     gap: 0.75rem;
     margin-bottom: 0.65rem;
     color: var(--text-primary);
-    font-size: 0.74rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
   }
 
@@ -435,7 +433,7 @@
   .import-workspace-record-count > small {
     min-width: 0;
     color: var(--text-secondary);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
   }
 
   .import-workspace-record-count > strong {
@@ -458,7 +456,7 @@
   .import-workspace-count-note {
     margin: 0.65rem 0 0;
     color: var(--text-secondary);
-    font-size: 0.66rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 
@@ -471,7 +469,7 @@
     border-radius: 0.6rem;
     background: var(--status-warning-bg);
     color: var(--status-warning-text);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 
@@ -482,16 +480,14 @@
   .import-workspace-details dt {
     margin-bottom: 0.15rem;
     color: var(--text-secondary);
-    font-size: 0.62rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-size: var(--ds-fs-small);
   }
 
   .import-workspace-details dd {
     margin: 0;
     color: var(--text-primary);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.35;
     overflow-wrap: anywhere;
   }
@@ -499,7 +495,7 @@
   .import-workspace-note {
     margin: 1rem 0 0;
     color: var(--text-secondary);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.45;
   }
 

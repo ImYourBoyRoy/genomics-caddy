@@ -130,9 +130,9 @@ describe('round 8: Plan rows', () => {
 
 describe('round 8: no emoji in the interface', () => {
   // Emoji code points: pictographs, plus the dingbats that are drawn as colour emoji. Text symbols (a check mark, a cross,
-  // arrows) are fine. The Welcome chat parses a glyph out of a prompt label, so its pattern is the one allowed mention.
+  // arrows) are fine. No component is exempt: the Welcome chat shows one text mark, not the picture in a prompt label.
   const emoji = /[\u{1F300}-\u{1FAFF}\u{1F000}-\u{1F2FF}✅❌➕⭐✨⏳⌛]|[☀-➿]️/u;
-  const allowed = new Set(['components/ai/WelcomeChat.svelte']);
+  const allowed = new Set<string>();
 
   it('has no emoji in any component', () => {
     const offenders: string[] = [];

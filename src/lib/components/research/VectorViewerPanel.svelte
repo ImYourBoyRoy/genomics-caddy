@@ -10,7 +10,7 @@
     searchQdrantTraitDiscovery,
   } from "../../api/tauri";
   import type { QdrantHit } from "../../types/research";
-  import ActivityPulse from "../common/loading/ActivityPulse.svelte";
+  import CalmProgress from "../common/loading/CalmProgress.svelte";
   import "#lib/styles/components/vector-workbench.css";
 
   interface Props {
@@ -188,8 +188,8 @@
   </header>
 
   {#if !actionsEnabled}
-    <div class="workbench-boot-banner" role="status">
-      <ActivityPulse message="Waiting for connections…" accent="var(--accent-bright)" />
+    <div class="workbench-boot-banner">
+      <CalmProgress message="Waiting for connections…" accent="var(--accent-bright)" />
     </div>
   {/if}
 
@@ -202,7 +202,7 @@
 
   {#if loading}
     <div class="viewer-loading">
-      <ActivityPulse
+      <CalmProgress
         message={mode === "browse" ? "Loading indexed vectors…" : `Running ${mode} search…`}
         accent="var(--status-info-text)"
       />

@@ -3,6 +3,7 @@
   import { onMount } from 'svelte';
   import type { ReportGenerationProgress } from '#lib/types/genomics.js';
   import SequencingHelix from '#lib/components/common/loading/SequencingHelix.svelte';
+  import '#lib/styles/components/calm-progress.css';
   import '#lib/styles/components/report-loading.css';
 
   interface Props {
@@ -12,8 +13,11 @@
 
   let { sampleName, progress }: Props = $props();
   let elapsedSeconds = $state(0);
+  // Read out once, after mount; the status line below changes with the phase and is not a live region.
+  let announcement = $state('');
 
   onMount(() => {
+    announcement = `Preparing ${sampleName}'s report`;
     const startedAt = Date.now() - Math.max(0, progress?.elapsedMs ?? 0);
     const updateElapsed = () => {
       elapsedSeconds = Math.floor((Date.now() - startedAt) / 1000);
@@ -64,9 +68,10 @@
 >
   <SequencingHelix {percentage} />
   <div class="report-loading-body">
+  <span class="visually-hidden" role="status">{announcement}</span>
   <p class="report-kicker">Trait report</p>
   <h3 id="report-loading-title">Preparing {sampleName}'s report</h3>
-  <p class="report-loading-lead" role="status" aria-live="polite">
+  <p class="report-loading-lead">
     {progress?.status ?? 'Preparing the local profile and report resources.'}
   </p>
   <div

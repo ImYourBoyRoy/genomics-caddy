@@ -47,5 +47,5 @@
   .finding-changes h3 { margin: 0; color: var(--text-primary); font-size: 1rem; font-weight: 680; }
   .finding-changes-headline { margin: 0; color: var(--text-primary); font-weight: 600; }
   .finding-changes-list { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.25rem; color: var(--text-primary); font-size: 0.9rem; line-height: 1.45; overflow-wrap: anywhere; }
-  .finding-changes-caveat { margin: 0; color: var(--text-secondary); font-size: 0.85rem; line-height: 1.45; }
+  .finding-changes-caveat { margin: 0; color: var(--text-secondary); font-size: var(--ds-fs-small); line-height: 1.45; }
 </style>

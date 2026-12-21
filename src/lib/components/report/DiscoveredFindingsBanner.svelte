@@ -2,7 +2,7 @@
 <script lang="ts">
   import { getDiscoveredFindingsSummary } from "../../api/tauri";
   import type { DiscoveredFindingSummary, GenomeSample } from "../../types/genomics";
-  import ActivityPulse from "../common/loading/ActivityPulse.svelte";
+  import CalmProgress from "../common/loading/CalmProgress.svelte";
 
   import type { VariantNavTarget } from "../../constants/traitCategories";
 
@@ -48,7 +48,7 @@
 
 {#if isLoading}
   <div class="discoveries-banner loading no-print">
-    <ActivityPulse message="Loading agent discoveries…" accent="var(--status-info-text)" maxWidth="100%" />
+    <CalmProgress message="Loading agent discoveries…" accent="var(--status-info-text)" maxWidth="100%" />
   </div>
 {:else if loadError}
   <!-- silent fail -->
@@ -128,7 +128,7 @@
     border-radius: 10px;
     padding: 12px 14px;
     margin-bottom: 12px;
-    font-size: 0.82rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
 
@@ -151,7 +151,7 @@
     color: var(--text-primary);
     border-radius: 6px;
     padding: 4px 10px;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     cursor: pointer;
   }
 
@@ -197,7 +197,7 @@
 
   .technical-details {
     color: var(--text-secondary);
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
   }
 
   .technical-details summary {
@@ -238,19 +238,19 @@
 
   .gt {
     font-family: var(--font-mono, monospace);
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
   }
 
   .clinvar {
     display: block;
     margin-left: 0.5rem;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     opacity: 0.85;
   }
 
   .more-note {
     margin: 8px 0 0;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
   }
 
   .mini-nav {

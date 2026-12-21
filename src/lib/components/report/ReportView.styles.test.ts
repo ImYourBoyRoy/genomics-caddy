@@ -27,7 +27,7 @@ describe('ReportView Help Guide surface', () => {
     expect(loading).not.toContain('$effect');
     expect(loadingCss).toContain('var(--surface-subtle)');
     expect(loadingCss).toContain('var(--accent)');
-    expect(loadingCss).toContain('report-loading-sweep');
+    expect(loadingCss).toContain('calm-progress-slide');
     expect(loadingCss).toContain('prefers-reduced-motion: reduce');
     expect(loadingCss).not.toMatch(/(?:#[0-9a-f]{3,8}\b|rgba?\(|hsla?\()/i);
   });

@@ -151,7 +151,7 @@
   }
 
   .progress-bar-lg {
-    height: 10px;
+    height: 6px;
   }
 
   .metric-grid {
@@ -207,17 +207,17 @@
     display: none;
   }
 
+  /* Unknown batch size: a short solid bar slides (same keyframes as CalmProgress). */
   .batch-fill.indeterminate {
-    animation: batch-indeterminate 1.6s ease-in-out infinite;
+    width: 36% !important;
+    animation: calm-progress-slide 1.6s var(--motion-ease-in-out, ease-in-out) infinite;
   }
 
-  @keyframes batch-indeterminate {
-    0%,
-    100% {
-      opacity: 0.55;
-    }
-    50% {
-      opacity: 1;
+  @media (prefers-reduced-motion: reduce) {
+    .batch-fill.indeterminate {
+      width: 100% !important;
+      opacity: 0.4;
+      animation: none;
     }
   }
 
@@ -292,26 +292,23 @@
     margin-bottom: 6px;
   }
 
+  /* Thin 4px track with a solid bar: the shared calm progress look (calm-progress.css). */
   .progress-bar-container {
-    height: 6px;
-    background: var(--surface-subtle);
-    border-radius: 999px;
+    height: 4px;
+    background: var(--border-color);
+    border-radius: 2px;
     overflow: hidden;
   }
 
   .progress-bar-fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--accent), #6366f1);
+    background: var(--accent);
+    border-radius: inherit;
     transition: width 0.3s ease;
   }
 
   .batch-bar {
     height: 4px;
-    background: rgba(56, 189, 248, 0.12);
-  }
-
-  .batch-fill {
-    background: linear-gradient(90deg, #38bdf8, #22d3ee);
   }
 
   .batch-hint {

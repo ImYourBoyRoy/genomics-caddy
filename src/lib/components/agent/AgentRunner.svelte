@@ -1,6 +1,7 @@
 <!-- ./src/lib/components/agent/AgentRunner.svelte -->
 <script lang="ts">
   import { type AgentStep } from "../../utils/agentApis";
+  import CalmProgress from "../common/loading/CalmProgress.svelte";
 
   interface Props {
     steps: AgentStep[];
@@ -24,16 +25,11 @@
   <div class="runner-card">
     <div class="runner-header">
       <div class="title-area">
-        <span class="pulse-beacon"></span>
         <h3>Genomics Agent Research Loop Active</h3>
       </div>
-      <span class="percentage font-mono">{progressPercent}%</span>
     </div>
 
-    <!-- Progress bar -->
-    <div class="progress-bar-bg">
-      <div class="progress-bar-fill" style="width: {progressPercent}%"></div>
-    </div>
+    <CalmProgress message="Research is running" percent={progressPercent} />
 
     <!-- Terminal Output -->
     <div class="agent-terminal">
@@ -87,34 +83,8 @@
     align-items: center;
     gap: 8px;
   }
-  .pulse-beacon {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #06b6d4;
-    box-shadow: 0 0 8px #06b6d4;
-    animation: beacon-glow 1.5s infinite ease-in-out;
-  }
-  @keyframes beacon-glow {
-    0%, 100% { opacity: 0.5; transform: scale(0.9); }
-    50% { opacity: 1; transform: scale(1.15); box-shadow: 0 0 14px #06b6d4; }
-  }
-  .percentage {
-    color: #06b6d4;
-    font-weight: 700;
-  }
-  .progress-bar-bg {
-    background: rgba(255, 255, 255, 0.05);
-    height: 6px;
-    border-radius: 3px;
-    overflow: hidden;
+  .runner-card :global(.calm-progress) {
     margin-bottom: 24px;
-  }
-  .progress-bar-fill {
-    background: linear-gradient(90deg, #06b6d4 0%, var(--accent) 100%);
-    height: 100%;
-    border-radius: 3px;
-    transition: width 0.4s ease;
   }
   .agent-terminal {
     background: #08090d;

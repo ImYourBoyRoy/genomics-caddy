@@ -34,7 +34,7 @@ describe('profile context workspaces', () => {
 
   it('offers an optional, accessible Ancestry background choice saved with the profile context', () => {
     expect(contextSource).toContain('id="context-ancestry-title"');
-    expect(contextSource).toContain('>Ancestry background</h3>');
+    expect(contextSource).toContain('>Ancestry background</h4>');
     expect(contextSource).toContain('<p id="context-ancestry-hint" class="pg-helper">{ANCESTRY_HINT}</p>');
     // Native select: keyboard and screen-reader support come with it; it is named and described.
     expect(contextSource).toContain('aria-labelledby="context-ancestry-title"');
@@ -46,6 +46,33 @@ describe('profile context workspaces', () => {
     expect(contextSource).toContain('onchange={setAncestry}');
     // It reuses the existing toolbar card styling, so no new CSS or colours.
     expect(contextSource).toContain('<section class="context-toolbar pg-card" aria-labelledby="context-ancestry-title">');
+  });
+
+  it('groups the form into three titled sections with one helper line each, and marks Optional once (round 7)', () => {
+    for (const id of ['context-group-about', 'context-group-health', 'context-group-food']) {
+      expect(contextSource).toContain(`aria-labelledby="${id}"`);
+      expect(contextSource).toMatch(new RegExp(`<h3 id="${id}" class="ds-heading">`));
+    }
+    expect(contextSource.match(/<section class="context-group"/g)).toHaveLength(3);
+    // Card titles sit one level below the group headings.
+    expect(contextSource).not.toMatch(/<h3 id="context-(?:focus|ancestry|notes|safety|diet|reproductive)-title"/);
+    // "Optional" is the page's one eyebrow; no second "Optional context" chip.
+    expect(contextSource.match(/>Optional</g)).toHaveLength(1);
+    expect(contextSource).not.toContain('Optional context');
+    // Saved state is a plain line, not a live region that chatters while typing.
+    expect(contextSource).toContain('Saved on this computer. Changes save as you type.');
+    expect(contextSource).toContain('data-testid="context-saved"');
+    expect(contextSource.slice(contextSource.indexOf('data-testid="context-saved"') - 60, contextSource.indexOf('data-testid="context-saved"'))).not.toContain('aria-live');
+    // The Ancestry card keeps its text.
+    expect(contextSource).toContain('{ANCESTRY_HINT}');
+  });
+
+  it('gives the main writing boxes more height and keeps the saved line and group heads in the static sheet', () => {
+    expect(contextStyles).toContain('.context-field-roomy textarea');
+    expect(contextStyles).toMatch(/\.context-field-roomy textarea \{\s*min-height: 6\.5rem;/);
+    expect(contextStyles).toContain('.context-saved {');
+    expect(contextStyles).toContain('.context-group-head {');
+    expect(contextStyles).toContain('outline: 2px solid var(--focus-ring);');
   });
 
   it('registers Context and Diary as primary tabs and renders both workspaces', () => {

@@ -199,7 +199,7 @@ describe('Profile tab', () => {
       expect(context).toMatch(new RegExp(`id="${id}" class="pg-card-title"`));
     }
     expect(context.match(/class="pg-helper"/g)!.length).toBeGreaterThanOrEqual(5);
-    expect(rule(contextCss, '.context-grid')).toContain('grid-template-columns: minmax(0, 1fr);');
+    expect(rule(contextCss, '.context-group')).toContain('grid-template-columns: minmax(0, 1fr);');
   });
 
   it('sizes labels at 14px and typed text at 16px', () => {

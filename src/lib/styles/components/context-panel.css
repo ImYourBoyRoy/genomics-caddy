@@ -53,13 +53,57 @@
   font-size: var(--ds-fs-body);
 }
 
-/* One card per topic, stacked: each card lays its own fields out in two columns. */
-.context-grid {
+/* Saved-state line in the page header: plain words, a calm dot, no timers. */
+.context-saved {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 auto;
+  gap: var(--ds-s-2);
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.4;
+}
+
+.context-saved-dot {
+  flex: 0 0 auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--ds-r-pill);
+  background: var(--status-success-text);
+}
+
+/* Three titled groups (About you, Medicines and health, Food). Each has a heading, one helper line and cards
+ * stacked under it; the gap between groups is larger than the gap between cards so the groups read as groups. */
+.context-group {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--ds-s-5);
-  align-items: start;
+  gap: var(--ds-s-4);
+  align-content: start;
   min-width: 0;
+  margin-top: var(--ds-s-3);
+}
+
+.context-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ds-s-1) var(--ds-s-4);
+  min-width: 0;
+  padding-bottom: var(--ds-s-2);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.context-group-head .pg-helper {
+  flex: 1 1 18rem;
+}
+
+.context-count {
+  flex: 0 0 auto;
+  color: var(--status-success-text);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  line-height: 1.4;
 }
 
 .context-card {
@@ -96,7 +140,7 @@
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  min-height: 5.5rem;
+  min-height: 4.5rem;
   box-sizing: border-box;
   resize: vertical;
   border: 1px solid var(--border-color);
@@ -115,14 +159,19 @@
   opacity: 1;
 }
 
-.context-field-compact textarea {
-  min-height: 4.5rem;
+/* Goals, challenges and medications are the boxes people write most in. */
+.context-field-roomy textarea {
+  min-height: 6.5rem;
 }
 
-.context-field textarea:focus,
-.context-toolbar select:focus {
-  outline: 2px solid var(--accent-bright);
-  outline-offset: 1px;
+.context-field-compact textarea {
+  min-height: 3.5rem;
+}
+
+.context-field textarea:focus-visible,
+.context-toolbar select:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .context-reproductive {
@@ -130,24 +179,6 @@
   flex-direction: column;
   gap: var(--ds-s-4);
   min-width: 0;
-}
-
-.context-status {
-  flex: 0 0 auto;
-  padding: 2px var(--ds-s-3);
-  border: 1px solid var(--border-color);
-  border-radius: var(--ds-r-pill);
-  color: var(--text-secondary);
-  font-size: var(--ds-fs-small);
-  font-weight: var(--ds-fw-medium);
-  line-height: 1.4;
-}
-
-.context-status-ready {
-  border-color: var(--status-success-border);
-  background: var(--status-success-bg);
-  color: var(--status-success-text);
-  font-weight: var(--ds-fw-semibold);
 }
 
 /* The one warm surface: an older AI profile that needs a decision. */

@@ -491,7 +491,7 @@ describe('buildReportSummary: plain copy', () => {
     const [concern] = summarize([
       finding('r', { evidence_tiers: STRONG, gene: '(GENEB, GENEA)', source_marker_ids: ['link-r', 'link-r2'] }),
     ]).concerns;
-    expect(concern.evidence_label).toBe('Higher evidence');
+    expect(concern.evidence_label).toBe('Stronger evidence');
     expect(concern.confidence).toBe('strong');
     expect(concern.basis_genes).toEqual(['GENEA', 'GENEB']);
     expect(concern.basis_marker_link_ids).toEqual(['link-r', 'link-r2']);

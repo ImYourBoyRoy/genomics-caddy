@@ -215,7 +215,8 @@
           {/if}
         </div>
         {#if concernsOpen}
-          <ol class="plan-concerns-list" id="plan-concerns-body">
+          <div id="plan-concerns-body">
+          <ol class="plan-concerns-list">
             {#each summary.concerns as concern, index (concern.concern_id)}
               <li class="plan-concern" data-start={index === 0 ? 'true' : undefined}>
                 <div class="plan-concern-main">
@@ -230,6 +231,7 @@
               </li>
             {/each}
           </ol>
+          </div>
         {/if}
       </section>
     {/if}

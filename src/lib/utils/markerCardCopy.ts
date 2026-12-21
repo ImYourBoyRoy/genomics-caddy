@@ -1,10 +1,13 @@
 // ./src/lib/utils/markerCardCopy.ts
 /*
 Module Docstring:
-Purpose: Plain, sentence-case copy for the small labels on the detail pages ("All markers by area"): the direction chip, the
-"counts N DNA spots" chip and the one-sentence summary at the top of an open health area.
+Purpose: Plain, sentence-case copy for the small labels on the detail pages ("All markers by area"): the direction label, the
+"counts N DNA spots" label, the one status a card header shows, and the one-sentence summary at the top of an open health area.
 Responsibilities:
 - Turn the stored direction label into plain words without changing what it claims.
+- Pick the ONE status a card header shows next to its evidence level, and list the facts that status left out so the card's
+  "Technical details" can still hold them (nothing is dropped, it is only moved).
+- Map an evidence tier to the three plain levels of the shared evidence pill.
 - Turn the section count parts into one readable sentence.
 Key Inputs: strings already built by `layperson.ts` and `evidence.ts`; plain numbers.
 Key Outputs: strings only. No genotype values, no ranking, no scoring.
@@ -37,6 +40,83 @@ export function relatedSpotsLabel(count: number): string {
 /** Help text for the related-spots chip. It says what the number is and nothing more. */
 export function relatedSpotsHelp(count: number): string {
   return `This card combines ${count} related entries about the same part of your DNA, so it is shown once.`;
+}
+
+/** The three plain levels of the shared evidence pill (the same words as the first screen). */
+export type CardEvidenceLevel = 'strong' | 'moderate' | 'early';
+
+/**
+ * The evidence level a marker card shows as a press-to-explain pill: tier A strong, B moderate, C early, exactly like the
+ * summary's own bands. Tiers D (research only), E (safety boundary) and anything unknown return null, because "early" would
+ * soften what those labels say; the card keeps its tier badge for them.
+ */
+export function cardEvidenceLevel(tier: string): CardEvidenceLevel | null {
+  const band = String(tier ?? '').trim().charAt(0).toUpperCase();
+  return band === 'A' ? 'strong' : band === 'B' ? 'moderate' : band === 'C' ? 'early' : null;
+}
+
+export interface CardStatus {
+  kind: 'confirm' | 'severity' | 'direction' | 'spots';
+  text: string;
+  /** One line that explains the status; empty when it needs none. */
+  help: string;
+}
+
+export interface CardLabelFact {
+  term: string;
+  text: string;
+}
+
+export interface CardLabelInput {
+  severityClass: string;
+  /** The plain label of the severity class ("Trait association detected", "Context-dependent", ...). */
+  severityLabel: string;
+  /** The stored direction label, or '' when the title already says it (nothing to show). */
+  directionLabel: string;
+  relatedCount: number;
+  /**
+   * True when the card opens a "Technical details" block that can hold the facts the header leaves out. A card for a variant
+   * that was not detected has no body, so its one status is the severity label itself and nothing is left out of view.
+   */
+  hasDetails: boolean;
+}
+
+export interface CardLabelModel {
+  /** At most one status for the header, beside the evidence level. */
+  status: CardStatus | null;
+  /** Facts the header does not show, for the "Technical details" data list. */
+  details: CardLabelFact[];
+}
+
+/**
+ * Decide the one status a card header shows. A result that must be confirmed with a clinical test always wins, because it
+ * changes what the reader should do. Then the direction label (only when the title does not already say it), then "Counts N
+ * DNA spots". Every other fact is returned in `details`, so the kind label ("Trait association detected") and the rest stay
+ * on the card inside "Technical details" instead of crowding the header.
+ */
+export function cardLabelModel(input: CardLabelInput): CardLabelModel {
+  const directionText = plainDirectionChip(input.directionLabel);
+  const directionHelp = directionChipHelp(input.directionLabel);
+  const spots = input.relatedCount > 1;
+  const confirm = input.severityClass === 'confirmation_required';
+
+  if (!input.hasDetails) {
+    const text = input.severityLabel.trim();
+    return { status: text ? { kind: 'severity', text, help: '' } : null, details: [] };
+  }
+
+  let status: CardStatus | null = null;
+  if (confirm) status = { kind: 'confirm', text: input.severityLabel, help: '' };
+  else if (directionText) status = { kind: 'direction', text: directionText, help: directionHelp };
+  else if (spots) status = { kind: 'spots', text: relatedSpotsLabel(input.relatedCount), help: relatedSpotsHelp(input.relatedCount) };
+
+  const details: CardLabelFact[] = [];
+  if (!confirm && input.severityLabel.trim()) details.push({ term: 'Result type', text: input.severityLabel.trim() });
+  if (directionText && status?.kind !== 'direction') {
+    details.push({ term: 'Direction in studies', text: [directionText, directionHelp].filter(Boolean).join('. ') });
+  }
+  if (spots && status?.kind !== 'spots') details.push({ term: 'Combined entries', text: relatedSpotsHelp(input.relatedCount) });
+  return { status, details };
 }
 
 function pluralised(count: number, one: string, many: string): string {

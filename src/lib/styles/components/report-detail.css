@@ -7,10 +7,15 @@
  * no uppercase badges: chips are sentence case. Colours are the theme's status tokens, so light and dark both follow.
  *
  * The card has three levels, top to bottom:
- *   1. what it is        the title and the chips (.marker-top, .marker-meta)
+ *   1. what it is        the title and ONE line under it: the evidence level (the shared press-to-explain pill) and at most
+ *                        one plain status (.marker-top, .marker-meta)
  *   2. what your DNA says .mk-dna  (the plain sentence, population note, linked conditions)
  *   3. what to do        .mk-action (the next step and "Ways to check this")
- * Everything technical sits behind one disclosure, .mk-technical.
+ * Everything technical sits behind one disclosure, .mk-technical (it also holds the labels the header leaves out).
+ *
+ * Rhythm: the parts are separated by one hairline and the same space above and below it (--ds-s-4); inside a part the gap is
+ * --ds-s-2. The four headings (the two level labels, "Ways to check this", "What this variant is linked to") share one weight
+ * and colour. Body text is 16px and stops at --ds-measure. Nothing inside a part is a box: lists are ruled, chips are small.
  */
 
 /* ----- Level 1: the title row and its chips ----- */
@@ -49,23 +54,16 @@
   font-size: var(--ds-fs-small);
 }
 
+/* The one status beside the evidence pill is plain text (no border, no tint): the pill is the only chip in the header. */
 .marker-card .simple-direction-label,
 .marker-card .related-finding-count {
   display: inline-flex;
   align-items: center;
   max-width: 100%;
-  padding: 2px var(--ds-s-3);
-  border: 1px solid var(--border-color);
-  border-radius: var(--ds-r-pill);
   color: var(--text-secondary);
   font-size: var(--ds-fs-small);
   font-weight: var(--ds-fw-medium);
   line-height: 1.4;
-}
-
-.marker-card .simple-direction-label {
-  border-color: var(--status-accent-soft-border);
-  color: var(--status-accent-soft-text);
 }
 
 .marker-card .tier-badge {
@@ -74,11 +72,16 @@
 
 /* ----- Levels 2 and 3 ----- */
 
+/* One rhythm between the parts: the card gap (theme.css), the body gap and the space under each hairline are all --ds-s-4. */
+.marker-card .marker-body {
+  gap: var(--ds-s-4);
+}
+
 .marker-card .mk-level {
   display: grid;
   gap: var(--ds-s-2);
   min-width: 0;
-  padding-top: var(--ds-s-3);
+  padding-top: var(--ds-s-4);
   border-top: 1px solid var(--border-color);
 }
 
@@ -97,6 +100,7 @@
 }
 
 .marker-card .simple-finding-text {
+  max-width: var(--ds-measure);
   margin: 0;
   color: var(--text-secondary);
   font-size: var(--ds-fs-body);
@@ -115,6 +119,7 @@
 }
 
 .marker-card .simple-next-step {
+  max-width: var(--ds-measure);
   margin: 0;
   min-width: 0;
   color: var(--text-primary);
@@ -147,11 +152,27 @@
   margin-top: var(--ds-s-1);
 }
 
+/* "Ways to check this": no panel inside the card, the same heading weight as the other headings, small chips as before. */
+.marker-card .confirm-pathway {
+  margin-top: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.marker-card .confirm-pathway .sec-title {
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  line-height: 1.4;
+}
+
 /* ----- One "Technical details" disclosure per card ----- */
 
 .marker-card .mk-technical {
   margin: 0;
-  padding-top: var(--ds-s-1);
+  padding-top: 0;
   border-top: 1px solid var(--border-color);
   color: var(--text-secondary);
   font-size: var(--ds-fs-small);

@@ -4266,7 +4266,7 @@ h1, h2, h3, h4, h5, h6 {
 .main-content .sections-container .marker-card {
   width: 100%;
   min-width: 0;
-  gap: var(--ds-s-3);
+  gap: var(--ds-s-4);
   padding: var(--ds-s-4) var(--ds-s-5);
   border-radius: var(--ds-r-md);
 }

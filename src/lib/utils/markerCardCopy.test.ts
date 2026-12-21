@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { getSimpleSectionSummaryParts } from './evidence';
 import {
+  cardEvidenceLevel,
+  cardLabelModel,
   directionChipHelp,
   plainDirectionChip,
   plainSectionCountPart,
@@ -79,5 +81,81 @@ describe('section count sentence', () => {
     for (const phrase of sentence.slice(0, -1).split(', ')) {
       expect(phrase.split(' ').length).toBeLessThanOrEqual(5);
     }
+  });
+});
+
+describe('cardEvidenceLevel', () => {
+  it('maps tiers A to C to the three plain levels and leaves research-only, boundary and unknown tiers alone', () => {
+    expect(cardEvidenceLevel('A_clinical')).toBe('strong');
+    expect(cardEvidenceLevel('B_replicated')).toBe('moderate');
+    expect(cardEvidenceLevel(' c_preliminary')).toBe('early');
+    expect(cardEvidenceLevel('D_research')).toBeNull();
+    expect(cardEvidenceLevel('E_guardrail')).toBeNull();
+    expect(cardEvidenceLevel('')).toBeNull();
+  });
+});
+
+describe('cardLabelModel: one status in the header, the rest in Technical details', () => {
+  const base = {
+    severityClass: 'trait',
+    severityLabel: 'Trait association detected',
+    directionLabel: '',
+    relatedCount: 1,
+    hasDetails: true,
+  };
+
+  it('shows no status when nothing needs saying, and keeps the kind label in the details', () => {
+    const model = cardLabelModel(base);
+    expect(model.status).toBeNull();
+    expect(model.details).toEqual([{ term: 'Result type', text: 'Trait association detected' }]);
+  });
+
+  it('shows the direction label as the only status and does not repeat it in the details', () => {
+    const model = cardLabelModel({ ...base, directionLabel: 'Direction not established', relatedCount: 3 });
+    expect(model.status).toEqual({
+      kind: 'direction',
+      text: 'Direction not known yet',
+      help: 'Studies have not shown whether this version raises or lowers the outcome.',
+    });
+    // Counts 3 DNA spots lost its header slot but stays on the card.
+    expect(model.details.map((fact) => fact.term)).toEqual(['Result type', 'Combined entries']);
+    expect(model.details.find((fact) => fact.term === 'Combined entries')?.text).toContain('3 related entries');
+  });
+
+  it('shows "Counts N DNA spots" only when the card really combines several entries', () => {
+    expect(cardLabelModel({ ...base, relatedCount: 1 }).status).toBeNull();
+    expect(cardLabelModel({ ...base, relatedCount: 2 }).status).toMatchObject({ kind: 'spots', text: 'Counts 2 DNA spots' });
+  });
+
+  it('keeps "confirm with a clinical test" in the header ahead of every other label', () => {
+    const model = cardLabelModel({
+      severityClass: 'confirmation_required',
+      severityLabel: 'Confirm with a clinical test',
+      directionLabel: 'Direction not established',
+      relatedCount: 2,
+      hasDetails: true,
+    });
+    expect(model.status).toEqual({ kind: 'confirm', text: 'Confirm with a clinical test', help: '' });
+    expect(model.details.map((fact) => fact.term)).toEqual(['Direction in studies', 'Combined entries']);
+  });
+
+  it('never returns more than one status and drops no fact', () => {
+    for (const directionLabel of ['', 'Direction not established', 'Higher outcome association in studies']) {
+      for (const relatedCount of [1, 4]) {
+        for (const severityClass of ['trait', 'confirmation_required']) {
+          const model = cardLabelModel({ severityClass, severityLabel: 'Some kind', directionLabel, relatedCount, hasDetails: true });
+          const shown = [model.status?.text ?? '', ...model.details.map((fact) => fact.text)].join(' ');
+          expect(shown).toContain('Some kind');
+          if (directionLabel) expect(shown).toContain(plainDirectionChip(directionLabel));
+          if (relatedCount > 1) expect(shown).toMatch(/Counts 4 DNA spots|4 related entries/);
+        }
+      }
+    }
+  });
+
+  it('keeps the severity label in the header of a card with no body, where there is no details block', () => {
+    const model = cardLabelModel({ ...base, severityClass: 'benign', severityLabel: 'Normal / Benign', directionLabel: 'Direction not established', relatedCount: 2, hasDetails: false });
+    expect(model.status).toEqual({ kind: 'severity', text: 'Normal / Benign', help: '' });
+    expect(model.details).toEqual([]);
   });
 });

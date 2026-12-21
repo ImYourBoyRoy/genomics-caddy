@@ -296,7 +296,11 @@ GWAS rows remain locus–trait statistics, ClinGen entries gene-level
 disease-validity context, and ClinPGx entries medication-response annotations.
 
 **What this variant is linked to.** Each variant card lists the conditions, lab
-measures and traits that published genome-wide studies tie to that variant. For
+measures and traits that published genome-wide studies tie to that variant. The
+card shows the three most relevant lines and a "Show all N" button for the rest.
+Under a card's title there is one evidence line (press "Evidence: ..." for what
+the level means) and at most one plain status; the other labels sit in the card's
+Technical details. For
 each one it says which way the reported version of the variant pushes it
 ("higher odds", "lower"), how big the effect is, how many copies of that version
 your file carries when the strand can be settled (heterozygous calls always can;

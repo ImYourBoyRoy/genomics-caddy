@@ -932,7 +932,7 @@ function collectSimpleCardContractMetrics(): AgentUiSimpleCardContractMetrics {
     signalCount: countCardsWith('.simple-copy-signal'),
     whyItMattersCount: countCardsWith('.simple-copy-field:not(.simple-copy-signal)'),
     reviewActionCount: countCardsWith('.simple-next-step'),
-    evidenceCount: countCardsWith('.marker-meta .tier-badge'),
+    evidenceCount: countCardsWith('.marker-meta .tier-badge, .marker-meta .evidence-pill'),
     sectionFollowUpCount: document.querySelectorAll('.section-follow-up').length,
     detailsCount: countCardsWith('.simple-details'),
     technicalDataCount: countCardsWith('.technical-details'),

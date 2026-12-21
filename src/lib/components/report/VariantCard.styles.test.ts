@@ -142,18 +142,67 @@ describe('VariantCard enrichment surface', () => {
     expect(source.indexOf('<ConfirmWithList')).toBeLessThan(technical);
   });
 
-  it('writes the chips in plain sentence case and keeps their explanations as tooltips', () => {
-    expect(source).toContain("plainDirectionChip(simpleCopy.direction_label)");
-    expect(source).toContain('<Tooltip label={directionChipText} description={directionChipHelp(simpleCopy.direction_label)}>');
-    expect(source).toContain('relatedSpotsLabel(relatedMarkerCount)');
-    expect(source).toContain('description={relatedSpotsHelp(relatedMarkerCount)}');
+  it('writes the status in plain sentence case and keeps its explanation as a tooltip', () => {
+    expect(source).toContain('cardLabelModel({');
+    expect(source).toContain('<Tooltip label={headerStatus.text} description={headerStatus.help}>');
+    expect(source).toContain('severityLabel: severity.plainLabel');
     expect(source).not.toContain('related DNA findings');
-    expect(source).toContain('{severity.plainLabel}');
     expect(sheet).toContain('.marker-card .simple-direction-label,');
     expect(sheet).not.toContain('text-transform: uppercase');
     expect(theme).not.toMatch(/\.tier-badge \{[^}]*text-transform/);
     expect(theme).not.toMatch(/\.direction-badge \{[^}]*text-transform/);
     expect(theme).not.toMatch(/\.scope-badge \{[^}]*text-transform/);
+  });
+
+  it('shows ONE evidence pill and at most one plain status in the Simple header', () => {
+    const header = source.slice(source.indexOf('<div class="marker-meta">'), source.indexOf('<!-- Clinical status row'));
+    const simple = header.slice(header.indexOf("{#if viewMode === 'simple'}"), header.indexOf('{:else}\n        <EvidenceBadge tier={marker.evidence_tier} />'));
+    // The press-to-explain pill for tiers A to C, the tier badge only for D, E and unknown tiers.
+    expect(simple).toContain('<ConfidencePill confidence={evidenceLevel} />');
+    expect(simple).toContain('<EvidenceBadge tier={marker.evidence_tier} simple />');
+    expect(simple.match(/<ConfidencePill/g)).toHaveLength(1);
+    // One status, chosen by cardLabelModel: not a chip per fact.
+    expect(simple.match(/\{#if headerStatus\}/g)).toHaveLength(1);
+    expect(simple).not.toContain('<ContextSummary');
+    expect(simple).not.toContain('{severity.plainLabel}');
+    expect(simple).not.toContain('relatedSpotsLabel(');
+    expect(source).toContain("import ConfidencePill from './ConfidencePill.svelte';");
+  });
+
+  it('keeps every label the header no longer shows inside Technical details', () => {
+    const disclosure = source.slice(source.indexOf('<details class="mk-technical">'));
+    expect(disclosure).toContain('{#each labelModel.details as fact (fact.term)}');
+    expect(disclosure).toContain('<dt>{fact.term}</dt><dd>{fact.text}</dd>');
+    // The biological-context chip moved into "What your DNA says" (still shown, no longer in the header).
+    const says = source.slice(source.indexOf('<p class="mk-label">What your DNA says</p>'), source.indexOf('<p class="mk-label">What to do</p>'));
+    expect(says).toContain('<ContextSummary');
+  });
+
+  it('draws the status as plain text, not a bordered or tinted chip', () => {
+    const status = sheet.match(/\.marker-card \.simple-direction-label,\n\.marker-card \.related-finding-count \{[\s\S]*?\n\}/)?.[0] ?? '';
+    expect(status).not.toBe('');
+    expect(status).not.toContain('border');
+    expect(status).not.toContain('background');
+    expect(status).toContain('var(--ds-fs-small)');
+    expect(sheet).not.toMatch(/\.simple-direction-label \{[^}]*status-accent/);
+  });
+
+  it('keeps one vertical rhythm, one heading weight and a readable line length', () => {
+    expect(sheet).toContain('.marker-card .marker-body {\n  gap: var(--ds-s-4);');
+    expect(sheet).toMatch(/\.marker-card \.mk-level \{[^}]*padding-top: var\(--ds-s-4\);/);
+    expect(theme).toMatch(/\.main-content \.sections-container \.marker-card \{[^}]*gap: var\(--ds-s-4\);/);
+    for (const rule of ['.marker-card .simple-finding-text {', '.marker-card .simple-next-step {']) {
+      const block = sheet.slice(sheet.indexOf(rule), sheet.indexOf('}', sheet.indexOf(rule)));
+      expect(block, rule).toContain('max-width: var(--ds-measure);');
+      expect(block, rule).toContain('var(--ds-fs-body)');
+    }
+    // "Ways to check this" is not a panel inside the card and shares the heading weight.
+    const confirm = sheet.match(/\.marker-card \.confirm-pathway \{[\s\S]*?\n\}/)?.[0] ?? '';
+    expect(confirm).toContain('border: 0;');
+    expect(confirm).toContain('background: transparent;');
+    const heading = sheet.match(/\.marker-card \.confirm-pathway \.sec-title \{[\s\S]*?\n\}/)?.[0] ?? '';
+    expect(heading).toContain('font-weight: var(--ds-fw-semibold);');
+    expect(sheet).toMatch(/\.marker-card \.mk-label \{[^}]*font-weight: var\(--ds-fw-semibold\);/);
   });
 
   it('keeps emoji out of the card and every readable size at 14px or more in the detail sheet', () => {

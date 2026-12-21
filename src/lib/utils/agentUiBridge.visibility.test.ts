@@ -126,7 +126,7 @@ describe('agent UI bridge visibility boundary', () => {
     expect(source).toContain("countCardsWith('.simple-copy-signal')");
     expect(source).toContain("countCardsWith('.simple-copy-field:not(.simple-copy-signal)')");
     expect(source).toContain("countCardsWith('.simple-next-step')");
-    expect(source).toContain("countCardsWith('.marker-meta .tier-badge')");
+    expect(source).toContain("countCardsWith('.marker-meta .tier-badge, .marker-meta .evidence-pill')");
     expect(source).toContain("document.querySelectorAll('.section-follow-up').length");
     expect(source).toContain("countCardsWith('.simple-details')");
     expect(source).toContain("countCardsWith('.technical-details')");

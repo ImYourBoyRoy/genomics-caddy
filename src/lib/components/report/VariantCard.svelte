@@ -2,6 +2,7 @@
 <script lang="ts">
   import type { EvaluatedMarker, SeverityClass, EnrichedSource } from '../../types/genomics';
   import EvidenceBadge from './EvidenceBadge.svelte';
+  import ConfidencePill from './ConfidencePill.svelte';
   import EffectDirectionBadge from './EffectDirectionBadge.svelte';
   import ContextSummary from './ContextSummary.svelte';
   import SourcesList from './SourcesList.svelte';
@@ -9,7 +10,7 @@
   import ConfirmWithList from './ConfirmWithList.svelte';
   import Tooltip from '../common/Tooltip.svelte';
   import '#lib/styles/components/report-detail.css';
-  import { directionChipHelp, plainDirectionChip, relatedSpotsHelp, relatedSpotsLabel } from '../../utils/markerCardCopy';
+  import { cardEvidenceLevel, cardLabelModel } from '../../utils/markerCardCopy';
   import { getEffectCount, getEffectAllele, isCallableGenotype } from '../../utils/genotype';
   import { getClaimFrame, getSeverityInfo } from '../../utils/evidence';
   import { plainReviewHeadline } from '../../utils/plainReviewCopy';
@@ -65,7 +66,6 @@
       direction_label: simpleCopy.direction_label,
     }),
   );
-  let directionChipText = $derived(plainDirectionChip(simpleCopy.direction_label));
   let findingSemantics = $derived(normalizeFindingSemantics(marker));
   let showSimpleDirection = $derived(
     simpleCopy.direction_label !== ''
@@ -86,6 +86,18 @@
   let isActiveFindings = $derived(
     marker.severity_class !== "benign" && marker.severity_class !== "no_data"
   );
+  // One evidence level and at most one plain status in the header; the other labels move into Technical details.
+  let evidenceLevel = $derived(cardEvidenceLevel(marker.evidence_tier));
+  let labelModel = $derived(
+    cardLabelModel({
+      severityClass: String(marker.severity_class ?? ''),
+      severityLabel: severity.plainLabel,
+      directionLabel: showSimpleDirection ? simpleCopy.direction_label : '',
+      relatedCount: relatedMarkerCount,
+      hasDetails: isActiveFindings,
+    }),
+  );
+  let headerStatus = $derived(labelModel.status);
   let isHighlighted = $derived(
     highlightRsid !== "" && marker.rsid.toLowerCase() === highlightRsid.toLowerCase()
   );
@@ -163,28 +175,37 @@
         </h5>
       {/if}
     <div class="marker-meta">
-      <EvidenceBadge tier={marker.evidence_tier} simple={viewMode === 'simple'} />
-      {#if (marker.context_tags && marker.context_tags.length > 0) || (marker.sex_scope && marker.sex_scope !== 'all')}
-        <ContextSummary contextTags={marker.context_tags} scope={marker.sex_scope} maxVisible={1} />
-      {/if}
       {#if viewMode === 'simple'}
-        <span class="marker-severity-label simple-severity-label">
-          <span class="severity-glyph" aria-hidden="true">{severity.glyph}</span>
-          {severity.plainLabel}
-        </span>
-        {#if showSimpleDirection}
-          {#if directionChipHelp(simpleCopy.direction_label)}
-            <Tooltip label={directionChipText} description={directionChipHelp(simpleCopy.direction_label)}>
-              <span class="simple-direction-label">{directionChipText}</span>
-            </Tooltip>
+        <!-- One line: the evidence level (press to explain) and at most one plain status. -->
+        {#if evidenceLevel}
+          <ConfidencePill confidence={evidenceLevel} />
+        {:else}
+          <EvidenceBadge tier={marker.evidence_tier} simple />
+        {/if}
+        {#if headerStatus}
+          {#if headerStatus.kind === 'confirm' || headerStatus.kind === 'severity'}
+            <span class="marker-severity-label simple-severity-label">
+              <span class="severity-glyph" aria-hidden="true">{severity.glyph}</span>
+              {headerStatus.text}
+            </span>
+          {:else if headerStatus.kind === 'direction'}
+            {#if headerStatus.help}
+              <Tooltip label={headerStatus.text} description={headerStatus.help}>
+                <span class="simple-direction-label">{headerStatus.text}</span>
+              </Tooltip>
+            {:else}
+              <span class="simple-direction-label">{headerStatus.text}</span>
+            {/if}
           {:else}
-            <span class="simple-direction-label">{directionChipText}</span>
+            <Tooltip label={headerStatus.text} description={headerStatus.help}>
+              <span class="related-finding-count">{headerStatus.text}</span>
+            </Tooltip>
           {/if}
         {/if}
-        {#if relatedMarkerCount > 1}
-          <Tooltip label={relatedSpotsLabel(relatedMarkerCount)} description={relatedSpotsHelp(relatedMarkerCount)}>
-            <span class="related-finding-count">{relatedSpotsLabel(relatedMarkerCount)}</span>
-          </Tooltip>
+      {:else}
+        <EvidenceBadge tier={marker.evidence_tier} />
+        {#if (marker.context_tags && marker.context_tags.length > 0) || (marker.sex_scope && marker.sex_scope !== 'all')}
+          <ContextSummary contextTags={marker.context_tags} scope={marker.sex_scope} maxVisible={1} />
         {/if}
       {/if}
     </div>
@@ -356,6 +377,9 @@
               <span class="simple-copy-field layperson-text"> {simpleCopy.why_it_matters}</span>
             {/if}
           </p>
+          {#if (marker.context_tags && marker.context_tags.length > 0) || (marker.sex_scope && marker.sex_scope !== 'all')}
+            <ContextSummary contextTags={marker.context_tags} scope={marker.sex_scope} maxVisible={1} />
+          {/if}
           {#if marker.population_rarity && marker.population_af != null}
             <div class="enrichment-row simple-population-row">
               <Tooltip label="gnomAD population frequency" description="How often this allele appears in the gnomAD reference population. This is not the chance it will cause a condition or your personal risk.">
@@ -416,6 +440,9 @@
                 <div><dt>Callability</dt><dd>{callabilityStateLabel(callabilityState)}</dd></div>
                 <div><dt>Orientation</dt><dd>{orientationStateLabel(orientationState)}</dd></div>
                 <div><dt>Evidence tier</dt><dd>{marker.evidence_tier}</dd></div>
+                {#each labelModel.details as fact (fact.term)}
+                  <div><dt>{fact.term}</dt><dd>{fact.text}</dd></div>
+                {/each}
                 {#if findingSemantics.condition_label}
                   <div><dt>Condition / topic</dt><dd>{findingSemantics.condition_label}</dd></div>
                 {/if}

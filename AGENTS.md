@@ -751,9 +751,17 @@ SQLite sidecars, and curated marker-pack source data.
 - Detail pages ("All markers by area", detail round 7, user 2026-12-20). A Simple marker card is three levels in order: what it is (title
   and chips), `What your DNA says`, `What to do` (the next step and `ConfirmWithList`, titled "Ways to check this"), then ONE
   `Technical details` disclosure (`details.mk-technical`) holding the marker-specific interpretation, the technical data and the sources
-  (`SourcesList` with `embedded`). Chips are sentence case at 14px or more, never ALL-CAPS; their words come from `utils/markerCardCopy.ts`
-  (direction chip, "Counts N DNA spots", the one-sentence section counts) and `getSimpleTierLabel`; a renamed chip keeps its tooltip and
-  does not change what it claims. The sheet is `styles/components/report-detail.css` (static; tokens only, no emoji, no gradient or glow);
+  (`SourcesList` with `embedded`). The header under the title is ONE line (markers round 9, user 2026-12-21): the evidence level as the shared
+  press-to-explain `ConfidencePill` (tier A strong, B moderate, C early; tiers D, E and unknown keep the `EvidenceBadge` tier badge because "early"
+  would soften them) plus at most one plain-text status chosen by `cardLabelModel` in `utils/markerCardCopy.ts` ("Confirm with a clinical test"
+  first, then the direction label when the title does not already say it, then "Counts N DNA spots" only when N > 1). Every other label (the kind,
+  "Trait association detected", the direction, the combined-entries note) moves into the Technical data list of the same card, so a fact is moved,
+  never dropped; a card with no body (benign or no data) keeps its severity label as its one status. Words are sentence case at 14px or more,
+  never ALL-CAPS, come from `markerCardCopy.ts` and `getSimpleTierLabel`, and a renamed label keeps its tooltip and does not change what it claims.
+  `LinkedConditionsPanel` ("What this variant is linked to") is flat (no box inside the card): a ruled list, the direction as plain text beside
+  each line, the first three lines in the existing order with the rest folded behind "Show all N" (`aria-expanded` and `aria-controls` on a real
+  element), and the "From published population studies" note once per block. One rhythm separates the parts (`--ds-s-4` above and below each
+  hairline); body text stops at `--ds-measure`. The sheet is `styles/components/report-detail.css` (static; tokens only, no emoji, no gradient or glow);
   do not dim benign or uncalled cards with `opacity` (it breaks contrast). Keep the classes the agent UI bridge counts
   (`.simple-finding-title`, `.simple-copy-signal`, `.simple-next-step`, `.simple-details`, `.technical-details`, `.marker-meta .tier-badge`).
 

@@ -734,6 +734,15 @@ SQLite sidecars, and curated marker-pack source data.
   tabs ("Your background", "See the DNA behind this"); the raw-genotype disclosure on the Context tab is written once. Do not add
   gradient or glow decoration, or a third surface level, to these screens.
 
+- Detail pages ("All markers by area", detail round 7, user 2026-12-20). A Simple marker card is three levels in order: what it is (title
+  and chips), `What your DNA says`, `What to do` (the next step and `ConfirmWithList`, titled "Ways to check this"), then ONE
+  `Technical details` disclosure (`details.mk-technical`) holding the marker-specific interpretation, the technical data and the sources
+  (`SourcesList` with `embedded`). Chips are sentence case at 14px or more, never ALL-CAPS; their words come from `utils/markerCardCopy.ts`
+  (direction chip, "Counts N DNA spots", the one-sentence section counts) and `getSimpleTierLabel`; a renamed chip keeps its tooltip and
+  does not change what it claims. The sheet is `styles/components/report-detail.css` (static; tokens only, no emoji, no gradient or glow);
+  do not dim benign or uncalled cards with `opacity` (it breaks contrast). Keep the classes the agent UI bridge counts
+  (`.simple-finding-title`, `.simple-copy-signal`, `.simple-next-step`, `.simple-details`, `.technical-details`, `.marker-meta .tier-badge`).
+
 Ancestry background (Context tab, `ContextPanel.svelte`): an optional per-profile select ("Not sure", European, African, East
 Asian, South Asian, Latin American or mixed) stored as `ProfileContext.ancestry` (`''` or `EUR|AFR|EAS|SAS|AMR`,
 `utils/ancestryGroup.ts`) in the existing local profile context. It is only the person's own choice: never infer it from

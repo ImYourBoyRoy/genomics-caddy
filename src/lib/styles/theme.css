@@ -2795,11 +2795,7 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--text-primary);
     font: inherit;
     font-size: var(--ds-fs-small);
-<<<<<<< HEAD
     font-weight: var(--ds-fw-semibold);
-=======
-    font-weight: 700;
->>>>>>> claude/smalltext
     cursor: pointer;
     box-shadow: 0 0.5rem 1.25rem var(--shadow-floating);
   }

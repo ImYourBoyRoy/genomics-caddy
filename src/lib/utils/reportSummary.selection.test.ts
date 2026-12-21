@@ -391,7 +391,7 @@ describe('burden order: excess copies x ln(odds ratio), personal risks of one si
     expect(text).not.toContain(String(1.6 * Math.log(1.9)).slice(0, 6));
     for (const concern of summary.concerns) {
       expect(Object.keys(concern)).not.toContain('burden');
-      expect(concern.ranking_reason).toMatch(/only sets the order; it is not a risk estimate/);
+      expect(concern.ranking_reason).toMatch(/only sets the order\. It is not a risk estimate/);
       expect(`${concern.headline} ${concern.why} ${concern.what_to_do}`).not.toMatch(/\d+(?:\.\d+)?\s*%|\bodds ratio\b|\bscore\b/i);
     }
   });
@@ -505,11 +505,11 @@ describe('selectionMarkersOf: what the engine hands the rules', () => {
 });
 
 describe('noisy gene labels', () => {
-  it('names a gene-poor region instead of printing the raw noise symbols', () => {
+  it('names a region with no named gene instead of printing the raw noise symbols', () => {
     for (const label of ['LINC01808 - CISD1P1', 'ZNF646P1 - LINC00558', 'PRDX4P1 - THAP12P9', 'LINC01080']) {
       expect(displayGenes([label])).toEqual([GENE_POOR_REGION_LABEL]);
     }
-    expect(GENE_POOR_REGION_LABEL).toBe('a gene-poor region');
+    expect(GENE_POOR_REGION_LABEL).toBe('a region with no named gene');
   });
 
   it('treats microRNA genes and their host genes as noise (MIR3142HG, MIR146A, MIR17HG, MIR4435-2HG)', () => {
@@ -527,7 +527,7 @@ describe('noisy gene labels', () => {
     const lupus = finding('lupus', { gene: 'MIR3142HG', plain_title: 'Higher in studies — Synthetic condition risk' });
     const [card] = build([lupus]).concerns;
     expect(card.basis_genes).toEqual([GENE_POOR_REGION_LABEL]);
-    expect(`${card.headline} ${card.why} ${card.what_to_do}`).not.toMatch(/MIR3142|HG\b|gene-poor/);
+    expect(`${card.headline} ${card.why} ${card.what_to_do}`).not.toMatch(/MIR3142|HG\b|gene-poor|no named gene/);
   });
 
   it('still names a real gene, a band, or a lone pseudogene-looking real symbol', () => {
@@ -542,7 +542,7 @@ describe('noisy gene labels', () => {
     const noisy = finding('noisy', { gene: 'LINC01808 - CISD1P1', plain_title: 'Higher in studies — Synthetic condition risk' });
     const [card] = build([noisy]).concerns;
     expect(card.basis_genes).toEqual([GENE_POOR_REGION_LABEL]);
-    expect(`${card.headline} ${card.why} ${card.what_to_do}`).not.toMatch(/LINC|CISD1P1|gene-poor/);
+    expect(`${card.headline} ${card.why} ${card.what_to_do}`).not.toMatch(/LINC|CISD1P1|gene-poor|no named gene/);
   });
 });
 
@@ -560,7 +560,10 @@ describe('a card that names only a body area is listed after a same-size card th
     expect(vagueSubjectOf(carried('stated', null, { plain_title: VAGUE_TITLE, direction_label: 'Direction depends on the exact result' }))).toBeNull();
     expect([...VAGUE_SUBJECT_ORDER.kinds]).toEqual(['personal-risk', 'habit']);
     const card = build([vague()]).concerns[0];
-    expect(card.why).toMatch(/^Studies link this to heart and blood vessels, but which way it points depends on your exact result\./);
+    // The headline names the area, so the sub-line says only what the headline cannot.
+    expect(card.headline).toMatch(/^Heart and blood vessels/);
+    expect(card.why).toMatch(/^Which way it points depends on your exact result\. /);
+    expect(card.why).not.toMatch(/heart and blood vessels/i);
   });
 
   it('puts the specific card first even when the vague card has the larger burden, and hides neither', () => {
@@ -570,7 +573,7 @@ describe('a card that names only a body area is listed after a same-size card th
       expect(summary.more_concerns_count).toBe(0);
     }
     const reason = build([vague(), specific()]).concerns[1].ranking_reason;
-    expect(reason).toMatch(/names only a body area .* listed after results of the same size that name a condition/);
+    expect(reason).toMatch(/names only a body area, and which way it points depends on your exact result, so it comes after results of the same size that name a condition/);
   });
 
   it('keeps the plain burden order between two vague cards and between two specific cards', () => {

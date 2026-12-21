@@ -219,7 +219,7 @@ export const MOST_PEOPLE_CARRY_LINE = 'Most people carry this version.';
 export const EUROPEAN_STUDIES_LINE = 'Most of the studies behind this were in people of European ancestry.';
 
 /** Shown in place of a gene label that holds only catalog noise (LINC and LOC names, RNA genes, pseudogenes). */
-export const GENE_POOR_REGION_LABEL = 'a gene-poor region';
+export const GENE_POOR_REGION_LABEL = 'a region with no named gene';
 
 /** The selection rules in plain words, for tests and AGENTS.md. */
 export const SELECTION_RULES_PLAIN: readonly string[] = [
@@ -326,7 +326,7 @@ export const PLAIN_BY_TOPIC: Readonly<Record<string, TopicPlain>> = {
   pharmacogenomics: { area: 'how your body handles medicines', next_step: 'Tell your doctor or pharmacist about this result before any medicine decision.' },
   pgx: { area: 'how your body handles medicines', next_step: 'Tell your doctor or pharmacist about this result before any medicine decision.' },
   hormones_reproductive: { area: 'hormones and reproductive health', next_step: 'If you have symptoms, ask your doctor about hormone blood tests.' },
-  allergy_atopy_mast_cell: { area: 'allergy and hay fever-type reactions', next_step: 'If symptoms keep coming back, ask about allergy testing arranged by a clinician.' },
+  allergy_atopy_mast_cell: { area: 'allergy and hay fever-type reactions', next_step: 'If symptoms keep coming back, ask about allergy testing arranged by a doctor.' },
   digestive_gut_microbiome: { area: 'digestion and gut health', next_step: 'If you have ongoing digestive symptoms, ask your doctor which tests fit.' },
   kidney_fluid_electrolytes: { area: 'kidneys and the body\'s fluid balance', next_step: 'Ask your doctor about kidney blood and urine tests.' },
   respiratory_airway: { area: 'lungs and breathing', next_step: 'If breathing problems keep coming back, ask your doctor about a lung function test.' },

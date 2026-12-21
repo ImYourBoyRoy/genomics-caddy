@@ -45,7 +45,7 @@ import type {
   SummaryLens,
 } from './reportSummary.types';
 import { buildSummaryNarrative } from './reportSummaryNarrative';
-import { areaNextStepOf, buildHeadline, cleanText, compareText, directionSentence, displayGenes, vagueSubjectOf } from './reportSummaryWording';
+import { areaNextStepOf, buildHeadline, cleanText, compareText, directionKeyOf, directionSentence, displayGenes, riskWhy, subjectKeyOf, vagueSubjectOf } from './reportSummaryWording';
 import { burdenOrder, cardQualifiesAsRanked, isAncestryGroup, isCommonInGroup } from './reportSummarySelection';
 import {
   AREA_BY_TOPIC,
@@ -413,7 +413,7 @@ function groupKeyFor(finding: TopFinding, kind: SummaryConcernKind): string {
   }
   if (kind === 'confirm-first') return `finding:${finding.finding_id}`;
   const condition = plainConditionName(finding.condition_labels);
-  return condition ? `${kind}:${condition.toLowerCase()}:${String(finding.direction_label ?? '').toLowerCase()}` : `finding:${finding.finding_id}`;
+  return condition ? `${kind}:${condition.toLowerCase()}:${directionKeyOf(finding)}` : `finding:${finding.finding_id}`;
 }
 
 /** The carried markers of a card as the selection rules read them. A finding with no data counts as one unknown marker. */
@@ -466,7 +466,8 @@ function candidateFrom(key: string, kind: SummaryConcernKind, findings: TopFindi
 /**
  * Keys under which a personal-risk or habit finding may merge with others of the same kind. Two findings
  * that share any key tell the same story and become one concern: the same gene, the same plain condition
- * and direction, or the same body-area topic, direction and advice.
+ * and direction, the same subject and direction however the title words it (odds, risk), or the same body-area
+ * topic, direction and advice. The direction is compared as higher or lower, never by the label's own wording.
  */
 function mergeKeysFor(finding: TopFinding, kind: SummaryConcernKind, copyFor: FindingCopyResolver | undefined): string[] {
   if (kind === 'confirm-first') return [`finding:${finding.finding_id}`];
@@ -474,9 +475,13 @@ function mergeKeysFor(finding: TopFinding, kind: SummaryConcernKind, copyFor: Fi
   const keys: string[] = [];
   const gene = cleanGeneSymbols([finding.gene ?? ''])[0];
   if (gene) keys.push(`gene:${gene.toLowerCase()}`);
-  const direction = String(finding.direction_label ?? '').trim().toLowerCase();
+  const direction = directionKeyOf(finding);
   const condition = plainConditionName(finding.condition_labels);
   if (condition) keys.push(`${kind}:${condition.toLowerCase()}:${direction}`);
+  // The same subject and direction under different wording ("atrial fibrillation odds" and "atrial fibrillation risk",
+  // or a condition label and a title claim) is one condition, so one card.
+  const subject = subjectKeyOf(finding);
+  if (subject && direction) keys.push(`${kind}:subject:${subject}:${direction}`);
   // The same area, the same direction and the same advice is the same story told twice.
   const advice = firstSentences(cleanText(copyFor?.(finding)?.review_action), 1).toLowerCase();
   if (direction && advice) {
@@ -600,51 +605,61 @@ function sizeDecision(candidate: Candidate, pool: readonly Candidate[]): 'ahead'
 }
 
 function sizeSentence(candidate: Candidate, decision: 'ahead' | 'behind' | null): string {
-  if (decision === 'ahead') return ` Signal size decided its place: ${candidate.size} signals rank above smaller ones, even when the smaller ones have stronger evidence or more markers.`;
-  if (decision === 'behind') return ` Signal size decided its place: ${candidate.size} signals rank below larger ones, even when the larger ones have weaker evidence or fewer markers.`;
+  if (decision === 'ahead') return ` The effect size in studies decided its place: results with a ${candidate.size} effect come before smaller ones, even when those have stronger evidence or more DNA spots.`;
+  if (decision === 'behind') return ` The effect size in studies decided its place: results with a ${candidate.size} effect come after larger ones, even when those have weaker evidence or fewer DNA spots.`;
   return '';
 }
 
 function rankingReason(candidate: Candidate, relaxed: boolean, pool: readonly Candidate[]): string {
   const evidence = `${CONFIDENCE_WORD[candidate.confidence]} evidence`;
-  const markers = `${candidate.markerCount} ${plural(candidate.markerCount, 'marker', 'markers')}`;
+  const spots = `${candidate.markerCount} DNA ${plural(candidate.markerCount, 'spot', 'spots')}`;
   const base: Record<SummaryConcernKind, string> = {
-    'confirm-first': 'Needs a clinic or lab check first, so it ranks above everything else.',
-    'personal-risk': `Personal risk with ${evidence} and ${markers}; it ranks above habit results.`,
-    medicine: `Medicine result with ${evidence}; it is listed apart from the ranked results because it only matters if you take the medicine.`,
-    habit: `Habit result with ${evidence} and ${markers}; it ranks below risks.`,
+    'confirm-first': 'A clinic or lab has to check this first, so it comes before everything else.',
+    'personal-risk': `A health tendency with ${evidence} and ${spots}. Health tendencies come before habit results.`,
+    medicine: `A medicine result with ${evidence}. It is listed apart from the top five because it only matters if you take the medicine.`,
+    habit: `An everyday habit result with ${evidence} and ${spots}. It comes after health tendencies.`,
   };
   let reason = base[candidate.kind];
   if (candidate.kind === 'medicine') {
-    if (isHighStakesMedicine(candidate)) reason += ' It names a medicine where a mismatch can matter a lot, so it is listed first.';
-    else if (candidate.size === 'larger') reason += ' Its signal is larger, so it is listed first.';
+    if (isHighStakesMedicine(candidate)) reason += ' It names a medicine where a mismatch can matter a lot, so it comes first.';
+    else if (candidate.size === 'larger') reason += ' Its effect in studies is larger, so it comes first.';
     return reason;
   }
-  if (candidate.needsConfirming) reason += ' The pack flags it as needing confirmation, so the card says so.';
-  if (candidate.burden !== null) reason += ' Among results of the same size, results further above typical come first. This only sets the order; it is not a risk estimate.';
+  if (candidate.needsConfirming) reason += ' It still needs confirming, so the card says so.';
+  if (candidate.burden !== null) reason += ' Among results of the same size, the ones where you carry more than most people come first. This only sets the order. It is not a risk estimate.';
   if (candidate.vague && pool.some((other) => other !== candidate && other.kind === candidate.kind && other.size === candidate.size && !other.vague)) {
-    reason += ' It names only a body area and says which way it points depends on your exact result, so it is listed after results of the same size that name a condition.';
+    reason += ' It names only a body area, and which way it points depends on your exact result, so it comes after results of the same size that name a condition.';
   }
   reason += sizeSentence(candidate, sizeDecision(candidate, pool));
-  return relaxed ? `${reason} Kept past the two-per-area limit because nothing comparable was left.` : reason;
+  return relaxed ? `${reason} It is shown even though two results from this body area are already listed, because nothing similar was left.` : reason;
 }
 
-/** Short plain text for the "why": the direction sentence, or the first sentences of the existing plain copy. */
-function whyFor(candidate: Candidate, copy: FindingPlainCopy | undefined, ancestry: AncestryGroup | null): string {
+/**
+ * The sub-line under the headline. It adds to the headline and never repeats it. A confirm-first card says who must
+ * confirm it; a personal-risk or habit card says how many DNA spots back it, that it is common, that its direction
+ * depends on the exact result, or its body area, then what the size of the effect means for the odds (`riskWhy`).
+ * A medicine card, or a card that names nothing, keeps the finding's own plain sentence or the fixed template.
+ */
+function whyFor(candidate: Candidate, copy: FindingPlainCopy | undefined, ancestry: AncestryGroup | null, headline: string): string {
   const lead = candidate.lead;
-  const direction = cleanText(directionSentence(lead));
-  const reused = direction || firstSentences(cleanText(copy?.why_it_matters), 2);
   const template = KIND_COPY[candidate.kind].why;
+  const leadMarker = lead.selection_markers?.find((marker) => marker.rsid === lead.rsid);
+  const common = isCommonInGroup(leadMarker, ancestry);
   let why: string;
+  let commonSaid = false;
   if (candidate.kind === 'confirm-first') {
-    const first = firstSentences(reused, 1);
-    why = first ? `${first} It needs a check first and is not a diagnosis.` : template;
+    why = template;
   } else {
-    why = reused || template;
+    const risk = candidate.kind === 'medicine' ? null : riskWhy(lead, { headline, size: candidate.size, markerCount: candidate.markerCount, common, kind: candidate.kind });
+    if (risk) {
+      why = risk.text;
+      commonSaid = risk.usedCommonLine;
+    } else {
+      why = cleanText(directionSentence(lead)) || firstSentences(cleanText(copy?.why_it_matters), 2) || template;
+    }
   }
   if (!isEasyToRead(why)) why = template;
-  const leadMarker = candidate.lead.selection_markers?.find((marker) => marker.rsid === candidate.lead.rsid);
-  if (isCommonInGroup(leadMarker, ancestry)) why = `${why} ${MOST_PEOPLE_CARRY_LINE}`;
+  if (common && !commonSaid) why = `${why} ${MOST_PEOPLE_CARRY_LINE}`;
   if (ancestry && ancestry !== 'EUR' && leadMarker?.european_only) why = `${why} ${EUROPEAN_STUDIES_LINE}`;
   return candidate.needsConfirming ? `${why} ${NEEDS_CONFIRMING_WHY}` : why;
 }
@@ -685,12 +700,14 @@ function concernFrom(
 ): SummaryConcern {
   const copy = copyFor?.(candidate.lead);
   const appliesWhen = appliesWhenFor(candidate);
+  const genes = displayGenes(candidate.findings.map((finding) => finding.gene));
+  const headline = buildHeadline(candidate.lead, KIND_COPY[candidate.kind].headline, genes);
   return {
     rank,
     concern_id: candidate.id,
     kind: candidate.kind,
-    headline: buildHeadline(candidate.lead, KIND_COPY[candidate.kind].headline),
-    why: whyFor(candidate, copy, ancestry),
+    headline,
+    why: whyFor(candidate, copy, ancestry, headline),
     what_to_do: whatToDoFor(candidate, copy),
     ...(appliesWhen ? { applies_when: appliesWhen } : {}),
     confidence: candidate.confidence,
@@ -700,7 +717,7 @@ function concernFrom(
     needs_clinician: true,
     signal_size: candidate.size,
     basis_marker_count: candidate.markerCount,
-    basis_genes: displayGenes(candidate.findings.map((finding) => finding.gene)),
+    basis_genes: genes,
     basis_marker_link_ids: sortedUnique(candidate.findings.flatMap(markerIdsOf)),
     source_finding_ids: sortedUnique(candidate.findings.map((finding) => finding.finding_id)),
     ranking_reason: rankingReason(candidate, relaxed, pool),

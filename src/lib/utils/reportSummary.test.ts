@@ -349,7 +349,7 @@ describe('buildReportSummary: medicine and confirm-first wording', () => {
     expect(concern.why).toMatch(/not a diagnosis/i);
     expect(concern.applies_when).toBe('Needs a doctor or lab to confirm.');
     expect(concern.needs_clinician).toBe(true);
-    expect(concern.ranking_reason).toMatch(/check first/);
+    expect(concern.ranking_reason).toMatch(/has to check this first/);
   });
 
   it('puts confirm-first above everything, including a stronger personal risk', () => {
@@ -402,8 +402,8 @@ describe('buildReportSummary: cap and diversification', () => {
     const summary = summarize(['a', 'b', 'c', 'd', 'e', 'f'].map((id) => finding(id)));
     expect(summary.concerns).toHaveLength(5);
     expect(summary.more_concerns_count).toBe(1);
-    expect(summary.concerns[2].ranking_reason).toMatch(/two-per-area limit/);
-    expect(summary.concerns[0].ranking_reason).not.toMatch(/two-per-area limit/);
+    expect(summary.concerns[2].ranking_reason).toMatch(/two results from this body area are already listed/);
+    expect(summary.concerns[0].ranking_reason).not.toMatch(/already listed/);
   });
 
   it('does not let a habit take the place of a skipped personal risk', () => {
@@ -451,12 +451,13 @@ describe('buildReportSummary: plain copy', () => {
     });
     const [concern] = reused.concerns;
     expect(concern.headline).toBe('Gallstone tendency (GENER)');
-    expect(concern.why).toBe('Studies link this to higher odds of gallstones. It shifts the odds; it does not decide the outcome.');
+    // The headline names the condition; the sub-line adds the body area and what the effect size means.
+    expect(concern.why).toBe('Area of health: heart and blood vessels. In studies it moves the odds up by a moderate amount; it does not decide the outcome.');
     expect(concern.what_to_do).toBe('Ask your doctor whether a scan makes sense.');
 
     const [fallback] = summarize([finding('r', { gene: 'GENEA', plain_title: '', direction_label: 'Some label nobody mapped' })]).concerns;
     expect(fallback.headline).toBe('Heart and blood vessels result (GENEA)');
-    expect(fallback.why).toMatch(/shifts the odds/);
+    expect(fallback.why).toMatch(/shifts the odds/); // names nothing, so the fixed template stays
     expect(fallback.what_to_do).toBe('Ask your doctor to check your cholesterol and blood pressure.');
   });
 
@@ -1005,7 +1006,7 @@ describe('buildReportSummary: headlines, why and clinician note', () => {
     const geneFirst = (title: string, gene: string, overrides: Partial<TopFinding> = {}) => summarize([finding('a', { plain_title: title, gene, ...overrides })]).concerns[0];
     expect(geneFirst('SLC30A8 C — higher diabetes odds in studies', 'SLC30A8').headline).toBe('Higher diabetes odds in studies (SLC30A8)');
     expect(geneFirst('HOXB13 G84E — higher prostate cancer chance', 'HOXB13').headline).toBe('Higher prostate cancer chance (HOXB13)');
-    expect(geneFirst('HOXB13 G84E — higher prostate cancer chance', 'HOXB13').why).toMatch(/^Studies link this to higher prostate cancer chance\. /);
+    expect(geneFirst('HOXB13 G84E — higher prostate cancer chance', 'HOXB13').why).not.toMatch(/prostate|Studies link this/);
     // A title that is not a claim after the gene is left alone, and a gene already named is not repeated.
     expect(geneFirst('APOE ε4 — one of two DNA spots that define it', 'APOE').headline).toBe('APOE ε4 — one of two DNA spots that define it');
   });
@@ -1014,13 +1015,13 @@ describe('buildReportSummary: headlines, why and clinician note', () => {
     const [concern] = summarize([finding('a', { plain_title: 'Higher in studies — Blood sugar, insulin, appetite and weight — direction depends on the exact result', gene: 'CDKN2A/B', topic_id: 'metabolic' })]).concerns;
     expect(concern.headline).toBe('Blood sugar, insulin, appetite and weight (CDKN2A/B)');
     expect(concern.basis_genes).toEqual(['CDKN2A/B']);
-    expect(concern.why).toBe('Studies link this to blood sugar, insulin, appetite and weight, but which way it points depends on your exact result. It shifts the odds; it does not decide the outcome.');
+    expect(concern.why).toBe('Which way it points depends on your exact result. In studies it moves the odds by a moderate amount; it does not decide the outcome.');
   });
 
   it('reads the claim out of a cut-off sentence title and spells out BMI', () => {
     const [concern] = summarize([finding('a', { gene: 'MC4R', plain_title: 'Higher in studies — Each C copy was associated with a modestly higher BMI in a large European ancestry…' })]).concerns;
     expect(concern.headline).toBe('Modestly higher body weight (BMI) in studies (MC4R)');
-    expect(concern.why).toMatch(/^Studies link this to modestly higher body weight \(BMI\)\. /);
+    expect(concern.why).not.toMatch(/body weight|Studies link this/);
     expect(concern.headline).not.toMatch(/…|European/);
   });
 
@@ -1042,11 +1043,13 @@ describe('buildReportSummary: headlines, why and clinician note', () => {
 
   it('names the condition in why, and keeps the generic sentence when there is none', () => {
     const [named] = summarize([directionOnly('a', 'Higher in studies', { condition_labels: ['Type 2 diabetes'] })]).concerns;
-    expect(named.why).toBe('Studies link this to higher odds of type 2 diabetes. It shifts the odds; it does not decide the outcome.');
+    expect(named.why).toBe('Area of health: heart and blood vessels. In studies it moves the odds up by a moderate amount; it does not decide the outcome.');
+    expect(named.why).not.toMatch(/diabetes/);
     const [lower] = summarize([directionOnly('b', 'x', { condition_labels: ['Obesity'], direction_label: 'Lower outcome association in studies' })]).concerns;
-    expect(lower.why).toMatch(/^Studies link this to lower odds of obesity\./);
+    expect(lower.why).toMatch(/^Area of health: heart and blood vessels\. In studies it moves the odds down by a moderate amount/);
     const [byArea] = summarize([directionOnly('c', 'Higher in studies')]).concerns;
-    expect(byArea.why).toMatch(/^Studies link this to a higher tendency related to heart and blood vessels\./);
+    // The headline already names the area, so the sub-line only says what the effect size means.
+    expect(byArea.why).toBe('In studies it moves the odds up by a moderate amount; it does not decide the outcome.');
     const [generic] = summarize([directionOnly('d', 'Higher in studies', { topic_id: 'synthetic_topic', health_area_labels: [] })]).concerns;
     expect(generic.why).toMatch(/^In studies, this is linked to a higher likelihood of a health condition\./);
   });
@@ -1160,14 +1163,14 @@ describe('buildReportSummary: signal size', () => {
       sized('large', 'high_risk', { evidence_tiers: MODERATE, topic_id: 'cardiovascular' }),
     ]);
     const [large, small] = summary.concerns;
-    expect(large.ranking_reason).toMatch(/Signal size decided its place: larger signals rank above smaller ones/);
-    expect(small.ranking_reason).toMatch(/Signal size decided its place: smaller signals rank below larger ones/);
+    expect(large.ranking_reason).toMatch(/effect size in studies decided its place: results with a larger effect come before smaller ones/);
+    expect(small.ranking_reason).toMatch(/effect size in studies decided its place: results with a smaller effect come after larger ones/);
     // Same size everywhere: evidence and markers decided, so the size is not named.
     const same = summarize([finding('a', { topic_id: 'cardiovascular' }), finding('b', { topic_id: 'metabolic', evidence_tiers: STRONG })]);
-    for (const concern of same.concerns) expect(concern.ranking_reason).not.toMatch(/Signal size/);
+    for (const concern of same.concerns) expect(concern.ranking_reason).not.toMatch(/effect size/);
     // A larger concern that was already first by evidence does not claim the size decided it.
     const already = summarize([sized('x', 'high_risk', { evidence_tiers: STRONG, topic_id: 'cardiovascular' }), sized('y', 'low_risk', { evidence_tiers: MODERATE, topic_id: 'metabolic' })]);
-    for (const concern of already.concerns) expect(concern.ranking_reason).not.toMatch(/Signal size/);
+    for (const concern of already.concerns) expect(concern.ranking_reason).not.toMatch(/effect size/);
   });
 
   it('does not let the two-per-area rule swap a larger concern for one two size steps smaller', () => {
@@ -1181,7 +1184,7 @@ describe('buildReportSummary: signal size', () => {
       sized('n1', 'low_risk', { evidence_tiers: STRONG, topic_id: 'neuropsych' }),
     ]);
     expect(ids(summary)).toEqual(['concern:h1', 'concern:h2', 'concern:h3', 'concern:c1', 'concern:m1']);
-    expect(summary.concerns[2].ranking_reason).toMatch(/two-per-area limit/);
+    expect(summary.concerns[2].ranking_reason).toMatch(/already listed/);
   });
 
   it('still lets the two-per-area rule swap in a comparable concern one size step smaller', () => {
@@ -1223,7 +1226,7 @@ describe('buildReportSummary: flagged "needs confirmation" results', () => {
       expect(concern.why).toMatch(/This result still needs confirming before it means anything for you\.$/);
       expect(concern.what_to_do).toMatch(/Ask your doctor how to confirm this result/);
       expect(concern.needs_clinician).toBe(true);
-      expect(concern.ranking_reason).toMatch(/flags it as needing confirmation/);
+      expect(concern.ranking_reason).toMatch(/still needs confirming, so the card says so/);
     }
     // An unflagged result carries no such sentence.
     const [plain] = summarize([finding('u', { plain_title: 'GENEU — higher prostate cancer chance', topic_id: 'cancer_risk' })]).concerns;

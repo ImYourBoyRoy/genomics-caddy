@@ -5,7 +5,7 @@ import taxonomy from '../marker-packs/research_taxonomy.json';
 import type { TopFinding } from './actionabilityEngine';
 import { buildReportSummary, type FindingPlainCopy } from './reportSummary';
 import type { ReportSummary } from './reportSummary.types';
-import { areaNameOf, areaNextStepOf, displayGenes, plainLocusWords, withoutVagueTail } from './reportSummaryWording';
+import { areaNameOf, areaNextStepOf, directionKeyOf, displayGenes, plainLocusWords, riskWhy, specificAreaOf, subjectKeyOf, withoutVagueTail } from './reportSummaryWording';
 import {
   AREA_BY_TOPIC,
   GENERAL_NEXT_STEP,
@@ -88,7 +88,10 @@ describe('summary headlines keep the subject and never end in "direction depends
       const [concern] = summarize([finding('u', { plain_title: title, gene, topic_id: topic })]).concerns;
       expect(concern.headline, title).toBe(headline);
       expect(concern.headline).not.toMatch(/direction|depends|varies/i);
-      expect(concern.why).toBe(`Studies link this to ${subject}, but which way it points depends on your exact result. It shifts the odds; it does not decide the outcome.`);
+      // The headline already names the subject, so the sub-line adds what the headline cannot say.
+      expect(subject.length).toBeGreaterThan(0);
+      expect(concern.why).toBe('Which way it points depends on your exact result. In studies it moves the odds by a moderate amount; it does not decide the outcome.');
+      expect(concern.why.toLowerCase()).not.toContain(subject);
     }
   });
 
@@ -124,7 +127,7 @@ describe('place names in the DNA are dropped from a subject', () => {
   it('keeps a locus word out of a card headline and why', () => {
     const [concern] = summarize([finding('a', { gene: 'GENEA', plain_title: 'Higher in studies — Allergic disease locus (11q13.5)', topic_id: 'allergy_atopy_mast_cell' })]).concerns;
     expect(concern.headline).toBe('Allergic disease: higher in studies (GENEA)');
-    expect(concern.why).toBe('Studies link this to a higher tendency for allergic disease. It shifts the odds; it does not decide the outcome.');
+    expect(concern.why).toBe('Area of health: allergy and hay fever-type reactions. In studies it moves the odds up by a moderate amount; it does not decide the outcome.');
   });
 });
 
@@ -159,7 +162,8 @@ describe('area words are plain, lower-case and cover the whole topic taxonomy', 
     const byLabel = areaNameOf({ topic_id: 'synthetic_topic', topic_ids: [], health_area_labels: ['Allergy, Atopy & Mast-Cell Context'] });
     expect(byLabel).toBe('allergy and hay fever-type reactions');
     const [concern] = summarize([finding('a', { gene: 'STAT6', plain_title: 'Higher in studies', topic_id: 'allergy_atopy_mast_cell', health_area_labels: ['Allergy, Atopy & Mast-Cell Context'] })]).concerns;
-    expect(concern.why).toBe('Studies link this to a higher tendency related to allergy and hay fever-type reactions. It shifts the odds; it does not decide the outcome.');
+    // The headline already names the area, so the sub-line does not repeat it.
+    expect(concern.why).toBe('In studies it moves the odds up by a moderate amount; it does not decide the outcome.');
     expect(concern.why).not.toMatch(/atopy|mast/i);
   });
 
@@ -181,7 +185,7 @@ describe('the "what to do" line is concrete, by area, with a general fallback', 
     const steps: [string, RegExp][] = [
       ['metabolic', /HbA1c test.*fasting glucose test/],
       ['cardiovascular', /cholesterol and blood pressure/],
-      ['allergy_atopy_mast_cell', /allergy testing arranged by a clinician/],
+      ['allergy_atopy_mast_cell', /allergy testing arranged by a doctor/],
       ['thyroid_autoimmune', /thyroid blood test/],
       ['bone_density', /bone density scan/],
     ];
@@ -255,5 +259,144 @@ describe('the narrative says each thing once, in plain words', () => {
     const sentences = summary.narrative.flatMap(sentencesOf);
     expect(new Set(sentences).size).toBe(sentences.length);
     for (const sentence of sentences) expect(WORDS(sentence), sentence).toBeLessThanOrEqual(28);
+  });
+});
+
+describe('one condition is one card, however the title words the claim', () => {
+  const SHIFT_UP = 'In studies it moves the odds up by a moderate amount; it does not decide the outcome.';
+  const af = (id: string, word: string, gene: string, overrides: Partial<TopFinding> = {}): TopFinding =>
+    finding(id, { gene, plain_title: `${gene} — higher atrial fibrillation ${word} in studies`, ...overrides });
+
+  it('normalises the direction and the subject for grouping only', () => {
+    expect(directionKeyOf({ direction_label: 'Higher outcome association in studies' })).toBe('higher');
+    expect(directionKeyOf({ direction_label: 'Lower outcome association in studies' })).toBe('lower');
+    expect(directionKeyOf({ direction_label: 'Possible sensitivity signal' })).toBe('possible sensitivity signal');
+    expect(directionKeyOf({ direction_label: '' })).toBe('');
+    expect(subjectKeyOf(af('a', 'odds', 'KCNN3'))).toBe('atrial fibrillation');
+    expect(subjectKeyOf(af('b', 'risk', 'TBX5'))).toBe('atrial fibrillation');
+    expect(subjectKeyOf(finding('c', { condition_labels: ['Atrial fibrillation'] }))).toBe('atrial fibrillation');
+    expect(subjectKeyOf(finding('d', { plain_title: 'Higher odds of type 2 diabetes in studies' }))).toBe('type 2 diabetes');
+    expect(subjectKeyOf(finding('e', { plain_title: 'Title for e' }))).toBe('');
+  });
+
+  it('merges an "odds" title and a "risk" title for the same condition into one card with both genes', () => {
+    const summary = summarize([af('a', 'odds', 'KCNN3'), af('b', 'risk', 'TBX5')]);
+    expect(summary.concerns).toHaveLength(1);
+    const [card] = summary.concerns;
+    expect(card.basis_marker_count).toBe(2);
+    expect(card.basis_genes).toEqual(['KCNN3', 'TBX5']);
+    expect(card.source_finding_ids).toEqual(['a', 'b']);
+    expect(card.headline).toBe('Higher atrial fibrillation odds in studies (KCNN3, TBX5)');
+    expect(card.why).toBe(`Two spots in your DNA are linked to this. ${SHIFT_UP}`);
+    expect(summary.more_concerns_count).toBe(0);
+    // The input order does not matter.
+    expect(summarize([af('b', 'risk', 'TBX5'), af('a', 'odds', 'KCNN3')])).toEqual(summary);
+  });
+
+  it('merges a condition label with a title claim for the same condition', () => {
+    const labelled = finding('l', { gene: 'GENEL', plain_title: 'Higher in studies', condition_labels: ['Atrial fibrillation'] });
+    expect(summarize([labelled, af('a', 'risk', 'KCNN3')]).concerns).toHaveLength(1);
+  });
+
+  it('does not merge a different condition, the other direction or a different kind', () => {
+    const other = af('t', 'odds', 'GENET', { plain_title: 'GENET — higher type 2 diabetes odds in studies', topic_id: 'metabolic' });
+    expect(summarize([af('a', 'odds', 'KCNN3'), other]).concerns).toHaveLength(2);
+    const lower = af('m', 'risk', 'GENEM', { plain_title: 'GENEM — lower atrial fibrillation risk in studies', direction_label: 'Lower outcome association in studies' });
+    expect(summarize([af('a', 'odds', 'KCNN3'), lower]).concerns).toHaveLength(2);
+  });
+
+  it('lists up to three genes of a merged card in the headline, and only the lead gene when there are more', () => {
+    const three = summarize([af('a', 'odds', 'GENEA'), af('b', 'risk', 'GENEB'), af('c', 'odds', 'GENEC')]).concerns[0];
+    expect(three.headline).toBe('Higher atrial fibrillation odds in studies (GENEA, GENEB, GENEC)');
+    expect(three.why.startsWith('Three spots in your DNA are linked to this.')).toBe(true);
+    const four = summarize([af('a', 'odds', 'GENEA'), af('b', 'risk', 'GENEB'), af('c', 'odds', 'GENEC'), af('d', 'risk', 'GENED')]).concerns[0];
+    expect(four.headline).toBe('Higher atrial fibrillation odds in studies (GENEA)');
+    expect(four.basis_genes).toEqual(['GENEA', 'GENEB', 'GENEC', 'GENED']);
+  });
+
+  it('does not change the size, the evidence or the order: a merge only joins cards', () => {
+    const merged = summarize([af('a', 'odds', 'KCNN3', { severity_class: 'low_risk' }), af('b', 'risk', 'TBX5', { severity_class: 'moderate_risk' })]).concerns[0];
+    expect(merged.signal_size).toBe('moderate');
+    expect(merged.confidence).toBe('moderate');
+  });
+});
+
+describe('the sub-line adds to the headline and never repeats it', () => {
+  const base = { headline: 'Higher diabetes odds in studies (GENEA)', size: 'smaller' as const, markerCount: 1, common: false, kind: 'personal-risk' as const };
+  const named = (overrides: Partial<TopFinding> = {}) => finding('a', { condition_labels: ['Type 2 diabetes'], topic_id: 'metabolic', ...overrides });
+
+  it('says what the size of the effect means, in words that match the direction', () => {
+    expect(riskWhy(named(), base)?.text).toBe('Area of health: blood sugar, insulin, appetite and weight. In studies it nudges the odds up a little; it does not decide the outcome.');
+    expect(riskWhy(named(), { ...base, size: 'moderate' })?.text).toContain('In studies it moves the odds up by a moderate amount; it does not decide the outcome.');
+    expect(riskWhy(named(), { ...base, size: 'larger' })?.text).toContain('In studies the shift in the odds is larger, but it does not decide the outcome.');
+    expect(riskWhy(named({ direction_label: 'Lower outcome association in studies' }), base)?.text).toContain('nudges the odds down a little');
+  });
+
+  it('leads with the most useful new fact: how many DNA spots, that it is common, that the direction depends, or the area', () => {
+    expect(riskWhy(named(), { ...base, markerCount: 2 })?.text.startsWith('Two spots in your DNA are linked to this. ')).toBe(true);
+    expect(riskWhy(named(), { ...base, markerCount: 11 })?.text.startsWith('11 spots in your DNA are linked to this. ')).toBe(true);
+    const common = riskWhy(named(), { ...base, common: true });
+    expect(common?.text.startsWith('Most people carry this version. ')).toBe(true);
+    expect(common?.usedCommonLine).toBe(true);
+    // With several spots the common line is not promoted, so the caller adds it once at the end.
+    expect(riskWhy(named(), { ...base, markerCount: 2, common: true })?.usedCommonLine).toBe(false);
+    const vague = finding('v', { plain_title: 'Higher in studies — Heart and blood vessels — direction depends on the exact result' });
+    expect(riskWhy(vague, { ...base, headline: 'Heart and blood vessels (GENEV)' })?.text.startsWith('Which way it points depends on your exact result. ')).toBe(true);
+  });
+
+  it('leaves the body area out when the headline already names it, and for a broad or unknown topic', () => {
+    expect(riskWhy(named(), { ...base, headline: 'Blood sugar, insulin, appetite and weight: higher in studies' })?.text.startsWith('In studies')).toBe(true);
+    expect(specificAreaOf({ topic_id: 'core', topic_ids: ['core'] })).toBe('');
+    expect(specificAreaOf({ topic_id: 'synthetic_topic', topic_ids: [] })).toBe('');
+    expect(specificAreaOf({ topic_id: 'core', topic_ids: ['core', 'sleep'] })).toBe('sleep');
+  });
+
+  it('is a nudge, not a warning, for a habit, and is null when the finding names nothing', () => {
+    expect(riskWhy(named(), { ...base, kind: 'habit' })?.text).toContain('In studies it is a nudge, not a warning.');
+    const nothing = finding('n', { plain_title: '', direction_label: 'Some label nobody mapped', topic_id: 'synthetic_topic', health_area_labels: [] });
+    expect(riskWhy(nothing, base)).toBeNull();
+  });
+
+  it('never repeats the headline subject, uses no jargon and keeps every sentence short, across a mix of cards', () => {
+    const summary = summarize([
+      named(),
+      finding('b', { plain_title: 'GENEB — higher atrial fibrillation odds in studies' }),
+      finding('c', { plain_title: 'Higher in studies — Lungs and breathing — direction depends on the exact result', topic_id: 'respiratory_airway' }),
+      finding('d', { plain_title: 'Higher in studies — Allergic disease locus (11q13.5)', topic_id: 'allergy_atopy_mast_cell' }),
+    ]);
+    expect(summary.concerns.length).toBeGreaterThan(2);
+    for (const concern of summary.concerns) {
+      expect(concern.why, concern.headline).not.toMatch(/^Studies link this/);
+      expect(concern.why).not.toMatch(/\bmarkers?\b|signal size|locus|odds ratio/i);
+      const subject = concern.headline.replace(/\s*\([^)]*\)\s*$/, '').replace(/:.*$/, '').toLowerCase();
+      for (const sentence of sentencesOf(concern.why)) {
+        expect(WORDS(sentence), sentence).toBeLessThanOrEqual(28);
+        expect(sentence.toLowerCase(), concern.headline).not.toContain(subject);
+      }
+    }
+  });
+
+  it('keeps a confirm-first card to who must confirm it, never a diagnosis', () => {
+    const [card] = summarize([finding('c', { interpretation_classes: ['clinically_actionable_variant'], clinical_confirmation_required: true, actionability_level: 'clinical_confirmation', condition_labels: ['Hemochromatosis'], topic_id: 'hematology' })]).concerns;
+    expect(card.kind).toBe('confirm-first');
+    expect(card.why).toBe('A doctor or lab needs to confirm this result before it means anything for you. It is not a diagnosis.');
+  });
+});
+
+describe('the ranking reason is plain sentence case', () => {
+  it('has no jargon such as pack, marker or signal size, and short sentences', () => {
+    const summary = summarize([
+      finding('a'),
+      finding('b', { topic_id: 'metabolic', severity_class: 'high_risk' }),
+      finding('c', { topic_id: 'cancer_risk', severity_class: 'low_risk', evidence_tiers: ['A_clinical_guideline'] }),
+      medicineFinding('m'),
+    ]);
+    const reasons = [...summary.concerns, ...(summary.medicine_notes ?? [])].map((concern) => concern.ranking_reason);
+    expect(reasons.length).toBeGreaterThan(2);
+    for (const reason of reasons) {
+      expect(reason).not.toMatch(/\bpack\b|\bmarkers?\b|signal size|burden|ranks (?:above|below)/i);
+      expect(reason).toMatch(/^[A-Z]/);
+      for (const sentence of sentencesOf(reason)) expect(WORDS(sentence), sentence).toBeLessThanOrEqual(28);
+    }
   });
 });

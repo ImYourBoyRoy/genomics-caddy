@@ -66,7 +66,7 @@ function standsOut(input: NarrativeInput): string {
   const opening = `${few ? 'Only ' : ''}${count} ${plural(count, 'result stands', 'results stand')} out in your DNA.`;
   const head = `The top one is "${withoutEndPunctuation(top.headline)}".`;
   const sureness: Record<SummaryConcern['kind'], string> = {
-    'confirm-first': 'It needs a check with a clinician first.',
+    'confirm-first': 'It needs a check with a doctor first.',
     'personal-risk': `The evidence for it is ${top.confidence}, and it is not a diagnosis.`,
     medicine: 'It only matters if you take or are offered that medicine.',
     habit: `The evidence for it is ${top.confidence}, and it is a nudge, not a warning.`,

@@ -81,6 +81,7 @@ const CHEK2 = 'rs555607708';
 const CHRNA5 = 'rs16969968';
 const GBA = 'rs76763715';
 const KCNN3 = 'rs13376333';
+const TBX5 = 'rs883079';
 const APOE_E4 = 'rs429358';
 const STAT6 = 'rs1059513';
 const LOCUS_11Q13 = 'rs2155219';
@@ -101,7 +102,9 @@ describe('buildReportSummary: real pack markers through the real path', () => {
     // Subject first in plain words, the gene as small support, no cut-off sentence.
     expect(card.headline).toBe('Modestly higher body weight (BMI) in studies (MC4R)');
     expect(card.headline).not.toMatch(/^MC4R/);
-    expect(card.why).toBe('Studies link this to modestly higher body weight (BMI). It shifts the odds; it does not decide the outcome.');
+    // The headline names the subject, so the sub-line adds the body area and what the effect size means.
+    expect(card.why).toBe('Area of health: blood sugar, insulin, appetite and weight. In studies it moves the odds up by a moderate amount; it does not decide the outcome.');
+    expect(card.why).not.toMatch(/Studies link this|body weight/);
     expect(card.why).not.toMatch(/condition this marker is studied for/);
   });
 
@@ -115,7 +118,7 @@ describe('buildReportSummary: real pack markers through the real path', () => {
     expect(card.headline).toBe('Blood sugar, insulin, appetite and weight (CDKN2A/B)');
     expect(card.headline).not.toMatch(/higher in studies:|^CDKN2A|direction|depends/i);
     expect(card.headline.length).toBeLessThanOrEqual(90);
-    expect(card.why).toBe('Studies link this to blood sugar, insulin, appetite and weight, but which way it points depends on your exact result. It shifts the odds; it does not decide the outcome.');
+    expect(card.why).toBe('Which way it points depends on your exact result. In studies it moves the odds by a moderate amount; it does not decide the outcome.');
     // The pack's own action names real tests, so it is kept (only an empty "compare this signal" action is replaced).
     expect(card.what_to_do).toBe('Ask your doctor about blood sugar and HbA1c tests if diabetes or weight is a concern.');
     expect(card.basis_genes).toEqual(['CDKN2A/B']);
@@ -125,7 +128,7 @@ describe('buildReportSummary: real pack markers through the real path', () => {
     const { summary } = only(SLC30A8);
     const card = summary.concerns[0];
     expect(card.headline).toBe('Higher diabetes odds in studies (SLC30A8)');
-    expect(card.why).toMatch(/^Studies link this to higher diabetes odds\. /);
+    expect(card.why).toBe('Area of health: blood sugar, insulin, appetite and weight. In studies it moves the odds up by a moderate amount; it does not decide the outcome.');
     expect(card.needs_clinician).toBe(true);
     expect(card.signal_size).toBe('moderate');
   });
@@ -152,13 +155,13 @@ describe('buildReportSummary: real flagged markers are shown or hidden by what t
     summaryOf(reportOf(names.map(([name, key, pack, rsids]) => section(name, key, pack, rsids, severity)))).summary;
 
   it('shows real tier B condition risks the pack flags "needs confirmation" and says they still need confirming', () => {
-    const expected: [string, string, Pack, string, string, string][] = [
-      [CANCER, 'cancer', cancer as Pack, APC, 'Somewhat higher colon cancer risk in one ancestry group (APC)', 'Studies link this to somewhat higher colon cancer risk in one ancestry group. '],
-      [CANCER, 'cancer', cancer as Pack, HOXB13, 'Higher prostate cancer chance (HOXB13)', 'Studies link this to higher prostate cancer chance. '],
-      [CANCER, 'cancer', cancer as Pack, CHEK2, 'Moderately higher breast cancer risk if confirmed (CHEK2)', 'Studies link this to moderately higher breast cancer risk if confirmed. '],
-      [METABOLIC, 'metabolic', metabolic as Pack, LPA, 'Higher lipoprotein(a) in many studies (LPA)', 'Studies link this to higher lipoprotein(a). '],
+    const expected: [string, string, Pack, string, string][] = [
+      [CANCER, 'cancer', cancer as Pack, APC, 'Somewhat higher colon cancer risk in one ancestry group (APC)'],
+      [CANCER, 'cancer', cancer as Pack, HOXB13, 'Higher prostate cancer chance (HOXB13)'],
+      [CANCER, 'cancer', cancer as Pack, CHEK2, 'Moderately higher breast cancer risk if confirmed (CHEK2)'],
+      [METABOLIC, 'metabolic', metabolic as Pack, LPA, 'Higher lipoprotein(a) in many studies (LPA)'],
     ];
-    for (const [name, key, pack, rsid, headline, why] of expected) {
+    for (const [name, key, pack, rsid, headline] of expected) {
       const { plan, summary } = summaryOf(reportOf([section(name, key, pack, [rsid])]));
       const finding = (plan.reviewableFindings ?? [])[0];
       // The shape that used to hide it: flagged, a risk direction, tier B, no clinical class.
@@ -168,7 +171,9 @@ describe('buildReportSummary: real flagged markers are shown or hidden by what t
       const card = summary.concerns[0];
       expect(card.kind).toBe('personal-risk');
       expect(card.headline).toBe(headline);
-      expect(card.why).toBe(`${why}It shifts the odds; it does not decide the outcome. This result still needs confirming before it means anything for you.`);
+      // The sub-line adds, never repeats: an optional body area (left out when the headline already names it), the effect size, then the confirming line.
+      expect(card.why).toMatch(/^(?:Area of health: [^.]+\. )?In studies it moves the odds up by a moderate amount; it does not decide the outcome\. This result still needs confirming before it means anything for you\.$/);
+      expect(card.why).not.toMatch(/Studies link this/);
       expect(card.what_to_do).toBe('Ask your doctor how to confirm this result before you act on it.');
       expect(card.needs_clinician).toBe(true);
     }
@@ -219,9 +224,22 @@ describe('buildReportSummary: real heart and allergy loci read plainly', () => {
     const card = summary.concerns[0];
     expect(card.headline).toBe('Higher atrial fibrillation odds in studies (KCNN3)');
     expect(card.headline).not.toMatch(/heart and blood vessels|direction|depends/i);
-    expect(card.why).toBe('Studies link this to higher atrial fibrillation odds. It shifts the odds; it does not decide the outcome.');
+    expect(card.why).toBe('Area of health: heart and blood vessels. In studies it moves the odds up by a moderate amount; it does not decide the outcome.');
     expect(card.why).not.toMatch(/which way it points/i);
     expect(card.what_to_do).not.toMatch(/cholesterol|compare this/i);
+    expect(card.what_to_do).toMatch(/heart rhythm/i);
+  });
+
+  it('shows the KCNN3 and TBX5 atrial fibrillation loci as one card, although one title says "odds" and the other "risk"', () => {
+    const { plan, summary } = summaryOf(reportOf([section(CARDIO, 'cardiovascular', cardiovascular as Pack, [KCNN3, TBX5])]));
+    const titles = (plan.reviewableFindings ?? []).map((finding) => finding.plain_title).sort();
+    expect(titles).toEqual(['KCNN3 — higher atrial fibrillation odds in studies', 'TBX5 — higher atrial fibrillation risk in studies']);
+    expect(summary.concerns).toHaveLength(1);
+    const [card] = summary.concerns;
+    expect(card.headline).toBe('Higher atrial fibrillation odds in studies (KCNN3, TBX5)');
+    expect(card.basis_genes).toEqual(['KCNN3', 'TBX5']);
+    expect(card.basis_marker_count).toBe(2);
+    expect(card.why).toBe('Two spots in your DNA are linked to this. In studies it moves the odds up by a moderate amount; it does not decide the outcome.');
     expect(card.what_to_do).toMatch(/heart rhythm/i);
   });
 
@@ -243,17 +261,17 @@ describe('buildReportSummary: real heart and allergy loci read plainly', () => {
   });
 
   it('describes the allergy loci in plain words, never with the pack section label or a "locus" place name', () => {
-    const expected: [string, string, string][] = [
-      [STAT6, 'Allergic sensitization (STAT6)', 'Studies link this to a higher tendency related to allergy and hay fever-type reactions. '],
-      [LOCUS_11Q13, 'Allergic disease: higher in studies (EMSY)', 'Studies link this to a higher tendency for allergic disease. '],
-      [WDR36, 'Allergic disease (WDR36)', 'Studies link this to a higher tendency related to allergy and hay fever-type reactions. '],
+    const expected: [string, string][] = [
+      [STAT6, 'Allergic sensitization (STAT6)'],
+      [LOCUS_11Q13, 'Allergic disease: higher in studies (EMSY)'],
+      [WDR36, 'Allergic disease (WDR36)'],
     ];
-    for (const [rsid, headline, why] of expected) {
+    for (const [rsid, headline] of expected) {
       const { summary } = summaryOf(reportOf([section(ALLERGY, 'allergy_atopy_mast_cell', allergy as Pack, [rsid])]));
       expect(summary.concerns, rsid).toHaveLength(1);
       const card = summary.concerns[0];
       expect(card.headline, rsid).toBe(headline);
-      expect(card.why, rsid).toBe(`${why}It shifts the odds; it does not decide the outcome.`);
+      expect(card.why, rsid).toBe('Area of health: allergy and hay fever-type reactions. In studies it moves the odds up by a moderate amount; it does not decide the outcome.');
       expect(`${card.headline} ${card.why}`).not.toMatch(/atopy|mast-cell|mast cell|in the area of|locus|region|11q13/i);
       expect(card.what_to_do).toBe('Use allergy testing arranged by a clinician, not this variant, to investigate symptoms.');
     }

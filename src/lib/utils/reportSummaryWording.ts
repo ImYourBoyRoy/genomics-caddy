@@ -24,7 +24,7 @@ condition, the topic, the body area or the fixed kind headline.
 import type { TopFinding } from './actionabilityEngine';
 import { plainConditionName, plainDirectionSentence, plainReviewHeadline } from './plainReviewCopy';
 import { cleanGeneSymbols } from './recommendationThemes';
-import { AREA_LABEL_TERMS, BROAD_TOPICS, GENE_POOR_REGION_LABEL, GENOTYPE_LIKE_PATTERN, PLAIN_BY_TOPIC, SUMMARY_LIMITS, type TopicPlain } from './reportSummaryRules';
+import { AREA_LABEL_TERMS, BROAD_TOPICS, GENE_POOR_REGION_LABEL, GENOTYPE_LIKE_PATTERN, MOST_PEOPLE_CARRY_LINE, PLAIN_BY_TOPIC, SUMMARY_LIMITS, type SignalSize, type TopicPlain } from './reportSummaryRules';
 
 // ---------------------------------------------------------------------------
 // Small text helpers
@@ -122,7 +122,7 @@ function symbolsOfLabel(label: string, compound: boolean): string[] {
  * "RN7SKP15 - PTHLH" is PTHLH, "1p36 (ZBTB40 region; Catalog: PPIAP34/ZBTB40)" is ZBTB40. When no real symbol is
  * left ("10q21 (LINC02929/ALDH7A1P4 region)") the label's own region is named in plain words ("10q21 region");
  * a label made only of noise symbols with no band ("LINC01808 - CISD1P1", "ZNF646P1 - LINC00558", "LINC01080") is
- * "a gene-poor region", never the raw symbols. "Catalog" is never a gene.
+ * "a region with no named gene", never the raw symbols. "Catalog" is never a gene.
  */
 function displayGenesOfLabel(label: string): string[] {
   const compound = /\s-\s|[()]/.test(label);
@@ -201,6 +201,15 @@ export function areaNameOf(finding: Pick<TopFinding, 'health_area_labels'> & Par
   if (topic) return topic.area;
   const label = (finding.health_area_labels ?? []).map((value) => cleanText(value)).find((value) => value.length > 0 && value.length <= 60);
   return label ? plainAreaLabel(label) : '';
+}
+
+/** Like areaNameOf, but only a specific body area: a broad topic ("everyday body traits") or an unmapped label gives ''. */
+export function specificAreaOf(finding: Partial<Pick<TopFinding, 'topic_id' | 'topic_ids'>>): string {
+  const found: { id: string; plain: TopicPlain }[] = [];
+  for (const id of [finding.topic_id, ...(finding.topic_ids ?? [])]) {
+    if (id && !BROAD_TOPICS.has(id) && Object.prototype.hasOwnProperty.call(PLAIN_BY_TOPIC, id)) found.push({ id, plain: PLAIN_BY_TOPIC[id] });
+  }
+  return found[0]?.plain.area ?? '';
 }
 
 /** The area's concrete next step (a test or check to ask about), or '' when the topic is not known. */
@@ -374,6 +383,98 @@ export function vagueSubjectOf(finding: TopFinding): string | null {
 }
 
 // ---------------------------------------------------------------------------
+// Grouping keys (display wording never decides a merge by itself)
+
+/**
+ * Which way a finding points as one grouping word. "Higher outcome association in studies" and any other label that
+ * starts "higher outcome" are both "higher", so a difference in the label's own wording never splits one story into
+ * two cards. Any other label (a medicine label, "Direction varies by context") is kept as its lower-case text.
+ */
+export function directionKeyOf(finding: Pick<TopFinding, 'direction_label'>): string {
+  return outcomeDirection(finding) ?? String(finding.direction_label ?? '').trim().toLowerCase();
+}
+
+/** Words that only carry the direction or the kind of statement ("higher odds of ... in studies"), not the subject. */
+const SUBJECT_FILLER: ReadonlySet<string> = new Set([
+  'higher', 'lower', 'odds', 'risk', 'chance', 'chances', 'likelihood', 'tendency', 'of', 'in', 'studies', 'the', 'a', 'an', 'for', 'to',
+]);
+
+/**
+ * What a finding is about, as a lower-case key with the direction and "odds"/"risk" wording removed: "atrial
+ * fibrillation" for "higher atrial fibrillation odds in studies", "higher atrial fibrillation risk in studies" and a
+ * condition label "Atrial fibrillation". '' when the finding names no usable subject. Used for grouping only.
+ */
+export function subjectKeyOf(finding: TopFinding): string {
+  const text = plainConditionName(finding.condition_labels) ?? titleSubject(finding).claim;
+  if (!text) return '';
+  const words = plainTerms(text).toLowerCase().split(/[^a-z0-9]+/).filter((word) => word !== '' && !SUBJECT_FILLER.has(word));
+  const key = words.join(' ');
+  return key.length >= 4 ? key : '';
+}
+
+// ---------------------------------------------------------------------------
+// Why: the sub-line under the headline
+
+/** What the size of the effect in studies means for the odds, in plain words. The headline never says it. */
+function shiftSentence(size: SignalSize | undefined, direction: 'higher' | 'lower' | null): string {
+  const way = direction === 'higher' ? ' up' : direction === 'lower' ? ' down' : '';
+  if (size === 'larger') return 'In studies the shift in the odds is larger, but it does not decide the outcome.';
+  if (size === 'moderate') return `In studies it moves the odds${way} by a moderate amount; it does not decide the outcome.`;
+  return `In studies it nudges the odds${way} a little; it does not decide the outcome.`;
+}
+
+const COUNT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+
+/** "Two" for 2, "11" past ten: the start of a sentence. */
+function countWord(count: number): string {
+  return sentenceCase(COUNT_WORDS[count] ?? String(count));
+}
+
+export interface RiskWhyInput {
+  /** The card's final headline, so the sub-line never repeats a body area the headline already names. */
+  headline: string;
+  size: SignalSize | undefined;
+  /** Independent markers behind the card. */
+  markerCount: number;
+  /** The lead marker is common in the person's group (reportSummarySelection.isCommonInGroup). */
+  common: boolean;
+  kind: 'personal-risk' | 'habit';
+}
+
+export interface RiskWhy {
+  text: string;
+  /** True when the "Most people carry this version." line is already in `text`. */
+  usedCommonLine: boolean;
+}
+
+/**
+ * The sub-line of a personal-risk or habit card. It ADDS to the headline and never repeats it: how many DNA spots
+ * back the card, that the result is common, that which way it points depends on the exact result, or the body area
+ * (first one that applies), then what the size of the effect in studies means for the odds. Everything comes from
+ * the card's own fields; nothing is invented. Null when the finding names no condition, claim, topic or area (the
+ * caller then keeps the generic sentence). No genotype value and no number other than the marker count.
+ */
+export function riskWhy(finding: TopFinding, input: RiskWhyInput): RiskWhy | null {
+  const subject = titleSubject(finding);
+  const direction = outcomeDirection(finding) ?? subject.direction;
+  const vague = vagueSubjectOf(finding) !== null;
+  const area = specificAreaOf(finding);
+  const named = Boolean(plainConditionName(finding.condition_labels) || subject.claim || subject.topic || vague
+    || (outcomeDirection(finding) && areaNameOf(finding)));
+  if (!named) return null;
+  const sentences: string[] = [];
+  let usedCommonLine = false;
+  if (input.markerCount >= 2) sentences.push(`${countWord(input.markerCount)} spots in your DNA are linked to this.`);
+  else if (vague) sentences.push('Which way it points depends on your exact result.');
+  else if (input.common) {
+    sentences.push(MOST_PEOPLE_CARRY_LINE);
+    usedCommonLine = true;
+  } else if (area && !input.headline.toLowerCase().includes(area.toLowerCase())) sentences.push(`Area of health: ${area}.`);
+  sentences.push(input.kind === 'habit' ? 'In studies it is a nudge, not a warning.' : shiftSentence(input.size, vague ? null : direction));
+  return { text: sentences.join(' '), usedCommonLine };
+}
+
+// ---------------------------------------------------------------------------
 // Headline
 
 /** The headline from the finding's own fields when its title gives no usable subject. Never lacks a subject. */
@@ -438,10 +539,12 @@ function capHeadline(text: string): string {
 
 /**
  * The card's headline: the finding's plain subject first (never a gene-first label), the gene in brackets at
- * the end when it fits. A truncated "Higher in studies — <cut-off sentence>" title is read for its claim; a
- * title with no subject falls back to the condition, topic, area or the fixed kind headline.
+ * the end when it fits. A card built from several findings lists up to three real gene symbols of the whole card
+ * ("(KCNN3, TBX5)"), the lead gene first; with more than three it names the lead gene only. A truncated "Higher in
+ * studies — <cut-off sentence>" title is read for its claim; a title with no subject falls back to the condition,
+ * topic, area or the fixed kind headline.
  */
-export function buildHeadline(finding: TopFinding, kindHeadline: string): string {
+export function buildHeadline(finding: TopFinding, kindHeadline: string, cardGenes: readonly string[] = []): string {
   const gene = leadGene(finding);
   const title = cleanText(finding.plain_title);
   const subject = titleSubject(finding);
@@ -463,8 +566,17 @@ export function buildHeadline(finding: TopFinding, kindHeadline: string): string
   if (geneFirst) text = sentenceCase(geneFirst.claim);
   text = withoutNoiseBrackets(withoutVagueTail(plainLocusWords(plainTerms(text))));
   if (!text || lacksSubject(text)) text = kindHeadline;
-  if (gene && gene !== GENE_POOR_REGION_LABEL && !text.toUpperCase().includes(gene.split('/')[0]) && text.length + gene.length + 3 <= SUMMARY_LIMITS.maxHeadlineChars) {
-    text = `${text} (${gene})`;
+  if (gene && gene !== GENE_POOR_REGION_LABEL && !text.toUpperCase().includes(gene.split('/')[0])) {
+    const max = SUMMARY_LIMITS.maxHeadlineChars;
+    const bracket = bracketGenes(gene, cardGenes);
+    if (text.length + bracket.length + 3 <= max) text = `${text} (${bracket})`;
+    else if (text.length + gene.length + 3 <= max) text = `${text} (${gene})`;
   }
   return capHeadline(text || kindHeadline);
+}
+
+/** Up to three real gene symbols of the whole card, the lead gene first ("KCNN3, TBX5"); the lead alone when there are more. */
+function bracketGenes(lead: string, cardGenes: readonly string[]): string {
+  const others = cardGenes.filter((symbol) => symbol !== lead && /^[A-Z][A-Z0-9/-]*$/.test(symbol));
+  return others.length >= 1 && others.length <= 2 ? [lead, ...others].join(', ') : lead;
 }

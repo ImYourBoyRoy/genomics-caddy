@@ -2,7 +2,7 @@
  * Raw genotype + reference catalog browser (the "Raw Browser" tab).
  * Type, spacing and radius come from design-tokens.css; colours come from the theme variables, so light and
  * dark both follow. Nothing a person reads is under 14px; field labels are sentence case, not capitals.
- * No glow, no gradient, no raw colours (round 7).
+ * Flat surfaces and theme colours only (round 7).
  */
 
 .variant-browser {

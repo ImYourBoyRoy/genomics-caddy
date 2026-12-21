@@ -9,7 +9,7 @@
   Purpose: Welcome / onboarding screen when no genome profile is selected.
   Responsibilities:
   - Brand intro + ordered setup: install the coordinate map, download catalogs, then import DNA.
-  - Step 2 reads the single reference inventory store, the same one the sidebar rows read, so "N of 9 ready", the
+  - Step 2 reads the single reference inventory store, the same one the sidebar rows read, so "N of 9 databases ready", the
     stage counts, the files working now, speed and time left move together with the sidebar. A catalog counts as
     ready only when its own import is recorded (never because a shared table has rows).
   - The Step 2 button is off while a run is active (with a one-line reason); a press that still arrives says a

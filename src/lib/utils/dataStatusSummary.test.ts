@@ -55,11 +55,11 @@ describe('data status summary', () => {
     expect(row(summary, 'databases').headline).toBe('Updating 1 database automatically');
     expect(row(summary, 'databases').action).toBeNull();
 
-    const missing = buildDataStatus(input({ databases: { autoMaintain: true, missingCount: 2, catalogHeadline: '7 of 9 ready' } }));
+    const missing = buildDataStatus(input({ databases: { autoMaintain: true, missingCount: 2, catalogHeadline: '7 of 9 databases ready' } }));
     expect(row(missing, 'databases').tone).toBe('update');
-    expect(row(missing, 'databases').headline).toBe('7 of 9 ready · downloading the rest automatically');
+    expect(row(missing, 'databases').headline).toBe('7 of 9 databases ready · downloading the rest automatically');
     // Without automatic upkeep the same state is still a request to the person.
-    expect(row(buildDataStatus(input({ databases: { missingCount: 2, catalogHeadline: '7 of 9 ready' } })), 'databases').tone).toBe('attention');
+    expect(row(buildDataStatus(input({ databases: { missingCount: 2, catalogHeadline: '7 of 9 databases ready' } })), 'databases').tone).toBe('attention');
   });
 
   it('shows a detected database update even when another source could not be reached', () => {
@@ -106,9 +106,9 @@ describe('data status summary', () => {
   });
 
   it('flags missing databases ahead of updates, with the catalog model headline', () => {
-    const databases = row(buildDataStatus(input({ databases: { missingCount: 2, catalogHeadline: '7 of 9 ready' } })), 'databases');
+    const databases = row(buildDataStatus(input({ databases: { missingCount: 2, catalogHeadline: '7 of 9 databases ready' } })), 'databases');
     expect(databases.tone).toBe('attention');
-    expect(databases.headline).toBe('7 of 9 ready');
+    expect(databases.headline).toBe('7 of 9 databases ready');
     // Without the model headline it still says plainly what is wrong, never a 4-file "primary" count.
     expect(row(buildDataStatus(input({ databases: { missingCount: 2 } })), 'databases').headline).toBe('2 catalogs not ready');
   });

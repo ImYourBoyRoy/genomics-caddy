@@ -56,7 +56,7 @@ export interface DataStatusInput {
     error: ClassifiedUpdateError | null;
     /** Missing among the nine catalogs, from the one catalog model (`referenceCatalogModel.ts`). */
     missingCount: number;
-    /** The model's headline ("4 of 9 ready"), so this card says the same thing as every other surface. */
+    /** The model's headline ("4 of 9 databases ready"), so this card says the same thing as every other surface. */
     catalogHeadline?: string;
     /** Automatic upkeep is on: unreachable sources are retried, and missing or newer databases are fetched, unasked. */
     autoMaintain?: boolean;

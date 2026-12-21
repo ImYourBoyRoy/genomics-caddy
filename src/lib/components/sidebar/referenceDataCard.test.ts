@@ -7,7 +7,7 @@ function model(over: { missing?: number; updates?: number; unknown?: boolean; ac
   const missing = over.missing ?? 0;
   return {
     counts: { missing, updates: over.updates ?? 0 },
-    headline: `${9 - missing} of 9 ready`,
+    headline: `${9 - missing} of 9 databases ready`,
     activity: over.activity ?? '',
     unknown: over.unknown ?? false,
     active: over.active ?? false,
@@ -36,7 +36,7 @@ describe('referenceDataCardStatus', () => {
 
   it('uses the one catalog headline and offers a single "Download missing" action', () => {
     const result = status({ catalog: model({ missing: 5 }) });
-    expect(result.title).toBe('4 of 9 ready');
+    expect(result.title).toBe('4 of 9 databases ready');
     expect(result.action).toEqual({ kind: 'download', label: 'Download missing' });
     expect(result.sub).toContain('fewer matches');
     expect(result.sub).toContain('5 databases are still missing');

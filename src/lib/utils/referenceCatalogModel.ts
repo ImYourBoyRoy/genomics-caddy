@@ -11,7 +11,7 @@ decides:
   - the ONE state of each file (not_downloaded, queued, downloading, retrying, downloaded, indexing, ready,
     update_available, failed, cancelled),
   - the counts (ready, downloading, indexing, waiting, failed, missing, updates),
-  - the headline "N of 9 ready". The denominator is always 9. While a run is active the headline does not change
+  - the headline "N of 9 databases ready". The denominator is always 9. While a run is active the headline does not change
     shape: a second phrase says what is happening ("3 downloading · 1 indexing · 2 waiting"), never another "N of M",
   - the chip of each of the seven visual groups. A group has NO counter; its chip is the worst state among its files.
 
@@ -165,7 +165,7 @@ export interface CatalogModel {
   missingIds: string[];
   /** Ready files with a newer version, in model order. */
   updateIds: string[];
-  /** The ONE headline: "4 of 9 ready". While the inventory is unread: "Checking what is on this computer…". */
+  /** The ONE headline: "4 of 9 databases ready". While the inventory is unread: "Checking what is on this computer…". */
   headline: string;
   /** What is happening, never another "N of M": "3 downloading · 1 indexing · 2 waiting". '' when nothing is. */
   activity: string;
@@ -246,7 +246,7 @@ export function activityPhrase(counts: Pick<CatalogCountsModel, 'downloading' | 
 
 /** The one headline. Same text on every surface. */
 export function catalogHeadline(ready: number): string {
-  return `${ready} of ${CATALOG_TOTAL} ready`;
+  return `${ready} of ${CATALOG_TOTAL} databases ready`;
 }
 
 export const CATALOG_UNKNOWN_HEADLINE = 'Checking what is on this computer…';

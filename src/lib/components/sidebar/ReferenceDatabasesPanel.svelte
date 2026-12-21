@@ -1,7 +1,7 @@
 <!-- ./src/lib/components/sidebar/ReferenceDatabasesPanel.svelte -->
 <script lang="ts">
   /*
-  Purpose: The sidebar's ONE "Reference data" card. Collapsed it shows a plain status line ("All set", "4 of 9 ready",
+  Purpose: The sidebar's ONE "Reference data" card. Collapsed it shows a plain status line ("All set", "4 of 9 databases ready",
   "Downloading…"), one calm sentence that says the progress in words (no bar to decode) and a single primary action when
   something is missing or newer. The "public files, your DNA is not uploaded" note and the upkeep line sit inside Details. A "Details"
   accordion, closed by default, holds the per-database rows (state, size, live progress, Download / Update / Delete /

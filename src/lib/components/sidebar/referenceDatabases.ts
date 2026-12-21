@@ -624,7 +624,7 @@ export function deriveDatabaseRow(input: DeriveInput): DatabaseRowView {
   };
 }
 
-// The section summary ("N of 9 ready") is NOT computed here: it comes from the one catalog model
+// The section summary ("N of 9 databases ready") is NOT computed here: it comes from the one catalog model
 // (`utils/referenceCatalogModel.ts`). Rows keep a state chip only; there is no per-group or per-section counter.
 
 /** Index the status payload by asset id. */

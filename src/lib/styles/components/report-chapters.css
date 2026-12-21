@@ -8,11 +8,15 @@ min-width: 0 so nothing widens the page at 640px or 1865px.
 
 /* ---------- Sticky "Jump to" row ---------- */
 
-/* One short row, text only. It never wraps: the links scroll sideways inside the scroller, with a soft fade on a side that
-   has more to reveal. The sticky offset is measured by ReportChapterNav (the height of the app header). */
+/* The ONE sticky strip of the Report tab: the profile name and the menu scroll away (theme.css, .content-header-scrolls), so
+   this row sticks at the very top. One short row, text only. It never wraps: the links scroll sideways inside the scroller,
+   with a soft fade on a side that has more to reveal, and every link stays a real button in the tab order. ReportChapterNav
+   measures the header only when the header is itself sticky (it is not on the Report tab), and publishes the room the
+   sticky bars take as --report-chapter-scroll-offset for every scroll-margin below. */
 .report-chapter-nav {
+  --report-nav-height: 2.75rem;
   position: sticky;
-  top: 0; /* ReportChapterNav replaces this with the measured height of the app header. */
+  top: 0; /* ReportChapterNav adds the measured height of the app header only when that header is sticky too. */
   z-index: 30;
   display: flex;
   align-items: center;
@@ -91,7 +95,7 @@ min-width: 0 so nothing widens the page at 640px or 1865px.
 .report-chapter-expand-all {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
+  min-height: var(--report-nav-height);
   padding: 0 var(--ds-s-3);
   border: 0;
   border-bottom: 2px solid transparent;
@@ -147,8 +151,11 @@ min-width: 0 so nothing widens the page at 640px or 1865px.
   scroll-margin-top: var(--report-chapter-scroll-offset, 7.5rem);
 }
 
-/* Anchors inside a chapter (guidance groups, lab list, health areas, marker cards) clear both sticky bars. */
-.report-chapter-body [id] {
+/* Every anchor on the Report (first-screen cards, guidance groups, lab list, health areas, marker cards, the filter bar)
+   clears the sticky strip. Other rules that set their own scroll-margin-top must use the same variable. */
+.report-chapter-body [id],
+.dashboard-v2 [id],
+.dashboard-v2 .quick-finding-filters {
   scroll-margin-top: var(--report-chapter-scroll-offset, 7.5rem);
 }
 
@@ -249,6 +256,20 @@ min-width: 0 so nothing widens the page at 640px or 1865px.
 
 .report-chapter-body[hidden] {
   display: none;
+}
+
+/* A narrow window or a short one (a 1280x720 scaled display) gets a thinner strip. 36px and 40px are still well above the
+   24px WCAG 2.2 minimum target size, and the links keep their spacing. */
+@media (max-width: 900px) {
+  .report-chapter-nav {
+    --report-nav-height: 2.5rem;
+  }
+}
+
+@media (max-height: 800px) {
+  .report-chapter-nav {
+    --report-nav-height: 2.25rem;
+  }
 }
 
 @media (max-width: 720px) {

@@ -1216,7 +1216,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     flex-direction: column;
     gap: 0.75rem;
     min-width: 0;
-    scroll-margin-top: 1.5rem;
+    scroll-margin-top: var(--report-chapter-scroll-offset, 7.5rem);
   }
 
   .guidance-group-heading {
@@ -1243,7 +1243,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   #lab-followups-card {
-    scroll-margin-top: 7.5rem;
+    scroll-margin-top: var(--report-chapter-scroll-offset, 7.5rem);
   }
 
   .condition-evidence {

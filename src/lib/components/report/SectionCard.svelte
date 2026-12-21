@@ -268,7 +268,7 @@
   }
 
   .section-card {
-    scroll-margin-top: 1rem;
+    scroll-margin-top: var(--report-chapter-scroll-offset, 7.5rem);
   }
 
   .section-title-area {

@@ -214,8 +214,8 @@
             </button>
           {/if}
         </div>
-        {#if concernsOpen}
-          <div id="plan-concerns-body">
+        <!-- Always in the page (hidden when folded) so the button's aria-controls always names a real element. -->
+        <div id="plan-concerns-body" hidden={!concernsOpen}>
           <ol class="plan-concerns-list">
             {#each summary.concerns as concern, index (concern.concern_id)}
               <li class="plan-concern" data-start={index === 0 ? 'true' : undefined}>
@@ -231,8 +231,7 @@
               </li>
             {/each}
           </ol>
-          </div>
-        {/if}
+        </div>
       </section>
     {/if}
 

@@ -433,9 +433,9 @@ function countWord(count: number): string {
 /** "linked to slightly higher odds of <condition>": the translation's own claim sentence, with an optional size word. */
 const CONDITION_CLAIM = /\b(?:linked to|associated with|tied to)\s+(?:an?\s+)?((?:slightly|somewhat|modestly|moderately|a little|small|a small)\s+)?(higher|lower|increased|reduced|raised)\s+(odds|risk|chance|likelihood)\s+of\s+([^.;:]+)/i;
 /** Where the condition ends and the study setting starts ("... lupus in large studies", "... psoriasis in more people"). */
-const CONDITION_TAIL = /\s+in\s+(?=[^.;]*\b(?:studies|study|people|cohorts?|populations?|more|ancestry|adults|trials)\b).*$|\s+(?:when|if|compared|than|after|especially|but|though|while|because)\b.*$|,\s+(?:an?|the|which|that|often|usually|where|including|mostly|mainly)\b.*$/i;
+const CONDITION_TAIL = /\s+in\s+(?=[^.;]*\b(?:studies|study|people|cohorts?|populations?|more|ancestry|adults|trials)\b).*$|\s+(?:when|if|compared|than|after|especially|but|though|while|because)\b.*$|,\s+(?:best|mainly|mostly|most|particularly|notably|chiefly|seen|shown|found|an?|the|which|that|often|usually|where|including|mostly|mainly)\b.*$/i;
 /** Not a condition name: a side effect, a copy count or a figure. */
-const NOT_A_CONDITION = /^(?:it|them|this|that|these|those|two copies|one copy)\b|side effects|\bcopies\b|percent|%|\bper copy\b|\d+ to \d+/i;
+const NOT_A_CONDITION = /^(?:it|them|this|that|these|those|two copies|one copy)\b|side effects|\bcopies\b|percent|%|\bper copy\b|\d+ to \d+|\b(?:allele|gwas|version)\b|(?:\band|,)\s+(?:slightly |somewhat |modestly )?(?:higher|lower)\b/i;
 
 export interface ConditionPhrase {
   /** "Linked to slightly higher odds of systemic lupus erythematosus." */

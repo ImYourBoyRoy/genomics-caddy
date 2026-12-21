@@ -173,7 +173,7 @@ describe('buildReportSummary: real flagged markers are shown or hidden by what t
       expect(card.kind).toBe('personal-risk');
       expect(card.headline).toBe(headline);
       // The sub-line adds, never repeats: an optional body area (left out when the headline already names it), the effect size, then the confirming line.
-      expect(card.why).toMatch(/^(?:Area of health: [^.]+\. )?In studies it moves the odds up by a moderate amount; it does not decide the outcome\. This result still needs confirming before it means anything for you\.$/);
+      expect(card.why).toMatch(/^(?:(?:Area of health|Linked to) [^.,]+\. )?(?:In studies it moves the odds up by a moderate amount; it|It) does not decide the outcome\. This result still needs confirming before it means anything for you\.$/);
       expect(card.why).not.toMatch(/Studies link this/);
       expect(card.what_to_do).toBe('Ask your doctor how to confirm this result before you act on it.');
       expect(card.needs_clinician).toBe(true);

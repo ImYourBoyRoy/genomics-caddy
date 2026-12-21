@@ -469,3 +469,13 @@ describe('the sub-line says the condition the row\'s own translation names in fu
       .toBe('Linked to slightly higher odds of systemic lupus erythematosus.');
   });
 });
+
+describe('conditionPhraseFrom: study-setting tails and unclear phrases', () => {
+  it('drops a ", best shown in ..." tail and refuses phrases that talk about alleles, GWAS or a second direction', () => {
+    expect(conditionPhraseFrom(['The APC I1307K version is linked to a somewhat higher risk of colon cancer, best shown in people of Ashkenazi Jewish ancestry.'])?.sentence)
+      .toBe('Linked to somewhat higher risk of colon cancer.');
+    expect(conditionPhraseFrom(['Linked to lower odds of myopia, and the common A allele with higher odds.'])).toBeNull();
+    expect(conditionPhraseFrom(['Associated with higher odds of preeclampsia in a maternal GWAS.'])).toBeNull();
+    expect(conditionPhraseFrom(['Linked to slightly higher odds of ADHD and slightly higher alcohol consumption.'])).toBeNull();
+  });
+});

@@ -588,6 +588,9 @@ h1, h2, h3, h4, h5, h6 {
   height: auto;
   flex-direction: column;
   overflow: hidden;
+  /* clip, not just hidden: a hidden box can still be scrolled by scrollIntoView (a Jump link), which pushed the Data controls band
+     off the top and left the button over the sticky strip. A clipped box has no scroll position at all. */
+  overflow: clip;
 }
 
 .sidebar-footer {

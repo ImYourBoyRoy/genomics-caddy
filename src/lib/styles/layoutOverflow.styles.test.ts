@@ -75,6 +75,13 @@ describe('Data controls button never covers the first content block (visual audi
     expect(narrow).toMatch(/\.main-slot \{[^}]*padding-top: var\(--data-toggle-band\);/);
   });
 
+  it('clips the outer frame instead of hiding it, so a Jump link cannot scroll the band away', () => {
+    const rule = theme.match(/\n\.main-slot \{[^}]*\}/)?.[0] ?? '';
+    expect(rule).toContain('overflow: hidden;');
+    expect(rule).toContain('overflow: clip;');
+    expect(rule.indexOf('overflow: clip;')).toBeGreaterThan(rule.indexOf('overflow: hidden;'));
+  });
+
   it('starts the scrolling page flush under the band (nothing stuck can slide under the button)', () => {
     const reserve = narrow.match(/\.main-content,\s*\.app-layout\.focus-mode \.main-content \{[^}]*\}/)?.[0] ?? '';
     expect(reserve).toContain('padding-top: 0;');

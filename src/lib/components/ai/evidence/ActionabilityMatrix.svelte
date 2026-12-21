@@ -82,7 +82,7 @@
   .matrix-panel { padding: 4px 0; }
   .matrix-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .matrix-header h4 { margin: 0; }
-  .hint, .muted { font-size: 0.82rem; opacity: 0.75; }
+  .hint, .muted { font-size: var(--ds-fs-small); opacity: 0.75; }
   .error { color: #f08080; }
   .matrix-wrap {
     display: grid;
@@ -91,7 +91,7 @@
     gap: 6px;
     align-items: center;
   }
-  .axis-label { font-size: 0.72rem; opacity: 0.65; }
+  .axis-label { font-size: var(--ds-fs-small); opacity: 0.65; }
   .axis-label.y { writing-mode: vertical-rl; transform: rotate(180deg); }
   .plot {
     position: relative;

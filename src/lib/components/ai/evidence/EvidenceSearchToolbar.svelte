@@ -55,7 +55,7 @@
         if (searchQuery) onSearch();
       }}
     >
-      📚 SQLite Guidelines
+      SQLite Guidelines
     </button>
     <button
       type="button"
@@ -66,7 +66,7 @@
         if (searchQuery) onSearch();
       }}
     >
-      🤖 Qdrant Research Vector
+      Qdrant Research Vector
     </button>
     <button
       type="button"
@@ -78,7 +78,7 @@
         if (searchQuery) onSearch();
       }}
     >
-      🔬 Evidence Workbench
+      Evidence Workbench
     </button>
   </div>
 
@@ -116,7 +116,7 @@
       {#if isSearching}
         <span class="spinner-small"></span> Searching...
       {:else}
-        🔍 Search
+        Search
       {/if}
     </button>
   </form>

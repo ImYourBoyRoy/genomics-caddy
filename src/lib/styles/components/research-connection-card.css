@@ -12,8 +12,7 @@
   font-weight: 700;
   color: var(--text-primary);
   margin: 0;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
 }
 
 .activity-strip {
@@ -23,7 +22,7 @@
   margin-bottom: 12px;
   padding: 10px 12px;
   border-radius: 8px;
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
   background: var(--status-accent-bg);
   border: 1px solid var(--status-accent-border);
@@ -39,7 +38,7 @@
   background: var(--surface-glass);
   border: 1px solid var(--border-color);
   cursor: pointer;
-  font-size: 0.76rem;
+  font-size: var(--ds-fs-small);
   font-weight: 600;
   color: var(--accent);
   padding: 6px 10px;
@@ -67,12 +66,11 @@
 }
 
 .settings-group-title {
-  font-size: 0.74rem;
+  font-size: var(--ds-fs-small);
   font-weight: 700;
   color: var(--text-secondary);
   margin-bottom: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
 }
 
 .section-divider {
@@ -89,23 +87,22 @@
   display: grid;
   grid-template-columns: 96px 1fr;
   gap: 10px;
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
   align-items: baseline;
 }
 
 .config-readout dt {
   color: var(--text-secondary);
   font-weight: 600;
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  font-size: var(--ds-fs-small);
+  letter-spacing: 0;
 }
 
 .config-readout dd {
   margin: 0;
   color: var(--text-primary);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   word-break: break-all;
 }
 
@@ -171,7 +168,7 @@
 
 .connection-hint {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
   line-height: 1.45;
 }
@@ -184,14 +181,14 @@
 
 .btn-row .btn {
   width: 100%;
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   padding: 10px 12px;
 }
 
 .connection-status {
   border-radius: 10px;
   padding: 12px 14px;
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
 }
 
 .connection-status.success {
@@ -230,13 +227,13 @@
   color: var(--text-secondary);
   margin: 0;
   line-height: 1.4;
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
 }
 
 .error-text {
   color: var(--status-danger-text);
   font-family: monospace;
-  font-size: 0.74rem;
+  font-size: var(--ds-fs-small);
 }
 
 .mt-2 {
@@ -274,16 +271,15 @@
 }
 
 .form-group-custom label {
-  font-size: 0.72rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
   font-weight: 600;
 }
 
 .field-hint {
   margin: 0;
-  font-size: 0.76rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.35;
   color: var(--text-secondary);
 }
@@ -301,7 +297,7 @@
   border-radius: 6px;
   padding: 8px 10px;
   color: var(--text-primary);
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
   outline: none;
   width: 100%;
   box-sizing: border-box;
@@ -329,7 +325,7 @@
   border-radius: 6px;
   color: var(--text-primary);
   cursor: pointer;
-  font-size: 0.76rem;
+  font-size: var(--ds-fs-small);
   padding: 0 10px;
   display: flex;
   align-items: center;

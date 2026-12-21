@@ -96,10 +96,9 @@ page with the hidden attribute, so a printed report shows them (see the print bl
   border: 1px dashed var(--border-strong);
   border-radius: 0.35rem;
   color: var(--text-secondary);
-  font-size: var(--ds-fs-label);
+  font-size: var(--ds-fs-small);
   font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0;
 }
 
 .theme-helps { display: block; margin-top: 0.15rem; color: var(--text-muted); }

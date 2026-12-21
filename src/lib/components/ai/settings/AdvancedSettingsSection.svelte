@@ -193,7 +193,7 @@
 </script>
 
 <details class="settings-details-group">
-  <summary class="settings-details-summary">⚙️ Advanced Settings</summary>
+  <summary class="settings-details-summary">Advanced Settings</summary>
   <div class="settings-details-content">
 
     <!-- Cache TTL -->
@@ -220,7 +220,7 @@
         onclick={handleClearCache}
         disabled={purgeStatus === "clearing"}
       >
-        {purgeStatus === "clearing" ? "🧹 Clearing Cache..." : "🧹 Clear Local Cache"}
+        {purgeStatus === "clearing" ? "Clearing Cache..." : "Clear Local Cache"}
       </button>
       {#if purgeMessage}
         <div class="status-msg {purgeStatus}">{purgeMessage}</div>
@@ -230,7 +230,7 @@
 
     <!-- Storage Paths -->
     <div class="setting-row mt-2">
-      <span class="section-label">📂 App Data Paths</span>
+      <span class="section-label">App Data Paths</span>
       {#if paths}
         <div class="path-box">
           <span class="path-title">Data root ({paths.data_dir_mode.replaceAll("_", " ")}):</span>
@@ -286,7 +286,7 @@
 
     <!-- Search & Evidence Sources -->
     <div class="setting-row section-divider mt-2">
-      <span class="section-label">🔍 Search &amp; Evidence Sources</span>
+      <span class="section-label">Search &amp; Evidence Sources</span>
 
       <div class="toggle-list">
         <label class="toggle-item">
@@ -323,7 +323,7 @@
               onkeydown={(e) => { if (e.key === "Enter") { e.preventDefault(); addDomain(); } }}
             />
             <button class="btn btn-secondary btn-add-domain" onclick={addDomain} disabled={!newDomain.trim()}>
-              ➕
+              Add
             </button>
           </div>
 
@@ -337,13 +337,13 @@
                     class="domain-chip-remove"
                     aria-label="Remove domain"
                   >
-                    ❌
+                    Remove
                   </button>
                 </span>
               {/each}
             </div>
           {:else}
-            <span class="help-text help-text--warn">⚠️ No domains added! Web searches will query the entire internet.</span>
+            <span class="help-text help-text--warn">No domains added! Web searches will query the entire internet.</span>
           {/if}
         </div>
       {/if}
@@ -351,13 +351,13 @@
 
     <!-- External MCP Connections -->
     <div class="setting-row section-divider mt-2">
-      <span class="section-label">🔌 External MCP Connections</span>
+      <span class="section-label">External MCP Connections</span>
 
       <div class="mcp-add-form">
         <input type="text" placeholder="Server Name" bind:value={newMcpName} class="mcp-input" />
         <input type="text" placeholder="SSE URL (e.g. http://localhost:3000/sse)" bind:value={newMcpUrl} class="mcp-input mt-1" />
         <button class="btn btn-secondary w-full mt-1" onclick={addMcpServer} disabled={!newMcpName.trim() || !newMcpUrl.trim()}>
-          ➕ Add Connection
+          Add Connection
         </button>
       </div>
 
@@ -369,14 +369,14 @@
                 <span class="mcp-name">{server.name}</span>
                 <span class="mcp-url font-mono">{server.url}</span>
               </div>
-              <button class="btn-remove" onclick={() => removeMcpServer(index)} aria-label="Remove connection">❌</button>
+              <button class="btn-remove" onclick={() => removeMcpServer(index)} aria-label="Remove connection">Remove</button>
             </div>
           {/each}
         </div>
       {/if}
 
       <div class="mcp-preview-alert mt-1">
-        💡 <strong>Preview Feature:</strong> Configured external MCP connections will allow the AI assistant to dynamically query third-party clinical services in a future release.
+        <strong>Preview Feature:</strong> Configured external MCP connections will allow the AI assistant to dynamically query third-party clinical services in a future release.
       </div>
     </div>
 

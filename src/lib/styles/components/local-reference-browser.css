@@ -135,7 +135,7 @@
 
   .text-muted {
     color: #64748b;
-    font-size: 0.85rem;
+    font-size: var(--ds-fs-small);
   }
 
   .bold {
@@ -151,7 +151,7 @@
     display: inline-block;
     padding: 2px 8px;
     border-radius: 12px;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     font-weight: 500;
     background: var(--control-hover-bg);
     color: white;
@@ -173,7 +173,7 @@
     display: inline-block;
     padding: 2px 8px;
     border-radius: 4px;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
     background: var(--control-hover-bg);
   }
@@ -194,7 +194,7 @@
     display: inline-block;
     padding: 2px 8px;
     border-radius: 4px;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
     background: rgba(148, 163, 184, 0.1);
     color: var(--text-secondary);
@@ -216,7 +216,7 @@
     display: inline-block;
     padding: 2px 8px;
     border-radius: 12px;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     background: var(--control-hover-bg);
   }
 
@@ -233,7 +233,7 @@
     border-radius: 4px;
     color: var(--status-info-text);
     text-decoration: none;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     transition: background-color 0.2s;
   }
 
@@ -246,7 +246,7 @@
     margin-top: 4px;
     color: var(--status-info-text);
     text-decoration: none;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
   }
 
   .pmid-link:hover {
@@ -258,7 +258,7 @@
     min-width: 200px;
     max-width: 350px;
     word-break: break-word;
-    font-size: 0.85rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 
@@ -266,7 +266,7 @@
     min-width: 250px;
     max-width: 400px;
     word-break: break-word;
-    font-size: 0.85rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 

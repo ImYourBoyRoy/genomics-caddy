@@ -310,7 +310,7 @@
   <div class="card-header-row">
     <h2 class="card-title">Vector DB Connection</h2>
     {#if !isEditing}
-      <button class="edit-settings-btn" onclick={startEditing} disabled={disabled} aria-label="Edit Connection Settings">⚙️ Edit Settings</button>
+      <button class="edit-settings-btn" onclick={startEditing} disabled={disabled} aria-label="Edit Connection Settings">Edit Settings</button>
     {/if}
   </div>
 

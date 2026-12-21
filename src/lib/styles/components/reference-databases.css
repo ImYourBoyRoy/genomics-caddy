@@ -163,10 +163,9 @@
 
 .refdb-sublabel {
   color: var(--text-muted);
-  font-size: var(--ds-fs-label);
+  font-size: var(--ds-fs-small);
   font-weight: var(--ds-fw-bold);
-  letter-spacing: var(--ds-tracking-label);
-  text-transform: uppercase;
+  letter-spacing: 0;
 }
 
 .refdb-updates {

@@ -35,7 +35,7 @@
       <h4>Search Error</h4>
       <p>{searchError}</p>
       {#if searchError.includes("Ollama")}
-        <p class="suggestion">💡 Ensure your remote Ollama instance is online and the model tag is correct in the Settings drawer.</p>
+        <p class="suggestion">Ensure your remote Ollama instance is online and the model tag is correct in the Settings drawer.</p>
       {/if}
     </div>
   {:else if results.length > 0}
@@ -56,13 +56,13 @@
             <div class="right-meta">
               <Tooltip label="Concept match" description="How closely this research text matches your question (vector similarity).">
                 <span class="match-badge vector">
-                  🤖 {(rec.score * 100).toFixed(0)}% concept match
+                  {(rec.score * 100).toFixed(0)}% concept match
                 </span>
               </Tooltip>
               {#if rec.significance_score > 0}
                 <Tooltip label="Research significance" description="Ranks results by available ClinVar and GWAS evidence.">
                   <span class="match-badge keyword">
-                    ⭐ Significance: {rec.significance_score.toFixed(2)}
+                    Significance: {rec.significance_score.toFixed(2)}
                   </span>
                 </Tooltip>
               {/if}
@@ -95,9 +95,9 @@
 
           {#if rec.rsid && onNavigateToVariant}
             <div class="variant-nav-row">
-              <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigateToVariant?.(rec.rsid, "report")}>📋 Report</button>
-              <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigateToVariant?.(rec.rsid, "map")}>🗺️ Map</button>
-              <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigateToVariant?.(rec.rsid, "browser")}>🔍 Browser</button>
+              <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigateToVariant?.(rec.rsid, "report")}>Report</button>
+              <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigateToVariant?.(rec.rsid, "map")}>Map</button>
+              <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigateToVariant?.(rec.rsid, "browser")}>Browser</button>
             </div>
           {/if}
         </div>
@@ -105,13 +105,11 @@
     </div>
   {:else if hasSearched}
     <div class="empty-results-state">
-      <div class="empty-icon">🔍</div>
       <h4>No matched records</h4>
       <p>No vectorized research findings matched your search query in the database.</p>
     </div>
   {:else}
     <div class="intro-state">
-      <div class="intro-logo">🧬</div>
       <h4>Qdrant Research Vector Index</h4>
       <p>Search deep vector embeddings from autonomous PubMed, GWAS, and ClinVar enrichment sweeps.</p>
     </div>

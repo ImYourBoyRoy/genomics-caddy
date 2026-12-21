@@ -164,10 +164,9 @@
 
 .agent-eyebrow {
   display: block;
-  font-size: var(--ds-fs-label);
+  font-size: var(--ds-fs-small);
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--accent-bright);
   margin-bottom: 4px;
 }

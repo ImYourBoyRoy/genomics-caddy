@@ -42,19 +42,19 @@
 <section class="mcp-instructions-section">
   <div class="tabs-header">
     <button class="tab-item" class:active={activeTab === "claude"} onclick={() => activeTab = "claude"}>
-      💬 Claude Desktop
+      Claude Desktop
     </button>
     <button class="tab-item" class:active={activeTab === "cursor"} onclick={() => activeTab = "cursor"}>
-      🛰️ Cursor
+      Cursor
     </button>
     <button class="tab-item" class:active={activeTab === "cline"} onclick={() => activeTab = "cline"}>
-      💻 Cline / Roo
+      Cline / Roo
     </button>
     <button class="tab-item" class:active={activeTab === "claude-code"} onclick={() => activeTab = "claude-code"}>
-      🐚 Claude Code
+      Claude Code
     </button>
     <button class="tab-item" class:active={activeTab === "raw"} onclick={() => activeTab = "raw"}>
-      ⚙️ Raw CLI
+      Raw CLI
     </button>
   </div>
 
@@ -64,7 +64,7 @@
         <h4>Claude Desktop Setup</h4>
         <p>Add the following server configuration to your global config file:</p>
         <div class="path-badge">
-          📄 Path: <code class="font-mono">%APPDATA%\Claude\claude_desktop_config.json</code>
+          Path: <code class="font-mono">%APPDATA%\Claude\claude_desktop_config.json</code>
         </div>
 
         <div class="code-container">
@@ -72,14 +72,14 @@
             class="copy-btn"
             onclick={() => copyText(claudeConfig, "claude")}
           >
-            {copyStatus === "claude" ? "✅ Copied!" : "📋 Copy Config"}
+            {copyStatus === "claude" ? "Copied!" : "Copy Config"}
           </button>
           <pre><code class="language-json">{claudeConfig}</code></pre>
         </div>
 
         {#if isDevMode}
           <div class="info-alert mt-3">
-            <strong>💡 Dev Note:</strong> This spawns the server via <code>npm run mcp</code> which launches inside your project workspace folder <code>{projectDir}</code>.
+            <strong>Dev Note:</strong> This spawns the server via <code>npm run mcp</code> which launches inside your project workspace folder <code>{projectDir}</code>.
           </div>
         {/if}
       </div>
@@ -112,7 +112,7 @@
                     class="copy-btn-inline"
                     onclick={() => copyText(cursorConfig.command, "cursor-cmd")}
                   >
-                    {copyStatus === "cursor-cmd" ? "✅" : "📋"}
+                    {copyStatus === "cursor-cmd" ? "Copied" : "Copy"}
                   </button>
                 </div>
               </td>
@@ -122,7 +122,7 @@
 
         {#if isDevMode}
           <div class="info-alert mt-3">
-            <strong>💡 Dev Note:</strong> For Cursor to locate <code>npm</code>, make sure Cursor is launched from a terminal environment that has Node.js in its <code>PATH</code>, or specify the absolute path to your global <code>npm.cmd</code>.
+            <strong>Dev Note:</strong> For Cursor to locate <code>npm</code>, make sure Cursor is launched from a terminal environment that has Node.js in its <code>PATH</code>, or specify the absolute path to your global <code>npm.cmd</code>.
           </div>
         {/if}
       </div>
@@ -131,7 +131,7 @@
         <h4>Cline / Roo Code Setup</h4>
         <p>Cline and Roo Code store their MCP settings inside VS Code's global storage directory:</p>
         <div class="path-badge">
-          📄 Path: <code class="font-mono">%APPDATA%\Code\User\globalStorage\saoudrizwan.claude-dev\settings\cline_mcp_settings.json</code>
+          Path: <code class="font-mono">%APPDATA%\Code\User\globalStorage\saoudrizwan.claude-dev\settings\cline_mcp_settings.json</code>
         </div>
 
         <div class="code-container">
@@ -139,7 +139,7 @@
             class="copy-btn"
             onclick={() => copyText(clineConfig, "cline")}
           >
-            {copyStatus === "cline" ? "✅ Copied!" : "📋 Copy Config"}
+            {copyStatus === "cline" ? "Copied!" : "Copy Config"}
           </button>
           <pre><code class="language-json">{clineConfig}</code></pre>
         </div>
@@ -154,7 +154,7 @@
             class="copy-btn"
             onclick={() => copyText(claudeCodeCommand, "claudecode")}
           >
-            {copyStatus === "claudecode" ? "✅ Copied!" : "📋 Copy Command"}
+            {copyStatus === "claudecode" ? "Copied!" : "Copy Command"}
           </button>
           <pre><code class="language-bash">{claudeCodeCommand}</code></pre>
         </div>
@@ -170,7 +170,7 @@
             class="copy-btn"
             onclick={() => copyText(rawCommand, "raw")}
           >
-            {copyStatus === "raw" ? "✅ Copied!" : "📋 Copy Command"}
+            {copyStatus === "raw" ? "Copied!" : "Copy Command"}
           </button>
           <pre><code class="language-bash">{rawCommand}</code></pre>
         </div>

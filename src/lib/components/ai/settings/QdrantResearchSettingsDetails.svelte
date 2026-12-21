@@ -117,10 +117,10 @@
 </script>
 
 <details class="settings-details-group">
-  <summary class="settings-details-summary">🔬 Research &amp; Vector DB</summary>
+  <summary class="settings-details-summary">Research &amp; Vector DB</summary>
   <div class="settings-details-content">
     <div class="setting-row">
-      <span class="section-label">🗄️ Qdrant Vector Database</span>
+      <span class="section-label">Qdrant Vector Database</span>
       <span class="help-text">Self-hosted Qdrant for autonomous marker research.</span>
 
       <div class="mt-1">
@@ -164,14 +164,14 @@
         <label class="help-text" for="qdrant-model">Embedding Model</label>
         <select id="qdrant-model" bind:value={qdrantEmbedModel} onchange={saveQdrantSettings} class="mcp-input">
           {#each availableEmbedModels as model}
-            <option value={model}>{model} {isEmbedModel(model) ? "✨ (embed)" : ""}</option>
+            <option value={model}>{model} {isEmbedModel(model) ? "(embed)" : ""}</option>
           {/each}
         </select>
       </div>
 
       <div class="qdrant-test-row mt-2">
         <button class="btn btn-secondary w-full" onclick={handleTestQdrant} disabled={qdrantTestStatus === "testing" || !qdrantUrl.trim()}>
-          {qdrantTestStatus === "testing" ? "⏳ Testing..." : "🔌 Test Connection"}
+          {qdrantTestStatus === "testing" ? "Testing..." : "Test Connection"}
         </button>
         {#if qdrantTestStatus === "ok"}
           <div class="status-msg success">{qdrantTestMessage}</div>
@@ -182,7 +182,7 @@
     </div>
 
     <div class="setting-row section-divider mt-2">
-      <span class="section-label">🧬 NCBI API Credentials</span>
+      <span class="section-label">NCBI API Credentials</span>
       <span class="help-text">
         Speeds up PubMed searches 3x. Get a key at the
         <a href="https://www.ncbi.nlm.nih.gov/account/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">NCBI Account Portal</a>.
@@ -203,7 +203,7 @@
     <GnomadSetupPanel compact />
 
     <div class="setting-row section-divider mt-2">
-      <span class="section-label">📊 GWAS Significance Mode</span>
+      <span class="section-label">GWAS Significance Mode</span>
       <span class="help-text">Choose whether the research loop filters strictly or includes suggestive findings.</span>
       <div class="toggle-list mt-1">
         <label class="toggle-item">

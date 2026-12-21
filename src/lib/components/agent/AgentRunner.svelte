@@ -12,10 +12,10 @@
 
   function getStepIcon(status: AgentStep["status"]): string {
     switch (status) {
-      case "success": return "🟢";
-      case "error": return "🔴";
-      case "running": return "🔄";
-      default: return "⚪";
+      case "success": return "Done";
+      case "error": return "Problem";
+      case "running": return "Running";
+      default: return "Waiting";
     }
   }
 </script>
@@ -140,7 +140,7 @@
   .dot.yellow { background: #eab308; }
   .dot.green { background: #22c55e; }
   .terminal-title {
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     margin-left: 8px;
   }
@@ -154,7 +154,7 @@
     gap: 12px;
   }
   .terminal-line {
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     line-height: 1.4;
   }
@@ -174,7 +174,7 @@
   }
   .terminal-message {
     padding-left: 24px;
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     color: #67e8f9;
     margin-top: 4px;
     opacity: 0.85;

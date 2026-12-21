@@ -28,7 +28,7 @@
 
 <section class="mcp-tools-section">
   <div class="tools-header-area">
-    <h4>📋 Active Tool Catalog</h4>
+    <h4>Active Tool Catalog</h4>
     <span class="tools-count font-mono">{mcpTools.length} Tools Available</span>
   </div>
 

@@ -428,7 +428,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   {#if presentationMode !== 'simple' && plan.safetyNotes.length > 0}
     <details class="actionability-safety">
-      <summary>🧭 How to use suggestions</summary>
+      <summary>How to use suggestions</summary>
       <ul>
         {#each plan.safetyNotes as note (note)}
           <li>{note}</li>
@@ -604,7 +604,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     <section class="summary-card card allergy-card" class:collapsed={collapsed.allergy} aria-labelledby="allergy-map-title">
       <h3 class="card-header-heading">
         <button type="button" class="card-header" onclick={() => toggle('allergy')} aria-expanded={!collapsed.allergy} aria-controls="allergy-map-body">
-          <span class="card-header-title">🧬 Allergy &amp; sensitivity map</span>
+          <span class="card-header-title">Allergy &amp; sensitivity map</span>
           <span class="chevron">{collapsed.allergy ? '▶' : '▼'}</span>
         </button>
       </h3>
@@ -719,7 +719,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
         <div class="summary-card card" class:collapsed={collapsed.diet}>
           <h3 class="card-header-heading">
             <button type="button" class="card-header" onclick={() => toggle('diet')} aria-expanded={!collapsed.diet} aria-controls="dietary-alignment-body">
-              <span class="card-header-title">🥗 Food ideas</span>
+              <span class="card-header-title">Food ideas</span>
               <span class="chevron">{collapsed.diet ? '▶' : '▼'}</span>
             </button>
           </h3>
@@ -730,7 +730,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
               <p class="section-hint">Food choices linked to the pathways found in this profile.</p>
               {#if plan.foodSafety.explicitExclusions.length > 0 || plan.foodSafety.confirmedAllergies.length > 0 || plan.foodSafety.suspectedAllergies.length > 0}
                 <div class="dietary-profile-safety" role="note">
-                  <strong>🛡️ Explicit food context</strong>
+                  <strong>Explicit food context</strong>
                   <p>These entries came from the profile, not the DNA. They take priority over genetic optimization.</p>
                   {#if plan.foodSafety.explicitExclusions.length > 0}
                     <div class="dietary-profile-list">
@@ -805,7 +805,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
         <div class="summary-card card" class:collapsed={collapsed.supplements}>
           <h3 class="card-header-heading">
             <button type="button" class="card-header" onclick={() => toggle('supplements')} aria-expanded={!collapsed.supplements} aria-controls="supplements-body">
-              <span class="card-header-title">💊 Supplement ideas</span>
+              <span class="card-header-title">Supplement ideas</span>
               <span class="chevron">{collapsed.supplements ? '▶' : '▼'}</span>
             </button>
           </h3>
@@ -864,7 +864,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
       <div class="summary-card card" class:collapsed={collapsed.activity}>
         <h3 class="card-header-heading">
           <button type="button" class="card-header" onclick={() => toggle('activity')} aria-expanded={!collapsed.activity} aria-controls="activity-body">
-            <span class="card-header-title">🏃 Training &amp; Recovery</span>
+            <span class="card-header-title">Training &amp; Recovery</span>
             <span class="chevron">{collapsed.activity ? '▶' : '▼'}</span>
           </button>
         </h3>
@@ -967,7 +967,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
       <div class="summary-card card" class:collapsed={collapsed.medication}>
         <h3 class="card-header-heading">
           <button type="button" class="card-header" onclick={() => toggle('medication')} aria-expanded={!collapsed.medication} aria-controls="medication-body">
-            <span class="card-header-title">💊 Medication pathways</span>
+            <span class="card-header-title">Medication pathways</span>
             <span class="chevron">{collapsed.medication ? '▶' : '▼'}</span>
           </button>
         </h3>
@@ -1009,7 +1009,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
       <div id="lab-followups-card" class="summary-card card card-lab-followups" class:collapsed={collapsed.labTests}>
         <h3 class="card-header-heading">
           <button type="button" class="card-header" onclick={() => toggle('labTests')} aria-expanded={!collapsed.labTests} aria-controls="lab-followups-body">
-            <span class="card-header-title">🔬 Lab &amp; screening follow-ups ({plan.labTests.length})</span>
+            <span class="card-header-title">Lab &amp; screening follow-ups ({plan.labTests.length})</span>
             <span class="chevron">{collapsed.labTests ? '▶' : '▼'}</span>
           </button>
         </h3>

@@ -16,7 +16,7 @@
 </script>
 
 <details class="settings-details-group">
-  <summary class="settings-details-summary">✍️ Custom System Prompt</summary>
+  <summary class="settings-details-summary">Custom System Prompt</summary>
   <div class="settings-details-content">
     <label for="system-instructions-editor">Custom Instructions Template</label>
     <textarea 
@@ -26,7 +26,7 @@
       class="instructions-textarea"
     ></textarea>
     <button class="btn btn-secondary w-full mt-1" onclick={resetInstructions}>
-      🔄 Restore Default Prompt
+      Restore Default Prompt
     </button>
   </div>
 </details>
@@ -38,7 +38,7 @@
     color: var(--accent-bright);
     padding: 8px;
     border-radius: 6px;
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-small);
     min-height: 120px;
     resize: vertical;
     font-family: monospace;

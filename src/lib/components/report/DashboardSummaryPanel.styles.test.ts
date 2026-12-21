@@ -161,7 +161,7 @@ describe('DashboardSummaryPanel semantic styling', () => {
 
   it('keeps collapsible guidance titles as real headings outside button descendants', () => {
     expect(source).toContain('<h3 class="card-header-heading">');
-    expect(source).toContain('<span class="card-header-title">🥗 Food ideas</span>');
+    expect(source).toContain('<span class="card-header-title">Food ideas</span>');
     expect(source).not.toContain('class="card-header-title" role="heading" aria-level="3"');
     expect(styleBlock).toContain('.card-header-heading {');
   });

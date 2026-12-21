@@ -97,8 +97,8 @@
     background: rgba(0, 0, 0, 0.12);
   }
   .cluster-card h5 { margin: 0 0 6px; }
-  .cluster-meta { font-size: 0.82rem; opacity: 0.85; margin-bottom: 8px; }
-  .cluster-card p { margin: 4px 0; font-size: 0.85rem; }
+  .cluster-meta { font-size: var(--ds-fs-small); opacity: 0.85; margin-bottom: 8px; }
+  .cluster-card p { margin: 4px 0; font-size: var(--ds-fs-small); }
   .error { color: #f08080; }
-  .muted, .export-msg { font-size: 0.82rem; opacity: 0.8; }
+  .muted, .export-msg { font-size: var(--ds-fs-small); opacity: 0.8; }
 </style>

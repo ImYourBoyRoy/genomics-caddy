@@ -267,7 +267,7 @@
         aria-label="Toggle history sidebar"
         style="margin-right: 8px;"
       >
-        📂
+        History
       </button>
       <h3>Local Evidence Library</h3>
     </div>
@@ -298,7 +298,7 @@
         onclick={() => (showSettingsDrawer = !showSettingsDrawer)}
         class:drawer-open={showSettingsDrawer}
       >
-        ⚙️ Settings
+        Settings
       </button>
     </div>
   </div>
@@ -418,13 +418,11 @@
             </div>
           {:else if hasSearched}
             <div class="empty-results-state">
-              <div class="empty-icon">🔍</div>
               <h4>No matched records</h4>
               <p>No structured evidence hits matched your search query in the database.</p>
             </div>
           {:else}
             <div class="intro-state">
-              <div class="intro-logo">🔬</div>
               <h4>Evidence Workbench</h4>
               <p>Hybrid Qdrant search with SQLite association facts and inspectable provenance cards.</p>
             </div>

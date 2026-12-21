@@ -24,7 +24,7 @@ Operational Notes: Adheres to Svelte 5 runes and strictly stays under the 500-li
 </script>
 
 <div class="setup-quick-launch card">
-  <h3>🧬 Quick Launch Report Findings</h3>
+  <h3>Quick Launch Report Findings</h3>
   <p class="card-hint">
     Click any active marker found in your Trait Report to launch a complete agentic research investigation.
   </p>
@@ -57,7 +57,7 @@ Operational Notes: Adheres to Svelte 5 runes and strictly stays under the 500-li
     flex-direction: column;
   }
   .empty-quick-list {
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     text-align: center;
     padding: 40px;
@@ -93,23 +93,23 @@ Operational Notes: Adheres to Svelte 5 runes and strictly stays under the 500-li
     align-items: center;
   }
   .shortcut-header .rsid {
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-primary);
     font-weight: 600;
   }
   .shortcut-header .gene {
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     color: var(--accent);
   }
   .shortcut-body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
   .severity-tag {
-    font-size: 0.6rem;
+    font-size: var(--ds-fs-small);
     padding: 1px 4px;
     border-radius: 3px;
     font-weight: 500;

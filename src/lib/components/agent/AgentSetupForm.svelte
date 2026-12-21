@@ -84,7 +84,7 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
 </script>
 
 <div class="setup-config card">
-  <h3>🕵️ Configure Genomics Research Agent</h3>
+  <h3>Configure Genomics Research Agent</h3>
   <p class="card-hint">
     Research single targets dynamically, or run an autonomous scan on the user's raw DNA sequence for co-occurring risk mapping.
   </p>
@@ -95,7 +95,6 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
       <div class="selected-sample-panel">
         <div class="sample-meta-row">
           <div class="sample-title">
-            <span class="sample-icon">🧬</span>
             <div>
               <div class="sample-name">{selectedSample.name}</div>
               <div class="sample-date">Imported: {selectedSample.imported_at}</div>
@@ -139,7 +138,7 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
       </div>
     {:else}
       <div class="no-sample-warning">
-        ⚠️ No genomic profile selected. Please select a profile from the dashboard first.
+        No genomic profile selected. Please select a profile from the dashboard first.
       </div>
     {/if}
 
@@ -147,7 +146,7 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
     <div class="input-row">
       <label for="query-type-selector">Query Target Type</label>
       <select id="query-type-selector" bind:value={queryType}>
-        <option value="autonomous">🚀 Autonomous Discovery Scan (Local Genome Scan)</option>
+        <option value="autonomous">Autonomous Discovery Scan (Local Genome Scan)</option>
         <option value="rsid">rsID (Single Variant)</option>
         <option value="gene">Gene Symbol (e.g., MTHFR)</option>
         <option value="topic">Health Topic (RAG Semantic Search)</option>
@@ -201,8 +200,8 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
         bind:value={ncbiApiKey}
         placeholder="e.g. 32-character key"
       />
-      <p style="font-size: 0.65rem; color: var(--text-secondary); margin: 0; line-height: 1.35;">
-        🔑 Speeds up queries to NCBI E-utilities.
+      <p style="font-size: var(--ds-fs-small); color: var(--text-secondary); margin: 0; line-height: 1.35;">
+        Speeds up queries to NCBI E-utilities.
       </p>
     </div>
 
@@ -211,7 +210,7 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
       type="submit"
       disabled={isScanning || isScanningDb || (queryType !== "autonomous" && !queryText.trim())}
     >
-      🕵️ Start Agentic Research
+      Start Agentic Research
     </button>
   </form>
 </div>
@@ -232,7 +231,7 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
     gap: 6px;
   }
   .input-row label {
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     font-weight: 500;
   }
@@ -252,7 +251,7 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
   }
   .w-full { width: 100%; }
   .scanning-text {
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     color: var(--accent);
     margin-top: 4px;
   }
@@ -281,25 +280,21 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
     gap: 10px;
     flex-grow: 1;
   }
-  .sample-icon {
-    font-size: 1.35rem;
-  }
   .sample-name {
     font-weight: 600;
     font-size: 0.9rem;
     color: var(--text-primary);
   }
   .sample-date {
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
   .qc-badge {
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
     padding: 2px 8px;
     border-radius: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0;
   }
   .qc-badge.pass {
     background: rgba(16, 185, 129, 0.1);
@@ -336,13 +331,12 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
     align-items: center;
   }
   .metric-label {
-    font-size: 0.6rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: 0;
   }
   .metric-value {
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
     color: var(--text-primary);
     font-family: monospace;
@@ -354,7 +348,7 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
     border: 1px solid rgba(245, 158, 11, 0.15);
     border-radius: 8px;
     padding: 10px;
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     text-align: center;
     margin-bottom: 4px;
   }

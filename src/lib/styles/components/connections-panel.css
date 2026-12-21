@@ -23,10 +23,9 @@
 
 .connections-kicker {
   margin: 0 0 0.25rem;
-  font-size: var(--ds-fs-label);
+  font-size: var(--ds-fs-small);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--accent);
 }
 
@@ -49,7 +48,7 @@
 .connections-lead code,
 .field-hint code,
 .connections-banner code {
-  font-size: 0.85em;
+  font-size: 1em;
   padding: 0.05rem 0.3rem;
   border-radius: 4px;
   background: var(--surface-subtle);
@@ -96,10 +95,9 @@
 }
 
 .connections-card label {
-  font-size: var(--ds-fs-label);
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
 }
 
 .connections-card input,
@@ -275,9 +273,8 @@
   top: 0;
   background: var(--surface-raised);
   color: var(--text-secondary);
-  font-size: var(--ds-fs-label);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: var(--ds-fs-small);
+  letter-spacing: 0;
 }
 
 .model-actions {
@@ -353,10 +350,9 @@
 }
 
 .cap-chip {
-  font-size: var(--ds-fs-label);
+  font-size: var(--ds-fs-small);
   font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   padding: 0.2rem 0.5rem;
   border-radius: 4px;
   border: 1px solid var(--border-strong);
@@ -397,10 +393,9 @@
 }
 
 .suggest-label {
-  font-size: var(--ds-fs-label);
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   margin-left: 0.25rem;
 }
 

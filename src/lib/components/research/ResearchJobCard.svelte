@@ -21,7 +21,6 @@
 <div class="research-job-card" class:clickable={!!onclick} onclick={onclick}>
   <div class="card-content">
     {#if !job || job.status === 'idle'}
-      <span class="status-icon">🔬</span>
       <span class="status-text">Research: Not Started</span>
     {:else if job.status === 'running'}
       <span class="pulse-dot"></span>
@@ -30,15 +29,12 @@
       </span>
       <span class="progress-stats">{job.enriched_count}/{job.total_markers} ({percentage}%)</span>
     {:else if job.status === 'paused'}
-      <span class="status-icon">⏸</span>
       <span class="status-text">Paused</span>
       <span class="progress-stats">{job.enriched_count}/{job.total_markers} ({percentage}%)</span>
     {:else if job.status === 'complete'}
-      <span class="status-icon text-success">✅</span>
       <span class="status-text font-semibold">Research Complete</span>
       <span class="progress-stats text-success">{job.enriched_count} SNPs</span>
     {:else if job.status === 'error'}
-      <span class="status-icon text-danger">⚠️</span>
       <span class="status-text text-danger font-semibold">Research Error</span>
       <span class="progress-stats text-danger">{percentage}%</span>
     {/if}
@@ -53,7 +49,7 @@
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 20px;
     padding: 6px 14px;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-primary);
     transition: all 0.2s ease;
     user-select: none;
@@ -75,12 +71,6 @@
     gap: 8px;
   }
 
-  .status-icon {
-    font-size: 0.8rem;
-    display: flex;
-    align-items: center;
-  }
-
   .status-text {
     color: var(--text-secondary);
     white-space: nowrap;
@@ -93,7 +83,7 @@
 
   .progress-stats {
     font-family: monospace;
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     color: var(--accent);
     font-weight: 600;
     background: rgba(139, 92, 246, 0.15);

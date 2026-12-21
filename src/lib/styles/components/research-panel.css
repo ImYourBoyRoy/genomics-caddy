@@ -114,8 +114,7 @@
   font-weight: 700;
   color: var(--text-primary);
   margin: 0;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
 }
 
 .live-findings-header p {
@@ -127,9 +126,8 @@
 .live-pill {
   border-radius: 999px;
   padding: 4px 8px;
-  font-size: var(--ds-fs-label);
+  font-size: var(--ds-fs-small);
   font-weight: 700;
-  text-transform: uppercase;
   color: var(--status-success-text);
   background: var(--status-success-bg);
   border: 1px solid var(--status-success-border);

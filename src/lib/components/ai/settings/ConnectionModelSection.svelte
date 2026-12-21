@@ -114,7 +114,7 @@
 </script>
 
 <details class="settings-details-group" open>
-  <summary class="settings-details-summary">🔌 Connection &amp; Model</summary>
+  <summary class="settings-details-summary">Connection &amp; Model</summary>
   <div class="settings-details-content">
     <div class="provider-switch" role="radiogroup" aria-label="AI provider">
       <button type="button" role="radio" aria-checked={chatProvider === "ollama"} onclick={() => onChatProviderChange?.("ollama")}>
@@ -128,7 +128,7 @@
     {#if chatProvider === "chatgpt"}
       <ChatGptConnectionCard onConnected={scanModels} onDisconnected={() => onChatProviderChange?.("ollama")} />
     {:else}
-    <p style="font-size: 0.72rem; color: var(--text-secondary); margin: 0 0 8px; line-height: 1.4;">
+    <p style="font-size: var(--ds-fs-small); color: var(--text-secondary); margin: 0 0 8px; line-height: 1.4;">
       Prefer <strong>Advanced → Connections</strong> for full Ollama/Qdrant setup, host posture, and GPU vs CPU model ranking.
     </p>
     <div class="input-row">
@@ -139,9 +139,9 @@
       <label for="ollama-token">Auth Token / Bearer (Optional)</label>
       <input id="ollama-token" type="password" bind:value={ollamaToken} placeholder="Bearer ..." />
     </div>
-    <p class="raw-data-disclosure" role="note">🔒 {ollamaRawDataDisclosure(ollamaUrl)} {#if ollamaUrl.trim()}<span>Endpoint: <code>{ollamaUrl.trim()}</code></span>{/if}</p>
+    <p class="raw-data-disclosure" role="note">{ollamaRawDataDisclosure(ollamaUrl)} {#if ollamaUrl.trim()}<span>Endpoint: <code>{ollamaUrl.trim()}</code></span>{/if}</p>
     <button class="btn btn-secondary w-full" onclick={scanModels} disabled={isScanning || !ollamaUrl.trim()}>
-      {isScanning ? "Scanning..." : "🔌 Connect & Poll Models"}
+      {isScanning ? "Scanning..." : "Connect & Poll Models"}
     </button>
     {/if}
 
@@ -171,7 +171,7 @@
             <option value={m}>
               {m}
               {hintFor(m) ? ` · ${hintFor(m)}` : ""}
-              {isReasoningModel(m) ? " 🧠" : ""}{isModelVisionCapable(m, null) ? " 👁️" : ""}
+              {isReasoningModel(m) ? " (reasoning)" : ""}{isModelVisionCapable(m, null) ? " (vision)" : ""}
             </option>
           {/each}
         </select>
@@ -179,13 +179,13 @@
         {#if modelDetails}
           <div class="model-capabilities-row mt-1">
             {#if isVisionCapable}
-              <span class="capability-badge vision-badge">👁️ Multimodal (Vision)</span>
+              <span class="capability-badge vision-badge">Multimodal (Vision)</span>
             {:else}
-              <span class="capability-badge text-badge">✍️ Text-Only</span>
+              <span class="capability-badge text-badge">Text-Only</span>
             {/if}
-            <span class="capability-badge context-badge">📏 {contextWindow.toLocaleString()} context</span>
+            <span class="capability-badge context-badge">{contextWindow.toLocaleString()} context</span>
             {#if isReasoningModel(selectedModel)}
-              <span class="capability-badge reasoning-badge">🧠 Reasoning</span>
+              <span class="capability-badge reasoning-badge">Reasoning</span>
             {/if}
             {#if hintFor(selectedModel)}
               <span class="capability-badge context-badge">{hintFor(selectedModel)}</span>
@@ -195,7 +195,7 @@
       </div>
 
       <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255, 255, 255, 0.08); display: flex; flex-direction: column; gap: 8px;">
-        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.78rem;">
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: var(--ds-fs-small);">
           <input type="checkbox" bind:checked={twoModelReview} style="cursor: pointer;" />
           <span class="highlight-text font-bold" style="color: var(--text-primary);">Two-Model Safety Review</span>
         </label>
@@ -205,10 +205,10 @@
             <label for="review-model-selector">Secondary Review Model</label>
             <select id="review-model-selector" bind:value={reviewModel} class="w-full">
               {#each models as m}
-                <option value={m}>{m} {hintFor(m) ? `· ${hintFor(m)}` : ""} {isReasoningModel(m) ? "🧠" : ""}{isModelVisionCapable(m, null) ? " 👁️" : ""}</option>
+                <option value={m}>{m} {hintFor(m) ? `· ${hintFor(m)}` : ""} {isReasoningModel(m) ? " (reasoning)" : ""}{isModelVisionCapable(m, null) ? " (vision)" : ""}</option>
               {/each}
             </select>
-            <p style="font-size: 0.68rem; color: var(--text-secondary); line-height: 1.3; margin: 0;">
+            <p style="font-size: var(--ds-fs-small); color: var(--text-secondary); line-height: 1.3; margin: 0;">
               Prefer two models with on_gpu / likely_gpu / fits_unified hints.
             </p>
           </div>
@@ -220,7 +220,7 @@
         <div class="telemetry-header">
           <span class="telemetry-title">VRAM &amp; Active Models Telemetry</span>
           <button class="btn-refresh" onclick={refreshActiveModels} disabled={isPollingActive} type="button" aria-label="Refresh active models">
-            {isPollingActive ? "..." : "🔄"}
+            {isPollingActive ? "..." : "Refresh"}
           </button>
         </div>
         
@@ -233,7 +233,7 @@
           </div>
         {:else}
           <div class="telemetry-stats">
-            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; color: var(--text-secondary);">
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: var(--ds-fs-small); color: var(--text-secondary);">
               <span class="vram-total font-mono font-bold" style="color: var(--accent);">{totalVramGb} GB in use</span>
               <span class="vram-capacity font-mono">/ {capacityLabel}</span>
             </div>
@@ -277,7 +277,7 @@
   .raw-data-disclosure {
     margin: 0.45rem 0 0.65rem;
     color: var(--text-secondary);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.45;
   }
 
@@ -289,7 +289,7 @@
 
   .raw-data-disclosure code {
     color: var(--text-primary);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
   }
 
   .input-row {
@@ -299,7 +299,7 @@
   }
 
   .input-row label {
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
 
@@ -309,7 +309,7 @@
     color: var(--text-primary);
     padding: 8px 12px;
     border-radius: 6px;
-    font-size: 0.85rem;
+    font-size: var(--ds-fs-small);
   }
 
   .input-row input:focus, .input-row select:focus {
@@ -319,7 +319,7 @@
 
   .error-msg {
     color: var(--danger);
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.3;
     padding: 6px;
     background: rgba(239, 68, 68, 0.1);
@@ -335,7 +335,7 @@
     margin-top: 4px;
   }
   .capability-badge {
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     padding: 2px 6px;
     border-radius: 4px;
     font-weight: 500;
@@ -376,7 +376,7 @@
     align-items: center;
   }
   .telemetry-title {
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
     color: var(--text-secondary);
   }
@@ -385,7 +385,7 @@
     border: none;
     color: var(--text-secondary);
     cursor: pointer;
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     padding: 0 4px;
     transition: opacity 0.2s;
   }
@@ -393,11 +393,11 @@
     opacity: 0.8;
   }
   .telemetry-error {
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     color: var(--danger);
   }
   .telemetry-empty {
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     display: flex;
     align-items: center;
@@ -440,7 +440,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     background: rgba(0, 0, 0, 0.15);
     padding: 4px 8px;
     border-radius: 4px;
@@ -468,7 +468,7 @@
     overflow: hidden;
   }
   .guidance-summary {
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
     color: #60a5fa;
     cursor: pointer;
@@ -500,7 +500,7 @@
     border-top: 1px solid rgba(59, 130, 246, 0.1);
   }
   .guidance-text {
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     line-height: 1.35;
     margin: 0;

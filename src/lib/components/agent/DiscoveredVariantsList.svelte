@@ -72,7 +72,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
       class:active={activeChecklistTab === "clinical"}
       onclick={() => activeChecklistTab = "clinical"}
     >
-      🔴 Active Clinical
+      Active Clinical
     </button>
     <button
       type="button"
@@ -80,7 +80,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
       class:active={activeChecklistTab === "research"}
       onclick={() => activeChecklistTab = "research"}
     >
-      🟡 Active Research
+      Active Research
     </button>
     <button
       type="button"
@@ -88,7 +88,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
       class:active={activeChecklistTab === "modifiers"}
       onclick={() => activeChecklistTab = "modifiers"}
     >
-      🔵 Modifiers
+      Modifiers
     </button>
     <button
       type="button"
@@ -96,7 +96,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
       class:active={activeChecklistTab === "blocked"}
       onclick={() => activeChecklistTab = "blocked"}
     >
-      ⚠️ Blocked
+      Blocked
     </button>
     <button
       type="button"
@@ -111,7 +111,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
   <div class="discovered-list-container">
     {#if !selectedSample}
       <div class="no-variants-message font-mono">
-        ⚠️ Select a genome profile from the dashboard first.
+        Select a genome profile from the dashboard first.
       </div>
     {:else if isScanningDb && discoveredVariants.length === 0}
       <div class="no-variants-message active-progress">
@@ -119,7 +119,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
       </div>
     {:else if filteredVariants.length === 0}
       <div class="no-variants-message font-mono">
-        ℹ️ No variants found under this category tab.
+        ℹ No variants found under this category tab.
       </div>
     {:else}
       <div class="discovered-list">
@@ -165,14 +165,14 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
     align-items: center;
   }
   .label-header {
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     font-weight: 500;
   }
   .bulk-actions {
     display: flex;
     gap: 6px;
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     align-items: center;
   }
   .text-btn {
@@ -203,7 +203,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
     border: 1px solid transparent;
     border-radius: 4px;
     padding: 4px 8px;
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     cursor: pointer;
     white-space: nowrap;
@@ -229,7 +229,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
   }
   .no-variants-message {
     padding: 24px;
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     text-align: center;
   }
@@ -268,7 +268,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
   }
   .variant-rs {
     color: var(--text-primary);
@@ -281,18 +281,18 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
     color: var(--text-secondary);
   }
   .variant-impact {
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
   .variant-impact.risk-text {
     color: #f87171;
   }
   .variant-desc {
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
   .variant-notes {
-    font-size: 0.55rem;
+    font-size: var(--ds-fs-small);
     color: var(--accent);
     opacity: 0.8;
   }

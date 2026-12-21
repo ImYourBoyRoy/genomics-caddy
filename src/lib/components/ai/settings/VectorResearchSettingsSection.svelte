@@ -29,7 +29,7 @@
 </script>
 
 <details class="settings-details-group" open>
-  <summary class="settings-details-summary">🔬 Vector Research (Consultation RAG)</summary>
+  <summary class="settings-details-summary">Vector Research (Consultation RAG)</summary>
   <div class="settings-details-content">
     <p class="card-hint">
       Uses hybrid workbench search (filtered + reranked) on each message and injects enriched hits into the AI context.
@@ -149,7 +149,7 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 8px;
-    font-size: 0.85rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
   }
   .diag-list {
@@ -159,7 +159,7 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
   }
   .diag-list li {
     display: flex;
@@ -177,12 +177,12 @@
   }
   .diag-error {
     margin: 8px 0 0;
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     color: #f87171;
   }
   .diag-warn {
     margin: 8px 0 0;
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     color: #fbbf24;
   }
 </style>

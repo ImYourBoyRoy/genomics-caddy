@@ -411,12 +411,12 @@
   .summary,
   .meta,
   .message {
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     margin: 0 0 6px;
   }
   .status-pill {
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
     padding: 4px 8px;
     border-radius: 999px;
@@ -438,7 +438,7 @@
     display: flex;
     gap: 8px;
     align-items: center;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
   }
   .release-toggle {
     margin-top: 2px;
@@ -447,7 +447,7 @@
   .release-note {
     margin: -2px 0 2px 24px;
     color: var(--text-secondary);
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.35;
   }
   .grid-2 {
@@ -459,7 +459,7 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
   select {
@@ -468,7 +468,7 @@
     color: var(--text-primary);
     border-radius: 4px;
     padding: 6px;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
   }
   .actions {
     display: flex;
@@ -478,7 +478,7 @@
   .missing-list {
     margin: 8px 0 0;
     padding-left: 18px;
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     max-height: 120px;
     overflow: auto;

@@ -654,7 +654,6 @@
 {#if reportError}
   <div class="error-card card no-print">
     <div class="error-header">
-      <span class="error-icon">⚠️</span>
       <h4>Report Generation Failed</h4>
     </div>
     <p class="error-details">{reportError}</p>
@@ -786,7 +785,7 @@
         aria-pressed={presentationMode === 'simple'}
         onclick={() => setPresentationMode('simple')}
       >
-        🌱 Simple
+        Simple
       </button>
       <button
         type="button"
@@ -795,7 +794,7 @@
         aria-pressed={presentationMode === 'clinical'}
         onclick={() => setPresentationMode('clinical')}
       >
-        🏥 Clinical
+        Clinical
       </button>
       <button
         type="button"
@@ -804,7 +803,7 @@
         aria-pressed={presentationMode === 'compare'}
         onclick={() => setPresentationMode('compare')}
       >
-        👥 Compare
+        Compare
       </button>
       <button
         type="button"

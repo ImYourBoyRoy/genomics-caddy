@@ -16,7 +16,6 @@
     <div class="sources-list">
       {#each sources as src}
         <div class="source-item">
-          <span class="source-icon">📄</span>
           <Tooltip label="Loaded source" description={src} triggerClass="source-tooltip-trigger">
             <span class="source-name">{src}</span>
           </Tooltip>
@@ -41,14 +40,14 @@
   }
 
   .sidebar-widget h4 {
-    font-size: 0.85rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
     margin: 0 0 8px 0;
     color: var(--text-primary);
   }
 
   .widget-desc {
-    font-size: 0.74rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     margin: 0 0 12px 0;
     line-height: 1.4;
@@ -70,12 +69,7 @@
     border: 1px solid rgba(255, 255, 255, 0.03);
     padding: 8px 10px;
     border-radius: 6px;
-    font-size: 0.74rem;
-  }
-
-  .source-item .source-icon {
-    font-size: 0.8rem;
-    opacity: 0.7;
+    font-size: var(--ds-fs-small);
   }
 
   .source-item .source-name {

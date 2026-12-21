@@ -681,13 +681,13 @@
     flex-wrap: wrap;
   }
   .offline-help {
-    font-size: 0.85rem;
+    font-size: var(--ds-fs-small);
     opacity: 0.85;
     margin: 0.5rem 0 0.75rem;
     line-height: 1.4;
   }
   .update-badge {
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     padding: 0.2rem 0.5rem;
     border-radius: 4px;
     background: var(--status-success-bg);
@@ -720,7 +720,7 @@
     border-radius: 8px;
     background: var(--status-danger-bg);
     color: var(--status-danger-text);
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
   }
   .offline-status-attention {
     border-color: var(--status-warning-border);
@@ -744,10 +744,10 @@
   .offline-update-ul small {
     display: block;
     opacity: 0.75;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
   }
   .primary-tag {
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     font-style: normal;
     margin-left: 0.35rem;
     opacity: 0.7;
@@ -786,7 +786,7 @@
     list-style: none;
     margin: 0;
     padding: 0;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
   }
   .asset-list li {
     display: flex;
@@ -804,7 +804,7 @@
   }
   .asset-meta {
     opacity: 0.75;
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
   }
   .asset-main {
     display: grid;
@@ -816,7 +816,7 @@
   .asset-change-note {
     display: block;
     color: var(--text-muted);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
     overflow-wrap: anywhere;
   }
@@ -844,14 +844,14 @@
   }
   .offline-manage summary {
     cursor: pointer;
-    font-size: 0.85rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
   }
   .offline-manage-help,
   .clinpgx-guidance {
     margin: 0.55rem 0 0.7rem;
     color: var(--text-muted);
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.45;
   }
   .clinpgx-guidance a {
@@ -882,7 +882,7 @@
   .database-manage-row small,
   .offline-purge-row small {
     color: var(--text-muted);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.35;
   }
   .database-manage-row button,

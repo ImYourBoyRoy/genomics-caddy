@@ -1788,18 +1788,19 @@ h1, h2, h3, h4, h5, h6 {
   min-height: 0;
 }
 .gene-label {
-  font-size: 0.95rem;
+  font-size: var(--ds-fs-card-title);
+  line-height: var(--ds-lh-heading);
   color: var(--text-primary);
 }
 .variant-sub {
-  font-size: 0.8rem;
+  font-size: var(--ds-fs-small);
   color: var(--report-accent-muted);
   margin-left: 4px;
   font-weight: 500;
 }
 .rsid-sub {
   display: block;
-  font-size: 0.75rem;
+  font-size: var(--ds-fs-small);
   color: var(--report-marker-ref-text);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-weight: 600;
@@ -1807,11 +1808,11 @@ h1, h2, h3, h4, h5, h6 {
   margin-top: 2px;
 }
 .tier-badge {
-  padding: 3px 8px;
-  border-radius: 4px;
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
+  padding: 2px var(--ds-s-3);
+  border-radius: var(--ds-r-pill);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-medium);
+  line-height: 1.4;
   white-space: nowrap;
 }
 .tier-a {
@@ -1845,11 +1846,10 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid var(--report-tier-unknown-border);
 }
 .scope-badge {
-  padding: 3px 8px;
-  border-radius: 4px;
-  font-size: 0.62rem;
-  font-weight: 700;
-  text-transform: uppercase;
+  padding: 2px var(--ds-s-3);
+  border-radius: var(--ds-r-pill);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-medium);
   color: var(--report-scope-text);
   background: var(--report-scope-bg);
   border: 1px solid var(--report-scope-border);
@@ -1867,30 +1867,30 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid var(--report-result-border);
 }
 .genotype-val {
-  font-size: 0.8rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
   min-width: 0;
   overflow-wrap: anywhere;
 }
 /* Severity label in marker-middle */
 .marker-severity-label {
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
   min-width: 0;
   overflow-wrap: anywhere;
 }
 .allele-detail {
   font-weight: 400;
-  font-size: 0.7rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
   margin-left: 4px;
 }
 
 /* Severity explainer block */
 .severity-explainer {
-  font-size: 0.75rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
-  line-height: 1.4;
+  line-height: 1.5;
   padding: 6px 10px;
   background: var(--report-explainer-bg);
   border-radius: 6px;
@@ -1960,7 +1960,6 @@ h1, h2, h3, h4, h5, h6 {
 
 /* No data: muted gray */
 .marker-card.signal-nodata {
-  opacity: 0.6;
   border-color: var(--report-severity-neutral-border);
 }
 .marker-card.signal-nodata .marker-severity-label { color: var(--report-severity-neutral-text); }
@@ -1976,18 +1975,13 @@ h1, h2, h3, h4, h5, h6 {
 .marker-card-collapsed {
   padding: 14px 18px;
   gap: 8px;
-  opacity: 0.7;
-  transition: opacity 0.2s;
-}
-.marker-card-collapsed:hover {
-  opacity: 1;
 }
 .marker-body {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  font-size: 0.8rem;
-  line-height: 1.4;
+  gap: var(--ds-s-3);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
 }
 .impact-section {
   color: var(--text-primary);
@@ -2004,45 +1998,47 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 6px;
 }
 .confirm-pathway {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 8px;
+  display: grid;
+  gap: var(--ds-s-2);
   margin-top: 4px;
-  padding: 6px 10px;
-  border-radius: 6px;
+  padding: var(--ds-s-3) var(--ds-s-4);
+  border-radius: var(--ds-r-sm);
   background: var(--status-info-bg);
   border: 1px solid var(--status-info-border);
 }
 .confirm-pathway .sec-title {
   color: var(--status-info-text);
-  font-weight: 700;
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-weight: var(--ds-fw-semibold);
+  font-size: var(--ds-fs-small);
 }
 .confirm-pathway .confirm-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 6px;
+  gap: var(--ds-s-2);
+  margin: 0;
   padding-left: 0;
   list-style: none;
 }
 .confirm-pathway .confirm-list li {
   margin: 0;
-  padding: 1px 8px;
+  padding: 2px var(--ds-s-3);
   border: 1px solid var(--status-info-border);
-  border-radius: 999px;
+  border-radius: var(--ds-r-pill);
   color: var(--text-primary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 .confirm-more-btn {
-  padding: 0;
+  min-height: 2rem;
+  padding: 0 var(--ds-s-2);
   border: 0;
   background: transparent;
   color: var(--status-info-text);
   font: inherit;
-  font-weight: 700;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  text-decoration: underline;
   cursor: pointer;
 }
 .confirm-more-btn:focus-visible {
@@ -2059,12 +2055,12 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   display: block;
   margin-bottom: 4px;
-  font-size: 0.75rem;
+  font-size: var(--ds-fs-small);
 }
 .confirm-list, .warning-list {
   margin: 0;
   padding-left: 16px;
-  font-size: 0.75rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
 }
 .confirm-list li, .warning-list li {
@@ -2242,16 +2238,16 @@ h1, h2, h3, h4, h5, h6 {
   text-align: right;
 }
 .direction-section {
-  font-size: 0.75rem;
+  font-size: var(--ds-fs-small);
   margin-bottom: 4px;
   color: var(--text-secondary);
 }
 .direction-badge {
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-weight: 700;
-  text-transform: uppercase;
-  font-size: 0.65rem;
+  padding: 2px var(--ds-s-3);
+  border-radius: var(--ds-r-pill);
+  font-weight: var(--ds-fw-medium);
+  font-size: var(--ds-fs-small);
+  line-height: 1.4;
   display: inline-block;
 }
 .direction-risk {
@@ -2291,11 +2287,11 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   display: block;
   margin-bottom: 4px;
-  font-size: 0.75rem;
+  font-size: var(--ds-fs-small);
 }
 .raw-limitation-warning p {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
 }
 .clinical-confirmation-warning {
@@ -2357,12 +2353,12 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   display: block;
   margin-bottom: 6px;
-  font-size: 0.75rem;
+  font-size: var(--ds-fs-small);
 }
 .sources-list {
   margin: 0;
   padding-left: 16px;
-  font-size: 0.75rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
   display: flex;
   flex-direction: column;
@@ -2475,22 +2471,20 @@ h1, h2, h3, h4, h5, h6 {
   gap: 6px;
   margin-bottom: 16px;
 }
-.section-summary-pills.simple-summary {
-  gap: 0;
-}
 .summary-line {
+  margin: 0;
   color: var(--text-secondary);
-  font-size: 0.75rem;
-  line-height: 1.4;
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 .summary-pill {
   display: inline-block;
-  padding: 3px 10px;
+  padding: 2px var(--ds-s-3);
   border-radius: 9999px;
   background: var(--surface-subtle);
   border: 1px solid var(--border-color);
-  font-size: 0.72rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
   font-weight: 500;
 }
@@ -2503,7 +2497,7 @@ h1, h2, h3, h4, h5, h6 {
   gap: 2px;
 }
 .sec-score-hint {
-  font-size: 0.65rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
   font-weight: 400;
 }
@@ -3319,11 +3313,9 @@ h1, h2, h3, h4, h5, h6 {
   .main-content .clinical-mobile-label {
     display: block;
     color: var(--text-secondary);
-    font-size: 0.64rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    line-height: 1.35;
-    text-transform: uppercase;
+    font-size: var(--ds-fs-small);
+    font-weight: var(--ds-fw-semibold);
+    line-height: 1.4;
   }
 
   .main-content .clinical-findings-table tbody td[data-label="Details"] {
@@ -4210,7 +4202,8 @@ h1, h2, h3, h4, h5, h6 {
 .main-content .sections-container .section-heading {
   min-width: 0;
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--ds-fs-card-title);
+  font-weight: var(--ds-fw-semibold);
 }
 
 .main-content .sections-container .section-heading-label {
@@ -4223,7 +4216,7 @@ h1, h2, h3, h4, h5, h6 {
   width: 1rem;
   flex: 0 0 auto;
   color: var(--text-secondary);
-  font-size: 0.72rem;
+  font-size: var(--ds-fs-small);
 }
 
 .main-content .sections-container .section-score-area {
@@ -4236,7 +4229,7 @@ h1, h2, h3, h4, h5, h6 {
   flex: 0 1 22rem;
   flex-wrap: wrap;
   color: var(--text-secondary);
-  font-size: 0.72rem;
+  font-size: var(--ds-fs-small);
   text-align: right;
 }
 
@@ -4252,20 +4245,13 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   gap: 0.4rem;
   flex-wrap: wrap;
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--ds-s-4);
   color: var(--text-secondary);
-  font-size: 0.72rem;
-}
-
-.main-content .sections-container .section-summary-pills.simple-summary {
-  padding: 0.45rem 0.6rem;
-  border: 1px solid var(--border-color);
-  border-radius: 0.45rem;
-  background: var(--surface-subtle);
+  font-size: var(--ds-fs-small);
 }
 
 .main-content .sections-container .summary-pill {
-  padding: 0.25rem 0.45rem;
+  padding: 2px var(--ds-s-3);
   border: 1px solid var(--border-color);
   border-radius: 999px;
   background: var(--surface-subtle);
@@ -4274,7 +4260,7 @@ h1, h2, h3, h4, h5, h6 {
 .main-content .sections-container .markers-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.85rem;
+  gap: var(--ds-s-4);
   width: 100%;
   margin-inline: auto;
 }
@@ -4282,15 +4268,16 @@ h1, h2, h3, h4, h5, h6 {
 .main-content .sections-container .marker-card {
   width: 100%;
   min-width: 0;
-  padding: 0.9rem;
-  border-radius: 0.7rem;
+  gap: var(--ds-s-3);
+  padding: var(--ds-s-4) var(--ds-s-5);
+  border-radius: var(--ds-r-md);
 }
 
 .main-content .sections-container .marker-top {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: var(--ds-s-2);
 }
 
 .main-content .sections-container .marker-top > .gene-label {
@@ -4336,93 +4323,6 @@ h1, h2, h3, h4, h5, h6 {
   flex-wrap: wrap;
   overflow-wrap: anywhere;
   white-space: normal;
-}
-
-.main-content .sections-container .simple-finding-summary {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  padding: 0.1rem 0;
-  color: var(--text-primary);
-  font-size: 0.78rem;
-  line-height: 1.5;
-}
-
-.main-content .sections-container .simple-copy-field {
-  display: inline;
-  min-width: 0;
-}
-
-.main-content .sections-container .simple-copy-label,
-.main-content .sections-container .simple-copy-evidence,
-.main-content .sections-container .simple-direction-label {
-  color: var(--status-accent-text);
-  font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.main-content .sections-container .simple-copy-field .layperson-text {
-  color: var(--text-secondary);
-}
-
-.main-content .sections-container .simple-next-step,
-.main-content .sections-container .simple-callability-note {
-  display: flex;
-  min-width: 0;
-  gap: 0.4rem;
-  color: var(--text-secondary);
-}
-
-.main-content .sections-container .simple-next-step strong { color: var(--status-success-text); }
-.main-content .sections-container .simple-callability-note strong { color: var(--status-warning-text); }
-
-.main-content .sections-container .simple-card-disclosures {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.25rem 0.75rem;
-  flex-wrap: wrap;
-  margin-top: 0.3rem;
-  padding-top: 0.35rem;
-  border-top: 1px solid var(--border-color);
-}
-
-.main-content .sections-container .simple-details,
-.main-content .sections-container .technical-details,
-.main-content .sections-container .marker-sources-details {
-  min-width: 0;
-  color: var(--text-secondary);
-  font-size: 0.7rem;
-}
-
-.main-content .sections-container .simple-details summary,
-.main-content .sections-container .technical-details summary,
-.main-content .sections-container .marker-sources-details summary {
-  display: flex;
-  min-height: 2rem;
-  align-items: center;
-  color: var(--text-secondary);
-  cursor: pointer;
-  font-weight: 700;
-}
-
-.main-content .sections-container .technical-details dl {
-  display: grid;
-  gap: 0.4rem;
-  margin: 0.7rem 0;
-}
-
-.main-content .sections-container .technical-details dl > div {
-  display: grid;
-  grid-template-columns: minmax(6rem, 0.35fr) 1fr;
-  gap: 0.6rem;
-}
-
-.main-content .sections-container .technical-details dd {
-  min-width: 0;
-  margin: 0;
-  overflow-wrap: anywhere;
 }
 
 @media screen and (min-width: 721px) and (max-width: 1200px) {

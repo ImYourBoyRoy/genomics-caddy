@@ -13,44 +13,56 @@
   - Show reference DB citations (ClinVar, GWAS, etc.) in a separate block.
   Key Inputs: sources (MarkerSource[]), dbSources (EnrichedSource[]).
   Key Outputs: Structured sources block.
-  Operational Notes: Encapsulates sources list styling.
+  Operational Notes: Encapsulates sources list styling. With `embedded` the list is shown without its own disclosure,
+  for use inside a card's single "Technical details" disclosure.
   */
 
   interface Props {
     sources?: MarkerSource[];
     dbSources?: EnrichedSource[];
+    embedded?: boolean;
   }
 
-  let { sources = [], dbSources = [] }: Props = $props();
+  let { sources = [], dbSources = [], embedded = false }: Props = $props();
 
   let references = $derived(buildReferenceEntries(sources, dbSources));
 </script>
 
+{#snippet referenceItems()}
+  <ul class="sources-list">
+    {#each references as reference (reference.id)}
+      <li>
+        <span class="db-source-type">{reference.id}</span>
+        {#if reference.url}
+          {@const safeUrl = safeExternalHref(reference.url)}
+          {#if safeUrl}
+            <a href={safeUrl} target="_blank" rel="noopener noreferrer" class="source-link">{reference.title}</a>
+          {:else}
+            {reference.title}
+          {/if}
+        {:else}
+          {reference.title}
+        {/if}
+        <span class="source-type">— {reference.organization}</span>
+        <span class="source-notes">— {reference.evidenceRole}; {reference.date}</span>
+      </li>
+    {/each}
+  </ul>
+{/snippet}
+
 {#if references.length > 0}
-  <details class="marker-sources-details">
-    <summary aria-label="References ({references.length})"><span class="marker-sources-summary-label">📚 Sources</span></summary>
-    <div class="marker-sources">
-      <ul class="sources-list">
-        {#each references as reference (reference.id)}
-          <li>
-            <span class="db-source-type">{reference.id}</span>
-            {#if reference.url}
-              {@const safeUrl = safeExternalHref(reference.url)}
-              {#if safeUrl}
-                <a href={safeUrl} target="_blank" rel="noopener noreferrer" class="source-link">{reference.title}</a>
-              {:else}
-                {reference.title}
-              {/if}
-            {:else}
-              {reference.title}
-            {/if}
-            <span class="source-type">— {reference.organization}</span>
-            <span class="source-notes">— {reference.evidenceRole}; {reference.date}</span>
-          </li>
-        {/each}
-      </ul>
+  {#if embedded}
+    <div class="marker-sources-embedded">
+      {@render referenceItems()}
     </div>
-  </details>
+  {:else}
+    <details class="marker-sources-details">
+      <summary aria-label="References ({references.length})"><span class="marker-sources-summary-label">Sources</span></summary>
+      <div class="marker-sources">
+        {@render referenceItems()}
+      </div>
+    </details>
+  {/if}
 {/if}
 
 <style>
@@ -61,7 +73,7 @@
     border-top: 1px solid var(--border-color);
     padding-top: 0.5rem;
     color: var(--text-secondary);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
   }
 
   .marker-sources-details summary {
@@ -108,16 +120,14 @@
   }
 
   .db-source-type {
-    font-size: 0.65rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: var(--ds-fs-small);
+    font-weight: var(--ds-fw-medium);
     color: var(--status-info-soft-text);
     margin-right: 0.3rem;
-    padding: 0.1rem 0.3rem;
+    padding: 0 var(--ds-s-2);
     background: var(--status-info-soft-bg);
     border: 1px solid var(--status-info-soft-border);
-    border-radius: 3px;
+    border-radius: var(--ds-r-pill);
   }
 
   .sources-list li,

@@ -22,13 +22,13 @@
   gap: 0.3rem 0.6rem;
   margin: 0;
   color: var(--text-primary);
-  font-size: 0.85rem;
+  font-size: var(--ds-fs-small);
   font-weight: 700;
 }
 
 .linked-count {
   color: var(--text-secondary);
-  font-size: 0.72rem;
+  font-size: var(--ds-fs-small);
   font-weight: 500;
 }
 
@@ -40,10 +40,8 @@
 .linked-group-title {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: var(--ds-fs-small);
+  font-weight: 600;
 }
 
 .linked-list,
@@ -65,7 +63,7 @@
 
 .linked-arrow {
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.5;
   text-align: center;
 }
@@ -98,7 +96,7 @@
   align-items: baseline;
   gap: 0.2rem 0.5rem;
   color: var(--text-primary);
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
 }
 
 .linked-direction {
@@ -106,13 +104,13 @@
   border: 1px solid var(--border-color);
   border-radius: 999px;
   color: var(--text-secondary);
-  font-size: 0.7rem;
+  font-size: var(--ds-fs-small);
   font-weight: 700;
 }
 
 .linked-sentence {
   color: var(--text-secondary);
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.45;
 }
 
@@ -121,7 +119,7 @@
   flex-wrap: wrap;
   gap: 0.15rem 0.7rem;
   color: var(--text-secondary);
-  font-size: 0.72rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.4;
 }
 
@@ -137,7 +135,7 @@
 
 .linked-note {
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.45;
 }
 
@@ -148,7 +146,7 @@
   background: none;
   color: var(--status-info-text);
   font: inherit;
-  font-size: 0.75rem;
+  font-size: var(--ds-fs-small);
   font-weight: 700;
   text-decoration: underline;
   cursor: pointer;
@@ -164,20 +162,20 @@
 .convergence-intro {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.45;
 }
 
 .convergence-label {
   color: var(--text-primary);
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
   font-weight: 700;
 }
 
 .convergence-detail {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.75rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.45;
   overflow-wrap: anywhere;
 }

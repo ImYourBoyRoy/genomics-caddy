@@ -2,7 +2,8 @@
 <script lang="ts">
   /*
   Purpose: The sidebar's ONE "Reference data" card. Collapsed it shows a plain status line ("All set", "4 of 9 ready",
-  "Downloading…"), one calm sentence and a single primary action when something is missing or newer. A "Details"
+  "Downloading…"), one calm sentence that says the progress in words (no bar to decode) and a single primary action when
+  something is missing or newer. The "public files, your DNA is not uploaded" note and the upkeep line sit inside Details. A "Details"
   accordion, closed by default, holds the per-database rows (state, size, live progress, Download / Update / Delete /
   Try again) and, through `children`, the update checks for the app, marker packs, databases and genome map. The parent
   opens it by itself only while a download or update runs in the foreground; a standing failure shows in the status line and as a dot on the toggle instead.
@@ -14,7 +15,7 @@
   import type { Snippet } from 'svelte';
   import ReferenceDatabaseRow from './ReferenceDatabaseRow.svelte';
   import { isBusyState, LOCK_REASON, type ActionLock, type DatabaseRowView, type RowAction } from './referenceDatabases';
-  import { referenceDataCardStatus } from './referenceDataCard';
+  import { REFERENCE_PRIVACY_NOTE, referenceDataCardStatus } from './referenceDataCard';
   import type { CatalogModel } from '../../utils/referenceCatalogModel';
   import type { ReferenceActivity } from './referenceActivity';
   import '#lib/styles/components/reference-databases.css';
@@ -86,12 +87,6 @@
     <p class="refdb-sub">{status.sub}</p>
   </div>
 
-  <div class="refdb-segments" aria-hidden="true">
-    {#each rows as row (row.id)}
-      <span class="refdb-segment" data-state={row.state} data-tone={row.tone} title={`${row.label}: ${row.chip}`}></span>
-    {/each}
-  </div>
-
   {#if status.action}
     <button type="button" class="btn btn-primary refdb-primary" onclick={runPrimary} disabled={lock !== null || working}>
       {status.action.label}
@@ -104,8 +99,6 @@
   {#if notice}
     <p class="refdb-notice" role="status">{notice}</p>
   {/if}
-
-  <p class="refdb-privacy">These are public files. Your DNA never leaves this computer.</p>
 
   <button type="button" class="refdb-toggle" aria-expanded={expanded} aria-controls="refdb-details" onclick={onToggle}>
     <span class="refdb-toggle-caret" aria-hidden="true">{expanded ? '▾' : '▸'}</span>
@@ -142,6 +135,7 @@
     {/if}
 
     {#if expanded}
+      <p class="refdb-privacy">{REFERENCE_PRIVACY_NOTE}</p>
       <p class="refdb-auto">
         {autoNote}
         <button type="button" class="refdb-link" onclick={onOpenSettings}>Change in Settings</button>

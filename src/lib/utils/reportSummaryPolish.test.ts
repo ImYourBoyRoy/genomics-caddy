@@ -275,7 +275,7 @@ describe('one condition is one card, however the title words the claim', () => {
     expect(subjectKeyOf(af('a', 'odds', 'KCNN3'))).toBe('atrial fibrillation');
     expect(subjectKeyOf(af('b', 'risk', 'TBX5'))).toBe('atrial fibrillation');
     expect(subjectKeyOf(finding('c', { condition_labels: ['Atrial fibrillation'] }))).toBe('atrial fibrillation');
-    expect(subjectKeyOf(finding('d', { plain_title: 'Higher odds of type 2 diabetes in studies' }))).toBe('type 2 diabetes');
+    expect(subjectKeyOf(finding('d', { gene: 'GENED', plain_title: 'GENED — higher type 2 diabetes odds in studies' }))).toBe('type 2 diabetes');
     expect(subjectKeyOf(finding('e', { plain_title: 'Title for e' }))).toBe('');
   });
 
@@ -312,6 +312,14 @@ describe('one condition is one card, however the title words the claim', () => {
     const four = summarize([af('a', 'odds', 'GENEA'), af('b', 'risk', 'GENEB'), af('c', 'odds', 'GENEC'), af('d', 'risk', 'GENED')]).concerns[0];
     expect(four.headline).toBe('Higher atrial fibrillation odds in studies (GENEA)');
     expect(four.basis_genes).toEqual(['GENEA', 'GENEB', 'GENEC', 'GENED']);
+  });
+
+  it('names in the headline only the genes about the same subject; a card merged by body area and advice keeps the others in basis_genes', () => {
+    const diabetes = finding('p', { gene: 'GENEP', plain_title: 'GENEP — higher diabetes odds in studies', topic_id: 'metabolic' });
+    const weight = finding('q', { gene: 'GENEQ', plain_title: 'GENEQ — higher body weight in studies', topic_id: 'metabolic' });
+    const [card] = summarize([diabetes, weight], { review_action: 'Ask your doctor about a blood sugar test.' }).concerns;
+    expect(card.basis_genes).toEqual(['GENEP', 'GENEQ']);
+    expect(card.headline).toBe('Higher diabetes odds in studies (GENEP)');
   });
 
   it('does not change the size, the evidence or the order: a merge only joins cards', () => {

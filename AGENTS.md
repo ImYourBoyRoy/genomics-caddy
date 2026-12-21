@@ -949,7 +949,7 @@ Medicine results never take a ranked slot: the top three go to `ReportSummary.me
 larger signals first, then size, evidence, markers, id), each saying it only matters if you take or are offered the named medicine
 (never "this medicine" without a name, never a personal risk, never a dose), with a short next step; the shared "do not start,
 stop or change a medicine on your own" line and one sentence about the medicine list are said once in the narrative. A habit
-never outranks a personal risk; results for one condition and direction merge; at most two concerns per body area (a skipped one
+never outranks a personal risk; results for one condition and direction merge (the direction is compared as higher or lower, and the subject is read from the condition label or the title's claim with the odds/risk wording removed, `subjectKeyOf`, so "atrial fibrillation odds" and "atrial fibrillation risk" are one card); at most two concerns per body area (a skipped one
 yields only to the same kind at most one size step smaller and one evidence step weaker; confirm-first is never skipped); at
 most five ranked concerns shown, the rest counted in `more_concerns_count`, never padded. Food picks (eat 6, limit 5) sort
 specific before general, then evidence, marker count, id; a theme is `specific` only with a defining gene AND at least moderate
@@ -959,16 +959,16 @@ it), reads the claim out of a cut-off "was associated with ..." title, moves a g
 ("Higher diabetes odds in studies (SLC30A8)"), keeps a slash gene such as CDKN2A/B whole (`displayGenes`, because
 `cleanGeneSymbols` drops the "B"; it shows real gene symbols only: "Catalog", LINC/LOC/RN7S names and, inside a compound catalog label,
 pseudogene names are dropped when a real symbol shares the label, a label with none names its region, "10q21 region", and a label made
-only of noise symbols with no band ("LINC01808 - CISD1P1") is "a gene-poor region" (`GENE_POOR_REGION_LABEL`, never printed as a bracketed
+only of noise symbols with no band ("LINC01808 - CISD1P1") is "a region with no named gene" (`GENE_POOR_REGION_LABEL`, never printed as a bracketed
 gene); display only, grouping keys still use `cleanGeneSymbols`), spells out T2D and BMI, and falls back to condition, topic, area, then the fixed kind headline;
-`why` names the condition, the title's own claim or its topic or area, never the phrase "the condition this marker is studied for".
+the headline of a merged card lists up to three real gene symbols of the whole card, the lead first ("Higher atrial fibrillation odds in studies (KCNN3, TBX5)"), and only the lead gene when there are more. The sub-line `why` ADDS to the headline and never repeats it (`riskWhy` in `reportSummaryWording.ts`; the At a glance list shows only its first sentence): for a personal-risk or habit card the first applicable of "N spots in your DNA are linked to this", "Which way it points depends on your exact result" (vague cards), "Most people carry this version." or "Area of health: ..." (left out when the headline already names the area), then one sentence on what the pack's effect size means for the odds (smaller "nudges the odds up a little", moderate "by a moderate amount", larger "the shift is larger"; always "does not decide the outcome"); a confirm-first card says a doctor or lab must confirm it first; a medicine card or a card that names nothing keeps the finding's own plain sentence or the fixed template. Never the phrase "the condition this marker is studied for". `ranking_reason` is plain sentence case ("A health tendency with moderate evidence and 2 DNA spots. ...", no "pack", "marker" or "signal size").
 A headline never ends in "direction depends on the result" or "effect varies by situation" (`withoutVagueTail`): it keeps
 the subject and "which way it points depends on your exact result" lives only in `why`. Area words come from the topic id
 through `PLAIN_BY_TOPIC` in `reportSummaryRules.ts` (lower-case plain words, one entry per taxonomy, discovery and
 `AREA_BY_TOPIC` id, checked by `reportSummaryPolish.test.ts`; add an entry with any new topic) and only an unmapped topic falls
 back to its section label with the jargon translated; a pack section name such as "Allergy, Atopy & Mast-Cell Context" is never
 shown raw. A "compare this signal with ..." next step is not advice (`isEmptyAdvice`): it is replaced by the topic's concrete
-step (a blood sugar test, cholesterol and blood pressure, allergy testing arranged by a clinician) or "Ask your doctor which test
+step (a blood sugar test, cholesterol and blood pressure, allergy testing arranged by a doctor) or "Ask your doctor which test
 or check fits this result.". The narrative says each idea once ("point the same way" only there, never on a card).
 Selection rules (`SELECTION_RULES`, `SELECTION_RULES_PLAIN`, helpers in `reportSummarySelection.ts`) decide which qualifying personal-risk and
 habit cards may fill a slot and in what order; they never decide whether a result exists and never change a tier, `impact`, flag or gate.

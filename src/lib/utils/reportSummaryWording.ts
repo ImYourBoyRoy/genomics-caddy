@@ -456,7 +456,9 @@ export interface RiskWhy {
  */
 export function riskWhy(finding: TopFinding, input: RiskWhyInput): RiskWhy | null {
   const subject = titleSubject(finding);
-  const direction = outcomeDirection(finding) ?? subject.direction;
+  // The label first, then the lead-in of the title, then the title's own claim ("higher diabetes odds in studies").
+  const claimWay = /\b(higher|lower)\b/i.exec(subject.claim)?.[1].toLowerCase() as 'higher' | 'lower' | undefined;
+  const direction = outcomeDirection(finding) ?? subject.direction ?? claimWay ?? null;
   const vague = vagueSubjectOf(finding) !== null;
   const area = specificAreaOf(finding);
   const named = Boolean(plainConditionName(finding.condition_labels) || subject.claim || subject.topic || vague

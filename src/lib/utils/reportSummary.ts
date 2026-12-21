@@ -628,7 +628,7 @@ function rankingReason(candidate: Candidate, relaxed: boolean, pool: readonly Ca
   if (candidate.needsConfirming) reason += ' It still needs confirming, so the card says so.';
   if (candidate.burden !== null) reason += ' Among results of the same size, the ones where you carry more than most people come first. This only sets the order. It is not a risk estimate.';
   if (candidate.vague && pool.some((other) => other !== candidate && other.kind === candidate.kind && other.size === candidate.size && !other.vague)) {
-    reason += ' It names only a body area, and which way it points depends on your exact result, so it comes after results of the same size that name a condition.';
+    reason += ' It names only a body area, and its direction depends on your exact result, so it comes after same-size results that name a condition.';
   }
   reason += sizeSentence(candidate, sizeDecision(candidate, pool));
   return relaxed ? `${reason} It is shown even though two results from this body area are already listed, because nothing similar was left.` : reason;
@@ -701,7 +701,11 @@ function concernFrom(
   const copy = copyFor?.(candidate.lead);
   const appliesWhen = appliesWhenFor(candidate);
   const genes = displayGenes(candidate.findings.map((finding) => finding.gene));
-  const headline = buildHeadline(candidate.lead, KIND_COPY[candidate.kind].headline, genes);
+  // The headline names only the genes of results about the SAME subject as its own words ("atrial fibrillation"); a result
+  // merged in because it shares a body area and advice is still a gene of the card (basis_genes), not of the headline.
+  const subject = subjectKeyOf(candidate.lead);
+  const headlineGenes = subject ? displayGenes(candidate.findings.filter((finding) => subjectKeyOf(finding) === subject).map((finding) => finding.gene)) : [];
+  const headline = buildHeadline(candidate.lead, KIND_COPY[candidate.kind].headline, headlineGenes);
   return {
     rank,
     concern_id: candidate.id,

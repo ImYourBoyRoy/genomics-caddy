@@ -573,13 +573,14 @@ describe('a card that names only a body area is listed after a same-size card th
       expect(summary.more_concerns_count).toBe(0);
     }
     const reason = build([vague(), specific()]).concerns[1].ranking_reason;
-    expect(reason).toMatch(/names only a body area, and which way it points depends on your exact result, so it comes after results of the same size that name a condition/);
+    expect(reason).toMatch(/names only a body area, and its direction depends on your exact result, so it comes after same-size results that name a condition/);
   });
 
   it('keeps the plain burden order between two vague cards and between two specific cards', () => {
     const smallVague = carried('vague-small', { frequency: ALL(0.1), copies: 2, odds_ratio: 1.3 }, { plain_title: VAGUE_TITLE });
     expect(ids(build([smallVague, vague()]))).toEqual(['vague', 'vague-small']);
-    const bigSpecific = carried('specific-big', { frequency: ALL(0.1), copies: 2, odds_ratio: 2 }, { plain_title: SPECIFIC_TITLE });
+    // A different condition: two cards about the same condition would merge into one.
+    const bigSpecific = carried('specific-big', { frequency: ALL(0.1), copies: 2, odds_ratio: 2 }, { plain_title: 'GENEB C — higher gallstone odds in studies' });
     expect(ids(build([specific(), bigSpecific]))).toEqual(['specific-big', 'specific']);
   });
 

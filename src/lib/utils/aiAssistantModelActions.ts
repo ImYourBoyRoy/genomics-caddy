@@ -65,7 +65,7 @@ export async function scanChatModels(
     let scanError = `Failed to connect: ${message}`;
     if (!ollamaUrl.includes("localhost") && !ollamaUrl.includes("127.0.0.1")) {
       scanError +=
-        "\n\n💡 Remote Connection Tips:\n1. Ensure Ollama is running on the remote host.\n2. Set OLLAMA_HOST=0.0.0.0 before starting Ollama.\n3. Verify port 11434 is open in the firewall.";
+        "\n\nRemote connection tips:\n1. Ensure Ollama is running on the remote host.\n2. Set OLLAMA_HOST=0.0.0.0 before starting Ollama.\n3. Verify port 11434 is open in the firewall.";
     }
     return { models: [], selectedModel: currentModel, scanError };
   }

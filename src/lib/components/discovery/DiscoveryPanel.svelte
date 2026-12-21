@@ -19,6 +19,7 @@
   } from "#lib/api/tauri.js";
   import type { GenomeSample } from "#lib/types/genomics.js";
   import "#lib/styles/components/discovery-panel.css";
+  import CalmProgress from "#lib/components/common/loading/CalmProgress.svelte";
   import LinkedConditionsPanel from "#lib/components/report/LinkedConditionsPanel.svelte";
   import "#lib/styles/components/explore-help.css";
 
@@ -323,12 +324,7 @@
   {/if}
 
   {#if loading && !result}
-    <div class="discovery-skeleton" aria-hidden="true">
-      {#each [1, 2, 3, 4] as n (n)}
-        <div class="discovery-skeleton-row"></div>
-      {/each}
-    </div>
-    <p class="discovery-loading">Joining your genotypes to local ClinVar / GWAS / PharmGKB…</p>
+    <CalmProgress message="Matching your DNA with the reference databases on this computer…" />
   {:else if result && result.items.length === 0}
     <div class="discovery-empty">
       <strong>No associations matched</strong>

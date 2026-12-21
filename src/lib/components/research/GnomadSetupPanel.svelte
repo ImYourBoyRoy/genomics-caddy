@@ -2,7 +2,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { openUrl } from "@tauri-apps/plugin-opener";
-  import ActivityPulse from "../common/loading/ActivityPulse.svelte";
+  import CalmProgress from "../common/loading/CalmProgress.svelte";
   import {
     getGnomadConfig,
     saveGnomadConfig,
@@ -198,7 +198,7 @@
       </p>
     </div>
     {#if loading}
-      <ActivityPulse message="Checking setup…" accent="var(--status-info-text)" maxWidth="140px" />
+      <CalmProgress message="Checking setup…" accent="var(--status-info-text)" maxWidth="140px" />
     {:else if readiness}
       <span class:status-pill={true} class:ok={gnomadReady && frequencyCacheReady} class:warn={!gnomadReady || (gnomadReady && !frequencyCacheReady)}>
         {#if !readiness.enabled}
@@ -492,7 +492,7 @@
   }
   .index-progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #38bdf8, #34d399);
+    background: var(--accent);
     transition: width 0.35s ease;
   }
   .unsupported {

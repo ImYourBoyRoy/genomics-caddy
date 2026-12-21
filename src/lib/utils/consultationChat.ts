@@ -332,7 +332,7 @@ export async function runConsultationTurn(
 
     callbacks.onChattingDone();
   } catch (revError: unknown) {
-    currentMessages[assistantIndex].safetyReview = `⚠️ Safety Review Failed: ${
+    currentMessages[assistantIndex].safetyReview = `Safety review failed: ${
       revError instanceof Error ? revError.message : String(revError)
     }`;
     callbacks.onMessages([...currentMessages]);

@@ -288,7 +288,7 @@
     background: var(--tooltip-bg);
     color: var(--tooltip-text);
     box-shadow: 0 0.75rem 2rem var(--shadow-tooltip);
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
     max-height: min(24rem, calc(100vh - 1rem));
     overflow-y: auto;
@@ -304,7 +304,7 @@
 
   .tooltip-panel strong {
     color: var(--tooltip-heading);
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
   }
 
   .tooltip-panel a {

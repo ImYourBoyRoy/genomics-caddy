@@ -239,5 +239,5 @@ export function getSimpleSectionSummaryParts(summary: SectionSummary): string[] 
 // ---------------------------------------------------------------------------
 
 export function getClinicalWarning(gene: string): string {
-  return `🔒 Clinical Confirmation Required: Consumer-grade DNA tests can sometimes report false positives on rare variants. A clinical lab test (CLIA/CAP certified) is needed to confirm any findings for ${gene}.`;
+  return `Clinical Confirmation Required: Consumer-grade DNA tests can sometimes report false positives on rare variants. A clinical lab test (CLIA/CAP certified) is needed to confirm any findings for ${gene}.`;
 }

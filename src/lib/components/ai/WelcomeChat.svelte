@@ -27,11 +27,12 @@
     onRetryModels,
   }: Props = $props();
 
-  const LEADING_GLYPH = /^(\p{Extended_Pictographic}️?)\s*(.*)$/u;
+  // The prompt labels come from a pack file that writes a picture before each one. The card shows words and one
+  // plain text mark, never a colour picture.
+  const LEADING_PICTURE = /^[\p{Extended_Pictographic}\u200d\ufe0f\s]+/u;
 
   function splitLabel(label: string): { glyph: string; title: string } {
-    const match = LEADING_GLYPH.exec(label);
-    return match ? { glyph: match[1], title: match[2] } : { glyph: '✦', title: label };
+    return { glyph: '✦', title: label.replace(LEADING_PICTURE, '').trim() || label };
   }
 </script>
 

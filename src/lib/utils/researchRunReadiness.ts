@@ -121,7 +121,7 @@ export function computeRunReadiness(input: RunReadinessInput): RunReadiness {
   if (connectionActivity.phase === "checking-qdrant") {
     primaryHint = "Checking Qdrant server…";
   } else if (connectionActivity.phase === "checking-ollama" || ollamaStatus === "testing") {
-    primaryHint = "Checking Ollama embedding models…";
+    primaryHint = "Looking for embedding models on your computer…";
   } else if (scopePreviewLoading && !scopeHasMarkers) {
     primaryHint = "Counting sweep scope markers…";
   } else if (isConnectionPending) {

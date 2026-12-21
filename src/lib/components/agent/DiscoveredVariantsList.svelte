@@ -13,7 +13,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
 <script lang="ts">
   import type { GenomeSample } from "../../types/genomics";
   import type { VariantEvidence } from "../../types/agent";
-  import ActivityPulse from "../common/loading/ActivityPulse.svelte";
+  import CalmProgress from "../common/loading/CalmProgress.svelte";
 
   type DiscoveredVariant = VariantEvidence & { checked?: boolean };
 
@@ -115,7 +115,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
       </div>
     {:else if isScanningDb && discoveredVariants.length === 0}
       <div class="no-variants-message active-progress">
-        <ActivityPulse message={scanProgressMsg} accent="var(--status-info-text)" maxWidth="100%" />
+        <CalmProgress message={scanProgressMsg} accent="var(--status-info-text)" maxWidth="100%" />
       </div>
     {:else if filteredVariants.length === 0}
       <div class="no-variants-message font-mono">

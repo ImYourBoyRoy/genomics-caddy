@@ -1,6 +1,6 @@
 <!-- ./src/lib/components/common/loading/PanelLoadingState.svelte -->
 <script lang="ts">
-  import ActivityPulse from "./ActivityPulse.svelte";
+  import CalmProgress from "./CalmProgress.svelte";
 
   interface Props {
     message: string;
@@ -18,7 +18,7 @@
 </script>
 
 <div class="panel-loading bootstrap-motion" class:compact aria-busy="true">
-  <ActivityPulse {message} {accent} maxWidth={compact ? "420px" : "560px"} />
+  <CalmProgress {message} {accent} maxWidth={compact ? "420px" : "560px"} />
   {#if submessage}
     <p class="submessage">{submessage}</p>
   {/if}
@@ -43,7 +43,7 @@
 
   .submessage {
     margin: 0;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     text-align: center;
     max-width: 480px;

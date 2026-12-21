@@ -98,14 +98,14 @@
 
   .reference-index-intro {
     margin: var(--space-3) 0;
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
   }
 
   .reference-search-label {
     display: block;
     margin-top: var(--space-3);
     color: var(--text-primary);
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
   }
 
@@ -130,7 +130,7 @@
   .reference-empty {
     margin: 0.5rem 0 var(--space-3);
     color: var(--text-secondary);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
   }
 
   .reference-list {
@@ -154,7 +154,7 @@
   .reference-id {
     align-self: start;
     color: var(--status-info-soft-text);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     font-weight: 800;
     letter-spacing: 0.04em;
   }
@@ -169,7 +169,7 @@
 
   .reference-title-row {
     color: var(--text-primary);
-    font-size: 0.82rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
   }
 
@@ -183,7 +183,7 @@
     gap: 0.25rem 0.75rem;
     margin-top: 0.3rem;
     color: var(--text-secondary);
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 

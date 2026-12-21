@@ -485,7 +485,7 @@
   }
   .guidance-summary::after {
     content: "▶";
-    font-size: 0.55rem;
+    font-size: var(--ds-fs-small);
     transition: transform 0.2s;
     opacity: 0.7;
   }

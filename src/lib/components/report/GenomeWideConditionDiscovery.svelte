@@ -232,13 +232,13 @@
   .genomewide-discovery-hint,
   .genomewide-discovery-status,
   .genomewide-discovery-meta,
-  .genomewide-discovery-footnote { color: var(--text-secondary); font-size: 0.84rem; line-height: 1.5; }
+  .genomewide-discovery-footnote { color: var(--text-secondary); font-size: var(--ds-fs-small); line-height: 1.5; }
   .genomewide-discovery-status,
   .genomewide-discovery-meta { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.55; }
   .genomewide-discovery-count {
     flex: 0 0 auto;
     color: var(--text-secondary);
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     font-variant-numeric: tabular-nums;
   }
   .genomewide-discovery-body { min-width: 0; padding-top: 0.65rem; }
@@ -254,32 +254,32 @@
   }
   .genomewide-condition-heading { display: flex; min-width: 0; align-items: flex-start; justify-content: space-between; gap: 0.5rem 1rem; }
   .genomewide-condition-title { min-width: 0; }
-  .genomewide-condition-topic { color: var(--text-secondary); font-size: 0.76rem; font-weight: 650; }
+  .genomewide-condition-topic { color: var(--text-secondary); font-size: var(--ds-fs-small); font-weight: 650; }
   .genomewide-condition h4 { margin: 0.13rem 0 0; color: var(--text-primary); font-size: 0.96rem; line-height: 1.35; overflow-wrap: anywhere; }
-  .genomewide-condition-marker { display: block; margin-top: 0.14rem; color: var(--text-secondary); font-size: 0.78rem; line-height: 1.4; }
-  .genomewide-condition-count { flex: 0 0 auto; max-width: 15rem; color: var(--text-primary); font-size: 0.8rem; font-weight: 650; text-align: right; }
+  .genomewide-condition-marker { display: block; margin-top: 0.14rem; color: var(--text-secondary); font-size: var(--ds-fs-small); line-height: 1.4; }
+  .genomewide-condition-count { flex: 0 0 auto; max-width: 15rem; color: var(--text-primary); font-size: var(--ds-fs-small); font-weight: 650; text-align: right; }
   button.genomewide-condition-count { padding: 0; border: 0; background: transparent; font: inherit; cursor: help; }
   button.genomewide-condition-count:focus-visible { outline: 2px solid var(--accent-strong, var(--accent-primary)); outline-offset: 3px; border-radius: 0.25rem; }
-  .genomewide-condition-plain { margin: 0.4rem 0 0; color: var(--text-secondary); font-size: 0.86rem; line-height: 1.55; }
+  .genomewide-condition-plain { margin: 0.4rem 0 0; color: var(--text-secondary); font-size: var(--ds-fs-small); line-height: 1.55; }
   .genomewide-condition-unnamed h4 { color: var(--text-secondary); font-weight: 600; }
   .genomewide-relevance-collapsible > summary { cursor: pointer; list-style: none; }
   .genomewide-relevance-collapsible > summary::-webkit-details-marker { display: none; }
   .genomewide-relevance-collapsible > summary h3::before { content: '▸'; color: var(--text-secondary); font-size: 1rem; }
   .genomewide-relevance-collapsible[open] > summary h3::before { content: '▾'; }
-  .genomewide-condition-details { margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.82rem; }
+  .genomewide-condition-details { margin-top: 0.5rem; color: var(--text-secondary); font-size: var(--ds-fs-small); }
   .genomewide-condition-details summary { width: fit-content; min-height: 1.75rem; color: var(--accent-strong, var(--accent-primary)); font-weight: 650; cursor: pointer; }
   .genomewide-condition-details ul { display: grid; gap: 0.35rem; margin: 0.45rem 0 0; padding: 0; list-style: none; }
   .genomewide-condition-details li { display: flex; min-width: 0; justify-content: space-between; gap: 0.35rem 0.7rem; padding: 0.4rem 0; border-top: 1px solid var(--border-subtle, rgba(120, 130, 145, 0.18)); }
   .genomewide-condition-details li > span { min-width: 0; overflow-wrap: anywhere; }
-  .genomewide-condition-details small { display: block; margin-top: 0.12rem; color: var(--text-secondary); font-size: 0.78rem; line-height: 1.5; }
+  .genomewide-condition-details small { display: block; margin-top: 0.12rem; color: var(--text-secondary); font-size: var(--ds-fs-small); line-height: 1.5; }
   .genomewide-condition-details a { flex: 0 0 auto; align-self: flex-start; color: var(--accent-strong, var(--accent-primary)); }
-  .genomewide-discovery-more { width: fit-content; min-height: 2rem; margin: 0.1rem 0 0; padding: 0.2rem 0; border: 0; color: var(--accent-strong, var(--accent-primary)); background: transparent; font: inherit; font-size: 0.82rem; text-align: left; cursor: pointer; }
+  .genomewide-discovery-more { width: fit-content; min-height: 2rem; margin: 0.1rem 0 0; padding: 0.2rem 0; border: 0; color: var(--accent-strong, var(--accent-primary)); background: transparent; font: inherit; font-size: var(--ds-fs-small); text-align: left; cursor: pointer; }
   .genomewide-discovery-footnote { margin: 0.4rem 0 0; }
-  .genomewide-plausibility { margin: 0.3rem 0 0; max-width: 70ch; color: var(--text-secondary); font-size: 0.82rem; line-height: 1.45; }
+  .genomewide-plausibility { margin: 0.3rem 0 0; max-width: 70ch; color: var(--text-secondary); font-size: var(--ds-fs-small); line-height: 1.45; }
   .genomewide-relevance { display: grid; gap: 0.45rem; margin-top: 0.9rem; }
   .genomewide-relevance-header h3 { display: flex; align-items: baseline; gap: 0.45rem; margin: 0; color: var(--text-primary); font-size: 0.96rem; }
-  .genomewide-relevance-header h3 span { color: var(--text-secondary); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
-  .genomewide-relevance-header p { margin: 0.15rem 0 0; max-width: 78ch; color: var(--text-secondary); font-size: 0.86rem; line-height: 1.55; }
+  .genomewide-relevance-header h3 span { color: var(--text-secondary); font-size: var(--ds-fs-small); font-variant-numeric: tabular-nums; }
+  .genomewide-relevance-header p { margin: 0.15rem 0 0; max-width: 78ch; color: var(--text-secondary); font-size: var(--ds-fs-small); line-height: 1.55; }
   .genomewide-relevance-priority .genomewide-condition { border-left: 3px solid var(--status-warning-text, #a16b12); }
 
   @media (max-width: 580px) {

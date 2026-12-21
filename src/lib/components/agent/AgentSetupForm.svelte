@@ -16,6 +16,7 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
   import { dialogStore } from "../../utils/dialogState.svelte";
   import { formatGeneticSexLabel } from "../../utils/uiLabels";
   import AutonomousScanSection from "./AutonomousScanSection.svelte";
+  import CalmProgress from "../common/loading/CalmProgress.svelte";
 
   interface Props {
     selectedSample: GenomeSample | null;
@@ -187,7 +188,7 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
         {/each}
       </select>
       {#if isScanning}
-        <span class="scanning-text font-mono">Scanning Ollama...</span>
+        <CalmProgress message="Looking for models on your computer…" maxWidth="22rem" />
       {/if}
     </div>
 
@@ -250,11 +251,6 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
     border-color: var(--accent);
   }
   .w-full { width: 100%; }
-  .scanning-text {
-    font-size: var(--ds-fs-small);
-    color: var(--accent);
-    margin-top: 4px;
-  }
   .font-mono { font-family: monospace; }
 
   /* QC Metrics & Selected Sample Panel */

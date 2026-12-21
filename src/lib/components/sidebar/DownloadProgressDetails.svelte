@@ -92,7 +92,7 @@
     gap: 0.5rem;
     min-width: 0;
     color: var(--text-secondary);
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.35;
     font-variant-numeric: tabular-nums;
   }
@@ -128,7 +128,7 @@
 
   .download-progress-info {
     color: var(--accent);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     text-decoration: none;
   }
 
@@ -144,7 +144,7 @@
     border-radius: 999px;
     color: var(--status-accent-text);
     background: var(--status-accent-bg);
-    font-size: 0.66rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.3;
   }
 </style>

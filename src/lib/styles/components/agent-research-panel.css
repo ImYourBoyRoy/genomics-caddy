@@ -50,12 +50,6 @@
   width: 100%;
 }
 
-.scanning-text {
-  font-size: var(--ds-fs-small);
-  color: var(--accent);
-  margin-top: 4px;
-}
-
 .setup-quick-launch {
   display: flex;
   flex-direction: column;

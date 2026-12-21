@@ -757,6 +757,12 @@ SQLite sidecars, and curated marker-pack source data.
   `src/lib/components` (text symbols such as a check mark are fine; icon-only buttons say what they do in words). Test names on the Plan tab come from `utils/planRowCopy.ts` (`plainTestName`, `plainLabTier`,
   `plainGeneLine`): add an entry there when a short lab name reads as jargon; never change which actions appear or their order from the display layer.
 
+- One "working" pattern (round 9, user 2026-12-21: the scan animation looked like a glitch). Every scan, loading or progress bar is `components/common/loading/CalmProgress.svelte` (sheet `styles/components/calm-progress.css`): a 14px status
+  line over a thin 4px track with a short solid bar that slides (unknown share) or fills (`percent`). No gradient, skew, glow, spinning border or shimmer; only `transform` animates; `prefers-reduced-motion` stops the bar and shows
+  "Working…"; one visually hidden polite status is read out once, so do not wrap it in another `role="status"`/`aria-live`. A screen that draws its own track reuses the `calm-progress-slide` keyframes. `ActivityPulse` is retired.
+  `components/common/loading/CalmProgress.styles.test.ts` guards it, and `styles/polishRound9.styles.test.ts` extends the 14px, print (10pt notes, 11pt body) and no-emoji rules to `theme.css`, the loading and import sheets and `utils/`.
+  Pack files still hold pictures in some labels (category list, Welcome prompts, specialty modes); the interface shows them as words (`plainCategoryLabel`, `splitLabel`), never edit the packs for that.
+
 - Detail pages ("All markers by area", detail round 7, user 2026-12-20). A Simple marker card is three levels in order: what it is (title
   and chips), `What your DNA says`, `What to do` (the next step and `ConfirmWithList`, titled "Ways to check this"), then ONE
   `Technical details` disclosure (`details.mk-technical`) holding the marker-specific interpretation, the technical data and the sources

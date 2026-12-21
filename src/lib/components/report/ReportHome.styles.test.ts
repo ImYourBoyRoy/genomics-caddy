@@ -97,7 +97,7 @@ describe('ReportHero', () => {
     // The evidence label is a pill that explains itself (ConfidencePill), or one shared line when every result agrees.
     expect(markup).toContain('<ConfidencePill confidence={concern.confidence} />');
     expect(markup).toContain('{#if !sharedLevel}');
-    expect(markup).toContain('<p class="evidence-legend">');
+    expect(markup).toContain('<EvidenceLegend level={sharedLevel} line={sharedLine} />');
     expect(markup).toContain('aria-label="Details for {concern.headline}"');
     expect(markup).toContain('onJumpToTarget?.(concernCardId(concern))');
     // A confirm-first result says so in words, not only by position.

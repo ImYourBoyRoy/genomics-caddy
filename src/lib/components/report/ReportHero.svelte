@@ -26,6 +26,7 @@
   import '#lib/styles/components/report-evidence.css';
   import type { ReportSummary } from '../../utils/reportSummary.types';
   import ConfidencePill from './ConfidencePill.svelte';
+  import EvidenceLegend from './EvidenceLegend.svelte';
   import {
     concernCardId,
     firstSentence,
@@ -36,7 +37,7 @@
     sharedEvidenceLine,
     startHere,
   } from './reportHome';
-  import { CONFIDENCE_MARKS, KIND_LABELS, pluralize } from './summaryLabels';
+  import { KIND_LABELS, pluralize } from './summaryLabels';
 
   interface Props {
     summary: ReportSummary;
@@ -95,10 +96,7 @@
         <div class="report-glance">
           <h4 id={glanceId} class="report-glance-title">At a glance</h4>
           {#if sharedLine && sharedLevel}
-            <p class="evidence-legend">
-              <span class="evidence-legend-marks" aria-hidden="true">{CONFIDENCE_MARKS[sharedLevel]}</span>
-              <span>{sharedLine}</span>
-            </p>
+            <EvidenceLegend level={sharedLevel} line={sharedLine} />
           {/if}
           <ol class="report-glance-list" aria-labelledby={glanceId}>
             {#each concerns as concern (concern.concern_id)}

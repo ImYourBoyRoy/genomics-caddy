@@ -72,8 +72,7 @@ describe('NutrientAttentionCard', () => {
     expect(markup).toContain('{#each shown as nutrient (nutrient.id)}');
     expect(markup).toContain('{nutrient.name}');
     expect(markup).toContain('{nutrient.tendency}');
-    expect(markup).toContain('{CONFIDENCE_LABELS[nutrient.confidence]}');
-    expect(markup).toContain('aria-hidden="true">{CONFIDENCE_MARKS[nutrient.confidence]}');
+    expect(markup).toContain('<ConfidencePill confidence={nutrient.confidence} />');
     expect(markup).toContain('aria-label="Details for {nutrient.name}"');
     expect(markup).toContain('onJumpToTarget?.(nutrientDetailId(nutrient.id))');
     expect(markup).toContain('onJumpToTarget?.(SUMMARY_TARGET_IDS.nutrients)');
@@ -94,6 +93,28 @@ describe('NutrientAttentionCard', () => {
     expect(buttons).toBeGreaterThan(0);
     expect(markup.match(/<button\b[^>]*?type="button"/gs)?.length ?? 0).toBe(buttons);
     expect(markup).not.toMatch(/\.foods\b|food-chip|report-quick-chip/);
+  });
+});
+
+describe('nutrient evidence labels work like the first screen (shared pill, one shared line)', () => {
+  it('both surfaces use ConfidencePill and the shared line helpers, not a second copy of the chip or the logic', () => {
+    for (const source of [card, details]) {
+      expect(source).toContain("import ConfidencePill from './ConfidencePill.svelte';");
+      expect(source).toContain("import EvidenceLegend from './EvidenceLegend.svelte';");
+      expect(source).toMatch(/import \{ sharedConfidence, sharedEvidenceLine, SUMMARY_TARGET_IDS \} from '\.\/reportHome';/);
+      expect(markupOf(source)).toMatch(/\{#if !sharedLevel\}\s*(?:<p class="report-nutrient-tags">\s*)?<ConfidencePill/);
+      expect(markupOf(source)).toContain('<EvidenceLegend level={sharedLevel} line={sharedLine} />');
+      // The old per-row "Moderate evidence" chip and its own label table are gone.
+      expect(source).not.toContain('CONFIDENCE_LABELS');
+      expect(markupOf(source)).not.toContain('summary-confidence-chip');
+    }
+    expect(card).toContain('let sharedLevel = $derived(sharedConfidence(shown));');
+    expect(details).toContain('let sharedLevel = $derived(sharedConfidence(nutrients.items));');
+  });
+
+  it('the nutrient rows are items of a wrapping row that gives the pill note a whole line', () => {
+    expect(rule('.report-nutrient-tags')).toContain('flex-wrap: wrap;');
+    expect(rule('.report-nutrient-tags')).toContain('min-width: 0;');
   });
 });
 
@@ -144,7 +165,7 @@ describe('NutrientDetails', () => {
     expect(markup).toContain('{nutrientBasisLine(nutrient)}');
     expect(markup).toContain('aria-label="View DNA basis for {nutrient.name}"');
     expect(markup).toContain('aria-label="Foods that supply {nutrient.name}"');
-    expect(markup).toContain('{CONFIDENCE_LABELS[nutrient.confidence]}');
+    expect(markup).toContain('<ConfidencePill confidence={nutrient.confidence} />');
   });
 
   it('labels foods as general nutrition, keeps the iron go-easy list apart, and shows a caution where there is one', () => {

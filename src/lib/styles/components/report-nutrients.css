@@ -108,6 +108,15 @@ No hex or rgb here (the print block uses the named colours black and white).
   overflow-wrap: anywhere;
 }
 
+.report-nutrient-tags {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-s-1) var(--ds-s-2);
+}
+
 .report-nutrient-side {
   display: flex;
   min-width: 0;

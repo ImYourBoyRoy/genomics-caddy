@@ -2,7 +2,7 @@
 <script lang="ts">
   /*
   Purpose: The fuller "Nutrients" block inside "Details for each result". For every nutrient the reader's DNA singled
-  out: what it does for everyday health, what the DNA tendency is in plain words, the evidence label, which results it
+  out: what it does for everyday health, what the DNA tendency is in plain words, the evidence label (one shared line, or a pill that explains itself), which results it
   is based on, how to find out (the usual blood test), the everyday foods that supply it, and a caution where one
   belongs. One shared supplement line closes the block. With nothing singled out it says so honestly.
   Inputs: nutrients (NutrientInsights), headingLevel for the block title, onJumpToMarker(linkIds).
@@ -27,8 +27,9 @@
     NUTRIENT_HONESTY,
     SUPPLEMENT_CAVEAT,
   } from '../../utils/nutrientInsightRules';
-  import { SUMMARY_TARGET_IDS } from './reportHome';
-  import { CONFIDENCE_LABELS, CONFIDENCE_MARKS } from './summaryLabels';
+  import ConfidencePill from './ConfidencePill.svelte';
+  import EvidenceLegend from './EvidenceLegend.svelte';
+  import { sharedConfidence, sharedEvidenceLine, SUMMARY_TARGET_IDS } from './reportHome';
 
   interface Props {
     nutrients: NutrientInsights;
@@ -41,6 +42,9 @@
 
   const uid = $props.id();
 
+  // One shared level is said once under the blurb (as on the first screen) and the per-nutrient pills are dropped.
+  let sharedLevel = $derived(sharedConfidence(nutrients.items));
+  let sharedLine = $derived(sharedEvidenceLine(nutrients.items));
   let rowLevel = $derived(Math.min(headingLevel + 1, 6) as 3 | 4 | 5);
   let titleId = $derived(`${uid}-title`);
 </script>
@@ -52,15 +56,17 @@
     <p class="summary-section-blurb">
       Nutrients your DNA suggests you may want to pay more attention to. {NUTRIENT_HONESTY}
     </p>
+    {#if sharedLine && sharedLevel}
+      <EvidenceLegend level={sharedLevel} line={sharedLine} />
+    {/if}
     <ul class="nutrient-detail-list">
       {#each nutrients.items as nutrient (nutrient.id)}
         <li id={nutrientDetailId(nutrient.id)} class="nutrient-detail" data-nutrient={nutrient.id} data-direction={nutrient.direction}>
           <div class="nutrient-detail-head">
             <svelte:element this={`h${rowLevel}`} class="nutrient-detail-name">{nutrient.name}</svelte:element>
-            <span class="summary-chip summary-confidence-chip" data-confidence={nutrient.confidence}>
-              <span class="summary-confidence-marks" aria-hidden="true">{CONFIDENCE_MARKS[nutrient.confidence]}</span>
-              {CONFIDENCE_LABELS[nutrient.confidence]}
-            </span>
+            {#if !sharedLevel}
+              <ConfidencePill confidence={nutrient.confidence} />
+            {/if}
           </div>
           <dl class="nutrient-detail-facts">
             <div class="nutrient-detail-fact">

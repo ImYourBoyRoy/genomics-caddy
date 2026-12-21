@@ -134,6 +134,18 @@ describe('planActions', () => {
     expect(row?.markerIds).toEqual(['link-9', 'rs9']);
   });
 
+  it('writes a test row with a plain name and plain words for its tier, and keeps the raw tier for sorting', () => {
+    const ferritin = items.find((item) => item.id === 'tests:ferritin');
+    expect(ferritin?.text).toBe('Ferritin blood test (iron stores)');
+    expect(ferritin?.evidence).toBe('discuss');
+    expect(ferritin?.evidenceText).toBe('Bring this up at a routine visit');
+    const b12 = items.find((item) => item.id === 'tests:b12');
+    expect(b12?.evidenceText).toBe('Optional, or if you have symptoms');
+    expect(b12?.polarity).toBe('do');
+    // Only labs get a plain tier line; the other areas keep the evidence text they always had.
+    expect(items.find((item) => item.domain === 'medicines')?.evidenceText).toBeUndefined();
+  });
+
   it('routes confirmation-bound domains to discuss', () => {
     expect(items.find((item) => item.domain === 'medicines')?.polarity).toBe('discuss');
     expect(items.find((item) => item.id === 'tests:ferritin')?.polarity).toBe('discuss');

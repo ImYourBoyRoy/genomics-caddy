@@ -182,6 +182,17 @@ Domain tags and polarity marks live in finding-rows.css; they are restyled for t
   overflow-wrap: anywhere;
 }
 
+/* The plain "what kind of step" words are a 14px chip, not a micro tag. */
+.plan-item-meta > .plan-item-tag {
+  padding: 2px var(--ds-s-3);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-pill);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.4;
+}
+
 /* What to do with the row, in words: 14px semibold, never an uppercase micro label. */
 .plan-item .polarity-mark {
   min-width: 0;

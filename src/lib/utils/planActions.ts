@@ -15,6 +15,7 @@ recommendationThemes.ts), so one DNA finding does not fan out into many rows.
 
 import { isStatelessDirectionLabel, type ActionablePlan, type TopFinding } from './actionabilityEngine';
 import { buildActivityThemes, buildFoodThemes, buildSupplementThemes } from './recommendationThemes';
+import { plainLabTier, plainTestName } from './planRowCopy';
 import type { RecommendationTheme, RecommendationThemePolarity } from './recommendationThemes.types';
 
 export const ACTION_DOMAINS = ['tests', 'medicines', 'conditions', 'diet', 'exercise', 'supplements'] as const;
@@ -43,6 +44,8 @@ export interface PlanActionItem {
   genes: string[];
   /** Short evidence label for the evidence meter, when the plan provides one. */
   evidence: string;
+  /** The plain words a reader sees for `evidence` (a lab's tier reads "Bring this up with your doctor"); falls back to `evidence`. */
+  evidenceText?: string;
   /**
    * Set on diet, exercise and supplement rows: they are one row per theme (a de-duplicated group of
    * recommendations), not one per authored item. The fields below describe that theme.
@@ -107,11 +110,12 @@ export function buildPlanActionItems(plan: ActionablePlan): PlanActionItem[] {
       id: `tests:${lab.canonical_id}`,
       domain: 'tests',
       polarity: lab.tier === 'optional' ? 'do' : 'discuss',
-      text: lab.name,
+      text: plainTestName(lab.name),
       detail: lab.purpose || lab.reason,
       markerIds: uniqueStrings(lab.basis_marker_ids),
       genes: uniqueStrings(lab.basis_genes),
       evidence: lab.tier,
+      evidenceText: plainLabTier(lab.tier),
     });
   }
 

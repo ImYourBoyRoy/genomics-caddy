@@ -31,14 +31,16 @@ checks do not download data automatically. A report banner points to
 catalogs; missing catalogs remain available through **Sync All Missing**.
 
 The sidebar's **Reference data** card says in one line whether everything is
-ready ("All set", "4 of 9 ready", "Downloading…") and offers one button when
+ready ("All set", "4 of 9 ready", "Downloading…"), says the progress in words
+("All 9 databases are ready on this computer.") and offers one button when
 something is missing (**Download missing**) or newer (**Update**). Open
 **Details** under it to see each database with its name, a state label
 (**Ready**, **Needs sorting**, **Not downloaded**, **Update available** or
 **Problem**), one plain sentence about that state with the next step (for
 example "The file is downloaded but not sorted yet. Press Index now (takes a few
 minutes)."), and its **Download**, **Update**, **Index now**, **Try again** or
-**Delete** buttons. Each database has an **About** line that starts closed.
+**Delete** buttons. Details also holds the note that these are public files and
+that downloading them does not send your DNA anywhere. Each database has an **About** line that starts closed.
 Open it to read what the database is, what it adds to your report, what the
 report cannot do without it, and a few quiet facts (records when the app knows
 them, size, last updated, version and who publishes it, with the source address

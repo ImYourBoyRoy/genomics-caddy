@@ -118,8 +118,9 @@ SQLite sidecars, and curated marker-pack source data.
   flat rows inside: "Your DNA" (profile list, select, delete, add) and ONE "Reference data" card
   (`ReferenceDatabasesPanel.svelte`). The card's collapsed view is a plain status line ("All set",
   "4 of 9 ready", "Downloading…"; wording in the pure, tested `referenceDataCard.ts`), one calm
-  sentence and a single primary action ("Download missing", or "Update" when only updates are
-  waiting). Everything technical (per-database rows with sizes, source and version, live
+  sentence that says the progress in words (no segmented bar: seven segments against "of 9" confused) and a
+  single primary action ("Download missing", or "Update" when only updates are waiting). The "public files, nothing of
+  your DNA is sent" note (`REFERENCE_PRIVACY_NOTE`) sits inside Details. Everything technical (per-database rows with sizes, source and version, live
   progress, delete, and the app/marker-pack/database/genome-map update checks from
   `DataStatusCard.svelte`, which has no surface of its own) sits in the "Details" accordion, closed
   by default. `Sidebar.svelte` opens it by itself while a download or update runs (not for quiet
@@ -656,7 +657,7 @@ SQLite sidecars, and curated marker-pack source data.
   the `needs_clinician` note. Check layout at 640 px and 1865 px on the dev route `/__themes-preview` (synthetic fixtures in
   `src/lib/dev/themePreviewFixtures.ts`).
 - One ranked summary per report: `summaryForReport(report, plan?)` in `utils/reportSummaryCache.ts` (cached by report object)
-  is what the Report chapter, the Plan tab's "Your top concerns" strip, Ask AI (`buildConsultationPack`,
+  is what the Report chapter, the Plan tab's folded "Your top five (from your summary)" strip, Ask AI (`buildConsultationPack`,
   `getDynamicQuestions`, `sendConsultationPrompt`) and the personal/AI exports (`audienceBundleOptions`) all read; never
   rebuild it per component, and never import it in `+page.svelte` (the panels are lazy chunks). Without a summary every
   consumer behaves as before. Print makes the summary the first page. The UI audit reads aggregate counts from
@@ -729,8 +730,8 @@ SQLite sidecars, and curated marker-pack source data.
   literal size below `0.875rem` in those sheets). A tab opens with the shared page header (`styles/components/page-header.css`:
   `.pg-header` with `ds-eyebrow`, `ds-title`, `ds-lead`; `.pg-scope` sizes buttons, `.pg-card` and `.pg-helper` are the one card and
   helper text), not its own kicker and heading. Header: name 20px semibold, sex badge 14px, primary tab 15px semibold with a 2px accent
-  underline (`--hdr-fs-tab` is the only local size token), second level 14px. Plan shows the top concerns as compact rows (rank, plain
-  headline, one short line, tags; the accent marks only the "Start here" row). Plain wording wins over database words in these
+  underline (`--hdr-fs-tab` is the only local size token), second level 14px. Plan shows the top concerns as one folded line ("Your top five (from your summary)", opens in place, links back to
+  the Report) holding compact rows (rank, plain headline, one short line, tags; the accent marks only the "Start here" row). Plain wording wins over database words in these
   tabs ("Your background", "See the DNA behind this"); the raw-genotype disclosure on the Context tab is written once. Do not add
   gradient or glow decoration, or a third surface level, to these screens.
 

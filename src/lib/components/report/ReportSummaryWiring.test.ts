@@ -89,7 +89,8 @@ describe('exports', () => {
 describe('Plan tab', () => {
   it('shows a compact top-concerns strip that links back to Your summary', () => {
     expect(plan).toContain('summaryForReport(generatedReport, plan, ancestry)');
-    expect(plan).toContain('Your top concerns');
+    expect(plan).toContain('(from your summary)');
+    expect(plan).not.toContain('Your top concerns');
     expect(plan).toContain('See why in Your summary');
     expect(plan).toContain('{#each summary.concerns as concern, index (concern.concern_id)}');
     // No concerns, no strip: the whole section is behind this guard.
@@ -97,6 +98,15 @@ describe('Plan tab', () => {
     expect(plan).toContain('{KIND_LABELS[concern.kind]}');
     expect(plan).toContain('<ol class="plan-concerns-list">');
     expect(plan).toContain('aria-labelledby="plan-concerns-title"');
+  });
+
+  it('folds the concerns strip by default and keeps it a real button with aria-expanded (round 7)', () => {
+    expect(plan).toContain('let concernsOpen = $state(false);');
+    expect(plan).toContain('aria-expanded={concernsOpen}');
+    expect(plan).toContain('aria-controls="plan-concerns-body"');
+    expect(plan).toContain('{#if concernsOpen}');
+    expect(plan).toContain('Starts with: {summary.concerns[0].headline}');
+    expect(planCss).toContain('.plan-concerns-toggle:focus-visible');
   });
 
   it('keeps the strip static, wrapping and keyboard reachable, and keeps the themes it already passes', () => {

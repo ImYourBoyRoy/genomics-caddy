@@ -261,6 +261,33 @@ Domain tags and polarity marks live in finding-rows.css; they are restyled for t
 .plan-concerns-head > div { min-width: 0; }
 .plan-concerns-head .pg-helper { margin-top: var(--ds-s-1); }
 
+.plan-concerns-title { margin: 0; }
+
+.plan-concerns-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-s-2);
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-r-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.plan-concerns-toggle:hover { color: var(--accent-bright); }
+.plan-concerns-toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+.plan-concerns-caret {
+  display: inline-block;
+  width: 1rem;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+}
+
 .plan-concerns-link {
   min-height: 40px;
   padding: var(--ds-s-1) var(--ds-s-3);
@@ -362,5 +389,6 @@ Domain tags and polarity marks live in finding-rows.css; they are restyled for t
 
 @media (prefers-reduced-motion: reduce) {
   .plan-concerns-link,
+  .plan-concerns-toggle,
   .plan-filter { transition: none; animation: none; }
 }

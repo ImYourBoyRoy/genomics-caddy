@@ -68,6 +68,14 @@
   let summary = $derived(generatedReport && plan ? summaryForReport(generatedReport, plan, ancestry) : null);
   let items = $derived(plan ? buildPlanActionItems(plan) : []);
   let byDomain = $derived(groupActionsByDomain(items));
+  // The ranked list is already the first thing on the Report tab, so here it starts folded (one line and a link back).
+  let concernsOpen = $state(false);
+  const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+  let concernsTitle = $derived.by(() => {
+    const count = summary?.concerns.length ?? 0;
+    if (count === 1) return 'Your top result (from your summary)';
+    return `Your top ${NUMBER_WORDS[count] ?? count} (from your summary)`;
+  });
   let activeDomain = $state<ActionDomain | 'all'>('all');
   // The Plan tab is mounted without props for themes, so it groups its own plan; a caller can still pass themes in.
   let effectiveThemes = $derived(
@@ -176,11 +184,29 @@
     </div>
   {:else}
     {#if summary && summary.concerns.length > 0}
+      <!-- Compact on purpose: the full ranked list lives in Your summary. Here it is one line that opens in place. -->
       <section class="plan-concerns pg-card" aria-labelledby="plan-concerns-title">
         <div class="plan-concerns-head">
           <div>
-            <h3 id="plan-concerns-title" class="pg-card-title">Your top concerns</h3>
-            <p class="pg-helper">Start with number 1. Each one is explained in full in your report.</p>
+            <h3 id="plan-concerns-title" class="pg-card-title plan-concerns-title">
+              <button
+                type="button"
+                class="plan-concerns-toggle"
+                aria-expanded={concernsOpen}
+                aria-controls="plan-concerns-body"
+                onclick={() => (concernsOpen = !concernsOpen)}
+              >
+                <span class="plan-concerns-caret" aria-hidden="true">{concernsOpen ? '▾' : '▸'}</span>
+                <span>{concernsTitle}</span>
+              </button>
+            </h3>
+            <p class="pg-helper">
+              {#if concernsOpen}
+                Start with number 1. Each one is explained in full in your report.
+              {:else}
+                Starts with: {summary.concerns[0].headline}
+              {/if}
+            </p>
           </div>
           {#if onOpenReport}
             <button type="button" class="plan-concerns-link" onclick={() => onOpenReport?.()}>
@@ -188,21 +214,23 @@
             </button>
           {/if}
         </div>
-        <ol class="plan-concerns-list">
-          {#each summary.concerns as concern, index (concern.concern_id)}
-            <li class="plan-concern" data-start={index === 0 ? 'true' : undefined}>
-              <div class="plan-concern-main">
-                <span class="plan-concern-headline">{concern.headline}</span>
-                {#if concern.what_to_do}<span class="plan-concern-action">{concern.what_to_do}</span>{/if}
-              </div>
-              <span class="plan-concern-tags">
-                {#if index === 0}<span class="plan-concern-start">Start here</span>{/if}
-                <span class="plan-concern-kind ds-pill">{KIND_LABELS[concern.kind]}</span>
-                {#if concern.evidence_label}<span class="ds-pill">{concern.evidence_label}</span>{/if}
-              </span>
-            </li>
-          {/each}
-        </ol>
+        {#if concernsOpen}
+          <ol class="plan-concerns-list" id="plan-concerns-body">
+            {#each summary.concerns as concern, index (concern.concern_id)}
+              <li class="plan-concern" data-start={index === 0 ? 'true' : undefined}>
+                <div class="plan-concern-main">
+                  <span class="plan-concern-headline">{concern.headline}</span>
+                  {#if concern.what_to_do}<span class="plan-concern-action">{concern.what_to_do}</span>{/if}
+                </div>
+                <span class="plan-concern-tags">
+                  {#if index === 0}<span class="plan-concern-start">Start here</span>{/if}
+                  <span class="plan-concern-kind ds-pill">{KIND_LABELS[concern.kind]}</span>
+                  {#if concern.evidence_label}<span class="ds-pill">{concern.evidence_label}</span>{/if}
+                </span>
+              </li>
+            {/each}
+          </ol>
+        {/if}
       </section>
     {/if}
 

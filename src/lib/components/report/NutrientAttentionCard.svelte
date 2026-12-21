@@ -3,7 +3,7 @@
   /*
   Purpose: "Nutrients worth attention", the card under the hero. It names the nutrients the reader's DNA suggests they
   may want to pay more attention to (up to four), each with one plain line on the DNA tendency, an evidence label as
-  text, and a Details link to the full nutrient block. Foods are not listed here: they sit in the "Foods that supply
+  text, and a Details button to the full nutrient block. Foods are not listed here: they sit in the "Foods that supply
   these" card beside it, each food showing the nutrient it is for.
   Inputs: nutrients (NutrientInsights from nutrientInsights.ts), onJumpToTarget(domId).
   Outputs: One labelled card. With no nutrient singled out it says so honestly and that the usual basics still apply.
@@ -13,6 +13,7 @@
   */
   import '#lib/styles/components/report-summary.css';
   import '#lib/styles/components/report-home.css';
+  import '#lib/styles/components/report-hero-layout.css';
   import '#lib/styles/components/report-nutrients.css';
   import {
     cardNutrients,
@@ -68,7 +69,7 @@
             {#if onJumpToTarget}
               <button
                 type="button"
-                class="report-link-button"
+                class="report-button"
                 aria-label="Details for {nutrient.name}"
                 onclick={() => onJumpToTarget?.(nutrientDetailId(nutrient.id))}
               >
@@ -83,7 +84,7 @@
       <p class="ds-small report-nutrients-more">
         {hiddenCount} more {pluralize(hiddenCount, 'nutrient is', 'nutrients are')} in the details.
         {#if onJumpToTarget}
-          <button type="button" class="report-link-button" onclick={() => onJumpToTarget?.(SUMMARY_TARGET_IDS.nutrients)}>
+          <button type="button" class="report-button" onclick={() => onJumpToTarget?.(SUMMARY_TARGET_IDS.nutrients)}>
             See all nutrients
           </button>
         {/if}

@@ -2,12 +2,12 @@
 <script lang="ts">
   /*
   Purpose: One ranked concern of "Your summary" as a calm numbered card: rank, plain headline, one line
-  of why, a clearly separated "What to do" line, who it applies to, a confidence chip with a text label,
-  and a collapsed "Why it ranks here" disclosure.
+  of why, a clearly separated "What to do" line, who it applies to, an evidence pill that explains itself (a button that
+  says what the level means) and a collapsed "Why it ranks here" disclosure.
   Inputs: concern (SummaryConcern), onJumpToMarker(linkIds), headingLevel.
   Outputs: An article with a "View DNA basis" button and a disclosure that shows the ranking reason,
   marker count and genes once.
-  Notes: Plain props only, no store access, no genotype values. Confidence and signal size are always text
+  Notes: Plain props only, no store access, no genotype values. The evidence level and signal size are always text
   (never color only); the signal size is optional and simply absent when the engine does not send it. Every
   concern needs a clinician's review, so the section above the list says so once in a calm line; this card
   keeps the stronger amber "Check with your doctor first" notice only for confirm-first and medicine
@@ -18,7 +18,8 @@
   import '#lib/styles/components/report-summary.css';
   import type { SummaryConcern } from '../../utils/reportSummary.types';
   import { concernCardId } from './reportHome';
-  import { CONFIDENCE_LABELS, CONFIDENCE_MARKS, KIND_LABELS, pluralize, signalLabel } from './summaryLabels';
+  import ConfidencePill from './ConfidencePill.svelte';
+  import { KIND_LABELS, pluralize, signalLabel } from './summaryLabels';
 
   interface Props {
     concern: SummaryConcern;
@@ -59,10 +60,7 @@
     <div class="summary-concern-title">
       <p class="summary-chip-row">
         <span class="summary-chip summary-kind-chip" data-kind={concern.kind}>{KIND_LABELS[concern.kind]}</span>
-        <span class="summary-chip summary-confidence-chip" data-confidence={concern.confidence}>
-          <span class="summary-confidence-marks" aria-hidden="true">{CONFIDENCE_MARKS[concern.confidence]}</span>
-          {CONFIDENCE_LABELS[concern.confidence]}
-        </span>
+        <ConfidencePill confidence={concern.confidence} />
         {#if signal}
           <span class="summary-signal" data-signal={concern.signal_size}>{signal}</span>
         {/if}

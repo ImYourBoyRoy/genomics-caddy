@@ -159,7 +159,7 @@ describe('SummaryFoodLists', () => {
     expect(foods).toContain('{pick.name}');
     expect(foods).toContain('{#each pick.foods as food');
     expect(foods).toContain('{pick.one_line}');
-    expect(foods).toContain('{CONFIDENCE_LABELS[pick.confidence]}');
+    expect(foods).toContain('<ConfidencePill confidence={pick.confidence} />');
     expect(foods).toContain('General nutrition');
     expect(foods).toContain('Helps with: {helps}');
     expect(foods).toContain('View DNA basis');
@@ -283,12 +283,13 @@ describe('accessibility', () => {
     });
     expect(new Set(Object.values(CONFIDENCE_MARKS)).size).toBe(3);
     expect(Object.values(KIND_LABELS).every((label) => label.length > 0)).toBe(true);
-    expect(concern).toContain('{CONFIDENCE_LABELS[concern.confidence]}');
+    // The evidence pill is its own component (ConfidencePill.svelte): its words come from CONFIDENCE_PILL_LABELS.
+    expect(concern).toContain('<ConfidencePill confidence={concern.confidence} />');
     expect(concern).toContain('{KIND_LABELS[concern.kind]}');
     expect(concern).toContain('<span class="summary-sr-only">Priority </span>');
     // Decorative marks are hidden from screen readers; the text carries the meaning.
     expect(summary + concern + foods).not.toMatch(/aria-hidden="true">\s*\{CONFIDENCE_LABELS/);
-    expect(concern).toContain('aria-hidden="true">{CONFIDENCE_MARKS[concern.confidence]}');
+    expect(read('./ConfidencePill.svelte')).toContain('aria-hidden="true">{CONFIDENCE_MARKS[confidence]}');
   });
 
   it('formats benefit areas and plurals in plain words', () => {

@@ -1,0 +1,86 @@
+/* ./src/lib/styles/components/report-evidence.css */
+/*
+Purpose: The evidence label that explains itself (ConfidencePill) and the one shared line above a list when every result rests
+on the same level ("All five rest on moderate evidence (several studies agree, not yet strong).").
+The pill keeps the summary-chip and summary-confidence-chip classes (report-summary.css gives it its border and text colour per
+level); this sheet only makes it a button, draws the little caret and styles the note it opens. The note stays in the page with
+the hidden attribute and print opens it.
+Type, spacing and radius come from design-tokens.css (--ds-*); colours come from the theme variables, so dark and light both
+follow. Static sheet for WebKitGTK first paint; do not move these rules into a Svelte scoped <style> block. No hex or rgb, no
+transitions. Meaning is always the words; the dots and the caret are decoration.
+*/
+
+/* The wrapper takes no box: the pill and its note are items of the flex row that holds them. */
+.evidence-pill-wrap { display: contents; }
+
+.summary-chip.evidence-pill {
+  min-height: 2rem;
+  box-sizing: border-box;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.summary-chip.evidence-pill:hover {
+  border-color: currentcolor;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.summary-chip.evidence-pill:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.evidence-pill-caret {
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin-left: var(--ds-s-1);
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
+  transform: translateY(-0.15em) rotate(45deg);
+}
+
+.evidence-pill[aria-expanded="true"] .evidence-pill-caret { transform: translateY(0.1em) rotate(-135deg); }
+
+/* What the level means: one calm line under the chips, a whole row of the flex container. */
+.evidence-pill-meaning {
+  order: 99;
+  flex: 1 0 100%;
+  min-width: 0;
+  max-width: var(--ds-measure);
+  box-sizing: border-box;
+  padding-left: var(--ds-s-3);
+  border-left: 2px solid var(--border-strong);
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* A class display value could beat the hidden attribute, so say it. */
+.evidence-pill-meaning[hidden] { display: none; }
+
+/* The one shared line under "At a glance": says the level once instead of five identical pills. */
+.evidence-legend {
+  display: flex;
+  min-width: 0;
+  max-width: var(--ds-measure);
+  align-items: baseline;
+  gap: var(--ds-s-2);
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.evidence-legend-marks { flex: none; color: var(--text-secondary); font-size: var(--ds-fs-label); letter-spacing: 0.08em; }
+
+@media print {
+  /* Collapsed on screen, open on paper. */
+  .evidence-pill-meaning[hidden] { display: block !important; }
+  .evidence-pill-caret { display: none !important; }
+  .evidence-pill-meaning { border-left: 2px solid black !important; }
+}

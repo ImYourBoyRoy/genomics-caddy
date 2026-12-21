@@ -94,10 +94,11 @@ describe('report export actions', () => {
     expect(styleBlock).toContain('.report-export-item:focus-visible');
     expect(styleBlock).toContain('outline: 2px solid var(--focus-ring);');
     const menu = styleBlock.match(/\.report-export-more-menu \{[\s\S]*?\n  \}/)?.[0] ?? '';
-    expect(menu).toContain('right: 0;');
+    // The actions are left aligned (they sit in the hero's side column): the menu opens from the button's left edge.
+    expect(menu).toContain('left: 0;');
     expect(menu).toContain('max-width: min(22rem, calc(100vw - 2rem));');
     expect(menu).toContain('box-shadow: var(--ds-shadow-card);');
-    // Below 900px the menu opens to the right of the (left-aligned) button instead.
-    expect(styleBlock.slice(styleBlock.indexOf('@media (max-width: 900px)'))).toContain('left: 0;');
+    expect(styleBlock).not.toContain('text-align: right;');
+    expect(styleBlock).not.toContain('align-items: flex-end;');
   });
 });

@@ -58,6 +58,8 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     referenceChapter?: Snippet;
     /** The slim "N markers checked" line (ReportContextLine), placed between the first screen and the "Jump to" row. */
     contextLine?: Snippet;
+    /** The report actions (Save personal report, Share or export), shown in the side column of the hero card. From ReportView. */
+    heroActions?: Snippet;
     /** The population group the person chose for this profile (Context tab), or null. Changes the summary's "how common" wording. */
     ancestry?: AncestryGroup | null;
   }
@@ -78,6 +80,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     markersChapter,
     referenceChapter,
     contextLine,
+    heroActions,
     ancestry = null,
   }: Props = $props();
 
@@ -392,7 +395,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   <!-- First screen: the short version (hero with "Start here" and "At a glance"), three quick cards, the story folded away,
        then one slim context line. Everything is built from the same ranked summary as the cards below. -->
   <div class="report-home">
-    <ReportHero summary={rankedSummary} onJumpToTarget={jumpToSummaryTarget} onOpenFullReport={openFullReport} />
+    <ReportHero summary={rankedSummary} actions={heroActions} onJumpToTarget={jumpToSummaryTarget} onOpenFullReport={openFullReport} />
     <NutrientAttentionCard nutrients={nutrientInsights} onJumpToTarget={jumpToSummaryTarget} />
     <ReportQuickCards
       summary={rankedSummary}

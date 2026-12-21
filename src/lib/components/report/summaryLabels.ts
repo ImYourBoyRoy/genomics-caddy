@@ -16,6 +16,33 @@ export const CONFIDENCE_LABELS: Record<SummaryConfidence, string> = {
   early: 'Early evidence',
 };
 
+/**
+ * The short label on an evidence pill: "Evidence: moderate". The level comes first so five equal pills read as one fact,
+ * and the pill is a button that reveals CONFIDENCE_MEANINGS (see ConfidencePill.svelte).
+ */
+export const CONFIDENCE_PILL_LABELS: Record<SummaryConfidence, string> = {
+  strong: 'Evidence: strong',
+  moderate: 'Evidence: moderate',
+  early: 'Evidence: early',
+};
+
+/**
+ * What each level means, in one calm sentence (grade 5 to 8). Evidence says how well studies back the link between a
+ * DNA spot and a trait; it is never the person's own chance of getting anything.
+ */
+export const CONFIDENCE_MEANINGS: Record<SummaryConfidence, string> = {
+  strong: 'Many studies agree and the link has held up when others checked it. It is still a tendency, not a certainty.',
+  moderate: 'Several studies agree, but the link is not yet strong. Take it as a tendency, not a certainty.',
+  early: 'Only a few studies so far, or an early idea. It is a first sign that needs more research.',
+};
+
+/** The same meaning as a short phrase for the one shared line above a list ("All five rest on moderate evidence (...)"). */
+export const CONFIDENCE_GISTS: Record<SummaryConfidence, string> = {
+  strong: 'many studies agree',
+  moderate: 'several studies agree, not yet strong',
+  early: 'a first sign from a few studies',
+};
+
 /** Filled and empty dots, decoration only (aria-hidden where used). */
 export const CONFIDENCE_MARKS: Record<SummaryConfidence, string> = {
   strong: '●●●',

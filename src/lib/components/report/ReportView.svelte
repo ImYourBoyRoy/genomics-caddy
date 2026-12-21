@@ -666,31 +666,14 @@
     <ReportLoadingState sampleName={selectedSample.name} progress={reportProgress} />
   {/key}
 {:else if generatedReport}
-  <!-- Title row: "Your results", the display title, one primary "Save personal report" button and a quiet "Share or
-       export" menu. The first screen (hero, quick cards, context line) and the chapters follow inside the dashboard panel. -->
+  <!-- Title row: "Your results" and the display title. The report actions (one primary "Save personal report" button and a quiet
+       "Share or export" menu) sit in the side column of the hero card, a snippet of the dashboard panel below. -->
   <ReportHeader
     {generatedReport}
     {foundMarkersCount}
     {totalMarkersChecked}
     presentationMode={presentationMode}
-  >
-    {#snippet actions()}
-      <ReportExportActions
-        {audienceExportBusy}
-        {aiJsonBusy}
-        {discoveryExportBusy}
-        {isPreparingPrint}
-        {audienceExportHint}
-        {discoveryExportHint}
-        onExportAiJson={exportAiReviewJson}
-        onExportAudience={exportAudienceReport}
-        onExportCuratedJson={exportCuratedJson}
-        onExportFullCatalogJson={exportFullCatalogJson}
-        onPrintReport={printReport}
-        onPrintClinician={printClinicianSummary}
-      />
-    {/snippet}
-  </ReportHeader>
+  />
 
   {#if clinicianPrintSummary}
     <ClinicianPrintSheet summary={clinicianPrintSummary} />
@@ -712,6 +695,24 @@
       markerCount={visibleMarkerCount}
       ancestry={ancestryGroupFor(profileContext?.ancestry)}
     >
+      <!-- The report actions: one primary "Save personal report" and a quiet "Share or export" menu, beside the headline. -->
+      {#snippet heroActions()}
+        <ReportExportActions
+          {audienceExportBusy}
+          {aiJsonBusy}
+          {discoveryExportBusy}
+          {isPreparingPrint}
+          {audienceExportHint}
+          {discoveryExportHint}
+          onExportAiJson={exportAiReviewJson}
+          onExportAudience={exportAudienceReport}
+          onExportCuratedJson={exportCuratedJson}
+          onExportFullCatalogJson={exportFullCatalogJson}
+          onPrintReport={printReport}
+          onPrintClinician={printClinicianSummary}
+        />
+      {/snippet}
+
       <!-- The slim context line: how many markers were checked and the four finding counts as plain links. -->
       {#snippet contextLine()}
         <ReportContextLine

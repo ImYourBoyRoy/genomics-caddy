@@ -40,6 +40,9 @@ describe('first screen: order and wiring', () => {
     expect(order.every((index) => index > -1)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(view.indexOf('<ReportHeader')).toBeLessThan(view.indexOf('<DashboardSummaryPanel'));
+    // The report actions are a snippet of the panel (they sit in the hero's side column), not of the title row.
+    expect(view.indexOf('{#snippet heroActions()}')).toBeGreaterThan(view.indexOf('<DashboardSummaryPanel'));
+    expect(view.indexOf('<ReportExportActions')).toBeGreaterThan(view.indexOf('{#snippet heroActions()}'));
     expect(view.indexOf('{#snippet contextLine()}')).toBeGreaterThan(view.indexOf('<DashboardSummaryPanel'));
   });
 
@@ -91,13 +94,42 @@ describe('ReportHero', () => {
     expect(markup).toContain('<span class="summary-sr-only">Priority </span>{concern.rank}');
     expect(markup).toContain('{concern.headline}');
     expect(markup).toContain('{firstSentence(concern.why)}');
-    expect(markup).toContain('{CONFIDENCE_LABELS[concern.confidence]}');
-    expect(markup).toContain('aria-hidden="true">{CONFIDENCE_MARKS[concern.confidence]}');
+    // The evidence label is a pill that explains itself (ConfidencePill), or one shared line when every result agrees.
+    expect(markup).toContain('<ConfidencePill confidence={concern.confidence} />');
+    expect(markup).toContain('{#if !sharedLevel}');
+    expect(markup).toContain('<p class="evidence-legend">');
     expect(markup).toContain('aria-label="Details for {concern.headline}"');
     expect(markup).toContain('onJumpToTarget?.(concernCardId(concern))');
     // A confirm-first result says so in words, not only by position.
     expect(markup).toContain("{#if concern.kind === 'confirm-first'}");
     expect(markup).toContain('{KIND_LABELS[concern.kind]}');
+  });
+
+  it('makes Details, See all results and Open the full report clear secondary buttons, not bare text', () => {
+    const markup = markupOf(hero);
+    expect(markup).not.toContain('report-link-button');
+    expect(markup.match(/class="report-button"/g)).toHaveLength(3);
+    expect(markup).toMatch(/class="report-button"\s+aria-label="Details for \{concern\.headline\}"/);
+    expect(markup).toContain('See all results');
+    expect(markup).toContain('Open the full report');
+  });
+
+  it('puts the report actions and "How to read this" in a side column next to the headline block', () => {
+    const markup = markupOf(hero);
+    expect(hero).toContain('actions?: Snippet;');
+    expect(markup).toContain('<div class="report-hero-layout">');
+    expect(markup).toContain('<div class="report-hero-actions no-print">');
+    expect(markup).toContain('{@render actions()}');
+    expect(markup).toContain('<div class="report-hero-main">');
+    expect(markup).toContain('<section class="report-howto" aria-labelledby={howtoId}>');
+    expect(markup).toContain('<h4 id={howtoId} class="report-howto-title">How to read this</h4>');
+    expect(markup).toContain('{#each HOW_TO_READ as line (line.term)}');
+    // Reading order is the layout order on a narrow card: actions, the headline block, then "How to read this".
+    const order = ['report-hero-actions', 'report-hero-main', 'report-howto'].map((name) => markup.indexOf(`class="${name}`));
+    expect(order.every((index) => index > -1)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(panel).toContain('actions={heroActions}');
+    expect(panel).toContain('heroActions?: Snippet;');
   });
 
   it('says so kindly when nothing was ranked, and keeps the other results reachable', () => {
@@ -249,7 +281,8 @@ describe('report-home.css', () => {
   });
 
   it('stacks the row chips under the text in a narrow card and below 900px stacks the title row', () => {
-    expect(css).toContain('@container (max-width: 44rem)');
+    expect(css).toContain('@container hero-main (max-width: 36rem)');
+    expect(rule('.report-hero-card')).toContain('container-name: hero;');
     expect(rule('.report-hero-card')).toContain('container-type: inline-size;');
     expect(css).toContain('@media (max-width: 900px)');
   });

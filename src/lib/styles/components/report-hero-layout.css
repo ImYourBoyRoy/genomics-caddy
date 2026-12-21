@@ -1,0 +1,142 @@
+/* ./src/lib/styles/components/report-hero-layout.css */
+/*
+Purpose: The frame of the first-screen hero card (ReportHero): the headline block with "Start here" and "At a glance" on the
+left, and a calm side column on the right on a wide card with the report actions (Save personal report, Share or export) and
+"How to read this". On a narrow card there is one column: actions, the headline block, then "How to read this". Also the one
+secondary button (.report-button) used for Details and See all results.
+The layout follows the width of the HERO CARD (a container query), not the window, so it also holds with the sidebar open:
+two columns from 56rem of card content (about a 1300px window with the sidebar open, 1100px with it collapsed), one below.
+Type, spacing and radius come from design-tokens.css (--ds-*); colours come from the theme variables, so dark and light both
+follow. Static sheet for WebKitGTK first paint; do not move these rules into a Svelte scoped <style> block. No hex or rgb, no
+gradient, no glow, no transitions. Every flex or grid child sets min-width: 0 and long words wrap.
+*/
+
+.report-hero-layout {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "actions"
+    "main"
+    "howto";
+  gap: var(--ds-s-5);
+}
+
+.report-hero-actions {
+  display: flex;
+  min-width: 0;
+  grid-area: actions;
+}
+
+.report-hero-main {
+  display: flex;
+  min-width: 0;
+  grid-area: main;
+  flex-direction: column;
+  gap: var(--ds-s-4);
+  container-name: hero-main;
+  container-type: inline-size;
+}
+
+/* "How to read this": three short lines, a quiet panel (one surface step, no accent). */
+.report-howto {
+  display: flex;
+  min-width: 0;
+  box-sizing: border-box;
+  grid-area: howto;
+  flex-direction: column;
+  align-self: start;
+  gap: var(--ds-s-3);
+  padding: var(--ds-s-4) var(--ds-s-5);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-md);
+  background: var(--surface-subtle);
+}
+
+.report-howto-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-card-title);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+}
+
+.report-howto-list {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  gap: var(--ds-s-3);
+  list-style: none;
+}
+
+.report-howto-item {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.report-howto-term { font-weight: var(--ds-fw-semibold); }
+
+@container hero (min-width: 56rem) {
+  .report-hero-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "main actions"
+      "main howto";
+    column-gap: var(--ds-s-6);
+    row-gap: var(--ds-s-4);
+  }
+
+  /* The actions stack in the side column: the primary button on top, the quiet menu under it, both the full column wide. */
+  .report-hero-card .report-hero-actions .report-actions { width: 100%; align-items: stretch; }
+  .report-hero-card .report-hero-actions .report-actions-row { flex-direction: column; align-items: stretch; }
+  .report-hero-card .report-hero-actions .report-export-more > summary { display: flex; justify-content: space-between; }
+  .report-hero-card .report-hero-actions .report-export-more-menu {
+    right: 0;
+    left: 0;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+  }
+}
+
+/* ---------- The secondary button: Details, See all results ---------- */
+
+.report-button {
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ds-s-2) var(--ds-s-4);
+  border: 1px solid var(--accent);
+  border-radius: var(--ds-r-sm);
+  background: transparent;
+  color: var(--accent-bright);
+  font: inherit;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+
+.report-button:hover { border-color: var(--accent-bright); background: var(--surface-subtle); }
+
+.report-button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media print {
+  .report-hero-layout { display: block; }
+  .report-hero-actions,
+  .report-button { display: none !important; }
+  .report-howto { margin-top: var(--ds-s-4); border: 1px solid black !important; }
+}

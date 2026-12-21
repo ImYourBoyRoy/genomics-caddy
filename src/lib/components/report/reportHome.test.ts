@@ -9,12 +9,16 @@ import {
   foodTargetId,
   heroHeadline,
   heroLead,
+  HOW_TO_READ,
   limitGroups,
   medicineCardLine,
   medicineCountText,
+  sharedConfidence,
+  sharedEvidenceLine,
   startHere,
   SUMMARY_TARGET_IDS,
 } from './reportHome';
+import { CONFIDENCE_GISTS, CONFIDENCE_MEANINGS, CONFIDENCE_PILL_LABELS } from './summaryLabels';
 
 describe('hero wording', () => {
   it('counts what was really found, never the cap of five, and says where to start', () => {
@@ -218,5 +222,70 @@ describe('slim context line', () => {
   it('shows no database totals or jargon in any label', () => {
     const text = JSON.stringify(contextCountLabels({ priority: 9, higherConcern: 2, context: 3, protective: 4 }));
     expect(text).not.toMatch(/4,101|8,733|signals|tokens|pool|catalog/i);
+  });
+});
+
+describe('evidence: one shared line or a pill on each row', () => {
+  const at = (...levels: ('strong' | 'moderate' | 'early')[]) => levels.map((confidence) => ({ confidence }));
+
+  it('finds the level every listed result shares, and nothing when they differ or there is only one', () => {
+    expect(sharedConfidence(at('moderate', 'moderate', 'moderate', 'moderate', 'moderate'))).toBe('moderate');
+    expect(sharedConfidence(at('strong', 'strong'))).toBe('strong');
+    expect(sharedConfidence(at('moderate', 'moderate', 'early'))).toBeNull();
+    expect(sharedConfidence(at('moderate'))).toBeNull();
+    expect(sharedConfidence([])).toBeNull();
+  });
+
+  it('says it once, in plain words, with the count and what the level means', () => {
+    expect(sharedEvidenceLine(at('moderate', 'moderate', 'moderate', 'moderate', 'moderate'))).toBe(
+      'All five rest on moderate evidence (several studies agree, not yet strong).',
+    );
+    expect(sharedEvidenceLine(at('early', 'early'))).toBe('Both rest on early evidence (a first sign from a few studies).');
+    expect(sharedEvidenceLine(at('strong', 'strong', 'strong'))).toBe('All three rest on strong evidence (many studies agree).');
+    expect(sharedEvidenceLine(at('strong', 'strong', 'strong', 'strong'))).toContain('All four');
+    expect(sharedEvidenceLine(at('moderate', 'early'))).toBeNull();
+  });
+
+  it('has a short label, a one-line meaning and a gist for every level, and the meaning is never a personal chance', () => {
+    for (const level of ['strong', 'moderate', 'early'] as const) {
+      expect(CONFIDENCE_PILL_LABELS[level]).toMatch(/^Evidence: \w+$/);
+      expect(CONFIDENCE_MEANINGS[level].length).toBeGreaterThan(20);
+      expect(CONFIDENCE_GISTS[level].length).toBeGreaterThan(5);
+      expect(CONFIDENCE_MEANINGS[level]).not.toMatch(/\b(diagnos\w*|cure[sd]?|prevent\w*|treat\w*|dose|you will|you have|probability|risk of)\b/i);
+    }
+    expect(CONFIDENCE_MEANINGS.moderate).toContain('not yet strong');
+  });
+});
+
+describe('How to read this', () => {
+  /** Flesch-Kincaid grade, the same rough measure the other copy tests use. */
+  function syllables(word: string): number {
+    const w = word.toLowerCase().replace(/[^a-z]/g, '');
+    if (w.length <= 3) return w ? 1 : 0;
+    const groups = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '').match(/[aeiouy]{1,2}/g);
+    return Math.max(1, groups?.length ?? 1);
+  }
+  function grade(text: string): number {
+    const sentences = text.split(/(?<=[.!?])\s+/).filter(Boolean);
+    const tokens = text.split(/\s+/).filter((token) => /[a-z]/i.test(token));
+    const total = tokens.reduce((sum, token) => sum + syllables(token), 0);
+    return 0.39 * (tokens.length / sentences.length) + 11.8 * (total / tokens.length) - 15.59;
+  }
+
+  it('is three short lines: what a result is, what evidence means, and that it is not a diagnosis', () => {
+    expect(HOW_TO_READ).toHaveLength(3);
+    expect(HOW_TO_READ.map((line) => line.term)).toEqual(['A result', 'Evidence', 'Not a diagnosis.']);
+    expect(HOW_TO_READ[1].text).toContain('strong, moderate or early');
+    expect(HOW_TO_READ[1].text).toContain('not your own chance');
+    expect(HOW_TO_READ[2].text).toContain('doctor or pharmacist');
+  });
+
+  it('reads at about grade 8 or lower, with short sentences and no cure, dose or "you will" wording', () => {
+    const all = [...HOW_TO_READ.map((line) => `${line.term} ${line.text}`), ...Object.values(CONFIDENCE_MEANINGS)].join(' ');
+    expect(grade(all)).toBeLessThanOrEqual(8);
+    for (const line of HOW_TO_READ) {
+      for (const sentence of `${line.term} ${line.text}`.split(/(?<=[.!?])\s+/)) expect(sentence.split(/\s+/).length).toBeLessThanOrEqual(24);
+    }
+    expect(all).not.toMatch(/\b(cure[sd]?|prevent\w*|treat\w*|dose|you will)\b/i);
   });
 });

@@ -208,10 +208,10 @@ describe('report-nutrients.css', () => {
     expect(rule('.report-nutrient-name')).toContain('font-size: var(--ds-fs-card-title);');
     expect(rule('.report-nutrient-line')).toContain('font-size: var(--ds-fs-small);');
     expect(rule('.nutrient-detail-fact dd')).toContain('font-size: var(--ds-fs-body);');
-    // The only 12px text is the short uppercase label.
-    const labels = [...css.matchAll(/font-size: var\(--ds-fs-label\);/g)];
-    expect(labels).toHaveLength(1);
-    expect(rule('.nutrient-detail-fact dt')).toContain('text-transform: uppercase;');
+    // The fact labels ("What it does") are sentence case at 14px; no 12px uppercase label is left in this sheet.
+    expect(css).not.toContain('var(--ds-fs-label)');
+    expect(rule('.nutrient-detail-fact dt')).toContain('font-size: var(--ds-fs-small);');
+    expect(rule('.nutrient-detail-fact dt')).not.toContain('text-transform');
   });
 
   it('stacks in a narrow card, shows a focus ring, respects reduced motion and prints flat black on white', () => {

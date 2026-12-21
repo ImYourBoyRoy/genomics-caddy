@@ -47,7 +47,7 @@ export function getTierInfo(tier: string): TierInfo {
 export function getSimpleTierLabel(tier: string): string {
   const band = String(tier || '').trim().charAt(0).toUpperCase();
   const labels: Record<string, string> = {
-    A: 'Higher evidence',
+    A: 'Stronger evidence',
     B: 'Moderate evidence',
     C: 'Limited evidence',
     D: 'Research only',

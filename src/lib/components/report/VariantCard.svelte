@@ -8,6 +8,8 @@
   import LinkedConditionsPanel from './LinkedConditionsPanel.svelte';
   import ConfirmWithList from './ConfirmWithList.svelte';
   import Tooltip from '../common/Tooltip.svelte';
+  import '#lib/styles/components/report-detail.css';
+  import { directionChipHelp, plainDirectionChip, relatedSpotsHelp, relatedSpotsLabel } from '../../utils/markerCardCopy';
   import { getEffectCount, getEffectAllele, isCallableGenotype } from '../../utils/genotype';
   import { getClaimFrame, getSeverityInfo } from '../../utils/evidence';
   import { plainReviewHeadline } from '../../utils/plainReviewCopy';
@@ -63,6 +65,7 @@
       direction_label: simpleCopy.direction_label,
     }),
   );
+  let directionChipText = $derived(plainDirectionChip(simpleCopy.direction_label));
   let findingSemantics = $derived(normalizeFindingSemantics(marker));
   let showSimpleDirection = $derived(
     simpleCopy.direction_label !== ''
@@ -144,15 +147,15 @@
           {marker.rsid}
           {#if hasCallableGenotype}
             <span class="nav-links no-print">
-              <button type="button" class="research-explore-link" aria-label="Open on genome map" onclick={() => onNavigateToVariant?.(marker.rsid, "map")}>🗺️</button>
-              <button type="button" class="research-explore-link" aria-label="Open in raw browser" onclick={() => onNavigateToVariant?.(marker.rsid, "browser")}>🔍</button>
+              <button type="button" class="research-explore-link" aria-label="Open on genome map" onclick={() => onNavigateToVariant?.(marker.rsid, "map")}>Map</button>
+              <button type="button" class="research-explore-link" aria-label="Open in raw browser" onclick={() => onNavigateToVariant?.(marker.rsid, "browser")}>Browser</button>
               <button
                 type="button"
                 class="research-explore-link"
                 onclick={() => onExploreResearch?.(marker.rsid)}
                 aria-label="Search enriched vector research"
               >
-                🔬
+                Research
               </button>
             </span>
           {/if}
@@ -165,15 +168,23 @@
         <ContextSummary contextTags={marker.context_tags} scope={marker.sex_scope} maxVisible={1} />
       {/if}
       {#if viewMode === 'simple'}
-        <span class="marker-severity-label simple-severity-label" title={severity.plainLabel}>
+        <span class="marker-severity-label simple-severity-label">
           <span class="severity-glyph" aria-hidden="true">{severity.glyph}</span>
-          <span class="visually-hidden">{severity.plainLabel}</span>
+          {severity.plainLabel}
         </span>
         {#if showSimpleDirection}
-          <span class="simple-direction-label">{simpleCopy.direction_label}</span>
+          {#if directionChipHelp(simpleCopy.direction_label)}
+            <Tooltip label={directionChipText} description={directionChipHelp(simpleCopy.direction_label)}>
+              <span class="simple-direction-label">{directionChipText}</span>
+            </Tooltip>
+          {:else}
+            <span class="simple-direction-label">{directionChipText}</span>
+          {/if}
         {/if}
         {#if relatedMarkerCount > 1}
-          <span class="related-finding-count">{relatedMarkerCount} related DNA findings</span>
+          <Tooltip label={relatedSpotsLabel(relatedMarkerCount)} description={relatedSpotsHelp(relatedMarkerCount)}>
+            <span class="related-finding-count">{relatedSpotsLabel(relatedMarkerCount)}</span>
+          </Tooltip>
         {/if}
       {/if}
     </div>
@@ -235,7 +246,7 @@
             {#if isHighPriorityClinvar(marker.clinvar_significance)}
               <Tooltip label="ClinVar classification" description={marker.clinvar_conditions || 'A local clinical-variant database annotation; review status and conditions are shown in Clinical details.'}>
                 <span class="clinvar-chip clinvar-{clinvarClass(marker.clinvar_significance)}">
-                  🏛️ ClinVar: {marker.clinvar_significance}
+                  ClinVar: {marker.clinvar_significance}
                   {#if marker.clinvar_review_status}
                     <span class="review-status">({marker.clinvar_review_status})</span>
                   {/if}
@@ -244,12 +255,12 @@
             {:else}
               <details class="clinvar-low-priority-detail">
                 <summary class="enrichment-detail-summary">
-                  <span>🏛️ ClinVar (VUS/Benign)</span>
+                  <span>ClinVar (uncertain or benign)</span>
                 </summary>
                 <div class="enrichment-detail-body">
                   <Tooltip label="ClinVar classification" description={marker.clinvar_conditions || 'A local clinical-variant database annotation; review status and conditions are shown in Clinical details.'}>
                     <span class="clinvar-chip clinvar-{clinvarClass(marker.clinvar_significance)}">
-                      🏛️ ClinVar: {marker.clinvar_significance}
+                      ClinVar: {marker.clinvar_significance}
                       {#if marker.clinvar_review_status}
                         <span class="review-status">({marker.clinvar_review_status})</span>
                       {/if}
@@ -262,55 +273,46 @@
           {#if marker.population_rarity && marker.population_af != null}
             <Tooltip label="gnomAD population frequency" description="How often this allele appears in the gnomAD reference population. This is not the chance it will cause a condition or your personal risk.">
               <span class="population-chip">
-                🌍 {marker.population_rarity}; frequency {formatAf(marker.population_af)}
+                Population: {marker.population_rarity}; frequency {formatAf(marker.population_af)}
               </span>
             </Tooltip>
           {/if}
           {#if marker.pharmgkb}
             <Tooltip label="PharmGKB medication context" description={marker.pharmgkb.phenotype || 'A medication-response annotation that requires the complete clinical PGx context.'}>
               <span class="pharmgkb-chip">
-                💊 PharmGKB PGx: Level {marker.pharmgkb.evidence_level} ({marker.pharmgkb.drug})
+                PharmGKB: level {marker.pharmgkb.evidence_level} ({marker.pharmgkb.drug})
               </span>
             </Tooltip>
           {/if}
           {#if marker.clingen}
             <Tooltip label="ClinGen classification" description={marker.clingen.disease_label || 'A gene-validity annotation from the local ClinGen catalog.'}>
               <span class="clingen-chip">
-                🧬 ClinGen: {marker.clingen.classification}
+                ClinGen: {marker.clingen.classification}
               </span>
             </Tooltip>
           {/if}
           {#if marker.mane}
             <Tooltip label="MANE transcript" description={`MANE status: ${marker.mane.mane_status}`}>
               <span class="mane-chip">
-                🧬 MANE: {marker.mane.refseq_transcript}
+                MANE transcript: {marker.mane.refseq_transcript}
               </span>
             </Tooltip>
           {/if}
         </div>
       {/if}
 
-      {#if viewMode === 'simple' && marker.population_rarity && marker.population_af != null}
-        <div class="enrichment-row simple-population-row">
-          <Tooltip label="gnomAD population frequency" description="How often this allele appears in the gnomAD reference population. This is not the chance it will cause a condition or your personal risk.">
-            <span class="population-chip">
-              🌍 gnomAD: {marker.population_rarity}; frequency {formatAf(marker.population_af)}
-            </span>
-          </Tooltip>
-        </div>
+      {#if viewMode !== 'simple'}
+        <LinkedConditionsPanel
+          associations={marker.gwas_associations}
+          genotype={marker.normalized_genotype || marker.user_genotype}
+          alleleSet={marker.expected_plus_alleles}
+        />
       {/if}
-
-      <LinkedConditionsPanel
-        associations={marker.gwas_associations}
-        genotype={marker.normalized_genotype || marker.user_genotype}
-        alleleSet={marker.expected_plus_alleles}
-        compact={viewMode === 'simple'}
-      />
 
       <!-- GWAS context (collapsed by default, expand on click) -->
       {#if viewMode !== 'simple' && marker.gwas_top_trait && marker.gwas_best_pvalue != null && marker.gwas_best_pvalue < 1e-5}
         <details class="gwas-detail">
-          <summary>📊 GWAS Association</summary>
+          <summary>GWAS association</summary>
           <div class="gwas-body">
             <strong>Top trait:</strong> {marker.gwas_top_trait}<br/>
             <strong>Best p-value:</strong> {formatPvalue(marker.gwas_best_pvalue)}
@@ -345,86 +347,111 @@
       {/if}
 
       {#if viewMode === 'simple'}
-        <div class="simple-finding-summary">
+        <!-- Level 2: what your DNA says. -->
+        <div class="mk-level mk-dna simple-finding-summary" role="group" aria-label="What your DNA says">
+          <p class="mk-label">What your DNA says</p>
           <p class="simple-finding-text">
             <span class="simple-copy-field simple-copy-signal layperson-text">{simpleCopy.signal}</span>
             {#if simpleCopy.why_it_matters && simpleCopy.why_it_matters !== simpleCopy.signal}
               <span class="simple-copy-field layperson-text"> {simpleCopy.why_it_matters}</span>
             {/if}
           </p>
-          <div class="simple-next-step">
-            <strong>Next step</strong>
-            <span>{getCompactSimpleReviewAction(simpleCopy.review_action)}</span>
-          </div>
+          {#if marker.population_rarity && marker.population_af != null}
+            <div class="enrichment-row simple-population-row">
+              <Tooltip label="gnomAD population frequency" description="How often this allele appears in the gnomAD reference population. This is not the chance it will cause a condition or your personal risk.">
+                <span class="population-chip">
+                  Population: {marker.population_rarity}; frequency {formatAf(marker.population_af)}
+                </span>
+              </Tooltip>
+            </div>
+          {/if}
+          <LinkedConditionsPanel
+            associations={marker.gwas_associations}
+            genotype={marker.normalized_genotype || marker.user_genotype}
+            alleleSet={marker.expected_plus_alleles}
+            compact
+          />
+          {#if callabilityState !== 'callable'}
+            <div class="simple-callability-note" role="note">
+              <strong>Evaluation status</strong>
+              <span>{callabilityExplanation(callabilityState)}</span>
+            </div>
+          {/if}
+        </div>
+
+        <!-- Level 3: what to do. -->
+        <div class="mk-level mk-action" role="group" aria-label="What to do">
+          <p class="mk-label">What to do</p>
+          <p class="simple-next-step">{getCompactSimpleReviewAction(simpleCopy.review_action)}</p>
+          {#if hasCallableGenotype}
+            <ConfirmWithList confirmWith={marker.confirm_with} />
+          {/if}
           {#if benefitsFromContext && onOpenContext}
             <button type="button" class="btn btn-secondary btn-sm simple-add-context" onclick={() => onOpenContext?.()}>
               Add diet, medications, or habits to refine this
             </button>
           {/if}
         </div>
-        {#if hasCallableGenotype}
-          <ConfirmWithList confirmWith={marker.confirm_with} />
-        {/if}
-        {#if callabilityState !== 'callable'}
-          <div class="simple-callability-note" role="note">
-            <strong>Evaluation status</strong>
-            <span>{callabilityExplanation(callabilityState)}</span>
-          </div>
-        {/if}
 
-        <!-- Secondary catalog context remains available in compact disclosures. -->
-        <div class="simple-card-disclosures">
-          <details class="simple-details">
-            <summary>Marker-specific interpretation</summary>
-            {#if marker.interpretation_allowed && hasCallableGenotype && marker.interpretation?.trim()}
-              <p>{marker.interpretation}</p>
-              <p class="simple-direction-note">
-                This wording comes from the marker's curated interpretation. If it does not explicitly state a higher/lower or increased/reduced effect, direction is not established here. DNA does not measure current hormone, nutrient, immune, or pathway levels.
-              </p>
-            {:else}
-              <p>A marker-specific effect was not evaluated for this DNA call, so this report cannot assign a higher or lower direction.</p>
-            {/if}
-          </details>
-          <details class="technical-details">
-            <summary>Technical data</summary>
-            <dl>
-              <div><dt>Gene / marker</dt><dd>{marker.gene} · {marker.rsid}</dd></div>
-              <div><dt>DNA call</dt><dd>{marker.user_genotype}</dd></div>
-              <div><dt>Callability</dt><dd>{callabilityStateLabel(callabilityState)}</dd></div>
-              <div><dt>Orientation</dt><dd>{orientationStateLabel(orientationState)}</dd></div>
-              <div><dt>Evidence tier</dt><dd>{marker.evidence_tier}</dd></div>
-              {#if findingSemantics.condition_label}
-                <div><dt>Condition / topic</dt><dd>{findingSemantics.condition_label}</dd></div>
+        <!-- Everything technical sits behind one disclosure. -->
+        <details class="mk-technical">
+          <summary>Technical details</summary>
+          <div class="mk-technical-body">
+            <section class="mk-tech-block simple-details">
+              <h6 class="mk-tech-heading">Marker-specific interpretation</h6>
+              {#if marker.interpretation_allowed && hasCallableGenotype && marker.interpretation?.trim()}
+                <p>{marker.interpretation}</p>
+                <p class="simple-direction-note">
+                  This wording comes from the marker's curated interpretation. If it does not explicitly state a higher/lower or increased/reduced effect, direction is not established here. DNA does not measure current hormone, nutrient, immune, or pathway levels.
+                </p>
+              {:else}
+                <p>A marker-specific effect was not evaluated for this DNA call, so this report cannot assign a higher or lower direction.</p>
               {/if}
-              <div><dt>Interpretation</dt><dd>{interpretationClassLabel(findingSemantics.interpretation_class)}</dd></div>
-              <div><dt>Inheritance</dt><dd>{inheritanceModelLabel(findingSemantics.inheritance_model)}</dd></div>
-              <div><dt>Clinical state</dt><dd>{clinicalStateLabel(findingSemantics.clinical_state)}</dd></div>
-              <div><dt>Claim boundary</dt><dd>{getClaimFrame(marker.evidence_tier, marker.clinical_confirmation_required === true, marker.interpretation_allowed)}</dd></div>
-              {#if marker.clinvar_significance}
-                <div>
-                  <dt>Clinical catalog</dt>
-                  <dd>
-                    {marker.clinvar_significance}
-                    {#if marker.clinvar_review_status} · {marker.clinvar_review_status}{/if}
-                    {#if marker.clinvar_conditions} · {marker.clinvar_conditions}{/if}
-                  </dd>
-                </div>
-              {/if}
-              {#if marker.population_rarity}
-                <div>
-                  <dt>Population context</dt>
-                  <dd>
-                    {marker.population_rarity}
-                    {#if marker.population_af != null} ({formatAf(marker.population_af)}){/if}
-                  </dd>
-                </div>
-              {/if}
-            </dl>
-          </details>
+            </section>
+            <section class="mk-tech-block technical-details">
+              <h6 class="mk-tech-heading">Technical data</h6>
+              <dl>
+                <div><dt>Gene / marker</dt><dd>{marker.gene} · {marker.rsid}</dd></div>
+                <div><dt>DNA call</dt><dd>{marker.user_genotype}</dd></div>
+                <div><dt>Callability</dt><dd>{callabilityStateLabel(callabilityState)}</dd></div>
+                <div><dt>Orientation</dt><dd>{orientationStateLabel(orientationState)}</dd></div>
+                <div><dt>Evidence tier</dt><dd>{marker.evidence_tier}</dd></div>
+                {#if findingSemantics.condition_label}
+                  <div><dt>Condition / topic</dt><dd>{findingSemantics.condition_label}</dd></div>
+                {/if}
+                <div><dt>Interpretation</dt><dd>{interpretationClassLabel(findingSemantics.interpretation_class)}</dd></div>
+                <div><dt>Inheritance</dt><dd>{inheritanceModelLabel(findingSemantics.inheritance_model)}</dd></div>
+                <div><dt>Clinical state</dt><dd>{clinicalStateLabel(findingSemantics.clinical_state)}</dd></div>
+                <div><dt>Claim boundary</dt><dd>{getClaimFrame(marker.evidence_tier, marker.clinical_confirmation_required === true, marker.interpretation_allowed)}</dd></div>
+                {#if marker.clinvar_significance}
+                  <div>
+                    <dt>Clinical catalog</dt>
+                    <dd>
+                      {marker.clinvar_significance}
+                      {#if marker.clinvar_review_status} · {marker.clinvar_review_status}{/if}
+                      {#if marker.clinvar_conditions} · {marker.clinvar_conditions}{/if}
+                    </dd>
+                  </div>
+                {/if}
+                {#if marker.population_rarity}
+                  <div>
+                    <dt>Population context</dt>
+                    <dd>
+                      {marker.population_rarity}
+                      {#if marker.population_af != null} ({formatAf(marker.population_af)}){/if}
+                    </dd>
+                  </div>
+                {/if}
+              </dl>
+            </section>
             {#if hasCallableGenotype}
-            <SourcesList sources={marker.sources} dbSources={marker.db_enriched_sources} />
-          {/if}
-        </div>
+              <section class="mk-tech-block">
+                <h6 class="mk-tech-heading">Sources</h6>
+                <SourcesList sources={marker.sources} dbSources={marker.db_enriched_sources} embedded />
+              </section>
+            {/if}
+          </div>
+        </details>
       {:else}
         <div class="impact-section">
           <strong>What this gene does:</strong>
@@ -463,499 +490,3 @@
     </div>
   {/if}
 </article>
-
-<style>
-  .simple-add-context {
-    grid-column: 1 / -1;
-    justify-self: start;
-    margin-top: 0.35rem;
-  }
-
-  .research-explore-link {
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    font-size: 0.8rem;
-    padding: 0 4px;
-    min-width: 44px;
-    min-height: 44px;
-    margin-left: 4px;
-    opacity: 0.6;
-    transition: opacity 0.2s, transform 0.2s;
-    vertical-align: middle;
-  }
-
-  .simple-finding-title {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .marker-card .gene-label {
-    margin: 0;
-  }
-
-  .simple-finding-title strong {
-    color: var(--text-primary);
-    font-size: 0.95rem;
-    line-height: 1.3;
-  }
-
-  .research-explore-link:hover {
-    opacity: 1;
-    transform: scale(1.2);
-  }
-
-  .nav-links {
-    display: inline-flex;
-    gap: 2px;
-    margin-left: 4px;
-  }
-
-  :global(.marker-card-highlight) {
-    outline: 2px solid var(--status-info-text);
-    outline-offset: 2px;
-    box-shadow: 0 0 0 4px var(--status-info-border);
-  }
-
-  .claim-frame {
-    margin: 0.45rem 0 0.7rem;
-    padding: 0.45rem 0.6rem;
-    border-left: 3px solid var(--report-claim-border);
-    background: var(--report-claim-bg);
-    color: var(--text-secondary);
-    font-size: 0.75rem;
-    line-height: 1.4;
-  }
-
-  .claim-context {
-    margin: 0.45rem 0 0;
-    color: var(--text-secondary);
-    font-size: 0.75rem;
-    line-height: 1.4;
-  }
-
-  .claim-details {
-    margin: 0.15rem 0 0.35rem;
-    color: var(--text-secondary);
-    font-size: 0.72rem;
-  }
-
-  .claim-details summary {
-    width: fit-content;
-    max-width: 100%;
-    color: var(--text-secondary);
-    cursor: pointer;
-    font-weight: 700;
-    line-height: 1.35;
-  }
-
-  .claim-details summary:focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 3px;
-    border-radius: 0.25rem;
-  }
-
-  .claim-details[open] summary {
-    color: var(--text-primary);
-  }
-
-  .claim-details .claim-frame {
-    margin-bottom: 0;
-  }
-
-  .claim-detail-note {
-    margin: 0.45rem 0 0;
-    color: var(--text-secondary);
-    line-height: 1.4;
-  }
-
-  .claim-limit-list {
-    margin: 0.45rem 0 0;
-    padding-left: 1.1rem;
-    color: var(--text-secondary);
-  }
-
-  /* Reference enrichment chips */
-  .enrichment-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 0.5rem 0 0.75rem;
-  }
-
-  .clinvar-low-priority-detail {
-    margin-top: 0.2rem;
-  }
-
-  .enrichment-detail-summary {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    color: var(--text-secondary);
-    cursor: pointer;
-    font-size: 0.72rem;
-    list-style: none;
-  }
-
-  .enrichment-detail-summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .enrichment-detail-body {
-    margin-top: 0.25rem;
-  }
-
-  .clinvar-chip, .population-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    padding: 0.2rem 0.55rem;
-    border-radius: 999px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-  }
-
-  .clinvar-pathogenic {
-    background: var(--status-danger-bg);
-    color: var(--status-danger-strong-text);
-    border: 1px solid var(--status-danger-border);
-  }
-  .clinvar-likely-pathogenic {
-    background: var(--status-warning-bg);
-    color: var(--status-warning-text);
-    border: 1px solid var(--status-warning-border);
-  }
-  .clinvar-benign {
-    background: var(--status-success-bg);
-    color: var(--status-success-text);
-    border: 1px solid var(--status-success-border);
-  }
-  .clinvar-uncertain {
-    background: var(--status-accent-bg);
-    color: var(--status-accent-text);
-    border: 1px solid var(--status-accent-border);
-  }
-  .clinvar-other {
-    background: var(--report-severity-neutral-bg);
-    color: var(--report-severity-neutral-text);
-    border: 1px solid var(--report-severity-neutral-border);
-  }
-
-  .review-status { opacity: 0.75; font-weight: 400; font-size: 0.68rem; }
-
-  .population-chip {
-    background: var(--status-info-soft-bg);
-    color: var(--status-info-soft-text);
-    border: 1px solid var(--status-info-soft-border);
-  }
-
-  .pharmgkb-chip,
-  .clingen-chip,
-  .mane-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    padding: 0.15rem 0.4rem;
-    border-radius: 4px;
-    font-size: 0.75rem;
-  }
-
-  .pharmgkb-chip {
-    background: var(--status-info-bg);
-    color: var(--status-info-text);
-    border: 1px solid var(--status-info-border);
-  }
-
-  .clingen-chip {
-    background: var(--status-accent-bg);
-    color: var(--status-accent-text);
-    border: 1px solid var(--status-accent-border);
-  }
-
-  .mane-chip {
-    background: var(--status-success-bg);
-    color: var(--status-success-text);
-    border: 1px solid var(--status-success-border);
-  }
-
-  .gwas-detail {
-    margin: 0.4rem 0;
-    padding: 0.3rem 0.5rem;
-    background: var(--report-explainer-bg);
-    border: 1px solid var(--report-explainer-border);
-    border-radius: 6px;
-    font-size: 0.75rem;
-  }
-  .gwas-detail summary {
-    cursor: pointer;
-    font-weight: 600;
-    color: var(--status-accent-text);
-    user-select: none;
-    list-style: none;
-    display: flex;
-    align-items: center;
-    gap: 0.3rem;
-  }
-  .gwas-detail summary::-webkit-details-marker { display: none; }
-  .gwas-body {
-    padding: 0.4rem 0 0.1rem 0.25rem;
-    line-height: 1.6;
-    color: var(--text-secondary);
-  }
-  .gwas-count { opacity: 0.7; font-size: 0.7rem; margin-left: 0.3rem; }
-  .gwas-records { margin: 0.45rem 0 0; padding-left: 1.1rem; }
-  .gwas-records li { margin: 0.45rem 0; }
-  .gwas-links { display: flex; gap: 0.7rem; }
-  .gwas-links a { color: var(--status-accent-text); }
-  .gwas-disclaimer { margin: 0.45rem 0 0; font-size: 0.7rem; }
-
-  .simple-finding-summary {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    padding: 0.1rem 0;
-    color: var(--text-primary);
-    font-size: 0.82rem;
-    line-height: 1.5;
-  }
-
-  .simple-copy-field {
-    display: inline;
-  }
-
-  .simple-finding-text {
-    margin: 0;
-    color: var(--text-secondary);
-    overflow-wrap: anywhere;
-  }
-
-  .simple-copy-evidence,
-  .simple-direction-label {
-    color: var(--status-accent-text);
-    font-size: 0.68rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .simple-copy-evidence {
-    align-self: start;
-    color: var(--text-muted);
-    font-size: 0.64rem;
-    letter-spacing: 0.04em;
-    text-transform: none;
-  }
-
-  .simple-direction-label {
-    align-self: start;
-    padding: 0.18rem 0.42rem;
-    border: 1px solid var(--status-accent-soft-border);
-    border-radius: 999px;
-    color: var(--status-accent-soft-text);
-    font-size: 0.66rem;
-    letter-spacing: 0.01em;
-    text-transform: none;
-  }
-
-  .simple-next-step {
-    display: flex;
-    min-width: 0;
-    gap: 0.4rem;
-    color: var(--text-secondary);
-  }
-
-  .simple-next-step strong {
-    flex: 0 0 auto;
-    color: var(--status-success-text);
-  }
-
-  .simple-next-step span {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .simple-callability-note {
-    display: flex;
-    min-width: 0;
-    gap: 0.4rem;
-    color: var(--text-secondary);
-    font-size: 0.76rem;
-  }
-
-  .simple-callability-note strong {
-    flex: 0 0 auto;
-    color: var(--status-warning-text);
-  }
-
-  .clinical-wording {
-    color: var(--text-secondary);
-    font-size: 0.76rem;
-  }
-
-  .clinical-wording summary {
-    width: fit-content;
-    cursor: pointer;
-    font-weight: 700;
-  }
-
-  .clinical-wording summary:focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 3px;
-    border-radius: 0.25rem;
-  }
-
-  .clinical-wording p {
-    margin: 0.35rem 0 0;
-  }
-
-  .simple-callability-note span {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .genotype-info-icon {
-    font-size: 0.72rem;
-    opacity: 0.6;
-    margin-left: 4px;
-    cursor: help;
-    user-select: none;
-  }
-
-  .simple-severity-label {
-    display: inline-flex;
-    align-items: center;
-    max-width: 100%;
-    line-height: 1.35;
-  }
-
-  .simple-severity-label .severity-glyph {
-    flex: 0 0 auto;
-    font-size: 0.74rem;
-  }
-
-  .related-finding-count {
-    display: inline-flex;
-    align-items: center;
-    max-width: 100%;
-    padding: 0.18rem 0.42rem;
-    border: 1px solid var(--border-color);
-    border-radius: 999px;
-    color: var(--text-secondary);
-    font-size: 0.68rem;
-    font-weight: 700;
-    line-height: 1.3;
-  }
-
-  .simple-details {
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: 0.72rem;
-  }
-
-  .simple-details summary {
-    display: flex;
-    min-height: 2rem;
-    align-items: center;
-    width: fit-content;
-    max-width: 100%;
-    cursor: pointer;
-    font-weight: 700;
-  }
-
-  .simple-details summary:focus-visible,
-  .technical-details summary:focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 3px;
-    border-radius: 0.25rem;
-  }
-
-  .simple-details p {
-    margin: 0.15rem 0 0;
-    padding: 0.45rem 0.6rem;
-    border-left: 2px solid var(--border-color);
-    color: var(--text-secondary);
-    line-height: 1.45;
-  }
-
-  .simple-details p.simple-direction-note {
-    margin-top: 0.45rem;
-    border-left-color: var(--status-warning-border);
-    color: var(--text-secondary);
-  }
-
-  .technical-details {
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: 0.72rem;
-  }
-
-  .technical-details summary {
-    cursor: pointer;
-    color: var(--text-secondary);
-    font-weight: 700;
-  }
-
-  .technical-details dl {
-    display: grid;
-    gap: 0.4rem;
-    margin: 0.7rem 0;
-  }
-
-  .technical-details dl > div {
-    display: grid;
-    grid-template-columns: minmax(6rem, 0.35fr) 1fr;
-    gap: 0.6rem;
-  }
-
-  .technical-details dt {
-    color: var(--text-secondary);
-    font-weight: 700;
-  }
-
-  .technical-details dd {
-    margin: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .simple-card-disclosures {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 0.25rem 0.85rem;
-    margin-top: 0.25rem;
-    padding-top: 0.35rem;
-    border-top: 1px solid var(--border-color);
-  }
-
-  .simple-card-disclosures > .simple-details,
-  .simple-card-disclosures > .technical-details,
-  .simple-card-disclosures > :global(.marker-sources-details) {
-    flex: 0 1 auto;
-  }
-
-  .simple-card-disclosures > :global(.marker-sources-details) {
-    margin: 0;
-    border-top: 0;
-    padding-top: 0;
-  }
-
-  .simple-card-disclosures > .simple-details[open],
-  .simple-card-disclosures > .technical-details[open],
-  .simple-card-disclosures > :global(.marker-sources-details[open]) {
-    flex-basis: 100%;
-  }
-
-  .simple-card-disclosures summary {
-    display: flex;
-    min-width: 0;
-    min-height: 2rem;
-    align-items: center;
-    overflow-wrap: anywhere;
-    white-space: normal;
-  }
-
-  :global(.simple-card-disclosures > .marker-sources-details[open] summary) {
-    margin-bottom: 0.6rem;
-  }
-</style>

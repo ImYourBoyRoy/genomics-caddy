@@ -239,10 +239,9 @@ No hex or rgb here (the print block uses the named colours black and white).
 
 .nutrient-detail-fact dt {
   color: var(--text-secondary);
-  font-size: var(--ds-fs-label);
+  font-size: var(--ds-fs-small);
   font-weight: var(--ds-fw-semibold);
-  letter-spacing: var(--ds-tracking-label);
-  text-transform: uppercase;
+  line-height: 1.4;
 }
 
 .nutrient-detail-fact dd {

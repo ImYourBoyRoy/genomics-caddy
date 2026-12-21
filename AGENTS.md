@@ -695,12 +695,20 @@ SQLite sidecars, and curated marker-pack source data.
   `+page.svelte`) sets it, so `ReportHeader`, `ReportExportActions`, `ReportChapterNav`, chapters, `.review-first`, the hero and the dashboard cards
   must not use `min(100%, var(--report-dashboard-surface-width))` or `margin-inline: auto` (`styles/reportFrame.styles.test.ts` and the
   component style tests fail on it). Prose keeps `var(--ds-measure)` inside the frame (text only). Top to bottom the Report shows: the title row
-  (`ReportHeader`, class `report-top`, not the global `.report-header`; eyebrow "Your results", display title, one primary "Save personal report"
-  and a quiet "Share or export" menu from `ReportExportActions`); the hero (`ReportHero`: "The short version" sentence from `heroHeadline`,
-  "Start here" callout from the first concern, "At a glance" rows with "Details" links); `NutrientAttentionCard` ("Nutrients worth attention");
+  (`ReportHeader`, class `report-top`, not the global `.report-header`; eyebrow "Your results" and the display title only); the hero
+  (`ReportHero`: "The short version" sentence from `heroHeadline`, "Start here" callout from the first concern, "At a glance" rows with
+  "Details" buttons, and a side column with `ReportExportActions` (one primary "Save personal report", a quiet "Share or export" menu, passed down
+  as the `heroActions` snippet of `DashboardSummaryPanel`) and the fixed "How to read this" lines `HOW_TO_READ`); `NutrientAttentionCard` ("Nutrients worth attention");
   `ReportQuickCards` (foods that supply those nutrients, go easy on with why, before you take a medicine); `ReportNarrative` (the story in a closed `<details>` "Read this as a paragraph" that opens itself for print); the slim
   `ReportContextLine` ("N of M markers checked", tooltip, four counts as buttons that set the Markers filter); then the sticky "Jump to" row; then
-  the chapters, the first being "Details for each result". Everything on the first screen is built from the same ranked `ReportSummary` the cards
+  the chapters, the first being "Details for each result". The hero frame (`styles/components/report-hero-layout.css`) is one column, in the order actions, headline block, "How to read this", and
+  two columns (headline block left, side column 16 to 20rem right) from 56rem of HERO-CARD width through a named container query (`hero`, not a
+  window media query, so it holds with the sidebar open); rows stack their Details button under the text below 36rem of headline-block width
+  (`hero-main`). The evidence label never repeats five identical pills: `ConfidencePill` (a real button, `aria-expanded`, a `hidden` note that print opens;
+  text from `CONFIDENCE_PILL_LABELS` and `CONFIDENCE_MEANINGS` in `summaryLabels.ts`) is used on hero rows, full cards and food rows, and when every
+  listed result shares one level `sharedEvidenceLine` shows one line under "At a glance" and the hero rows drop their pills. Details, See all results and
+  "Open the full report" are `.report-button` (outlined with `--accent`, 44px, focus ring), not bare text; never add hover-only explanations.
+  Everything on the first screen is built from the same ranked `ReportSummary` the cards
   use (pure helpers in `reportHome.ts`, styles in `styles/components/report-home.css`); never rank, score or reword there, never derive the
   plan a second time. The hero headline counts real totals (`concerns.length + more_concerns_count`, never the cap of five). Links from the hero and cards go through `jumpToSummaryTarget` in `DashboardSummaryPanel.svelte` (opens the summary chapter,
   awaits `tick()`, then scrolls; ids come from `concernCardId` and `SUMMARY_TARGET_IDS`). The export menu holds Clinician PDF, Report PDF, clinician

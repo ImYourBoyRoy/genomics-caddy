@@ -1,14 +1,15 @@
 <!-- ./src/lib/components/report/ReportExportActions.svelte -->
 <script lang="ts">
   /*
-  Purpose: The report actions on the right of the title row: ONE primary "Save personal report" button and one quiet
+  Purpose: The report actions in the side column of the first-screen hero card (ReportHero): ONE primary "Save personal report" button and one quiet
   "Share or export" menu holding every other export (clinician PDF, report PDF, clinician handoff, AI-ready JSON, AI review
   bundle and the technical files). The old export bar is gone.
   Inputs: busy flags, hints and the export callbacks from ReportView (unchanged).
   Outputs: A labelled group. The menu closes after a choice, on Escape (focus returns to its summary) and on an outside click.
   Notes: Privacy stays visible: one calm line sits under the buttons, the menu repeats it, and a one-line note sits
   beside the technical files. The personal report and both PDFs are summaries; the clinician handoff and AI files include
-  raw genotype calls. Type and spacing come from design-tokens.css. No width of its own (the title row sets the layout).
+  raw genotype calls. Type and spacing come from design-tokens.css. No width of its own: it is left aligned, and on a wide
+  hero card report-hero-layout.css stacks the two buttons the full width of the side column.
   */
   import type { ReportExportAudience } from '../../utils/reportAudienceExport';
 
@@ -140,7 +141,7 @@
     min-width: 0;
     max-width: 100%;
     flex-direction: column;
-    align-items: flex-end;
+    align-items: flex-start;
     gap: var(--ds-s-2);
   }
 
@@ -149,7 +150,6 @@
     min-width: 0;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-end;
     gap: var(--ds-s-3);
   }
 
@@ -179,7 +179,6 @@
     color: var(--text-secondary);
     font-size: var(--ds-fs-small);
     line-height: 1.5;
-    text-align: right;
     overflow-wrap: anywhere;
   }
 
@@ -234,7 +233,7 @@
     position: absolute;
     z-index: 40;
     top: calc(100% + var(--ds-s-2));
-    right: 0;
+    left: 0;
     display: flex;
     width: max-content;
     min-width: 16rem;
@@ -312,27 +311,6 @@
     max-width: 34rem;
     color: var(--text-secondary);
     font-size: var(--ds-fs-small);
-    text-align: right;
     overflow-wrap: anywhere;
-  }
-
-  @media (max-width: 900px) {
-    .report-actions {
-      align-items: flex-start;
-    }
-
-    .report-actions-row {
-      justify-content: flex-start;
-    }
-
-    .report-export-note,
-    .report-export-status {
-      text-align: left;
-    }
-
-    .report-export-more-menu {
-      right: auto;
-      left: 0;
-    }
   }
 </style>

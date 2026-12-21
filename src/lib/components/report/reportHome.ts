@@ -10,8 +10,8 @@ correct, there is no "start with" split when everything found is shown, and a ki
 `why` (never new claims). Jump targets are stable DOM ids so a link can open the summary chapter and scroll to them.
 */
 
-import type { ReportSummary, SummaryConcern, SummaryFoodPick } from '../../utils/reportSummary.types';
-import { CONFIDENCE_LABELS, pluralize } from './summaryLabels';
+import type { ReportSummary, SummaryConcern, SummaryConfidence, SummaryFoodPick } from '../../utils/reportSummary.types';
+import { CONFIDENCE_GISTS, CONFIDENCE_LABELS, pluralize } from './summaryLabels';
 
 /** DOM ids inside the "Details for each result" chapter that the first screen links to. */
 export const SUMMARY_TARGET_IDS = {
@@ -48,6 +48,46 @@ export function heroLead(count: number): string {
     return 'That does not mean nothing is there. Everything we checked is still in the full report, and none of it is a diagnosis.';
   }
   return 'These are possibilities from your DNA, not diagnoses.';
+}
+
+/**
+ * "How to read this": three short lines beside the headline on a wide screen (below the hero actions on a narrow one). They say
+ * what a result is, what the evidence label means, and that none of it is a diagnosis. Fixed text: nothing here comes from the
+ * person's data and nothing is a claim about them.
+ */
+export const HOW_TO_READ: readonly { term: string; text: string }[] = [
+  {
+    term: 'A result',
+    text: 'is a pattern in your DNA that studies link to a health trait. It is a tendency, not a certainty.',
+  },
+  {
+    term: 'Evidence',
+    text: 'shows how well studies back a result: strong, moderate or early. It is not your own chance of getting something.',
+  },
+  {
+    term: 'Not a diagnosis.',
+    text: 'Your doctor or pharmacist can tell you what a result means for you.',
+  },
+];
+
+const COUNT_WORDS: Record<number, string> = { 2: 'Both', 3: 'All three', 4: 'All four', 5: 'All five' };
+
+/**
+ * The evidence level every listed result shares, or null when they differ (or when there is only one result, where the
+ * result's own pill is the clearer way to say it). When this returns a level the list shows ONE line and drops the pills.
+ */
+export function sharedConfidence(concerns: readonly Pick<SummaryConcern, 'confidence'>[]): SummaryConfidence | null {
+  if (concerns.length < 2) return null;
+  const first = concerns[0].confidence;
+  return concerns.every((concern) => concern.confidence === first) ? first : null;
+}
+
+/** "All five rest on moderate evidence (several studies agree, not yet strong)." Null when the levels differ. */
+export function sharedEvidenceLine(concerns: readonly Pick<SummaryConcern, 'confidence'>[]): string | null {
+  const level = sharedConfidence(concerns);
+  if (!level) return null;
+  const who = COUNT_WORDS[concerns.length] ?? `All ${concerns.length}`;
+  return `${who} rest on ${level} evidence (${CONFIDENCE_GISTS[level]}).`;
 }
 
 /** The first sentence of a text, cut at a word if it is very long. Keeps the reader on one short line. */

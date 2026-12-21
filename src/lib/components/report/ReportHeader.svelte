@@ -1,20 +1,20 @@
 <!-- ./src/lib/components/report/ReportHeader.svelte -->
 <script lang="ts">
-  import type { Snippet } from 'svelte';
   import '#lib/styles/components/report-home.css';
   import type { GeneratedReport } from '../../types/genomics';
   import { computeReportOverviewStats, type ReportOverviewStats } from '../../utils/reportOverview';
 
   /*
   Module Docstring:
-  Purpose: The title row of the Report tab: a small "Your results" eyebrow, a display title, and the report actions
-  (one primary "Save personal report" button and a quiet "Share or export" menu) passed in as a snippet.
+  Purpose: The title row of the Report tab: a small "Your results" eyebrow and a display title. The report actions (one primary
+  "Save personal report" button and a quiet "Share or export" menu) moved into the side column of the hero card
+  (ReportHero), so the title row no longer floats a pair of buttons on its own.
   Responsibilities:
   - Show the title row for every reading mode.
   - In the Clinical and Compare reading modes only, keep the data-quality card (usable calls out of marker checks, the
     report description and the aggregate finding line). The Simple mode shows the hero, the quick cards and the slim
     context line instead (ReportHero, ReportQuickCards, ReportContextLine).
-  Key Inputs: generatedReport, foundMarkersCount, totalMarkersChecked, presentationMode, title, actions.
+  Key Inputs: generatedReport, foundMarkersCount, totalMarkersChecked, presentationMode, title.
   Key Outputs: Title row element (and the Clinical or Compare data-quality card).
   Operational Notes: Coverage is for curated report markers, not the whole genome. The row has no width of its own:
   the shared page frame sets it. Styling of the title row lives in styles/components/report-home.css.
@@ -27,8 +27,6 @@
     presentationMode?: "simple" | "clinical" | "compare";
     /** The display title. The default is the plain "Your DNA summary". */
     title?: string;
-    /** The report actions on the right of the title row. */
-    actions?: Snippet;
   }
 
   let {
@@ -37,7 +35,6 @@
     totalMarkersChecked,
     presentationMode = "simple",
     title = "Your DNA summary",
-    actions,
   }: Props = $props();
 
   let reportStats = $derived<ReportOverviewStats>(computeReportOverviewStats(generatedReport));
@@ -63,11 +60,6 @@
     <p class="ds-eyebrow">Your results</p>
     <h2 class="ds-display report-top-heading">{title}</h2>
   </div>
-  {#if actions}
-    <div class="report-top-actions no-print">
-      {@render actions()}
-    </div>
-  {/if}
 </div>
 
 {#if presentationMode !== 'simple'}

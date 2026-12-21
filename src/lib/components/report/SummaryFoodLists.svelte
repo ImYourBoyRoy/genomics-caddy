@@ -18,7 +18,8 @@
   import '#lib/styles/components/report-summary-lists.css';
   import type { SummaryFoodPick } from '../../utils/reportSummary.types';
   import { SUMMARY_TARGET_IDS } from './reportHome';
-  import { benefitText, CONFIDENCE_LABELS, CONFIDENCE_MARKS } from './summaryLabels';
+  import ConfidencePill from './ConfidencePill.svelte';
+  import { benefitText } from './summaryLabels';
 
   interface Props {
     eat?: SummaryFoodPick[];
@@ -54,10 +55,7 @@
   <li class="summary-food-row" data-polarity={pick.polarity} data-specificity={pick.specificity}>
     <div class="summary-food-main">
       <svelte:element this={`h${rowLevel}`} class="summary-food-name">{pick.name}</svelte:element>
-      <span class="summary-chip summary-confidence-chip" data-confidence={pick.confidence}>
-        <span class="summary-confidence-marks" aria-hidden="true">{CONFIDENCE_MARKS[pick.confidence]}</span>
-        {CONFIDENCE_LABELS[pick.confidence]}
-      </span>
+      <ConfidencePill confidence={pick.confidence} />
     </div>
     {#if pick.foods.length > 0}
       <ul class="summary-food-chips" aria-label="Everyday foods for {pick.name}">

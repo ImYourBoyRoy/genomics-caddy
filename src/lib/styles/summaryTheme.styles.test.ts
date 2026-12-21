@@ -19,6 +19,8 @@ const SHEETS = [
   'report-chapters.css',
   'report-home.css',
   'report-nutrients.css',
+  'report-evidence.css',
+  'report-hero-layout.css',
 ].map((name) => ({ name, css: read(`./components/${name}`) }));
 
 type Tokens = Record<string, string>;
@@ -140,6 +142,17 @@ const PAIRS: ReadonlyArray<readonly [string, string, string[], number]> = [
   ['Start here text on its accent callout', 'text-primary', ['bg-primary', 'surface-raised', 'accent-soft'], 4.5],
   ['first rank number and Details links on the hero', 'accent-bright', ['bg-primary', 'surface-raised'], 4.5],
   ['confidence label in an At a glance row', 'status-success-text', ['bg-primary', 'surface-raised', 'surface-subtle'], 4.5],
+  ['evidence pill, moderate, on the raised hero', 'status-info-text', ['bg-primary', 'surface-raised', 'surface-subtle'], 4.5],
+  ['evidence pill, early, on the raised hero', 'status-caution-text', ['bg-primary', 'surface-raised', 'surface-subtle'], 4.5],
+  ['evidence note on the raised hero', 'text-secondary', ['bg-primary', 'surface-raised'], 4.5],
+  ['evidence note on a card', 'text-secondary', CARD, 4.5],
+  ['shared evidence line on the raised hero', 'text-primary', ['bg-primary', 'surface-raised'], 4.5],
+  ['How to read this text on its panel', 'text-primary', ['bg-primary', 'surface-raised', 'surface-subtle'], 4.5],
+  ['secondary button label on its hover tint, hero', 'accent-bright', ['bg-primary', 'surface-raised', 'surface-subtle'], 4.5],
+  ['secondary button label on its hover tint, card', 'accent-bright', ['bg-primary', 'surface-card', 'surface-subtle'], 4.5],
+  ['secondary button outline on the hero', 'accent', ['bg-primary', 'surface-raised'], 3],
+  ['secondary button outline on a card', 'accent', CARD, 3],
+  ['focus ring on the raised hero', 'focus-ring', ['bg-primary', 'surface-raised'], 3],
   ['quick card food chip', 'text-primary', onCard('surface-subtle'), 4.5],
   ['quick card small line', 'text-secondary', CARD, 4.5],
   ['nutrient block labels and lines on a card', 'text-secondary', CARD, 4.5],

@@ -2,7 +2,8 @@
 /*
 Purpose: The first screen of the Report tab: the title row (ReportHeader), the hero card with "Start here" and the "At a
 glance" list (ReportHero), the three quick cards (ReportQuickCards), the folded paragraph (ReportNarrative) and the slim
-context line (ReportContextLine).
+context line (ReportContextLine). The hero's two-column frame, the side column and the secondary button are in
+report-hero-layout.css; the evidence pill and its shared line are in report-evidence.css.
 Type, spacing, radius and elevation come from design-tokens.css (--ds-*); colours come from the theme variables, so dark
 and light both follow. Static sheet for WebKitGTK first paint; do not move these rules into a Svelte scoped <style> block.
 The accent colour marks the "Start here" callout and the first rank number only. Meaning is always text, never colour alone.
@@ -43,16 +44,6 @@ No hex or rgb here (the print block uses the named colours black and white).
   overflow-wrap: anywhere;
 }
 
-.report-top-actions {
-  display: flex;
-  min-width: 0;
-  max-width: 100%;
-  flex: 0 1 auto;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--ds-s-2);
-}
-
 /* ---------- Hero card ---------- */
 
 .report-hero-card {
@@ -60,6 +51,7 @@ No hex or rgb here (the print block uses the named colours black and white).
   min-width: 0;
   flex-direction: column;
   gap: var(--ds-s-4);
+  container-name: hero;
   container-type: inline-size;
   color: var(--text-primary);
 }
@@ -128,11 +120,10 @@ No hex or rgb here (the print block uses the named colours black and white).
 
 .report-glance-title {
   margin: 0;
-  color: var(--text-secondary);
-  font-size: var(--ds-fs-label);
+  color: var(--text-primary);
+  font-size: var(--ds-fs-heading);
   font-weight: var(--ds-fw-semibold);
-  letter-spacing: var(--ds-tracking-label);
-  text-transform: uppercase;
+  line-height: var(--ds-lh-heading);
 }
 
 .report-glance-list {
@@ -147,9 +138,10 @@ No hex or rgb here (the print block uses the named colours black and white).
 .report-glance-row {
   display: grid;
   min-width: 0;
-  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  grid-template-columns: 3rem minmax(0, 1fr) 6rem;
   align-items: center;
   gap: var(--ds-s-4);
+  min-height: 4.5rem;
   padding: var(--ds-s-3) 0;
   border-top: 1px solid var(--border-color);
 }
@@ -160,6 +152,7 @@ No hex or rgb here (the print block uses the named colours black and white).
   color: var(--text-primary);
   font-size: var(--ds-fs-display);
   font-weight: var(--ds-fw-bold);
+  font-variant-numeric: tabular-nums;
   line-height: var(--ds-lh-tight);
   text-align: center;
 }
@@ -192,31 +185,41 @@ No hex or rgb here (the print block uses the named colours black and white).
   overflow-wrap: anywhere;
 }
 
+.report-glance-tags {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-s-1) var(--ds-s-2);
+}
+
+/* One column for the Details buttons, so they line up down the list. */
 .report-glance-side {
   display: flex;
   min-width: 0;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--ds-s-2) var(--ds-s-3);
+  justify-content: stretch;
 }
+
+.report-glance-side > .report-button { flex: 1 1 auto; }
 
 .report-glance-more {
   display: flex;
   min-width: 0;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 var(--ds-s-2);
+  justify-content: space-between;
+  gap: var(--ds-s-2) var(--ds-s-4);
   margin: 0;
-  padding-top: var(--ds-s-2);
+  padding-top: var(--ds-s-3);
   border-top: 1px solid var(--border-color);
   color: var(--text-secondary);
   font-size: var(--ds-fs-small);
   overflow-wrap: anywhere;
 }
 
-/* A narrow card (a narrow window, or the sidebar open) stacks the label chips under the text. */
-@container (max-width: 44rem) {
+/* A narrow headline block (a narrow window, or the sidebar open) puts the Details button under the text. */
+@container hero-main (max-width: 36rem) {
   .report-glance-row {
     grid-template-columns: 2.5rem minmax(0, 1fr);
     row-gap: var(--ds-s-2);
@@ -230,6 +233,8 @@ No hex or rgb here (the print block uses the named colours black and white).
     grid-column: 2;
     justify-content: flex-start;
   }
+
+  .report-glance-side > .report-button { flex: 0 0 auto; }
 }
 
 /* ---------- Quiet text link (Details, See all ...) ---------- */
@@ -432,8 +437,7 @@ No hex or rgb here (the print block uses the named colours black and white).
 /* ---------- Small windows and motion ---------- */
 
 @media (max-width: 900px) {
-  .report-top,
-  .report-top-actions { align-items: flex-start; }
+  .report-top { align-items: flex-start; }
   .report-hero-card { padding: var(--ds-s-5); }
 }
 

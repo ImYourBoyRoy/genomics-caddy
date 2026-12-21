@@ -15,14 +15,15 @@ function rule(selector: string): string {
 }
 
 describe('ReportHeader title row', () => {
-  it('shows a small "Your results" eyebrow, a display title and the actions snippet', () => {
+  it('shows a small "Your results" eyebrow and a display title, and no floating action buttons', () => {
     expect(markup).toContain('<p class="ds-eyebrow">Your results</p>');
     expect(markup).toContain('<h2 class="ds-display report-top-heading">{title}</h2>');
     expect(source).toContain('title = "Your DNA summary"');
-    expect(source).toContain('actions?: Snippet;');
-    expect(markup).toContain('{@render actions()}');
-    // The actions are a screen control: hidden on paper.
-    expect(markup).toContain('class="report-top-actions no-print"');
+    // The report actions moved into the side column of the hero card (ReportHero), so the title row has none of its own.
+    expect(markup).not.toContain('actions');
+    expect(source).not.toContain('actions?:');
+    expect(source).not.toContain('Snippet');
+    expect(css).not.toContain('.report-top-actions');
   });
 
   it('no longer carries the overview tile row or its coverage meter (they became the slim context line)', () => {
@@ -63,9 +64,8 @@ describe('ReportHeader title row', () => {
     expect(styleBlock).toContain('min-width: 0;');
   });
 
-  it('stacks the title above the actions below 900px', () => {
+  it('keeps the title row left aligned below 900px', () => {
     const small = css.slice(css.indexOf('@media (max-width: 900px)'));
-    expect(small).toContain('.report-top,');
-    expect(small).toContain('align-items: flex-start;');
+    expect(small).toContain('.report-top { align-items: flex-start; }');
   });
 });

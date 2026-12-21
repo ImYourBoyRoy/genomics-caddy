@@ -72,35 +72,6 @@
   overflow-wrap: anywhere;
 }
 
-.refdb-segments {
-  display: flex;
-  gap: var(--ds-s-1);
-}
-
-.refdb-segment {
-  flex: 1 1 0;
-  height: 0.25rem;
-  border-radius: var(--ds-r-pill);
-  background: var(--control-group-bg);
-}
-
-.refdb-segment[data-tone='ok'] {
-  background: var(--status-success-text);
-}
-
-.refdb-segment[data-tone='update'] {
-  background: var(--status-info-text);
-}
-
-.refdb-segment[data-tone='attention'] {
-  background: var(--status-warning-text);
-}
-
-.refdb-segment[data-tone='busy'] {
-  background: var(--status-accent-text);
-  animation: gc-pulse-dot 1.4s ease-in-out infinite;
-}
-
 /* The single primary action. It is the only accent-filled control in the sidebar. */
 .refdb-primary,
 .refdb-secondary {
@@ -470,7 +441,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .refdb-segment[data-tone='busy'],
   .refdb-chip[data-tone='busy'] .refdb-chip-dot {
     animation: none;
   }

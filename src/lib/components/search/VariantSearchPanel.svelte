@@ -50,6 +50,13 @@
     .map((_, i) => (i + 1).toString())
     .concat(["X", "Y", "MT"]);
 
+  /** Meaningful starting points: each is a well-known spot with the gene it sits in, so the chip says what it is. */
+  const EXAMPLES: Array<{ rsid: string; gene: string }> = [
+    { rsid: "rs4680", gene: "COMT" },
+    { rsid: "rs1801133", gene: "MTHFR" },
+    { rsid: "rs429358", gene: "APOE" },
+  ];
+
   const displayLimit = 100;
   let visibleResults = $derived(browserResults.slice(0, displayLimit));
   let truncated = $derived(browserResults.length > displayLimit);
@@ -71,28 +78,28 @@
 <section class="variant-browser">
   <header class="vb-hero">
     <div class="vb-hero-copy">
-      <span class="vb-kicker">Raw genotypes · on-device</span>
+      <span class="ds-eyebrow">Your DNA file</span>
       <h3>Variant browser</h3>
       <p class="vb-lead">
-        Look up alleles from
+        Look up one spot in
         {#if selectedSample}
-          <strong>{selectedSample.name}</strong>
+          <strong>{selectedSample.name}</strong>'s
         {:else}
-          your imported genome
+          your
         {/if}
-        by rsID or GRCh38 region, or inspect offline reference catalogs. This is a lookup tool — not a
-        clinical report.
+        DNA file and see the two letters it holds there. Type the spot's name (an rsID), or pick a
+        stretch of a chromosome. This is a lookup tool, not a medical result.
       </p>
     </div>
-    <span class="vb-privacy">Local SQLite · no upload</span>
+    <span class="vb-privacy">Stays on this computer</span>
   </header>
 
   <details class="vb-insight explore-help">
     <summary><strong>When to use this</strong></summary>
     <p>
-      Prefer <em>Trait Report</em> for curated pack findings and <em>Discovery</em> for ranked
-      catalog associations. Use this browser when you need the raw genotype row or to page through a
-      downloaded reference table.
+      Use the <em>Trait Report</em> for results that are explained for you, and <em>Discovery</em> to see
+      more links from public studies. Use this page when you want the raw letters at one spot, or to page
+      through a downloaded reference table.
     </p>
   </details>
 
@@ -131,8 +138,8 @@
       {:else}
         <form class="vb-form" onsubmit={handleSubmit}>
           <label class="vb-field vb-field-grow">
-            <span>rsID (overrides region)</span>
-            <input type="text" placeholder="e.g. rs4680" bind:value={searchRsid} />
+            <span>rsID (the spot's name)</span>
+            <input type="text" placeholder="For example: rs4680" aria-describedby="vb-form-hint" bind:value={searchRsid} />
           </label>
           <label class="vb-field">
             <span>Chromosome</span>
@@ -143,22 +150,34 @@
             </select>
           </label>
           <label class="vb-field">
-            <span>Start (GRCh38)</span>
-            <input type="number" bind:value={browseStart} />
+            <span>Start position</span>
+            <input type="number" aria-describedby="vb-form-hint" bind:value={browseStart} />
           </label>
           <label class="vb-field">
-            <span>End (GRCh38)</span>
-            <input type="number" bind:value={browseEnd} />
+            <span>End position</span>
+            <input type="number" aria-describedby="vb-form-hint" bind:value={browseEnd} />
           </label>
           <button type="submit" class="btn btn-accent vb-submit" disabled={isBrowsing}>
             {isBrowsing ? "Searching…" : "Search"}
           </button>
         </form>
+        <p class="vb-hint" id="vb-form-hint">
+          If you type an rsID, the chromosome and positions are ignored. Positions use the GRCh38 map, the
+          current standard.
+        </p>
 
-        <div class="vb-examples" aria-label="Example queries">
-          <span class="vb-examples-label">Try</span>
-          {#each ["rs4680", "rs1801133", "rs429358"] as ex (ex)}
-            <button type="button" class="vb-example" onclick={() => runExample(ex)}>{ex}</button>
+        <div class="vb-examples" role="group" aria-label="Example lookups">
+          <span class="vb-examples-label">Try an example</span>
+          {#each EXAMPLES as ex (ex.rsid)}
+            <button
+              type="button"
+              class="vb-example"
+              aria-label={`Look up ${ex.rsid}, in the ${ex.gene} gene`}
+              onclick={() => runExample(ex.rsid)}
+            >
+              <span class="vb-example-id">{ex.rsid}</span>
+              <span class="vb-example-gene">{ex.gene}</span>
+            </button>
           {/each}
         </div>
 
@@ -181,15 +200,20 @@
             />
           {:else if !hasSearched && browserResults.length === 0}
             <div class="vb-empty quiet">
-              <strong>No query yet</strong>
-              <p>Enter an rsID or GRCh38 range, or use an example above.</p>
+              <strong>Type a spot to look up</strong>
+              <p>
+                An rsID is the name of one spot in the genome, like rs4680. Type one above, or choose a
+                chromosome with a start and end position. You will see the two letters your file holds at
+                each spot. Not sure where to start? Press one of the examples.
+              </p>
             </div>
           {:else if browserResults.length === 0}
             <div class="vb-empty" role="status">
-              <strong>No genotypes matched</strong>
+              <strong>No row for this query</strong>
               <p>
-                Nothing in {selectedSample.name} matched this query. Try another rsID or a narrower
-                region.
+                {selectedSample.name}'s file has nothing at this spot. DNA chips only test a fixed list
+                of spots, and some files list only where you differ, so a missing row does not tell you
+                which letters you carry. Try another rsID or a different region.
               </p>
             </div>
           {:else}
@@ -198,11 +222,11 @@
                 <thead>
                   <tr>
                     <th scope="col">rsID</th>
-                    <th scope="col">Chr</th>
-                    <th scope="col">GRCh38</th>
-                    <th scope="col">GRCh37</th>
-                    <th scope="col">Genotype</th>
-                    <th scope="col" class="vb-actions-col">Open</th>
+                    <th scope="col">Chromosome</th>
+                    <th scope="col">Position (GRCh38)</th>
+                    <th scope="col">Position (GRCh37)</th>
+                    <th scope="col">Your letters</th>
+                    <th scope="col" class="vb-actions-col">Open in</th>
                   </tr>
                 </thead>
                 <tbody>

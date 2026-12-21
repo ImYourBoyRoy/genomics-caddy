@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { IDLE_ACTIVITY, type ReferenceActivity } from './referenceActivity';
-import { detailsShouldOpen, referenceDataCardStatus, type ReferenceDataCardInput } from './referenceDataCard';
+import { REFERENCE_PRIVACY_NOTE, detailsShouldOpen, referenceDataCardStatus, type ReferenceDataCardInput } from './referenceDataCard';
 import type { CatalogModel } from '../../utils/referenceCatalogModel';
 
 function model(over: { missing?: number; updates?: number; unknown?: boolean; active?: boolean; activity?: string } = {}): CatalogModel {
@@ -39,6 +39,14 @@ describe('referenceDataCardStatus', () => {
     expect(result.title).toBe('4 of 9 ready');
     expect(result.action).toEqual({ kind: 'download', label: 'Download missing' });
     expect(result.sub).toContain('fewer matches');
+    expect(result.sub).toContain('5 databases are still missing');
+    expect(status({ catalog: model({ missing: 1 }) }).sub).toContain('1 database is still missing');
+  });
+
+  it('says the progress in words so no segmented bar has to be decoded', () => {
+    expect(status({ catalog: model() }).sub).toBe('All 9 databases are ready on this computer.');
+    expect(REFERENCE_PRIVACY_NOTE).toMatch(/public files/);
+    expect(REFERENCE_PRIVACY_NOTE).not.toMatch(/never leaves/);
   });
 
   it('offers an update action only when nothing is missing', () => {

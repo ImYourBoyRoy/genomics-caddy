@@ -113,6 +113,15 @@ describe('the Reference data card', () => {
     expect(sidebar).toContain('onToggle={toggleDatabaseDetails}');
   });
 
+  it('has no unlabeled segmented bar and keeps the technical note inside Details (round 7)', () => {
+    expect(panel).not.toContain('refdb-segment');
+    expect(databasesCss).not.toContain('refdb-segment');
+    const collapsed = panel.slice(0, panel.indexOf('{#if expanded}'));
+    expect(collapsed).not.toContain('REFERENCE_PRIVACY_NOTE');
+    expect(collapsed).not.toContain('These are public files');
+    expect(panel.slice(panel.indexOf('{#if expanded}'))).toContain('{REFERENCE_PRIVACY_NOTE}');
+  });
+
   it('shows no source, version or size line outside Details', () => {
     const collapsed = panel.slice(0, panel.indexOf('{#if expanded}'));
     for (const text of ['sizeText', 'metaText', 'source_url', 'version', 'Source:', 'https://']) expect(collapsed).not.toContain(text);

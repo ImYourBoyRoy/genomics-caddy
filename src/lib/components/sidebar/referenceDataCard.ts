@@ -7,7 +7,7 @@ Why pure: so each state and its wording can be unit-tested without the sidebar.
 Nothing here reads DNA, genotypes or profile data.
 */
 
-import type { CatalogModel, CatalogTone } from '../../utils/referenceCatalogModel';
+import { CATALOG_TOTAL, type CatalogModel, type CatalogTone } from '../../utils/referenceCatalogModel';
 import type { ActivityKind, ReferenceActivity } from './referenceActivity';
 
 export type CardAction = { kind: 'download' | 'update'; label: string } | null;
@@ -32,6 +32,9 @@ export interface ReferenceDataCardStatus {
   /** The single primary action, or null when there is nothing to do or a run is in progress. */
   action: CardAction;
 }
+
+/** Shown inside Details: where these files come from and that fetching them sends no DNA anywhere. */
+export const REFERENCE_PRIVACY_NOTE = 'These are public files. Downloading them does not send your DNA anywhere.';
 
 const BUSY_TITLE: Record<ActivityKind, string> = {
   idle: 'Working…',
@@ -78,7 +81,7 @@ export function referenceDataCardStatus(input: ReferenceDataCardInput): Referenc
   if (missing > 0) {
     return {
       title: catalog.headline,
-      sub: `Your report finds fewer matches until the rest is downloaded.${checkNote}`,
+      sub: `${missing === 1 ? '1 database is' : `${missing} databases are`} still missing, so your report finds fewer matches.${checkNote}`,
       tone: 'attention',
       action: retryAction,
     };
@@ -95,7 +98,7 @@ export function referenceDataCardStatus(input: ReferenceDataCardInput): Referenc
     title: 'All set',
     sub: checking
       ? 'Checking for updates…'
-      : `Everything your report needs is on this computer.${checkNote}`,
+      : `All ${CATALOG_TOTAL} databases are ready on this computer.${checkNote}`,
     tone: 'ok',
     action: null,
   };

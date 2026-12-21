@@ -37,17 +37,17 @@
   type SafetyKey = 'medications' | 'supplements' | 'allergies' | 'symptoms' | 'labObservations';
   type DietaryKey = keyof typeof EMPTY_PERSONAL_DIETARY_PROFILE;
 
-  const noteFields: Array<{ key: NoteKey; label: string; placeholder: string }> = [
-    { key: 'goals', label: 'Goals', placeholder: 'What would you like to improve or understand?' },
-    { key: 'challenges', label: 'Challenges and symptoms', placeholder: 'Symptoms, patterns, or day-to-day challenges.' },
+  const noteFields: Array<{ key: NoteKey; label: string; placeholder: string; roomy?: boolean }> = [
+    { key: 'goals', label: 'Goals', placeholder: 'What would you like to improve or understand?', roomy: true },
+    { key: 'challenges', label: 'Challenges and symptoms', placeholder: 'Symptoms, patterns, or day-to-day challenges.', roomy: true },
     { key: 'relevantBodySystems', label: 'Relevant body systems or life context', placeholder: 'For example: thyroid, cardiovascular, reproductive, sleep.' },
     { key: 'diagnoses', label: 'Diagnoses or working diagnoses', placeholder: 'Diagnoses you choose to record for context.' },
     { key: 'supportiveTests', label: 'Supportive tests or clinician findings', placeholder: 'Test names, dates, or concise clinician notes.' },
-    { key: 'reproductiveHormoneContext', label: 'Additional hormone or reproductive notes', placeholder: 'Optional notes not covered by the structured fields below.' },
+    { key: 'reproductiveHormoneContext', label: 'Additional hormone or reproductive notes', placeholder: 'Anything not covered by the hormone and care fields further down.' },
   ];
 
-  const safetyFields: Array<{ key: SafetyKey; label: string; placeholder: string }> = [
-    { key: 'medications', label: 'Medications', placeholder: 'Exact product names, active ingredients, dose, or schedule.' },
+  const safetyFields: Array<{ key: SafetyKey; label: string; placeholder: string; roomy?: boolean }> = [
+    { key: 'medications', label: 'Medications', placeholder: 'Exact product names, active ingredients, dose, or schedule.', roomy: true },
     { key: 'supplements', label: 'Supplements and OTC products', placeholder: 'Product names and approximate use.' },
     { key: 'allergies', label: 'Allergies and intolerances', placeholder: 'Food, medication, or environmental reactions.' },
     { key: 'symptoms', label: 'Symptoms and timing', placeholder: 'What happens, when it happens, and what changes it.' },
@@ -74,6 +74,13 @@
     !reproductiveContextOptionIsSuggestedForSex(option.id, suggestionSex),
   ));
   let hasContent = $derived(profileContextHasContent(profileContext));
+  // Calm progress cues per group: how many boxes hold something. Shown only when above zero (nothing here is required).
+  let aboutCount = $derived(noteFields.filter((field) => profileContext.notes[field.key].trim() !== '').length);
+  let healthCount = $derived(safetyFields.filter((field) => profileContext.safety[field.key].length > 0).length);
+  let foodCount = $derived(
+    (profileContext.notes.diet.trim() !== '' ? 1 : 0) +
+      dietaryFields.filter((field) => (profileContext.safety.dietaryProfile?.[field.key]?.length ?? 0) > 0).length,
+  );
 
   $effect(() => {
     profileContext.safety;
@@ -188,54 +195,11 @@
       <h2 class="ds-title">Your background</h2>
       <p class="ds-lead">Add only what you want the AI chat or your doctor to know. Your DNA report does not need any of it.</p>
     </div>
+    <p class="context-saved" data-testid="context-saved">
+      <span class="context-saved-dot" aria-hidden="true"></span>
+      <span>Saved on this computer. Changes save as you type.</span>
+    </p>
   </header>
-
-  <section class="context-toolbar pg-card" aria-labelledby="context-focus-title">
-    <div class="context-toolbar-text">
-      <h3 id="context-focus-title" class="pg-card-title">What should this profile be reviewed around?</h3>
-      <p class="pg-helper">Suggestions use the profile sex setting only to organize choices; all options remain available.</p>
-    </div>
-    <div class="context-toolbar-controls">
-      <select aria-labelledby="context-focus-title" value={profileContext.selectedReproductiveContext} onchange={setReproductiveContext}>
-        <option value="">No focus selected</option>
-        <optgroup label="Suggested for this profile">
-          {#each suggestedContextOptions as option (option.id)}
-            <option value={option.id}>{option.label}</option>
-          {/each}
-        </optgroup>
-        {#if otherContextOptions.length > 0}
-          <optgroup label="Other contexts — choose if relevant">
-            {#each otherContextOptions as option (option.id)}
-              <option value={option.id}>{option.label}</option>
-            {/each}
-          </optgroup>
-        {/if}
-      </select>
-      {#if onOpenDiary}
-        <button type="button" class="btn btn-secondary" onclick={() => onOpenDiary?.()}>Open Diary</button>
-      {/if}
-    </div>
-  </section>
-
-  <section class="context-toolbar pg-card" aria-labelledby="context-ancestry-title">
-    <div class="context-toolbar-text">
-      <h3 id="context-ancestry-title" class="pg-card-title">Ancestry background</h3>
-      <p id="context-ancestry-hint" class="pg-helper">{ANCESTRY_HINT}</p>
-    </div>
-    <div class="context-toolbar-controls">
-      <select
-        id="context-ancestry"
-        aria-labelledby="context-ancestry-title"
-        aria-describedby="context-ancestry-hint"
-        value={profileContext.ancestry}
-        onchange={setAncestry}
-      >
-        {#each ANCESTRY_OPTIONS as option (option.value)}
-          <option value={option.value}>{option.label}</option>
-        {/each}
-      </select>
-    </div>
-  </section>
 
   {#if legacyContext}
     <section class="legacy-context pg-card" aria-labelledby="legacy-context-title">
@@ -250,37 +214,125 @@
     </section>
   {/if}
 
-  <div class="context-grid">
+  <section class="context-group" aria-labelledby="context-group-about">
+    <div class="context-group-head">
+      <h3 id="context-group-about" class="ds-heading">About you and your goals</h3>
+      <p class="pg-helper">What you want to understand and what day-to-day life is like.</p>
+      {#if aboutCount > 0}
+        <span class="context-count">{aboutCount === 1 ? '1 note added' : `${aboutCount} notes added`}</span>
+      {/if}
+    </div>
+
+    <section class="context-toolbar pg-card" aria-labelledby="context-focus-title">
+      <div class="context-toolbar-text">
+        <h4 id="context-focus-title" class="pg-card-title">What should this profile be reviewed around?</h4>
+        <p class="pg-helper">Suggestions use the profile sex setting only to organize choices; all options remain available.</p>
+      </div>
+      <div class="context-toolbar-controls">
+        <select aria-labelledby="context-focus-title" value={profileContext.selectedReproductiveContext} onchange={setReproductiveContext}>
+          <option value="">No focus selected</option>
+          <optgroup label="Suggested for this profile">
+            {#each suggestedContextOptions as option (option.id)}
+              <option value={option.id}>{option.label}</option>
+            {/each}
+          </optgroup>
+          {#if otherContextOptions.length > 0}
+            <optgroup label="Other contexts — choose if relevant">
+              {#each otherContextOptions as option (option.id)}
+                <option value={option.id}>{option.label}</option>
+              {/each}
+            </optgroup>
+          {/if}
+        </select>
+        {#if onOpenDiary}
+          <button type="button" class="btn btn-secondary" onclick={() => onOpenDiary?.()}>Open Diary</button>
+        {/if}
+      </div>
+    </section>
+
+    <section class="context-toolbar pg-card" aria-labelledby="context-ancestry-title">
+      <div class="context-toolbar-text">
+        <h4 id="context-ancestry-title" class="pg-card-title">Ancestry background</h4>
+        <p id="context-ancestry-hint" class="pg-helper">{ANCESTRY_HINT}</p>
+      </div>
+      <div class="context-toolbar-controls">
+        <select
+          id="context-ancestry"
+          aria-labelledby="context-ancestry-title"
+          aria-describedby="context-ancestry-hint"
+          value={profileContext.ancestry}
+          onchange={setAncestry}
+        >
+          {#each ANCESTRY_OPTIONS as option (option.value)}
+            <option value={option.value}>{option.label}</option>
+          {/each}
+        </select>
+      </div>
+    </section>
+
     <section class="context-card pg-card" aria-labelledby="context-notes-title">
       <div class="context-card-heading">
-        <h3 id="context-notes-title" class="pg-card-title">Goals and lived context</h3>
-        <p class="pg-helper">What you want to understand, and what day-to-day life is like.</p>
+        <h4 id="context-notes-title" class="pg-card-title">Goals and lived context</h4>
+        <p class="pg-helper">Write in your own words. A few lines is plenty.</p>
       </div>
       {#each noteFields as field (field.key)}
-        <label class="context-field">
+        <label class="context-field" class:context-field-roomy={field.roomy}>
           <span>{field.label}</span>
           <textarea value={profileContext.notes[field.key]} placeholder={field.placeholder} oninput={(event) => updateNote(field.key, event)}></textarea>
         </label>
       {/each}
     </section>
+  </section>
+
+  <section class="context-group" aria-labelledby="context-group-health">
+    <div class="context-group-head">
+      <h3 id="context-group-health" class="ds-heading">Medicines and health details</h3>
+      <p class="pg-helper">Medicines, supplements, allergies and care context help keep any advice safe.</p>
+      {#if healthCount > 0}
+        <span class="context-count">{healthCount === 1 ? '1 note added' : `${healthCount} notes added`}</span>
+      {/if}
+    </div>
 
     <section class="context-card pg-card" aria-labelledby="context-safety-title">
       <div class="context-card-heading">
-        <h3 id="context-safety-title" class="pg-card-title">Medications and health details</h3>
-        <p class="pg-helper">Medicines, supplements and allergies help keep any advice safe.</p>
+        <h4 id="context-safety-title" class="pg-card-title">Medications and health details</h4>
+        <p class="pg-helper">Put one item on each line.</p>
       </div>
       {#each safetyFields as field (field.key)}
-        <label class="context-field">
+        <label class="context-field" class:context-field-roomy={field.roomy}>
           <span>{field.label}</span>
           <textarea value={profileContext.safety[field.key].join('\n')} placeholder={field.placeholder} oninput={(event) => updateSafety(field.key, event)}></textarea>
         </label>
       {/each}
     </section>
 
+    <section class="context-card context-reproductive pg-card" aria-labelledby="context-reproductive-title">
+      <div class="context-card-heading">
+        <h4 id="context-reproductive-title" class="pg-card-title">Reproductive, hormone, and care context</h4>
+        <p class="pg-helper">Use the structured fields when cycle timing, hormone products, fertility, pregnancy, pelvic symptoms, or androgen care is relevant.</p>
+      </div>
+      <ReproductiveContextEditor
+        bind:personalSafetyContext={profileContext.safety}
+        sampleId={selectedSample.id}
+        reproductiveContext={profileContext.selectedReproductiveContext}
+        compact
+      />
+    </section>
+  </section>
+
+  <section class="context-group" aria-labelledby="context-group-food">
+    <div class="context-group-head">
+      <h3 id="context-group-food" class="ds-heading">Food and diet</h3>
+      <p class="pg-helper">Foods you avoid, cannot eat or follow by choice.</p>
+      {#if foodCount > 0}
+        <span class="context-count">{foodCount === 1 ? '1 note added' : `${foodCount} notes added`}</span>
+      {/if}
+    </div>
+
     <section class="context-card pg-card" aria-labelledby="context-diet-title">
       <div class="context-card-heading">
-        <h3 id="context-diet-title" class="pg-card-title">Diet and exclusions</h3>
-        <p class="pg-helper">Foods you avoid, cannot eat or follow by choice. Put one item on each line.</p>
+        <h4 id="context-diet-title" class="pg-card-title">Diet and exclusions</h4>
+        <p class="pg-helper">Put one item on each line.</p>
       </div>
       <label class="context-field">
         <span>Diet pattern</span>
@@ -293,26 +345,12 @@
         </label>
       {/each}
     </section>
-  </div>
-
-  <section class="context-card context-reproductive pg-card" aria-labelledby="context-reproductive-title">
-    <div class="context-card-heading">
-      <h3 id="context-reproductive-title" class="pg-card-title">Reproductive, hormone, and care context</h3>
-      <p class="pg-helper">Use the structured fields when cycle timing, hormone products, fertility, pregnancy, pelvic symptoms, or androgen care is relevant.</p>
-    </div>
-    <ReproductiveContextEditor
-      bind:personalSafetyContext={profileContext.safety}
-      sampleId={selectedSample.id}
-      reproductiveContext={profileContext.selectedReproductiveContext}
-      compact
-    />
   </section>
 
   <section class="context-export pg-card" aria-labelledby="context-export-title">
     <div class="context-export-text">
-      <h3 id="context-export-title" class="pg-card-title">{hasContent ? 'Context is ready to share' : 'No context added yet'}</h3>
+      <h3 id="context-export-title" class="pg-card-title">{hasContent ? 'Your notes can travel with exports' : 'Nothing added yet'}</h3>
       <p class="pg-helper" role="note">When you export or enable profile context for Connected Chat, these saved details travel with {selectedSample.name}'s DNA review as separate user-provided context. AI and clinician handoffs always include the raw genotype calls needed to trace findings.</p>
     </div>
-    <span class="context-status" class:context-status-ready={hasContent}>{hasContent ? 'Saved locally' : 'Optional context'}</span>
   </section>
 </div>

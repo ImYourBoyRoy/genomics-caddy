@@ -40,3 +40,25 @@
   width: var(--page-frame-width);
   max-width: none;
 }
+
+/* Skip link: the first tab stop on the page. It stays out of sight until it has keyboard focus, then jumps the sidebar and
+   header so a keyboard reader reaches the results in one press. Tokens only; print hides it (class no-print). */
+.skip-link {
+  position: fixed;
+  top: var(--ds-s-2);
+  left: var(--ds-s-2);
+  z-index: 1000;
+  padding: var(--ds-s-2) var(--ds-s-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-md);
+  background: var(--surface-sticky);
+  color: var(--text-primary);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  transform: translateY(-300%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+

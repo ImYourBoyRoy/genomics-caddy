@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- **A "Skip to your results" link is now the first tab stop.** It stays hidden until it has keyboard focus, then jumps past the sidebar and header to the main area. (Seen in the running app: the Tab order had no shortcut, and the report has hundreds of tab stops.)
+
 ### Changed
 
 - **The small all-capital labels are gone: every eyebrow, chip, pill and group label now reads at 14px in sentence case (round 11).** Thirteen places still used the 12px label size in capitals: the page eyebrows ("The short version", "Your results", "From your DNA" and the other `ds-eyebrow` lines), the left bar's group labels ("Reference data" and the profile list heading), the Report's "Jump to" label, "Start here", the "Curated DNA marker calls" note, the "For your doctor / For AI tools / Technical files" labels in the export menu, the concern-card chips and labels ("Confirm first", "What to do", "Applies to", "Why it ranks here", "Evidence", "DNA basis"), the "General nutrition" tag, the confidence and evidence-legend dots, the "One setup step left" line and the small arrow on the Advanced tab. They are now 14px, semibold, with no capitals and no letter spacing; the "dim" unit beside a loading figure (a relative 0.82em, about 13px) is 14px too. The widened labels wrap or sit on their own line (the quality note wraps inside its card; the "Jump to" strip keeps its height), so nothing clips at 900 or 1865 pixels wide. The `--ds-fs-label` and `--ds-tracking-label` tokens are removed. `styles/polishRound9.styles.test.ts` has a new sweep with an empty allow-list that fails on any font size under 14px (including `em`, percent and unknown variables), on `--ds-fs-label` and on `text-transform: uppercase`, in every stylesheet and component and in `+page.svelte` (print point sizes and the print-only clinician sheet are guarded by the print test). No wording, ranking or finding changed. Not verified on screen (no app run).

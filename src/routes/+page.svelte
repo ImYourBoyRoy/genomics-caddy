@@ -978,6 +978,16 @@ function selectTab(tab: string) {
   />
 {/if}
 
+<a
+  class="skip-link no-print"
+  href="#main-content"
+  onclick={(event) => {
+    // A plain hash link would change the route; move focus to the main area instead.
+    event.preventDefault();
+    document.getElementById("main-content")?.focus();
+  }}>Skip to your results</a
+>
+
 <AppShell>
   {#snippet sidebar()}
     <Sidebar
@@ -1026,7 +1036,7 @@ function selectTab(tab: string) {
     />
   {/snippet}
   {#snippet children()}
-    <main class="main-content">
+    <main class="main-content" id="main-content" tabindex="-1">
       <!-- The startup helix animates on the same main thread that renders the report, so
            keep the workspace out of the DOM until the overlay is gone; otherwise the helix
            freezes while the report paints behind it. -->

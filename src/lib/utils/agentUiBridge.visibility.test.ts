@@ -52,8 +52,7 @@ describe('agent UI bridge visibility boundary', () => {
     expect(source).toContain('function pressAllowlistedKey(key: string)');
     expect(source).toContain("summary, input, select, textarea, [role=\"button\"]");
     expect(source).toContain('document.activeElement !== hit.el');
-    expect(source).toContain("['Escape', 'Tab', 'Enter', ' '].includes(normalizedKey)");
-    expect(source).toContain('activeElement.dispatchEvent(new KeyboardEvent');
+    expect(source).toContain('return pressQaKey(key, qaDomDeps);');
   });
 
   it('can activate native disclosure summaries during fixture QA', () => {

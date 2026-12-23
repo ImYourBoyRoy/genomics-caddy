@@ -57,6 +57,10 @@
 - Newer AncestryDNA files carry a second block of rows after a heading line ("Pre-verification SNPs") and a repeated column header. The heading was counted as a malformed row, which sent the import to the "Review DNA import" screen and made it look stuck at "Validate DNA export". A heading-only line is now recognised and ignored, so these files import straight away; a damaged row with digits or a partial genotype is still reported as malformed.
 - Importing a DNA file whose rows are not separated the way its header suggests no longer reports every row as "malformed". The importer now checks the separator (tab, comma, or runs of spaces) on the data rows themselves, ignores a leading byte order mark and stray text before the header, tolerates a trailing empty column, no longer stops on a comment line that is not valid UTF-8, and skips macOS `__MACOSX` stub entries in zips. A malformed-row warning now says how many columns it found, and a failed import says how the file was read.
 
+### Internal
+
+- **The desktop QA bridge can scroll, press more keys and move focus (round 11).** For on-screen checks only (loopback, session token, off in release unless `GENOMICS_AGENT_UI=1`). New routes: `/ui/scroll` (`{"to":"top"|"bottom"}`, `{"by":pixels}`, `{"toText":"..."}`; scrolls the real scrolling container and lists every pinned bar at the top with its rectangle and a count of separate stuck bars), `/ui/focusNext` (Tab and Shift+Tab in real tab order, honouring tabindex, roving tab stops, disabled, hidden and inert controls, radio groups and modal dialogs) and `/ui/focusReport` (role, short name, `:focus-visible`, computed outline and ring, rectangle, and whether something covers the control). `/ui/pressKey` now accepts Tab, Shift+Tab, Enter, Space, Escape, the arrow keys, Home, End, PageUp and PageDown, and carries out the click or scroll that a synthetic key event would otherwise skip. The routes return control names and geometry only: never field values, genotype text, file names or profile names. Pure parts are unit tested (`src/lib/utils/agentUiQa.ts`); docs are in `docs/development/README.md`.
+
 ## 0.2.15 — 2026-12-18
 
 ### Added

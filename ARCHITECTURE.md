@@ -4,9 +4,9 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **1069**
-- Total size: **39.4 MB** (41,358,261 bytes)
-- Text lines (non-binary): **475,311**
+- Files: **1072**
+- Total size: **39.5 MB** (41,422,821 bytes)
+- Text lines (non-binary): **476,808**
 - Directories: **86**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,10 +14,10 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 484.4 KB
+- [`(repository root)`](#repository-root) — 21 files, 485.8 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
-- [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.8 KB
+- [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.9 KB
 - [`.cursor/skills/vector-research-sweep-qa`](#.cursor-skills-vector-research-sweep-qa) — 1 files, 5.3 KB
 - [`.github/workflows`](#.github-workflows) — 3 files, 13.2 KB
 - [`.vscode`](#.vscode) — 2 files, 168 B
@@ -25,7 +25,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`docs`](#docs) — 1 files, 1.4 KB
 - [`docs/ai-chat`](#docs-ai-chat) — 1 files, 6.5 KB
 - [`docs/build`](#docs-build) — 1 files, 6.6 KB
-- [`docs/development`](#docs-development) — 1 files, 9.3 KB
+- [`docs/development`](#docs-development) — 1 files, 13.0 KB
 - [`docs/images`](#docs-images) — 7 files, 1.5 MB
 - [`docs/mcp`](#docs-mcp) — 1 files, 5.5 KB
 - [`docs/superpowers/specs`](#docs-superpowers-specs) — 14 files, 1.9 MB
@@ -93,7 +93,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/styles`](#src-lib-styles) — 22 files, 273.4 KB
 - [`src/lib/styles/components`](#src-lib-styles-components) — 66 files, 388.0 KB
 - [`src/lib/types`](#src-lib-types) — 4 files, 58.6 KB
-- [`src/lib/utils`](#src-lib-utils) — 229 files, 2.3 MB
+- [`src/lib/utils`](#src-lib-utils) — 232 files, 2.3 MB
 - [`src/routes`](#src-routes) — 2 files, 56.2 KB
 - [`src/routes/__helix-preview`](#src-routes-__helix-preview) — 1 files, 6.4 KB
 - [`src/routes/__loading-lab`](#src-routes-__loading-lab) — 2 files, 3.1 KB
@@ -110,8 +110,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
 | `AGENTS.md` | 108.1 KB | 1,166 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 129.8 KB | 1,601 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 83.7 KB | 207 | Tracked file `CHANGELOG.md`. |
+| `ARCHITECTURE.md` | 130.2 KB | 1,604 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `CHANGELOG.md` | 84.8 KB | 211 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -144,7 +144,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `SKILL.md` | 2.8 KB | 63 | Genomics Caddy visual QA: relaunch the Tauri debug app, capture a timed series of window PNGs through the loopback agent UI bridge (/ui/capture), and tile them into a contact…. |
+| `SKILL.md` | 2.9 KB | 64 | Genomics Caddy visual QA: relaunch the Tauri debug app, capture a timed series of window PNGs through the loopback agent UI bridge (/ui/capture), and tile them into a contact…. |
 
 ## `.cursor/skills/vector-research-sweep-qa`
 
@@ -198,7 +198,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `README.md` | 9.3 KB | 193 | Tests, audits, layout, and lock-free install. |
+| `README.md` | 13.0 KB | 231 | Tests, audits, layout, and lock-free install. |
 
 ## `docs/images`
 
@@ -583,7 +583,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | --- | ---: | ---: | --- |
 | `agent.rs` | 45.3 KB | 1,266 | Evidence-Grade Variant Validation & Safety QA Audit engine for Genomics Caddy. |
 | `agent_commands.rs` | 6.2 KB | 200 | Tauri command handlers for variant evidence and safety audit workflows. |
-| `agent_ui.rs` | 15.9 KB | 468 | Agent/MCP bridge to inspect and drive the live Svelte UI. |
+| `agent_ui.rs` | 16.2 KB | 472 | Agent/MCP bridge to inspect and drive the live Svelte UI. |
 | `agent_ui_capture.rs` | 3.0 KB | 78 | Capture the visible Genomics Caddy webview to PNG for local README/QA. |
 | `agent_ui_endpoint.rs` | 9.7 KB | 273 | Discover and advertise the local agent-UI HTTP bridge securely. |
 | `app_log.rs` | 1.9 KB | 63 | Provide robust file logging for the Genomics Caddy application. |
@@ -1332,8 +1332,11 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `actionabilityEngine.ts` | 85.6 KB | 2,176 | Derive dashboard diet / supplement / lab / activity / medication-safety guidance and top findings from a report. |
 | `activityContext.ts` | 3.5 KB | 80 | Frontend logic `activityContext`. |
 | `agentApis.ts` | 13.3 KB | 361 | Frontend logic `agentApis`. |
-| `agentUiBridge.ts` | 52.9 KB | 1,284 | Dev/agent UI control surface for MCP and automated QA. |
-| `agentUiBridge.visibility.test.ts` | 16.8 KB | 265 | Tests for `agentUiBridge.visibility`. |
+| `agentUiBridge.ts` | 53.5 KB | 1,304 | Dev/agent UI control surface for MCP and automated QA. |
+| `agentUiBridge.visibility.test.ts` | 16.8 KB | 264 | Tests for `agentUiBridge.visibility`. |
+| `agentUiQa.test.ts` | 17.4 KB | 404 | Tests for `agentUiQa`. |
+| `agentUiQa.ts` | 15.4 KB | 404 | Pure helpers for the QA bridge's scroll, focus and key routes (no DOM access, unit-tested in agentUiQa.test.ts). |
+| `agentUiQaDom.ts` | 24.2 KB | 620 | DOM side of the QA bridge's scroll, focus and key routes (the pure rules live in agentUiQa.ts). |
 | `aiAssistantExportActions.ts` | 2.6 KB | 82 | Clipboard copy and markdown export actions for the AI consultation export modal. |
 | `aiAssistantModelActions.ts` | 3.5 KB | 105 | Ollama model scan and detail loading for AiAssistantPanel. |
 | `aiAssistantPreferences.ts` | 2.6 KB | 61 | Load persisted AI consultation UI preferences from localStorage. |

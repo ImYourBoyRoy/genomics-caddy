@@ -11,6 +11,16 @@ Operational Notes: Active in all builds; actions are local-only (no network). Sa
 
 import { emit, listen, type UnlistenFn } from '@tauri-apps/api/event';
 import { normalizeUiLabel } from './uiLabels';
+import { PRIVATE_UI_SELECTORS } from './agentUiQa';
+import {
+  focusNext as qaFocusNext,
+  focusReport as qaFocusReport,
+  pressQaKey,
+  scrollMain,
+  type QaDomDeps,
+  type QaFocusResult,
+  type QaScrollResult,
+} from './agentUiQaDom';
 
 export type AgentUiTab =
   | 'report'
@@ -264,6 +274,9 @@ declare global {
       clickText: (text: string) => { ok: boolean; detail: string };
       focusText: (text: string) => { ok: boolean; detail: string };
       pressKey: (key: string) => { ok: boolean; detail: string };
+      scroll: (args: unknown) => Promise<QaScrollResult>;
+      focusNext: (args: unknown) => QaFocusResult;
+      focusReport: () => QaFocusResult;
       probeTooltips: () => Promise<AgentUiTooltipProbeMetrics>;
       probeContrast: () => Promise<AgentUiContrastProbeMetrics>;
       clickSection: (sectionName: string) => { ok: boolean; detail: string };
@@ -292,16 +305,9 @@ function collectVisibleText(limit = 40): string[] {
  * Keep automation output useful without exposing raw genetic values.
  * Technical disclosures and clinical finding rows can contain genotype calls,
  * including when a <details> element is collapsed or visually clipped.
+ * The selector list (PRIVATE_UI_SELECTORS) lives in agentUiQa.ts so the scroll,
+ * focus and key routes share the same privacy boundary.
  */
-const PRIVATE_UI_SELECTORS = [
-  '.genotype-val',
-  '.genotype-tag',
-  '.technical-details',
-  '.clinical-table-wrap',
-  '[data-private-genetic-value="true"]',
-  '[data-sensitive-genotype="true"]',
-].join(', ');
-
 function isPublicUiTextNode(node: Node): boolean {
   const element = node.parentElement;
   if (!element || element.closest(PRIVATE_UI_SELECTORS)) return false;
@@ -1020,24 +1026,8 @@ function focusByVisibleText(text: string): { ok: boolean; detail: string } {
 }
 
 function pressAllowlistedKey(key: string): { ok: boolean; detail: string } {
-  const normalizedKey = key === 'Spacebar' ? ' ' : key;
-  if (!['Escape', 'Tab', 'Enter', ' '].includes(normalizedKey)) {
-    return { ok: false, detail: `key is not allowed for UI QA: ${key}` };
-  }
-  const activeElement = document.activeElement;
-  if (!(activeElement instanceof HTMLElement)) return { ok: false, detail: 'no active element' };
-
-  activeElement.dispatchEvent(new KeyboardEvent('keydown', {
-    key: normalizedKey,
-    bubbles: true,
-    cancelable: true,
-  }));
-  activeElement.dispatchEvent(new KeyboardEvent('keyup', {
-    key: normalizedKey,
-    bubbles: true,
-    cancelable: true,
-  }));
-  return { ok: true, detail: `pressed: ${normalizedKey === ' ' ? 'Space' : normalizedKey}` };
+  // Tab, Shift+Tab, Enter, Space, Escape, arrows, Home, End, PageUp and PageDown (see agentUiQa.ts normalizeQaKey).
+  return pressQaKey(key, qaDomDeps);
 }
 
 function clickSectionByName(sectionName: string): { ok: boolean; detail: string } {
@@ -1056,7 +1046,19 @@ function clickSectionByName(sectionName: string): { ok: boolean; detail: string 
   };
 }
 
+let qaRedactions: () => string[] = () => [];
+
+const qaDomDeps: QaDomDeps = {
+  isPublicTextNode: isPublicUiTextNode,
+  redactions: () => qaRedactions(),
+};
+
 export function installAgentUiBridge(controllers: AgentUiControllers): () => void {
+  // The open profile's name is the one profile text the bridge knows; it never appears in a returned control name.
+  qaRedactions = () => {
+    const name = controllers.getSelectedSample()?.name;
+    return name ? [name] : [];
+  };
   const api = {
     snapshot(): AgentUiSnapshot {
       const report = controllers.getReport();
@@ -1138,6 +1140,15 @@ export function installAgentUiBridge(controllers: AgentUiControllers): () => voi
     },
     pressKey(key: string) {
       return pressAllowlistedKey(key);
+    },
+    scroll(args: unknown) {
+      return scrollMain(args, qaDomDeps);
+    },
+    focusNext(args: unknown) {
+      return qaFocusNext(args, qaDomDeps);
+    },
+    focusReport() {
+      return qaFocusReport(qaDomDeps);
     },
     probeTooltips() {
       return probeVisibleTooltips();
@@ -1227,6 +1238,15 @@ export function installAgentUiBridge(controllers: AgentUiControllers): () => voi
             result = api.pressKey(key);
             break;
           }
+          case 'scroll':
+            result = await api.scroll(args ?? {});
+            break;
+          case 'focusNext':
+            result = api.focusNext(args ?? {});
+            break;
+          case 'focusReport':
+            result = api.focusReport();
+            break;
           case 'probeTooltips':
             result = await api.probeTooltips();
             break;

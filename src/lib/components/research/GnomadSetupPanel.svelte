@@ -421,12 +421,12 @@
     padding: 4px 8px;
     border-radius: 999px;
     background: rgba(251, 113, 133, 0.15);
-    color: #fb7185;
+    color: var(--status-danger-strong-text);
     white-space: nowrap;
   }
   .status-pill.ok {
     background: rgba(52, 211, 153, 0.15);
-    color: #34d399;
+    color: var(--report-tier-b-text);
   }
   .controls {
     display: flex;
@@ -463,7 +463,7 @@
     color: var(--text-secondary);
   }
   select {
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--surface-inset);
     border: 1px solid var(--border-color);
     color: var(--text-primary);
     border-radius: 4px;
@@ -485,7 +485,7 @@
   }
   .index-progress {
     height: 5px;
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--surface-subtle);
     border-radius: 999px;
     overflow: hidden;
     margin: 6px 0 4px;
@@ -496,7 +496,7 @@
     transition: width 0.35s ease;
   }
   .unsupported {
-    color: #fb923c;
+    color: var(--status-warning-text);
   }
   .inline-toggle {
     flex-direction: row;

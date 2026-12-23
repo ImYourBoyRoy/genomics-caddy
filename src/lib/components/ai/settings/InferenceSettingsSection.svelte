@@ -52,7 +52,7 @@
     </p>
 
     <!-- Context Mode Selector -->
-    <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.08);">
+    <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-color);">
       <label for="context-mode-select" class="highlight-text font-bold" style="font-size: var(--ds-fs-small); display: block; margin-bottom: 4px;">AI Context Mode</label>
       <select id="context-mode-select" bind:value={contextMode} class="settings-select">
         <option value="active_findings">Active findings (All packs)</option>
@@ -66,7 +66,7 @@
     </div>
 
     <!-- Specialty Consultation Mode Selector -->
-    <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.08);">
+    <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-color);">
       <label for="consultation-mode-select" class="highlight-text font-bold" style="font-size: var(--ds-fs-small); display: block; margin-bottom: 4px;">Specialty Mode</label>
       <select id="consultation-mode-select" bind:value={consultationMode} class="settings-select">
         {#each Object.entries(CONSULTATION_MODES) as [modeId, mode] (modeId)}
@@ -95,7 +95,7 @@
     {/if}
 
     <!-- Thinking visibility & collapse settings -->
-    <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.08);">
+    <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-color);">
       <label class="extended-thinking-toggle">
         <input type="checkbox" bind:checked={showThinkingProcess} />
         <span class="highlight-text">Show thinking process</span>
@@ -164,13 +164,17 @@
   .slider-input {
     width: 100%;
     margin-top: 4px;
-    background: rgba(0, 0, 0, 0.3);
+    background: var(--surface-inset);
     height: 6px;
     border-radius: 3px;
-    outline: none;
     -webkit-appearance: none;
     appearance: none;
     cursor: pointer;
+  }
+
+  .slider-input:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 4px;
   }
 
   .slider-input::-webkit-slider-thumb {
@@ -215,7 +219,7 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    background: rgba(0, 0, 0, 0.15);
+    background: var(--surface-inset);
     border: 1px solid var(--border-color);
     padding: 10px;
     border-radius: 6px;
@@ -228,12 +232,12 @@
   }
   .token-stat-row.total-row {
     color: var(--text-primary);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid var(--border-color);
     padding-top: 4px;
     margin-top: 2px;
   }
   .token-gauge-bar {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--border-strong);
     height: 6px;
     border-radius: 3px;
     margin-top: 8px;
@@ -252,13 +256,13 @@
     display: flex;
     justify-content: space-between;
     font-size: var(--ds-fs-small);
-    color: #6b7280;
+    color: var(--text-muted);
     margin-top: 2px;
   }
   .token-warning-box {
     margin-top: 8px;
     font-size: var(--ds-fs-small);
-    color: #fca5a5;
+    color: var(--status-danger-strong-text);
     background: rgba(239, 68, 68, 0.1);
     border: 1px solid rgba(239, 68, 68, 0.25);
     padding: 6px 8px;

@@ -763,6 +763,13 @@ SQLite sidecars, and curated marker-pack source data.
   `components/common/loading/CalmProgress.styles.test.ts` guards it, and `styles/polishRound9.styles.test.ts` extends the 14px, print (10pt notes, 11pt body) and no-emoji rules to `theme.css`, the loading and import sheets and `utils/`. Since round 10 it sweeps every stylesheet and every component (no allow-list): a literal size under 14px fails, and `--ds-fs-label` (12px) is only for uppercase labels, count pills and glyph marks; a new card or tile uses `--ds-fs-small` for notes and `--ds-fs-body` for titles, never `opacity` to fade text.
   Pack files still hold pictures in some labels (category list, Welcome prompts, specialty modes); the interface shows them as words (`plainCategoryLabel`, `splitLabel`), never edit the packs for that.
 
+- Keyboard, focus and contrast rules (round 10, static audit; `styles/a11yRound10.styles.test.ts` guards them). Text colour is never the brand fill: use `--accent-bright` (`--accent` is a fill and is 3.4:1 as text on dark). Never hard-code a pale text colour,
+  white, or a near-black panel in a screen stylesheet; use the status, tier, badge and surface tokens (the splash and print sheets are the only own-surface files, listed in the test). Every focus ring is 2px in `--focus-ring`; `theme.css` ships a zero-specificity
+  baseline `:where(...):focus-visible` ring, so never write `outline: none` (the chat box is the one exception: its wrapper draws the ring on `:focus-within`). A text field, select or composer edge uses `--control-border` (3:1), cards keep the quiet `--border-color`.
+  A click-only element (table row) needs `tabindex="0"` and `onkeydown={activateOnKey(...)}` (`utils/keyboardActivation.ts`); a modal that is not a native `<dialog>` needs `role="dialog"`, `aria-modal`, a label and `{@attach modalFocus({ onEscape })}`
+  (`utils/modalFocus.ts`: focus in, Tab trap, Escape, focus back); an icon-only button needs `aria-label`; a plain-text `Tooltip` trigger is a focusable press-to-explain button (Enter or Space), never hover only. The print palette in `theme.css` must repeat every
+  `-text` token the light theme defines, so a page printed from the dark theme never prints a pale colour on white.
+
 - Detail pages ("All markers by area", detail round 7, user 2026-12-20). A Simple marker card is three levels in order: what it is (title
   and chips), `What your DNA says`, `What to do` (the next step and `ConfirmWithList`, titled "Ways to check this"), then ONE
   `Technical details` disclosure (`details.mk-technical`) holding the marker-specific interpretation, the technical data and the sources

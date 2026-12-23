@@ -251,7 +251,7 @@
     display: flex;
     flex-direction: column;
     gap: 20px;
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     border-radius: 12px;
     padding: 24px;
@@ -294,7 +294,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--surface-inset);
     padding: 6px 12px;
     border-radius: 9999px;
     border: 1px solid var(--border-color);
@@ -352,7 +352,7 @@
     border-radius: 8px;
     border: 1px solid rgba(251, 191, 36, 0.3);
     background: rgba(251, 191, 36, 0.08);
-    color: #fde68a;
+    color: var(--status-warning-text);
     font-size: var(--ds-fs-small);
   }
 

@@ -114,7 +114,7 @@
   }: Props = $props();
 </script>
 
-<aside class="settings-drawer">
+<aside class="settings-drawer" aria-label="Consultation settings">
   <div class="drawer-inner">
 
     <!-- SECTION 1: Connection & Model -->

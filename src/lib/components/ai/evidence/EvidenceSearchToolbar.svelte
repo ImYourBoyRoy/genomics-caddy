@@ -105,6 +105,7 @@
         <button
           type="button"
           class="clear-input-btn"
+          aria-label="Clear search"
           onclick={() => (searchQuery = "")}
           disabled={isSearching}
         >

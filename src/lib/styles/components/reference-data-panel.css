@@ -239,7 +239,7 @@
 .ref-status-heading {
   padding-bottom: 0.2rem;
   border-bottom: 1px solid var(--border-color);
-  color: var(--accent);
+  color: var(--accent-bright);
   font-size: var(--ds-fs-small);
   font-weight: 700;
 }
@@ -278,7 +278,7 @@
 
 .status-group-grid .status-missing { color: var(--danger); }
 
-.status-group-grid .status-hit-active { color: var(--accent); }
+.status-group-grid .status-hit-active { color: var(--accent-bright); }
 
 .status-group-grid .status-hit-empty { color: var(--text-secondary); }
 

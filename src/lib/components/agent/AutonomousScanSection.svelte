@@ -393,7 +393,7 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
   }
   .input-with-button input {
     flex: 1;
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--surface-inset);
     border: 1px solid var(--border-color);
     color: var(--text-primary);
     padding: 10px 14px;
@@ -402,7 +402,8 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
     box-sizing: border-box;
   }
   .input-with-button input:focus {
-    outline: none;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
     border-color: var(--accent);
   }
   .input-with-button button {
@@ -446,7 +447,7 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
     display: flex;
     align-items: center;
     gap: 4px;
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     border-radius: 6px;
     padding: 8px;
@@ -458,7 +459,7 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
   }
   .category-tag-btn:hover {
     border-color: var(--accent);
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--surface-subtle);
   }
   .category-tag-btn.active {
     background: rgba(20, 184, 166, 0.15);
@@ -480,7 +481,7 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
     color: var(--success);
   }
   .category-tag-btn:not(.active) .status-dot {
-    color: rgba(255, 255, 255, 0.2);
+    color: var(--text-muted);
   }
 
   .gene-scan-input-area {
@@ -506,7 +507,7 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
   /* Progress Bar */
   .scan-progress-bar-container {
     margin-bottom: 12px;
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     padding: 10px;
     border-radius: 6px;

@@ -127,7 +127,7 @@
   }
 
   .download-progress-info {
-    color: var(--accent);
+    color: var(--accent-bright);
     font-size: var(--ds-fs-small);
     text-decoration: none;
   }

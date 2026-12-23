@@ -26,7 +26,7 @@
   font-size: var(--ds-fs-small);
   font-weight: 700;
   letter-spacing: 0;
-  color: var(--accent);
+  color: var(--accent-bright);
 }
 
 .connections-hero h3 {
@@ -217,7 +217,7 @@
   border-radius: 4px;
   background: var(--accent-soft);
   border: 1px solid var(--border-strong);
-  color: var(--accent);
+  color: var(--accent-bright);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -289,7 +289,7 @@
 .connections-panel .btn-link {
   background: none;
   border: none;
-  color: var(--accent);
+  color: var(--accent-bright);
   cursor: pointer;
   padding: 0.15rem 0.35rem;
   font-weight: 600;
@@ -359,7 +359,7 @@
 }
 
 .cap-chip.on {
-  color: var(--accent);
+  color: var(--accent-bright);
   border-color: var(--border-strong);
   background: var(--accent-soft);
 }
@@ -406,7 +406,7 @@
 .suggest-chip {
   border: 1px solid var(--border-strong);
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-bright);
   border-radius: 999px;
   padding: 0.2rem 0.55rem;
   font-size: var(--ds-fs-small);

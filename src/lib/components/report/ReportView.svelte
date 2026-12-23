@@ -1080,7 +1080,7 @@
     border: 0;
     border-radius: 0.4rem;
     background: transparent;
-    color: var(--accent);
+    color: var(--accent-bright);
     font: inherit;
     font-size: var(--ds-fs-small);
     font-weight: 650;
@@ -1135,7 +1135,7 @@
   }
 
   .clinical-provenance summary {
-    color: var(--accent);
+    color: var(--accent-bright);
     cursor: pointer;
     font-weight: 700;
   }

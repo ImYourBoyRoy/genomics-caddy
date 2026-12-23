@@ -237,7 +237,7 @@
   }
 
   .accent-text {
-    color: var(--accent);
+    color: var(--accent-bright);
   }
 
   .status-badge {
@@ -459,7 +459,7 @@
 
   .task-rsid {
     font-family: monospace;
-    color: var(--accent);
+    color: var(--accent-bright);
   }
 
   .task-info {
@@ -548,7 +548,7 @@
   }
 
   .collection-highlight {
-    color: var(--accent);
+    color: var(--accent-bright);
     font-family: monospace;
     font-weight: 600;
   }
@@ -573,7 +573,7 @@
     padding: 8px 10px;
     border-radius: 8px;
     border: 1px solid var(--border-color);
-    background: rgba(255, 255, 255, 0.025);
+    background: var(--surface-subtle);
   }
 
   .source-health-header {

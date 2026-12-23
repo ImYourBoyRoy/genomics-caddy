@@ -157,7 +157,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
     border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 12px;
-    background: rgba(0, 0, 0, 0.1);
+    background: var(--surface-inset);
   }
   .discovered-header {
     display: flex;
@@ -178,7 +178,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
   .text-btn {
     background: none;
     border: none;
-    color: var(--accent);
+    color: var(--accent-bright);
     cursor: pointer;
     padding: 0;
   }
@@ -194,7 +194,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
     display: flex;
     gap: 4px;
     overflow-x: auto;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid var(--border-color);
     padding-bottom: 6px;
     margin-bottom: 4px;
   }
@@ -210,11 +210,11 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
     transition: all 0.2s;
   }
   .checklist-tab-btn:hover {
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--surface-subtle);
     color: var(--text-primary);
   }
   .checklist-tab-btn.active {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--surface-subtle);
     border-color: rgba(255, 255, 255, 0.1);
     color: var(--text-primary);
     font-weight: 600;
@@ -224,8 +224,8 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
     max-height: 200px;
     overflow-y: auto;
     border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border-color);
+    background: var(--surface-inset);
   }
   .no-variants-message {
     padding: 24px;
@@ -234,7 +234,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
     text-align: center;
   }
   .no-variants-message.active-progress {
-    color: var(--accent);
+    color: var(--accent-bright);
   }
   .discovered-list {
     display: flex;
@@ -245,12 +245,12 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
     align-items: flex-start;
     gap: 10px;
     padding: 8px 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid var(--border-color);
     cursor: pointer;
     transition: background-color 0.2s;
   }
   .variant-item-label:hover {
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--surface-subtle);
   }
   .variant-item-label.selected {
     background: rgba(20, 184, 166, 0.04);
@@ -275,7 +275,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
     font-weight: 600;
   }
   .variant-gene {
-    color: var(--accent);
+    color: var(--accent-bright);
   }
   .variant-genotype {
     color: var(--text-secondary);
@@ -285,7 +285,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
     color: var(--text-secondary);
   }
   .variant-impact.risk-text {
-    color: #f87171;
+    color: var(--status-danger-strong-text);
   }
   .variant-desc {
     font-size: var(--ds-fs-small);
@@ -293,7 +293,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
   }
   .variant-notes {
     font-size: var(--ds-fs-small);
-    color: var(--accent);
+    color: var(--accent-bright);
     opacity: 0.8;
   }
 

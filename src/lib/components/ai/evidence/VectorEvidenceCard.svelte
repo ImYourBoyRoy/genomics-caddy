@@ -301,7 +301,7 @@
     display: inline-block;
     font-size: var(--ds-fs-small);
     letter-spacing: 0;
-    color: #7dd3fc;
+    color: var(--status-info-text);
     margin-bottom: 4px;
   }
   .ev-user-heading h4 {
@@ -314,7 +314,7 @@
     border-radius: 999px;
     padding: 3px 8px;
     font-size: var(--ds-fs-small);
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--surface-subtle);
   }
   .finding-status-stack {
     display: flex;
@@ -329,7 +329,7 @@
     padding: 3px 8px;
     font-size: var(--ds-fs-small);
     font-weight: 700;
-    color: #dbeafe;
+    color: var(--text-primary);
     background: rgba(59, 130, 246, 0.14);
   }
   .ev-user-finding p {
@@ -338,7 +338,7 @@
     line-height: 1.45;
   }
   .impact-description {
-    color: #bfdbfe;
+    color: var(--text-primary);
     font-size: var(--ds-fs-small) !important;
   }
   .finding-badges {
@@ -350,10 +350,10 @@
     font-size: var(--ds-fs-small);
     border-radius: 999px;
     padding: 2px 7px;
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--surface-subtle);
   }
   .safety-boundary {
-    color: #fcd34d;
+    color: var(--status-warning-text);
     font-size: var(--ds-fs-small) !important;
   }
   .next-action-callout {
@@ -368,7 +368,7 @@
   .next-action-callout strong {
     font-size: var(--ds-fs-small);
     letter-spacing: 0;
-    color: #7dd3fc;
+    color: var(--status-info-text);
   }
   .next-action-callout span {
     font-size: var(--ds-fs-small);
@@ -431,14 +431,14 @@
   .ledger-table-wrap { overflow-x: auto; }
   .ledger-table { width: 100%; border-collapse: collapse; font-size: var(--ds-fs-small); }
   .ledger-table th, .ledger-table td {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid var(--border-color);
     padding: 4px 6px;
     text-align: left;
   }
   .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .flag-list { margin: 0; padding-left: 18px; font-size: var(--ds-fs-small); }
-  .flag-list.missing { color: #e8a85a; }
-  .flag-list.positive { color: #7fd4a0; }
+  .flag-list.missing { color: var(--status-warning-text); }
+  .flag-list.positive { color: var(--report-tier-b-text); }
   .muted { opacity: 0.65; font-size: var(--ds-fs-small); }
   .ev-card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
   .raw-payload {

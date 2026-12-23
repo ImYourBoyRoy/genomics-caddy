@@ -83,7 +83,7 @@
   .pp-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .pp-header h4 { margin: 0; }
   .hint, .muted { font-size: var(--ds-fs-small); opacity: 0.75; }
-  .error { color: #f08080; }
+  .error { color: var(--status-danger-strong-text); }
   .flow-list { display: flex; flex-direction: column; gap: 10px; }
   .flow-row {
     display: grid;
@@ -92,8 +92,8 @@
     align-items: start;
     padding: 8px;
     border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(0, 0, 0, 0.12);
+    border: 1px solid var(--border-color);
+    background: var(--surface-inset);
   }
   .gene-col { font-weight: 600; font-size: var(--ds-fs-small); }
   .arrow { opacity: 0.5; padding-top: 2px; }

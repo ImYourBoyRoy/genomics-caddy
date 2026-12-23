@@ -107,7 +107,7 @@
   }
 
   .report-quality-summary strong {
-    color: var(--accent);
+    color: var(--accent-bright);
     font-size: var(--ds-fs-title);
     line-height: 1;
   }

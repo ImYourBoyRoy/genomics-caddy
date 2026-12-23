@@ -142,7 +142,7 @@
     padding: 10px;
     border-radius: 8px;
     border: 1px solid var(--border-color);
-    background: rgba(0, 0, 0, 0.15);
+    background: var(--surface-inset);
   }
   .diag-header {
     display: flex;
@@ -170,19 +170,19 @@
     opacity: 0.75;
   }
   .ok {
-    color: #4ade80;
+    color: var(--report-tier-b-text);
   }
   .bad {
-    color: #f87171;
+    color: var(--status-danger-strong-text);
   }
   .diag-error {
     margin: 8px 0 0;
     font-size: var(--ds-fs-small);
-    color: #f87171;
+    color: var(--status-danger-strong-text);
   }
   .diag-warn {
     margin: 8px 0 0;
     font-size: var(--ds-fs-small);
-    color: #fbbf24;
+    color: var(--status-warning-text);
   }
 </style>

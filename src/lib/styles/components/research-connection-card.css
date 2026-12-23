@@ -40,7 +40,7 @@
   cursor: pointer;
   font-size: var(--ds-fs-small);
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-bright);
   padding: 6px 10px;
   border-radius: 6px;
   transition: background-color 0.2s;
@@ -298,7 +298,6 @@
   padding: 8px 10px;
   color: var(--text-primary);
   font-size: var(--ds-fs-small);
-  outline: none;
   width: 100%;
   box-sizing: border-box;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -306,6 +305,8 @@
 
 .form-group-custom input:focus,
 .form-group-custom select:focus {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
   border-color: var(--accent);
   box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
 }

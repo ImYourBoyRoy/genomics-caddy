@@ -194,7 +194,7 @@
         {/if}
       </div>
 
-      <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255, 255, 255, 0.08); display: flex; flex-direction: column; gap: 8px;">
+      <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-color); display: flex; flex-direction: column; gap: 8px;">
         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: var(--ds-fs-small);">
           <input type="checkbox" bind:checked={twoModelReview} style="cursor: pointer;" />
           <span class="highlight-text font-bold" style="color: var(--text-primary);">Two-Model Safety Review</span>
@@ -234,7 +234,7 @@
         {:else}
           <div class="telemetry-stats">
             <div style="display: flex; justify-content: space-between; align-items: center; font-size: var(--ds-fs-small); color: var(--text-secondary);">
-              <span class="vram-total font-mono font-bold" style="color: var(--accent);">{totalVramGb} GB in use</span>
+              <span class="vram-total font-mono font-bold" style="color: var(--accent-bright);">{totalVramGb} GB in use</span>
               <span class="vram-capacity font-mono">/ {capacityLabel}</span>
             </div>
             <div class="vram-bar-bg">
@@ -304,7 +304,7 @@
   }
 
   .input-row input, .input-row select {
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--surface-inset);
     border: 1px solid var(--border-color);
     color: var(--text-primary);
     padding: 8px 12px;
@@ -313,7 +313,8 @@
   }
 
   .input-row input:focus, .input-row select:focus {
-    outline: none;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
     border-color: var(--accent);
   }
 
@@ -342,17 +343,17 @@
   }
   .vision-badge {
     background: rgba(16, 185, 129, 0.15);
-    color: #34d399;
+    color: var(--report-tier-b-text);
     border: 1px solid rgba(16, 185, 129, 0.3);
   }
   .text-badge {
     background: rgba(107, 114, 128, 0.15);
-    color: #9ca3af;
+    color: var(--text-secondary);
     border: 1px solid rgba(107, 114, 128, 0.3);
   }
   .context-badge {
     background: rgba(245, 158, 11, 0.15);
-    color: #fbbf24;
+    color: var(--status-warning-text);
     border: 1px solid rgba(245, 158, 11, 0.3);
   }
 
@@ -362,7 +363,7 @@
 
   /* Telemetry Styles */
   .telemetry-box {
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     border-radius: 6px;
     padding: 10px;
@@ -419,7 +420,7 @@
     gap: 6px;
   }
   .vram-bar-bg {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--border-strong);
     height: 6px;
     border-radius: 3px;
     overflow: hidden;
@@ -441,7 +442,7 @@
     justify-content: space-between;
     align-items: center;
     font-size: var(--ds-fs-small);
-    background: rgba(0, 0, 0, 0.15);
+    background: var(--surface-inset);
     padding: 4px 8px;
     border-radius: 4px;
   }
@@ -457,7 +458,7 @@
   }
   .reasoning-badge {
     background: rgba(139, 92, 246, 0.15);
-    color: #a78bfa;
+    color: var(--report-tier-c-text);
     border: 1px solid rgba(139, 92, 246, 0.3);
   }
 
@@ -470,7 +471,7 @@
   .guidance-summary {
     font-size: var(--ds-fs-small);
     font-weight: 600;
-    color: #60a5fa;
+    color: var(--report-tier-a-text);
     cursor: pointer;
     padding: 6px 8px;
     user-select: none;
@@ -478,7 +479,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(0, 0, 0, 0.1);
+    background: var(--surface-inset);
   }
   .guidance-summary::-webkit-details-marker {
     display: none;
@@ -506,7 +507,7 @@
     margin: 0;
   }
   .warning-text {
-    color: #fb7185;
+    color: var(--status-danger-strong-text);
   }
   .font-mono {
     font-family: monospace;

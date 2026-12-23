@@ -85,11 +85,11 @@
     font-size: var(--ds-fs-small);
     padding: 4px 10px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--border-color);
     background: transparent;
     cursor: pointer;
   }
   .mode-chip.active { background: rgba(120, 160, 255, 0.2); }
   .status, .error { font-size: var(--ds-fs-small); }
-  .error { color: #f08080; }
+  .error { color: var(--status-danger-strong-text); }
 </style>

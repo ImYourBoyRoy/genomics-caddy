@@ -4,9 +4,9 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **1064**
-- Total size: **39.4 MB** (41,293,679 bytes)
-- Text lines (non-binary): **474,238**
+- Files: **1067**
+- Total size: **39.4 MB** (41,342,784 bytes)
+- Text lines (non-binary): **475,039**
 - Directories: **86**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 476.1 KB
+- [`(repository root)`](#repository-root) — 21 files, 481.7 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.8 KB
@@ -65,11 +65,11 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src-tauri/testdata/pack_update/src`](#src-tauri-testdata-pack_update-src) — 2 files, 1.9 KB
 - [`src-tauri/windows`](#src-tauri-windows) — 1 files, 2.0 KB
 - [`src/lib/api`](#src-lib-api) — 4 files, 51.5 KB
-- [`src/lib/components/agent`](#src-lib-components-agent) — 7 files, 64.4 KB
-- [`src/lib/components/ai`](#src-lib-components-ai) — 18 files, 126.5 KB
-- [`src/lib/components/ai/evidence`](#src-lib-components-ai-evidence) — 20 files, 102.6 KB
-- [`src/lib/components/ai/settings`](#src-lib-components-ai-settings) — 9 files, 66.0 KB
-- [`src/lib/components/common`](#src-lib-components-common) — 19 files, 113.9 KB
+- [`src/lib/components/agent`](#src-lib-components-agent) — 7 files, 64.8 KB
+- [`src/lib/components/ai`](#src-lib-components-ai) — 18 files, 127.2 KB
+- [`src/lib/components/ai/evidence`](#src-lib-components-ai-evidence) — 20 files, 103.2 KB
+- [`src/lib/components/ai/settings`](#src-lib-components-ai-settings) — 9 files, 66.4 KB
+- [`src/lib/components/common`](#src-lib-components-common) — 19 files, 115.1 KB
 - [`src/lib/components/common/bootstrap`](#src-lib-components-common-bootstrap) — 7 files, 27.3 KB
 - [`src/lib/components/common/loading`](#src-lib-components-common-loading) — 9 files, 24.8 KB
 - [`src/lib/components/context`](#src-lib-components-context) — 3 files, 26.9 KB
@@ -78,11 +78,11 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/components/import`](#src-lib-components-import) — 1 files, 4.5 KB
 - [`src/lib/components/layout`](#src-lib-components-layout) — 2 files, 10.2 KB
 - [`src/lib/components/legal`](#src-lib-components-legal) — 2 files, 5.3 KB
-- [`src/lib/components/mcp`](#src-lib-components-mcp) — 3 files, 26.4 KB
-- [`src/lib/components/report`](#src-lib-components-report) — 73 files, 656.9 KB
-- [`src/lib/components/research`](#src-lib-components-research) — 21 files, 186.6 KB
+- [`src/lib/components/mcp`](#src-lib-components-mcp) — 3 files, 26.5 KB
+- [`src/lib/components/report`](#src-lib-components-report) — 73 files, 657.4 KB
+- [`src/lib/components/research`](#src-lib-components-research) — 21 files, 187.2 KB
 - [`src/lib/components/samples`](#src-lib-components-samples) — 3 files, 14.5 KB
-- [`src/lib/components/search`](#src-lib-components-search) — 3 files, 25.8 KB
+- [`src/lib/components/search`](#src-lib-components-search) — 3 files, 26.8 KB
 - [`src/lib/components/settings`](#src-lib-components-settings) — 8 files, 66.2 KB
 - [`src/lib/components/sidebar`](#src-lib-components-sidebar) — 20 files, 253.2 KB
 - [`src/lib/constants`](#src-lib-constants) — 3 files, 2.6 KB
@@ -90,10 +90,10 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/marker-packs`](#src-lib-marker-packs) — 58 files, 5.8 MB
 - [`src/lib/research`](#src-lib-research) — 4 files, 13.8 KB
 - [`src/lib/stores`](#src-lib-stores) — 1 files, 6.4 KB
-- [`src/lib/styles`](#src-lib-styles) — 21 files, 234.9 KB
-- [`src/lib/styles/components`](#src-lib-styles-components) — 66 files, 387.3 KB
+- [`src/lib/styles`](#src-lib-styles) — 22 files, 267.2 KB
+- [`src/lib/styles/components`](#src-lib-styles-components) — 66 files, 388.0 KB
 - [`src/lib/types`](#src-lib-types) — 4 files, 58.6 KB
-- [`src/lib/utils`](#src-lib-utils) — 225 files, 2.2 MB
+- [`src/lib/utils`](#src-lib-utils) — 227 files, 2.2 MB
 - [`src/routes`](#src-routes) — 2 files, 56.0 KB
 - [`src/routes/__helix-preview`](#src-routes-__helix-preview) — 1 files, 6.4 KB
 - [`src/routes/__loading-lab`](#src-routes-__loading-lab) — 2 files, 3.1 KB
@@ -109,9 +109,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 105.3 KB | 1,151 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 129.2 KB | 1,596 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 78.9 KB | 203 | Tracked file `CHANGELOG.md`. |
+| `AGENTS.md` | 107.0 KB | 1,158 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `ARCHITECTURE.md` | 129.5 KB | 1,599 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `CHANGELOG.md` | 82.5 KB | 206 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -795,12 +795,12 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `AgentQuickLaunch.svelte` | 3.7 KB | 135 | Component to render shortcuts for high-impact genomic findings detected in the user's report. |
+| `AgentQuickLaunch.svelte` | 3.8 KB | 135 | Component to render shortcuts for high-impact genomic findings detected in the user's report. |
 | `AgentReportView.svelte` | 7.2 KB | 261 | Svelte UI component `AgentReportView`. |
 | `AgentResearchPanel.svelte` | 14.9 KB | 403 | Svelte UI component `AgentResearchPanel`. |
 | `AgentRunner.svelte` | 4.4 KB | 168 | Svelte UI component `AgentRunner`. |
-| `AgentSetupForm.svelte` | 10.4 KB | 351 | Advanced setup form for genomics research agent including dynamic target selectors. |
-| `AutonomousScanSection.svelte` | 15.4 KB | 516 | Autonomous scanning controls and save path configurations for the Genomics Research Agent. |
+| `AgentSetupForm.svelte` | 10.5 KB | 352 | Advanced setup form for genomics research agent including dynamic target selectors. |
+| `AutonomousScanSection.svelte` | 15.4 KB | 517 | Autonomous scanning controls and save path configurations for the Genomics Research Agent. |
 | `DiscoveredVariantsList.svelte` | 8.5 KB | 302 | List view and checklist categorization for discovered genomic variants. |
 
 ## `src/lib/components/ai`
@@ -813,14 +813,14 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `BiohackingProfileSection.svelte` | 2.6 KB | 55 | Svelte UI component `BiohackingProfileSection`. |
 | `ChatInput.svelte` | 3.8 KB | 113 | Svelte UI component `ChatInput`. |
 | `ChatMessages.svelte` | 6.7 KB | 177 | Svelte UI component `ChatMessages`. |
-| `ChatModals.svelte` | 7.3 KB | 277 | Svelte UI component `ChatModals`. |
+| `ChatModals.svelte` | 7.9 KB | 295 | Svelte UI component `ChatModals`. |
 | `ChatPrivacyLine.svelte` | 2.9 KB | 76 | The one calm privacy line above the composer. |
-| `ChatSettingsDrawer.svelte` | 5.5 KB | 189 | Svelte UI component `ChatSettingsDrawer`. |
+| `ChatSettingsDrawer.svelte` | 5.6 KB | 189 | Svelte UI component `ChatSettingsDrawer`. |
 | `ChatSidebar.svelte` | 4.8 KB | 140 | Svelte UI component `ChatSidebar`. |
 | `ChatWindow.svelte` | 10.7 KB | 326 | Svelte UI component `ChatWindow`. |
 | `CycleDiaryEditor.svelte` | 8.6 KB | 311 | Svelte UI component `CycleDiaryEditor`. |
 | `EvidenceLibraryPanel.svelte` | 14.3 KB | 438 | Svelte UI component `EvidenceLibraryPanel`. |
-| `ReproductiveContextEditor.svelte` | 6.4 KB | 219 | Svelte UI component `ReproductiveContextEditor`. |
+| `ReproductiveContextEditor.svelte` | 6.5 KB | 220 | Svelte UI component `ReproductiveContextEditor`. |
 | `ReproductiveEditors.styles.test.ts` | 1.2 KB | 27 | CSS/layout tests for `ReproductiveEditors`. |
 | `VectorResearchCitations.svelte` | 10.2 KB | 343 | Svelte UI component `VectorResearchCitations`. |
 | `VectorResearchCitations.tooltip.test.ts` | 675 B | 14 | Tests for `VectorResearchCitations.tooltip`. |
@@ -837,18 +837,18 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `EvidenceQualityDashboard.svelte` | 9.1 KB | 320 | Svelte UI component `EvidenceQualityDashboard`. |
 | `EvidenceResultsList.svelte` | 9.6 KB | 359 | Svelte UI component `EvidenceResultsList`. |
 | `EvidenceResultsList.tooltip.test.ts` | 809 B | 16 | Tests for `EvidenceResultsList.tooltip`. |
-| `EvidenceSearchForm.svelte` | 4.7 KB | 205 | Svelte UI component `EvidenceSearchForm`. |
-| `EvidenceSearchToolbar.svelte` | 8.4 KB | 238 | Svelte UI component `EvidenceSearchToolbar`. |
+| `EvidenceSearchForm.svelte` | 4.8 KB | 207 | Svelte UI component `EvidenceSearchForm`. |
+| `EvidenceSearchToolbar.svelte` | 8.4 KB | 239 | Svelte UI component `EvidenceSearchToolbar`. |
 | `EvidenceSearchToolbar.tooltip.test.ts` | 687 B | 13 | Tests for `EvidenceSearchToolbar.tooltip`. |
-| `EvidenceSourcesSidebar.svelte` | 2.1 KB | 96 | Svelte UI component `EvidenceSourcesSidebar`. |
-| `FindingsNavigator.svelte` | 11.2 KB | 361 | Svelte UI component `FindingsNavigator`. |
+| `EvidenceSourcesSidebar.svelte` | 2.0 KB | 96 | Svelte UI component `EvidenceSourcesSidebar`. |
+| `FindingsNavigator.svelte` | 11.5 KB | 365 | Svelte UI component `FindingsNavigator`. |
 | `PathwayFlowPanel.svelte` | 3.3 KB | 111 | Svelte UI component `PathwayFlowPanel`. |
 | `QdrantResultsList.svelte` | 4.5 KB | 123 | Svelte UI component `QdrantResultsList`. |
 | `SimilarAssociationsPanel.svelte` | 2.9 KB | 95 | Svelte UI component `SimilarAssociationsPanel`. |
 | `TraitClusterPanel.svelte` | 3.5 KB | 104 | Svelte UI component `TraitClusterPanel`. |
 | `VectorAtlasPanel.svelte` | 11.8 KB | 365 | Svelte UI component `VectorAtlasPanel`. |
 | `VectorAtlasPanel.tooltip.test.ts` | 1.3 KB | 24 | Tests for `VectorAtlasPanel.tooltip`. |
-| `VectorEvidenceCard.svelte` | 14.4 KB | 453 | Svelte UI component `VectorEvidenceCard`. |
+| `VectorEvidenceCard.svelte` | 14.5 KB | 453 | Svelte UI component `VectorEvidenceCard`. |
 | `VectorEvidenceTooltip.test.ts` | 1.3 KB | 25 | Tests for `VectorEvidenceTooltip`. |
 
 ## `src/lib/components/ai/settings`
@@ -858,12 +858,12 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `AdvancedSettingsSection.svelte` | 15.2 KB | 386 | Svelte UI component `AdvancedSettingsSection`. |
 | `AdvancedSettingsSection.tooltip.test.ts` | 1.3 KB | 27 | Tests for `AdvancedSettingsSection.tooltip`. |
 | `ChatGptConnectionCard.svelte` | 3.4 KB | 110 | Svelte UI component `ChatGptConnectionCard`. |
-| `ConnectionModelSection.svelte` | 15.9 KB | 517 | Svelte UI component `ConnectionModelSection`. |
+| `ConnectionModelSection.svelte` | 16.1 KB | 518 | Svelte UI component `ConnectionModelSection`. |
 | `GenomicContextSection.svelte` | 4.6 KB | 167 | Svelte UI component `GenomicContextSection`. |
-| `InferenceSettingsSection.svelte` | 9.4 KB | 286 | Svelte UI component `InferenceSettingsSection`. |
+| `InferenceSettingsSection.svelte` | 9.5 KB | 290 | Svelte UI component `InferenceSettingsSection`. |
 | `QdrantResearchSettingsDetails.svelte` | 8.5 KB | 216 | Svelte UI component `QdrantResearchSettingsDetails`. |
-| `SystemPromptSection.svelte` | 1.4 KB | 55 | Svelte UI component `SystemPromptSection`. |
-| `VectorResearchSettingsSection.svelte` | 6.2 KB | 188 | Svelte UI component `VectorResearchSettingsSection`. |
+| `SystemPromptSection.svelte` | 1.4 KB | 56 | Svelte UI component `SystemPromptSection`. |
+| `VectorResearchSettingsSection.svelte` | 6.3 KB | 188 | Svelte UI component `VectorResearchSettingsSection`. |
 
 ## `src/lib/components/common`
 
@@ -876,16 +876,16 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `EmptyState.copy.test.ts` | 2.4 KB | 47 | Tests for `EmptyState.copy`. |
 | `EmptyState.svelte` | 6.9 KB | 171 | Welcome / onboarding screen when no genome profile is selected. |
 | `GlobalDialogs.styles.test.ts` | 1.6 KB | 40 | CSS/layout tests for `GlobalDialogs`. |
-| `GlobalDialogs.svelte` | 3.6 KB | 94 | Global dialog backdrop rendering alerts, confirms, and choices. |
+| `GlobalDialogs.svelte` | 3.8 KB | 98 | Global dialog backdrop rendering alerts, confirms, and choices. |
 | `HelpCenter.svelte` | 15.1 KB | 187 | Svelte UI component `HelpCenter`. |
 | `ImportWorkspaceState.styles.test.ts` | 2.9 KB | 53 | CSS/layout tests for `ImportWorkspaceState`. |
 | `ImportWorkspaceState.svelte` | 15.2 KB | 523 | Svelte UI component `ImportWorkspaceState`. |
 | `TabLoadingState.svelte` | 1.4 KB | 38 | What a lazily loaded tab shows while its code loads (or after loading failed). |
 | `ThemeToggle.styles.test.ts` | 3.3 KB | 69 | CSS/layout tests for `ThemeToggle`. |
 | `ThemeToggle.svelte` | 3.3 KB | 105 | Svelte UI component `ThemeToggle`. |
-| `Tooltip.accessibility.test.ts` | 4.1 KB | 76 | Tests for `Tooltip.accessibility`. |
+| `Tooltip.accessibility.test.ts` | 4.5 KB | 82 | Tests for `Tooltip.accessibility`. |
 | `Tooltip.styles.test.ts` | 1.0 KB | 23 | CSS/layout tests for `Tooltip`. |
-| `Tooltip.svelte` | 9.0 KB | 323 | Svelte UI component `Tooltip`. |
+| `Tooltip.svelte` | 9.5 KB | 335 | Svelte UI component `Tooltip`. |
 | `UpdateBanner.styles.test.ts` | 1.9 KB | 37 | CSS/layout tests for `UpdateBanner`. |
 | `UpdateBanner.svelte` | 1.5 KB | 47 | Dismissible signed-update notification strip. |
 
@@ -961,7 +961,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
 | `McpInstructions.svelte` | 10.8 KB | 376 | Tabbed setup-instructions panel for MCP client integrations. |
-| `McpPanel.svelte` | 9.5 KB | 375 | Model Context Protocol (MCP) dynamic integration center (container shell). |
+| `McpPanel.svelte` | 9.6 KB | 375 | Model Context Protocol (MCP) dynamic integration center (container shell). |
 | `McpToolCatalog.svelte` | 6.1 KB | 254 | Expandable catalog of active MCP tools and their parameter schemas. |
 
 ## `src/lib/components/report`
@@ -978,8 +978,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `ContextSummary.styles.test.ts` | 1.8 KB | 36 | CSS/layout tests for `ContextSummary`. |
 | `ContextSummary.svelte` | 4.3 KB | 183 | Svelte UI component `ContextSummary`. |
 | `ConvergencePanel.svelte` | 2.6 KB | 62 | "Where your results line up": traits that several of this person's own variants, in different genes and different packs, point at in the same direction. |
-| `DashboardSummaryPanel.styles.test.ts` | 26.5 KB | 467 | CSS/layout tests for `DashboardSummaryPanel`. |
-| `DashboardSummaryPanel.svelte` | 93.7 KB | 2,889 | Svelte UI component `DashboardSummaryPanel`. |
+| `DashboardSummaryPanel.styles.test.ts` | 26.7 KB | 467 | CSS/layout tests for `DashboardSummaryPanel`. |
+| `DashboardSummaryPanel.svelte` | 94.0 KB | 2,834 | Svelte UI component `DashboardSummaryPanel`. |
 | `DiscoveredFindingsBanner.styles.test.ts` | 2.0 KB | 41 | CSS/layout tests for `DiscoveredFindingsBanner`. |
 | `DiscoveredFindingsBanner.svelte` | 7.0 KB | 260 | Svelte UI component `DiscoveredFindingsBanner`. |
 | `EffectDirectionBadge.svelte` | 1.1 KB | 34 | Badge displaying effect direction with plain-language explanation. |
@@ -1046,14 +1046,14 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `GnomadSetupPanel.svelte` | 14.9 KB | 507 | Svelte UI component `GnomadSetupPanel`. |
+| `GnomadSetupPanel.svelte` | 15.0 KB | 507 | Svelte UI component `GnomadSetupPanel`. |
 | `OfflineDataPanel.svelte` | 33.3 KB | 907 | Svelte UI component `OfflineDataPanel`. |
 | `OfflineDataPanel.update-state.test.ts` | 2.7 KB | 40 | Tests for `OfflineDataPanel.update-state`. |
 | `PackDraftPanel.svelte` | 6.8 KB | 221 | Export reviewable marker-pack drafts and merge into research_found only. |
 | `ResearchConnectionCard.svelte` | 16.1 KB | 482 | Svelte UI component `ResearchConnectionCard`. |
 | `ResearchConnectionEditForm.svelte` | 5.7 KB | 169 | Svelte UI component `ResearchConnectionEditForm`. |
 | `ResearchConnectionTooltip.test.ts` | 1.2 KB | 24 | Tests for `ResearchConnectionTooltip`. |
-| `ResearchFoundReviewPanel.svelte` | 11.2 KB | 364 | Curate research_found markers — fill alleles, edit, drop, opt-in to reports. |
+| `ResearchFoundReviewPanel.svelte` | 11.5 KB | 371 | Curate research_found markers — fill alleles, edit, drop, opt-in to reports. |
 | `ResearchJobActionsPanel.svelte` | 6.6 KB | 191 | Svelte UI component `ResearchJobActionsPanel`. |
 | `ResearchJobCard.svelte` | 3.3 KB | 131 | Svelte UI component `ResearchJobCard`. |
 | `ResearchJobControls.svelte` | 6.6 KB | 220 | Svelte UI component `ResearchJobControls`. |
@@ -1066,7 +1066,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `ResearchScopeSection.svelte` | 14.9 KB | 464 | Svelte UI component `ResearchScopeSection`. |
 | `ResearchStandaloneTooltip.test.ts` | 780 B | 23 | Tests for `ResearchStandaloneTooltip`. |
 | `ResearchSurfaceTooltip.test.ts` | 1023 B | 19 | Tests for `ResearchSurfaceTooltip`. |
-| `VectorViewerPanel.svelte` | 7.7 KB | 257 | Browse indexed vectors + optional Qdrant named-vector semantic search. |
+| `VectorViewerPanel.svelte` | 8.0 KB | 261 | Browse indexed vectors + optional Qdrant named-vector semantic search. |
 
 ## `src/lib/components/samples`
 
@@ -1082,7 +1082,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | --- | ---: | ---: | --- |
 | `exploreShells.styles.test.ts` | 3.8 KB | 72 | CSS/layout tests for `exploreShells`. |
 | `LocalReferenceBrowser.svelte` | 11.2 KB | 286 | Svelte UI component `LocalReferenceBrowser`. |
-| `VariantSearchPanel.svelte` | 10.7 KB | 285 | Premium raw genotype + local reference database browser. |
+| `VariantSearchPanel.svelte` | 11.8 KB | 306 | Premium raw genotype + local reference database browser. |
 
 ## `src/lib/components/settings`
 
@@ -1221,61 +1221,62 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
+| `a11yRound10.styles.test.ts` | 24.6 KB | 506 | CSS/layout tests for `a11yRound10`. |
 | `bootstrap-animations.css` | 2.7 KB | 138 | Keyframes and motion tokens for the bootstrap splash screen. |
 | `design-tokens.css` | 4.0 KB | 162 | External stylesheet `design-tokens.css`. |
 | `designPolish.styles.test.ts` | 11.4 KB | 242 | Guard for the design pass on the quieter tabs (Plan, Profile, More), the header and the tab bar (design round 4, 2026-12-19). |
-| `layoutOverflow.styles.test.ts` | 4.7 KB | 97 | CSS/layout tests for `layoutOverflow`. |
+| `layoutOverflow.styles.test.ts` | 5.0 KB | 104 | CSS/layout tests for `layoutOverflow`. |
 | `motion.css` | 5.7 KB | 195 | Shared motion system for the main workspace. |
 | `motion.styles.test.ts` | 1.9 KB | 50 | CSS/layout tests for `motion`. |
 | `page-frame.css` | 1.4 KB | 42 | External stylesheet `page-frame.css`. |
 | `pageFrame.styles.test.ts` | 8.8 KB | 184 | CSS/layout tests for `pageFrame`. |
 | `polishRound8.styles.test.ts` | 7.0 KB | 147 | Guard for the round 8 polish: the Settings dialog, the Plan rows, Ask AI, the Explore sub-tabs and the More sub-tabs keep every reader-facing size at 14px or more, show no tiny…. |
-| `polishRound9.styles.test.ts` | 6.0 KB | 140 | Guard for round 9 (legacy text sizes and emoji leftovers). |
+| `polishRound9.styles.test.ts` | 11.0 KB | 235 | Guard for round 9 (legacy text sizes and emoji leftovers). |
 | `print.css` | 6.3 KB | 269 | External stylesheet `print.css`. |
 | `printReport.styles.test.ts` | 1.8 KB | 40 | CSS/layout tests for `printReport`. |
 | `printSummary.styles.test.ts` | 7.4 KB | 134 | CSS/layout tests for `printSummary`. |
 | `reportFrame.styles.test.ts` | 2.9 KB | 57 | CSS/layout tests for `reportFrame`. |
-| `reportLayout.styles.test.ts` | 5.6 KB | 118 | CSS/layout tests for `reportLayout`. |
+| `reportLayout.styles.test.ts` | 5.7 KB | 119 | CSS/layout tests for `reportLayout`. |
 | `reportSeverityTheme.test.ts` | 3.6 KB | 82 | Tests for `reportSeverityTheme`. |
 | `sidebarTheme.test.ts` | 9.3 KB | 185 | Tests for `sidebarTheme`. |
 | `stickyStack.styles.test.ts` | 5.4 KB | 95 | Guard for the lighter sticky stack (round 9, user 2026-12-21: at 900x1000 the profile header, the tab bar and the "Jump to" bar took about 200px). |
 | `summaryTheme.styles.test.ts` | 11.7 KB | 216 | Light-theme guard for "Your summary", the food guide and the report chapters: every color comes from a theme token, every token those sheets use is defined for the light theme,…. |
-| `theme.css` | 119.3 KB | 4,743 | Centralized CSS stylesheet for Genomics Caddy glassmorphic theme. |
+| `theme.css` | 121.5 KB | 4,775 | Centralized CSS stylesheet for Genomics Caddy glassmorphic theme. |
 | `themeControls.styles.test.ts` | 8.2 KB | 191 | CSS/layout tests for `themeControls`. |
 
 ## `src/lib/styles/components`
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `advanced-settings-section.css` | 5.8 KB | 249 | External stylesheet `advanced-settings-section.css`. |
-| `agent-research-panel.css` | 3.6 KB | 211 | External stylesheet `agent-research-panel.css`. |
+| `advanced-settings-section.css` | 5.8 KB | 250 | External stylesheet `advanced-settings-section.css`. |
+| `agent-research-panel.css` | 3.7 KB | 212 | External stylesheet `agent-research-panel.css`. |
 | `ai-assistant-panel.css` | 1.3 KB | 42 | Ask AI shell: fills the viewport height under the page header (no page scroll for the chat itself), history rail \| chat column. |
 | `calm-progress.css` | 2.1 KB | 96 | The one shared "working" pattern (CalmProgress.svelte, and the same track classes where a screen draws its own bar): a plain 14px status line above a thin 4px track. |
 | `catalog-status-strip.css` | 3.3 KB | 151 | The reference-data status bar on the report page: ONE slim line (about 36px) of text, one small progress track and the action buttons. |
 | `chat-messages.css` | 11.9 KB | 211 | Ask AI transcript: speaker rows, message bodies, reasoning and safety blocks, rendered markdown, loading and error states. |
 | `chat-privacy.css` | 2.2 KB | 90 | The calm privacy line above the Ask AI composer (replaces the amber box) and its "Details" panel. |
 | `chat-settings-drawer.css` | 1.8 KB | 64 | Ask AI right drawer shell and the shared accordion used by every settings section. |
-| `chat-sidebar.css` | 6.7 KB | 222 | Ask AI history rail: Consults/Evidence switch, "New consultation" and the consultation list. |
+| `chat-sidebar.css` | 6.8 KB | 223 | Ask AI history rail: Consults/Evidence switch, "New consultation" and the consultation list. |
 | `chat-welcome.css` | 6.1 KB | 201 | Ask AI empty state: title and lead, model status cards, and the suggested-question card grid. |
-| `chat-window.css` | 10.7 KB | 374 | Ask AI chat column: header, scroll area, follow-up chips and the pinned dock (privacy line + composer). |
+| `chat-window.css` | 10.8 KB | 376 | Ask AI chat column: header, scroll area, follow-up chips and the pinned dock (privacy line + composer). |
 | `chatgpt-connection.css` | 2.6 KB | 117 | "Continue with ChatGPT" connection card and the provider switch in Ask AI settings. |
 | `connections-panel.css` | 8.3 KB | 445 | Advanced → Connections: Ollama + vector DB setup, host probe, model ops. |
 | `context-panel.css` | 4.5 KB | 218 | Profile Context workspace: stacked field chrome that survives WebKitGTK first paint (do not keep these rules in a Svelte scoped <style> block). |
 | `data-status-card.css` | 3.7 KB | 169 | The update checks inside the sidebar's "Reference data" card (Details): one row each for the app, marker packs, reference databases and genome map. |
 | `diary-panel.css` | 1.8 KB | 79 | Diary tab: optional local tracker. |
-| `discovery-panel.css` | 11.7 KB | 598 | Catalog discovery — premium findings browser. |
+| `discovery-panel.css` | 11.8 KB | 602 | Catalog discovery — premium findings browser. |
 | `empty-state.css` | 5.8 KB | 303 | External stylesheet `empty-state.css`. |
 | `evidence-corpus-overview.css` | 2.3 KB | 138 | External stylesheet `evidence-corpus-overview.css`. |
-| `evidence-library-panel.css` | 13.9 KB | 690 | External stylesheet `evidence-library-panel.css`. |
+| `evidence-library-panel.css` | 14.0 KB | 691 | External stylesheet `evidence-library-panel.css`. |
 | `explore-help.css` | 1.1 KB | 37 | Collapsible "how to read this" notes on Explore surfaces. |
 | `finding-rows.css` | 9.5 KB | 392 | Shared styling for compact finding rows, domain tags, polarity marks, and the evidence meter. |
 | `findings-navigator.css` | 4.4 KB | 271 | External stylesheet `findings-navigator.css`. |
-| `genome-map.css` | 18.7 KB | 956 | Chromosome Map — proportional karyotype visualization. |
+| `genome-map.css` | 18.6 KB | 957 | Chromosome Map — proportional karyotype visualization. |
 | `global-dialogs.css` | 2.3 KB | 126 | Alert, confirm, and choice overlay using theme tokens. |
 | `library-panel.css` | 1.5 KB | 82 | Sidebar library-folder control using theme tokens. |
 | `linked-conditions.css` | 4.4 KB | 223 | "What this variant is linked to" block on a marker card and the cross-marker "Where your results line up" list. |
-| `loading-telemetry.css` | 6.0 KB | 330 | Loading telemetry: segmented progress bar + elapsed/step/remaining strip. |
-| `local-reference-browser.css` | 6.4 KB | 327 | Local reference catalog browser (ClinVar / PharmGKB / ClinGen / GWAS / MANE). |
+| `loading-telemetry.css` | 6.1 KB | 330 | Loading telemetry: segmented progress bar + elapsed/step/remaining strip. |
+| `local-reference-browser.css` | 6.5 KB | 328 | Local reference catalog browser (ClinVar / PharmGKB / ClinGen / GWAS / MANE). |
 | `marker-packs-panel.css` | 3.5 KB | 181 | Marker packs section of the Settings dialog: bundle status, packs needing attention, update check, backups. |
 | `page-header.css` | 2.4 KB | 85 | The shared page header for the quieter tabs (Plan, Profile: Context and Diary, More: Help). |
 | `pipeline-steps.css` | 6.5 KB | 329 | Pipeline step list used by startup, reference sync, and DNA import. |
@@ -1298,7 +1299,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `report-summary-lists.css` | 6.5 KB | 274 | The food rows of "Your summary" (SummaryFoodLists: tiers, chips, General nutrition label), the short "Before you take a medicine" block (SummaryMedicineNotes) and the goal…. |
 | `report-summary-print.css` | 3.1 KB | 93 | Native print (browser print dialog or preview) rules for "Your summary": ReportSummary, SummaryConcernCard, SummaryMedicineNotes and SummaryFoodLists. |
 | `report-summary.css` | 12.7 KB | 494 | Styling for "Your summary": ReportSummary (the section), SummaryConcernCard (numbered ranked cards) and SummaryFoodLists (scannable eat / go-easy-on rows). |
-| `research-connection-card.css` | 6.1 KB | 354 | External stylesheet `research-connection-card.css`. |
+| `research-connection-card.css` | 6.2 KB | 355 | External stylesheet `research-connection-card.css`. |
 | `research-job-controls.css` | 13.8 KB | 711 | External stylesheet `research-job-controls.css`. |
 | `research-live-log.css` | 2.1 KB | 112 | External stylesheet `research-live-log.css`. |
 | `research-panel.css` | 4.8 KB | 243 | External stylesheet `research-panel.css`. |
@@ -1412,6 +1413,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `image.ts` | 2.3 KB | 74 | Loads an image file, resizes it using HTML5 Canvas to a maximum dimension of 1024px, and converts it to a standard base64 JPEG format to prevent model context clutter. |
 | `importProgress.test.ts` | 1.8 KB | 37 | Tests for `importProgress`. |
 | `importProgress.ts` | 4.4 KB | 138 | Import progress vocabulary shared by the desktop import orchestrator and its full-screen pending view. |
+| `keyboardActivation.ts` | 884 B | 24 | Make a click-only element (such as a selectable table row) work from the keyboard. |
 | `layperson.test.ts` | 34.6 KB | 747 | Tests for `layperson`. |
 | `layperson.ts` | 46.0 KB | 943 | Provide clear, plain-English translations for genetic marker impacts and meanings. |
 | `linkedConditions.test.ts` | 16.1 KB | 276 | Tests for `linkedConditions`. |
@@ -1424,6 +1426,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `markerPackDirections.test.ts` | 4.0 KB | 69 | Direction wording for tier A/B and clinically flagged pack rows that used to read "Direction not established". |
 | `markerPackFrequencies.test.ts` | 8.3 KB | 156 | Pack data contract for the optional `effect_allele_frequency` field: the public frequency of the allele the engine COUNTS (the forward-strand effect allele), per population group. |
 | `markerPacksState.svelte.ts` | 1.9 KB | 67 | Frontend logic `markerPacksState.svelte`. |
+| `modalFocus.ts` | 2.9 KB | 77 | Keyboard focus rules for modal dialogs that are not native <dialog> elements. |
 | `nutrientInsightRules.ts` | 18.9 KB | 388 | Frontend logic `nutrientInsightRules`. |
 | `nutrientInsights.test.ts` | 22.7 KB | 455 | Tests for `nutrientInsights`. |
 | `nutrientInsights.ts` | 13.9 KB | 306 | Frontend logic `nutrientInsights`. |

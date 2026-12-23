@@ -205,7 +205,8 @@
 
   .reproductive-intake-field input:focus,
   .reproductive-intake-field textarea:focus {
-    outline: none;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
     border-color: var(--accent);
   }
 

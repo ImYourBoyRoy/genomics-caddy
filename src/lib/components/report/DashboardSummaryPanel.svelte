@@ -2203,7 +2203,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   .lab-chip-main:hover {
-    color: var(--accent);
+    color: var(--accent-bright);
   }
 
   .lab-chip-main:focus-visible {

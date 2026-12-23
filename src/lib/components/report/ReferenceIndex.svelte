@@ -174,7 +174,7 @@
   }
 
   .reference-title-row a {
-    color: var(--accent);
+    color: var(--accent-bright);
   }
 
   .reference-meta {

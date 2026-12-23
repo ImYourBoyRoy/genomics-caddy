@@ -102,7 +102,7 @@
   }
 
   .context-overflow-summary {
-    color: var(--accent);
+    color: var(--accent-bright);
     font-weight: 650;
     cursor: pointer;
     list-style: none;

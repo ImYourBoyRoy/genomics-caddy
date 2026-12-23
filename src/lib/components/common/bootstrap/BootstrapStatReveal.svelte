@@ -90,7 +90,7 @@
     display: block;
     font-size: 0.98rem;
     font-weight: 700;
-    color: var(--accent);
+    color: var(--accent-bright);
     font-variant-numeric: tabular-nums;
   }
 

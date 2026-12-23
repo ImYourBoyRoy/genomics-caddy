@@ -185,7 +185,7 @@
     font-size: var(--ds-fs-small);
   }
   .vector-citations--muted {
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--surface-subtle);
     color: var(--text-muted, #94a3b8);
   }
   .vector-citations--error {
@@ -219,7 +219,7 @@
     padding: 6px 8px;
     border-radius: 6px;
     border: 1px solid var(--border-color);
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--surface-inset);
     color: inherit;
   }
   .index-brief {
@@ -260,8 +260,8 @@
   .hit-card {
     padding: 8px;
     border-radius: 6px;
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--surface-inset);
+    border: 1px solid var(--border-color);
   }
   .hit-card header {
     display: flex;
@@ -298,7 +298,7 @@
     font-size: var(--ds-fs-small);
     text-transform: capitalize;
     background: rgba(34, 197, 94, 0.15);
-    color: #86efac;
+    color: var(--status-success-text);
   }
   .category-tags {
     margin-bottom: 4px;
@@ -324,7 +324,7 @@
     opacity: 0.8;
   }
   .meta.clinvar {
-    color: #fbbf24;
+    color: var(--status-warning-text);
   }
   .no-filter {
     margin: 0;

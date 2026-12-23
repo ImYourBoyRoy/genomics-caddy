@@ -90,15 +90,15 @@
   .cluster-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
   .cluster-header h4 { margin: 0; }
   .cluster-card {
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 12px;
     margin-bottom: 10px;
-    background: rgba(0, 0, 0, 0.12);
+    background: var(--surface-inset);
   }
   .cluster-card h5 { margin: 0 0 6px; }
   .cluster-meta { font-size: var(--ds-fs-small); opacity: 0.85; margin-bottom: 8px; }
   .cluster-card p { margin: 4px 0; font-size: var(--ds-fs-small); }
-  .error { color: #f08080; }
+  .error { color: var(--status-danger-strong-text); }
   .muted, .export-msg { font-size: var(--ds-fs-small); opacity: 0.8; }
 </style>

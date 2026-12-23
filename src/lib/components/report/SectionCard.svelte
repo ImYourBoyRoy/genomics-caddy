@@ -488,7 +488,7 @@
   .section-shared-context summary {
     min-height: 2.35rem;
     padding: 0.55rem 0.75rem;
-    color: var(--accent);
+    color: var(--accent-bright);
     font-size: var(--ds-fs-small);
     font-weight: var(--ds-fw-semibold);
     cursor: pointer;

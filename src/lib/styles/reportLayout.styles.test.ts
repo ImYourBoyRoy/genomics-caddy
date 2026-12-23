@@ -91,7 +91,8 @@ describe('report card wrapping', () => {
   it('keeps report filter controls on the active theme border token', () => {
     const filter = source.match(/\.filter-select \{[\s\S]*?\n\}/)?.[0] ?? '';
 
-    expect(filter).toContain('border: 1px solid var(--border-color);');
+    // Round 10: a select's edge is a control edge (3:1), not the quiet card rule.
+    expect(filter).toContain('border: 1px solid var(--control-border);');
     expect(filter).not.toMatch(/(?:#[0-9a-f]{3,8}\b|rgba?\(|hsla?\()/i);
   });
 

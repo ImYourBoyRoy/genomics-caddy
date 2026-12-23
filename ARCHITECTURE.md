@@ -4,9 +4,9 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **1067**
-- Total size: **39.4 MB** (41,342,784 bytes)
-- Text lines (non-binary): **475,039**
+- Files: **1069**
+- Total size: **39.4 MB** (41,358,261 bytes)
+- Text lines (non-binary): **475,311**
 - Directories: **86**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 481.7 KB
+- [`(repository root)`](#repository-root) — 21 files, 484.4 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.8 KB
@@ -90,11 +90,11 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/marker-packs`](#src-lib-marker-packs) — 58 files, 5.8 MB
 - [`src/lib/research`](#src-lib-research) — 4 files, 13.8 KB
 - [`src/lib/stores`](#src-lib-stores) — 1 files, 6.4 KB
-- [`src/lib/styles`](#src-lib-styles) — 22 files, 267.2 KB
+- [`src/lib/styles`](#src-lib-styles) — 22 files, 273.4 KB
 - [`src/lib/styles/components`](#src-lib-styles-components) — 66 files, 388.0 KB
 - [`src/lib/types`](#src-lib-types) — 4 files, 58.6 KB
-- [`src/lib/utils`](#src-lib-utils) — 227 files, 2.2 MB
-- [`src/routes`](#src-routes) — 2 files, 56.0 KB
+- [`src/lib/utils`](#src-lib-utils) — 229 files, 2.3 MB
+- [`src/routes`](#src-routes) — 2 files, 56.2 KB
 - [`src/routes/__helix-preview`](#src-routes-__helix-preview) — 1 files, 6.4 KB
 - [`src/routes/__loading-lab`](#src-routes-__loading-lab) — 2 files, 3.1 KB
 - [`src/routes/__summary-preview`](#src-routes-__summary-preview) — 1 files, 6.1 KB
@@ -109,9 +109,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 107.0 KB | 1,158 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 129.5 KB | 1,599 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 82.5 KB | 206 | Tracked file `CHANGELOG.md`. |
+| `AGENTS.md` | 108.1 KB | 1,166 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `ARCHITECTURE.md` | 129.8 KB | 1,601 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `CHANGELOG.md` | 83.7 KB | 207 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -1239,9 +1239,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `reportLayout.styles.test.ts` | 5.7 KB | 119 | CSS/layout tests for `reportLayout`. |
 | `reportSeverityTheme.test.ts` | 3.6 KB | 82 | Tests for `reportSeverityTheme`. |
 | `sidebarTheme.test.ts` | 9.3 KB | 185 | Tests for `sidebarTheme`. |
-| `stickyStack.styles.test.ts` | 5.4 KB | 95 | Guard for the lighter sticky stack (round 9, user 2026-12-21: at 900x1000 the profile header, the tab bar and the "Jump to" bar took about 200px). |
+| `stickyStack.styles.test.ts` | 10.0 KB | 175 | Guard for the lighter sticky stack (round 9, user 2026-12-21: at 900x1000 the profile header, the tab bar and the "Jump to" bar took about 200px). |
 | `summaryTheme.styles.test.ts` | 11.7 KB | 216 | Light-theme guard for "Your summary", the food guide and the report chapters: every color comes from a theme token, every token those sheets use is defined for the light theme,…. |
-| `theme.css` | 121.5 KB | 4,775 | Centralized CSS stylesheet for Genomics Caddy glassmorphic theme. |
+| `theme.css` | 123.2 KB | 4,810 | Centralized CSS stylesheet for Genomics Caddy glassmorphic theme. |
 | `themeControls.styles.test.ts` | 8.2 KB | 191 | CSS/layout tests for `themeControls`. |
 
 ## `src/lib/styles/components`
@@ -1534,6 +1534,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `sharedInterpretations.ts` | 1.2 KB | 37 | Group exact marker interpretations that describe the same family-level context. |
 | `startupProfileChoice.test.ts` | 6.0 KB | 151 | Tests for `startupProfileChoice`. |
 | `startupProfileChoice.ts` | 4.7 KB | 118 | Frontend logic `startupProfileChoice`. |
+| `stickyHeader.test.ts` | 1.9 KB | 43 | Tests for `stickyHeader`. |
+| `stickyHeader.ts` | 4.2 KB | 98 | Keep ONE thin sticky strip under the top of the window on every tab except the Report (the Report has its own "Jump to" strip and its header scrolls away, see theme.css…. |
 | `supportResourceContext.test.ts` | 34.2 KB | 604 | Tests for `supportResourceContext`. |
 | `supportResourceContext.ts` | 34.4 KB | 754 | Selects the evidence, phenotype, laboratory, food-safety, and callability resources that belong in an AI consultation context. |
 | `tooltipPosition.test.ts` | 2.1 KB | 68 | Tests for `tooltipPosition`. |
@@ -1561,7 +1563,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
 | `+layout.ts` | 295 B | 5 | SvelteKit route for the single-page desktop shell. |
-| `+page.svelte` | 55.8 KB | 1,485 | SvelteKit route for the single-page desktop shell. |
+| `+page.svelte` | 55.9 KB | 1,490 | SvelteKit route for the single-page desktop shell. |
 
 ## `src/routes/__helix-preview`
 

@@ -83,18 +83,18 @@ describe('Data controls button never covers the first content block (visual audi
   });
 
   it('starts the scrolling page flush under the band (nothing stuck can slide under the button)', () => {
-    const reserve = narrow.match(/\.main-content,\s*\.app-layout\.focus-mode \.main-content \{[^}]*\}/)?.[0] ?? '';
+    const reserve = narrow.match(/\.main-content \{[^}]*\}/)?.[0] ?? '';
     expect(reserve).toContain('padding-top: 0;');
     expect(reserve).not.toContain('3.75rem');
+    // Focus mode no longer pads the scrolling page: its button has a band (narrow) or a gutter (wide) of its own.
+    expect(theme).not.toContain('.app-layout.focus-mode .main-content {');
   });
 
-  it('wins over the 720px shorthand padding and the focus-mode padding by source order', () => {
+  it('wins over the 720px shorthand padding by source order', () => {
     const shorthand = theme.indexOf('padding: 16px;');
-    const reserve = theme.indexOf('.app-layout.focus-mode .main-content {', narrowStart);
-    const focusMode = theme.indexOf('.app-layout.focus-mode .main-content {');
+    const reserve = theme.indexOf('.main-content {', narrowStart);
     expect(shorthand).toBeGreaterThan(-1);
     expect(reserve).toBeGreaterThan(shorthand);
-    expect(reserve).toBeGreaterThan(focusMode);
   });
 
   it('drops the band when printing', () => {

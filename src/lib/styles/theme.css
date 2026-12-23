@@ -1057,15 +1057,34 @@ h1, h2, h3, h4, h5, h6 {
   transform: translateY(-0.05rem);
 }
 
-.focus-restore-toggle {
-  position: absolute;
-  top: 0.65rem;
-  left: 0.75rem;
-  z-index: 50;
+/* "Show data sidebar" in focus mode. It never floats over the page: in a wide window it has its own left gutter
+   (--focus-restore-gutter, the left padding of .main-slot, which does not scroll) and in a narrow one it sits in the same
+   top band as the Data controls button (see the 900px block below), so it cannot cover content or the sticky strip.
+   0.25rem + 44px (2.75rem) = 3rem, inside the 3.25rem gutter or band. */
+:root {
+  --focus-restore-gutter: 3.25rem;
 }
 
-.app-layout.focus-mode .main-content {
-  padding-top: 3.25rem;
+.focus-restore-toggle {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  z-index: 50;
+  min-width: 44px;
+  min-height: 44px;
+  box-shadow: none;
+}
+
+.focus-restore-toggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 0;
+}
+
+@media screen and (min-width: 901px) {
+  .app-layout.focus-mode .main-slot {
+    box-sizing: border-box;
+    padding-left: var(--focus-restore-gutter);
+  }
 }
 
 .mobile-sidebar-toggle,
@@ -1379,6 +1398,23 @@ h1, h2, h3, h4, h5, h6 {
    away with the page, so the reading space is not eaten by three stuck bars. Other tabs keep the sticky header. */
 .content-header.content-header-scrolls {
   position: static;
+}
+/* Every other tab: one strip, never a stack. In a narrow (900px or less) or short (800px or less) window the header sticks
+   with a negative top, so everything above its thin strip scrolls away: the profile name and the main tab bar on a tab with
+   a sub-bar (Explore, Profile, More), the profile name row on a single-view tab (Plan, Ask AI). stickyHeader.ts measures
+   how far (--header-scroll-away); with no measurement the value is 0 and the whole header simply stays stuck. A wide, tall
+   window keeps the whole header stuck, as before. scroll-padding-top keeps a link, an anchor or a focus change clear of
+   whatever stays stuck (0 on the Report, whose header is static and whose targets carry their own scroll margins). */
+.main-content {
+  scroll-padding-top: var(--page-strip-height, 0px);
+}
+@media (max-width: 900px), (max-height: 800px) {
+  .content-header {
+    top: calc(-1 * var(--header-scroll-away, 0px));
+  }
+  .main-content {
+    scroll-padding-top: calc(var(--page-strip-height, 0px) - var(--header-scroll-away, 0px));
+  }
 }
 .content-header-top {
   display: flex;
@@ -2809,10 +2845,9 @@ h1, h2, h3, h4, h5, h6 {
     background: var(--accent-soft);
   }
 
-  /* The band above holds the button, so the page itself starts flush at the top. The focus-mode selector is repeated
-     because its 3.25rem rule is more specific than .main-content. */
-  .main-content,
-  .app-layout.focus-mode .main-content {
+  /* The band above holds the button (and, in focus mode, the "Show data sidebar" button), so the page itself starts flush
+     at the top. */
+  .main-content {
     padding-top: 0;
   }
 

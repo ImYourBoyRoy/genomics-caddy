@@ -15,6 +15,8 @@ const page = read('../../routes/+page.svelte');
 const nav = read('../components/report/ReportChapterNav.svelte');
 const panel = read('../components/report/DashboardSummaryPanel.svelte');
 const sectionCard = read('../components/report/SectionCard.svelte');
+const appShell = read('../components/layout/AppShell.svelte');
+const helper = read('../utils/stickyHeader.ts');
 
 const OFFSET = 'var(--report-chapter-scroll-offset, 7.5rem)';
 
@@ -90,6 +92,84 @@ describe('print drops the sticky bars', () => {
     expect(printCss).toContain('display: none !important;');
     const printTail = chapters.slice(chapters.indexOf('@media print'));
     expect(printTail).toMatch(/\.report-chapter-nav,\s*\.report-chapter-expand-all \{\s*display: none !important;\s*position: static;/);
+    expect(theme.slice(theme.lastIndexOf('.main-slot {'))).toMatch(/\.main-slot \{[^}]*padding: 0;/);
+  });
+});
+
+describe('one sticky strip on the other tabs (round 10)', () => {
+  // User 2026-12-22: Explore and Plan still stuck the whole profile header plus the tab bar (about 150px at narrow widths).
+  const THIN = '@media (max-width: 900px), (max-height: 800px)';
+  const thinStart = theme.indexOf(THIN);
+  const thin = theme.slice(thinStart, theme.indexOf('\n}\n', theme.indexOf('.main-content {', thinStart)) + 3);
+
+  it('keeps the whole header stuck in a wide, tall window and thins it only in a narrow or short one', () => {
+    expect(rule(theme, '.content-header')).toMatch(/position: sticky;\s*top: 0;/);
+    expect(thinStart).toBeGreaterThan(-1);
+    expect(thin).toMatch(/\.content-header \{\s*top: calc\(-1 \* var\(--header-scroll-away, 0px\)\);\s*\}/);
+    // The thin rule comes after the base rule so it wins; with no measurement the variable is 0 and nothing changes.
+    expect(thinStart).toBeGreaterThan(theme.indexOf('\n.content-header {'));
+  });
+
+  it('leaves exactly one sticky page bar: the header, never a second one beside it', () => {
+    expect(theme.match(/position:\s*sticky/g)?.length).toBe(1);
+    expect(page).toContain('use:trackStickyHeader={{ scrolls: activeTab === "report", tab: activeTab }}');
+    expect(page).toContain('import { trackStickyHeader } from "#lib/utils/stickyHeader.js";');
+  });
+
+  it('keeps links, anchors and focus clear of whatever stays stuck, and adds nothing on the Report', () => {
+    expect(theme).toMatch(/\n\.main-content \{\s*scroll-padding-top: var\(--page-strip-height, 0px\);\s*\}/);
+    expect(thin).toContain('scroll-padding-top: calc(var(--page-strip-height, 0px) - var(--header-scroll-away, 0px));');
+    // The Report publishes 0 for both variables: its targets use --report-chapter-scroll-offset instead (no double margin).
+    expect(helper).toContain("options.scrolls ? '0px'");
+    expect(helper).toContain('if (geometry.scrolls) return 0;');
+  });
+
+  it('measures instead of hard-coding the distance, and cleans up after itself', () => {
+    expect(helper).toContain("'--header-scroll-away'");
+    expect(helper).toContain("'--page-strip-height'");
+    expect(helper).toContain('new ResizeObserver(update)');
+    expect(helper).toContain("window.addEventListener('resize', update)");
+    expect(helper).toContain('removeProperty');
+  });
+
+  it('still lets print drop the header', () => {
+    expect(printCss).toMatch(/\.content-header,/);
+  });
+});
+
+describe('"Show data sidebar" in focus mode never covers the page (round 10)', () => {
+  // The shared base rule (with .sidebar-focus-toggle) comes first; the placement rule is the last one with this selector.
+  const buttonStart = theme.lastIndexOf('\n.focus-restore-toggle {');
+  const button = theme.slice(buttonStart, theme.indexOf('\n}', buttonStart) + 2);
+
+  it('is the first control in the main area, labelled, and drops out of print', () => {
+    const slot = appShell.slice(appShell.indexOf('<div class="main-slot">'));
+    expect(slot.indexOf('focus-restore-toggle')).toBeGreaterThan(-1);
+    expect(slot.indexOf('focus-restore-toggle')).toBeLessThan(slot.indexOf('{@render children()}'));
+    expect(appShell).toContain('aria-label="Show data sidebar"');
+    expect(appShell).toContain('class="focus-restore-toggle no-print"');
+    expect(theme.slice(theme.indexOf('@media print'))).toContain('.focus-restore-toggle,');
+  });
+
+  it('sits in a 44px target at the corner of a gutter that the scrolling page never enters', () => {
+    expect(theme).toMatch(/:root \{\s*--focus-restore-gutter: 3\.25rem;\s*\}/);
+    expect(button).toMatch(/top: 0\.25rem;\s*left: 0\.25rem;/);
+    expect(button).toContain('min-width: 44px;');
+    expect(button).toContain('min-height: 44px;');
+    // 0.25rem + 2.75rem = 3rem, inside the 3.25rem gutter (wide) or band (narrow, see layoutOverflow test).
+    expect(theme).toMatch(
+      /@media screen and \(min-width: 901px\) \{\s*\.app-layout\.focus-mode \.main-slot \{\s*box-sizing: border-box;\s*padding-left: var\(--focus-restore-gutter\);/,
+    );
+  });
+
+  it('has a visible focus ring and no floating shadow', () => {
+    expect(rule(theme, '.focus-restore-toggle:focus-visible')).toContain('outline: 2px solid var(--focus-ring);');
+    expect(button).toContain('box-shadow: none;');
+  });
+
+  it('keeps the gutter out of print', () => {
+    // The gutter is a screen-only rule, and the print sheet also zeroes the padding of .main-slot.
+    expect(theme).toContain('@media screen and (min-width: 901px)');
     expect(theme.slice(theme.lastIndexOf('.main-slot {'))).toMatch(/\.main-slot \{[^}]*padding: 0;/);
   });
 });

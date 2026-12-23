@@ -31,6 +31,7 @@
   import EmptyState from "#lib/components/common/EmptyState.svelte";
   import ProfileChooser from "#lib/components/samples/ProfileChooser.svelte";
   import { forgetRememberedProfileIf, rememberProfileId } from "#lib/utils/startupProfileChoice.js";
+  import { trackStickyHeader } from "#lib/utils/stickyHeader.js";
   import { getOfflineStorageReport, summarizeStorage, type StorageSummary } from "#lib/api/offlineStorage.js";
   import CatalogStatusStrip from "#lib/components/common/CatalogStatusStrip.svelte";
   import TabLoadingState from "#lib/components/common/TabLoadingState.svelte";
@@ -1100,7 +1101,11 @@ function selectTab(tab: string) {
           onOpenSettings={() => sidebarApi?.openSettings('data')}
           onShowDatabases={() => sidebarApi?.showDatabases()}
         />
-        <header class="content-header" class:content-header-scrolls={activeTab === "report"}>
+        <header
+          class="content-header"
+          class:content-header-scrolls={activeTab === "report"}
+          use:trackStickyHeader={{ scrolls: activeTab === "report", tab: activeTab }}
+        >
           <div class="content-header-top">
             <div class="profile-summary">
               <h2 class="profile-name" aria-label="Profile {selectedSample.name}">{selectedSample.name}</h2>

@@ -76,7 +76,7 @@ transitions. Meaning is always the words; the dots and the caret are decoration.
   overflow-wrap: anywhere;
 }
 
-.evidence-legend-marks { flex: none; color: var(--text-secondary); font-size: var(--ds-fs-label); letter-spacing: 0.08em; }
+.evidence-legend-marks { flex: none; color: var(--text-secondary); font-size: var(--ds-fs-small); letter-spacing: 0.08em; }
 
 @media print {
   /* Collapsed on screen, open on paper. */

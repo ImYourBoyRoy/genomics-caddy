@@ -89,10 +89,10 @@
   /* The Clinical and Compare data-quality card. No width of its own: the shared page frame sets it. */
   .quality-kicker {
     color: var(--text-primary);
-    font-size: var(--ds-fs-label);
+    font-size: var(--ds-fs-small);
     font-weight: var(--ds-fw-bold);
-    letter-spacing: var(--ds-tracking-label);
-    text-transform: uppercase;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
   }
 
   .report-quality-summary {

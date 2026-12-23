@@ -136,10 +136,8 @@ Tokens only; every flex child sets min-width: 0 and long text wraps, so nothing 
   border: 1px dashed var(--border-strong);
   border-radius: var(--ds-r-sm);
   color: var(--text-secondary);
-  font-size: var(--ds-fs-label);
+  font-size: var(--ds-fs-small);
   font-weight: var(--ds-fw-semibold);
-  letter-spacing: var(--ds-tracking-label);
-  text-transform: uppercase;
 }
 
 /* ===== Before you take a medicine (calm: neutral card, info tint, no rank number, no amber) ===== */

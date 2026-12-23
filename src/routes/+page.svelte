@@ -1412,10 +1412,8 @@ function selectTab(tab: string) {
 
   .liftover-required-kicker {
     color: var(--text-secondary);
-    font-size: var(--ds-fs-label);
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: var(--ds-fs-small);
+    font-weight: var(--ds-fw-semibold);
   }
 
   .liftover-required-state h2 {

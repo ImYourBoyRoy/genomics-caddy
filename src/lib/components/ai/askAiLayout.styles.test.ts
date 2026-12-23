@@ -175,18 +175,15 @@ describe('type scale and theme tokens', () => {
   it('uses only design-token font sizes in the Ask AI sheets', () => {
     for (const [name, sheet] of Object.entries(allCss)) {
       for (const match of sheet.matchAll(/font-size:\s*([^;]+);/g)) {
-        expect(match[1], `${name}: ${match[0]}`).toMatch(/^var\(--ds-fs-(display|title|heading|card-title|lead|body|small|label)\)$/);
+        expect(match[1], `${name}: ${match[0]}`).toMatch(/^var\(--ds-fs-(display|title|heading|card-title|lead|body|small)\)$/);
       }
     }
   });
 
-  it('reserves the 12px label size for short uppercase labels', () => {
+  it('has no 12px label size and no all-capital label in the Ask AI sheets', () => {
     for (const [name, sheet] of Object.entries(allCss)) {
-      for (const block of sheet.split('}')) {
-        if (block.includes('font-size: var(--ds-fs-label)')) {
-          expect(block, `${name}: ${block.trim().slice(0, 60)}`).toContain('text-transform: uppercase');
-        }
-      }
+      expect(sheet, name).not.toContain('--ds-fs-label');
+      expect(sheet, name).not.toContain('text-transform: uppercase');
     }
   });
 

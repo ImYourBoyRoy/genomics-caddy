@@ -1510,7 +1510,7 @@ h1, h2, h3, h4, h5, h6 {
   gap: var(--ds-s-1);
 }
 .tabs-advanced-caret {
-  font-size: var(--ds-fs-label);
+  font-size: var(--ds-fs-small);
   opacity: 0.75;
 }
 

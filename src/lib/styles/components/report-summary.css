@@ -209,15 +209,13 @@ nothing widens the column at 640px or 1865px. Meaning is never color only: every
   border-color: var(--summary-tone-border);
   background: var(--summary-tone-bg);
   color: var(--summary-tone-text);
-  font-size: var(--ds-fs-label);
+  font-size: var(--ds-fs-small);
   font-weight: var(--ds-fw-semibold);
-  letter-spacing: var(--ds-tracking-label);
-  text-transform: uppercase;
 }
 
 .summary-confidence-chip { flex: none; }
 
-.summary-confidence-marks { font-size: var(--ds-fs-label); letter-spacing: 0.08em; }
+.summary-confidence-marks { font-size: var(--ds-fs-small); letter-spacing: 0.08em; }
 
 .summary-confidence-chip[data-confidence="strong"] {
   border-color: var(--status-success-border);
@@ -287,10 +285,8 @@ nothing widens the column at 640px or 1865px. Meaning is never color only: every
 .summary-applies-label,
 .summary-detail-label {
   color: var(--text-secondary);
-  font-size: var(--ds-fs-label);
+  font-size: var(--ds-fs-small);
   font-weight: var(--ds-fw-semibold);
-  letter-spacing: var(--ds-tracking-label);
-  text-transform: uppercase;
 }
 
 .summary-todo-text { min-width: 0; color: var(--text-primary); font-weight: var(--ds-fw-semibold); }

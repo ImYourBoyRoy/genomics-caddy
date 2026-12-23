@@ -8,8 +8,8 @@
  *
  * Rules:
  * - Body copy is 1rem (16px) with a 1.6 line height and a reading width of about 68ch.
- * - Nothing a reader has to read is smaller than --ds-fs-small (0.875rem). --ds-fs-label (0.75rem) is for
- *   short UPPERCASE labels only (never sentences).
+ * - Nothing a reader has to read is smaller than --ds-fs-small (0.875rem). There is no smaller size: eyebrows,
+ *   chips, pills and group labels are sentence case at --ds-fs-small, semibold.
  * - Spacing comes from --ds-s-*; radius from --ds-r-*; one elevation (--ds-shadow-card).
  * - The accent colour marks the one primary action and the "start here" item; it is not decoration.
  */
@@ -23,7 +23,6 @@
   --ds-fs-lead: 1.125rem;
   --ds-fs-body: 1rem;
   --ds-fs-small: 0.875rem;
-  --ds-fs-label: 0.75rem;
 
   --ds-lh-tight: 1.2;
   --ds-lh-heading: 1.3;
@@ -34,7 +33,6 @@
   --ds-fw-semibold: 600;
   --ds-fw-bold: 700;
 
-  --ds-tracking-label: 0.06em;
   --ds-measure: 68ch;
 
   /* Spacing (4px base) */
@@ -68,10 +66,8 @@
 /* Primitives */
 .ds-eyebrow {
   margin: 0;
-  font-size: var(--ds-fs-label);
+  font-size: var(--ds-fs-small);
   font-weight: var(--ds-fw-semibold);
-  letter-spacing: var(--ds-tracking-label);
-  text-transform: uppercase;
   color: var(--text-secondary);
 }
 

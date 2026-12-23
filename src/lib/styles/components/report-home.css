@@ -84,10 +84,8 @@ No hex or rgb here (the print block uses the named colours black and white).
 .report-start-label {
   margin: 0;
   color: var(--accent-bright);
-  font-size: var(--ds-fs-label);
+  font-size: var(--ds-fs-small);
   font-weight: var(--ds-fw-bold);
-  letter-spacing: var(--ds-tracking-label);
-  text-transform: uppercase;
 }
 
 .report-start-todo {

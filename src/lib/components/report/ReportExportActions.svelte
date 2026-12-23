@@ -251,10 +251,8 @@
   .report-export-group-label {
     margin: var(--ds-s-2) var(--ds-s-2) 0;
     color: var(--text-secondary);
-    font-size: var(--ds-fs-label);
+    font-size: var(--ds-fs-small);
     font-weight: var(--ds-fw-semibold);
-    letter-spacing: var(--ds-tracking-label);
-    text-transform: uppercase;
   }
 
   .report-export-group-label:first-child {

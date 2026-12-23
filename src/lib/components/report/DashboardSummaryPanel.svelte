@@ -1221,6 +1221,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .guidance-group-heading {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
     gap: 1rem;
@@ -1230,7 +1231,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .guidance-group-heading h3 {
     margin: 0;
     color: var(--text-primary);
-    font-size: 1rem;
+    font-size: var(--ds-fs-body);
     line-height: 1.25;
   }
 
@@ -1238,7 +1239,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     max-width: 48rem;
     margin: 0.25rem 0 0;
     color: var(--text-secondary);
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 
@@ -1253,6 +1254,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .condition-evidence-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
     gap: 1rem;
@@ -1263,14 +1265,14 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .condition-evidence-header h3 {
     margin: 0;
     color: var(--text-primary);
-    font-size: 1.15rem;
+    font-size: var(--ds-fs-lead);
   }
 
   .condition-evidence-header p {
     max-width: 50rem;
     margin: 0.3rem 0 0;
     color: var(--text-secondary);
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.45;
   }
 
@@ -1278,7 +1280,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .condition-evidence-counts,
   .condition-evidence-meta {
     color: var(--text-secondary);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
   }
 
   .condition-evidence-count {
@@ -1291,7 +1293,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .condition-evidence-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
     gap: 0.65rem;
     padding-top: 0.75rem;
   }
@@ -1322,7 +1324,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     min-width: 0;
     flex: 1 1 8rem;
     color: var(--text-primary);
-    font-size: 0.9rem;
+    font-size: var(--ds-fs-body);
     line-height: 1.3;
     overflow-wrap: anywhere;
   }
@@ -1335,7 +1337,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     align-items: center;
     gap: 0.3rem;
     color: var(--text-secondary);
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
     line-height: 1.2;
     text-align: right;
@@ -1355,7 +1357,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .condition-evidence-capability {
     margin: 0;
     color: var(--text-primary);
-    font-size: 0.74rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 
@@ -1367,14 +1369,14 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     border-radius: 0 0.4rem 0.4rem 0;
     background: var(--surface-card);
     color: var(--text-primary);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 
   .condition-evidence-cross-link-related,
   .condition-evidence-cross-link a {
     color: var(--text-secondary);
-    font-size: 0.67rem;
+    font-size: var(--ds-fs-small);
   }
 
   .condition-evidence-route {
@@ -1403,7 +1405,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .condition-evidence-details {
     color: var(--text-secondary);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
   }
 
   .condition-evidence-details summary {
@@ -1429,7 +1431,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     padding-top: 0.65rem;
     border-top: 1px solid var(--border-color);
     color: var(--text-secondary);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 
@@ -1442,6 +1444,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .hair-health-context-header,
   .hair-health-context-item-heading {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
     gap: 0.65rem;
@@ -1450,7 +1453,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .hair-health-context-header h3 {
     margin: 0;
     color: var(--text-primary);
-    font-size: 1.05rem;
+    font-size: var(--ds-fs-card-title);
   }
 
   .hair-health-context-header p,
@@ -1459,7 +1462,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .hair-health-context-boundary p {
     margin: 0.35rem 0 0;
     color: var(--text-secondary);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.45;
   }
 
@@ -1469,7 +1472,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     border: 1px solid var(--status-info-border);
     border-radius: 999px;
     color: var(--status-info-text);
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
   }
 
@@ -1482,7 +1485,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .hair-health-context-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: 0.55rem;
     margin-top: 0.65rem;
   }
@@ -1498,13 +1501,13 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .hair-health-context-item-heading h4 {
     margin: 0;
     color: var(--text-primary);
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-body);
   }
 
   .hair-health-context-item-heading span,
   .hair-health-context-meta {
     color: var(--text-secondary);
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     overflow-wrap: anywhere;
   }
 
@@ -1528,7 +1531,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .hair-health-context-sources a {
     color: var(--status-info-text);
-    font-size: 0.64rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
     overflow-wrap: anywhere;
   }
@@ -1539,7 +1542,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     border-left: 2px solid var(--status-warning-border);
     background: var(--surface-subtle);
     color: var(--text-primary);
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.45;
   }
 
@@ -1563,7 +1566,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     flex: 0 0 auto;
     color: var(--text-secondary);
     content: '▸';
-    font-size: 1.15rem;
+    font-size: var(--ds-fs-lead);
   }
   .catalog-associations[open] > .catalog-associations-summary::after { content: '▾'; }
   .catalog-associations-summary:focus-visible,
@@ -1582,14 +1585,14 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .catalog-associations-title {
     color: var(--text-primary);
-    font-size: 1rem;
+    font-size: var(--ds-fs-body);
     font-weight: 700;
     line-height: 1.3;
   }
 
   .catalog-associations-hint {
     color: var(--text-secondary);
-    font-size: 0.82rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.5;
   }
 
@@ -1599,7 +1602,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     border: 1px solid var(--border-color);
     border-radius: 999px;
     color: var(--text-secondary);
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
   }
 
@@ -1611,7 +1614,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .catalog-associations-explainer {
     margin: 0.65rem 0 0.25rem;
     color: var(--text-secondary);
-    font-size: 0.86rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.5;
   }
 
@@ -1642,34 +1645,34 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .catalog-association-top h4 {
     margin: 0;
     color: var(--text-primary);
-    font-size: 0.94rem;
+    font-size: var(--ds-fs-body);
     line-height: 1.3;
     overflow-wrap: anywhere;
   }
 
   .catalog-association-kind {
     color: var(--status-info-text);
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
   }
 
   .catalog-association-copy {
     margin: 0;
     color: var(--text-secondary);
-    font-size: 0.84rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.5;
   }
 
   .catalog-association-details {
     color: var(--text-secondary);
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
   }
 
   .catalog-association-details summary,
   .catalog-associations-more {
     cursor: pointer;
     color: var(--status-info-text);
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
   }
 
@@ -1716,7 +1719,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .health-area-index-title {
     display: block;
     color: var(--text-primary);
-    font-size: 1rem;
+    font-size: var(--ds-fs-body);
     font-weight: 700;
   }
 
@@ -1725,7 +1728,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     max-width: 48rem;
     margin-top: 0.3rem;
     color: var(--text-secondary);
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.45;
   }
 
@@ -1739,7 +1742,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     content: '›';
     flex: 0 0 auto;
     color: var(--text-muted);
-    font-size: 1rem;
+    font-size: var(--ds-fs-body);
     line-height: 1.2;
     transition: transform 0.15s ease;
   }
@@ -1756,7 +1759,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .health-area-index-count {
     flex: 0 0 auto;
     color: var(--text-secondary);
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
   }
 
@@ -1782,7 +1785,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     border-radius: 0.5rem;
     background: var(--surface-subtle);
     color: var(--text-primary);
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.35;
     text-decoration: none;
   }
@@ -1806,7 +1809,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .health-area-index-markers {
     flex: 0 0 auto;
     color: var(--text-secondary);
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     white-space: nowrap;
   }
 
@@ -1816,7 +1819,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     color: var(--text-secondary);
     border-radius: 6px;
     padding: 0.75rem 1rem;
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.45;
   }
   .actionability-safety summary {
@@ -1843,6 +1846,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .allergy-map-intro,
   .allergy-section-heading {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
     gap: 1rem;
@@ -1860,7 +1864,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   .allergy-map-intro h3 {
-    font-size: 1rem;
+    font-size: var(--ds-fs-body);
   }
 
   .allergy-map-intro p,
@@ -1869,7 +1873,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .allergy-empty {
     margin: 0.3rem 0 0;
     color: var(--text-secondary);
-    font-size: 0.74rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.45;
   }
 
@@ -1880,7 +1884,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     border: 1px solid var(--status-info-border);
     border-radius: 999px;
     color: var(--status-info-text);
-    font-size: 0.66rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
     white-space: nowrap;
   }
@@ -1894,13 +1898,13 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   .allergy-section-heading h4 {
-    font-size: 0.86rem;
+    font-size: var(--ds-fs-body);
   }
 
   .allergy-context-grid,
   .allergy-medication-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: 0.6rem;
   }
 
@@ -1922,6 +1926,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .insight-tile-heading {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
     gap: 0.65rem;
@@ -1931,7 +1936,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     min-width: 0;
     margin: 0;
     color: var(--text-primary);
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-body);
     line-height: 1.3;
     overflow-wrap: anywhere;
   }
@@ -1939,7 +1944,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .insight-tile-eyebrow,
   .insight-tile-meta {
     color: var(--text-muted);
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.3;
   }
 
@@ -1956,7 +1961,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     border: 1px solid var(--border-color);
     border-radius: 999px;
     color: var(--text-muted);
-    font-size: 0.58rem;
+    font-size: var(--ds-fs-small);
     font-weight: 800;
     line-height: 1.2;
     white-space: nowrap;
@@ -1968,7 +1973,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .insight-tile-relevance {
     margin: 0;
     color: var(--text-secondary);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
     overflow-wrap: anywhere;
   }
@@ -2006,7 +2011,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .insight-tile-meta {
     color: var(--text-muted);
-    font-size: 0.58rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.25;
     overflow-wrap: anywhere;
   }
@@ -2023,13 +2028,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     font-style: italic;
   }
 
-  @media (max-width: 760px) {
-    .allergy-context-grid,
-    .allergy-medication-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
   .grid-layout {
     display: flex;
     flex-direction: column;
@@ -2041,13 +2039,13 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .clinical-guidance-grid {
     display: grid;
-    grid-template-columns: minmax(20rem, 0.85fr) minmax(0, 1.15fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
     align-items: start;
   }
 
   .action-row {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
     gap: 1rem;
     align-items: start;
   }
@@ -2101,7 +2099,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     grid-column: 1;
     grid-row: 1 / span 2;
     color: var(--text-muted);
-    font-size: 1rem;
+    font-size: var(--ds-fs-body);
     line-height: 1.15;
     transition: transform 0.15s ease;
   }
@@ -2131,16 +2129,16 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   .lab-tier-title {
-    font-size: 0.74rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
     color: var(--text-primary);
   }
 
   .lab-tier-count {
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
-    opacity: 0.65;
-    padding: 0.05rem 0.35rem;
+    color: var(--text-secondary);
+    padding: 0.05rem 0.5rem;
     border-radius: 999px;
     background: var(--surface-subtle);
   }
@@ -2149,8 +2147,8 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     grid-column: 2;
     display: block;
     margin-top: 0.18rem;
-    font-size: 0.64rem;
-    opacity: 0.62;
+    color: var(--text-secondary);
+    font-size: var(--ds-fs-small);
     line-height: 1.3;
   }
 
@@ -2159,11 +2157,9 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   .lab-category-label {
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    opacity: 0.55;
+    color: var(--text-secondary);
     margin-bottom: 0.25rem;
   }
 
@@ -2218,7 +2214,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .lab-chip-name {
     min-width: 0;
-    font-size: 0.73rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
     color: var(--text-primary);
     line-height: 1.35;
@@ -2227,12 +2223,10 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .lab-chip-badge {
     flex: 0 0 auto;
-    font-size: 0.58rem;
+    font-size: var(--ds-fs-small);
     font-weight: 800;
-    padding: 0.18rem 0.4rem;
+    padding: 0.18rem 0.5rem;
     border-radius: 999px;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
     white-space: nowrap;
   }
 
@@ -2258,14 +2252,14 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .lab-chip-counselor-note {
     margin-top: 0.25rem;
     color: var(--text-secondary);
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.3;
   }
 
   .lab-chip-reason {
     margin: 0.2rem 0 0 0.15rem;
-    font-size: 0.62rem;
-    opacity: 0.72;
+    color: var(--text-secondary);
+    font-size: var(--ds-fs-small);
     line-height: 1.3;
     max-width: 42rem;
   }
@@ -2273,7 +2267,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .lab-chip-purpose {
     margin: 0.45rem 0 0 0.15rem;
     color: var(--text-primary);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.35;
     max-width: 42rem;
   }
@@ -2287,7 +2281,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .lab-request-details > summary {
     cursor: pointer;
     color: var(--accent-primary);
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
   }
 
@@ -2301,7 +2295,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .lab-request-content p {
     margin: 0;
     color: var(--text-secondary);
-    font-size: 0.74rem;
+    font-size: var(--ds-fs-small);
   }
 
   .lab-request-content pre {
@@ -2314,7 +2308,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     background: var(--surface-subtle);
     color: var(--text-primary);
     font: inherit;
-    font-size: 0.74rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.45;
     white-space: pre-wrap;
   }
@@ -2371,16 +2365,15 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .card-header-title {
     min-width: 0;
     margin: 0;
-    font-size: 0.85rem;
+    font-size: var(--ds-fs-body);
     font-weight: 700;
-    letter-spacing: 0.5px;
     color: var(--text-primary);
     overflow-wrap: anywhere;
   }
   .chevron {
     flex: 0 0 auto;
-    font-size: 0.75rem;
-    opacity: 0.6;
+    color: var(--text-secondary);
+    font-size: var(--ds-fs-small);
   }
 
   .card-body {
@@ -2392,14 +2385,14 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .section-hint {
     margin: 0 0 0.75rem 0;
-    font-size: 0.7rem;
-    opacity: 0.65;
+    color: var(--text-secondary);
+    font-size: var(--ds-fs-small);
     font-style: italic;
   }
 
   .findings-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
     gap: 0.55rem 0.85rem;
   }
   .finding-item {
@@ -2418,23 +2411,21 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .gene-badge {
     background: var(--coverage-bg);
     color: var(--coverage-text);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
     padding: 0.1rem 0.35rem;
     border-radius: 3px;
   }
   .rsid {
-    font-size: 0.7rem;
-    opacity: 0.75;
+    color: var(--text-secondary);
+    font-size: var(--ds-fs-small);
     font-family: monospace;
   }
   .severity-badge {
-    font-size: 0.6rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
     padding: 0.08rem 0.3rem;
     border-radius: 3px;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
   }
   .severity-badge.high_risk {
     background: var(--status-danger-bg);
@@ -2454,9 +2445,8 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
   .finding-desc {
     margin: 0;
-    font-size: 0.72rem;
-    line-height: 1.3;
-    opacity: 0.9;
+    font-size: var(--ds-fs-small);
+    line-height: 1.35;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     line-clamp: 2;
@@ -2466,8 +2456,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .jump-btn {
     margin-top: 0.2rem;
     padding: 0;
-    font-size: 0.65rem;
-    opacity: 0.7;
+    font-size: var(--ds-fs-small);
     background: none;
     border: none;
     color: var(--status-info-text);
@@ -2476,7 +2465,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     align-items: center;
   }
   .jump-btn:hover {
-    opacity: 1;
     text-decoration: underline;
   }
 
@@ -2488,7 +2476,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     border-radius: 6px;
     background: var(--status-success-bg);
     color: var(--text-secondary);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 
@@ -2543,7 +2531,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     border-radius: 6px;
     background: var(--status-warning-bg);
     color: var(--text-secondary);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 
@@ -2571,7 +2559,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     align-items: center;
     color: var(--status-info-text);
     cursor: pointer;
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
   }
   .guidance-details > summary:hover,
@@ -2598,7 +2586,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     max-width: 100%;
     margin-top: 0.1rem;
     color: var(--text-secondary);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.35;
     overflow-wrap: anywhere;
     word-break: break-word;
@@ -2619,7 +2607,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     align-items: center;
     color: var(--text-secondary);
     cursor: pointer;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
   }
   .supplement-safety-details[open] > summary {
@@ -2631,13 +2619,13 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     border-left: 2px solid var(--status-warning-border);
     background: var(--status-warning-bg);
     border-radius: 4px;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
   }
 
   .guardrail-list {
     margin: 0.35rem 0 0;
     padding-left: 1.15rem;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
@@ -2645,7 +2633,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .activity-framework {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
     gap: 0.55rem;
     margin-bottom: 0.75rem;
   }
@@ -2661,22 +2649,20 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .activity-framework-item > span {
     color: var(--status-info-soft-text);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
   }
 
   .activity-framework-item p {
     margin: 0.25rem 0 0;
     color: var(--text-primary);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.35;
   }
 
   .activity-domain-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: 0.65rem;
   }
 
@@ -2695,28 +2681,29 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .activity-domain-heading {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 0.5rem;
+    gap: 0.25rem 0.5rem;
   }
 
   .activity-domain-heading strong {
     min-width: 0;
     color: var(--text-primary);
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-body);
     line-height: 1.25;
     overflow-wrap: anywhere;
   }
 
   .activity-domain-label {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
     color: var(--text-muted);
-    font-size: 0.6rem;
-    white-space: nowrap;
+    font-size: var(--ds-fs-small);
+    overflow-wrap: anywhere;
   }
   .medication-pathways {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: 0.6rem;
     margin-top: 0.65rem;
   }
@@ -2737,12 +2724,12 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .medication-pathway-heading strong {
     min-width: 0;
     color: var(--text-primary);
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-body);
     overflow-wrap: anywhere;
   }
   .medication-pathway-heading span {
     color: var(--report-marker-ref-text);
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.35;
     overflow-wrap: anywhere;
   }
@@ -2750,7 +2737,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .medication-empty {
     margin: 0.3rem 0 0;
     color: var(--text-secondary);
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
     overflow-wrap: anywhere;
   }
@@ -2765,7 +2752,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     padding-top: 0.45rem;
     border-top: 1px solid var(--border-color);
     color: var(--text-muted);
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
   }
 
   .medication-pathway-footer .btn {
@@ -2775,36 +2762,31 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .activity-context {
     display: block;
     margin-top: 0.15rem;
-    font-size: 0.68rem;
-    opacity: 0.72;
+    color: var(--text-secondary);
+    font-size: var(--ds-fs-small);
   }
   .activity-provenance {
     display: block;
     margin-top: 0.18rem;
     color: var(--status-info-soft-text);
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     letter-spacing: 0.02em;
   }
   .activity-columns {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0.75rem 1rem;
     margin-top: 0.45rem;
   }
   .activity-columns h4 {
     margin: 0;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     color: var(--status-info-soft-text);
   }
 
   .activity-column-build,
   .activity-column-watch {
     min-width: 0;
-  }
-
-  .activity-column-watch {
-    padding-left: 0.7rem;
-    border-left: 1px solid var(--border-color);
   }
 
   .activity-columns .activity-verify-heading {
@@ -2820,7 +2802,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .activity-stop-compact > span {
     color: var(--text-secondary);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
   .activity-stop-list {
@@ -2833,51 +2815,14 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   @media (max-width: 1100px) {
 
-    .clinical-guidance-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .action-row {
-      grid-template-columns: 1fr;
-    }
-    .findings-list {
-      grid-template-columns: 1fr;
-    }
-    .activity-columns,
-    .medication-pathways {
-      grid-template-columns: 1fr;
-    }
-
-    .activity-domain-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .activity-column-watch {
-      padding-left: 0;
-      border-left: 0;
-    }
-
     .activity-stop-compact {
       grid-template-columns: 1fr;
       gap: 0.25rem;
     }
-
-    .condition-evidence-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .hair-health-context-grid {
-      grid-template-columns: 1fr;
-    }
-
   }
 
   @media (max-width: 760px) {
     .nutrition-action-row {
-      grid-template-columns: 1fr;
-    }
-
-    .condition-evidence-grid {
       grid-template-columns: 1fr;
     }
 

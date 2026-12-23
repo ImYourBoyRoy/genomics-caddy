@@ -49,7 +49,7 @@ describe('the type scale the polish screens use', () => {
     expect(tokens).toContain('--ds-fs-title: 1.5rem;');
     expect(tokens).toContain('--ds-fs-heading: 1.25rem;');
     expect(tokens).toContain('--ds-fs-small: 0.875rem;');
-    expect(tokens).toContain('--ds-fs-label: 0.75rem;');
+    expect(tokens).not.toContain('--ds-fs-label');
   });
 
   const sheets: Record<string, string> = {
@@ -75,15 +75,10 @@ describe('the type scale the polish screens use', () => {
     expect(smallLiterals(css)).toEqual([]);
   });
 
-  it('uses the 12px label token only on uppercase labels and count pills', () => {
-    const allowed = new Set(['.tab-status-pill', '.tabs-advanced-caret', '.help-topic-number']);
+  it('has no 12px label token left and no all-capital label in these sheets', () => {
     for (const [name, css] of Object.entries(sheets)) {
-      for (const block of css.match(/[^{}]*\{[^{}]*\}/g) ?? []) {
-        if (!block.includes('var(--ds-fs-label)')) continue;
-        const selector = block.split('{')[0].trim().split('\n').pop() ?? '';
-        if (allowed.has(selector)) continue;
-        expect(block, `${name}: ${selector}`).toContain('text-transform: uppercase');
-      }
+      expect(css, name).not.toContain('--ds-fs-label');
+      expect(css, name).not.toContain('text-transform: uppercase');
     }
   });
 

@@ -127,8 +127,7 @@ SQLite sidecars, and curated marker-pack source data.
   automatic upkeep) and when a database failed or an update check did not finish, and folds it
   again when the app opened it and the reason is gone. Do not add a second "Check for updates"
   control or a separate "Updates & data" panel; source URLs, versions and sizes stay inside Details.
-  Sidebar type comes from `design-tokens.css` (nothing a person reads under 14px except short
-  uppercase labels); `sidebarSurfaces.styles.test.ts` pins the surfaces, the accordion and the type rules.
+  Sidebar type comes from `design-tokens.css` (nothing a person reads under 14px; group labels are sentence case, semibold); `sidebarSurfaces.styles.test.ts` pins the surfaces, the accordion and the type rules.
 - The plain description of each reference database (what it is, what it adds to the report, what is
   lost without it, who publishes it) and the one-sentence state explanations live only in
   `src/lib/components/sidebar/referenceDatabaseInfo.ts`. The Details rows show them behind a per-row
@@ -716,8 +715,7 @@ SQLite sidecars, and curated marker-pack source data.
   handoff, AI-ready JSON, AI review bundle and the technical files; the raw-genotype privacy line stays visible under the buttons, beside the
   technical files and inside the menu. The "Jump to" row is one text-only row (no database counts) that scrolls sideways with an edge fade and
   never wraps; `ReportChapterNav` still reads `.content-header`. `ReportSummary` takes `detailsOnly` inside the chapter (no story, no repeated
-  "more results" line); its honesty header shows only with `showTitle`. Sizes in these files come from the `--ds-*` type scale (nothing under 14px
-  except 12px uppercase labels).
+  "more results" line); its honesty header shows only with `showTitle`. Sizes in these files come from the `--ds-*` type scale (nothing under 14px).
 
 - One sticky strip on every tab (round 9 for the Report, round 10 for the rest; user 2026-12-21 and 2026-12-22: the stuck profile header,
   tab bar and "Jump to" row took about 200px at 900x1000, and Explore and Plan still stuck about 150px). On the Report tab only the
@@ -750,7 +748,7 @@ SQLite sidecars, and curated marker-pack source data.
 
 - Design standard for the quieter tabs (design round 4, user 2026-12-19: not a 10/10 for non-technical, non-medical readers). Plan,
   Profile (Context, Diary), More (Help, Legal, Connections, MCP) and the header use the shared tokens in `styles/design-tokens.css`:
-  display 32, title 24, heading 20, card title 17, lead 18, body 16, small 14, label 12 (uppercase labels, counts and pills only),
+  display 32, title 24, heading 20, card title 17, lead 18, body 16, small 14 (the smallest size; there is no label size and no all-capital label),
   spacing `--ds-s-*`, radius `--ds-r-*`. Nothing a reader has to read is under 14px (`styles/designPolish.styles.test.ts` fails on a
   literal size below `0.875rem` in those sheets). A tab opens with the shared page header (`styles/components/page-header.css`:
   `.pg-header` with `ds-eyebrow`, `ds-title`, `ds-lead`; `.pg-scope` sizes buttons, `.pg-card` and `.pg-helper` are the one card and
@@ -768,7 +766,7 @@ SQLite sidecars, and curated marker-pack source data.
 - One "working" pattern (round 9, user 2026-12-21: the scan animation looked like a glitch). Every scan, loading or progress bar is `components/common/loading/CalmProgress.svelte` (sheet `styles/components/calm-progress.css`): a 14px status
   line over a thin 4px track with a short solid bar that slides (unknown share) or fills (`percent`). No gradient, skew, glow, spinning border or shimmer; only `transform` animates; `prefers-reduced-motion` stops the bar and shows
   "Working…"; one visually hidden polite status is read out once, so do not wrap it in another `role="status"`/`aria-live`. A screen that draws its own track reuses the `calm-progress-slide` keyframes. `ActivityPulse` is retired.
-  `components/common/loading/CalmProgress.styles.test.ts` guards it, and `styles/polishRound9.styles.test.ts` extends the 14px, print (10pt notes, 11pt body) and no-emoji rules to `theme.css`, the loading and import sheets and `utils/`. Since round 10 it sweeps every stylesheet and every component (no allow-list): a literal size under 14px fails, and `--ds-fs-label` (12px) is only for uppercase labels, count pills and glyph marks; a new card or tile uses `--ds-fs-small` for notes and `--ds-fs-body` for titles, never `opacity` to fade text.
+  `components/common/loading/CalmProgress.styles.test.ts` guards it, and `styles/polishRound9.styles.test.ts` extends the 14px, print (10pt notes, 11pt body) and no-emoji rules to `theme.css`, the loading and import sheets and `utils/`. Since round 10 it sweeps every stylesheet and every component (no allow-list): a literal size under 14px fails. Round 11 removed the 12px `--ds-fs-label` and `--ds-tracking-label` tokens: eyebrows, chips, pills, group labels and count marks are sentence case, semibold, at `--ds-fs-small`, `text-transform: uppercase` is gone from every on-screen sheet (the same sweep fails on it, on `em`/percent sizes and on unknown size variables, with an empty allow-list), and print keeps its own point sizes; a new card or tile uses `--ds-fs-small` for notes and `--ds-fs-body` for titles, never `opacity` to fade text.
   Pack files still hold pictures in some labels (category list, Welcome prompts, specialty modes); the interface shows them as words (`plainCategoryLabel`, `splitLabel`), never edit the packs for that.
 
 - Keyboard, focus and contrast rules (round 10, static audit; `styles/a11yRound10.styles.test.ts` guards them). Text colour is never the brand fill: use `--accent-bright` (`--accent` is a fill and is 3.4:1 as text on dark). Never hard-code a pale text colour,

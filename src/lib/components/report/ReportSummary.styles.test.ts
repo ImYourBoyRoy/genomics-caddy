@@ -368,7 +368,7 @@ describe('report-summary.css', () => {
     }
   });
 
-  it('sets every reading size on the shared type scale: body 16, small 14, uppercase labels 12, nothing smaller', () => {
+  it('sets every reading size on the shared type scale: body 16, small 14, nothing smaller (labels are sentence case at 14)', () => {
     const printCss = read('../../styles/components/report-summary-print.css');
     for (const sheet of [mainCss, listsCss]) {
       expect(sheet).not.toMatch(/font-size:\s*0\.\d+rem/);
@@ -379,12 +379,15 @@ describe('report-summary.css', () => {
     expect(rule('.summary-concern-headline')).toContain('font-size: var(--ds-fs-card-title);');
     expect(rule('.summary-section-title')).toContain('font-size: var(--ds-fs-heading);');
     expect(rule('.summary-chip')).toContain('font-size: var(--ds-fs-small);');
-    // Only the short UPPERCASE labels use the 12px label size.
-    for (const selector of ['.summary-kind-chip', '.summary-general-tag']) {
+    // Chips and small labels are sentence case, semibold, at the small token (no 12px label size, no all capitals).
+    for (const selector of ['.summary-kind-chip', '.summary-general-tag', '.summary-todo-label,\n.summary-applies-label,\n.summary-detail-label']) {
       const label = rule(selector) || css.slice(css.indexOf(selector));
-      expect(label, selector).toContain('font-size: var(--ds-fs-label);');
-      expect(label.slice(0, label.indexOf('}')), selector).toContain('text-transform: uppercase;');
+      const block = label.slice(0, label.indexOf('}'));
+      expect(block, selector).toContain('font-size: var(--ds-fs-small);');
+      expect(block, selector).toContain('font-weight: var(--ds-fw-semibold);');
+      expect(block, selector).not.toContain('text-transform');
     }
+    expect(css).not.toContain('--ds-fs-label');
   });
 
   it('spaces cards on the shared rhythm: 24px card padding, 16px between cards, 24px between groups', () => {

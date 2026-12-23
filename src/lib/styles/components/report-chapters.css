@@ -34,10 +34,8 @@ min-width: 0 so nothing widens the page at 640px or 1865px.
 .report-chapter-nav-label {
   flex: 0 0 auto;
   color: var(--text-secondary);
-  font-size: var(--ds-fs-label);
+  font-size: var(--ds-fs-small);
   font-weight: var(--ds-fw-semibold);
-  letter-spacing: var(--ds-tracking-label);
-  text-transform: uppercase;
 }
 
 .report-chapter-nav-scroller {

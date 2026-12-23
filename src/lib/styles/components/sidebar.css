@@ -51,18 +51,14 @@
 .sidebar-profile-workspace .samples-card > h3 {
   margin: 0 0 var(--ds-s-1);
   color: var(--text-muted);
-  font-size: var(--ds-fs-label);
-  font-weight: var(--ds-fw-bold);
-  letter-spacing: var(--ds-tracking-label);
-  text-transform: uppercase;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
 }
 
 .sidebar-group-label {
   color: var(--text-muted);
-  font-size: var(--ds-fs-label);
-  font-weight: var(--ds-fw-bold);
-  letter-spacing: var(--ds-tracking-label);
-  text-transform: uppercase;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
 }
 
 .samples-card-hint,

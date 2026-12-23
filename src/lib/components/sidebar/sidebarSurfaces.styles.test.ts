@@ -139,12 +139,12 @@ describe('the Reference data card', () => {
 describe('sidebar type and spacing follow the design tokens', () => {
   const files = { sidebarCss, databasesCss, aboutCss, statusCss, stripCss };
 
-  it('uses no reading text under 14px (only the short uppercase labels use the 12px label size)', () => {
+  it('uses no reading text under 14px (there is no smaller size token any more)', () => {
     for (const [name, css] of Object.entries(files)) {
       for (const match of css.matchAll(/font-size:\s*([^;]+);/g)) {
         const value = match[1].trim();
         if (value.startsWith('var(')) {
-          expect(['var(--ds-fs-small)', 'var(--ds-fs-body)', 'var(--ds-fs-card-title)', 'var(--ds-fs-label)'], `${name}: ${value}`).toContain(value);
+          expect(['var(--ds-fs-small)', 'var(--ds-fs-body)', 'var(--ds-fs-card-title)'], `${name}: ${value}`).toContain(value);
           continue;
         }
         const rem = value.endsWith('rem') ? Number.parseFloat(value) : value.endsWith('px') ? Number.parseFloat(value) / 16 : Number.NaN;
@@ -153,12 +153,15 @@ describe('sidebar type and spacing follow the design tokens', () => {
     }
   });
 
-  it('keeps the 12px label size for uppercase labels only', () => {
+  it('writes group labels in sentence case at the small token (no 12px uppercase label)', () => {
     for (const [name, css] of Object.entries(files)) {
-      for (const block of css.split('\n}')) {
-        if (!block.includes('font-size: var(--ds-fs-label);')) continue;
-        expect(block, `${name}: ${block.slice(0, 60)}`).toContain('text-transform: uppercase;');
-      }
+      expect(css, name).not.toContain('--ds-fs-label');
+      expect(css, name).not.toContain('text-transform: uppercase');
+    }
+    for (const selector of ['.sidebar-group-label', '.sidebar-profile-workspace .samples-card > h3']) {
+      const start = sidebarCss.indexOf(`${selector} {`);
+      expect(start, selector).toBeGreaterThan(-1);
+      expect(sidebarCss.slice(start, sidebarCss.indexOf('}', start)), selector).toContain('font-size: var(--ds-fs-small);');
     }
   });
 

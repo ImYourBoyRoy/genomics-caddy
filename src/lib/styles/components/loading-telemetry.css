@@ -191,7 +191,7 @@
 
 .lt-value-dim {
   color: var(--text-secondary);
-  font-size: 0.82em;
+  font-size: var(--ds-fs-small);
   font-weight: 500;
 }
 

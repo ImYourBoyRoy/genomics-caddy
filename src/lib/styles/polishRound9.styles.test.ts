@@ -164,25 +164,73 @@ describe('round 10: the 14px floor holds in every sheet and component', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('uses the 12px label token only for uppercase labels, count pills and glyph marks', () => {
-    const okSelectors = new Set(['.tab-status-pill', '.tabs-advanced-caret', '.help-topic-number', '.summary-confidence-marks', '.evidence-legend-marks']);
-    const offenders: string[] = [];
-    for (const path of [...sheets, ...components]) {
-      for (const block of read(`../${path}`).match(/[^{}]*\{[^{}]*\}/g) ?? []) {
-        if (!block.includes('var(--ds-fs-label)')) continue;
-        const selector = (block.split('{')[0].trim().split('\n').pop() ?? '').split(',').pop()?.trim() ?? '';
-        if (okSelectors.has(selector) || block.includes('text-transform: uppercase')) continue;
-        offenders.push(`${path}: ${selector}`);
-      }
-    }
-    expect(offenders).toEqual([]);
-  });
-
   it('keeps the loading percentage unit and the word "working" at the small token', () => {
     const css = read('./components/loading-telemetry.css');
     const start = css.indexOf('.lt-progress-percent small {');
     expect(start).toBeGreaterThan(-1);
     expect(css.slice(start, css.indexOf('}', start))).toContain('font-size: var(--ds-fs-small);');
+  });
+});
+
+describe('round 11: no size under 14px, no tiny label, no all-capital label', () => {
+  // The allow-list is empty on purpose: never add an entry here, fix the file. Print-only point sizes live in print.css and
+  // ClinicianPrintSheet.svelte (guarded by the print test above); SequencingHelix and the other pictures draw no CSS text.
+  const allowed = new Set<string>();
+  const printOnly = (path: string) => path.endsWith('print.css') || path.endsWith('ClinicianPrintSheet.svelte');
+  const sources = [
+    ...files('styles/', ['.css']),
+    ...files('components/', ['.svelte']),
+    '../routes/+page.svelte',
+  ].filter((path) => !allowed.has(path) && !printOnly(path));
+  const READER_VAR = /^var\(--ds-fs-(small|body|card-title|lead|heading|title|display)\)$|^var\(--hdr-fs-tab\)$/;
+
+  /** Every font-size value that is not on the type scale, an inherited size, or a literal of at least 14px. */
+  function badSizes(text: string): string[] {
+    const bad: string[] = [];
+    for (const match of text.matchAll(/font-size:\s*([^;}\n]+)/g)) {
+      const value = match[1].replace(/\s*!important\s*$/, '').trim();
+      if (READER_VAR.test(value) || value === 'inherit' || value === '1em' || value === '100%') continue;
+      const literal = /^(\d*\.?\d+)(rem|px)$/.exec(value);
+      if (literal) {
+        if (Number(literal[1]) / (literal[2] === 'px' ? 16 : 1) >= 0.875) continue;
+      } else if (/^clamp\(\s*(\d*\.?\d+)rem\b/.test(value) && Number(/^clamp\(\s*(\d*\.?\d+)rem/.exec(value)?.[1]) >= 0.875) {
+        continue;
+      }
+      bad.push(value);
+    }
+    return bad;
+  }
+
+  it('finds what it is meant to sweep', () => {
+    expect(sources.length).toBeGreaterThan(150);
+    expect(sources).toContain('styles/components/sidebar.css');
+    expect(sources).toContain('../routes/+page.svelte');
+  });
+
+  it('has no font size under 14px (em, percent, calc and unknown variables included) anywhere on screen', () => {
+    const offenders = sources.filter((path) => badSizes(read(`../${path}`)).length > 0).map((path) => `${path}: ${badSizes(read(`../${path}`)).join(', ')}`);
+    expect(offenders).toEqual([]);
+  });
+
+  it('has no 12px label token and no all-capital label on screen', () => {
+    expect(read('./design-tokens.css')).not.toContain('--ds-fs-label');
+    expect(read('./design-tokens.css')).not.toContain('--ds-tracking-label');
+    const offenders = sources.filter((path) => /--ds-fs-label|text-transform:\s*uppercase/.test(read(`../${path}`)));
+    expect(offenders).toEqual([]);
+  });
+
+  it('keeps the eyebrow, the sidebar group label and the "Jump to" label sentence case, semibold, at 14px', () => {
+    const block = (css: string, selector: string) => css.slice(css.indexOf(`${selector} {`), css.indexOf('}', css.indexOf(`${selector} {`)));
+    for (const [css, selector] of [
+      [read('./design-tokens.css'), '.ds-eyebrow'],
+      [read('./components/sidebar.css'), '.sidebar-group-label'],
+      [read('./components/report-chapters.css'), '.report-chapter-nav-label'],
+      [read('./components/report-home.css'), '.report-start-label'],
+    ] as const) {
+      expect(css.indexOf(`${selector} {`), selector).toBeGreaterThan(-1);
+      expect(block(css, selector), selector).toContain('font-size: var(--ds-fs-small);');
+      expect(block(css, selector), selector).toMatch(/font-weight: var\(--ds-fw-(semibold|bold)\);/);
+    }
   });
 });
 

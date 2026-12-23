@@ -139,7 +139,7 @@ describe('DashboardSummaryPanel semantic styling', () => {
     expect(source).toContain('Watch for');
     expect(source).toContain('Verify when relevant');
     expect(source).toContain('Pause and get prompt care for');
-    expect(styleBlock).toContain('grid-template-columns: repeat(2, minmax(0, 1fr));');
+    expect(styleBlock.match(/\.activity-domain-grid \{[\s\S]*?\n  \}/)?.[0]).toContain('grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));');
     expect(source).toContain('{#each plan.activity.principles as principle (principle)}');
     expect(source).toContain("function activityItems(domain: ActivityDomain, kind: ActivityListKey): string[]");
     expect(source).toContain("const compactKey = kind === 'favor'");
@@ -240,8 +240,9 @@ describe('DashboardSummaryPanel semantic styling', () => {
   it('uses the wide desktop surface for clinical follow-up without forcing a single long stack', () => {
     expect(source).toContain('class="grid-layout clinical-guidance-grid"');
     expect(styleBlock).toContain('.clinical-guidance-grid {');
-    expect(styleBlock).toContain('grid-template-columns: minmax(20rem, 0.85fr) minmax(0, 1.15fr);');
-    expect(styleBlock).toContain('.clinical-guidance-grid {\n      grid-template-columns: 1fr;');
+    // The grid fits the room the page really has (the sidebar takes some of the window), so it needs no window breakpoint.
+    expect(styleBlock.match(/\.clinical-guidance-grid \{[\s\S]*?\n  \}/)?.[0]).toContain('grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));');
+    expect(styleBlock).not.toContain('.clinical-guidance-grid {\n      grid-template-columns: 1fr;');
   });
 
   it('progressively discloses lower-priority follow-ups and keeps the list visually quiet', () => {
@@ -293,7 +294,7 @@ describe('DashboardSummaryPanel semantic styling', () => {
     expect(cardBody).toContain('min-width: 0;');
     expect(dietaryProfile).toContain('overflow-wrap: anywhere;');
     expect(dietaryProfile).toContain('word-break: break-word;');
-    expect(styleBlock).toContain('grid-template-columns: repeat(2, minmax(0, 1fr));');
+    expect(styleBlock.match(/\.allergy-context-grid,\n  \.allergy-medication-grid \{[\s\S]*?\n  \}/)?.[0]).toContain('repeat(auto-fit, minmax(min(100%, 18rem), 1fr))');
     expect(styleBlock).toContain('word-break: break-word;');
     expect(insightTile).toContain('box-sizing: border-box;');
     expect(supplementReason).toContain('display: block;');
@@ -326,9 +327,8 @@ describe('DashboardSummaryPanel semantic styling', () => {
     expect(source).not.toContain('relative_signal_label');
     expect(source).not.toContain('data-signal={conditionTone(summary)}');
     expect(source).toContain('conditionDiagnosticCapabilityLabel');
-    expect(conditionGrid).toContain('grid-template-columns: repeat(3, minmax(0, 1fr));');
-    expect(source).toContain('.condition-evidence-grid {\n      grid-template-columns: repeat(2, minmax(0, 1fr));');
-    expect(source).toContain('.condition-evidence-grid {\n      grid-template-columns: 1fr;');
+    expect(conditionGrid).toContain('grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));');
+    expect(source).not.toContain('.condition-evidence-grid {\n      grid-template-columns:');
   });
 
   it('keeps database-linked conditions discoverable without adding a wall of cards or chips', () => {

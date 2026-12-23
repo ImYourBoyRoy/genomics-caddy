@@ -62,6 +62,8 @@ const SCREENS = [
   'components/report/ReferenceIndex.svelte',
   'components/report/VectorPromotedSection.svelte',
   'components/ai/settings/ConnectionModelSection.svelte',
+  'components/report/DashboardSummaryPanel.svelte',
+  'components/report/ReportView.svelte',
 ];
 
 describe('round 9: nothing a reader reads on screen is under 14px', () => {
@@ -138,3 +140,96 @@ describe('round 9: no emoji in what the person reads', () => {
     expect(read('../utils/catalogCategoryRouting.ts')).not.toContain('🔬');
   });
 });
+
+describe('round 10: the 14px floor holds in every sheet and component', () => {
+  // Print-only point sizes (ClinicianPrintSheet, print.css) are not matched by the rem/px rule and are guarded by the
+  // print test above. SequencingHelix and the other pictures draw no CSS text. Nothing needs an allow-list entry.
+  const allowed = new Set<string>();
+  const sheets = files('styles/', ['.css']).filter((path) => !path.endsWith('print.css'));
+  const components = files('components/', ['.svelte']);
+
+  it('finds the sheets and components it is meant to sweep', () => {
+    expect(sheets.length).toBeGreaterThan(40);
+    expect(components.length).toBeGreaterThan(100);
+    expect(components).toContain('components/report/DashboardSummaryPanel.svelte');
+  });
+
+  it('has no literal font size below 14px in any stylesheet', () => {
+    const offenders = sheets.filter((path) => !allowed.has(path) && smallLiterals(read(`../${path}`)).length > 0);
+    expect(offenders).toEqual([]);
+  });
+
+  it('has no literal font size below 14px in any component', () => {
+    const offenders = components.filter((path) => !allowed.has(path) && smallLiterals(read(`../${path}`)).length > 0);
+    expect(offenders).toEqual([]);
+  });
+
+  it('uses the 12px label token only for uppercase labels, count pills and glyph marks', () => {
+    const okSelectors = new Set(['.tab-status-pill', '.tabs-advanced-caret', '.help-topic-number', '.summary-confidence-marks', '.evidence-legend-marks']);
+    const offenders: string[] = [];
+    for (const path of [...sheets, ...components]) {
+      for (const block of read(`../${path}`).match(/[^{}]*\{[^{}]*\}/g) ?? []) {
+        if (!block.includes('var(--ds-fs-label)')) continue;
+        const selector = (block.split('{')[0].trim().split('\n').pop() ?? '').split(',').pop()?.trim() ?? '';
+        if (okSelectors.has(selector) || block.includes('text-transform: uppercase')) continue;
+        offenders.push(`${path}: ${selector}`);
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it('keeps the loading percentage unit and the word "working" at the small token', () => {
+    const css = read('./components/loading-telemetry.css');
+    const start = css.indexOf('.lt-progress-percent small {');
+    expect(start).toBeGreaterThan(-1);
+    expect(css.slice(start, css.indexOf('}', start))).toContain('font-size: var(--ds-fs-small);');
+  });
+});
+
+describe('round 10: Dashboard summary panel', () => {
+  const panel = read('../components/report/DashboardSummaryPanel.svelte');
+  const style = panel.slice(panel.indexOf('<style>'));
+  const theme = read('./theme.css');
+
+  it('takes every size from the type scale and never goes under the small token', () => {
+    const sizes = [...style.matchAll(/font-size:\s*([^;]+);/g)].map((match) => match[1].trim());
+    expect(sizes.length).toBeGreaterThan(60);
+    for (const size of sizes) expect(size).toMatch(/^var\(--ds-fs-(small|body|card-title|lead|heading)\)$/);
+  });
+
+  it('has no tiny all-capital label, no faded text and no decoration', () => {
+    expect(style).not.toContain('text-transform: uppercase');
+    expect(style).not.toMatch(/\bopacity:/);
+    expect(style).not.toMatch(/gradient|text-shadow|filter:/);
+    expect(style).not.toMatch(/#[0-9a-f]{3,8}\b|\brgba?\(|\bhsla?\(/i);
+  });
+
+  it('lets its grids fit the room the page has instead of a window breakpoint', () => {
+    for (const selector of ['.condition-evidence-grid', '.hair-health-context-grid', '.findings-list', '.activity-framework', '.activity-domain-grid', '.medication-pathways', '.activity-columns', '.clinical-guidance-grid', '.action-row']) {
+      const start = style.indexOf(`\n  ${selector} {`);
+      expect(start, selector).toBeGreaterThan(-1);
+      expect(style.slice(start, style.indexOf('}', start)), selector).toContain('repeat(auto-fit, minmax(min(100%,');
+    }
+    for (const selector of ['.condition-evidence-grid', '.activity-domain-grid']) {
+      const start = theme.indexOf(`\n.main-content .dashboard-v2 ${selector} {`);
+      expect(start, selector).toBeGreaterThan(-1);
+      expect(theme.slice(start, theme.indexOf('}', start)), selector).toContain('repeat(auto-fit, minmax(min(100%,');
+    }
+  });
+
+  it('wraps a title and its count pill instead of squeezing the title', () => {
+    for (const selector of ['.guidance-group-heading', '.condition-evidence-header', '.activity-domain-heading', '.insight-tile-heading']) {
+      const start = style.indexOf(`\n  ${selector} {`);
+      expect(start, selector).toBeGreaterThan(-1);
+      expect(style.slice(start, style.indexOf('}', start)), selector).toContain('flex-wrap: wrap;');
+    }
+  });
+
+  it('keeps card and tile titles one step above the 14px notes', () => {
+    for (const selector of ['.insight-tile-title', '.activity-domain-heading strong', '.medication-pathway-heading strong', '.card-header-title', '.condition-evidence-item h4']) {
+      const block = theme.slice(theme.indexOf(`\n.main-content .dashboard-v2 ${selector}`));
+      expect(block.slice(0, block.indexOf('}')), selector).toContain('font-size: var(--ds-fs-body);');
+    }
+  });
+});
+

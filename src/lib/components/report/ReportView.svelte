@@ -989,7 +989,7 @@
   .quick-search-label > span,
   .quick-filter-block > .filter-label {
     color: var(--text-secondary);
-    font-size: var(--ds-fs-label);
+    font-size: var(--ds-fs-small);
     font-weight: 650;
   }
 
@@ -1057,7 +1057,7 @@
     border-radius: 999px;
     background: var(--surface-subtle);
     color: var(--text-secondary);
-    font-size: var(--ds-fs-label);
+    font-size: var(--ds-fs-small);
     text-align: center;
   }
 
@@ -1131,7 +1131,7 @@
     border-radius: 0.55rem;
     background: var(--surface-subtle);
     color: var(--text-secondary);
-    font-size: var(--ds-fs-label);
+    font-size: var(--ds-fs-small);
   }
 
   .clinical-provenance summary {

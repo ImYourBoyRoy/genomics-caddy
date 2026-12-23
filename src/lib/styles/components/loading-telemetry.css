@@ -82,7 +82,7 @@
 .lt-progress-percent small {
   margin-left: 0.1em;
   color: var(--text-secondary);
-  font-size: 0.6em;
+  font-size: var(--ds-fs-small);
   font-weight: 600;
 }
 

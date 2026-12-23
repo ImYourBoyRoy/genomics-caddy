@@ -284,7 +284,7 @@ describe('light theme has no dark-only hard-coded text', () => {
           c = { r: Number(m[2]), g: Number(m[3]), b: Number(m[4]), a: Number(m[5]) };
         }
         // Full-screen scrims (backdrop of a dialog) are meant to be dark in both themes.
-        const isScrim = c.a < 1 && c.a >= 0.5 && /backdrop|scrim|veil/.test(css.slice(Math.max(0, m.index - 220), m.index));
+        const isScrim = c.a < 1 && c.a >= 0.5 && /backdrop|scrim|veil/.test(screen.slice(Math.max(0, m.index - 220), m.index));
         if (c.a >= 0.5 && luminance(c) < 0.12 && !isScrim) offenders.push(`${file}: ${m[0]}`);
       }
     }

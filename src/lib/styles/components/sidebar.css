@@ -219,7 +219,7 @@
 }
 
 .samples-card .sample-name:hover:not(:disabled) {
-  color: var(--accent);
+  color: var(--accent-bright);
 }
 
 .samples-card .sample-name:disabled {
@@ -397,7 +397,7 @@
 }
 
 .sidebar-add-profile-toggle:hover {
-  color: var(--accent);
+  color: var(--accent-bright);
 }
 
 .sidebar-add-profile-toggle:focus-visible {

@@ -25,7 +25,7 @@ Tokens only: colors come from theme.css semantic variables.
 .review-first-kicker {
   display: block;
   margin-bottom: 0.2rem;
-  color: var(--accent);
+  color: var(--accent-bright);
   font-size: var(--ds-fs-small);
   font-weight: 800;
 }

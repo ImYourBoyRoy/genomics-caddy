@@ -299,7 +299,7 @@
   border: 1px solid var(--border-color);
   border-radius: var(--ds-r-pill);
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-bright);
   font: inherit;
   font-size: var(--ds-fs-small);
   font-weight: var(--ds-fw-medium);

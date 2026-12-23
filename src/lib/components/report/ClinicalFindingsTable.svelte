@@ -226,7 +226,7 @@
   .clinical-shared-context summary {
     min-height: 2.5rem;
     padding: 0.65rem 0.8rem;
-    color: var(--accent);
+    color: var(--accent-bright);
     font-size: var(--ds-fs-small);
     font-weight: var(--ds-fw-semibold);
     cursor: pointer;
@@ -334,7 +334,7 @@
     border: 1px solid var(--border-color);
     border-radius: 0.35rem;
     background: transparent;
-    color: var(--accent);
+    color: var(--accent-bright);
     font: inherit;
     font-size: var(--ds-fs-small);
     cursor: pointer;
@@ -351,7 +351,7 @@
   }
 
   .clinical-details summary {
-    color: var(--accent);
+    color: var(--accent-bright);
     cursor: pointer;
     font-weight: var(--ds-fw-semibold);
     white-space: nowrap;

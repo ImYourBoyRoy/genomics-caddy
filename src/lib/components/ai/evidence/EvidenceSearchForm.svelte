@@ -64,7 +64,7 @@
 
 <style>
   .search-section-card {
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     padding: 16px;
     border-radius: 12px;
@@ -83,17 +83,18 @@
 
   .search-input {
     width: 100%;
-    background: rgba(10, 11, 20, 0.45);
+    background: var(--surface-control);
     border: 1px solid var(--border-color);
     padding: 12px 36px 12px 14px;
     border-radius: 8px;
     color: var(--text-primary);
     font-size: 0.9rem;
-    outline: none;
     transition: all 0.2s;
   }
 
   .search-input:focus {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
     border-color: var(--accent);
     box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.15);
   }
@@ -124,8 +125,8 @@
     gap: 6px;
     box-shadow: var(--btn-shadow);
     background: var(--accent);
-    color: var(--text-primary);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-on-accent);
+    border: 1px solid var(--border-color);
     cursor: pointer;
     transition: background-color 0.2s, transform 0.1s;
   }
@@ -157,7 +158,7 @@
   .search-status-bar {
     margin-top: 10px;
     padding-top: 10px;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid var(--border-color);
   }
 
   .status-indicator {

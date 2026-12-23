@@ -177,7 +177,8 @@
   padding: var(--ds-s-2) var(--ds-s-3);
   border: 1px solid var(--accent-bright);
   border-radius: var(--ds-r-sm);
-  outline: none;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
   background: var(--surface-control);
   color: var(--text-primary);
   font: inherit;
@@ -213,7 +214,7 @@
   transition: background-color var(--motion-fast) ease;
 }
 .history-sidebar .btn-session-action:hover { background: var(--surface-subtle); }
-.history-sidebar .delete-btn:hover { color: var(--danger); background: var(--status-danger-hover-bg); }
+.history-sidebar .delete-btn:hover { color: var(--status-danger-strong-text); background: var(--status-danger-hover-bg); }
 
 @media (prefers-reduced-motion: reduce) {
   .history-sidebar,

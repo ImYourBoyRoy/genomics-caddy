@@ -86,7 +86,7 @@
 
 <style>
   .mcp-tools-section {
-    background: rgba(255, 255, 255, 0.01);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 20px;
@@ -111,7 +111,7 @@
   .tools-count {
     font-size: var(--ds-fs-small);
     background: rgba(16, 185, 129, 0.1);
-    color: #34d399;
+    color: var(--report-tier-b-text);
     padding: 2px 8px;
     border-radius: 4px;
     border: 1px solid rgba(16, 185, 129, 0.2);
@@ -134,7 +134,7 @@
 
   .tool-item {
     border: 1px solid var(--border-color);
-    background: rgba(0, 0, 0, 0.15);
+    background: var(--surface-inset);
     border-radius: 6px;
     overflow: hidden;
     transition: all 0.2s;
@@ -170,13 +170,13 @@
   .tool-name {
     font-size: var(--ds-fs-small);
     font-weight: 600;
-    color: #ffffff;
+    color: var(--text-primary);
   }
 
   .tool-details {
     padding: 0 12px 12px 12px;
     border-top: 1px dashed var(--border-color);
-    background: rgba(0, 0, 0, 0.1);
+    background: var(--surface-inset);
     animation: fadeIn 0.2s ease-out;
   }
 
@@ -218,7 +218,7 @@
   }
 
   .params-table th {
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--surface-inset);
     color: var(--text-primary);
   }
 
@@ -226,18 +226,18 @@
     font-size: var(--ds-fs-small);
     padding: 1px 4px;
     border-radius: 3px;
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--surface-subtle);
     color: var(--text-secondary);
   }
 
   .req-badge.required {
     background: rgba(239, 68, 68, 0.1);
-    color: #fca5a5;
+    color: var(--status-danger-strong-text);
     border: 1px solid rgba(239, 68, 68, 0.2);
   }
 
   .text-secondary {
-    color: #a5b4fc;
+    color: var(--report-accent-muted);
   }
 
   .text-center {

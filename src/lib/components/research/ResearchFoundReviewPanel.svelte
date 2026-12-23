@@ -14,6 +14,7 @@
   } from "../../api/tauri";
   import { markerPacksStore } from "../../utils/markerPacksState.svelte";
   import CalmProgress from "../common/loading/CalmProgress.svelte";
+  import { activateOnKey } from "../../utils/keyboardActivation";
   import "#lib/styles/components/vector-workbench.css";
 
   interface Props {
@@ -279,10 +280,16 @@
             {#each filtered as m (String(m.rsid))}
               <tr
                 class:selected={String(m.rsid) === selectedRsid}
+                tabindex="0"
+                aria-current={String(m.rsid) === selectedRsid ? "true" : undefined}
                 onclick={() => {
                   selectedRsid = String(m.rsid);
                   onOpenRsid?.(String(m.rsid));
                 }}
+                onkeydown={activateOnKey(() => {
+                  selectedRsid = String(m.rsid);
+                  onOpenRsid?.(String(m.rsid));
+                })}
               >
                 <td class="font-mono">{String(m.rsid)}</td>
                 <td>{String(m.gene || "")}</td>

@@ -83,7 +83,7 @@
   .matrix-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .matrix-header h4 { margin: 0; }
   .hint, .muted { font-size: var(--ds-fs-small); opacity: 0.75; }
-  .error { color: #f08080; }
+  .error { color: var(--status-danger-strong-text); }
   .matrix-wrap {
     display: grid;
     grid-template-columns: auto 1fr;
@@ -96,7 +96,7 @@
   .plot {
     position: relative;
     height: 280px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     background: linear-gradient(135deg, rgba(40, 60, 100, 0.15), rgba(20, 30, 50, 0.2));
   }

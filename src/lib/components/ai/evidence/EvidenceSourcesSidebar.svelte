@@ -33,7 +33,7 @@
   }
 
   .sidebar-widget {
-    background: rgba(255, 255, 255, 0.015);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     padding: 16px;
     border-radius: 10px;
@@ -65,8 +65,8 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    background: rgba(10, 11, 20, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.03);
+    background: var(--surface-control);
+    border: 1px solid var(--border-color);
     padding: 8px 10px;
     border-radius: 6px;
     font-size: var(--ds-fs-small);

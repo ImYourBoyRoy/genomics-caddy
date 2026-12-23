@@ -33,7 +33,7 @@
 
 <style>
   .instructions-textarea {
-    background: rgba(0, 0, 0, 0.25);
+    background: var(--surface-inset);
     border: 1px solid var(--border-color);
     color: var(--accent-bright);
     padding: 8px;
@@ -46,7 +46,8 @@
   }
 
   .instructions-textarea:focus {
-    outline: none;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
     border-color: var(--accent);
   }
 

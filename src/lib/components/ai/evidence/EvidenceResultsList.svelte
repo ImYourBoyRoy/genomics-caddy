@@ -143,7 +143,7 @@
   }
 
   .result-card {
-    background: rgba(255, 255, 255, 0.015);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     padding: 18px;
     border-radius: 10px;
@@ -162,7 +162,7 @@
 
   .result-card:hover {
     border-color: rgba(20, 184, 166, 0.3);
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--surface-subtle);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
   }
 
@@ -211,20 +211,20 @@
 
   .match-badge.vector {
     background: rgba(16, 185, 129, 0.1);
-    color: #34d399;
+    color: var(--report-tier-b-text);
     border: 1px solid rgba(16, 185, 129, 0.2);
   }
 
   .match-badge.keyword {
     background: rgba(59, 130, 246, 0.1);
-    color: #60a5fa;
+    color: var(--report-tier-a-text);
     border: 1px solid rgba(59, 130, 246, 0.2);
   }
 
   .embedding-indicator {
     font-size: var(--ds-fs-small);
     color: var(--text-secondary);
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--surface-subtle);
     padding: 2px 6px;
     border-radius: 4px;
     opacity: 0.8;
@@ -242,7 +242,7 @@
     gap: 6px;
     font-size: var(--ds-fs-small);
     color: var(--text-secondary);
-    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    border-top: 1px solid var(--border-color);
     padding-top: 8px;
     margin-top: 4px;
   }
@@ -262,7 +262,7 @@
   .error-state-card {
     background: rgba(239, 68, 68, 0.04);
     border: 1px solid rgba(239, 68, 68, 0.2);
-    color: #fca5a5;
+    color: var(--status-danger-strong-text);
     padding: 20px;
     border-radius: 10px;
     text-align: left;
@@ -270,7 +270,7 @@
 
   .error-state-card h4 {
     margin: 0 0 8px 0;
-    color: #ef4444;
+    color: var(--danger);
   }
 
   .error-state-card p {
@@ -291,7 +291,7 @@
     align-items: center;
     text-align: center;
     padding: 50px 20px;
-    background: rgba(255, 255, 255, 0.015);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     border-radius: 12px;
   }
@@ -312,10 +312,10 @@
 
   .quick-searches-box {
     margin-top: 10px;
-    background: rgba(0, 0, 0, 0.1);
+    background: var(--surface-inset);
     padding: 14px 18px;
     border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
     width: 100%;
     max-width: 440px;
   }
@@ -338,7 +338,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     color: var(--text-primary);
     cursor: pointer;
@@ -347,7 +347,7 @@
   }
 
   .btn:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--surface-subtle);
   }
 
   .btn-sm {

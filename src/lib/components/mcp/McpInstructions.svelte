@@ -181,7 +181,7 @@
 
 <style>
   .mcp-instructions-section {
-    background: rgba(0, 0, 0, 0.15);
+    background: var(--surface-inset);
     border: 1px solid var(--border-color);
     border-radius: 8px;
     overflow: hidden;
@@ -189,7 +189,7 @@
 
   .tabs-header {
     display: flex;
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--surface-inset);
     border-bottom: 1px solid var(--border-color);
     overflow-x: auto;
   }
@@ -209,13 +209,13 @@
 
   .tab-item:hover {
     color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--surface-subtle);
   }
 
   .tab-item.active {
-    color: var(--accent);
+    color: var(--accent-bright);
     border-bottom-color: var(--accent);
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--surface-subtle);
   }
 
   .tab-body {
@@ -237,13 +237,13 @@
   }
 
   .path-badge {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--surface-subtle);
     padding: 6px 12px;
     border-radius: 4px;
     font-size: var(--ds-fs-small);
-    color: #e5e7eb;
+    color: var(--text-primary);
     margin-bottom: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
     display: inline-block;
   }
 
@@ -258,14 +258,14 @@
   .code-container pre {
     margin: 0;
     padding: 14px;
-    background: rgba(0, 0, 0, 0.35);
+    background: var(--surface-inset);
     overflow-x: auto;
   }
 
   .code-container code {
     font-family: monospace;
     font-size: var(--ds-fs-small);
-    color: #c7d2fe;
+    color: var(--text-secondary);
     display: block;
     line-height: 1.4;
   }
@@ -275,8 +275,8 @@
     top: 8px;
     right: 8px;
     background: rgba(20, 184, 166, 0.2);
-    border: 1px solid rgba(20, 184, 166, 0.4);
-    color: #ffffff;
+    border: 1px solid var(--accent-border);
+    color: var(--text-primary);
     padding: 4px 8px;
     border-radius: 4px;
     font-size: var(--ds-fs-small);
@@ -293,7 +293,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     padding: 4px 8px;
     border-radius: 4px;
@@ -343,7 +343,7 @@
   }
 
   .config-table th {
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--surface-inset);
     width: 100px;
     color: var(--text-primary);
   }
@@ -354,12 +354,12 @@
     padding: 10px 14px;
     border-radius: 6px;
     font-size: var(--ds-fs-small);
-    color: #e0e7ff;
+    color: var(--text-primary);
     line-height: 1.4;
   }
 
   .info-alert code {
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--surface-inset);
     padding: 1px 4px;
     border-radius: 3px;
     font-family: monospace;

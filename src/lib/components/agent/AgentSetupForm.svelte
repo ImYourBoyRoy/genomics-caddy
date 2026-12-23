@@ -237,7 +237,7 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
     font-weight: 500;
   }
   .input-row input, .input-row select {
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--surface-inset);
     border: 1px solid var(--border-color);
     color: var(--text-primary);
     padding: 10px 14px;
@@ -247,7 +247,8 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
     box-sizing: border-box;
   }
   .input-row input:focus, .input-row select:focus {
-    outline: none;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
     border-color: var(--accent);
   }
   .w-full { width: 100%; }
@@ -255,7 +256,7 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
 
   /* QC Metrics & Selected Sample Panel */
   .selected-sample-panel {
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 12px;
@@ -294,17 +295,17 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
   }
   .qc-badge.pass {
     background: rgba(16, 185, 129, 0.1);
-    color: #10b981;
+    color: var(--success);
     border: 1px solid rgba(16, 185, 129, 0.25);
   }
   .qc-badge.warning {
     background: rgba(245, 158, 11, 0.1);
-    color: #f59e0b;
+    color: var(--warning);
     border: 1px solid rgba(245, 158, 11, 0.25);
   }
   .qc-badge.fail {
     background: rgba(239, 68, 68, 0.1);
-    color: #ef4444;
+    color: var(--danger);
     border: 1px solid rgba(239, 68, 68, 0.25);
   }
   .qc-metrics-grid {
@@ -318,8 +319,8 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
     }
   }
   .metric-card {
-    background: rgba(0, 0, 0, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.03);
+    background: var(--surface-inset);
+    border: 1px solid var(--border-color);
     border-radius: 6px;
     padding: 6px;
     display: flex;
@@ -340,7 +341,7 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
   }
   .no-sample-warning {
     background: rgba(245, 158, 11, 0.06);
-    color: #f59e0b;
+    color: var(--warning);
     border: 1px solid rgba(245, 158, 11, 0.15);
     border-radius: 8px;
     padding: 10px;

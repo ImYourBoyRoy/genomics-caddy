@@ -279,7 +279,7 @@
 
   .import-workspace-kicker {
     margin: 0 0 0.35rem;
-    color: var(--accent);
+    color: var(--accent-bright);
     font-size: var(--ds-fs-small);
     font-weight: 800;
   }

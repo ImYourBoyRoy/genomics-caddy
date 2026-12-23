@@ -128,7 +128,7 @@
 }
 
 .refdb-toggle:hover {
-  color: var(--accent);
+  color: var(--accent-bright);
 }
 
 .refdb-toggle:focus-visible,

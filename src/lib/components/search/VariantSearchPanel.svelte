@@ -44,6 +44,21 @@
   }: Props = $props();
 
   let activeSubTab = $state<"genotypes" | "reference">("genotypes");
+
+  // Two tabs: arrow keys, Home and End move between them (roving tabindex, like the other tab lists).
+  function onSubTabKeydown(event: KeyboardEvent) {
+    const order = ["genotypes", "reference"] as const;
+    const index = order.indexOf(activeSubTab);
+    let next = index;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % order.length;
+    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index - 1 + order.length) % order.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = order.length - 1;
+    else return;
+    event.preventDefault();
+    activeSubTab = order[next];
+    (event.currentTarget as HTMLElement).parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
+  }
   let userSearched = $state(false);
   const chromosomes = Array(22)
     .fill(0)
@@ -110,8 +125,11 @@
       class="vb-subtab"
       class:active={activeSubTab === "genotypes"}
       aria-selected={activeSubTab === "genotypes"}
+      aria-controls="vb-panel-genotypes"
+      tabindex={activeSubTab === "genotypes" ? 0 : -1}
       id="vb-tab-genotypes"
       onclick={() => (activeSubTab = "genotypes")}
+      onkeydown={onSubTabKeydown}
     >
       Your genotypes
     </button>
@@ -121,15 +139,18 @@
       class="vb-subtab"
       class:active={activeSubTab === "reference"}
       aria-selected={activeSubTab === "reference"}
+      aria-controls="vb-panel-reference"
+      tabindex={activeSubTab === "reference" ? 0 : -1}
       id="vb-tab-reference"
       onclick={() => (activeSubTab = "reference")}
+      onkeydown={onSubTabKeydown}
     >
       Reference catalogs
     </button>
   </div>
 
   {#if activeSubTab === "genotypes"}
-    <div class="vb-panel" role="tabpanel" aria-labelledby="vb-tab-genotypes">
+    <div class="vb-panel" role="tabpanel" id="vb-panel-genotypes" aria-labelledby="vb-tab-genotypes">
       {#if !selectedSample}
         <div class="vb-empty" role="status">
           <strong>Import a genome first</strong>
@@ -278,7 +299,7 @@
       {/if}
     </div>
   {:else}
-    <div class="vb-panel" role="tabpanel" aria-labelledby="vb-tab-reference">
+    <div class="vb-panel" role="tabpanel" id="vb-panel-reference" aria-labelledby="vb-tab-reference">
       <LocalReferenceBrowser />
     </div>
   {/if}

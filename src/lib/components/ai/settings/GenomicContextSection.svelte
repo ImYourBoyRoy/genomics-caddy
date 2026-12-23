@@ -86,7 +86,7 @@
     max-height: 180px;
     overflow-y: auto;
     border: 1px solid var(--border-color);
-    background: rgba(0, 0, 0, 0.15);
+    background: var(--surface-inset);
     padding: 10px;
     border-radius: 6px;
   }

@@ -62,7 +62,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-bright);
   font: inherit;
   font-size: var(--ds-fs-small);
   font-weight: 700;

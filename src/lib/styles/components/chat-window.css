@@ -226,7 +226,7 @@
   gap: var(--ds-s-3);
   padding: var(--ds-s-3) var(--ds-s-4) var(--ds-s-3);
   border-radius: var(--ds-r-md);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--control-border);
   background: var(--surface-control);
   transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
 }
@@ -234,6 +234,8 @@
 .ai-chat-area .chat-form:focus-within {
   border-color: var(--accent-border);
   box-shadow: 0 0 0 3px var(--accent-soft);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .ai-chat-area .chat-form textarea {

@@ -1,6 +1,7 @@
 <!-- ./src/lib/components/ai/ChatModals.svelte -->
 <script lang="ts">
   import { dialogStore } from '../../utils/dialogState.svelte';
+  import { modalFocus } from '../../utils/modalFocus';
 
   interface Props {
     showPromptInspector: boolean;
@@ -30,10 +31,18 @@
 <!-- 1. System Prompt Inspector Modal -->
 {#if showPromptInspector}
   <div class="modal-backdrop" onclick={() => showPromptInspector = false} role="presentation">
-    <div class="modal-content" onclick={(e) => e.stopPropagation()} role="presentation">
+    <div
+      class="modal-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="prompt-inspector-title"
+      tabindex="-1"
+      {@attach modalFocus({ onEscape: () => (showPromptInspector = false) })}
+      onclick={(e) => e.stopPropagation()}
+    >
       <div class="modal-header">
-        <h3>System Prompt &amp; Context Inspector</h3>
-        <button class="modal-close" onclick={() => showPromptInspector = false}>&times;</button>
+        <h3 id="prompt-inspector-title">System Prompt &amp; Context Inspector</h3>
+        <button type="button" class="modal-close" aria-label="Close dialog" onclick={() => showPromptInspector = false}>&times;</button>
       </div>
       <div class="modal-body">
         <p class="modal-description">
@@ -43,12 +52,13 @@
       </div>
       <div class="modal-footer">
         <button 
+          type="button"
           class="btn btn-secondary" 
           onclick={() => triggerAlert("System prompt copied to clipboard!")}
         >
           Copy System Prompt
         </button>
-        <button class="btn btn-accent" onclick={() => showPromptInspector = false}>
+        <button type="button" class="btn btn-accent" onclick={() => showPromptInspector = false}>
           Close
         </button>
       </div>
@@ -59,10 +69,18 @@
 <!-- 2. Export Selector Modal -->
 {#if showExportModal}
   <div class="modal-backdrop dialog-backdrop" onclick={() => showExportModal = false} role="presentation">
-    <div class="modal-content dialog-content" onclick={(e) => e.stopPropagation()} role="presentation">
+    <div
+      class="modal-content dialog-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="export-format-title"
+      tabindex="-1"
+      {@attach modalFocus({ onEscape: () => (showExportModal = false) })}
+      onclick={(e) => e.stopPropagation()}
+    >
       <div class="modal-header">
-        <h3>Select Export Format</h3>
-        <button class="modal-close" onclick={() => showExportModal = false}>&times;</button>
+        <h3 id="export-format-title">Select Export Format</h3>
+        <button type="button" class="modal-close" aria-label="Close dialog" onclick={() => showExportModal = false}>&times;</button>
       </div>
       <div class="modal-body dialog-body" style="text-align: left; display: flex; flex-direction: column; gap: 12px;">
         <p style="margin: 0; font-size: 0.88rem;">Select how you want to export this AI Consultation:</p>
@@ -90,7 +108,7 @@
         </button>
       </div>
       <div class="modal-footer dialog-footer">
-        <button class="btn btn-secondary" onclick={() => showExportModal = false}>Cancel</button>
+        <button type="button" class="btn btn-secondary" onclick={() => showExportModal = false}>Cancel</button>
       </div>
     </div>
   </div>
@@ -116,7 +134,7 @@
   }
 
   .modal-content {
-    background: rgba(20, 22, 37, 0.95);
+    background: var(--surface-panel);
     border: 1px solid var(--border-color);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
     border-radius: 12px;
@@ -145,7 +163,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--surface-inset);
   }
 
   .modal-header h3 {
@@ -186,7 +204,7 @@
   }
 
   .code-block-inspect {
-    background: rgba(0, 0, 0, 0.5);
+    background: var(--surface-inset);
     border: 1px solid var(--border-color);
     padding: 14px;
     border-radius: 6px;
@@ -207,7 +225,7 @@
     display: flex;
     justify-content: flex-end;
     gap: 10px;
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--surface-inset);
   }
 
   /* Dialogue custom popup styles */
@@ -219,8 +237,8 @@
 
   .dialog-content {
     max-width: 440px;
-    background: rgba(15, 17, 28, 0.96);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--surface-panel);
+    border: 1px solid var(--border-color);
     box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
   }
 
@@ -235,14 +253,14 @@
   .dialog-footer {
     justify-content: center;
     gap: 12px;
-    background: rgba(0, 0, 0, 0.1);
+    background: var(--surface-inset);
   }
 
   /* Export Button Options */
   .btn-export-option {
     display: flex;
     gap: 14px;
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     padding: 12px 14px;
     border-radius: 8px;
@@ -266,7 +284,7 @@
 
   .export-option-details strong {
     font-size: var(--ds-fs-small);
-    color: #ffffff;
+    color: var(--text-primary);
   }
 
   .export-option-details span {

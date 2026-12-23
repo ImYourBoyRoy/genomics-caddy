@@ -42,7 +42,8 @@
 
 .input-row input:focus,
 .input-row select:focus {
-  outline: none;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
   border-color: var(--accent);
 }
 
@@ -72,7 +73,7 @@
 }
 
 .finding-shortcut-btn {
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface-subtle);
   border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 10px 12px;

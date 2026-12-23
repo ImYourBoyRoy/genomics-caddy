@@ -285,13 +285,13 @@
 
   .metric {
 
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-color);
 
     border-radius: 8px;
 
     padding: 10px;
 
-    background: rgba(0, 0, 0, 0.15);
+    background: var(--surface-inset);
 
   }
 
@@ -307,13 +307,13 @@
 
   .coverage-row { display: grid; grid-template-columns: 72px 1fr 48px; gap: 8px; align-items: center; font-size: var(--ds-fs-small); }
 
-  .cov-bar { height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; }
+  .cov-bar { height: 8px; background: var(--border-color); border-radius: 4px; overflow: hidden; }
 
   .cov-fill { height: 100%; background: rgba(100, 180, 255, 0.55); }
 
   .meta, .index-msg { font-size: var(--ds-fs-small); margin-top: 10px; opacity: 0.85; }
 
-  .error { color: #f08080; }
+  .error { color: var(--status-danger-strong-text); }
 
 </style>
 

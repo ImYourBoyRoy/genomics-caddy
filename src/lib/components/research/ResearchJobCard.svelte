@@ -45,8 +45,8 @@
   .research-job-card {
     display: inline-flex;
     align-items: center;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-color);
     border-radius: 20px;
     padding: 6px 14px;
     font-size: var(--ds-fs-small);
@@ -60,7 +60,7 @@
   }
 
   .research-job-card.clickable:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: var(--surface-subtle);
     border-color: var(--accent);
     box-shadow: 0 0 10px rgba(139, 92, 246, 0.15);
   }
@@ -84,7 +84,7 @@
   .progress-stats {
     font-family: monospace;
     font-size: var(--ds-fs-small);
-    color: var(--accent);
+    color: var(--accent-bright);
     font-weight: 600;
     background: rgba(139, 92, 246, 0.15);
     padding: 1px 6px;
@@ -93,11 +93,11 @@
   }
 
   .text-success {
-    color: #10b981 !important;
+    color: var(--success) !important;
   }
 
   .text-danger {
-    color: #ef4444 !important;
+    color: var(--danger) !important;
   }
 
   .font-semibold {

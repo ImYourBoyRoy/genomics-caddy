@@ -11,6 +11,7 @@
   } from "../../api/tauri";
   import type { QdrantHit } from "../../types/research";
   import CalmProgress from "../common/loading/CalmProgress.svelte";
+  import { activateOnKey } from "../../utils/keyboardActivation";
   import "#lib/styles/components/vector-workbench.css";
 
   interface Props {
@@ -227,7 +228,10 @@
             {#each points as hit (hit.rsid + String(hit.score))}
               <tr
                 class:selected={selected?.rsid === hit.rsid}
+                tabindex="0"
+                aria-current={selected?.rsid === hit.rsid ? "true" : undefined}
                 onclick={() => openHit(hit)}
+                onkeydown={activateOnKey(() => openHit(hit))}
               >
                 <td class="font-mono">{hit.rsid}</td>
                 <td>{hit.gene || "—"}</td>

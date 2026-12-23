@@ -66,7 +66,7 @@
     margin: 40px auto;
   }
   .runner-card {
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     border-radius: 12px;
     padding: 24px;
@@ -87,19 +87,19 @@
     margin-bottom: 24px;
   }
   .agent-terminal {
-    background: #08090d;
-    border: 1px solid rgba(6, 182, 212, 0.2);
+    background: var(--surface-inset);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   }
   .terminal-bar {
-    background: #11131c;
+    background: var(--surface-subtle);
     padding: 8px 12px;
     display: flex;
     align-items: center;
     gap: 6px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid var(--border-color);
   }
   .dot {
     width: 8px;
@@ -129,7 +129,7 @@
     line-height: 1.4;
   }
   .terminal-line.running {
-    color: #06b6d4;
+    color: var(--status-info-text);
     animation: pulse-line 1.5s infinite ease-in-out;
   }
   @keyframes pulse-line {
@@ -137,15 +137,15 @@
     50% { opacity: 1; }
   }
   .terminal-line.success { color: var(--text-primary); }
-  .terminal-line.error { color: var(--danger); }
+  .terminal-line.error { color: var(--status-danger-strong-text); }
   .timestamp {
-    color: rgba(255, 255, 255, 0.2);
+    color: var(--text-muted);
     margin-right: 6px;
   }
   .terminal-message {
     padding-left: 24px;
     font-size: var(--ds-fs-small);
-    color: #67e8f9;
+    color: var(--status-info-text);
     margin-top: 4px;
     opacity: 0.85;
   }
@@ -156,7 +156,7 @@
   .cursor-block {
     width: 6px;
     height: 12px;
-    background: #06b6d4;
+    background: var(--accent-bright);
     display: inline-block;
     animation: cursor-blink 1s infinite steps(2, start);
   }

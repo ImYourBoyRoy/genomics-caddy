@@ -228,7 +228,7 @@
   }
 
   .finding-link code {
-    color: var(--accent);
+    color: var(--accent-bright);
   }
 
   .gene {

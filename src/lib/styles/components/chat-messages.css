@@ -57,7 +57,7 @@
   transition: opacity var(--motion-fast) ease, background-color var(--motion-fast) ease;
 }
 .ai-chat-area .btn-message-action-icon:hover { opacity: 1; background: var(--surface-subtle); }
-.ai-chat-area .btn-message-action-icon.delete-msg-btn:hover { color: var(--danger); background: var(--status-danger-hover-bg); }
+.ai-chat-area .btn-message-action-icon.delete-msg-btn:hover { color: var(--status-danger-strong-text); background: var(--status-danger-hover-bg); }
 
 .ai-chat-area .btn-copy-msg {
   min-height: 36px;

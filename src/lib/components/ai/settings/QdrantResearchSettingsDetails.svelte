@@ -185,7 +185,7 @@
       <span class="section-label">NCBI API Credentials</span>
       <span class="help-text">
         Speeds up PubMed searches 3x. Get a key at the
-        <a href="https://www.ncbi.nlm.nih.gov/account/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">NCBI Account Portal</a>.
+        <a href="https://www.ncbi.nlm.nih.gov/account/" target="_blank" rel="noreferrer" style="color: var(--accent-bright); text-decoration: underline;">NCBI Account Portal</a>.
       </span>
       <div class="mt-1">
         <label class="help-text" for="ncbi-api-key">NCBI API Key</label>

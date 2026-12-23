@@ -148,7 +148,7 @@
     gap: 12px;
   }
   .stat-card {
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 12px;
@@ -170,7 +170,7 @@
     color: var(--text-primary);
   }
   .report-panel {
-    background: rgba(255, 255, 255, 0.015);
+    background: var(--surface-subtle);
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -196,7 +196,7 @@
     padding: 4px 8px;
     border-radius: 6px;
     line-height: 1.6;
-    color: #e5e7eb;
+    color: var(--text-primary);
   }
 
   /* QA Audit Box Styles */
@@ -227,12 +227,12 @@
   }
   .badge-success {
     background: rgba(16, 185, 129, 0.15);
-    color: #34d399;
+    color: var(--report-tier-b-text);
     border: 1px solid rgba(16, 185, 129, 0.3);
   }
   .badge-warning {
     background: rgba(239, 68, 68, 0.15);
-    color: #f87171;
+    color: var(--status-danger-strong-text);
     border: 1px solid rgba(239, 68, 68, 0.3);
   }
   .audit-checklist {
@@ -251,7 +251,7 @@
   }
   .audit-comments {
     padding: 8px 12px;
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--surface-inset);
     border-radius: 4px;
     font-size: var(--ds-fs-small);
     color: var(--text-secondary);

@@ -5,8 +5,8 @@ untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
 - Files: **1072**
-- Total size: **39.5 MB** (41,422,821 bytes)
-- Text lines (non-binary): **476,808**
+- Total size: **39.5 MB** (41,426,714 bytes)
+- Text lines (non-binary): **476,832**
 - Directories: **86**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 485.8 KB
+- [`(repository root)`](#repository-root) — 21 files, 487.7 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.9 KB
@@ -66,7 +66,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src-tauri/windows`](#src-tauri-windows) — 1 files, 2.0 KB
 - [`src/lib/api`](#src-lib-api) — 4 files, 51.5 KB
 - [`src/lib/components/agent`](#src-lib-components-agent) — 7 files, 64.8 KB
-- [`src/lib/components/ai`](#src-lib-components-ai) — 18 files, 127.2 KB
+- [`src/lib/components/ai`](#src-lib-components-ai) — 18 files, 127.1 KB
 - [`src/lib/components/ai/evidence`](#src-lib-components-ai-evidence) — 20 files, 103.2 KB
 - [`src/lib/components/ai/settings`](#src-lib-components-ai-settings) — 9 files, 66.4 KB
 - [`src/lib/components/common`](#src-lib-components-common) — 19 files, 115.1 KB
@@ -79,19 +79,19 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/components/layout`](#src-lib-components-layout) — 2 files, 10.2 KB
 - [`src/lib/components/legal`](#src-lib-components-legal) — 2 files, 5.3 KB
 - [`src/lib/components/mcp`](#src-lib-components-mcp) — 3 files, 26.5 KB
-- [`src/lib/components/report`](#src-lib-components-report) — 73 files, 657.4 KB
+- [`src/lib/components/report`](#src-lib-components-report) — 73 files, 657.6 KB
 - [`src/lib/components/research`](#src-lib-components-research) — 21 files, 187.2 KB
 - [`src/lib/components/samples`](#src-lib-components-samples) — 3 files, 14.5 KB
 - [`src/lib/components/search`](#src-lib-components-search) — 3 files, 26.8 KB
 - [`src/lib/components/settings`](#src-lib-components-settings) — 8 files, 66.2 KB
-- [`src/lib/components/sidebar`](#src-lib-components-sidebar) — 20 files, 253.2 KB
+- [`src/lib/components/sidebar`](#src-lib-components-sidebar) — 20 files, 253.4 KB
 - [`src/lib/constants`](#src-lib-constants) — 3 files, 2.6 KB
 - [`src/lib/dev`](#src-lib-dev) — 4 files, 39.1 KB
 - [`src/lib/marker-packs`](#src-lib-marker-packs) — 58 files, 5.8 MB
 - [`src/lib/research`](#src-lib-research) — 4 files, 13.8 KB
 - [`src/lib/stores`](#src-lib-stores) — 1 files, 6.4 KB
-- [`src/lib/styles`](#src-lib-styles) — 22 files, 273.4 KB
-- [`src/lib/styles/components`](#src-lib-styles-components) — 66 files, 388.0 KB
+- [`src/lib/styles`](#src-lib-styles) — 22 files, 275.5 KB
+- [`src/lib/styles/components`](#src-lib-styles-components) — 66 files, 387.5 KB
 - [`src/lib/types`](#src-lib-types) — 4 files, 58.6 KB
 - [`src/lib/utils`](#src-lib-utils) — 232 files, 2.3 MB
 - [`src/routes`](#src-routes) — 2 files, 56.2 KB
@@ -109,9 +109,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 108.1 KB | 1,166 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `AGENTS.md` | 108.3 KB | 1,164 | Repo-local agent rules: packs, privacy, and validation gates. |
 | `ARCHITECTURE.md` | 130.2 KB | 1,604 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 84.8 KB | 211 | Tracked file `CHANGELOG.md`. |
+| `CHANGELOG.md` | 86.4 KB | 213 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -809,7 +809,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | --- | ---: | ---: | --- |
 | `AccessibleActions.test.ts` | 1.1 KB | 34 | Tests for `AccessibleActions`. |
 | `AiAssistantPanel.svelte` | 24.6 KB | 593 | Svelte UI component `AiAssistantPanel`. |
-| `askAiLayout.styles.test.ts` | 9.9 KB | 207 | Ask AI design guard (design round, 2026-12-19): the tab fills the viewport, the composer is pinned and always visible, the history rail is collapsible, suggested questions are a…. |
+| `askAiLayout.styles.test.ts` | 9.8 KB | 204 | Ask AI design guard (design round, 2026-12-19): the tab fills the viewport, the composer is pinned and always visible, the history rail is collapsible, suggested questions are a…. |
 | `BiohackingProfileSection.svelte` | 2.6 KB | 55 | Svelte UI component `BiohackingProfileSection`. |
 | `ChatInput.svelte` | 3.8 KB | 113 | Svelte UI component `ChatInput`. |
 | `ChatMessages.svelte` | 6.7 KB | 177 | Svelte UI component `ChatMessages`. |
@@ -1005,7 +1005,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `ReportContextLine.svelte` | 3.4 KB | 78 | One slim, muted line that replaces the old row of overview tiles: how many report markers were checked (with an info tooltip) and the four finding counts as plain text links ("9…. |
 | `ReportEvidence.styles.test.ts` | 10.3 KB | 196 | Guards for the evidence pill that explains itself (ConfidencePill), where it is used, and the hero's two-column frame with its side column and secondary button…. |
 | `ReportExportActions.styles.test.ts` | 5.9 KB | 104 | CSS/layout tests for `ReportExportActions`. |
-| `ReportExportActions.svelte` | 10.1 KB | 316 | The report actions in the side column of the first-screen hero card (ReportHero): ONE primary "Save personal report" button and one quiet "Share or export" menu holding every…. |
+| `ReportExportActions.svelte` | 10.0 KB | 314 | The report actions in the side column of the first-screen hero card (ReportHero): ONE primary "Save personal report" button and one quiet "Share or export" menu holding every…. |
 | `ReportHeader.styles.test.ts` | 3.7 KB | 71 | CSS/layout tests for `ReportHeader`. |
 | `ReportHeader.svelte` | 5.5 KB | 169 | The title row of the Report tab: a small "Your results" eyebrow and a display title. |
 | `ReportHero.svelte` | 7.2 KB | 157 | The first card of the Report tab. |
@@ -1018,7 +1018,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `ReportNutrients.styles.test.ts` | 15.0 KB | 255 | Guards for the nutrient-first parts of the Report: the "Nutrients worth attention" card, the quick cards that now show the nutrient on every food and say why a food is on the…. |
 | `ReportPrint.styles.test.ts` | 5.5 KB | 99 | Guards for the native print of the Report's first screen (polish round, 2026-12-21): the "How to read this" panel prints with the result, every evidence note is open on paper (it…. |
 | `ReportQuickCards.svelte` | 6.6 KB | 139 | A row of three small cards under the nutrient card: "Foods that supply these" (everyday foods, each showing the nutrient it is for, such as "salmon (omega-3)"), "Go easy on" (a…. |
-| `ReportSummary.styles.test.ts` | 24.2 KB | 488 | CSS/layout tests for `ReportSummary`. |
+| `ReportSummary.styles.test.ts` | 24.5 KB | 491 | CSS/layout tests for `ReportSummary`. |
 | `ReportSummary.svelte` | 8.4 KB | 191 | "Your summary" in full: a plain story of what stands out, the ranked concerns as numbered cards (with one calm "review with your doctor" line), a short "Before you take a…. |
 | `ReportSummaryWiring.test.ts` | 7.8 KB | 148 | Tests for `ReportSummaryWiring`. |
 | `ReportView.controls.test.ts` | 9.0 KB | 150 | Tests for `ReportView.controls`. |
@@ -1120,7 +1120,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `referenceDataCard.ts` | 4.1 KB | 105 | The plain wording of the sidebar's one "Reference data" card: a one-line status ("All set", "4 of 9 databases ready", "Downloading…"), one calm sentence under it, and the single…. |
 | `Sidebar.svelte` | 93.4 KB | 2,206 | Svelte UI component `Sidebar`. |
 | `Sidebar.update-state.test.ts` | 8.1 KB | 116 | Tests for `Sidebar.update-state`. |
-| `sidebarSurfaces.styles.test.ts` | 10.7 KB | 209 | CSS/layout tests for `sidebarSurfaces`. |
+| `sidebarSurfaces.styles.test.ts` | 10.9 KB | 212 | CSS/layout tests for `sidebarSurfaces`. |
 
 ## `src/lib/constants`
 
@@ -1223,15 +1223,15 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | --- | ---: | ---: | --- |
 | `a11yRound10.styles.test.ts` | 24.6 KB | 506 | CSS/layout tests for `a11yRound10`. |
 | `bootstrap-animations.css` | 2.7 KB | 138 | Keyframes and motion tokens for the bootstrap splash screen. |
-| `design-tokens.css` | 4.0 KB | 162 | External stylesheet `design-tokens.css`. |
-| `designPolish.styles.test.ts` | 11.4 KB | 242 | Guard for the design pass on the quieter tabs (Plan, Profile, More), the header and the tab bar (design round 4, 2026-12-19). |
+| `design-tokens.css` | 3.9 KB | 158 | External stylesheet `design-tokens.css`. |
+| `designPolish.styles.test.ts` | 11.1 KB | 237 | Guard for the design pass on the quieter tabs (Plan, Profile, More), the header and the tab bar (design round 4, 2026-12-19). |
 | `layoutOverflow.styles.test.ts` | 5.0 KB | 104 | CSS/layout tests for `layoutOverflow`. |
 | `motion.css` | 5.7 KB | 195 | Shared motion system for the main workspace. |
 | `motion.styles.test.ts` | 1.9 KB | 50 | CSS/layout tests for `motion`. |
 | `page-frame.css` | 1.4 KB | 42 | External stylesheet `page-frame.css`. |
 | `pageFrame.styles.test.ts` | 8.8 KB | 184 | CSS/layout tests for `pageFrame`. |
 | `polishRound8.styles.test.ts` | 7.0 KB | 147 | Guard for the round 8 polish: the Settings dialog, the Plan rows, Ask AI, the Explore sub-tabs and the More sub-tabs keep every reader-facing size at 14px or more, show no tiny…. |
-| `polishRound9.styles.test.ts` | 11.0 KB | 235 | Guard for round 9 (legacy text sizes and emoji leftovers). |
+| `polishRound9.styles.test.ts` | 13.6 KB | 283 | Guard for round 9 (legacy text sizes and emoji leftovers). |
 | `print.css` | 6.3 KB | 269 | External stylesheet `print.css`. |
 | `printReport.styles.test.ts` | 1.8 KB | 40 | CSS/layout tests for `printReport`. |
 | `printSummary.styles.test.ts` | 7.4 KB | 134 | CSS/layout tests for `printSummary`. |
@@ -1289,16 +1289,16 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `reference-database-about.css` | 1.9 KB | 88 | the "About" disclosure inside one reference database row (sidebar Details). |
 | `reference-databases.css` | 9.4 KB | 446 | The sidebar's ONE "Reference data" card: a plain status line, one calm sentence, a single primary action and a "Details" accordion (closed by default) holding the per-database…. |
 | `reference-storage-panel.css` | 2.2 KB | 123 | Settings > Data & updates > Storage and removal. |
-| `report-chapters.css` | 8.5 KB | 336 | Report tab chapters (ReportChapter.svelte) and the sticky chapter navigation (ReportChapterNav.svelte). |
+| `report-chapters.css` | 8.4 KB | 334 | Report tab chapters (ReportChapter.svelte) and the sticky chapter navigation (ReportChapterNav.svelte). |
 | `report-detail.css` | 13.5 KB | 570 | External stylesheet `report-detail.css`. |
 | `report-evidence.css` | 3.2 KB | 89 | The evidence label that explains itself (ConfidencePill) and the one shared line above a list when every result rests on the same level ("All five rest on moderate evidence…. |
 | `report-hero-layout.css` | 4.4 KB | 148 | The frame of the first-screen hero card (ReportHero): the headline block with "Start here" and "At a glance" on the left, and a calm side column on the right on a wide card with…. |
-| `report-home.css` | 11.0 KB | 479 | The first screen of the Report tab: the title row (ReportHeader), the hero card with "Start here" and the "At a glance" list (ReportHero), the three quick cards…. |
+| `report-home.css` | 11.0 KB | 477 | The first screen of the Report tab: the title row (ReportHeader), the hero card with "Start here" and the "At a glance" list (ReportHero), the three quick cards…. |
 | `report-loading.css` | 2.2 KB | 110 | Trait-report preparation surface. |
 | `report-nutrients.css` | 7.7 KB | 340 | The nutrient-first parts of the Report: the "Nutrients worth attention" card on the first screen (NutrientAttentionCard), the extra lines on the quick cards ("Foods that supply…. |
-| `report-summary-lists.css` | 6.5 KB | 274 | The food rows of "Your summary" (SummaryFoodLists: tiers, chips, General nutrition label), the short "Before you take a medicine" block (SummaryMedicineNotes) and the goal…. |
+| `report-summary-lists.css` | 6.4 KB | 272 | The food rows of "Your summary" (SummaryFoodLists: tiers, chips, General nutrition label), the short "Before you take a medicine" block (SummaryMedicineNotes) and the goal…. |
 | `report-summary-print.css` | 3.1 KB | 93 | Native print (browser print dialog or preview) rules for "Your summary": ReportSummary, SummaryConcernCard, SummaryMedicineNotes and SummaryFoodLists. |
-| `report-summary.css` | 12.7 KB | 494 | Styling for "Your summary": ReportSummary (the section), SummaryConcernCard (numbered ranked cards) and SummaryFoodLists (scannable eat / go-easy-on rows). |
+| `report-summary.css` | 12.5 KB | 490 | Styling for "Your summary": ReportSummary (the section), SummaryConcernCard (numbered ranked cards) and SummaryFoodLists (scannable eat / go-easy-on rows). |
 | `research-connection-card.css` | 6.2 KB | 355 | External stylesheet `research-connection-card.css`. |
 | `research-job-controls.css` | 13.8 KB | 711 | External stylesheet `research-job-controls.css`. |
 | `research-live-log.css` | 2.1 KB | 112 | External stylesheet `research-live-log.css`. |
@@ -1308,7 +1308,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `sequencingHelix.styles.test.ts` | 1.3 KB | 33 | CSS/layout tests for `sequencingHelix`. |
 | `settings-dialog.css` | 4.4 KB | 209 | App settings modal (appearance, assembly, connections, library folder). |
 | `sidebar-progress.css` | 1.7 KB | 92 | Progress track/fill, indexing and import status lines shared by the profile import card and the reference-data panel. |
-| `sidebar.css` | 9.7 KB | 420 | Sidebar shell: the "Your DNA" profile list, the add-profile row and the footer (settings button + version). |
+| `sidebar.css` | 9.6 KB | 416 | Sidebar shell: the "Your DNA" profile list, the add-profile row and the footer (settings button + version). |
 | `tab-loading.css` | 1.6 KB | 86 | Loading and failed states for a lazily loaded tab (TabLoadingState.svelte). |
 | `theme-toggle.css` | 1.8 KB | 79 | Sidebar appearance switcher. |
 | `update-banner.css` | 1.4 KB | 70 | Update banner and app-shell stack layout using theme tokens. |
@@ -1566,7 +1566,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
 | `+layout.ts` | 295 B | 5 | SvelteKit route for the single-page desktop shell. |
-| `+page.svelte` | 55.9 KB | 1,490 | SvelteKit route for the single-page desktop shell. |
+| `+page.svelte` | 55.9 KB | 1,488 | SvelteKit route for the single-page desktop shell. |
 
 ## `src/routes/__helix-preview`
 

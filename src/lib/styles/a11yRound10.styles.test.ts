@@ -15,7 +15,7 @@ Round 10 accessibility guard (static; no browser needed). It pins four classes o
    pale colour on white.
 */
 
-const root = new URL('../../', import.meta.url);
+const root = new URL('../../../', import.meta.url); // repository root
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const theme = read('./theme.css');
 
@@ -332,15 +332,40 @@ describe('keyboard focus ring', () => {
 });
 
 // ---------------------------------------------------------------------------------------------------- keyboard markup
+
+/** Opening tags with these names, with attributes read through {expressions} (so `=>` inside a handler does not end the tag). */
+function openTags(text: string, names: string): Array<{ name: string; attrs: string }> {
+  const out: Array<{ name: string; attrs: string }> = [];
+  const start = new RegExp(`<(${names})(?=[\\s>/])`, 'g');
+  for (let m = start.exec(text); m; m = start.exec(text)) {
+    let depth = 0;
+    let quote = '';
+    let i = m.index + m[0].length;
+    for (; i < text.length; i += 1) {
+      const c = text[i];
+      if (quote) {
+        if (c === quote && depth === 0) quote = '';
+        continue;
+      }
+      if (depth === 0 && (c === '"' || c === "'")) quote = c;
+      else if (c === '{') depth += 1;
+      else if (c === '}') depth -= 1;
+      else if (c === '>' && depth === 0) break;
+    }
+    out.push({ name: m[1], attrs: text.slice(m.index + m[0].length, i) });
+  }
+  return out;
+}
+
 const svelteFiles = walk('src/', ['.svelte']).map((file) => ({ file, text: readFileSync(new URL(file, root), 'utf8') }));
 
 describe('custom controls are reachable from the keyboard', () => {
   it('every clickable table row can take focus and answers Enter and Space', () => {
     const offenders: string[] = [];
     for (const { file, text } of svelteFiles) {
-      for (const m of text.matchAll(/<tr\b([^>]*)>/g)) {
-        if (!/onclick=/.test(m[1])) continue;
-        if (!/tabindex="0"/.test(m[1]) || !/onkeydown=\{activateOnKey\(/.test(m[1])) offenders.push(`${file}: ${m[0].replace(/\s+/g, ' ')}`);
+      for (const tag of openTags(text, 'tr')) {
+        if (!/onclick=/.test(tag.attrs)) continue;
+        if (!/tabindex="0"/.test(tag.attrs) || !/onkeydown=\{activateOnKey\(/.test(tag.attrs)) offenders.push(`${file}: <tr ${tag.attrs.replace(/\s+/g, ' ').slice(0, 80)}`);
       }
     }
     expect(offenders).toEqual([]);
@@ -349,8 +374,8 @@ describe('custom controls are reachable from the keyboard', () => {
   it('every static element with a click handler is a presentation backdrop or has a key handler and tab stop', () => {
     const offenders: string[] = [];
     for (const { file, text } of svelteFiles) {
-      for (const m of text.matchAll(/<(div|span|li|p|section|article|td)\b([^>]*?)>/g)) {
-        const attrs = m[2];
+      for (const tag of openTags(text, 'div|span|li|p|section|article|td')) {
+        const attrs = tag.attrs;
         if (!/\bonclick=/.test(attrs)) continue;
         if (/role="presentation"/.test(attrs)) continue; // backdrop or event-bubbling wrapper
         if (/tabindex=/.test(attrs) && /onkey(down|up)=/.test(attrs)) continue;
@@ -359,7 +384,7 @@ describe('custom controls are reachable from the keyboard', () => {
         if (file.endsWith('common/Tooltip.svelte')) continue;
         // ResearchJobCard is not imported anywhere (dead code) and keeps its own svelte-ignore.
         if (file.endsWith('ResearchJobCard.svelte')) continue;
-        offenders.push(`${file}: <${m[1]} ${attrs.replace(/\s+/g, ' ').slice(0, 80)}`);
+        offenders.push(`${file}: <${tag.name} ${attrs.replace(/\s+/g, ' ').slice(0, 80)}`);
       }
     }
     expect(offenders).toEqual([]);
@@ -378,8 +403,8 @@ describe('custom controls are reachable from the keyboard', () => {
   it('icon-only close buttons carry an accessible name', () => {
     const offenders: string[] = [];
     for (const { file, text } of svelteFiles) {
-      for (const m of text.matchAll(/<button\b([^>]*)>\s*(?:&times;|&#215;|×|✕)\s*<\/button>/g)) {
-        if (!/aria-label=/.test(m[1])) offenders.push(`${file}: ${m[0].replace(/\s+/g, ' ')}`);
+      for (const m of text.matchAll(/<button\b((?:[^>{]|\{(?:[^{}]|\{[^{}]*\})*\})*)>\s*(?:&times;|&#215;|×|✕)\s*<\/button>/g)) {
+        if (!/aria-label=/.test(m[1])) offenders.push(`${file}: ${m[0].replace(/\s+/g, ' ').slice(0, 100)}`);
       }
     }
     expect(offenders).toEqual([]);
@@ -454,7 +479,8 @@ describe('print palette', () => {
   it('repeats every text token the light theme defines, so a page printed from dark is never a pale pastel on white', () => {
     const wanted = Object.keys(lightTokens).filter(
       (name) =>
-        (name.endsWith('-text') && !name.startsWith('--tooltip')) ||
+        // Tooltips are hidden on paper; --action-accent-text is white on the brand fill in every theme.
+        (name.endsWith('-text') && !name.startsWith('--tooltip') && !name.startsWith('--action-accent')) ||
         ['--danger', '--success', '--warning', '--text-on-accent', '--report-severity-glyph-text'].includes(name),
     );
     const missing = wanted.filter((name) => !(name in palette));
@@ -470,6 +496,7 @@ describe('print palette', () => {
     const white: Rgba = { r: 255, g: 255, b: 255, a: 1 };
     const failures: string[] = [];
     for (const [name, value] of Object.entries(palette)) {
+      if (name.includes('glyph')) continue; // white icon on a coloured fill, not text on paper
       if (!name.endsWith('-text') && !['--danger', '--success', '--warning', '--text-muted', '--text-secondary'].includes(name)) continue;
       const r = ratio(over(parse(value, palette), white), white);
       if (r < 4.5) failures.push(`${name}: ${r.toFixed(2)}`);

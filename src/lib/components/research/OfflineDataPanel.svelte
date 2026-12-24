@@ -821,7 +821,7 @@
     overflow-wrap: anywhere;
   }
   .asset-provenance a {
-    color: var(--accent-text, var(--status-info-text));
+    color: var(--status-info-text);
     text-decoration: underline;
     text-underline-offset: 0.12em;
   }
@@ -855,7 +855,7 @@
     line-height: 1.45;
   }
   .clinpgx-guidance a {
-    color: var(--accent-text, var(--status-info-text));
+    color: var(--status-info-text);
     text-decoration: underline;
     text-underline-offset: 0.12em;
   }

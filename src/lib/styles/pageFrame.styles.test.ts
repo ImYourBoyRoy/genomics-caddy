@@ -75,7 +75,8 @@ describe('panels do not set their own page-level max-width', () => {
 
 describe('compact profile header', () => {
   it('shows the name without a "Profile:" prefix and keeps an accessible name', () => {
-    expect(page).toContain('<h2 class="profile-name" aria-label="Profile {selectedSample.name}">');
+    // The header draws the friendly name ("Sam" for "Sam_AncestryDNA"); the stored name stays in the tooltip.
+    expect(page).toContain('<h2 class="profile-name" title={selectedSample.name} aria-label="Profile {headerProfileName}">{headerProfileName}</h2>');
     expect(page).not.toContain('Profile: {selectedSample.name}');
     expect(page).not.toContain('Sex: <strong>');
   });

@@ -323,6 +323,21 @@
   opacity: 0.48;
 }
 
+/* The trash can shows when a row is hovered, has focus or is the chosen profile, so the list reads as names, not as a column of
+ * delete buttons. It stays in the tab order, appears the moment it is focused, and is always shown on a touch screen. */
+.samples-card .sample-item:not(.active) .btn-delete { opacity: 0; }
+
+.samples-card .sample-item:hover .btn-delete,
+.samples-card .sample-item:focus-within .btn-delete,
+.samples-card .sample-item.active .btn-delete { opacity: 0.6; }
+
+.samples-card .sample-item .btn-delete:hover:not(:disabled),
+.samples-card .sample-item .btn-delete:focus-visible { opacity: 1; }
+
+@media (hover: none) {
+  .samples-card .sample-item .btn-delete { opacity: 0.6; }
+}
+
 .sidebar-footer-meta {
   display: flex;
   min-width: 0;

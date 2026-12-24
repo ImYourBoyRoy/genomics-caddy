@@ -73,6 +73,8 @@
     isGeneratingReport: boolean;
     reportProgress: ReportGenerationProgress | null;
     selectedSample: GenomeSample;
+    /** The name to draw for the profile ("Sam" for "Sam_AncestryDNA"). The stored name is used for files and when absent. */
+    displayName?: string;
     foundMarkersCount: number;
     totalMarkersChecked: number;
     reportError?: string;
@@ -95,6 +97,7 @@
     isGeneratingReport,
     reportProgress,
     selectedSample,
+    displayName = '',
     foundMarkersCount,
     totalMarkersChecked,
     reportError,
@@ -662,7 +665,7 @@
 
 {#if isGeneratingReport}
   {#key selectedSample.id}
-    <ReportLoadingState sampleName={selectedSample.name} progress={reportProgress} />
+    <ReportLoadingState sampleName={displayName || selectedSample.name} progress={reportProgress} />
   {/key}
 {:else if generatedReport}
   <!-- Title row: "Your results" and the display title. The report actions (one primary "Save personal report" button and a quiet

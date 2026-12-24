@@ -91,6 +91,7 @@
     type ProfileContext,
   } from "#lib/utils/profileContext.js";
   import { ancestryGroupFor } from "#lib/utils/ancestryGroup.js";
+  import { profileDisplayName } from "#lib/utils/profileNames.js";
   import {
     importPhaseForProgress,
     importStepForPhase,
@@ -444,6 +445,8 @@ function selectTab(tab: string) {
   );
   let headerProfileSex = $derived(formatProfileSexLabel(selectedSample?.genetic_sex, headerSexOverride));
   let headerProfileSexIsManual = $derived(headerSexOverride !== "");
+  // The name drawn in the header: the file-style stored name ("Sam_AncestryDNA") read as a person would say it ("Sam").
+  let headerProfileName = $derived(selectedSample ? profileDisplayName(selectedSample, samples) : "");
 
   $effect(() => {
     const next: Record<number, BiologicalSexOverride> = {};
@@ -1136,7 +1139,7 @@ function selectTab(tab: string) {
         >
           <div class="content-header-top">
             <div class="profile-summary">
-              <h2 class="profile-name" aria-label="Profile {selectedSample.name}">{selectedSample.name}</h2>
+              <h2 class="profile-name" title={selectedSample.name} aria-label="Profile {headerProfileName}">{headerProfileName}</h2>
               <div class="sex-summary">
                 <span class="sex-badge">{headerProfileSex}</span>
                 <span class="sex-summary-source">{headerProfileSexIsManual ? "set by you" : "from DNA"}</span>
@@ -1231,6 +1234,7 @@ function selectTab(tab: string) {
                 {isGeneratingReport}
                 {reportProgress}
                 {selectedSample}
+                displayName={headerProfileName}
                 {foundMarkersCount}
                 {totalMarkersChecked}
                 {reportError}

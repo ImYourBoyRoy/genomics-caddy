@@ -15,13 +15,16 @@ const context = read('./ReportContextLine.svelte');
 const panel = read('./DashboardSummaryPanel.svelte');
 const view = read('./ReportView.svelte');
 const css = read('../../styles/components/report-home.css');
+const quickCss = read('../../styles/components/report-quick-cards.css');
 const tokens = read('../../styles/design-tokens.css');
 const markupOf = (source: string) => source.slice(source.indexOf('</script>'));
 
 function rule(selector: string): string {
-  const start = css.indexOf(`\n${selector} {`);
+  // The quick-card rules live in their own sheet (report-quick-cards.css); everything else is in report-home.css.
+  const sheet = css.includes(`\n${selector} {`) ? css : quickCss;
+  const start = sheet.indexOf(`\n${selector} {`);
   if (start < 0) return '';
-  return css.slice(start, css.indexOf('\n}', start) + 2);
+  return sheet.slice(start, sheet.indexOf('\n}', start) + 2);
 }
 
 describe('first screen: order and wiring', () => {
@@ -114,22 +117,31 @@ describe('ReportHero', () => {
     expect(markup).toContain('Open the full report');
   });
 
-  it('puts the report actions and "How to read this" in a side column next to the headline block', () => {
+  it('lays the card out as one column: a top row with the actions, the headline beside "Start here", the list, then "How to read this"', () => {
     const markup = markupOf(hero);
     expect(hero).toContain('actions?: Snippet;');
     expect(markup).toContain('<div class="report-hero-layout">');
+    expect(markup).toContain('<div class="report-hero-top">');
     expect(markup).toContain('<div class="report-hero-actions no-print">');
     expect(markup).toContain('{@render actions()}');
     expect(markup).toContain('<div class="report-hero-main">');
+    expect(markup).toContain('<div class="report-hero-intro">');
     expect(markup).toContain('<section class="report-howto" aria-labelledby={howtoId}>');
     expect(markup).toContain('<h4 id={howtoId} class="report-howto-title">How to read this</h4>');
     expect(markup).toContain('{#each HOW_TO_READ as line (line.term)}');
-    // Reading order is the layout order on a narrow card: actions, the headline block, then "How to read this".
-    const order = ['report-hero-actions', 'report-hero-main', 'report-howto'].map((name) => markup.indexOf(`class="${name}`));
+    // Reading order is the layout order: the top row (eyebrow, actions), the headline block, the list, then "How to read this".
+    const order = ['report-hero-top', 'report-hero-actions', 'report-hero-main', 'report-glance"', 'report-howto'].map((name) => markup.indexOf(`class="${name}`));
     expect(order.every((index) => index > -1)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(panel).toContain('actions={heroActions}');
     expect(panel).toContain('heroActions?: Snippet;');
+  });
+
+  it('makes the whole result row the click area through its one Details button', () => {
+    expect(rule('.report-glance-row')).toContain('position: relative;');
+    expect(rule('.report-glance-side > .report-button::after')).toContain('inset: 0;');
+    expect(rule('.report-glance-tags')).toContain('z-index: 1;');
+    expect(css).toContain('.report-glance-row:hover,\n.report-glance-row:focus-within { background: var(--surface-subtle); }');
   });
 
   it('says so kindly when nothing was ranked, and keeps the other results reachable', () => {
@@ -246,8 +258,9 @@ describe('report-home.css', () => {
     expect(rule('.report-start')).toContain('border-left: 4px solid var(--accent-bright);');
     expect(rule('.report-start')).toContain('background: var(--accent-soft);');
     expect(css).toContain('.report-glance-row:first-child .report-glance-rank { color: var(--accent-bright); }');
-    // Start here callout (2), the first rank (1), and the quiet text links: Details and Read this as a paragraph (2).
-    expect(css.match(/var\(--accent-bright\)/g)).toHaveLength(5);
+    // Start here callout (2), the first rank (1), the quiet text links: Details and Read this as a paragraph (2), and the
+    // row's Details button taking the accent while its row is hovered or focused (2).
+    expect(css.match(/var\(--accent-bright\)/g)).toHaveLength(7);
     expect(css.match(/var\(--accent-soft\)/g)).toHaveLength(1);
   });
 

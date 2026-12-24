@@ -38,6 +38,11 @@ min-width: 0 so nothing widens the page at 640px or 1865px.
   font-weight: var(--ds-fw-semibold);
 }
 
+/* Below 1560px the "Jump to" word gives its room to the chapter links, so all of them fit beside Expand all. */
+@media (max-width: 1560px) {
+  .report-chapter-nav-label { display: none; }
+}
+
 .report-chapter-nav-scroller {
   --report-nav-fade-start: 0px;
   --report-nav-fade-end: 0px;
@@ -94,7 +99,7 @@ min-width: 0 so nothing widens the page at 640px or 1865px.
   display: inline-flex;
   align-items: center;
   min-height: var(--report-nav-height);
-  padding: 0 var(--ds-s-3);
+  padding: 0 var(--ds-s-2);
   border: 0;
   border-bottom: 2px solid transparent;
   border-radius: 0;
@@ -190,8 +195,9 @@ min-width: 0 so nothing widens the page at 640px or 1865px.
   border-color: var(--accent);
 }
 
+/* An open chapter keeps a neutral, slightly stronger edge (the violet status edge read as a stray colour beside the teal). */
 .report-chapter[data-open='true'] > .report-chapter-heading > .report-chapter-toggle {
-  border-color: var(--status-accent-soft-border, var(--border-color));
+  border-color: var(--border-strong);
 }
 
 .report-chapter-chevron {

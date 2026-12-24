@@ -13,9 +13,10 @@
   Notes: Presentation only. Foods are general nutrition, not a DNA result, and are labelled so. The first card never
   shows a food without the nutrient it supplies; its general fallback shows only the summary's general picks, so a
   food tied to a specific result is never called "not from your DNA". The medicine card never says a medicine is safe or
-  unsafe. Plain props, no store access. Styling lives in styles/components/report-home.css and report-nutrients.css.
+  unsafe. Plain props, no store access. Styling lives in styles/components/report-quick-cards.css, report-home.css (print) and report-nutrients.css.
   */
   import '#lib/styles/components/report-home.css';
+  import '#lib/styles/components/report-quick-cards.css';
   import '#lib/styles/components/report-nutrients.css';
   import { GENERAL_FOODS_LABEL } from '../../utils/nutrientInsightRules';
   import {

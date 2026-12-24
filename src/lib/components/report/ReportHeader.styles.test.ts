@@ -15,9 +15,14 @@ function rule(selector: string): string {
 }
 
 describe('ReportHeader title row', () => {
-  it('shows a small "Your results" eyebrow and a display title, and no floating action buttons', () => {
-    expect(markup).toContain('<p class="ds-eyebrow">Your results</p>');
+  it('keeps the page h2 in the outline but does not draw it, and has no floating action buttons', () => {
+    // The profile header names whose results these are and the hero card opens with the real headline, so the title is not
+    // drawn a second time (and there is no "Your results" eyebrow).
+    expect(markup).not.toContain('Your results');
     expect(markup).toContain('<h2 class="ds-display report-top-heading">{title}</h2>');
+    const hidden = rule('.report-top-title .report-top-heading');
+    expect(hidden).toContain('position: absolute;');
+    expect(hidden).toContain('clip-path: inset(50%);');
     expect(source).toContain('title = "Your DNA summary"');
     // The report actions moved into the side column of the hero card (ReportHero), so the title row has none of its own.
     expect(markup).not.toContain('actions');
@@ -57,7 +62,6 @@ describe('ReportHeader title row', () => {
     expect(source).not.toMatch(/margin-inline: auto;/);
     const top = rule('.report-top');
     expect(top).not.toMatch(/\n\s*(?:width|max-width):/);
-    expect(top).toContain('flex-wrap: wrap;');
     expect(top).toContain('min-width: 0;');
     expect(rule('.report-top-heading')).toContain('overflow-wrap: anywhere;');
     expect(styleBlock).toContain('overflow-wrap: anywhere;');

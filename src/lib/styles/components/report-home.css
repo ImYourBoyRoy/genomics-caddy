@@ -23,14 +23,12 @@ No hex or rgb here (the print block uses the named colours black and white).
 
 /* ---------- Title row ---------- */
 
+/* The page's own heading ("Your DNA summary") stays in the outline for screen readers, but it is not drawn: the profile header
+   above names whose results these are, and the hero card below opens with the real headline. Nothing is drawn twice. */
 .report-top {
   display: flex;
   min-width: 0;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--ds-s-4) var(--ds-s-5);
-  margin: 0 0 var(--ds-s-5);
+  margin: 0;
 }
 
 .report-top-title {
@@ -42,6 +40,17 @@ No hex or rgb here (the print block uses the named colours black and white).
 
 .report-top-heading {
   overflow-wrap: anywhere;
+}
+
+.report-top-title .report-top-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ---------- Hero card ---------- */
@@ -134,17 +143,28 @@ No hex or rgb here (the print block uses the named colours black and white).
 }
 
 .report-glance-row {
+  position: relative;
   display: grid;
   min-width: 0;
-  grid-template-columns: 3rem minmax(0, 1fr) 6rem;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--ds-s-4);
   min-height: 4.5rem;
-  padding: var(--ds-s-3) 0;
+  margin-inline: calc(-1 * var(--ds-s-3));
+  padding: var(--ds-s-3);
   border-top: 1px solid var(--border-color);
+  border-radius: var(--ds-r-sm);
 }
 
 .report-glance-row:first-child { border-top: 0; }
+
+/* The whole row opens the result: a tint on hover and while its button has focus; the button's own ::after (below) is the
+   click area, so there is still one tab stop and one name per row. */
+.report-glance-row:hover,
+.report-glance-row:focus-within { background: var(--surface-subtle); }
+
+.report-glance-row:hover .report-button,
+.report-glance-row:focus-within .report-button { border-color: var(--accent-bright); color: var(--accent-bright); }
 
 .report-glance-rank {
   color: var(--text-primary);
@@ -184,6 +204,8 @@ No hex or rgb here (the print block uses the named colours black and white).
 }
 
 .report-glance-tags {
+  position: relative; /* above the row's click area, so an evidence pill is still its own button */
+  z-index: 1;
   display: flex;
   min-width: 0;
   margin: 0;
@@ -200,6 +222,14 @@ No hex or rgb here (the print block uses the named colours black and white).
 }
 
 .report-glance-side > .report-button { flex: 1 1 auto; }
+
+/* The click area of the whole row: the button's pseudo-element stretches to the row (the nearest positioned ancestor). */
+.report-glance-side > .report-button::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--ds-r-sm);
+  content: '';
+}
 
 .report-glance-more {
   display: flex;
@@ -262,68 +292,6 @@ No hex or rgb here (the print block uses the named colours black and white).
   outline-offset: 2px;
 }
 
-/* ---------- Three quick cards ---------- */
-
-.report-quick-grid {
-  display: grid;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: var(--ds-s-4);
-  align-items: stretch;
-  list-style: none;
-}
-
-.report-quick-card {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--ds-s-3);
-  overflow-wrap: anywhere;
-}
-
-.report-quick-chips {
-  display: flex;
-  min-width: 0;
-  max-width: 100%;
-  margin: 0;
-  padding: 0;
-  flex-wrap: wrap;
-  gap: var(--ds-s-2);
-  list-style: none;
-}
-
-.report-quick-chip {
-  min-width: 0;
-  max-width: 100%;
-  padding: 2px var(--ds-s-3);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--ds-r-pill);
-  background: var(--surface-subtle);
-  color: var(--text-primary);
-  font-size: var(--ds-fs-small);
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.report-quick-count {
-  margin: 0;
-  color: var(--text-primary);
-  font-size: var(--ds-fs-lead);
-  font-weight: var(--ds-fw-semibold);
-}
-
-.report-quick-line {
-  max-width: var(--ds-measure);
-}
-
-.report-quick-card > .report-link-button {
-  margin-top: auto;
-  padding-left: 0;
-}
-
 /* ---------- Read this as a paragraph ---------- */
 
 .report-narrative { min-width: 0; }
@@ -370,7 +338,8 @@ No hex or rgb here (the print block uses the named colours black and white).
   min-width: 0;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--ds-s-1) var(--ds-s-5);
+  justify-content: space-between;
+  gap: var(--ds-s-2) var(--ds-s-5);
   color: var(--text-secondary);
   font-size: var(--ds-fs-small);
   line-height: 1.5;
@@ -406,31 +375,29 @@ No hex or rgb here (the print block uses the named colours black and white).
   margin: 0;
   padding: 0;
   flex-wrap: wrap;
-  gap: 0 var(--ds-s-4);
+  gap: var(--ds-s-2);
   list-style: none;
 }
 
-.report-context-counts > li + li {
-  padding-left: var(--ds-s-4);
-  border-left: 1px solid var(--border-color);
-}
-
+/* Each count is a quiet pill button; the chosen one is outlined harder and set in semibold (and says so with aria-pressed). */
 .report-context-link {
   min-height: 2rem;
-  padding: 0;
-  border: 0;
+  padding: 0 var(--ds-s-3);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-pill);
   background: transparent;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
   cursor: pointer;
 }
 
-.report-context-link:hover:not(:disabled),
-.report-context-link.report-context-active { color: var(--text-primary); }
-.report-context-link.report-context-active { font-weight: var(--ds-fw-semibold); }
-.report-context-link:disabled { cursor: default; text-decoration: none; }
+.report-context-link:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface-subtle); }
+.report-context-link.report-context-active {
+  border-color: var(--control-border);
+  background: var(--surface-subtle);
+  font-weight: var(--ds-fw-semibold);
+}
+.report-context-link:disabled { color: var(--text-secondary); cursor: default; }
 
 /* ---------- Small windows and motion ---------- */
 

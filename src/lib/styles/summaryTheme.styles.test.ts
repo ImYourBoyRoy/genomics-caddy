@@ -18,6 +18,7 @@ const SHEETS = [
   'recommendation-theme-guide.css',
   'report-chapters.css',
   'report-home.css',
+  'report-quick-cards.css',
   'report-nutrients.css',
   'report-evidence.css',
   'report-hero-layout.css',

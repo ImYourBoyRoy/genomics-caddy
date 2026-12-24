@@ -6,9 +6,10 @@
 
   /*
   Module Docstring:
-  Purpose: The title row of the Report tab: a small "Your results" eyebrow and a display title. The report actions (one primary
-  "Save personal report" button and a quiet "Share or export" menu) moved into the side column of the hero card
-  (ReportHero), so the title row no longer floats a pair of buttons on its own.
+  Purpose: The title row of the Report tab: the page's h2 ("Your DNA summary"). It stays in the heading outline for screen
+  readers and is not drawn (report-home.css): the profile header names whose results these are and the hero card opens
+  with the real headline, so nothing on screen is said twice. The report actions (one primary "Save personal report" button
+  and a quiet "Share or export" menu) sit in the top row of the hero card (ReportHero).
   Responsibilities:
   - Show the title row for every reading mode.
   - In the Clinical and Compare reading modes only, keep the data-quality card (usable calls out of marker checks, the
@@ -57,7 +58,6 @@
 
 <div class="report-top" data-presentation-mode={presentationMode}>
   <div class="report-top-title">
-    <p class="ds-eyebrow">Your results</p>
     <h2 class="ds-display report-top-heading">{title}</h2>
   </div>
 </div>

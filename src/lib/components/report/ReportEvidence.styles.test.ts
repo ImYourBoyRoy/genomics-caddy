@@ -122,23 +122,23 @@ describe('report-hero-layout.css', () => {
     expect(missing).toEqual([]);
   });
 
-  it('is one column on a narrow card (actions, headline block, then How to read this) and two from 56rem of card width', () => {
+  it('is one column: a top row, the headline block, the list and "How to read this"; wider cards put the callout and the three lines side by side', () => {
     const base = rule(layout, '.report-hero-layout');
-    expect(base).toContain('grid-template-columns: minmax(0, 1fr);');
-    expect(base.indexOf('"actions"')).toBeLessThan(base.indexOf('"main"'));
-    expect(base.indexOf('"main"')).toBeLessThan(base.indexOf('"howto"'));
-    expect(layout).toContain('@container hero (min-width: 56rem) {');
-    const wide = layout.slice(layout.indexOf('@container hero (min-width: 56rem) {'), layout.indexOf('/* ---------- The secondary button'));
-    expect(wide).toContain('grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem);');
-    expect(wide).toContain('"main actions"');
-    expect(wide).toContain('"main howto"');
-    // The menu opens inside the side column, not past the window.
-    expect(wide).toContain('.report-export-more-menu');
-    expect(wide).toContain('max-width: none;');
+    expect(base).toContain('flex-direction: column;');
+    expect(layout).not.toContain('grid-template-areas');
+    expect(rule(layout, '.report-hero-top')).toContain('justify-content: space-between;');
+    expect(layout).toContain('@container hero (min-width: 36rem) {');
+    expect(layout).toContain('@container hero (min-width: 48rem) {');
+    const wide = layout.slice(layout.indexOf('@container hero (min-width: 48rem) {'), layout.indexOf('/* ---------- The secondary button'));
+    expect(wide).toContain('.report-hero-intro { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }');
+    expect(wide).toContain('.report-howto-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }');
+    // The actions sit at the right edge and the menu opens leftwards, inside the card.
+    const top = layout.slice(layout.indexOf('@container hero (min-width: 36rem) {'), layout.indexOf('@container hero (min-width: 48rem) {'));
+    expect(top).toContain('.report-export-more-menu { right: 0; left: auto; }');
   });
 
   it('lets every flex or grid child shrink, and the side column never sets a page width', () => {
-    for (const selector of ['.report-hero-layout', '.report-hero-actions', '.report-hero-main', '.report-howto', '.report-howto-list']) {
+    for (const selector of ['.report-hero-layout', '.report-hero-top', '.report-hero-actions', '.report-hero-main', '.report-hero-intro', '.report-hero-words', '.report-howto', '.report-howto-list']) {
       expect(rule(layout, selector), selector).toContain('min-width: 0;');
     }
     expect(rule(layout, '.report-howto-item')).toContain('overflow-wrap: anywhere;');
@@ -161,11 +161,11 @@ describe('report-hero-layout.css', () => {
     expect(rule(layout, '.report-howto-item')).toContain('font-size: var(--ds-fs-small);');
   });
 
-  it('makes the secondary button a clear control: outline, 44px target, hover and a visible focus ring', () => {
+  it('makes the secondary button a clear control: a neutral outline at 3:1, 44px target, hover and a visible focus ring', () => {
     const button = rule(layout, '.report-button');
     expect(button).toContain('min-height: 2.75rem;');
     expect(button).toContain('min-width: 2.75rem;');
-    expect(button).toContain('border: 1px solid var(--accent);');
+    expect(button).toContain('border: 1px solid var(--control-border);');
     expect(button).toContain('font-size: var(--ds-fs-small);');
     expect(layout).toContain('.report-button:hover');
     expect(layout).toContain('.report-button:focus-visible');

@@ -72,16 +72,31 @@ No hex or rgb here (the print block uses the named colours black and white).
 }
 
 .report-nutrient-row {
+  position: relative;
   display: grid;
   min-width: 0;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--ds-s-2) var(--ds-s-4);
-  padding: var(--ds-s-3) 0;
+  margin-inline: calc(-1 * var(--ds-s-3));
+  padding: var(--ds-s-3);
   border-top: 1px solid var(--border-color);
+  border-radius: var(--ds-r-sm);
 }
 
 .report-nutrient-row:first-child { border-top: 0; }
+
+/* The whole row opens the nutrient's details, as on the result list: a tint on hover and while its button has focus, with the
+   button's ::after as the click area (one tab stop, one name). An evidence pill stays its own button, above that area. */
+.report-nutrient-row:hover,
+.report-nutrient-row:focus-within { background: var(--surface-subtle); }
+
+.report-nutrient-side > .report-button::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--ds-r-sm);
+  content: '';
+}
 
 .report-nutrient-main {
   display: flex;
@@ -109,6 +124,8 @@ No hex or rgb here (the print block uses the named colours black and white).
 }
 
 .report-nutrient-tags {
+  position: relative;
+  z-index: 1;
   display: flex;
   min-width: 0;
   margin: 0;

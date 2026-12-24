@@ -6,9 +6,10 @@
   possibilities and not diagnoses, a "Start here"
   callout with the first concern's next step, and an "At a glance" list of the ranked concerns that is readable in
   five seconds (rank, plain title, one short line, an evidence label that explains itself, a Details button to the full card).
-  On a wide card a calm side column sits beside the headline block with the report actions (Save personal report, Share or
-  export) and "How to read this" (what a result is, what evidence means, that it is not a diagnosis); on a narrow card
-  everything is one column. The layout follows the card's width (report-hero-layout.css).
+  The card is one column: a top row (the eyebrow, and the report actions, Save personal report and Share or export, on its right),
+  the headline beside the "Start here" callout on a wide card, the full-width list, and "How to read this" (what a result is,
+  what evidence means, that it is not a diagnosis) as a quiet three-part strip along the bottom. On a narrow card the parts stack.
+  The layout follows the card's width (report-hero-layout.css).
   Inputs: summary (ReportSummary), actions (Snippet, the report export actions), onJumpToTarget(domId) to open the full card,
   onOpenFullReport(chapterId).
   Outputs: One labelled card. With no ranked concerns it says so kindly and offers the full report.
@@ -67,30 +68,36 @@
 
 <section class="ds-card ds-card--hero report-hero-card" aria-labelledby={headlineId} data-state={count > 0 ? 'ranked' : 'empty'}>
   <div class="report-hero-layout">
-    {#if actions}
-      <div class="report-hero-actions no-print">
-        {@render actions()}
-      </div>
-    {/if}
+    <div class="report-hero-top">
+      <p class="ds-eyebrow">The short version</p>
+      {#if actions}
+        <div class="report-hero-actions no-print">
+          {@render actions()}
+        </div>
+      {/if}
+    </div>
 
     <div class="report-hero-main">
-      <p class="ds-eyebrow">The short version</p>
-      <h3 id={headlineId} class="ds-display report-hero-headline">{heroHeadline(count, moreCount)}</h3>
-      <p class="ds-lead report-hero-lead">{heroLead(count)}</p>
-
-      {#if start}
-        <div class="report-start" role="note" aria-labelledby={startId}>
-          <p id={startId} class="report-start-label">Start here</p>
-          <p class="report-start-todo">{start.todo}</p>
-          <p class="report-start-about">About: {start.headline}</p>
+      <div class="report-hero-intro">
+        <div class="report-hero-words">
+          <h3 id={headlineId} class="ds-display report-hero-headline">{heroHeadline(count, moreCount)}</h3>
+          <p class="ds-lead report-hero-lead">{heroLead(count)}</p>
         </div>
-      {:else if onOpenFullReport}
-        <p class="report-hero-more">
-          <button type="button" class="report-button" onclick={() => onOpenFullReport?.('review')}>
-            Open the full report
-          </button>
-        </p>
-      {/if}
+
+        {#if start}
+          <div class="report-start" role="note" aria-labelledby={startId}>
+            <p id={startId} class="report-start-label">Start here</p>
+            <p class="report-start-todo">{start.todo}</p>
+            <p class="report-start-about">About: {start.headline}</p>
+          </div>
+        {:else if onOpenFullReport}
+          <p class="report-hero-more">
+            <button type="button" class="report-button" onclick={() => onOpenFullReport?.('review')}>
+              Open the full report
+            </button>
+          </p>
+        {/if}
+      </div>
 
       {#if count > 0}
         <div class="report-glance">

@@ -3,6 +3,7 @@
   import type { GenomeSample } from '../../types/genomics';
   import { formatProfileSexLabel } from '../../utils/uiLabels';
   import type { BiologicalSexOverride } from '../../utils/profileContext';
+  import { profileDisplayNames } from '../../utils/profileNames';
 
   /*
   Module Docstring:
@@ -42,6 +43,10 @@
     onDeleteSample
   }: Props = $props();
 
+  // The names drawn in the list: the stored file-style name read as a person would say it. The stored name stays in the
+  // tooltip and in the accessible name of the delete button.
+  let shownNames = $derived(profileDisplayNames(samples));
+
   function profileSex(sample: GenomeSample): string {
     return formatProfileSexLabel(sample.genetic_sex, profileSexOverrides[sample.id]);
   }
@@ -54,7 +59,9 @@
 
 <div class="samples-card card">
   <h3>Your DNA</h3>
-  <p class="samples-card-hint">Choose a profile to see its results.</p>
+  {#if !selectedSample}
+    <p class="samples-card-hint">Choose a profile to see its results.</p>
+  {/if}
   {#if disabled}
     <p class="samples-actions-note" role="status">{disabledReason}</p>
   {:else if selectionDisabled}
@@ -85,7 +92,7 @@
               title={selectionDisabled ? selectionDisabledReason : s.name}
               onclick={() => onSelectSample(s)}
             >
-              <span class="sample-name-text">{s.name}</span>
+              <span class="sample-name-text">{shownNames.get(s.id) ?? s.name}</span>
             </button>
           </div>
           <button

@@ -641,7 +641,7 @@ SQLite sidecars, and curated marker-pack source data.
   movement, labs, databases, markers, reference. `DashboardSummaryPanel.svelte` renders the sticky
   `ReportChapterNav` and the `ReportChapter` regions; `ReportView.svelte` supplies the markers and reference chapter
   bodies as snippets and owns the open/closed state, saved per profile under `report-chapters-v1-<id>`.
-  Rules: Details for each result (the `summary` chapter, first, foldable) and Review first start open and Review first never collapses; a chapter body is hidden with `hidden`, never removed
+  Rules: Details for each result (the `summary` chapter, first, foldable) and Review first start open and Review first never collapses; a chapter body is built on first open (or before print) and then hidden with `hidden`, never removed
   (print CSS and `printReport` reveal it); any jump to a marker, section or anchor must open its chapter first
   (`openChapter` in `ReportView.svelte`); a new report block needs a chapter. The chapter bar is the one way to
   navigate between chapters: do not add a second jump list, a repeated chapter intro, or a summary block that
@@ -777,6 +777,7 @@ SQLite sidecars, and curated marker-pack source data.
   `-text` token the light theme defines, so a page printed from the dark theme never prints a pale colour on white.
 
 - Tab switching (round 12, user 2026-12-23): the Report stays mounted but `hidden` (`div.report-keepalive` in `routes/+page.svelte`) after it has been opened, because rebuilding its hundreds of controls took 5 to 13 seconds on every return. Every other tab still mounts only while active. `reportKept` resets when the report or profile changes while another tab is open, so a hidden report is never built in the background. Anything that queries the page for headings or controls must ignore `[hidden]` subtrees (the skip link does); never give `.report-keepalive` a `display` value, since that would override `hidden`.
+- First open of a full report (round 13, user 2026-12-24): opening a full report took about 4 seconds of blocked screen on a fast machine. Measured with timing marks in the real app: reading the report through Svelte's deep state proxy was about 40% of it, and building every closed chapter was most of the rest. Two rules follow. (1) `generatedReport` and `rawReport` in `routes/+page.svelte` are `$state.raw`: always replace the whole report object, never edit it in place (an in-place edit will not update the screen). (2) A collapsible chapter body (`ReportChapter.svelte`) is built the first time the chapter is open or the browser fires `beforeprint`, then kept and hidden; a chapter nobody opened costs nothing. This replaces the older "always rendered, hidden" rule. Anything that jumps into a chapter must open it first (`openChapter`), and anything that looks for content inside a chapter (the QA bridge's `clickSection` does this) must open it and wait a frame. Do not guess where time goes in the Report: add temporary timing marks, read them in the running app, then remove them.
 
 - Detail pages ("All markers by area", detail round 7, user 2026-12-20). A Simple marker card is three levels in order: what it is (title
   and chips), `What your DNA says`, `What to do` (the next step and `ConfirmWithList`, titled "Ways to check this"), then ONE

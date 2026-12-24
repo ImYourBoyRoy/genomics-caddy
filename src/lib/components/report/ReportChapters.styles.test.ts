@@ -21,9 +21,17 @@ describe('ReportChapter', () => {
     expect(chapter).toContain('onclick={() => onToggle(!open)}');
   });
 
-  it('keeps the body in the document and hides it, so print and anchors never lose content', () => {
+  it('builds a chapter body on first open, then keeps it in the document hidden, so print and anchors never lose content', () => {
     expect(chapter).toContain('<div class="report-chapter-body" id={bodyId} hidden={!open}>');
+    expect(chapter).toContain('{#if built}');
+    // Once built it is never torn down on close: `built` only ever goes true.
+    expect(chapter).toMatch(/\$effect\.pre\(\(\) => \{\s*if \(open\) built = true;\s*\}\);/);
+    expect(chapter).not.toMatch(/built = false/);
     expect(chapter).not.toMatch(/\{#if open\}/);
+  });
+
+  it('builds every chapter before the browser prints, so Ctrl+P and the menu print the whole report', () => {
+    expect(chapter).toContain('<svelte:window onbeforeprint={() => (built = true)} />');
   });
 
   it('shows the plain purpose sentence under the title even when collapsed', () => {

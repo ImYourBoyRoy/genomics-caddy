@@ -279,7 +279,7 @@ declare global {
       focusReport: () => QaFocusResult;
       probeTooltips: () => Promise<AgentUiTooltipProbeMetrics>;
       probeContrast: () => Promise<AgentUiContrastProbeMetrics>;
-      clickSection: (sectionName: string) => { ok: boolean; detail: string };
+      clickSection: (sectionName: string) => Promise<{ ok: boolean; detail: string }>;
       queryText: (text: string) => { ok: boolean; count: number; samples: string[] };
     };
   }
@@ -1030,13 +1030,23 @@ function pressAllowlistedKey(key: string): { ok: boolean; detail: string } {
   return pressQaKey(key, qaDomDeps);
 }
 
-function clickSectionByName(sectionName: string): { ok: boolean; detail: string } {
+async function clickSectionByName(sectionName: string): Promise<{ ok: boolean; detail: string }> {
   const needle = normalizeUiLabel(sectionName);
   if (!needle) return { ok: false, detail: 'empty section name' };
 
-  const button = Array.from(document.querySelectorAll<HTMLButtonElement>('.section-toggle')).find((candidate) =>
+  const findToggle = () => Array.from(document.querySelectorAll<HTMLButtonElement>('.section-toggle')).find((candidate) =>
     normalizeUiLabel(candidate.querySelector('.section-heading-label')?.textContent || '') === needle
   );
+  let button = findToggle();
+  if (!button) {
+    // A chapter nobody has opened is not built yet (ReportChapter), so open "All markers" first, as a reader would.
+    const chapterToggle = document.querySelector<HTMLButtonElement>('[data-report-chapter="markers"] .report-chapter-toggle');
+    if (chapterToggle && chapterToggle.getAttribute('aria-expanded') !== 'true') {
+      chapterToggle.click();
+      await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+      button = findToggle();
+    }
+  }
   if (!button) return { ok: false, detail: `section not found: ${sectionName}` };
   const wasExpanded = button.getAttribute('aria-expanded') === 'true';
   button.click();
@@ -1261,7 +1271,7 @@ export function installAgentUiBridge(controllers: AgentUiControllers): () => voi
                     ?? (args as { name?: string } | null)?.name
                     ?? (args as { arg?: string } | null)?.arg
                     ?? '');
-            result = api.clickSection(sectionName);
+            result = await api.clickSection(sectionName);
             break;
           }
           case 'queryText': {

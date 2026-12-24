@@ -371,8 +371,11 @@ function selectTab(tab: string) {
   }
 
 
-  let generatedReport = $state<GeneratedReport | null>(null);
-  let rawReport = $state<NormalizedReport | null>(null);
+  // Raw (not deeply proxied) on purpose: the report holds thousands of markers and every derived view reads them all.
+  // Reading through Svelte's state proxy made the first open of a report about 40% slower. Always replace the whole
+  // report object; never edit it in place (an in-place edit would not update the screen).
+  let generatedReport = $state.raw<GeneratedReport | null>(null);
+  let rawReport = $state.raw<NormalizedReport | null>(null);
   let isGeneratingReport = $state(false);
   let reportProgress = $state<ReportGenerationProgress | null>(null);
   let reportProgressSampleId = $state<number | null>(null);

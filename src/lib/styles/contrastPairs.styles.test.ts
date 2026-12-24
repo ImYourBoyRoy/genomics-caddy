@@ -247,7 +247,7 @@ describe('named contrast pairs (dark, light, system-light)', () => {
   it('the focus ring keeps a 2px gap on controls, and the few inset rings sit only on non-brand backgrounds', () => {
     // In light mode the ring and the brand fill are both teal (1:1), so a ring drawn on a brand-filled control would
     // vanish. The baseline ring has a 2px offset (a gap of page colour). Inset rings (negative offset) draw on the
-    // control's own background, which the ring-versus-tint pairs above prove at 3:1; none of these is brand-filled.
+    // control's own background, which the ring-versus-tint pairs above prove at 3:1; none of these is brand-filled (`.main-content` is the plain page background).
     // A new inset ring must be added here after checking its background.
     expect(read('./theme.css')).toMatch(/:focus-visible \{\s*outline: 2px solid var\(--focus-ring\);\s*outline-offset: 2px;/);
     const inset = new Set<string>();
@@ -258,6 +258,7 @@ describe('named contrast pairs (dark, light, system-light)', () => {
     }
     expect([...inset].sort()).toEqual([
       '.card-header:focus-visible',
+      '.main-content:focus-visible',
       '.report-chapter-chip:focus-visible',
       '.report-chapter-expand-all:focus-visible',
       '.report-chapter-toggle:focus-visible',

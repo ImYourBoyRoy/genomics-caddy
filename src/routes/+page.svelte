@@ -32,6 +32,7 @@
   import ProfileChooser from "#lib/components/samples/ProfileChooser.svelte";
   import { forgetRememberedProfileIf, rememberProfileId } from "#lib/utils/startupProfileChoice.js";
   import { trackStickyHeader } from "#lib/utils/stickyHeader.js";
+  import { skipToResults } from "#lib/utils/skipToResults.js";
   import { getOfflineStorageReport, summarizeStorage, type StorageSummary } from "#lib/api/offlineStorage.js";
   import CatalogStatusStrip from "#lib/components/common/CatalogStatusStrip.svelte";
   import TabLoadingState from "#lib/components/common/TabLoadingState.svelte";
@@ -982,9 +983,10 @@ function selectTab(tab: string) {
   class="skip-link no-print"
   href="#main-content"
   onclick={(event) => {
-    // A plain hash link would change the route; move focus to the main area instead.
+    // A plain hash link would change the route; move focus to the first heading of the open tab instead
+    // (or to the main area while the tab has none). The next Tab then reaches the first control after it.
     event.preventDefault();
-    document.getElementById("main-content")?.focus();
+    skipToResults();
   }}>Skip to your results</a
 >
 

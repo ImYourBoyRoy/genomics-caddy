@@ -4,9 +4,9 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **1072**
-- Total size: **39.5 MB** (41,426,714 bytes)
-- Text lines (non-binary): **476,832**
+- Files: **1076**
+- Total size: **39.5 MB** (41,439,219 bytes)
+- Text lines (non-binary): **477,082**
 - Directories: **86**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 487.7 KB
+- [`(repository root)`](#repository-root) — 21 files, 489.5 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.9 KB
@@ -90,11 +90,11 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/marker-packs`](#src-lib-marker-packs) — 58 files, 5.8 MB
 - [`src/lib/research`](#src-lib-research) — 4 files, 13.8 KB
 - [`src/lib/stores`](#src-lib-stores) — 1 files, 6.4 KB
-- [`src/lib/styles`](#src-lib-styles) — 22 files, 275.5 KB
+- [`src/lib/styles`](#src-lib-styles) — 24 files, 281.7 KB
 - [`src/lib/styles/components`](#src-lib-styles-components) — 66 files, 387.5 KB
 - [`src/lib/types`](#src-lib-types) — 4 files, 58.6 KB
-- [`src/lib/utils`](#src-lib-utils) — 232 files, 2.3 MB
-- [`src/routes`](#src-routes) — 2 files, 56.2 KB
+- [`src/lib/utils`](#src-lib-utils) — 234 files, 2.3 MB
+- [`src/routes`](#src-routes) — 2 files, 56.6 KB
 - [`src/routes/__helix-preview`](#src-routes-__helix-preview) — 1 files, 6.4 KB
 - [`src/routes/__loading-lab`](#src-routes-__loading-lab) — 2 files, 3.1 KB
 - [`src/routes/__summary-preview`](#src-routes-__summary-preview) — 1 files, 6.1 KB
@@ -109,9 +109,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 108.3 KB | 1,164 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 130.2 KB | 1,604 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 86.4 KB | 213 | Tracked file `CHANGELOG.md`. |
+| `AGENTS.md` | 108.8 KB | 1,164 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `ARCHITECTURE.md` | 130.5 KB | 1,608 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `CHANGELOG.md` | 87.4 KB | 219 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -837,7 +837,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `EvidenceQualityDashboard.svelte` | 9.1 KB | 320 | Svelte UI component `EvidenceQualityDashboard`. |
 | `EvidenceResultsList.svelte` | 9.6 KB | 359 | Svelte UI component `EvidenceResultsList`. |
 | `EvidenceResultsList.tooltip.test.ts` | 809 B | 16 | Tests for `EvidenceResultsList.tooltip`. |
-| `EvidenceSearchForm.svelte` | 4.8 KB | 207 | Svelte UI component `EvidenceSearchForm`. |
+| `EvidenceSearchForm.svelte` | 4.7 KB | 206 | Svelte UI component `EvidenceSearchForm`. |
 | `EvidenceSearchToolbar.svelte` | 8.4 KB | 239 | Svelte UI component `EvidenceSearchToolbar`. |
 | `EvidenceSearchToolbar.tooltip.test.ts` | 687 B | 13 | Tests for `EvidenceSearchToolbar.tooltip`. |
 | `EvidenceSourcesSidebar.svelte` | 2.0 KB | 96 | Svelte UI component `EvidenceSourcesSidebar`. |
@@ -998,7 +998,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `RecommendationThemeCard.svelte` | 9.3 KB | 245 | One grouped recommendation (a RecommendationTheme) as a single calm card: a polarity chip (Lean toward / Limit / Keep an eye on), a bold action-first headline, one plain…. |
 | `RecommendationThemeGroupList.svelte` | 7.8 KB | 169 | Render grouped recommendation themes for one area (food, supplements or activity) as labelled groups of RecommendationThemeCard in a two-column responsive grid. |
 | `RecommendationThemeGuide.styles.test.ts` | 10.4 KB | 200 | CSS/layout tests for `RecommendationThemeGuide`. |
-| `ReferenceIndex.svelte` | 5.8 KB | 208 | Svelte UI component `ReferenceIndex`. |
+| `ReferenceIndex.svelte` | 5.7 KB | 208 | Svelte UI component `ReferenceIndex`. |
 | `ReportChapter.svelte` | 2.6 KB | 79 | One chapter of the Report tab. |
 | `ReportChapterNav.svelte` | 7.2 KB | 175 | The sticky "Jump to" row of the Report tab: one short line of text-only links, one per chapter, that scrolls sideways with a soft fade at an edge when more is hidden. |
 | `ReportChapters.styles.test.ts` | 8.2 KB | 158 | CSS/layout tests for `ReportChapters`. |
@@ -1223,12 +1223,12 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | --- | ---: | ---: | --- |
 | `a11yRound10.styles.test.ts` | 24.6 KB | 506 | CSS/layout tests for `a11yRound10`. |
 | `bootstrap-animations.css` | 2.7 KB | 138 | Keyframes and motion tokens for the bootstrap splash screen. |
-| `design-tokens.css` | 3.9 KB | 158 | External stylesheet `design-tokens.css`. |
+| `design-tokens.css` | 4.3 KB | 162 | External stylesheet `design-tokens.css`. |
 | `designPolish.styles.test.ts` | 11.1 KB | 237 | Guard for the design pass on the quieter tabs (Plan, Profile, More), the header and the tab bar (design round 4, 2026-12-19). |
 | `layoutOverflow.styles.test.ts` | 5.0 KB | 104 | CSS/layout tests for `layoutOverflow`. |
 | `motion.css` | 5.7 KB | 195 | Shared motion system for the main workspace. |
 | `motion.styles.test.ts` | 1.9 KB | 50 | CSS/layout tests for `motion`. |
-| `page-frame.css` | 1.4 KB | 42 | External stylesheet `page-frame.css`. |
+| `page-frame.css` | 2.9 KB | 82 | External stylesheet `page-frame.css`. |
 | `pageFrame.styles.test.ts` | 8.8 KB | 184 | CSS/layout tests for `pageFrame`. |
 | `polishRound8.styles.test.ts` | 7.0 KB | 147 | Guard for the round 8 polish: the Settings dialog, the Plan rows, Ask AI, the Explore sub-tabs and the More sub-tabs keep every reader-facing size at 14px or more, show no tiny…. |
 | `polishRound9.styles.test.ts` | 13.6 KB | 283 | Guard for round 9 (legacy text sizes and emoji leftovers). |
@@ -1239,10 +1239,12 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `reportLayout.styles.test.ts` | 5.7 KB | 119 | CSS/layout tests for `reportLayout`. |
 | `reportSeverityTheme.test.ts` | 3.6 KB | 82 | Tests for `reportSeverityTheme`. |
 | `sidebarTheme.test.ts` | 9.3 KB | 185 | Tests for `sidebarTheme`. |
+| `skipLink.styles.test.ts` | 3.0 KB | 59 | CSS/layout tests for `skipLink`. |
 | `stickyStack.styles.test.ts` | 10.0 KB | 175 | Guard for the lighter sticky stack (round 9, user 2026-12-21: at 900x1000 the profile header, the tab bar and the "Jump to" bar took about 200px). |
 | `summaryTheme.styles.test.ts` | 11.7 KB | 216 | Light-theme guard for "Your summary", the food guide and the report chapters: every color comes from a theme token, every token those sheets use is defined for the light theme,…. |
 | `theme.css` | 123.2 KB | 4,810 | Centralized CSS stylesheet for Genomics Caddy glassmorphic theme. |
 | `themeControls.styles.test.ts` | 8.2 KB | 191 | CSS/layout tests for `themeControls`. |
+| `undefinedVariables.styles.test.ts` | 1.3 KB | 34 | CSS/layout tests for `undefinedVariables`. |
 
 ## `src/lib/styles/components`
 
@@ -1267,7 +1269,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `discovery-panel.css` | 11.8 KB | 602 | Catalog discovery — premium findings browser. |
 | `empty-state.css` | 5.8 KB | 303 | External stylesheet `empty-state.css`. |
 | `evidence-corpus-overview.css` | 2.3 KB | 138 | External stylesheet `evidence-corpus-overview.css`. |
-| `evidence-library-panel.css` | 14.0 KB | 691 | External stylesheet `evidence-library-panel.css`. |
+| `evidence-library-panel.css` | 14.0 KB | 690 | External stylesheet `evidence-library-panel.css`. |
 | `explore-help.css` | 1.1 KB | 37 | Collapsible "how to read this" notes on Explore surfaces. |
 | `finding-rows.css` | 9.5 KB | 392 | Shared styling for compact finding rows, domain tags, polarity marks, and the evidence meter. |
 | `findings-navigator.css` | 4.4 KB | 271 | External stylesheet `findings-navigator.css`. |
@@ -1535,6 +1537,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `severityGlyphs.ts` | 1.5 KB | 59 | Shared severity / association glyphs for Map, Report, and Browser. |
 | `sharedInterpretations.test.ts` | 1.0 KB | 30 | Tests for `sharedInterpretations`. |
 | `sharedInterpretations.ts` | 1.2 KB | 37 | Group exact marker interpretations that describe the same family-level context. |
+| `skipToResults.test.ts` | 2.2 KB | 61 | Tests for `skipToResults`. |
+| `skipToResults.ts` | 1.7 KB | 32 | Where the "Skip to your results" link sends keyboard focus. |
 | `startupProfileChoice.test.ts` | 6.0 KB | 151 | Tests for `startupProfileChoice`. |
 | `startupProfileChoice.ts` | 4.7 KB | 118 | Frontend logic `startupProfileChoice`. |
 | `stickyHeader.test.ts` | 1.9 KB | 43 | Tests for `stickyHeader`. |
@@ -1566,7 +1570,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
 | `+layout.ts` | 295 B | 5 | SvelteKit route for the single-page desktop shell. |
-| `+page.svelte` | 55.9 KB | 1,488 | SvelteKit route for the single-page desktop shell. |
+| `+page.svelte` | 56.3 KB | 1,500 | SvelteKit route for the single-page desktop shell. |
 
 ## `src/routes/__helix-preview`
 

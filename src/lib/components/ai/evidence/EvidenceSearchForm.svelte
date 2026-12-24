@@ -124,7 +124,6 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    box-shadow: var(--btn-shadow);
     background: var(--accent);
     color: var(--text-on-accent);
     border: 1px solid var(--border-color);

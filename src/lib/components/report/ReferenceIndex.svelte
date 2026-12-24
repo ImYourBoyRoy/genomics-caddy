@@ -82,7 +82,7 @@
 
 <style>
   .reference-index {
-    margin: var(--space-6) 0 var(--space-6);
+    margin: var(--ds-s-5) 0;
     padding: var(--space-3) var(--space-4);
     border: 1px solid var(--border-color);
     border-radius: 0.75rem;

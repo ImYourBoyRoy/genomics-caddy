@@ -145,7 +145,6 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    box-shadow: var(--btn-shadow);
   }
 
   .spinner-small {

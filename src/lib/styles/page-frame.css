@@ -42,16 +42,19 @@
 }
 
 /* Skip link: the first tab stop on the page. It stays out of sight until it has keyboard focus, then jumps the sidebar and
-   header so a keyboard reader reaches the results in one press. Tokens only; print hides it (class no-print). */
+   header so a keyboard reader reaches the results in one press. It appears at the top left of the MAIN area (one gutter to
+   the right of the sidebar column), so it never covers the app title or the profile list; in a window of 900px or less the
+   sidebar is off-screen and the link sits at the window's left edge (the Data controls button is at the right). Opaque
+   raised surface, a 3:1 control border and the same 2px focus ring as every control. Tokens only; print hides it (class no-print). */
 .skip-link {
   position: fixed;
   top: var(--ds-s-2);
-  left: var(--ds-s-2);
+  left: calc(var(--sidebar-width) + var(--ds-s-4));
   z-index: 1000;
   padding: var(--ds-s-2) var(--ds-s-4);
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--control-border);
   border-radius: var(--ds-r-md);
-  background: var(--surface-sticky);
+  background: var(--surface-raised);
   color: var(--text-primary);
   font-size: var(--ds-fs-small);
   font-weight: var(--ds-fw-semibold);
@@ -60,5 +63,20 @@
 
 .skip-link:focus-visible {
   transform: none;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .skip-link {
+    left: var(--ds-s-4);
+  }
+}
+
+/* "Skip to your results" moves focus to the first heading of the open tab (skipToResults.ts), or to the main area itself
+   when no heading is there yet. The main area is the scrolling box, so its ring is drawn inside the edge. */
+.main-content:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
 }
 

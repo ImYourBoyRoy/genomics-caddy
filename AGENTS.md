@@ -776,6 +776,8 @@ SQLite sidecars, and curated marker-pack source data.
   (`utils/modalFocus.ts`: focus in, Tab trap, Escape, focus back); an icon-only button needs `aria-label`; a plain-text `Tooltip` trigger is a focusable press-to-explain button (Enter or Space), never hover only. The print palette in `theme.css` must repeat every
   `-text` token the light theme defines, so a page printed from the dark theme never prints a pale colour on white.
 
+- Tab switching (round 12, user 2026-12-23): the Report stays mounted but `hidden` (`div.report-keepalive` in `routes/+page.svelte`) after it has been opened, because rebuilding its hundreds of controls took 5 to 13 seconds on every return. Every other tab still mounts only while active. `reportKept` resets when the report or profile changes while another tab is open, so a hidden report is never built in the background. Anything that queries the page for headings or controls must ignore `[hidden]` subtrees (the skip link does); never give `.report-keepalive` a `display` value, since that would override `hidden`.
+
 - Detail pages ("All markers by area", detail round 7, user 2026-12-20). A Simple marker card is three levels in order: what it is (title
   and chips), `What your DNA says`, `What to do` (the next step and `ConfirmWithList`, titled "Ways to check this"), then ONE
   `Technical details` disclosure (`details.mk-technical`) holding the marker-specific interpretation, the technical data and the sources

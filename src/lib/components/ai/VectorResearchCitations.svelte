@@ -271,7 +271,7 @@
     margin-bottom: 4px;
   }
   .rsid {
-    color: var(--accent-color, #38bdf8);
+    color: var(--status-info-text);
   }
   .gene {
     font-size: var(--ds-fs-small);
@@ -315,7 +315,7 @@
     opacity: 0.85;
   }
   .assoc-gene {
-    color: var(--accent-secondary, #a78bfa);
+    color: var(--status-accent-text);
   }
   .meta {
     display: inline-block;

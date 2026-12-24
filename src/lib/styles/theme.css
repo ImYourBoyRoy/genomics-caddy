@@ -203,7 +203,7 @@ Responsibilities:
   --scrollbar-track: rgba(15, 23, 42, 0.04);
   --scrollbar-thumb: rgba(15, 23, 42, 0.18);
   --scrollbar-thumb-hover: rgba(15, 23, 42, 0.3);
-  --accent-soft: rgba(15, 118, 110, 0.1);
+  --accent-soft: rgba(15, 118, 110, 0.07);
   --border-color: rgba(15, 23, 42, 0.1);
   --border-strong: rgba(15, 23, 42, 0.18);
   --control-border: rgba(15, 23, 42, 0.5);
@@ -359,7 +359,7 @@ Responsibilities:
     --scrollbar-track: rgba(15, 23, 42, 0.04);
     --scrollbar-thumb: rgba(15, 23, 42, 0.18);
     --scrollbar-thumb-hover: rgba(15, 23, 42, 0.3);
-    --accent-soft: rgba(15, 118, 110, 0.1);
+    --accent-soft: rgba(15, 118, 110, 0.07);
     --border-color: rgba(15, 23, 42, 0.1);
     --border-strong: rgba(15, 23, 42, 0.18);
     --control-border: rgba(15, 23, 42, 0.5);

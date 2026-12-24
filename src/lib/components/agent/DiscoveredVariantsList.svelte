@@ -58,7 +58,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
     {#if discoveredVariants.length > 0}
       <div class="bulk-actions">
         <button type="button" class="text-btn" onclick={() => handleSelectAll(true)}>Select All</button>
-        <span class="divider">|</span>
+        <span class="divider" aria-hidden="true">|</span>
         <button type="button" class="text-btn" onclick={() => handleSelectAll(false)}>Clear</button>
       </div>
     {/if}

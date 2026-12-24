@@ -4,9 +4,9 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **1076**
-- Total size: **39.5 MB** (41,439,219 bytes)
-- Text lines (non-binary): **477,082**
+- Files: **1079**
+- Total size: **39.6 MB** (41,485,069 bytes)
+- Text lines (non-binary): **477,935**
 - Directories: **86**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 489.5 KB
+- [`(repository root)`](#repository-root) — 21 files, 493.1 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.9 KB
@@ -79,7 +79,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/components/layout`](#src-lib-components-layout) — 2 files, 10.2 KB
 - [`src/lib/components/legal`](#src-lib-components-legal) — 2 files, 5.3 KB
 - [`src/lib/components/mcp`](#src-lib-components-mcp) — 3 files, 26.5 KB
-- [`src/lib/components/report`](#src-lib-components-report) — 73 files, 657.6 KB
+- [`src/lib/components/report`](#src-lib-components-report) — 73 files, 658.0 KB
 - [`src/lib/components/research`](#src-lib-components-research) — 21 files, 187.2 KB
 - [`src/lib/components/samples`](#src-lib-components-samples) — 3 files, 14.5 KB
 - [`src/lib/components/search`](#src-lib-components-search) — 3 files, 26.8 KB
@@ -90,7 +90,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/marker-packs`](#src-lib-marker-packs) — 58 files, 5.8 MB
 - [`src/lib/research`](#src-lib-research) — 4 files, 13.8 KB
 - [`src/lib/stores`](#src-lib-stores) — 1 files, 6.4 KB
-- [`src/lib/styles`](#src-lib-styles) — 24 files, 281.7 KB
+- [`src/lib/styles`](#src-lib-styles) — 27 files, 322.5 KB
 - [`src/lib/styles/components`](#src-lib-styles-components) — 66 files, 387.5 KB
 - [`src/lib/types`](#src-lib-types) — 4 files, 58.6 KB
 - [`src/lib/utils`](#src-lib-utils) — 234 files, 2.3 MB
@@ -109,9 +109,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 108.8 KB | 1,164 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 130.5 KB | 1,608 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 87.4 KB | 219 | Tracked file `CHANGELOG.md`. |
+| `AGENTS.md` | 109.4 KB | 1,164 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `ARCHITECTURE.md` | 130.9 KB | 1,611 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `CHANGELOG.md` | 90.1 KB | 221 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -971,7 +971,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `ClinicalFindingsTable.copy.test.ts` | 5.8 KB | 97 | Tests for `ClinicalFindingsTable.copy`. |
 | `ClinicalFindingsTable.svelte` | 16.0 KB | 505 | Svelte UI component `ClinicalFindingsTable`. |
 | `ClinicianPrintSheet.styles.test.ts` | 1.6 KB | 36 | CSS/layout tests for `ClinicianPrintSheet`. |
-| `ClinicianPrintSheet.svelte` | 11.6 KB | 456 | Printable clinician summary (paper / PDF): one to two pages for typical and heavy reports, at most three when every capped table is full. |
+| `ClinicianPrintSheet.svelte` | 12.1 KB | 458 | Printable clinician summary (paper / PDF): one to two pages for typical and heavy reports, at most three when every capped table is full. |
 | `ConfidencePill.svelte` | 2.9 KB | 63 | The evidence label on a result, as a pill that explains itself. |
 | `ConfirmWithList.styles.test.ts` | 2.9 KB | 59 | Guard for the "Ways to check this" block on a marker card (detail pages): plain title, chips at 14px or more in sentence case, a labelled list, and a "show more" button that says…. |
 | `ConfirmWithList.svelte` | 1.7 KB | 50 | Displays follow-up laboratory testing suggestions for a variant. |
@@ -1047,7 +1047,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
 | `GnomadSetupPanel.svelte` | 15.0 KB | 507 | Svelte UI component `GnomadSetupPanel`. |
-| `OfflineDataPanel.svelte` | 33.3 KB | 907 | Svelte UI component `OfflineDataPanel`. |
+| `OfflineDataPanel.svelte` | 33.2 KB | 907 | Svelte UI component `OfflineDataPanel`. |
 | `OfflineDataPanel.update-state.test.ts` | 2.7 KB | 40 | Tests for `OfflineDataPanel.update-state`. |
 | `PackDraftPanel.svelte` | 6.8 KB | 221 | Export reviewable marker-pack drafts and merge into research_found only. |
 | `ResearchConnectionCard.svelte` | 16.1 KB | 482 | Svelte UI component `ResearchConnectionCard`. |
@@ -1221,8 +1221,10 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `a11yRound10.styles.test.ts` | 24.6 KB | 506 | CSS/layout tests for `a11yRound10`. |
+| `a11yRound10.styles.test.ts` | 22.0 KB | 443 | CSS/layout tests for `a11yRound10`. |
 | `bootstrap-animations.css` | 2.7 KB | 138 | Keyframes and motion tokens for the bootstrap splash screen. |
+| `contrastPairs.styles.test.ts` | 23.3 KB | 426 | CSS/layout tests for `contrastPairs`. |
+| `contrastTokensTestKit.ts` | 3.4 KB | 77 | Shared, pure colour maths for the static contrast tests (a11yRound10 and contrastPairs). |
 | `design-tokens.css` | 4.3 KB | 162 | External stylesheet `design-tokens.css`. |
 | `designPolish.styles.test.ts` | 11.1 KB | 237 | Guard for the design pass on the quieter tabs (Plan, Profile, More), the header and the tab bar (design round 4, 2026-12-19). |
 | `layoutOverflow.styles.test.ts` | 5.0 KB | 104 | CSS/layout tests for `layoutOverflow`. |
@@ -1232,7 +1234,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `pageFrame.styles.test.ts` | 8.8 KB | 184 | CSS/layout tests for `pageFrame`. |
 | `polishRound8.styles.test.ts` | 7.0 KB | 147 | Guard for the round 8 polish: the Settings dialog, the Plan rows, Ask AI, the Explore sub-tabs and the More sub-tabs keep every reader-facing size at 14px or more, show no tiny…. |
 | `polishRound9.styles.test.ts` | 13.6 KB | 283 | Guard for round 9 (legacy text sizes and emoji leftovers). |
-| `print.css` | 6.3 KB | 269 | External stylesheet `print.css`. |
+| `print.css` | 9.6 KB | 384 | External stylesheet `print.css`. |
+| `print.styles.test.ts` | 13.3 KB | 291 | Round 12: the printed report path, checked statically (the lead cannot print from the running app in QA). |
 | `printReport.styles.test.ts` | 1.8 KB | 40 | CSS/layout tests for `printReport`. |
 | `printSummary.styles.test.ts` | 7.4 KB | 134 | CSS/layout tests for `printSummary`. |
 | `reportFrame.styles.test.ts` | 2.9 KB | 57 | CSS/layout tests for `reportFrame`. |

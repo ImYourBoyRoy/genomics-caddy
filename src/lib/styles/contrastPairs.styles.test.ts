@@ -342,20 +342,20 @@ describe('round 11 labels and the skip link, by reading the CSS rule', () => {
     }
   });
 
-  it('the skip link is theme-token text on an opaque sticky surface with a 3:1 focus ring, in every scheme', () => {
+  it('the skip link is theme-token text on an opaque raised surface with a 3:1 focus ring, in every scheme', () => {
     const css = read('./page-frame.css');
     const block = css.slice(css.indexOf('.skip-link {'), css.indexOf('}', css.indexOf('.skip-link {')));
-    expect(block).toContain('background: var(--surface-sticky);');
+    expect(block).toContain('background: var(--surface-raised);');
     expect(block).toContain('color: var(--text-primary);');
     for (const [scheme, th] of Object.entries(THEMES)) {
-      // The link is drawn over whatever is behind it; the sticky surface is 0.96 or fully opaque, so check it over the
-      // two extremes (page background and the brightest or darkest text colour) as well as the plain page.
+      // The link is drawn over whatever is behind it; the raised surface is fully opaque, so these extremes (page
+      // background and the brightest or darkest text colour) must give the same answer as the plain page.
       for (const behind of ['bg-primary', 'text-primary', 'bg-secondary']) {
-        const base = over(parse('var(--surface-sticky)', th), parse(`var(--${behind})`, th));
+        const base = over(parse('var(--surface-raised)', th), parse(`var(--${behind})`, th));
         const text = over(parse('var(--text-primary)', th), base);
         expect(ratio(text, base), `${scheme} skip text over ${behind}`).toBeGreaterThanOrEqual(TEXT_MIN);
       }
-      for (const surface of ['bg-primary', 'sidebar-surface', 'surface-sticky']) {
+      for (const surface of ['bg-primary', 'sidebar-surface', 'surface-raised']) {
         expect(contrast(th, 'focus-ring', onPage(surface)), `${scheme} ring on ${surface}`).toBeGreaterThanOrEqual(EDGE);
       }
     }

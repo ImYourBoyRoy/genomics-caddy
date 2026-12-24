@@ -1,6 +1,6 @@
 <!-- ./src/routes/+page.svelte -->
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, untrack } from "svelte";
   import { listen } from "@tauri-apps/api/event";
   import { isTauri } from "@tauri-apps/api/core";
 
@@ -174,6 +174,19 @@
 
   let pendingReportJump = $state("");
   let activeTab = $state("report"); // report | plan | context | diary | map | discovery | help | legal | browser | mcp | agent | research | ai | connections
+  // True once the Report has been opened: it then stays mounted (hidden) while another tab is open, so coming back is
+  // instant. A new report or profile resets it while another tab is open, so nothing heavy is built out of sight.
+  let reportKept = $state(false);
+  $effect(() => {
+    if (activeTab === "report") reportKept = true;
+  });
+  $effect(() => {
+    void generatedReport;
+    void selectedSample?.id;
+    untrack(() => {
+      if (activeTab !== "report") reportKept = false;
+    });
+  });
 const NAV_LAST_TAB_PREFIX = "genomics_caddy_last_tab_";
 
   /** Five task-first destinations plus a quiet "More"; every tab id stays routable. */
@@ -1201,7 +1214,12 @@ function selectTab(tab: string) {
         </header>
 
         <div class="tab-content" role="tabpanel" id="panel-{activeTab}" aria-labelledby="tab-{activeTab}">
-          {#if activeTab === "report"}
+          <!-- The Report stays mounted (hidden) after the first visit: building its hundreds of controls again took
+               seconds every time the person came back from another tab. `hidden` removes it from view, the tab order
+               and the accessibility tree; print and the skip link ignore it. It is dropped when the report changes
+               while another tab is open, so a new profile never builds a hidden report in the background. -->
+          {#if activeTab === "report" || reportKept}
+            <div class="report-keepalive" hidden={activeTab !== "report"}>
             {#if deferredPanels.report}
               {@const ReportPanel = deferredPanels.report}
               <ReportPanel
@@ -1227,7 +1245,9 @@ function selectTab(tab: string) {
             {:else}
               <TabLoadingState label="Trait Report" failed={panelFailed("report")} onRetry={() => retryDeferredPanel("report")} />
             {/if}
-          {:else if activeTab === "plan"}
+            </div>
+          {/if}
+          {#if activeTab === "plan"}
             {#if deferredPanels.plan}
               {@const PlanPanel = deferredPanels.plan}
               <PlanPanel

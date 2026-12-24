@@ -13,7 +13,8 @@ Operational Notes: Focus on a heading or on the main area does not trap anything
 */
 
 export const SKIP_TARGET_ID = 'main-content';
-const HEADING_SELECTOR = '.tab-content :is(h1, h2, h3, h4)';
+// `:not([hidden])`: the Report stays mounted but hidden while another tab is open; a hidden heading cannot take focus.
+const HEADING_SELECTOR = '.tab-content > :not([hidden]) :is(h1, h2, h3, h4)';
 
 /** The element to focus: the first heading in the tab panel, else the main area. */
 export function pickSkipTarget(main: HTMLElement | null): HTMLElement | null {

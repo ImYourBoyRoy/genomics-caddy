@@ -22,7 +22,7 @@ describe('skip link', () => {
 
   it('lands on a heading and never adds a tab stop of its own', () => {
     const util = read('../utils/skipToResults.ts');
-    expect(util).toContain("'.tab-content :is(h1, h2, h3, h4)'");
+    expect(util).toContain("'.tab-content > :not([hidden]) :is(h1, h2, h3, h4)'");
     expect(util).toContain("setAttribute('tabindex', '-1')");
     expect(util).not.toMatch(/tabindex['"], ?['"]0/);
     // The main area stays the fallback target and keeps its programmatic-only focus.

@@ -1044,3 +1044,11 @@ Landed on `integrate/downloader-overhaul`: fast local inventory and registry-onl
 - The 15 s connect timeout in the status probe may be tight for EBI (TLS handshakes of 10 to 20 s were seen); raise it if checks to EBI fail.
 - `offlineUpdates.ts` has a stale comment saying the backend clears update flags first; it no longer does.
 - Optional: show the required versus optional flag in catalog rows, and per-source Check buttons.
+
+## Report tab mount time (measured 2026-12-23, round 12)
+
+Switching back to the Report tab from another tab showed no content for roughly 5 to 13 seconds on the Linux audit app (machine was loaded by other builds, so treat the absolute numbers as an upper bound). The same app switches between the lighter tabs (More, Explore) in about 0.2 seconds. The Report is unmounted on every tab switch (`{#if activeTab === "report"}` in `src/routes/+page.svelte`) and remounts every marker card in each expanded chapter (about 825 tab stops on a full report).
+
+- Re-measure on an idle machine with `scratchpad`-style timing (click tab, poll for the heading text) before changing anything.
+- Candidates, cheapest first: keep the Report mounted but hidden (`hidden`/`inert`) while another tab is open; `content-visibility: auto` with `contain-intrinsic-size` on `.section-card` and `.marker-card`; mount expanded chapter bodies in slices (idle callback) with a visible "Opening your report" state; show the tab as active immediately with a calm placeholder. Printing and find-in-page must keep working (print expands every chapter today).
+- Do not change what the report contains or its order.

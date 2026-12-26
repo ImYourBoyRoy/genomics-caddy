@@ -37,7 +37,7 @@
     SECOND_GROUP_TITLE,
     plainConditionName,
     plainDirectionFor,
-    plainHeadlineFor,
+    plainReviewHeadline,
     plainPolarityMark,
     technicalLine,
   } from '../../utils/plainReviewCopy';
@@ -98,7 +98,7 @@
 
   /** Bold headline: the finding's own plain title, rewritten only where it still reads technical. */
   function headlineFor(finding: TopFinding): string {
-    return plainHeadlineFor({ plain_title: titleFor(finding), gene: finding.gene, direction_label: directionFor(finding) });
+    return plainReviewHeadline({ plain_title: titleFor(finding), gene: finding.gene, direction_label: directionFor(finding) });
   }
 
   /** Second line: what the direction label means for the person, naming the condition when the finding has one. */

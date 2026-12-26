@@ -19,12 +19,11 @@
   font-weight: 700;
   color: var(--text-primary);
   margin: 0;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
 }
 
 .research-job-card .sample-display {
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
   margin-bottom: 12px;
 }
@@ -39,7 +38,7 @@
     border-radius: 10px;
     background: rgba(56, 189, 248, 0.06);
     border: 1px solid rgba(56, 189, 248, 0.15);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
 
@@ -116,18 +115,18 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
     color: var(--text-secondary);
   }
 
   .starting-copy strong {
     color: var(--status-info-text);
-    font-size: 0.84rem;
+    font-size: var(--ds-fs-small);
   }
 
   .starting-tuning {
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     color: var(--status-info-text);
   }
 
@@ -152,7 +151,7 @@
   }
 
   .progress-bar-lg {
-    height: 10px;
+    height: 6px;
   }
 
   .metric-grid {
@@ -172,9 +171,8 @@
   }
 
   .metric-label {
-    font-size: 0.62rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-size: var(--ds-fs-small);
+    letter-spacing: 0;
     color: var(--text-secondary);
   }
 
@@ -185,7 +183,7 @@
   }
 
   .metric-note {
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
 
@@ -200,7 +198,7 @@
     cursor: pointer;
     list-style: none;
     padding: 10px 0;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
     color: var(--text-secondary);
   }
@@ -209,17 +207,17 @@
     display: none;
   }
 
+  /* Unknown batch size: a short solid bar slides (same keyframes as CalmProgress). */
   .batch-fill.indeterminate {
-    animation: batch-indeterminate 1.6s ease-in-out infinite;
+    width: 36% !important;
+    animation: calm-progress-slide 1.6s var(--motion-ease-in-out, ease-in-out) infinite;
   }
 
-  @keyframes batch-indeterminate {
-    0%,
-    100% {
-      opacity: 0.55;
-    }
-    50% {
-      opacity: 1;
+  @media (prefers-reduced-motion: reduce) {
+    .batch-fill.indeterminate {
+      width: 100% !important;
+      opacity: 0.4;
+      animation: none;
     }
   }
 
@@ -229,7 +227,7 @@
     border-radius: 8px;
     background: rgba(251, 191, 36, 0.08);
     border: 1px solid rgba(251, 191, 36, 0.2);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
     color: var(--status-warning-text);
   }
@@ -239,15 +237,14 @@
   }
 
   .accent-text {
-    color: var(--accent);
+    color: var(--accent-bright);
   }
 
   .status-badge {
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
     padding: 3px 8px;
     border-radius: 999px;
-    text-transform: uppercase;
   }
 
   .status-idle {
@@ -290,36 +287,33 @@
   .progress-labels {
     display: flex;
     justify-content: space-between;
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     margin-bottom: 6px;
   }
 
+  /* Thin 4px track with a solid bar: the shared calm progress look (calm-progress.css). */
   .progress-bar-container {
-    height: 6px;
-    background: var(--surface-subtle);
-    border-radius: 999px;
+    height: 4px;
+    background: var(--border-color);
+    border-radius: 2px;
     overflow: hidden;
   }
 
   .progress-bar-fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--accent), #6366f1);
+    background: var(--accent);
+    border-radius: inherit;
     transition: width 0.3s ease;
   }
 
   .batch-bar {
     height: 4px;
-    background: rgba(56, 189, 248, 0.12);
-  }
-
-  .batch-fill {
-    background: linear-gradient(90deg, #38bdf8, #22d3ee);
   }
 
   .batch-hint {
     margin: 6px 0 0;
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.35;
     color: var(--text-secondary);
   }
@@ -331,7 +325,7 @@
     margin-bottom: 10px;
     padding: 8px 10px;
     border-radius: 8px;
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
     color: var(--status-info-text);
     background: rgba(34, 211, 238, 0.08);
@@ -340,14 +334,14 @@
 
   .qdrant-baseline-note {
     color: var(--text-secondary);
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
   }
 
   .interrupted-banner {
     margin: 10px 0 0;
     padding: 8px 10px;
     border-radius: 8px;
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
     color: var(--status-warning-text);
     background: rgba(251, 191, 36, 0.1);
@@ -358,7 +352,7 @@
     margin: 8px 0 0;
     padding: 8px 10px;
     border-radius: 6px;
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
     color: var(--status-warning-text);
     background: rgba(251, 191, 36, 0.08);
@@ -380,7 +374,7 @@
     border-radius: 8px;
     background: rgba(99, 102, 241, 0.08);
     border: 1px solid rgba(99, 102, 241, 0.18);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
     color: var(--text-secondary);
   }
@@ -400,7 +394,7 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    font-size: 0.58rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     flex: 1 1 auto;
     min-width: 0;
@@ -440,7 +434,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
   }
 
   .pulse-ring {
@@ -465,7 +459,7 @@
 
   .task-rsid {
     font-family: monospace;
-    color: var(--accent);
+    color: var(--accent-bright);
   }
 
   .task-info {
@@ -477,12 +471,12 @@
 
   .task-batch {
     color: var(--text-muted, #94a3b8);
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
   }
 
   .task-activity {
     color: var(--text-muted, #94a3b8);
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     font-style: italic;
   }
 
@@ -499,7 +493,7 @@
   .error-banner {
     padding: 8px 12px;
     border-radius: 8px;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     text-align: center;
   }
 
@@ -516,7 +510,7 @@
   }
 
   .hint {
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     margin-top: 8px;
     text-align: center;
   }
@@ -548,13 +542,13 @@
     border: 1px solid rgba(251, 191, 36, 0.2);
     border-radius: 8px;
     padding: 8px 10px;
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     color: var(--status-warning-text);
     margin-bottom: 8px;
   }
 
   .collection-highlight {
-    color: var(--accent);
+    color: var(--accent-bright);
     font-family: monospace;
     font-weight: 600;
   }
@@ -572,14 +566,14 @@
     border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 8px 10px;
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
   }
 
   .source-health-panel {
     padding: 8px 10px;
     border-radius: 8px;
     border: 1px solid var(--border-color);
-    background: rgba(255, 255, 255, 0.025);
+    background: var(--surface-subtle);
   }
 
   .source-health-header {
@@ -587,7 +581,7 @@
     justify-content: space-between;
     gap: 8px;
     margin-bottom: 7px;
-    font-size: 0.66rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-primary);
     font-weight: 700;
   }
@@ -611,7 +605,7 @@
     padding: 6px 7px;
     border-radius: 7px;
     background: var(--surface-inset);
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
   }
 
   .source-health-dot {
@@ -682,7 +676,7 @@
 
   .speed-kind {
     color: var(--text-secondary);
-    font-size: 0.6rem;
+    font-size: var(--ds-fs-small);
     font-weight: normal;
     margin-left: 4px;
   }
@@ -690,7 +684,7 @@
   .progress-meta {
     display: flex;
     justify-content: space-between;
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
 
@@ -705,12 +699,12 @@
   border: 1px solid rgba(45, 212, 191, 0.35);
   background: rgba(45, 212, 191, 0.08);
   color: var(--text-primary);
-  font-size: 0.85rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.45;
 }
 .checkpoint-banner strong { color: var(--accent-bright); }
 .checkpoint-banner code {
-  font-size: 0.9em;
+  font-size: 1em;
   padding: 0.05rem 0.3rem;
   border-radius: 4px;
   background: var(--surface-inset);

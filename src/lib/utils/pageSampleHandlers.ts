@@ -168,6 +168,8 @@ export async function runImportGenome(
 
 export interface WarmReportParams {
   sampleId: number;
+  /** Skip the saved report and rebuild it (Refresh current report). */
+  forceRefresh?: boolean;
   onState: (patch: {
     isGeneratingReport?: boolean;
     reportError?: string;
@@ -178,7 +180,11 @@ export interface WarmReportParams {
   }) => void;
 }
 
-export async function warmReport({ sampleId, onState }: WarmReportParams): Promise<void> {
+export async function warmReport({
+  sampleId,
+  forceRefresh = false,
+  onState,
+}: WarmReportParams): Promise<void> {
   onState({
     isGeneratingReport: true,
     reportError: "",
@@ -186,7 +192,7 @@ export async function warmReport({ sampleId, onState }: WarmReportParams): Promi
     reportProgressSampleId: sampleId,
   });
   try {
-    const payload = await generateReport(sampleId, mergedReportTemplateJson());
+    const payload = await generateReport(sampleId, mergedReportTemplateJson(), forceRefresh);
     onState({ generatedReport: payload.report, rawReport: payload.raw });
   } catch (err: unknown) {
     onState({ reportError: "Report generation failed: " + String(err) });
@@ -203,7 +209,7 @@ export async function warmReport({ sampleId, onState }: WarmReportParams): Promi
 export interface TriggerReportParams {
   selectedSample: GenomeSample | null;
   generatedReport: GeneratedReport | null;
-  warmReportFn: (sampleId: number) => Promise<void>;
+  warmReportFn: (sampleId: number, forceRefresh?: boolean) => Promise<void>;
 }
 
 export async function triggerReport({
@@ -218,16 +224,16 @@ export async function triggerReport({
 
 export interface ReloadReportParams {
   selectedSample: GenomeSample | null;
-  warmReportFn: (sampleId: number) => Promise<void>;
+  warmReportFn: (sampleId: number, forceRefresh?: boolean) => Promise<void>;
 }
 
-/** Rebuild an existing report after resource data changes. */
+/** Rebuild an existing report (never the saved copy) after resource data changes or on request. */
 export async function reloadReport({
   selectedSample,
   warmReportFn,
 }: ReloadReportParams): Promise<void> {
   if (!selectedSample) return;
-  await warmReportFn(selectedSample.id);
+  await warmReportFn(selectedSample.id, true);
 }
 
 export interface DeleteSampleParams {

@@ -14,9 +14,7 @@
   padding: 1.15rem 1.25rem 1.3rem;
   border: 1px solid var(--border-color);
   border-radius: 14px;
-  background:
-    radial-gradient(ellipse 70% 50% at 0% 0%, var(--accent-soft), transparent 55%),
-    var(--surface-subtle);
+  background: var(--surface-subtle);
 }
 
 .report-loading-body {
@@ -36,15 +34,15 @@
   margin: 0 0 1rem;
   max-width: 40rem;
   color: var(--text-secondary);
-  font-size: 0.84rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.5;
 }
 
 .report-loading-progress {
   position: relative;
   overflow: hidden;
-  height: 7px;
-  border-radius: 999px;
+  height: 4px;
+  border-radius: 2px;
   background: var(--border-color);
 }
 
@@ -54,7 +52,7 @@
   width: 38%;
   border-radius: inherit;
   background: var(--accent);
-  animation: report-loading-sweep 1.7s ease-in-out infinite;
+  animation: calm-progress-slide 1.6s var(--motion-ease-in-out, ease-in-out) infinite;
 }
 
 .report-loading-progress.determinate span {
@@ -71,7 +69,7 @@
   gap: 0.35rem 1rem;
   margin: 0.65rem 0 0;
   color: var(--text-secondary);
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.4;
 }
 
@@ -88,24 +86,15 @@
 .report-loading-note {
   margin: 0.7rem 0 0;
   color: var(--text-secondary);
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.4;
-}
-
-@keyframes report-loading-sweep {
-  0% {
-    transform: translateX(-120%);
-  }
-  100% {
-    transform: translateX(320%);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .report-loading-progress:not(.determinate) span {
-    width: 38%;
+    width: 100%;
     animation: none;
-    opacity: 0.72;
+    opacity: 0.4;
   }
 
   .report-loading-progress.determinate span {

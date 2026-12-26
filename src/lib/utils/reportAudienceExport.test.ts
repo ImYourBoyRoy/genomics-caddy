@@ -7,6 +7,7 @@ import {
 } from './reportAudienceExport';
 import type { PersonalSafetyContext } from './personalSafetyContext';
 import { reportReferenceId } from './reportReferences';
+import { GENOTYPE_LOOKING, SYNTHETIC_DISCLAIMER, syntheticReportSummary } from './rankedSummaryTestFixture';
 
 function marker(overrides: Partial<EvaluatedMarker> = {}): EvaluatedMarker {
   return {
@@ -747,6 +748,25 @@ describe('audience-specific report exports', () => {
     expect(output).not.toContain('Basis topics:');
   });
 
+  it('prints each recommendation theme once, with examples and the DNA basis, and merged ideas only for the AI export', () => {
+    const markers = [
+      marker({ rsid: 'rs429358', gene: 'APOE', link_id: 'test:apoe', interpretation: 'APOE4 lipid context.' }),
+      marker({ rsid: 'rs174547', gene: 'FADS1', link_id: 'test:fads', interpretation: 'FADS1 fatty-acid conversion context.' }),
+    ];
+    const withSection = { ...report(markers), sections: [{ name: 'Cardiovascular & Lipid Transport', markers, section_signal_score: 0, summary: {} as never }] };
+    const personal = buildReportAudienceMarkdown({ audience: 'personal', report: withSection, sample });
+    const ai = buildReportAudienceMarkdown({ audience: 'ai', report: withSection, sample });
+
+    expect(personal).toContain('### Food ideas');
+    expect(personal).toMatch(/^- \*\*.+\*\* — .+$/m);
+    expect(personal).toMatch(/^ {2}- Examples: /m);
+    expect(personal).toMatch(/^ {2}- Based on \d+ markers? /m);
+    expect(personal).not.toContain('Merged recommendations');
+    expect(ai).toMatch(/^ {2}- Merged recommendations \(\d+\): /m);
+    expect(ai).toMatch(/^ {2}- Basis markers: /m);
+    expect(personal).not.toContain('Based on your');
+  });
+
   describe('signal tiers in the personal report', () => {
     function personalOutput(markers: EvaluatedMarker[]): string {
       return buildReportAudienceMarkdown({ audience: 'personal', report: report(markers), sample });
@@ -835,5 +855,60 @@ describe('audience-specific report exports', () => {
 
   it('creates safe deterministic filenames', () => {
     expect(reportAudienceFilename('Jen Neal / Profile', 'personal')).toBe('jen_neal_profile_personal_report.md');
+  });
+});
+
+describe('ranked summary in the audience exports', () => {
+  const build = (audience: 'personal' | 'clinician' | 'ai', withSummary: boolean) => buildReportAudienceMarkdown({
+    audience,
+    report: report([marker()]),
+    sample,
+    ...(withSummary ? { summary: syntheticReportSummary() } : {}),
+  });
+
+  it('leaves every audience byte-for-byte unchanged without a summary', () => {
+    for (const audience of ['personal', 'clinician', 'ai'] as const) {
+      const plain = build(audience, false);
+      expect(buildReportAudienceMarkdown({ audience, report: report([marker()]), sample, summary: undefined })).toBe(plain);
+      expect(plain).not.toContain('Your summary');
+      expect(plain).not.toContain('Ranked summary');
+    }
+  });
+
+  it('opens the personal report with Your summary before the existing sections', () => {
+    const output = build('personal', true);
+    const summaryAt = output.indexOf('## Your summary');
+    expect(summaryAt).toBeGreaterThan(0);
+    expect(output.indexOf('## ')).toBe(summaryAt);
+    const afterSummary = output.slice(output.indexOf('\n## ', summaryAt + 5));
+    expect(afterSummary).toContain('Other results, by area');
+    expect(output.indexOf('### What matters most')).toBeLessThan(output.indexOf('### Foods to eat more of'));
+    expect(output.indexOf('### Foods to eat more of')).toBeLessThan(output.indexOf('Other results, by area'));
+    expect(output).toContain('Applies to: Only matters if you take or are offered a statin.');
+    expect(output).toContain('chia seeds, flax seeds, walnuts');
+    expect(output).toContain(SYNTHETIC_DISCLAIMER);
+    expect(output).toContain(reportExportPrivacyWarning);
+    expect(output).not.toContain('SYNTHETIC_CALL');
+  });
+
+  it('carries the same ranked block first in the AI report, after its review instructions', () => {
+    const output = build('ai', true);
+    const block = output.slice(output.indexOf('## Ranked summary'));
+    expect(output.indexOf('## AI review instructions')).toBeLessThan(output.indexOf('## Ranked summary'));
+    const nextHeading = block.indexOf('\n## ', 5);
+    const summaryText = nextHeading > 0 ? block.slice(0, nextHeading) : block;
+    expect(summaryText).toContain('Treat this order as authoritative');
+    expect(summaryText).toContain('ranking reason: Needs confirmation; ranked above personal signals.');
+    expect(summaryText).toContain('### Medicine notes (not ranked)');
+    expect(summaryText).not.toMatch(GENOTYPE_LOOKING);
+    // The existing AI sections still follow the ranked block.
+    expect(output.indexOf('## Ranked summary')).toBeLessThan(output.search(/\n## (?!AI review instructions|Ranked summary)/));
+  });
+
+  it('keeps the clinician handoff a clinician document: no food advice, no summary', () => {
+    const output = build('clinician', true);
+    expect(output).toBe(build('clinician', false));
+    expect(output).not.toContain('Your summary');
+    expect(output).not.toContain('Foods to eat more of');
   });
 });

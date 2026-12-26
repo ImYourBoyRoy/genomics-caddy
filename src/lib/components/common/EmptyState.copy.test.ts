@@ -10,9 +10,22 @@ describe('welcome data-controls copy', () => {
     expect(source).not.toContain('The left sidebar stays available');
   });
 
-  it('counts updates only for assets that are already installed locally', () => {
-    expect(source).toContain('countFreshInstalledUpdates(offlineStatus, offlineStatusFresh, REFERENCE_CATALOG_IDS)');
-    expect(source).not.toContain('if (asset?.update_available) updates += 1;');
+  it('reads the single reference inventory store and counts ready strictly, never from row counts', () => {
+    expect(source).toContain("import { referenceInventory } from '../../stores/referenceInventory.svelte';");
+    expect(source).toContain('welcomeCatalogCard(referenceInventory.state, {');
+    expect(source).toContain('catalog: referenceInventory.catalog');
+    expect(source).not.toContain('REFERENCE_CATALOG_IDS');
+    expect(source).not.toContain('row_count');
+    expect(source).not.toContain('offlineStatus');
+  });
+
+  it('turns the Step 2 button off while a run is active, but a press that arrives says where progress is', () => {
+    expect(source).toContain("aria-disabled={card.disabled ? 'true' : undefined}");
+    expect(source).toContain('pressNote = card.pressNote;');
+    expect(source).toContain('onShowProgress?.();');
+    expect(source).toContain('{card.reason}');
+    expect(source).toContain('card.storage.warning');
+    expect(source).toContain('storageSummary');
   });
 
   it('keeps the welcome stack inside the scroll origin on short scaled viewports', () => {

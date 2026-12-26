@@ -1,0 +1,570 @@
+/* ./src/lib/styles/components/report-detail.css
+ * Detail pages ("All markers by area"): the marker card in three levels, its chips, the single "Technical details"
+ * disclosure and the small buttons of the Clinical and Compare views.
+ *
+ * Static sheet (WebKitGTK renders these reliably); imported by VariantCard.svelte and SectionCard.svelte.
+ * Type, spacing and radius come from design-tokens.css only. Nothing a reader has to read is under 14px, and there are
+ * no uppercase badges: chips are sentence case. Colours are the theme's status tokens, so light and dark both follow.
+ *
+ * The card has three levels, top to bottom:
+ *   1. what it is        the title and ONE line under it: the evidence level (the shared press-to-explain pill) and at most
+ *                        one plain status (.marker-top, .marker-meta)
+ *   2. what your DNA says .mk-dna  (the plain sentence, population note, linked conditions)
+ *   3. what to do        .mk-action (the next step and "Ways to check this")
+ * Everything technical sits behind one disclosure, .mk-technical (it also holds the labels the header leaves out).
+ *
+ * Rhythm: the parts are separated by one hairline and the same space above and below it (--ds-s-4); inside a part the gap is
+ * --ds-s-2. The four headings (the two level labels, "Ways to check this", "What this variant is linked to") share one weight
+ * and colour. Body text is 16px and stops at --ds-measure. Nothing inside a part is a box: lists are ruled, chips are small.
+ */
+
+/* ----- Level 1: the title row and its chips ----- */
+
+.marker-card .simple-finding-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.marker-card .gene-label {
+  margin: 0;
+}
+
+.marker-card .simple-finding-title strong {
+  color: var(--text-primary);
+  font-size: var(--ds-fs-card-title);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+}
+
+.marker-card .marker-meta {
+  gap: var(--ds-s-2);
+}
+
+.marker-card .simple-severity-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-s-1);
+  max-width: 100%;
+  line-height: 1.4;
+}
+
+.marker-card .simple-severity-label .severity-glyph {
+  flex: 0 0 auto;
+  margin-right: 0;
+  font-size: var(--ds-fs-small);
+}
+
+/* The one status beside the evidence pill is plain text (no border, no tint): the pill is the only chip in the header. */
+.marker-card .simple-direction-label,
+.marker-card .related-finding-count {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-medium);
+  line-height: 1.4;
+}
+
+.marker-card .tier-badge {
+  display: inline-block;
+}
+
+/* ----- Levels 2 and 3 ----- */
+
+/* One rhythm between the parts: the card gap (theme.css), the body gap and the space under each hairline are all --ds-s-4. */
+.marker-card .marker-body {
+  gap: var(--ds-s-4);
+}
+
+.marker-card .mk-level {
+  display: grid;
+  gap: var(--ds-s-2);
+  min-width: 0;
+  padding-top: var(--ds-s-4);
+  border-top: 1px solid var(--border-color);
+}
+
+.marker-card .mk-label {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  line-height: 1.4;
+}
+
+.marker-card .simple-finding-summary {
+  color: var(--text-primary);
+  font-size: var(--ds-fs-body);
+  line-height: var(--ds-lh-body);
+}
+
+.marker-card .simple-finding-text {
+  max-width: var(--ds-measure);
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-body);
+  line-height: var(--ds-lh-body);
+  overflow-wrap: anywhere;
+}
+
+.marker-card .simple-copy-field {
+  display: inline;
+  min-width: 0;
+}
+
+.marker-card .simple-copy-signal {
+  color: var(--text-primary);
+  font-weight: var(--ds-fw-medium);
+}
+
+.marker-card .simple-next-step {
+  max-width: var(--ds-measure);
+  margin: 0;
+  min-width: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-body);
+  line-height: var(--ds-lh-body);
+  overflow-wrap: anywhere;
+}
+
+.marker-card .simple-callability-note {
+  display: flex;
+  min-width: 0;
+  gap: var(--ds-s-2);
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+}
+
+.marker-card .simple-callability-note strong {
+  flex: 0 0 auto;
+  color: var(--status-warning-text);
+}
+
+.marker-card .simple-callability-note span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.marker-card .simple-add-context {
+  justify-self: start;
+  margin-top: var(--ds-s-1);
+}
+
+/* "Ways to check this": no panel inside the card, the same heading weight as the other headings, small chips as before. */
+.marker-card .confirm-pathway {
+  margin-top: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.marker-card .confirm-pathway .sec-title {
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  line-height: 1.4;
+}
+
+/* ----- One "Technical details" disclosure per card ----- */
+
+.marker-card .mk-technical {
+  margin: 0;
+  padding-top: 0;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+}
+
+.marker-card .mk-technical > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-s-2);
+  min-height: 2.75rem;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  list-style: none;
+  cursor: pointer;
+}
+
+.marker-card .mk-technical > summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.marker-card .mk-technical > summary::-webkit-details-marker {
+  display: none;
+}
+
+.marker-card .mk-technical > summary::before {
+  content: "▸";
+  flex: 0 0 auto;
+  width: 1rem;
+  color: var(--text-secondary);
+}
+
+.marker-card .mk-technical[open] > summary::before {
+  content: "▾";
+}
+
+.marker-card .mk-technical > summary:hover,
+.marker-card .mk-technical[open] > summary {
+  color: var(--text-primary);
+}
+
+.marker-card .mk-technical-body {
+  display: grid;
+  gap: var(--ds-s-4);
+  padding: var(--ds-s-1) 0 var(--ds-s-2);
+  min-width: 0;
+}
+
+.marker-card .mk-tech-block {
+  min-width: 0;
+}
+
+.marker-card .mk-tech-heading {
+  margin: 0 0 var(--ds-s-2);
+  color: var(--text-primary);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  line-height: 1.4;
+}
+
+.marker-card .mk-tech-block p {
+  margin: 0 0 var(--ds-s-2);
+  padding: var(--ds-s-1) var(--ds-s-3);
+  border-left: 2px solid var(--border-color);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.marker-card .mk-tech-block p.simple-direction-note {
+  border-left-color: var(--status-warning-border);
+}
+
+.marker-card .mk-tech-block dl {
+  display: grid;
+  gap: var(--ds-s-2);
+  margin: 0;
+}
+
+.marker-card .mk-tech-block dl > div {
+  display: grid;
+  grid-template-columns: minmax(6rem, 0.35fr) minmax(0, 1fr);
+  gap: var(--ds-s-3);
+}
+
+.marker-card .mk-tech-block dt {
+  color: var(--text-secondary);
+  font-weight: var(--ds-fw-semibold);
+}
+
+.marker-card .mk-tech-block dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.marker-card .marker-sources-embedded {
+  min-width: 0;
+}
+
+/* ----- Keyboard focus on every disclosure and small control in a card ----- */
+
+.marker-card summary:focus-visible,
+.marker-card .research-explore-link:focus-visible,
+.marker-card .simple-add-context:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--ds-r-sm);
+}
+
+/* ----- Clinical and Compare views ----- */
+
+.marker-card .nav-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--ds-s-1);
+  margin-left: var(--ds-s-2);
+}
+
+.marker-card .research-explore-link {
+  min-height: 2rem;
+  padding: 0 var(--ds-s-3);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-pill);
+  background: transparent;
+  color: var(--accent-bright);
+  font: inherit;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-medium);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.marker-card .research-explore-link:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.marker-card-highlight {
+  outline: 2px solid var(--status-info-text);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--status-info-border);
+}
+
+.marker-card .claim-frame {
+  margin: var(--ds-s-2) 0 var(--ds-s-3);
+  padding: var(--ds-s-2) var(--ds-s-3);
+  border-left: 3px solid var(--report-claim-border);
+  background: var(--report-claim-bg);
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+}
+
+.marker-card .claim-details {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+}
+
+.marker-card .claim-details summary {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 2rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-weight: var(--ds-fw-semibold);
+  line-height: 2rem;
+}
+
+.marker-card .claim-details[open] summary {
+  color: var(--text-primary);
+}
+
+.marker-card .claim-details .claim-frame {
+  margin-bottom: 0;
+}
+
+.marker-card .claim-detail-note {
+  margin: var(--ds-s-2) 0 0;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.marker-card .claim-limit-list {
+  margin: var(--ds-s-2) 0 0;
+  padding-left: 1.1rem;
+  color: var(--text-secondary);
+}
+
+/* Reference enrichment chips */
+.marker-card .enrichment-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-s-2);
+  margin: 0;
+}
+
+.marker-card .clinvar-low-priority-detail {
+  margin-top: var(--ds-s-1);
+}
+
+.marker-card .enrichment-detail-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-s-1);
+  min-height: 2rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: var(--ds-fs-small);
+  list-style: none;
+}
+
+.marker-card .enrichment-detail-summary::-webkit-details-marker {
+  display: none;
+}
+
+.marker-card .enrichment-detail-body {
+  margin-top: var(--ds-s-1);
+}
+
+.marker-card .clinvar-chip,
+.marker-card .population-chip,
+.marker-card .pharmgkb-chip,
+.marker-card .clingen-chip,
+.marker-card .mane-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-s-1);
+  padding: 2px var(--ds-s-3);
+  border-radius: var(--ds-r-pill);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-medium);
+  line-height: 1.4;
+}
+
+.marker-card .clinvar-pathogenic {
+  background: var(--status-danger-bg);
+  color: var(--status-danger-strong-text);
+  border: 1px solid var(--status-danger-border);
+}
+
+.marker-card .clinvar-likely-pathogenic {
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
+  border: 1px solid var(--status-warning-border);
+}
+
+.marker-card .clinvar-benign {
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+  border: 1px solid var(--status-success-border);
+}
+
+.marker-card .clinvar-uncertain {
+  background: var(--status-accent-bg);
+  color: var(--status-accent-text);
+  border: 1px solid var(--status-accent-border);
+}
+
+.marker-card .clinvar-other {
+  background: var(--report-severity-neutral-bg);
+  color: var(--report-severity-neutral-text);
+  border: 1px solid var(--report-severity-neutral-border);
+}
+
+.marker-card .review-status {
+  font-weight: 400;
+}
+
+.marker-card .population-chip {
+  background: var(--status-info-soft-bg);
+  color: var(--status-info-soft-text);
+  border: 1px solid var(--status-info-soft-border);
+}
+
+.marker-card .pharmgkb-chip {
+  background: var(--status-info-bg);
+  color: var(--status-info-text);
+  border: 1px solid var(--status-info-border);
+}
+
+.marker-card .clingen-chip {
+  background: var(--status-accent-bg);
+  color: var(--status-accent-text);
+  border: 1px solid var(--status-accent-border);
+}
+
+.marker-card .mane-chip {
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+  border: 1px solid var(--status-success-border);
+}
+
+.marker-card .gwas-detail {
+  margin: 0;
+  padding: var(--ds-s-1) var(--ds-s-3);
+  background: var(--report-explainer-bg);
+  border: 1px solid var(--report-explainer-border);
+  border-radius: var(--ds-r-sm);
+  font-size: var(--ds-fs-small);
+}
+
+.marker-card .gwas-detail summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-s-1);
+  min-height: 2rem;
+  color: var(--status-accent-text);
+  cursor: pointer;
+  font-weight: var(--ds-fw-semibold);
+  list-style: none;
+  user-select: none;
+}
+
+.marker-card .gwas-detail summary::-webkit-details-marker {
+  display: none;
+}
+
+.marker-card .gwas-body {
+  padding: var(--ds-s-1) 0 var(--ds-s-1) var(--ds-s-1);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.marker-card .gwas-count {
+  margin-left: var(--ds-s-1);
+}
+
+.marker-card .gwas-records {
+  margin: var(--ds-s-2) 0 0;
+  padding-left: 1.1rem;
+}
+
+.marker-card .gwas-records li {
+  margin: var(--ds-s-2) 0;
+}
+
+.marker-card .gwas-links {
+  display: flex;
+  gap: var(--ds-s-3);
+}
+
+.marker-card .gwas-links a {
+  color: var(--status-accent-text);
+}
+
+.marker-card .gwas-disclaimer {
+  margin: var(--ds-s-2) 0 0;
+}
+
+.marker-card .clinical-wording {
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+}
+
+.marker-card .clinical-wording summary {
+  width: fit-content;
+  min-height: 2rem;
+  line-height: 2rem;
+  cursor: pointer;
+  font-weight: var(--ds-fw-semibold);
+}
+
+.marker-card .clinical-wording p {
+  margin: var(--ds-s-2) 0 0;
+}
+
+/* Printed cards keep the paper palette the print sheet sets: no tinted chips, no borders from tokens. */
+@media print {
+  .marker-card .mk-label,
+  .marker-card .simple-finding-text,
+  .marker-card .simple-copy-signal,
+  .marker-card .simple-next-step,
+  .marker-card .mk-tech-block,
+  .marker-card .mk-tech-block dd,
+  .marker-card .mk-tech-block dt,
+  .marker-card .simple-direction-label,
+  .marker-card .related-finding-count,
+  .marker-card .confirm-pathway .confirm-list li {
+    color: inherit !important;
+    background: transparent !important;
+  }
+
+  .marker-card .mk-level,
+  .marker-card .mk-technical {
+    border-top-color: currentColor;
+  }
+
+  .marker-card .mk-technical > summary::before {
+    content: "";
+    width: 0;
+  }
+}

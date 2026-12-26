@@ -110,6 +110,14 @@
     handleTriggerActivate(event);
   }
 
+  // A plain-text trigger is a press-to-explain control: Enter or Space opens it, a second press closes it.
+  // Focus alone already opens the panel (onfocusin on the host) and Escape closes it.
+  function handleTriggerKeydown(event: KeyboardEvent) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    handleTriggerActivate(event);
+  }
+
   function syncInteractiveTrigger() {
     if (!interactiveChildren || !hostElement || !tooltipId) return;
     const nextTrigger = hostElement.querySelector<HTMLElement>(
@@ -211,8 +219,12 @@
     <span
       class={`tooltip-trigger ${triggerClass}`}
       bind:this={triggerElement}
+      role="button"
+      tabindex="0"
       aria-label={label}
+      aria-expanded={isOpen}
       aria-describedby={isOpen ? panelDescriptionId : undefined}
+      onkeydown={handleTriggerKeydown}
     >
       {@render children()}
     </span>
@@ -288,7 +300,7 @@
     background: var(--tooltip-bg);
     color: var(--tooltip-text);
     box-shadow: 0 0.75rem 2rem var(--shadow-tooltip);
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
     max-height: min(24rem, calc(100vh - 1rem));
     overflow-y: auto;
@@ -304,11 +316,11 @@
 
   .tooltip-panel strong {
     color: var(--tooltip-heading);
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
   }
 
   .tooltip-panel a {
-    color: var(--accent);
+    color: var(--accent-bright);
     font-weight: 700;
   }
 

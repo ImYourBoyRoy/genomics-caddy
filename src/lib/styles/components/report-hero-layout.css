@@ -1,0 +1,164 @@
+/* ./src/lib/styles/components/report-hero-layout.css */
+/*
+Purpose: The frame of the first-screen hero card (ReportHero). One column, four bands:
+  1. a top row: the eyebrow on the left, the report actions (Save personal report, Share or export) on the right;
+  2. the headline block: the headline and lead on the left, the "Start here" callout on the right (stacked on a narrow card);
+  3. the full-width "At a glance" list (rows are in report-home.css);
+  4. "How to read this" as a quiet three-part strip along the bottom (stacked on a narrow card).
+Also the one secondary button (.report-button) used for Details and See all results.
+The layout follows the width of the HERO CARD (a container query), not the window, so it also holds with the sidebar open:
+the top row keeps its two sides from 36rem, the headline and callout sit side by side and the strip has three parts from 48rem
+of card content (about a 1100px window with the sidebar open), and everything stacks below.
+Type, spacing and radius come from design-tokens.css (--ds-*); colours come from the theme variables, so dark and light both
+follow. Static sheet for WebKitGTK first paint; do not move these rules into a Svelte scoped <style> block. No hex or rgb, no
+gradient, no glow, no transitions. Every flex or grid child sets min-width: 0 and long words wrap.
+*/
+
+.report-hero-layout {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ds-s-5);
+}
+
+/* Top row: the eyebrow and, on its right, the report actions. */
+.report-hero-top {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ds-s-3) var(--ds-s-5);
+}
+
+.report-hero-actions {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.report-hero-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ds-s-5);
+  container-name: hero-main;
+  container-type: inline-size;
+}
+
+/* Headline block: words, then (side by side on a wide card) the "Start here" callout. */
+.report-hero-intro {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-s-4) var(--ds-s-6);
+  align-items: start;
+}
+
+.report-hero-words {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ds-s-3);
+}
+
+/* "How to read this": a quiet strip (one surface step, no accent): the title, then three short lines. */
+.report-howto {
+  display: flex;
+  min-width: 0;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: var(--ds-s-3);
+  padding: var(--ds-s-4) var(--ds-s-5);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-md);
+  background: var(--surface-subtle);
+}
+
+.report-howto-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-card-title);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+}
+
+.report-howto-list {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-s-3) var(--ds-s-5);
+  list-style: none;
+}
+
+.report-howto-item {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.report-howto-term {
+  color: var(--text-primary);
+  font-weight: var(--ds-fw-semibold);
+}
+
+@container hero (min-width: 36rem) {
+  /* The actions sit at the right edge: the buttons in a row, the privacy note under them, and the menu opens leftwards so it
+     stays inside the card. */
+  .report-hero-card .report-hero-actions .report-actions { align-items: flex-end; }
+  .report-hero-card .report-hero-actions .report-export-note { text-align: right; }
+  .report-hero-card .report-hero-actions .report-export-more-menu { right: 0; left: auto; }
+}
+
+@container hero (min-width: 48rem) {
+  .report-hero-intro { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .report-howto-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- The secondary button: Details, See all results ---------- */
+
+/* A calm, neutral outline (the accent is kept for the one primary action and the first result). On a row it turns accent
+   on hover and carries the row's click area (see .report-glance-side in report-home.css). */
+.report-button {
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ds-s-2) var(--ds-s-4);
+  border: 1px solid var(--control-border);
+  border-radius: var(--ds-r-sm);
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+
+.report-button:hover { border-color: var(--accent-bright); background: var(--surface-subtle); color: var(--accent-bright); }
+
+.report-button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media print {
+  .report-hero-layout { display: block; }
+  .report-hero-actions,
+  .report-button { display: none !important; }
+  /* "How to read this" prints with the result (it explains the labels on the page) and never splits across two pages. */
+  .report-howto {
+    margin-top: var(--ds-s-4);
+    border: 1px solid black !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

@@ -10,7 +10,8 @@
     searchQdrantTraitDiscovery,
   } from "../../api/tauri";
   import type { QdrantHit } from "../../types/research";
-  import ActivityPulse from "../common/loading/ActivityPulse.svelte";
+  import CalmProgress from "../common/loading/CalmProgress.svelte";
+  import { activateOnKey } from "../../utils/keyboardActivation";
   import "#lib/styles/components/vector-workbench.css";
 
   interface Props {
@@ -188,8 +189,8 @@
   </header>
 
   {#if !actionsEnabled}
-    <div class="workbench-boot-banner" role="status">
-      <ActivityPulse message="Waiting for connections…" accent="var(--accent-bright)" />
+    <div class="workbench-boot-banner">
+      <CalmProgress message="Waiting for connections…" accent="var(--accent-bright)" />
     </div>
   {/if}
 
@@ -202,7 +203,7 @@
 
   {#if loading}
     <div class="viewer-loading">
-      <ActivityPulse
+      <CalmProgress
         message={mode === "browse" ? "Loading indexed vectors…" : `Running ${mode} search…`}
         accent="var(--status-info-text)"
       />
@@ -227,7 +228,10 @@
             {#each points as hit (hit.rsid + String(hit.score))}
               <tr
                 class:selected={selected?.rsid === hit.rsid}
+                tabindex="0"
+                aria-current={selected?.rsid === hit.rsid ? "true" : undefined}
                 onclick={() => openHit(hit)}
+                onkeydown={activateOnKey(() => openHit(hit))}
               >
                 <td class="font-mono">{hit.rsid}</td>
                 <td>{hit.gene || "—"}</td>

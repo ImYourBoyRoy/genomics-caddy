@@ -1,0 +1,272 @@
+/* ./src/lib/styles/components/report-summary-lists.css */
+/*
+Purpose: The food rows of "Your summary" (SummaryFoodLists: tiers, chips, General nutrition label), the short
+"Before you take a medicine" block (SummaryMedicineNotes) and the goal callouts (lenses) in ReportSummary. Loaded after report-summary.css, which owns the section, the
+ranked concern cards and the shared buttons and chips.
+Tokens only; every flex child sets min-width: 0 and long text wraps, so nothing overflows at 640px or
+1865px. Meaning is never color only: confidence, tier and general-nutrition labels are text.
+*/
+
+/* ===== Food lists ===== */
+
+.summary-tier-title {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-s-2);
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+}
+
+.summary-tier-toggle-title { display: block; }
+
+.summary-tier-toggle {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: var(--ds-s-2);
+  border: 1px solid var(--border-color);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.summary-general-note {
+  max-width: var(--ds-measure);
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-medium);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.summary-count {
+  padding: 0 var(--ds-s-2);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-pill);
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-medium);
+}
+
+.summary-food-row {
+  display: flex;
+  min-width: 0;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-s-3);
+  padding: var(--ds-s-5);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--status-success-border);
+  border-radius: var(--ds-r-md);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+
+.summary-food-row[data-polarity="limit"] { border-left-color: var(--status-danger-border); }
+
+.summary-food-main {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-s-1) var(--ds-s-3);
+}
+
+.summary-food-name {
+  min-width: 0;
+  flex: 1 1 12rem;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-card-title);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+  overflow-wrap: anywhere;
+}
+
+.summary-food-chips {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: var(--ds-s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary-food-chip {
+  min-width: 0;
+  max-width: 100%;
+  padding: 2px var(--ds-s-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--ds-r-sm);
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* General nutrition is a different kind of statement from a DNA result: dashed, labelled, never solid. */
+.summary-general {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-s-1) var(--ds-s-2);
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.summary-general-tag {
+  display: inline-block;
+  padding: 0 var(--ds-s-2);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--ds-r-sm);
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+}
+
+/* ===== Before you take a medicine (calm: neutral card, info tint, no rank number, no amber) ===== */
+
+.summary-medicine {
+  display: flex;
+  min-width: 0;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: var(--ds-s-3);
+}
+
+.summary-medicine-list {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr));
+  gap: var(--ds-s-4);
+  align-items: start;
+  list-style: none;
+}
+
+.summary-medicine-row {
+  display: flex;
+  min-width: 0;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-s-3);
+  padding: var(--ds-s-5);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--status-info-border);
+  border-radius: var(--ds-r-md);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+}
+
+.summary-medicine-headline {
+  min-width: 0;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-card-title);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+  overflow-wrap: anywhere;
+}
+
+.summary-medicine-applies {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 2px var(--ds-s-3);
+  border: 1px solid var(--status-info-border);
+  border-radius: var(--ds-r-sm);
+  background: var(--status-info-bg);
+  color: var(--text-primary);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-medium);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.summary-medicine-row .summary-todo { width: 100%; box-sizing: border-box; }
+
+/* ===== Lenses ===== */
+
+.summary-lens {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ds-s-2);
+  padding: var(--ds-s-5);
+  border: 1px solid var(--status-info-border);
+  border-radius: var(--ds-r-md);
+  background: var(--status-info-bg);
+}
+
+.summary-lens-title {
+  max-width: var(--ds-measure);
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-card-title);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+  overflow-wrap: anywhere;
+}
+
+.summary-lens-blurb {
+  display: flex;
+  max-width: var(--ds-measure);
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-s-1) var(--ds-s-2);
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-body);
+  line-height: var(--ds-lh-body);
+  overflow-wrap: anywhere;
+}
+
+.summary-lens-picks {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: var(--ds-s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary-lens-pick {
+  min-width: 0;
+  max-width: 100%;
+  padding: 2px var(--ds-s-3);
+  border: 1px solid var(--status-info-border);
+  border-radius: var(--ds-r-sm);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font-size: var(--ds-fs-small);
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summary-food-row,
+  .summary-tier-toggle {
+    transition: none;
+    animation: none;
+  }
+}

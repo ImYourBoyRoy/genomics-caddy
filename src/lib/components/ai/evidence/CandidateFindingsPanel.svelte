@@ -100,22 +100,22 @@
   .candidates-panel { padding: 4px 0; }
   .cp-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .cp-header h4 { margin: 0; }
-  .hint, .muted { font-size: 0.82rem; opacity: 0.75; margin-bottom: 10px; }
-  .note-field { display: block; font-size: 0.82rem; margin-bottom: 10px; }
+  .hint, .muted { font-size: var(--ds-fs-small); opacity: 0.75; margin-bottom: 10px; }
+  .note-field { display: block; font-size: var(--ds-fs-small); margin-bottom: 10px; }
   .note-field input { width: 100%; margin-top: 4px; }
   .candidate-list { display: flex; flex-direction: column; gap: 10px; }
   .candidate-row {
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 10px;
-    background: rgba(0, 0, 0, 0.12);
+    background: var(--surface-inset);
   }
   .candidate-main { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
   .rsid-link { background: none; border: none; color: inherit; font-weight: 600; cursor: pointer; padding: 0; }
-  .gene, .trait, .status { font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; background: rgba(120, 160, 255, 0.12); }
-  .candidate-scores { font-size: 0.78rem; opacity: 0.8; margin-bottom: 4px; }
+  .gene, .trait, .status { font-size: var(--ds-fs-small); padding: 2px 8px; border-radius: 999px; background: rgba(120, 160, 255, 0.12); }
+  .candidate-scores { font-size: var(--ds-fs-small); opacity: 0.8; margin-bottom: 4px; }
   .candidate-flags { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
-  .flag { font-size: 0.68rem; padding: 1px 6px; border-radius: 999px; background: rgba(120, 160, 255, 0.12); }
+  .flag { font-size: var(--ds-fs-small); padding: 1px 6px; border-radius: 999px; background: rgba(120, 160, 255, 0.12); }
   .candidate-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-  .error { color: #f08080; }
+  .error { color: var(--status-danger-strong-text); }
 </style>

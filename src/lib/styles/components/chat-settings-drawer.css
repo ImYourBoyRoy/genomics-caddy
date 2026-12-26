@@ -34,7 +34,7 @@
   align-items: center;
   padding: 11px 14px;
   list-style: none;
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
   font-weight: 650;
   color: var(--text-primary);
   cursor: pointer;

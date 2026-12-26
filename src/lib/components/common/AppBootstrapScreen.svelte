@@ -297,7 +297,7 @@
     <!-- Inline headline styles: never rely on delayed CSS to reveal status text. -->
     <p
       class="startup-kicker"
-      style="margin:0;color:#7dd3fc;font-size:0.68rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;"
+      style="margin:0;color:#7dd3fc;font-size: var(--ds-fs-small);font-weight:800;"
     >
       {mode === "import" ? "DNA import" : mode === "resources" ? "Reference sync" : "Startup"}
     </p>
@@ -345,7 +345,7 @@
         caption={barCaption}
         label={barCaption}
         explanation={mode === "startup"
-          ? "An estimate across the four startup steps. The active step below shows marker-check progress; this is not the percentage of your whole DNA that was scanned."
+          ? "An estimate across the three startup steps. Building your results starts after you open a profile, and the Report tab shows that progress."
           : ""}
         {determinate}
       />
@@ -511,10 +511,8 @@
     gap: 0.75rem;
     margin-bottom: 0.65rem;
     color: var(--text-primary);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
   }
 
   .import-local-badge {
@@ -523,7 +521,7 @@
     border-radius: 999px;
     color: #86efac;
     font-family: var(--font-mono), monospace;
-    font-size: 0.58rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
     letter-spacing: 0;
     text-transform: none;
@@ -543,9 +541,7 @@
   .import-details-grid dt {
     margin-bottom: 0.12rem;
     color: var(--text-secondary);
-    font-size: 0.6rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: var(--ds-fs-small);
   }
 
   .import-details-grid dd {
@@ -553,7 +549,7 @@
     overflow: hidden;
     color: var(--text-primary);
     font-family: var(--font-mono), monospace;
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.35;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -564,7 +560,7 @@
     padding-top: 0.6rem;
     border-top: 1px solid rgba(148, 163, 184, 0.12);
     color: var(--text-secondary);
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 
@@ -592,7 +588,7 @@
     background: var(--surface-control);
     color: var(--text-primary);
     font: inherit;
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
     cursor: pointer;
     opacity: 1;

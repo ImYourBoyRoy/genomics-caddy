@@ -28,6 +28,7 @@ import {
   buildConditionEvidenceSummaries,
 } from './conditionEvidence';
 import { getLaypersonTranslation, getSimpleFindingCopy, type LaypersonTranslation } from "./layperson";
+import { plainReviewHeadline } from "./plainReviewCopy";
 import { normalizeFindingSemantics } from './findingSemantics';
 import { isCallableGenotype } from './genotype';
 import {
@@ -38,6 +39,12 @@ import {
 } from './callability';
 import type { PersonalSafetyContext } from "./personalSafetyContext";
 import { formatGeneticSexLabel } from "./uiLabels";
+import type { ReportSummary } from "./reportSummary.types";
+import {
+  buildRankedSummaryPayload,
+  rankedSummaryRulesBlock,
+  rankedSummaryStarterQuestions,
+} from "./rankedSummaryContext";
 
 // ---------------------------------------------------------------------------
 // Shared Interfaces (re-exported for convenience)
@@ -127,6 +134,11 @@ export interface PromptBuildParams {
   maxFindings?: number | null;
   /** Drop bulky support/catalog/coverage blobs when fitting a cloud token budget. */
   omitHeavyContext?: boolean;
+  /**
+   * The app's deterministic ranked summary. When present it leads the JSON context as `ranked_summary`
+   * and the prompt tells the model to treat its order as authoritative. Absent: the prompt is unchanged.
+   */
+  summary?: ReportSummary;
 }
 
 /**
@@ -256,7 +268,7 @@ export function buildMarkerPayload(
     source_names: (m.sources || []).map((source) => source.name),
     layperson_summary: layperson
       ? {
-          simple_impact: simpleCopy.plain_title,
+          simple_impact: plainReviewHeadline({ plain_title: simpleCopy.plain_title, gene: m.gene, direction_label: simpleCopy.direction_label }) || simpleCopy.plain_title,
           direction: simpleCopy.direction_label,
           simple_meaning: simpleCopy.signal,
           why_it_matters: simpleCopy.why_it_matters,
@@ -284,6 +296,7 @@ export function buildSystemPrompt(params: PromptBuildParams): string {
     jsonIndent = 2,
     maxFindings = null,
     omitHeavyContext = false,
+    summary,
   } = params;
 
   const todayStr = new Date().toDateString();
@@ -363,6 +376,7 @@ export function buildSystemPrompt(params: PromptBuildParams): string {
   
   if (contextMode === "developer_raw_json") {
     payloadContext = {
+      ...(summary ? { ranked_summary: buildRankedSummaryPayload(summary) } : {}),
       app_context: {
         name: "Genomics Caddy",
         version: "1.0.0",
@@ -397,6 +411,7 @@ export function buildSystemPrompt(params: PromptBuildParams): string {
     }[contextMode] || contextMode;
 
     payloadContext = {
+      ...(summary ? { ranked_summary: buildRankedSummaryPayload(summary) } : {}),
       app_context: {
         name: "Genomics Caddy",
         version: "1.0.0",
@@ -465,7 +480,7 @@ ${instructions}
 ${specialtyInstructions}
 
 ${conditionInstructions}
-
+${summary ? `\n${rankedSummaryRulesBlock()}\n` : ""}
 [JSON CONTEXT]
 ${jsonText}`;
 }
@@ -558,14 +573,16 @@ export function getActiveCategories(
  * Generate curated helper prompt buttons based on which finding categories
  * are active in the user's genomic profile.
  */
-export function getDynamicQuestions(cats: ActiveCategories): CuratedQuestion[] {
+export function getDynamicQuestions(cats: ActiveCategories, summary?: ReportSummary | null): CuratedQuestion[] {
+  // With a ranked summary, its starter questions lead; without one the list is exactly the curated helpers.
+  const summaryQuestions = rankedSummaryStarterQuestions(summary);
   const list = AI_PROMPT_HELPERS
     .filter((helper) => !helper.fallback && cats[helper.id])
     .map(({ label, text }) => ({ label, text }));
-  if (list.length > 0) return list;
+  if (list.length > 0) return [...summaryQuestions, ...list];
 
   const fallback = AI_PROMPT_HELPERS.find((helper) => helper.fallback);
-  return fallback ? [{ label: fallback.label, text: fallback.text }] : [];
+  return [...summaryQuestions, ...(fallback ? [{ label: fallback.label, text: fallback.text }] : [])];
 }
 
 // ---------------------------------------------------------------------------

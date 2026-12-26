@@ -109,7 +109,6 @@
     --bootstrap-glow-soft: rgba(129, 140, 248, 0.13);
     --bootstrap-glow-success: rgba(52, 211, 153, 0.28);
     --bootstrap-glow-error: rgba(251, 113, 133, 0.28);
-    --bootstrap-shimmer: rgba(255, 255, 255, 0.06);
     background:
       radial-gradient(circle at 78% 42%, rgba(30, 64, 175, 0.18), transparent 32%),
       radial-gradient(circle at 82% 78%, rgba(16, 185, 129, 0.08), transparent 42%),

@@ -1,0 +1,96 @@
+/* ./src/lib/styles/components/calm-progress.css
+ * The one shared "working" pattern (CalmProgress.svelte, and the same track classes where a screen
+ * draws its own bar): a plain 14px status line above a thin 4px track. Unknown progress is a short
+ * solid bar that slides; known progress fills from the left. No gradient, skew, glow or spinning
+ * border. Only transform animates (it keeps moving while the main thread is busy). With reduced
+ * motion the bar stops and "Working…" shows in words. Guarded by calmProgress.styles.test.ts.
+ */
+
+.calm-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-s-2);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.calm-progress-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ds-s-3);
+  margin: 0;
+  font-size: var(--ds-fs-small);
+  line-height: 1.4;
+}
+
+.calm-progress-label {
+  min-width: 0;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.calm-progress-value,
+.calm-progress-working {
+  flex: none;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.calm-progress-working {
+  display: none;
+}
+
+.calm-progress-track {
+  position: relative;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--border-color);
+}
+
+.calm-progress-bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 36%;
+  border-radius: inherit;
+  background: var(--calm-accent, var(--accent));
+}
+
+.calm-progress-bar:not(.calm-progress-slide) {
+  transition: width 200ms ease-out;
+}
+
+.calm-progress-slide {
+  animation: calm-progress-slide 1.6s var(--motion-ease-in-out, ease-in-out) infinite;
+}
+
+.calm-progress-error .calm-progress-label {
+  color: var(--status-danger-strong-text);
+}
+
+@keyframes calm-progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(280%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calm-progress-slide {
+    animation: none;
+    width: 100%;
+    opacity: 0.4;
+  }
+
+  .calm-progress-bar:not(.calm-progress-slide) {
+    transition: none;
+  }
+
+  .calm-progress-working {
+    display: inline;
+  }
+}

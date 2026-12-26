@@ -1,0 +1,93 @@
+/* ./src/lib/styles/components/report-summary-print.css */
+/*
+Purpose: Native print (browser print dialog or preview) rules for "Your summary": ReportSummary,
+SummaryConcernCard, SummaryMedicineNotes and SummaryFoodLists. The summary is the first page of a printed
+report (report-chapters.css ends its chapter with a page break), fully expanded, black on white.
+What it does: forces dark text on white (the app may be in dark theme, and some status tokens such as the
+caution yellow have no print value), keeps every card whole across pages, hides the buttons that only mean
+something on screen, and opens what is collapsed on screen: the "Why it ranks here" panels and the general
+food tier stay in the page with the hidden attribute, so nothing a reader folded is lost on paper.
+Colors are CSS named colors only (black, white); there is no hex or rgb in this sheet (the style guard in
+src/lib/styles/printSummary.styles.test.ts checks it). Meaning is carried by text labels, not by color.
+*/
+
+@media print {
+  .report-summary {
+    gap: 0.7rem;
+  }
+
+  /* Black on white whatever the theme; no tints or shadows on paper. */
+  .report-summary,
+  .report-summary * {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Cards and callouts: a plain black outline, a heavier left edge, never split across pages. */
+  .summary-concern,
+  .summary-food-row,
+  .summary-medicine-row,
+  .summary-lens,
+  .summary-empty {
+    border: 1px solid black !important;
+    border-left-width: 4px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Labels keep a hairline so a chip still reads as a label; the dashed one stays dashed (general nutrition). */
+  .summary-rank,
+  .summary-chip,
+  .summary-food-chip,
+  .summary-count,
+  .summary-lens-pick,
+  .summary-medicine-applies,
+  .summary-note {
+    border: 1px solid black !important;
+  }
+
+  .summary-general-tag { border: 1px dashed black !important; }
+  .summary-todo,
+  .summary-review-note { border-left: 3px solid black !important; }
+  .summary-disclaimer { border-top: 1px solid black !important; }
+
+  /* Collapsed on screen, open on paper. A class display value beats the hidden attribute, so name each one. */
+  .summary-detail[hidden] { display: flex !important; }
+  .summary-collapsed[hidden] { display: block !important; }
+
+  /* Buttons that open or jump on screen mean nothing on paper: the foot holds only those. */
+  .summary-link-button,
+  .summary-concern-foot,
+  .summary-tier-caret {
+    display: none !important;
+  }
+
+  /* The general-habits toggle prints as a plain heading. */
+  .summary-tier-toggle {
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0 !important;
+    font-weight: 800;
+  }
+
+  /* Keep a heading with what follows it, and avoid one-line stragglers in the story. */
+  .summary-section-title,
+  .summary-tier-title,
+  .summary-lens-title,
+  .summary-concern-headline,
+  .summary-medicine-headline,
+  .summary-food-name {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .summary-narrative-paragraph,
+  .summary-concern-why,
+  .summary-food-line {
+    orphans: 3;
+    widows: 3;
+  }
+}

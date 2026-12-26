@@ -4,7 +4,7 @@
 use serde::{Deserialize, Serialize};
 use std::path::Path;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum OfflineAssetId {
     GwasCatalog,
@@ -80,7 +80,17 @@ pub struct OfflineAssetDef {
     /// Human-readable expected size for UI display only.
     pub display_size: &'static str,
     pub kind: AssetKind,
+    /// Download host (empty for derived assets). Hosts of the same publisher
+    /// share one connection slot; see `scheduler::host_family`.
+    pub host: &'static str,
+    /// Extra disk the imported database takes beyond the downloaded file
+    /// (measured on a real install; used only for free-space estimates).
+    pub installed_estimate_bytes: u64,
+    /// Typical download size when no remote size is known yet (estimates only).
+    pub download_estimate_bytes: u64,
 }
+
+const MB: u64 = 1024 * 1024;
 
 pub fn all_assets() -> &'static [OfflineAssetDef] {
     &[
@@ -96,6 +106,9 @@ pub fn all_assets() -> &'static [OfflineAssetDef] {
             max_bytes: 900 * 1024 * 1024,
             display_size: "~73 MB",
             kind: AssetKind::GwasSync,
+            host: "ftp.ebi.ac.uk",
+            installed_estimate_bytes: 1_200 * MB,
+            download_estimate_bytes: 73 * MB,
         },
         OfflineAssetDef {
             id: OfflineAssetId::LiftoverChain,
@@ -109,6 +122,9 @@ pub fn all_assets() -> &'static [OfflineAssetDef] {
             max_bytes: 50 * 1024 * 1024,
             display_size: "~228 KB",
             kind: AssetKind::RemoteFile,
+            host: "hgdownload.soe.ucsc.edu",
+            installed_estimate_bytes: 0,
+            download_estimate_bytes: 228 * 1024,
         },
         OfflineAssetDef {
             id: OfflineAssetId::GnomadIndexManifest,
@@ -120,6 +136,9 @@ pub fn all_assets() -> &'static [OfflineAssetDef] {
             max_bytes: 1024 * 1024,
             display_size: "<1 MB (derived)",
             kind: AssetKind::Derived,
+            host: "",
+            installed_estimate_bytes: 0,
+            download_estimate_bytes: 0,
         },
         OfflineAssetDef {
             id: OfflineAssetId::ClinvarVariantSummary,
@@ -134,6 +153,9 @@ pub fn all_assets() -> &'static [OfflineAssetDef] {
             max_bytes: 4 * 1024 * 1024 * 1024,
             display_size: "~458 MB",
             kind: AssetKind::RemoteFile,
+            host: "ftp.ncbi.nlm.nih.gov",
+            installed_estimate_bytes: 3_300 * MB,
+            download_estimate_bytes: 458 * MB,
         },
         OfflineAssetDef {
             id: OfflineAssetId::ClinvarSubmissionSummary,
@@ -147,6 +169,9 @@ pub fn all_assets() -> &'static [OfflineAssetDef] {
             max_bytes: 2 * 1024 * 1024 * 1024,
             display_size: "~407 MB",
             kind: AssetKind::RemoteFile,
+            host: "ftp.ncbi.nlm.nih.gov",
+            installed_estimate_bytes: 4_600 * MB,
+            download_estimate_bytes: 407 * MB,
         },
         OfflineAssetDef {
             id: OfflineAssetId::PharmgkbClinicalVariants,
@@ -158,6 +183,9 @@ pub fn all_assets() -> &'static [OfflineAssetDef] {
             max_bytes: 200 * 1024 * 1024,
             display_size: "~74 KB",
             kind: AssetKind::RemoteFile,
+            host: "api.clinpgx.org",
+            installed_estimate_bytes: 5 * MB,
+            download_estimate_bytes: 74 * 1024,
         },
         OfflineAssetDef {
             id: OfflineAssetId::PharmgkbGenes,
@@ -169,6 +197,9 @@ pub fn all_assets() -> &'static [OfflineAssetDef] {
             max_bytes: 100 * 1024 * 1024,
             display_size: "~2.9 MB",
             kind: AssetKind::RemoteFile,
+            host: "api.clinpgx.org",
+            installed_estimate_bytes: 8 * MB,
+            download_estimate_bytes: 3 * MB,
         },
         OfflineAssetDef {
             id: OfflineAssetId::ClingenGeneValidity,
@@ -180,6 +211,9 @@ pub fn all_assets() -> &'static [OfflineAssetDef] {
             max_bytes: 100 * 1024 * 1024,
             display_size: "~1.1 MB",
             kind: AssetKind::RemoteFile,
+            host: "search.clinicalgenome.org",
+            installed_estimate_bytes: 4 * MB,
+            download_estimate_bytes: 1_200 * 1024,
         },
         OfflineAssetDef {
             id: OfflineAssetId::ManeSelectSummary,
@@ -193,6 +227,9 @@ pub fn all_assets() -> &'static [OfflineAssetDef] {
             max_bytes: 50 * 1024 * 1024,
             display_size: "~1.1 MB",
             kind: AssetKind::RemoteFile,
+            host: "ftp.ncbi.nlm.nih.gov",
+            installed_estimate_bytes: 12 * MB,
+            download_estimate_bytes: 1_200 * 1024,
         },
         OfflineAssetDef {
             id: OfflineAssetId::DbsnpMergedJson,
@@ -205,6 +242,9 @@ pub fn all_assets() -> &'static [OfflineAssetDef] {
             max_bytes: 8 * 1024 * 1024 * 1024,
             display_size: "~814 MB",
             kind: AssetKind::RemoteFile,
+            host: "ftp.ncbi.nih.gov",
+            installed_estimate_bytes: 1_200 * MB,
+            download_estimate_bytes: 814 * MB,
         },
         OfflineAssetDef {
             id: OfflineAssetId::DbsnpWithdrawnJson,
@@ -216,6 +256,9 @@ pub fn all_assets() -> &'static [OfflineAssetDef] {
             max_bytes: 1024 * 1024 * 1024,
             display_size: "~74 MB",
             kind: AssetKind::RemoteFile,
+            host: "ftp.ncbi.nih.gov",
+            installed_estimate_bytes: 100 * MB,
+            download_estimate_bytes: 74 * MB,
         },
         OfflineAssetDef {
             id: OfflineAssetId::Tier2VariantLocus,
@@ -227,6 +270,9 @@ pub fn all_assets() -> &'static [OfflineAssetDef] {
             max_bytes: 0,
             display_size: "derived",
             kind: AssetKind::Derived,
+            host: "",
+            installed_estimate_bytes: 0,
+            download_estimate_bytes: 0,
         },
     ]
 }
@@ -306,7 +352,39 @@ pub struct OfflineTierStatus {
 
 #[cfg(test)]
 mod tests {
-    use super::{OfflineAssetId, asset_def};
+    use super::{AssetKind, OfflineAssetId, all_assets, asset_def};
+
+    #[test]
+    fn every_download_declares_the_host_of_its_url_and_derived_assets_declare_none() {
+        for def in all_assets() {
+            match def.url {
+                Some(url) => {
+                    let parsed = url::Url::parse(url).expect("manifest URL must parse");
+                    assert_eq!(parsed.host_str(), Some(def.host), "{:?}", def.id);
+                    assert_ne!(def.kind, AssetKind::Derived);
+                    assert!(def.download_estimate_bytes > 0, "{:?}", def.id);
+                }
+                None => {
+                    assert!(def.host.is_empty(), "{:?}", def.id);
+                    assert_eq!(def.download_estimate_bytes, 0, "{:?}", def.id);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn large_catalogs_carry_the_measured_install_sizes() {
+        let gib = 1024u64 * 1024 * 1024;
+        let installed = |id| asset_def(id).expect("asset").installed_estimate_bytes;
+        assert!(installed(OfflineAssetId::ClinvarVariantSummary) > 3 * gib);
+        assert!(installed(OfflineAssetId::ClinvarSubmissionSummary) > 4 * gib);
+        assert!(installed(OfflineAssetId::GwasCatalog) > gib);
+        assert!(
+            installed(OfflineAssetId::DbsnpMergedJson)
+                + installed(OfflineAssetId::DbsnpWithdrawnJson)
+                >= gib
+        );
+    }
 
     #[test]
     fn pharmgkb_downloads_use_the_current_clinpgx_host() {

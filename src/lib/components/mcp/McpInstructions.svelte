@@ -42,19 +42,19 @@
 <section class="mcp-instructions-section">
   <div class="tabs-header">
     <button class="tab-item" class:active={activeTab === "claude"} onclick={() => activeTab = "claude"}>
-      💬 Claude Desktop
+      Claude Desktop
     </button>
     <button class="tab-item" class:active={activeTab === "cursor"} onclick={() => activeTab = "cursor"}>
-      🛰️ Cursor
+      Cursor
     </button>
     <button class="tab-item" class:active={activeTab === "cline"} onclick={() => activeTab = "cline"}>
-      💻 Cline / Roo
+      Cline / Roo
     </button>
     <button class="tab-item" class:active={activeTab === "claude-code"} onclick={() => activeTab = "claude-code"}>
-      🐚 Claude Code
+      Claude Code
     </button>
     <button class="tab-item" class:active={activeTab === "raw"} onclick={() => activeTab = "raw"}>
-      ⚙️ Raw CLI
+      Raw CLI
     </button>
   </div>
 
@@ -64,7 +64,7 @@
         <h4>Claude Desktop Setup</h4>
         <p>Add the following server configuration to your global config file:</p>
         <div class="path-badge">
-          📄 Path: <code class="font-mono">%APPDATA%\Claude\claude_desktop_config.json</code>
+          Path: <code class="font-mono">%APPDATA%\Claude\claude_desktop_config.json</code>
         </div>
 
         <div class="code-container">
@@ -72,14 +72,14 @@
             class="copy-btn"
             onclick={() => copyText(claudeConfig, "claude")}
           >
-            {copyStatus === "claude" ? "✅ Copied!" : "📋 Copy Config"}
+            {copyStatus === "claude" ? "Copied!" : "Copy Config"}
           </button>
           <pre><code class="language-json">{claudeConfig}</code></pre>
         </div>
 
         {#if isDevMode}
           <div class="info-alert mt-3">
-            <strong>💡 Dev Note:</strong> This spawns the server via <code>npm run mcp</code> which launches inside your project workspace folder <code>{projectDir}</code>.
+            <strong>Dev Note:</strong> This spawns the server via <code>npm run mcp</code> which launches inside your project workspace folder <code>{projectDir}</code>.
           </div>
         {/if}
       </div>
@@ -112,7 +112,7 @@
                     class="copy-btn-inline"
                     onclick={() => copyText(cursorConfig.command, "cursor-cmd")}
                   >
-                    {copyStatus === "cursor-cmd" ? "✅" : "📋"}
+                    {copyStatus === "cursor-cmd" ? "Copied" : "Copy"}
                   </button>
                 </div>
               </td>
@@ -122,7 +122,7 @@
 
         {#if isDevMode}
           <div class="info-alert mt-3">
-            <strong>💡 Dev Note:</strong> For Cursor to locate <code>npm</code>, make sure Cursor is launched from a terminal environment that has Node.js in its <code>PATH</code>, or specify the absolute path to your global <code>npm.cmd</code>.
+            <strong>Dev Note:</strong> For Cursor to locate <code>npm</code>, make sure Cursor is launched from a terminal environment that has Node.js in its <code>PATH</code>, or specify the absolute path to your global <code>npm.cmd</code>.
           </div>
         {/if}
       </div>
@@ -131,7 +131,7 @@
         <h4>Cline / Roo Code Setup</h4>
         <p>Cline and Roo Code store their MCP settings inside VS Code's global storage directory:</p>
         <div class="path-badge">
-          📄 Path: <code class="font-mono">%APPDATA%\Code\User\globalStorage\saoudrizwan.claude-dev\settings\cline_mcp_settings.json</code>
+          Path: <code class="font-mono">%APPDATA%\Code\User\globalStorage\saoudrizwan.claude-dev\settings\cline_mcp_settings.json</code>
         </div>
 
         <div class="code-container">
@@ -139,7 +139,7 @@
             class="copy-btn"
             onclick={() => copyText(clineConfig, "cline")}
           >
-            {copyStatus === "cline" ? "✅ Copied!" : "📋 Copy Config"}
+            {copyStatus === "cline" ? "Copied!" : "Copy Config"}
           </button>
           <pre><code class="language-json">{clineConfig}</code></pre>
         </div>
@@ -154,7 +154,7 @@
             class="copy-btn"
             onclick={() => copyText(claudeCodeCommand, "claudecode")}
           >
-            {copyStatus === "claudecode" ? "✅ Copied!" : "📋 Copy Command"}
+            {copyStatus === "claudecode" ? "Copied!" : "Copy Command"}
           </button>
           <pre><code class="language-bash">{claudeCodeCommand}</code></pre>
         </div>
@@ -170,7 +170,7 @@
             class="copy-btn"
             onclick={() => copyText(rawCommand, "raw")}
           >
-            {copyStatus === "raw" ? "✅ Copied!" : "📋 Copy Command"}
+            {copyStatus === "raw" ? "Copied!" : "Copy Command"}
           </button>
           <pre><code class="language-bash">{rawCommand}</code></pre>
         </div>
@@ -181,7 +181,7 @@
 
 <style>
   .mcp-instructions-section {
-    background: rgba(0, 0, 0, 0.15);
+    background: var(--surface-inset);
     border: 1px solid var(--border-color);
     border-radius: 8px;
     overflow: hidden;
@@ -189,7 +189,7 @@
 
   .tabs-header {
     display: flex;
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--surface-inset);
     border-bottom: 1px solid var(--border-color);
     overflow-x: auto;
   }
@@ -199,7 +199,7 @@
     border: none;
     color: var(--text-secondary);
     padding: 12px 16px;
-    font-size: 0.82rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s;
@@ -209,13 +209,13 @@
 
   .tab-item:hover {
     color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--surface-subtle);
   }
 
   .tab-item.active {
-    color: var(--accent);
+    color: var(--accent-bright);
     border-bottom-color: var(--accent);
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--surface-subtle);
   }
 
   .tab-body {
@@ -230,20 +230,20 @@
   }
 
   .instruction-content p {
-    font-size: 0.82rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
     color: var(--text-secondary);
     margin: 0 0 12px 0;
   }
 
   .path-badge {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--surface-subtle);
     padding: 6px 12px;
     border-radius: 4px;
-    font-size: 0.75rem;
-    color: #e5e7eb;
+    font-size: var(--ds-fs-small);
+    color: var(--text-primary);
     margin-bottom: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
     display: inline-block;
   }
 
@@ -258,14 +258,14 @@
   .code-container pre {
     margin: 0;
     padding: 14px;
-    background: rgba(0, 0, 0, 0.35);
+    background: var(--surface-inset);
     overflow-x: auto;
   }
 
   .code-container code {
     font-family: monospace;
-    font-size: 0.8rem;
-    color: #c7d2fe;
+    font-size: var(--ds-fs-small);
+    color: var(--text-secondary);
     display: block;
     line-height: 1.4;
   }
@@ -275,11 +275,11 @@
     top: 8px;
     right: 8px;
     background: rgba(20, 184, 166, 0.2);
-    border: 1px solid rgba(20, 184, 166, 0.4);
-    color: #ffffff;
+    border: 1px solid var(--accent-border);
+    color: var(--text-primary);
     padding: 4px 8px;
     border-radius: 4px;
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     cursor: pointer;
     transition: all 0.2s;
   }
@@ -293,7 +293,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     padding: 4px 8px;
     border-radius: 4px;
@@ -302,7 +302,7 @@
   .inline-code-container code {
     flex: 1;
     word-break: break-all;
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
   }
 
   .copy-btn-inline {
@@ -310,7 +310,7 @@
     border: none;
     color: var(--text-secondary);
     cursor: pointer;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     padding: 2px;
   }
 
@@ -319,7 +319,7 @@
   }
 
   .step-list {
-    font-size: 0.82rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     padding-left: 20px;
     margin-bottom: 14px;
@@ -333,7 +333,7 @@
     width: 100%;
     border-collapse: collapse;
     margin-top: 10px;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
   }
 
   .config-table th, .config-table td {
@@ -343,7 +343,7 @@
   }
 
   .config-table th {
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--surface-inset);
     width: 100px;
     color: var(--text-primary);
   }
@@ -353,20 +353,20 @@
     border: 1px solid rgba(20, 184, 166, 0.2);
     padding: 10px 14px;
     border-radius: 6px;
-    font-size: 0.78rem;
-    color: #e0e7ff;
+    font-size: var(--ds-fs-small);
+    color: var(--text-primary);
     line-height: 1.4;
   }
 
   .info-alert code {
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--surface-inset);
     padding: 1px 4px;
     border-radius: 3px;
     font-family: monospace;
   }
 
   .hint {
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
 

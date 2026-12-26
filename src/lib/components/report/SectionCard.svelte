@@ -12,6 +12,8 @@
     getSharedInterpretations,
     normalizeSharedInterpretation,
   } from '../../utils/sharedInterpretations';
+  import { sectionCountSentence } from '../../utils/markerCardCopy';
+  import '#lib/styles/components/report-detail.css';
 
   /*
   Module Docstring:
@@ -19,7 +21,8 @@
   Responsibilities:
   - Display category title and either a risk-associated copy ratio OR a
     descriptive plain-language summary. The ratio is not disease probability.
-  - Show direction-aware tallied counts so users see the breakdown.
+  - Show direction-aware tallied counts so users see the breakdown: one readable sentence in Simple mode
+    ("1 possible link, 2 to confirm, 21 not called."), pills in Clinical and Compare.
   - Render a controlled collapse/expand surface for the parent report.
   Key Inputs: section (EvaluatedSection).
   Key Outputs: Category report segment.
@@ -85,6 +88,7 @@
   let simpleSummaryParts = $derived(getSimpleSectionSummaryParts(section.summary));
   let countParts = $derived(summaryParts.filter((part) => !part.endsWith('not tested')));
   let simpleCountParts = $derived(simpleSummaryParts.filter((part) => !part.endsWith('not called')));
+  let summarySentence = $derived(sectionCountSentence(simpleCountParts, section.summary.no_data_count ?? 0));
   let showPercent = $derived(section.summary.show_percent_score);
   let activeCount = $derived(
     section.markers.filter((marker) => marker.severity_class !== 'benign' && marker.severity_class !== 'no_data').length
@@ -133,6 +137,9 @@
           {/if}
         </button>
       </h4>
+      {#if viewMode === 'simple' && summarySentence}
+        <p class="section-summary-sentence summary-line">{summarySentence}</p>
+      {/if}
       {#if viewMode !== 'simple'}
         <Tooltip
           label="DNA calls present"
@@ -162,15 +169,15 @@
           label="Clinical confirmation needed"
           description="This section contains a risk-direction marker that should only be interpreted after a clinical test. No percentage is shown."
         >
-          <span class="sec-score-badge badge-warning">Confirm risk markers first</span>
+          <span class="sec-score-badge badge-warning">Check these first</span>
         </Tooltip>
       {:else if section.summary.all_require_confirmation}
         <Tooltip label="Clinical validation required" description="High-stakes clinical variants require medical-grade confirmation before assigning risk estimates.">
-          <span class="sec-score-badge badge-warning">{viewMode === 'simple' ? 'Confirm first' : '⚠️ Clinical validation required'}</span>
+          <span class="sec-score-badge badge-warning">{viewMode === 'simple' ? 'Check these first' : 'Clinical validation required'}</span>
         </Tooltip>
       {:else if section.summary.risk_possible === 0}
         <Tooltip label="Context and modifier traits" description="This category contains environmental, dietary, lifestyle, or other context markers rather than direct disease indicators.">
-          <span class="sec-score-badge badge-info">ℹ️ Context and modifier traits</span>
+          <span class="sec-score-badge badge-info">Context and modifier traits</span>
         </Tooltip>
       {:else}
         <span class="sec-score-descriptive">
@@ -188,21 +195,17 @@
   >
     {#if !isCollapsed}
       <div class="section-body" transition:slide={{ duration: reduceMotion ? 0 : 200 }}>
-        <!-- Direction-aware breakdown pills -->
-        <div class="section-summary-pills" class:simple-summary={viewMode === 'simple'} aria-label="Section finding summary">
-          {#if viewMode === 'simple'}
-            <span class="summary-line">
-              {simpleCountParts.join(' · ')}{#if noDataCount > 0}{simpleCountParts.length > 0 ? ' · ' : ''}{noDataCount} not called{/if}
-            </span>
-          {:else}
+        <!-- Direction-aware breakdown pills (Simple mode says it as one sentence in the header). -->
+        {#if viewMode !== 'simple'}
+          <div class="section-summary-pills" role="group" aria-label="Section finding summary">
             {#each countParts as part}
               <span class="summary-pill">{part}</span>
             {/each}
             {#if noDataCount > 0}
               <span class="summary-pill coverage-note">{noDataCount} not called</span>
             {/if}
-          {/if}
-        </div>
+          </div>
+        {/if}
 
         {#if viewMode === 'compare' && sharedInterpretations.length > 0}
           <details class="section-shared-context">
@@ -265,7 +268,7 @@
   }
 
   .section-card {
-    scroll-margin-top: 1rem;
+    scroll-margin-top: var(--report-chapter-scroll-offset, 7.5rem);
   }
 
   .section-title-area {
@@ -306,7 +309,7 @@
   .collapse-icon {
     width: 1rem;
     color: var(--text-secondary);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     transition: transform 160ms ease;
   }
 
@@ -314,7 +317,17 @@
     flex: 1 1 auto;
     min-width: 0;
     margin: 0;
-    font-size: 1rem;
+    font-size: var(--ds-fs-card-title);
+    font-weight: var(--ds-fw-semibold);
+    line-height: var(--ds-lh-heading);
+  }
+
+  /* One readable sentence under the title, in line with the title text (icon width plus the toggle padding). */
+  .section-summary-sentence {
+    flex: 1 0 100%;
+    margin: 0;
+    padding-left: 1.85rem;
+    color: var(--text-secondary);
   }
 
   .section-heading .section-toggle {
@@ -329,8 +342,11 @@
 
   .section-count-pill,
   .section-active-pill {
-    padding: 0.2rem 0.45rem;
-    font-size: 0.68rem;
+    padding: 2px var(--ds-s-3);
+    border-radius: var(--ds-r-pill);
+    font-size: var(--ds-fs-small);
+    font-weight: var(--ds-fw-medium);
+    line-height: 1.4;
   }
 
   .section-count-pill {
@@ -373,13 +389,12 @@
 
   .sec-score-badge {
     display: inline-block;
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 0.78rem;
-    font-weight: 600;
+    padding: 2px var(--ds-s-3);
+    border-radius: var(--ds-r-pill);
+    font-size: var(--ds-fs-small);
+    font-weight: var(--ds-fw-semibold);
+    line-height: 1.4;
     text-align: right;
-    letter-spacing: 0.01em;
-    box-shadow: 0 2px 8px var(--shadow-subtle);
     border: 1px solid transparent;
   }
 
@@ -395,8 +410,8 @@
     background: transparent;
     color: var(--text-primary);
     font: inherit;
-    font-size: 0.84rem;
-    font-weight: 650;
+    font-size: var(--ds-fs-small);
+    font-weight: var(--ds-fw-semibold);
     line-height: 1.4;
     text-align: right;
     overflow-wrap: anywhere;
@@ -427,12 +442,12 @@
   }
 
   .sec-score-descriptive {
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
-    opacity: 0.8;
   }
 
   .coverage-pill {
+    font-size: var(--ds-fs-small);
     color: var(--coverage-text);
     background: var(--coverage-bg);
     border: 1px solid var(--coverage-border);
@@ -454,13 +469,13 @@
     border-radius: 0.35rem;
     background: var(--surface-subtle);
     color: var(--text-secondary);
-    font-size: 0.74rem;
-    line-height: 1.4;
+    font-size: var(--ds-fs-small);
+    line-height: 1.5;
   }
 
   .section-follow-up-label {
     color: var(--status-info-text);
-    font-weight: 800;
+    font-weight: var(--ds-fw-semibold);
   }
 
   .section-shared-context {
@@ -473,17 +488,23 @@
   .section-shared-context summary {
     min-height: 2.35rem;
     padding: 0.55rem 0.75rem;
-    color: var(--accent);
-    font-size: 0.76rem;
-    font-weight: 700;
+    color: var(--accent-bright);
+    font-size: var(--ds-fs-small);
+    font-weight: var(--ds-fw-semibold);
     cursor: pointer;
+  }
+
+  .section-shared-context summary:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
   }
 
   .section-shared-context-body {
     padding: 0 0.75rem 0.65rem;
     color: var(--text-secondary);
-    font-size: 0.72rem;
-    line-height: 1.4;
+    font-size: var(--ds-fs-small);
+    line-height: 1.5;
   }
 
   .section-shared-context-body p {

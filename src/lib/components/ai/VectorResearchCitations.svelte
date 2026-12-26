@@ -155,10 +155,10 @@
             {/if}
             {#if hit.rsid && onNavigateToVariant}
               <div class="nav-row">
-                <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigateToVariant?.(hit.rsid, "report")}>📋 Report</button>
-                <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigateToVariant?.(hit.rsid, "map")}>🗺️ Map</button>
-                <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigateToVariant?.(hit.rsid, "browser")}>🔍 Browser</button>
-                <button type="button" class="btn btn-secondary btn-xs" onclick={() => onOpenEvidence?.(hit.rsid)}>🔬 Evidence</button>
+                <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigateToVariant?.(hit.rsid, "report")}>Report</button>
+                <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigateToVariant?.(hit.rsid, "map")}>Map</button>
+                <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigateToVariant?.(hit.rsid, "browser")}>Browser</button>
+                <button type="button" class="btn btn-secondary btn-xs" onclick={() => onOpenEvidence?.(hit.rsid)}>Evidence</button>
               </div>
             {/if}
           </article>
@@ -182,10 +182,10 @@
     border: 1px solid var(--border-color);
     border-radius: 8px;
     background: rgba(56, 189, 248, 0.06);
-    font-size: 0.82rem;
+    font-size: var(--ds-fs-small);
   }
   .vector-citations--muted {
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--surface-subtle);
     color: var(--text-muted, #94a3b8);
   }
   .vector-citations--error {
@@ -208,7 +208,7 @@
     padding: 0;
   }
   .query-pill {
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     opacity: 0.85;
     font-style: italic;
   }
@@ -219,12 +219,12 @@
     padding: 6px 8px;
     border-radius: 6px;
     border: 1px solid var(--border-color);
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--surface-inset);
     color: inherit;
   }
   .index-brief {
     margin: 0 0 8px;
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
     opacity: 0.88;
   }
@@ -235,7 +235,7 @@
     margin-bottom: 4px;
   }
   .score-chip {
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     padding: 1px 6px;
     border-radius: 4px;
     background: rgba(56, 189, 248, 0.15);
@@ -246,7 +246,7 @@
   }
   .synthesis {
     margin: 0 0 4px;
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.35;
     opacity: 0.9;
   }
@@ -260,8 +260,8 @@
   .hit-card {
     padding: 8px;
     border-radius: 6px;
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--surface-inset);
+    border: 1px solid var(--border-color);
   }
   .hit-card header {
     display: flex;
@@ -271,22 +271,22 @@
     margin-bottom: 4px;
   }
   .rsid {
-    color: var(--accent-color, #38bdf8);
+    color: var(--status-info-text);
   }
   .gene {
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     padding: 1px 6px;
     border-radius: 4px;
     background: rgba(168, 85, 247, 0.2);
   }
   .genotype {
     font-family: monospace;
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     opacity: 0.9;
   }
   .score {
     margin-left: auto;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     opacity: 0.75;
   }
   .cat-tag {
@@ -295,10 +295,10 @@
     margin-bottom: 4px;
     padding: 1px 6px;
     border-radius: 4px;
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     text-transform: capitalize;
     background: rgba(34, 197, 94, 0.15);
-    color: #86efac;
+    color: var(--status-success-text);
   }
   .category-tags {
     margin-bottom: 4px;
@@ -311,27 +311,27 @@
   .assoc-list {
     margin: 4px 0;
     padding-left: 1.1rem;
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     opacity: 0.85;
   }
   .assoc-gene {
-    color: var(--accent-secondary, #a78bfa);
+    color: var(--status-accent-text);
   }
   .meta {
     display: inline-block;
     margin-right: 8px;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     opacity: 0.8;
   }
   .meta.clinvar {
-    color: #fbbf24;
+    color: var(--status-warning-text);
   }
   .no-filter {
     margin: 0;
     opacity: 0.7;
   }
   .btn-xs {
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     padding: 2px 8px;
   }
   .nav-row {

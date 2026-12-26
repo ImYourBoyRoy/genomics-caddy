@@ -240,6 +240,10 @@
       overflow: visible !important;
     }
 
+    /* Print size exception (round 12), on purpose: this sheet is a dense hand-off for a clinician and has a page budget
+       (empty 1 page, typical and heavy at most 2; `pnpm run audit:clinician-print`). Body text is 9pt, table cells 7.8pt and
+       the smallest note 7.5pt, black or dark slate on white. The rest of the print sheet (print.css) never goes under 10pt.
+       Raise these sizes only together with the page limits in that audit; styles/print.styles.test.ts pins the floor. */
     .clinician-print-sheet {
       display: block;
       box-sizing: border-box;
@@ -259,10 +263,8 @@
     .cps-kicker {
       margin: 0;
       color: #0f766e;
-      font-size: 8pt;
+      font-size: 9pt;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
     }
 
     h1 {

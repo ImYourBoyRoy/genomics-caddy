@@ -1,5 +1,6 @@
 <!-- ./src/lib/components/report/DashboardSummaryPanel.svelte -->
 <script lang="ts">
+import { tick, type Snippet } from 'svelte';
 import type { GeneratedReport } from '../../types/genomics';
 import allergySensitivityCatalog from '../../marker-packs/allergy_sensitivity_catalog.json';
 import sourceRegistry from '../../marker-packs/source_registry.json';
@@ -11,7 +12,28 @@ import FindingChangesPanel from './FindingChangesPanel.svelte';
 import GeneScreenPanel from './GeneScreenPanel.svelte';
   import ReviewFirstList from './ReviewFirstList.svelte';
   import ConvergencePanel from './ConvergencePanel.svelte';
-import { getCompactGuidanceText, getCompactSupplementName, getCompactSupplementReason, getLaypersonTranslation, getSimpleFindingCopy } from '../../utils/layperson';
+  import ReportChapter from './ReportChapter.svelte';
+  import ReportSummarySection from './ReportSummary.svelte';
+  import ReportHero from './ReportHero.svelte';
+  import ReportQuickCards from './ReportQuickCards.svelte';
+  import NutrientAttentionCard from './NutrientAttentionCard.svelte';
+  import ReportNarrative from './ReportNarrative.svelte';
+  import { scrollBehaviorForMotion } from './reportHome';
+  import { summaryForReport } from '../../utils/reportSummaryCache';
+  import type { AncestryGroup } from '../../utils/ancestryGroup';
+  import type { ReportSummary } from '../../utils/reportSummary.types';
+  import { buildNutrientInsights, markersOfReport } from '../../utils/nutrientInsights';
+  import RecommendationThemeGroupList from './RecommendationThemeGroupList.svelte';
+  import ReportChapterNav from './ReportChapterNav.svelte';
+  import { buildConvergence } from '../../utils/linkedConditions';
+  import { buildReportReferenceRegistry } from '../../utils/reportReferences';
+  import { groupGenomeWideConditionAssociations } from '../../utils/genomewideConditionDiscovery';
+  import {
+    buildChapterList,
+    isReportChapterId,
+    type ReportChapterId,
+    type ReportChapterOpenState,
+  } from '../../utils/reportChapters';
 import type { PresentationMode } from '../../utils/presentationPreferences';
 
   interface Props {
@@ -22,6 +44,24 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     onJumpToSection?: (sectionName: string) => void;
     onOpenPlan?: () => void;
     presentationMode?: PresentationMode;
+    /** Open/closed state of every report chapter. Owned and persisted per profile by ReportView. */
+    chapterOpen: ReportChapterOpenState;
+    onChapterToggle: (id: ReportChapterId, open: boolean) => void;
+    /** Chapter chip pressed: open that chapter and scroll to it. */
+    onSelectChapter: (id: ReportChapterId) => void;
+    onSetAllChapters: (open: boolean) => void;
+    /** Markers shown in the "All markers" chapter (after the report filters). */
+    markerCount?: number;
+    /** Content of the "All markers by area" chapter (reading controls and the marker cards), from ReportView. */
+    markersChapter?: Snippet;
+    /** Content of the "Reference" chapter (data notices and the reference index), from ReportView. */
+    referenceChapter?: Snippet;
+    /** The slim "N markers checked" line (ReportContextLine), placed between the first screen and the "Jump to" row. */
+    contextLine?: Snippet;
+    /** The report actions (Save personal report, Share or export), shown in the side column of the hero card. From ReportView. */
+    heroActions?: Snippet;
+    /** The population group the person chose for this profile (Context tab), or null. Changes the summary's "how common" wording. */
+    ancestry?: AncestryGroup | null;
   }
 
   let {
@@ -32,21 +72,58 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     onJumpToSection,
     onOpenPlan,
     presentationMode = 'simple',
+    chapterOpen,
+    onChapterToggle,
+    onSelectChapter,
+    onSetAllChapters,
+    markerCount,
+    markersChapter,
+    referenceChapter,
+    contextLine,
+    heroActions,
+    ancestry = null,
   }: Props = $props();
 
   let plan = $derived<ActionablePlan>(deriveActionablePlan(report));
+  // The ranked "Your summary": one per report, cached by report object (utils/reportSummaryCache.ts) and reused by
+  // the exports, the Plan tab and Ask AI. This panel already derived the plan, so it hands that over.
+  let rankedSummary = $derived<ReportSummary>(summaryForReport(report, plan, ancestry)!);
+  // The nutrients the DNA suggests paying attention to, read from the report's own markers (nutrientInsights.ts). Foods on
+  // the first screen are a byproduct of these. Presentation only: it never changes the ranking above.
+  let nutrientInsights = $derived(buildNutrientInsights(markersOfReport(report)));
+
+  /** "See all results" / "See all food ideas" in Your summary: open that chapter and scroll to it. */
+  function openFullReport(chapterId: string): void {
+    onSelectChapter(isReportChapterId(chapterId) ? chapterId : 'review');
+  }
+
+  /**
+   * A link on the first screen (a "Details" link, a food card, the medicine card): open "Details for each result" if it is
+   * folded, wait for it to lay out, then scroll to the card or block with that id. The scroll margin on chapter
+   * anchors keeps it clear of the sticky bars.
+   */
+  async function jumpToSummaryTarget(domId: string): Promise<void> {
+    if (!chapterOpen.summary) onChapterToggle('summary', true);
+    await tick();
+    const target = document.getElementById(domId);
+    if (!target) return;
+    target.scrollIntoView({ behavior: scrollBehaviorForMotion(), block: 'start' });
+    // Move focus too, so a keyboard or screen-reader user lands on the card they asked for, not back in the hero.
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  }
   const hairSourceRecords = sourceRegistry.sources as unknown as Record<string, { name: string; url: string }>;
   let otherConditionEvidence = $derived(plan.conditionEvidence);
 
-  // Fresh profile defaults keep Review-first + lab follow-ups open; other
-  // guidance panels stay collapsed until the user expands them.
+  // The report chapters now hold the collapsing layer (a chapter opens when the reader asks for it), so the
+  // guidance cards inside an open chapter start open too. A reader can still fold any card, per profile.
   let collapsed = $state({
     topFindings: false,
-    allergy: true,
-    diet: true,
-    supplements: true,
-    activity: true,
-    medication: true,
+    allergy: false,
+    diet: false,
+    supplements: false,
+    activity: false,
+    medication: false,
     labTests: false,
   });
   let loadedCollapseProfileId = $state<number | null>(null);
@@ -57,19 +134,20 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   let readableCatalogAssociations = $derived(plan.catalogAssociations.filter(catalogLabelIsReadable));
 
   function dashboardCollapseStorageKey(profileId: number): string {
-    // v3: labs + review queue open by default; prior keys forced everything closed.
-    return `genomics_dashboard_collapsed_v3_${profileId}`;
+    // v4: chapters own the first collapse layer, so cards inside an open chapter start open. v3 and older kept
+    // most cards closed by default and would hide them behind a second click.
+    return `genomics_dashboard_collapsed_v4_${profileId}`;
   }
 
   $effect(() => {
     if (!sampleId || loadedCollapseProfileId === sampleId) return;
     const defaults = {
       topFindings: false,
-      allergy: true,
-      diet: true,
-      supplements: true,
-      activity: true,
-      medication: true,
+      allergy: false,
+      diet: false,
+      supplements: false,
+      activity: false,
+      medication: false,
       // Keep the lab/test follow-up list visible by default — users look for it first.
       labTests: false,
     };
@@ -97,7 +175,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
       // The in-memory dashboard remains usable when localStorage is unavailable.
     }
   }
-
 
   function conditionMatchLabel(summary: ConditionEvidenceSummary): string {
     if (summary.genetic_combination) {
@@ -157,24 +234,12 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     return domain.label || domain.id.replaceAll('_', ' ');
   }
 
-  function recommendationBasis(item: { evidence_level: string; basis_marker_count?: number }): string {
-    const markerCount = item.basis_marker_count || 0;
-    const markerLabel = markerCount
-      ? `${markerCount} linked ${markerCount === 1 ? 'marker' : 'markers'}`
-      : 'Curated pathway';
-    const evidence = item.evidence_level.trim() || 'Evidence not graded';
-    return `${markerLabel} · ${evidence}`;
-  }
-
-  function recommendationGenes(item: { basis_genes: string[] }): string {
-    return [...new Set(item.basis_genes.filter(Boolean))].join(' · ');
-  }
-
-  function viewRecommendationMarkers(item: { basis_marker_link_ids?: string[] }): void {
-    const markerIds = (item.basis_marker_link_ids || []).filter(Boolean);
-    if (markerIds.length === 0) return;
-    onJumpToMarkers?.(markerIds);
-    if (!onJumpToMarkers) onJumpToMarker?.(markerIds[0]);
+  /** A theme carries several link ids; jump to all of them (the first one is highlighted). */
+  function jumpToThemeMarkers(linkIds: string[]): void {
+    const ids = linkIds.filter(Boolean);
+    if (ids.length === 0) return;
+    if (onJumpToMarkers) onJumpToMarkers(ids);
+    else onJumpToMarker?.(ids[0]);
   }
 
   type ActivityDomain = ActionablePlan['activity']['relevantDomains'][number];
@@ -266,36 +331,117 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     plan.medicationPathways.length > 0,
   );
   let hasClinicalGuidance = $derived(hasMedicationGuidance || plan.labTests.length > 0);
+
+  // ---- Report chapters (map and rationale in utils/reportChapters.ts) ----
+  let convergenceCount = $derived(
+    buildConvergence(report.sections.flatMap((section) => section.markers)).length,
+  );
+  let referenceCount = $derived(buildReportReferenceRegistry(report).references.length);
+  let genomeWideGroupCount = $derived(
+    report.genomewide_clinvar
+      ? groupGenomeWideConditionAssociations(report.genomewide_clinvar.associations).length
+      : 0,
+  );
+  let hasHealthChapter = $derived(
+    otherConditionEvidence.length > 0
+      || plan.hairHealth.hasDnaSignal
+      || convergenceCount > 0
+      || hasAllergyGuidance,
+  );
+  let hasDatabasesChapter = $derived(
+    Boolean(report.genomewide_clinvar) || readableCatalogAssociations.length > 0,
+  );
+  let hasReferenceChapter = $derived(
+    referenceCount > 0
+      || (report.catalog_warnings?.length ?? 0) > 0
+      || (report.import_provenance?.liftover_unmapped_rows ?? 0) > 0,
+  );
+  let chapterList = $derived(
+    buildChapterList(
+      {
+        summary: rankedSummary.concerns.length,
+        review: plan.topFindings.length,
+        health:
+          otherConditionEvidence.length
+          + (plan.hairHealth.hasDnaSignal ? plan.hairHealth.matches.length : 0)
+          + plan.allergy.dnaContexts.length
+          + plan.allergy.medicationSafety.length
+          + convergenceCount,
+        // Themes are what the chapter shows; every original idea stays reachable inside its theme.
+        food: plan.diet.themes.length + plan.supplementThemes.length,
+        movement: plan.activity.relevantDomains.length,
+        labs: plan.labTests.length + plan.medicationPathways.length,
+        databases: readableCatalogAssociations.length + genomeWideGroupCount,
+        markers: markerCount ?? null,
+        reference: referenceCount,
+      },
+      {
+        health: hasHealthChapter,
+        food: hasNutritionGuidance,
+        movement: hasTrainingGuidance,
+        labs: hasClinicalGuidance,
+        databases: hasDatabasesChapter,
+        reference: hasReferenceChapter,
+      },
+    ),
+  );
+
+  function countFor(id: ReportChapterId): number | null {
+    return chapterList.find((chapter) => chapter.id === id)?.count ?? null;
+  }
 </script>
 
 <div class="dashboard-v2">
-  <ReviewFirstList {report} {plan} {onJumpToMarker} {onOpenPlan} />
+  <!-- First screen: the short version (hero with "Start here" and "At a glance"), three quick cards, the story folded away,
+       then one slim context line. Everything is built from the same ranked summary as the cards below. -->
+  <div class="report-home">
+    <ReportHero summary={rankedSummary} actions={heroActions} onJumpToTarget={jumpToSummaryTarget} onOpenFullReport={openFullReport} />
+    <NutrientAttentionCard nutrients={nutrientInsights} onJumpToTarget={jumpToSummaryTarget} />
+    <ReportQuickCards
+      summary={rankedSummary}
+      nutrients={nutrientInsights}
+      limitThemes={plan.diet.themes}
+      onJumpToTarget={jumpToSummaryTarget}
+    />
+    <ReportNarrative paragraphs={rankedSummary.narrative} />
+    {@render contextLine?.()}
+  </div>
 
-  <ConvergencePanel {report} />
+  <!-- Reading order: the first screen, "Jump to", Details for each result, Review first, then health, food, movement, labs, databases, all markers, reference (see utils/reportChapters.ts). -->
+  <ReportChapterNav chapters={chapterList} {chapterOpen} onSelect={onSelectChapter} onSetAll={onSetAllChapters} />
 
-  {#if plan.labTests.length > 0}
-    <section class="lab-spotlight summary-card card" aria-labelledby="lab-spotlight-title">
-      <div class="lab-spotlight-header">
-        <div>
-          <span class="section-kicker lab-kicker">Tests to discuss</span>
-          <h3 id="lab-spotlight-title">Suggested lab &amp; screening follow-ups</h3>
-          <p>DNA-linked tests to bring up with your clinician.</p>
-        </div>
-        <a class="lab-spotlight-jump" href="#lab-followups-card">Full lab list →</a>
-      </div>
-      <div class="lab-spotlight-chips">
-        {#each plan.labTests.slice(0, 8) as lt (labKey(lt))}
-          <span class="lab-spotlight-chip">
-            <span class="lab-spotlight-name">{lt.name}</span>
-            <span class="lab-chip-badge {getTierBadgeClass(lt.tier)}">{getTierChipLabel(lt.tier)}</span>
-          </span>
+  <ReportChapter id="summary" open={chapterOpen.summary} count={countFor('summary')} onToggle={(open) => onChapterToggle('summary', open)}>
+    <!-- The first screen already tells the story, so this chapter is the full cards, medicine notes, food lists and lenses. -->
+    <ReportSummarySection
+      summary={rankedSummary}
+      nutrients={nutrientInsights}
+      showTitle={false}
+      detailsOnly={true}
+      headingLevel={2}
+      onJumpToMarker={jumpToThemeMarkers}
+      onOpenFullReport={openFullReport}
+    />
+  </ReportChapter>
+
+  <ReportChapter id="review" open={chapterOpen.review} count={countFor('review')} onToggle={(open) => onChapterToggle('review', open)}>
+    <ReviewFirstList {report} {plan} {onJumpToMarker} {onOpenPlan} />
+
+  {#if presentationMode !== 'simple' && plan.safetyNotes.length > 0}
+    <details class="actionability-safety">
+      <summary>How to use suggestions</summary>
+      <ul>
+        {#each plan.safetyNotes as note (note)}
+          <li>{note}</li>
         {/each}
-        {#if plan.labTests.length > 8}
-          <span class="lab-spotlight-more">+{plan.labTests.length - 8} more below</span>
-        {/if}
-      </div>
-    </section>
+      </ul>
+    </details>
   {/if}
+
+  </ReportChapter>
+
+  {#if hasHealthChapter}
+  <ReportChapter id="health" open={chapterOpen.health} count={countFor('health')} onToggle={(open) => onChapterToggle('health', open)}>
+  <ConvergencePanel {report} />
 
   {#if plan.hairHealth.hasDnaSignal}
     <section class="hair-health-context summary-card card" aria-labelledby="hair-health-context-title">
@@ -444,112 +590,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     </section>
   {/if}
 
-  {#if report.genomewide_clinvar?.changes}
-    <FindingChangesPanel changes={report.genomewide_clinvar.changes} />
-  {/if}
-  {#if report.genomewide_clinvar?.gene_screen}
-    <GeneScreenPanel screen={report.genomewide_clinvar.gene_screen} />
-  {/if}
-  {#if report.genomewide_clinvar}
-    <GenomeWideConditionDiscovery discovery={report.genomewide_clinvar} />
-  {/if}
-
-  {#if readableCatalogAssociations.length > 0}
-    <details class="catalog-associations summary-card card">
-      <summary class="catalog-associations-summary">
-        <span class="catalog-associations-heading">
-          <span class="section-kicker">Public databases</span>
-          <span class="catalog-associations-title">Other database links for curated markers</span>
-          <span class="catalog-associations-hint">Broader condition, trait, and medicine-response references</span>
-        </span>
-        <span class="catalog-associations-count">{readableCatalogAssociations.length} links</span>
-      </summary>
-      <p class="catalog-associations-explainer">
-        These links come from curated research references. Some describe a gene or DNA position broadly and may not identify a lab report for the exact condition.
-      </p>
-      <ul class="catalog-associations-list">
-        {#each (showAllCatalogAssociations ? readableCatalogAssociations : readableCatalogAssociations.slice(0, 6)) as association (association.id)}
-          <li class="catalog-association-row">
-            <div class="catalog-association-top">
-              <h4>{cleanConditionName(association.label) ?? association.label}</h4>
-              <span class="catalog-association-kind">{catalogKindLabel(association.association_is)}</span>
-            </div>
-            <p class="catalog-association-copy">{catalogPlainSummary(association)}</p>
-            <details class="catalog-association-details">
-              <summary>Source details</summary>
-              <div>
-                <span>{association.source_type} · {association.marker_count} {association.marker_count === 1 ? 'marker' : 'markers'}</span>
-                <span>Genes: {association.genes.join(' · ') || 'Not recorded'}</span>
-                <span>Markers: {association.rsids.join(' · ') || 'Not recorded'}</span>
-                {#if association.clinical_significance}<span>Classification: {association.clinical_significance}</span>{/if}
-                {#if association.review_statuses?.length}<span>Review: {association.review_statuses.join(' · ')}</span>{/if}
-                {#if association.allele_match}<span>{catalogAlleleMatchLabel(association.allele_match)}</span>{/if}
-                {#if association.classification}<span>{association.source_type === 'ClinPGx' ? `Evidence ${association.classification}` : association.classification}</span>{/if}
-                {#if association.best_p_value != null}<span>p={association.best_p_value.toExponential(1)}</span>{/if}
-                {#if association.inheritance_models?.length}<span>Inheritance: {association.inheritance_models.join(' · ')}</span>{/if}
-                <span>Relationship: <code>{association.association_is}</code> ({association.association_scope}-level)</span>
-                <span>{association.evidence_summary}</span>
-                {#if association.record_ids.length}<span>Record IDs: {association.record_ids.join(' · ')}</span>{/if}
-                {#if association.rcv_accessions?.length}<span>RCV accessions: {association.rcv_accessions.join(' · ')}</span>{/if}
-                {#if association.study_accessions?.length}<span>Studies: {association.study_accessions.join(' · ')}</span>{/if}
-                {#each association.source_urls.slice(0, 2) as url (url)}
-                  <a href={url} target="_blank" rel="noopener noreferrer">Open {association.source_type} record</a>
-                {/each}
-              </div>
-            </details>
-            {#if (onJumpToMarkers || onJumpToMarker) && association.matched_marker_link_ids.length > 0}
-              <button class="btn btn-xs btn-link catalog-association-link" type="button" onclick={() => viewCatalogAssociation(association)}>
-                View linked DNA →
-              </button>
-            {/if}
-          </li>
-        {/each}
-      </ul>
-      {#if readableCatalogAssociations.length > 6}
-        <button class="catalog-associations-more" type="button" onclick={() => (showAllCatalogAssociations = !showAllCatalogAssociations)}>
-          {showAllCatalogAssociations ? 'Show fewer links' : `Show all ${readableCatalogAssociations.length} links`}
-        </button>
-      {/if}
-    </details>
-  {/if}
-
-  {#if presentationMode !== 'simple' && plan.safetyNotes.length > 0}
-    <details class="actionability-safety">
-      <summary>🧭 How to use suggestions</summary>
-      <ul>
-        {#each plan.safetyNotes as note (note)}
-          <li>{note}</li>
-        {/each}
-      </ul>
-    </details>
-  {/if}
-
-  {#if hasAllergyGuidance || hasNutritionGuidance || hasTrainingGuidance || hasClinicalGuidance}
-    <nav class="guidance-index" aria-labelledby="guidance-index-title">
-      <div class="guidance-index-heading">
-        <div>
-          <span class="section-kicker">Personalized guidance</span>
-          <h3 id="guidance-index-title">Use your results</h3>
-        </div>
-        <span>Jump to a section</span>
-      </div>
-      <div class="guidance-index-links">
-        {#if hasAllergyGuidance}
-          <a href="#allergy-guidance-group">Allergy &amp; sensitivity <span>→</span></a>
-        {/if}
-        {#if hasNutritionGuidance}
-          <a href="#nutrition-guidance-group">Food &amp; supplements <span>→</span></a>
-        {/if}
-        {#if hasTrainingGuidance}
-          <a href="#training-guidance-group">Training &amp; recovery <span>→</span></a>
-        {/if}
-        {#if hasClinicalGuidance}
-          <a href="#clinical-guidance-group">Medication &amp; labs <span>→</span></a>
-        {/if}
-      </div>
-    </nav>
-  {/if}
-
   <div class="guidance-flow">
     {#if hasAllergyGuidance}
     <section id="allergy-guidance-group" class="guidance-group" aria-labelledby="allergy-guidance-group-title">
@@ -564,7 +604,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     <section class="summary-card card allergy-card" class:collapsed={collapsed.allergy} aria-labelledby="allergy-map-title">
       <h3 class="card-header-heading">
         <button type="button" class="card-header" onclick={() => toggle('allergy')} aria-expanded={!collapsed.allergy} aria-controls="allergy-map-body">
-          <span class="card-header-title">🧬 Allergy &amp; sensitivity map</span>
+          <span class="card-header-title">Allergy &amp; sensitivity map</span>
           <span class="chevron">{collapsed.allergy ? '▶' : '▼'}</span>
         </button>
       </h3>
@@ -662,16 +702,15 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
     </section>
     {/if}
+  </div>
+  </ReportChapter>
+  {/if}
 
+  {#if hasNutritionGuidance}
+  <ReportChapter id="food" open={chapterOpen.food} count={countFor('food')} onToggle={(open) => onChapterToggle('food', open)}>
+  <div class="guidance-flow">
     {#if hasNutritionGuidance}
-    <section id="nutrition-guidance-group" class="guidance-group" aria-labelledby="nutrition-guidance-group-title">
-      <div class="guidance-group-heading">
-        <div>
-          <span class="section-kicker">Build your baseline</span>
-          <h3 id="nutrition-guidance-group-title">Food &amp; supplements</h3>
-          <p>Concrete food ideas and DNA-linked supplement pathways.</p>
-        </div>
-      </div>
+    <section id="nutrition-guidance-group" class="guidance-group" aria-label="Food and supplements">
 
   <div class="grid-layout">
     <div class="action-row nutrition-action-row">
@@ -680,7 +719,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
         <div class="summary-card card" class:collapsed={collapsed.diet}>
           <h3 class="card-header-heading">
             <button type="button" class="card-header" onclick={() => toggle('diet')} aria-expanded={!collapsed.diet} aria-controls="dietary-alignment-body">
-              <span class="card-header-title">🥗 Food ideas</span>
+              <span class="card-header-title">Food ideas</span>
               <span class="chevron">{collapsed.diet ? '▶' : '▼'}</span>
             </button>
           </h3>
@@ -691,7 +730,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
               <p class="section-hint">Food choices linked to the pathways found in this profile.</p>
               {#if plan.foodSafety.explicitExclusions.length > 0 || plan.foodSafety.confirmedAllergies.length > 0 || plan.foodSafety.suspectedAllergies.length > 0}
                 <div class="dietary-profile-safety" role="note">
-                  <strong>🛡️ Explicit food context</strong>
+                  <strong>Explicit food context</strong>
                   <p>These entries came from the profile, not the DNA. They take priority over genetic optimization.</p>
                   {#if plan.foodSafety.explicitExclusions.length > 0}
                     <div class="dietary-profile-list">
@@ -753,86 +792,8 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
                   </div>
                 </details>
               {/if}
-              <div class="diet-section">
-                {#if plan.diet.favor.length > 0}
-                  <div class="diet-column favor">
-                    <div class="diet-column-heading">
-                      <h4><span aria-hidden="true">👍</span> Food ideas</h4>
-                      <span class="diet-column-count">{plan.diet.favorItems.length}</span>
-                    </div>
-                    <div class="dietary-items">
-                      {#each plan.diet.favorItems as item (item.recommendation_id)}
-                        <article class="insight-tile insight-tile-favor dietary-item recommendation-row">
-                          <span class="insight-tile-indicator" aria-hidden="true">＋</span>
-                          <span class="insight-tile-content">
-                            <span class="insight-tile-text dietary-item-text">{getCompactGuidanceText(item.name)}</span>
-                            <span class="recommendation-basis" aria-label={`DNA basis: ${recommendationBasis(item)}`}>
-                              <span class="recommendation-basis-label">DNA basis</span>
-                              <span>{recommendationBasis(item)}</span>
-                            </span>
-                            {#if recommendationGenes(item)}
-                              <span class="recommendation-genes" aria-label={`Genes: ${recommendationGenes(item)}`}>
-                                <span class="recommendation-genes-label">Genes</span>
-                                <span>{recommendationGenes(item)}</span>
-                              </span>
-                            {/if}
-                            {#if presentationMode !== 'simple'}
-                              <details class="recommendation-provenance">
-                                <summary>Evidence details</summary>
-                                <span>{item.why_it_appears} · Topics: {item.basis_topic_ids.join(' / ')}</span>
-                              </details>
-                            {/if}
-                            {#if (onJumpToMarkers || onJumpToMarker) && item.basis_marker_link_ids.length > 0}
-                              <button class="btn btn-xs btn-link recommendation-link" type="button" onclick={() => viewRecommendationMarkers(item)}>
-                                View DNA basis →
-                              </button>
-                            {/if}
-                          </span>
-                        </article>
-                      {/each}
-                    </div>
-                  </div>
-                {/if}
-
-                {#if plan.diet.avoid.length > 0}
-                  <div class="diet-column avoid">
-                    <div class="diet-column-heading">
-                      <h4><span aria-hidden="true">👎</span> Foods to limit</h4>
-                      <span class="diet-column-count">{plan.diet.avoidItems.length}</span>
-                    </div>
-                    <div class="dietary-items">
-                      {#each plan.diet.avoidItems as item (item.recommendation_id)}
-                        <article class="insight-tile insight-tile-avoid dietary-item recommendation-row">
-                          <span class="insight-tile-indicator" aria-hidden="true">!</span>
-                          <span class="insight-tile-content">
-                            <span class="insight-tile-text dietary-item-text">{getCompactGuidanceText(item.name)}</span>
-                            <span class="recommendation-basis" aria-label={`DNA basis: ${recommendationBasis(item)}`}>
-                              <span class="recommendation-basis-label">DNA basis</span>
-                              <span>{recommendationBasis(item)}</span>
-                            </span>
-                            {#if recommendationGenes(item)}
-                              <span class="recommendation-genes" aria-label={`Genes: ${recommendationGenes(item)}`}>
-                                <span class="recommendation-genes-label">Genes</span>
-                                <span>{recommendationGenes(item)}</span>
-                              </span>
-                            {/if}
-                            {#if presentationMode !== 'simple'}
-                              <details class="recommendation-provenance">
-                                <summary>Evidence details</summary>
-                                <span>{item.why_it_appears} · Topics: {item.basis_topic_ids.join(' / ')}</span>
-                              </details>
-                            {/if}
-                            {#if (onJumpToMarkers || onJumpToMarker) && item.basis_marker_link_ids.length > 0}
-                              <button class="btn btn-xs btn-link recommendation-link" type="button" onclick={() => viewRecommendationMarkers(item)}>
-                                View DNA basis →
-                              </button>
-                            {/if}
-                          </span>
-                        </article>
-                      {/each}
-                    </div>
-                  </div>
-                {/if}
+              <div class="theme-slot food-theme-slot">
+                <RecommendationThemeGroupList themes={plan.diet.themes} labelLevel={4} onJumpToMarker={jumpToThemeMarkers} />
               </div>
             </div>
           {/if}
@@ -844,7 +805,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
         <div class="summary-card card" class:collapsed={collapsed.supplements}>
           <h3 class="card-header-heading">
             <button type="button" class="card-header" onclick={() => toggle('supplements')} aria-expanded={!collapsed.supplements} aria-controls="supplements-body">
-              <span class="card-header-title">💊 Supplement ideas</span>
+              <span class="card-header-title">Supplement ideas</span>
               <span class="chevron">{collapsed.supplements ? '▶' : '▼'}</span>
             </button>
           </h3>
@@ -853,82 +814,9 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
           {:else}
             <div class="card-body" id="supplements-body">
               <p class="section-hint">Options linked to the pathways found in this profile.</p>
-              <div class="supplement-columns">
-                {#if plan.supplements.length > 0}
-                  <div class="supplement-column">
-                    <h4>👍 Consider</h4>
-                    <div class="supplements-list">
-                      {#each plan.supplements as s (`${s.name}:${s.reason}`)}
-                        <article class="insight-tile insight-tile-consider supplement-item recommendation-row">
-                          <span class="insight-tile-indicator" aria-hidden="true">＋</span>
-                          <span class="insight-tile-content">
-                            <span class="supp-name">{getCompactSupplementName(s.name)}</span>
-                            <span class="supp-reason">{getCompactSupplementReason(s.reason)}</span>
-                            <span class="recommendation-basis" aria-label={`DNA basis: ${recommendationBasis(s)}`}>
-                              <span class="recommendation-basis-label">DNA basis</span>
-                              <span>{recommendationBasis(s)}</span>
-                            </span>
-                            {#if recommendationGenes(s)}
-                              <span class="recommendation-genes" aria-label={`Genes: ${recommendationGenes(s)}`}>
-                                <span class="recommendation-genes-label">Genes</span>
-                                <span>{recommendationGenes(s)}</span>
-                              </span>
-                            {/if}
-                            {#if presentationMode !== 'simple'}
-                              <details class="recommendation-provenance">
-                                <summary>Evidence details</summary>
-                                <span>{s.why_it_appears} · Topics: {s.basis_topic_ids.join(' / ')}</span>
-                              </details>
-                            {/if}
-                            {#if (onJumpToMarkers || onJumpToMarker) && s.basis_marker_link_ids.length > 0}
-                              <button class="btn btn-xs btn-link recommendation-link" type="button" onclick={() => viewRecommendationMarkers(s)}>
-                                View DNA basis →
-                              </button>
-                            {/if}
-                          </span>
-                        </article>
-                      {/each}
-                    </div>
-                  </div>
-                {/if}
-                {#if plan.supplementAvoid.length > 0}
-                  <div class="supplement-column avoid">
-                    <h4>👎 Avoid / confirm first</h4>
-                    <div class="supplements-list">
-                      {#each plan.supplementAvoid as s (s.name)}
-                        <article class="insight-tile insight-tile-avoid supplement-item recommendation-row">
-                          <span class="insight-tile-indicator" aria-hidden="true">!</span>
-                          <span class="insight-tile-content">
-                            <span class="supp-name">{s.name}</span>
-                            {#if s.reason}<span class="supp-reason">{s.reason}</span>{/if}
-                            <span class="recommendation-basis" aria-label={`DNA basis: ${recommendationBasis(s)}`}>
-                              <span class="recommendation-basis-label">DNA basis</span>
-                              <span>{recommendationBasis(s)}</span>
-                            </span>
-                            {#if recommendationGenes(s)}
-                              <span class="recommendation-genes" aria-label={`Genes: ${recommendationGenes(s)}`}>
-                                <span class="recommendation-genes-label">Genes</span>
-                                <span>{recommendationGenes(s)}</span>
-                              </span>
-                            {/if}
-                            {#if presentationMode !== 'simple'}
-                              <details class="recommendation-provenance">
-                                <summary>Evidence details</summary>
-                                <span>{s.why_it_appears} · Topics: {s.basis_topic_ids.join(' / ')}</span>
-                              </details>
-                            {/if}
-                            {#if (onJumpToMarkers || onJumpToMarker) && s.basis_marker_link_ids.length > 0}
-                              <button class="btn btn-xs btn-link recommendation-link" type="button" onclick={() => viewRecommendationMarkers(s)}>
-                                View DNA basis →
-                              </button>
-                            {/if}
-                          </span>
-                        </article>
-                      {/each}
-                    </div>
-                  </div>
-                {/if}
-              </div>
+            <div class="theme-slot supplement-theme-slot">
+              <RecommendationThemeGroupList themes={plan.supplementThemes} labelLevel={4} onJumpToMarker={jumpToThemeMarkers} />
+            </div>
               {#if plan.supplementSafety.relevantRules.length > 0}
                 <details class="supplement-safety-details">
                   <summary>Safety details</summary>
@@ -961,23 +849,22 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   </div>
     </section>
     {/if}
+  </div>
+  </ReportChapter>
+  {/if}
 
+  {#if hasTrainingGuidance}
+  <ReportChapter id="movement" open={chapterOpen.movement} count={countFor('movement')} onToggle={(open) => onChapterToggle('movement', open)}>
+  <div class="guidance-flow">
     {#if hasTrainingGuidance}
-    <section id="training-guidance-group" class="guidance-group" aria-labelledby="training-guidance-group-title">
-      <div class="guidance-group-heading">
-        <div>
-          <span class="section-kicker">Move with feedback</span>
-          <h3 id="training-guidance-group-title">Training &amp; recovery</h3>
-          <p>Use your current ability, symptoms, and recovery signals to guide progression.</p>
-        </div>
-      </div>
+    <section id="training-guidance-group" class="guidance-group" aria-label="Movement and recovery">
 
     <div class="grid-layout">
     {#if plan.activity.relevantDomains.length > 0}
       <div class="summary-card card" class:collapsed={collapsed.activity}>
         <h3 class="card-header-heading">
           <button type="button" class="card-header" onclick={() => toggle('activity')} aria-expanded={!collapsed.activity} aria-controls="activity-body">
-            <span class="card-header-title">🏃 Training &amp; Recovery</span>
+            <span class="card-header-title">Training &amp; Recovery</span>
             <span class="chevron">{collapsed.activity ? '▶' : '▼'}</span>
           </button>
         </h3>
@@ -1001,6 +888,11 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
                   <li>{principle}</li>
                 {/each}
               </ul>
+            {/if}
+            {#if plan.activity.themes.length > 0}
+              <div class="theme-slot activity-theme-slot">
+                <RecommendationThemeGroupList themes={plan.activity.themes} labelLevel={4} onJumpToMarker={jumpToThemeMarkers} />
+              </div>
             {/if}
             <div class:activity-domain-grid={presentationMode === 'simple'}>
               {#each plan.activity.relevantDomains as domain (domain.id)}
@@ -1036,16 +928,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
                       </ul>
                     </div>
                   </div>
-                  {#if plan.activity.recommendationItems.some((item) => item.basis_topic_ids.includes(domain.id))}
-                    <details class="recommendation-provenance activity-provenance-details">
-                      <summary>Why these prompts appear</summary>
-                      <div class="activity-provenance-list">
-                        {#each plan.activity.recommendationItems.filter((item) => item.basis_topic_ids.includes(domain.id)) as item (item.recommendation_id)}
-                          <span><strong>{item.kind}:</strong> {item.name} — {item.why_it_appears} · Basis: {item.basis_marker_ids.join(' / ')}</span>
-                        {/each}
-                      </div>
-                    </details>
-                  {/if}
                 </div>
               {/each}
             </div>
@@ -1069,23 +951,23 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     </div>
     </section>
     {/if}
+  </div>
+  </ReportChapter>
+  {/if}
 
+  {#if hasClinicalGuidance}
+  <ReportChapter id="labs" open={chapterOpen.labs} count={countFor('labs')} onToggle={(open) => onChapterToggle('labs', open)}>
+
+  <div class="guidance-flow">
     {#if hasClinicalGuidance}
-    <section id="clinical-guidance-group" class="guidance-group" aria-labelledby="clinical-guidance-group-title">
-      <div class="guidance-group-heading">
-        <div>
-          <span class="section-kicker">Clarify with care</span>
-          <h3 id="clinical-guidance-group-title">Medication &amp; clinical follow-up</h3>
-          <p>DNA-linked medication topics and focused labs that can clarify a genetic finding.</p>
-        </div>
-      </div>
+    <section id="clinical-guidance-group" class="guidance-group" aria-label="Labs and checkups">
 
     <div class="grid-layout clinical-guidance-grid">
     {#if hasMedicationGuidance}
       <div class="summary-card card" class:collapsed={collapsed.medication}>
         <h3 class="card-header-heading">
           <button type="button" class="card-header" onclick={() => toggle('medication')} aria-expanded={!collapsed.medication} aria-controls="medication-body">
-            <span class="card-header-title">💊 Medication pathways</span>
+            <span class="card-header-title">Medication pathways</span>
             <span class="chevron">{collapsed.medication ? '▶' : '▼'}</span>
           </button>
         </h3>
@@ -1127,7 +1009,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
       <div id="lab-followups-card" class="summary-card card card-lab-followups" class:collapsed={collapsed.labTests}>
         <h3 class="card-header-heading">
           <button type="button" class="card-header" onclick={() => toggle('labTests')} aria-expanded={!collapsed.labTests} aria-controls="lab-followups-body">
-            <span class="card-header-title">🔬 Lab &amp; screening follow-ups ({plan.labTests.length})</span>
+            <span class="card-header-title">Lab &amp; screening follow-ups ({plan.labTests.length})</span>
             <span class="chevron">{collapsed.labTests ? '▶' : '▼'}</span>
           </button>
         </h3>
@@ -1196,7 +1078,83 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     </section>
     {/if}
   </div>
+  </ReportChapter>
+  {/if}
 
+  {#if hasDatabasesChapter}
+  <ReportChapter id="databases" open={chapterOpen.databases} count={countFor('databases')} onToggle={(open) => onChapterToggle('databases', open)}>
+  {#if report.genomewide_clinvar?.changes}
+    <FindingChangesPanel changes={report.genomewide_clinvar.changes} />
+  {/if}
+  {#if report.genomewide_clinvar?.gene_screen}
+    <GeneScreenPanel screen={report.genomewide_clinvar.gene_screen} />
+  {/if}
+  {#if report.genomewide_clinvar}
+    <GenomeWideConditionDiscovery discovery={report.genomewide_clinvar} />
+  {/if}
+
+  {#if readableCatalogAssociations.length > 0}
+    <details class="catalog-associations summary-card card">
+      <summary class="catalog-associations-summary">
+        <span class="catalog-associations-heading">
+          <span class="section-kicker">Public databases</span>
+          <span class="catalog-associations-title">Other database links for curated markers</span>
+          <span class="catalog-associations-hint">Broader condition, trait, and medicine-response references</span>
+        </span>
+        <span class="catalog-associations-count">{readableCatalogAssociations.length} links</span>
+      </summary>
+      <p class="catalog-associations-explainer">
+        These links come from curated research references. Some describe a gene or DNA position broadly and may not identify a lab report for the exact condition.
+      </p>
+      <ul class="catalog-associations-list">
+        {#each (showAllCatalogAssociations ? readableCatalogAssociations : readableCatalogAssociations.slice(0, 6)) as association (association.id)}
+          <li class="catalog-association-row">
+            <div class="catalog-association-top">
+              <h4>{cleanConditionName(association.label) ?? association.label}</h4>
+              <span class="catalog-association-kind">{catalogKindLabel(association.association_is)}</span>
+            </div>
+            <p class="catalog-association-copy">{catalogPlainSummary(association)}</p>
+            <details class="catalog-association-details">
+              <summary>Source details</summary>
+              <div>
+                <span>{association.source_type} · {association.marker_count} {association.marker_count === 1 ? 'marker' : 'markers'}</span>
+                <span>Genes: {association.genes.join(' · ') || 'Not recorded'}</span>
+                <span>Markers: {association.rsids.join(' · ') || 'Not recorded'}</span>
+                {#if association.clinical_significance}<span>Classification: {association.clinical_significance}</span>{/if}
+                {#if association.review_statuses?.length}<span>Review: {association.review_statuses.join(' · ')}</span>{/if}
+                {#if association.allele_match}<span>{catalogAlleleMatchLabel(association.allele_match)}</span>{/if}
+                {#if association.classification}<span>{association.source_type === 'ClinPGx' ? `Evidence ${association.classification}` : association.classification}</span>{/if}
+                {#if association.best_p_value != null}<span>p={association.best_p_value.toExponential(1)}</span>{/if}
+                {#if association.inheritance_models?.length}<span>Inheritance: {association.inheritance_models.join(' · ')}</span>{/if}
+                <span>Relationship: <code>{association.association_is}</code> ({association.association_scope}-level)</span>
+                <span>{association.evidence_summary}</span>
+                {#if association.record_ids.length}<span>Record IDs: {association.record_ids.join(' · ')}</span>{/if}
+                {#if association.rcv_accessions?.length}<span>RCV accessions: {association.rcv_accessions.join(' · ')}</span>{/if}
+                {#if association.study_accessions?.length}<span>Studies: {association.study_accessions.join(' · ')}</span>{/if}
+                {#each association.source_urls.slice(0, 2) as url (url)}
+                  <a href={url} target="_blank" rel="noopener noreferrer">Open {association.source_type} record</a>
+                {/each}
+              </div>
+            </details>
+            {#if (onJumpToMarkers || onJumpToMarker) && association.matched_marker_link_ids.length > 0}
+              <button class="btn btn-xs btn-link catalog-association-link" type="button" onclick={() => viewCatalogAssociation(association)}>
+                View linked DNA →
+              </button>
+            {/if}
+          </li>
+        {/each}
+      </ul>
+      {#if readableCatalogAssociations.length > 6}
+        <button class="catalog-associations-more" type="button" onclick={() => (showAllCatalogAssociations = !showAllCatalogAssociations)}>
+          {showAllCatalogAssociations ? 'Show fewer links' : `Show all ${readableCatalogAssociations.length} links`}
+        </button>
+      {/if}
+    </details>
+  {/if}
+  </ReportChapter>
+  {/if}
+
+  <ReportChapter id="markers" open={chapterOpen.markers} count={countFor('markers')} onToggle={(open) => onChapterToggle('markers', open)}>
   {#if healthAreaSections.length > 0}
     <details class="health-area-index summary-card card">
       <summary class="health-area-index-heading">
@@ -1221,6 +1179,16 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
       </nav>
     </details>
   {/if}
+
+    {@render markersChapter?.()}
+  </ReportChapter>
+
+  {#if hasReferenceChapter}
+  <ReportChapter id="reference" open={chapterOpen.reference} count={countFor('reference')} onToggle={(open) => onChapterToggle('reference', open)}>
+    {@render referenceChapter?.()}
+  </ReportChapter>
+  {/if}
+
 </div>
 
 <style>
@@ -1247,14 +1215,13 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin-inline: auto;
     min-width: 0;
-    scroll-margin-top: 1.5rem;
+    scroll-margin-top: var(--report-chapter-scroll-offset, 7.5rem);
   }
 
   .guidance-group-heading {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
     gap: 1rem;
@@ -1264,7 +1231,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .guidance-group-heading h3 {
     margin: 0;
     color: var(--text-primary);
-    font-size: 1rem;
+    font-size: var(--ds-fs-body);
     line-height: 1.25;
   }
 
@@ -1272,192 +1239,22 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     max-width: 48rem;
     margin: 0.25rem 0 0;
     color: var(--text-secondary);
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
-  }
-
-  .guidance-index {
-    display: grid;
-    grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 2fr);
-    align-items: center;
-    gap: 1rem;
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin: 0 auto;
-    padding: 0.7rem 0.85rem;
-    border-top: 1px solid var(--border-color);
-    border-bottom: 1px solid var(--border-color);
-    box-sizing: border-box;
-  }
-
-  .guidance-index-heading {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.75rem;
-    min-width: 0;
-  }
-
-  .guidance-index-heading h3 {
-    margin: 0;
-    color: var(--text-primary);
-    font-size: 0.9rem;
-    line-height: 1.25;
-  }
-
-  .guidance-index-heading > span {
-    flex: 0 0 auto;
-    color: var(--text-muted);
-    font-size: 0.68rem;
-    white-space: nowrap;
-  }
-
-  .guidance-index-links {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.45rem;
-    min-width: 0;
-  }
-
-  .guidance-index-links a {
-    display: flex;
-    min-width: 0;
-    min-height: 2.35rem;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.35rem;
-    padding: 0.45rem 0.55rem;
-    border: 1px solid var(--border-color);
-    border-radius: 0.45rem;
-    background: var(--surface-subtle);
-    color: var(--text-primary);
-    font-size: 0.68rem;
-    font-weight: 700;
-    line-height: 1.25;
-    text-decoration: none;
-  }
-
-  .guidance-index-links a:hover,
-  .guidance-index-links a:focus-visible {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
-
-  .guidance-index-links a:focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
-  }
-
-  .guidance-index-links a:first-child {
-    border-left: 2px solid var(--status-info-border);
-  }
-
-  .guidance-index-links a:nth-child(2) {
-    border-left: 2px solid var(--status-success-border);
-  }
-
-  .guidance-index-links a:nth-child(3) {
-    border-left: 2px solid var(--status-accent-soft-border);
-  }
-
-  .guidance-index-links a:nth-child(4) {
-    border-left: 2px solid var(--status-warning-border);
-  }
-
-  .guidance-index-links a > span {
-    flex: 0 0 auto;
-    color: var(--accent);
-    font-size: 0.8rem;
-  }
-
-  .lab-spotlight {
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin: 0.85rem auto 0;
-    padding: 0.85rem 1rem;
-    border-color: color-mix(in srgb, var(--report-marker-ref-text) 35%, var(--border-color));
-    background: linear-gradient(180deg, var(--report-marker-ref-bg), var(--surface-raised));
-    box-sizing: border-box;
-  }
-
-  .lab-spotlight-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
-  .lab-kicker {
-    color: var(--report-marker-ref-text);
-  }
-
-  .lab-spotlight-header h3 {
-    margin: 0.2rem 0 0;
-    color: var(--text-primary);
-    font-size: 1rem;
-  }
-
-  .lab-spotlight-header p {
-    margin: 0.3rem 0 0;
-    color: var(--text-secondary);
-    font-size: 0.72rem;
-    line-height: 1.4;
-  }
-
-  .lab-spotlight-jump {
-    flex: 0 0 auto;
-    color: var(--report-marker-ref-text);
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-decoration: none;
   }
 
   #lab-followups-card {
-    scroll-margin-top: 7.5rem;
-  }
-
-  .lab-spotlight-jump:hover {
-    text-decoration: underline;
-  }
-
-  .lab-spotlight-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-top: 0.75rem;
-  }
-
-  .lab-spotlight-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    max-width: 100%;
-    padding: 0.35rem 0.55rem;
-    border: 1px solid var(--border-color);
-    border-radius: 999px;
-    background: var(--surface-subtle);
-  }
-
-  .lab-spotlight-name {
-    color: var(--text-primary);
-    font-size: 0.72rem;
-    font-weight: 600;
-    line-height: 1.25;
-  }
-
-  .lab-spotlight-more {
-    align-self: center;
-    color: var(--text-secondary);
-    font-size: 0.7rem;
+    scroll-margin-top: var(--report-chapter-scroll-offset, 7.5rem);
   }
 
   .condition-evidence {
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin-inline: auto;
     border-color: color-mix(in srgb, var(--status-info-border) 45%, var(--border-color));
     background: var(--surface-raised);
   }
 
   .condition-evidence-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
     gap: 1rem;
@@ -1468,14 +1265,14 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .condition-evidence-header h3 {
     margin: 0;
     color: var(--text-primary);
-    font-size: 1.15rem;
+    font-size: var(--ds-fs-lead);
   }
 
   .condition-evidence-header p {
     max-width: 50rem;
     margin: 0.3rem 0 0;
     color: var(--text-secondary);
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.45;
   }
 
@@ -1483,7 +1280,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .condition-evidence-counts,
   .condition-evidence-meta {
     color: var(--text-secondary);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
   }
 
   .condition-evidence-count {
@@ -1496,7 +1293,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .condition-evidence-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
     gap: 0.65rem;
     padding-top: 0.75rem;
   }
@@ -1527,7 +1324,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     min-width: 0;
     flex: 1 1 8rem;
     color: var(--text-primary);
-    font-size: 0.9rem;
+    font-size: var(--ds-fs-body);
     line-height: 1.3;
     overflow-wrap: anywhere;
   }
@@ -1540,7 +1337,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     align-items: center;
     gap: 0.3rem;
     color: var(--text-secondary);
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
     line-height: 1.2;
     text-align: right;
@@ -1560,7 +1357,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .condition-evidence-capability {
     margin: 0;
     color: var(--text-primary);
-    font-size: 0.74rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 
@@ -1572,14 +1369,14 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     border-radius: 0 0.4rem 0.4rem 0;
     background: var(--surface-card);
     color: var(--text-primary);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 
   .condition-evidence-cross-link-related,
   .condition-evidence-cross-link a {
     color: var(--text-secondary);
-    font-size: 0.67rem;
+    font-size: var(--ds-fs-small);
   }
 
   .condition-evidence-route {
@@ -1608,7 +1405,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .condition-evidence-details {
     color: var(--text-secondary);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
   }
 
   .condition-evidence-details summary {
@@ -1634,13 +1431,11 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     padding-top: 0.65rem;
     border-top: 1px solid var(--border-color);
     color: var(--text-secondary);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 
   .hair-health-context {
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin-inline: auto;
     padding: 0.85rem 1rem;
     border-color: color-mix(in srgb, var(--status-info-border) 45%, var(--border-color));
     background: var(--surface-raised);
@@ -1649,6 +1444,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .hair-health-context-header,
   .hair-health-context-item-heading {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
     gap: 0.65rem;
@@ -1657,7 +1453,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .hair-health-context-header h3 {
     margin: 0;
     color: var(--text-primary);
-    font-size: 1.05rem;
+    font-size: var(--ds-fs-card-title);
   }
 
   .hair-health-context-header p,
@@ -1666,7 +1462,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .hair-health-context-boundary p {
     margin: 0.35rem 0 0;
     color: var(--text-secondary);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.45;
   }
 
@@ -1676,7 +1472,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     border: 1px solid var(--status-info-border);
     border-radius: 999px;
     color: var(--status-info-text);
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
   }
 
@@ -1689,7 +1485,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .hair-health-context-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: 0.55rem;
     margin-top: 0.65rem;
   }
@@ -1705,13 +1501,13 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .hair-health-context-item-heading h4 {
     margin: 0;
     color: var(--text-primary);
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-body);
   }
 
   .hair-health-context-item-heading span,
   .hair-health-context-meta {
     color: var(--text-secondary);
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     overflow-wrap: anywhere;
   }
 
@@ -1735,7 +1531,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .hair-health-context-sources a {
     color: var(--status-info-text);
-    font-size: 0.64rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
     overflow-wrap: anywhere;
   }
@@ -1746,13 +1542,11 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     border-left: 2px solid var(--status-warning-border);
     background: var(--surface-subtle);
     color: var(--text-primary);
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.45;
   }
 
   .catalog-associations {
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin-inline: auto;
     padding: 0.85rem 1rem;
     border-color: var(--border-color);
     background: var(--surface-raised);
@@ -1772,7 +1566,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     flex: 0 0 auto;
     color: var(--text-secondary);
     content: '▸';
-    font-size: 1.15rem;
+    font-size: var(--ds-fs-lead);
   }
   .catalog-associations[open] > .catalog-associations-summary::after { content: '▾'; }
   .catalog-associations-summary:focus-visible,
@@ -1791,14 +1585,14 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .catalog-associations-title {
     color: var(--text-primary);
-    font-size: 1rem;
+    font-size: var(--ds-fs-body);
     font-weight: 700;
     line-height: 1.3;
   }
 
   .catalog-associations-hint {
     color: var(--text-secondary);
-    font-size: 0.82rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.5;
   }
 
@@ -1808,7 +1602,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     border: 1px solid var(--border-color);
     border-radius: 999px;
     color: var(--text-secondary);
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
   }
 
@@ -1820,7 +1614,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .catalog-associations-explainer {
     margin: 0.65rem 0 0.25rem;
     color: var(--text-secondary);
-    font-size: 0.86rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.5;
   }
 
@@ -1851,34 +1645,34 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .catalog-association-top h4 {
     margin: 0;
     color: var(--text-primary);
-    font-size: 0.94rem;
+    font-size: var(--ds-fs-body);
     line-height: 1.3;
     overflow-wrap: anywhere;
   }
 
   .catalog-association-kind {
     color: var(--status-info-text);
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
   }
 
   .catalog-association-copy {
     margin: 0;
     color: var(--text-secondary);
-    font-size: 0.84rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.5;
   }
 
   .catalog-association-details {
     color: var(--text-secondary);
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
   }
 
   .catalog-association-details summary,
   .catalog-associations-more {
     cursor: pointer;
     color: var(--status-info-text);
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
   }
 
@@ -1902,8 +1696,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .health-area-index {
     padding: 1rem;
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin-inline: auto;
     box-sizing: border-box;
   }
 
@@ -1927,7 +1719,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .health-area-index-title {
     display: block;
     color: var(--text-primary);
-    font-size: 1rem;
+    font-size: var(--ds-fs-body);
     font-weight: 700;
   }
 
@@ -1936,7 +1728,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     max-width: 48rem;
     margin-top: 0.3rem;
     color: var(--text-secondary);
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.45;
   }
 
@@ -1950,7 +1742,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     content: '›';
     flex: 0 0 auto;
     color: var(--text-muted);
-    font-size: 1rem;
+    font-size: var(--ds-fs-body);
     line-height: 1.2;
     transition: transform 0.15s ease;
   }
@@ -1967,7 +1759,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .health-area-index-count {
     flex: 0 0 auto;
     color: var(--text-secondary);
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
   }
 
@@ -1993,7 +1785,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     border-radius: 0.5rem;
     background: var(--surface-subtle);
     color: var(--text-primary);
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.35;
     text-decoration: none;
   }
@@ -2017,7 +1809,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .health-area-index-markers {
     flex: 0 0 auto;
     color: var(--text-secondary);
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     white-space: nowrap;
   }
 
@@ -2027,7 +1819,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     color: var(--text-secondary);
     border-radius: 6px;
     padding: 0.75rem 1rem;
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.45;
   }
   .actionability-safety summary {
@@ -2041,8 +1833,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   .allergy-card {
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin-inline: auto;
     border-color: color-mix(in srgb, var(--status-info-border) 70%, var(--border-color));
     background: var(--surface-raised);
   }
@@ -2056,6 +1846,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .allergy-map-intro,
   .allergy-section-heading {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
     gap: 1rem;
@@ -2073,7 +1864,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   .allergy-map-intro h3 {
-    font-size: 1rem;
+    font-size: var(--ds-fs-body);
   }
 
   .allergy-map-intro p,
@@ -2082,7 +1873,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .allergy-empty {
     margin: 0.3rem 0 0;
     color: var(--text-secondary);
-    font-size: 0.74rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.45;
   }
 
@@ -2093,7 +1884,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     border: 1px solid var(--status-info-border);
     border-radius: 999px;
     color: var(--status-info-text);
-    font-size: 0.66rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
     white-space: nowrap;
   }
@@ -2107,13 +1898,13 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   .allergy-section-heading h4 {
-    font-size: 0.86rem;
+    font-size: var(--ds-fs-body);
   }
 
   .allergy-context-grid,
   .allergy-medication-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: 0.6rem;
   }
 
@@ -2130,14 +1921,12 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   .insight-tile-info { border-left: 3px solid var(--status-info-border); }
-  .insight-tile-consider,
-  .insight-tile-favor { border-left: 3px solid var(--status-success-border); }
   .insight-tile-review { border-left: 3px solid var(--status-warning-border); }
   .insight-tile-alert { border-left: 3px solid var(--status-danger-border); }
-  .insight-tile-avoid { border-left: 3px solid var(--status-danger-border); }
 
   .insight-tile-heading {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
     gap: 0.65rem;
@@ -2147,7 +1936,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     min-width: 0;
     margin: 0;
     color: var(--text-primary);
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-body);
     line-height: 1.3;
     overflow-wrap: anywhere;
   }
@@ -2155,7 +1944,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .insight-tile-eyebrow,
   .insight-tile-meta {
     color: var(--text-muted);
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.3;
   }
 
@@ -2172,7 +1961,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     border: 1px solid var(--border-color);
     border-radius: 999px;
     color: var(--text-muted);
-    font-size: 0.58rem;
+    font-size: var(--ds-fs-small);
     font-weight: 800;
     line-height: 1.2;
     white-space: nowrap;
@@ -2184,7 +1973,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .insight-tile-relevance {
     margin: 0;
     color: var(--text-secondary);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
     overflow-wrap: anywhere;
   }
@@ -2220,88 +2009,11 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     padding: 0;
   }
 
-  .insight-tile-indicator {
-    display: inline-flex;
-    flex: 0 0 auto;
-    width: 1.05rem;
-    height: 1.05rem;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--status-success-border);
-    border-radius: 50%;
-    background: var(--status-success-bg);
-    color: var(--status-success-text);
-    font-size: 0.72rem;
-    font-weight: 800;
-    line-height: 1;
-  }
-
-  .insight-tile-avoid .insight-tile-indicator {
-    border-color: var(--status-danger-border);
-    background: var(--status-danger-bg);
-    color: var(--status-danger-strong-text);
-  }
-
-  .insight-tile-text {
-    min-width: 0;
-    color: var(--text-primary);
-    font-size: 0.68rem;
-    line-height: 1.3;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-
-  .insight-tile-content {
-    display: flex;
-    flex-direction: column;
-    gap: 0.12rem;
-    min-width: 0;
-  }
-
   .insight-tile-meta {
     color: var(--text-muted);
-    font-size: 0.58rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.25;
     overflow-wrap: anywhere;
-  }
-
-  .recommendation-provenance {
-    margin-top: 0.22rem;
-    color: var(--text-muted);
-    font-size: 0.58rem;
-    line-height: 1.3;
-  }
-
-  .recommendation-provenance summary {
-    display: inline-block;
-    min-height: 1.35rem;
-    color: var(--status-info-text);
-    cursor: pointer;
-    font-weight: 700;
-  }
-
-  .recommendation-provenance summary:focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
-    border-radius: 3px;
-  }
-
-  .recommendation-provenance > span,
-  .activity-provenance-list {
-    display: block;
-    margin-top: 0.18rem;
-    overflow-wrap: anywhere;
-  }
-
-  .activity-provenance-details {
-    margin-top: 0.55rem;
-    padding-top: 0.35rem;
-    border-top: 1px solid var(--border-color);
-  }
-
-  .activity-provenance-list {
-    display: grid;
-    gap: 0.2rem;
   }
 
   .allergy-medication-section {
@@ -2316,19 +2028,10 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     font-style: italic;
   }
 
-  @media (max-width: 760px) {
-    .allergy-context-grid,
-    .allergy-medication-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
   .grid-layout {
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin-inline: auto;
     min-width: 0;
     max-width: 100%;
     box-sizing: border-box;
@@ -2336,13 +2039,13 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .clinical-guidance-grid {
     display: grid;
-    grid-template-columns: minmax(20rem, 0.85fr) minmax(0, 1.15fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
     align-items: start;
   }
 
   .action-row {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
     gap: 1rem;
     align-items: start;
   }
@@ -2396,7 +2099,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     grid-column: 1;
     grid-row: 1 / span 2;
     color: var(--text-muted);
-    font-size: 1rem;
+    font-size: var(--ds-fs-body);
     line-height: 1.15;
     transition: transform 0.15s ease;
   }
@@ -2426,16 +2129,16 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   .lab-tier-title {
-    font-size: 0.74rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
     color: var(--text-primary);
   }
 
   .lab-tier-count {
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
-    opacity: 0.65;
-    padding: 0.05rem 0.35rem;
+    color: var(--text-secondary);
+    padding: 0.05rem 0.5rem;
     border-radius: 999px;
     background: var(--surface-subtle);
   }
@@ -2444,8 +2147,8 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     grid-column: 2;
     display: block;
     margin-top: 0.18rem;
-    font-size: 0.64rem;
-    opacity: 0.62;
+    color: var(--text-secondary);
+    font-size: var(--ds-fs-small);
     line-height: 1.3;
   }
 
@@ -2454,11 +2157,9 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   .lab-category-label {
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    opacity: 0.55;
+    color: var(--text-secondary);
     margin-bottom: 0.25rem;
   }
 
@@ -2502,7 +2203,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   .lab-chip-main:hover {
-    color: var(--accent);
+    color: var(--accent-bright);
   }
 
   .lab-chip-main:focus-visible {
@@ -2513,7 +2214,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .lab-chip-name {
     min-width: 0;
-    font-size: 0.73rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
     color: var(--text-primary);
     line-height: 1.35;
@@ -2522,12 +2223,10 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .lab-chip-badge {
     flex: 0 0 auto;
-    font-size: 0.58rem;
+    font-size: var(--ds-fs-small);
     font-weight: 800;
-    padding: 0.18rem 0.4rem;
+    padding: 0.18rem 0.5rem;
     border-radius: 999px;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
     white-space: nowrap;
   }
 
@@ -2553,14 +2252,14 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .lab-chip-counselor-note {
     margin-top: 0.25rem;
     color: var(--text-secondary);
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.3;
   }
 
   .lab-chip-reason {
     margin: 0.2rem 0 0 0.15rem;
-    font-size: 0.62rem;
-    opacity: 0.72;
+    color: var(--text-secondary);
+    font-size: var(--ds-fs-small);
     line-height: 1.3;
     max-width: 42rem;
   }
@@ -2568,7 +2267,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .lab-chip-purpose {
     margin: 0.45rem 0 0 0.15rem;
     color: var(--text-primary);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.35;
     max-width: 42rem;
   }
@@ -2582,7 +2281,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .lab-request-details > summary {
     cursor: pointer;
     color: var(--accent-primary);
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
   }
 
@@ -2596,7 +2295,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .lab-request-content p {
     margin: 0;
     color: var(--text-secondary);
-    font-size: 0.74rem;
+    font-size: var(--ds-fs-small);
   }
 
   .lab-request-content pre {
@@ -2609,7 +2308,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     background: var(--surface-subtle);
     color: var(--text-primary);
     font: inherit;
-    font-size: 0.74rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.45;
     white-space: pre-wrap;
   }
@@ -2666,16 +2365,15 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .card-header-title {
     min-width: 0;
     margin: 0;
-    font-size: 0.85rem;
+    font-size: var(--ds-fs-body);
     font-weight: 700;
-    letter-spacing: 0.5px;
     color: var(--text-primary);
     overflow-wrap: anywhere;
   }
   .chevron {
     flex: 0 0 auto;
-    font-size: 0.75rem;
-    opacity: 0.6;
+    color: var(--text-secondary);
+    font-size: var(--ds-fs-small);
   }
 
   .card-body {
@@ -2687,14 +2385,14 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .section-hint {
     margin: 0 0 0.75rem 0;
-    font-size: 0.7rem;
-    opacity: 0.65;
+    color: var(--text-secondary);
+    font-size: var(--ds-fs-small);
     font-style: italic;
   }
 
   .findings-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
     gap: 0.55rem 0.85rem;
   }
   .finding-item {
@@ -2713,23 +2411,21 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .gene-badge {
     background: var(--coverage-bg);
     color: var(--coverage-text);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
     padding: 0.1rem 0.35rem;
     border-radius: 3px;
   }
   .rsid {
-    font-size: 0.7rem;
-    opacity: 0.75;
+    color: var(--text-secondary);
+    font-size: var(--ds-fs-small);
     font-family: monospace;
   }
   .severity-badge {
-    font-size: 0.6rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
     padding: 0.08rem 0.3rem;
     border-radius: 3px;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
   }
   .severity-badge.high_risk {
     background: var(--status-danger-bg);
@@ -2749,9 +2445,8 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
   .finding-desc {
     margin: 0;
-    font-size: 0.72rem;
-    line-height: 1.3;
-    opacity: 0.9;
+    font-size: var(--ds-fs-small);
+    line-height: 1.35;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     line-clamp: 2;
@@ -2761,8 +2456,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .jump-btn {
     margin-top: 0.2rem;
     padding: 0;
-    font-size: 0.65rem;
-    opacity: 0.7;
+    font-size: var(--ds-fs-small);
     background: none;
     border: none;
     color: var(--status-info-text);
@@ -2771,15 +2465,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     align-items: center;
   }
   .jump-btn:hover {
-    opacity: 1;
     text-decoration: underline;
-  }
-
-  .diet-section {
-    display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(13rem, 0.75fr);
-    gap: 0.9rem;
-    align-items: start;
   }
 
   .dietary-profile-safety,
@@ -2790,7 +2476,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     border-radius: 6px;
     background: var(--status-success-bg);
     color: var(--text-secondary);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 
@@ -2845,7 +2531,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     border-radius: 6px;
     background: var(--status-warning-bg);
     color: var(--text-secondary);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 
@@ -2861,127 +2547,8 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     color: var(--status-warning-text);
   }
 
-  .diet-column {
-    min-width: 0;
-  }
+  
 
-  .diet-column-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.45rem;
-  }
-
-  .diet-column h4 {
-    display: flex;
-    min-width: 0;
-    align-items: center;
-    gap: 0.3rem;
-    margin: 0;
-    font-size: 0.75rem;
-    font-weight: 800;
-    line-height: 1.25;
-  }
-
-  .diet-column.favor h4 { color: var(--status-success-text); }
-  .diet-column.avoid h4 { color: var(--status-danger-strong-text); }
-
-  .diet-column-count {
-    flex: 0 0 auto;
-    min-width: 1.35rem;
-    padding: 0.12rem 0.35rem;
-    border: 1px solid var(--border-color);
-    border-radius: 999px;
-    color: var(--text-muted);
-    font-size: 0.6rem;
-    font-weight: 800;
-    line-height: 1.2;
-    text-align: center;
-  }
-
-  .dietary-items {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.4rem;
-    min-width: 0;
-  }
-
-  .diet-column.avoid .dietary-items {
-    grid-template-columns: 1fr;
-  }
-
-  .recommendation-row {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    gap: 0.45rem;
-    min-width: 0;
-    padding: 0.48rem 0.55rem;
-    border: 1px solid var(--border-color);
-    border-left: 2px solid var(--status-success-border);
-    border-radius: 0.42rem;
-    background: var(--surface-subtle);
-    box-sizing: border-box;
-  }
-
-  .recommendation-row.insight-tile-avoid {
-    border-left-color: var(--status-danger-border);
-  }
-
-  .recommendation-row .insight-tile-indicator {
-    width: 0.92rem;
-    height: 0.92rem;
-    margin-top: 0.08rem;
-    font-size: 0.62rem;
-  }
-
-  .recommendation-basis {
-    display: flex;
-    min-width: 0;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.25rem;
-    color: var(--text-muted);
-    font-size: 0.58rem;
-    line-height: 1.25;
-    overflow-wrap: anywhere;
-  }
-
-  .recommendation-basis-label {
-    color: var(--status-info-text);
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-  }
-
-  .recommendation-genes {
-    display: flex;
-    min-width: 0;
-    align-items: baseline;
-    gap: 0.35rem;
-    flex-wrap: wrap;
-    color: var(--report-marker-ref-text);
-    font-size: 0.64rem;
-    line-height: 1.35;
-    overflow-wrap: anywhere;
-  }
-
-  .recommendation-genes-label {
-    color: var(--text-muted);
-    font-size: 0.56rem;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  .recommendation-link {
-    align-self: flex-start;
-    margin-top: 0.1rem;
-    padding: 0;
-    color: var(--status-info-text);
-    font-size: 0.62rem;
-  }
   .guidance-details {
     margin-top: 0.55rem;
     min-width: 0;
@@ -2992,7 +2559,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     align-items: center;
     color: var(--status-info-text);
     cursor: pointer;
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
   }
   .guidance-details > summary:hover,
@@ -3007,39 +2574,11 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .guidance-details-body {
     min-width: 0;
   }
-  .supplements-list {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.4rem;
-    min-width: 0;
-    max-width: 100%;
-  }
-  .supplement-columns {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 0.75rem;
-    min-width: 0;
-  }
-  .supplement-column {
-    min-width: 0;
-  }
-  .supplement-column h4 {
-    margin: 0 0 0.45rem;
-    color: var(--status-success-text);
-    font-size: 0.75rem;
-  }
-  .supplement-column.avoid h4 {
-    color: var(--status-danger-strong-text);
-  }
-  .supp-name {
-    color: var(--status-accent-soft-text);
-    font-size: 0.75rem;
-    font-weight: 800;
-    line-height: 1.3;
-    overflow-wrap: anywhere;
-  }
-
-  .supplement-column.avoid .supp-name { color: var(--status-danger-strong-text); }
+  
+  
+  
+  
+  
 
   .supp-reason {
     display: block;
@@ -3047,7 +2586,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     max-width: 100%;
     margin-top: 0.1rem;
     color: var(--text-secondary);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.35;
     overflow-wrap: anywhere;
     word-break: break-word;
@@ -3068,7 +2607,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     align-items: center;
     color: var(--text-secondary);
     cursor: pointer;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
   }
   .supplement-safety-details[open] > summary {
@@ -3080,13 +2619,13 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     border-left: 2px solid var(--status-warning-border);
     background: var(--status-warning-bg);
     border-radius: 4px;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
   }
 
   .guardrail-list {
     margin: 0.35rem 0 0;
     padding-left: 1.15rem;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
@@ -3094,7 +2633,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .activity-framework {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
     gap: 0.55rem;
     margin-bottom: 0.75rem;
   }
@@ -3110,22 +2649,20 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .activity-framework-item > span {
     color: var(--status-info-soft-text);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
   }
 
   .activity-framework-item p {
     margin: 0.25rem 0 0;
     color: var(--text-primary);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.35;
   }
 
   .activity-domain-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: 0.65rem;
   }
 
@@ -3144,28 +2681,29 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .activity-domain-heading {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 0.5rem;
+    gap: 0.25rem 0.5rem;
   }
 
   .activity-domain-heading strong {
     min-width: 0;
     color: var(--text-primary);
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-body);
     line-height: 1.25;
     overflow-wrap: anywhere;
   }
 
   .activity-domain-label {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
     color: var(--text-muted);
-    font-size: 0.6rem;
-    white-space: nowrap;
+    font-size: var(--ds-fs-small);
+    overflow-wrap: anywhere;
   }
   .medication-pathways {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: 0.6rem;
     margin-top: 0.65rem;
   }
@@ -3186,12 +2724,12 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .medication-pathway-heading strong {
     min-width: 0;
     color: var(--text-primary);
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-body);
     overflow-wrap: anywhere;
   }
   .medication-pathway-heading span {
     color: var(--report-marker-ref-text);
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.35;
     overflow-wrap: anywhere;
   }
@@ -3199,7 +2737,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .medication-empty {
     margin: 0.3rem 0 0;
     color: var(--text-secondary);
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
     overflow-wrap: anywhere;
   }
@@ -3214,7 +2752,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     padding-top: 0.45rem;
     border-top: 1px solid var(--border-color);
     color: var(--text-muted);
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
   }
 
   .medication-pathway-footer .btn {
@@ -3224,36 +2762,31 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   .activity-context {
     display: block;
     margin-top: 0.15rem;
-    font-size: 0.68rem;
-    opacity: 0.72;
+    color: var(--text-secondary);
+    font-size: var(--ds-fs-small);
   }
   .activity-provenance {
     display: block;
     margin-top: 0.18rem;
     color: var(--status-info-soft-text);
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     letter-spacing: 0.02em;
   }
   .activity-columns {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0.75rem 1rem;
     margin-top: 0.45rem;
   }
   .activity-columns h4 {
     margin: 0;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     color: var(--status-info-soft-text);
   }
 
   .activity-column-build,
   .activity-column-watch {
     min-width: 0;
-  }
-
-  .activity-column-watch {
-    padding-left: 0.7rem;
-    border-left: 1px solid var(--border-color);
   }
 
   .activity-columns .activity-verify-heading {
@@ -3269,7 +2802,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .activity-stop-compact > span {
     color: var(--text-secondary);
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
   .activity-stop-list {
@@ -3281,78 +2814,15 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   @media (max-width: 1100px) {
-    .guidance-index {
-      grid-template-columns: 1fr;
-    }
-
-    .guidance-index-links {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .clinical-guidance-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .action-row {
-      grid-template-columns: 1fr;
-    }
-    .findings-list {
-      grid-template-columns: 1fr;
-    }
-    .diet-section {
-      grid-template-columns: 1fr;
-    }
-    .activity-columns,
-    .medication-pathways {
-      grid-template-columns: 1fr;
-    }
-
-    .activity-domain-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .activity-column-watch {
-      padding-left: 0;
-      border-left: 0;
-    }
 
     .activity-stop-compact {
       grid-template-columns: 1fr;
       gap: 0.25rem;
     }
-
-    .condition-evidence-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .hair-health-context-grid {
-      grid-template-columns: 1fr;
-    }
-
-  }
-
-  @media (min-width: 1101px) and (max-width: 1400px) {
-    .guidance-index-links {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
 
   @media (max-width: 760px) {
-    .nutrition-action-row,
-    .diet-section,
-    .supplement-columns {
-      grid-template-columns: 1fr;
-    }
-
-    .guidance-index-links {
-      grid-template-columns: 1fr;
-    }
-
-    .dietary-items {
-      grid-template-columns: 1fr;
-    }
-
-    .condition-evidence-grid {
+    .nutrition-action-row {
       grid-template-columns: 1fr;
     }
 

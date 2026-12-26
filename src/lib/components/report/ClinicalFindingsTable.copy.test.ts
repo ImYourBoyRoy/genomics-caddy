@@ -11,7 +11,16 @@ describe('ClinicalFindingsTable copy', () => {
     expect(source).toContain('<th scope="col">Interpretation</th>');
     expect(source).toContain('<th scope="col">Applicability</th>');
     expect(source).toContain('min-width: 760px;');
-    expect(source).toContain('font-size: 0.82rem;');
+    expect(source).toContain('font-size: var(--ds-fs-small);');
+  });
+
+  it('writes the column headings and stacked labels in sentence case at 14px or more', () => {
+    const styleBlock = source.slice(source.indexOf('<style>'));
+    const small = [...styleBlock.matchAll(/font-size:\s*(0?\.\d+)rem/g)].filter((match) => Number(match[1]) < 0.875);
+    expect(small.map((match) => match[0])).toEqual([]);
+    expect(styleBlock).not.toContain('text-transform: uppercase');
+    expect(theme.match(/\.main-content \.clinical-mobile-label \{[\s\S]*?\n  \}/)?.[0] ?? '').not.toContain('uppercase');
+    expect(styleBlock).toContain('.clinical-shared-context summary:focus-visible,');
   });
 
   it('keeps repeated next-step guidance concise', () => {

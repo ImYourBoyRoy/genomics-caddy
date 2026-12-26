@@ -19,6 +19,7 @@
   } from "#lib/api/tauri.js";
   import type { GenomeSample } from "#lib/types/genomics.js";
   import "#lib/styles/components/discovery-panel.css";
+  import CalmProgress from "#lib/components/common/loading/CalmProgress.svelte";
   import LinkedConditionsPanel from "#lib/components/report/LinkedConditionsPanel.svelte";
   import "#lib/styles/components/explore-help.css";
 
@@ -181,6 +182,18 @@
     }
   }
 
+  /** Meaningful starting searches: a gene, a trait and a medicine, each labelled with its kind. */
+  const EXAMPLE_SEARCHES: Array<{ term: string; kind: string }> = [
+    { term: "APOE", kind: "gene" },
+    { term: "caffeine", kind: "trait" },
+    { term: "warfarin", kind: "medicine" },
+  ];
+
+  function runExampleSearch(term: string) {
+    queryText = term;
+    applySearch();
+  }
+
   let beyondCount = $derived(
     result ? Math.max(0, result.total_matched - (beyondOnly ? 0 : result.findings_in_packs)) : 0
   );
@@ -189,12 +202,12 @@
 <section class="discovery-panel">
   <header class="discovery-hero">
     <div class="discovery-hero-copy">
-      <span class="discovery-kicker">Local catalogs · on-device</span>
+      <span class="ds-eyebrow">Public databases, checked on this computer</span>
       <h3>Catalog discovery</h3>
       <p class="discovery-lead">
-        Ranked ClinVar, GWAS, and PharmGKB hits in
-        <strong>{selectedSample.name}</strong>. Default view is
-        <em>beyond curated packs</em> — candidates worth reviewing for new pack entries.
+        See where <strong>{selectedSample.name}</strong>'s DNA file matches public research databases
+        (ClinVar, GWAS Catalog and PharmGKB). By default it shows only matches
+        <em>beyond</em> the ones your report already explains.
       </p>
     </div>
 
@@ -225,10 +238,10 @@
   <details class="discovery-insight explore-help">
     <summary><strong>How to read this</strong></summary>
     <p>
-      <span class="insight-tag beyond">Beyond</span> means the variant is not already covered by your
-      curated marker packs.
-      <span class="insight-tag pack">In pack</span> means it already appears in Trait Report packs.
-      Open a row to inspect it in the variant browser.
+      <span class="insight-tag beyond">Beyond</span> means the report does not already cover this spot.
+      <span class="insight-tag pack">In pack</span> means it already appears in your Trait Report.
+      A match is a lead to read about, not a result about your health. Press Open on a row to see the
+      spot in the variant browser.
     </p>
   </details>
 
@@ -263,7 +276,7 @@
       <input
         type="search"
         bind:value={queryText}
-        placeholder="Search rsID, gene, trait, drug…"
+        placeholder="Search a gene, trait, medicine or rsID…"
         onkeydown={(e) => e.key === "Enter" && applySearch()}
       />
     </label>
@@ -276,6 +289,22 @@
         <button type="button" class="btn btn-secondary btn-sm" onclick={handleCancel}>Cancel</button>
       {/if}
     </div>
+  </div>
+
+  <div class="discovery-examples" role="group" aria-label="Example searches">
+    <span class="discovery-examples-label">Try an example</span>
+    {#each EXAMPLE_SEARCHES as ex (ex.term)}
+      <button
+        type="button"
+        class="discovery-example"
+        aria-label={`Search for ${ex.term}, a ${ex.kind}`}
+        disabled={loading}
+        onclick={() => runExampleSearch(ex.term)}
+      >
+        <span>{ex.term}</span>
+        <span class="discovery-example-kind">{ex.kind}</span>
+      </button>
+    {/each}
   </div>
 
   {#if loading}
@@ -295,12 +324,7 @@
   {/if}
 
   {#if loading && !result}
-    <div class="discovery-skeleton" aria-hidden="true">
-      {#each [1, 2, 3, 4] as n (n)}
-        <div class="discovery-skeleton-row"></div>
-      {/each}
-    </div>
-    <p class="discovery-loading">Joining your genotypes to local ClinVar / GWAS / PharmGKB…</p>
+    <CalmProgress message="Matching your DNA with the reference databases on this computer…" />
   {:else if result && result.items.length === 0}
     <div class="discovery-empty">
       <strong>No associations matched</strong>

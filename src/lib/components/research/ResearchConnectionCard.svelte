@@ -1,7 +1,7 @@
 <!-- ./src/lib/components/research/ResearchConnectionCard.svelte -->
 <script lang="ts">
   import { onMount } from "svelte";
-  import ActivityPulse from "../common/loading/ActivityPulse.svelte";
+  import CalmProgress from "../common/loading/CalmProgress.svelte";
   import {
     testQdrantConnection,
     createQdrantCollection,
@@ -151,11 +151,11 @@
     }
 
     try {
-      setActivity("checking-qdrant", "Pinging Qdrant server…");
+      setActivity("checking-qdrant", "Looking for the vector database…");
       await new Promise((r) => setTimeout(r, 0));
       const qdrant = await handleTestConnection(explicit);
 
-      setActivity("checking-ollama", "Scanning Ollama embedding models…");
+      setActivity("checking-ollama", "Looking for embedding models on your computer…");
       await new Promise((r) => setTimeout(r, 0));
       await handleTestOllama(explicit);
 
@@ -310,13 +310,13 @@
   <div class="card-header-row">
     <h2 class="card-title">Vector DB Connection</h2>
     {#if !isEditing}
-      <button class="edit-settings-btn" onclick={startEditing} disabled={disabled} aria-label="Edit Connection Settings">⚙️ Edit Settings</button>
+      <button class="edit-settings-btn" onclick={startEditing} disabled={disabled} aria-label="Edit Connection Settings">Edit Settings</button>
     {/if}
   </div>
 
   {#if connectionActivity.phase !== "idle" && connectionActivity.phase !== "ready"}
-    <div class="activity-strip activity-{connectionActivity.phase}" aria-live="polite">
-      <ActivityPulse
+    <div class="activity-strip activity-{connectionActivity.phase}">
+      <CalmProgress
         message={connectionActivity.message}
         accent={connectionActivity.phase === "error" ? "var(--danger)" : "var(--status-accent-text)"}
         isError={connectionActivity.phase === "error"}

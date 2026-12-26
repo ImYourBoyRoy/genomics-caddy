@@ -4,7 +4,7 @@
   import { listen, type UnlistenFn } from "@tauri-apps/api/event";
   import { buildVectorAtlas, getVectorAtlasCached, enableNamedVectorsCollection } from "../../../api/tauri";
   import type { AtlasPoint } from "../../../types/research";
-  import ActivityPulse from "../../common/loading/ActivityPulse.svelte";
+  import CalmProgress from "../../common/loading/CalmProgress.svelte";
   import Tooltip from "../../common/Tooltip.svelte";
   import { atlasCategoryColor, atlasDotRadius } from "../../../utils/atlasColors";
   import "#lib/styles/components/vector-workbench.css";
@@ -218,29 +218,18 @@
   </div>
 
   {#if !actionsEnabled}
-    <div class="workbench-boot-banner" role="status">
-      <ActivityPulse message="Waiting for connections to finish loading…" accent="var(--accent-bright)" />
+    <div class="workbench-boot-banner">
+      <CalmProgress message="Waiting for connections to finish loading…" accent="var(--accent-bright)" />
     </div>
   {/if}
 
   {#if busy}
-    <div class="atlas-progress" role="status" aria-live="polite">
-      <ActivityPulse
-        message={progressMessage || (building ? "Building atlas…" : "Loading…")}
+    <div class="atlas-progress">
+      <CalmProgress
+        message={progressMessage || (building ? "Building the map…" : "Loading…")}
+        percent={progressPercent > 0 ? progressPercent : null}
         accent="var(--status-info-text)"
       />
-      <div class="atlas-progress-track">
-        <div
-          class="atlas-progress-fill"
-          style="width: {progressPercent > 0 ? progressPercent + '%' : '40%'}; animation: {progressPercent > 0
-            ? 'none'
-            : 'gc-slide-indeterminate 1.4s ease-in-out infinite'};"
-        ></div>
-      </div>
-      <div class="atlas-progress-meta">
-        <span>{progressPercent > 0 ? `${progressPercent}%` : "working…"}</span>
-        <span>{building ? "build" : "cache"}</span>
-      </div>
     </div>
   {/if}
 

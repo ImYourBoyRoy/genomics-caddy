@@ -44,6 +44,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4135,
+          "AFR": 0.4939,
+          "EAS": 0.1687,
+          "SAS": 0.2883,
+          "AMR": 0.2622
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "FTO rs9939609 and obesity-related traits",
@@ -85,6 +96,17 @@
       "orientation_source": "NCBI dbSNP rs1801282 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Ala, alternative Pro; matches the named amino-acid change",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1203,
+          "AFR": 0.0053,
+          "EAS": 0.0258,
+          "SAS": 0.1196,
+          "AMR": 0.1167
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "PPARG Pro12Ala and type 2 diabetes: meta-analysis",
@@ -139,6 +161,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0467,
+          "AFR": 0.0809,
+          "EAS": 0.3532,
+          "SAS": 0.0133,
+          "AMR": 0.2723
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "KCNQ1 variants and Type 2 Diabetes susceptibility in East Asian populations",
@@ -198,6 +231,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3171,
+          "AFR": 0.2602,
+          "EAS": 0.0228,
+          "SAS": 0.2986,
+          "AMR": 0.2349
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "TCF7L2 polymorphism and T2D risk",
@@ -246,6 +290,17 @@
       "raw_dna_limitation": "The association is modest and based mainly on a 23andMe volunteer cohort with self-reported treatment outcomes; external EHR replication supports the direction but does not establish clinical utility. Effects varied in size across ancestry groups, and this marker explains only a small part of response variability. A raw consumer-array result is not a clinical pharmacogenomic test.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3877,
+          "AFR": 0.0356,
+          "EAS": 0.1369,
+          "SAS": 0.1738,
+          "AMR": 0.2695
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genetic predictors of GLP1 receptor agonist weight loss and side effects",
@@ -293,6 +348,17 @@
       "raw_dna_limitation": "This side-effect association is from one treatment-response GWAS and has not established clinical utility. It must not be used to predict an individual's symptoms or treatment safety.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.332,
+          "AFR": 0.0242,
+          "EAS": 0.1687,
+          "SAS": 0.1718,
+          "AMR": 0.2248
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genetic predictors of GLP1 receptor agonist weight loss and side effects",
@@ -339,6 +405,17 @@
       "raw_dna_limitation": "This side-effect association is from one treatment-response GWAS and has not established clinical utility. It must not be used to predict an individual's symptoms or treatment safety.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4175,
+          "AFR": 0.0439,
+          "EAS": 0.3581,
+          "SAS": 0.3742,
+          "AMR": 0.3141
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genetic predictors of GLP1 receptor agonist weight loss and side effects",
@@ -387,6 +464,17 @@
       "raw_dna_limitation": "This association was observed for tirzepatide in one treatment-response GWAS and was not seen for semaglutide. It has not established clinical utility; the study's combined-genotype interaction estimate should not be used for individual risk prediction.",
       "clinical_confirmation_required": false,
       "variant_type": "snp",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2137,
+          "AFR": 0.1233,
+          "EAS": 0.2073,
+          "SAS": 0.135,
+          "AMR": 0.1268
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genetic predictors of GLP1 receptor agonist weight loss and side effects",
@@ -432,6 +520,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs13266634 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.7167,
+          "AFR": 0.9259,
+          "EAS": 0.5427,
+          "SAS": 0.7454,
+          "AMR": 0.7334
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "SLC30A8 rs13266634 and type 2 diabetes: meta-analysis",
@@ -477,6 +576,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs5219 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3529,
+          "AFR": 0.0234,
+          "EAS": 0.3383,
+          "SAS": 0.3957,
+          "AMR": 0.2925
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "KCNJ11 E23K and type 2 diabetes: meta-analysis",
@@ -524,6 +634,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1260326 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4105,
+          "AFR": 0.0938,
+          "EAS": 0.4812,
+          "SAS": 0.2004,
+          "AMR": 0.3617
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "GCKR P446L and lipid/glucose traits",
@@ -562,6 +683,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs662799 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0835,
+          "AFR": 0.1157,
+          "EAS": 0.2877,
+          "SAS": 0.1912,
+          "AMR": 0.147
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "APOA5 rs662799 and triglycerides: meta-analysis",
@@ -609,6 +741,17 @@
       "orientation_source": "NCBI dbSNP rs328 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward G encodes Ter, alternative Ser; matches the named amino-acid change",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1302,
+          "AFR": 0.0613,
+          "EAS": 0.122,
+          "SAS": 0.0859,
+          "AMR": 0.0634
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "S447X variant of the lipoprotein lipase gene, lipids, and risk of coronary heart disease in 3 prospective cohort studies",
@@ -654,6 +797,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs708272 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4254,
+          "AFR": 0.2466,
+          "EAS": 0.375,
+          "SAS": 0.4479,
+          "AMR": 0.4625
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CETP TaqIB and HDL cholesterol",
@@ -692,6 +846,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs10455872 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0736,
+          "AFR": 0.0023,
+          "EAS": 0.005,
+          "SAS": 0.0061,
+          "AMR": 0.0331
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "LPA variants and lipoprotein(a)/coronary disease",
@@ -737,6 +902,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs3798220 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0099,
+          "AFR": 0.0045,
+          "EAS": 0.0883,
+          "SAS": 0.002,
+          "AMR": 0.2161
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "LPA variants and lipoprotein(a)/coronary disease",
@@ -798,6 +974,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2396,
+          "AFR": 0.2776,
+          "EAS": 0.1865,
+          "SAS": 0.32,
+          "AMR": 0.134
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "MC4R variants and obesity risk",
@@ -1002,6 +1189,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2883,
+          "AFR": 0.0272,
+          "EAS": 0.4226,
+          "SAS": 0.4264,
+          "AMR": 0.1931
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Variants in MTNR1B influence fasting glucose levels",
@@ -1065,6 +1263,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3181,
+          "AFR": 0.6316,
+          "EAS": 0.4008,
+          "SAS": 0.2556,
+          "AMR": 0.3184
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CDKAL1 rs7754840 C and insulin secretion",
@@ -1110,6 +1319,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs10811661 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.832,
+          "AFR": 0.9546,
+          "EAS": 0.5645,
+          "SAS": 0.8681,
+          "AMR": 0.8761
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CDKN2A/B rs10811661 T meta-analysis",
@@ -1169,6 +1389,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3042,
+          "AFR": 0.5666,
+          "EAS": 0.249,
+          "SAS": 0.455,
+          "AMR": 0.2839
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -1244,6 +1475,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5755,
+          "AFR": 0.8162,
+          "EAS": 0.2837,
+          "SAS": 0.3558,
+          "AMR": 0.621
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "HHEX rs1111875 and type 2 diabetes in Japanese participants",
@@ -1281,6 +1523,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs864745 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4801,
+          "AFR": 0.789,
+          "EAS": 0.7728,
+          "SAS": 0.7628,
+          "AMR": 0.6354
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Meta-analysis of genome-wide association data and large-scale replication identifies additional susceptibility loci for type 2 diabetes",
@@ -1318,6 +1571,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs11708067 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.829,
+          "AFR": 0.8691,
+          "EAS": 0.996,
+          "SAS": 0.8088,
+          "AMR": 0.6873
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "ADCY5 rs11708067 functional regulatory variant",
@@ -1355,6 +1619,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs340874 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5308,
+          "AFR": 0.0923,
+          "EAS": 0.4196,
+          "SAS": 0.5307,
+          "AMR": 0.4107
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "PROX1 rs340874 and fasting-glucose response to atenolol",
@@ -1401,6 +1676,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs10010131 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6312,
+          "AFR": 0.6914,
+          "EAS": 0.9038,
+          "SAS": 0.7178,
+          "AMR": 0.7032
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -1454,6 +1740,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2943641 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6262,
+          "AFR": 0.6853,
+          "EAS": 0.9315,
+          "SAS": 0.7699,
+          "AMR": 0.7666
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "IRS1 rs2943641 C and insulin resistance",
@@ -1493,6 +1790,17 @@
       "orientation_source": "NCBI dbSNP rs266729 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "effect_allele_strand_basis": "gene_strand_nomenclature",
       "effect_allele_strand_evidence": "ADIPOQ lies on the forward (+) strand (Ensembl), so the published gene-strand letters in -11377C>G equal the forward-strand letters",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2813,
+          "AFR": 0.0953,
+          "EAS": 0.2758,
+          "SAS": 0.2843,
+          "AMR": 0.2435
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -1545,6 +1853,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2241766 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1322,
+          "AFR": 0.0356,
+          "EAS": 0.2986,
+          "SAS": 0.1513,
+          "AMR": 0.1859
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -1599,6 +1918,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1137101 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4692,
+          "AFR": 0.5923,
+          "EAS": 0.869,
+          "SAS": 0.5031,
+          "AMR": 0.4366
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -1653,6 +1983,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs7799039 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4423,
+          "AFR": 0.0318,
+          "EAS": 0.7312,
+          "SAS": 0.5143,
+          "AMR": 0.4092
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -1706,6 +2047,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs7498665 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.329,
+          "AFR": 0.2277,
+          "EAS": 0.126,
+          "SAS": 0.2178,
+          "AMR": 0.4856
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "SH2B1 rs7498665 obesity replication in Belgian participants",
@@ -1742,6 +2094,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs10913469 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1829,
+          "AFR": 0.3449,
+          "EAS": 0.1935,
+          "SAS": 0.1963,
+          "AMR": 0.1931
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "SEC16B rs10913469 BMI and obesity meta-analysis",
@@ -1780,6 +2143,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs6265 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1968,
+          "AFR": 0.0106,
+          "EAS": 0.4881,
+          "SAS": 0.2025,
+          "AMR": 0.1527
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -1881,6 +2255,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs5082 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3867,
+          "AFR": 0.2186,
+          "EAS": 0.0982,
+          "SAS": 0.2168,
+          "AMR": 0.2853
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -1935,6 +2320,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800592 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the opposite strand, so the forward-strand allele counted is C",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2366,
+          "AFR": 0.7345,
+          "EAS": 0.4653,
+          "SAS": 0.3937,
+          "AMR": 0.4063
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -1989,6 +2385,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs659366 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3648,
+          "AFR": 0.4539,
+          "EAS": 0.4206,
+          "SAS": 0.3712,
+          "AMR": 0.4236
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -2061,6 +2468,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2256,
+          "AFR": 0.118,
+          "EAS": 0.3502,
+          "SAS": 0.2464,
+          "AMR": 0.4841
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "PNPLA3 rs738409 I148M and hepatic fat",
@@ -2099,6 +2517,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs58542926 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0676,
+          "AFR": 0.0227,
+          "EAS": 0.0863,
+          "SAS": 0.1074,
+          "AMR": 0.0634
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "TM6SF2 E167K and lipid processing",
@@ -2143,6 +2572,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs641738 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4404,
+          "AFR": 0.32,
+          "EAS": 0.2173,
+          "SAS": 0.5613,
+          "AMR": 0.3429
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -2234,6 +2674,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4841132 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0736,
+          "AFR": 0.1157,
+          "EAS": 0.0119,
+          "SAS": 0.092,
+          "AMR": 0.1988
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -2291,6 +2742,17 @@
       "clinical_actionability": {
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0944,
+          "AFR": 0.0129,
+          "EAS": 0.2907,
+          "SAS": 0.0971,
+          "AMR": 0.1412
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {
@@ -2353,6 +2815,17 @@
           "verification_status": "primary_source_checked"
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2137,
+          "AFR": 0.4803,
+          "EAS": 0.0129,
+          "SAS": 0.1973,
+          "AMR": 0.3818
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "SLC2A9 rs16890979 and gout/urate genome-wide association study",
@@ -2389,6 +2862,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1805097 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3161,
+          "AFR": 0.0938,
+          "EAS": 0.3929,
+          "SAS": 0.3027,
+          "AMR": 0.4107
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -2441,6 +2925,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs3792267 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.7286,
+          "AFR": 0.8419,
+          "EAS": 0.9236,
+          "SAS": 0.8211,
+          "AMR": 0.719
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -2493,6 +2988,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs972283 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5606,
+          "AFR": 0.8767,
+          "EAS": 0.6845,
+          "SAS": 0.6278,
+          "AMR": 0.6398
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -2548,6 +3054,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1169288 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.339,
+          "AFR": 0.0832,
+          "EAS": 0.3889,
+          "SAS": 0.4325,
+          "AMR": 0.33
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -2600,6 +3117,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs7034200 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5209,
+          "AFR": 0.652,
+          "EAS": 0.4683,
+          "SAS": 0.5695,
+          "AMR": 0.5303
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "GLIS3 rs7034200 in Chinese Han type 2 diabetes study",
@@ -2638,6 +3166,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs174547 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3469,
+          "AFR": 0.0227,
+          "EAS": 0.5665,
+          "SAS": 0.137,
+          "AMR": 0.5879
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "FADS1 rs174547 and long-chain fatty-acid levels: meta-analysis",
@@ -2683,6 +3222,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs116843064 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0258,
+          "AFR": 0.003,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0245
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "ANGPTL4 E40K loss-of-function and cardiometabolic phenome",
@@ -2720,6 +3270,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2854116 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele G is written on the opposite strand, so the forward-strand allele counted is C",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3917,
+          "AFR": 0.7708,
+          "EAS": 0.4702,
+          "SAS": 0.5532,
+          "AMR": 0.4582
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -2773,6 +3334,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800588 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2087,
+          "AFR": 0.5598,
+          "EAS": 0.3998,
+          "SAS": 0.2955,
+          "AMR": 0.4222
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -2827,6 +3399,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs11212617 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3827,
+          "AFR": 0.7905,
+          "EAS": 0.6121,
+          "SAS": 0.3732,
+          "AMR": 0.3602
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -2881,6 +3464,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs622342 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3817,
+          "AFR": 0.18,
+          "EAS": 0.1518,
+          "SAS": 0.2515,
+          "AMR": 0.4006
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -2980,6 +3574,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2289669 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4155,
+          "AFR": 0.0227,
+          "EAS": 0.4851,
+          "SAS": 0.5112,
+          "AMR": 0.4928
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -3033,6 +3638,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs316019 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1103,
+          "AFR": 0.1853,
+          "EAS": 0.1359,
+          "SAS": 0.1339,
+          "AMR": 0.0922
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "T2D genetic discovery and mechanistic clusters",
@@ -3244,6 +3860,17 @@
           "ci_high": 0.016
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.667,
+          "AFR": 0.8525,
+          "EAS": 0.2391,
+          "SAS": 0.6176,
+          "AMR": 0.6052
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genomics and phenomics of body mass index reveals a complex disease network.",
@@ -3312,6 +3939,17 @@
           "ci_high": 0.031
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3489,
+          "AFR": 0.233,
+          "EAS": 0.5278,
+          "SAS": 0.3855,
+          "AMR": 0.464
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Impact of common genetic determinants of Hemoglobin A1c on type 2 diabetes risk and diagnosis in ancestrally diverse populations: A transethnic genome-wide meta-analysis.",
@@ -3380,6 +4018,17 @@
           "ci_high": 1.17
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.8499,
+          "AFR": 0.9924,
+          "EAS": 0.9187,
+          "SAS": 0.7996,
+          "AMR": 0.9107
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Twelve type 2 diabetes susceptibility loci identified through large-scale association analysis.",
@@ -3452,6 +4101,17 @@
           "ci_high": 0.05
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1779,
+          "AFR": 0.1641,
+          "EAS": 0.1815,
+          "SAS": 0.1258,
+          "AMR": 0.1931
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Common variants at 10 genomic loci influence hemoglobin A₁(C) levels via glycemic and nonglycemic pathways.",
@@ -3520,6 +4180,17 @@
           "ci_high": 0.029
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6412,
+          "AFR": 0.5303,
+          "EAS": 0.9335,
+          "SAS": 0.6196,
+          "AMR": 0.7032
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Meta-analysis of genome-wide association studies for body fat distribution in 694 649 individuals of European ancestry.",
@@ -3588,6 +4259,17 @@
           "ci_high": 0.028
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4215,
+          "AFR": 0.2126,
+          "EAS": 0.2748,
+          "SAS": 0.3466,
+          "AMR": 0.4524
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genomics and phenomics of body mass index reveals a complex disease network.",
@@ -3657,6 +4339,17 @@
           "ci_high": 0.025
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2525,
+          "AFR": 0.6195,
+          "EAS": 0.5079,
+          "SAS": 0.1605,
+          "AMR": 0.2723
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Impact of common genetic determinants of Hemoglobin A1c on type 2 diabetes risk and diagnosis in ancestrally diverse populations: A transethnic genome-wide meta-analysis.",
@@ -3725,6 +4418,17 @@
           "ci_high": 0.03
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.338,
+          "AFR": 0.1331,
+          "EAS": 0.2738,
+          "SAS": 0.3456,
+          "AMR": 0.2622
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genomics and phenomics of body mass index reveals a complex disease network.",
@@ -3793,6 +4497,17 @@
           "ci_high": 0.041
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4662,
+          "AFR": 0.9123,
+          "EAS": 0.4385,
+          "SAS": 0.4755,
+          "AMR": 0.3804
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "PMID 26961502",
@@ -3861,6 +4576,17 @@
           "ci_high": 0.15
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3022,
+          "AFR": 0.1422,
+          "EAS": 0.1835,
+          "SAS": 0.1708,
+          "AMR": 0.2536
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "PMID 20935630",
@@ -3929,6 +4655,17 @@
           "ci_high": 0.0039
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2266,
+          "AFR": 0.2413,
+          "EAS": 0.5397,
+          "SAS": 0.2403,
+          "AMR": 0.2622
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "PMID 37679419",
@@ -3997,6 +4734,17 @@
           "ci_high": 0.071
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1113,
+          "AFR": 0.0257,
+          "EAS": 0.247,
+          "SAS": 0.1738,
+          "AMR": 0.3141
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
@@ -4065,6 +4813,17 @@
           "ci_high": 0.038
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3857,
+          "AFR": 0.205,
+          "EAS": 0.4583,
+          "SAS": 0.547,
+          "AMR": 0.3242
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
@@ -4133,6 +4892,17 @@
           "ci_high": 0.09
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.7913,
+          "AFR": 0.8676,
+          "EAS": 0.6468,
+          "SAS": 0.818,
+          "AMR": 0.8401
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Multi-ancestry genetic study of type 2 diabetes highlights the power of diverse populations for discovery and translation.",
@@ -4205,6 +4975,17 @@
           "ci_high": 0.062
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.826,
+          "AFR": 0.9047,
+          "EAS": 0.9127,
+          "SAS": 0.8691,
+          "AMR": 0.8631
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Meta-analysis of genome-wide association studies for body fat distribution in 694 649 individuals of European ancestry.",
@@ -4274,6 +5055,17 @@
           "ci_high": 1.1
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.7326,
+          "AFR": 0.9198,
+          "EAS": 0.7222,
+          "SAS": 0.8425,
+          "AMR": 0.6844
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Fine-mapping type 2 diabetes loci to single-variant resolution using high-density imputation and islet-specific epigenome maps.",
@@ -4346,6 +5138,17 @@
           "ci_high": 0.081
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.7008,
+          "AFR": 0.9894,
+          "EAS": 0.9782,
+          "SAS": 0.8988,
+          "AMR": 0.8127
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "New genetic loci implicated in fasting glucose homeostasis and their impact on type 2 diabetes risk.",
@@ -4422,6 +5225,17 @@
           "ci_high": 0.034
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4205,
+          "AFR": 0.2042,
+          "EAS": 0.3026,
+          "SAS": 0.3681,
+          "AMR": 0.3963
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genetic studies of body mass index yield new insights for obesity biology.",
@@ -4498,6 +5312,17 @@
           "ci_high": 0.072
         }
       ],
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.7087,
+          "AFR": 0.531,
+          "EAS": 0.5655,
+          "SAS": 0.5992,
+          "AMR": 0.5692
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Multi-ancestry genetic study of type 2 diabetes highlights the power of diverse populations for discovery and translation.",

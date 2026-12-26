@@ -13,7 +13,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
 <script lang="ts">
   import type { GenomeSample } from "../../types/genomics";
   import type { VariantEvidence } from "../../types/agent";
-  import ActivityPulse from "../common/loading/ActivityPulse.svelte";
+  import CalmProgress from "../common/loading/CalmProgress.svelte";
 
   type DiscoveredVariant = VariantEvidence & { checked?: boolean };
 
@@ -58,7 +58,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
     {#if discoveredVariants.length > 0}
       <div class="bulk-actions">
         <button type="button" class="text-btn" onclick={() => handleSelectAll(true)}>Select All</button>
-        <span class="divider">|</span>
+        <span class="divider" aria-hidden="true">|</span>
         <button type="button" class="text-btn" onclick={() => handleSelectAll(false)}>Clear</button>
       </div>
     {/if}
@@ -72,7 +72,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
       class:active={activeChecklistTab === "clinical"}
       onclick={() => activeChecklistTab = "clinical"}
     >
-      🔴 Active Clinical
+      Active Clinical
     </button>
     <button
       type="button"
@@ -80,7 +80,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
       class:active={activeChecklistTab === "research"}
       onclick={() => activeChecklistTab = "research"}
     >
-      🟡 Active Research
+      Active Research
     </button>
     <button
       type="button"
@@ -88,7 +88,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
       class:active={activeChecklistTab === "modifiers"}
       onclick={() => activeChecklistTab = "modifiers"}
     >
-      🔵 Modifiers
+      Modifiers
     </button>
     <button
       type="button"
@@ -96,7 +96,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
       class:active={activeChecklistTab === "blocked"}
       onclick={() => activeChecklistTab = "blocked"}
     >
-      ⚠️ Blocked
+      Blocked
     </button>
     <button
       type="button"
@@ -111,15 +111,15 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
   <div class="discovered-list-container">
     {#if !selectedSample}
       <div class="no-variants-message font-mono">
-        ⚠️ Select a genome profile from the dashboard first.
+        Select a genome profile from the dashboard first.
       </div>
     {:else if isScanningDb && discoveredVariants.length === 0}
       <div class="no-variants-message active-progress">
-        <ActivityPulse message={scanProgressMsg} accent="var(--status-info-text)" maxWidth="100%" />
+        <CalmProgress message={scanProgressMsg} accent="var(--status-info-text)" maxWidth="100%" />
       </div>
     {:else if filteredVariants.length === 0}
       <div class="no-variants-message font-mono">
-        ℹ️ No variants found under this category tab.
+        ℹ No variants found under this category tab.
       </div>
     {:else}
       <div class="discovered-list">
@@ -157,7 +157,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
     border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 12px;
-    background: rgba(0, 0, 0, 0.1);
+    background: var(--surface-inset);
   }
   .discovered-header {
     display: flex;
@@ -165,20 +165,20 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
     align-items: center;
   }
   .label-header {
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     font-weight: 500;
   }
   .bulk-actions {
     display: flex;
     gap: 6px;
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     align-items: center;
   }
   .text-btn {
     background: none;
     border: none;
-    color: var(--accent);
+    color: var(--accent-bright);
     cursor: pointer;
     padding: 0;
   }
@@ -194,7 +194,7 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
     display: flex;
     gap: 4px;
     overflow-x: auto;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid var(--border-color);
     padding-bottom: 6px;
     margin-bottom: 4px;
   }
@@ -203,18 +203,18 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
     border: 1px solid transparent;
     border-radius: 4px;
     padding: 4px 8px;
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     cursor: pointer;
     white-space: nowrap;
     transition: all 0.2s;
   }
   .checklist-tab-btn:hover {
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--surface-subtle);
     color: var(--text-primary);
   }
   .checklist-tab-btn.active {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--surface-subtle);
     border-color: rgba(255, 255, 255, 0.1);
     color: var(--text-primary);
     font-weight: 600;
@@ -224,17 +224,17 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
     max-height: 200px;
     overflow-y: auto;
     border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border-color);
+    background: var(--surface-inset);
   }
   .no-variants-message {
     padding: 24px;
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     text-align: center;
   }
   .no-variants-message.active-progress {
-    color: var(--accent);
+    color: var(--accent-bright);
   }
   .discovered-list {
     display: flex;
@@ -245,12 +245,12 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
     align-items: flex-start;
     gap: 10px;
     padding: 8px 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid var(--border-color);
     cursor: pointer;
     transition: background-color 0.2s;
   }
   .variant-item-label:hover {
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--surface-subtle);
   }
   .variant-item-label.selected {
     background: rgba(20, 184, 166, 0.04);
@@ -268,32 +268,32 @@ Operational Notes: Stays under the 500-line limit. Scoped styles.
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
   }
   .variant-rs {
     color: var(--text-primary);
     font-weight: 600;
   }
   .variant-gene {
-    color: var(--accent);
+    color: var(--accent-bright);
   }
   .variant-genotype {
     color: var(--text-secondary);
   }
   .variant-impact {
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
   .variant-impact.risk-text {
-    color: #f87171;
+    color: var(--status-danger-strong-text);
   }
   .variant-desc {
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
   .variant-notes {
-    font-size: 0.55rem;
-    color: var(--accent);
+    font-size: var(--ds-fs-small);
+    color: var(--accent-bright);
     opacity: 0.8;
   }
 

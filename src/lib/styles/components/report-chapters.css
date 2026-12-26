@@ -1,0 +1,340 @@
+/* ./src/lib/styles/components/report-chapters.css */
+/*
+Purpose: Report tab chapters (ReportChapter.svelte) and the sticky chapter navigation (ReportChapterNav.svelte).
+Static sheet for WebKitGTK first paint; do not move these rules into a Svelte scoped <style> block.
+Tokens only: colors come from theme.css semantic variables. Every flex/grid child that can hold long text sets
+min-width: 0 so nothing widens the page at 640px or 1865px.
+*/
+
+/* ---------- Sticky "Jump to" row ---------- */
+
+/* The ONE sticky strip of the Report tab: the profile name and the menu scroll away (theme.css, .content-header-scrolls), so
+   this row sticks at the very top. One short row, text only. It never wraps: the links scroll sideways inside the scroller,
+   with a soft fade on a side that has more to reveal, and every link stays a real button in the tab order. ReportChapterNav
+   measures the header only when the header is itself sticky (it is not on the Report tab), and publishes the room the
+   sticky bars take as --report-chapter-scroll-offset for every scroll-margin below. */
+.report-chapter-nav {
+  --report-nav-height: 2.75rem;
+  position: sticky;
+  top: 0; /* ReportChapterNav adds the measured height of the app header only when that header is sticky too. */
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-s-3);
+  /* No width of its own: the shared page frame sets the width, so the bar lines up with every other block. */
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0 var(--ds-s-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-md);
+  background: var(--surface-sticky);
+}
+
+.report-chapter-nav-label {
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+}
+
+/* Below 1560px the "Jump to" word gives its room to the chapter links, so all of them fit beside Expand all. */
+@media (max-width: 1560px) {
+  .report-chapter-nav-label { display: none; }
+}
+
+.report-chapter-nav-scroller {
+  --report-nav-fade-start: 0px;
+  --report-nav-fade-end: 0px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black var(--report-nav-fade-start),
+    black calc(100% - var(--report-nav-fade-end)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black var(--report-nav-fade-start),
+    black calc(100% - var(--report-nav-fade-end)),
+    transparent 100%
+  );
+}
+
+.report-chapter-nav-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.report-chapter-nav-scroller[data-fade-start='true'] {
+  --report-nav-fade-start: var(--ds-s-6);
+}
+
+.report-chapter-nav-scroller[data-fade-end='true'] {
+  --report-nav-fade-end: var(--ds-s-6);
+}
+
+.report-chapter-nav-list {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--ds-s-1);
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.report-chapter-nav-list > li {
+  flex: 0 0 auto;
+}
+
+.report-chapter-chip,
+.report-chapter-expand-all {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--report-nav-height);
+  padding: 0 var(--ds-s-2);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.report-chapter-expand-all {
+  flex: 0 0 auto;
+  border-radius: var(--ds-r-sm);
+  /* accent-bright, not accent: on the dark sticky bar the plain accent is only 3.2:1, accent-bright is 5:1 or more
+     in both themes (it equals the accent in light). */
+  color: var(--accent-bright);
+}
+
+.report-chapter-chip:hover,
+.report-chapter-expand-all:hover {
+  color: var(--text-primary);
+}
+
+.report-chapter-expand-all:hover {
+  text-decoration: underline;
+}
+
+.report-chapter-chip:focus-visible,
+.report-chapter-expand-all:focus-visible,
+.report-chapter-toggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+/* The current chapter is marked with an underline and a stronger text colour, never colour alone. */
+.report-chapter-chip[aria-current='location'] {
+  border-bottom-color: var(--accent-bright);
+  color: var(--text-primary);
+}
+
+/* ---------- Chapter ---------- */
+
+.report-chapter {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-top: var(--ds-s-4);
+  scroll-margin-top: var(--report-chapter-scroll-offset, 7.5rem);
+}
+
+/* Every anchor on the Report (first-screen cards, guidance groups, lab list, health areas, marker cards, the filter bar)
+   clears the sticky strip. Other rules that set their own scroll-margin-top must use the same variable. */
+.report-chapter-body [id],
+.dashboard-v2 [id],
+.dashboard-v2 .quick-finding-filters {
+  scroll-margin-top: var(--report-chapter-scroll-offset, 7.5rem);
+}
+
+.report-chapter-static {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-s-4);
+}
+
+.report-chapter-heading {
+  margin: 0;
+  font-size: inherit;
+}
+
+.report-chapter-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-s-3);
+  width: 100%;
+  min-width: 0;
+  min-height: 3.25rem;
+  box-sizing: border-box;
+  padding: var(--ds-s-3) var(--ds-s-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-md);
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.report-chapter-toggle:hover {
+  border-color: var(--accent);
+}
+
+/* An open chapter keeps a neutral, slightly stronger edge (the violet status edge read as a stray colour beside the teal). */
+.report-chapter[data-open='true'] > .report-chapter-heading > .report-chapter-toggle {
+  border-color: var(--border-strong);
+}
+
+.report-chapter-chevron {
+  flex: 0 0 auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg);
+}
+
+.report-chapter[data-open='true'] .report-chapter-chevron {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .report-chapter-chevron {
+    transition: transform 0.15s ease;
+  }
+}
+
+.report-chapter-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--ds-fs-heading);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+  overflow-wrap: anywhere;
+}
+
+.report-chapter-count {
+  flex: 0 1 auto;
+  padding: 2px var(--ds-s-3);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-pill);
+  background: var(--surface-card);
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-medium);
+  white-space: nowrap;
+}
+
+.report-chapter-purpose {
+  margin: var(--ds-s-2) var(--ds-s-1) 0;
+  max-width: var(--ds-measure);
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.report-chapter-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-s-5);
+  min-width: 0;
+  max-width: 100%;
+  padding-top: var(--ds-s-4);
+}
+
+.report-chapter-body[hidden] {
+  display: none;
+}
+
+/* A narrow window or a short one (a 1280x720 scaled display) gets a thinner strip. 36px and 40px are still well above the
+   24px WCAG 2.2 minimum target size, and the links keep their spacing. */
+@media (max-width: 900px) {
+  .report-chapter-nav {
+    --report-nav-height: 2.5rem;
+  }
+}
+
+@media (max-height: 800px) {
+  .report-chapter-nav {
+    --report-nav-height: 2.25rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .report-chapter-nav {
+    gap: var(--ds-s-2);
+    padding: 0 var(--ds-s-2);
+  }
+
+  .report-chapter-nav-label {
+    display: none;
+  }
+
+  .report-chapter-count {
+    white-space: normal;
+  }
+}
+
+/* Printing shows every chapter, whatever was collapsed on screen (printReport also opens them in state). */
+@media print {
+  /* The sticky chip bar is a screen control: no bar, no sticky box, no buttons (it also carries no-print). */
+  .report-chapter-nav,
+  .report-chapter-expand-all {
+    display: none !important;
+    position: static;
+  }
+
+  .report-chapter-body[hidden] {
+    display: flex !important;
+  }
+
+  .report-chapter-toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: black;
+  }
+
+  .report-chapter-chevron {
+    display: none;
+  }
+
+  .report-chapter-title,
+  .report-chapter-purpose {
+    color: black;
+  }
+
+  .report-chapter-count {
+    border-color: black;
+    background: white;
+    color: black;
+  }
+
+  /* A chapter title stays with the first thing under it. */
+  .report-chapter-heading {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* "Your summary" is the first page: it ends the page so Review first starts on the next one. */
+  .report-chapter[data-report-chapter="summary"] {
+    break-after: page;
+    page-break-after: always;
+  }
+}

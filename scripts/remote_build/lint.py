@@ -28,7 +28,8 @@ from remote_build.ssh import vm_ssh
 # Clippy flags — standard clippy checks for code correctness
 # stderr is merged so a failing gate prints its reason instead of an exit code alone.
 _CLIPPY_BASE = "cargo clippy --manifest-path src-tauri/Cargo.toml"
-_CLIPPY_STRICT = _CLIPPY_BASE + " -- -D warnings 2>&1"
+# Same flags as CI (`pnpm run cargo:clippy`), so a green local lint means a green CI clippy gate.
+_CLIPPY_STRICT = _CLIPPY_BASE + " -- -W clippy::pedantic -D warnings 2>&1"
 _CLIPPY_REPORT = _CLIPPY_BASE + " 2>&1"  # warnings visible, not fatal
 
 _SVELTE_CHECK = "pnpm run check 2>&1"
@@ -240,7 +241,7 @@ def lint_windows(
     """Run lint for Windows x86_64 target on the Ubuntu builder host."""
     s = settings or get_settings()
     clippy_base = "cargo clippy --manifest-path src-tauri/Cargo.toml --target x86_64-pc-windows-gnu"
-    clippy_cmd = f"{clippy_base} -- -D warnings 2>&1" if strict else f"{clippy_base} 2>&1"
+    clippy_cmd = f"{clippy_base} -- -W clippy::pedantic -D warnings 2>&1" if strict else f"{clippy_base} 2>&1"
     svelte_cmd = _SVELTE_CHECK_STRICT if strict else _SVELTE_CHECK
     mode = "STRICT" if strict else "REPORT-ONLY"
     print(f"[LINT] Running Windows target lint on Linux host ({s.remote_host}) — mode={mode}")

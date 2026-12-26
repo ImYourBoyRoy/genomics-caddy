@@ -52,8 +52,7 @@ describe('agent UI bridge visibility boundary', () => {
     expect(source).toContain('function pressAllowlistedKey(key: string)');
     expect(source).toContain("summary, input, select, textarea, [role=\"button\"]");
     expect(source).toContain('document.activeElement !== hit.el');
-    expect(source).toContain("['Escape', 'Tab', 'Enter', ' '].includes(normalizedKey)");
-    expect(source).toContain('activeElement.dispatchEvent(new KeyboardEvent');
+    expect(source).toContain('return pressQaKey(key, qaDomDeps);');
   });
 
   it('can activate native disclosure summaries during fixture QA', () => {
@@ -126,7 +125,7 @@ describe('agent UI bridge visibility boundary', () => {
     expect(source).toContain("countCardsWith('.simple-copy-signal')");
     expect(source).toContain("countCardsWith('.simple-copy-field:not(.simple-copy-signal)')");
     expect(source).toContain("countCardsWith('.simple-next-step')");
-    expect(source).toContain("countCardsWith('.marker-meta .tier-badge')");
+    expect(source).toContain("countCardsWith('.marker-meta .tier-badge, .marker-meta .evidence-pill')");
     expect(source).toContain("document.querySelectorAll('.section-follow-up').length");
     expect(source).toContain("countCardsWith('.simple-details')");
     expect(source).toContain("countCardsWith('.technical-details')");
@@ -160,6 +159,18 @@ describe('agent UI bridge visibility boundary', () => {
     expect(source).toContain('themedActionCount');
     expect(source).not.toContain('recommendationMetrics.textContent');
     expect(source).not.toContain('recommendationMetrics.innerText');
+  });
+
+  it('exposes only aggregate counts for Your summary, never its text', () => {
+    expect(source).toContain('export interface AgentUiSummaryMetrics');
+    expect(source).toContain('summaryMetrics: AgentUiSummaryMetrics;');
+    expect(source).toContain('summaryMetrics: collectSummaryMetrics(),');
+    expect(source).toContain("root.querySelectorAll<HTMLElement>('.summary-concern')");
+    expect(source).toContain("'.summary-food-row'");
+    expect(source).toContain('confidenceChipsWithoutText');
+    expect(source).toContain('disclosureWithoutAriaExpanded');
+    const body = source.slice(source.indexOf('function collectSummaryMetrics'), source.indexOf('function collectTooltipMetrics'));
+    expect(body).not.toContain('innerText');
   });
 
   it('exposes aggregate focus geometry without exposing report content', () => {
@@ -210,7 +221,7 @@ describe('agent UI bridge visibility boundary', () => {
     expect(source).toContain("document.querySelectorAll<HTMLElement>('.samples-card .sample-name-text')");
     expect(source).toContain('profileNameWidths.length ? Math.min(...profileNameWidths) : null');
     expect(source).toContain("document.querySelector<HTMLElement>('.action-queue')");
-    expect(source).toContain(".report-header[data-presentation-mode=\"simple\"]");
+    expect(source).toContain("document.querySelector<HTMLElement>('.report-top')");
     expect(source).toContain("document.querySelector<HTMLElement>('.grid-layout')");
     expect(source).toContain("document.querySelector('.sidebar-footer .sidebar-settings-button') !== null");
     expect(source).toContain("document.querySelector('.focus-toolbar') !== null");

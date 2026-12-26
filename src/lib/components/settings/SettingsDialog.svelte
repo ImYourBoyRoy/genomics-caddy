@@ -13,6 +13,8 @@
   import ThemeToggle from '../common/ThemeToggle.svelte';
   import LibraryPanel from '../sidebar/LibraryPanel.svelte';
   import MarkerPacksPanel from './MarkerPacksPanel.svelte';
+  import StartupProfileSetting from './StartupProfileSetting.svelte';
+  import type { GenomeSample } from '../../types/genomics';
   import '#lib/styles/components/settings-dialog.css';
   import '#lib/styles/components/library-panel.css';
 
@@ -23,6 +25,8 @@
     /** Which page is showing. Bindable so the sidebar and home page can open Settings on the page that needs action. */
     section?: SettingsSection;
     runtimeAvailable?: boolean;
+    /** The profiles that exist, for "Open at start". */
+    samples?: Pick<GenomeSample, 'id' | 'name'>[];
     version?: string;
     liftover?: Snippet;
     referenceData?: Snippet;
@@ -33,6 +37,7 @@
     open = $bindable(false),
     section = $bindable<SettingsSection>('general'),
     runtimeAvailable = true,
+    samples = [],
     version = '',
     liftover,
     referenceData,
@@ -40,7 +45,7 @@
   }: Props = $props();
 
   const PAGES: { id: SettingsSection; label: string; hint: string }[] = [
-    { id: 'general', label: 'General', hint: 'Appearance, library folder, connections' },
+    { id: 'general', label: 'General', hint: 'Appearance, open at start, library folder, connections' },
     { id: 'data', label: 'Data & updates', hint: 'Reference databases and genome map' },
     { id: 'packs', label: 'Marker packs', hint: 'What your report checks, and its updates' },
   ];
@@ -120,6 +125,11 @@
               <ThemeToggle />
             </section>
 
+            <section class="settings-section" aria-labelledby="settings-startup">
+              <h3 id="settings-startup">Open at start</h3>
+              <StartupProfileSetting {samples} />
+            </section>
+
             <section class="settings-section" aria-labelledby="settings-library">
               <h3 id="settings-library">Library folder</h3>
               <LibraryPanel />
@@ -146,6 +156,9 @@
             {#if referenceData}
               <section class="settings-section" aria-labelledby="settings-data">
                 <h3 id="settings-data">Reference databases</h3>
+                <p class="settings-section-note">
+                  These are public files your reports read. Nothing downloads on its own unless you choose automatic updates below. On a new install, the welcome screen's Step 2 does the first download.
+                </p>
                 {@render referenceData()}
               </section>
             {/if}

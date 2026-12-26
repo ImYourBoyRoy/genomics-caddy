@@ -1,156 +1,201 @@
 /* ./src/lib/styles/components/chat-welcome.css
- * Ask AI empty state: hero, privacy line and suggested-question cards.
+ * Ask AI empty state: title and lead, model status cards, and the suggested-question card grid.
+ * The grid answers to the chat column's width (container "ai-chat"): 1 column when narrow, 2 at medium,
+ * 3 at wide. Type and spacing come from design-tokens.css; nothing here is below --ds-fs-small except
+ * the short uppercase label.
  */
 
 .welcome-chat {
-  margin: auto;
   width: 100%;
-  max-width: 640px;
+  max-width: 1120px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 8px;
-  text-align: center;
+  gap: var(--ds-s-6);
+  padding: var(--ds-s-4) 0 var(--ds-s-2);
+  box-sizing: border-box;
   color: var(--text-secondary);
   animation: gc-rise var(--motion-slow) var(--motion-ease-out) backwards;
 }
 
-.welcome-mark {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 20px;
-  color: var(--accent-bright);
-  background: radial-gradient(circle at 30% 20%, var(--accent-soft), transparent 70%), var(--surface-subtle);
-  border: 1px solid var(--accent-border);
+.welcome-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-s-4);
 }
 
-.welcome-mark svg { width: 34px; height: 34px; }
+.welcome-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--ds-r-md);
+  color: var(--accent-bright);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-strong);
+}
 
-.welcome-chat h3 {
-  margin: 4px 0 0;
+.welcome-mark svg { width: 30px; height: 30px; }
+
+.welcome-head-text { display: flex; flex-direction: column; gap: var(--ds-s-2); min-width: 0; }
+
+.welcome-title {
+  margin: 0;
+  font-size: var(--ds-fs-title);
+  font-weight: var(--ds-fw-bold);
+  line-height: var(--ds-lh-heading);
+  letter-spacing: -0.01em;
   color: var(--text-primary);
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
 }
 
 .welcome-lede {
   margin: 0;
-  max-width: 52ch;
-  font-size: 0.9rem;
-  line-height: 1.55;
+  max-width: var(--ds-measure);
+  font-size: var(--ds-fs-lead);
+  line-height: var(--ds-lh-body);
+  color: var(--text-secondary);
 }
 
-.welcome-privacy {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 8px;
-  max-width: 100%;
-  margin: 2px 0 6px;
-  padding: 8px 14px;
-  border-radius: 12px;
-  text-align: left;
+/* Model status: looking, could not reach, none chosen. A calm card, not a warning box. */
+.welcome-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-s-4) var(--ds-s-5);
+  flex-wrap: wrap;
+  padding: var(--ds-s-4) var(--ds-s-5);
   border: 1px solid var(--border-color);
-  background: var(--surface-subtle);
-  font-size: 0.76rem;
-  line-height: 1.4;
+  border-radius: var(--ds-r-md);
+  background: var(--surface-card);
 }
 
-.welcome-privacy-dot {
+.welcome-status-error { border-color: var(--status-danger-border); background: var(--status-danger-bg); }
+
+.welcome-status-spinner {
   flex: none;
-  width: 7px;
-  height: 7px;
-  margin-top: 0.45em;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--accent-bright);
   border-radius: 50%;
-  background: var(--text-muted);
+  animation: welcome-spin 0.9s linear infinite;
 }
 
-.welcome-privacy[data-scope='local'] { color: var(--status-success-text); border-color: var(--status-success-border); background: var(--status-success-bg); }
-.welcome-privacy[data-scope='local'] .welcome-privacy-dot { background: var(--success); }
-.welcome-privacy[data-scope='remote'] { color: var(--status-warning-text); border-color: var(--status-warning-border); background: var(--status-warning-bg); }
-.welcome-privacy[data-scope='remote'] .welcome-privacy-dot { background: var(--warning); }
+.welcome-status-body { flex: 1 1 18rem; min-width: 0; display: flex; flex-direction: column; gap: var(--ds-s-1); }
 
-.welcome-link {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--accent-bright);
+.welcome-status-title {
+  margin: 0;
+  font-size: var(--ds-fs-card-title);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+  color: var(--text-primary);
+}
+
+.welcome-status-text { margin: 0; max-width: var(--ds-measure); font-size: var(--ds-fs-small); line-height: 1.5; color: var(--text-secondary); }
+.welcome-status-actions { display: flex; flex-wrap: wrap; gap: var(--ds-s-2); }
+
+.welcome-status-detail { margin-top: var(--ds-s-2); font-size: var(--ds-fs-small); color: var(--text-secondary); }
+.welcome-status-detail summary { cursor: pointer; width: fit-content; font-weight: var(--ds-fw-semibold); color: var(--text-primary); }
+.welcome-status-detail pre {
+  margin: var(--ds-s-2) 0 0;
+  max-height: 12rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   font: inherit;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
+  line-height: 1.5;
 }
 
-.welcome-link:focus-visible,
+.welcome-status button:focus-visible,
+.welcome-status-detail summary:focus-visible,
 .welcome-prompt-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
+/* Suggested questions */
+.welcome-questions { display: flex; flex-direction: column; gap: var(--ds-s-3); }
+
+.welcome-section-label {
+  margin: 0;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  letter-spacing: 0;
+  color: var(--text-secondary);
+}
+
 .welcome-prompt-grid {
-  width: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-s-3);
+}
+
+@container ai-chat (min-width: 700px) {
+  .welcome-prompt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-s-4); }
+}
+
+@container ai-chat (min-width: 1040px) {
+  .welcome-prompt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 .welcome-prompt-card {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: 12px;
+  gap: var(--ds-s-4);
+  min-height: 88px;
+  padding: var(--ds-s-4) var(--ds-s-5);
   border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-md);
   background: var(--surface-card);
   color: var(--text-primary);
   font: inherit;
-  font-size: 0.82rem;
-  font-weight: 550;
   text-align: left;
   cursor: pointer;
-  transition: transform var(--motion-fast) ease, border-color var(--motion-fast) ease, background-color var(--motion-fast) ease;
+  transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease;
   animation: gc-rise var(--motion-slow) var(--motion-ease-out) backwards;
   animation-delay: calc(var(--motion-stagger) * (var(--i, 0) + 2));
 }
 
-.welcome-prompt-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent-border);
-  background: var(--accent-soft);
-}
+.welcome-prompt-card:hover { border-color: var(--accent-border); background: var(--accent-soft); }
+
+/* The first question is the "start here" one: the only accent on the grid. */
+.welcome-prompt-card-first { border-color: var(--accent-border); box-shadow: inset 3px 0 0 var(--accent); }
 
 .welcome-prompt-glyph {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--ds-r-sm);
   background: var(--surface-inset);
-  font-size: 1rem;
+  font-size: var(--ds-fs-heading);
 }
 
-.welcome-prompt-arrow {
-  color: var(--text-muted);
-  transition: transform 0.2s ease, color 0.2s ease;
-}
+.welcome-prompt-copy { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ds-s-1); min-width: 0; }
 
-.welcome-prompt-card:hover .welcome-prompt-arrow {
+.welcome-prompt-flag {
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  letter-spacing: 0;
   color: var(--accent-bright);
-  transform: translateX(3px);
 }
 
-.welcome-hint {
-  margin: 6px 0 0;
-  font-size: 0.78rem;
-  color: var(--text-muted);
+.welcome-prompt-title {
+  font-size: var(--ds-fs-card-title);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+  overflow-wrap: anywhere;
 }
+
+.welcome-prompt-arrow { color: var(--text-muted); font-size: var(--ds-fs-lead); transition: transform var(--motion-fast) ease, color var(--motion-fast) ease; }
+.welcome-prompt-card:hover .welcome-prompt-arrow { color: var(--accent-bright); transform: translateX(3px); }
+
+@keyframes welcome-spin { to { transform: rotate(360deg); } }
 
 @media (prefers-reduced-motion: reduce) {
   .welcome-chat,
   .welcome-prompt-card { animation: none; }
   .welcome-prompt-card,
   .welcome-prompt-arrow { transition: none; }
-  .welcome-prompt-card:hover { transform: none; }
+  .welcome-prompt-card:hover .welcome-prompt-arrow { transform: none; }
+  .welcome-status-spinner { animation: none; }
 }

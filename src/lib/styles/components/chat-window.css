@@ -1,25 +1,31 @@
 /* ./src/lib/styles/components/chat-window.css
- * Ask AI conversation surface: header, scope pill, scroll area, prompt rail and composer.
- * Tokens come from theme.css; motion keyframes from motion.css.
+ * Ask AI chat column: header, scroll area, follow-up chips and the pinned dock (privacy line + composer).
+ * The column is a flex stack: header and dock never shrink, only the message area scrolls, so the
+ * composer is always visible. It is a size container ("ai-chat") so the question grid can pick its
+ * column count from the column's own width. Tokens: design-tokens.css and theme.css.
  */
 
 .ai-chat-area {
+  container: ai-chat / inline-size;
   flex: 1;
   display: flex;
   flex-direction: column;
   min-width: 0;
+  min-height: 0;
   height: 100%;
   box-sizing: border-box;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.015), transparent 40%);
+  background: transparent;
 }
 
 /* ── Header ─────────────────────────────────────────────── */
 .ai-chat-area .chat-header {
+  flex: none;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  padding: 12px 18px;
+  gap: var(--ds-s-3) var(--ds-s-4);
+  flex-wrap: wrap;
+  padding: var(--ds-s-3) var(--ds-s-5);
   background: var(--surface-inset);
   border-bottom: 1px solid var(--border-color);
 }
@@ -27,139 +33,116 @@
 .ai-chat-area .chat-title-info {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--ds-s-3);
   min-width: 0;
 }
 
 .ai-chat-area .chat-title-stack {
   display: flex;
-  flex-direction: column;
-  gap: 3px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--ds-s-1) var(--ds-s-3);
   min-width: 0;
 }
 
 .ai-chat-area .chat-title-stack h3 {
   margin: 0;
-  font-size: 1rem;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  font-size: var(--ds-fs-card-title);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
   white-space: nowrap;
 }
 
 .ai-chat-area .chat-icon-btn {
-  display: inline-grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-s-2);
   flex: none;
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  border-radius: 8px;
+  min-height: 44px;
+  padding: 0 var(--ds-s-3);
+  border-radius: var(--ds-r-sm);
   border: 1px solid var(--border-color);
   background: var(--surface-subtle);
   color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
   cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  transition: color var(--motion-fast) ease, border-color var(--motion-fast) ease, background-color var(--motion-fast) ease;
 }
 
 .ai-chat-area .chat-icon-btn:hover,
 .ai-chat-area .chat-icon-btn.drawer-open {
-  color: var(--accent-bright);
-  border-color: var(--accent-border);
-  background: var(--accent-soft);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background: var(--surface-card);
 }
 
 .ai-chat-area .chat-icon-btn:focus-visible,
 .ai-chat-area .chat-header-btn:focus-visible,
 .ai-chat-area .curated-btn:focus-visible,
-.ai-chat-area .chat-scope-pill:focus-visible {
+.ai-chat-area .chat-scope-pill:focus-visible,
+.ai-chat-area .chat-controls .btn:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
-.ai-chat-area .chat-icon-btn svg {
-  width: 16px;
-  height: 16px;
-}
+.ai-chat-area .chat-icon-btn svg { width: 16px; height: 16px; }
 
+/* Where the questions go: neutral pill, a small dot carries the route. */
 .ai-chat-area .chat-scope-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  align-self: flex-start;
-  padding: 2px 9px 2px 7px;
-  border-radius: 9999px;
+  gap: var(--ds-s-2);
+  min-height: 28px;
+  padding: 2px var(--ds-s-3);
+  border-radius: var(--ds-r-pill);
   border: 1px solid var(--border-color);
   background: var(--surface-subtle);
   color: var(--text-secondary);
   font: inherit;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-medium);
   cursor: pointer;
 }
 
-.ai-chat-area .chat-scope-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--text-muted);
-}
-
-.ai-chat-area .chat-scope-pill[data-scope='local'] {
-  color: var(--status-success-text);
-  border-color: var(--status-success-border);
-  background: var(--status-success-bg);
-}
+.ai-chat-area .chat-scope-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); }
 .ai-chat-area .chat-scope-pill[data-scope='local'] .chat-scope-dot { background: var(--success); }
-
-.ai-chat-area .chat-scope-pill[data-scope='remote'] {
-  color: var(--status-warning-text);
-  border-color: var(--status-warning-border);
-  background: var(--status-warning-bg);
-}
 .ai-chat-area .chat-scope-pill[data-scope='remote'] .chat-scope-dot { background: var(--warning); }
 
 .ai-chat-area .chat-header-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--ds-s-2);
   align-items: center;
   flex-wrap: wrap;
   justify-content: flex-end;
 }
 
 .ai-chat-area .chat-header-btn {
-  padding: 6px 12px;
-  font-size: 0.78rem;
-  border-radius: 8px;
+  min-height: 44px;
+  padding: 0 var(--ds-s-4);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  border-radius: var(--ds-r-sm);
   white-space: nowrap;
 }
 
 .ai-chat-area .chat-header-btn.drawer-open {
-  color: var(--accent-bright);
+  color: var(--text-primary);
   border-color: var(--accent-border);
   background: var(--accent-soft);
 }
 
 /* ── Scroll area ────────────────────────────────────────── */
 .ai-chat-area .chat-box {
-  flex: 1;
+  flex: 1 1 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 22px 24px;
+  gap: var(--ds-s-4);
+  padding: var(--ds-s-5) var(--ds-s-6);
   overflow-y: auto;
   position: relative;
-}
-
-.ai-chat-area .context-budget-notice {
-  margin: 0;
-  padding: 8px 12px;
-  border-radius: 8px;
-  border: 1px solid color-mix(in srgb, var(--accent-bright, #14b8a6) 35%, transparent);
-  background: color-mix(in srgb, var(--accent-bright, #14b8a6) 12%, transparent);
-  color: var(--text-secondary);
-  font-size: 0.75rem;
-  line-height: 1.4;
 }
 
 .ai-chat-area .chat-box.dragging-active {
@@ -182,20 +165,21 @@
 .ai-chat-area .drag-drop-overlay-box {
   border: 2px dashed var(--accent-bright);
   background: var(--accent-soft);
-  color: var(--accent-bright);
-  font-weight: 500;
-  padding: 24px 32px;
-  border-radius: 12px;
-  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-body);
+  font-weight: var(--ds-fw-medium);
+  padding: var(--ds-s-5) var(--ds-s-6);
+  border-radius: var(--ds-r-md);
   text-align: center;
-  box-shadow: var(--shadow-panel);
+  box-shadow: var(--ds-shadow-card);
 }
 
-/* ── Prompt rail (shown once a conversation has started) ── */
+/* ── Follow-up chips (once a conversation has started) ──── */
 .ai-chat-area .curated-questions-bar {
+  flex: none;
   display: flex;
-  gap: 8px;
-  padding: 10px 20px;
+  gap: var(--ds-s-2);
+  padding: var(--ds-s-3) var(--ds-s-6);
   overflow-x: auto;
   scrollbar-width: thin;
   border-top: 1px solid var(--border-color);
@@ -204,16 +188,17 @@
 
 .ai-chat-area .curated-btn {
   flex: none;
-  padding: 6px 12px;
-  border-radius: 9999px;
+  min-height: 36px;
+  padding: var(--ds-s-1) var(--ds-s-4);
+  border-radius: var(--ds-r-pill);
   border: 1px solid var(--border-color);
   background: var(--surface-subtle);
   color: var(--text-secondary);
   font: inherit;
-  font-size: 0.75rem;
+  font-size: var(--ds-fs-small);
   cursor: pointer;
   white-space: nowrap;
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  transition: color var(--motion-fast) ease, border-color var(--motion-fast) ease, background-color var(--motion-fast) ease;
 }
 
 .ai-chat-area .curated-btn:hover {
@@ -222,79 +207,116 @@
   background: var(--accent-soft);
 }
 
-/* ── Composer ───────────────────────────────────────────── */
-.ai-chat-area .chat-input-area {
-  padding: 14px 20px 16px;
+/* ── Pinned dock: privacy line, then the composer ──────── */
+.ai-chat-area .chat-dock {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-s-3);
+  padding: var(--ds-s-4) var(--ds-s-6) var(--ds-s-5);
   border-top: 1px solid var(--border-color);
   background: var(--surface-inset);
 }
 
+.ai-chat-area .chat-input-area { padding: 0; }
+
 .ai-chat-area .chat-form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 10px 12px 12px;
-  border-radius: 14px;
-  border: 1px solid var(--border-strong);
+  gap: var(--ds-s-3);
+  padding: var(--ds-s-3) var(--ds-s-4) var(--ds-s-3);
+  border-radius: var(--ds-r-md);
+  border: 1px solid var(--control-border);
   background: var(--surface-control);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
 }
 
 .ai-chat-area .chat-form:focus-within {
   border-color: var(--accent-border);
   box-shadow: 0 0 0 3px var(--accent-soft);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .ai-chat-area .chat-form textarea {
   width: 100%;
-  min-height: 48px;
-  max-height: 160px;
-  padding: 4px 2px;
+  min-height: 56px;
+  max-height: 168px;
+  padding: var(--ds-s-1) 2px;
   border: 0;
   background: transparent;
   color: var(--text-primary);
   font: inherit;
-  font-size: 0.9rem;
-  line-height: 1.5;
+  font-size: var(--ds-fs-body);
+  line-height: var(--ds-lh-body);
   resize: none;
   box-sizing: border-box;
 }
 
+.ai-chat-area .chat-form textarea::placeholder { color: var(--text-muted); }
 .ai-chat-area .chat-form textarea:focus { outline: none; }
 .ai-chat-area .chat-form textarea:disabled { opacity: 0.6; }
 
 .ai-chat-area .chat-controls {
   display: flex;
-  justify-content: flex-end;
   align-items: center;
-  gap: 8px;
+  gap: var(--ds-s-3);
 }
 
-.ai-chat-area .chat-controls .btn-icon {
+.ai-chat-area .chat-controls-secondary { display: flex; align-items: center; gap: var(--ds-s-2); }
+
+.ai-chat-area .chat-controls .btn-icon { display: inline-flex; align-items: center; gap: var(--ds-s-2); }
+
+/* Attach and Clear: quiet text buttons, never competing with Ask. */
+.ai-chat-area .chat-controls .chat-quiet-btn {
+  min-height: 44px;
+  padding: 0 var(--ds-s-3);
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+}
+
+.ai-chat-area .chat-controls .chat-quiet-btn:hover:not(:disabled) { color: var(--text-primary); background: var(--surface-subtle); }
+
+.ai-chat-area .chat-send-hint {
+  flex: 1 1 auto;
+  text-align: right;
+  font-size: var(--ds-fs-small);
+  color: var(--text-muted);
+}
+
+/* The one primary action on the screen. */
+.ai-chat-area .chat-controls .chat-send-btn,
+.ai-chat-area .chat-controls .chat-stop-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: var(--ds-s-2);
+  min-width: 96px;
+  min-height: 44px;
+  padding: 0 var(--ds-s-5);
+  border-radius: var(--ds-r-sm);
+  font-size: var(--ds-fs-body);
+  font-weight: var(--ds-fw-semibold);
 }
 
 .ai-chat-area .chat-controls .chat-send-btn {
-  background: linear-gradient(135deg, var(--accent), #0e7490);
-  border: 1px solid var(--accent-border);
-  color: var(--text-on-accent);
-  font-weight: 600;
+  background: var(--action-accent-bg);
+  border: 1px solid var(--action-accent-bg);
+  color: var(--action-accent-text);
 }
 
-.ai-chat-area .chat-controls .chat-send-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--accent-hover), #155e75);
-}
-
+.ai-chat-area .chat-controls .chat-send-btn:hover:not(:disabled) { background: var(--action-accent-hover-bg); border-color: var(--action-accent-hover-bg); }
 .ai-chat-area .chat-controls .chat-send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .ai-chat-area .attached-images-preview-bar {
   display: flex;
-  gap: 10px;
+  gap: var(--ds-s-3);
   flex-wrap: wrap;
-  padding: 8px;
-  border-radius: 8px;
+  padding: var(--ds-s-2);
+  border-radius: var(--ds-r-sm);
   border: 1px solid var(--border-color);
   background: var(--surface-inset);
 }
@@ -303,7 +325,7 @@
   position: relative;
   width: 60px;
   height: 60px;
-  border-radius: 8px;
+  border-radius: var(--ds-r-sm);
   border: 1px solid var(--border-strong);
   overflow: hidden;
   background: var(--viz-canvas);
@@ -318,54 +340,37 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgba(239, 68, 68, 0.88);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
+  background: var(--danger);
+  color: var(--text-on-accent);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-bold);
   line-height: 1;
   cursor: pointer;
 }
 
-.ai-chat-area .btn-remove-attachment:hover { background: var(--danger); }
-
-.ai-chat-area .chat-plan-strip {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 var(--space-4, 16px) 6px;
-  padding: 6px 12px;
-  font-size: 0.74rem;
-  color: var(--accent-bright);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  border-radius: var(--radius-pill, 999px);
-  animation: gc-rise var(--motion-base) both;
+/* A narrow column: drop the keyboard hint, keep every button. */
+@container ai-chat (max-width: 620px) {
+  .ai-chat-area .chat-send-hint { display: none; }
+  .ai-chat-area .chat-controls { justify-content: space-between; }
+  .ai-chat-area .chat-box { padding: var(--ds-s-4); }
+  .ai-chat-area .chat-dock { padding: var(--ds-s-3) var(--ds-s-4) var(--ds-s-4); }
+  .ai-chat-area .curated-questions-bar { padding-inline: var(--ds-s-4); }
+  .ai-chat-area .chat-header { padding-inline: var(--ds-s-4); }
 }
 
-.ai-chat-area .chat-plan-strip-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent-bright);
-}
-
-.ai-chat-area .chat-plan-strip-link {
-  margin-left: auto;
-  padding: 0;
-  font: inherit;
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  background: none;
-  border: none;
-  cursor: pointer;
+/* Very short windows: let the composer shrink before it can push anything off screen. */
+@media (max-height: 640px) {
+  .ai-chat-area .chat-form textarea { min-height: 40px; max-height: 96px; }
+  .ai-chat-area .chat-dock { padding-block: var(--ds-s-2) var(--ds-s-3); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ai-chat-area .chat-plan-strip { animation: none; }
+  .ai-chat-area .chat-form,
+  .ai-chat-area .chat-icon-btn,
+  .ai-chat-area .curated-btn { transition: none; }
 }

@@ -36,17 +36,16 @@ export type ImportStepVisualState = "pending" | "active" | "done" | "error";
 export interface ImportStep {
   id: ImportStepId;
   label: string;
-  icon: string;
 }
 
 export const IMPORT_STEPS: ImportStep[] = [
-  { id: "validate", label: "Validate DNA export", icon: "✓" },
-  { id: "parse", label: "Read and parse records", icon: "📄" },
-  { id: "liftover", label: "Normalize genome coordinates", icon: "↔" },
-  { id: "store", label: "Store genotype data", icon: "🗄️" },
-  { id: "index", label: "Build variant placement index", icon: "⌕" },
-  { id: "profile", label: "Load imported profile", icon: "🧬" },
-  { id: "report", label: "Prepare profile report", icon: "📋" },
+  { id: "validate", label: "Validate DNA export" },
+  { id: "parse", label: "Read and parse records" },
+  { id: "liftover", label: "Normalize genome coordinates" },
+  { id: "store", label: "Store genotype data" },
+  { id: "index", label: "Build variant placement index" },
+  { id: "profile", label: "Load imported profile" },
+  { id: "report", label: "Prepare profile report" },
 ];
 
 const STEP_ORDER: ImportStepId[] = IMPORT_STEPS.map((step) => step.id);

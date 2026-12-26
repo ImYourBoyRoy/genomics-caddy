@@ -12,8 +12,9 @@ import {
   buildLabRequestListText,
   deriveActionablePlan,
   deriveAllergySensitivityGuidance,
-  type RecommendationItem,
 } from './actionabilityEngine';
+import { themesWithPolarity } from './recommendationThemes';
+import type { RecommendationTheme } from './recommendationThemes.types';
 import {
   buildConditionEvidenceSummaries,
   buildConditionCoverageSummaries,
@@ -21,6 +22,7 @@ import {
   type ConditionEvidenceSummary,
 } from './conditionEvidence';
 import { getLaypersonTranslation, getSimpleFindingCopy } from './layperson';
+import { plainReviewHeadline } from './plainReviewCopy';
 import { formatProfileSexLabel } from './uiLabels';
 import {
   clinicalStateLabel,
@@ -44,7 +46,7 @@ import {
 import { yourCopiesLabel } from './plainConditionCopy';
 import { formatReferenceLine, scopeReferenceLines } from './reportReferenceScope';
 import { plausibilityNote } from './genomewideConditionDiscovery';
-import { buildClinicianSummary, renderClinicianSummaryMarkdown, reportedContextRows, shortenGeneList } from './clinicianSummary';
+import { buildClinicianSummary, renderClinicianSummaryMarkdown, reportedContextRows } from './clinicianSummary';
 import {
   citedReferenceIds,
   countTiers,
@@ -61,6 +63,8 @@ const RELEVANCE_EXPORT_LABELS: Record<string, string> = {
   unclear: 'Unclear or mixed evidence',
 };
 import aiPromptPolicy from '../marker-packs/ai_prompt_policy.json';
+import type { ReportSummary } from './reportSummary.types';
+import { renderAiSummaryMarkdown, renderPersonalSummaryMarkdown } from './rankedSummaryContext';
 import {
   buildAssertionKey,
   callabilityStateForResult,
@@ -86,6 +90,12 @@ export interface ReportExportOptions {
   personalSafetyContext?: PersonalSafetyContext;
   /** Canonical profile dossier; used by bundled exports and Connected Chat. */
   profileContext?: ProfileContext;
+  /**
+   * The ranked "Your summary". Personal Markdown opens with it; AI Markdown carries the same ranked block
+   * first; the AI JSON gets it as `ranked_summary`. The clinician handoff ignores it on purpose: it stays a
+   * clinician document with no food advice. Absent: every export is unchanged.
+   */
+  summary?: ReportSummary;
 }
 
 interface ExportFinding {
@@ -180,6 +190,12 @@ function uncertaintyFor(marker: EvaluatedMarker): string {
   return '';
 }
 
+/** The reader headline: names the subject first, so a raw "Higher in studies — ..." lead-in never reaches a person. */
+function readerTitle(marker: EvaluatedMarker, simpleCopy: ReturnType<typeof getSimpleFindingCopy>): string {
+  return plainReviewHeadline({ plain_title: simpleCopy.plain_title, gene: marker.gene, direction_label: simpleCopy.direction_label })
+    || simpleCopy.plain_title;
+}
+
 function findingFor(
   section: string,
   marker: EvaluatedMarker,
@@ -194,7 +210,7 @@ function findingFor(
   const finding: ExportFinding = {
     referenceIds,
     section,
-    title: audience === 'personal' ? simpleCopy.plain_title : `${marker.gene} ${clean(marker.variant_name, marker.rsid)}`,
+    title: audience === 'personal' ? readerTitle(marker, simpleCopy) : `${marker.gene} ${clean(marker.variant_name, marker.rsid)}`,
     direction: notEvaluated ? 'Not evaluated' : simpleCopy.direction_label,
     plainMeaning: notEvaluated
       ? 'This assertion was not scored because the current evaluator does not have a matchable allele or assay-specific rule for it.'
@@ -783,34 +799,37 @@ function renderReferences(references: ReportReference[]): string {
   return ['## Source index', '', ...references.map(formatReferenceLine)].join('\n');
 }
 
-/** "(rs1, rs1, rs2)" → "(rs1, rs2)"; long gene slash-lists are shortened. */
-function tidyBasis(text: string): string {
-  const deduped = text.replace(/\((rs\d+(?:,\s*rs\d+)+)\)/g, (_match, list: string) =>
-    `(${[...new Set(list.split(',').map((id) => id.trim()))].join(', ')})`);
-  return shortenGeneList(deduped);
-}
-
-function renderRecommendationItems(
+/**
+ * One block per theme: the advice and examples once, then the DNA basis once (marker and gene counts,
+ * evidence level). AI and clinician-style exports also list every merged idea and the marker ids, so
+ * grouping removes the repetition without losing the original items.
+ */
+function renderRecommendationThemes(
   heading: string,
-  items: RecommendationItem[],
+  themes: RecommendationTheme[],
   includeProvenance: boolean,
 ): string[] {
-  if (items.length === 0) return [];
-  // When every item carries the same evidence wording, say it once instead of on every line.
-  const evidenceLines = [...new Set(items.map((item) => `Evidence: ${item.evidence_level}; relevant: ${item.when_relevant}`))];
-  const sharedEvidence = evidenceLines.length === 1 ? evidenceLines[0] : null;
+  if (themes.length === 0) return [];
   return [
     `### ${heading}`,
-    ...(sharedEvidence ? [`_${sharedEvidence}_`, ''] : []),
-    ...items.map((item) => [
-      `- **${item.name}** — ${tidyBasis(item.why_it_appears)}`,
-      ...(sharedEvidence ? [] : [`  - Evidence: ${item.evidence_level}; relevant: ${item.when_relevant}`]),
-      ...(includeProvenance ? [
-        `  - Basis topics: ${item.basis_topic_ids.join(', ') || 'Not recorded'}`,
-        `  - Basis markers / genes: ${item.basis_marker_ids.join(', ') || 'Not recorded'} / ${item.basis_genes.join(', ') || 'Not recorded'}`,
-      ] : []),
-      ...(item.conflicts.length > 0 ? [`  - Profile conflicts: ${item.conflicts.join('; ')}`] : []),
-    ].join('\n')),
+    ...themes.map((theme) => {
+      const markers = markerCount(theme.basis_marker_count).noun;
+      const shown = includeProvenance ? theme.basis_genes : theme.basis_genes.slice(0, 8);
+      const hidden = theme.basis_genes.length - shown.length;
+      const genes = shown.length > 0 ? ` (${shown.join(', ')}${hidden > 0 ? `, +${hidden} more` : ''})` : '';
+      return [
+        `- **${theme.headline}** — ${theme.summary}`,
+        ...(theme.examples.length > 0 ? [`  - Examples: ${theme.examples.join('; ')}`] : []),
+        `  - Based on ${markers}${genes}; ${theme.evidence_level.toLowerCase()}.`,
+        ...(theme.needs_clinician ? ['  - Check with a clinician or pharmacist before acting on this.'] : []),
+        ...(theme.conflicts.length > 0 ? [`  - Profile conflicts: ${theme.conflicts.join('; ')}`] : []),
+        ...(includeProvenance ? [
+          `  - Merged recommendations (${theme.merged_recommendation_ids.length}): ${theme.merged_names.join('; ')}`,
+          `  - Basis topics: ${(theme.basis_topic_ids ?? []).join(', ') || 'Not recorded'}`,
+          `  - Basis markers: ${theme.basis_marker_ids.join(', ') || 'Not recorded'}`,
+        ] : []),
+      ].join('\n');
+    }),
   ];
 }
 
@@ -824,11 +843,11 @@ function renderActionabilityRecommendations(report: GeneratedReport, audience: R
       ? 'Ideas to discuss, each tied to one of your results. They are not prescriptions or medical advice.'
       : 'These items are resource-linked discussion options. Their basis is retained so a reviewer can trace each item to the matched topic and marker IDs.',
     '',
-    ...renderRecommendationItems('Food ideas', plan.diet.favorItems, includeProvenance),
-    ...renderRecommendationItems('Foods to limit', plan.diet.avoidItems, includeProvenance),
-    ...renderRecommendationItems('Supplements to consider', plan.supplements, includeProvenance),
-    ...renderRecommendationItems('Supplements to avoid or confirm first', plan.supplementAvoid, includeProvenance),
-    ...renderRecommendationItems('Activity prompts', plan.activity.recommendationItems, includeProvenance),
+    ...renderRecommendationThemes('Food ideas', themesWithPolarity(plan.diet.themes, 'do'), includeProvenance),
+    ...renderRecommendationThemes('Foods to limit', themesWithPolarity(plan.diet.themes, 'limit'), includeProvenance),
+    ...renderRecommendationThemes('Supplements to consider', themesWithPolarity(plan.supplementThemes, 'do'), includeProvenance),
+    ...renderRecommendationThemes('Supplements to avoid or confirm first', themesWithPolarity(plan.supplementThemes, 'limit'), includeProvenance),
+    ...renderRecommendationThemes('Activity prompts', plan.activity.themes, includeProvenance),
   ];
   if (audience !== 'personal' && plan.labTests.length > 0) {
     sections.push(
@@ -1232,6 +1251,7 @@ export function buildReportAudienceMarkdown(options: ReportExportOptions): strin
 
   if (options.audience === 'personal') {
     return finish(header, [
+      options.summary ? renderPersonalSummaryMarkdown(options.summary) : '',
       renderPersonalContext(options),
       renderConditionEvidence(options.report, options.audience),
       renderCatalogAssociations(options.report, options.audience),
@@ -1276,6 +1296,7 @@ export function buildReportAudienceMarkdown(options: ReportExportOptions): strin
   return finish(
     [...header, '', '## AI review instructions', '', AI_REVIEW_INSTRUCTIONS],
     [
+      options.summary ? renderAiSummaryMarkdown(options.summary) : '',
       renderImportProvenance(options.report).join('\n'),
       renderPersonalContext(options),
       renderConditionEvidence(options.report, options.audience),

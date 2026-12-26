@@ -1,6 +1,6 @@
 <!-- ./src/routes/+page.svelte -->
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, untrack } from "svelte";
   import { listen } from "@tauri-apps/api/event";
   import { isTauri } from "@tauri-apps/api/core";
 
@@ -29,7 +29,14 @@
   import AppShell from "#lib/components/layout/AppShell.svelte";
   import Sidebar from "#lib/components/sidebar/Sidebar.svelte";
   import EmptyState from "#lib/components/common/EmptyState.svelte";
+  import ProfileChooser from "#lib/components/samples/ProfileChooser.svelte";
+  import { forgetRememberedProfileIf, rememberProfileId } from "#lib/utils/startupProfileChoice.js";
+  import { trackStickyHeader } from "#lib/utils/stickyHeader.js";
+  import { skipToResults } from "#lib/utils/skipToResults.js";
+  import { getOfflineStorageReport, summarizeStorage, type StorageSummary } from "#lib/api/offlineStorage.js";
   import CatalogStatusStrip from "#lib/components/common/CatalogStatusStrip.svelte";
+  import TabLoadingState from "#lib/components/common/TabLoadingState.svelte";
+  import { referenceInventory } from "#lib/stores/referenceInventory.svelte.js";
   import { IDLE_ACTIVITY, type ReferenceActivity } from "#lib/components/sidebar/referenceActivity.js";
   import ImportWorkspaceState from "#lib/components/common/ImportWorkspaceState.svelte";
   import BootstrapOverlay from "#lib/components/common/bootstrap/BootstrapOverlay.svelte";
@@ -66,14 +73,15 @@
 
   // Stylesheet imports
   import "#lib/styles/theme.css";
+  import "#lib/styles/design-tokens.css";
+  import "#lib/styles/page-frame.css";
   import "#lib/styles/motion.css";
   import "#lib/styles/print.css";
   import "#lib/styles/components/context-panel.css";
+  import "#lib/styles/components/page-header.css";
 
   import type { GenomeSample, AppPaths, AppBootstrapStatus, GeneratedReport, NormalizedReport, DbSnpRecord, GenomeImportPreview, ReportGenerationProgress } from "#lib/types/genomics.js";
   import type { ResourceSyncTelemetry } from "#lib/utils/resourceSyncTelemetry.js";
-  import { REFERENCE_CATALOG_IDS } from "#lib/utils/primaryCatalogs.js";
-  import { countFreshInstalledUpdates } from "#lib/utils/offlineUpdates.js";
   import type { VariantNavTarget } from "#lib/constants/traitCategories.js";
   import {
     EMPTY_PROFILE_CONTEXT,
@@ -82,6 +90,8 @@
     type BiologicalSexOverride,
     type ProfileContext,
   } from "#lib/utils/profileContext.js";
+  import { ancestryGroupFor } from "#lib/utils/ancestryGroup.js";
+  import { profileDisplayName } from "#lib/utils/profileNames.js";
   import {
     importPhaseForProgress,
     importStepForPhase,
@@ -105,6 +115,9 @@
   let appPaths = $state<AppPaths | null>(null);
 
   let isBootstrapping = $state(true);
+  // Two or more profiles and no remembered choice: ask which one to open before any report is built.
+  let choosingProfile = $state(false);
+  let showProfileChooser = $derived(choosingProfile && selectedSample === null && samples.length > 0);
   let bootstrapPhase = $state<BootstrapPhase>("db");
   let bootstrapMessage = $state("Opening local database…");
   let bootstrapError = $state("");
@@ -162,6 +175,19 @@
 
   let pendingReportJump = $state("");
   let activeTab = $state("report"); // report | plan | context | diary | map | discovery | help | legal | browser | mcp | agent | research | ai | connections
+  // True once the Report has been opened: it then stays mounted (hidden) while another tab is open, so coming back is
+  // instant. A new report or profile resets it while another tab is open, so nothing heavy is built out of sight.
+  let reportKept = $state(false);
+  $effect(() => {
+    if (activeTab === "report") reportKept = true;
+  });
+  $effect(() => {
+    void generatedReport;
+    void selectedSample?.id;
+    untrack(() => {
+      if (activeTab !== "report") reportKept = false;
+    });
+  });
 const NAV_LAST_TAB_PREFIX = "genomics_caddy_last_tab_";
 
   /** Five task-first destinations plus a quiet "More"; every tab id stays routable. */
@@ -207,8 +233,21 @@ const NAV_LAST_TAB_PREFIX = "genomics_caddy_last_tab_";
   let deferredPanelLoading = $state<string | null>(null);
   let deferredPanelErrors = $state<Record<string, string>>({});
 
-  async function loadDeferredPanel(tab: string): Promise<void> {
+  /** Lets the browser paint the loading state once before a heavy panel mounts and blocks the thread. */
+  function nextPaint(): Promise<void> {
+    return new Promise((resolve) => {
+      const fallback = setTimeout(resolve, 80);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        clearTimeout(fallback);
+        resolve();
+      }));
+    });
+  }
+
+  async function loadDeferredPanel(tab: string, retry = false): Promise<void> {
     if (deferredPanels[tab] || deferredPanelLoading === tab) return;
+    // A failed chunk is retried on request (Try again, or selecting the tab again), never in a tight loop.
+    if (deferredPanelErrors[tab] && !retry) return;
     const deferredTabs = new Set([
       "report",
       "plan",
@@ -249,7 +288,10 @@ const NAV_LAST_TAB_PREFIX = "genomics_caddy_last_tab_";
           default: return null;
         }
       })();
-      if (module) deferredPanels[tab] = module.default as DeferredPanel;
+      if (module) {
+        await nextPaint();
+        deferredPanels[tab] = module.default as DeferredPanel;
+      }
     } catch (error) {
       deferredPanelErrors[tab] = error instanceof Error ? error.message : String(error);
     } finally {
@@ -261,11 +303,14 @@ const NAV_LAST_TAB_PREFIX = "genomics_caddy_last_tab_";
     void loadDeferredPanel(activeTab);
   });
 
-  function deferredPanelStatus(tab: string, label: string): string {
-    if (deferredPanelErrors[tab] && deferredPanelLoading === null) {
-      return `Could not load ${label}. Select it again to retry.`;
-    }
-    return `Loading ${label}…`;
+  /** True when the chunk for this tab failed to load and nothing is loading now. */
+  function panelFailed(tab: string): boolean {
+    return Boolean(deferredPanelErrors[tab]) && deferredPanelLoading === null;
+  }
+
+  function retryDeferredPanel(tab: string): void {
+    delete deferredPanelErrors[tab];
+    void loadDeferredPanel(tab, true);
   }
 
   $effect(() => {
@@ -276,6 +321,7 @@ const NAV_LAST_TAB_PREFIX = "genomics_caddy_last_tab_";
   });
 
 function selectTab(tab: string) {
+    if (deferredPanelErrors[tab]) delete deferredPanelErrors[tab];
     activeTab = tab;
     const group = NAV_GROUPS.find((g) => g.tabs.some((t) => t.id === tab));
     if (group && group.tabs.length > 1) {
@@ -326,17 +372,16 @@ function selectTab(tab: string) {
   }
 
 
-  let generatedReport = $state<GeneratedReport | null>(null);
-  let rawReport = $state<NormalizedReport | null>(null);
+  // Raw (not deeply proxied) on purpose: the report holds thousands of markers and every derived view reads them all.
+  // Reading through Svelte's state proxy made the first open of a report about 40% slower. Always replace the whole
+  // report object; never edit it in place (an in-place edit would not update the screen).
+  let generatedReport = $state.raw<GeneratedReport | null>(null);
+  let rawReport = $state.raw<NormalizedReport | null>(null);
   let isGeneratingReport = $state(false);
   let reportProgress = $state<ReportGenerationProgress | null>(null);
   let reportProgressSampleId = $state<number | null>(null);
   let reportError = $state("");
   let reportRequestGeneration = 0;
-  // While the startup report is generating, show the backend's live status instead of a static line.
-  let overlayMessage = $derived(
-    bootstrapPhase === "report" && reportProgress?.status ? reportProgress.status : bootstrapMessage,
-  );
 
   let searchRsid = $state("");
   let browseChr = $state("1");
@@ -361,25 +406,24 @@ function selectTab(tab: string) {
   let highlightRsid = $state("");
   let mapFocusRsid = $state("");
   let activeSampleId = $state<number | null>(null);
-  let offlineStatusForWelcome = $state<import("#lib/types/research.js").OfflineUpdateCheck | null>(null);
-  let offlineStatusFreshForWelcome = $state(false);
-  let referenceCatalogSetup = $derived.by(() => {
-    const status = offlineStatusForWelcome;
-    if (!status) return null;
-    const assets = new Map(status.tiers.flatMap((tier) => tier.assets).map((asset) => [asset.asset_id, asset]));
-    let notDownloaded = 0;
-    let notIndexed = 0;
-    for (const id of REFERENCE_CATALOG_IDS) {
-      const asset = assets.get(id);
-      if (!asset?.local_present) notDownloaded += 1;
-      else if (asset.row_count <= 0) notIndexed += 1;
-    }
-    return { notDownloaded, notIndexed, needsAttention: notDownloaded + notIndexed };
+  // --- storageSummary (settings/storage session): free vs needed space for the welcome screen ---
+  let storageSummary = $state<StorageSummary | null>(null);
+  let storageSummaryRequest = 0;
+  async function refreshStorageSummary(): Promise<void> {
+    const request = ++storageSummaryRequest;
+    const summary = summarizeStorage(await getOfflineStorageReport());
+    if (request === storageSummaryRequest) storageSummary = summary; // null when the command is unavailable: no banner
+  }
+  // Refresh when the welcome screen shows, after a run ends (sync flag falls), and when its status changes.
+  $effect(() => {
+    void isResourceSyncing;
+    void referenceCatalog;
+    if (runtimeAvailable && !isBootstrapping && selectedSample === null) void refreshStorageSummary();
   });
-  let missingReferenceCatalogCount = $derived(referenceCatalogSetup?.needsAttention ?? null);
-  let availableReferenceCatalogUpdates = $derived(
-    countFreshInstalledUpdates(offlineStatusForWelcome, offlineStatusFreshForWelcome, REFERENCE_CATALOG_IDS),
-  );
+  // --- end storageSummary ---
+
+  // The welcome card, the report strip and the sidebar all render the ONE catalog model (referenceInventory.catalog).
+  let referenceCatalog = $derived(referenceInventory.catalog);
   let sidebarApi = $state<{
     syncAllMissing: () => Promise<void>;
     syncAllMissingInline: () => void;
@@ -401,6 +445,8 @@ function selectTab(tab: string) {
   );
   let headerProfileSex = $derived(formatProfileSexLabel(selectedSample?.genetic_sex, headerSexOverride));
   let headerProfileSexIsManual = $derived(headerSexOverride !== "");
+  // The name drawn in the header: the file-style stored name ("Sam_AncestryDNA") read as a person would say it ("Sam").
+  let headerProfileName = $derived(selectedSample ? profileDisplayName(selectedSample, samples) : "");
 
   $effect(() => {
     const next: Record<number, BiologicalSexOverride> = {};
@@ -672,7 +718,9 @@ function selectTab(tab: string) {
     bootstrapMessage = DB_TICKER_MESSAGES[0];
     bootstrapError = "";
 
-    const { pendingSample } = await runPageBootstrap({
+    // Startup only loads profile metadata and decides which profile to open. It never builds a report, so the
+    // interface appears right after the checklist; the Report tab shows its own progress while a report builds.
+    const { decision } = await runPageBootstrap({
       onPhase: (phase, message) => {
         // Startup progress only moves forward; a late ticker or event must never
         // rewind the checklist to an earlier step.
@@ -695,19 +743,13 @@ function selectTab(tab: string) {
       onError: (message) => {
         bootstrapError = message;
       },
-      warmReport,
     });
 
-    if (pendingSample) {
-      selectedSample = pendingSample;
-      // warmReport was already called inside bootstrap — only re-trigger if it
-      // failed to produce a report (e.g. due to an error path that cleared the state).
-      if (isChainDownloaded && !generatedReport && !isGeneratingReport) {
-        void triggerReport();
-      }
-    }
+    choosingProfile = decision.kind === "choose";
     isBootstrapping = false;
-    if (pendingSample) maybeOfferUnknownSexSelection(pendingSample, generatedReport != null);
+    // One profile, or the remembered one: open it now (this builds only its report, in the background).
+    // selectSample offers the unknown-sex question once that report exists.
+    if (decision.kind === "open") void selectSample(decision.sample);
   }
 
   async function refreshChainStatus() {
@@ -744,6 +786,7 @@ function selectTab(tab: string) {
   }
 
   async function selectSample(sample: GenomeSample): Promise<void> {
+    choosingProfile = false;
     selectedSample = sample;
     generatedReport = null;
     if (!isChainDownloaded) return;
@@ -758,6 +801,12 @@ function selectTab(tab: string) {
   /** Sidebar clicks on the already-open profile must not restart report generation. */
   async function selectSampleFromList(sample: GenomeSample): Promise<void> {
     if (selectedSample?.id === sample.id && (generatedReport || isGeneratingReport)) return;
+    await selectSample(sample);
+  }
+
+  /** The chooser's "Open": remember the id only when asked, then open that profile like a sidebar click. */
+  async function openChosenProfile(sample: GenomeSample, remember: boolean): Promise<void> {
+    if (remember) rememberProfileId(sample.id);
     await selectSample(sample);
   }
 
@@ -853,10 +902,11 @@ function selectTab(tab: string) {
     importOverlayDismissed = true;
   }
 
-  async function warmReport(sampleId: number) {
+  async function warmReport(sampleId: number, forceRefresh = false) {
     const generation = ++reportRequestGeneration;
     await runWarmReport({
       sampleId,
+      forceRefresh,
       onState: (patch) => {
         if (generation !== reportRequestGeneration) return;
         if (patch.isGeneratingReport !== undefined) isGeneratingReport = patch.isGeneratingReport;
@@ -867,11 +917,6 @@ function selectTab(tab: string) {
         if (patch.reportProgressSampleId !== undefined) reportProgressSampleId = patch.reportProgressSampleId;
       },
     });
-  }
-
-  async function triggerReport() {
-    if (!isChainDownloaded) return;
-    await runTriggerReport({ selectedSample, generatedReport, warmReportFn: warmReport });
   }
 
   async function reloadReport() {
@@ -892,6 +937,8 @@ function selectTab(tab: string) {
       refreshSamples,
       selectSample,
       removeSampleFromList: (sampleId) => {
+        // A deleted profile can no longer be the "open at start" choice.
+        forgetRememberedProfileIf(sampleId);
         samples = samples.filter((profile) => profile.id !== sampleId);
       },
     });
@@ -938,7 +985,7 @@ function selectTab(tab: string) {
 {:else if showBootstrapOverlay}
   <BootstrapOverlay
     phase={bootstrapPhase}
-    message={overlayMessage}
+    message={bootstrapMessage}
     reportProgress={reportProgress}
     resourceSync={resourceSyncTelemetry}
     status={bootstrapStatus}
@@ -950,6 +997,17 @@ function selectTab(tab: string) {
     }}
   />
 {/if}
+
+<a
+  class="skip-link no-print"
+  href="#main-content"
+  onclick={(event) => {
+    // A plain hash link would change the route; move focus to the first heading of the open tab instead
+    // (or to the main area while the tab has none). The next Tab then reaches the first control after it.
+    event.preventDefault();
+    skipToResults();
+  }}>Skip to your results</a
+>
 
 <AppShell>
   {#snippet sidebar()}
@@ -971,10 +1029,6 @@ function selectTab(tab: string) {
       sweepRunning={researchJob?.status === "running" && researchJob.loop_active !== false}
       onReady={(api) => {
         sidebarApi = api;
-      }}
-      onOfflineStatusChange={(status, fresh) => {
-        offlineStatusForWelcome = status;
-        offlineStatusFreshForWelcome = fresh;
       }}
       onActivityChange={(activity) => {
         referenceActivity = activity;
@@ -1003,7 +1057,7 @@ function selectTab(tab: string) {
     />
   {/snippet}
   {#snippet children()}
-    <main class="main-content">
+    <main class="main-content" id="main-content" tabindex="-1">
       <!-- The startup helix animates on the same main thread that renders the report, so
            keep the workspace out of the DOM until the overlay is gone; otherwise the helix
            freezes while the report paints behind it. -->
@@ -1030,13 +1084,14 @@ function selectTab(tab: string) {
             {@const WelcomeHelpPanel = deferredPanels.help}
             <WelcomeHelpPanel />
           {:else}
-            <div class="tab-loading-state" role="status">{deferredPanelStatus("help", "Help & app info")}</div>
+            <TabLoadingState label="Help & app info" failed={panelFailed("help")} onRetry={() => retryDeferredPanel("help")} />
           {/if}
+        {:else if showProfileChooser}
+          <ProfileChooser {samples} {profileSexOverrides} onOpen={openChosenProfile} />
         {:else}
           <EmptyState
             {appPaths}
-            offlineStatus={offlineStatusForWelcome}
-            offlineStatusFresh={offlineStatusFreshForWelcome}
+            {storageSummary}
             {isChainDownloaded}
             {runtimeAvailable}
             onImportGenome={handleWelcomeImport}
@@ -1044,6 +1099,7 @@ function selectTab(tab: string) {
             onOpenSettings={() => sidebarApi?.openSettings('data')}
             onDownloadChain={downloadChain}
             onOpenHelp={() => activeTab = "help"}
+            onShowProgress={() => sidebarApi?.showDatabases()}
           />
         {/if}
       {:else}
@@ -1068,10 +1124,7 @@ function selectTab(tab: string) {
           </section>
         {:else}
         <CatalogStatusStrip
-          total={REFERENCE_CATALOG_IDS.length}
-          notDownloaded={referenceCatalogSetup?.notDownloaded ?? 0}
-          notIndexed={referenceCatalogSetup?.notIndexed ?? 0}
-          updates={availableReferenceCatalogUpdates}
+          catalog={referenceCatalog}
           {runtimeAvailable}
           downloading={isResourceSyncing}
           activity={referenceActivity}
@@ -1079,29 +1132,31 @@ function selectTab(tab: string) {
           onOpenSettings={() => sidebarApi?.openSettings('data')}
           onShowDatabases={() => sidebarApi?.showDatabases()}
         />
-        <header class="content-header">
+        <header
+          class="content-header"
+          class:content-header-scrolls={activeTab === "report"}
+          use:trackStickyHeader={{ scrolls: activeTab === "report", tab: activeTab }}
+        >
           <div class="content-header-top">
             <div class="profile-summary">
-              <h2>Profile: {selectedSample.name}</h2>
+              <h2 class="profile-name" title={selectedSample.name} aria-label="Profile {headerProfileName}">{headerProfileName}</h2>
               <div class="sex-summary">
-                <span class="sex-summary-value">
-                  Sex: <strong>{headerProfileSex}</strong>
-                  <span class="sex-summary-source">{headerProfileSexIsManual ? "set by you" : "from DNA"}</span>
-                </span>
+                <span class="sex-badge">{headerProfileSex}</span>
+                <span class="sex-summary-source">{headerProfileSexIsManual ? "set by you" : "from DNA"}</span>
                 <button
                   type="button"
-                  class="btn btn-secondary btn-sm sex-change-btn"
+                  class="sex-edit-btn"
                   aria-haspopup="dialog"
                   aria-label="Edit profile sex"
                   onclick={() => {
                     if (selectedSample) openSexDialog(selectedSample);
                   }}
                 >
-                  ✎ Edit sex
+                  Edit
                 </button>
               </div>
             </div>
-<div class="tabs" role="tablist" aria-label="Primary views">
+            <div class="tabs" role="tablist" aria-label="Primary views">
               {#each NAV_GROUPS as group (group.id)}
                 {@const single = group.tabs.length === 1}
                 {@const groupActive = activeGroup?.id === group.id}
@@ -1165,7 +1220,12 @@ function selectTab(tab: string) {
         </header>
 
         <div class="tab-content" role="tabpanel" id="panel-{activeTab}" aria-labelledby="tab-{activeTab}">
-          {#if activeTab === "report"}
+          <!-- The Report stays mounted (hidden) after the first visit: building its hundreds of controls again took
+               seconds every time the person came back from another tab. `hidden` removes it from view, the tab order
+               and the accessibility tree; print and the skip link ignore it. It is dropped when the report changes
+               while another tab is open, so a new profile never builds a hidden report in the background. -->
+          {#if activeTab === "report" || reportKept}
+            <div class="report-keepalive" hidden={activeTab !== "report"}>
             {#if deferredPanels.report}
               {@const ReportPanel = deferredPanels.report}
               <ReportPanel
@@ -1174,6 +1234,7 @@ function selectTab(tab: string) {
                 {isGeneratingReport}
                 {reportProgress}
                 {selectedSample}
+                displayName={headerProfileName}
                 {foundMarkersCount}
                 {totalMarkersChecked}
                 {reportError}
@@ -1189,14 +1250,17 @@ function selectTab(tab: string) {
                 onJumpHandled={() => (pendingReportJump = "")}
               />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("report", "Trait Report")}</div>
+              <TabLoadingState label="Trait Report" failed={panelFailed("report")} onRetry={() => retryDeferredPanel("report")} />
             {/if}
-          {:else if activeTab === "plan"}
+            </div>
+          {/if}
+          {#if activeTab === "plan"}
             {#if deferredPanels.plan}
               {@const PlanPanel = deferredPanels.plan}
               <PlanPanel
                 {generatedReport}
                 {isGeneratingReport}
+                ancestry={ancestryGroupFor(profileContext.ancestry)}
                 onViewProof={(linkId: string) => {
                   pendingReportJump = linkId;
                   selectTab("report");
@@ -1204,7 +1268,7 @@ function selectTab(tab: string) {
                 onOpenReport={() => selectTab("report")}
               />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("plan", "Plan")}</div>
+              <TabLoadingState label="Plan" failed={panelFailed("plan")} onRetry={() => retryDeferredPanel("plan")} />
             {/if}
           {:else if activeTab === "context"}
             {#if deferredPanels.context}
@@ -1215,7 +1279,7 @@ function selectTab(tab: string) {
                 onOpenDiary={() => selectTab("diary")}
               />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("context", "Context")}</div>
+              <TabLoadingState label="Context" failed={panelFailed("context")} onRetry={() => retryDeferredPanel("context")} />
             {/if}
           {:else if activeTab === "diary"}
             {#if deferredPanels.diary}
@@ -1226,14 +1290,14 @@ function selectTab(tab: string) {
                 onOpenContext={() => selectTab("context")}
               />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("diary", "Diary")}</div>
+              <TabLoadingState label="Diary" failed={panelFailed("diary")} onRetry={() => retryDeferredPanel("diary")} />
             {/if}
           {:else if activeTab === "map"}
             {#if deferredPanels.map}
               {@const GenomeMapPanel = deferredPanels.map}
               <GenomeMapPanel {selectedSample} {generatedReport} focusRsid={mapFocusRsid} onNavigateToVariant={navigateToVariant} />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("map", "Chromosome Map")}</div>
+              <TabLoadingState label="Chromosome Map" failed={panelFailed("map")} onRetry={() => retryDeferredPanel("map")} />
             {/if}
           {:else if activeTab === "discovery"}
             {#if deferredPanels.discovery}
@@ -1243,21 +1307,21 @@ function selectTab(tab: string) {
                 onNavigate={(rsid: string) => navigateToVariant(rsid, "report")}
               />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("discovery", "Discovery")}</div>
+              <TabLoadingState label="Discovery" failed={panelFailed("discovery")} onRetry={() => retryDeferredPanel("discovery")} />
             {/if}
           {:else if activeTab === "help"}
             {#if deferredPanels.help}
               {@const HelpPanel = deferredPanels.help}
               <HelpPanel />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("help", "Help & app info")}</div>
+              <TabLoadingState label="Help & app info" failed={panelFailed("help")} onRetry={() => retryDeferredPanel("help")} />
             {/if}
           {:else if activeTab === "legal"}
             {#if deferredPanels.legal}
               {@const LegalPrivacyPanel = deferredPanels.legal}
               <LegalPrivacyPanel {selectedSample} />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("legal", "Legal & Privacy")}</div>
+              <TabLoadingState label="Legal & Privacy" failed={panelFailed("legal")} onRetry={() => retryDeferredPanel("legal")} />
             {/if}
           {:else if activeTab === "connections"}
             {#if deferredPanels.connections}
@@ -1267,7 +1331,7 @@ function selectTab(tab: string) {
                 bind:ollamaToken={aiOllamaToken}
               />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("connections", "Connections")}</div>
+              <TabLoadingState label="Connections" failed={panelFailed("connections")} onRetry={() => retryDeferredPanel("connections")} />
             {/if}
           {:else if activeTab === "browser"}
             {#if deferredPanels.browser}
@@ -1285,14 +1349,14 @@ function selectTab(tab: string) {
                 onNavigateToVariant={navigateToVariant}
               />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("browser", "Variant browser")}</div>
+              <TabLoadingState label="Variant browser" failed={panelFailed("browser")} onRetry={() => retryDeferredPanel("browser")} />
             {/if}
           {:else if activeTab === "mcp"}
             {#if deferredPanels.mcp}
               {@const McpPanel = deferredPanels.mcp}
               <McpPanel {appPaths} />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("mcp", "MCP Integration")}</div>
+              <TabLoadingState label="MCP Integration" failed={panelFailed("mcp")} onRetry={() => retryDeferredPanel("mcp")} />
             {/if}
           {:else if activeTab === "agent"}
             {#if deferredPanels.agent}
@@ -1305,7 +1369,7 @@ function selectTab(tab: string) {
                 bind:selectedModel={aiSelectedModel}
               />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("agent", "Research Agent")}</div>
+              <TabLoadingState label="Research Agent" failed={panelFailed("agent")} onRetry={() => retryDeferredPanel("agent")} />
             {/if}
           {:else if activeTab === "research"}
             {#if deferredPanels.research}
@@ -1317,7 +1381,7 @@ function selectTab(tab: string) {
                 bind:job={researchJob}
               />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("research", "Vector Research")}</div>
+              <TabLoadingState label="Vector Research" failed={panelFailed("research")} onRetry={() => retryDeferredPanel("research")} />
             {/if}
           {:else if activeTab === "ai"}
             {#if deferredPanels.ai}
@@ -1339,7 +1403,7 @@ function selectTab(tab: string) {
                 onNavigateToVariant={navigateToVariant}
               />
             {:else}
-              <div class="tab-loading-state" role="status">{deferredPanelStatus("ai", "AI Consultation")}</div>
+              <TabLoadingState label="Ask AI" failed={panelFailed("ai")} onRetry={() => retryDeferredPanel("ai")} />
             {/if}
           {/if}
         </div>
@@ -1376,7 +1440,7 @@ function selectTab(tab: string) {
   .liftover-required-state p {
     margin: 0.35rem 0 0;
     color: var(--text-secondary);
-    font-size: 0.86rem;
+    font-size: var(--ds-fs-body);
     line-height: 1.5;
   }
 
@@ -1387,10 +1451,8 @@ function selectTab(tab: string) {
 
   .liftover-required-kicker {
     color: var(--text-secondary);
-    font-size: 0.76rem;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: var(--ds-fs-small);
+    font-weight: var(--ds-fw-semibold);
   }
 
   .liftover-required-state h2 {
@@ -1406,7 +1468,7 @@ function selectTab(tab: string) {
 
   .liftover-required-state .liftover-required-note {
     margin-top: 0.75rem;
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
   }
 
   .liftover-required-state button {
@@ -1417,18 +1479,49 @@ function selectTab(tab: string) {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--ds-s-1) var(--ds-s-2);
     color: var(--text-secondary);
+    font-size: var(--ds-fs-small);
   }
 
-  .sex-summary-value strong {
+  .sex-badge {
+    display: inline-block;
+    padding: 2px var(--ds-s-3);
+    border: 1px solid var(--border-color);
+    border-radius: var(--ds-r-pill);
+    background: var(--surface-subtle);
     color: var(--text-primary);
+    font-size: var(--ds-fs-small);
+    font-weight: var(--ds-fw-semibold);
+    line-height: 1.4;
   }
 
   .sex-summary-source {
-    margin-left: 0.35rem;
-    font-size: 0.8em;
     color: var(--text-secondary);
-    opacity: 0.8;
+    font-size: var(--ds-fs-small);
+  }
+
+  .sex-edit-btn {
+    min-height: 32px;
+    padding: var(--ds-s-1) var(--ds-s-2);
+    border: 0;
+    border-radius: var(--ds-r-sm);
+    background: transparent;
+    color: var(--accent-bright);
+    font: inherit;
+    font-size: var(--ds-fs-small);
+    font-weight: var(--ds-fw-semibold);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+
+  .sex-edit-btn:hover {
+    background: var(--control-hover-bg);
+  }
+
+  .sex-edit-btn:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
   }
 </style>

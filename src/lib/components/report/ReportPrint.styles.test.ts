@@ -8,7 +8,7 @@ buttons and the sidebar do not print. Static CSS and markup only; the lead check
 */
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
-const hero = read('./ReportHero.svelte');
+const narrative = read('./ReportNarrative.svelte');
 const pill = read('./ConfidencePill.svelte');
 const legend = read('./EvidenceLegend.svelte');
 const exportActions = read('./ReportExportActions.svelte');
@@ -24,13 +24,12 @@ const markupOf = (source: string) => source.slice(source.indexOf('</script>'));
 const printBlockOf = (css: string) => css.slice(css.indexOf('@media print'));
 
 describe('print: "How to read this" is part of the printed first screen', () => {
-  it('renders every fixed line inside the hero card and never marks the panel as screen-only', () => {
-    const markup = markupOf(hero);
-    expect(markup).toContain('<section class="report-howto" aria-labelledby={howtoId}>');
+  it('sits on the first page and opens for the print, since a closed details element prints nothing', () => {
+    const markup = markupOf(narrative);
     expect(markup).toContain('{#each HOW_TO_READ as line (line.term)}');
     expect(markup).toContain('<span class="report-howto-term">{line.term}</span> {line.text}');
-    const panel = markup.slice(markup.indexOf('<section class="report-howto"'));
-    expect(panel.slice(0, panel.indexOf('</section>'))).not.toMatch(/no-print|hidden/);
+    expect(markup).not.toContain('no-print');
+    expect(narrative).toContain('howtoOpen = true;');
   });
 
   it('keeps the panel on paper (bordered, never split) and does not hide it in any print block', () => {
@@ -85,8 +84,8 @@ describe('print: the evidence note is open on paper', () => {
 describe('print: no buttons and no sidebar', () => {
   it('hides the hero actions column and every secondary button (Save, Share, Details, See all)', () => {
     const print = printBlockOf(layout);
-    expect(print).toMatch(/\.report-hero-actions,\s*\.report-button \{ display: none !important; \}/);
-    expect(markupOf(hero)).toContain('<div class="report-hero-actions no-print">');
+    expect(print).toContain('.report-button { display: none !important; }');
+    expect(read('../common/ViewBar.svelte')).toContain('class="view-bar no-print"');
     expect(markupOf(exportActions)).toContain('<section class="report-actions no-print"');
   });
 

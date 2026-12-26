@@ -358,11 +358,16 @@ function validateAccessibilitySnapshot(snapshot) {
   }
 }
 
+/** --nav-rail-width in styles/theme.css: 6rem. */
+const NAV_RAIL_WIDTH = 96;
+
 function validateFocusModeSnapshot(snapshot) {
   const layout = layoutOf(snapshot);
   assert(layout.focusMode === true, "Focus Report did not enter focus mode");
   assert(layout.sidebarWidth === 0, "Focus Report did not hide the data sidebar");
-  assert(layout.mainContentWidth === layout.viewportWidth, "Focus Report did not use the available desktop width");
+  // The navigation rail stays in focus mode (a bottom bar at 900px and below).
+  const railWidth = layout.viewportWidth > 900 ? NAV_RAIL_WIDTH : 0;
+  assert(Math.abs(layout.mainContentWidth + railWidth - layout.viewportWidth) <= 1, "Focus Report did not use the available desktop width");
   assert(layout.focusControlOverlapsContent === false, "Focus Report overlaps report content in focus mode");
   assert(layout.overflowingElements.length === 0, "Focus mode introduced desktop overflow");
 }
@@ -514,16 +519,22 @@ async function assertAllergySurface() {
   assert(showMore?.ok === true && showMore.count === 0, "Allergy and dietary surfaces still use Show more truncation");
 }
 
+/** A view is built when it is first shown, so show each one before looking inside it; end where a report opens. */
+async function buildEveryReportView() {
+  for (const view of ["Health & medicines", "Food & movement", "All findings", "Overview"]) {
+    await clickText(view);
+    await new Promise((resolve) => setTimeout(resolve, 400));
+  }
+}
+
 async function assertReportOrganization() {
   for (const text of [
-    // The sticky chapter bar (reportChapters.ts) is the one way to move between report areas.
-    "Each result",
-    "Review first",
+    // The view bar (reportViews.ts) is the one way to move between report areas.
+    "Overview",
     "Health & medicines",
-    "Food & supplements",
-    "Movement",
-    "Labs & checkups",
-    "All markers",
+    "Food & movement",
+    "All findings",
+    "All markers by area",
     "Explore all health areas",
   ]) {
     const result = await request("/ui/queryText", {
@@ -534,10 +545,10 @@ async function assertReportOrganization() {
   }
 }
 
-// "Your summary" is the first chapter and opens by default, so it must be on screen, bounded and honest.
+// The ranked summary is the Overview, the view a report opens on, so it must be on screen, bounded and honest.
 function assertSummaryPresentation(metrics) {
   assert(metrics && typeof metrics === "object", "Snapshot has no Your summary metrics");
-  assert(metrics.summaryPresent === true, "Your summary is not rendered at the top of the report");
+  assert(metrics.summaryPresent === true, "The ranked summary is not rendered on the Overview");
   assert(metrics.concernCount >= 0 && metrics.concernCount <= 5, `Your summary shows ${metrics.concernCount} concerns (expected 0 to 5)`);
   assert(metrics.overflowCount === 0, "A Your summary card or food row overflows its container");
   assert(metrics.confidenceChipsWithoutText === 0, "A Your summary confidence chip has no text label (never color only)");
@@ -849,6 +860,7 @@ async function main() {
   await assertNoUnverifiedUpdateCopy(ready);
   validateDesktopSnapshot(ready, "simple");
   validateAccessibilitySnapshot(ready);
+  await buildEveryReportView();
   const diseasePanel = await assertGenomeWideDiseasePanel();
   const catalogPanel = await assertCatalogAssociationPanel();
   await assertNoRedundantPublicCopy();

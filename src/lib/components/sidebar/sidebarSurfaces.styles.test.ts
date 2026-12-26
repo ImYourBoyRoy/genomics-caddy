@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 // Layout guards for the sidebar and the report-page status bar (layout audit and design pass 2026-12-19): one surface per
-// sidebar group ("Your DNA" and "Reference data"), flat rows inside it, a Details accordion that is closed by default and
-// holds the per-database rows and the update checks, type from the design tokens, and a slim one-line reference-data bar
+// sidebar group ("Your DNA" and "Reference data"), flat rows inside it, an "Update checks" fold that is closed by default (the
+// per-database rows are on the Databases page), type from the design tokens, and a slim one-line reference-data bar
 // that is gone when everything is ready.
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const sidebarCss = read('../../styles/components/sidebar.css');
@@ -87,46 +87,28 @@ describe('sidebar groups are one surface each', () => {
 });
 
 describe('the Reference data card', () => {
-  it('is one card: a status line, one primary action, and a Details accordion that is closed by default', () => {
+  it('is one card: a status line, one primary action, a way to the Databases page, and folded update checks', () => {
     expect(panel).toContain('>Reference data</span>');
-    expect(panel).not.toContain('Reference databases');
     expect(panel).toContain('class="refdb-headline"');
     expect(panel.match(/btn-primary/g) ?? []).toHaveLength(1);
-    expect(panel).toContain('aria-expanded={expanded}');
+    expect(panel).toContain('onclick={onOpen}>See all databases</button>');
+    expect(panel).toContain('let checksOpen = $state(false);');
+    expect(panel).toContain('aria-expanded={checksOpen}');
     expect(panel).toContain('aria-controls="refdb-details"');
-    expect(panel).toContain('<span>Details</span>');
-    // Rows, update checks and the automatic-upkeep line sit inside the accordion body, after the toggle.
-    const body = panel.slice(panel.indexOf('{#if expanded}'));
-    for (const piece of ['<ReferenceDatabaseRow', '{@render children()}', '{autoNote}']) {
-      expect(panel.indexOf('{#if expanded}')).toBeGreaterThan(-1);
-      expect(body).toContain(piece);
-    }
-    expect(panel.slice(0, panel.indexOf('{#if expanded}'))).not.toContain('<ReferenceDatabaseRow');
-    expect(sidebar).toContain('let databaseListOpen = $state(false);');
   });
 
-  it('opens Details by itself during a foreground run or when something fails, and folds it again afterwards', () => {
-    expect(sidebar).toContain('detailsShouldOpen({');
-    expect(sidebar).toContain('quietUpkeep: untrack(() => autoRunning),');
-    expect(sidebar).toContain('databaseRows.some((row) => row.error !== null || row.state === \'needs_attention\')');
-    expect(sidebar).toContain('detailsAutoOpened');
-    expect(sidebar).toContain('onToggle={toggleDatabaseDetails}');
+  it('leaves the per-database rows to the Databases page, so they exist once', () => {
+    expect(panel).not.toContain('ReferenceDatabaseRow');
+    expect(read('../databases/DatabasesPage.svelte')).toContain('<ReferenceDatabaseRow');
   });
 
-  it('has no unlabeled segmented bar and keeps the technical note inside Details (round 7)', () => {
-    expect(panel).not.toContain('refdb-segment');
-    expect(databasesCss).not.toContain('refdb-segment');
-    // Read the markup only: the script block imports REFERENCE_PRIVACY_NOTE by name.
-    const markup = panel.slice(panel.indexOf('</script>'));
-    const collapsed = markup.slice(0, markup.indexOf('{#if expanded}'));
-    expect(collapsed).not.toContain('REFERENCE_PRIVACY_NOTE');
-    expect(collapsed).not.toContain('These are public files');
-    expect(markup.slice(markup.indexOf('{#if expanded}'))).toContain('{REFERENCE_PRIVACY_NOTE}');
+  it('keeps the update checks mounted while folded, so a failed check still shows its dot', () => {
+    expect(panel).toContain('id="refdb-details" hidden={!checksOpen}');
+    expect(panel).toContain('{#if checkIssue && !checksOpen}');
   });
 
-  it('shows no source, version or size line outside Details', () => {
-    const collapsed = panel.slice(0, panel.indexOf('{#if expanded}'));
-    for (const text of ['sizeText', 'metaText', 'source_url', 'version', 'Source:', 'https://']) expect(collapsed).not.toContain(text);
+  it('shows no source, version or size line', () => {
+    for (const text of ['sizeText', 'metaText', 'source_url', 'Source:', 'https://']) expect(panel).not.toContain(text);
   });
 
   it('holds the update checks (app, marker packs, databases, genome map) inside the card, with one Check now', () => {

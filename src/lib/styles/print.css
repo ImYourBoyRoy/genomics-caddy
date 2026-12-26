@@ -16,7 +16,7 @@
 
   .sidebar-region,
   .sidebar,
-  .tabs,
+  .nav-region,
   .content-header,
   .filter-bar,
   .no-print {
@@ -274,8 +274,8 @@
      styles/print.styles.test.ts lists every fixed or sticky rule in the app and fails when one is not accounted for. */
   .skip-link,
   .content-header,
-  .report-chapter-nav,
-  .report-chapter-expand-all,
+  .view-bar,
+  .nav-region,
   .sidebar-region,
   .sidebar,
   .sidebar-focus-toggle,

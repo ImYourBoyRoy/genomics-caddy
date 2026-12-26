@@ -39,8 +39,6 @@ describe('ReportView Help Guide surface', () => {
   });
 
   it('provides a top-level Help hub before and after a profile is selected', () => {
-    expect(pageSource).toContain('{ id: "help", label: "Help" }');
-    expect(pageSource).toContain('onOpenHelp={() => activeTab = "help"}');
     expect(pageSource).toContain('onOpenHelp={() => selectTab("help")}');
     expect(helpSource).toContain('Getting started');
     expect(helpSource).toContain('Understanding a finding');
@@ -106,18 +104,17 @@ describe('ReportView Help Guide surface', () => {
     expect(source).toContain('onJumpToSection={handleJumpToSection}');
   });
 
-  it('places the export actions in the hero card of the first screen, as a snippet of the dashboard panel', () => {
+  it('places the export actions in the view bar, reachable from every view, as a snippet of the dashboard panel', () => {
     const headerIndex = source.indexOf('<ReportHeader');
     const exportIndex = source.indexOf('<ReportExportActions');
     const summaryIndex = source.indexOf('<DashboardSummaryPanel');
 
-    // The title row is only the title now; the actions are a snippet of the panel (they sit in the hero's side column).
     expect(headerIndex).toBeGreaterThan(-1);
     expect(source.slice(headerIndex, source.indexOf('/>', headerIndex))).not.toContain('{#snippet');
     expect(source).not.toContain('</ReportHeader>');
     expect(exportIndex).toBeGreaterThan(summaryIndex);
-    expect(exportIndex).toBeGreaterThan(source.indexOf('{#snippet heroActions()}'));
-    expect(source).toContain('{#snippet heroActions()}');
+    expect(exportIndex).toBeGreaterThan(source.indexOf('{#snippet actions()}'));
+    expect(source).toContain('{#snippet actions()}');
     expect(source).toContain("import ReportExportActions from './ReportExportActions.svelte';");
     expect(source).toContain('onExportAiJson={exportAiReviewJson}');
     expect(source).not.toContain('<summary>Report actions</summary>');

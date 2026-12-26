@@ -9,6 +9,7 @@ Responsibilities:
 :root {
   color-scheme: dark;
   --sidebar-width: 320px;
+  --nav-rail-width: 6rem;
   --report-dashboard-surface-width: 80rem;
   --space-1: 0.5rem;
   --space-2: 1rem;
@@ -1397,8 +1398,8 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Welcome / empty-state layout lives in empty-state.css */
 
-/* Content Header: profile name and sex badge on the left, the unboxed primary tab bar on the
-   right, the smaller second-level strip directly under it. Everything shares the page frame
+/* Content Header: profile name and sex badge, with the group's sub-tabs directly under it (the main
+   destinations are in the navigation rail, components/nav-rail.css). Everything shares the page frame
    edges (page-frame.css). Tab rules are token-only so light and dark both work. */
 .content-header {
   display: flex;
@@ -1413,14 +1414,17 @@ h1, h2, h3, h4, h5, h6 {
   container-type: inline-size;
   container-name: page-header;
 }
-/* The Report tab keeps ONE thin sticky strip, the "Jump to" row (report-chapters.css). The profile name and the menu scroll
-   away with the page, so the reading space is not eaten by three stuck bars. Other tabs keep the sticky header. */
+/* The Report tab keeps ONE thin sticky strip, the view bar (report-views.css). The profile name scrolls
+   away with the page, so the reading space is not eaten by two stuck bars. Other tabs keep the sticky header. */
 .content-header.content-header-scrolls {
   position: static;
+  margin-bottom: calc(-1 * var(--ds-s-4));
+  border-bottom: 0;
+  padding-bottom: 0;
 }
 /* Every other tab: one strip, never a stack. In a narrow (900px or less) or short (800px or less) window the header sticks
-   with a negative top, so everything above its thin strip scrolls away: the profile name and the main tab bar on a tab with
-   a sub-bar (Explore, Profile, More), the profile name row on a single-view tab (Plan, Ask AI). stickyHeader.ts measures
+   with a negative top, so the profile name scrolls away and the sub-bar stays (Explore, Profile, More); a single-view tab
+   (Plan, Ask AI) keeps its one thin name row. stickyHeader.ts measures
    how far (--header-scroll-away); with no measurement the value is 0 and the whole header simply stays stuck. A wide, tall
    window keeps the whole header stuck, as before. scroll-padding-top keeps a link, an anchor or a focus change clear of
    whatever stays stuck (0 on the Report, whose header is static and whose targets carry their own scroll margins). */
@@ -1434,13 +1438,6 @@ h1, h2, h3, h4, h5, h6 {
   .main-content {
     scroll-padding-top: calc(var(--page-strip-height, 0px) - var(--header-scroll-away, 0px));
   }
-}
-.content-header-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 0 var(--ds-s-5);
 }
 /* Profile name: 20px semibold; the sex badge and its note sit beside it at 14px (see +page.svelte). */
 .profile-summary {
@@ -1461,17 +1458,6 @@ h1, h2, h3, h4, h5, h6 {
   overflow-wrap: anywhere;
 }
 
-/* Primary tab bar: no box, a quiet underline marks the current view. */
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: flex-end;
-  gap: var(--ds-s-1);
-  margin-left: auto;
-  padding: 0;
-  position: relative;
-}
 /* Primary tab: 15px semibold with a 2px accent underline on the current view. */
 .tab-btn {
   --hdr-fs-tab: 0.9375rem;
@@ -1500,26 +1486,12 @@ h1, h2, h3, h4, h5, h6 {
   outline: 2px solid var(--focus-ring);
   outline-offset: -2px;
 }
-.tabs-advanced {
-  position: relative;
-  margin-left: 2px;
-}
-.tab-btn-advanced {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--ds-s-1);
-}
-.tabs-advanced-caret {
-  font-size: var(--ds-fs-small);
-  opacity: 0.75;
-}
-
-/* Second-level strip: same underline language as the tab bar, smaller, under the menu. */
+/* Sub-tabs of a group (Explore, Profile, More): one underline row under the profile name. */
 .tabs-advanced-strip {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: var(--ds-s-1);
   margin: 0;
   padding: 0;
@@ -1558,7 +1530,6 @@ h1, h2, h3, h4, h5, h6 {
 /* When the header is too narrow to hold the name and the menu on one line, the menu takes its
    own line and both tab levels start at the left edge of the frame. */
 @container page-header (max-width: 46rem) {
-  .tabs,
   .tabs-advanced-strip {
     flex-basis: 100%;
     justify-content: flex-start;
@@ -2868,6 +2839,8 @@ h1, h2, h3, h4, h5, h6 {
      at the top. */
   .main-content {
     padding-top: 0;
+    /* Room for the navigation bar along the bottom. */
+    padding-bottom: 5rem;
   }
 
   .sidebar-region {
@@ -3656,7 +3629,7 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
-  scroll-margin-top: var(--report-chapter-scroll-offset, 7.5rem);
+  scroll-margin-top: var(--report-chapter-scroll-offset, 4.5rem);
 }
 
 .main-content .dashboard-v2 .guidance-group-heading {
@@ -4046,7 +4019,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .main-content .dashboard-v2 #lab-followups-card {
-  scroll-margin-top: var(--report-chapter-scroll-offset, 7.5rem);
+  scroll-margin-top: var(--report-chapter-scroll-offset, 4.5rem);
 }
 
 .main-content .dashboard-v2 .health-area-index {

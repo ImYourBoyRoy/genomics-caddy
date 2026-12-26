@@ -4,7 +4,8 @@
   Purpose: One ranked concern of "Your summary" as a calm numbered card: rank, plain headline, one line
   of why, a clearly separated "What to do" line, who it applies to, an evidence pill that explains itself (a button that
   says what the level means) and a collapsed "Why it ranks here" disclosure.
-  Inputs: concern (SummaryConcern), onJumpToMarker(linkIds), headingLevel.
+  Inputs: concern (SummaryConcern), onJumpToMarker(linkIds), headingLevel, embedded (inside an "At a glance" row that already
+  shows the rank, the headline and the first sentence of why, so those are not repeated).
   Outputs: An article with a "View DNA basis" button and a disclosure that shows the ranking reason,
   marker count and genes once.
   Notes: Plain props only, no store access, no genotype values. The evidence level and signal size are always text
@@ -27,9 +28,11 @@
     onJumpToMarker?: (linkIds: string[]) => void;
     /** Heading level for the headline (the "What matters most" heading above it is one level higher). */
     headingLevel?: 3 | 4 | 5 | 6;
+    /** The row around this card already shows the rank and headline. */
+    embedded?: boolean;
   }
 
-  let { concern, onJumpToMarker, headingLevel = 4 }: Props = $props();
+  let { concern, onJumpToMarker, headingLevel = 4, embedded = false }: Props = $props();
 
   const uid = $props.id();
 
@@ -49,14 +52,18 @@
 <article
   id={concernCardId(concern)}
   class="summary-concern"
+  class:summary-concern-embedded={embedded}
   data-kind={concern.kind}
   data-confidence={concern.confidence}
-  aria-labelledby={titleId}
+  aria-labelledby={embedded ? undefined : titleId}
+  aria-label={embedded ? concern.headline : undefined}
 >
   <header class="summary-concern-head">
+    {#if !embedded}
     <span class="summary-rank">
       <span class="summary-sr-only">Priority </span>{concern.rank}
     </span>
+    {/if}
     <div class="summary-concern-title">
       <p class="summary-chip-row">
         <span class="summary-chip summary-kind-chip" data-kind={concern.kind}>{KIND_LABELS[concern.kind]}</span>
@@ -65,9 +72,11 @@
           <span class="summary-signal" data-signal={concern.signal_size}>{signal}</span>
         {/if}
       </p>
+      {#if !embedded}
       <svelte:element this={`h${headingLevel}`} id={titleId} class="summary-concern-headline">
         {concern.headline}
       </svelte:element>
+      {/if}
     </div>
   </header>
 

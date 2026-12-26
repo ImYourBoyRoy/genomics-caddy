@@ -10,7 +10,6 @@
  *
  * | chapter    | blocks                                                                                          |
  * | ---------- | ----------------------------------------------------------------------------------------------- |
- * | summary    | "Details for each result": concern cards, medicine notes, food lists, lens callouts (open)      |
  * | review     | Review first list, "How to use suggestions" (always open)                                       |
  * | health     | Where your results line up, Hair health, Matched condition context, Allergy & sensitivity      |
  * | food       | Food & supplements (`nutrition-guidance-group`)                                                 |
@@ -20,15 +19,14 @@
  * | markers    | Explore all health areas index, reading controls and filters, every marker section card         |
  * | reference  | Reference data notices, the reference index                                                     |
  *
- * The first screen (title row, the short version with "At a glance", three quick cards, the folded paragraph and the
- * slim context line) sits above the "Jump to" row and belongs to no chapter; its links open the summary chapter.
+ * Chapters are grouped into the four views of the Report tab (utils/reportViews.ts). The first screen is the Overview view and
+ * belongs to no chapter; its result details open in place, and its other links show the view that holds their target.
  *
  * This module is pure: the open/closed state lives in ReportView, which persists it per profile in
  * localStorage (same pattern as the per-section collapse state) through the helpers below.
  */
 
 export const REPORT_CHAPTER_IDS = [
-  'summary',
   'review',
   'health',
   'food',
@@ -45,8 +43,6 @@ export type ReportChapterOpenState = Record<ReportChapterId, boolean>;
 
 export interface ReportChapterDefinition {
   id: ReportChapterId;
-  /** Short label for the sticky navigation chip. */
-  navLabel: string;
   /** Heading shown on the chapter. */
   title: string;
   /** One plain sentence (reading level about grade 5-8) saying what the chapter is for. */
@@ -60,18 +56,7 @@ export interface ReportChapterDefinition {
 
 export const REPORT_CHAPTERS: readonly ReportChapterDefinition[] = [
   {
-    id: 'summary',
-    navLabel: 'Each result',
-    title: 'Details for each result',
-    purpose: 'One card for each top result: why it is on the list and what to do, then the medicine notes and food lists.',
-    unit: { one: 'concern', other: 'concerns' },
-    // Open by default but foldable. A saved v1 state has no `summary` key, so it reads as open (no key bump needed).
-    collapsible: true,
-    defaultOpen: true,
-  },
-  {
     id: 'review',
-    navLabel: 'Review first',
     title: 'Review first',
     purpose: 'The results most worth a closer look, in the order to read them.',
     unit: { one: 'result', other: 'results' },
@@ -80,8 +65,7 @@ export const REPORT_CHAPTERS: readonly ReportChapterDefinition[] = [
   },
   {
     id: 'health',
-    navLabel: 'Health & medicines',
-    title: 'Health and medicines',
+    title: 'Health topics and allergies',
     purpose: 'Health topics your DNA points to, including allergies and medicine safety.',
     unit: { one: 'topic', other: 'topics' },
     collapsible: true,
@@ -89,16 +73,14 @@ export const REPORT_CHAPTERS: readonly ReportChapterDefinition[] = [
   },
   {
     id: 'food',
-    navLabel: 'Food & supplements',
-    title: 'Food and supplements',
-    purpose: 'Food and supplement ideas that match your DNA, and what to go easy on.',
+    title: 'Every food and supplement idea',
+    purpose: 'The full list behind the foods above, with examples, reasons and cautions.',
     unit: { one: 'idea', other: 'ideas' },
     collapsible: true,
     defaultOpen: false,
   },
   {
     id: 'movement',
-    navLabel: 'Movement',
     title: 'Movement and recovery',
     purpose: 'Ways to train and recover that fit your DNA, using how your body feels to guide your progress.',
     unit: { one: 'area', other: 'areas' },
@@ -107,7 +89,6 @@ export const REPORT_CHAPTERS: readonly ReportChapterDefinition[] = [
   },
   {
     id: 'labs',
-    navLabel: 'Labs & checkups',
     title: 'Labs and checkups',
     purpose: 'Tests and checkups to talk about with your doctor, and medicine topics to ask about.',
     unit: { one: 'item', other: 'items' },
@@ -116,7 +97,6 @@ export const REPORT_CHAPTERS: readonly ReportChapterDefinition[] = [
   },
   {
     id: 'databases',
-    navLabel: 'Databases',
     title: 'Databases and discoveries',
     purpose: 'What public databases say about your markers, and what the whole-genome scan found.',
     unit: { one: 'link', other: 'links' },
@@ -125,16 +105,14 @@ export const REPORT_CHAPTERS: readonly ReportChapterDefinition[] = [
   },
   {
     id: 'markers',
-    navLabel: 'All markers',
     title: 'All markers by area',
     purpose: 'Every marker we checked, grouped by health area, with full detail and evidence.',
     unit: { one: 'marker', other: 'markers' },
     collapsible: true,
-    defaultOpen: false,
+    defaultOpen: true,
   },
   {
     id: 'reference',
-    navLabel: 'Reference',
     title: 'Reference',
     purpose: 'Sources and data notes behind this report.',
     unit: { one: 'source', other: 'sources' },
@@ -155,7 +133,7 @@ export function chapterDefinition(id: ReportChapterId): ReportChapterDefinition 
   return CHAPTER_BY_ID.get(id)!;
 }
 
-/** DOM id of the chapter region (the scroll target of the navigation). */
+/** DOM id of the chapter region (the scroll target of a jump). */
 export function chapterDomId(id: ReportChapterId): string {
   return `report-chapter-${id}`;
 }
@@ -176,12 +154,12 @@ export function defaultChapterOpen(): ReportChapterOpenState {
   ) as ReportChapterOpenState;
 }
 
-/** Versioned like the section keys so an older preference shape can never reopen a long page by surprise. */
+/** v2: chapters moved into views, and the main chapter of a view starts open; an older saved state would close it. */
 export function chapterStorageKey(sampleId: number): string {
-  return `report-chapters-v1-${sampleId}`;
+  return `report-chapters-v2-${sampleId}`;
 }
 
-/** Tolerant parse: unknown ids and non-boolean values are ignored; Review first always stays open and the first chapter (Details for each result) defaults to open. */
+/** Tolerant parse: unknown ids and non-boolean values are ignored; Review first always stays open. */
 export function parseChapterOpen(raw: string | null | undefined): ReportChapterOpenState {
   const state = defaultChapterOpen();
   if (!raw) return state;
@@ -244,14 +222,6 @@ export function withAllChapters(state: ReportChapterOpenState, open: boolean): R
 /** Every chapter open, used while printing so nothing is left behind a collapsed heading. */
 export function allChaptersOpen(): ReportChapterOpenState {
   return withAllChapters(defaultChapterOpen(), true);
-}
-
-/** True when every chapter in `ids` that can collapse is open (drives the Expand all / Collapse all label). */
-export function allCollapsibleOpen(
-  state: ReportChapterOpenState,
-  ids: readonly ReportChapterId[] = REPORT_CHAPTER_IDS,
-): boolean {
-  return ids.every((id) => !chapterDefinition(id).collapsible || state[id]);
 }
 
 export interface ReportChapterSummary extends ReportChapterDefinition {

@@ -53,7 +53,7 @@
   let hasNutrientFoods = $derived(nutrientChips.length > 0);
   // The general list: only picks that do not rest on a specific result, so the "not from your DNA" label is true.
   let generalFoods = $derived(foodExamples(summary.eat.filter((pick) => pick.specificity !== 'specific')));
-  let limitList = $derived(limitGroups(summary.limit, limitThemes));
+  let limitList = $derived(limitGroups(summary.limit, limitThemes, 2));
   let eatTarget = $derived(foodTargetId(summary, 'eat'));
   let limitTarget = $derived(foodTargetId(summary, 'limit'));
   let medicineCount = $derived((summary.medicine_notes ?? []).length);
@@ -66,7 +66,7 @@
         <h3 class="ds-card-title">Foods that supply these</h3>
         <p class="ds-small report-quick-tag">Everyday foods for the nutrients above. General nutrition, not a DNA result.</p>
         <ul class="report-quick-chips" aria-label="Foods that supply the nutrients above">
-          {#each nutrientChips as chip (chip.food)}
+          {#each nutrientChips.slice(0, 5) as chip (chip.food)}
             <li class="report-quick-chip">{nutrientChipText(chip)}</li>
           {/each}
         </ul>

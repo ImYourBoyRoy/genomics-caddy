@@ -118,15 +118,13 @@ SQLite sidecars, and curated marker-pack source data.
   flat rows inside: "Your DNA" (profile list, select, delete, add) and ONE "Reference data" card
   (`ReferenceDatabasesPanel.svelte`). The card's collapsed view is a plain status line ("All set",
   "4 of 9 databases ready", "Downloading…"; wording in the pure, tested `referenceDataCard.ts`), one calm
-  sentence that says the progress in words (no segmented bar: seven segments against "of 9" confused) and a
-  single primary action ("Download missing", or "Update" when only updates are waiting). The "public files, nothing of
-  your DNA is sent" note (`REFERENCE_PRIVACY_NOTE`) sits inside Details. Everything technical (per-database rows with sizes, source and version, live
-  progress, delete, and the app/marker-pack/database/genome-map update checks from
-  `DataStatusCard.svelte`, which has no surface of its own) sits in the "Details" accordion, closed
-  by default. `Sidebar.svelte` opens it by itself while a download or update runs (not for quiet
-  automatic upkeep) and when a database failed or an update check did not finish, and folds it
-  again when the app opened it and the reason is gone. Do not add a second "Check for updates"
-  control or a separate "Updates & data" panel; source URLs, versions and sizes stay inside Details.
+  sentence that says the progress in words (no segmented bar: seven segments against "of 9" confused), a
+  single primary action ("Download missing", or "Update" when only updates are waiting) and "See all databases". The per-database
+  rows (sizes, source, version, live progress, delete) live once, on the Databases page (`databases/DatabasesPage.svelte`); the
+  app/marker-pack/database/genome-map checks from `DataStatusCard.svelte` fold under "Update checks", closed by default but always
+  mounted so a failed check still shows its dot. `Sidebar.svelte` owns every download and publishes one `DatabasesView`; the page, the
+  setup guide (`common/EmptyState.svelte`) and the card word their one next step from it (`databases/databasesGuide.ts`), so never count
+  databases or start a download anywhere else. Do not add a second "Check for updates" control.
   Sidebar type comes from `design-tokens.css` (nothing a person reads under 14px; group labels are sentence case, semibold); `sidebarSurfaces.styles.test.ts` pins the surfaces, the accordion and the type rules.
 - The plain description of each reference database (what it is, what it adds to the report, what is
   lost without it, who publishes it) and the one-sentence state explanations live only in
@@ -643,15 +641,15 @@ SQLite sidecars, and curated marker-pack source data.
 - Research-found drafts may target only the protected `research_found` pack;
   curated packs are not valid draft-merge targets.
 - Report tab layout (user, 2026-12-18: "chaotic when reviewing results"). Every block belongs to one chapter
-  in `src/lib/utils/reportChapters.ts` (the file holds the block-to-chapter table): summary, review, health, food,
-  movement, labs, databases, markers, reference. `DashboardSummaryPanel.svelte` renders the sticky
-  `ReportChapterNav` and the `ReportChapter` regions; `ReportView.svelte` supplies the markers and reference chapter
-  bodies as snippets and owns the open/closed state, saved per profile under `report-chapters-v1-<id>`.
-  Rules: Details for each result (the `summary` chapter, first, foldable) and Review first start open and Review first never collapses; a chapter body is built on first open (or before print) and then hidden with `hidden`, never removed
-  (print CSS and `printReport` reveal it); any jump to a marker, section or anchor must open its chapter first
-  (`openChapter` in `ReportView.svelte`); a new report block needs a chapter. The chapter bar is the one way to
-  navigate between chapters: do not add a second jump list, a repeated chapter intro, or a summary block that
-  restates a chapter's own list (the hero and "Details for each result" are the one ranked view; they add no list of their own beyond the ranking). Keep chapter styling in the static sheet
+  in `src/lib/utils/reportChapters.ts` (the file holds the block-to-chapter table), and chapters are grouped into the four views of
+  `utils/reportViews.ts`: Overview (the first screen, no chapters), Health & medicines, Food & movement, All findings.
+  `DashboardSummaryPanel.svelte` renders the one `ViewBar` and a `ReportViewPane` per view; `ReportView.svelte` owns the open view (back to
+  Overview for a new profile), supplies the markers and reference chapter bodies as snippets and owns the open/closed state, saved per
+  profile under `report-chapters-v2-<id>`.
+  Rules: Review first never collapses, and the marker list starts open; a view and a chapter body are built when first shown (or before print, `reportPrintBuild.svelte.ts`) and then hidden with `hidden`, never removed
+  (print CSS and `printReport` reveal it); any jump to a marker, section or anchor must show its view and open its chapter first
+  (`openChapter` in `ReportView.svelte`, `viewForTarget` for first-screen links); a new report block needs a chapter. The view bar is the one way to
+  move between views: do not add a second jump list, a repeated chapter intro, or a block that restates another view's list. Keep chapter styling in the static sheet
   `styles/components/report-chapters.css`. The Food, Supplement and Training cards in the dashboard render
   `plan.diet.themes`, `plan.supplementThemes` and `plan.activity.themes` through `RecommendationThemeGroupList`; the
   Plan tab does the same from its own plan. The Tauri UI audit bridge (`agentUiBridge.ts`) measures `.theme-card`.
@@ -696,45 +694,41 @@ SQLite sidecars, and curated marker-pack source data.
   deficiency, cure, dose or supplement recommendation; iron overload gives foods to go easy on and "do not take iron pills unless a blood test
   shows you need them", never "eat more iron". Foods come only from `foodGuide.ts` groups named in the rule table (the test fails on an unknown
   group or food). Add a nutrient or rule only with a pack row that states its direction. `NutrientDetails` ("Nutrients", id
-  `SUMMARY_TARGET_IDS.nutrients`) sits in "Details for each result"; styles in `styles/components/report-nutrients.css`.
+  `SUMMARY_TARGET_IDS.nutrients`) sits in Food & movement; styles in `styles/components/report-nutrients.css`.
 - Report first screen and page frame (2026-12-19). Report blocks set no page-level width of their own: the shared page frame (applied once in
-  `+page.svelte`) sets it, so `ReportHeader`, `ReportExportActions`, `ReportChapterNav`, chapters, `.review-first`, the hero and the dashboard cards
+  `+page.svelte`) sets it, so `ReportHeader`, `ReportExportActions`, `ViewBar`, chapters, `.review-first`, the hero and the dashboard cards
   must not use `min(100%, var(--report-dashboard-surface-width))` or `margin-inline: auto` (`styles/reportFrame.styles.test.ts` and the
   component style tests fail on it). Prose keeps `var(--ds-measure)` inside the frame (text only). Top to bottom the Report shows: the title row
-  (`ReportHeader`, class `report-top`, not the global `.report-header`; eyebrow "Your results" and the display title only); the hero
-  (`ReportHero`: "The short version" sentence from `heroHeadline`, "Start here" callout from the first concern, "At a glance" rows with
-  "Details" buttons, and a side column with `ReportExportActions` (one primary "Save personal report", a quiet "Share or export" menu, passed down
-  as the `heroActions` snippet of `DashboardSummaryPanel`) and the fixed "How to read this" lines `HOW_TO_READ`); `NutrientAttentionCard` ("Nutrients worth attention");
-  `ReportQuickCards` (foods that supply those nutrients, go easy on with why, before you take a medicine); `ReportNarrative` (the story in a closed `<details>` "Read this as a paragraph" that opens itself for print); the slim
-  `ReportContextLine` ("N of M markers checked", tooltip, four counts as buttons that set the Markers filter); then the sticky "Jump to" row; then
-  the chapters, the first being "Details for each result". The hero frame (`styles/components/report-hero-layout.css`) is one column, in the order actions, headline block, "How to read this", and
-  two columns (headline block left, side column 16 to 20rem right) from 56rem of HERO-CARD width through a named container query (`hero`, not a
-  window media query, so it holds with the sidebar open); rows stack their Details button under the text below 36rem of headline-block width
-  (`hero-main`). The evidence label never repeats five identical pills: `ConfidencePill` (a real button, `aria-expanded`, a `hidden` note that print opens;
+  (`ReportHeader`, class `report-top`, not the global `.report-header`; eyebrow "Your results" and the display title only); the view bar,
+  with `ReportExportActions` (one primary "Save personal report", a quiet "Share or export" menu) on its right in every view; then on the Overview
+  the hero (`ReportHero`: "The short version" sentence from `heroHeadline`, "Start here" callout from the first concern, "At a glance" rows whose
+  "Details" opens the full `SummaryConcernCard` in place); `NutrientAttentionCard` ("Nutrients worth attention");
+  `ReportQuickCards` (foods that supply those nutrients, go easy on with why, before you take a medicine); `ReportNarrative` (two closed
+  `<details>`, "How to read this" from `HOW_TO_READ` and "Read this as a paragraph", that open themselves for print); the slim
+  `ReportContextLine` ("N of M markers checked", tooltip, four counts as buttons that set the Markers filter). The hero frame
+  (`styles/components/report-hero-layout.css`) follows the HERO-CARD width through a named container query (`hero`), not the window. The evidence label never repeats five identical pills: `ConfidencePill` (a real button, `aria-expanded`, a `hidden` note that print opens;
   text from `CONFIDENCE_PILL_LABELS` and `CONFIDENCE_MEANINGS` in `summaryLabels.ts`) is used on hero rows, full cards and food rows, and when every
   listed result shares one level `sharedEvidenceLine` shows one line under "At a glance" and the hero rows drop their pills. Details, See all results and
   "Open the full report" are `.report-button` (outlined with `--accent`, 44px, focus ring), not bare text; never add hover-only explanations.
   Everything on the first screen is built from the same ranked `ReportSummary` the cards
   use (pure helpers in `reportHome.ts`, styles in `styles/components/report-home.css`); never rank, score or reword there, never derive the
-  plan a second time. The hero headline counts real totals (`concerns.length + more_concerns_count`, never the cap of five). Links from the hero and cards go through `jumpToSummaryTarget` in `DashboardSummaryPanel.svelte` (opens the summary chapter,
-  awaits `tick()`, then scrolls; ids come from `concernCardId` and `SUMMARY_TARGET_IDS`). The export menu holds Clinician PDF, Report PDF, clinician
-  handoff, AI-ready JSON, AI review bundle and the technical files; the raw-genotype privacy line stays visible under the buttons, beside the
-  technical files and inside the menu. The "Jump to" row is one text-only row (no database counts) that scrolls sideways with an edge fade and
-  never wraps; `ReportChapterNav` still reads `.content-header`. `ReportSummary` takes `detailsOnly` inside the chapter (no story, no repeated
-  "more results" line); its honesty header shows only with `showTitle`. Sizes in these files come from the `--ds-*` type scale (nothing under 14px).
+  plan a second time. The hero headline counts real totals (`concerns.length + more_concerns_count`, never the cap of five). Links from the hero and cards go through `jumpToSummaryTarget` in `DashboardSummaryPanel.svelte` (shows the view that holds the target,
+  awaits `tick()`, then scrolls; ids come from `SUMMARY_TARGET_IDS`). The export menu holds Clinician PDF, Report PDF, clinician
+  handoff, AI-ready JSON, AI review bundle and the technical files; the raw-genotype privacy line stays beside the
+  technical files and inside the menu. `ReportSummary` takes `part` ('medicine' or 'food') outside the Overview; its honesty header shows only with `showTitle`. Sizes in these files come from the `--ds-*` type scale (nothing under 14px).
 
 - One sticky strip on every tab (round 9 for the Report, round 10 for the rest; user 2026-12-21 and 2026-12-22: the stuck profile header,
   tab bar and "Jump to" row took about 200px at 900x1000, and Explore and Plan still stuck about 150px). On the Report tab only the
-  "Jump to" row (`ReportChapterNav`, `report-chapters.css`) stays stuck: `+page.svelte` adds `content-header-scrolls`
+  view bar (`ViewBar`, `report-views.css`) stays stuck, and in a window 900px wide or less nothing does: `+page.svelte` adds `content-header-scrolls`
   to the header there, so the name row and menu scroll away. On the other tabs the header stays fully stuck in a wide, tall window; in a
   window 900px wide or less, or 800px tall or less, it sticks with a negative `top` (`--header-scroll-away`, measured by
   `utils/stickyHeader.ts` through `use:trackStickyHeader`, never hard-coded) so only ONE thin strip stays: the sub-bar on a tab that has
-  one (Explore, Profile, More), the main tab bar on a single-view tab (Plan, Ask AI) when it wraps under the profile name. The same
+  one (Explore, Profile, More), the name row on a single-view tab (Plan, Ask AI). The same
   action publishes `--page-strip-height`, which `scroll-padding-top` on `.main-content` uses so a link, an anchor or a focus change
   never lands under what stays stuck (both variables are 0 on the Report, whose targets use `--report-chapter-scroll-offset`; do not
-  stack the two). Never add a second sticky bar to a page; table headers inside their own scroll boxes are fine. `ReportChapterNav` adds the header height only when the header is itself sticky and publishes the room the bars take as
+  stack the two). Never add a second sticky bar to a page; table headers inside their own scroll boxes are fine. `report-views.css` publishes the room the bar takes as
   `--report-chapter-scroll-offset` on `.dashboard-v2`; EVERY `scroll-margin-top` on the Report must use that variable (no literal rem
-  left over from an older stack). The strip thins to 40px under 900px wide and 36px under 800px tall. The narrow "Data controls" button
+  left over from an older stack). The narrow "Data controls" button
   has its own 3.25rem band (`--data-toggle-band`, the top padding of `.main-slot`, which does not scroll), so it never covers content or
   the strip; in focus mode the "Show data sidebar" button sits in the same band (narrow) or in a 3.25rem left gutter
   (`--focus-restore-gutter`, the left padding of `.main-slot`, wide) and never floats over the page. `styles/stickyStack.styles.test.ts`,
@@ -745,9 +739,9 @@ SQLite sidecars, and curated marker-pack source data.
   `.tab-content`, footer note) with `scrollbar-gutter: stable`, so the menu never shifts between tabs. A panel root must not set its
   own page-level `max-width` (or the old `--report-dashboard-surface-width`); cards, grids and toolbars fill the frame and only
   prose keeps a reading width (about 70ch) inside it. `pageFrame.styles.test.ts` guards this. The header shows the profile name
-  (`h2.profile-name`, `aria-label="Profile <name>"`), a sex badge and a keyboard-reachable Edit button; the primary menu is an unboxed
-  underline tab bar and `.tabs-advanced-*` is the same language, smaller (both keep their roles, ids, `aria-controls`, `tabindex` and
-  arrow-key handlers; `ReportChapterNav` still reads `.content-header`). Tabs and chips mark the current view with an underline
+  (`h2.profile-name`, `aria-label="Profile <name>"`), a sex badge and a keyboard-reachable Edit button; the primary menu is
+  the navigation rail (`layout/NavRail.svelte`, `--nav-rail-width`, a bottom bar at 900px and below; groups in `components/layout/navGroups.ts`) and
+  `.tabs-advanced-*` is the sub-tab strip (both keep their roles, ids, `aria-controls` and arrow-key handlers). Tabs and chips mark the current view with an underline
   (`--accent-bright`), never colour alone, and wrap instead of clipping. Lazily loaded tabs render `TabLoadingState.svelte` (visible
   spinner, polite status, "Try again" on failure) while their chunk loads; `+page.svelte` waits one paint before mounting a heavy panel
   and retries a failed chunk only on request.
@@ -784,7 +778,7 @@ SQLite sidecars, and curated marker-pack source data.
 
 - Tab switching (round 12, user 2026-12-23): the Report stays mounted but `hidden` (`div.report-keepalive` in `routes/+page.svelte`) after it has been opened, because rebuilding its hundreds of controls took 5 to 13 seconds on every return. Every other tab still mounts only while active. `reportKept` resets when the report or profile changes while another tab is open, so a hidden report is never built in the background. Anything that queries the page for headings or controls must ignore `[hidden]` subtrees (the skip link does); never give `.report-keepalive` a `display` value, since that would override `hidden`.
 - First open of a full report (round 13, user 2026-12-24): opening a full report took about 4 seconds of blocked screen on a fast machine. Measured with timing marks in the real app: reading the report through Svelte's deep state proxy was about 40% of it, and building every closed chapter was most of the rest. Two rules follow. (1) `generatedReport` and `rawReport` in `routes/+page.svelte` are `$state.raw`: always replace the whole report object, never edit it in place (an in-place edit will not update the screen). (2) A collapsible chapter body (`ReportChapter.svelte`) is built the first time the chapter is open or the browser fires `beforeprint`, then kept and hidden; a chapter nobody opened costs nothing. This replaces the older "always rendered, hidden" rule. Anything that jumps into a chapter must open it first (`openChapter`), and anything that looks for content inside a chapter (the QA bridge's `clickSection` does this) must open it and wait a frame. Do not guess where time goes in the Report: add temporary timing marks, read them in the running app, then remove them.
-- First screen composition (round 14, user 2026-12-24 "main screen does not feel premium or intentional"): the Report's first card is ONE column: a top row (eyebrow left, "Save personal report" and "Share or export" right, with the raw-genotype note under them), the headline beside the "Start here" callout, the full-width "At a glance" list, then "How to read this" as a quiet three-part strip along the bottom (`ReportHero.svelte`, `report-hero-layout.css`; it follows the card's width by container query, three parts and two columns from 48rem). Rules: nothing on screen is said twice (the page `h2` "Your DNA summary" stays in the outline but is not drawn, and the profile header names whose results these are); each result row is one click area through its single Details button's `::after` (a tint on hover and focus, an evidence pill stays its own button above it, same on the nutrient rows); `.report-button` is a neutral 3:1 outline that turns accent on hover, the accent is kept for the one primary action and the first result; the four counts under the cards are quiet pill buttons; an open chapter has a neutral edge (never the violet status edge). Profile names are drawn through `utils/profileNames.ts` (the stored file-style name "Sam_AncestryDNA" is drawn "Sam"; trailing source words only, a clash keeps the stored names); the stored name stays in the tooltip and the delete button's accessible name, and the sidebar trash can shows on hover, focus or the chosen row (always on a touch screen). Do not put real profile names in tests, docs or fixtures.
+- First screen composition (round 14, user 2026-12-24 "main screen does not feel premium or intentional"): the Report's first card is ONE column: the headline beside the "Start here" callout, then the full-width "At a glance" list (`ReportHero.svelte`, `report-hero-layout.css`). Rules: nothing on screen is said twice (the page `h2` "Your DNA summary" stays in the outline but is not drawn, and the profile header names whose results these are); each result row is one click area through its single Details button's `::after` (a tint on hover and focus, an evidence pill stays its own button above it, same on the nutrient rows); `.report-button` is a neutral 3:1 outline that turns accent on hover, the accent is kept for the one primary action and the first result; the four counts under the cards are quiet pill buttons; an open chapter has a neutral edge (never the violet status edge). Profile names are drawn through `utils/profileNames.ts` (the stored file-style name "Sam_AncestryDNA" is drawn "Sam"; trailing source words only, a clash keeps the stored names); the stored name stays in the tooltip and the delete button's accessible name, and the sidebar trash can shows on hover, focus or the chosen row (always on a touch screen). Do not put real profile names in tests, docs or fixtures.
 
 - Detail pages ("All markers by area", detail round 7, user 2026-12-20). A Simple marker card is three levels in order: what it is (title
   and chips), `What your DNA says`, `What to do` (the next step and `ConfirmWithList`, titled "Ways to check this"), then ONE

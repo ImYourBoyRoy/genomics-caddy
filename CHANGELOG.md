@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **Guided setup.** With no profile yet, the main window walks through three steps, one open at a time: coordinate map, research databases, DNA file. Database progress shows inside its step, and you can add your DNA while downloads run or skip them for now.
+- **Databases page.** One line says what to do next and one button does it (download, update, try again or check). Below it, each database says what it adds, its size, its state and why it failed.
+
+### Changed
+
+- **Navigation is a rail** on the left edge (a bar along the bottom in narrow windows) in place of the tab strip. Databases, Help, Connections and Legal open without a DNA profile.
+- **The report is four short views instead of one long page:** Overview, Health & medicines, Food & movement, and All findings. It opens on the Overview, which is "The short version" with your top results, the nutrients worth attention and the quick food and medicine cards. A result now opens in place under its row, so you keep your spot. One bar switches views and holds **Save personal report** and **Share or export**; it replaces the "Jump to" row.
+- The left bar shows a short database summary; the full list is on the Databases page.
+
+### Fixed
+
+- A saved Light or Auto theme now applies as soon as the app starts. Before, the app started dark until Settings was opened.
+
 ## 0.2.16 — 2026-12-25
 
 ### Added

@@ -60,7 +60,7 @@ export interface DataStatusInput {
     catalogHeadline?: string;
     /** Automatic upkeep is on: unreachable sources are retried, and missing or newer databases are fetched, unasked. */
     autoMaintain?: boolean;
-  };
+  } | null;
   assembly: {
     known: boolean;
     present: boolean;
@@ -177,7 +177,7 @@ export function remoteFailureReasons(status: OfflineUpdateCheck | null | undefin
   return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([reason]) => reason);
 }
 
-function databasesRow(input: DataStatusInput['databases']): DataStatusRow {
+function databasesRow(input: NonNullable<DataStatusInput['databases']>): DataStatusRow {
   const base = { id: 'databases' as const, label: 'Reference databases' };
   if (input.checking) return { ...base, tone: 'checking', headline: 'Checking…', detail: '', action: null };
   if (input.error) {
@@ -267,7 +267,12 @@ function assemblyRow(input: DataStatusInput['assembly']): DataStatusRow {
 const TONE_RANK: Record<DataStatusTone, number> = { attention: 4, update: 3, checking: 2, neutral: 1, ok: 0 };
 
 export function buildDataStatus(input: DataStatusInput): DataStatusSummary {
-  const rows = [appRow(input.app), packsRow(input.packs), databasesRow(input.databases), assemblyRow(input.assembly)];
+  const rows = [
+    appRow(input.app),
+    packsRow(input.packs),
+    ...(input.databases ? [databasesRow(input.databases)] : []),
+    assemblyRow(input.assembly),
+  ];
   const worst = rows.reduce<DataStatusTone>((tone, row) => (TONE_RANK[row.tone] > TONE_RANK[tone] ? row.tone : tone), 'ok');
   const updatesCount = rows.filter((row) => row.tone === 'update').length;
   const attentionCount = rows.filter((row) => row.tone === 'attention').length;
@@ -275,7 +280,8 @@ export function buildDataStatus(input: DataStatusInput): DataStatusSummary {
     worst === 'attention' ? (attentionCount === 1 ? '1 item needs attention' : `${attentionCount} items need attention`)
     : worst === 'update' ? `${plural(updatesCount, 'update')} available`
     : worst === 'checking' ? 'Checking for updates…'
-    : rows.every((row) => row.tone === 'ok') ? 'Everything is up to date'
-    : 'Nothing needs your attention';
+    : rows.every((row) => row.tone === 'ok') ? (input.databases ? 'Everything is up to date' : 'App and marker packs are up to date')
+    // Without the databases row this card covers only part of the picture, so it must not speak for all of it.
+    : input.databases ? 'Nothing needs your attention' : 'Nothing else needs your attention';
   return { rows, tone: worst, headline, updatesCount, attentionCount };
 }

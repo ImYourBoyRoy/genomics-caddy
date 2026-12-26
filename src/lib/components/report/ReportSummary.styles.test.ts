@@ -71,7 +71,7 @@ describe('summary components: shape', () => {
   });
 
   it('shows an empty state in place of the ranked list and keeps every other result reachable', () => {
-    expect(summary).toContain('{#if hasConcerns}');
+    expect(summary).toContain('{:else if hasConcerns}');
     expect(summary).toContain('class="summary-empty" role="status"');
     expect(summary).toContain('Nothing stood out as a top priority.');
     expect(summary).toContain("onOpenFullReport?.('review')");
@@ -91,12 +91,11 @@ describe('summary components: shape', () => {
     expect(summary.match(/class="summary-honesty"/g)?.length).toBe(1);
   });
 
-  it('has a details-only variant for the Report chapter: no story, no repeated "more results" line, same cards', () => {
-    expect(summary).toContain('detailsOnly?: boolean;');
-    expect(summary).toContain('detailsOnly = false,');
-    expect(summary).toContain('{#if !detailsOnly && summary.narrative.length > 0}');
-    expect(summary).toContain('{#if moreCount > 0 && !detailsOnly}');
-    expect(summary).toContain("detailsOnly ? 'Top results, in order' : 'What matters most'");
+  it('can show only the medicine or only the food part, with no story and no second list of results', () => {
+    expect(summary).toContain("part?: 'all' | 'medicine' | 'food';");
+    expect(summary).toContain("{#if part === 'all' && summary.narrative.length > 0}");
+    expect(summary).toContain("{#if part !== 'food'}");
+    expect(summary).toContain("{#if part !== 'medicine'}");
   });
 
   it('gives each block a stable id the first screen links to (card, food lists, medicine notes)', () => {
@@ -228,7 +227,7 @@ describe('summary tiers and notes', () => {
   });
 
   it('renders an empty state, not an empty list, when there are no concerns', () => {
-    expect(summary).toContain('{#if hasConcerns}');
+    expect(summary).toContain('{:else if hasConcerns}');
     expect(summary).toContain('class="summary-empty" role="status"');
     expect(EMPTY_SUMMARY.concerns).toHaveLength(0);
     expect(EMPTY_SUMMARY.eat).toHaveLength(0);
@@ -270,7 +269,8 @@ describe('accessibility', () => {
     expect(summary).toContain('aria-labelledby={showTitle ? titleId : undefined}');
     expect(summary).toContain("aria-label={showTitle ? undefined : 'Your summary'}");
     expect(summary).toContain('{#if showTitle}');
-    expect(concern).toContain('aria-labelledby={titleId}');
+    expect(concern).toContain('aria-labelledby={embedded ? undefined : titleId}');
+    expect(concern).toContain('aria-label={embedded ? concern.headline : undefined}');
     expect(foods).toContain('aria-labelledby="{baseId}-title"');
     expect(foods).toContain('aria-label="Everyday foods for {pick.name}"');
   });

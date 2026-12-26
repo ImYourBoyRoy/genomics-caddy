@@ -15,6 +15,7 @@
   */
   import type { Snippet } from 'svelte';
   import '#lib/styles/components/report-chapters.css';
+  import { printBuild } from '../../utils/reportPrintBuild.svelte';
   import {
     chapterBodyId,
     chapterCountLabel,
@@ -37,7 +38,7 @@
   // so an opened chapter is in the page by the time it is painted.
   let built = $state(false);
   $effect.pre(() => {
-    if (open) built = true;
+    if (open || printBuild.requested) built = true;
   });
 
   let chapter = $derived(chapterDefinition(id));
@@ -46,9 +47,6 @@
   let titleId = $derived(`${domId}-title`);
   let purposeId = $derived(`${domId}-purpose`);
 </script>
-
-<!-- Print from the browser menu or Ctrl+P: every chapter must be in the page, built or not. -->
-<svelte:window onbeforeprint={() => (built = true)} />
 
 {#if chapter.collapsible}
   <section

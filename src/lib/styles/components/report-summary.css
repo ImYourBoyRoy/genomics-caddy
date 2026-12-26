@@ -488,3 +488,11 @@ nothing widens the column at 640px or 1865px. Meaning is never color only: every
   /* Buttons that open something on screen mean nothing on paper. */
   .summary-link-button { display: none; }
 }
+
+/* Inside an "At a glance" row: the row is the frame, so the card has none of its own. */
+.summary-concern.summary-concern-embedded {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}

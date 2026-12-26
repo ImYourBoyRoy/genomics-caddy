@@ -133,8 +133,8 @@ app after it starts.
    box; **Settings → General → Open at start** changes it. One profile opens by
    itself, and start-up never builds a report for a profile you did not pick.
 4. Read **Simple** mode first. Its first card, "The short version", ranks your top
-   results with a **Start here** pick; the **Jump to** bar then takes you to the
-   details, food and medicine notes, labs and every marker by area (see
+   results with a **Start here** pick; the bar above it switches to health and
+   medicines, food and movement, and every finding (see
    [Usage](docs/usage/README.md#how-the-report-is-laid-out)). Use **Clinical** or
    **Compare** for sources and technical detail.
 5. Fill **Context** / **Diary** yourself if you want food, gut, cycle, menopause,

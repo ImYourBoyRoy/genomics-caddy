@@ -43,6 +43,8 @@ export interface AgentUiLayoutMetrics {
   mainContentWidth: number | null;
   mainContentScrollWidth: number | null;
   sidebarWidth: number | null;
+  /** Navigation rail beside the report; 0 when it is a bottom bar (narrow windows). */
+  navRailWidth: number;
   mobileDataControlsTogglePresent: boolean;
   profileNameCount: number;
   profileNameMinWidth: number | null;
@@ -473,6 +475,7 @@ function collectLayoutMetrics(): AgentUiLayoutMetrics {
     mainContentWidth: mainContent?.getBoundingClientRect().width ?? null,
     mainContentScrollWidth: mainContent?.scrollWidth ?? null,
     sidebarWidth: sidebar?.getBoundingClientRect().width ?? null,
+    navRailWidth: railWidth(),
     mobileDataControlsTogglePresent: !!mobileSidebarToggle
       && mobileSidebarToggle.getBoundingClientRect().width > 0
       && mobileSidebarToggle.getBoundingClientRect().height > 0,
@@ -622,7 +625,8 @@ function collectRecommendationMetrics(): AgentUiRecommendationMetrics {
 }
 
 function collectSummaryMetrics(): AgentUiSummaryMetrics {
-  const root = document.querySelector<HTMLElement>('.report-summary');
+  // The ranked cards are on the Overview view and the food lists on another, so read the whole report.
+  const root = document.querySelector<HTMLElement>('.dashboard-v2');
   if (!root) {
     return {
       summaryPresent: false,
@@ -945,6 +949,11 @@ function collectSimpleCardContractMetrics(): AgentUiSimpleCardContractMetrics {
   };
 }
 
+function railWidth(): number {
+  const rect = document.querySelector('.nav-region')?.getBoundingClientRect();
+  return rect && rect.height > rect.width ? rect.width : 0;
+}
+
 function clickByVisibleText(text: string): { ok: boolean; detail: string } {
   const needle = normalizeUiLabel(text);
   if (!needle) return { ok: false, detail: 'empty text' };
@@ -1039,9 +1048,12 @@ async function clickSectionByName(sectionName: string): Promise<{ ok: boolean; d
   );
   let button = findToggle();
   if (!button) {
-    // A chapter nobody has opened is not built yet (ReportChapter), so open "All markers" first, as a reader would.
+    // A view or chapter nobody has opened is not built yet, so show "All findings" and open "All markers" first, as a reader would.
+    document.querySelector<HTMLButtonElement>('.view-bar-item[data-view="findings"]')?.click();
+    await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    button = findToggle();
     const chapterToggle = document.querySelector<HTMLButtonElement>('[data-report-chapter="markers"] .report-chapter-toggle');
-    if (chapterToggle && chapterToggle.getAttribute('aria-expanded') !== 'true') {
+    if (!button && chapterToggle && chapterToggle.getAttribute('aria-expanded') !== 'true') {
       chapterToggle.click();
       await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
       button = findToggle();

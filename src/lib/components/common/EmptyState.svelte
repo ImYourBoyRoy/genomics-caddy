@@ -1,171 +1,155 @@
 <!-- ./src/lib/components/common/EmptyState.svelte -->
 <script lang="ts">
+  import type { Snippet } from 'svelte';
   import type { AppPaths } from '../../types/genomics';
-  import { referenceInventory } from '../../stores/referenceInventory.svelte';
-  import { welcomeCatalogCard, type StorageSummary } from '../../utils/referenceProgressText';
+  import type { ReferenceActivity } from '../sidebar/referenceActivity';
+  import { storageLine, type StorageSummary } from '../../utils/referenceProgressText';
+  import ProgressTrack from '../sidebar/ProgressTrack.svelte';
+  import { databasesGuide, type DatabasesView, type GuideActionId } from '../databases/databasesGuide';
+  import { SETUP_STATE_LABEL, setupSteps, type SetupStepId } from './setupSteps';
   import '#lib/styles/components/empty-state.css';
 
   /*
-  Purpose: Welcome / onboarding screen when no genome profile is selected.
+  Purpose: The setup guide shown until the first DNA profile exists.
   Responsibilities:
-  - Brand intro + ordered setup: install the coordinate map, download catalogs, then import DNA.
-  - Step 2 reads the single reference inventory store, the same one the sidebar rows read, so "N of 9 databases ready", the
-    stage counts, the files working now, speed and time left move together with the sidebar. A catalog counts as
-    ready only when its own import is recorded (never because a shared table has rows).
-  - The Step 2 button is off while a run is active (with a one-line reason); a press that still arrives says a
-    download is already running and where its progress is.
-  - Optional path diagnostics for troubleshooting.
+  - Walk through three steps, one open at a time, each with one main button: coordinate map, databases, DNA file.
+  - Show database progress in place, and let people go on while it runs.
+  - Host the import form (a snippet from the page) so nobody has to hunt for it.
+  Inputs: coordinate-map state, the published databases view and activity, callbacks, and the import form.
   */
 
   interface Props {
     appPaths: AppPaths | null;
-    isChainDownloaded?: boolean;
-    runtimeAvailable?: boolean;
-    /** Free space and what the missing catalogs need; filled by the storage settings. Shown as a plain line. */
+    databases: DatabasesView | null;
+    activity: ReferenceActivity;
+    /** Free space and what the missing files need; null when it is not known. */
     storageSummary?: StorageSummary | null;
-    onImportGenome?: () => void;
-    onDownloadDatabases?: () => void;
-    onOpenSettings?: () => void;
-    onDownloadChain?: () => void;
-    onOpenHelp?: () => void;
-    /** Bring the sidebar's databases list into view (where the run's progress is). */
-    onShowProgress?: () => void;
+    isChainDownloaded?: boolean;
+    isDownloadingChain?: boolean;
+    runtimeAvailable?: boolean;
+    importForm: Snippet;
+    /** The person chose to go on without waiting for the databases. */
+    movedOn?: boolean;
+    onGuideAction: (id: GuideActionId) => void;
+    onOpenDatabases: () => void;
+    onDownloadChain: () => void;
+    onOpenHelp: () => void;
   }
 
   let {
     appPaths,
-    isChainDownloaded = false,
-    runtimeAvailable = true,
+    databases,
+    activity,
     storageSummary = null,
-    onImportGenome,
-    onDownloadDatabases,
-    onOpenSettings,
+    isChainDownloaded = false,
+    isDownloadingChain = false,
+    runtimeAvailable = true,
+    importForm,
+    movedOn = $bindable(false),
+    onGuideAction,
+    onOpenDatabases,
     onDownloadChain,
     onOpenHelp,
-    onShowProgress,
   }: Props = $props();
 
-  // `referenceInventory.now` ticks once a second only while something runs, which keeps countdowns moving.
-  let card = $derived(
-    welcomeCatalogCard(referenceInventory.state, { storage: storageSummary, now: referenceInventory.now, catalog: referenceInventory.catalog }),
-  );
-  let pressNote = $state('');
+  const guide = $derived(databasesGuide(databases, activity));
+  const storage = $derived(storageLine(storageSummary));
+  const states = $derived(setupSteps({
+    mapReady: isChainDownloaded,
+    databasesReady: guide.kind === 'ready' || guide.kind === 'update',
+    databasesRunning: activity.active,
+    movedOn,
+  }));
+  const trackVariant = $derived(activity.percent == null ? 'preparing' : activity.kind === 'indexing' ? 'indexing' : 'download');
 
-  function handleStep2() {
-    if (card.disabled) {
-      pressNote = card.pressNote;
-      onShowProgress?.();
-      return;
-    }
-    pressNote = '';
-    if (card.mode !== 'unknown' && card.catalog.counts.missing === 0) onOpenSettings?.();
-    else onDownloadDatabases?.();
-  }
-
-  $effect(() => {
-    if (!card.disabled) pressNote = '';
-  });
+  const STEPS: readonly { id: SetupStepId; title: string }[] = [
+    { id: 'map', title: 'Install the coordinate map' },
+    { id: 'databases', title: 'Get the research databases' },
+    { id: 'import', title: 'Add your DNA file' },
+  ];
 </script>
 
-<div class="welcome-screen">
-  <img src="/logo.png" alt="Genomics Caddy Logo" class="welcome-logo" />
-  <h1>Genomics Caddy</h1>
-  <p class="welcome-lead">
-    Set up the coordinate map and reference catalogs, then import your AncestryDNA or 23andMe export, or an exome or genome VCF. Standard reports run on this machine.
-  </p>
-
-  <div class="welcome-cta-grid">
-    {#if !isChainDownloaded}
-      <button type="button" class="welcome-cta primary" onclick={() => onDownloadChain?.()} disabled={!runtimeAvailable}>
-        <span class="welcome-cta-kicker">Step 1 · Required</span>
-        <strong>Install coordinate map</strong>
-        <span class="welcome-cta-hint">Required before DNA files can be checked or analyzed. This maps genome positions; it does not change DNA calls.</span>
-      </button>
-    {:else}
-      <div class="welcome-cta welcome-cta-static" role="status">
-        <span class="welcome-cta-kicker">Step 1 · Complete</span>
-        <strong>Coordinate map installed</strong>
-        <span class="welcome-cta-hint">The coordinate requirement is met. Reference catalogs add broader research results.</span>
-      </div>
-    {/if}
-
-    <button
-      type="button"
-      class="welcome-cta"
-      class:primary={isChainDownloaded && (card.mode === 'unknown' || card.mode === 'missing')}
-      onclick={handleStep2}
-      disabled={!runtimeAvailable}
-      aria-disabled={card.disabled ? 'true' : undefined}
-      aria-busy={card.disabled}
-      aria-describedby="welcome-step2-detail"
-    >
-      <span class="welcome-cta-kicker">Step 2</span>
-      <strong>{card.title}</strong>
-      <span class="welcome-cta-hint" id="welcome-step2-detail">
-        {card.headline}
-        {#if card.segments}<br />{card.segments}{/if}
-      </span>
-      {#if card.items.length > 0}
-        <ul class="welcome-cta-items" aria-label="Files working now">
-          {#each card.items as item (item.id)}
-            <li>
-              <span class="welcome-cta-item-name">{item.label}{#if item.percent != null} · {item.percent}%{/if}</span>
-              <span class="welcome-cta-item-line">{item.line}</span>
-            </li>
-          {/each}
-        </ul>
-      {/if}
-      {#if card.speedAndEta}
-        <span class="welcome-cta-hint">{card.speedAndEta}</span>
-      {/if}
-      {#if card.disabled}
-        <span class="welcome-cta-hint">{card.reason}</span>
-      {/if}
-      {#if card.storage}
-        <span class="welcome-cta-hint" class:welcome-cta-warning={card.storage.warning}>{card.storage.text}</span>
-      {/if}
-    </button>
-    {#if pressNote}
-      <p class="welcome-data-note" role="status">{pressNote}</p>
-    {/if}
-
-    <button type="button" class="welcome-cta" class:primary={isChainDownloaded && card.mode !== 'unknown' && card.catalog.counts.missing === 0} onclick={() => onImportGenome?.()} disabled={!runtimeAvailable || !isChainDownloaded} title={!isChainDownloaded ? 'Install the coordinate map before importing DNA.' : undefined}>
-      <span class="welcome-cta-kicker">Step 3</span>
-      <strong>Import DNA file</strong>
-      <span class="welcome-cta-hint">
-        {#if !isChainDownloaded}
-          Available after the required coordinate map is installed
-        {:else}
-          Choose a local array export (.txt, .csv, .tsv, .zip) or a sequencing .vcf / .vcf.gz
-        {/if}
-      </span>
-    </button>
-  </div>
-
-  <p class="welcome-data-note" role="note">
-    Reference catalogs download separately and can take time to install. The app shows each download and indexing status. Allele-frequency data is a separate optional gnomAD resource.
-  </p>
-
-  <div class="welcome-aside-row">
-    <p class="welcome-aside">Use Data controls for downloads, profiles, and progress while you work.</p>
-    <button type="button" class="welcome-help-link" onclick={() => onOpenHelp?.()}>
-      <span class="welcome-help-icon" aria-hidden="true">i</span>
-      <span>Help &amp; app info</span>
-      <span class="welcome-help-arrow" aria-hidden="true">→</span>
-    </button>
-  </div>
+<div class="setup-guide">
+  <header class="setup-head">
+    <h1 class="ds-title">Set up Genomics Caddy</h1>
+    <p>Three steps, one at a time. Your DNA stays on this computer.</p>
+  </header>
 
   {#if !runtimeAvailable}
-    <p class="welcome-runtime-note" role="note">
+    <p class="setup-note" role="note">
       This is a browser preview. Local DNA import, catalogs, and saved profiles are available in the desktop app.
     </p>
   {/if}
 
-  {#if appPaths}
-    <details class="app-paths-info">
-      <summary>Storage paths</summary>
-      <p><strong>Database</strong>: <code>{appPaths.db_path}</code></p>
-      <p><strong>Liftover chain</strong>: <code>{appPaths.chain_path}</code></p>
-    </details>
-  {/if}
+  <ol class="setup-steps">
+    {#each STEPS as step, index (step.id)}
+      {@const state = states[step.id]}
+      <li class="setup-step" data-step={step.id} data-state={state} aria-current={state === 'current' ? 'step' : undefined}>
+        <span class="setup-number" aria-hidden="true">{state === 'done' ? '✓' : index + 1}</span>
+        <div class="setup-body">
+          <div class="setup-title">
+            <h2>{step.title}</h2>
+            <span class="setup-state">{SETUP_STATE_LABEL[state]}</span>
+          </div>
+
+          {#if step.id === 'map' && state === 'current'}
+            <p>This small file lines up the positions in your DNA file with the research databases. It is required, and it does not change your DNA calls.</p>
+            <div class="setup-actions">
+              <button type="button" class="btn btn-primary" disabled={!runtimeAvailable || isDownloadingChain} onclick={() => onDownloadChain()}>
+                {isDownloadingChain ? 'Installing…' : 'Install coordinate map'}
+              </button>
+            </div>
+          {:else if step.id === 'databases' && (state === 'current' || state === 'running')}
+            {#if activity.active}
+              <p class="setup-progress"><strong>{activity.headline}</strong> {activity.detail}</p>
+              <ProgressTrack percent={activity.percent ?? -1} variant={trackVariant} label="Reference data progress" />
+            {:else}
+              <p>
+                Public research files such as ClinVar and the GWAS Catalog. Your report finds more with them.
+                {#if databases}<strong>{databases.catalog.headline}.</strong>{/if}
+              </p>
+            {/if}
+            <p>{guide.body}</p>
+            {#if storage && !activity.active}<p class:setup-lock={storage.warning}>{storage.text}</p>{/if}
+            {#if guide.action && !guide.action.enabled && guide.action.disabledReason}
+              <p class="setup-lock">{guide.action.disabledReason}</p>
+            {/if}
+            {#if state === 'current'}
+              <div class="setup-actions">
+                {#if guide.action}
+                  {@const action = guide.action}
+                  <button type="button" class="btn btn-primary" disabled={!action.enabled} onclick={() => onGuideAction(action.id)}>{action.label}</button>
+                {/if}
+                <button
+                  type="button"
+                  class="btn"
+                  class:btn-primary={activity.active}
+                  class:btn-secondary={!activity.active}
+                  disabled={!runtimeAvailable}
+                  onclick={() => (movedOn = true)}
+                >{activity.active ? 'Add my DNA while this runs' : 'Skip for now'}</button>
+                <button type="button" class="setup-link" onclick={() => onOpenDatabases()}>{guide.kind === 'fix' ? 'See what went wrong' : 'See what each one is'}</button>
+              </div>
+            {/if}
+          {:else if step.id === 'databases' && state === 'skipped'}
+            <p>Your report will have fewer matches until you get them. <button type="button" class="setup-link" onclick={() => (movedOn = false)}>Go back to this step</button></p>
+          {:else if step.id === 'import' && state === 'current'}
+            <p>Choose the file you downloaded from AncestryDNA or 23andMe, or an exome or genome VCF. The file is checked before anything is saved.</p>
+            {@render importForm()}
+          {/if}
+        </div>
+      </li>
+    {/each}
+  </ol>
+
+  <footer class="setup-foot">
+    <button type="button" class="setup-link" onclick={() => onOpenHelp()}>Help &amp; app info</button>
+    {#if appPaths}
+      <details class="app-paths-info">
+        <summary>Storage paths</summary>
+        <p><strong>Database</strong>: <code>{appPaths.db_path}</code></p>
+        <p><strong>Liftover chain</strong>: <code>{appPaths.chain_path}</code></p>
+      </details>
+    {/if}
+  </footer>
 </div>

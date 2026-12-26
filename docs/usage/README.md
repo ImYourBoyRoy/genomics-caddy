@@ -195,28 +195,27 @@ when available. Unmapped positions stay explicit.
 
 ### How the Report is laid out
 
-The **Report** tab (Simple mode) is one page in short chapters, so you can stop
-reading after the first card or go as deep as you like.
+The **Report** tab (Simple mode) is four short views, so you can stop reading after
+the first card or go as deep as you like: **Overview**, **Health & medicines**,
+**Food & movement** and **All findings**. The bar at the top switches between them.
 
 - **The short version** is the first card. It says how many results are worth
   knowing about and lists the top few under **At a glance**, ranked, each with a
   plain headline, one line of detail and an evidence tag. **Start here** points to
   the one to read first. Press anywhere on a row (or its **Details** button) to open
-  the full write-up for that result. **How to read this** at the bottom of the card
-  explains the labels. **Save personal report** and **Share or export** sit at the
-  top of the card; a clinician handoff and AI files include raw genotype calls, so
+  the full write-up in place. **How to read this**, under the cards, explains the
+  labels. **Save personal report** and **Share or export** sit in the bar at the top
+  of every view; a clinician handoff and AI files include raw genotype calls, so
   share them on purpose.
 - Under the card, quick cards list foods that supply the nutrients you may be low
   on, foods to lean on, foods to go easy on, and what to check before taking a
   medicine. The food cards are general nutrition, not treatment, and the medicine
   card never tells you to start, stop or change a dose: ask your doctor or
   pharmacist.
-- The **Jump to** bar stays at the top while you scroll. It has one link per
-  chapter: *Details for each result*, *Review first*, *Health and medicines*, *Food
-  and supplements*, *Movement and recovery*, *Labs and checkups*, *Databases and
-  discoveries*, *All markers by area* and *Reference*. Chapters open and close; use
-  **Expand all** or **Collapse all** to change every chapter at once. Your choice is
-  remembered per profile.
+- **Health & medicines** holds *Review first*, medicine notes, health topics and
+  allergies, and labs. **Food & movement** holds nutrients, foods, supplements and
+  training. **All findings** holds every marker by area, the public databases and the
+  sources. Longer parts open and close, and your choice is remembered per profile.
 - Profiles are shown by name in the sidebar and the header ("Pat", not
   "Pat_AncestryDNA.txt"). The name you imported is still what is stored, and it
   appears in tooltips, exports and the **Open at start** list.

@@ -6,12 +6,10 @@
   possibilities and not diagnoses, a "Start here"
   callout with the first concern's next step, and an "At a glance" list of the ranked concerns that is readable in
   five seconds (rank, plain title, one short line, an evidence label that explains itself, a Details button to the full card).
-  The card is one column: a top row (the eyebrow, and the report actions, Save personal report and Share or export, on its right),
-  the headline beside the "Start here" callout on a wide card, the full-width list, and "How to read this" (what a result is,
-  what evidence means, that it is not a diagnosis) as a quiet three-part strip along the bottom. On a narrow card the parts stack.
-  The layout follows the card's width (report-hero-layout.css).
-  Inputs: summary (ReportSummary), actions (Snippet, the report export actions), onJumpToTarget(domId) to open the full card,
-  onOpenFullReport(chapterId).
+  The headline sits beside the "Start here" callout on a wide card, with the full-width list under them; on a narrow card they
+  stack. The layout follows the card's width (report-hero-layout.css). A row opens its full card in place, so the reader never
+  loses their spot; the cards are always in the page, and paper shows them all.
+  Inputs: summary (ReportSummary), onJumpToMarker(linkIds) for "View DNA basis", onOpenFullReport(chapterId).
   Outputs: One labelled card. With no ranked concerns it says so kindly and offers the full report.
   Notes: Presentation only. Plain props, no store access, no genotype values. Every sentence comes from the ranked
   summary (reportSummary.ts); the text here is built by reportHome.ts. Evidence and "confirm first" are always text. When
@@ -20,7 +18,6 @@
   The accent colour marks the "Start here" callout and the first rank only. Styling lives in styles/components/report-home.css,
   report-hero-layout.css and report-evidence.css.
   */
-  import type { Snippet } from 'svelte';
   import '#lib/styles/components/report-summary.css';
   import '#lib/styles/components/report-home.css';
   import '#lib/styles/components/report-hero-layout.css';
@@ -28,31 +25,30 @@
   import type { ReportSummary } from '../../utils/reportSummary.types';
   import ConfidencePill from './ConfidencePill.svelte';
   import EvidenceLegend from './EvidenceLegend.svelte';
+  import SummaryConcernCard from './SummaryConcernCard.svelte';
   import {
-    concernCardId,
     firstSentence,
     heroHeadline,
     heroLead,
-    HOW_TO_READ,
     sharedConfidence,
     sharedEvidenceLine,
     startHere,
   } from './reportHome';
-  import { KIND_LABELS, pluralize } from './summaryLabels';
+  import { KIND_LABELS, pluralize, REVIEW_ALL_NOTE } from './summaryLabels';
 
   interface Props {
     summary: ReportSummary;
-    /** The report actions (Save personal report, Share or export). They sit in the side column on a wide card. */
-    actions?: Snippet;
-    /** Open the "Details for each result" chapter and scroll to this element id. */
-    onJumpToTarget?: (domId: string) => void;
+    /** Reveal the marker rows behind a result, by report link ids. */
+    onJumpToMarker?: (linkIds: string[]) => void;
     /** Open a report chapter by id ('review' lists every result). */
     onOpenFullReport?: (chapterId: string) => void;
   }
 
-  let { summary, actions, onJumpToTarget, onOpenFullReport }: Props = $props();
+  let { summary, onJumpToMarker, onOpenFullReport }: Props = $props();
 
   const uid = $props.id();
+
+  let openRows = $state<Record<string, boolean>>({});
 
   let concerns = $derived(summary.concerns);
   let count = $derived(concerns.length);
@@ -63,23 +59,14 @@
   let headlineId = $derived(`${uid}-headline`);
   let glanceId = $derived(`${uid}-glance`);
   let startId = $derived(`${uid}-start`);
-  let howtoId = $derived(`${uid}-howto`);
 </script>
 
 <section class="ds-card ds-card--hero report-hero-card" aria-labelledby={headlineId} data-state={count > 0 ? 'ranked' : 'empty'}>
   <div class="report-hero-layout">
-    <div class="report-hero-top">
-      <p class="ds-eyebrow">The short version</p>
-      {#if actions}
-        <div class="report-hero-actions no-print">
-          {@render actions()}
-        </div>
-      {/if}
-    </div>
-
     <div class="report-hero-main">
       <div class="report-hero-intro">
         <div class="report-hero-words">
+          <p class="ds-eyebrow">The short version</p>
           <h3 id={headlineId} class="ds-display report-hero-headline">{heroHeadline(count, moreCount)}</h3>
           <p class="ds-lead report-hero-lead">{heroLead(count)}</p>
         </div>
@@ -105,36 +92,44 @@
           {#if sharedLine && sharedLevel}
             <EvidenceLegend level={sharedLevel} line={sharedLine} />
           {/if}
+          <p class="report-glance-note" role="note">{REVIEW_ALL_NOTE}</p>
           <ol class="report-glance-list" aria-labelledby={glanceId}>
             {#each concerns as concern (concern.concern_id)}
-              <li class="report-glance-row" data-kind={concern.kind}>
-                <span class="report-glance-rank"><span class="summary-sr-only">Priority </span>{concern.rank}</span>
-                <div class="report-glance-main">
-                  <p class="report-glance-name">{concern.headline}</p>
-                  <p class="report-glance-line">{firstSentence(concern.why)}</p>
-                  {#if concern.kind === 'confirm-first' || !sharedLevel}
-                    <p class="report-glance-tags">
-                      {#if concern.kind === 'confirm-first'}
-                        <span class="summary-chip summary-kind-chip" data-kind={concern.kind}>{KIND_LABELS[concern.kind]}</span>
-                      {/if}
-                      {#if !sharedLevel}
-                        <ConfidencePill confidence={concern.confidence} />
-                      {/if}
-                    </p>
-                  {/if}
-                </div>
-                {#if onJumpToTarget}
+              {@const open = openRows[concern.concern_id] ?? false}
+              {@const detailId = `${uid}-detail-${concern.rank}`}
+              <li class="report-glance-row" data-kind={concern.kind} data-open={open}>
+                <div class="report-glance-head">
+                  <span class="report-glance-rank"><span class="summary-sr-only">Priority </span>{concern.rank}</span>
+                  <div class="report-glance-main">
+                    <p class="report-glance-name">{concern.headline}</p>
+                    <p class="report-glance-line">{firstSentence(concern.why)}</p>
+                    {#if concern.kind === 'confirm-first' || !sharedLevel}
+                      <p class="report-glance-tags">
+                        {#if concern.kind === 'confirm-first'}
+                          <span class="summary-chip summary-kind-chip" data-kind={concern.kind}>{KIND_LABELS[concern.kind]}</span>
+                        {/if}
+                        {#if !sharedLevel}
+                          <ConfidencePill confidence={concern.confidence} />
+                        {/if}
+                      </p>
+                    {/if}
+                  </div>
                   <div class="report-glance-side">
                     <button
                       type="button"
                       class="report-button"
-                      aria-label="Details for {concern.headline}"
-                      onclick={() => onJumpToTarget?.(concernCardId(concern))}
+                      aria-label="{open ? 'Close details' : 'Details'} for {concern.headline}"
+                      aria-expanded={open}
+                      aria-controls={detailId}
+                      onclick={() => (openRows = { ...openRows, [concern.concern_id]: !open })}
                     >
-                      Details
+                      {open ? 'Close' : 'Details'}
                     </button>
                   </div>
-                {/if}
+                </div>
+                <div class="report-glance-detail" id={detailId} hidden={!open}>
+                  <SummaryConcernCard {concern} {onJumpToMarker} embedded headingLevel={5} />
+                </div>
               </li>
             {/each}
           </ol>
@@ -151,14 +146,5 @@
         </div>
       {/if}
     </div>
-
-    <section class="report-howto" aria-labelledby={howtoId}>
-      <h4 id={howtoId} class="report-howto-title">How to read this</h4>
-      <ul class="report-howto-list">
-        {#each HOW_TO_READ as line (line.term)}
-          <li class="report-howto-item"><span class="report-howto-term">{line.term}</span> {line.text}</li>
-        {/each}
-      </ul>
-    </section>
   </div>
 </section>

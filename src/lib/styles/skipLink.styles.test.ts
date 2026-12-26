@@ -32,7 +32,7 @@ describe('skip link', () => {
 
   it('sits in the main area, never over the sidebar title or profile list', () => {
     const block = css.slice(css.indexOf('.skip-link {'), css.indexOf('.skip-link:focus-visible'));
-    expect(block).toContain('left: calc(var(--sidebar-width) + var(--ds-s-4))');
+    expect(block).toContain('left: calc(var(--nav-rail-width) + var(--sidebar-width) + var(--ds-s-4))');
     expect(block).not.toMatch(/left: var\(--ds-s-2\)/);
     // With the sidebar off-screen (900px or less) it moves to the window edge.
     expect(css).toMatch(/@media \(max-width: 900px\) \{\s*\.skip-link \{\s*left: var\(--ds-s-4\);/);

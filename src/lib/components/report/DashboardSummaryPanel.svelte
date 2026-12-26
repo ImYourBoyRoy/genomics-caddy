@@ -24,7 +24,9 @@ import GeneScreenPanel from './GeneScreenPanel.svelte';
   import type { ReportSummary } from '../../utils/reportSummary.types';
   import { buildNutrientInsights, markersOfReport } from '../../utils/nutrientInsights';
   import RecommendationThemeGroupList from './RecommendationThemeGroupList.svelte';
-  import ReportChapterNav from './ReportChapterNav.svelte';
+  import ReportViewPane from './ReportViewPane.svelte';
+  import ViewBar from '../common/ViewBar.svelte';
+  import { REPORT_VIEWS, viewForTarget, type ReportViewId } from '../../utils/reportViews';
   import { buildConvergence } from '../../utils/linkedConditions';
   import { buildReportReferenceRegistry } from '../../utils/reportReferences';
   import { groupGenomeWideConditionAssociations } from '../../utils/genomewideConditionDiscovery';
@@ -47,19 +49,26 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     /** Open/closed state of every report chapter. Owned and persisted per profile by ReportView. */
     chapterOpen: ReportChapterOpenState;
     onChapterToggle: (id: ReportChapterId, open: boolean) => void;
-    /** Chapter chip pressed: open that chapter and scroll to it. */
+    /** Show the view that holds a chapter, open the chapter and scroll to it. */
     onSelectChapter: (id: ReportChapterId) => void;
-    onSetAllChapters: (open: boolean) => void;
+    /** The view on screen (owned by ReportView). */
+    view: ReportViewId;
+    /** A tab of the view bar was pressed. */
+    onSelectView: (view: ReportViewId) => void;
+    /** Show a view without moving the page, because a jump scrolls to its own target next. */
+    onShowView: (view: ReportViewId) => void;
     /** Markers shown in the "All markers" chapter (after the report filters). */
     markerCount?: number;
     /** Content of the "All markers by area" chapter (reading controls and the marker cards), from ReportView. */
     markersChapter?: Snippet;
     /** Content of the "Reference" chapter (data notices and the reference index), from ReportView. */
     referenceChapter?: Snippet;
-    /** The slim "N markers checked" line (ReportContextLine), placed between the first screen and the "Jump to" row. */
+    /** The slim "N markers checked" line (ReportContextLine), the last line of the first screen. */
     contextLine?: Snippet;
-    /** The report actions (Save personal report, Share or export), shown in the side column of the hero card. From ReportView. */
-    heroActions?: Snippet;
+    /** The report actions (Save personal report, Share or export), at the right of the view bar. From ReportView. */
+    actions?: Snippet;
+    /** Optional research surfaces after the report's own findings, from ReportView. */
+    researchSurfaces?: Snippet;
     /** The population group the person chose for this profile (Context tab), or null. Changes the summary's "how common" wording. */
     ancestry?: AncestryGroup | null;
   }
@@ -75,12 +84,15 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     chapterOpen,
     onChapterToggle,
     onSelectChapter,
-    onSetAllChapters,
+    view,
+    onSelectView,
+    onShowView,
     markerCount,
     markersChapter,
     referenceChapter,
     contextLine,
-    heroActions,
+    actions,
+    researchSurfaces,
     ancestry = null,
   }: Props = $props();
 
@@ -98,12 +110,11 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   /**
-   * A link on the first screen (a "Details" link, a food card, the medicine card): open "Details for each result" if it is
-   * folded, wait for it to lay out, then scroll to the card or block with that id. The scroll margin on chapter
-   * anchors keeps it clear of the sticky bars.
+   * A link on the first screen (a food card, a nutrient, the medicine card): show the view that holds the target, wait for it
+   * to lay out, then scroll to it. The scroll margin keeps it clear of the sticky bar.
    */
   async function jumpToSummaryTarget(domId: string): Promise<void> {
-    if (!chapterOpen.summary) onChapterToggle('summary', true);
+    onShowView(viewForTarget(domId));
     await tick();
     const target = document.getElementById(domId);
     if (!target) return;
@@ -359,7 +370,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   let chapterList = $derived(
     buildChapterList(
       {
-        summary: rankedSummary.concerns.length,
         review: plan.topFindings.length,
         health:
           otherConditionEvidence.length
@@ -386,16 +396,27 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     ),
   );
 
+  let hasFoodSummary = $derived(
+    rankedSummary.eat.length > 0 || rankedSummary.limit.length > 0 || nutrientInsights.items.length > 0 || rankedSummary.lenses.length > 0,
+  );
+  let views = $derived(
+    REPORT_VIEWS.filter((entry) => entry.id !== 'daily' || hasFoodSummary || hasNutritionGuidance || hasTrainingGuidance)
+      .map((entry) => ({ id: entry.id, label: entry.label, count: entry.id === 'findings' ? markerCount : undefined })),
+  );
+
   function countFor(id: ReportChapterId): number | null {
     return chapterList.find((chapter) => chapter.id === id)?.count ?? null;
   }
 </script>
 
 <div class="dashboard-v2">
-  <!-- First screen: the short version (hero with "Start here" and "At a glance"), three quick cards, the story folded away,
-       then one slim context line. Everything is built from the same ranked summary as the cards below. -->
+  <span id="report-views" class="report-views-top"></span>
+  <ViewBar label="Report views" {views} active={view} onSelect={onSelectView} tools={actions} />
+
+  <!-- The first screen. Everything is built from the one ranked summary; its links show the view that holds their target. -->
+  <ReportViewPane view="overview" active={view === 'overview'}>
   <div class="report-home">
-    <ReportHero summary={rankedSummary} actions={heroActions} onJumpToTarget={jumpToSummaryTarget} onOpenFullReport={openFullReport} />
+    <ReportHero summary={rankedSummary} onJumpToMarker={jumpToThemeMarkers} onOpenFullReport={openFullReport} />
     <NutrientAttentionCard nutrients={nutrientInsights} onJumpToTarget={jumpToSummaryTarget} />
     <ReportQuickCards
       summary={rankedSummary}
@@ -405,24 +426,11 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     />
     <ReportNarrative paragraphs={rankedSummary.narrative} />
     {@render contextLine?.()}
+    <p class="ds-small report-home-disclaimer" role="note">{rankedSummary.disclaimer}</p>
   </div>
+  </ReportViewPane>
 
-  <!-- Reading order: the first screen, "Jump to", Details for each result, Review first, then health, food, movement, labs, databases, all markers, reference (see utils/reportChapters.ts). -->
-  <ReportChapterNav chapters={chapterList} {chapterOpen} onSelect={onSelectChapter} onSetAll={onSetAllChapters} />
-
-  <ReportChapter id="summary" open={chapterOpen.summary} count={countFor('summary')} onToggle={(open) => onChapterToggle('summary', open)}>
-    <!-- The first screen already tells the story, so this chapter is the full cards, medicine notes, food lists and lenses. -->
-    <ReportSummarySection
-      summary={rankedSummary}
-      nutrients={nutrientInsights}
-      showTitle={false}
-      detailsOnly={true}
-      headingLevel={2}
-      onJumpToMarker={jumpToThemeMarkers}
-      onOpenFullReport={openFullReport}
-    />
-  </ReportChapter>
-
+  <ReportViewPane view="health" active={view === 'health'}>
   <ReportChapter id="review" open={chapterOpen.review} count={countFor('review')} onToggle={(open) => onChapterToggle('review', open)}>
     <ReviewFirstList {report} {plan} {onJumpToMarker} {onOpenPlan} />
 
@@ -438,6 +446,10 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   {/if}
 
   </ReportChapter>
+
+  {#if (rankedSummary.medicine_notes ?? []).length > 0}
+    <ReportSummarySection summary={rankedSummary} part="medicine" showTitle={false} headingLevel={2} onJumpToMarker={jumpToThemeMarkers} />
+  {/if}
 
   {#if hasHealthChapter}
   <ReportChapter id="health" open={chapterOpen.health} count={countFor('health')} onToggle={(open) => onChapterToggle('health', open)}>
@@ -706,6 +718,138 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   </ReportChapter>
   {/if}
 
+  {#if hasClinicalGuidance}
+  <ReportChapter id="labs" open={chapterOpen.labs} count={countFor('labs')} onToggle={(open) => onChapterToggle('labs', open)}>
+
+  <div class="guidance-flow">
+    {#if hasClinicalGuidance}
+    <section id="clinical-guidance-group" class="guidance-group" aria-label="Labs and checkups">
+
+    <div class="grid-layout clinical-guidance-grid">
+    {#if hasMedicationGuidance}
+      <div class="summary-card card" class:collapsed={collapsed.medication}>
+        <h3 class="card-header-heading">
+          <button type="button" class="card-header" onclick={() => toggle('medication')} aria-expanded={!collapsed.medication} aria-controls="medication-body">
+            <span class="card-header-title">Medication pathways</span>
+            <span class="chevron">{collapsed.medication ? '▶' : '▼'}</span>
+          </button>
+        </h3>
+        {#if collapsed.medication}
+          <div id="medication-body" hidden aria-hidden="true"></div>
+        {:else}
+          <div class="card-body" id="medication-body">
+            <p class="section-hint">DNA-linked medication and treatment topics found in this report.</p>
+            {#if plan.medicationPathways.length > 0}
+              <div class="medication-pathways">
+                {#each plan.medicationPathways as pathway (pathway.id)}
+                  <article class="medication-pathway" data-warning-kind="clinical_review">
+                    <div class="medication-pathway-heading">
+                      <strong>{pathway.label}</strong>
+                      <span class="medication-pathway-genes">{pathway.genes.join(' · ')}</span>
+                    </div>
+                    <p>{pathway.detail}</p>
+                    <div class="medication-pathway-footer">
+                      <span>{pathway.matchedMarkerCount} matched DNA {pathway.matchedMarkerCount === 1 ? 'finding' : 'findings'}</span>
+                      {#if onJumpToMarker && pathway.matchedMarkerLinkIds.length > 0}
+                        <button class="btn btn-xs btn-link" type="button" onclick={() => onJumpToMarker?.(pathway.matchedMarkerLinkIds[0])}>
+                          View matching DNA →
+                        </button>
+                      {/if}
+                    </div>
+                  </article>
+                {/each}
+              </div>
+            {:else}
+              <p class="medication-empty">PGx pathway coverage is available for review in the detailed findings.</p>
+            {/if}
+          </div>
+        {/if}
+      </div>
+    {/if}
+
+    <!-- Labs: full-width, grouped & compact (open by default) -->
+    {#if plan.labTests.length > 0}
+      <div id="lab-followups-card" class="summary-card card card-lab-followups" class:collapsed={collapsed.labTests}>
+        <h3 class="card-header-heading">
+          <button type="button" class="card-header" onclick={() => toggle('labTests')} aria-expanded={!collapsed.labTests} aria-controls="lab-followups-body">
+            <span class="card-header-title">Lab &amp; screening follow-ups ({plan.labTests.length})</span>
+            <span class="chevron">{collapsed.labTests ? '▶' : '▼'}</span>
+          </button>
+        </h3>
+        {#if collapsed.labTests}
+          <div id="lab-followups-body" hidden aria-hidden="true"></div>
+        {:else}
+          <div class="card-body lab-body" id="lab-followups-body">
+            <p class="section-hint">Grouped by priority</p>
+            <div class="lab-tier-stack">
+              {#each plan.labGroups as group, groupIndex (group.label)}
+                <details class="lab-tier-block" open={groupIndex === 0}>
+                  <summary class="lab-tier-toggle">
+                    <span class="lab-tier-header">
+                      <span class="lab-tier-title">{group.label}</span>
+                      <span class="lab-tier-count" aria-label={`${group.tests.length} follow-ups`}>{group.tests.length}</span>
+                    </span>
+                    <span class="lab-tier-hint">{group.hint}</span>
+                  </summary>
+                  <div class="lab-tier-content">
+                    {#each labsByCategory(group.tests) as { category, tests } (category)}
+                      <div class="lab-category">
+                        <div class="lab-category-label">{category}</div>
+                        <div class="lab-chip-grid">
+                          {#each tests as lt (labKey(lt))}
+                            <div class="lab-chip" class:lab-chip-requires-counselor={lt.requires_counselor}>
+                              <button
+                                type="button"
+                                class="lab-chip-main"
+                                onclick={() => toggleLabReason(lt)}
+                                aria-expanded={expandedLabReasons[labKey(lt)] ? 'true' : 'false'}
+                              >
+                                <span class="lab-chip-name">{lt.name}</span>
+                                <span class="lab-chip-badge {getTierBadgeClass(lt.tier)}">{getTierChipLabel(lt.tier)}</span>
+                              </button>
+                              {#if lt.requires_counselor && lt.tier !== 'counselor'}
+                                <span class="lab-chip-counselor-note">Genetic counselor advised</span>
+                              {/if}
+                              {#if expandedLabReasons[labKey(lt)]}
+                                <p class="lab-chip-purpose">{lt.purpose}</p>
+                                <p class="lab-chip-reason">{lt.reason}</p>
+                              {/if}
+                            </div>
+                          {/each}
+                        </div>
+                      </div>
+                    {/each}
+                  </div>
+                </details>
+              {/each}
+            </div>
+            <details class="lab-request-details">
+              <summary>Clinician request list</summary>
+              <div class="lab-request-content">
+                <p>Copy these DNA-linked follow-ups by clinical question.</p>
+                <pre>{labRequestListText}</pre>
+                <button class="btn btn-xs btn-secondary" type="button" onclick={copyLabRequestList}>
+                  {labRequestCopied ? 'Copied' : 'Copy request list'}
+                </button>
+              </div>
+            </details>
+          </div>
+        {/if}
+      </div>
+    {/if}
+  </div>
+    </section>
+    {/if}
+  </div>
+  </ReportChapter>
+  {/if}
+  </ReportViewPane>
+
+  <ReportViewPane view="daily" active={view === 'daily'}>
+  {#if hasFoodSummary}
+    <ReportSummarySection summary={rankedSummary} nutrients={nutrientInsights} part="food" showTitle={false} headingLevel={2} onJumpToMarker={jumpToThemeMarkers} />
+  {/if}
+
   {#if hasNutritionGuidance}
   <ReportChapter id="food" open={chapterOpen.food} count={countFor('food')} onToggle={(open) => onChapterToggle('food', open)}>
   <div class="guidance-flow">
@@ -954,132 +1098,37 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   </div>
   </ReportChapter>
   {/if}
+  </ReportViewPane>
 
-  {#if hasClinicalGuidance}
-  <ReportChapter id="labs" open={chapterOpen.labs} count={countFor('labs')} onToggle={(open) => onChapterToggle('labs', open)}>
-
-  <div class="guidance-flow">
-    {#if hasClinicalGuidance}
-    <section id="clinical-guidance-group" class="guidance-group" aria-label="Labs and checkups">
-
-    <div class="grid-layout clinical-guidance-grid">
-    {#if hasMedicationGuidance}
-      <div class="summary-card card" class:collapsed={collapsed.medication}>
-        <h3 class="card-header-heading">
-          <button type="button" class="card-header" onclick={() => toggle('medication')} aria-expanded={!collapsed.medication} aria-controls="medication-body">
-            <span class="card-header-title">Medication pathways</span>
-            <span class="chevron">{collapsed.medication ? '▶' : '▼'}</span>
-          </button>
-        </h3>
-        {#if collapsed.medication}
-          <div id="medication-body" hidden aria-hidden="true"></div>
-        {:else}
-          <div class="card-body" id="medication-body">
-            <p class="section-hint">DNA-linked medication and treatment topics found in this report.</p>
-            {#if plan.medicationPathways.length > 0}
-              <div class="medication-pathways">
-                {#each plan.medicationPathways as pathway (pathway.id)}
-                  <article class="medication-pathway" data-warning-kind="clinical_review">
-                    <div class="medication-pathway-heading">
-                      <strong>{pathway.label}</strong>
-                      <span class="medication-pathway-genes">{pathway.genes.join(' · ')}</span>
-                    </div>
-                    <p>{pathway.detail}</p>
-                    <div class="medication-pathway-footer">
-                      <span>{pathway.matchedMarkerCount} matched DNA {pathway.matchedMarkerCount === 1 ? 'finding' : 'findings'}</span>
-                      {#if onJumpToMarker && pathway.matchedMarkerLinkIds.length > 0}
-                        <button class="btn btn-xs btn-link" type="button" onclick={() => onJumpToMarker?.(pathway.matchedMarkerLinkIds[0])}>
-                          View matching DNA →
-                        </button>
-                      {/if}
-                    </div>
-                  </article>
-                {/each}
-              </div>
-            {:else}
-              <p class="medication-empty">PGx pathway coverage is available for review in the detailed findings.</p>
-            {/if}
-          </div>
-        {/if}
-      </div>
-    {/if}
-
-    <!-- Labs: full-width, grouped & compact (open by default) -->
-    {#if plan.labTests.length > 0}
-      <div id="lab-followups-card" class="summary-card card card-lab-followups" class:collapsed={collapsed.labTests}>
-        <h3 class="card-header-heading">
-          <button type="button" class="card-header" onclick={() => toggle('labTests')} aria-expanded={!collapsed.labTests} aria-controls="lab-followups-body">
-            <span class="card-header-title">Lab &amp; screening follow-ups ({plan.labTests.length})</span>
-            <span class="chevron">{collapsed.labTests ? '▶' : '▼'}</span>
-          </button>
-        </h3>
-        {#if collapsed.labTests}
-          <div id="lab-followups-body" hidden aria-hidden="true"></div>
-        {:else}
-          <div class="card-body lab-body" id="lab-followups-body">
-            <p class="section-hint">Grouped by priority</p>
-            <div class="lab-tier-stack">
-              {#each plan.labGroups as group, groupIndex (group.label)}
-                <details class="lab-tier-block" open={groupIndex === 0}>
-                  <summary class="lab-tier-toggle">
-                    <span class="lab-tier-header">
-                      <span class="lab-tier-title">{group.label}</span>
-                      <span class="lab-tier-count" aria-label={`${group.tests.length} follow-ups`}>{group.tests.length}</span>
-                    </span>
-                    <span class="lab-tier-hint">{group.hint}</span>
-                  </summary>
-                  <div class="lab-tier-content">
-                    {#each labsByCategory(group.tests) as { category, tests } (category)}
-                      <div class="lab-category">
-                        <div class="lab-category-label">{category}</div>
-                        <div class="lab-chip-grid">
-                          {#each tests as lt (labKey(lt))}
-                            <div class="lab-chip" class:lab-chip-requires-counselor={lt.requires_counselor}>
-                              <button
-                                type="button"
-                                class="lab-chip-main"
-                                onclick={() => toggleLabReason(lt)}
-                                aria-expanded={expandedLabReasons[labKey(lt)] ? 'true' : 'false'}
-                              >
-                                <span class="lab-chip-name">{lt.name}</span>
-                                <span class="lab-chip-badge {getTierBadgeClass(lt.tier)}">{getTierChipLabel(lt.tier)}</span>
-                              </button>
-                              {#if lt.requires_counselor && lt.tier !== 'counselor'}
-                                <span class="lab-chip-counselor-note">Genetic counselor advised</span>
-                              {/if}
-                              {#if expandedLabReasons[labKey(lt)]}
-                                <p class="lab-chip-purpose">{lt.purpose}</p>
-                                <p class="lab-chip-reason">{lt.reason}</p>
-                              {/if}
-                            </div>
-                          {/each}
-                        </div>
-                      </div>
-                    {/each}
-                  </div>
-                </details>
-              {/each}
-            </div>
-            <details class="lab-request-details">
-              <summary>Clinician request list</summary>
-              <div class="lab-request-content">
-                <p>Copy these DNA-linked follow-ups by clinical question.</p>
-                <pre>{labRequestListText}</pre>
-                <button class="btn btn-xs btn-secondary" type="button" onclick={copyLabRequestList}>
-                  {labRequestCopied ? 'Copied' : 'Copy request list'}
-                </button>
-              </div>
-            </details>
-          </div>
-        {/if}
-      </div>
-    {/if}
-  </div>
-    </section>
-    {/if}
-  </div>
-  </ReportChapter>
+  <ReportViewPane view="findings" active={view === 'findings'}>
+  <ReportChapter id="markers" open={chapterOpen.markers} count={countFor('markers')} onToggle={(open) => onChapterToggle('markers', open)}>
+  {#if healthAreaSections.length > 0}
+    <details class="health-area-index summary-card card">
+      <summary class="health-area-index-heading">
+        <span class="health-area-index-heading-copy">
+          <span class="section-kicker">Deep dive</span>
+          <span class="health-area-index-title" id="health-area-index-title">Explore all health areas</span>
+          <span class="health-area-index-hint">Jump to a health area for complete findings, evidence, and technical details.</span>
+        </span>
+        <span class="health-area-index-count">{healthAreaSections.length} areas</span>
+      </summary>
+      <nav aria-labelledby="health-area-index-title">
+        <ul class="health-area-index-list">
+          {#each healthAreaSections as section (section.name)}
+            <li>
+              <a href={'#' + sectionAnchorId(section.name)} onclick={() => onJumpToSection?.(section.name)}>
+                <span>{section.name}</span>
+                <span class="health-area-index-markers">{section.markers.length} markers</span>
+              </a>
+            </li>
+          {/each}
+        </ul>
+      </nav>
+    </details>
   {/if}
+
+    {@render markersChapter?.()}
+  </ReportChapter>
 
   {#if hasDatabasesChapter}
   <ReportChapter id="databases" open={chapterOpen.databases} count={countFor('databases')} onToggle={(open) => onChapterToggle('databases', open)}>
@@ -1154,40 +1203,14 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   </ReportChapter>
   {/if}
 
-  <ReportChapter id="markers" open={chapterOpen.markers} count={countFor('markers')} onToggle={(open) => onChapterToggle('markers', open)}>
-  {#if healthAreaSections.length > 0}
-    <details class="health-area-index summary-card card">
-      <summary class="health-area-index-heading">
-        <span class="health-area-index-heading-copy">
-          <span class="section-kicker">Deep dive</span>
-          <span class="health-area-index-title" id="health-area-index-title">Explore all health areas</span>
-          <span class="health-area-index-hint">Jump to a health area for complete findings, evidence, and technical details.</span>
-        </span>
-        <span class="health-area-index-count">{healthAreaSections.length} areas</span>
-      </summary>
-      <nav aria-labelledby="health-area-index-title">
-        <ul class="health-area-index-list">
-          {#each healthAreaSections as section (section.name)}
-            <li>
-              <a href={'#' + sectionAnchorId(section.name)} onclick={() => onJumpToSection?.(section.name)}>
-                <span>{section.name}</span>
-                <span class="health-area-index-markers">{section.markers.length} markers</span>
-              </a>
-            </li>
-          {/each}
-        </ul>
-      </nav>
-    </details>
-  {/if}
-
-    {@render markersChapter?.()}
-  </ReportChapter>
-
   {#if hasReferenceChapter}
   <ReportChapter id="reference" open={chapterOpen.reference} count={countFor('reference')} onToggle={(open) => onChapterToggle('reference', open)}>
     {@render referenceChapter?.()}
   </ReportChapter>
   {/if}
+  {@render researchSurfaces?.()}
+  </ReportViewPane>
+
 
 </div>
 
@@ -1216,7 +1239,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     flex-direction: column;
     gap: 0.75rem;
     min-width: 0;
-    scroll-margin-top: var(--report-chapter-scroll-offset, 7.5rem);
+    scroll-margin-top: var(--report-chapter-scroll-offset, 4.5rem);
   }
 
   .guidance-group-heading {
@@ -1244,7 +1267,7 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
   }
 
   #lab-followups-card {
-    scroll-margin-top: var(--report-chapter-scroll-offset, 7.5rem);
+    scroll-margin-top: var(--report-chapter-scroll-offset, 4.5rem);
   }
 
   .condition-evidence {

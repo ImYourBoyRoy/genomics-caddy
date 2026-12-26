@@ -93,8 +93,7 @@ describe('Simple-first report controls', () => {
     expect(source).toContain('chapterOpen = readChapterOpen(localStorage, profileId);');
     expect(source).toContain('writeChapterOpen(localStorage, selectedSample.id, next);');
     expect(source).toContain('onChapterToggle={setChapterOpen}');
-    expect(source).toContain('onSelectChapter={jumpToChapter}');
-    expect(source).toContain('onSetAllChapters={setAllChapters}');
+    expect(source).toContain('onSelectView={selectView}');
     expect(source).not.toContain('revealAnchor');
     expect(source).toContain('markerCount={visibleMarkerCount}');
   });

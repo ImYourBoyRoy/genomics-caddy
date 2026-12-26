@@ -1,12 +1,12 @@
 /*
 Purpose: Keep ONE thin sticky strip under the top of the window on every tab except the Report (the Report has its own
-"Jump to" strip and its header scrolls away, see theme.css .content-header-scrolls).
+view bar and its header scrolls away, see theme.css .content-header-scrolls).
 How: in a narrow (900px wide or less) or short (800px tall or less) window, `.content-header` sticks with a NEGATIVE top
 (theme.css, `top: calc(-1 * var(--header-scroll-away))`), so the part above the strip scrolls off and only the strip
 stays. Which part is "the strip" depends on the tab:
-- a tab with a sub-bar (Explore, Profile, More): the sub-bar stays and the profile name and main tab bar scroll away;
-- a single-view tab (Plan, Ask AI): the main tab bar stays and the profile name row scrolls away, when the bar sits
-  under the name (when they share one row, that one row is the strip).
+- a tab with a sub-bar (Explore, Profile, More): the sub-bar stays and the profile name scrolls away;
+- a single-view tab (Plan, Ask AI, Databases): the profile name row is the strip and stays.
+The main destinations are in the navigation rail, not in this header.
 The header height changes with the window and the tab, so the distance is measured here, never hard-coded.
 Publishes on the header's parent (the scrolling page):
 - `--header-scroll-away`: pixels of the header that scroll off (0 on the Report);
@@ -18,10 +18,6 @@ export interface HeaderGeometry {
   /** True on the Report tab, whose header is static (it scrolls away entirely). */
   scrolls: boolean;
   headerHeight: number;
-  /** Top of the main tab bar, measured from the top of the header. */
-  tabsTop: number;
-  /** Bottom of the profile name row, measured from the top of the header. */
-  summaryBottom: number;
   /** Top of the sub-bar, measured from the top of the header; null when the tab has none. */
   stripTop: number | null;
 }
@@ -32,13 +28,7 @@ export const MIN_STRIP_PX = 32;
 /** How many pixels of the header scroll off the top while the one strip stays stuck. */
 export function headerScrollAway(geometry: HeaderGeometry): number {
   if (geometry.scrolls) return 0;
-  let away = 0;
-  if (geometry.stripTop !== null) {
-    away = geometry.stripTop;
-  } else if (geometry.tabsTop >= geometry.summaryBottom - 1) {
-    // The tab bar wrapped under the profile name: the name row can scroll away.
-    away = geometry.tabsTop;
-  }
+  const away = geometry.stripTop ?? 0;
   const room = Math.round(geometry.headerHeight) - MIN_STRIP_PX;
   return Math.max(0, Math.min(Math.round(away), room));
 }
@@ -49,13 +39,9 @@ function top(element: Element | null, origin: number): number | null {
 
 export function measureHeader(header: HTMLElement, scrolls: boolean): HeaderGeometry {
   const box = header.getBoundingClientRect();
-  const summary = header.querySelector('.profile-summary');
-  const summaryBox = summary?.getBoundingClientRect();
   return {
     scrolls,
     headerHeight: box.height,
-    tabsTop: top(header.querySelector('.tabs'), box.top) ?? 0,
-    summaryBottom: summaryBox ? summaryBox.bottom - box.top : 0,
     stripTop: top(header.querySelector('.tabs-advanced-strip'), box.top),
   };
 }

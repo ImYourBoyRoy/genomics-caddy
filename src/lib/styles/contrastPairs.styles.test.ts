@@ -259,14 +259,13 @@ describe('named contrast pairs (dark, light, system-light)', () => {
     expect([...inset].sort()).toEqual([
       '.card-header:focus-visible',
       '.main-content:focus-visible',
-      '.report-chapter-chip:focus-visible',
-      '.report-chapter-expand-all:focus-visible',
       '.report-chapter-toggle:focus-visible',
       '.report-export-item:focus-visible',
       '.review-row-head:focus-visible',
       '.settings-details-summary:focus-visible',
       '.tab-btn:focus-visible',
       '.tabs-advanced-chip:focus-visible',
+      '.view-bar .view-bar-item:focus-visible',
     ]);
   });
 });
@@ -289,7 +288,7 @@ Round 11 turned the 12px capital labels into 14px sentence-case labels, and roun
 theme each label draws on the surface named here; the colour is read from the CSS rule, so changing it fails the test.
 */
 const LABELS: ReadonlyArray<{ file: string; selector: string; surfaces: string[][]; note: string }> = [
-  { file: './components/report-chapters.css', selector: '.report-chapter-nav-label', surfaces: [['bg-primary', 'surface-sticky']], note: 'Jump to label on the sticky strip' },
+  { file: './components/view-bar.css', selector: '.view-bar .view-bar-item', surfaces: [['bg-primary']], note: 'report view names on the sticky bar' },
   { file: './components/report-home.css', selector: '.report-start-label', surfaces: [['bg-primary', 'accent-soft'], ['bg-primary', 'surface-card', 'accent-soft']], note: 'Start here label on the teal note' },
   { file: './components/report-summary-lists.css', selector: '.summary-general-tag', surfaces: [['bg-primary'], ['bg-primary', 'surface-card']], note: 'General tag (dashed chip)' },
   { file: './components/report-summary.css', selector: '.summary-todo-label', surfaces: [['bg-primary', 'accent-soft'], ['bg-primary', 'surface-card', 'accent-soft']], note: 'What to do label on the teal note' },

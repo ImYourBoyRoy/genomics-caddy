@@ -59,22 +59,15 @@ describe('report export actions', () => {
     expect(markup.match(/onclick=\{\(\) => runAndClose\(/g)?.length).toBe(7);
   });
 
-  it('says the privacy line three times in the right places: under the buttons, beside the technical files, and in the menu', () => {
-    const note = markup.match(/<p class="report-export-note">([\s\S]*?)<\/p>/)?.[1] ?? '';
-    expect(note).toContain('Saved on this computer');
-    expect(note).toContain('raw genotype calls');
-    // Visible (outside the closed menu) and before it.
-    expect(markup.indexOf('report-export-note')).toBeGreaterThan(menuIndex);
-    expect(markup.indexOf('report-export-note')).toBeGreaterThan(markup.indexOf('</details>'));
+  it('says what holds raw genotype calls beside the technical files and in the menu that saves them', () => {
     const technical = markup.match(/<p class="report-export-technical-note">([\s\S]*?)<\/p>/)?.[1] ?? '';
     expect(technical).toContain('raw genotype calls');
     expect(markup.indexOf('report-export-technical-note')).toBeGreaterThan(markup.indexOf('Technical files'));
     expect(markup.indexOf('report-export-technical-note')).toBeLessThan(markup.indexOf('Curated pack JSON'));
     const menuNote = markup.match(/<p class="report-export-more-note">([\s\S]*?)<\/p>/)?.[1] ?? '';
+    expect(menuNote).toContain('saved on this computer');
     expect(menuNote).toContain('raw genotype calls');
     expect(menuNote).toContain('both PDFs are summaries');
-    // A calm helper line: it is not hidden and carries no alarm colour.
-    expect(styleBlock).not.toMatch(/\.report-export-note \{[^}]*(?:display: none|status-danger|status-warning)/);
   });
 
   it('uses the shared type and spacing tokens, has no raw colours and sets no width of its own', () => {
@@ -85,8 +78,8 @@ describe('report export actions', () => {
     expect(root).not.toMatch(/\n\s*width:/);
     expect(root).not.toContain('margin-inline');
     const save = styleBlock.match(/\.report-save-button \{[\s\S]*?\n  \}/)?.[0] ?? '';
-    expect(save).toContain('font-size: var(--ds-fs-body);');
-    expect(save).toContain('min-height: 2.75rem;');
+    expect(save).toContain('font-size: var(--ds-fs-small);');
+    expect(save).toContain('min-height: 2.25rem;');
   });
 
   it('keeps keyboard focus visible on the summary and the items, and anchors the menu inside the window', () => {
@@ -94,8 +87,8 @@ describe('report export actions', () => {
     expect(styleBlock).toContain('.report-export-item:focus-visible');
     expect(styleBlock).toContain('outline: 2px solid var(--focus-ring);');
     const menu = styleBlock.match(/\.report-export-more-menu \{[\s\S]*?\n  \}/)?.[0] ?? '';
-    // The actions are left aligned (they sit in the hero's side column): the menu opens from the button's left edge.
-    expect(menu).toContain('left: 0;');
+    // The actions sit at the right of the view bar, so the menu opens leftwards.
+    expect(menu).toContain('right: 0;');
     expect(menu).toContain('max-width: min(22rem, calc(100vw - 2rem));');
     expect(menu).toContain('box-shadow: var(--ds-shadow-card);');
     expect(styleBlock).not.toContain('text-align: right;');

@@ -11,10 +11,10 @@ describe('Report stays mounted while another tab is open', () => {
   const page = read('../../routes/+page.svelte');
 
   it('wraps the report in a container that is hidden, not removed, when another tab is active', () => {
-    expect(page).toContain('{#if activeTab === "report" || reportKept}');
-    expect(page).toContain('<div class="report-keepalive" hidden={activeTab !== "report"}>');
+    expect(page).toContain('(activeTab === "report" || reportKept)}');
+    expect(page).toContain('class="report-keepalive" hidden={activeTab !== "report"}');
     // Every other tab still mounts only while it is the active one.
-    expect(page).toContain('{#if activeTab === "plan"}');
+    expect(page).toContain('{:else if activeTab === "plan"}');
     expect(page).toContain('{:else if activeTab === "context"}');
   });
 

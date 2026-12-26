@@ -46,12 +46,13 @@
     chapterDomId,
     defaultChapterOpen,
     readChapterOpen,
-    withAllChapters,
     withChapterOpen,
     writeChapterOpen,
     type ReportChapterId,
     type ReportChapterOpenState,
   } from '../../utils/reportChapters';
+  import { DEFAULT_REPORT_VIEW, viewForChapter, type ReportViewId } from '../../utils/reportViews';
+  import { endPrintBuild, requestPrintBuild } from '../../utils/reportPrintBuild.svelte';
 
   /*
   Module Docstring:
@@ -128,6 +129,8 @@
   // Report chapters: Your summary and Review first start open. Read per profile, like the section collapse state.
   let chapterOpen = $state<ReportChapterOpenState>(defaultChapterOpen());
   let loadedChapterProfileId = $state<number | null>(null);
+  // Which of the four views is on screen. Not saved: a report always opens on its short first screen.
+  let reportView = $state<ReportViewId>(DEFAULT_REPORT_VIEW);
   let isPreparingPrint = $state(false);
   let clinicianPrintSummary = $state<ClinicianSummary | null>(null);
   let printRestore: (() => void) | null = null;
@@ -192,6 +195,7 @@
     if (!browser || !profileId || loadedChapterProfileId === profileId) return;
     loadedChapterProfileId = profileId;
     chapterOpen = readChapterOpen(localStorage, profileId);
+    reportView = DEFAULT_REPORT_VIEW;
   });
 
   function persistChapters(next: ReportChapterOpenState): void {
@@ -203,20 +207,29 @@
     persistChapters(withChapterOpen(chapterOpen, id, open));
   }
 
-  /** Open a chapter if it is closed (no-op when already open) so a jump target inside it has layout. */
-  function openChapter(id: ReportChapterId): void {
-    if (!chapterOpen[id]) setChapterOpen(id, true);
+  function showView(view: ReportViewId): void {
+    reportView = view;
   }
 
-  function setAllChapters(open: boolean): void {
-    persistChapters(withAllChapters(chapterOpen, open));
+  /** A tab of the view bar was pressed: start that view at its top when the page was scrolled past the bar. */
+  async function selectView(view: ReportViewId): Promise<void> {
+    showView(view);
+    await tick();
+    const start = document.getElementById('report-views');
+    if (start && start.getBoundingClientRect().top < 0) start.scrollIntoView({ block: 'start' });
+  }
+
+  /** Show the view that holds a chapter and open the chapter, so a jump target inside it has layout. */
+  function openChapter(id: ReportChapterId): void {
+    showView(viewForChapter(id));
+    if (!chapterOpen[id]) setChapterOpen(id, true);
   }
 
   function scrollToElement(elementId: string, block: ScrollLogicalPosition = 'start'): void {
     document.getElementById(elementId)?.scrollIntoView({ behavior: 'smooth', block });
   }
 
-  /** Chapter chip pressed: open that chapter, wait for it to lay out, then scroll to its heading. */
+  /** Show and open a chapter, wait for it to lay out, then scroll to its heading. */
   async function jumpToChapter(id: ReportChapterId): Promise<void> {
     openChapter(id);
     await tick();
@@ -340,6 +353,7 @@
       window.removeEventListener('afterprint', restore);
       collapsedSections = previousCollapsedSections;
       chapterOpen = previousChapterOpen;
+      endPrintBuild();
       clinicalProvenanceExpanded = previousClinicalProvenanceExpanded;
       printRestore = null;
       isPreparingPrint = false;
@@ -352,6 +366,7 @@
       ...Object.fromEntries(filteredSections.map((section) => [section.name, false])),
     };
     // Print shows every chapter; the on-screen choice is restored afterwards (and never written to storage).
+    requestPrintBuild();
     chapterOpen = allChaptersOpen();
     if (presentationMode === 'clinical') clinicalProvenanceExpanded = true;
 
@@ -654,6 +669,9 @@
   }
 </script>
 
+<!-- Ctrl+P or the browser menu: every view and chapter must be in the page before it is laid out for paper. -->
+<svelte:window onbeforeprint={requestPrintBuild} onafterprint={endPrintBuild} />
+
 {#if reportError}
   <div class="error-card card no-print">
     <div class="error-header">
@@ -668,8 +686,6 @@
     <ReportLoadingState sampleName={displayName || selectedSample.name} progress={reportProgress} />
   {/key}
 {:else if generatedReport}
-  <!-- Title row: "Your results" and the display title. The report actions (one primary "Save personal report" button and a quiet
-       "Share or export" menu) sit in the side column of the hero card, a snippet of the dashboard panel below. -->
   <ReportHeader
     {generatedReport}
     {foundMarkersCount}
@@ -693,12 +709,14 @@
       chapterOpen={chapterOpen}
       onChapterToggle={setChapterOpen}
       onSelectChapter={jumpToChapter}
-      onSetAllChapters={setAllChapters}
+      view={reportView}
+      onSelectView={selectView}
+      onShowView={showView}
       markerCount={visibleMarkerCount}
       ancestry={ancestryGroupFor(profileContext?.ancestry)}
     >
-      <!-- The report actions: one primary "Save personal report" and a quiet "Share or export" menu, beside the headline. -->
-      {#snippet heroActions()}
+      <!-- The report actions: one primary "Save personal report" and a quiet "Share or export" menu, reachable from every view. -->
+      {#snippet actions()}
         <ReportExportActions
           {audienceExportBusy}
           {aiJsonBusy}
@@ -726,7 +744,7 @@
         />
       {/snippet}
 
-      <!-- Chapter 7, "All markers by area": the reading controls, filters and every marker section card. -->
+      <!-- "All markers by area": the reading controls, filters and every marker section card. -->
       {#snippet markersChapter()}
 
   {#if presentationMode !== 'simple'}
@@ -923,7 +941,7 @@
 
       {/snippet}
 
-      <!-- Chapter 8, "Reference": reference-data notices and the reference index. -->
+      <!-- "Reference": reference-data notices and the reference index. -->
       {#snippet referenceChapter()}
 
   {#if generatedReport.catalog_warnings?.length}
@@ -953,12 +971,13 @@
   <ReferenceIndex report={generatedReport} />
 
       {/snippet}
-    </DashboardSummaryPanel>
-  {/if}
-
-  <!-- Secondary research surfaces stay below the core report and remain optional. -->
+      {#snippet researchSurfaces()}
+  <!-- Optional research surfaces, after the report's own findings. -->
   <VectorPromotedSection {selectedSample} {presentationMode} {highlightRsid} {onExploreResearch} onNavigate={onNavigateToVariant} />
   <DiscoveredFindingsBanner {selectedSample} {presentationMode} {onExploreResearch} onNavigate={onNavigateToVariant} />
+      {/snippet}
+    </DashboardSummaryPanel>
+  {/if}
 
 {:else}
   <div class="report-idle-empty" role="status">

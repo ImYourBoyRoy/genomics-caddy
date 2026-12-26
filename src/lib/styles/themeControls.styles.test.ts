@@ -159,7 +159,6 @@ describe('shared theme controls', () => {
 
   it('keeps navigation, dual explanations, settings, and hero surfaces theme-aware', () => {
     const rules = [
-      '.tabs',
       '.tab-btn',
       '.tab-btn:hover',
       '.tab-btn.active',
@@ -183,6 +182,9 @@ describe('shared theme controls', () => {
   });
 
   it('uses semantic focus and hover states for tab controls', () => {
+    // The navigation rail reuses the shared tab control, so it gets the same states.
+    const rail = readFileSync(new URL('../components/layout/NavRail.svelte', import.meta.url), 'utf8');
+    expect(rail).toContain('tab-btn nav-rail-item');
     expect(firstRule('.tab-btn:focus-visible')).toContain('var(--focus-ring)');
     expect(firstRule('.tabs-advanced-chip:focus-visible')).toContain('var(--focus-ring)');
     expect(firstRule('.tab-btn:hover')).toContain('var(--control-hover-bg)');

@@ -435,6 +435,12 @@ SQLite sidecars, and curated marker-pack source data.
   curated assertions, shared translations, discovery rows and allele alignment,
   PGx phenotype guidance, actionability notes, condition-route boundaries,
   hair/allergy copy, CYP2C19 star-allele mapping, and source/runtime pack parity.
+  It also fails when the reduced/increased function direction read from an interpretation
+  contradicts that marker's name, impact, or headline. Report and audit share one matcher,
+  `src/lib/utils/functionDirection.ts` (keep it import-free so Node can load it); a clause about
+  other alleles must not set the direction, and mixed text stays unresolved.
+  Rows whose `variant_type` is a panel, score, guardrail, overlay or research gap
+  (`describesOneAllele` is false) never get a direction label; `layperson.test.ts` checks every pack.
   Unscored non-RSID panels, PRS placeholders, and research loci must not carry a
   personal `risk` or `protective` direction; use `no_claim` until a validated
   individual genotype or calibrated model result exists. Direction-bearing

@@ -4,9 +4,9 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **922**
-- Total size: **36.9 MB** (38,732,589 bytes)
-- Text lines (non-binary): **414,965**
+- Files: **923**
+- Total size: **37.0 MB** (38,748,528 bytes)
+- Text lines (non-binary): **415,198**
 - Directories: **83**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 351.3 KB
+- [`(repository root)`](#repository-root) — 21 files, 355.0 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.8 KB
@@ -33,7 +33,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`reference_files`](#reference_files) — 3 files, 7.4 MB
 - [`research`](#research) — 2 files, 11.2 KB
 - [`research/evidence`](#research-evidence) — 5 files, 2.4 MB
-- [`scripts`](#scripts) — 63 files, 705.0 KB
+- [`scripts`](#scripts) — 63 files, 706.8 KB
 - [`scripts/lib`](#scripts-lib) — 11 files, 53.6 KB
 - [`scripts/remote_build`](#scripts-remote_build) — 17 files, 88.4 KB
 - [`src`](#src) — 1 files, 817 B
@@ -92,7 +92,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/styles`](#src-lib-styles) — 11 files, 180.5 KB
 - [`src/lib/styles/components`](#src-lib-styles-components) — 49 files, 261.1 KB
 - [`src/lib/types`](#src-lib-types) — 4 files, 56.8 KB
-- [`src/lib/utils`](#src-lib-utils) — 171 files, 1.4 MB
+- [`src/lib/utils`](#src-lib-utils) — 172 files, 1.4 MB
 - [`src/routes`](#src-routes) — 2 files, 53.5 KB
 - [`src/routes/__helix-preview`](#src-routes-__helix-preview) — 1 files, 6.4 KB
 - [`src/routes/__loading-lab`](#src-routes-__loading-lab) — 2 files, 3.1 KB
@@ -106,9 +106,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 51.5 KB | 688 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 109.3 KB | 1,436 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 30.7 KB | 134 | Tracked file `CHANGELOG.md`. |
+| `AGENTS.md` | 52.1 KB | 694 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `ARCHITECTURE.md` | 109.4 KB | 1,437 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `CHANGELOG.md` | 33.8 KB | 159 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -272,7 +272,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `audit_clinician_print.mjs` | 12.3 KB | 218 | Operator script `audit_clinician_print.mjs`. |
 | `audit_content_quality.mjs` | 6.4 KB | 101 | Privacy-safe aggregate audit for report-content quality. |
 | `audit_direction_coverage.mjs` | 7.0 KB | 133 | Operator script `audit_direction_coverage.mjs`. |
-| `audit_directional_copy.mjs` | 54.8 KB | 730 | Audit personalized copy in every curated marker pack. |
+| `audit_directional_copy.mjs` | 56.6 KB | 760 | Audit personalized copy in every curated marker pack. |
 | `audit_dna_fixtures.py` | 10.1 KB | 288 | Read-only audit of local DNA fixtures against curated marker coverage. |
 | `audit_eligibility_axes.mjs` | 8.1 KB | 182 | Report-only four-axis eligibility audit across the curated marker packs (decision D1, 2026-12-14). |
 | `audit_inflammation.mjs` | 8.7 KB | 199 | Audit the inflammation support layer. |
@@ -608,7 +608,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `report.rs` | 266.7 KB | 6,463 | Direction-aware, template-based report generator for genetic trait profiling. |
 | `report_marker_fixtures.rs` | 12.3 KB | 288 | Rust backend `report_marker_fixtures`. |
 | `service_ops.rs` | 15.2 KB | 428 | Ollama / vector-DB service operations for Advanced → Connections. |
-| `shipped_pack_hashes.json` | 13.5 KB | 301 | JSON `shipped_pack_hashes.json`. |
+| `shipped_pack_hashes.json` | 15.6 KB | 332 | JSON `shipped_pack_hashes.json`. |
 | `source_capability.rs` | 14.2 KB | 300 | Rust backend `source_capability`. |
 | `stream_control.rs` | 2.0 KB | 69 | Cooperative cancellation and namespaced events for Ollama streaming. |
 | `vcf.rs` | 36.4 KB | 734 | Parse clinical exome / whole-genome VCF files (plain or gzip/bgzip) into the two shapes the app stores: `SequenceVariant` rows (every carried SNV and indel, used for the…. |
@@ -1301,6 +1301,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `findingsCatalog.ts` | 2.9 KB | 86 | Non-AI findings catalog: presets, labels, and sort options for individuals vs clinicians. |
 | `findingSemantics.test.ts` | 8.5 KB | 206 | Tests for `findingSemantics`. |
 | `findingSemantics.ts` | 6.7 KB | 150 | Frontend logic `findingSemantics`. |
+| `functionDirection.ts` | 2.8 KB | 48 | Read the enzyme/transporter function direction a marker's own pack text states. |
 | `geneScreen.test.ts` | 4.4 KB | 83 | Tests for `geneScreen`. |
 | `geneScreen.ts` | 6.0 KB | 113 | Plain-language wording and search for the per-gene screen (SYNGAP1, SCN2A, BRCA1 and the other genes the marker packs flag as important but that a consumer SNP file rarely covers). |
 | `genomewideConditionDiscovery.test.ts` | 7.0 KB | 177 | Tests for `genomewideConditionDiscovery`. |
@@ -1311,8 +1312,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `image.ts` | 2.3 KB | 74 | Loads an image file, resizes it using HTML5 Canvas to a maximum dimension of 1024px, and converts it to a standard base64 JPEG format to prevent model context clutter. |
 | `importProgress.test.ts` | 1.8 KB | 37 | Tests for `importProgress`. |
 | `importProgress.ts` | 4.5 KB | 139 | Import progress vocabulary shared by the desktop import orchestrator and its full-screen pending view. |
-| `layperson.test.ts` | 34.6 KB | 747 | Tests for `layperson`. |
-| `layperson.ts` | 46.0 KB | 943 | Provide clear, plain-English translations for genetic marker impacts and meanings. |
+| `layperson.test.ts` | 39.4 KB | 833 | Tests for `layperson`. |
+| `layperson.ts` | 46.3 KB | 949 | Provide clear, plain-English translations for genetic marker impacts and meanings. |
 | `linkedConditions.test.ts` | 16.1 KB | 276 | Tests for `linkedConditions`. |
 | `linkedConditions.ts` | 22.6 KB | 465 | Frontend logic `linkedConditions`. |
 | `loadingTelemetry.test.ts` | 3.0 KB | 73 | Unit tests for the loading telemetry formatters, ETA smoother, and step builders. |

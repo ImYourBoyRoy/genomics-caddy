@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- The cardiovascular CYP2C19*17 row (rs12248560) said "works more slowly" under a "may work faster" headline, because a phrase about other alleles set its direction. It is now labelled as increased function in the report, exports and AI context.
+- G6PD 376A>G (rs1050829), which is normal on its own, is no longer labelled reduced function, and the CYP2D6 whole-gene panel row is no longer labelled increased function. Both now say the direction is not settled.
+- Sixteen panel, guardrail, score-module and research-gap rows (for example the PCSK9, filaggrin and cardiomyopathy gene panels) no longer show "Lower outcome", "Higher outcome" or "Possible sensitivity signal". They do not describe one allele, so they now say the direction is not established or incomplete.
+- The directional-copy audit now fails when a marker's function direction contradicts its name, impact or headline.
+
 ## 0.2.15 — 2026-12-18
 
 ### Added

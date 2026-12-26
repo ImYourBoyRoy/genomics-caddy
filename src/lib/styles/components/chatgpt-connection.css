@@ -15,7 +15,7 @@
 .provider-switch button {
   padding: 7px 10px;
   font: inherit;
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   font-weight: 600;
   color: var(--text-secondary);
   background: transparent;
@@ -63,13 +63,13 @@
 }
 
 .gpt-copy strong {
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-primary);
   overflow-wrap: anywhere;
 }
 
 .gpt-copy span {
-  font-size: 0.72rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.4;
   color: var(--text-secondary);
 }
@@ -96,14 +96,14 @@
 
 .gpt-disclosure {
   margin: 0;
-  font-size: 0.7rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.45;
   color: var(--text-secondary);
 }
 
 .gpt-error {
   padding: 6px 8px;
-  font-size: 0.74rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.35;
   color: var(--danger);
   background: rgba(239, 68, 68, 0.1);

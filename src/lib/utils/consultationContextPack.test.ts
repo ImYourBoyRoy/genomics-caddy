@@ -41,6 +41,7 @@ import {
   rankCandidates,
   toProviderMessages,
 } from "./consultationContextPack";
+import { GENOTYPE_LOOKING, syntheticReportSummary } from "./rankedSummaryTestFixture";
 
 function emptyProfile() {
   return {
@@ -215,5 +216,100 @@ describe("buildConsultationPack", () => {
     // No mid-truncated finding JSON: turn block must parse after the marker prefix.
     const json = pack.turnBlock.replace(/^\[TURN CONTEXT\]\n/, "");
     expect(() => JSON.parse(json)).not.toThrow();
+  });
+});
+
+describe("buildConsultationPack with a ranked summary", () => {
+  const baseInput = (provider: "chatgpt" | "ollama" = "chatgpt") => ({
+    askText: "Explain my top concerns in simple words",
+    selectedSample: sample,
+    generatedReport: sampleReport(),
+    selectedPacks: { metabolism: true },
+    contextMode: "active_findings" as const,
+    consultationMode: "general" as const,
+    userProfile: emptyProfile(),
+    systemInstructions: "Be careful with claims.",
+    laypersonMap: {},
+    history: [],
+    provider,
+  });
+
+  it("leaves the pack exactly as before when no summary is given", () => {
+    const pack = buildConsultationPack(baseInput());
+    expect(pack.summaryBlock).toBeUndefined();
+    expect("summaryBlock" in pack).toBe(false);
+    expect(pack.instructions).not.toContain("RANKED SUMMARY");
+    expect(pack.inspectorText).not.toContain("RANKED SUMMARY");
+    expect(pack.report.charCounts).not.toHaveProperty("summary");
+    expect(pack.report.estimatedTokens).not.toHaveProperty("summary");
+    expect(toProviderMessages(pack)).toHaveLength(4);
+    expect(toProviderMessages(pack)[0].role).toBe("system");
+  });
+
+  it("sends the ranked summary first, ahead of the session and marker blocks", () => {
+    const pack = buildConsultationPack({ ...baseInput(), summary: syntheticReportSummary() });
+    expect(pack.summaryBlock?.startsWith("[RANKED SUMMARY]\n")).toBe(true);
+    const messages = toProviderMessages(pack);
+    expect(messages[0].role).toBe("system");
+    expect(messages[1].content).toContain("[RANKED SUMMARY]");
+    expect(messages[2].content).toContain("[SESSION CONTEXT]");
+    expect(messages[3].content).toContain("[TURN CONTEXT]");
+    expect(pack.inspectorText.indexOf("[RANKED SUMMARY]\n")).toBeLessThan(pack.inspectorText.indexOf("[SESSION CONTEXT]"));
+    const json = JSON.parse(pack.summaryBlock!.replace(/^\[RANKED SUMMARY\]\n/, ""));
+    expect(json.concerns.map((c: { rank: number }) => c.rank)).toEqual([1, 2, 3]);
+    expect(json.concerns[1].applies_when).toBeUndefined();
+    expect(json.medicine_notes[0].applies_when).toContain("statin");
+    expect(json.medicine_notes[0]).not.toHaveProperty("rank");
+    expect(pack.summaryBlock).not.toMatch(GENOTYPE_LOOKING);
+    expect(pack.report.charCounts.summary).toBe(pack.summaryBlock!.length);
+    expect(pack.report.estimatedTokens.summary).toBeGreaterThan(0);
+  });
+
+  it("tells the model not to re-rank and keeps the existing safety wording", () => {
+    const pack = buildConsultationPack({ ...baseInput(), summary: syntheticReportSummary() });
+    expect(pack.instructions).toContain("[RANKED SUMMARY RULES]");
+    expect(pack.instructions).toContain("authoritative ordering");
+    expect(pack.instructions).toContain("Do not re-rank it");
+    expect(pack.instructions).toContain("Do not diagnose diseases or conditions.");
+    expect(pack.instructions).toContain("Recommend discussing all findings and changes with a licensed clinician.");
+    expect(pack.instructions.length).toBeLessThanOrEqual(CONSULTATION_BUDGETS.chatgpt.instructionsMaxChars);
+  });
+
+  it("never drops the summary under a tiny budget; only the marker pool shrinks", () => {
+    const many = {
+      sections: [{
+        name: "Metabolism",
+        markers: Array.from({ length: 60 }, (_, i) => marker({ rsid: `rs${2000 + i}`, gene: `GENE${i}`, link_id: `link:t${i}` })),
+      }],
+    } as unknown as GeneratedReport;
+    const saved = { ...CONSULTATION_BUDGETS.chatgpt };
+    try {
+      CONSULTATION_BUDGETS.chatgpt.turnContextChars = 500;
+      CONSULTATION_BUDGETS.chatgpt.instructionsMaxChars = 600;
+      const without = buildConsultationPack({ ...baseInput(), generatedReport: many, contextMode: "full_selected" });
+      const withSummary = buildConsultationPack({ ...baseInput(), generatedReport: many, contextMode: "full_selected", summary: syntheticReportSummary() });
+      // The summary block is intact and parses even though it is far larger than the turn budget.
+      expect(withSummary.summaryBlock!.length).toBeGreaterThan(500);
+      expect(() => JSON.parse(withSummary.summaryBlock!.replace(/^\[RANKED SUMMARY\]\n/, ""))).not.toThrow();
+      expect(withSummary.report.sentFindings).toBeLessThanOrEqual(without.report.sentFindings);
+      expect(withSummary.report.sentFindings).toBe(0);
+      // Even a tiny instruction budget keeps the summary rules whole.
+      expect(withSummary.instructions).toContain("Do not re-rank it");
+      expect(withSummary.instructions).toContain("[instructions truncated]");
+    } finally {
+      Object.assign(CONSULTATION_BUDGETS.chatgpt, saved);
+    }
+  });
+
+  it("shrinks the marker pool, not the summary, when the summary eats part of the budget", () => {
+    const many = {
+      sections: [{
+        name: "Metabolism",
+        markers: Array.from({ length: 80 }, (_, i) => marker({ rsid: `rs${3000 + i}`, gene: `GENE${i}`, link_id: `link:u${i}` })),
+      }],
+    } as unknown as GeneratedReport;
+    const withSummary = buildConsultationPack({ ...baseInput(), generatedReport: many, contextMode: "full_selected", summary: syntheticReportSummary() });
+    expect(withSummary.turnBlock.length + withSummary.summaryBlock!.length)
+      .toBeLessThanOrEqual(CONSULTATION_BUDGETS.chatgpt.turnContextChars);
   });
 });

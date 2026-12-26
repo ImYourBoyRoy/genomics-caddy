@@ -16,7 +16,7 @@ describe('ReportView Help Guide surface', () => {
       'utf8',
     );
     expect(source).toContain("import ReportLoadingState from './ReportLoadingState.svelte'");
-    expect(source).toContain('<ReportLoadingState sampleName={selectedSample.name} progress={reportProgress} />');
+    expect(source).toContain('<ReportLoadingState sampleName={displayName || selectedSample.name} progress={reportProgress} />');
     expect(source).not.toContain('On-device · live');
     expect(source).not.toContain('Working now');
     expect(loading).toContain("Preparing {sampleName}'s report");
@@ -27,7 +27,7 @@ describe('ReportView Help Guide surface', () => {
     expect(loading).not.toContain('$effect');
     expect(loadingCss).toContain('var(--surface-subtle)');
     expect(loadingCss).toContain('var(--accent)');
-    expect(loadingCss).toContain('report-loading-sweep');
+    expect(loadingCss).toContain('calm-progress-slide');
     expect(loadingCss).toContain('prefers-reduced-motion: reduce');
     expect(loadingCss).not.toMatch(/(?:#[0-9a-f]{3,8}\b|rgba?\(|hsla?\()/i);
   });
@@ -91,7 +91,10 @@ describe('ReportView Help Guide surface', () => {
 
   it('surfaces quick concern filters and report search outside the advanced disclosure', () => {
     expect(source).toContain('Find a gene, marker, or condition');
-    expect(source).toContain('Higher concern');
+    expect(source).toContain('Worth a closer look');
+    expect(source).toContain('Background findings');
+    expect(source).toContain('Possible positives');
+    expect(source).not.toContain('Context signals');
     expect(source).toContain('Review first');
     expect(source).toContain('showClinicalExtraColumns={showClinicalExtraColumns}');
     expect(source).toContain('Clear filters');
@@ -103,13 +106,18 @@ describe('ReportView Help Guide surface', () => {
     expect(source).toContain('onJumpToSection={handleJumpToSection}');
   });
 
-  it('places the common export strip before the report reading flow', () => {
+  it('places the export actions in the hero card of the first screen, as a snippet of the dashboard panel', () => {
     const headerIndex = source.indexOf('<ReportHeader');
     const exportIndex = source.indexOf('<ReportExportActions');
     const summaryIndex = source.indexOf('<DashboardSummaryPanel');
 
-    expect(exportIndex).toBeGreaterThan(headerIndex);
-    expect(exportIndex).toBeLessThan(summaryIndex);
+    // The title row is only the title now; the actions are a snippet of the panel (they sit in the hero's side column).
+    expect(headerIndex).toBeGreaterThan(-1);
+    expect(source.slice(headerIndex, source.indexOf('/>', headerIndex))).not.toContain('{#snippet');
+    expect(source).not.toContain('</ReportHeader>');
+    expect(exportIndex).toBeGreaterThan(summaryIndex);
+    expect(exportIndex).toBeGreaterThan(source.indexOf('{#snippet heroActions()}'));
+    expect(source).toContain('{#snippet heroActions()}');
     expect(source).toContain("import ReportExportActions from './ReportExportActions.svelte';");
     expect(source).toContain('onExportAiJson={exportAiReviewJson}');
     expect(source).not.toContain('<summary>Report actions</summary>');

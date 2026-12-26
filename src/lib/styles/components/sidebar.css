@@ -1,8 +1,14 @@
 /* ./src/lib/styles/components/sidebar.css
- * Sidebar shell: profile workspace, active profile list, and the footer
- * (settings button + version). Reference-data styles live in
- * reference-data-panel.css; shared progress bars in sidebar-progress.css.
+ * Sidebar shell: the "Your DNA" profile list, the add-profile row and the footer
+ * (settings button + version). The "Reference data" card lives in reference-databases.css;
+ * shared progress bars in sidebar-progress.css. Type and spacing come from design-tokens.css (--ds-*):
+ * nothing a person reads is under 14px except the short uppercase group labels.
  */
+
+/* Calm rhythm: the two groups sit 16px apart. (theme.css owns the scroll container itself.) */
+.sidebar .sidebar-scroll {
+  gap: var(--ds-s-4);
+}
 
 .runtime-preview-note h3 {
   margin-bottom: 0.4rem;
@@ -11,70 +17,91 @@
 .runtime-preview-note p {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.5;
 }
 
+/* One surface per sidebar group ("Your DNA" and "Reference data"): the same border, radius, fill and padding on both,
+ * with flat rows inside. Nothing inside draws a second box around itself. */
 .sidebar-profile-workspace {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: var(--ds-s-3);
+  min-width: 0;
+  padding: var(--ds-s-4);
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-md);
+  background: var(--surface-card);
+}
+
+/* The cards that live inside the profiles surface lose their own box, shadow and padding. */
+.sidebar-profile-workspace .samples-card.card,
+.sidebar-profile-workspace .import-card.card,
+.sidebar-profile-workspace .runtime-preview-note.card {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* The list's heading is the group title, so it looks like the other group labels. */
+.sidebar-profile-workspace .samples-card > h3 {
+  margin: 0 0 var(--ds-s-1);
+  color: var(--text-muted);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
 }
 
 .sidebar-group-label {
   color: var(--text-muted);
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.sidebar-profile-workspace > .samples-card,
-.sidebar-profile-workspace > .import-card {
-  margin: 0;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
 }
 
 .samples-card-hint,
 .import-card-hint {
-  margin: 0 0 0.7rem;
+  margin: 0 0 var(--ds-s-2);
   color: var(--text-secondary);
-  font-size: 0.75rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.5;
 }
 
 .samples-card .samples-actions-note {
-  margin: -0.2rem 0 0.65rem;
-  padding: 0.45rem 0.55rem;
+  margin: 0 0 var(--ds-s-3);
+  padding: var(--ds-s-2) var(--ds-s-3);
   border: 1px solid var(--status-warning-border);
-  border-radius: 0.45rem;
+  border-radius: var(--ds-r-sm);
   background: var(--status-warning-bg);
   color: var(--status-warning-text);
-  font-size: 0.68rem;
-  line-height: 1.35;
+  font-size: var(--ds-fs-small);
+  line-height: 1.45;
 }
 
 .import-card-hint {
   margin-top: 0.65rem;
-  margin-bottom: 0.85rem;
+  margin-bottom: var(--ds-s-4);
 }
 
 .import-chain-required {
   display: grid;
   gap: 0.45rem;
-  padding: 0.7rem;
+  padding: var(--ds-s-3);
   border: 1px solid var(--status-warning-border);
-  border-radius: 0.6rem;
+  border-radius: var(--ds-r-sm);
   background: var(--status-warning-bg);
   color: var(--status-warning-text);
 }
 
 .import-chain-required strong {
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
 }
 
 .import-chain-required p {
   margin: 0;
-  font-size: 0.74rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.5;
 }
 
@@ -82,17 +109,18 @@
   justify-self: start;
   min-height: 2.4rem;
   padding-inline: 0.9rem;
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
 }
 
 .import-card .btn-sm {
   min-height: 2.35rem;
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
 }
 
 .samples-card .empty-hint {
-  margin: 0.65rem 0 0.15rem;
-  font-size: 0.8rem;
+  margin: var(--ds-s-2) 0 var(--ds-s-1);
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
   line-height: 1.5;
 }
 
@@ -103,26 +131,30 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ds-s-1);
 }
 
+/* Profiles are flat rows on the group surface: no box per row. The chosen one is tinted and carries an accent bar. */
 .samples-card .sample-item {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 4rem;
+  gap: var(--ds-s-2);
+  min-height: 3rem;
   box-sizing: border-box;
-  padding: 8px 12px;
-  border-radius: 6px;
+  padding: var(--ds-s-1) var(--ds-s-1) var(--ds-s-1) var(--ds-s-2);
+  border-radius: var(--ds-r-sm);
+  background: transparent;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.samples-card .sample-item:hover:not(.disabled) {
   background: var(--surface-subtle);
-  border: 1px solid transparent;
-  transition: background 0.2s, border-color 0.2s;
 }
 
 .samples-card .sample-item.active {
   background: var(--status-accent-bg);
-  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .samples-card .sample-name-wrap {
@@ -172,13 +204,18 @@
   background: transparent;
   color: var(--text-primary);
   font: inherit;
-  font-size: 0.85rem;
+  font-size: var(--ds-fs-body);
+  font-weight: var(--ds-fw-medium);
   text-align: left;
   overflow: hidden;
 }
 
+.samples-card .sample-item.active .sample-name {
+  font-weight: var(--ds-fw-semibold);
+}
+
 .samples-card .sample-name:hover:not(:disabled) {
-  color: var(--accent);
+  color: var(--accent-bright);
 }
 
 .samples-card .sample-name:disabled {
@@ -192,7 +229,8 @@
   overflow: hidden;
   overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 1;
+  text-overflow: ellipsis;
   line-height: 1.25;
 }
 
@@ -206,8 +244,8 @@
   border-radius: 999px;
   background: var(--status-accent-bg);
   color: var(--status-accent-text);
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: var(--ds-fs-body);
+  font-weight: var(--ds-fw-bold);
   line-height: 1;
 }
 
@@ -285,6 +323,21 @@
   opacity: 0.48;
 }
 
+/* The trash can shows when a row is hovered, has focus or is the chosen profile, so the list reads as names, not as a column of
+ * delete buttons. It stays in the tab order, appears the moment it is focused, and is always shown on a touch screen. */
+.samples-card .sample-item:not(.active) .btn-delete { opacity: 0; }
+
+.samples-card .sample-item:hover .btn-delete,
+.samples-card .sample-item:focus-within .btn-delete,
+.samples-card .sample-item.active .btn-delete { opacity: 0.6; }
+
+.samples-card .sample-item .btn-delete:hover:not(:disabled),
+.samples-card .sample-item .btn-delete:focus-visible { opacity: 1; }
+
+@media (hover: none) {
+  .samples-card .sample-item .btn-delete { opacity: 0.6; }
+}
+
 .sidebar-footer-meta {
   display: flex;
   min-width: 0;
@@ -299,7 +352,7 @@
   min-width: 0;
   color: var(--text-muted, var(--text-secondary));
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.7rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.3;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.01em;
@@ -312,7 +365,8 @@
   min-height: 2.5rem;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  gap: var(--ds-s-2);
+  font-size: var(--ds-fs-small);
 }
 
 .sidebar-settings-dot {
@@ -325,35 +379,36 @@
   background: var(--warning);
 }
 
-/* The add-profile form folds away once a profile exists, so the reference databases stay on the first screen. */
+/* The add-profile form folds away once a profile exists, so the reference data card stays on the first screen.
+ * The toggle is a quiet text row (the accent colour is kept for the one primary action). */
 .sidebar-add-profile {
   display: grid;
-  gap: 0.45rem;
+  gap: var(--ds-s-2);
   min-width: 0;
 }
 
 .sidebar-add-profile-toggle {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: var(--ds-s-2);
   width: 100%;
-  min-height: 2.4rem;
-  padding: 0 0.7rem;
+  min-height: 2.5rem;
+  padding: 0 var(--ds-s-1);
   box-sizing: border-box;
-  border: 1px dashed var(--border-strong);
-  border-radius: 0.6rem;
-  background: var(--surface-control);
+  border: 0;
+  border-top: 1px solid var(--border-color);
+  border-radius: 0;
+  background: none;
   color: var(--text-primary);
   font: inherit;
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
   text-align: left;
   cursor: pointer;
 }
 
 .sidebar-add-profile-toggle:hover {
-  border-color: var(--accent-border);
-  background: var(--surface-subtle);
+  color: var(--accent-bright);
 }
 
 .sidebar-add-profile-toggle:focus-visible {
@@ -363,8 +418,11 @@
 
 .sidebar-add-profile-caret {
   display: inline-block;
-  width: 0.9rem;
+  width: 1rem;
   color: var(--text-secondary);
+  font-size: var(--ds-fs-body);
+  font-weight: var(--ds-fw-regular);
+  text-align: center;
 }
 
 /* The toggle already names the form; the card's own heading would repeat it. */

@@ -36,7 +36,7 @@
 </script>
 
 <details class="settings-details-group">
-  <summary class="settings-details-summary">⚙️ Inference Settings</summary>
+  <summary class="settings-details-summary">Inference Settings</summary>
   <div class="settings-details-content">
     <div class="slider-header">
       <label for="temperature-slider">Model Temperature</label>
@@ -52,8 +52,8 @@
     </p>
 
     <!-- Context Mode Selector -->
-    <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.08);">
-      <label for="context-mode-select" class="highlight-text font-bold" style="font-size: 0.78rem; display: block; margin-bottom: 4px;">AI Context Mode</label>
+    <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-color);">
+      <label for="context-mode-select" class="highlight-text font-bold" style="font-size: var(--ds-fs-small); display: block; margin-bottom: 4px;">AI Context Mode</label>
       <select id="context-mode-select" bind:value={contextMode} class="settings-select">
         <option value="active_findings">Active findings (All packs)</option>
         <option value="active_context_dependent">Active + context-dependent</option>
@@ -66,11 +66,11 @@
     </div>
 
     <!-- Specialty Consultation Mode Selector -->
-    <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.08);">
-      <label for="consultation-mode-select" class="highlight-text font-bold" style="font-size: 0.78rem; display: block; margin-bottom: 4px;">Specialty Mode</label>
+    <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-color);">
+      <label for="consultation-mode-select" class="highlight-text font-bold" style="font-size: var(--ds-fs-small); display: block; margin-bottom: 4px;">Specialty Mode</label>
       <select id="consultation-mode-select" bind:value={consultationMode} class="settings-select">
         {#each Object.entries(CONSULTATION_MODES) as [modeId, mode] (modeId)}
-          <option value={modeId}>{mode.icon} {mode.label}</option>
+          <option value={modeId}>{mode.label}</option>
         {/each}
       </select>
     </div>
@@ -90,12 +90,12 @@
       <input id="max-tokens-slider" type="range" min="512" max="8192" step="256" bind:value={maxTokens} class="slider-input" />
     {:else}
       <div class="thinking-mode-active-info">
-        🧠 Extended thinking active (max 8,192 tokens). Required for reasoning models (DeepSeek R1, Qwen).
+        Extended thinking active (max 8,192 tokens). Required for reasoning models (DeepSeek R1, Qwen).
       </div>
     {/if}
 
     <!-- Thinking visibility & collapse settings -->
-    <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.08);">
+    <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-color);">
       <label class="extended-thinking-toggle">
         <input type="checkbox" bind:checked={showThinkingProcess} />
         <span class="highlight-text">Show thinking process</span>
@@ -136,7 +136,7 @@
         </div>
         {#if pct > 75}
           <div class="token-warning-box">
-            ⚠️ Context utilization is high. Consider clearing chat history to maintain factual responses.
+            Context utilization is high. Consider clearing chat history to maintain factual responses.
           </div>
         {/if}
       {/if}
@@ -152,7 +152,7 @@
   }
 
   .slider-value {
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     background: rgba(20, 184, 166, 0.15);
     color: var(--accent-bright);
     padding: 2px 6px;
@@ -164,13 +164,17 @@
   .slider-input {
     width: 100%;
     margin-top: 4px;
-    background: rgba(0, 0, 0, 0.3);
+    background: var(--surface-inset);
     height: 6px;
     border-radius: 3px;
-    outline: none;
     -webkit-appearance: none;
     appearance: none;
     cursor: pointer;
+  }
+
+  .slider-input:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 4px;
   }
 
   .slider-input::-webkit-slider-thumb {
@@ -192,7 +196,7 @@
     align-items: center;
     gap: 8px;
     cursor: pointer;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-primary);
   }
   .extended-thinking-toggle input {
@@ -200,7 +204,7 @@
   }
 
   .thinking-mode-active-info {
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     background: rgba(20, 184, 166, 0.1);
     border: 1px solid rgba(20, 184, 166, 0.25);
     color: var(--accent-bright);
@@ -215,7 +219,7 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    background: rgba(0, 0, 0, 0.15);
+    background: var(--surface-inset);
     border: 1px solid var(--border-color);
     padding: 10px;
     border-radius: 6px;
@@ -223,17 +227,17 @@
   .token-stat-row {
     display: flex;
     justify-content: space-between;
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
   .token-stat-row.total-row {
     color: var(--text-primary);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid var(--border-color);
     padding-top: 4px;
     margin-top: 2px;
   }
   .token-gauge-bar {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--border-strong);
     height: 6px;
     border-radius: 3px;
     margin-top: 8px;
@@ -251,14 +255,14 @@
   .token-gauge-labels {
     display: flex;
     justify-content: space-between;
-    font-size: 0.65rem;
-    color: #6b7280;
+    font-size: var(--ds-fs-small);
+    color: var(--text-muted);
     margin-top: 2px;
   }
   .token-warning-box {
     margin-top: 8px;
-    font-size: 0.72rem;
-    color: #fca5a5;
+    font-size: var(--ds-fs-small);
+    color: var(--status-danger-strong-text);
     background: rgba(239, 68, 68, 0.1);
     border: 1px solid rgba(239, 68, 68, 0.25);
     padding: 6px 8px;
@@ -267,7 +271,7 @@
   }
 
   .card-hint {
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     line-height: 1.3;
     margin: 0;

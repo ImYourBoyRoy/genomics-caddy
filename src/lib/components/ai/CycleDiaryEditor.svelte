@@ -103,7 +103,7 @@
     {#if expanded}
       <div class="cycle-diary-body">
         <p class="cycle-diary-description">{CYCLE_DIARY_SCHEMA.description}</p>
-        <p class="cycle-diary-privacy">🔒 {CYCLE_DIARY_SCHEMA.privacy_note}</p>
+        <p class="cycle-diary-privacy">{CYCLE_DIARY_SCHEMA.privacy_note}</p>
 
         <div class="cycle-diary-form">
           {#each CYCLE_DIARY_SCHEMA.fields as field (field.id)}
@@ -200,7 +200,7 @@
   .cycle-diary-description,
   .cycle-diary-privacy {
     color: var(--text-secondary);
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 
@@ -234,7 +234,7 @@
 
   .cycle-diary-field label {
     color: var(--text-secondary);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
   }
 
   .cycle-diary-field input,
@@ -246,7 +246,7 @@
     background: var(--surface-control);
     color: var(--text-primary);
     font: inherit;
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-small);
     padding: 0.45rem;
   }
 
@@ -264,7 +264,7 @@
 
   .cycle-diary-error {
     color: var(--status-danger-strong-text);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
   }
 
   .cycle-diary-entries {
@@ -291,21 +291,21 @@
     flex-wrap: wrap;
     gap: 0.35rem 0.75rem;
     color: var(--text-secondary);
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
     margin-top: 0.35rem;
   }
 
   .cycle-diary-entry-count {
     color: var(--text-secondary);
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
   }
 
   .cycle-diary-boundaries {
     margin: 0;
     padding-left: 1.1rem;
     color: var(--text-secondary);
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 </style>

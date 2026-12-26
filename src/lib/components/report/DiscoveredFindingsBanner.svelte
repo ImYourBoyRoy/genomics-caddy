@@ -2,7 +2,7 @@
 <script lang="ts">
   import { getDiscoveredFindingsSummary } from "../../api/tauri";
   import type { DiscoveredFindingSummary, GenomeSample } from "../../types/genomics";
-  import ActivityPulse from "../common/loading/ActivityPulse.svelte";
+  import CalmProgress from "../common/loading/CalmProgress.svelte";
 
   import type { VariantNavTarget } from "../../constants/traitCategories";
 
@@ -48,14 +48,13 @@
 
 {#if isLoading}
   <div class="discoveries-banner loading no-print">
-    <ActivityPulse message="Loading agent discoveries…" accent="var(--status-info-text)" maxWidth="100%" />
+    <CalmProgress message="Loading agent discoveries…" accent="var(--status-info-text)" maxWidth="100%" />
   </div>
 {:else if loadError}
   <!-- silent fail -->
 {:else if activeFindings.length > 0}
   <div class="discoveries-banner no-print">
     <div class="banner-header">
-      <span class="banner-icon">🕵️</span>
       <div>
         <strong>{activeFindings.length} active variant{activeFindings.length === 1 ? "" : "s"}</strong>
         from Research Agent scans not in the curated trait report.
@@ -109,8 +108,8 @@
               {/if}
             {/if}
             <span class="mini-nav">
-              <button type="button" class="mini-btn" aria-label="Open on genome map" onclick={() => onNavigate?.(item.rsid, "map")}>🗺️</button>
-              <button type="button" class="mini-btn" aria-label="Open in raw browser" onclick={() => onNavigate?.(item.rsid, "browser")}>🔍</button>
+              <button type="button" class="mini-btn" aria-label="Open on genome map" onclick={() => onNavigate?.(item.rsid, "map")}></button>
+              <button type="button" class="mini-btn" aria-label="Open in raw browser" onclick={() => onNavigate?.(item.rsid, "browser")}></button>
             </span>
           </li>
         {/each}
@@ -129,7 +128,7 @@
     border-radius: 10px;
     padding: 12px 14px;
     margin-bottom: 12px;
-    font-size: 0.82rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
 
@@ -145,10 +144,6 @@
     gap: 10px;
   }
 
-  .banner-icon {
-    font-size: 1.1rem;
-  }
-
   .toggle-btn {
     margin-left: auto;
     background: transparent;
@@ -156,7 +151,7 @@
     color: var(--text-primary);
     border-radius: 6px;
     padding: 4px 10px;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     cursor: pointer;
   }
 
@@ -202,7 +197,7 @@
 
   .technical-details {
     color: var(--text-secondary);
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
   }
 
   .technical-details summary {
@@ -233,7 +228,7 @@
   }
 
   .finding-link code {
-    color: var(--accent);
+    color: var(--accent-bright);
   }
 
   .gene {
@@ -243,19 +238,19 @@
 
   .gt {
     font-family: var(--font-mono, monospace);
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
   }
 
   .clinvar {
     display: block;
     margin-left: 0.5rem;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     opacity: 0.85;
   }
 
   .more-note {
     margin: 8px 0 0;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
   }
 
   .mini-nav {

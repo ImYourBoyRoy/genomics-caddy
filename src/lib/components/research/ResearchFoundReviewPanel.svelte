@@ -13,7 +13,8 @@
     reloadMarkerPacks,
   } from "../../api/tauri";
   import { markerPacksStore } from "../../utils/markerPacksState.svelte";
-  import ActivityPulse from "../common/loading/ActivityPulse.svelte";
+  import CalmProgress from "../common/loading/CalmProgress.svelte";
+  import { activateOnKey } from "../../utils/keyboardActivation";
   import "#lib/styles/components/vector-workbench.css";
 
   interface Props {
@@ -231,14 +232,14 @@
   </header>
 
   {#if !actionsEnabled}
-    <div class="workbench-boot-banner" role="status">
-      <ActivityPulse message="Waiting for connections…" accent="var(--accent-bright)" />
+    <div class="workbench-boot-banner">
+      <CalmProgress message="Waiting for connections…" accent="var(--accent-bright)" />
     </div>
   {/if}
 
   {#if busy}
-    <div class="workbench-boot-banner" role="status">
-      <ActivityPulse message={progressMessage || "Working…"} accent="var(--status-info-text)" />
+    <div class="workbench-boot-banner">
+      <CalmProgress message={progressMessage || "Working…"} accent="var(--status-info-text)" />
     </div>
   {/if}
 
@@ -279,10 +280,16 @@
             {#each filtered as m (String(m.rsid))}
               <tr
                 class:selected={String(m.rsid) === selectedRsid}
+                tabindex="0"
+                aria-current={String(m.rsid) === selectedRsid ? "true" : undefined}
                 onclick={() => {
                   selectedRsid = String(m.rsid);
                   onOpenRsid?.(String(m.rsid));
                 }}
+                onkeydown={activateOnKey(() => {
+                  selectedRsid = String(m.rsid);
+                  onOpenRsid?.(String(m.rsid));
+                })}
               >
                 <td class="font-mono">{String(m.rsid)}</td>
                 <td>{String(m.gene || "")}</td>

@@ -5,6 +5,7 @@
   import "#lib/styles/components/research-connection-card.css";
   import "#lib/styles/components/research-scope-section.css";
   import "#lib/styles/components/research-job-controls.css";
+  import "#lib/styles/components/calm-progress.css";
   import "#lib/styles/components/research-live-log.css";
   import {
     startResearchEventListeners,
@@ -54,7 +55,7 @@
   import PackDraftPanel from "./PackDraftPanel.svelte";
   import ResearchFoundReviewPanel from "./ResearchFoundReviewPanel.svelte";
   import VectorAtlasPanel from "../ai/evidence/VectorAtlasPanel.svelte";
-  import ActivityPulse from "../common/loading/ActivityPulse.svelte";
+  import CalmProgress from "../common/loading/CalmProgress.svelte";
   import "#lib/styles/components/vector-workbench.css";
 
   function formatSweepStartError(raw: string): string {
@@ -111,9 +112,9 @@
 
   let workbenchBootMessage = $derived.by(() => {
     if (!isConfigLoaded) return "Loading saved connection settings…";
-    if (connectionActivity.phase === "checking-qdrant") return "Checking vector database…";
+    if (connectionActivity.phase === "checking-qdrant") return "Looking for the vector database…";
     if (connectionActivity.phase === "checking-ollama" || ollamaStatus === "testing") {
-      return "Checking Ollama embedding models…";
+      return "Looking for embedding models on your computer…";
     }
     if (connectionActivity.phase === "loading-scope") return "Preparing research scope…";
     return "Finishing startup checks…";
@@ -350,7 +351,7 @@
     }
 
     pushLog("Verifying Qdrant and Ollama before sweep…");
-    connectionActivity = { phase: "checking-qdrant", message: "Pinging Qdrant server…" };
+    connectionActivity = { phase: "checking-qdrant", message: "Looking for the vector database…" };
 
     try {
       const status = await withInvokeTimeout(
@@ -375,7 +376,7 @@
         `Qdrant ready — ${status.vectors_count?.toLocaleString() ?? 0} vectors in '${config.collection}'.`
       );
 
-      connectionActivity = { phase: "checking-ollama", message: "Scanning Ollama embedding models…" };
+      connectionActivity = { phase: "checking-ollama", message: "Looking for embedding models on your computer…" };
       ollamaStatus = "testing";
       const models = await withInvokeTimeout(
         scanOllamaModels(ollamaUrl, ollamaToken || undefined),
@@ -613,7 +614,6 @@
 
 <div class="research-panel">
   <header class="research-hero">
-    <div class="research-hero-icon">🔬</div>
     <div>
       <h1>Vector Research</h1>
       <p>
@@ -642,7 +642,6 @@
 
     {#if !selectedSample}
       <div class="glass-card empty-state">
-        <div class="empty-icon">🧬</div>
         <h3>No Genome Loaded</h3>
         <p>Load a genomic sample in the sidebar to configure sweep scopes and run enrichment.</p>
       </div>
@@ -686,8 +685,8 @@
       </nav>
 
       {#if !workbenchReady}
-        <div class="workbench-boot-banner" role="status" aria-live="polite">
-          <ActivityPulse message={workbenchBootMessage} accent="var(--accent-bright)" />
+        <div class="workbench-boot-banner">
+          <CalmProgress message={workbenchBootMessage} accent="var(--accent-bright)" />
           <p>Viewer, map, packs, and review unlock after connections finish loading.</p>
         </div>
       {/if}

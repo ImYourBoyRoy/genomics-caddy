@@ -63,6 +63,17 @@
       "orientation_source": "NCBI dbSNP rs11571833 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward T encodes Ter, alternative Lys; matches the named amino-acid change",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0109,
+          "AFR": 0.0008,
+          "EAS": 0.0,
+          "SAS": 0.0082,
+          "AMR": 0.0029
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NCBI ClinVar BRCA2 c.9976A>T Variation Entry",
@@ -887,6 +898,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs17879961 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.005,
+          "AFR": 0.0,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "ClinVar CHEK2 I157T",
@@ -1830,6 +1852,17 @@
       "orientation_source": "NCBI dbSNP rs1801155 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward A encodes Lys, alternative Ile; matches the named amino-acid change",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0006,
+          "AFR": 0.0,
+          "EAS": 0.0,
+          "SAS": 0.0008,
+          "AMR": 0.0006
+        },
+        "source": "gnomAD genomes via Ensembl REST (1000 Genomes Phase 3 had no data for this variant)",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "ClinVar APC I1307K",
@@ -1945,6 +1978,17 @@
         "inheritance_model": "autosomal_recessive",
         "clinical_state": "unknown"
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0,
+          "AFR": 0.0,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0014
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NCI PDQ Genetics of Colorectal Cancer",
@@ -2011,6 +2055,17 @@
         "interpretation_class": "susceptibility_context",
         "inheritance_model": "autosomal_recessive",
         "clinical_state": "unknown"
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0089,
+          "AFR": 0.0,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0043
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {
@@ -2709,6 +2764,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs149617956 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.002,
+          "AFR": 0.0008,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0014
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NCBI ClinVar",
@@ -2766,6 +2832,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1805007 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0716,
+          "AFR": 0.003,
+          "EAS": 0.001,
+          "SAS": 0.0051,
+          "AMR": 0.0159
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "MC1R variants as predictors of red hair and pigmentation traits",
@@ -2815,6 +2892,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1805008 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0616,
+          "AFR": 0.0038,
+          "EAS": 0.0,
+          "SAS": 0.0041,
+          "AMR": 0.0029
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "MC1R variants as predictors of red hair and pigmentation traits",
@@ -2866,6 +2954,17 @@
       "orientation_source": "NCBI dbSNP rs1805009 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward C encodes His, alternative Asp; matches the named amino-acid change",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.008,
+          "AFR": 0.0015,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0101
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "MC1R variants as predictors of red hair and pigmentation traits",
@@ -3646,6 +3745,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs138213197 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.001,
+          "AFR": 0.0,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NCBI ClinVar",
@@ -3879,6 +3989,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs16969968 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3658,
+          "AFR": 0.0234,
+          "EAS": 0.0268,
+          "SAS": 0.182,
+          "AMR": 0.2089
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CHRNA5 rs16969968 smoking/lung cancer GWAS context",
@@ -3927,6 +4048,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs6983267 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.499,
+          "AFR": 0.9523,
+          "EAS": 0.3879,
+          "SAS": 0.5317,
+          "AMR": 0.5504
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide polygenic risk scores for colorectal cancer",
@@ -3983,6 +4115,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2981582 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4205,
+          "AFR": 0.4947,
+          "EAS": 0.3165,
+          "SAS": 0.3436,
+          "AMR": 0.4179
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Population-specific validation of 77- and 313-variant breast cancer PRS",
@@ -4038,6 +4181,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs3803662 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2913,
+          "AFR": 0.5673,
+          "EAS": 0.619,
+          "SAS": 0.273,
+          "AMR": 0.3905
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Population-specific validation of 77- and 313-variant breast cancer PRS",
@@ -4101,6 +4255,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs889312 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2833,
+          "AFR": 0.3374,
+          "EAS": 0.5347,
+          "SAS": 0.3916,
+          "AMR": 0.4107
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Population-specific validation of 77- and 313-variant breast cancer PRS",
@@ -4195,6 +4360,17 @@
         "basis": "CPIC guideline: DPYD and Fluoropyrimidines (PMID 29152729, 2017). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.005,
+          "AFR": 0.0008,
+          "EAS": 0.0,
+          "SAS": 0.0082,
+          "AMR": 0.0014
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC Guideline for DPYD and fluoropyrimidines",
@@ -4240,6 +4416,17 @@
         "basis": "CPIC guideline: DPYD and Fluoropyrimidines (PMID 29152729, 2017). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.001,
+          "AFR": 0.0,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC Guideline for DPYD and fluoropyrimidines",
@@ -4286,6 +4473,17 @@
         "basis": "CPIC guideline: DPYD and Fluoropyrimidines (PMID 29152729, 2017). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.007,
+          "AFR": 0.0008,
+          "EAS": 0.0,
+          "SAS": 0.001,
+          "AMR": 0.0029
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC Guideline for DPYD and fluoropyrimidines",
@@ -4333,6 +4531,17 @@
         "basis": "CPIC guideline: DPYD and Fluoropyrimidines (PMID 29152729, 2017). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0239,
+          "AFR": 0.0008,
+          "EAS": 0.0,
+          "SAS": 0.0194,
+          "AMR": 0.0058
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC Guideline for DPYD and fluoropyrimidines",
@@ -4378,6 +4587,17 @@
         "basis": "CPIC guideline: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0278,
+          "AFR": 0.003,
+          "EAS": 0.0,
+          "SAS": 0.0041,
+          "AMR": 0.0403
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC Guideline for thiopurines and TPMT/NUDT15",
@@ -4422,6 +4642,17 @@
         "basis": "CPIC guideline: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0288,
+          "AFR": 0.0666,
+          "EAS": 0.0218,
+          "SAS": 0.0174,
+          "AMR": 0.0576
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC Guideline for thiopurines and TPMT/NUDT15",
@@ -4468,6 +4699,17 @@
         "basis": "CPIC guideline: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.006,
+          "AFR": 0.0008,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0058
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC Guideline for thiopurines and TPMT/NUDT15",
@@ -4510,6 +4752,17 @@
       "clinical_actionability": {
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.002,
+          "AFR": 0.0008,
+          "EAS": 0.0952,
+          "SAS": 0.0695,
+          "AMR": 0.0447
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {

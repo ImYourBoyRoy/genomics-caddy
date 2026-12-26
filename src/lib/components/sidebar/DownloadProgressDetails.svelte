@@ -1,6 +1,12 @@
 <script lang="ts">
-  import type { DownloadProgressSample } from '../../utils/offlineDownloadProgress';
-  import { formatTransferEta, formatTransferSize } from '../../utils/offlineDownloadProgress';
+  import {
+    formatEtaLeft,
+    formatFileProgress,
+    formatResumed,
+    formatSpeedText,
+    speedReadout,
+    type DownloadProgressSample,
+  } from '../../utils/offlineDownloadProgress';
   import Tooltip from '../common/Tooltip.svelte';
   import ProgressTrack from './ProgressTrack.svelte';
 
@@ -8,34 +14,35 @@
     progress: DownloadProgressSample;
     label: string;
     compact?: boolean;
+    /** The smoothed time left as shown (once a second); falls back to the sample's own estimate. */
+    shownEtaSeconds?: number | null;
   }
 
-  let { progress, label, compact = false }: Props = $props();
+  let { progress, label, compact = false, shownEtaSeconds = null }: Props = $props();
 
+  // Nothing before the first sample, a calm "Measuring…" for the first 3 s or 1 MiB, then real numbers.
+  const readout = $derived(speedReadout(progress));
   const transferRate = $derived(
-    progress.speedBytesPerSecond == null
-      ? 'Measuring transfer speed…'
-      : `${(progress.speedBytesPerSecond / 1_000_000).toFixed(1)} MB/s`,
+    readout === 'ready' ? (formatSpeedText(progress.speedBytesPerSecond) ?? '') : readout === 'measuring' ? 'Measuring…' : '',
   );
 
   const remaining = $derived(
     progress.totalBytes > 0 && progress.bytesDone >= progress.totalBytes
       ? 'Transfer complete · verifying file'
-      : progress.etaSeconds == null
-      ? progress.totalBytes > 0 ? 'Estimating time…' : 'Total size unavailable · ETA unavailable'
-      : formatTransferEta(progress.etaSeconds),
+      : progress.totalBytes <= 0
+        ? 'Total size unavailable · ETA unavailable'
+        : readout === 'ready'
+          ? (formatEtaLeft(shownEtaSeconds ?? progress.etaSeconds) ?? '')
+          : '',
   );
+  const resumed = $derived(formatResumed(progress));
 </script>
 
 <div class="download-progress-details" class:compact role="group" aria-label={label}>
   <ProgressTrack percent={progress.percent} label={`${label} progress`} spaced={compact} />
   <div class="download-progress-line">
     <span>
-      {#if progress.totalBytes > 0}
-        {formatTransferSize(progress.bytesDone)} of {formatTransferSize(progress.totalBytes)}
-      {:else}
-        {formatTransferSize(progress.bytesDone)} received
-      {/if}
+      {formatFileProgress(progress)}
     </span>
     <Tooltip
       label="Download percentage"
@@ -55,9 +62,9 @@
     <span>{transferRate}</span>
     <span>{remaining}</span>
   </div>
-  {#if progress.resumedBytes > 0}
+  {#if resumed}
     <div class="download-progress-resume">
-      Resumed · {formatTransferSize(progress.resumedBytes)} retained
+      {resumed}
     </div>
   {/if}
 </div>
@@ -85,7 +92,7 @@
     gap: 0.5rem;
     min-width: 0;
     color: var(--text-secondary);
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.35;
     font-variant-numeric: tabular-nums;
   }
@@ -120,8 +127,8 @@
   }
 
   .download-progress-info {
-    color: var(--accent);
-    font-size: 0.72rem;
+    color: var(--accent-bright);
+    font-size: var(--ds-fs-small);
     text-decoration: none;
   }
 
@@ -137,7 +144,7 @@
     border-radius: 999px;
     color: var(--status-accent-text);
     background: var(--status-accent-bg);
-    font-size: 0.66rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.3;
   }
 </style>

@@ -58,7 +58,7 @@
   {#if expanded}
     <div class="reproductive-intake-body">
       <p class="reproductive-intake-description">{REPRODUCTIVE_INTAKE_SCHEMA.description}</p>
-      <p class="reproductive-intake-privacy">🔒 {REPRODUCTIVE_INTAKE_SCHEMA.privacy_note}</p>
+      <p class="reproductive-intake-privacy">{REPRODUCTIVE_INTAKE_SCHEMA.privacy_note}</p>
 
       {#each visibleGroups as group (group.id)}
         <fieldset class="reproductive-intake-group">
@@ -133,7 +133,7 @@
   .reproductive-intake-description,
   .reproductive-intake-privacy {
     color: var(--text-secondary);
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 
@@ -165,7 +165,7 @@
 
   .reproductive-intake-group legend {
     color: var(--text-primary);
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
     padding: 0 0.25rem;
   }
@@ -182,7 +182,7 @@
 
   .reproductive-intake-field label {
     color: var(--text-secondary);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
   }
 
   .reproductive-intake-field input,
@@ -194,7 +194,7 @@
     background: var(--surface-control);
     color: var(--text-primary);
     font: inherit;
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-small);
     padding: 0.45rem;
   }
 
@@ -205,7 +205,8 @@
 
   .reproductive-intake-field input:focus,
   .reproductive-intake-field textarea:focus {
-    outline: none;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
     border-color: var(--accent);
   }
 
@@ -213,7 +214,7 @@
     margin: 0;
     padding-left: 1.1rem;
     color: var(--text-secondary);
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
   }
 </style>

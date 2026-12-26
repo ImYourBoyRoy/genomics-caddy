@@ -92,15 +92,51 @@ SQLite sidecars, and curated marker-pack source data.
   alone is not sufficient. Enforce the gate in the native command layer as well
   as the UI. Startup may load profile metadata but must not generate a DNA
   report before the validated chain is available.
+- Start-up opens a profile only by the rule in `src/lib/utils/startupProfileChoice.ts` (pure, tested): no profile shows the
+  welcome flow, exactly one opens directly, two or more open the remembered one when it still exists and otherwise show the
+  `ProfileChooser` ("Whose results do you want to open?", remember box, Open) BEFORE any report is built; never open
+  `samples[0]` or "the newest" by position. `runPageBootstrap` only loads metadata and returns a decision: it must never
+  await a report (the window appears right after the checklist, db, stats, profile, and the Report tab shows its own progress
+  after the person chooses), and a report is built only for a profile the person chose or that is the only one. The remembered
+  choice is the profile id alone in localStorage `gc.startup.profileId` (never a name or genotype), forgotten when that
+  profile is missing at start or deleted (`forgetRememberedProfileIf` in the delete callback), and editable in Settings, General,
+  "Open at start" (`StartupProfileSetting.svelte`). `maybeOfferUnknownSexSelection` still runs only after a report exists
+  (inside `selectSample`). `ProfileChooser.styles.test.ts` and `pageBootstrap.test.ts` pin this.
 - Reference catalog downloads may run before liftover or DNA import. The local
   genotype-derived variant index must be skipped until liftover validates, and
   the UI must clearly offer the missing catalog downloads.
 - Reference-data progress (download, update, index, delete) must stay visible outside
-  Settings. The left bar's "Reference databases" section and its sticky activity strip
-  (inside `.sidebar-scroll`, above the footer) and the report-page `CatalogStatusStrip`
-  derive their state from `src/lib/components/sidebar/referenceDatabases.ts` and
-  `referenceActivity.ts`; do not add a download path that shows progress only in a
-  dialog. A press on a download button while a sync runs must say so, never return silently.
+  Settings, on two surfaces only: the left bar's "Reference data" card (the detailed
+  place) and the report-page `CatalogStatusStrip`, a slim one-line bar (about 36 px: text,
+  one small progress track, the existing buttons) that is not rendered when everything is
+  ready and never repeats the card's "N of 9 databases ready" line. Both derive their state from
+  `src/lib/components/sidebar/referenceDatabases.ts` and `referenceActivity.ts`. The old
+  sticky `ReferenceActivityBar` at the bottom of the sidebar was removed because it let the
+  scrolling list show through; never pin a second progress surface over the sidebar, and do not
+  add a download path that shows progress only in a dialog. A press on a download button while a
+  sync runs must say so, never return silently. The left bar has two groups, each one surface with
+  flat rows inside: "Your DNA" (profile list, select, delete, add) and ONE "Reference data" card
+  (`ReferenceDatabasesPanel.svelte`). The card's collapsed view is a plain status line ("All set",
+  "4 of 9 databases ready", "Downloading…"; wording in the pure, tested `referenceDataCard.ts`), one calm
+  sentence that says the progress in words (no segmented bar: seven segments against "of 9" confused) and a
+  single primary action ("Download missing", or "Update" when only updates are waiting). The "public files, nothing of
+  your DNA is sent" note (`REFERENCE_PRIVACY_NOTE`) sits inside Details. Everything technical (per-database rows with sizes, source and version, live
+  progress, delete, and the app/marker-pack/database/genome-map update checks from
+  `DataStatusCard.svelte`, which has no surface of its own) sits in the "Details" accordion, closed
+  by default. `Sidebar.svelte` opens it by itself while a download or update runs (not for quiet
+  automatic upkeep) and when a database failed or an update check did not finish, and folds it
+  again when the app opened it and the reason is gone. Do not add a second "Check for updates"
+  control or a separate "Updates & data" panel; source URLs, versions and sizes stay inside Details.
+  Sidebar type comes from `design-tokens.css` (nothing a person reads under 14px; group labels are sentence case, semibold); `sidebarSurfaces.styles.test.ts` pins the surfaces, the accordion and the type rules.
+- The plain description of each reference database (what it is, what it adds to the report, what is
+  lost without it, who publishes it) and the one-sentence state explanations live only in
+  `src/lib/components/sidebar/referenceDatabaseInfo.ts`. The Details rows show them behind a per-row
+  "About" disclosure (closed by default; the first line stays name plus state chip) together with quiet
+  facts from the offline status (records, size, last updated, version, source address), and Settings >
+  Data & updates > Storage reads the same one-line description. Add an entry there when a database or
+  downloadable asset is added (`referenceDatabaseInfo.test.ts` checks every id, a grade-8 reading level,
+  no jargon and no result, cure or dose claims). Do not invent a "used for N findings" figure; the report
+  has no per-database count.
 - `src/lib/marker-packs/` is the curated source of marker packs and support
   resources. Never remove a marker pack for cleanup or synchronization work.
 - Keep every curated pack synchronized with its mirror under
@@ -172,6 +208,41 @@ SQLite sidecars, and curated marker-pack source data.
   some in non-minimal form), decoys and benign controls into a public genome and runs the
   production importers, scan and gene screen. Last result: 59/59 found, 0 false positives,
   scan 5 s. Public data only.
+- Saved report (`report_cache.rs`): `generate_report` keeps the last report of each profile in
+  `<data dir>/samples/<id>/report_cache.json` so opening it again is instant ("Opened your saved report"). It is
+  derived from private genotype data: it stays in the data directory beside the profile database, never in the
+  repository, never exported, removed by `delete_sample` (`report_cache::delete`, before the DB delete) and by
+  erase-all (it sits under `samples/`, covered by a `library.rs` test). A stale report must never be served: the
+  key is a SHA-256 over every input the report reads (profile genotype/sequencing/structural/import content hash,
+  registry sex label, template hash, pack bundle, app version and executable identity, size+mtime of each
+  reference sidecar and its non-empty `-wal`, the registry rows written by imports/downloads, legacy fallback table
+  counts, the liftover chain, gnomAD release and its cached frequency table). When the report starts reading a new
+  input (a table, a sidecar, a setting), add it to `ReportKeyInputs` in the same change and extend the "any single
+  input changes the key" test. Do not key on `-shm` or on registry probe columns (`checked_*`, `update_available`),
+  which change on every read or update check. Any read error, bad checksum, other format, oversized entry
+  (256 MiB) or key difference is a miss: rebuild and overwrite, never fail the report. The Refresh path passes
+  `forceRefresh` and always rebuilds. The liftover gate still runs before the cache lookup.
+- Report queries must be index-backed, and a report is never allowed to scan a large reference table. No
+  `LOWER(col) IN (...)`, `LIKE`-only filter, `COUNT(*)` or other function-wrapped predicate on a ClinVar, GWAS,
+  dbSNP or submission table: SQLite cannot use an index for it, so it reads millions of wide rows (the report took
+  126 s in the gene screen, 81 s in the ClinVar join and 50 s in the marker lookup before this was fixed). Compare the
+  stored column directly (`rsid IN (...)`, guarded by `stored_rsids_are_lower_case` when the stored case is not
+  guaranteed), keep `+c.assembly = ?` where an index on a different column should drive the plan, join from the small
+  side (the profile) and read wide tables only for rows that already passed every test that does not need them
+  (ClinVar submissions are read per carried variant, `submission_candidates`). Extra indexes the report relies on live
+  in `src-tauri/src/offline/report_indexes.rs` (`idx_clinvar_reference_screen` partial covering,
+  `idx_clinvar_reference_join` covering): the importer builds them, `optimize_clinvar_file` adds them once to an older
+  file in the background at start-up (never in `db.rs` on connect: a build takes a minute), and every query that uses
+  one must also be correct, only slower, without it. A new report query needs an `EXPLAIN QUERY PLAN` test and, when it
+  replaces another, an equivalence test against the old query kept as the oracle (`report/perf_equivalence.rs`,
+  `gene_screen.rs` tests). The saved-report check reuses the profile hash only when the profile's files are
+  unchanged and older than the hash by the racy margin (`profile_data_fingerprint_cached`); never shorten that to a
+  file time alone.
+- Report timing: `generate_report` and `report.rs` write `[REPORT_TIMING] sample=<id> phase=<name> ms=<n>` lines to
+  the app log (`report_timing.rs`; phase names are `[a-z0-9_]+`, never genotype values or names). Add a phase
+  line around any new slow step. `COUNT(*)` on reference or per-sample tables is banned in the report and connect
+  paths (they scan tens of millions of rows); test presence with `EXISTS(... LIMIT 1)`. The gnomAD release check
+  in `generate_report` is bounded (8 s) and falls back to the stored release.
 - Sequencing frequency check: after the ClinVar scan the report can only use gnomAD data that is already
   cached. `generate_report` (`lib.rs`, `prefetch_sequencing_frequencies`) first calls
   `research::gnomad::prefetch_variant_frequencies` for the ClinVar-matched, GRCh38 hits (cap 250,
@@ -198,9 +269,9 @@ SQLite sidecars, and curated marker-pack source data.
   `genomewide_clinvar.changes`. It records nothing when the assembly is unverified or the findings list was capped.
   The counselor handoff (`clinicianSummary.ts`, `counselor`) is deterministic: lab-confirmation wording per call type,
   changes, and questions. Never reword it into a diagnosis.
-- CI's clippy gate is `-W clippy::pedantic -D warnings` (`pnpm run cargo:clippy`), stricter than the builder's
-  `build.py --lint-only` step (plain `-D warnings`). Before pushing, run the pedantic command on the builder too,
-  or CI will fail on lints like `semicolon_if_nothing_returned`.
+- CI's clippy gate is `-W clippy::pedantic -D warnings` (`pnpm run cargo:clippy`). The builder's strict lint
+  (`scripts/remote_build/lint.py`, `build.py --lint-only`) now runs the same flags on every target, so a green
+  builder lint means a green CI clippy step. Keep the two in step if either changes.
 - Windows test lane: run the standard Rust tests in debug mode. A `--release` test build fails
   `portable_update::tests::debug_builds_use_the_installer_channel` by design.
 - Never put `c.assembly = ?` beside a `variation_id` lookup in ClinVar SQL without `+c.assembly`:
@@ -210,6 +281,15 @@ SQLite sidecars, and curated marker-pack source data.
   Living DNA (`genotype`) and MyHeritage/FamilyTreeDNA (`result`, labelled
   "MyHeritage / FamilyTreeDNA"). Add a new vendor by extending the header check and a test,
   not the import or report code.
+- The importer confirms the column separator from the data rows, not only the header
+  (`infer_delimiter`: tab, comma, or runs of spaces), drops a UTF-8 byte order mark, reads comment
+  text that is not valid UTF-8 without failing, ignores non-`#` text before the header (reported as
+  a warning), tolerates stray trailing empty columns, and skips `__MACOSX/._*` stubs in zips.
+  A heading-only line between row blocks (Ancestry's "Pre-verification SNPs") is not a malformed row: any
+  malformed row, duplicate or warning sends the import to the "Review DNA import" confirmation screen
+  (`pageSampleHandlers.ts` `requiresReview`), which looks like a stall at "Validate DNA export".
+  A malformed-row warning states the column count found, never a genotype; a failed import says how
+  the file was read. Test with synthetic text only.
 - New GWAS trait markers need at least two concordant independent studies
   (direction computed from the GWAS Catalog V2 OR/beta, not from the reported
   "risk allele", which can be the lower-odds allele), a non-palindromic site,
@@ -289,6 +369,16 @@ SQLite sidecars, and curated marker-pack source data.
   explicit disclosure design before any automatic escalation. Keep the measured
   phenotype in the record (PTPN22's OR 4.57 is rheumatoid-factor-positive
   rheumatoid arthritis only; PNPLA3's twofold is hepatic fat, not disease risk).
+- `effect_allele_frequency` (optional pack row field): `{populations: {EUR, AFR, EAS, SAS, AMR}, source, retrieved}` is the public
+  frequency (0 to 1) of the allele the engine COUNTS (the forward-strand effect allele: the curated letter if it is in
+  `expected_plus_alleles`, else its complement), never of the other allele and never of the letter as written on a reverse-strand gene.
+  Take it from a public population source (1000 Genomes Phase 3 via Ensembl REST; gnomAD genomes only where 1000 Genomes has none) and
+  say which in `source`. A/T and C/G rows get it only with `effect_allele_strand_basis`; when orientation, multi-allelic status or
+  agreement with independent studies is doubtful, omit the field rather than guess (a row without it is "frequency unknown" and no
+  frequency rule hides it). It orders and words results only: it never changes severity, tier, `impact` or a clinically flagged row's
+  visibility, and it is never shown as a risk number. The validator checks the five keys (0..1), a source and a date;
+  `markerPackFrequencies.test.ts` checks orientation anchors, cross-pack agreement and the known omissions. The Rust `MarkerDefinition`
+  (`deny_unknown_fields`) and the TypeScript pack types carry it as optional; `report.rs` passes it to the link unchanged.
 - `clinical_actionability` (`guideline_action` needs a named guideline with PMID,
   `confirm_then_discuss`, `monitoring_context`, `none_established`, plus a basis)
   is separate from effect size and evidence tier; never infer it from either.
@@ -318,13 +408,71 @@ SQLite sidecars, and curated marker-pack source data.
   Before tagging a release run `pnpm run packs:shipped-hashes` and commit the
   result (it no longer decides replacement, but keeps the release history).
   Replacement always backs the old file up first; never skip the backup.
-- Automatic reference-data upkeep (`src/lib/utils/referenceAutoMaintain.ts`,
-  `referenceAutoPrefs.ts`, wired in `Sidebar.svelte`). Pure decision function: downloads
-  missing primaries and updates outdated assets with backoff, skips anything the
-  person deleted (remembered in localStorage) and anything handled in the last 12 h.
-  Only public files; never loops on a stale remote flag. A GWAS catalog with rows but no
-  `reported_risk_allele` is flagged by `asset_semantic_refresh_required` and re-imported
-  from the local file.
+- Reference-data update mode (`src/lib/utils/referenceAutoPrefs.ts`,
+  `referenceAutoMaintain.ts`, wired in `Sidebar.svelte`). Reference data updates only when
+  the user chooses. The mode is `manual` (default), `notify` or `auto`, stored in
+  localStorage `gc.referenceData.mode`. Migration from the legacy `gc.referenceData.auto`
+  key: a stored new value wins; legacy `on` becomes `auto`; legacy `off` and no stored
+  value become `manual`; the legacy key is read only, never written. `decideAutoMaintenance`
+  acts only in `auto` (downloads missing primaries and updates outdated assets with
+  backoff, skips anything the person deleted and anything handled in the last 12 h);
+  `notify` and `manual` never download. `gc.referenceData.checkTiming` (`launch` default,
+  `manual`) controls remote checks: `launch` means at most one check per 24 h, skipped
+  when every installed asset's `last_checked_at` is newer (`launchCheckDecision`, read
+  from the local inventory first); `manual` schedules no check at all, only the Check
+  button. A one-time dismissible notice tells people with no stored choice that the
+  default changed. Only public files; never loops on a stale remote flag. A GWAS catalog
+  with rows but no `reported_risk_allele` is flagged by `asset_semantic_refresh_required`
+  and re-imported from the local file.
+- Reference-data status path (`offline/sync.rs` `check_offline_updates`,
+  `offline/inventory.rs`). The status check and `get_local_offline_inventory` use a
+  registry-only connection (`db::connect_registry_status` / `connect_registry_inventory`);
+  they never open `user_genome.db` or a profile database and never scan a table: counts
+  are the registry `row_count` (a constant-time `EXISTS` only zeroes an emptied table).
+  dbSNP merged and withdrawn share one table, so each is "indexed" by its own
+  `indexed_at`, never by the table. Probes are HEAD first on one shared client with a
+  `GenomicsCaddy/<version>` User-Agent; the ranged GET runs only when HEAD gives neither
+  ETag nor Last-Modified. Update flags are never cleared before probing: a source that
+  fails keeps its previous flag and gets a `remote_error`. Concurrent checks share one
+  run (single-flight). The locus index count is the registry value; only the sync path
+  may open sample databases.
+- Downloads (`offline/download.rs`, pure rules in `offline/transfer.rs`).
+  `download_to_path_with` sends one GET (no HEAD pre-flight); resume sends `Range` plus
+  `If-Range` from the saved `.part.meta` validators and still requires a validated byte
+  range. One shared client: 30 s connect, 60 s idle, no total timeout. Up to 5 attempts
+  with 2/4/8/16 s jittered backoff, honouring `Retry-After`; only network, timeout, 5xx
+  and 429 retry (never 404/401/403, disk full, size ceiling or cancel). A server with no
+  validator gets at most one restart from zero for files over 100 MiB. The `.md5`
+  sidecar is fetched before the body and a mismatch never deletes a good `dest`. The
+  cancel flag is process-wide (`request_download_cancel`, reset at run start) and keeps
+  `.part` files. Errors are typed (`TransferErrorKind`) with plain-language messages; the
+  gnomAD index download uses the same engine (512 MiB ceiling).
+- Sync scheduling and storage (`offline/scheduler.rs`, `asset_state.rs`, `storage.rs`,
+  `transfer_control.rs`). One run holds `resource_operation_mutex`. At most 3 downloads
+  at once and 1 per host family (`scheduler::host_family`; both NCBI hosts are one);
+  one import worker takes the lowest manifest-order file that has landed, so imports
+  never overlap. Import dependencies live in `scheduler::import_dependencies` (today only
+  the variant-locus index, which waits for the liftover chain). A failed asset never
+  stops the others. Every stage change emits `offline:asset_state` (monotonic `seq`, full
+  snapshot, built without table scans); the frontend applies a snapshot only if its `seq`
+  is higher. Free space is checked before any download (typed `disk_full`) and each
+  active download reserves its bytes. `cancel_offline_downloads` stops downloads within
+  about a second (imports finish unless `cancel_offline_import`). Storage cleanup
+  (`cleanup_offline_partials`) is user-triggered, limited to `*.part` / `*.part.meta` in
+  the known download folders, never follows symlinks and refuses while a run is active;
+  nothing is ever deleted automatically. `windows-sys` is a Windows-only dependency for
+  free space.
+- One catalog model for every count the user reads
+  (`src/lib/utils/referenceCatalogModel.ts`, exposed as `referenceInventory.catalog`).
+  The denominator is always 9 (`REFERENCE_CATALOG_IDS`); the liftover chain is the Step 1
+  gate and the gnomAD indexes are optional, both outside the 9. "Ready" means that
+  asset's own `indexed` flag, never a table row count. The welcome card, sidebar rows,
+  activity strip, `CatalogStatusStrip` and `DataStatusCard` render the model and never
+  count from the id lists (`referenceCatalogGuard.test.ts` enforces it); groups show a
+  state chip, no number. `PRIMARY_CATALOG_IDS` now only feeds Automatic upkeep. The
+  local inventory seeds the store at launch, `offline:asset_state` patches it, and the
+  remote check only merges update flags, errors and remote sizes. Remote checks never
+  lock the Download buttons.
 - Signed pack updates (`src-tauri/src/pack_update.rs`, `scripts/build_pack_bundle.mjs`,
   `.github/workflows/publish-packs.yml`). Installed apps fetch `pack-bundle.json` +
   `.sig` from the rolling `pack-channel` GitHub pre-release (a pre-release so it never
@@ -425,6 +573,9 @@ SQLite sidecars, and curated marker-pack source data.
   personal evidence. Do not surface unrelated catalog-wide conditions, gaps,
   or generic recommendations as personalized guidance. General education is
   shown only on request and labeled as general.
+- The card's direction label is read from the row's own `interpretation` text (`layperson.ts` `findingDirection`), not from `impact`:
+  write "higher" or "lower" next to "risk" or "odds" ("is associated with higher venous clot risk"). "It increases venous clot risk" reads
+  as no direction, and a risk row whose direction is not read is dropped from "Your summary" (Factor V Leiden was, until 2026-12-19).
 - Every personalized marker interpretation must give the direction for the
   measured outcome (for example, higher/lower level or odds, reduced/increased
   activity or exposure) or plainly say that the allele-specific direction is
@@ -446,6 +597,12 @@ SQLite sidecars, and curated marker-pack source data.
   individual genotype or calibrated model result exists. Direction-bearing
   non-RSID HLA, rare-variant, and repeat entries still need explicit measured
   direction or an explicit uncertainty statement.
+- A specific pack statement must not be hidden behind a catch-all translation group. `layperson_translations.json`
+  `translation_groups` (for example `cardiovascular_context`) serve only rows whose own text states no outcome or
+  direction; a row that says "higher atrial-fibrillation odds" or similar gets its own `translations` entry in the
+  row's words (the 2026-12-20 KCNN3 card read "heart and blood vessels, direction depends" until it was split out).
+  The summary also lists a card that names only a body area and says its direction depends on the exact result after
+  same-size cards that name a condition (`VAGUE_SUBJECT_ORDER`, `vagueSubjectOf`); never hide it.
 - `condition_integrations.json` entries with `signal_type: research_context`
   are population research, not personal condition evidence. Exclude them from
   personalized condition summaries, reports, AI handoffs, and exports unless
@@ -476,13 +633,184 @@ SQLite sidecars, and curated marker-pack source data.
  clinical-context routes unless validated consumer-array evidence exists.
 - Download resumes are safe only when the saved object identity and returned
   byte range validate. Progress rates exclude resumed bytes; unknown sizes or
-  row-index imports must not display fabricated percentages or ETAs.
+  row-index imports must not display fabricated percentages or ETAs. The ETA is shown
+  only after 3 s or 1 MiB were sampled, at most once a second, and aggregate ETAs
+  need every queued size known.
 - Reproductive and hormone resources must not infer anatomy, identity, current
   hormone levels, pregnancy, contraception, or adenomyosis from raw DNA.
   Route cycle symptoms, medication composition, and suspected pelvic disease to
   user-supplied context, labs, clinical history, and appropriate care.
 - Research-found drafts may target only the protected `research_found` pack;
   curated packs are not valid draft-merge targets.
+- Report tab layout (user, 2026-12-18: "chaotic when reviewing results"). Every block belongs to one chapter
+  in `src/lib/utils/reportChapters.ts` (the file holds the block-to-chapter table): summary, review, health, food,
+  movement, labs, databases, markers, reference. `DashboardSummaryPanel.svelte` renders the sticky
+  `ReportChapterNav` and the `ReportChapter` regions; `ReportView.svelte` supplies the markers and reference chapter
+  bodies as snippets and owns the open/closed state, saved per profile under `report-chapters-v1-<id>`.
+  Rules: Details for each result (the `summary` chapter, first, foldable) and Review first start open and Review first never collapses; a chapter body is built on first open (or before print) and then hidden with `hidden`, never removed
+  (print CSS and `printReport` reveal it); any jump to a marker, section or anchor must open its chapter first
+  (`openChapter` in `ReportView.svelte`); a new report block needs a chapter. The chapter bar is the one way to
+  navigate between chapters: do not add a second jump list, a repeated chapter intro, or a summary block that
+  restates a chapter's own list (the hero and "Details for each result" are the one ranked view; they add no list of their own beyond the ranking). Keep chapter styling in the static sheet
+  `styles/components/report-chapters.css`. The Food, Supplement and Training cards in the dashboard render
+  `plan.diet.themes`, `plan.supplementThemes` and `plan.activity.themes` through `RecommendationThemeGroupList`; the
+  Plan tab does the same from its own plan. The Tauri UI audit bridge (`agentUiBridge.ts`) measures `.theme-card`.
+- Grouped recommendations (`RecommendationTheme`, contract in `src/lib/utils/recommendationThemes.types.ts`) render through
+  `RecommendationThemeCard.svelte` and `RecommendationThemeGroupList.svelte` (plain props, no store access, styles in
+  `recommendation-themes.css`, token-only). A card shows the DNA basis once (markers, at most three genes then "+N", evidence)
+  and must keep every merged idea reachable behind "Show the N ideas behind this"; never hide `merged_names`, `conflicts` or
+  the `needs_clinician` note. Check layout at 640 px and 1865 px on the dev route `/__themes-preview` (synthetic fixtures in
+  `src/lib/dev/themePreviewFixtures.ts`).
+- One ranked summary per report: `summaryForReport(report, plan?)` in `utils/reportSummaryCache.ts` (cached by report object)
+  is what the Report chapter, the Plan tab's folded "Your top five (from your summary)" strip, Ask AI (`buildConsultationPack`,
+  `getDynamicQuestions`, `sendConsultationPrompt`) and the personal/AI exports (`audienceBundleOptions`) all read; never
+  rebuild it per component, and never import it in `+page.svelte` (the panels are lazy chunks). Without a summary every
+  consumer behaves as before. Print makes the summary the first page. The UI audit reads aggregate counts from
+  `agentUiBridge.ts` `summaryMetrics` (no text).
+- Plain summary and food guide components (presentation only, contracts `reportSummary.types.ts` and `foodGuide.types.ts`):
+  `ReportSummary.svelte` (ranked concerns, food lists, lens callouts, disclaimer), `SummaryConcernCard.svelte` and
+  `SummaryFoodLists.svelte` in `components/report/`, styled by `report-summary.css` and `report-summary-lists.css`; labels live in `summaryLabels.ts`.
+  `RecommendationThemeCard.svelte` renders `theme.guide` (plain words, labelled food chips, Try this, Watch out, a
+  "General nutrition" Why it helps, word meanings) and falls back to the example chips without one;
+  `RecommendationThemeGroupList.svelte` goes two-tier (specific first, general collapsed) only for a flat list whose themes
+  carry `specificity`. Rules: confidence, specificity and kind are always a text label (never color only); the "Helps with"
+  line is general nutrition and is labelled so, never a DNA claim; every disclosure has `aria-expanded`; headings never skip
+  a level; guide and tier styles live in `recommendation-theme-guide.css` (the base sheet has a 500-line budget). Check
+  640 px and 1865 px, dark and light, on `/__summary-preview` (fixtures in `src/lib/dev/summaryPreviewFixtures.ts`, synthetic).
+  Medicine results render in their own calm "Before you take a medicine" block (`SummaryMedicineNotes.svelte`, from the optional
+  `medicine_notes`; hidden when absent or empty; never a rank number, never the amber notice). Every concern is a tendency to
+  review with a clinician, so `needs_clinician` is true on all of them and is never used to pick the card style: one calm line
+  (`REVIEW_ALL_NOTE`) sits above the ranked list, and the amber "Check with your doctor first" notice follows `kind`
+  (confirm-first, medicine). `signal_size` shows as a text label (`SIGNAL_LABELS`) and is simply absent when missing. Light and print
+  (`styles/summaryTheme.styles.test.ts` measures contrast in light, system-light and dark; `styles/printSummary.styles.test.ts`):
+  the summary, food-guide and chapter sheets use theme tokens only (no hex or rgb, print sheet uses named black and white); text
+  needs 4.5:1, focus ring and icons 3:1. Anything collapsed on screen stays in the page with the `hidden` attribute (never `{#if}`)
+  and the print sheets reopen it, because a class `display` beats `hidden` unless a rule says otherwise; print is black on white,
+  cards never split (`break-inside: avoid`), the chip bar and buttons are hidden, and the summary chapter ends its page.
+- Nutrients on the Report (2026-12-19). `utils/nutrientInsights.ts` (pure) builds the ranked nutrient list from the report's evaluated markers
+  through the rsID rule table in `utils/nutrientInsightRules.ts`; it never changes ranking, tiers or scoring and never re-scores evidence: the
+  label comes from the marker's existing tier (A strong, B moderate, C early; D and E never single a nutrient out). A nutrient is singled out
+  only by a marker with a STATED direction (a lower level, or iron overload) that the person carries (`effect_count` at least 1, two copies where
+  the rule says so, `interpretation_allowed`); `unclear` rows (most nutrient markers, FUT2, VDR, FADS, magnesium, selenium, zinc, choline,
+  vitamin A) only appear in a "looked at, not singled out" note. Copy is plain (reading grade 8 or lower), says "your DNA suggests", never a
+  deficiency, cure, dose or supplement recommendation; iron overload gives foods to go easy on and "do not take iron pills unless a blood test
+  shows you need them", never "eat more iron". Foods come only from `foodGuide.ts` groups named in the rule table (the test fails on an unknown
+  group or food). Add a nutrient or rule only with a pack row that states its direction. `NutrientDetails` ("Nutrients", id
+  `SUMMARY_TARGET_IDS.nutrients`) sits in "Details for each result"; styles in `styles/components/report-nutrients.css`.
+- Report first screen and page frame (2026-12-19). Report blocks set no page-level width of their own: the shared page frame (applied once in
+  `+page.svelte`) sets it, so `ReportHeader`, `ReportExportActions`, `ReportChapterNav`, chapters, `.review-first`, the hero and the dashboard cards
+  must not use `min(100%, var(--report-dashboard-surface-width))` or `margin-inline: auto` (`styles/reportFrame.styles.test.ts` and the
+  component style tests fail on it). Prose keeps `var(--ds-measure)` inside the frame (text only). Top to bottom the Report shows: the title row
+  (`ReportHeader`, class `report-top`, not the global `.report-header`; eyebrow "Your results" and the display title only); the hero
+  (`ReportHero`: "The short version" sentence from `heroHeadline`, "Start here" callout from the first concern, "At a glance" rows with
+  "Details" buttons, and a side column with `ReportExportActions` (one primary "Save personal report", a quiet "Share or export" menu, passed down
+  as the `heroActions` snippet of `DashboardSummaryPanel`) and the fixed "How to read this" lines `HOW_TO_READ`); `NutrientAttentionCard` ("Nutrients worth attention");
+  `ReportQuickCards` (foods that supply those nutrients, go easy on with why, before you take a medicine); `ReportNarrative` (the story in a closed `<details>` "Read this as a paragraph" that opens itself for print); the slim
+  `ReportContextLine` ("N of M markers checked", tooltip, four counts as buttons that set the Markers filter); then the sticky "Jump to" row; then
+  the chapters, the first being "Details for each result". The hero frame (`styles/components/report-hero-layout.css`) is one column, in the order actions, headline block, "How to read this", and
+  two columns (headline block left, side column 16 to 20rem right) from 56rem of HERO-CARD width through a named container query (`hero`, not a
+  window media query, so it holds with the sidebar open); rows stack their Details button under the text below 36rem of headline-block width
+  (`hero-main`). The evidence label never repeats five identical pills: `ConfidencePill` (a real button, `aria-expanded`, a `hidden` note that print opens;
+  text from `CONFIDENCE_PILL_LABELS` and `CONFIDENCE_MEANINGS` in `summaryLabels.ts`) is used on hero rows, full cards and food rows, and when every
+  listed result shares one level `sharedEvidenceLine` shows one line under "At a glance" and the hero rows drop their pills. Details, See all results and
+  "Open the full report" are `.report-button` (outlined with `--accent`, 44px, focus ring), not bare text; never add hover-only explanations.
+  Everything on the first screen is built from the same ranked `ReportSummary` the cards
+  use (pure helpers in `reportHome.ts`, styles in `styles/components/report-home.css`); never rank, score or reword there, never derive the
+  plan a second time. The hero headline counts real totals (`concerns.length + more_concerns_count`, never the cap of five). Links from the hero and cards go through `jumpToSummaryTarget` in `DashboardSummaryPanel.svelte` (opens the summary chapter,
+  awaits `tick()`, then scrolls; ids come from `concernCardId` and `SUMMARY_TARGET_IDS`). The export menu holds Clinician PDF, Report PDF, clinician
+  handoff, AI-ready JSON, AI review bundle and the technical files; the raw-genotype privacy line stays visible under the buttons, beside the
+  technical files and inside the menu. The "Jump to" row is one text-only row (no database counts) that scrolls sideways with an edge fade and
+  never wraps; `ReportChapterNav` still reads `.content-header`. `ReportSummary` takes `detailsOnly` inside the chapter (no story, no repeated
+  "more results" line); its honesty header shows only with `showTitle`. Sizes in these files come from the `--ds-*` type scale (nothing under 14px).
+
+- One sticky strip on every tab (round 9 for the Report, round 10 for the rest; user 2026-12-21 and 2026-12-22: the stuck profile header,
+  tab bar and "Jump to" row took about 200px at 900x1000, and Explore and Plan still stuck about 150px). On the Report tab only the
+  "Jump to" row (`ReportChapterNav`, `report-chapters.css`) stays stuck: `+page.svelte` adds `content-header-scrolls`
+  to the header there, so the name row and menu scroll away. On the other tabs the header stays fully stuck in a wide, tall window; in a
+  window 900px wide or less, or 800px tall or less, it sticks with a negative `top` (`--header-scroll-away`, measured by
+  `utils/stickyHeader.ts` through `use:trackStickyHeader`, never hard-coded) so only ONE thin strip stays: the sub-bar on a tab that has
+  one (Explore, Profile, More), the main tab bar on a single-view tab (Plan, Ask AI) when it wraps under the profile name. The same
+  action publishes `--page-strip-height`, which `scroll-padding-top` on `.main-content` uses so a link, an anchor or a focus change
+  never lands under what stays stuck (both variables are 0 on the Report, whose targets use `--report-chapter-scroll-offset`; do not
+  stack the two). Never add a second sticky bar to a page; table headers inside their own scroll boxes are fine. `ReportChapterNav` adds the header height only when the header is itself sticky and publishes the room the bars take as
+  `--report-chapter-scroll-offset` on `.dashboard-v2`; EVERY `scroll-margin-top` on the Report must use that variable (no literal rem
+  left over from an older stack). The strip thins to 40px under 900px wide and 36px under 800px tall. The narrow "Data controls" button
+  has its own 3.25rem band (`--data-toggle-band`, the top padding of `.main-slot`, which does not scroll), so it never covers content or
+  the strip; in focus mode the "Show data sidebar" button sits in the same band (narrow) or in a 3.25rem left gutter
+  (`--focus-restore-gutter`, the left padding of `.main-slot`, wide) and never floats over the page. `styles/stickyStack.styles.test.ts`,
+  `utils/stickyHeader.test.ts` and `layoutOverflow.styles.test.ts` pin this.
+
+- Page frame and header (layout audit, user 2026-12-19). One frame governs the page: `styles/page-frame.css` defines
+  `--page-frame-max` (1400px) and applies it once to every direct child of `.main-content` (reference bar, `.content-header`,
+  `.tab-content`, footer note) with `scrollbar-gutter: stable`, so the menu never shifts between tabs. A panel root must not set its
+  own page-level `max-width` (or the old `--report-dashboard-surface-width`); cards, grids and toolbars fill the frame and only
+  prose keeps a reading width (about 70ch) inside it. `pageFrame.styles.test.ts` guards this. The header shows the profile name
+  (`h2.profile-name`, `aria-label="Profile <name>"`), a sex badge and a keyboard-reachable Edit button; the primary menu is an unboxed
+  underline tab bar and `.tabs-advanced-*` is the same language, smaller (both keep their roles, ids, `aria-controls`, `tabindex` and
+  arrow-key handlers; `ReportChapterNav` still reads `.content-header`). Tabs and chips mark the current view with an underline
+  (`--accent-bright`), never colour alone, and wrap instead of clipping. Lazily loaded tabs render `TabLoadingState.svelte` (visible
+  spinner, polite status, "Try again" on failure) while their chunk loads; `+page.svelte` waits one paint before mounting a heavy panel
+  and retries a failed chunk only on request.
+
+- Design standard for the quieter tabs (design round 4, user 2026-12-19: not a 10/10 for non-technical, non-medical readers). Plan,
+  Profile (Context, Diary), More (Help, Legal, Connections, MCP) and the header use the shared tokens in `styles/design-tokens.css`:
+  display 32, title 24, heading 20, card title 17, lead 18, body 16, small 14 (the smallest size; there is no label size and no all-capital label),
+  spacing `--ds-s-*`, radius `--ds-r-*`. Nothing a reader has to read is under 14px (`styles/designPolish.styles.test.ts` fails on a
+  literal size below `0.875rem` in those sheets). A tab opens with the shared page header (`styles/components/page-header.css`:
+  `.pg-header` with `ds-eyebrow`, `ds-title`, `ds-lead`; `.pg-scope` sizes buttons, `.pg-card` and `.pg-helper` are the one card and
+  helper text), not its own kicker and heading. Header: name 20px semibold, sex badge 14px, primary tab 15px semibold with a 2px accent
+  underline (`--hdr-fs-tab` is the only local size token), second level 14px. Plan shows the top concerns as one folded line ("Your top five (from your summary)", opens in place, links back to
+  the Report) holding compact rows (rank, plain headline, one short line, tags; the accent marks only the "Start here" row). Plain wording wins over database words in these
+  tabs ("Your background", "See the DNA behind this"); the raw-genotype disclosure on the Context tab is written once. Do not add
+  gradient or glow decoration, or a third surface level, to these screens.
+
+- Polish round 8 (user, 2026-12-21). The 14px floor now covers Settings, Ask AI, the Explore tabs and the More tabs, not only the quieter tabs: the shared `.btn`, `.btn-sm`, `.btn-xs`, `.badge`, `.pill`,
+  `.card-hint` and form labels use `--ds-fs-small`, and `styles/polishRound8.styles.test.ts` fails on a literal font size under 14px in those sheets and components, on a tiny all-capital label, and on any emoji under
+  `src/lib/components` (text symbols such as a check mark are fine; icon-only buttons say what they do in words). Test names on the Plan tab come from `utils/planRowCopy.ts` (`plainTestName`, `plainLabTier`,
+  `plainGeneLine`): add an entry there when a short lab name reads as jargon; never change which actions appear or their order from the display layer.
+
+- One "working" pattern (round 9, user 2026-12-21: the scan animation looked like a glitch). Every scan, loading or progress bar is `components/common/loading/CalmProgress.svelte` (sheet `styles/components/calm-progress.css`): a 14px status
+  line over a thin 4px track with a short solid bar that slides (unknown share) or fills (`percent`). No gradient, skew, glow, spinning border or shimmer; only `transform` animates; `prefers-reduced-motion` stops the bar and shows
+  "Working…"; one visually hidden polite status is read out once, so do not wrap it in another `role="status"`/`aria-live`. A screen that draws its own track reuses the `calm-progress-slide` keyframes. `ActivityPulse` is retired.
+  `components/common/loading/CalmProgress.styles.test.ts` guards it, and `styles/polishRound9.styles.test.ts` extends the 14px, print (10pt notes, 11pt body) and no-emoji rules to `theme.css`, the loading and import sheets and `utils/`. Since round 10 it sweeps every stylesheet and every component (no allow-list): a literal size under 14px fails. Round 11 removed the 12px `--ds-fs-label` and `--ds-tracking-label` tokens: eyebrows, chips, pills, group labels and count marks are sentence case, semibold, at `--ds-fs-small`, `text-transform: uppercase` is gone from every on-screen sheet (the same sweep fails on it, on `em`/percent sizes and on unknown size variables, with an empty allow-list), and print keeps its own point sizes; a new card or tile uses `--ds-fs-small` for notes and `--ds-fs-body` for titles, never `opacity` to fade text.
+  Pack files still hold pictures in some labels (category list, Welcome prompts, specialty modes); the interface shows them as words (`plainCategoryLabel`, `splitLabel`), never edit the packs for that.
+
+- Keyboard, focus and contrast rules (round 10, static audit; `styles/a11yRound10.styles.test.ts` guards them, and since round 12 `styles/contrastPairs.styles.test.ts` proves the named text/background pairs in dark, light and system-light, sharing the token reader `styles/contrastTokensTestKit.ts`). A new colour pair (a chip, label, tint or fill with text on it) goes into that test's `FAMILIES`, `ON_FILL` or `LABELS` list, a new text token or a new local `color: var(--alias)` must be listed there too (the scan fails otherwise), and a text colour never reads an undefined variable (a `var(--x, #hex)` fallback on an undefined name hides a pale colour from the light theme). Text colour is never the brand fill: use `--accent-bright` (`--accent` is a fill and is 3.4:1 as text on dark). Never hard-code a pale text colour,
+  white, or a near-black panel in a screen stylesheet; use the status, tier, badge and surface tokens (the splash and print sheets are the only own-surface files, listed in the test). Every focus ring is 2px in `--focus-ring`; `theme.css` ships a zero-specificity
+  baseline `:where(...):focus-visible` ring, so never write `outline: none` (the chat box is the one exception: its wrapper draws the ring on `:focus-within`). A text field, select or composer edge uses `--control-border` (3:1), cards keep the quiet `--border-color`. The "Skip to your results" link (`.skip-link` in `page-frame.css`, `skipLink.styles.test.ts`) stays the first tab stop, before the sidebar; do not put another control before it. It shows at the top left of the main area (never over the sidebar title or profile list) and focuses the first heading of the open tab via `skipToResults.ts` (main area as fallback). Use only defined custom properties (`undefinedVariables.styles.test.ts` guards `--font-mono`, `--btn-shadow`, `--space-6`).
+  A click-only element (table row) needs `tabindex="0"` and `onkeydown={activateOnKey(...)}` (`utils/keyboardActivation.ts`); a modal that is not a native `<dialog>` needs `role="dialog"`, `aria-modal`, a label and `{@attach modalFocus({ onEscape })}`
+  (`utils/modalFocus.ts`: focus in, Tab trap, Escape, focus back); an icon-only button needs `aria-label`; a plain-text `Tooltip` trigger is a focusable press-to-explain button (Enter or Space), never hover only. The print palette in `theme.css` must repeat every
+  `-text` token the light theme defines, so a page printed from the dark theme never prints a pale colour on white.
+
+- Tab switching (round 12, user 2026-12-23): the Report stays mounted but `hidden` (`div.report-keepalive` in `routes/+page.svelte`) after it has been opened, because rebuilding its hundreds of controls took 5 to 13 seconds on every return. Every other tab still mounts only while active. `reportKept` resets when the report or profile changes while another tab is open, so a hidden report is never built in the background. Anything that queries the page for headings or controls must ignore `[hidden]` subtrees (the skip link does); never give `.report-keepalive` a `display` value, since that would override `hidden`.
+- First open of a full report (round 13, user 2026-12-24): opening a full report took about 4 seconds of blocked screen on a fast machine. Measured with timing marks in the real app: reading the report through Svelte's deep state proxy was about 40% of it, and building every closed chapter was most of the rest. Two rules follow. (1) `generatedReport` and `rawReport` in `routes/+page.svelte` are `$state.raw`: always replace the whole report object, never edit it in place (an in-place edit will not update the screen). (2) A collapsible chapter body (`ReportChapter.svelte`) is built the first time the chapter is open or the browser fires `beforeprint`, then kept and hidden; a chapter nobody opened costs nothing. This replaces the older "always rendered, hidden" rule. Anything that jumps into a chapter must open it first (`openChapter`), and anything that looks for content inside a chapter (the QA bridge's `clickSection` does this) must open it and wait a frame. Do not guess where time goes in the Report: add temporary timing marks, read them in the running app, then remove them.
+- First screen composition (round 14, user 2026-12-24 "main screen does not feel premium or intentional"): the Report's first card is ONE column: a top row (eyebrow left, "Save personal report" and "Share or export" right, with the raw-genotype note under them), the headline beside the "Start here" callout, the full-width "At a glance" list, then "How to read this" as a quiet three-part strip along the bottom (`ReportHero.svelte`, `report-hero-layout.css`; it follows the card's width by container query, three parts and two columns from 48rem). Rules: nothing on screen is said twice (the page `h2` "Your DNA summary" stays in the outline but is not drawn, and the profile header names whose results these are); each result row is one click area through its single Details button's `::after` (a tint on hover and focus, an evidence pill stays its own button above it, same on the nutrient rows); `.report-button` is a neutral 3:1 outline that turns accent on hover, the accent is kept for the one primary action and the first result; the four counts under the cards are quiet pill buttons; an open chapter has a neutral edge (never the violet status edge). Profile names are drawn through `utils/profileNames.ts` (the stored file-style name "Sam_AncestryDNA" is drawn "Sam"; trailing source words only, a clash keeps the stored names); the stored name stays in the tooltip and the delete button's accessible name, and the sidebar trash can shows on hover, focus or the chosen row (always on a touch screen). Do not put real profile names in tests, docs or fixtures.
+
+- Detail pages ("All markers by area", detail round 7, user 2026-12-20). A Simple marker card is three levels in order: what it is (title
+  and chips), `What your DNA says`, `What to do` (the next step and `ConfirmWithList`, titled "Ways to check this"), then ONE
+  `Technical details` disclosure (`details.mk-technical`) holding the marker-specific interpretation, the technical data and the sources
+  (`SourcesList` with `embedded`). The header under the title is ONE line (markers round 9, user 2026-12-21): the evidence level as the shared
+  press-to-explain `ConfidencePill` (tier A strong, B moderate, C early; tiers D, E and unknown keep the `EvidenceBadge` tier badge because "early"
+  would soften them) plus at most one plain-text status chosen by `cardLabelModel` in `utils/markerCardCopy.ts` ("Confirm with a clinical test"
+  first, then the direction label when the title does not already say it, then "Counts N DNA spots" only when N > 1). Every other label (the kind,
+  "Trait association detected", the direction, the combined-entries note) moves into the Technical data list of the same card, so a fact is moved,
+  never dropped; a card with no body (benign or no data) keeps its severity label as its one status. Words are sentence case at 14px or more,
+  never ALL-CAPS, come from `markerCardCopy.ts` and `getSimpleTierLabel`, and a renamed label keeps its tooltip and does not change what it claims.
+  `LinkedConditionsPanel` ("What this variant is linked to") is flat (no box inside the card): a ruled list, the direction as plain text beside
+  each line, the first three lines in the existing order with the rest folded behind "Show all N" (`aria-expanded` and `aria-controls` on a real
+  element), and the "From published population studies" note once per block. One rhythm separates the parts (`--ds-s-4` above and below each
+  hairline); body text stops at `--ds-measure`. The sheet is `styles/components/report-detail.css` (static; tokens only, no emoji, no gradient or glow);
+  do not dim benign or uncalled cards with `opacity` (it breaks contrast). Keep the classes the agent UI bridge counts
+  (`.simple-finding-title`, `.simple-copy-signal`, `.simple-next-step`, `.simple-details`, `.technical-details`, `.marker-meta .tier-badge`).
+
+Ancestry background (Context tab, `ContextPanel.svelte`): an optional per-profile select ("Not sure", European, African, East
+Asian, South Asian, Latin American or mixed) stored as `ProfileContext.ancestry` (`''` or `EUR|AFR|EAS|SAS|AMR`,
+`utils/ancestryGroup.ts`) in the existing local profile context. It is only the person's own choice: never infer it from
+genotypes, never export it (export code picks profile-context fields by name; `reportBundleExport.test.ts` fails if it
+appears), and it does not count as shareable context (`profileContextHasContent`). `summaryForReport(report, plan,
+ancestry)` keys its per-report cache by group and passes it to the summary builder as `ancestry`, so every consumer
+(`DashboardSummaryPanel`, `ReportView` exports, `PlanView`, `AiAssistantPanel`) must pass `ancestryGroupFor(profileContext.ancestry)`
+or the tabs and exports would show different summaries (`ReportSummaryWiring.test.ts` pins this).
 
 ## Research evidence registry
 
@@ -539,7 +867,9 @@ SQLite sidecars, and curated marker-pack source data.
   the action lines in `actionability_guidance.json`, `activity_guardrails.json` and `condition_integrations.json`.
   `pgx.json` `report_copy` overrides translations at runtime, so edit both. Display-only label mapping for the
   Review-first rows lives in `plainReviewCopy.ts` (engine labels such as "Direction not established" must not change:
-  the engine matches them). Lab names carry category keywords (`planActions`/engine derive the lab category from the
+  the engine matches them). A reader-facing finding headline goes through `plainReviewHeadline` (the Review-first rows and the
+  Simple marker card), which turns the generated "Higher in studies — <topic>" title into "<Topic>: higher in studies" within
+  80 characters and never states more than the title did; `plainHeadlineFor` stays unchanged because the summary engine reads it. Lab names carry category keywords (`planActions`/engine derive the lab category from the
   name), so check the category after renaming one; `audit_directional_copy.mjs` rejects the noun "change" or
   "higher chance" in directional clauses (use "version"/"spot" and "risk").
   The "You:" line (`yourResult.ts`) must count the forward-strand allele exactly as `report.rs`
@@ -621,6 +951,122 @@ handoff (`aiExport.ts`) lists raw calls only for the findings it shows, labels
 assistant replies as AI-generated text, and must not carry informal or
 outdated model framing.
 
+Food, supplement and activity recommendations are grouped into themes by
+`recommendationThemes.ts` (curated concepts and plain copy in `recommendationThemeRules.ts`; type in
+`recommendationThemes.types.ts`). The engine exposes `plan.diet.themes`, `plan.supplementThemes` and
+`plan.activity.themes` next to the unchanged item lists. Invariant (property-tested): every
+`recommendation_id` is in exactly one theme's `merged_recommendation_ids`, and a theme's genes, markers and
+topics are the union of its members; two curated concepts never merge and an item no concept names never
+joins a concept theme. The Plan tab (`planActions.ts`) renders one row per theme; the personal and AI Markdown
+list themes, and `dna_analysis.json` carries `recommendations.themes` in addition to the full item lists.
+Theme gene lists are cleaned (`cleanGeneSymbols`: marker gene fields can read "(A, B)" or "-"), activity
+domains that give one piece of advice share a curated group (`ACTIVITY_CONCEPT_GROUPS`), every activity theme
+in a group has its own summary, and examples are never clipped (only merged_names has the full list).
+Theme copy is presentation only: never change scoring, evidence levels or gates there, and add a concept
+only with plain, hedged wording (no dosage or diagnosis).
+Every food concept has a plain food guide in `foodGuide.ts` (`FOOD_GUIDE`, `getFoodGuide(conceptId, polarity)`; limit
+concepts are keyed `limit:<id>` because `dairy-and-lactose` is both a lean-in and a go-easy idea). A guide holds
+everyday foods in at most 4 groups of at most 8 (plant, animal and budget options, leafy greens naming spinach, kale,
+romaine, arugula and collard greens), one-line meanings for every technical word the concept copy uses, a plain reason,
+`helps_with` areas and `watch_out` cautions (vitamin K and blood thinners, nut and seed allergy, grapefruit, iron,
+alcohol, diabetes medicine). It is general nutrition, never a DNA result: no dose, no cure, prevention or treatment
+claim. Add a food concept only with a guide; `foodGuide.test.ts` fails on a missing guide, an empty group, a term not
+used or a technical word without a term, a long sentence, or a claim or dose. A themed food card gets `guide`,
+`helps_with` and group-line `examples` ("Leafy greens: spinach, kale, ..."); the authored sentences stay in
+`merged_names`. A fallback food theme (no curated concept) has no guide.
+`specificity` rule (presentation only, evidence tiers untouched): a food theme is `specific` only when its concept
+lists `definingGenes` in `recommendationThemeRules.ts` (a single-topic, well-studied finding: lactose, caffeine,
+alcohol, iron, folate and B12, omega-3, calcium and vitamin D, uric acid) AND the theme's cleaned basis genes include
+one of them AND the theme's evidence is at least "Moderate evidence" (tier B; early or limited evidence is `general`
+even with a defining gene); everything else, including fiber, protein, olive oil and nuts, sugary drinks, refined carbs and every
+fallback theme, is `general`. Verify any gene you add against the marker packs and the recommendation rules first.
+`cleanGeneSymbols` also drops chromosome bands such as 1P36, 21Q22 and 2Q14.
+
+"Your summary" (`reportSummary.ts`, contract `reportSummary.types.ts`, rules as data in `reportSummaryRules.ts`,
+story in `reportSummaryNarrative.ts`) ranks the engine's existing findings with fixed rules; no AI model decides
+rank, and it never changes scoring, tiers, confirmation flags or gates. It reads every reviewable finding
+(`plan.reviewableFindings`, the uncapped list behind `topFindings`), so a medicine-heavy top nine cannot hide personal
+findings. Rules (`RANKING_RULES_PLAIN`): a result counts only with tier A or B evidence, a risk direction and a stated direction
+(a genuinely clinical result needs no stated direction). Trait-only results never count, chosen by field: a blood-group
+topic, a trait-only interpretation class, or no risk direction. `confirm-first` is only for clinical results
+(`clinically_actionable_variant`, `carrier_possibility` or a confirmed/carrier clinical state). A marker the pack flags
+"needs confirmation" without a clinical class is NOT hidden by default: `isConditionRisk` (in `reportSummary.ts`, words in
+`reportSummaryRules.ts`) shows it as a personal risk, with the plain sentence "This result still needs confirming before it
+means anything for you" in `why` and a "ask your doctor how to confirm" next step, only when it has a risk direction, a
+non-lifestyle topic, no trait class, no behaviour or addiction word (nicotine, alcohol, caffeine, cravings and so on) in its title
+or condition labels, and a health-condition word or a named condition in them; everything else flagged stays in the Report. A
+title that is only a group label such as "see the exact result" also stays in the Report. Order is kind (confirm-first,
+personal-risk, habit), then SIGNAL SIZE (`signal_size` from the finding's `severity_class`: high_risk larger, moderate_risk
+moderate, else smaller; a merged concern takes its largest; ONE exception: a clinically flagged row (`confirmation_required`, which reads
+as smaller) whose pack row carries the curator flag `effect_magnitude: "large"` at evidence tier A or B is larger once the person carries the
+copies its own row names, from the table `LARGER_BY_COPY_COUNT` in `reportSummaryRules.ts` (HFE C282Y two copies, prothrombin G20210A and
+Factor V Leiden one). `report.rs` passes the flag through unchanged on the link (`effect_magnitude`, never read by scoring), the engine sets
+`TopFinding.larger_by_copy_count` through `largerByCopyCount`, and the card stays a "needs confirming" card, never a diagnosis. A `large`
+row that is not in the table is never promoted (fail closed), so a new `large` and flagged row needs a reviewed entry
+(`reportSummary.accuracy.realPath.test.ts` compares the table with the shipped packs and each row's checked effect evidence; PTPN22 is
+`large` but not clinically flagged, LPA and APOE e4 are not `large`, so none is promoted), then evidence, then independent marker count, then id, so
+severity is never outvoted by marker count and shuffled input gives the same output. The size only orders results that
+already passed the tier A or B gate, and `ranking_reason` names it only when it decided the place. Never change this order
+without a test that a strong many-marker smaller-signal concern stays below a moderate-evidence larger-signal one. Every concern
+has `needs_clinician: true` (all results are probable or potential tendencies worth reviewing with a doctor; the narrative says
+so once, cards stay short); the UI tells "check first" cards apart by `kind`. Medicine means a pharmacogenomics topic, one of the
+engine's NAMED medicine groups, a drug or drug class named in the finding's OWN title or variant name (`MEDICINE_OWN_TITLE_NAMES`: never
+its gene or condition labels, and without the broad HLA-drug-safety words, so the cancer pack's TPMT thiopurine rows are medicine notes
+and never ranked), or a dose or sensitivity direction with a named drug; the gene-named fallback group
+`clinical-medication:<gene>` and the "Medication safety check" reason also tag non-drug results and must never make a medicine.
+Medicine results never take a ranked slot: the top three go to `ReportSummary.medicine_notes` (named high-stakes medicines and
+larger signals first, then size, evidence, markers, id), each saying it only matters if you take or are offered the named medicine
+(never "this medicine" without a name, never a personal risk, never a dose), with a short next step; the shared "do not start,
+stop or change a medicine on your own" line and one sentence about the medicine list are said once in the narrative. A habit
+never outranks a personal risk; results for one condition and direction merge (the direction is compared as higher or lower, and the subject is read from the condition label or the title's claim with the odds/risk wording removed, `subjectKeyOf`, so "atrial fibrillation odds" and "atrial fibrillation risk" are one card); at most two concerns per body area (a skipped one
+yields only to the same kind at most one size step smaller and one evidence step weaker; confirm-first is never skipped); at
+most five ranked concerns shown, the rest counted in `more_concerns_count`, never padded. Food picks (eat 6, limit 5) sort
+specific before general, then evidence, marker count, id; a theme is `specific` only with a defining gene AND at least moderate
+evidence (`themeSpecificity`); a lens (`LENS_RULES`) shows only when two food themes help its goal and a non-medicine concern
+matches. Wording lives in `reportSummaryWording.ts`: the headline starts from `plainReviewHeadline` (subject first, direction after
+it), reads the claim out of a cut-off "was associated with ..." title, moves a gene-first label to a bracket at the end
+("Higher diabetes odds in studies (SLC30A8)"), keeps a slash gene such as CDKN2A/B whole (`displayGenes`, because
+`cleanGeneSymbols` drops the "B"; it shows real gene symbols only: "Catalog", LINC/LOC/RN7S names and, inside a compound catalog label,
+pseudogene names are dropped when a real symbol shares the label, a label with none names its region, "10q21 region", and a label made
+only of noise symbols with no band ("LINC01808 - CISD1P1") is "a region with no named gene" (`GENE_POOR_REGION_LABEL`, never printed as a bracketed
+gene); display only, grouping keys still use `cleanGeneSymbols`), spells out T2D and BMI, and falls back to condition, topic, area, then the fixed kind headline;
+the headline of a merged card lists up to three real gene symbols of the whole card, the lead first ("Higher atrial fibrillation odds in studies (KCNN3, TBX5)"), and only the lead gene when there are more. The sub-line `why` ADDS to the headline and never repeats it (`riskWhy` in `reportSummaryWording.ts`; the At a glance list shows only its first sentence): for a personal-risk or habit card the first applicable of "N spots in your DNA are linked to this", "Which way it points depends on your exact result" (vague cards), "Most people carry this version." or "Area of health: ..." (left out when the headline already names the area), then one sentence on what the pack's effect size means for the odds (smaller "nudges the odds up a little", moderate "by a moderate amount", larger "the shift is larger"; always "does not decide the outcome"); a confirm-first card says a doctor or lab must confirm it first; a medicine card or a card that names nothing keeps the finding's own plain sentence or the fixed template. Never the phrase "the condition this marker is studied for". `ranking_reason` is plain sentence case ("A health tendency with moderate evidence and 2 DNA spots. ...", no "pack", "marker" or "signal size").
+A headline never ends in "direction depends on the result" or "effect varies by situation" (`withoutVagueTail`): it keeps
+the subject and "which way it points depends on your exact result" lives only in `why`. Area words come from the topic id
+through `PLAIN_BY_TOPIC` in `reportSummaryRules.ts` (lower-case plain words, one entry per taxonomy, discovery and
+`AREA_BY_TOPIC` id, checked by `reportSummaryPolish.test.ts`; add an entry with any new topic) and only an unmapped topic falls
+back to its section label with the jargon translated; a pack section name such as "Allergy, Atopy & Mast-Cell Context" is never
+shown raw. A "compare this signal with ..." next step is not advice (`isEmptyAdvice`): it is replaced by the topic's concrete
+step (a blood sugar test, cholesterol and blood pressure, allergy testing arranged by a doctor) or "Ask your doctor which test
+or check fits this result.". The narrative says each idea once ("point the same way" only there, never on a card).
+Selection rules (`SELECTION_RULES`, `SELECTION_RULES_PLAIN`, helpers in `reportSummarySelection.ts`) decide which qualifying personal-risk and
+habit cards may fill a slot and in what order; they never decide whether a result exists and never change a tier, `impact`, flag or gate.
+Inputs are optional pack data read through `TopFinding.selection_markers` (copy count, the row's `effect_allele_frequency`, a comparable
+curated odds ratio, the curator `large` flag, European-only evidence text; the engine emits it only when some marker has such data, and a
+finding without it is "unknown"): (a) typical-person gate: a card is ranked only if some carried marker has `copies - 2p >= 0.5`, p being the
+frequency in the person's `ancestry` group (the AVERAGE of the listed groups when none is chosen, never EUR assumed); (b) effect-size floor: a
+marker whose checked per-copy or one-copy curated OR (measure OR, `primary_source_checked`, own allele, above 1, no "more_than", not recessive,
+never a GWAS Catalog median) is below 1.2 does not count; a marker must pass both together. A merged concern is built only from the findings
+that pass (a typical or small-effect marker lends it neither marker count, evidence nor lead; the full report still lists every marker), and
+when none pass the group is ONE card that is not offered a slot. A marker with no frequency or no usable OR is never held back. A card that
+is not offered a slot stays in `more_concerns_count` and the full report,
+fewer than five is shown as fewer (never padded), and a confirm-first, flagged ("needs confirmation"), `larger_by_copy_count`, curator-`large`
+or high-risk card is NEVER gated. (c) Among personal-risk cards of one size the order is excess copies x ln(OR) (rows with both a frequency and
+an OR first, then the old order): ORDERING ONLY, not a risk estimate or polygenic score; never display, export or word any number from it and
+never add one to the summary types. (d) "Most people carry this version." is added once to `why` when the lead marker's frequency in the
+person's group is 0.5 or more; (e) "Most of the studies behind this were in people of European ancestry." only when the person chose a non-EUR
+group and the lead row's OWN evidence text (study populations, source names and notes) names European ancestry only (`studiesEuropeanOnly`, fails
+closed on any other or mixed ancestry word). `ancestry?: 'EUR'|'AFR'|'EAS'|'SAS'|'AMR'|null` on `ReportSummaryInput` is the person's own choice,
+never guessed from DNA, and must be part of the summary cache key. Change a threshold only in `reportSummaryRules.ts` with a stated reason and
+a synthetic-population check; pin changes in `reportSummary.selection.test.ts` and `reportSummary.selection.realPath.test.ts`.
+Findings merge into one concern when they share a gene, a plain condition and direction, or a body-area topic, direction and the
+same advice sentence (this last needs the real copy resolver). Pin any headline, `why`, flagged-result or severity change with a
+test that runs real pack markers through `deriveActionablePlan` and the real resolver (`reportSummary.realPath.test.ts`), because
+hand-written titles hide this class of bug. Copy reuses the
+existing plain fields, falls back to fixed templates, drops any text shaped like a genotype, and stays at grade 5 to 8
+(sentences under about 28 words). Change the policy only in `reportSummaryRules.ts` with a stated reason, and keep
+`reportSummary.test.ts` (synthetic findings only) passing.
+
 Every export classifies markers with `exportTiers.ts` (notable, quiet,
 not_evaluated, no_data) and gives full detail only to notable findings;
 unscored and absent markers are counted (and listed by ID where a model can use
@@ -654,6 +1100,40 @@ the Ollama endpoint is remote or when the ChatGPT plan provider is selected
 secret and no API key; tokens stay in the OS credential manager and never
 enter the webview. Do not invent ChatGPT env secrets for release. Session context mode is persisted with chat
 history so reopening a session cannot silently change its genotype scope.
+
+The ranked `ReportSummary` (`reportSummary.types.ts`, "Your summary") is the backbone of Ask AI and the exports, so
+nobody pastes a raw marker dump into a chatbot to learn what matters. `summary?` is optional on `buildSystemPrompt`,
+`getDynamicQuestions`, `buildConsultationPack` and `ReportExportOptions` (read by `buildReportAudienceMarkdown`,
+`buildReportBundleFiles`, `buildAiReviewJson`); shared rendering and the model rules live in `rankedSummaryContext.ts`
+(not in the mirrored `ai_prompt_policy.json`). The ranked block leads the context and the token budget never trims it
+(only the marker pool shrinks); the model must treat its order as authoritative and never re-rank, upgrade confidence,
+diagnose, or give doses or medicine changes, and the existing safety wording stays. AI JSON gets a top-level
+`ranked_summary`; personal Markdown opens with "Your summary"; AI Markdown carries the block first; the clinician
+handoff and print sheet ignore it (no food advice). No summary means byte-for-byte unchanged output. Optional
+`medicine_notes` are listed apart (personal Markdown "Before you take a medicine", AI `medicine_notes` with no rank), never
+ranked and never a personal risk; optional `signal_size` is shown in plain words and never as a chance; both fields may be
+absent. Every concern is "probable, nothing guaranteed, worth reviewing with a clinician" (`needs_clinician` is true for all),
+so the firm "a clinician or lab test needs to confirm this first" line follows `kind` (confirm-first, medicine), not
+`needs_clinician`. The model rules say plainly that nothing is guaranteed and never to give a dose or change a medicine; a
+summary that ranked nothing is stated as such, never rendered as silence. Unit tests use the hand-written
+`rankedSummaryTestFixture.ts`; `rankedSummary.exports.realPath.test.ts` runs real pack markers through `summaryForReport`
+and EVERY export and Ask AI path (and prints the rendered text to the test log), so extend it when an export gains a field. Reader-facing titles in the personal export and the AI `simple_impact` go through `plainReviewHeadline`, never the raw "Higher in studies — ..." `plain_title`; that test fails on a raw lead-in in any export.
+
+Ask AI layout (design round 2026-12-19, guarded by `components/ai/askAiLayout.styles.test.ts`): the shell
+(`.ai-consultation-container`, `ai-assistant-panel.css`) takes the height the main column has left, so the page does not
+scroll for the chat; only `.chat-box` scrolls and the `.chat-dock` (privacy line, then the composer) is pinned below it and
+never moved into the scroll area. The history rail is about 260px, collapsible, `inert` when collapsed, starts collapsed
+below 1100px and floats over a narrow shell. The suggested questions are a card grid whose columns follow the chat column
+width (`@container ai-chat`: 1, 2 at 700px, 3 at 1040px). The privacy disclosure (including that selected findings and raw
+genotype calls leave the device on a remote or cloud route) is ONE neutral line in `ChatPrivacyLine.svelte` above the
+composer with "Change" to the model settings; the ChatGPT plan line merges into it, and the technical context line (counts,
+tokens, omitted findings) shows only behind its "Details" control. Do not bring back an amber box, a second plan strip or
+a context banner. The rail labels consultations through `utils/consultationLabel.ts` (date and time first, then the first
+question) because auto-titles are identical; stored titles are never rewritten. The Ask AI sheets use only `--ds-*` type
+tokens and theme variables (the guard test fails on raw colours, gradients and ad-hoc font sizes). Loading, error and
+no-model states live in `WelcomeChat.svelte` (`modelsLoading`/`modelError` from the panel) and the connection-error
+card in `ChatMessages.svelte`, which keys on the "Error connecting to AI:" text the send path writes. Presentation only:
+what is sent to the model is unchanged.
 
 GRCh37 and explicit GRCh38 imports are supported under the parser's
 1-based-inclusive contract. GRCh37 sources map forward when the local chain is

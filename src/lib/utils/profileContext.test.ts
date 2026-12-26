@@ -74,6 +74,29 @@ describe('profile context workspace', () => {
     expect(loadProfileContext(22).reproductiveAnatomy).toBe('');
   });
 
+  it('stores the optional ancestry background per profile, never guesses it and rejects unknown values', () => {
+    expect(EMPTY_PROFILE_CONTEXT.ancestry).toBe('');
+    expect(loadProfileContext(51).ancestry).toBe('');
+    saveProfileContext(51, context({ ancestry: 'AFR' }));
+    saveProfileContext(52, context({ ancestry: 'SAS' }));
+    expect(loadProfileContext(51).ancestry).toBe('AFR');
+    expect(loadProfileContext(52).ancestry).toBe('SAS');
+    expect(loadProfileContext(53).ancestry).toBe('');
+    saveProfileContext(54, { ...context({}), ancestry: 'Martian' as never });
+    expect(loadProfileContext(54).ancestry).toBe('');
+    // Context saved before the field existed loads as "Not sure".
+    localStorage.setItem('genomics_profile_context:55', JSON.stringify({ version: 3, notes: { goals: 'Old' } }));
+    expect(loadProfileContext(55).ancestry).toBe('');
+    expect(loadProfileContext(55).notes.goals).toBe('Old');
+  });
+
+  it('does not count the ancestry background as shareable context and removes it with the profile', () => {
+    expect(profileContextHasContent(context({ ancestry: 'EUR' }))).toBe(false);
+    saveProfileContext(56, context({ ancestry: 'EUR' }));
+    expect(clearProfileScopedStorage(56)).toBeGreaterThan(0);
+    expect(loadProfileContext(56).ancestry).toBe('');
+  });
+
   it('reads legacy profile-scoped context without deleting it', () => {
     localStorage.setItem(reproductiveContextStorageKey(21), 'cyclic_mood_symptoms');
     localStorage.setItem(personalSafetyContextStorageKey(21)!, JSON.stringify({

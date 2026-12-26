@@ -226,16 +226,24 @@
   .clinical-shared-context summary {
     min-height: 2.5rem;
     padding: 0.65rem 0.8rem;
-    color: var(--accent);
-    font-weight: 700;
+    color: var(--accent-bright);
+    font-size: var(--ds-fs-small);
+    font-weight: var(--ds-fw-semibold);
     cursor: pointer;
+  }
+
+  .clinical-shared-context summary:focus-visible,
+  .clinical-details summary:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
   }
 
   .clinical-shared-context-body {
     padding: 0 0.8rem 0.75rem;
     color: var(--text-secondary);
-    font-size: 0.74rem;
-    line-height: 1.45;
+    font-size: var(--ds-fs-small);
+    line-height: 1.5;
   }
 
   .clinical-shared-context-body p {
@@ -259,13 +267,13 @@
     min-width: 760px;
     border-collapse: collapse;
     color: var(--text-primary);
-    font-size: 0.82rem;
+    font-size: var(--ds-fs-small);
   }
 
   .clinical-findings-table caption {
     padding: 0.7rem 0.8rem;
     color: var(--text-secondary);
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     text-align: left;
   }
 
@@ -280,9 +288,8 @@
 
   .clinical-findings-table th {
     color: var(--text-secondary);
-    font-size: 0.7rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    font-size: var(--ds-fs-small);
+    font-weight: var(--ds-fw-semibold);
     white-space: nowrap;
   }
 
@@ -296,8 +303,8 @@
     display: block;
     margin-top: 0.2rem;
     color: var(--text-secondary);
-    font-size: 0.72rem;
-    line-height: 1.35;
+    font-size: var(--ds-fs-small);
+    line-height: 1.4;
   }
 
   .clinical-mobile-label {
@@ -327,9 +334,9 @@
     border: 1px solid var(--border-color);
     border-radius: 0.35rem;
     background: transparent;
-    color: var(--accent);
+    color: var(--accent-bright);
     font: inherit;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     cursor: pointer;
   }
 
@@ -344,9 +351,9 @@
   }
 
   .clinical-details summary {
-    color: var(--accent);
+    color: var(--accent-bright);
     cursor: pointer;
-    font-weight: 700;
+    font-weight: var(--ds-fw-semibold);
     white-space: nowrap;
   }
 
@@ -468,11 +475,9 @@
     .clinical-mobile-label {
       display: block;
       color: var(--text-secondary);
-      font-size: 0.64rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      line-height: 1.35;
-      text-transform: uppercase;
+      font-size: var(--ds-fs-small);
+      font-weight: var(--ds-fw-semibold);
+      line-height: 1.4;
     }
 
     .clinical-findings-table tbody td[data-label="Details"] {

@@ -6,10 +6,13 @@
   import ReportHeader from './ReportHeader.svelte';
   import ReportLoadingState from './ReportLoadingState.svelte';
   import ReportExportActions from './ReportExportActions.svelte';
+  import ReportContextLine from './ReportContextLine.svelte';
   import ClinicianPrintSheet from './ClinicianPrintSheet.svelte';
   import ReferenceIndex from './ReferenceIndex.svelte';
   import SectionCard from './SectionCard.svelte';
   import DashboardSummaryPanel from './DashboardSummaryPanel.svelte';
+  import { summaryForReport } from '../../utils/reportSummaryCache';
+  import { ancestryGroupFor } from '../../utils/ancestryGroup';
   import DiscoveredFindingsBanner from './DiscoveredFindingsBanner.svelte';
   import VectorPromotedSection from './VectorPromotedSection.svelte';
   import type { VariantNavTarget } from '../../constants/traitCategories';
@@ -38,6 +41,17 @@
   } from '../../utils/reportOverview';
   import { getRuntimeAppVersion } from '../../utils/appVersion';
   import { formatGeneticSexLabel, formatProfileSexLabel } from '../../utils/uiLabels';
+  import {
+    allChaptersOpen,
+    chapterDomId,
+    defaultChapterOpen,
+    readChapterOpen,
+    withAllChapters,
+    withChapterOpen,
+    writeChapterOpen,
+    type ReportChapterId,
+    type ReportChapterOpenState,
+  } from '../../utils/reportChapters';
 
   /*
   Module Docstring:
@@ -45,6 +59,8 @@
   Responsibilities:
   - Display disclaimer banner, export actions, and a color legend.
   - Mount ReportHeader and loop through SectionCard instances.
+  - Own the open/closed state of the report chapters (utils/reportChapters.ts), persist it per profile, and open the
+    right chapter before any jump, "View DNA basis" or print.
   - Show loader state when reports are generating.
   Key Inputs: generatedReport, isGeneratingReport, selectedSample, foundMarkersCount, totalMarkersChecked.
   Key Outputs: Full HTML report template.
@@ -57,6 +73,8 @@
     isGeneratingReport: boolean;
     reportProgress: ReportGenerationProgress | null;
     selectedSample: GenomeSample;
+    /** The name to draw for the profile ("Sam" for "Sam_AncestryDNA"). The stored name is used for files and when absent. */
+    displayName?: string;
     foundMarkersCount: number;
     totalMarkersChecked: number;
     reportError?: string;
@@ -79,6 +97,7 @@
     isGeneratingReport,
     reportProgress,
     selectedSample,
+    displayName = '',
     foundMarkersCount,
     totalMarkersChecked,
     reportError,
@@ -106,6 +125,9 @@
   let loadedPresentationModeKey = $state("");
   let collapsedSections = $state<Record<string, boolean>>({});
   let loadedCollapseProfileId = $state<number | null>(null);
+  // Report chapters: Your summary and Review first start open. Read per profile, like the section collapse state.
+  let chapterOpen = $state<ReportChapterOpenState>(defaultChapterOpen());
+  let loadedChapterProfileId = $state<number | null>(null);
   let isPreparingPrint = $state(false);
   let clinicianPrintSummary = $state<ClinicianSummary | null>(null);
   let printRestore: (() => void) | null = null;
@@ -165,8 +187,45 @@
     }
   }
 
+  $effect(() => {
+    const profileId = selectedSample?.id;
+    if (!browser || !profileId || loadedChapterProfileId === profileId) return;
+    loadedChapterProfileId = profileId;
+    chapterOpen = readChapterOpen(localStorage, profileId);
+  });
+
+  function persistChapters(next: ReportChapterOpenState): void {
+    chapterOpen = next;
+    if (browser && selectedSample?.id) writeChapterOpen(localStorage, selectedSample.id, next);
+  }
+
+  function setChapterOpen(id: ReportChapterId, open: boolean): void {
+    persistChapters(withChapterOpen(chapterOpen, id, open));
+  }
+
+  /** Open a chapter if it is closed (no-op when already open) so a jump target inside it has layout. */
+  function openChapter(id: ReportChapterId): void {
+    if (!chapterOpen[id]) setChapterOpen(id, true);
+  }
+
+  function setAllChapters(open: boolean): void {
+    persistChapters(withAllChapters(chapterOpen, open));
+  }
+
+  function scrollToElement(elementId: string, block: ScrollLogicalPosition = 'start'): void {
+    document.getElementById(elementId)?.scrollIntoView({ behavior: 'smooth', block });
+  }
+
+  /** Chapter chip pressed: open that chapter, wait for it to lay out, then scroll to its heading. */
+  async function jumpToChapter(id: ReportChapterId): Promise<void> {
+    openChapter(id);
+    await tick();
+    scrollToElement(chapterDomId(id));
+  }
+
   function handleJumpToSection(sectionName: string) {
     if (!generatedReport?.sections.some((section) => section.name === sectionName)) return;
+    openChapter('markers');
     setSectionCollapsed(sectionName, false);
     void tick().then(() => {
       document.getElementById(sectionAnchorId(sectionName))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -186,6 +245,7 @@
       }
     }
     if (foundSectionName && foundRsid) {
+      openChapter('markers');
       setSectionCollapsed(foundSectionName, false);
       highlightRsid = foundRsid;
       setTimeout(() => {
@@ -247,6 +307,7 @@
       return marker ? [{ sectionName: section.name, rsid: marker.rsid }] : [];
     }));
     const uniqueSections = Array.from(new Set(targets.map((target) => target.sectionName)));
+    if (targets.length > 0) openChapter('markers');
     uniqueSections.forEach((sectionName) => setSectionCollapsed(sectionName, false));
     const first = targets[0];
     if (!first) return;
@@ -271,12 +332,14 @@
     if (!browser || !generatedReport || isPreparingPrint) return;
 
     const previousCollapsedSections = { ...collapsedSections };
+    const previousChapterOpen = { ...chapterOpen };
     const previousClinicalProvenanceExpanded = clinicalProvenanceExpanded;
     isPreparingPrint = true;
     const restore = () => {
       if (printRestore !== restore) return;
       window.removeEventListener('afterprint', restore);
       collapsedSections = previousCollapsedSections;
+      chapterOpen = previousChapterOpen;
       clinicalProvenanceExpanded = previousClinicalProvenanceExpanded;
       printRestore = null;
       isPreparingPrint = false;
@@ -288,6 +351,8 @@
       ...collapsedSections,
       ...Object.fromEntries(filteredSections.map((section) => [section.name, false])),
     };
+    // Print shows every chapter; the on-screen choice is restored afterwards (and never written to storage).
+    chapterOpen = allChaptersOpen();
     if (presentationMode === 'clinical') clinicalProvenanceExpanded = true;
 
     await tick();
@@ -385,6 +450,7 @@
     findingSearch = '';
     sectionFilter = 'all';
     severityFilter = focus;
+    openChapter('markers');
     await tick();
     for (const sec of filteredSections) setSectionCollapsed(sec.name, false);
     await tick();
@@ -541,6 +607,9 @@
       reproductiveContext: profileContext?.selectedReproductiveContext,
       personalSafetyContext: profileContext?.safety,
       profileContext: profileContext || EMPTY_PROFILE_CONTEXT,
+      // The same ranked summary the reader sees. Personal and AI exports lead with it; the clinician handoff ignores it.
+      // Cached per report (utils/reportSummaryCache.ts): the dashboard already built it, so this costs nothing.
+      summary: summaryForReport(generatedReport, undefined, ancestryGroupFor(profileContext?.ancestry)) ?? undefined,
     };
   }
 
@@ -588,7 +657,6 @@
 {#if reportError}
   <div class="error-card card no-print">
     <div class="error-header">
-      <span class="error-icon">⚠️</span>
       <h4>Report Generation Failed</h4>
     </div>
     <p class="error-details">{reportError}</p>
@@ -597,37 +665,21 @@
 
 {#if isGeneratingReport}
   {#key selectedSample.id}
-    <ReportLoadingState sampleName={selectedSample.name} progress={reportProgress} />
+    <ReportLoadingState sampleName={displayName || selectedSample.name} progress={reportProgress} />
   {/key}
 {:else if generatedReport}
-  <!-- Start with profile/data quality, then the bounded action queue. -->
+  <!-- Title row: "Your results" and the display title. The report actions (one primary "Save personal report" button and a quiet
+       "Share or export" menu) sit in the side column of the hero card, a snippet of the dashboard panel below. -->
   <ReportHeader
     {generatedReport}
     {foundMarkersCount}
     {totalMarkersChecked}
     presentationMode={presentationMode}
-    activeFocus={severityFilter}
-    onSelectFocus={focusFindings}
   />
 
   {#if clinicianPrintSummary}
     <ClinicianPrintSheet summary={clinicianPrintSummary} />
   {/if}
-
-  <ReportExportActions
-    {audienceExportBusy}
-    {aiJsonBusy}
-    {discoveryExportBusy}
-    {isPreparingPrint}
-    {audienceExportHint}
-    {discoveryExportHint}
-    onExportAiJson={exportAiReviewJson}
-    onExportAudience={exportAudienceReport}
-    onExportCuratedJson={exportCuratedJson}
-    onExportFullCatalogJson={exportFullCatalogJson}
-    onPrintReport={printReport}
-    onPrintClinician={printClinicianSummary}
-  />
 
   {#if generatedReport}
     <DashboardSummaryPanel
@@ -638,18 +690,49 @@
       onJumpToMarkers={handleJumpToMarkers}
       onJumpToSection={handleJumpToSection}
       {onOpenPlan}
-      />
-  {/if}
+      chapterOpen={chapterOpen}
+      onChapterToggle={setChapterOpen}
+      onSelectChapter={jumpToChapter}
+      onSetAllChapters={setAllChapters}
+      markerCount={visibleMarkerCount}
+      ancestry={ancestryGroupFor(profileContext?.ancestry)}
+    >
+      <!-- The report actions: one primary "Save personal report" and a quiet "Share or export" menu, beside the headline. -->
+      {#snippet heroActions()}
+        <ReportExportActions
+          {audienceExportBusy}
+          {aiJsonBusy}
+          {discoveryExportBusy}
+          {isPreparingPrint}
+          {audienceExportHint}
+          {discoveryExportHint}
+          onExportAiJson={exportAiReviewJson}
+          onExportAudience={exportAudienceReport}
+          onExportCuratedJson={exportCuratedJson}
+          onExportFullCatalogJson={exportFullCatalogJson}
+          onPrintReport={printReport}
+          onPrintClinician={printClinicianSummary}
+        />
+      {/snippet}
+
+      <!-- The slim context line: how many markers were checked and the four finding counts as plain links. -->
+      {#snippet contextLine()}
+        <ReportContextLine
+          {generatedReport}
+          {foundMarkersCount}
+          {totalMarkersChecked}
+          activeFocus={severityFilter}
+          onSelectFocus={focusFindings}
+        />
+      {/snippet}
+
+      <!-- Chapter 7, "All markers by area": the reading controls, filters and every marker section card. -->
+      {#snippet markersChapter()}
 
   {#if presentationMode !== 'simple'}
     <header class="report-hero no-print">
       <div>
         <span class="report-kicker">Curated packs · on-device</span>
-        <h3 class="report-hero-title">Trait report</h3>
-        <p class="report-hero-lead">
-          Curated genetic context for <strong>{selectedSample.name}</strong>.
-          Technical marker symbols and raw calls are available in the detailed view.
-        </p>
         {#if onOpenDiscovery}
           <p class="report-hero-cta">
             Looking beyond packs?
@@ -672,30 +755,6 @@
         <span><strong>Clinician-entered data</strong> Not included unless separately documented.</span>
       </div>
     </details>
-  {/if}
-
-  {#if generatedReport.catalog_warnings?.length}
-    <details class="catalog-warnings-banner" aria-label="Reference catalog status">
-      <summary>
-        <span>Reference data needs attention</span>
-        <span class="catalog-warnings-count">
-          {generatedReport.catalog_warnings.length} {generatedReport.catalog_warnings.length === 1 ? 'detail' : 'details'}
-        </span>
-      </summary>
-      <ul>
-        {#each generatedReport.catalog_warnings as warning}
-          <li>{warning}</li>
-        {/each}
-      </ul>
-    </details>
-  {/if}
-
-  {#if generatedReport.import_provenance && generatedReport.import_provenance.liftover_unmapped_rows > 0}
-    <p class="report-coverage-note">
-      {generatedReport.import_provenance.liftover_unmapped_rows.toLocaleString()} of
-      {generatedReport.import_provenance.diagnostics.accepted_rows.toLocaleString()} imported records have no GRCh38 position
-      and are skipped by build-specific database lookups.
-    </p>
   {/if}
 
   <details class="report-chrome-details report-legend-details">
@@ -729,7 +788,7 @@
         aria-pressed={presentationMode === 'simple'}
         onclick={() => setPresentationMode('simple')}
       >
-        🌱 Simple
+        Simple
       </button>
       <button
         type="button"
@@ -738,7 +797,7 @@
         aria-pressed={presentationMode === 'clinical'}
         onclick={() => setPresentationMode('clinical')}
       >
-        🏥 Clinical
+        Clinical
       </button>
       <button
         type="button"
@@ -747,7 +806,7 @@
         aria-pressed={presentationMode === 'compare'}
         onclick={() => setPresentationMode('compare')}
       >
-        👥 Compare
+        Compare
       </button>
       <button
         type="button"
@@ -771,16 +830,16 @@
             All findings <span>{quickFilterCounts.all}</span>
           </button>
           <button type="button" class:quick-filter-active={severityFilter === 'higher_concern'} aria-pressed={severityFilter === 'higher_concern'} onclick={() => severityFilter = 'higher_concern'}>
-            Higher concern <span>{quickFilterCounts.higherConcern}</span>
+            Worth a closer look <span>{quickFilterCounts.higherConcern}</span>
           </button>
           <button type="button" class:quick-filter-active={severityFilter === 'priority'} aria-pressed={severityFilter === 'priority'} onclick={() => severityFilter = 'priority'}>
             Review first <span>{quickFilterCounts.priority}</span>
           </button>
           <button type="button" class:quick-filter-active={severityFilter === 'context'} aria-pressed={severityFilter === 'context'} onclick={() => severityFilter = 'context'}>
-            Context signals <span>{quickFilterCounts.context}</span>
+            Background findings <span>{quickFilterCounts.context}</span>
           </button>
           <button type="button" class:quick-filter-active={severityFilter === 'protective'} aria-pressed={severityFilter === 'protective'} onclick={() => severityFilter = 'protective'}>
-            Potentially favorable <span>{quickFilterCounts.protective}</span>
+            Possible positives <span>{quickFilterCounts.protective}</span>
           </button>
         </div>
       </div>
@@ -862,7 +921,40 @@
     {/each}
   </div>
 
+      {/snippet}
+
+      <!-- Chapter 8, "Reference": reference-data notices and the reference index. -->
+      {#snippet referenceChapter()}
+
+  {#if generatedReport.catalog_warnings?.length}
+    <details class="catalog-warnings-banner" aria-label="Reference catalog status">
+      <summary>
+        <span>Reference data needs attention</span>
+        <span class="catalog-warnings-count">
+          {generatedReport.catalog_warnings.length} {generatedReport.catalog_warnings.length === 1 ? 'detail' : 'details'}
+        </span>
+      </summary>
+      <ul>
+        {#each generatedReport.catalog_warnings as warning}
+          <li>{warning}</li>
+        {/each}
+      </ul>
+    </details>
+  {/if}
+
+  {#if generatedReport.import_provenance && generatedReport.import_provenance.liftover_unmapped_rows > 0}
+    <p class="report-coverage-note">
+      {generatedReport.import_provenance.liftover_unmapped_rows.toLocaleString()} of
+      {generatedReport.import_provenance.diagnostics.accepted_rows.toLocaleString()} imported records have no GRCh38 position
+      and are skipped by build-specific database lookups.
+    </p>
+  {/if}
+
   <ReferenceIndex report={generatedReport} />
+
+      {/snippet}
+    </DashboardSummaryPanel>
+  {/if}
 
   <!-- Secondary research surfaces stay below the core report and remain optional. -->
   <VectorPromotedSection {selectedSample} {presentationMode} {highlightRsid} {onExploreResearch} onNavigate={onNavigateToVariant} />
@@ -900,7 +992,7 @@
   .quick-search-label > span,
   .quick-filter-block > .filter-label {
     color: var(--text-secondary);
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-small);
     font-weight: 650;
   }
 
@@ -939,7 +1031,7 @@
     background: var(--surface-raised);
     color: var(--text-secondary);
     font: inherit;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     font-weight: 650;
     cursor: pointer;
   }
@@ -968,7 +1060,7 @@
     border-radius: 999px;
     background: var(--surface-subtle);
     color: var(--text-secondary);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     text-align: center;
   }
 
@@ -979,7 +1071,7 @@
     gap: 0.2rem 0.55rem;
     margin: -0.1rem 0 0;
     color: var(--text-secondary);
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
   }
 
 
@@ -991,9 +1083,9 @@
     border: 0;
     border-radius: 0.4rem;
     background: transparent;
-    color: var(--accent);
+    color: var(--accent-bright);
     font: inherit;
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-small);
     font-weight: 650;
     cursor: pointer;
   }
@@ -1006,7 +1098,7 @@
     align-items: center;
     gap: 0.45rem;
     color: var(--text-secondary);
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
   }
 
   .clinical-extra-columns-toggle input { width: 1rem; height: 1rem; accent-color: var(--accent); }
@@ -1028,7 +1120,7 @@
     border-radius: 0.6rem;
     background: var(--surface-subtle);
     color: var(--text-secondary);
-    font-size: 0.82rem;
+    font-size: var(--ds-fs-small);
   }
 
   .clinical-empty-hint strong {
@@ -1042,11 +1134,11 @@
     border-radius: 0.55rem;
     background: var(--surface-subtle);
     color: var(--text-secondary);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
   }
 
   .clinical-provenance summary {
-    color: var(--accent);
+    color: var(--accent-bright);
     cursor: pointer;
     font-weight: 700;
   }

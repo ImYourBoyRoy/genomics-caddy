@@ -19,12 +19,11 @@
   font-weight: 700;
   color: var(--text-primary);
   margin: 0;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
 }
 
 .scope-total {
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
   color: var(--report-scope-text);
   font-weight: 700;
   padding: 4px 10px;
@@ -58,16 +57,15 @@
 }
 
 .subcard-title {
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   font-weight: 700;
   color: var(--text-primary);
   margin: 0 0 12px 0;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
 }
 
 .scope-help {
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
   margin: 0 0 14px 0;
   line-height: 1.45;
@@ -101,7 +99,7 @@
   display: flex;
   gap: 10px;
   align-items: flex-start;
-  font-size: 0.84rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-primary);
   cursor: pointer;
   padding: 12px;
@@ -138,7 +136,7 @@
 .scope-option small {
   display: block;
   color: var(--text-secondary);
-  font-size: 0.76rem;
+  font-size: var(--ds-fs-small);
   margin-top: 4px;
   line-height: 1.4;
 }
@@ -165,7 +163,7 @@
 }
 
 .preset-btn {
-  font-size: 0.76rem;
+  font-size: var(--ds-fs-small);
   font-weight: 600;
   padding: 8px 14px;
   border: none;
@@ -222,11 +220,10 @@
 }
 
 .limit-field span {
-  font-size: 0.72rem;
+  font-size: var(--ds-fs-small);
   font-weight: 600;
   color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0;
 }
 
 .limit-field input {
@@ -235,7 +232,7 @@
   border: 1px solid var(--border-strong);
   background: var(--surface-control);
   color: var(--text-primary);
-  font-size: 0.84rem;
+  font-size: var(--ds-fs-small);
   width: 100%;
   box-sizing: border-box;
 }
@@ -245,7 +242,7 @@
   flex-wrap: wrap;
   gap: 8px 14px;
   margin-top: 12px;
-  font-size: 0.76rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
 }
 
@@ -268,7 +265,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
   min-width: 0;
 }
@@ -298,7 +295,7 @@
 
 .gnomad-fast-note {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
   line-height: 1.45;
   padding: 10px 12px;
@@ -309,7 +306,7 @@
 
 .btn-sm {
   padding: 8px 12px;
-  font-size: 0.76rem;
+  font-size: var(--ds-fs-small);
   white-space: nowrap;
 }
 

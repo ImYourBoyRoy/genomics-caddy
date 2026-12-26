@@ -34,7 +34,8 @@ describe('reloadReport', () => {
     await reloadReport({ selectedSample, warmReportFn });
 
     expect(warmReportFn).toHaveBeenCalledOnce();
-    expect(warmReportFn).toHaveBeenCalledWith(7);
+    // `true` is the force-refresh flag: the saved report must never answer a Refresh.
+    expect(warmReportFn).toHaveBeenCalledWith(7, true);
   });
 
   it('does not request a report when no profile is selected', async () => {

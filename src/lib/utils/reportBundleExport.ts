@@ -1,6 +1,7 @@
 import type { GeneratedReport, GenomeSample } from '../types/genomics';
 import { buildLabRequestListText, deriveActionablePlan, deriveAllergySensitivityGuidance } from './actionabilityEngine';
 import { CYCLE_DIARY_SCHEMA } from './cycleDiary';
+import { themesWithPolarity } from './recommendationThemes';
 import {
   audienceRequiresRawGenotypes,
   buildReportAudienceMarkdown,
@@ -186,6 +187,8 @@ function dnaAnalysisPayload(options: ReportBundleOptions): Record<string, unknow
   const payload: Record<string, unknown> = {
     schema_version: 2,
     audience: options.audience,
+    // The deterministic ranked summary, exactly as built. The clinician file leaves it out: it carries food picks.
+    ...(options.summary && options.audience !== 'clinician' ? { ranked_summary: options.summary } : {}),
     generated_at: options.report.generated_at,
     pack_bundle: options.report.pack_bundle ?? null,
     raw_genotypes_included: includeRawGenotypes,
@@ -223,6 +226,20 @@ function dnaAnalysisPayload(options: ReportBundleOptions): Record<string, unknow
         avoid_or_confirm_first: actionable.supplementAvoid,
       },
       activity: actionable.activity.recommendationItems,
+      // De-duplicated view of the lists above: one entry per theme, with the DNA basis stated once and
+      // every merged recommendation id and name kept as provenance. The full item lists stay as they are.
+      themes: {
+        note: 'Each theme groups recommendations that share a DNA basis. merged_recommendation_ids and merged_names list every original item above, so no recommendation is lost.',
+        food: {
+          favor: themesWithPolarity(actionable.diet.themes, 'do'),
+          limit: themesWithPolarity(actionable.diet.themes, 'limit'),
+        },
+        supplements: {
+          consider: themesWithPolarity(actionable.supplementThemes, 'do'),
+          avoid_or_confirm_first: themesWithPolarity(actionable.supplementThemes, 'limit'),
+        },
+        activity: actionable.activity.themes,
+      },
       labs: actionable.labTests,
       clinician_request_list: buildLabRequestListText(actionable.labTests),
     },
@@ -264,7 +281,8 @@ function dnaAnalysisJson(options: ReportBundleOptions): string {
  * the AI ZIP bundle.
  */
 export function buildAiReviewJson(options: ReportBundleOptions): string {
-  const dnaAnalysis = dnaAnalysisPayload({ ...options, audience: 'ai' });
+  // The ranked summary sits at the top level of this file, so the nested analysis does not repeat it.
+  const dnaAnalysis = dnaAnalysisPayload({ ...options, summary: undefined, audience: 'ai' });
   return `${stringifyExport({
     schema_version: 1,
     export_kind: 'ai_review_json',
@@ -279,6 +297,7 @@ export function buildAiReviewJson(options: ReportBundleOptions): string {
     raw_genotypes_included: audienceRequiresRawGenotypes('ai'),
     privacy: aiPromptPolicy.export_disclosures.bundle_privacy_notice,
     review_instructions: [aiPromptPolicy.export_disclosures.ai_review_instructions],
+    ...(options.summary ? { ranked_summary: options.summary } : {}),
     dna_analysis: dnaAnalysis,
     context: JSON.parse(contextJson(options.sample, options.profileContext)),
     diary: diaryPayload(options.profileContext),

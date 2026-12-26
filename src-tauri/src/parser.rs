@@ -149,6 +149,12 @@ fn declared_vendor(metadata_text: &str) -> Option<&'static str> {
     if found.len() == 1 { found.first().copied() } else { None }
 }
 
+/// Marker for "columns are separated by runs of spaces or tabs". The csv crate takes one byte, so rows in this
+/// mode are split by hand.
+const WHITESPACE_DELIMITER: u8 = b' ';
+/// Data rows sampled after the header to confirm the separator.
+const DELIMITER_SAMPLE_ROWS: usize = 8;
+
 #[derive(Debug, Clone)]
 struct DetectedFile {
     format: FileFormat,
@@ -156,6 +162,8 @@ struct DetectedFile {
     source_build: String,
     allele_orientation: String,
     has_header: bool,
+    /// Text lines (not `#` comments) came before the column header; rows are skipped until the header is seen.
+    junk_before_header: bool,
     /// Vendor name when the header identifies a vendor that shares the four-column 23andMe layout.
     vendor_name: Option<&'static str>,
     /// Vendor named in the file's own comment lines, when exactly one is named.
@@ -184,6 +192,7 @@ impl DetectedFile {
         match self.delimiter {
             b'\t' => "TSV".to_string(),
             b',' => "CSV".to_string(),
+            WHITESPACE_DELIMITER => "whitespace-separated text".to_string(),
             _ => "delimited text".to_string(),
         }
     }
@@ -216,6 +225,66 @@ fn split_probe_line(line: &str) -> Vec<String> {
 
 fn delimiter_for_line(line: &str) -> u8 {
     if line.contains('\t') { b'\t' } else { b',' }
+}
+
+/// Field count of `line` under `delimiter`, ignoring empty trailing fields (a stray trailing tab or comma).
+fn field_count_for(line: &str, delimiter: u8) -> usize {
+    let fields: Vec<&str> = match delimiter {
+        WHITESPACE_DELIMITER => line.split_whitespace().collect(),
+        other => line.split(other as char).collect(),
+    };
+    let mut end = fields.len();
+    while end > 0 && fields[end - 1].trim().is_empty() {
+        end -= 1;
+    }
+    end
+}
+
+/// Chooses the separator the data rows actually use. The header line suggests one (`fallback`), but a header
+/// edited or exported separately from its rows can disagree with them, which would make every row look like a
+/// single column. Candidates are scored by how many sampled rows give the layout's column count; ties keep the
+/// header's choice, then tab, comma, whitespace.
+fn infer_delimiter(sample: &[String], expected_columns: usize, fallback: u8) -> u8 {
+    if sample.is_empty() {
+        return fallback;
+    }
+    let mut best = (fallback, 0usize);
+    for candidate in [fallback, b'\t', b',', WHITESPACE_DELIMITER] {
+        let matches = sample
+            .iter()
+            .filter(|line| field_count_for(line, candidate) == expected_columns)
+            .count();
+        if matches > best.1 {
+            best = (candidate, matches);
+        }
+    }
+    best.0
+}
+
+/// Drops a leading UTF-8 byte order mark so a file saved by an editor that adds one is still read from its
+/// first character (a mark in front of `#` hides the comment marker and the header).
+fn skip_utf8_bom<R: BufRead>(reader: &mut R) -> Result<(), String> {
+    let starts_with_bom = reader
+        .fill_buf()
+        .map_err(|e| format!("Error reading file start: {e}"))?
+        .starts_with(&[0xEF, 0xBB, 0xBF]);
+    if starts_with_bom {
+        reader.consume(3);
+    }
+    Ok(())
+}
+
+/// Reads one line as text. Bytes that are not valid UTF-8 (a copyright sign in a vendor comment saved as
+/// Latin-1, for example) become replacement characters instead of failing the whole import.
+fn read_text_line<R: BufRead>(reader: &mut R, buffer: &mut Vec<u8>) -> Result<Option<String>, String> {
+    buffer.clear();
+    let read = reader
+        .read_until(b'\n', buffer)
+        .map_err(|e| format!("Error reading header line: {e}"))?;
+    if read == 0 {
+        return Ok(None);
+    }
+    Ok(Some(String::from_utf8_lossy(buffer).into_owned()))
 }
 
 fn looks_like_ancestry_header(fields: &[String]) -> bool {
@@ -287,62 +356,78 @@ fn coordinate_system_for_build(source_build: &str) -> String {
 }
 
 fn detect_file_info_from_reader<R: BufRead>(mut reader: R) -> Result<DetectedFile, String> {
-    let mut line = String::new();
+    skip_utf8_bom(&mut reader)?;
+    let mut buffer = Vec::new();
     let mut metadata_text = String::new();
     let mut first_data_shape: Option<(usize, u8)> = None;
+    let mut junk_lines = 0usize;
+    // (format, vendor name, header line) once a column header has been found.
+    let mut header: Option<(FileFormat, Option<&'static str>, String)> = None;
+    let mut sample: Vec<String> = Vec::new();
 
     for _ in 0..MAX_DETECTION_LINES {
-        line.clear();
-        match reader.read_line(&mut line) {
-            Ok(0) => break,
-            Ok(_) => {
-                let trimmed = line.trim();
-                if trimmed.is_empty() {
-                    continue;
-                }
-                metadata_text.push_str(trimmed);
-                metadata_text.push('\n');
-
-                let fields = split_probe_line(trimmed);
-                if fields.is_empty() {
-                    continue;
-                }
-                let delimiter = delimiter_for_line(trimmed);
-                if looks_like_ancestry_header(&fields) {
-                    let (source_build, allele_orientation) =
-                        infer_build_and_orientation(&metadata_text, FileFormat::AncestryDna);
-                    return Ok(DetectedFile {
-                        format: FileFormat::AncestryDna,
-                        delimiter,
-                        source_build,
-                        allele_orientation,
-                        has_header: true,
-                        vendor_name: None,
-                        declared_vendor: declared_vendor(&metadata_text),
-                    });
-                }
-                if looks_like_23andme_header(&fields) {
-                    let (source_build, allele_orientation) =
-                        infer_build_and_orientation(&metadata_text, FileFormat::TwentyThreeAndMe);
-                    return Ok(DetectedFile {
-                        format: FileFormat::TwentyThreeAndMe,
-                        delimiter,
-                        source_build,
-                        allele_orientation,
-                        has_header: true,
-                        vendor_name: uses_result_column(&fields).then_some(RESULT_COLUMN_VENDOR),
-                        declared_vendor: declared_vendor(&metadata_text),
-                    });
-                }
-                if !trimmed.starts_with('#') && first_data_shape.is_none() {
-                    first_data_shape = Some((fields.len(), delimiter));
+        let Some(line) = read_text_line(&mut reader, &mut buffer)? else {
+            break;
+        };
+        let trimmed = line.trim();
+        if trimmed.is_empty() {
+            continue;
+        }
+        let is_comment = trimmed.starts_with('#');
+        if header.is_some() {
+            // After the header: only collect data rows to confirm the separator.
+            if !is_comment {
+                sample.push(trimmed.to_string());
+                if sample.len() >= DELIMITER_SAMPLE_ROWS {
+                    break;
                 }
             }
-            Err(e) => return Err(format!("Error reading header line: {e}")),
+            continue;
+        }
+        metadata_text.push_str(trimmed);
+        metadata_text.push('\n');
+
+        let fields = split_probe_line(trimmed);
+        if fields.is_empty() {
+            continue;
+        }
+        if looks_like_ancestry_header(&fields) {
+            header = Some((FileFormat::AncestryDna, None, trimmed.to_string()));
+            continue;
+        }
+        if looks_like_23andme_header(&fields) {
+            let vendor_name = uses_result_column(&fields).then_some(RESULT_COLUMN_VENDOR);
+            header = Some((FileFormat::TwentyThreeAndMe, vendor_name, trimmed.to_string()));
+            continue;
+        }
+        if !is_comment {
+            junk_lines += 1;
+            if first_data_shape.is_none() {
+                first_data_shape = Some((fields.len(), delimiter_for_line(trimmed)));
+            }
+            if sample.len() < DELIMITER_SAMPLE_ROWS {
+                sample.push(trimmed.to_string());
+            }
         }
     }
 
-    let (field_count, delimiter) = first_data_shape.unwrap_or((0, b'\t'));
+    if let Some((format, vendor_name, header_line)) = header {
+        let expected = if format == FileFormat::AncestryDna { 5 } else { 4 };
+        let delimiter = infer_delimiter(&sample, expected, delimiter_for_line(&header_line));
+        let (source_build, allele_orientation) = infer_build_and_orientation(&metadata_text, format);
+        return Ok(DetectedFile {
+            format,
+            delimiter,
+            source_build,
+            allele_orientation,
+            has_header: true,
+            junk_before_header: junk_lines > 0,
+            vendor_name,
+            declared_vendor: declared_vendor(&metadata_text),
+        });
+    }
+
+    let (field_count, fallback) = first_data_shape.unwrap_or((0, b'\t'));
     let format = if field_count >= 5 {
         FileFormat::AncestryDna
     } else if field_count == 4 {
@@ -350,6 +435,8 @@ fn detect_file_info_from_reader<R: BufRead>(mut reader: R) -> Result<DetectedFil
     } else {
         FileFormat::Unknown
     };
+    let expected = if format == FileFormat::AncestryDna { 5 } else { 4 };
+    let delimiter = infer_delimiter(&sample, expected, fallback);
     let (source_build, allele_orientation) = infer_build_and_orientation(&metadata_text, format);
     Ok(DetectedFile {
         format,
@@ -357,6 +444,7 @@ fn detect_file_info_from_reader<R: BufRead>(mut reader: R) -> Result<DetectedFil
         source_build,
         allele_orientation,
         has_header: false,
+        junk_before_header: false,
         vendor_name: None,
         declared_vendor: declared_vendor(&metadata_text),
     })
@@ -429,11 +517,39 @@ fn field<'a>(fields: &'a [&'a str], index: usize) -> &'a str {
     fields.get(index).copied().unwrap_or("")
 }
 
+/// A line that is only a short text heading, such as the "Pre-verification SNPs" line Ancestry writes between its
+/// main block of rows and a second block that repeats the column header. Letters, spaces and hyphens only: any
+/// digit or other punctuation means it could be a damaged data row, which must still be reported as malformed.
+fn is_section_label(fields: &[&str], delimiter: u8) -> bool {
+    let non_empty: Vec<&str> = fields.iter().map(|field| field.trim()).filter(|field| !field.is_empty()).collect();
+    if non_empty.is_empty() || (delimiter != WHITESPACE_DELIMITER && non_empty.len() != 1) {
+        return false;
+    }
+    let text = non_empty.join(" ");
+    (3..=60).contains(&text.len())
+        && text.chars().any(char::is_alphabetic)
+        && text.chars().all(|c| c.is_alphabetic() || c == ' ' || c == '-')
+}
+
+/// Drops empty fields past `keep` (a stray trailing tab or comma), so only real extra columns count.
+fn without_trailing_empty<'a>(fields: &'a [&'a str], keep: usize) -> &'a [&'a str] {
+    let mut end = fields.len();
+    while end > keep && fields[end - 1].trim().is_empty() {
+        end -= 1;
+    }
+    &fields[..end]
+}
+
 fn parse_record(fields: &[&str], format: FileFormat) -> Result<SnpRecord, String> {
+    let fields = match format {
+        FileFormat::AncestryDna => without_trailing_empty(fields, 5),
+        FileFormat::TwentyThreeAndMe => without_trailing_empty(fields, 4),
+        FileFormat::Unknown => fields,
+    };
     let (rsid, chromosome, position_text, allele1, allele2) = match format {
         FileFormat::AncestryDna => {
             if fields.len() != 5 {
-                return Err("expected exactly five columns".to_string());
+                return Err(format!("expected five columns, found {}", fields.len()));
             }
             (
                 field(fields, 0),
@@ -445,7 +561,7 @@ fn parse_record(fields: &[&str], format: FileFormat) -> Result<SnpRecord, String
         }
         FileFormat::TwentyThreeAndMe => {
             if fields.len() != 4 {
-                return Err("expected exactly four columns".to_string());
+                return Err(format!("expected four columns, found {}", fields.len()));
             }
             let alleles = parse_twenty_three_genotype(field(fields, 3))
                 .ok_or_else(|| "invalid genotype field".to_string())?;
@@ -498,42 +614,50 @@ fn build_record(
 
 /// Parses a reader with validated row diagnostics. Genotype values are never
 /// included in diagnostics or error messages.
-fn parse_reader_with_metadata<R: BufRead>(reader: R, detected: &DetectedFile) -> Result<ParsedGenome, String> {
-    let mut csv_reader = ReaderBuilder::new()
-        .delimiter(detected.delimiter)
-        .has_headers(false)
-        .flexible(true)
-        .trim(Trim::None)
-        .comment(Some(b'#'))
-        .from_reader(reader);
+fn parse_reader_with_metadata<R: BufRead>(mut reader: R, detected: &DetectedFile) -> Result<ParsedGenome, String> {
+    skip_utf8_bom(&mut reader)?;
     let mut records = Vec::with_capacity(700_000);
     let mut seen: HashMap<String, SnpRecord> = HashMap::new();
     let mut total_rows = 0usize;
     let mut malformed_rows = 0usize;
     let mut duplicate_rows = 0usize;
+    let mut preamble_rows = 0usize;
+    let mut header_seen = !detected.junk_before_header;
     let mut warnings = Vec::new();
 
-    for result in csv_reader.records() {
-        let record = result.map_err(|e| format!("Error reading delimited row: {e}"))?;
-        let fields: Vec<&str> = record.iter().collect();
+    let mut handle_row = |fields: &[&str]| -> Result<(), String> {
         if fields.iter().all(|field| field.trim().is_empty()) {
-            continue;
+            return Ok(());
         }
-        if detected.has_header {
-            let normalized_fields: Vec<String> = fields.iter().map(|field| normalize_header_field(field)).collect();
-            if looks_like_ancestry_header(&normalized_fields) || looks_like_23andme_header(&normalized_fields) {
-                continue;
+        let is_header = || {
+            let normalized: Vec<String> = fields.iter().map(|field| normalize_header_field(field)).collect();
+            looks_like_ancestry_header(&normalized) || looks_like_23andme_header(&normalized)
+        };
+        if !header_seen {
+            // Text before the column header (a banner, a note added when the file was copied) is not data.
+            if is_header() {
+                header_seen = true;
+            } else {
+                preamble_rows += 1;
             }
+            return Ok(());
+        }
+        if detected.has_header && is_header() {
+            return Ok(());
+        }
+        if is_section_label(fields, detected.delimiter) {
+            // A heading between two blocks of rows (Ancestry writes "Pre-verification SNPs"); no data to lose.
+            return Ok(());
         }
         total_rows += 1;
-        let record = match parse_record(&fields, detected.format) {
+        let record = match parse_record(fields, detected.format) {
             Ok(record) => record,
             Err(error) => {
                 malformed_rows += 1;
                 if warnings.len() < 3 {
                     warnings.push(format!("Malformed row skipped: {error}"));
                 }
-                continue;
+                return Ok(());
             }
         };
         let key = record.rsid.to_ascii_lowercase();
@@ -542,14 +666,44 @@ fn parse_reader_with_metadata<R: BufRead>(reader: R, detected: &DetectedFile) ->
             if previous != &record {
                 return Err(format!("Conflicting duplicate marker rows detected for {key}; import was not written."));
             }
-            continue;
+            return Ok(());
         }
         seen.insert(key, record.clone());
         records.push(record);
+        Ok(())
+    };
+
+    if detected.delimiter == WHITESPACE_DELIMITER {
+        let mut buffer = Vec::new();
+        while let Some(line) = read_text_line(&mut reader, &mut buffer)? {
+            let trimmed = line.trim();
+            if trimmed.is_empty() || trimmed.starts_with('#') {
+                continue;
+            }
+            let fields: Vec<&str> = trimmed.split_whitespace().collect();
+            handle_row(&fields)?;
+        }
+    } else {
+        let mut csv_reader = ReaderBuilder::new()
+            .delimiter(detected.delimiter)
+            .has_headers(false)
+            .flexible(true)
+            .trim(Trim::None)
+            .comment(Some(b'#'))
+            .from_reader(reader);
+        for result in csv_reader.byte_records() {
+            let record = result.map_err(|e| format!("Error reading delimited row: {e}"))?;
+            let owned: Vec<std::borrow::Cow<str>> = record.iter().map(String::from_utf8_lossy).collect();
+            let fields: Vec<&str> = owned.iter().map(|field| field.as_ref()).collect();
+            handle_row(&fields)?;
+        }
     }
 
     if records.is_empty() {
-        return Err(format!("The selected DNA file did not contain any valid genotype records (rows checked: {total_rows}, malformed: {malformed_rows})."));
+        return Err(format!("The selected DNA file did not contain any valid genotype records (rows checked: {total_rows}, malformed: {malformed_rows}, read as {}).", detected.delimiter_label()));
+    }
+    if preamble_rows > 0 {
+        warnings.push(format!("{preamble_rows} line(s) of text before the column header were ignored."));
     }
     if malformed_rows > 0 {
         warnings.push(format!("{malformed_rows} malformed row(s) were skipped."));
@@ -586,6 +740,7 @@ pub fn parse_reader<R: BufRead>(reader: R, format: FileFormat) -> Result<Vec<Snp
         source_build: "Unknown".to_string(),
         allele_orientation: "Unknown".to_string(),
         has_header: true,
+        junk_before_header: false,
         vendor_name: None,
         declared_vendor: None,
     };
@@ -623,7 +778,14 @@ pub fn parse_zip_file_with_metadata<P: AsRef<Path>>(
         if !(name.ends_with(".txt") || name.ends_with(".csv") || name.ends_with(".tsv")) {
             continue;
         }
-        let detected = detect_file_info_from_reader(BufReader::new(&mut entry))?;
+        // macOS adds `__MACOSX/._name.txt` resource-fork stubs to zips; they are binary and never the genome.
+        let file_name = name.rsplit('/').next().unwrap_or(&name);
+        if name.starts_with("__macosx/") || file_name.starts_with("._") {
+            continue;
+        }
+        let Ok(detected) = detect_file_info_from_reader(BufReader::new(&mut entry)) else {
+            continue;
+        };
         if detected.format == FileFormat::Unknown {
             continue;
         }
@@ -793,6 +955,119 @@ mod tests {
         assert_eq!(parsed.diagnostics.delimiter, "CSV");
         assert_eq!(parsed.diagnostics.allele_orientation, "forward-strand (vendor header)");
         assert_eq!(parsed.records.len(), 1);
+    }
+
+    fn parse_text(input: &[u8]) -> Result<ParsedGenome, String> {
+        let file = detect_file_info_from_reader(Cursor::new(input))?;
+        parse_reader_with_metadata(Cursor::new(input), &file)
+    }
+
+    #[test]
+    fn reads_an_ancestry_file_that_starts_with_a_byte_order_mark_and_extra_text() {
+        let mut input = vec![0xEF, 0xBB, 0xBF];
+        input.extend_from_slice(
+            b"#AncestryDNA raw data download\n#This file was saved again\nDownloaded copy for sharing\nrsid\tchromosome\tposition\tallele1\tallele2\nrs123\t1\t101\tA\tG\nrs124\t2\t202\tC\tT\n",
+        );
+        let parsed = parse_text(&input).unwrap();
+        assert_eq!(parsed.records.len(), 2);
+        assert_eq!(parsed.diagnostics.malformed_rows, 0);
+        assert_eq!(parsed.diagnostics.vendor, "AncestryDNA");
+        assert!(parsed.diagnostics.warnings.iter().any(|w| w.contains("before the column header were ignored")));
+    }
+
+    #[test]
+    fn reads_ancestry_rows_separated_by_spaces_even_when_the_header_uses_tabs() {
+        let input = b"#AncestryDNA raw data download\nrsid\tchromosome\tposition\tallele1\tallele2\nrs123 1 101 A G\nrs124   2   202   C   T\n";
+        let parsed = parse_text(input).unwrap();
+        assert_eq!(parsed.records.len(), 2);
+        assert_eq!(parsed.diagnostics.malformed_rows, 0);
+        assert_eq!(parsed.diagnostics.delimiter, "whitespace-separated text");
+    }
+
+    #[test]
+    fn reads_an_ancestry_file_whose_header_and_rows_are_all_space_separated() {
+        let input = b"rsid chromosome position allele1 allele2\nrs123 1 101 A G\nrs124 2 202 C T\n";
+        let parsed = parse_text(input).unwrap();
+        assert_eq!(parsed.records.len(), 2);
+        assert_eq!(parsed.diagnostics.malformed_rows, 0);
+    }
+
+    #[test]
+    fn ignores_a_stray_trailing_tab_but_not_a_real_extra_column() {
+        let input = b"rsid\tchromosome\tposition\tallele1\tallele2\nrs123\t1\t101\tA\tG\t\nrs124\t2\t202\tC\tT\tX\n";
+        let parsed = parse_text(input).unwrap();
+        assert_eq!(parsed.records.len(), 1);
+        assert_eq!(parsed.diagnostics.malformed_rows, 1);
+        assert!(parsed.diagnostics.warnings.iter().any(|w| w.contains("expected five columns, found 6")));
+    }
+
+    #[test]
+    fn malformed_row_message_gives_the_column_count_and_never_the_genotype() {
+        let input = b"rsid\tchromosome\tposition\tallele1\tallele2\nrs123\t1\t101\tA\tG\nrs777\t3\t303\tC\n";
+        let parsed = parse_text(input).unwrap();
+        let message = parsed.diagnostics.warnings.join(" ");
+        assert!(message.contains("expected five columns, found 4"));
+        assert!(!message.contains("rs777") && !message.contains("303"));
+    }
+
+    #[test]
+    fn reads_an_ancestry_file_with_a_pre_verification_second_block_without_review_warnings() {
+        let input = b"#AncestryDNA raw data download\nrsid\tchromosome\tposition\tallele1\tallele2\nrs123\t1\t101\tA\tG\n\nPre-verification SNPs\nrsid\tchromosome\tposition\tallele1\tallele2\nrs124\t2\t202\tC\tT\n";
+        let parsed = parse_text(input).unwrap();
+        assert_eq!(parsed.records.len(), 2);
+        assert_eq!(parsed.diagnostics.malformed_rows, 0);
+        assert_eq!(parsed.diagnostics.total_rows, parsed.diagnostics.accepted_rows);
+        assert!(parsed.diagnostics.warnings.is_empty(), "{:?}", parsed.diagnostics.warnings);
+    }
+
+    #[test]
+    fn a_damaged_single_column_row_is_still_malformed_not_a_heading() {
+        let input = b"rsid\tchromosome\tposition\tallele1\tallele2\nrs123\t1\t101\tA\tG\nrs124\n";
+        let parsed = parse_text(input).unwrap();
+        assert_eq!(parsed.diagnostics.malformed_rows, 1);
+    }
+
+    #[test]
+    fn reads_a_file_whose_comment_line_is_not_valid_utf8() {
+        let mut input = b"#AncestryDNA raw data download \xA9 2026\n".to_vec();
+        input.extend_from_slice(b"rsid\tchromosome\tposition\tallele1\tallele2\nrs123\t1\t101\tA\tG\n");
+        let parsed = parse_text(&input).unwrap();
+        assert_eq!(parsed.records.len(), 1);
+    }
+
+    #[test]
+    fn a_failed_import_says_how_the_file_was_read() {
+        let error = parse_text(b"rsid\tchromosome\tposition\tallele1\tallele2\nrs123\t1\n").unwrap_err();
+        assert!(error.contains("read as TSV"), "{error}");
+    }
+
+    #[test]
+    fn skips_macos_resource_fork_entries_when_reading_a_zip() {
+        let path = std::env::temp_dir().join(format!(
+            "genomics_caddy_zip_macos_stub_{}_{}",
+            std::process::id(),
+            std::thread::current()
+                .name()
+                .unwrap_or("test")
+                .replace(|c: char| !c.is_ascii_alphanumeric(), "_")
+        ));
+        let file = File::create(&path).expect("create ZIP fixture");
+        let mut archive = ZipWriter::new(file);
+        archive
+            .start_file("__MACOSX/._AncestryDNA.txt", SimpleFileOptions::default())
+            .expect("start stub entry");
+        archive.write_all(&[0x00, 0x05, 0x16, 0x07, 0xFF, 0xFE, 0x80, 0x81]).expect("write stub entry");
+        archive
+            .start_file("AncestryDNA.txt", SimpleFileOptions::default())
+            .expect("start genome entry");
+        archive
+            .write_all(b"#AncestryDNA raw data download\nrsid\tchromosome\tposition\tallele1\tallele2\nrs123\t1\t101\tA\tG\n")
+            .expect("write genome entry");
+        archive.finish().expect("finish ZIP fixture");
+
+        let parsed = parse_zip_file_with_metadata(&path, &|_| {}).expect("parse ZIP fixture");
+        assert_eq!(parsed.records.len(), 1);
+        let _ = std::fs::remove_file(path);
     }
 
     #[test]

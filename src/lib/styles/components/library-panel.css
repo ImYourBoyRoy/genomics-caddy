@@ -16,10 +16,9 @@
 
 .library-panel-copy strong {
   color: var(--text-primary);
-  font-size: 0.72rem;
+  font-size: var(--ds-fs-small);
   font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0;
 }
 
 .library-panel-path {
@@ -27,7 +26,7 @@
   overflow: hidden;
   color: var(--text-secondary);
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.68rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.35;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -50,7 +49,7 @@
   align-items: baseline;
   gap: 0.35rem 0.55rem;
   color: var(--text-secondary);
-  font-size: 0.65rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.35;
 }
 
@@ -63,9 +62,9 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-bright);
   font: inherit;
-  font-size: 0.65rem;
+  font-size: var(--ds-fs-small);
   font-weight: 700;
   cursor: pointer;
 }
@@ -78,6 +77,6 @@
 .library-panel-error {
   margin: 0;
   color: var(--status-danger-text);
-  font-size: 0.68rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.35;
 }

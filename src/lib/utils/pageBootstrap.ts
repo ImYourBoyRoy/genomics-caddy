@@ -1,11 +1,21 @@
 // ./src/lib/utils/pageBootstrap.ts
 /**
  * Application startup bootstrap sequence for the main dashboard page.
+ *
+ * Startup only loads profile METADATA and decides which profile to open (`startupProfileChoice.ts`). It never builds
+ * a report: the interface appears as soon as the checklist is done and the Report tab shows its own progress while
+ * the chosen profile's report builds. No report is built for a profile the person has not chosen.
  */
 
 import { getAppBootstrap, getAppPaths } from "../api/tauri";
 import type { AppBootstrapStatus, AppPaths, GenomeSample } from "../types/genomics";
 import { markerPacksStore } from "./markerPacksState.svelte";
+import {
+  decideStartupProfile,
+  forgetRememberedProfile,
+  readRememberedProfileId,
+  type StartupDecision,
+} from "./startupProfileChoice";
 import {
   DB_TICKER_MESSAGES,
   sleep as bootstrapSleep,
@@ -20,10 +30,16 @@ export interface BootstrapCallbacks {
   onChainPresent: (present: boolean) => void;
   onSamples: (samples: GenomeSample[]) => void;
   onError: (message: string) => void;
-  warmReport: (sampleId: number) => Promise<void>;
+  /** The remembered "open at start" profile id, or null. Defaults to the saved preference. */
+  rememberedProfileId?: () => number | null;
+  /** Forget a remembered profile that no longer exists. Defaults to clearing the saved preference. */
+  forgetRememberedProfile?: () => void;
 }
 
 export interface BootstrapResult {
+  /** What to do next: open a profile, ask which one, or show the welcome flow. */
+  decision: StartupDecision<GenomeSample>;
+  /** The profile to open now (a convenience copy of `decision` when it is "open"). */
   pendingSample: GenomeSample | null;
 }
 
@@ -35,15 +51,15 @@ export async function runPageBootstrap(callbacks: BootstrapCallbacks): Promise<B
   // work is pending. Keep the last visible DB checkpoint moving until the
   // authoritative status arrives; real backend events continue to replace it.
   // The ticker belongs to the database phase only: once real status arrives it
-  // is stopped, otherwise it would drag the visible phase back to "db" while
-  // the report is still generating (the startup screen appeared to restart).
+  // is stopped, otherwise it would drag the visible phase back to "db" after
+  // the later checkpoints have been reached (the startup screen appeared to restart).
   let tickerIdx = 0;
   const ticker = setInterval(() => {
     tickerIdx = (tickerIdx + 1) % DB_TICKER_MESSAGES.length;
     callbacks.onPhase("db", DB_TICKER_MESSAGES[tickerIdx]);
   }, 2200);
 
-  let pendingSample: GenomeSample | null = null;
+  let decision: StartupDecision<GenomeSample> = { kind: "welcome" };
 
   try {
     await yieldToUi();
@@ -65,25 +81,30 @@ export async function runPageBootstrap(callbacks: BootstrapCallbacks): Promise<B
     await yieldToUi();
     await bootstrapSleep(300);
 
-    if (status.sample_count > 0) {
-      pendingSample = status.samples[0];
-      callbacks.onPhase("profile", `Loading profile: ${pendingSample.name}…`);
-      await yieldToUi();
-      await bootstrapSleep(180);
-
-      if (status.chain_present) {
-        callbacks.onPhase("report", "Analyzing genetic markers…");
-        await yieldToUi();
-        await callbacks.warmReport(pendingSample.id);
+    const hasProfiles = status.samples.length > 0;
+    if (hasProfiles) {
+      decision = decideStartupProfile(
+        status.samples,
+        (callbacks.rememberedProfileId ?? readRememberedProfileId)(),
+      );
+      if (decision.kind === "choose" && decision.forgetRemembered) {
+        (callbacks.forgetRememberedProfile ?? forgetRememberedProfile)();
       }
+      callbacks.onPhase(
+        "profile",
+        decision.kind === "open" ? `Opening profile: ${decision.sample.name}…` : "Checking your profiles…"
+      );
+      await yieldToUi();
     }
 
     callbacks.onPhase(
       "ready",
-      status.sample_count > 0
-        ? status.chain_present
-          ? "All systems ready — welcome back."
-          : "Install the liftover chain before opening or analyzing a profile."
+      hasProfiles
+        ? !status.chain_present
+          ? "Install the liftover chain before opening or analyzing a profile."
+          : decision.kind === "choose"
+            ? "Ready — choose whose results to open."
+            : "Ready — opening your results."
         : status.chain_present
           ? "Ready — import a genome to begin."
           : "Install the liftover chain before importing DNA."
@@ -100,5 +121,5 @@ export async function runPageBootstrap(callbacks: BootstrapCallbacks): Promise<B
     clearInterval(ticker);
   }
 
-  return { pendingSample };
+  return { decision, pendingSample: decision.kind === "open" ? decision.sample : null };
 }

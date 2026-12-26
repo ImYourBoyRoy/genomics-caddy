@@ -9,7 +9,6 @@ Uses Genomics Caddy theme variables from theme.css (--accent, --success, etc.).
   --bootstrap-glow-soft: rgba(20, 184, 166, 0.12);
   --bootstrap-glow-success: rgba(16, 185, 129, 0.38);
   --bootstrap-glow-error: rgba(239, 68, 68, 0.35);
-  --bootstrap-shimmer: rgba(255, 255, 255, 0.06);
 }
 
 @keyframes bootstrap-helix-drift {
@@ -39,15 +38,6 @@ Uses Genomics Caddy theme variables from theme.css (--accent, --success, etc.).
 @keyframes bootstrap-orb-spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes bootstrap-shimmer-slide {
-  0% {
-    background-position: 200% center;
-  }
-  100% {
-    background-position: -200% center;
   }
 }
 

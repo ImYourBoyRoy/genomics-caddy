@@ -35,7 +35,7 @@
       <h4>Search Error</h4>
       <p>{searchError}</p>
       {#if searchError.includes("Ollama")}
-        <p class="suggestion">💡 Ensure your remote Ollama instance is online and the model tag is correct in the Settings drawer.</p>
+        <p class="suggestion">Ensure your remote Ollama instance is online and the model tag is correct in the Settings drawer.</p>
       {/if}
     </div>
   {:else if results.length > 0}
@@ -55,13 +55,13 @@
               {#if rec.similarity !== null}
                 <Tooltip label="Concept match" description="How closely this evidence text matches your question (vector similarity).">
                   <span class="match-badge vector">
-                    🤖 {(rec.similarity * 100).toFixed(0)}% concept match
+                    {(rec.similarity * 100).toFixed(0)}% concept match
                   </span>
                 </Tooltip>
               {:else}
                 <Tooltip label="Text match" description="This result matched the exact words in your search rather than a vector similarity score.">
                   <span class="match-badge keyword">
-                    📝 Text match
+                    Text match
                   </span>
                 </Tooltip>
               {/if}
@@ -86,13 +86,13 @@
               {@const citation = parseCitationUrl(rec.source_citation)}
               {#if citation.url}
                 <a href={citation.url} target="_blank" rel="noopener noreferrer" class="citation-link">
-                  🔗 {citation.title}
+                  {citation.title}
                 </a>
               {:else}
-                <span class="citation-static">🔗 {citation.title || rec.source_citation}</span>
+                <span class="citation-static">{citation.title || rec.source_citation}</span>
               {/if}
             {:else}
-              <span class="citation-static">🔗 {rec.source_citation || "Unknown Source"}</span>
+              <span class="citation-static">{rec.source_citation || "Unknown Source"}</span>
             {/if}
           </div>
         </div>
@@ -100,14 +100,12 @@
     </div>
   {:else if hasSearched}
     <div class="empty-results-state">
-      <div class="empty-icon">🔍</div>
       <h4>No matched evidence records</h4>
       <p>No guidelines or marker definitions matched your search term in the local SQLite database.</p>
       <button class="btn btn-secondary btn-sm" onclick={() => onQuickSearch("DPYD")}>Try searching "DPYD"</button>
     </div>
   {:else}
     <div class="intro-state">
-      <div class="intro-logo">🧬</div>
       <h4>Local Guideline Evidence Base</h4>
       <p>Directly search our local SQLite evidence index. This table is seeded on application startup with curated annotations from all active marker packs.</p>
       
@@ -134,8 +132,7 @@
   .results-header h4 {
     font-size: 0.88rem;
     color: var(--text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0;
     margin: 0;
   }
 
@@ -146,7 +143,7 @@
   }
 
   .result-card {
-    background: rgba(255, 255, 255, 0.015);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     padding: 18px;
     border-radius: 10px;
@@ -165,7 +162,7 @@
 
   .result-card:hover {
     border-color: rgba(20, 184, 166, 0.3);
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--surface-subtle);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
   }
 
@@ -184,7 +181,7 @@
     border-radius: 6px;
     overflow: hidden;
     font-family: monospace;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
   }
 
   .marker-badge .gene-name {
@@ -206,7 +203,7 @@
   }
 
   .match-badge {
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     padding: 3px 8px;
     border-radius: 4px;
     font-weight: 500;
@@ -214,20 +211,20 @@
 
   .match-badge.vector {
     background: rgba(16, 185, 129, 0.1);
-    color: #34d399;
+    color: var(--report-tier-b-text);
     border: 1px solid rgba(16, 185, 129, 0.2);
   }
 
   .match-badge.keyword {
     background: rgba(59, 130, 246, 0.1);
-    color: #60a5fa;
+    color: var(--report-tier-a-text);
     border: 1px solid rgba(59, 130, 246, 0.2);
   }
 
   .embedding-indicator {
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--surface-subtle);
     padding: 2px 6px;
     border-radius: 4px;
     opacity: 0.8;
@@ -243,9 +240,9 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 0.74rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
-    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    border-top: 1px solid var(--border-color);
     padding-top: 8px;
     margin-top: 4px;
   }
@@ -265,7 +262,7 @@
   .error-state-card {
     background: rgba(239, 68, 68, 0.04);
     border: 1px solid rgba(239, 68, 68, 0.2);
-    color: #fca5a5;
+    color: var(--status-danger-strong-text);
     padding: 20px;
     border-radius: 10px;
     text-align: left;
@@ -273,18 +270,18 @@
 
   .error-state-card h4 {
     margin: 0 0 8px 0;
-    color: #ef4444;
+    color: var(--danger);
   }
 
   .error-state-card p {
     margin: 0 0 8px 0;
-    font-size: 0.85rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.5;
   }
 
   .error-state-card .suggestion {
     margin: 8px 0 0 0;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
 
@@ -294,14 +291,9 @@
     align-items: center;
     text-align: center;
     padding: 50px 20px;
-    background: rgba(255, 255, 255, 0.015);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     border-radius: 12px;
-  }
-
-  .empty-icon {
-    font-size: 2.5rem;
-    margin-bottom: 12px;
   }
 
   .empty-results-state h4, .intro-state h4 {
@@ -311,36 +303,28 @@
   }
 
   .empty-results-state p, .intro-state p {
-    font-size: 0.86rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     line-height: 1.5;
     max-width: 460px;
     margin: 0 0 16px 0;
   }
 
-  .intro-logo {
-    font-size: 3rem;
-    margin-bottom: 16px;
-    background: radial-gradient(circle, rgba(20, 184, 166, 0.2), transparent 70%);
-    padding: 10px;
-  }
-
   .quick-searches-box {
     margin-top: 10px;
-    background: rgba(0, 0, 0, 0.1);
+    background: var(--surface-inset);
     padding: 14px 18px;
     border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
     width: 100%;
     max-width: 440px;
   }
 
   .quick-searches-box h5 {
-    font-size: 0.76rem;
-    text-transform: uppercase;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     margin: 0 0 10px 0;
-    letter-spacing: 0.05em;
+    letter-spacing: 0;
   }
 
   .quick-buttons {
@@ -354,7 +338,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     color: var(--text-primary);
     cursor: pointer;
@@ -363,12 +347,12 @@
   }
 
   .btn:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--surface-subtle);
   }
 
   .btn-sm {
     padding: 6px 12px;
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     border-radius: 6px;
     white-space: nowrap;
   }

@@ -1,6 +1,7 @@
 <!-- ./src/lib/components/common/GlobalDialogs.svelte -->
 <script lang="ts">
   import { dialogStore } from '../../utils/dialogState.svelte';
+  import { trapTab } from '../../utils/modalFocus';
   import '#lib/styles/components/global-dialogs.css';
 
   /*
@@ -23,6 +24,9 @@
   function handleDialogKeydown(event: KeyboardEvent) {
     if (event.key === 'Escape') {
       dismissDialog(dialogStore.state.type !== 'alert');
+    } else if (event.currentTarget instanceof HTMLElement) {
+      // aria-modal is not enough on its own: keep Tab and Shift+Tab inside the dialog.
+      trapTab(event, event.currentTarget);
     }
     event.stopPropagation();
   }

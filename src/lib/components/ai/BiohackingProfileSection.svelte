@@ -49,7 +49,7 @@
   .ai-profile-context { display: flex; flex-direction: column; gap: 0.75rem; }
   .ai-profile-context-card { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem; background: var(--surface-subtle); padding: 0.75rem; }
   .ai-profile-context-card > div { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
-  .ai-profile-context-card strong { color: var(--text-primary); font-size: 0.8rem; }
-  .ai-profile-context-card span, .ai-profile-context-hint { color: var(--text-secondary); font-size: 0.7rem; line-height: 1.4; }
+  .ai-profile-context-card strong { color: var(--text-primary); font-size: var(--ds-fs-small); }
+  .ai-profile-context-card span, .ai-profile-context-hint { color: var(--text-secondary); font-size: var(--ds-fs-small); line-height: 1.4; }
   .ai-profile-context-card .btn { flex: 0 0 auto; }
 </style>

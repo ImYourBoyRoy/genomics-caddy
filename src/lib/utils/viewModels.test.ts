@@ -34,6 +34,8 @@ describe('report display view models', () => {
           link_id: 'test:panel',
           rsid: 'PANEL_EXAMPLE',
           effect_evidence: [{ measure: 'OR', estimate: 2.5, contrast: 'per_copy', phenotype: 'Synthetic outcome', verification_status: 'unverified' }],
+          effect_magnitude: 'large',
+          effect_allele_frequency: { populations: { EUR: 0.37, AFR: 0.12, EAS: 0.55, SAS: 0.3, AMR: 0.33 }, source: 'Synthetic', retrieved: '2026-12-19' },
           category_id: 'panel',
           category_label: 'Panel',
           impact: 'Clinical panel context',
@@ -101,6 +103,8 @@ describe('report display view models', () => {
     expect(marker?.callability_state).toBe('not_callable');
     expect(marker?.assertion_key).toContain('"version":1');
     expect(marker?.effect_evidence?.[0]?.phenotype).toBe('Synthetic outcome');
+    expect(marker?.effect_magnitude).toBe('large');
+    expect(marker?.effect_allele_frequency?.populations.EAS).toBe(0.55);
     expect(marker?.assertion_key).not.toContain('NotInRawFile');
     expect(marker?.clinvar_annotations?.[0]?.conditions).toBe('Synthetic linked condition');
     expect(marker?.gwas_associations?.[0]?.study_accession).toBe('GCST000001');

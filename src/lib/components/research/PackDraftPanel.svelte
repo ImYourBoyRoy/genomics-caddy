@@ -12,7 +12,7 @@
     reloadMarkerPacks,
   } from "../../api/tauri";
   import { markerPacksStore } from "../../utils/markerPacksState.svelte";
-  import ActivityPulse from "../common/loading/ActivityPulse.svelte";
+  import CalmProgress from "../common/loading/CalmProgress.svelte";
   import "#lib/styles/components/vector-workbench.css";
 
   interface Props {
@@ -136,14 +136,14 @@
   </header>
 
   {#if !actionsEnabled}
-    <div class="workbench-boot-banner" role="status">
-      <ActivityPulse message="Waiting for connections…" accent="var(--accent-bright)" />
+    <div class="workbench-boot-banner">
+      <CalmProgress message="Waiting for connections…" accent="var(--accent-bright)" />
     </div>
   {/if}
 
   {#if busy || listing}
-    <div class="workbench-boot-banner" role="status">
-      <ActivityPulse
+    <div class="workbench-boot-banner">
+      <CalmProgress
         message={progressMessage || (listing ? "Loading draft list…" : "Working…")}
         accent="var(--status-info-text)"
       />

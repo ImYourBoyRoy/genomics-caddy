@@ -516,11 +516,14 @@ async function assertAllergySurface() {
 
 async function assertReportOrganization() {
   for (const text of [
-    "Use your results",
-    "Allergy & sensitivity",
+    // The sticky chapter bar (reportChapters.ts) is the one way to move between report areas.
+    "Each result",
+    "Review first",
+    "Health & medicines",
     "Food & supplements",
-    "Training & recovery",
-    "Medication & clinical follow-up",
+    "Movement",
+    "Labs & checkups",
+    "All markers",
     "Explore all health areas",
   ]) {
     const result = await request("/ui/queryText", {
@@ -529,6 +532,17 @@ async function assertReportOrganization() {
     });
     assert(result?.ok === true && result.count > 0, `Report organization is missing ${text}`);
   }
+}
+
+// "Your summary" is the first chapter and opens by default, so it must be on screen, bounded and honest.
+function assertSummaryPresentation(metrics) {
+  assert(metrics && typeof metrics === "object", "Snapshot has no Your summary metrics");
+  assert(metrics.summaryPresent === true, "Your summary is not rendered at the top of the report");
+  assert(metrics.concernCount >= 0 && metrics.concernCount <= 5, `Your summary shows ${metrics.concernCount} concerns (expected 0 to 5)`);
+  assert(metrics.overflowCount === 0, "A Your summary card or food row overflows its container");
+  assert(metrics.confidenceChipsWithoutText === 0, "A Your summary confidence chip has no text label (never color only)");
+  assert(metrics.disclosureWithoutAriaExpanded === 0, "A Your summary disclosure is missing aria-expanded");
+  return metrics;
 }
 
 async function assertMedicationSurface() {
@@ -840,6 +854,7 @@ async function main() {
   await assertNoRedundantPublicCopy();
   await assertAllergySurface();
   await assertReportOrganization();
+  const summaryMetrics = assertSummaryPresentation(ready.summaryMetrics);
   const recommendationMetrics = await assertRecommendationPresentation(ready.recommendationMetrics);
   await assertMedicationSurface();
   await assertProfileSexMarker(ready.sample?.genetic_sex);
@@ -899,6 +914,7 @@ async function main() {
   console.log(`  simple_cards=${modes.simple.markerCards}; simple_grid=${modes.simple.gridWidth ?? "n/a"}px; card_max=${modes.simple.cardWidth ?? "n/a"}px; overview=${ready.layout.reportOverviewWidth ?? "n/a"}px; action_queue=${ready.layout.actionQueueWidth ?? "n/a"}px; action_queue_shell=${ready.layout.actionQueueShellWidth ?? "n/a"}px; action_queue_columns=${ready.layout.actionQueueColumnCount ?? "n/a"}; guidance_grid=${ready.layout.dashboardGuidanceWidth ?? "n/a"}px; profiles=${ready.layout.profileNameCount}; profile_name_min_width=${ready.layout.profileNameMinWidth ?? "n/a"}px; liftover=${modes.simple.liftoverHeight ?? "n/a"}px; sidebar_hide_top=${ready.layout.sidebarFocusControlTop ?? "n/a"}px; sidebar_hide_edge_gap=${ready.layout.sidebarFocusControlRightGap ?? "n/a"}px; clinical_tables=${modes.clinical.clinicalTables}; compare_cards=${modes.compare.markerCards}; medication_surface=clean; public_copy=clean`);
   const simpleContract = modes.simple.simpleCardContract;
   console.log(`  simple_contract=${simpleContract?.cardCount ?? "n/a"}; title=${simpleContract?.titleCount ?? "n/a"}; signal=${simpleContract?.signalCount ?? "n/a"}; why_it_matters=${simpleContract?.whyItMattersCount ?? "n/a"}; review_action=${simpleContract?.reviewActionCount ?? "n/a"}; evidence=${simpleContract?.evidenceCount ?? "n/a"}; section_follow_up=${simpleContract?.sectionFollowUpCount ?? "n/a"}; details=${simpleContract?.detailsCount ?? "n/a"}; technical=${simpleContract?.technicalDataCount ?? "n/a"}`);
+  console.log(`  summary=concerns:${summaryMetrics.concernCount};food_rows:${summaryMetrics.foodRowCount};general_toggles:${summaryMetrics.generalTierToggleCount};overflow:${summaryMetrics.overflowCount}`);
   console.log(`  recommendations=food:${recommendationMetrics.foodTileCount};supplements:${recommendationMetrics.supplementTileCount};food_columns:${recommendationMetrics.foodGridColumnCount ?? "n/a"};supplement_columns:${recommendationMetrics.supplementGridColumnCount ?? "n/a"};bounded_overflow:${recommendationMetrics.tileOverflowCount};reading_order:${recommendationMetrics.readingOrderValid};genes=warm:${recommendationMetrics.geneToneWarmAmber ?? "n/a"},quieter:${recommendationMetrics.geneTextQuieterThanInstruction};themed_actions:${recommendationMetrics.themedActionCount}/${recommendationMetrics.actionCount}`);
   console.log(`  tooltip_triggers=${tooltipProbe.visibleTriggerCount}; tooltip_opened=${tooltipProbe.openedPanelCount}; tooltip_viewport_safe=${tooltipProbe.withinViewportCount}; tooltip_accessible=${tooltipProbe.accessiblePanelCount}`);
   console.log(`  contrast_pairs=light:${lightContrast.checkedPairCount};dark:${darkContrast.checkedPairCount};system:${systemContrast.checkedPairCount}; minimum=light:${lightContrast.minimumRatio};dark:${darkContrast.minimumRatio};system:${systemContrast.minimumRatio}`);

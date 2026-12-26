@@ -3,6 +3,7 @@
   import WelcomeChat from './WelcomeChat.svelte';
   import ChatMessages from './ChatMessages.svelte';
   import ChatInput from './ChatInput.svelte';
+  import ChatPrivacyLine from './ChatPrivacyLine.svelte';
   import VectorResearchCitations from './VectorResearchCitations.svelte';
   import { normalizeImage } from '../../utils/image';
   import { dialogStore } from '../../utils/dialogState.svelte';
@@ -49,6 +50,11 @@
     chatProvider?: ChatProvider;
     /** One-line honesty about pool vs sent / remap / history trim for the last turn. */
     contextBudgetNotice?: string;
+    /** True while the model list is being fetched (drives the "looking for your model" state). */
+    modelsLoading?: boolean;
+    /** Why the model list could not be fetched; empty when it could. */
+    modelError?: string;
+    onRetryModels?: () => void;
   }
 
   let {
@@ -77,6 +83,9 @@
     ollamaUrl = "",
     chatProvider = "ollama",
     contextBudgetNotice = "",
+    modelsLoading = false,
+    modelError = "",
+    onRetryModels,
     vectorHits = [],
     vectorEvidenceCards = [],
     vectorIndexBrief = "",
@@ -99,6 +108,14 @@
       : endpointScope === 'remote' ? `Remote · ${endpointHost || 'custom host'}`
       : 'Not connected'
   );
+
+  // What the empty state says about the model: still looking, could not reach it, or none chosen yet.
+  let modelState = $derived.by<'ready' | 'loading' | 'error' | 'none'>(() => {
+    if (selectedModel) return modelError ? 'error' : 'ready';
+    if (modelsLoading) return 'loading';
+    if (endpointScope === 'unconfigured') return 'none';
+    return modelError ? 'error' : 'none';
+  });
 
   // Internal local state
   let chatBox = $state<HTMLElement | null>(null);
@@ -171,6 +188,7 @@
           <rect x="2" y="3" width="12" height="10" rx="2" />
           <path d="M6 3v10" />
         </svg>
+        <span class="chat-icon-btn-text">History</span>
       </button>
       <div class="chat-title-stack">
         <h3>Ask your DNA</h3>
@@ -189,7 +207,7 @@
     <div class="chat-header-actions">
       {#if messages.length > 0}
         <button type="button" class="btn btn-secondary chat-header-btn" onclick={() => sendPrompt("TRIGGER_EXPORT_MODAL")}>
-          📥 Export
+          Export
         </button>
       {/if}
       <button
@@ -198,7 +216,7 @@
         onclick={() => sendPrompt("TRIGGER_CONTEXT_INSPECTOR")}
         disabled={!selectedSample}
       >
-        🔍 Context
+        Context
       </button>
       <button
         type="button"
@@ -207,7 +225,7 @@
         class:drawer-open={showSettingsDrawer}
         aria-pressed={showSettingsDrawer}
       >
-        ⚙️ Model
+        Model
       </button>
     </div>
   </header>
@@ -226,21 +244,18 @@
     {#if isDragging}
       <div class="drag-drop-overlay">
         <div class="drag-drop-overlay-box">
-          <span>📥 Drop image files here to attach (normalized dynamically)</span>
+          <span>Drop image files here to attach them</span>
         </div>
       </div>
-    {/if}
-
-    {#if contextBudgetNotice}
-      <p class="context-budget-notice" role="status">{contextBudgetNotice}</p>
     {/if}
 
     {#if messages.length === 0}
       <WelcomeChat
         questions={dynamicCuratedQuestions}
-        scope={endpointScope}
-        host={endpointHost}
         {sendPrompt}
+        {modelState}
+        {modelError}
+        {onRetryModels}
         onOpenConnection={() => showSettingsDrawer = true}
       />
     {:else}
@@ -255,6 +270,7 @@
         {editMessage}
         {deleteMessage}
         {selectedModel}
+        onOpenConnection={() => showSettingsDrawer = true}
       />
     {/if}
   </div>
@@ -272,36 +288,39 @@
 
   <!-- Curated Helpers -->
   {#if !isChatting && messages.length > 0}
-    <div class="curated-questions-bar">
+    <div class="curated-questions-bar" role="group" aria-label="Suggested questions">
       {#each dynamicCuratedQuestions as q (q.label)}
-        <button class="curated-btn" onclick={() => sendPrompt(q.text)}>
+        <button type="button" class="curated-btn" onclick={() => sendPrompt(q.text)}>
           {q.label}
         </button>
       {/each}
     </div>
   {/if}
 
-  {#if usingChatGpt}
-    <div class="chat-plan-strip" role="note">
-      <span class="chat-plan-strip-dot" aria-hidden="true"></span>
-      <span>Using your ChatGPT plan</span>
-      <button type="button" class="chat-plan-strip-link" onclick={() => void chatgptOpenUsage()}>Manage usage</button>
-    </div>
-  {/if}
+  <!-- Pinned bottom dock: privacy line and composer are always visible. -->
+  <div class="chat-dock">
+    <ChatPrivacyLine
+      scope={endpointScope}
+      host={endpointHost}
+      {usingChatGpt}
+      contextDetails={contextBudgetNotice}
+      onChange={() => showSettingsDrawer = true}
+      onManageUsage={() => void chatgptOpenUsage()}
+    />
 
-  <!-- Chat Action Input Area -->
-  <ChatInput
-    bind:promptText
-    bind:attachedImages
-    bind:imageInput
-    {isChatting}
-    {isVisionCapable}
-    {messages}
-    {sendPrompt}
-    {stopGeneration}
-    {clearHistory}
-    {handlePaste}
-    {handleFileChange}
-    {removeAttachedImage}
-  />
+    <ChatInput
+      bind:promptText
+      bind:attachedImages
+      bind:imageInput
+      {isChatting}
+      {isVisionCapable}
+      {messages}
+      {sendPrompt}
+      {stopGeneration}
+      {clearHistory}
+      {handlePaste}
+      {handleFileChange}
+      {removeAttachedImage}
+    />
+  </div>
 </section>

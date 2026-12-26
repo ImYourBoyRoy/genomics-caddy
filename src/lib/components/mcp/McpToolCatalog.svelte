@@ -28,7 +28,7 @@
 
 <section class="mcp-tools-section">
   <div class="tools-header-area">
-    <h4>📋 Active Tool Catalog</h4>
+    <h4>Active Tool Catalog</h4>
     <span class="tools-count font-mono">{mcpTools.length} Tools Available</span>
   </div>
 
@@ -86,7 +86,7 @@
 
 <style>
   .mcp-tools-section {
-    background: rgba(255, 255, 255, 0.01);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 20px;
@@ -104,21 +104,21 @@
 
   .tools-header-area h4 {
     margin: 0;
-    font-size: 0.95rem;
+    font-size: var(--ds-fs-body);
     font-weight: 600;
   }
 
   .tools-count {
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     background: rgba(16, 185, 129, 0.1);
-    color: #34d399;
+    color: var(--report-tier-b-text);
     padding: 2px 8px;
     border-radius: 4px;
     border: 1px solid rgba(16, 185, 129, 0.2);
   }
 
   .section-hint {
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     margin: 0 0 14px 0;
     line-height: 1.3;
@@ -134,7 +134,7 @@
 
   .tool-item {
     border: 1px solid var(--border-color);
-    background: rgba(0, 0, 0, 0.15);
+    background: var(--surface-inset);
     border-radius: 6px;
     overflow: hidden;
     transition: all 0.2s;
@@ -158,7 +158,7 @@
   }
 
   .tool-arrow {
-    font-size: 0.6rem;
+    font-size: var(--ds-fs-small);
     transition: transform 0.2s;
     opacity: 0.5;
   }
@@ -168,15 +168,15 @@
   }
 
   .tool-name {
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
-    color: #ffffff;
+    color: var(--text-primary);
   }
 
   .tool-details {
     padding: 0 12px 12px 12px;
     border-top: 1px dashed var(--border-color);
-    background: rgba(0, 0, 0, 0.1);
+    background: var(--surface-inset);
     animation: fadeIn 0.2s ease-out;
   }
 
@@ -186,28 +186,28 @@
   }
 
   .tool-desc {
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.4;
     color: var(--text-secondary);
     margin: 8px 0;
   }
 
   .no-params {
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     margin: 0;
   }
 
   .params-table-container h5 {
     margin: 8px 0 4px 0;
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
   }
 
   .params-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     margin-top: 6px;
   }
 
@@ -218,26 +218,26 @@
   }
 
   .params-table th {
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--surface-inset);
     color: var(--text-primary);
   }
 
   .req-badge {
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     padding: 1px 4px;
     border-radius: 3px;
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--surface-subtle);
     color: var(--text-secondary);
   }
 
   .req-badge.required {
     background: rgba(239, 68, 68, 0.1);
-    color: #fca5a5;
+    color: var(--status-danger-strong-text);
     border: 1px solid rgba(239, 68, 68, 0.2);
   }
 
   .text-secondary {
-    color: #a5b4fc;
+    color: var(--report-accent-muted);
   }
 
   .text-center {

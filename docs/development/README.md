@@ -114,6 +114,44 @@ port). `pnpm run audit:tauri-ui` reads the same 0600 runtime endpoint file.
 Do not set `GENOMICS_AGENT_UI_ALLOW_UNAUTHENTICATED=1` except for disposable
 local QA.
 
+### QA bridge: scroll, keys and focus
+
+The loopback QA bridge (see above; debug builds, or release with `GENOMICS_AGENT_UI=1`, and always behind the
+session token) can scroll the page and move focus, so on-screen checks do not need a person at the keyboard.
+Every route is `POST /ui/<name>` with a JSON body and returns JSON. Replace `$URL` and `$TOKEN` with the values from
+`pnpm run agent-ui:url`.
+
+```bash
+curl -s -X POST "$URL/ui/scroll" -H "X-Genomics-Agent-Ui-Token: $TOKEN" -d '{"to":"bottom"}'
+```
+
+| Route | Body | What it does |
+| --- | --- | --- |
+| `/ui/scroll` | `{"to":"top"}` or `{"to":"bottom"}` | Scrolls the real scrolling container (`main.main-content`), never the clipped outer frame |
+| `/ui/scroll` | `{"by":-300}` | Scrolls by a signed number of pixels, clamped to the scrollable range |
+| `/ui/scroll` | `{"toText":"Your summary"}` | Scrolls so the element holding that exact visible text sits clear of its `scroll-margin-top` and the container's `scroll-padding-top` (the same offsets a Jump link uses). Hidden, private and collapsed text never matches. The text is not echoed back |
+| `/ui/focusNext` | `{"direction":"forward"}` or `"back"` | Moves focus like Tab or Shift+Tab, in tab order (tabindex above zero first, then document order; skips disabled, hidden, inert and closed-disclosure controls and `tabindex="-1"`, so roving tab stops work; a radio group is one stop; wraps at the ends and says so). A modal `<dialog>` limits the stops to itself. The page's own Tab handler (a focus trap) runs first and, if it takes the key, the result says `handledByApp` |
+| `/ui/focusReport` | none | Describes the element that has focus now |
+| `/ui/pressKey` | `{"key":"PageDown"}` | Allowed keys: Tab, Shift+Tab, Enter, Space, Escape, ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Home, End, PageDown, PageUp. Tab calls `focusNext`. After the key event, if the page did not cancel it, the bridge does the browser default that a synthetic event skips: Enter or Space clicks a focused button, summary, link (Enter) or checkbox/radio (Space), and the scroll keys scroll the nearest scrolling ancestor. Arrow keys on radio groups and tab lists reach only the page's own handlers |
+
+`scroll` returns `scrollTop`, `scrollHeight`, `clientHeight`, `maxScrollTop`, `atTop`, `atBottom`, the container
+(`tag`, `id`, `classes`) and `sticky`: every sticky or fixed element at the top of the window with `position`, its
+computed `top`, `stuck` (it sits where its `top` pins it) and `rect` (`top`, `bottom`, `height`, `left`, `width`),
+plus `outermostStuckCount` (separate pinned bars; a bar and the parts inside it count once, so assert it is 1) and
+`stuckBottom` (the lowest edge of any pinned bar).
+
+`focusNext` and `focusReport` return `element`: `tag`, `role`, `name` (aria-label, labelled-by, label or visible text,
+at most 60 characters), `inputType`, `tabindex`, `focusVisible` (whether `:focus-visible` matches), `outline`
+(`width`, `style`, `color`, `offset`), `boxShadow`, `rect`, `inViewport`, and `covered` / `coveredBy` (something such
+as a sticky bar painted over the control's centre). `focusNext` also returns `moved`, `wrapped` and `tabStopCount`.
+
+Privacy: these routes return control names and geometry only. They never read form values, selected options, file
+names or genotype text; names inside genotype disclosures come back as `[private]`, profile names (and the open
+profile's name anywhere in a control name) as `[profile name]`. Limits: the bridge sends untrusted key events, so the
+browser's own `:focus-visible` heuristic may report `false` for script-moved focus (the bridge asks for it with
+`focusVisible: true` where the engine supports that); read `outline` and `boxShadow` to judge the ring in that case.
+The unit tests for the pure parts are in `src/lib/utils/agentUiQa.test.ts`.
+
 ### Loading lab (scripted overlays)
 
 For loader animation and telemetry without DNA files or multi‑GB downloads:

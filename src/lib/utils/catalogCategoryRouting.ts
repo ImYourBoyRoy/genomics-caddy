@@ -28,11 +28,17 @@ interface DiscoveryCategoryConfig {
   default_selected: boolean;
 }
 
+/** The taxonomy file writes a picture before each label; the interface shows words only. */
+export function plainCategoryLabel(label: string): string {
+  return label.replace(/^[\p{Extended_Pictographic}\u200d\ufe0f\s]+/u, '').trim();
+}
+
 const DISCOVERY_CATEGORY_CONFIG: DiscoveryCategoryConfig[] = Array.isArray(
   (researchTaxonomy as { discovery_categories?: DiscoveryCategoryConfig[] }).discovery_categories
 )
   ? ((researchTaxonomy as { discovery_categories: DiscoveryCategoryConfig[] }).discovery_categories)
       .filter((category) => category && typeof category.id === 'string' && typeof category.label === 'string')
+      .map((category) => ({ ...category, label: plainCategoryLabel(category.label) }))
       .sort((left, right) => left.order - right.order)
   : [];
 
@@ -93,7 +99,7 @@ export function buildCatalogCategories(
     })
     .map(([id, count]) => ({
       id,
-      label: DISCOVERY_CATEGORY_BY_ID.get(id)?.label ?? `🔬 ${humanizeCategory(id)}`,
+      label: DISCOVERY_CATEGORY_BY_ID.get(id)?.label ?? humanizeCategory(id),
       count
     }));
 }

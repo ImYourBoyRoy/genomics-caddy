@@ -4,7 +4,7 @@
   import type { GenomeSample, VectorPromotedFinding } from "../../types/genomics";
   import type { ActionabilityPoint } from "../../types/research";
   import type { VariantNavTarget } from "../../constants/traitCategories";
-  import ActivityPulse from "../common/loading/ActivityPulse.svelte";
+  import CalmProgress from "../common/loading/CalmProgress.svelte";
   import Tooltip from "../common/Tooltip.svelte";
 
   interface Props {
@@ -64,12 +64,11 @@
 
 {#if isLoading}
   <div class="vector-promoted no-print">
-    <ActivityPulse message="Loading vector research discoveries…" accent="var(--status-success-text)" maxWidth="100%" />
+    <CalmProgress message="Loading vector research discoveries…" accent="var(--status-success-text)" maxWidth="100%" />
   </div>
 {:else if displayItems.length > 0}
   <section class="vector-promoted no-print">
     <div class="header">
-      <span class="icon">🧬</span>
       <div>
         <strong>{displayItems.length} vector-indexed highlight{displayItems.length === 1 ? "" : "s"}</strong>
         <p class="hint">
@@ -130,10 +129,10 @@
               {/if}
             {/if}
             <div class="actions">
-              <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigate?.(item.rsid, "report")}>📋 Report</button>
-              <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigate?.(item.rsid, "map")}>🗺️ Map</button>
-              <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigate?.(item.rsid, "browser")}>🔍 Browser</button>
-              <button type="button" class="btn btn-secondary btn-xs" onclick={() => onExploreResearch?.(item.rsid)}>🔬 Evidence</button>
+              <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigate?.(item.rsid, "report")}>Report</button>
+              <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigate?.(item.rsid, "map")}>Map</button>
+              <button type="button" class="btn btn-secondary btn-xs" onclick={() => onNavigate?.(item.rsid, "browser")}>Browser</button>
+              <button type="button" class="btn btn-secondary btn-xs" onclick={() => onExploreResearch?.(item.rsid)}>Evidence</button>
             </div>
           </article>
         {/each}
@@ -155,10 +154,9 @@
     align-items: flex-start;
     gap: 10px;
   }
-  .icon { font-size: 1.2rem; }
   .hint {
     margin: 2px 0 0;
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     opacity: 0.8;
   }
   .toggle {
@@ -169,7 +167,7 @@
     color: inherit;
     padding: 4px 10px;
     cursor: pointer;
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
   }
   .grid {
     display: grid;
@@ -188,12 +186,12 @@
   }
   .simple-research-label {
     color: var(--text-primary);
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
   }
   .technical-details {
     margin: 0.55rem 0 0.7rem;
     color: var(--text-secondary);
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
   }
   .technical-details summary {
     cursor: pointer;
@@ -228,18 +226,18 @@
     gap: 6px;
     margin-bottom: 6px;
   }
-  .rsid { color: var(--status-success-text); font-size: 0.85rem; }
+  .rsid { color: var(--status-success-text); font-size: var(--ds-fs-small); }
   .gene {
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     padding: 1px 6px;
     border-radius: 4px;
     background: var(--status-accent-bg);
   }
-  .gt { font-family: monospace; font-size: 0.72rem; opacity: 0.85; }
-  .score { margin-left: auto; font-size: 0.7rem; opacity: 0.75; }
+  .gt { font-family: monospace; font-size: var(--ds-fs-small); opacity: 0.85; }
+  .score { margin-left: auto; font-size: var(--ds-fs-small); opacity: 0.75; }
   .trait {
     margin: 0 0 6px;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.35;
   }
   .tags { margin-bottom: 8px; }
@@ -248,7 +246,7 @@
     margin: 0 4px 4px 0;
     padding: 1px 6px;
     border-radius: 4px;
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     text-transform: capitalize;
     background: var(--status-info-bg);
   }
@@ -257,7 +255,7 @@
     flex-wrap: wrap;
     gap: 4px;
   }
-  .btn-xs { font-size: 0.68rem; padding: 2px 6px; }
+  .btn-xs { font-size: var(--ds-fs-small); padding: 2px 6px; }
 
   @media (max-width: 720px) {
     .grid {

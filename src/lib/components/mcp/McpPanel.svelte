@@ -197,7 +197,6 @@
   <!-- Header Banner -->
   <div class="mcp-header">
     <div class="mcp-title-area">
-      <span class="mcp-icon">🤖</span>
       <div>
         <h3>Model Context Protocol (MCP) Integration</h3>
         <p class="subtitle">Securely expose your genomic database to local AI agents and coding tools.</p>
@@ -252,7 +251,7 @@
     display: flex;
     flex-direction: column;
     gap: 20px;
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     border-radius: 12px;
     padding: 24px;
@@ -277,19 +276,16 @@
     gap: 16px;
   }
 
-  .mcp-icon {
-    font-size: 2.5rem;
-  }
-
   .mcp-header h3 {
     margin: 0 0 4px 0;
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: var(--ds-fs-title);
+    font-weight: var(--ds-fw-bold);
+    line-height: var(--ds-lh-heading);
   }
 
   .subtitle {
     margin: 0;
-    font-size: 0.85rem;
+    font-size: var(--ds-fs-body);
     color: var(--text-secondary);
   }
 
@@ -298,14 +294,14 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--surface-inset);
     padding: 6px 12px;
     border-radius: 9999px;
     border: 1px solid var(--border-color);
   }
 
   .toggle-label {
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     font-weight: 500;
     transition: color 0.2s;
@@ -344,7 +340,7 @@
   }
 
   .mcp-description {
-    font-size: 0.88rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.5;
     color: var(--text-secondary);
     margin: 0;
@@ -356,12 +352,12 @@
     border-radius: 8px;
     border: 1px solid rgba(251, 191, 36, 0.3);
     background: rgba(251, 191, 36, 0.08);
-    color: #fde68a;
-    font-size: 0.8rem;
+    color: var(--status-warning-text);
+    font-size: var(--ds-fs-small);
   }
 
   .mcp-auth-note code {
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
   }
 
   .mcp-grid {

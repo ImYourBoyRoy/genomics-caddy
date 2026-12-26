@@ -2,7 +2,7 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    background: rgba(255, 255, 255, 0.01);
+    background: var(--surface-subtle);
     min-width: 0;
     height: 100%;
     box-sizing: border-box;
@@ -64,7 +64,7 @@
 
   .btn-sm {
     padding: 6px 12px;
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     border-radius: 6px;
     white-space: nowrap;
   }
@@ -86,7 +86,7 @@
   }
 
   .search-section-card {
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     padding: 16px;
     border-radius: 12px;
@@ -111,11 +111,12 @@
     border-radius: 8px;
     color: var(--text-primary);
     font-size: 0.9rem;
-    outline: none;
     transition: all 0.2s;
   }
 
   .search-input:focus {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
     border-color: var(--accent);
     box-shadow: 0 0 0 3px var(--accent-soft);
   }
@@ -129,7 +130,7 @@
     border: none;
     color: var(--text-secondary);
     cursor: pointer;
-    font-size: 0.85rem;
+    font-size: var(--ds-fs-small);
     padding: 2px;
   }
 
@@ -144,7 +145,6 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    box-shadow: var(--btn-shadow);
   }
 
   .spinner-small {
@@ -168,20 +168,20 @@
   }
   .mode-hint {
     margin: 8px 0 0;
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.45;
     color: var(--text-secondary);
     opacity: 0.9;
   }
   .mode-hint code {
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
   }
 
   .status-indicator {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-small);
   }
 
   .status-indicator .dot {
@@ -244,8 +244,7 @@
   .results-header h4 {
     font-size: 0.88rem;
     color: var(--text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0;
     margin: 0;
   }
 
@@ -256,7 +255,7 @@
   }
 
   .result-card {
-    background: rgba(255, 255, 255, 0.015);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     padding: 18px;
     border-radius: 10px;
@@ -294,7 +293,7 @@
     border-radius: 6px;
     overflow: hidden;
     font-family: monospace;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
   }
 
   .marker-badge .gene-name {
@@ -316,7 +315,7 @@
   }
 
   .match-badge {
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     padding: 3px 8px;
     border-radius: 4px;
     font-weight: 500;
@@ -324,18 +323,18 @@
 
   .match-badge.vector {
     background: rgba(16, 185, 129, 0.1);
-    color: #34d399;
+    color: var(--report-tier-b-text);
     border: 1px solid rgba(16, 185, 129, 0.2);
   }
 
   .match-badge.keyword {
     background: rgba(59, 130, 246, 0.1);
-    color: #60a5fa;
+    color: var(--report-tier-a-text);
     border: 1px solid rgba(59, 130, 246, 0.2);
   }
 
   .embedding-indicator {
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     background: var(--surface-subtle);
     padding: 2px 6px;
@@ -353,7 +352,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 0.74rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     border-top: 1px solid var(--border-color);
     padding-top: 8px;
@@ -381,7 +380,7 @@
     padding: 60px 20px;
     text-align: center;
     color: var(--text-secondary);
-    background: rgba(255, 255, 255, 0.01);
+    background: var(--surface-subtle);
     border: 1px dashed var(--border-color);
     border-radius: 12px;
   }
@@ -406,25 +405,25 @@
   .error-state-card {
     background: rgba(239, 68, 68, 0.04);
     border: 1px solid rgba(239, 68, 68, 0.2);
-    color: #fca5a5;
+    color: var(--status-danger-strong-text);
     padding: 20px;
     border-radius: 10px;
   }
 
   .error-state-card h4 {
     margin: 0 0 8px 0;
-    color: #ef4444;
+    color: var(--danger);
   }
 
   .error-state-card p {
     margin: 0 0 8px 0;
-    font-size: 0.85rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.5;
   }
 
   .error-state-card .suggestion {
     margin: 8px 0 0 0;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
 
@@ -434,7 +433,7 @@
     align-items: center;
     text-align: center;
     padding: 50px 20px;
-    background: rgba(255, 255, 255, 0.015);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     border-radius: 12px;
   }
@@ -451,7 +450,7 @@
   }
 
   .empty-results-state p, .intro-state p {
-    font-size: 0.86rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     line-height: 1.5;
     max-width: 460px;
@@ -467,7 +466,7 @@
 
   .quick-searches-box {
     margin-top: 10px;
-    background: rgba(0, 0, 0, 0.1);
+    background: var(--surface-inset);
     padding: 14px 18px;
     border-radius: 10px;
     border: 1px solid var(--border-color);
@@ -476,11 +475,10 @@
   }
 
   .quick-searches-box h5 {
-    font-size: 0.76rem;
-    text-transform: uppercase;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     margin: 0 0 10px 0;
-    letter-spacing: 0.05em;
+    letter-spacing: 0;
   }
 
   .quick-buttons {
@@ -497,21 +495,21 @@
   }
 
   .sidebar-widget {
-    background: rgba(255, 255, 255, 0.015);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     padding: 16px;
     border-radius: 10px;
   }
 
   .sidebar-widget h4 {
-    font-size: 0.85rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
     margin: 0 0 8px 0;
     color: var(--text-primary);
   }
 
   .widget-desc {
-    font-size: 0.74rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     margin: 0 0 12px 0;
     line-height: 1.4;
@@ -533,11 +531,11 @@
     border: 1px solid var(--border-color);
     padding: 8px 10px;
     border-radius: 6px;
-    font-size: 0.74rem;
+    font-size: var(--ds-fs-small);
   }
 
   .source-item .source-icon {
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     opacity: 0.7;
   }
 
@@ -563,7 +561,7 @@
     color: var(--text-secondary);
     padding: 6px 12px;
     border-radius: 6px;
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s;
@@ -593,7 +591,7 @@
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 10px;
-    font-size: 0.82rem;
+    font-size: var(--ds-fs-small);
   }
   .workbench-filters label {
     display: flex;
@@ -604,7 +602,7 @@
 
   .export-banner {
     margin: 8px 0 0;
-    font-size: 0.82rem;
+    font-size: var(--ds-fs-small);
     opacity: 0.85;
   }
 
@@ -618,7 +616,7 @@
   }
 
   .payload-tag {
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     background: var(--surface-subtle);
     padding: 3px 8px;
@@ -642,7 +640,7 @@
     gap: 6px;
   }
   .discovery-label {
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
     color: var(--text-secondary);
     margin-right: 4px;
@@ -650,10 +648,10 @@
   }
   .mode-chip,
   .trait-chip {
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     padding: 4px 10px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border-color);
     background: var(--surface-subtle);
     color: var(--text-secondary);
     cursor: pointer;
@@ -662,7 +660,7 @@
   .trait-chip.active {
     background: rgba(56, 189, 248, 0.15);
     border-color: rgba(56, 189, 248, 0.4);
-    color: #7dd3fc;
+    color: var(--status-info-text);
   }
   .trait-chip.clear {
     border-style: dashed;
@@ -675,11 +673,11 @@
     margin: 6px 0;
   }
   .trait-cat-tag {
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     padding: 2px 8px;
     border-radius: 4px;
     background: rgba(34, 197, 94, 0.12);
-    color: #86efac;
+    color: var(--status-success-text);
     text-transform: capitalize;
   }
   .variant-nav-row {

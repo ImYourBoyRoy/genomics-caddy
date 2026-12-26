@@ -20,7 +20,7 @@ describe('evidence tier display', () => {
   });
 
   it('keeps the primary Simple evidence label concise', () => {
-    expect(getSimpleTierLabel('A_clinical')).toBe('Higher evidence');
+    expect(getSimpleTierLabel('A_clinical')).toBe('Stronger evidence');
     expect(getSimpleTierLabel('D_research')).toBe('Research only');
     expect(getSimpleTierLabel('not_a_real_tier')).toBe('Evidence context');
   });

@@ -3,6 +3,7 @@
   import { openUrl } from '@tauri-apps/plugin-opener';
   import { appUpdateState } from '../../utils/appUpdateState';
   import { formatVersionLabel } from '../../utils/updater';
+  import '#lib/styles/components/page-header.css';
 
   async function openExternal(event: MouseEvent, url: string): Promise<void> {
     if (!isTauri()) return;
@@ -30,11 +31,13 @@
   }
 </script>
 
-<section class="help-center" aria-labelledby="help-center-title">
-  <header class="help-center-header">
-    <span class="help-center-kicker">Genomics Caddy</span>
-    <h2 id="help-center-title">Help &amp; app info</h2>
-    <p>Plain-language answers for getting started, understanding your results, and finding the right next step.</p>
+<section class="help-center pg-scope" aria-labelledby="help-center-title">
+  <header class="help-center-header pg-header">
+    <div class="pg-header-text">
+      <span class="ds-eyebrow">Genomics Caddy</span>
+      <h2 id="help-center-title" class="ds-title">Help &amp; app info</h2>
+      <p class="ds-lead">Plain-language answers for getting started, understanding your results, and finding the right next step.</p>
+    </div>
   </header>
 
   <div class="help-center-grid">
@@ -53,7 +56,7 @@
         <div class="help-topic-body">
           <p>A finding is a research-backed connection between a DNA marker and a health topic. It is a clue to discuss or investigate.</p>
           <ul>
-            <li><strong>Higher concern / priority:</strong> a result the report suggests reviewing first.</li>
+            <li><strong>Review first / Worth a closer look:</strong> a result the report suggests reviewing first.</li>
             <li><strong>Evidence strength:</strong> how well the association is supported in research; it is separate from how strongly a result applies to you.</li>
             <li><strong>Uncalled / no data:</strong> the file did not provide a usable call for that marker. The result is unknown.</li>
             <li><strong>Clinical confirmation:</strong> some findings need a separate clinical test before they can guide care.</li>
@@ -105,7 +108,7 @@
       <section class="app-update-card" aria-labelledby="app-update-title">
         <div class="help-card-heading">
           <div>
-            <span class="help-card-kicker">Signed app release</span>
+            <span class="ds-eyebrow">Signed app release</span>
             <h3 id="app-update-title">Version &amp; updates</h3>
           </div>
           <span class="app-version">{$appUpdateState.currentVersion || '—'}</span>
@@ -137,7 +140,7 @@
       </section>
 
       <section class="about-card" aria-labelledby="about-title">
-        <span class="help-card-kicker">About</span>
+        <span class="ds-eyebrow">About</span>
         <h3 id="about-title">Made to make DNA research easier to explore.</h3>
         <p>Genomics Caddy is created by Roy Dawson IV.</p>
         <nav class="about-links" aria-label="About and support links">
@@ -151,39 +154,34 @@
 </section>
 
 <style>
-  .help-center { display: grid; gap: 1rem; max-width: 1100px; margin: 0 auto; padding: 0.2rem 0 1.5rem; color: var(--text-primary); }
-  .help-center-header { padding: 1rem 1.15rem; border: 1px solid var(--border-color); border-radius: 0.85rem; background: var(--surface-raised); }
-  .help-center-kicker, .help-card-kicker { color: var(--accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
-  .help-center-header h2 { margin: 0.25rem 0 0; font-size: 1.45rem; line-height: 1.2; }
-  .help-center-header p { margin: 0.45rem 0 0; max-width: 62ch; color: var(--text-secondary); line-height: 1.5; }
-  .help-center-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.8fr); gap: 0.85rem; align-items: start; }
-  .help-topics, .help-side-column { display: grid; gap: 0.65rem; min-width: 0; }
-  .help-topic, .app-update-card, .about-card { min-width: 0; border: 1px solid var(--border-color); border-radius: 0.75rem; background: var(--surface-raised); }
-  .help-topic > summary { display: flex; min-height: 3.5rem; gap: 0.75rem; align-items: center; padding: 0.65rem 0.8rem; cursor: pointer; list-style: none; }
+  .help-center { display: grid; gap: var(--ds-s-5); padding: 0 0 var(--ds-s-6); color: var(--text-primary); }
+  .help-center-header { padding-bottom: var(--ds-s-5); border-bottom: 1px solid var(--border-color); }
+  .help-center-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 0.8fr); gap: var(--ds-s-5); align-items: start; }
+  .help-topics, .help-side-column { display: grid; gap: var(--ds-s-3); min-width: 0; }
+  .help-topic, .app-update-card, .about-card { min-width: 0; border: 1px solid var(--border-color); border-radius: var(--ds-r-md); background: var(--surface-card); }
+  .help-topic > summary { display: flex; min-height: 4rem; gap: var(--ds-s-4); align-items: center; padding: var(--ds-s-3) var(--ds-s-4); cursor: pointer; list-style: none; }
   .help-topic > summary::-webkit-details-marker { display: none; }
-  .help-topic > summary::after { content: '+'; margin-left: auto; color: var(--text-secondary); font-size: 1.1rem; }
+  .help-topic > summary::after { content: '+'; margin-left: auto; color: var(--text-secondary); font-size: var(--ds-fs-heading); }
   .help-topic[open] > summary::after { content: '−'; }
   .help-topic > summary:focus-visible, .about-links a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-  .help-topic-number { display: grid; width: 1.8rem; height: 1.8rem; flex: 0 0 auto; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 0.7rem; font-weight: 700; }
+  .help-topic-number { display: grid; width: 2rem; height: 2rem; flex: 0 0 auto; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent-bright); font-size: var(--ds-fs-small); font-weight: var(--ds-fw-bold); }
   .help-topic > summary strong, .help-topic > summary small { display: block; }
-  .help-topic > summary strong { font-size: 0.9rem; }
-  .help-topic > summary small { margin-top: 0.12rem; color: var(--text-secondary); font-size: 0.76rem; line-height: 1.35; }
-  .help-topic-body { display: grid; gap: 0.6rem; padding: 0 0.9rem 0.85rem 3.35rem; color: var(--text-secondary); font-size: 0.84rem; line-height: 1.55; }
+  .help-topic > summary strong { font-size: var(--ds-fs-card-title); font-weight: var(--ds-fw-semibold); line-height: var(--ds-lh-heading); }
+  .help-topic > summary small { margin-top: var(--ds-s-1); color: var(--text-secondary); font-size: var(--ds-fs-small); line-height: 1.4; }
+  .help-topic-body { display: grid; gap: var(--ds-s-3); max-width: calc(var(--ds-measure) + 4.5rem); padding: 0 var(--ds-s-5) var(--ds-s-5) 4.25rem; color: var(--text-secondary); font-size: var(--ds-fs-body); line-height: var(--ds-lh-body); }
   .help-topic-body p, .help-topic-body ul { margin: 0; }
-  .help-topic-body ul { display: grid; gap: 0.35rem; padding-left: 1.1rem; }
+  .help-topic-body ul { display: grid; gap: var(--ds-s-2); padding-left: var(--ds-s-5); }
   .help-topic-body strong { color: var(--text-primary); }
-  .app-update-card, .about-card { padding: 0.9rem; }
-  .help-card-heading { display: flex; align-items: start; justify-content: space-between; gap: 0.65rem; }
-  .help-card-heading h3, .about-card h3 { margin: 0.22rem 0 0; font-size: 1rem; line-height: 1.3; }
-  .app-version { flex: 0 0 auto; padding: 0.25rem 0.5rem; border-radius: 999px; background: var(--surface-subtle); color: var(--text-primary); font-family: var(--font-mono), monospace; font-size: 0.8rem; font-weight: 700; }
-  .app-update-description, .app-update-status, .app-update-time, .app-update-note, .about-card p { margin: 0.4rem 0 0; color: var(--text-secondary); font-size: 0.8rem; line-height: 1.45; }
+  .app-update-card, .about-card { padding: var(--ds-s-5); }
+  .help-card-heading { display: flex; align-items: start; justify-content: space-between; gap: var(--ds-s-3); }
+  .help-card-heading h3, .about-card h3 { margin: var(--ds-s-1) 0 0; font-size: var(--ds-fs-card-title); font-weight: var(--ds-fw-semibold); line-height: var(--ds-lh-heading); }
+  .app-version { flex: 0 0 auto; padding: 2px var(--ds-s-3); border-radius: var(--ds-r-pill); background: var(--surface-subtle); color: var(--text-primary); font-family: var(--font-mono), monospace; font-size: var(--ds-fs-small); font-weight: var(--ds-fw-bold); }
+  .app-update-description, .app-update-status, .app-update-time, .app-update-note, .about-card p { margin: var(--ds-s-2) 0 0; color: var(--text-secondary); font-size: var(--ds-fs-small); line-height: 1.5; }
   .app-update-status { color: var(--text-primary); }
-  .app-update-time, .app-update-note { font-size: 0.74rem; }
-  .app-update-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.75rem; }
-  .app-update-actions :global(.btn) { min-height: 2.5rem; }
-  .about-links { display: grid; gap: 0.35rem; margin-top: 0.7rem; }
-  .about-links a { display: flex; justify-content: space-between; gap: 0.5rem; min-height: 2.5rem; align-items: center; padding: 0.35rem 0.55rem; border-radius: 0.45rem; color: var(--accent); font-size: 0.84rem; font-weight: 650; text-decoration: none; }
+  .app-update-actions { display: flex; flex-wrap: wrap; gap: var(--ds-s-2); margin-top: var(--ds-s-4); }
+  .about-links { display: grid; gap: var(--ds-s-1); margin-top: var(--ds-s-3); }
+  .about-links a { display: flex; justify-content: space-between; gap: var(--ds-s-2); min-height: 2.5rem; align-items: center; padding: var(--ds-s-1) var(--ds-s-3); border-radius: var(--ds-r-sm); color: var(--accent-bright); font-size: var(--ds-fs-small); font-weight: var(--ds-fw-semibold); text-decoration: none; }
   .about-links a:hover { background: var(--accent-soft); }
-  @media (max-width: 850px) { .help-center-grid { grid-template-columns: minmax(0, 1fr); } .help-side-column { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .help-side-column { grid-template-columns: minmax(0, 1fr); } .help-topic-body { padding-left: 0.9rem; } .help-center-header h2 { font-size: 1.25rem; } }
+  @media (max-width: 900px) { .help-center-grid { grid-template-columns: minmax(0, 1fr); } .help-side-column { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .help-side-column { grid-template-columns: minmax(0, 1fr); } .help-topic-body { padding-left: var(--ds-s-4); padding-right: var(--ds-s-4); } }
 </style>

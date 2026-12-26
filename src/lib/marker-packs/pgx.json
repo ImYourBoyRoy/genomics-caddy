@@ -33,6 +33,17 @@
         "level": "confirm_then_discuss",
         "basis": "CYP2D6*4 is a no-function allele. This SNP is only one component and cannot establish the full diplotype, copy number, or phenotype; drug exposure and prescribing recommendations depend on the complete clinical result and the exact medicine."
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1859,
+          "AFR": 0.0605,
+          "EAS": 0.002,
+          "SAS": 0.1094,
+          "AMR": 0.1297
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC CYP2D6 guideline page",
@@ -83,6 +94,17 @@
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022) (+3 more CPIC guidelines for CYP2C9). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0726,
+          "AFR": 0.0023,
+          "EAS": 0.0337,
+          "SAS": 0.1094,
+          "AMR": 0.0375
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC Guideline for CYP2C9 and NSAIDs",
@@ -124,6 +146,17 @@
       "clinical_actionability": {
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022) (+3 more CPIC guidelines for CYP2C9). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1243,
+          "AFR": 0.0083,
+          "EAS": 0.001,
+          "SAS": 0.0348,
+          "AMR": 0.0994
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {
@@ -167,6 +200,17 @@
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023) (+4 more CPIC guidelines for CYP2C19). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2237,
+          "AFR": 0.2352,
+          "EAS": 0.0149,
+          "SAS": 0.136,
+          "AMR": 0.1196
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC Guideline for CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin-Reuptake Antidepressants (2023)",
@@ -209,6 +253,17 @@
       "clinical_actionability": {
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023) (+4 more CPIC guidelines for CYP2C19). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1451,
+          "AFR": 0.1702,
+          "EAS": 0.3125,
+          "SAS": 0.3579,
+          "AMR": 0.1052
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {
@@ -261,6 +316,17 @@
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants (PMID 37032427, 2023) (+4 more CPIC guidelines for CYP2C19). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0,
+          "AFR": 0.0023,
+          "EAS": 0.0556,
+          "SAS": 0.0123,
+          "AMR": 0.0
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC CYP2C19 guideline page",
@@ -311,6 +377,17 @@
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.161,
+          "AFR": 0.0136,
+          "EAS": 0.123,
+          "SAS": 0.0429,
+          "AMR": 0.134
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC SLCO1B1 guideline page",
@@ -350,6 +427,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs762551 GRCh38.p14 forward alleles (global frequency >= 0.001); CYP1A2 lies on the forward strand, so the published -163C>A letters equal the forward letters and A is counted. Changed from C on 2026-11-28 to match the core and sleep packs",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6799,
+          "AFR": 0.562,
+          "EAS": 0.6726,
+          "SAS": 0.5348,
+          "AMR": 0.7579
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "The impact of genetic polymorphisms on CYP1A2 activity in humans: a systematic review and meta-analysis.",
@@ -393,6 +481,17 @@
         "basis": "CPIC guideline: CYP2C9, VKORC1, CYP4F2 and Warfarin (PMID 28198005, 2017). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3877,
+          "AFR": 0.0545,
+          "EAS": 0.8849,
+          "SAS": 0.1452,
+          "AMR": 0.4107
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC VKORC1 guideline page",
@@ -433,6 +532,17 @@
       "clinical_actionability": {
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: CYP2C9, VKORC1, CYP4F2 and Warfarin (PMID 28198005, 2017). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2903,
+          "AFR": 0.0825,
+          "EAS": 0.2143,
+          "SAS": 0.4131,
+          "AMR": 0.2378
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {
@@ -475,6 +585,17 @@
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: CYP3A5 and Tacrolimus (PMID 25801146, 2015). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.9433,
+          "AFR": 0.18,
+          "EAS": 0.7133,
+          "SAS": 0.6677,
+          "AMR": 0.7968
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC CYP3A5 guideline page",
@@ -511,6 +632,17 @@
       "raw_dna_limitation": "A consumer-array call at rs3745274 cannot establish CYP2B6*6 without rs2279343 in cis, and neither marker establishes full diplotype/phenotype. Other CYP2B6 alleles and phase matter. CPIC sertraline recommendations are optional and are not validated to predict emotional blunting.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2356,
+          "AFR": 0.3744,
+          "EAS": 0.2153,
+          "SAS": 0.3814,
+          "AMR": 0.3732
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC Guideline for CYP2D6, CYP2C19, CYP2B6 and Serotonin-Reuptake Antidepressants (2023)",
@@ -570,6 +702,17 @@
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0944,
+          "AFR": 0.0129,
+          "EAS": 0.2907,
+          "SAS": 0.0971,
+          "AMR": 0.1412
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC ABCG2 guideline page",
@@ -613,6 +756,17 @@
         "basis": "CPIC guideline: DPYD and Fluoropyrimidines (PMID 29152729, 2017). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.005,
+          "AFR": 0.0008,
+          "EAS": 0.0,
+          "SAS": 0.0082,
+          "AMR": 0.0014
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC DPYD guideline page",
@@ -654,6 +808,17 @@
         "basis": "CPIC guideline: DPYD and Fluoropyrimidines (PMID 29152729, 2017). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.001,
+          "AFR": 0.0,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC DPYD guideline page",
@@ -697,6 +862,17 @@
         "basis": "CPIC guideline: DPYD and Fluoropyrimidines (PMID 29152729, 2017). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.007,
+          "AFR": 0.0008,
+          "EAS": 0.0,
+          "SAS": 0.001,
+          "AMR": 0.0029
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC DPYD guideline page",
@@ -739,6 +915,17 @@
         "basis": "CPIC guideline: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0278,
+          "AFR": 0.003,
+          "EAS": 0.0,
+          "SAS": 0.0041,
+          "AMR": 0.0403
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC TPMT guideline page",
@@ -781,6 +968,17 @@
         "basis": "CPIC guideline: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0288,
+          "AFR": 0.0666,
+          "EAS": 0.0218,
+          "SAS": 0.0174,
+          "AMR": 0.0576
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC TPMT guideline page",
@@ -823,6 +1021,17 @@
         "basis": "CPIC guideline: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.002,
+          "AFR": 0.0008,
+          "EAS": 0.0952,
+          "SAS": 0.0695,
+          "AMR": 0.0447
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC NUDT15 guideline page",
@@ -997,6 +1206,17 @@
         "level": "confirm_then_discuss",
         "basis": "CYP2D6*10 is a decreased-function allele. This SNP is only one component and cannot establish total CYP2D6 phenotype; drug exposure and prescribing recommendations depend on the complete clinical result and the exact medicine."
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2018,
+          "AFR": 0.1127,
+          "EAS": 0.5714,
+          "SAS": 0.1646,
+          "AMR": 0.1484
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC CYP2D6 guideline page",
@@ -1038,6 +1258,17 @@
       "clinical_actionability": {
         "level": "confirm_then_discuss",
         "basis": "CYP2D6*41 is a decreased-function allele. This SNP is only one component and cannot establish total CYP2D6 phenotype; drug exposure and prescribing recommendations depend on the complete clinical result and the exact medicine."
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0934,
+          "AFR": 0.0182,
+          "EAS": 0.0377,
+          "SAS": 0.1217,
+          "AMR": 0.062
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {
@@ -1139,6 +1370,17 @@
         "level": "confirm_then_discuss",
         "basis": "CYP2D6*17 is a decreased-function allele with substrate-dependent effects. This SNP is only one component and cannot establish total CYP2D6 phenotype; drug exposure and prescribing recommendations depend on the complete clinical result and the exact medicine."
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.002,
+          "AFR": 0.2179,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0086
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC CYP2D6 guideline page",
@@ -1235,6 +1477,17 @@
       "raw_dna_limitation": "Full CYP2C19 phenotype requires diplotype including no-function and increased-function alleles.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.001,
+          "AFR": 0.0,
+          "EAS": 0.001,
+          "SAS": 0.0,
+          "AMR": 0.0029
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC CYP2C19 guideline page",
@@ -1284,6 +1537,17 @@
       "raw_dna_limitation": "Rare variant false positives require confirmation.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0,
+          "AFR": 0.0,
+          "EAS": 0.0,
+          "SAS": 0.0002,
+          "AMR": 0.0
+        },
+        "source": "gnomAD genomes via Ensembl REST (1000 Genomes Phase 3 had no data for this variant)",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC CYP2C19 guideline page",
@@ -1383,6 +1647,17 @@
       "raw_dna_limitation": "This rare no-function allele component does not establish a CYP2C19 diplotype or phenotype. Confirm unusual consumer-array calls clinically.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0003,
+          "AFR": 0.0001,
+          "EAS": 0.0006,
+          "SAS": 0.0002,
+          "AMR": 0.0012
+        },
+        "source": "gnomAD genomes via Ensembl REST (1000 Genomes Phase 3 had no data for this variant)",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC CYP2C19 guideline page",
@@ -1431,6 +1706,17 @@
       "raw_dna_limitation": "Rare variant calls need confirmation.",
       "clinical_confirmation_required": true,
       "variant_type": "snp",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.003,
+          "AFR": 0.0008,
+          "EAS": 0.0,
+          "SAS": 0.001,
+          "AMR": 0.0
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC CYP2C19 guideline page",
@@ -1488,6 +1774,17 @@
       "clinical_actionability": {
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022) (+3 more CPIC guidelines for CYP2C9). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0,
+          "AFR": 0.0166,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0014
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {
@@ -1558,6 +1855,17 @@
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022) (+3 more CPIC guidelines for CYP2C9). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.002,
+          "AFR": 0.053,
+          "EAS": 0.0,
+          "SAS": 0.001,
+          "AMR": 0.0014
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC CYP2C9 guideline page",
@@ -1597,6 +1905,17 @@
       "clinical_actionability": {
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022) (+3 more CPIC guidelines for CYP2C9). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.002,
+          "AFR": 0.0242,
+          "EAS": 0.0,
+          "SAS": 0.001,
+          "AMR": 0.0014
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {
@@ -1648,6 +1967,17 @@
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4026,
+          "AFR": 0.8177,
+          "EAS": 0.7619,
+          "SAS": 0.547,
+          "AMR": 0.4726
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC SLCO1B1 guideline page",
@@ -1687,6 +2017,17 @@
       "clinical_actionability": {
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1441,
+          "AFR": 0.0598,
+          "EAS": 0.003,
+          "SAS": 0.0297,
+          "AMR": 0.0994
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {
@@ -1729,6 +2070,17 @@
       "clinical_actionability": {
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: SLCO1B1, ABCG2, CYP2C9, and Statins (PMID 35152405, 2022). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1909,
+          "AFR": 0.1725,
+          "EAS": 0.4544,
+          "SAS": 0.0818,
+          "AMR": 0.17
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {
@@ -1782,6 +2134,17 @@
         "basis": "CPIC guideline: DPYD and Fluoropyrimidines (PMID 29152729, 2017). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0239,
+          "AFR": 0.0008,
+          "EAS": 0.0,
+          "SAS": 0.0194,
+          "AMR": 0.0058
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC DPYD guideline page",
@@ -1823,6 +2186,17 @@
         "basis": "CPIC guideline: DPYD and Fluoropyrimidines (PMID 29152729, 2017). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0239,
+          "AFR": 0.0008,
+          "EAS": 0.0,
+          "SAS": 0.0194,
+          "AMR": 0.0058
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC DPYD guideline page",
@@ -1867,6 +2241,17 @@
         "basis": "CPIC guideline: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
       "interpretation_blocked_if_unverified": true,
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.006,
+          "AFR": 0.0008,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0058
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC TPMT guideline page",
@@ -1906,6 +2291,17 @@
       "clinical_actionability": {
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: TPMT, NUDT15 and Thiopurines (PMID 41618934, 2026). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0,
+          "AFR": 0.0,
+          "EAS": 0.001,
+          "SAS": 0.0,
+          "AMR": 0.0072
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {
@@ -2017,6 +2413,17 @@
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: UGT1A1 and Atazanavir (PMID 26417955, 2015). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2982,
+          "AFR": 0.4932,
+          "EAS": 0.13,
+          "SAS": 0.4366,
+          "AMR": 0.379
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC UGT1A1 guideline page",
@@ -2057,6 +2464,17 @@
       "clinical_actionability": {
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: UGT1A1 and Atazanavir (PMID 26417955, 2015). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.007,
+          "AFR": 0.0008,
+          "EAS": 0.1379,
+          "SAS": 0.0174,
+          "AMR": 0.0115
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {
@@ -2265,6 +2683,17 @@
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: G6PD (PMID 36049896, 2022). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0,
+          "AFR": 0.1346,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0134
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC G6PD guideline page",
@@ -2305,6 +2734,17 @@
       "clinical_actionability": {
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: G6PD (PMID 36049896, 2022). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0039,
+          "AFR": 0.338,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0286
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {
@@ -2412,6 +2852,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1799807 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0199,
+          "AFR": 0.0008,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.013
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "BCHE variants and prolonged neuromuscular blockade after succinylcholine",
@@ -2519,6 +2970,17 @@
         "level": "confirm_then_discuss",
         "basis": "The 2025 CPIC hydralazine guideline applies to a complete clinically interpreted NAT2 phenotype, not rs1041983 alone. This synonymous marker occurs on haplotypes with different function and has no standalone medication-response direction."
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3052,
+          "AFR": 0.4682,
+          "EAS": 0.4395,
+          "SAS": 0.4284,
+          "AMR": 0.2911
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC: NAT2 Genotype and Hydralazine Therapy Guideline",
@@ -2585,6 +3047,17 @@
       "clinical_actionability": {
         "level": "confirm_then_discuss",
         "basis": "The CPIC hydralazine guideline supports phenotype-based interpretation: confirmed NAT2 poor metabolizers have higher hydralazine exposure than rapid/intermediate metabolizers. This marker is only a decreased-function component; a complete clinical NAT2 diplotype and medicine-specific review are required before any action."
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4493,
+          "AFR": 0.292,
+          "EAS": 0.0377,
+          "SAS": 0.3466,
+          "AMR": 0.3617
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {
@@ -2662,6 +3135,17 @@
         "level": "confirm_then_discuss",
         "basis": "The CPIC hydralazine guideline supports phenotype-based interpretation: confirmed NAT2 poor metabolizers have higher hydralazine exposure than rapid/intermediate metabolizers. This marker is only a decreased-function component; a complete clinical NAT2 diplotype and medicine-specific review are required before any action."
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2823,
+          "AFR": 0.2375,
+          "EAS": 0.256,
+          "SAS": 0.3599,
+          "AMR": 0.1715
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC: NAT2 Genotype and Hydralazine Therapy Guideline",
@@ -2737,6 +3221,17 @@
         "level": "confirm_then_discuss",
         "basis": "The CPIC hydralazine guideline supports phenotype-based interpretation: confirmed NAT2 poor metabolizers have higher hydralazine exposure than rapid/intermediate metabolizers. This marker is only a decreased-function component; a complete clinical NAT2 diplotype and medicine-specific review are required before any action."
       },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0229,
+          "AFR": 0.0287,
+          "EAS": 0.1796,
+          "SAS": 0.0685,
+          "AMR": 0.1124
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CPIC: NAT2 Genotype and Hydralazine Therapy Guideline",
@@ -2810,6 +3305,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs35599367 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0497,
+          "AFR": 0.0008,
+          "EAS": 0.0,
+          "SAS": 0.0061,
+          "AMR": 0.0259
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "PharmVar CYP3A4 star allele definitions",
@@ -2855,6 +3361,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs10509681 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1183,
+          "AFR": 0.0083,
+          "EAS": 0.001,
+          "SAS": 0.0297,
+          "AMR": 0.0994
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CYP2C8 star alleles and substrate-specific function meta-analysis",
@@ -2891,6 +3408,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs11572080 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1183,
+          "AFR": 0.0083,
+          "EAS": 0.001,
+          "SAS": 0.0297,
+          "AMR": 0.0994
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CYP2C8 star alleles and substrate-specific function meta-analysis",
@@ -2929,6 +3457,17 @@
       "orientation_source": "NCBI dbSNP rs1058930 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward C encodes Met, alternative Ile; matches the CYP2C8*4 definition (CPIC/PharmVar amino-acid change)",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0577,
+          "AFR": 0.0038,
+          "EAS": 0.0,
+          "SAS": 0.0072,
+          "AMR": 0.0187
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CYP2C8 star alleles and substrate-specific function meta-analysis",
@@ -2969,6 +3508,17 @@
       "clinical_actionability": {
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: IFNL3 and Peginterferon-alpha-based Regimens (PMID 24096968, 2013). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6909,
+          "AFR": 0.3306,
+          "EAS": 0.9196,
+          "SAS": 0.7669,
+          "AMR": 0.6009
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {
@@ -3068,6 +3618,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs2244613 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele C is written on the opposite strand, so the forward-strand allele counted is G",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.161,
+          "AFR": 0.2489,
+          "EAS": 0.6012,
+          "SAS": 0.3885,
+          "AMR": 0.2723
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genetic determinants of dabigatran plasma levels and their relation to bleeding",
@@ -3113,6 +3674,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs71647871 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0148,
+          "AFR": 0.0024,
+          "EAS": 0.0002,
+          "SAS": 0.0069,
+          "AMR": 0.0106
+        },
+        "source": "gnomAD genomes via Ensembl REST (1000 Genomes Phase 3 had no data for this variant)",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "The impact of CES1 genotypes on the pharmacokinetics of methylphenidate in healthy Danish subjects",
@@ -3161,6 +3733,17 @@
       "orientation_source": "NCBI dbSNP rs1801272 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
       "effect_allele_strand_basis": "protein_consequence",
       "effect_allele_strand_evidence": "dbSNP/RefSeq: forward T encodes His, alternative Leu; matches the CYP2A6*2 definition (CPIC/PharmVar amino-acid change)",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0338,
+          "AFR": 0.0008,
+          "EAS": 0.0,
+          "SAS": 0.0061,
+          "AMR": 0.0072
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CYP2A6 genotype and the metabolism and disposition kinetics of nicotine",
@@ -3311,6 +3894,17 @@
       "clinical_actionability": {
         "level": "confirm_then_discuss",
         "basis": "CPIC guideline: CYP2B6 and methadone (PMID 38863207, 2024) (+2 more CPIC guidelines for CYP2B6). It applies to the full genotype, so a single array SNP needs clinical confirmation before any prescribing change."
+      },
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.252,
+          "AFR": 0.3564,
+          "EAS": 0.2708,
+          "SAS": 0.3856,
+          "AMR": 0.3377
+        },
+        "source": "gnomAD genomes via Ensembl REST (1000 Genomes Phase 3 had no data for this variant)",
+        "retrieved": "2026-12-19"
       },
       "sources": [
         {

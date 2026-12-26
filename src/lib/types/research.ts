@@ -143,6 +143,8 @@ export interface OfflineAssetStatus {
   display_size: string;
   /** Plain reason the latest update check could not reach this source; absent when it succeeded. */
   remote_error?: string | null;
+  /** This asset's own import is recorded (per-asset; never inferred from a table shared by two assets). */
+  indexed?: boolean;
 }
 
 export interface OfflineTierStatus {
@@ -165,6 +167,11 @@ export interface OfflineUpdateCheck {
   indexed_summary: OfflineIndexedSummary;
   remote_check: OfflineRemoteCheckStatus;
   runtime_artifacts: OfflineRuntimeArtifactStatus;
+}
+
+/** `get_local_offline_inventory`: the status shape from local files and the registry only (no network). */
+export interface LocalOfflineInventory extends OfflineUpdateCheck {
+  inventory_only: true;
 }
 
 export interface OfflineRemoteCheckStatus {

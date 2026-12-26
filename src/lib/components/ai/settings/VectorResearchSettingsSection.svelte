@@ -29,7 +29,7 @@
 </script>
 
 <details class="settings-details-group" open>
-  <summary class="settings-details-summary">🔬 Vector Research (Consultation RAG)</summary>
+  <summary class="settings-details-summary">Vector Research (Consultation RAG)</summary>
   <div class="settings-details-content">
     <p class="card-hint">
       Uses hybrid workbench search (filtered + reranked) on each message and injects enriched hits into the AI context.
@@ -142,14 +142,14 @@
     padding: 10px;
     border-radius: 8px;
     border: 1px solid var(--border-color);
-    background: rgba(0, 0, 0, 0.15);
+    background: var(--surface-inset);
   }
   .diag-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 8px;
-    font-size: 0.85rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
   }
   .diag-list {
@@ -159,7 +159,7 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
   }
   .diag-list li {
     display: flex;
@@ -170,19 +170,19 @@
     opacity: 0.75;
   }
   .ok {
-    color: #4ade80;
+    color: var(--report-tier-b-text);
   }
   .bad {
-    color: #f87171;
+    color: var(--status-danger-strong-text);
   }
   .diag-error {
     margin: 8px 0 0;
-    font-size: 0.78rem;
-    color: #f87171;
+    font-size: var(--ds-fs-small);
+    color: var(--status-danger-strong-text);
   }
   .diag-warn {
     margin: 8px 0 0;
-    font-size: 0.78rem;
-    color: #fbbf24;
+    font-size: var(--ds-fs-small);
+    color: var(--status-warning-text);
   }
 </style>

@@ -24,7 +24,7 @@ Operational Notes: Adheres to Svelte 5 runes and strictly stays under the 500-li
 </script>
 
 <div class="setup-quick-launch card">
-  <h3>🧬 Quick Launch Report Findings</h3>
+  <h3>Quick Launch Report Findings</h3>
   <p class="card-hint">
     Click any active marker found in your Trait Report to launch a complete agentic research investigation.
   </p>
@@ -57,7 +57,7 @@ Operational Notes: Adheres to Svelte 5 runes and strictly stays under the 500-li
     flex-direction: column;
   }
   .empty-quick-list {
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     text-align: center;
     padding: 40px;
@@ -71,7 +71,7 @@ Operational Notes: Adheres to Svelte 5 runes and strictly stays under the 500-li
     padding-right: 4px;
   }
   .finding-shortcut-btn {
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 10px 12px;
@@ -93,42 +93,42 @@ Operational Notes: Adheres to Svelte 5 runes and strictly stays under the 500-li
     align-items: center;
   }
   .shortcut-header .rsid {
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-primary);
     font-weight: 600;
   }
   .shortcut-header .gene {
-    font-size: 0.72rem;
-    color: var(--accent);
+    font-size: var(--ds-fs-small);
+    color: var(--accent-bright);
   }
   .shortcut-body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.7rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
   .severity-tag {
-    font-size: 0.6rem;
+    font-size: var(--ds-fs-small);
     padding: 1px 4px;
     border-radius: 3px;
     font-weight: 500;
   }
   .severity-tag.high_risk {
     background: rgba(239, 68, 68, 0.15);
-    color: #f87171;
+    color: var(--status-danger-strong-text);
   }
   .severity-tag.moderate_risk {
     background: rgba(245, 158, 11, 0.15);
-    color: #fbbf24;
+    color: var(--status-warning-text);
   }
   .severity-tag.protective {
     background: rgba(16, 185, 129, 0.15);
-    color: #34d399;
+    color: var(--report-tier-b-text);
   }
   .severity-tag.no_data {
     background: rgba(107, 114, 128, 0.15);
-    color: #9ca3af;
+    color: var(--text-secondary);
   }
   .font-mono { font-family: monospace; }
   .font-bold { font-weight: 700; }

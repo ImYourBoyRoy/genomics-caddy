@@ -19,6 +19,7 @@
     type CatalogPreset,
     type CatalogSort,
   } from "../../../utils/findingsCatalog";
+  import { activateOnKey } from "../../../utils/keyboardActivation";
   import "#lib/styles/components/findings-navigator.css";
 
   interface Props {
@@ -286,7 +287,10 @@
               {#each cards as card (card.rsid)}
                 <tr
                   class:selected={selectedRsid === card.rsid}
+                  tabindex="0"
+                  aria-current={selectedRsid === card.rsid ? "true" : undefined}
                   onclick={() => (selectedRsid = card.rsid)}
+                  onkeydown={activateOnKey(() => (selectedRsid = card.rsid))}
                 >
                   <td class="fn-rsid">{card.rsid}</td>
                   <td class="fn-gene">{card.gene_symbol ?? "—"}</td>

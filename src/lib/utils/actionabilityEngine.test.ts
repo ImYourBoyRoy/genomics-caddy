@@ -80,6 +80,9 @@ describe('actionability engine safety policy', () => {
     const plan = deriveActionablePlan(report(markers));
 
     expect(plan.topFindings).toHaveLength(9);
+    // The wider reviewable list keeps every finding, in the same order, for the ranked summary.
+    expect(plan.reviewableFindings).toHaveLength(11);
+    expect(plan.reviewableFindings?.slice(0, 9)).toEqual(plan.topFindings);
   });
 
   it('recognizes Rust snake_case verified calls in priority selection', () => {

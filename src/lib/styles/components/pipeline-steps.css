@@ -31,11 +31,7 @@
 }
 
 .ps-active {
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--step-accent) 13%, transparent),
-    transparent 88%
-  );
+  background: color-mix(in srgb, var(--step-accent) 9%, transparent);
 }
 
 /* --- Rail between nodes --------------------------------------------------- */
@@ -72,7 +68,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 45%;
-  background: linear-gradient(180deg, transparent, var(--step-accent), transparent);
+  background: var(--step-accent);
   transform: translateY(-110%);
   animation: ps-flow 1.5s linear infinite;
 }
@@ -166,7 +162,7 @@
   min-width: 0;
   flex: 1 1 auto;
   color: color-mix(in srgb, var(--text-secondary) 72%, transparent);
-  font-size: 0.84rem;
+  font-size: var(--ds-fs-small);
   font-weight: 600;
   line-height: 1.3;
   transition: color 300ms var(--lt-ease);
@@ -197,7 +193,7 @@
   flex: 0 0 auto;
   color: var(--text-secondary);
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.7rem;
+  font-size: var(--ds-fs-small);
   font-variant-numeric: tabular-nums;
 }
 
@@ -210,7 +206,7 @@
   background: color-mix(in srgb, var(--step-accent) 11%, transparent);
   color: var(--step-accent);
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.66rem;
+  font-size: var(--ds-fs-small);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   line-height: 1.5;
@@ -242,7 +238,7 @@
   overflow: hidden;
   color: var(--text-secondary);
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.72rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.4;
   text-overflow: ellipsis;
   white-space: nowrap;

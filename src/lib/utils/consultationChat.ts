@@ -22,6 +22,7 @@ import {
   type UserBiohackingProfile,
 } from "./aiPrompt";
 import type { PersonalSafetyContext } from "./personalSafetyContext";
+import type { ReportSummary } from "./reportSummary.types";
 import { stripThinkingTokens } from "./chatParser";
 import { LAYPERSON_MAP } from "./layperson";
 import aiPromptPolicy from "../marker-packs/ai_prompt_policy.json";
@@ -64,6 +65,8 @@ export interface ConsultationTurnInput {
   reproductiveContext?: string;
   personalSafetyContext?: PersonalSafetyContext;
   systemInstructions: string;
+  /** The app's ranked "Your summary". Absent means the pack is built exactly as before. */
+  summary?: ReportSummary;
 }
 
 export interface ConsultationTurnCallbacks {
@@ -131,6 +134,7 @@ export async function runConsultationTurn(
     reproductiveContext,
     personalSafetyContext,
     systemInstructions,
+    summary,
   } = input;
 
   let qdrantHits: QdrantHit[] = [];
@@ -209,6 +213,7 @@ export async function runConsultationTurn(
     history: priorHistory,
     provider: chatProvider,
     contextWindow,
+    summary,
   });
   const budgetNotice = formatBudgetNotice(pack.report);
   callbacks.onContextBudget?.({
@@ -327,7 +332,7 @@ export async function runConsultationTurn(
 
     callbacks.onChattingDone();
   } catch (revError: unknown) {
-    currentMessages[assistantIndex].safetyReview = `⚠️ Safety Review Failed: ${
+    currentMessages[assistantIndex].safetyReview = `Safety review failed: ${
       revError instanceof Error ? revError.message : String(revError)
     }`;
     callbacks.onMessages([...currentMessages]);

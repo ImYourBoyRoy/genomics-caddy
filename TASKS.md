@@ -1032,3 +1032,27 @@ UX and research
   changed since last sync" in the evidence library; inline `explain_vector_match`
   in the vector atlas; saved Discovery queries and watchlists (counts only, no
   GWAS-count risk scores); show the gnomAD remote-query disclosure in setup.
+
+
+## Downloader overhaul follow-ups (2026-12-18)
+
+Landed on `integrate/downloader-overhaul`: fast local inventory and registry-only status check, resumable retrying transfer engine, parallel host-capped scheduler with per-asset `offline:asset_state` events, storage report and cleanup, update modes (Manual default), one catalog model.
+
+- Run the real nine-catalog flow once on a live connection (up to three overlapping downloads, cancel within about a second, retry and resume, disk-full preflight); the builder lane only covers compile, clippy and unit tests. The Windows lane cross-compiles; the downloader tests have not run on a native Windows host yet (CI does).
+- Measure status-check and inventory timings on Windows (the original report); the Linux numbers were 20+ s mostly from dbSNP table counts, now removed.
+- The storage report's `on_disk_bytes` is the downloaded file only, so the per-database "index" footprint in Settings stays hidden. Report per-database index size if wanted.
+- The 15 s connect timeout in the status probe may be tight for EBI (TLS handshakes of 10 to 20 s were seen); raise it if checks to EBI fail.
+- `offlineUpdates.ts` has a stale comment saying the backend clears update flags first; it no longer does.
+- Optional: show the required versus optional flag in catalog rows, and per-source Check buttons.
+
+## Report tab mount time (measured 2026-12-23, round 12; returning to the Report fixed the same day by keeping it mounted, first open still builds everything)
+
+Switching back to the Report tab from another tab showed no content for roughly 5 to 13 seconds on the Linux audit app (machine was loaded by other builds, so treat the absolute numbers as an upper bound). The same app switches between the lighter tabs (More, Explore) in about 0.2 seconds. The Report is unmounted on every tab switch (`{#if activeTab === "report"}` in `src/routes/+page.svelte`) and remounts every marker card in each expanded chapter (about 825 tab stops on a full report).
+
+- Re-measure on an idle machine with `scratchpad`-style timing (click tab, poll for the heading text) before changing anything.
+- Candidates, cheapest first: keep the Report mounted but hidden (`hidden`/`inert`) while another tab is open; `content-visibility: auto` with `contain-intrinsic-size` on `.section-card` and `.marker-card`; mount expanded chapter bodies in slices (idle callback) with a visible "Opening your report" state; show the tab as active immediately with a calm placeholder. Printing and find-in-page must keep working (print expands every chapter today).
+- Do not change what the report contains or its order.
+
+- Fixed 2026-12-23: `div.report-keepalive` keeps the Report mounted but hidden after the first visit (AGENTS.md "Tab switching"). Still open: the FIRST open of a full report (or a profile switch while on the Report) builds every expanded chapter in one go; consider `content-visibility: auto` on `.section-card` and mounting expanded chapter bodies in idle-time slices.
+- Fixed 2026-12-24 (round 14): Report first screen composition (see AGENTS.md "First screen composition"). Still open: the quick cards (foods, go easy on, medicine) are top-aligned with uneven heights on a wide screen (a two-column masonry would balance them); the sidebar "Reference data" card is tall for what it says; friendly profile names are drawn in the header and sidebar only (Ask AI, Plan and exports still use the stored name); a rename control would let a person choose the name instead of the file-name rule.
+- Fixed 2026-12-24 (round 13): first open of a full report. Measured with timing marks (kaiden-sized report, idle machine): plan derivation 1.3 s, ranked summary 0.55 s, chapter counts 0.4 s, then rendering about 1.3 s, 3.9 s in all. Report held as `$state.raw` (about -1.5 s) and closed chapter bodies are built on first open (`ReportChapter.svelte`). Still open, cheapest first: `buildCatalogAssociationSummaries` still costs about 0.3 s and is needed up front only for the "Databases" count (compute the count lazily or off the critical path); the ranked summary (about 0.26 s) and the pack-rule loop in `deriveActionablePlan` (about 0.16 s); memoise `deriveActionablePlan` per report so the Plan tab and the exports stop deriving it again (callers must not mutate the result, like `summaryForReport`); the 5 to 7 seconds before the report arrives on a profile switch is the backend load, not the screen.

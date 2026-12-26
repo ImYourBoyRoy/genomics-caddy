@@ -27,6 +27,11 @@
 
   // Svelte 5 components
   import AppShell from "#lib/components/layout/AppShell.svelte";
+  import NavRail from "#lib/components/layout/NavRail.svelte";
+  import { PROFILE_FREE_TABS, groupForTab, type NavGroup } from "#lib/components/layout/navGroups.js";
+  import GenomeImportPanel from "#lib/components/import/GenomeImportPanel.svelte";
+  import type { DatabasesView, GuideActionId } from "#lib/components/databases/databasesGuide.js";
+  import type { RowAction } from "#lib/components/sidebar/referenceDatabases.js";
   import Sidebar from "#lib/components/sidebar/Sidebar.svelte";
   import EmptyState from "#lib/components/common/EmptyState.svelte";
   import CatalogStatusStrip from "#lib/components/common/CatalogStatusStrip.svelte";
@@ -57,6 +62,7 @@
   import { resolveInitialOllamaUrl } from "#lib/utils/ollamaSettings.js";
   import { installAgentUiBridge } from "#lib/utils/agentUiBridge.js";
   import { installDesktopContextMenu } from "#lib/utils/desktopContextMenu.js";
+  import { installPagePdfShortcut } from "#lib/utils/pagePdfExport.js";
   import { formatGeneticSexLabel, formatProfileSexLabel } from "#lib/utils/uiLabels.js";
   import {
     hasSeenReproductiveContextPrompt,
@@ -72,8 +78,6 @@
 
   import type { GenomeSample, AppPaths, AppBootstrapStatus, GeneratedReport, NormalizedReport, DbSnpRecord, GenomeImportPreview, ReportGenerationProgress } from "#lib/types/genomics.js";
   import type { ResourceSyncTelemetry } from "#lib/utils/resourceSyncTelemetry.js";
-  import { REFERENCE_CATALOG_IDS } from "#lib/utils/primaryCatalogs.js";
-  import { countFreshInstalledUpdates } from "#lib/utils/offlineUpdates.js";
   import type { VariantNavTarget } from "#lib/constants/traitCategories.js";
   import {
     EMPTY_PROFILE_CONTEXT,
@@ -160,47 +164,13 @@
   let importOverlayPhase = $derived(bootstrapPhaseForImport(importPhase));
   let importOverlayProgress = $derived({ percentage: progressPercent, status: progressStatus });
 
+  // Set once a person chose to add DNA without waiting for the databases; survives a failed import.
+  let setupMovedOn = $state(false);
   let pendingReportJump = $state("");
-  let activeTab = $state("report"); // report | plan | context | diary | map | discovery | help | legal | browser | mcp | agent | research | ai | connections
+  let activeTab = $state("report"); // every id in navGroups.ts
 const NAV_LAST_TAB_PREFIX = "genomics_caddy_last_tab_";
 
-  /** Five task-first destinations plus a quiet "More"; every tab id stays routable. */
-  const NAV_GROUPS = [
-    { id: "report", label: "Report", tabs: [{ id: "report", label: "Trait Report" }] },
-    { id: "plan", label: "Plan", tabs: [{ id: "plan", label: "Plan" }] },
-    { id: "ai", label: "Ask AI", tabs: [{ id: "ai", label: "AI Consultation" }] },
-    {
-      id: "explore",
-      label: "Explore",
-      tabs: [
-        { id: "discovery", label: "Discovery" },
-        { id: "map", label: "Chromosome Map" },
-        { id: "browser", label: "Raw Browser" },
-        { id: "research", label: "Vector Research" },
-        { id: "agent", label: "Research Agent" },
-      ],
-    },
-    {
-      id: "profile",
-      label: "Profile",
-      tabs: [
-        { id: "context", label: "Context" },
-        { id: "diary", label: "Diary" },
-      ],
-    },
-    {
-      id: "more",
-      label: "More",
-      tabs: [
-        { id: "help", label: "Help" },
-        { id: "connections", label: "Connections" },
-        { id: "mcp", label: "MCP Integration" },
-        { id: "legal", label: "Legal & Privacy" },
-      ],
-    },
-  ] as const;
-
-  let activeGroup = $derived(NAV_GROUPS.find((g) => g.tabs.some((t) => t.id === activeTab)));
+  let activeGroup = $derived(groupForTab(activeTab));
 
   type DeferredPanel = Component<Record<string, unknown>>;
   let deferredPanels = $state<Record<string, DeferredPanel>>({});
@@ -211,6 +181,7 @@ const NAV_LAST_TAB_PREFIX = "genomics_caddy_last_tab_";
     if (deferredPanels[tab] || deferredPanelLoading === tab) return;
     const deferredTabs = new Set([
       "report",
+      "databases",
       "plan",
       "context",
       "diary",
@@ -233,6 +204,7 @@ const NAV_LAST_TAB_PREFIX = "genomics_caddy_last_tab_";
       const module = await (async () => {
         switch (tab) {
           case "report": return import("#lib/components/report/ReportView.svelte");
+          case "databases": return import("#lib/components/databases/DatabasesPage.svelte");
           case "plan": return import("#lib/components/report/PlanView.svelte");
           case "context": return import("#lib/components/context/ContextPanel.svelte");
           case "diary": return import("#lib/components/context/DiaryPanel.svelte");
@@ -277,7 +249,9 @@ const NAV_LAST_TAB_PREFIX = "genomics_caddy_last_tab_";
 
 function selectTab(tab: string) {
     activeTab = tab;
-    const group = NAV_GROUPS.find((g) => g.tabs.some((t) => t.id === tab));
+    const group = groupForTab(tab);
+    // A new page starts at its top, not wherever the last one was scrolled to.
+    document.querySelector(".main-content")?.scrollTo({ top: 0 });
     if (group && group.tabs.length > 1) {
       try {
         localStorage.setItem(`${NAV_LAST_TAB_PREFIX}${group.id}`, tab);
@@ -299,7 +273,7 @@ function selectTab(tab: string) {
     }
   }
 
-  function openGroup(group: (typeof NAV_GROUPS)[number]) {
+  function openGroup(group: NavGroup) {
     if (activeGroup?.id === group.id) return;
     let target: string = group.tabs[0].id;
     if (group.tabs.length > 1) {
@@ -312,19 +286,6 @@ function selectTab(tab: string) {
     }
     selectTab(target);
   }
-
-  function onGroupKeydown(e: KeyboardEvent) {
-    const i = NAV_GROUPS.findIndex((g) => g.id === activeGroup?.id);
-    if (i < 0) return;
-    if (e.key === "ArrowRight") {
-      e.preventDefault();
-      openGroup(NAV_GROUPS[(i + 1) % NAV_GROUPS.length]);
-    } else if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      openGroup(NAV_GROUPS[(i - 1 + NAV_GROUPS.length) % NAV_GROUPS.length]);
-    }
-  }
-
 
   let generatedReport = $state<GeneratedReport | null>(null);
   let rawReport = $state<NormalizedReport | null>(null);
@@ -361,29 +322,23 @@ function selectTab(tab: string) {
   let highlightRsid = $state("");
   let mapFocusRsid = $state("");
   let activeSampleId = $state<number | null>(null);
-  let offlineStatusForWelcome = $state<import("#lib/types/research.js").OfflineUpdateCheck | null>(null);
-  let offlineStatusFreshForWelcome = $state(false);
-  let referenceCatalogSetup = $derived.by(() => {
-    const status = offlineStatusForWelcome;
-    if (!status) return null;
-    const assets = new Map(status.tiers.flatMap((tier) => tier.assets).map((asset) => [asset.asset_id, asset]));
-    let notDownloaded = 0;
-    let notIndexed = 0;
-    for (const id of REFERENCE_CATALOG_IDS) {
-      const asset = assets.get(id);
-      if (!asset?.local_present) notDownloaded += 1;
-      else if (asset.row_count <= 0) notIndexed += 1;
-    }
-    return { notDownloaded, notIndexed, needsAttention: notDownloaded + notIndexed };
+  // The sidebar owns every download; it publishes one view that the setup guide, the Databases page and the strip share.
+  let databasesView = $state.raw<DatabasesView | null>(null);
+  let databaseCounts = $derived.by(() => {
+    const rows = databasesView?.rows ?? [];
+    return {
+      total: rows.length,
+      missing: rows.filter((row) => row.assetsToFetch.length > 0).length,
+      updates: rows.filter((row) => row.assetsToUpdate.length > 0).length,
+    };
   });
-  let missingReferenceCatalogCount = $derived(referenceCatalogSetup?.needsAttention ?? null);
-  let availableReferenceCatalogUpdates = $derived(
-    countFreshInstalledUpdates(offlineStatusForWelcome, offlineStatusFreshForWelcome, REFERENCE_CATALOG_IDS),
-  );
   let sidebarApi = $state<{
     syncAllMissing: () => Promise<void>;
     syncAllMissingInline: () => void;
     showDatabases: () => void;
+    runGuideAction: (id: GuideActionId) => void;
+    runDatabaseAction: (rowId: string, actionId: RowAction['id']) => void;
+    setAutoMaintain: (enabled: boolean) => void;
     openSettings: (section?: 'general' | 'data' | 'packs') => void;
   } | null>(null);
   // What the app is really doing with reference data (any button, or automatic upkeep); feeds the report strip.
@@ -464,16 +419,16 @@ function selectTab(tab: string) {
   });
 
   function handleWelcomeImport() {
+    // Without a profile the form lives in the setup guide; with one it opens in the sidebar once a file is picked.
+    if (selectedSample === null) {
+      setupMovedOn = true;
+      selectTab("report");
+    }
     void browseFile();
   }
 
-  function handleWelcomeDownloadDatabases() {
-    // Progress is shown by the startup overlay; Settings stays closed.
-    sidebarApi?.syncAllMissing();
-  }
-
   function handleStripDownloadMissing() {
-    // The report stays visible: progress shows in this strip and in the sidebar's databases list.
+    // The report stays visible: progress shows in this strip, the sidebar and on the Databases page.
     sidebarApi?.syncAllMissingInline();
   }
 
@@ -567,6 +522,9 @@ function selectTab(tab: string) {
       researchJob = j;
     };
   });
+
+  // Hidden design-review shortcut (Ctrl/Cmd+Shift+P); it also works in the browser preview.
+  onMount(() => installPagePdfShortcut());
 
   onMount(() => {
     runtimeAvailable = isTauri();
@@ -912,6 +870,24 @@ function selectTab(tab: string) {
     });
   }
 
+  /** Small status marks on the navigation rail: research progress and databases that need a person. */
+  let navPills = $derived.by(() => {
+    const pills: Record<string, { text: string; tone: "running" | "paused" | "attention"; title: string }> = {};
+    if (researchJob?.status === "running" && researchJob.loop_active !== false) {
+      const percent = researchJob.total_markers > 0 ? Math.floor((researchJob.enriched_count / researchJob.total_markers) * 100) : 0;
+      pills.explore = { text: `${percent}%`, tone: "running", title: `Research running: ${researchJob.enriched_count} of ${researchJob.total_markers} markers` };
+    } else if (researchJob?.status === "paused" || researchJob?.status === "running") {
+      pills.explore = { text: "II", tone: "paused", title: researchJob.status === "paused" ? "Research paused" : "Research interrupted" };
+    }
+    if (referenceActivity.active) {
+      pills.databases = { text: referenceActivity.percent == null ? "…" : `${referenceActivity.percent}%`, tone: "running", title: referenceActivity.headline };
+    } else if (databaseCounts.missing > 0) {
+      const count = databaseCounts.missing;
+      pills.databases = { text: String(count), tone: "attention", title: `${count} ${count === 1 ? "database" : "databases"} to download` };
+    }
+    return pills;
+  });
+
   let reportMarkerCounts = $derived(computeReportMarkerCounts(generatedReport));
   let totalMarkersChecked = $derived(reportMarkerCounts.totalMarkersChecked);
   let foundMarkersCount = $derived(reportMarkerCounts.foundMarkersCount);
@@ -951,7 +927,29 @@ function selectTab(tab: string) {
   />
 {/if}
 
+{#snippet importForm()}
+  <GenomeImportPanel
+    bind:filePath
+    bind:sampleNameInput
+    {isImportPreparing}
+    {isImporting}
+    {progressPercent}
+    {progressStatus}
+    {importError}
+    {importSuccess}
+    disabled={!runtimeAvailable}
+    {isChainDownloaded}
+    {isDownloadingChain}
+    onBrowseFile={browseFile}
+    onImportGenome={importGenome}
+    onDownloadChain={downloadChain}
+  />
+{/snippet}
+
 <AppShell>
+  {#snippet nav()}
+    <NavRail activeGroupId={selectedSample === null && !PROFILE_FREE_TABS.has(activeTab) ? "report" : activeGroup?.id} hasProfile={selectedSample !== null} pills={navPills} onOpen={openGroup} />
+  {/snippet}
   {#snippet sidebar()}
     <Sidebar
       {isChainDownloaded}
@@ -972,10 +970,10 @@ function selectTab(tab: string) {
       onReady={(api) => {
         sidebarApi = api;
       }}
-      onOfflineStatusChange={(status, fresh) => {
-        offlineStatusForWelcome = status;
-        offlineStatusFreshForWelcome = fresh;
+      onDatabasesChange={(view) => {
+        databasesView = view;
       }}
+      onShowDatabases={() => selectTab("databases")}
       onActivityChange={(activity) => {
         referenceActivity = activity;
       }}
@@ -1021,33 +1019,22 @@ function selectTab(tab: string) {
           onCancelImport={cancelImportReview}
           onContinueToReport={continueToImportedReport}
         />
-      {:else if selectedSample === null}
-        {#if activeTab === "help"}
-          <div class="welcome-help-return">
-            <button type="button" class="btn btn-secondary btn-sm" onclick={() => activeTab = "report"}>← Back to welcome</button>
-          </div>
-          {#if deferredPanels.help}
-            {@const WelcomeHelpPanel = deferredPanels.help}
-            <WelcomeHelpPanel />
-          {:else}
-            <div class="tab-loading-state" role="status">{deferredPanelStatus("help", "Help & app info")}</div>
-          {/if}
-        {:else}
-          <EmptyState
-            {appPaths}
-            offlineStatus={offlineStatusForWelcome}
-            offlineStatusFresh={offlineStatusFreshForWelcome}
-            {isChainDownloaded}
-            {runtimeAvailable}
-            onImportGenome={handleWelcomeImport}
-            onDownloadDatabases={handleWelcomeDownloadDatabases}
-            onOpenSettings={() => sidebarApi?.openSettings('data')}
-            onDownloadChain={downloadChain}
-            onOpenHelp={() => activeTab = "help"}
-          />
-        {/if}
-      {:else}
-        {#if !isChainDownloaded}
+      {:else if selectedSample === null && !PROFILE_FREE_TABS.has(activeTab)}
+        <EmptyState
+          {appPaths}
+          databases={databasesView}
+          activity={referenceActivity}
+          {isChainDownloaded}
+          {isDownloadingChain}
+          {runtimeAvailable}
+          {importForm}
+          bind:movedOn={setupMovedOn}
+          onGuideAction={(id) => sidebarApi?.runGuideAction(id)}
+          onOpenDatabases={() => selectTab("databases")}
+          onDownloadChain={downloadChain}
+          onOpenHelp={() => selectTab("help")}
+        />
+      {:else if !isChainDownloaded && !PROFILE_FREE_TABS.has(activeTab)}
           <section class="liftover-required-state card" role="status" aria-live="polite" aria-labelledby="liftover-required-title">
             <span class="liftover-required-kicker">One setup step left</span>
             <h2 id="liftover-required-title">Install the coordinate map to continue</h2>
@@ -1066,12 +1053,13 @@ function selectTab(tab: string) {
               {isDownloadingChain ? 'Installing coordinate map…' : 'Install coordinate map'}
             </button>
           </section>
-        {:else}
+      {:else}
+        {#if activeTab !== "databases" && databasesView}
         <CatalogStatusStrip
-          total={REFERENCE_CATALOG_IDS.length}
-          notDownloaded={referenceCatalogSetup?.notDownloaded ?? 0}
-          notIndexed={referenceCatalogSetup?.notIndexed ?? 0}
-          updates={availableReferenceCatalogUpdates}
+          total={databaseCounts.total}
+          notDownloaded={databaseCounts.missing}
+          notIndexed={0}
+          updates={databaseCounts.updates}
           {runtimeAvailable}
           downloading={isResourceSyncing}
           activity={referenceActivity}
@@ -1079,8 +1067,10 @@ function selectTab(tab: string) {
           onOpenSettings={() => sidebarApi?.openSettings('data')}
           onShowDatabases={() => sidebarApi?.showDatabases()}
         />
+        {/if}
+        {#if (selectedSample !== null && !PROFILE_FREE_TABS.has(activeTab)) || (activeGroup && activeGroup.tabs.length > 1)}
         <header class="content-header">
-          <div class="content-header-top">
+          {#if selectedSample !== null && !PROFILE_FREE_TABS.has(activeTab)}
             <div class="profile-summary">
               <h2>Profile: {selectedSample.name}</h2>
               <div class="sex-summary">
@@ -1101,32 +1091,7 @@ function selectTab(tab: string) {
                 </button>
               </div>
             </div>
-<div class="tabs" role="tablist" aria-label="Primary views">
-              {#each NAV_GROUPS as group (group.id)}
-                {@const single = group.tabs.length === 1}
-                {@const groupActive = activeGroup?.id === group.id}
-                <button
-                  type="button"
-                  class="tab-btn"
-                  class:active={groupActive}
-                  role="tab"
-                  id={single ? `tab-${group.tabs[0].id}` : `group-${group.id}`}
-                  aria-selected={groupActive}
-                  aria-controls={single ? `panel-${group.tabs[0].id}` : groupActive ? "nav-subtabs" : undefined}
-                  tabindex={groupActive ? 0 : -1}
-                  onclick={() => openGroup(group)}
-                  onkeydown={onGroupKeydown}
-                >
-                  {group.label}
-                  {#if group.id === "explore" && researchJob?.status === "running" && researchJob.loop_active !== false}
-                    <span class="tab-status-pill running">{researchJob.enriched_count}/{researchJob.total_markers}</span>
-                  {:else if group.id === "explore" && (researchJob?.status === "paused" || researchJob?.status === "running")}
-                    <span class="tab-status-pill paused">{researchJob.status === "paused" ? "paused" : "interrupted"}</span>
-                  {/if}
-                </button>
-              {/each}
-            </div>
-          </div>
+          {/if}
 
           {#if activeGroup && activeGroup.tabs.length > 1}
             <div
@@ -1163,6 +1128,7 @@ function selectTab(tab: string) {
             </div>
           {/if}
         </header>
+        {/if}
 
         <div class="tab-content" role="tabpanel" id="panel-{activeTab}" aria-labelledby="tab-{activeTab}">
           {#if activeTab === "report"}
@@ -1191,12 +1157,33 @@ function selectTab(tab: string) {
             {:else}
               <div class="tab-loading-state" role="status">{deferredPanelStatus("report", "Trait Report")}</div>
             {/if}
+          {:else if activeTab === "databases"}
+            {#if deferredPanels.databases}
+              {@const DatabasesPanel = deferredPanels.databases}
+              <DatabasesPanel
+                view={databasesView}
+                activity={referenceActivity}
+                {isChainDownloaded}
+                {isDownloadingChain}
+                {runtimeAvailable}
+                hasProfile={selectedSample !== null}
+                onGuideAction={(id: GuideActionId) => sidebarApi?.runGuideAction(id)}
+                onRowAction={(rowId: string, actionId: RowAction['id']) => sidebarApi?.runDatabaseAction(rowId, actionId)}
+                onAutoChange={(enabled: boolean) => sidebarApi?.setAutoMaintain(enabled)}
+                onDownloadChain={downloadChain}
+                onOpenReport={() => selectTab("report")}
+                onOpenSettings={() => sidebarApi?.openSettings('data')}
+              />
+            {:else}
+              <div class="tab-loading-state" role="status">{deferredPanelStatus("databases", "Databases")}</div>
+            {/if}
           {:else if activeTab === "plan"}
             {#if deferredPanels.plan}
               {@const PlanPanel = deferredPanels.plan}
               <PlanPanel
                 {generatedReport}
                 {isGeneratingReport}
+                sampleId={selectedSample?.id}
                 onViewProof={(linkId: string) => {
                   pendingReportJump = linkId;
                   selectTab("report");
@@ -1343,7 +1330,6 @@ function selectTab(tab: string) {
             {/if}
           {/if}
         </div>
-        {/if}
       {/if}
       {#if selectedSample !== null}
         <footer class="app-reference-note" role="note">

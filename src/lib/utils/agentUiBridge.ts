@@ -33,6 +33,8 @@ export interface AgentUiLayoutMetrics {
   mainContentWidth: number | null;
   mainContentScrollWidth: number | null;
   sidebarWidth: number | null;
+  /** Navigation rail beside the report; 0 when it is a bottom bar (narrow windows). */
+  navRailWidth: number;
   mobileDataControlsTogglePresent: boolean;
   profileNameCount: number;
   profileNameMinWidth: number | null;
@@ -450,6 +452,7 @@ function collectLayoutMetrics(): AgentUiLayoutMetrics {
     mainContentWidth: mainContent?.getBoundingClientRect().width ?? null,
     mainContentScrollWidth: mainContent?.scrollWidth ?? null,
     sidebarWidth: sidebar?.getBoundingClientRect().width ?? null,
+    navRailWidth: railWidth(),
     mobileDataControlsTogglePresent: !!mobileSidebarToggle
       && mobileSidebarToggle.getBoundingClientRect().width > 0
       && mobileSidebarToggle.getBoundingClientRect().height > 0,
@@ -905,6 +908,11 @@ function collectSimpleCardContractMetrics(): AgentUiSimpleCardContractMetrics {
     detailsCount: countCardsWith('.simple-details'),
     technicalDataCount: countCardsWith('.technical-details'),
   };
+}
+
+function railWidth(): number {
+  const rect = document.querySelector('.nav-region')?.getBoundingClientRect();
+  return rect && rect.height > rect.width ? rect.width : 0;
 }
 
 function clickByVisibleText(text: string): { ok: boolean; detail: string } {

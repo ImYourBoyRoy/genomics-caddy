@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const sidebar = read('./Sidebar.svelte');
 const panel = read('./ReferenceDatabasesPanel.svelte');
+const databasesPage = read('../databases/DatabasesPage.svelte');
 const row = read('./ReferenceDatabaseRow.svelte');
 const bar = read('./ReferenceActivityBar.svelte');
 const strip = read('../common/CatalogStatusStrip.svelte');
@@ -26,10 +27,10 @@ describe('sidebar reference databases wiring', () => {
     expect(sidebar).toContain('sidebar-settings-button');
   });
 
-  it('folds the add-profile form so the databases are on the first screen, but opens it for imports and when empty', () => {
+  it('folds the add-profile form so the databases are on the first screen, but opens it for imports and a chosen file', () => {
     expect(sidebar).toContain('Add a DNA profile');
     expect(sidebar).toContain('aria-controls="sidebar-import-panel"');
-    expect(sidebar).toContain('isImporting || isImportPreparing || importError !== \'\' || (importPanelChoice ?? samples.length === 0)');
+    expect(sidebar).toContain('isImporting || isImportPreparing || importError !== \'\' || (importPanelChoice ?? filePath !== \'\')');
     expect(sidebarCss).toContain('.sidebar-add-profile .import-card > h3');
   });
 
@@ -66,9 +67,8 @@ describe('sidebar reference databases wiring', () => {
 
   it('exposes the section to the activity strip and the report strip by id', () => {
     expect(panel).toContain('id="reference-databases"');
-    expect(panel).toContain('tabindex="-1"');
-    expect(sidebar).toContain("document.getElementById('reference-databases')");
-    expect(sidebar).toContain("openSettingsAt('data');");
+    expect(sidebar).toContain('if (onShowDatabases) onShowDatabases();');
+    expect(page).toContain('onShowDatabases={() => selectTab("databases")}');
   });
 });
 
@@ -89,9 +89,12 @@ describe('sidebar reference databases presentation', () => {
     expect(bar).toContain('role="status" aria-live="polite"');
     expect(bar).toContain('class="visually-hidden"');
     expect(bar).toContain('onclick={onShow}');
-    expect(panel).toContain('aria-expanded={expanded}');
-    expect(panel).toContain('Download all missing (${missingCount})');
-    expect(panel).toContain('${activity.done} of ${activity.total} done');
+    expect(panel).toContain('isTransferring(activity)');
+    expect(databasesPage).toContain('<ProgressTrack');
+    expect(databasesPage).toContain('<ReferenceDatabaseRow');
+    // The one next step comes from the shared guide in both places.
+    expect(panel).toContain('onGuideAction(action.id)');
+    expect(databasesPage).toContain('databasesGuide(');
   });
 
   it('uses theme tokens only and respects reduced motion', () => {
@@ -137,7 +140,7 @@ describe('report-page catalog strip', () => {
     expect(page).toContain('onDownloadMissing={handleStripDownloadMissing}');
     expect(page).toContain('onShowDatabases={() => sidebarApi?.showDatabases()}');
     expect(page).toContain('onActivityChange={(activity) => {');
-    // The welcome screen keeps the full-screen overlay path.
-    expect(page).toContain('sidebarApi?.syncAllMissing();');
+    // Setup shows progress inside its own step, so nothing covers the app while files download.
+    expect(page).toContain('sidebarApi?.runGuideAction(');
   });
 });

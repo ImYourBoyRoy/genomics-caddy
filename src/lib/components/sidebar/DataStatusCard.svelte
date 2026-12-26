@@ -18,6 +18,8 @@
   interface Props {
     databaseStatus: OfflineUpdateCheck | null;
     databasesChecking: boolean;
+    /** Off when the databases panel beside this card already covers them. */
+    showDatabases?: boolean;
     databaseError: ClassifiedUpdateError | null;
     missingPrimaryCount: number;
     assemblyKnown: boolean;
@@ -34,6 +36,7 @@
   let {
     databaseStatus,
     databasesChecking,
+    showDatabases = true,
     databaseError,
     missingPrimaryCount,
     assemblyKnown,
@@ -61,7 +64,9 @@
         matchesApp: packUpdateStore.installed ? packUpdateStore.installed.bundle.status === 'matches_app' : null,
         editedCount: (packUpdateStore.installed?.packs ?? []).filter((pack) => pack.status === 'edited').length,
       },
-      databases: { checking: databasesChecking, status: databaseStatus, error: databaseError, missingPrimaryCount, autoMaintain },
+      databases: showDatabases
+        ? { checking: databasesChecking, status: databaseStatus, error: databaseError, missingPrimaryCount, autoMaintain }
+        : null,
       assembly: { known: assemblyKnown, present: assemblyPresent, updateAvailable: assemblyUpdateAvailable, downloading: assemblyDownloading },
     }),
   );

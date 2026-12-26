@@ -75,16 +75,6 @@
 <div class="report-header card" data-presentation-mode={presentationMode}>
   {#if presentationMode === 'simple'}
     <div class="simple-report-overview" aria-label="Report overview">
-      <div class="simple-overview-intro">
-        <div class="overview-kicker-row">
-          <span class="quality-kicker">Report overview</span>
-          <span class="overview-queue-badge">
-            <span class="overview-queue-dot" aria-hidden="true"></span>
-            {reviewQueueCount} highlighted
-          </span>
-        </div>
-        <h3>Your DNA overview</h3>
-      </div>
       <div class="report-stat-grid" role="group" aria-label="Report overview statistics — select one to list those findings">
         <button type="button" class="report-stat report-stat-priority" class:report-stat-active={activeFocus === 'priority'} aria-pressed={activeFocus === 'priority'} disabled={!onSelectFocus} onclick={() => onSelectFocus?.('priority')}>
           <strong><AnimatedNumber value={reviewQueueCount} /></strong>
@@ -172,55 +162,19 @@
 
   .simple-report-overview {
     display: grid;
-    grid-template-columns: minmax(14rem, 1fr) minmax(0, 2.4fr) minmax(9rem, 13rem);
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);
     align-items: center;
     gap: 1rem;
   }
 
-  .simple-overview-intro,
   .report-stat-grid,
   .simple-overview-coverage {
     min-width: 0;
   }
 
-  .simple-overview-intro h3 {
-    margin: 0.25rem 0 0;
-    color: var(--text-primary);
-    font-size: 1.1rem;
-  }
 
-  .overview-kicker-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
 
-  .overview-queue-badge {
-    display: inline-flex;
-    min-width: 0;
-    max-width: 100%;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.25rem 0.45rem;
-    border: 1px solid var(--border-color);
-    border-radius: 999px;
-    color: var(--text-secondary);
-    font-size: 0.64rem;
-    font-weight: 700;
-    line-height: 1.2;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
 
-  .overview-queue-dot {
-    width: 0.4rem;
-    height: 0.4rem;
-    flex: 0 0 auto;
-    border-radius: 50%;
-    background: var(--status-warning-border);
-  }
 
   .report-stat-grid {
     display: grid;
@@ -448,34 +402,12 @@
       grid-template-columns: 1fr;
     }
 
-    .overview-kicker-row {
-      align-items: flex-start;
-      flex-direction: column;
-    }
-
     .report-stat-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .report-quality-summary {
       flex-basis: auto;
-    }
-  }
-
-  @media (min-width: 721px) and (max-width: 1200px) {
-    .simple-report-overview {
-      grid-template-columns: minmax(0, 1fr) minmax(11rem, 16rem);
-    }
-
-    .simple-overview-coverage {
-      grid-column: 2;
-      grid-row: 1;
-    }
-
-    .report-stat-grid {
-      grid-column: 1 / -1;
-      grid-row: 2;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 </style>

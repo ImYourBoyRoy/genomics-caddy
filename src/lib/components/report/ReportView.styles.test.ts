@@ -2,9 +2,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const source = readFileSync(new URL('./ReportView.svelte', import.meta.url), 'utf8');
-const dashboardSource = readFileSync(new URL('./DashboardSummaryPanel.svelte', import.meta.url), 'utf8');
 const helpSource = readFileSync(new URL('../common/HelpCenter.svelte', import.meta.url), 'utf8');
 const pageSource = readFileSync(new URL('../../../routes/+page.svelte', import.meta.url), 'utf8');
+const navSource = readFileSync(new URL('../layout/navGroups.ts', import.meta.url), 'utf8');
 const theme = readFileSync(new URL('../../styles/theme.css', import.meta.url), 'utf8');
 const catalogWarningStyles = theme.match(/\.catalog-warnings-banner \{[\s\S]*?\n\}/)?.[0] ?? '';
 
@@ -39,8 +39,8 @@ describe('ReportView Help Guide surface', () => {
   });
 
   it('provides a top-level Help hub before and after a profile is selected', () => {
-    expect(pageSource).toContain('{ id: "help", label: "Help" }');
-    expect(pageSource).toContain('onOpenHelp={() => activeTab = "help"}');
+    expect(navSource).toContain("{ id: 'help', label: 'Help' }");
+    expect(navSource).toMatch(/PROFILE_FREE_TABS[^;]*'help'/);
     expect(pageSource).toContain('onOpenHelp={() => selectTab("help")}');
     expect(helpSource).toContain('Getting started');
     expect(helpSource).toContain('Understanding a finding');
@@ -71,16 +71,11 @@ describe('ReportView Help Guide surface', () => {
     expect(catalogWarningStyles).not.toMatch(/(?:#[0-9a-f]{3,8}\b|rgba?\(|hsla?\()/i);
   });
 
-  it('uses the dashboard health-area directory as the single technical-report boundary', () => {
-    const summaryIndex = source.indexOf('<DashboardSummaryPanel');
-    const healthAreaIndex = dashboardSource.indexOf('Explore all health areas');
-    const sectionsIndex = source.indexOf('<div class="sections-container">');
-
+  it('shows one view at a time instead of one long page', () => {
+    for (const label of ['Overview', 'Conditions', 'All findings']) expect(source).toContain(`label: '${label}'`);
+    expect(source).toContain('<ViewBar');
     expect(source).not.toContain('report-deep-dive-heading');
-    expect(source).not.toContain('report-deep-dive-title');
-    expect(healthAreaIndex).toBeGreaterThan(-1);
-    expect(sectionsIndex).toBeGreaterThan(summaryIndex);
-    expect(dashboardSource).toContain('Jump to a health area for complete findings, evidence, and technical details.');
+    expect(source.indexOf('<div class="sections-container">')).toBeGreaterThan(source.indexOf('<DashboardSummaryPanel'));
   });
 
   it('labels the additional-marker filter according to what it reveals', () => {
@@ -97,23 +92,18 @@ describe('ReportView Help Guide surface', () => {
     expect(source).toContain('Clear filters');
   });
 
-  it('expands a health-area target before scrolling to its findings', () => {
-    expect(source).toContain('function handleJumpToSection(sectionName: string)');
-    expect(source).toContain('setSectionCollapsed(sectionName, false);');
-    expect(source).toContain('onJumpToSection={handleJumpToSection}');
+  it('opens the findings view before jumping to a finding, so a link never lands on nothing', () => {
+    const reveal = source.match(/function revealFindings[\s\S]*?\n  \}/)?.[0] ?? '';
+    expect(reveal).toContain("setReportView('findings', false);");
+    expect(source).toContain('revealFindings([linkId]);');
   });
 
-  it('places the common export strip before the report reading flow', () => {
-    const headerIndex = source.indexOf('<ReportHeader');
+  it('keeps Export and reading mode in the view bar, above the report, with results announced outside the menu', () => {
     const exportIndex = source.indexOf('<ReportExportActions');
-    const summaryIndex = source.indexOf('<DashboardSummaryPanel');
-
-    expect(exportIndex).toBeGreaterThan(headerIndex);
-    expect(exportIndex).toBeLessThan(summaryIndex);
-    expect(source).toContain("import ReportExportActions from './ReportExportActions.svelte';");
+    expect(exportIndex).toBeGreaterThan(source.indexOf('<ViewBar'));
+    expect(exportIndex).toBeLessThan(source.indexOf('<ReportHeader'));
     expect(source).toContain('onExportAiJson={exportAiReviewJson}');
-    expect(source).not.toContain('<summary>Report actions</summary>');
-    expect(source).not.toContain('Download location');
+    expect(source).toContain('<p class="report-export-status no-print" role="status">{exportStatus}</p>');
   });
 });
 

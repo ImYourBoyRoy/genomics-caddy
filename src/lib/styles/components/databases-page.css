@@ -1,0 +1,169 @@
+/* ./src/lib/styles/components/databases-page.css
+ * The Databases screen: one "do this next" panel, then the list. Row styling is shared with reference-databases.css.
+ * Tokens only.
+ */
+
+.dbpage {
+  display: grid;
+  gap: var(--space-2);
+  width: min(100%, var(--report-dashboard-surface-width));
+  min-width: 0;
+  margin: 1.25rem auto 0;
+}
+
+.dbpage h2,
+.dbpage h3,
+.dbpage p {
+  margin: 0;
+}
+
+.dbpage h2 {
+  font-size: 1.35rem;
+}
+
+.dbpage h3 {
+  font-size: 1rem;
+}
+
+.dbpage-head p,
+.dbpage-next p,
+.dbpage-auto p {
+  max-width: 44rem;
+  margin-top: 0.3rem;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.dbpage-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.75rem;
+  background: var(--surface-card);
+}
+
+.dbpage-next > div:first-child {
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+
+.dbpage-next h3 {
+  font-size: 1.15rem;
+}
+
+.dbpage-next[data-tone='attention'] {
+  border-color: var(--status-warning-border);
+}
+
+.dbpage-next[data-tone='ok'] {
+  border-color: var(--status-success-border);
+}
+
+.dbpage-next[data-tone='busy'],
+.dbpage-next[data-tone='update'] {
+  border-color: var(--status-accent-border);
+}
+
+.dbpage-next .dbpage-now {
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.dbpage-next .dbpage-lock {
+  color: var(--status-warning-text);
+}
+
+.dbpage-next-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.dbpage-next .btn {
+  min-height: 2.75rem;
+  padding-inline: 1.1rem;
+}
+
+.dbpage-all-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0.5rem 0 0.6rem;
+}
+
+.dbpage-all-head span {
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+.dbpage-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* There is room here, so the rows read at page size and their buttons line up. */
+.dbpage-list .refdb-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.85rem 0.95rem;
+}
+
+.dbpage-list .refdb-name {
+  font-size: 0.95rem;
+}
+
+.dbpage-list .refdb-plain {
+  font-size: 0.84rem;
+}
+
+.dbpage-list .refdb-meta,
+.dbpage-list .refdb-note,
+.dbpage-list .refdb-tech,
+.dbpage-list .refdb-progress-line,
+.dbpage-list .refdb-progress-sub {
+  font-size: 0.76rem;
+}
+
+.dbpage-list .refdb-actions {
+  margin-top: auto;
+  padding-top: 0.3rem;
+}
+
+.dbpage-auto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.dbpage-switch {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.dbpage-switch input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--accent);
+}

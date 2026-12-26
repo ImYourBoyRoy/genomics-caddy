@@ -362,7 +362,11 @@ function validateFocusModeSnapshot(snapshot) {
   const layout = layoutOf(snapshot);
   assert(layout.focusMode === true, "Focus Report did not enter focus mode");
   assert(layout.sidebarWidth === 0, "Focus Report did not hide the data sidebar");
-  assert(layout.mainContentWidth === layout.viewportWidth, "Focus Report did not use the available desktop width");
+  // The navigation rail stays put in focus mode, so the report gets everything except the rail.
+  assert(
+    Math.abs(layout.mainContentWidth + (layout.navRailWidth ?? 0) - layout.viewportWidth) <= 1,
+    "Focus Report did not use the available desktop width",
+  );
   assert(layout.focusControlOverlapsContent === false, "Focus Report overlaps report content in focus mode");
   assert(layout.overflowingElements.length === 0, "Focus mode introduced desktop overflow");
 }
@@ -514,14 +518,26 @@ async function assertAllergySurface() {
   assert(showMore?.ok === true && showMore.count === 0, "Allergy and dietary surfaces still use Show more truncation");
 }
 
-async function assertReportOrganization() {
+// The report opens on Overview; each other surface lives in its own view so no page shows everything at once.
+async function openReportView(label) {
+  await clickText("Report");
+  await clickText(label);
+  await sleep(150);
+}
+
+async function openPlanTopics() {
+  await clickText("Plan");
+  await clickText("By topic");
+  await sleep(150);
+}
+
+async function assertGuidanceOrganization() {
   for (const text of [
     "Use your results",
     "Allergy & sensitivity",
     "Food & supplements",
     "Training & recovery",
     "Medication & clinical follow-up",
-    "Explore all health areas",
   ]) {
     const result = await request("/ui/queryText", {
       method: "POST",
@@ -835,14 +851,23 @@ async function main() {
   await assertNoUnverifiedUpdateCopy(ready);
   validateDesktopSnapshot(ready, "simple");
   validateAccessibilitySnapshot(ready);
+  await assertNoRedundantPublicCopy();
+  await assertProfileSexMarker(ready.sample?.genetic_sex);
+
+  await openReportView("Conditions");
   const diseasePanel = await assertGenomeWideDiseasePanel();
   const catalogPanel = await assertCatalogAssociationPanel();
   await assertNoRedundantPublicCopy();
+
+  await openPlanTopics();
   await assertAllergySurface();
-  await assertReportOrganization();
-  const recommendationMetrics = await assertRecommendationPresentation(ready.recommendationMetrics);
+  await assertGuidanceOrganization();
+  const topics = await waitForSnapshot((snapshot) => Boolean(snapshot.recommendationMetrics), "the Plan topic guidance");
+  const recommendationMetrics = await assertRecommendationPresentation(topics.recommendationMetrics);
   await assertMedicationSurface();
-  await assertProfileSexMarker(ready.sample?.genetic_sex);
+  await assertNoRedundantPublicCopy();
+
+  await openReportView("All findings");
   await ensureCollapsedSections();
   await assertClinicalCollapsedHint();
   modes.simple = validateDesktopSnapshot(await ensurePopulatedSection(), "simple");

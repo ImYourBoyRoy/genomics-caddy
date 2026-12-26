@@ -179,25 +179,12 @@ describe('DashboardSummaryPanel semantic styling', () => {
     expect(chevron).toContain('flex: 0 0 auto;');
   });
 
-  it('provides a compact health-area index that targets report section headers', () => {
-    expect(source).toContain('Explore all health areas');
-    expect(source).toContain('healthAreaSections');
-    expect(source).toContain('<details class="health-area-index summary-card card">');
-    expect(source).toContain('<summary class="health-area-index-heading">');
-    expect(source).toContain('<nav aria-labelledby="health-area-index-title">');
-    expect(source).not.toContain('<details class="health-area-index summary-card card" open');
-    expect(source).toContain("href={'#' + sectionAnchorId(section.name)}");
-    expect(source).toContain('onJumpToSection?.(section.name)');
-    expect(source).toContain('{section.markers.length} markers');
-    expect(source).toContain('Jump to a health area for complete findings, evidence, and technical details.');
-    expect(styleBlock).toContain('.health-area-index[open] > .health-area-index-heading::before');
-    expect(theme).toContain('.main-content .dashboard-v2 .health-area-index[open] > .health-area-index-heading::before');
-
-    const index = styleBlock.match(/\.health-area-index \{[\s\S]*?\.actionability-safety/)?.[0] ?? '';
-    expect(index).toContain('grid-template-columns: repeat(auto-fit');
-    expect(index).toContain('min-height: 44px;');
-    expect(index).toContain('overflow-wrap: anywhere;');
-    expect(index).not.toMatch(/(?:#[0-9a-f]{3,8}\b|rgba?\(|hsla?\()/i);
+  it('splits its content between views, and prints all of it', () => {
+    const view = readFileSync(new URL('./ReportView.svelte', import.meta.url), 'utf8');
+    const planView = readFileSync(new URL('./PlanView.svelte', import.meta.url), 'utf8');
+    for (const name of ['overview', 'conditions', 'guidance', 'all']) expect(source).toContain(`'${name}'`);
+    expect(view).toContain('isPrintingReport');
+    expect(planView).toContain('view="guidance"');
   });
 
   it('scopes collapsed dashboard preferences per profile and keeps review/labs open', () => {
@@ -213,10 +200,7 @@ describe('DashboardSummaryPanel semantic styling', () => {
 
   it('visually segregates marker association references from narrative copy', () => {
     expect(styleBlock).toContain('var(--report-marker-ref-text)');
-    expect(styleBlock).toContain('var(--report-marker-ref-bg)');
     expect(theme).toContain('--report-marker-ref-text: #e7c27d;');
-    expect(source).toContain('lab-spotlight');
-    expect(source).toContain('Suggested lab');
   });
 
   it('keeps personal-context controls out of the report surface', () => {
@@ -270,7 +254,6 @@ describe('DashboardSummaryPanel semantic styling', () => {
   });
 
   it('sends lab links to the lab list and keeps medication gene references below their titles', () => {
-    expect(source).toContain('href="#lab-followups-card"');
     expect(source).toContain('id="lab-followups-card"');
     expect(source).toContain('class="medication-pathway-genes"');
     expect(source).not.toContain('href="#clinical-guidance-group">Full lab list');
@@ -341,7 +324,9 @@ describe('DashboardSummaryPanel semantic styling', () => {
     expect(source).not.toContain('relative_signal_label');
     expect(source).not.toContain('data-signal={conditionTone(summary)}');
     expect(source).toContain('conditionDiagnosticCapabilityLabel');
-    expect(conditionGrid).toContain('grid-template-columns: repeat(3, minmax(0, 1fr));');
+    expect(conditionGrid).toContain('grid-template-columns: repeat(2, minmax(0, 1fr));');
+    // One line per condition until it is opened; the printed report opens them all.
+    expect(source).toContain('<details class="condition-evidence-item" open={view === \'all\'}>');
     expect(source).toContain('.condition-evidence-grid {\n      grid-template-columns: repeat(2, minmax(0, 1fr));');
     expect(source).toContain('.condition-evidence-grid {\n      grid-template-columns: 1fr;');
   });
@@ -374,16 +359,12 @@ describe('DashboardSummaryPanel semantic styling', () => {
 
   it('uses the shared desktop dashboard width token for secondary surfaces', () => {
     expect(theme).toContain('--report-dashboard-surface-width: 80rem;');
-    const healthAreaIndex = styleBlock.match(/\.health-area-index \{[\s\S]*?\n  \}/)?.[0] ?? '';
 
-    expect(healthAreaIndex).toContain('width: min(100%, var(--report-dashboard-surface-width));');
-    expect(healthAreaIndex).toContain('margin-inline: auto;');
-    expect(healthAreaIndex).toContain('box-sizing: border-box;');
   });
 
   it('keeps the native fallback composition bounded and visibly grouped', () => {
     expect(theme).toContain('.main-content .report-header');
-    expect(theme).toContain('.main-content .dashboard-v2 .condition-evidence-item');
+    expect(theme).toContain('.main-content .dashboard-v2 .condition-evidence-grid');
     expect(theme).toContain('.main-content .sections-container .marker-card');
     expect(theme).toContain('width: min(100%, var(--report-dashboard-surface-width));');
     expect(theme).toContain('@media screen and (max-width: 720px)');

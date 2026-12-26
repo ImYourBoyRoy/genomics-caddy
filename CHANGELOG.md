@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Added
+
+- **Guided setup.** With no profile yet, the main window walks through three steps, one open at a time: coordinate map, research databases, DNA file. Database progress shows inside its step, and you can add your DNA while downloads run or skip them for now.
+- **Databases page.** One line says what to do next and one button does it (download, update, try again or check). Below it, each database says what it adds, its size, its state and why it failed.
+
+### Changed
+
+- **Navigation is a rail** on the left edge (a bar along the bottom in narrow windows) in place of the tab strip. Databases, Help, Connections and Legal open without a DNA profile.
+- **The report is split into Overview, Conditions and All findings** instead of one long page. Overview shows the counts and the Review first list, with every row closed until you open it. Food, training, allergy and medicine guidance moved to Plan, under "By topic".
+- **Exports sit in one Export menu**, and each says whether the file includes your raw DNA letters.
+- The left bar shows a short database summary; the full list is on the Databases page.
+
 ### Fixed
 
 - Newer AncestryDNA files carry a second block of rows after a heading line ("Pre-verification SNPs") and a repeated column header. The heading was counted as a malformed row, which sent the import to the "Review DNA import" screen and made it look stuck at "Validate DNA export". A heading-only line is now recognised and ignored, so these files import straight away; a damaged row with digits or a partial genotype is still reported as malformed.

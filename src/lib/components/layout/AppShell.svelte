@@ -17,18 +17,20 @@
   Responsibilities:
   - Establish the outer grid container conforming to the .app-layout stylesheet rules.
   - Host the signed-update banner above the layout on desktop launches.
-  - Render a sidebar slot and a main content slot via Svelte 5 snippets.
-  Key Inputs: sidebar snippet, children snippet.
+  - Render navigation, sidebar and main content slots via Svelte 5 snippets.
+  Key Inputs: nav snippet, sidebar snippet, children snippet.
   Key Outputs: Structured layout markup.
   Operational Notes: Relies on theme.css for positioning and styling.
   */
 
   interface Props {
+    /** The navigation rail; it stays visible when the data sidebar is hidden. */
+    nav?: Snippet;
     sidebar: Snippet;
     children: Snippet;
   }
 
-  let { sidebar, children }: Props = $props();
+  let { nav, sidebar, children }: Props = $props();
 
   function focusSidebarContent() {
     void tick().then(() => {
@@ -88,6 +90,8 @@
   onMount(() => {
     const mediaQuery = window.matchMedia('(max-width: 900px)');
     const updateViewportMode = () => {
+      // Printing the live screen (pagePdfExport) briefly reports a paper-sized viewport; keep the layout as it is.
+      if (document.documentElement.dataset.screenPrint === 'true') return;
       isNarrowViewport = mediaQuery.matches;
       if (!isNarrowViewport) mobileSidebarOpen = false;
     };
@@ -105,6 +109,7 @@
 <div class="app-shell-stack">
   <AppUpdateHost />
   <div class="app-layout" class:focus-mode={focusMode} class:mobile-sidebar-open={mobileSidebarOpen}>
+  {#if nav}<div class="nav-region">{@render nav()}</div>{/if}
   <div class="sidebar-region">
     {#if !isNarrowViewport}
       <Tooltip

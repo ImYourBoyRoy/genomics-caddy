@@ -1,4 +1,9 @@
 <!-- ./src/lib/components/report/ReportView.svelte -->
+<script lang="ts" module>
+  /** The view a person left the report on, so "View proof" and tab changes do not lose their place. */
+  let lastView: { sampleId: number; view: 'overview' | 'conditions' | 'findings' } | null = null;
+</script>
+
 <script lang="ts">
   import type { GeneratedReport, NormalizedReport, GenomeSample, SeverityClass, ReportGenerationProgress } from '../../types/genomics';
   import { saveReportBundle, saveReportJson, exportDiscoveryFindings } from '../../api/tauri';
@@ -9,6 +14,7 @@
   import ClinicianPrintSheet from './ClinicianPrintSheet.svelte';
   import ReferenceIndex from './ReferenceIndex.svelte';
   import SectionCard from './SectionCard.svelte';
+  import ViewBar from '../common/ViewBar.svelte';
   import DashboardSummaryPanel from './DashboardSummaryPanel.svelte';
   import DiscoveredFindingsBanner from './DiscoveredFindingsBanner.svelte';
   import VectorPromotedSection from './VectorPromotedSection.svelte';
@@ -94,9 +100,36 @@
     onJumpHandled,
   }: Props = $props();
 
+  type ReportViewId = 'overview' | 'conditions' | 'findings';
+  /** One question per view, so no screen answers three at once. Printing shows them all. */
+  let reportView = $state<ReportViewId>('overview');
+  let loadedViewProfileId = $state<number | null>(null);
+  let isPrintingReport = $state(false);
+  const showFindings = $derived(reportView === 'findings' || isPrintingReport);
+
+  $effect(() => {
+    const id = selectedSample?.id ?? null;
+    if (id === loadedViewProfileId) return;
+    loadedViewProfileId = id;
+    // Coming back from another tab returns to the same view; a different profile starts at its overview.
+    reportView = id !== null && lastView?.sampleId === id ? lastView.view : 'overview';
+  });
+
+  function setReportView(view: ReportViewId, scrollToTop = true): void {
+    reportView = view;
+    lastView = { sampleId: selectedSample.id, view };
+    if (scrollToTop) document.querySelector('.main-content')?.scrollTo({ top: 0 });
+  }
+
+  /** A jump target may sit in another view or behind a filter; make sure its card can be on the page. */
+  function revealFindings(linkIds: readonly string[]): void {
+    setReportView('findings', false);
+    const shown = new Set(filteredSourceSections.flatMap((section) => section.markers.map((marker) => marker.link_id)));
+    if (!linkIds.some((id) => shown.has(id))) clearReportFilters();
+  }
+
   let showBenign = $state(false);
   let severityFilter = $state<ReportFocus>("all");
-  let quickFiltersEl = $state<HTMLElement | null>(null);
   let findingSearch = $state("");
   let sectionFilter = $state("all");
   let tierFilter = $state<string>("all");
@@ -165,14 +198,6 @@
     }
   }
 
-  function handleJumpToSection(sectionName: string) {
-    if (!generatedReport?.sections.some((section) => section.name === sectionName)) return;
-    setSectionCollapsed(sectionName, false);
-    void tick().then(() => {
-      document.getElementById(sectionAnchorId(sectionName))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  }
-
   function handleJumpToMarker(linkId: string) {
     if (!generatedReport) return;
     let foundSectionName = "";
@@ -186,6 +211,7 @@
       }
     }
     if (foundSectionName && foundRsid) {
+      revealFindings([linkId]);
       setSectionCollapsed(foundSectionName, false);
       highlightRsid = foundRsid;
       setTimeout(() => {
@@ -247,6 +273,7 @@
       return marker ? [{ sectionName: section.name, rsid: marker.rsid }] : [];
     }));
     const uniqueSections = Array.from(new Set(targets.map((target) => target.sectionName)));
+    revealFindings(linkIds);
     uniqueSections.forEach((sectionName) => setSectionCollapsed(sectionName, false));
     const first = targets[0];
     if (!first) return;
@@ -273,6 +300,7 @@
     const previousCollapsedSections = { ...collapsedSections };
     const previousClinicalProvenanceExpanded = clinicalProvenanceExpanded;
     isPreparingPrint = true;
+    isPrintingReport = true;
     const restore = () => {
       if (printRestore !== restore) return;
       window.removeEventListener('afterprint', restore);
@@ -280,6 +308,7 @@
       clinicalProvenanceExpanded = previousClinicalProvenanceExpanded;
       printRestore = null;
       isPreparingPrint = false;
+      isPrintingReport = false;
     };
 
     printRestore = restore;
@@ -385,10 +414,9 @@
     findingSearch = '';
     sectionFilter = 'all';
     severityFilter = focus;
+    setReportView('findings');
     await tick();
     for (const sec of filteredSections) setSectionCollapsed(sec.name, false);
-    await tick();
-    quickFiltersEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function clearReportFilters() {
@@ -469,6 +497,7 @@
   let audienceExportBusy = $state<ReportExportAudience | ''>('');
   let aiJsonBusy = $state(false);
   let audienceExportHint = $state('');
+  const exportStatus = $derived([audienceExportHint, discoveryExportHint].filter(Boolean).join(' '));
 
   /** Curated pack report (same shape as the legacy report v3/v4 fixtures). */
   async function exportCuratedJson() {
@@ -600,7 +629,73 @@
     <ReportLoadingState sampleName={selectedSample.name} progress={reportProgress} />
   {/key}
 {:else if generatedReport}
-  <!-- Start with profile/data quality, then the bounded action queue. -->
+  {#if clinicianPrintSummary}
+    <ClinicianPrintSheet summary={clinicianPrintSummary} />
+  {/if}
+
+  <ViewBar
+    label="Report views"
+    active={reportView}
+    onSelect={setReportView}
+    views={[
+      { id: 'overview', label: 'Overview' },
+      { id: 'conditions', label: 'Conditions' },
+      { id: 'findings', label: 'All findings', count: quickFilterCounts.all },
+    ]}
+  >
+    {#snippet tools()}
+        <div class="mode-group" role="group" aria-labelledby="reading-mode-label">
+        <span id="reading-mode-label" class="filter-label">Reading mode</span>
+        <div class="view-mode-buttons">
+        <button
+          type="button"
+          class="view-mode-btn"
+          class:view-mode-active={presentationMode === 'simple'}
+          aria-pressed={presentationMode === 'simple'}
+          onclick={() => setPresentationMode('simple')}
+        >
+          Simple
+        </button>
+        <button
+          type="button"
+          class="view-mode-btn"
+          class:view-mode-active={presentationMode === 'clinical'}
+          aria-pressed={presentationMode === 'clinical'}
+          onclick={() => setPresentationMode('clinical')}
+        >
+          Clinical
+        </button>
+        <button
+          type="button"
+          class="view-mode-btn"
+          class:view-mode-active={presentationMode === 'compare'}
+          aria-pressed={presentationMode === 'compare'}
+          onclick={() => setPresentationMode('compare')}
+        >
+          Compare
+        </button>
+        </div>
+      </div>
+      <ReportExportActions
+        {audienceExportBusy}
+        {aiJsonBusy}
+        {discoveryExportBusy}
+        {isPreparingPrint}
+        onExportAiJson={exportAiReviewJson}
+        onExportAudience={exportAudienceReport}
+        onExportCuratedJson={exportCuratedJson}
+        onExportFullCatalogJson={exportFullCatalogJson}
+        onPrintReport={printReport}
+        onPrintClinician={printClinicianSummary}
+      />
+    {/snippet}
+  </ViewBar>
+
+  {#if exportStatus}
+    <p class="report-export-status no-print" role="status">{exportStatus}</p>
+  {/if}
+
+  {#if reportView === 'overview' || isPrintingReport}
   <ReportHeader
     {generatedReport}
     {foundMarkersCount}
@@ -609,38 +704,66 @@
     activeFocus={severityFilter}
     onSelectFocus={focusFindings}
   />
-
-  {#if clinicianPrintSummary}
-    <ClinicianPrintSheet summary={clinicianPrintSummary} />
   {/if}
 
-  <ReportExportActions
-    {audienceExportBusy}
-    {aiJsonBusy}
-    {discoveryExportBusy}
-    {isPreparingPrint}
-    {audienceExportHint}
-    {discoveryExportHint}
-    onExportAiJson={exportAiReviewJson}
-    onExportAudience={exportAudienceReport}
-    onExportCuratedJson={exportCuratedJson}
-    onExportFullCatalogJson={exportFullCatalogJson}
-    onPrintReport={printReport}
-    onPrintClinician={printClinicianSummary}
-  />
-
-  {#if generatedReport}
+  {#if reportView !== 'findings' || isPrintingReport}
     <DashboardSummaryPanel
       report={generatedReport}
       sampleId={selectedSample.id}
       presentationMode={presentationMode}
+      view={isPrintingReport ? 'all' : reportView === 'conditions' ? 'conditions' : 'overview'}
       onJumpToMarker={handleJumpToMarker}
       onJumpToMarkers={handleJumpToMarkers}
-      onJumpToSection={handleJumpToSection}
       {onOpenPlan}
-      />
+    />
   {/if}
 
+  {#if reportView === 'overview' && !isPrintingReport}
+    <nav class="report-next no-print" aria-label="Where to go next">
+      {#if onOpenPlan}
+        <button type="button" onclick={() => onOpenPlan?.()}>
+          <strong>See what you can do</strong>
+          <span>Tests, food, training and medicines to talk about, in your Plan.</span>
+        </button>
+      {/if}
+      <button type="button" onclick={() => setReportView('conditions')}>
+        <strong>Look at conditions</strong>
+        <span>Health conditions that public research links to your DNA.</span>
+      </button>
+      <button type="button" onclick={() => setReportView('findings')}>
+        <strong>Browse every finding</strong>
+        <span>Search and filter {quickFilterCounts.all.toLocaleString()} results by gene or health area.</span>
+      </button>
+    </nav>
+  {/if}
+
+  {#if reportView === 'overview' || isPrintingReport}
+  {#if generatedReport.catalog_warnings?.length}
+    <details class="catalog-warnings-banner" aria-label="Reference catalog status">
+      <summary>
+        <span>Reference data needs attention</span>
+        <span class="catalog-warnings-count">
+          {generatedReport.catalog_warnings.length} {generatedReport.catalog_warnings.length === 1 ? 'detail' : 'details'}
+        </span>
+      </summary>
+      <ul>
+        {#each generatedReport.catalog_warnings as warning}
+          <li>{warning}</li>
+        {/each}
+      </ul>
+    </details>
+  {/if}
+
+  {#if generatedReport.import_provenance && generatedReport.import_provenance.liftover_unmapped_rows > 0}
+    <p class="report-coverage-note">
+      {generatedReport.import_provenance.liftover_unmapped_rows.toLocaleString()} of
+      {generatedReport.import_provenance.diagnostics.accepted_rows.toLocaleString()} imported records have no GRCh38 position
+      and are skipped by build-specific database lookups.
+    </p>
+  {/if}
+  {/if}
+
+  {#if showFindings}
   {#if presentationMode !== 'simple'}
     <header class="report-hero no-print">
       <div>
@@ -674,30 +797,6 @@
     </details>
   {/if}
 
-  {#if generatedReport.catalog_warnings?.length}
-    <details class="catalog-warnings-banner" aria-label="Reference catalog status">
-      <summary>
-        <span>Reference data needs attention</span>
-        <span class="catalog-warnings-count">
-          {generatedReport.catalog_warnings.length} {generatedReport.catalog_warnings.length === 1 ? 'detail' : 'details'}
-        </span>
-      </summary>
-      <ul>
-        {#each generatedReport.catalog_warnings as warning}
-          <li>{warning}</li>
-        {/each}
-      </ul>
-    </details>
-  {/if}
-
-  {#if generatedReport.import_provenance && generatedReport.import_provenance.liftover_unmapped_rows > 0}
-    <p class="report-coverage-note">
-      {generatedReport.import_provenance.liftover_unmapped_rows.toLocaleString()} of
-      {generatedReport.import_provenance.diagnostics.accepted_rows.toLocaleString()} imported records have no GRCh38 position
-      and are skipped by build-specific database lookups.
-    </p>
-  {/if}
-
   <details class="report-chrome-details report-legend-details">
     <summary>How to read this report</summary>
     <div class="report-legend card">
@@ -719,47 +818,7 @@
 
   <!-- Keep advanced filtering out of the Simple-first reading path while keeping it one click away. -->
   <div class="report-controls no-print">
-    <div class="mode-group" role="group" aria-labelledby="reading-mode-label">
-      <span id="reading-mode-label" class="filter-label">Reading mode</span>
-      <div class="view-mode-buttons">
-      <button
-        type="button"
-        class="view-mode-btn"
-        class:view-mode-active={presentationMode === 'simple'}
-        aria-pressed={presentationMode === 'simple'}
-        onclick={() => setPresentationMode('simple')}
-      >
-        🌱 Simple
-      </button>
-      <button
-        type="button"
-        class="view-mode-btn"
-        class:view-mode-active={presentationMode === 'clinical'}
-        aria-pressed={presentationMode === 'clinical'}
-        onclick={() => setPresentationMode('clinical')}
-      >
-        🏥 Clinical
-      </button>
-      <button
-        type="button"
-        class="view-mode-btn"
-        class:view-mode-active={presentationMode === 'compare'}
-        aria-pressed={presentationMode === 'compare'}
-        onclick={() => setPresentationMode('compare')}
-      >
-        👥 Compare
-      </button>
-      <button
-        type="button"
-        class="view-mode-btn guide-mode-btn"
-        onclick={() => onOpenHelp?.()}
-      >
-        Help &amp; app info
-      </button>
-      </div>
-    </div>
-
-    <div class="quick-finding-filters" aria-label="Find and filter report entries" bind:this={quickFiltersEl}>
+    <div class="quick-finding-filters" aria-label="Find and filter report entries">
       <label class="quick-search-label">
         <span>Find a gene, marker, or condition</span>
         <input type="search" bind:value={findingSearch} placeholder="Search this report" aria-label="Search report genes, markers, conditions, and health areas" />
@@ -867,6 +926,7 @@
   <!-- Secondary research surfaces stay below the core report and remain optional. -->
   <VectorPromotedSection {selectedSample} {presentationMode} {highlightRsid} {onExploreResearch} onNavigate={onNavigateToVariant} />
   <DiscoveredFindingsBanner {selectedSample} {presentationMode} {onExploreResearch} onNavigate={onNavigateToVariant} />
+  {/if}
 
 {:else}
   <div class="report-idle-empty" role="status">
@@ -879,6 +939,48 @@
 {/if}
 
 <style>
+  .report-export-status {
+    width: min(100%, var(--report-dashboard-surface-width));
+    margin: 0.6rem auto 0;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+  }
+
+  .report-next {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0.75rem;
+    width: min(100%, var(--report-dashboard-surface-width));
+    margin: 0 auto 1rem;
+  }
+
+  .report-next button {
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    background: var(--surface-card);
+    color: var(--text-primary);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .report-next button:hover { border-color: var(--accent); }
+
+  .report-next button:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .report-next span {
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
   .quick-finding-filters {
     display: grid;
     grid-template-columns: minmax(14rem, 0.85fr) minmax(0, 1.5fr);

@@ -23,16 +23,29 @@
     type PlanActionItem,
   } from '../../utils/planActions';
   import { plainPolarityMark } from '../../utils/plainReviewCopy';
+  import { DEFAULT_PRESENTATION_MODE, readPresentationMode, type PresentationMode } from '../../utils/presentationPreferences';
+  import ViewBar from '../common/ViewBar.svelte';
+  import DashboardSummaryPanel from './DashboardSummaryPanel.svelte';
 
   interface Props {
     generatedReport: GeneratedReport | null;
     isGeneratingReport?: boolean;
+    /** Profile id, for the saved open/closed state and reading mode of the topic guides. */
+    sampleId?: number;
     /** Reveal the proof (DNA finding) behind an action, by report link id. */
     onViewProof?: (linkId: string) => void;
     onOpenReport?: () => void;
   }
 
-  let { generatedReport, isGeneratingReport = false, onViewProof, onOpenReport }: Props = $props();
+  let { generatedReport, isGeneratingReport = false, sampleId, onViewProof, onOpenReport }: Props = $props();
+
+  type PlanViewId = 'steps' | 'topics';
+  /** Next steps is the checklist; By topic explains the food, training, allergy and medicine guidance behind it. */
+  let planView = $state<PlanViewId>('steps');
+  const guidanceMode = $derived.by<PresentationMode>(() => {
+    if (sampleId === undefined || typeof localStorage === 'undefined') return DEFAULT_PRESENTATION_MODE;
+    return readPresentationMode(localStorage, `genomics_presentation_mode_${sampleId}`);
+  });
 
   const DOMAIN_BLURBS: Record<ActionDomain, string> = {
     tests: 'Labs and checks worth asking about.',
@@ -100,7 +113,6 @@
 <div class="plan-view">
   <header class="plan-header">
     <div>
-      <span class="review-first-kicker">Your plan</span>
       <h2>What your DNA points you to</h2>
       <p>Every suggested next step from your report, grouped by what you would do with it.</p>
     </div>
@@ -117,6 +129,25 @@
       <span>Import a DNA file and open the report; matching tests, foods, and options appear here.</span>
     </div>
   {:else}
+    <ViewBar
+      label="Plan views"
+      active={planView}
+      onSelect={(id) => (planView = id)}
+      views={[
+        { id: 'steps', label: 'Next steps', count: items.length },
+        { id: 'topics', label: 'By topic' },
+      ]}
+    />
+    {#if planView === 'topics'}
+      <DashboardSummaryPanel
+        report={generatedReport}
+        sampleId={sampleId ?? 0}
+        presentationMode={guidanceMode}
+        view="guidance"
+        onJumpToMarker={onViewProof}
+        onJumpToMarkers={(linkIds) => linkIds[0] && onViewProof?.(linkIds[0])}
+      />
+    {:else}
     <div class="plan-filters" role="group" aria-label="Filter plan by area">
       <button type="button" class="plan-filter" aria-pressed={activeDomain === 'all'} onclick={() => (activeDomain = 'all')}>
         All <span class="plan-filter-count">{items.length}</span>
@@ -181,5 +212,6 @@
         </section>
       {/each}
     </div>
+    {/if}
   {/if}
 </div>

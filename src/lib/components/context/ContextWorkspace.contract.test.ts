@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 const contextSource = readFileSync(new URL('./ContextPanel.svelte', import.meta.url), 'utf8');
 const contextStyles = readFileSync(new URL('../../styles/components/context-panel.css', import.meta.url), 'utf8');
 const diarySource = readFileSync(new URL('./DiaryPanel.svelte', import.meta.url), 'utf8');
+const navSource = readFileSync(new URL('../layout/navGroups.ts', import.meta.url), 'utf8');
 const pageSource = readFileSync(new URL('../../../routes/+page.svelte', import.meta.url), 'utf8');
 
 describe('profile context workspaces', () => {
@@ -33,8 +34,8 @@ describe('profile context workspaces', () => {
   });
 
   it('registers Context and Diary as primary tabs and renders both workspaces', () => {
-    expect(pageSource).toContain('{ id: "context", label: "Context" }');
-    expect(pageSource).toContain('{ id: "diary", label: "Diary" }');
+    expect(navSource).toContain("{ id: 'context', label: 'Context' }");
+    expect(navSource).toContain("{ id: 'diary', label: 'Diary' }");
     expect(pageSource).toContain('activeTab === "context"');
     expect(pageSource).toContain('activeTab === "diary"');
   });

@@ -14,14 +14,17 @@ import GeneScreenPanel from './GeneScreenPanel.svelte';
 import { getCompactGuidanceText, getCompactSupplementName, getCompactSupplementReason, getLaypersonTranslation, getSimpleFindingCopy } from '../../utils/layperson';
 import type { PresentationMode } from '../../utils/presentationPreferences';
 
+  type DashboardView = 'overview' | 'conditions' | 'guidance' | 'all';
+
   interface Props {
     report: GeneratedReport;
     sampleId: number;
     onJumpToMarker?: (linkId: string) => void;
     onJumpToMarkers?: (linkIds: string[]) => void;
-    onJumpToSection?: (sectionName: string) => void;
     onOpenPlan?: () => void;
     presentationMode?: PresentationMode;
+    /** Which part to show. The report's Overview and Conditions views and the Plan tab each show one; print shows all. */
+    view?: DashboardView;
   }
 
   let {
@@ -29,11 +32,14 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     sampleId,
     onJumpToMarker,
     onJumpToMarkers,
-    onJumpToSection,
     onOpenPlan,
     presentationMode = 'simple',
+    view = 'all',
   }: Props = $props();
 
+  const showOverview = $derived(view === 'overview' || view === 'all');
+  const showConditions = $derived(view === 'conditions' || view === 'all');
+  const showGuidance = $derived(view === 'guidance' || view === 'all');
   let plan = $derived<ActionablePlan>(deriveActionablePlan(report));
   const hairSourceRecords = sourceRegistry.sources as unknown as Record<string, { name: string; url: string }>;
   let otherConditionEvidence = $derived(plan.conditionEvidence);
@@ -240,11 +246,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
       .map(([category, categoryTests]) => ({ category, tests: categoryTests }));
   }
 
-  function sectionAnchorId(sectionName: string): string {
-    return `report-section-${sectionName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
-  }
-
-  let healthAreaSections = $derived((report.sections || []).filter((section) => section.markers.length > 0));
   let hasAllergyGuidance = $derived(
     plan.allergy.dnaContexts.length > 0
       || plan.allergy.medicationSafety.length > 0,
@@ -269,77 +270,15 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 </script>
 
 <div class="dashboard-v2">
+  {#if showOverview}
+  {#if report.genomewide_clinvar?.changes}
+    <FindingChangesPanel changes={report.genomewide_clinvar.changes} />
+  {/if}
   <ReviewFirstList {report} {plan} {onJumpToMarker} {onOpenPlan} />
+  {/if}
 
+  {#if showConditions}
   <ConvergencePanel {report} />
-
-  {#if plan.labTests.length > 0}
-    <section class="lab-spotlight summary-card card" aria-labelledby="lab-spotlight-title">
-      <div class="lab-spotlight-header">
-        <div>
-          <span class="section-kicker lab-kicker">Tests to discuss</span>
-          <h3 id="lab-spotlight-title">Suggested lab &amp; screening follow-ups</h3>
-          <p>DNA-linked tests to bring up with your clinician.</p>
-        </div>
-        <a class="lab-spotlight-jump" href="#lab-followups-card">Full lab list →</a>
-      </div>
-      <div class="lab-spotlight-chips">
-        {#each plan.labTests.slice(0, 8) as lt (labKey(lt))}
-          <span class="lab-spotlight-chip">
-            <span class="lab-spotlight-name">{lt.name}</span>
-            <span class="lab-chip-badge {getTierBadgeClass(lt.tier)}">{getTierChipLabel(lt.tier)}</span>
-          </span>
-        {/each}
-        {#if plan.labTests.length > 8}
-          <span class="lab-spotlight-more">+{plan.labTests.length - 8} more below</span>
-        {/if}
-      </div>
-    </section>
-  {/if}
-
-  {#if plan.hairHealth.hasDnaSignal}
-    <section class="hair-health-context summary-card card" aria-labelledby="hair-health-context-title">
-      <div class="hair-health-context-header">
-        <div>
-          <span class="section-kicker">Hair health</span>
-          <h3 id="hair-health-context-title">Research linked to matched DNA</h3>
-          <p>Only the hair-related markers that matched in this report are listed.</p>
-        </div>
-        <span class="hair-health-context-badge">{plan.hairHealth.matches.length} matched {plan.hairHealth.matches.length === 1 ? 'marker' : 'markers'}</span>
-      </div>
-
-      <p class="hair-health-context-scope">{plan.hairHealth.scopeNote}</p>
-
-      <div class="hair-health-context-grid">
-        {#each plan.hairHealth.matches as match (match.rsid)}
-          <article class="hair-health-context-item">
-            <div class="hair-health-context-item-heading">
-              <h4>{match.trait_label}</h4>
-              <span>{match.rsid} · {match.gene}</span>
-            </div>
-            <p class="hair-health-context-basis"><strong>Matched study allele:</strong> {match.effect_allele} · <strong>Reference build:</strong> {match.source_build}; forward-strand allele set verified</p>
-            <p>{match.association_summary}</p>
-            <p class="hair-health-context-meta"><strong>Evidence:</strong> {match.evidence_label}<br><strong>Study group:</strong> {match.study_population}</p>
-            {#if onJumpToMarkers || onJumpToMarker}
-              <button class="btn btn-xs btn-link" type="button" onclick={() => viewHairMarker(match.marker_link_id)}>
-                View matched DNA →
-              </button>
-            {/if}
-            <div class="hair-health-context-sources">
-              {#each hairSourcesForMarker(match.source_ids) as source (source.id)}
-                <a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>
-              {/each}
-            </div>
-          </article>
-        {/each}
-      </div>
-
-      <div class="hair-health-context-boundary">
-        <strong>{plan.hairHealth.careLabel}</strong>
-        <p>{plan.hairHealth.careNote}</p>
-      </div>
-    </section>
-  {/if}
 
   {#if otherConditionEvidence.length > 0}
     <section class="condition-evidence summary-card card" aria-labelledby="condition-evidence-title">
@@ -353,11 +292,13 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
       </div>
       <div class="condition-evidence-grid">
         {#each otherConditionEvidence as summary (summary.id)}
-          <article class="condition-evidence-item">
-            <div class="condition-evidence-item-top">
+          <!-- One line per condition; open it for the meaning and next step. Printing opens them all. -->
+          <details class="condition-evidence-item" open={view === 'all'}>
+            <summary class="condition-evidence-item-top">
               <h4>{summary.label}</h4>
               <span class="condition-evidence-type">{conditionTypeLabel(summary)}</span>
-            </div>
+            </summary>
+            <div class="condition-evidence-item-body">
             <div class="condition-evidence-counts">
               <strong>{conditionMatchLabel(summary)}</strong>
               {#if summary.genetic_combination}
@@ -437,16 +378,14 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
                 View matched DNA →
               </button>
             {/if}
-          </article>
+            </div>
+          </details>
         {/each}
       </div>
       <p class="condition-evidence-footer">Matched markers alone do not establish a condition or estimate personal risk. Multi-locus results require a complete, unambiguous match and remain population-level context; an absent result does not rule out a condition.</p>
     </section>
   {/if}
 
-  {#if report.genomewide_clinvar?.changes}
-    <FindingChangesPanel changes={report.genomewide_clinvar.changes} />
-  {/if}
   {#if report.genomewide_clinvar?.gene_screen}
     <GeneScreenPanel screen={report.genomewide_clinvar.gene_screen} />
   {/if}
@@ -513,6 +452,53 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     </details>
   {/if}
 
+  <!-- Hair research is the most specific and least urgent topic, so it comes last. -->
+  {#if plan.hairHealth.hasDnaSignal}
+    <section class="hair-health-context summary-card card" aria-labelledby="hair-health-context-title">
+      <div class="hair-health-context-header">
+        <div>
+          <span class="section-kicker">Hair health</span>
+          <h3 id="hair-health-context-title">Research linked to matched DNA</h3>
+          <p>Only the hair-related markers that matched in this report are listed.</p>
+        </div>
+        <span class="hair-health-context-badge">{plan.hairHealth.matches.length} matched {plan.hairHealth.matches.length === 1 ? 'marker' : 'markers'}</span>
+      </div>
+
+      <p class="hair-health-context-scope">{plan.hairHealth.scopeNote}</p>
+
+      <div class="hair-health-context-grid">
+        {#each plan.hairHealth.matches as match (match.rsid)}
+          <article class="hair-health-context-item">
+            <div class="hair-health-context-item-heading">
+              <h4>{match.trait_label}</h4>
+              <span>{match.rsid} · {match.gene}</span>
+            </div>
+            <p class="hair-health-context-basis"><strong>Matched study allele:</strong> {match.effect_allele} · <strong>Reference build:</strong> {match.source_build}; forward-strand allele set verified</p>
+            <p>{match.association_summary}</p>
+            <p class="hair-health-context-meta"><strong>Evidence:</strong> {match.evidence_label}<br><strong>Study group:</strong> {match.study_population}</p>
+            {#if onJumpToMarkers || onJumpToMarker}
+              <button class="btn btn-xs btn-link" type="button" onclick={() => viewHairMarker(match.marker_link_id)}>
+                View matched DNA →
+              </button>
+            {/if}
+            <div class="hair-health-context-sources">
+              {#each hairSourcesForMarker(match.source_ids) as source (source.id)}
+                <a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>
+              {/each}
+            </div>
+          </article>
+        {/each}
+      </div>
+
+      <div class="hair-health-context-boundary">
+        <strong>{plan.hairHealth.careLabel}</strong>
+        <p>{plan.hairHealth.careNote}</p>
+      </div>
+    </section>
+  {/if}
+  {/if}
+
+  {#if showGuidance}
   {#if presentationMode !== 'simple' && plan.safetyNotes.length > 0}
     <details class="actionability-safety">
       <summary>🧭 How to use suggestions</summary>
@@ -1197,29 +1183,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     {/if}
   </div>
 
-  {#if healthAreaSections.length > 0}
-    <details class="health-area-index summary-card card">
-      <summary class="health-area-index-heading">
-        <span class="health-area-index-heading-copy">
-          <span class="section-kicker">Deep dive</span>
-          <span class="health-area-index-title" id="health-area-index-title">Explore all health areas</span>
-          <span class="health-area-index-hint">Jump to a health area for complete findings, evidence, and technical details.</span>
-        </span>
-        <span class="health-area-index-count">{healthAreaSections.length} areas</span>
-      </summary>
-      <nav aria-labelledby="health-area-index-title">
-        <ul class="health-area-index-list">
-          {#each healthAreaSections as section (section.name)}
-            <li>
-              <a href={'#' + sectionAnchorId(section.name)} onclick={() => onJumpToSection?.(section.name)}>
-                <span>{section.name}</span>
-                <span class="health-area-index-markers">{section.markers.length} markers</span>
-              </a>
-            </li>
-          {/each}
-        </ul>
-      </nav>
-    </details>
   {/if}
 </div>
 
@@ -1369,84 +1332,12 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     font-size: 0.8rem;
   }
 
-  .lab-spotlight {
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin: 0.85rem auto 0;
-    padding: 0.85rem 1rem;
-    border-color: color-mix(in srgb, var(--report-marker-ref-text) 35%, var(--border-color));
-    background: linear-gradient(180deg, var(--report-marker-ref-bg), var(--surface-raised));
-    box-sizing: border-box;
-  }
-
-  .lab-spotlight-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
   .lab-kicker {
     color: var(--report-marker-ref-text);
   }
 
-  .lab-spotlight-header h3 {
-    margin: 0.2rem 0 0;
-    color: var(--text-primary);
-    font-size: 1rem;
-  }
-
-  .lab-spotlight-header p {
-    margin: 0.3rem 0 0;
-    color: var(--text-secondary);
-    font-size: 0.72rem;
-    line-height: 1.4;
-  }
-
-  .lab-spotlight-jump {
-    flex: 0 0 auto;
-    color: var(--report-marker-ref-text);
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-decoration: none;
-  }
-
   #lab-followups-card {
     scroll-margin-top: 7.5rem;
-  }
-
-  .lab-spotlight-jump:hover {
-    text-decoration: underline;
-  }
-
-  .lab-spotlight-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-top: 0.75rem;
-  }
-
-  .lab-spotlight-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    max-width: 100%;
-    padding: 0.35rem 0.55rem;
-    border: 1px solid var(--border-color);
-    border-radius: 999px;
-    background: var(--surface-subtle);
-  }
-
-  .lab-spotlight-name {
-    color: var(--text-primary);
-    font-size: 0.72rem;
-    font-weight: 600;
-    line-height: 1.25;
-  }
-
-  .lab-spotlight-more {
-    align-self: center;
-    color: var(--text-secondary);
-    font-size: 0.7rem;
   }
 
   .condition-evidence {
@@ -1496,30 +1387,55 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
   .condition-evidence-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.65rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
     padding-top: 0.75rem;
   }
 
   .condition-evidence-item {
-    display: flex;
+    align-self: start;
     min-width: 0;
-    flex-direction: column;
-    gap: 0.4rem;
-    padding: 0.8rem 0.85rem 0.75rem;
     border: 1px solid var(--border-color);
-    border-left: 3px solid var(--status-info-border);
     border-radius: 0.65rem;
     background: var(--surface-subtle);
   }
 
   .condition-evidence-item-top {
     display: flex;
-    align-items: flex-start;
+    min-height: 2.75rem;
+    align-items: center;
     justify-content: space-between;
     gap: 0.65rem;
     min-width: 0;
-    flex-wrap: wrap;
+    padding: 0.5rem 0.85rem;
+    box-sizing: border-box;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .condition-evidence-item-top::-webkit-details-marker { display: none; }
+
+  .condition-evidence-item-top::after {
+    content: '▸';
+    flex: 0 0 auto;
+    color: var(--text-secondary);
+  }
+
+  .condition-evidence-item[open] > .condition-evidence-item-top::after { content: '▾'; }
+
+  .condition-evidence-item-top:hover h4 { color: var(--accent); }
+
+  .condition-evidence-item-top:focus-visible {
+    border-radius: 0.6rem;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+  }
+
+  .condition-evidence-item-body {
+    display: grid;
+    justify-items: start;
+    gap: 0.5rem;
+    padding: 0.1rem 0.85rem 0.85rem;
   }
 
   .condition-evidence-item h4 {
@@ -1898,127 +1814,6 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     padding: 0;
     border: 0;
     background: transparent;
-  }
-
-  .health-area-index {
-    padding: 1rem;
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin-inline: auto;
-    box-sizing: border-box;
-  }
-
-  .health-area-index-heading {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .health-area-index-heading::-webkit-details-marker {
-    display: none;
-  }
-
-  .health-area-index-heading-copy {
-    min-width: 0;
-  }
-
-  .health-area-index-title {
-    display: block;
-    color: var(--text-primary);
-    font-size: 1rem;
-    font-weight: 700;
-  }
-
-  .health-area-index-hint {
-    display: block;
-    max-width: 48rem;
-    margin-top: 0.3rem;
-    color: var(--text-secondary);
-    font-size: 0.76rem;
-    line-height: 1.45;
-  }
-
-  .health-area-index-heading:focus-visible {
-    border-radius: 0.2rem;
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 3px;
-  }
-
-  .health-area-index-heading::before {
-    content: '›';
-    flex: 0 0 auto;
-    color: var(--text-muted);
-    font-size: 1rem;
-    line-height: 1.2;
-    transition: transform 0.15s ease;
-  }
-
-  .health-area-index[open] > .health-area-index-heading::before {
-    transform: rotate(90deg);
-  }
-
-  .health-area-index[open] > .health-area-index-heading {
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--border-color);
-  }
-
-  .health-area-index-count {
-    flex: 0 0 auto;
-    color: var(--text-secondary);
-    font-size: 0.7rem;
-    font-weight: 700;
-  }
-
-  .health-area-index-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: 0.5rem;
-    margin: 0.75rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .health-area-index-list a {
-    display: flex;
-    min-width: 0;
-    min-height: 44px;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.65rem;
-    box-sizing: border-box;
-    padding: 0.55rem 0.65rem;
-    border: 1px solid var(--border-color);
-    border-radius: 0.5rem;
-    background: var(--surface-subtle);
-    color: var(--text-primary);
-    font-size: 0.75rem;
-    line-height: 1.35;
-    text-decoration: none;
-  }
-
-  .health-area-index-list a:hover,
-  .health-area-index-list a:focus-visible {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
-
-  .health-area-index-list a:focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
-  }
-
-  .health-area-index-list a > span:first-child {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .health-area-index-markers {
-    flex: 0 0 auto;
-    color: var(--text-secondary);
-    font-size: 0.65rem;
-    white-space: nowrap;
   }
 
   .actionability-safety {

@@ -15,8 +15,6 @@ describe('ReportHeader summary', () => {
 
   it('keeps Simple mode as a wide, non-sticky mini stats banner', () => {
     expect(source).toContain('<div class="simple-report-overview" aria-label="Report overview">');
-    expect(source).toContain('<span class="quality-kicker">Report overview</span>');
-    expect(source).toContain('highlighted');
     expect(source).toContain('class="report-stat-grid" role="group" aria-label="Report overview statistics');
     expect(source).toContain("onclick={() => onSelectFocus?.('context')}");
     expect(source).toContain('Review first');
@@ -65,7 +63,7 @@ describe('ReportHeader summary', () => {
 
   it('keeps long report header content inside its flex layout', () => {
     expect(source).toContain('.simple-report-overview {');
-    expect(source).toContain('grid-template-columns: minmax(14rem, 1fr) minmax(0, 2.4fr) minmax(9rem, 13rem);');
+    expect(source).toContain('grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);');
     expect(source).toContain('.report-desc {');
     expect(source).toContain('flex: 1 1 auto;');
     expect(source).toContain('min-width: 0;');

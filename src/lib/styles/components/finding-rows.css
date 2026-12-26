@@ -400,3 +400,9 @@ li[data-polarity="discuss"] > .polarity-mark { color: var(--status-warning-text)
   font-family: var(--font-mono), ui-monospace, monospace;
   letter-spacing: 0.02em;
 }
+
+.review-support {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+}

@@ -102,12 +102,16 @@ app after it starts.
 
 ## First launch
 
-1. Install the required GRCh37-to-GRCh38 coordinate map from the welcome
-   screen or **Settings → Data & updates → Liftover assembly**. The app checks
+With no DNA profile yet, the main window is a three-step setup guide. It opens one
+step at a time.
+
+1. Install the required GRCh37-to-GRCh38 coordinate map from the first step
+   or **Settings → Data & updates → Liftover assembly**. The app checks
    that the map can be parsed before it enables DNA import or analysis.
-2. Choose **Download all reference catalogs** on the welcome screen, or open
-   **Settings → Data & updates → Sync All Missing**. Downloads work before a DNA
-   profile is imported. Wait until ClinVar, dbSNP, GWAS, PharmGKB, and companions
+2. Press the download button in the second step, or open **Databases** in the
+   navigation at any time. That page says what to do next, what each database adds,
+   and why one failed. You can go on to the third step while downloads run, or skip
+   them for now. Downloads work before a DNA profile is imported. Wait until ClinVar, dbSNP, GWAS, PharmGKB, and companions
    show as downloaded **and indexed** before relying on those catalog-backed
    results. The two current ClinVar summary downloads total about 865 MB
    compressed; the local SQLite indexes need additional disk space. The
@@ -115,7 +119,7 @@ app after it starts.
    only when the saved file and remote byte range still match. A notice in the
    workspace shows when one or more reference catalogs still need installation.
 3. After the coordinate map is installed, choose your `.txt`, `.csv`, `.tsv`, or
-   ZIP export in the left sidebar. A clean local check starts the import
+   ZIP export in the third step (later, use **Add a DNA profile** in the left bar). A clean local check starts the import
    automatically; skipped rows, warnings, an unrecognized format/build, or an
    existing profile name pause for review and confirmation. The completed
    import screen advances automatically; if it remains visible, choose
@@ -123,7 +127,10 @@ app after it starts.
    marker or genome-scan counts, and exact match counts. It also shows elapsed
    time and an estimate for the active scan after enough progress has been
    measured.
-4. Read **Simple** mode first. Use **Clinical** or **Compare** for sources and
+4. The report opens on **Overview**: the counts and what to review first.
+   **Conditions** and **All findings** hold the rest, and **Plan** holds next steps
+   and food, training, allergy and medicine guidance.
+   Read **Simple** mode first. Use **Clinical** or **Compare** for sources and
    technical detail.
 5. Fill **Context** / **Diary** yourself if you want food, gut, cycle, menopause,
    postpartum, supplement, or medication prompts. DNA does not infer those.
@@ -144,7 +151,7 @@ display scaling. Long startup, import, welcome, and data-control content scroll
 within their own panes instead of being clipped; Library, appearance, and
 version controls stay in the sidebar footer.
 
-Use **Help** in the top navigation for plain-language guidance, the installed
+Use **More → Help** in the navigation for plain-language guidance, the installed
 app version, and a manual signed-update check. Confirm before installing; app
 updates and reference-catalog updates are separate. The updater does not upload
 DNA.

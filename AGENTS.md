@@ -96,11 +96,13 @@ SQLite sidecars, and curated marker-pack source data.
   genotype-derived variant index must be skipped until liftover validates, and
   the UI must clearly offer the missing catalog downloads.
 - Reference-data progress (download, update, index, delete) must stay visible outside
-  Settings. The left bar's "Reference databases" section and its sticky activity strip
-  (inside `.sidebar-scroll`, above the footer) and the report-page `CatalogStatusStrip`
-  derive their state from `src/lib/components/sidebar/referenceDatabases.ts` and
-  `referenceActivity.ts`; do not add a download path that shows progress only in a
-  dialog. A press on a download button while a sync runs must say so, never return silently.
+  Settings. The Databases page, the setup guide, the left bar's compact summary with its sticky
+  activity strip (inside `.sidebar-scroll`, above the footer) and the report-page
+  `CatalogStatusStrip` derive their state from `src/lib/components/sidebar/referenceDatabases.ts`
+  and `referenceActivity.ts`; `Sidebar.svelte` owns every download. The one suggested next step
+  comes from `databasesGuide()` (`src/lib/components/databases/databasesGuide.ts`); do not write a
+  second rule for it. Do not add a download path that shows progress only in a dialog or a
+  full-screen overlay. A press on a download button while a sync runs must say so, never return silently.
 - `src/lib/marker-packs/` is the curated source of marker packs and support
   resources. Never remove a marker pack for cleanup or synchronization work.
 - Keep every curated pack synchronized with its mirror under
@@ -662,6 +664,18 @@ GRCh37 and explicit GRCh38 imports are supported under the parser's
 1-based-inclusive contract. GRCh37 sources map forward when the local chain is
 available; GRCh38 sources retain their source coordinates and use validated
 inverse mapping for GRCh37 when available, leaving unmapped values explicit.
+
+Window layout: destinations live in `src/lib/components/layout/navGroups.ts` (rail on the left,
+bottom bar at 900px and below) and are the page's only tablist. A page with several views uses
+`ViewBar` (`nav` plus `aria-current`), never a second tablist. The report opens on Overview; new
+report content goes in the view it belongs to (Overview, Conditions, All findings, or Plan), not
+at the end of one long page. Anything that jumps to a finding must open All findings first
+(`revealFindings`), and Report PDF must still print every view (`isPrintingReport`).
+
+Ctrl/Cmd+Shift+P is a hidden design-review tool (`src/lib/utils/pagePdfExport.ts`): it prints the
+screen as it looks, as one tall page. Keep it free of any visible control. Its PDF can show
+genotypes, so treat one made from a real profile as private and use a synthetic profile for
+anything shared.
 
 For report/sidebar or other desktop UI changes, also run `pnpm run audit:tauri-ui`
 while the Tauri window is running. The audit discovers `http://127.0.0.1:<port>`

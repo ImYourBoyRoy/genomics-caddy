@@ -5,8 +5,8 @@ untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
 - Files: **1083**
-- Total size: **39.6 MB** (41,514,041 bytes)
-- Text lines (non-binary): **478,340**
+- Total size: **39.6 MB** (41,518,217 bytes)
+- Text lines (non-binary): **478,402**
 - Directories: **86**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 502.1 KB
+- [`(repository root)`](#repository-root) — 21 files, 502.4 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.9 KB
@@ -29,7 +29,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`docs/images`](#docs-images) — 7 files, 1.5 MB
 - [`docs/mcp`](#docs-mcp) — 1 files, 5.5 KB
 - [`docs/superpowers/specs`](#docs-superpowers-specs) — 14 files, 1.9 MB
-- [`docs/usage`](#docs-usage) — 1 files, 34.3 KB
+- [`docs/usage`](#docs-usage) — 1 files, 36.0 KB
 - [`reference_files`](#reference_files) — 3 files, 7.4 MB
 - [`research`](#research) — 2 files, 11.2 KB
 - [`research/evidence`](#research-evidence) — 5 files, 2.4 MB
@@ -120,7 +120,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `paths.md` | 9.7 KB | 168 | Internal research-agent pathway map. |
 | `plan.md` | 1.2 KB | 19 | Legacy enhancement checklist kept in the tree. |
 | `pnpm-workspace.yaml` | 832 B | 23 | pnpm workspace definition. |
-| `README.md` | 38.1 KB | 579 | GitHub-facing product page: badges, per-OS install, first launch, screenshot tour. |
+| `README.md` | 38.3 KB | 582 | GitHub-facing product page: badges, per-OS install, first launch, screenshot tour. |
 | `TASKS.md` | 86.7 KB | 1,058 | Tracked file `TASKS.md`. |
 | `tsconfig.json` | 754 B | 21 | TypeScript compiler options for the Svelte app. |
 | `vite.config.js` | 3.3 KB | 105 | Vite bundler config for the Tauri webview. |
@@ -241,7 +241,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `README.md` | 34.3 KB | 538 | How to import DNA, read reports, and share exports. |
+| `README.md` | 36.0 KB | 566 | How to import DNA, read reports, and share exports. |
 
 ## `reference_files`
 
@@ -613,7 +613,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `report_marker_fixtures.rs` | 12.3 KB | 288 | Rust backend `report_marker_fixtures`. |
 | `report_timing.rs` | 3.5 KB | 105 | Per-phase duration lines for report generation, written to the app log. |
 | `service_ops.rs` | 15.2 KB | 428 | Ollama / vector-DB service operations for Advanced → Connections. |
-| `shipped_pack_hashes.json` | 13.5 KB | 301 | JSON `shipped_pack_hashes.json`. |
+| `shipped_pack_hashes.json` | 15.6 KB | 332 | JSON `shipped_pack_hashes.json`. |
 | `source_capability.rs` | 14.2 KB | 300 | Rust backend `source_capability`. |
 | `stream_control.rs` | 2.0 KB | 69 | Cooperative cancellation and namespaced events for Ollama streaming. |
 | `vcf.rs` | 36.4 KB | 734 | Parse clinical exome / whole-genome VCF files (plain or gzip/bgzip) into the two shapes the app stores: `SequenceVariant` rows (every carried SNV and indel, used for the…. |

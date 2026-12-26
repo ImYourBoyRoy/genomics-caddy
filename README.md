@@ -132,8 +132,11 @@ app after it starts.
    ("Whose results do you want to open?"), with an optional "Remember my choice"
    box; **Settings → General → Open at start** changes it. One profile opens by
    itself, and start-up never builds a report for a profile you did not pick.
-4. Read **Simple** mode first. Use **Clinical** or **Compare** for sources and
-   technical detail.
+4. Read **Simple** mode first. Its first card, "The short version", ranks your top
+   results with a **Start here** pick; the **Jump to** bar then takes you to the
+   details, food and medicine notes, labs and every marker by area (see
+   [Usage](docs/usage/README.md#how-the-report-is-laid-out)). Use **Clinical** or
+   **Compare** for sources and technical detail.
 5. Fill **Context** / **Diary** yourself if you want food, gut, cycle, menopause,
    postpartum, supplement, or medication prompts. DNA does not infer those.
    Report cards use compact, authored context badges when a finding is

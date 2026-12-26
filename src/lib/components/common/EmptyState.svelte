@@ -3,6 +3,7 @@
   import type { Snippet } from 'svelte';
   import type { AppPaths } from '../../types/genomics';
   import type { ReferenceActivity } from '../sidebar/referenceActivity';
+  import { storageLine, type StorageSummary } from '../../utils/referenceProgressText';
   import ProgressTrack from '../sidebar/ProgressTrack.svelte';
   import { databasesGuide, type DatabasesView, type GuideActionId } from '../databases/databasesGuide';
   import { SETUP_STATE_LABEL, setupSteps, type SetupStepId } from './setupSteps';
@@ -21,6 +22,8 @@
     appPaths: AppPaths | null;
     databases: DatabasesView | null;
     activity: ReferenceActivity;
+    /** Free space and what the missing files need; null when it is not known. */
+    storageSummary?: StorageSummary | null;
     isChainDownloaded?: boolean;
     isDownloadingChain?: boolean;
     runtimeAvailable?: boolean;
@@ -37,6 +40,7 @@
     appPaths,
     databases,
     activity,
+    storageSummary = null,
     isChainDownloaded = false,
     isDownloadingChain = false,
     runtimeAvailable = true,
@@ -49,6 +53,7 @@
   }: Props = $props();
 
   const guide = $derived(databasesGuide(databases, activity));
+  const storage = $derived(storageLine(storageSummary));
   const states = $derived(setupSteps({
     mapReady: isChainDownloaded,
     databasesReady: guide.kind === 'ready' || guide.kind === 'update',
@@ -66,7 +71,7 @@
 
 <div class="setup-guide">
   <header class="setup-head">
-    <h1>Set up Genomics Caddy</h1>
+    <h1 class="ds-title">Set up Genomics Caddy</h1>
     <p>Three steps, one at a time. Your DNA stays on this computer.</p>
   </header>
 
@@ -101,10 +106,11 @@
             {:else}
               <p>
                 Public research files such as ClinVar and the GWAS Catalog. Your report finds more with them.
-                {#if databases}<strong>{databases.summary.headline}.</strong>{/if}
+                {#if databases}<strong>{databases.catalog.headline}.</strong>{/if}
               </p>
             {/if}
             <p>{guide.body}</p>
+            {#if storage && !activity.active}<p class:setup-lock={storage.warning}>{storage.text}</p>{/if}
             {#if guide.action && !guide.action.enabled && guide.action.disabledReason}
               <p class="setup-lock">{guide.action.disabledReason}</p>
             {/if}

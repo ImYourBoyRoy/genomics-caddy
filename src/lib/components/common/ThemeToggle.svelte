@@ -3,8 +3,8 @@
   import { onMount } from 'svelte';
   import '#lib/styles/components/theme-toggle.css';
 
-  type ThemeMode = 'system' | 'light' | 'dark';
-  const STORAGE_KEY = 'genomics_theme_mode';
+  import { storedTheme, THEME_STORAGE_KEY as STORAGE_KEY, type ThemeMode } from '../../utils/themePreference';
+
   const THEME_TRANSITION_MS = 2500;
   let mode = $state<ThemeMode>('system');
   let transitionTimer: ReturnType<typeof setTimeout> | undefined;
@@ -17,14 +17,7 @@
     { id: 'dark', label: 'Dark mode', shortLabel: 'Dark' },
   ];
 
-  function readStoredTheme(): ThemeMode {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      return stored === 'system' || stored === 'light' || stored === 'dark' ? stored : 'system';
-    } catch {
-      return 'system';
-    }
-  }
+  const readStoredTheme = (): ThemeMode => storedTheme(localStorage) ?? 'system';
 
   function persistTheme(nextMode: ThemeMode) {
     try {

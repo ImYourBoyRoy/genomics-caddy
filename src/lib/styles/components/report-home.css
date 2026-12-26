@@ -1,0 +1,478 @@
+/* ./src/lib/styles/components/report-home.css */
+/*
+Purpose: The first screen of the Report tab: the title row (ReportHeader), the hero card with "Start here" and the "At a
+glance" list (ReportHero), the three quick cards (ReportQuickCards), the folded paragraph (ReportNarrative) and the slim
+context line (ReportContextLine). The hero's two-column frame, the side column and the secondary button are in
+report-hero-layout.css; the evidence pill and its shared line are in report-evidence.css.
+Type, spacing, radius and elevation come from design-tokens.css (--ds-*); colours come from the theme variables, so dark
+and light both follow. Static sheet for WebKitGTK first paint; do not move these rules into a Svelte scoped <style> block.
+The accent colour marks the "Start here" callout and the first rank number only. Meaning is always text, never colour alone.
+Every flex or grid child sets min-width: 0 and long words wrap, so nothing widens the page between 900px and 1900px.
+No hex or rgb here (the print block uses the named colours black and white).
+*/
+
+/* ---------- Layout of the whole first screen ---------- */
+
+.report-home {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ds-s-5);
+  margin-bottom: var(--ds-s-3);
+}
+
+/* ---------- Title row ---------- */
+
+/* The page's own heading ("Your DNA summary") stays in the outline for screen readers, but it is not drawn: the profile header
+   above names whose results these are, and the hero card below opens with the real headline. Nothing is drawn twice. */
+.report-top {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+}
+
+.report-top-title {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ds-s-1);
+}
+
+.report-top-heading {
+  overflow-wrap: anywhere;
+}
+
+.report-top-title .report-top-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Hero card ---------- */
+
+.report-hero-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ds-s-4);
+  container-name: hero;
+  container-type: inline-size;
+  color: var(--text-primary);
+}
+
+.report-hero-headline {
+  max-width: 36ch;
+  overflow-wrap: anywhere;
+}
+
+.report-hero-lead {
+  overflow-wrap: anywhere;
+}
+
+.report-hero-more { margin: 0; }
+
+/* "Start here": the one accent-marked callout. */
+.report-start {
+  display: flex;
+  min-width: 0;
+  max-width: var(--ds-measure);
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: var(--ds-s-1);
+  padding: var(--ds-s-4) var(--ds-s-5);
+  border-left: 4px solid var(--accent-bright);
+  border-radius: var(--ds-r-sm);
+  background: var(--accent-soft);
+}
+
+.report-start-label {
+  margin: 0;
+  color: var(--accent-bright);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-bold);
+}
+
+.report-start-todo {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-lead);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-body);
+  overflow-wrap: anywhere;
+}
+
+.report-start-about {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- At a glance ---------- */
+
+.report-glance {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ds-s-2);
+  padding-top: var(--ds-s-5);
+  border-top: 1px solid var(--border-color);
+}
+
+.report-glance-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-heading);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+}
+
+.report-glance-list {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  list-style: none;
+}
+
+.report-glance-row {
+  min-width: 0;
+  border-top: 1px solid var(--border-color);
+}
+
+/* The part of a row that is always shown; the whole of it is the click area. */
+.report-glance-head {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--ds-s-4);
+  min-height: 4.5rem;
+  margin-inline: calc(-1 * var(--ds-s-3));
+  padding: var(--ds-s-3);
+  border-radius: var(--ds-r-sm);
+}
+
+/* The full card, opened in place under its own row and lined up with the row's text. */
+.report-glance-detail { padding: 0 0 var(--ds-s-4) calc(3rem + var(--ds-s-4)); }
+.report-glance-detail[hidden] { display: none; }
+
+.report-glance-note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+}
+
+.report-glance-row:first-child { border-top: 0; }
+
+/* The whole row opens the result: a tint on hover and while its button has focus; the button's own ::after (below) is the
+   click area, so there is still one tab stop and one name per row. */
+.report-glance-head:hover,
+.report-glance-head:focus-within { background: var(--surface-subtle); }
+
+.report-glance-head:hover .report-button,
+.report-glance-head:focus-within .report-button { border-color: var(--accent-bright); color: var(--accent-bright); }
+
+.report-glance-rank {
+  color: var(--text-primary);
+  font-size: var(--ds-fs-display);
+  font-weight: var(--ds-fw-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ds-lh-tight);
+  text-align: center;
+}
+
+/* The first rank is the "Start here" item, so it carries the accent too. */
+.report-glance-row:first-child .report-glance-rank { color: var(--accent-bright); }
+
+.report-glance-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ds-s-1);
+}
+
+.report-glance-name {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-card-title);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+  overflow-wrap: anywhere;
+}
+
+.report-glance-line {
+  max-width: var(--ds-measure);
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.report-glance-tags {
+  position: relative; /* above the row's click area, so an evidence pill is still its own button */
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-s-1) var(--ds-s-2);
+}
+
+/* One column for the Details buttons, so they line up down the list. */
+.report-glance-side {
+  display: flex;
+  min-width: 0;
+  justify-content: stretch;
+}
+
+.report-glance-side > .report-button { flex: 1 1 auto; }
+
+/* The click area of the whole row: the button's pseudo-element stretches to the row (the nearest positioned ancestor). */
+.report-glance-side > .report-button::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--ds-r-sm);
+  content: '';
+}
+
+.report-glance-more {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-s-2) var(--ds-s-4);
+  margin: 0;
+  padding-top: var(--ds-s-3);
+  border-top: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  overflow-wrap: anywhere;
+}
+
+/* A narrow headline block (a narrow window, or the sidebar open) puts the Details button under the text. */
+@container hero-main (max-width: 36rem) {
+  .report-glance-detail { padding-left: 0; }
+
+  .report-glance-head {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    row-gap: var(--ds-s-2);
+  }
+
+  .report-glance-rank {
+    font-size: var(--ds-fs-title);
+  }
+
+  .report-glance-side {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+
+  .report-glance-side > .report-button { flex: 0 0 auto; }
+}
+
+/* ---------- Quiet text link (Details, See all ...) ---------- */
+
+.report-link-button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: var(--ds-s-1) var(--ds-s-2);
+  border: 0;
+  border-radius: var(--ds-r-sm);
+  background: transparent;
+  color: var(--accent-bright);
+  font: inherit;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  text-align: left;
+  cursor: pointer;
+}
+
+.report-link-button:hover { background: var(--surface-subtle); text-decoration: underline; }
+
+.report-link-button:focus-visible,
+.report-context-link:focus-visible,
+.report-context-info:focus-visible,
+.report-narrative-summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- Read this as a paragraph ---------- */
+
+.report-readmore {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 var(--ds-s-5);
+}
+
+.report-narrative { min-width: 0; }
+.report-narrative[open] { flex: 1 1 100%; }
+
+.report-narrative-summary {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: var(--ds-s-2);
+  color: var(--accent-bright);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
+  cursor: pointer;
+  list-style: none;
+}
+
+.report-narrative-summary::-webkit-details-marker { display: none; }
+.report-narrative-summary::before { content: '▸'; font-size: var(--ds-fs-small); }
+.report-narrative[open] > .report-narrative-summary::before { content: '▾'; }
+.report-narrative-summary:hover { text-decoration: underline; }
+
+.report-narrative-body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ds-s-3);
+  padding: var(--ds-s-2) 0 var(--ds-s-2) var(--ds-s-4);
+  border-left: 2px solid var(--border-color);
+}
+
+.report-narrative-paragraph {
+  max-width: var(--ds-measure);
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-body);
+  line-height: var(--ds-lh-body);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Slim context line ---------- */
+
+.report-context {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-s-2) var(--ds-s-5);
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+}
+
+.report-context-coverage {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--ds-s-2);
+  margin: 0;
+}
+
+.report-context-info {
+  display: inline-grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--ds-fs-small);
+  line-height: 1;
+  cursor: help;
+}
+
+.report-context-counts {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  gap: var(--ds-s-2);
+  list-style: none;
+}
+
+/* Each count is a quiet pill button; the chosen one is outlined harder and set in semibold (and says so with aria-pressed). */
+.report-context-link {
+  min-height: 2rem;
+  padding: 0 var(--ds-s-3);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-pill);
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.report-context-link:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface-subtle); }
+.report-context-link.report-context-active {
+  border-color: var(--control-border);
+  background: var(--surface-subtle);
+  font-weight: var(--ds-fw-semibold);
+}
+.report-context-link:disabled { color: var(--text-secondary); cursor: default; }
+
+/* The page footer carries this line on screen; a printed first page needs its own. */
+.report-home-disclaimer { display: none; }
+
+/* ---------- Small windows and motion ---------- */
+
+@media (max-width: 900px) {
+  .report-top { align-items: flex-start; }
+  .report-hero-card { padding: var(--ds-s-5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .report-link-button,
+  .report-context-link { transition: none; animation: none; }
+}
+
+/* ---------- Paper ---------- */
+
+@media print {
+  .report-hero-card,
+  .report-quick-card {
+    border: 1px solid black !important;
+    background: white !important;
+    box-shadow: none !important;
+    color: black !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-hero-card *,
+  .report-quick-card * {
+    background: white !important;
+    color: black !important;
+  }
+
+  .report-home-disclaimer { display: block; }
+
+  .report-start { border-left: 4px solid black !important; }
+
+  .report-link-button,
+  .report-narrative-summary,
+  .report-context { display: none !important; }
+
+  .report-glance-detail[hidden] { display: block !important; }
+
+  .report-glance-row {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-top-color: black !important;
+  }
+}

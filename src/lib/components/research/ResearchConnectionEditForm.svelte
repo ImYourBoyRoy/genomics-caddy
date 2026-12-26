@@ -50,7 +50,7 @@
 </script>
 
 <div class="settings-form">
-  <div class="settings-group-title">📦 Qdrant Settings</div>
+  <div class="settings-group-title">Qdrant Settings</div>
   <div class="form-grid">
     <div class="form-group-custom">
       <label for="qdrant-url" class="label-with-status">
@@ -97,7 +97,7 @@
 
   <hr class="section-divider" />
 
-  <div class="settings-group-title">🧠 Ollama Settings</div>
+  <div class="settings-group-title">Ollama Settings</div>
   <div class="form-grid">
     <div class="form-group-custom">
       <label for="ollama-url" class="label-with-status">
@@ -143,7 +143,7 @@
             onclick={onRefreshModels}
             disabled={isScanningModels}
           >
-            {isScanningModels ? "⏳" : "🔄"}
+            {isScanningModels ? "Scanning..." : "Refresh"}
           </button>
         </Tooltip>
       </div>

@@ -1,0 +1,84 @@
+/* ./src/lib/styles/components/report-quick-cards.css */
+/*
+Purpose: The three quick cards under the nutrient card (ReportQuickCards): "Foods that supply these", "Go easy on" and
+"Before you take a medicine". The cards are top-aligned (no stretched empty space), the chips are quiet, the link follows the
+content, and in a two-column section the short medicine card becomes a full-width band so no slot is left empty.
+Split from report-home.css to keep that sheet under 500 lines; print rules for these cards stay in report-home.css.
+Type, spacing and radius come from design-tokens.css (--ds-*); colours come from the theme variables. Static sheet for WebKitGTK
+first paint; do not move these rules into a Svelte scoped <style> block. No hex or rgb. Every flex or grid child sets min-width: 0.
+*/
+
+/* ---------- Three quick cards ---------- */
+
+/* The section is a container so the cards can choose their layout by the room they have, not by the window. */
+.report-quick {
+  min-width: 0;
+  container-name: quick;
+  container-type: inline-size;
+}
+
+.report-quick-grid {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--ds-s-4);
+  align-items: stretch;
+  list-style: none;
+}
+
+/* Two columns (a card width of 33rem to just under 50rem): the third card would sit alone with an empty slot beside it, so the
+   short "Before you take a medicine" card becomes a full-width band under the other two. */
+@container quick (min-width: 33rem) and (max-width: 49.99rem) {
+  .report-quick-card[data-card='medicine'] { grid-column: 1 / -1; }
+}
+
+.report-quick-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-s-3);
+  overflow-wrap: anywhere;
+}
+
+.report-quick-chips {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  gap: var(--ds-s-2);
+  list-style: none;
+}
+
+.report-quick-chip {
+  min-width: 0;
+  max-width: 100%;
+  padding: 2px var(--ds-s-3);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-pill);
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.report-quick-count {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--ds-fs-lead);
+  font-weight: var(--ds-fw-semibold);
+}
+
+.report-quick-line {
+  max-width: var(--ds-measure);
+}
+
+.report-quick-card > .report-link-button {
+  margin-top: var(--ds-s-1);
+  padding-left: 0;
+}

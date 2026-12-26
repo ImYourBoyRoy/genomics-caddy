@@ -1,9 +1,4 @@
 <!-- ./src/lib/components/report/ReportView.svelte -->
-<script lang="ts" module>
-  /** The view a person left the report on, so "View proof" and tab changes do not lose their place. */
-  let lastView: { sampleId: number; view: 'overview' | 'conditions' | 'findings' } | null = null;
-</script>
-
 <script lang="ts">
   import type { GeneratedReport, NormalizedReport, GenomeSample, SeverityClass, ReportGenerationProgress } from '../../types/genomics';
   import { saveReportBundle, saveReportJson, exportDiscoveryFindings } from '../../api/tauri';
@@ -11,11 +6,13 @@
   import ReportHeader from './ReportHeader.svelte';
   import ReportLoadingState from './ReportLoadingState.svelte';
   import ReportExportActions from './ReportExportActions.svelte';
+  import ReportContextLine from './ReportContextLine.svelte';
   import ClinicianPrintSheet from './ClinicianPrintSheet.svelte';
   import ReferenceIndex from './ReferenceIndex.svelte';
   import SectionCard from './SectionCard.svelte';
-  import ViewBar from '../common/ViewBar.svelte';
   import DashboardSummaryPanel from './DashboardSummaryPanel.svelte';
+  import { summaryForReport } from '../../utils/reportSummaryCache';
+  import { ancestryGroupFor } from '../../utils/ancestryGroup';
   import DiscoveredFindingsBanner from './DiscoveredFindingsBanner.svelte';
   import VectorPromotedSection from './VectorPromotedSection.svelte';
   import type { VariantNavTarget } from '../../constants/traitCategories';
@@ -44,6 +41,18 @@
   } from '../../utils/reportOverview';
   import { getRuntimeAppVersion } from '../../utils/appVersion';
   import { formatGeneticSexLabel, formatProfileSexLabel } from '../../utils/uiLabels';
+  import {
+    allChaptersOpen,
+    chapterDomId,
+    defaultChapterOpen,
+    readChapterOpen,
+    withChapterOpen,
+    writeChapterOpen,
+    type ReportChapterId,
+    type ReportChapterOpenState,
+  } from '../../utils/reportChapters';
+  import { DEFAULT_REPORT_VIEW, viewForChapter, type ReportViewId } from '../../utils/reportViews';
+  import { endPrintBuild, requestPrintBuild } from '../../utils/reportPrintBuild.svelte';
 
   /*
   Module Docstring:
@@ -51,6 +60,8 @@
   Responsibilities:
   - Display disclaimer banner, export actions, and a color legend.
   - Mount ReportHeader and loop through SectionCard instances.
+  - Own the open/closed state of the report chapters (utils/reportChapters.ts), persist it per profile, and open the
+    right chapter before any jump, "View DNA basis" or print.
   - Show loader state when reports are generating.
   Key Inputs: generatedReport, isGeneratingReport, selectedSample, foundMarkersCount, totalMarkersChecked.
   Key Outputs: Full HTML report template.
@@ -63,6 +74,8 @@
     isGeneratingReport: boolean;
     reportProgress: ReportGenerationProgress | null;
     selectedSample: GenomeSample;
+    /** The name to draw for the profile ("Sam" for "Sam_AncestryDNA"). The stored name is used for files and when absent. */
+    displayName?: string;
     foundMarkersCount: number;
     totalMarkersChecked: number;
     reportError?: string;
@@ -85,6 +98,7 @@
     isGeneratingReport,
     reportProgress,
     selectedSample,
+    displayName = '',
     foundMarkersCount,
     totalMarkersChecked,
     reportError,
@@ -100,36 +114,9 @@
     onJumpHandled,
   }: Props = $props();
 
-  type ReportViewId = 'overview' | 'conditions' | 'findings';
-  /** One question per view, so no screen answers three at once. Printing shows them all. */
-  let reportView = $state<ReportViewId>('overview');
-  let loadedViewProfileId = $state<number | null>(null);
-  let isPrintingReport = $state(false);
-  const showFindings = $derived(reportView === 'findings' || isPrintingReport);
-
-  $effect(() => {
-    const id = selectedSample?.id ?? null;
-    if (id === loadedViewProfileId) return;
-    loadedViewProfileId = id;
-    // Coming back from another tab returns to the same view; a different profile starts at its overview.
-    reportView = id !== null && lastView?.sampleId === id ? lastView.view : 'overview';
-  });
-
-  function setReportView(view: ReportViewId, scrollToTop = true): void {
-    reportView = view;
-    lastView = { sampleId: selectedSample.id, view };
-    if (scrollToTop) document.querySelector('.main-content')?.scrollTo({ top: 0 });
-  }
-
-  /** A jump target may sit in another view or behind a filter; make sure its card can be on the page. */
-  function revealFindings(linkIds: readonly string[]): void {
-    setReportView('findings', false);
-    const shown = new Set(filteredSourceSections.flatMap((section) => section.markers.map((marker) => marker.link_id)));
-    if (!linkIds.some((id) => shown.has(id))) clearReportFilters();
-  }
-
   let showBenign = $state(false);
   let severityFilter = $state<ReportFocus>("all");
+  let quickFiltersEl = $state<HTMLElement | null>(null);
   let findingSearch = $state("");
   let sectionFilter = $state("all");
   let tierFilter = $state<string>("all");
@@ -139,6 +126,11 @@
   let loadedPresentationModeKey = $state("");
   let collapsedSections = $state<Record<string, boolean>>({});
   let loadedCollapseProfileId = $state<number | null>(null);
+  // Report chapters: Your summary and Review first start open. Read per profile, like the section collapse state.
+  let chapterOpen = $state<ReportChapterOpenState>(defaultChapterOpen());
+  let loadedChapterProfileId = $state<number | null>(null);
+  // Which of the four views is on screen. Not saved: a report always opens on its short first screen.
+  let reportView = $state<ReportViewId>(DEFAULT_REPORT_VIEW);
   let isPreparingPrint = $state(false);
   let clinicianPrintSummary = $state<ClinicianSummary | null>(null);
   let printRestore: (() => void) | null = null;
@@ -198,6 +190,61 @@
     }
   }
 
+  $effect(() => {
+    const profileId = selectedSample?.id;
+    if (!browser || !profileId || loadedChapterProfileId === profileId) return;
+    loadedChapterProfileId = profileId;
+    chapterOpen = readChapterOpen(localStorage, profileId);
+    reportView = DEFAULT_REPORT_VIEW;
+  });
+
+  function persistChapters(next: ReportChapterOpenState): void {
+    chapterOpen = next;
+    if (browser && selectedSample?.id) writeChapterOpen(localStorage, selectedSample.id, next);
+  }
+
+  function setChapterOpen(id: ReportChapterId, open: boolean): void {
+    persistChapters(withChapterOpen(chapterOpen, id, open));
+  }
+
+  function showView(view: ReportViewId): void {
+    reportView = view;
+  }
+
+  /** A tab of the view bar was pressed: start that view at its top when the page was scrolled past the bar. */
+  async function selectView(view: ReportViewId): Promise<void> {
+    showView(view);
+    await tick();
+    const start = document.getElementById('report-views');
+    if (start && start.getBoundingClientRect().top < 0) start.scrollIntoView({ block: 'start' });
+  }
+
+  /** Show the view that holds a chapter and open the chapter, so a jump target inside it has layout. */
+  function openChapter(id: ReportChapterId): void {
+    showView(viewForChapter(id));
+    if (!chapterOpen[id]) setChapterOpen(id, true);
+  }
+
+  function scrollToElement(elementId: string, block: ScrollLogicalPosition = 'start'): void {
+    document.getElementById(elementId)?.scrollIntoView({ behavior: 'smooth', block });
+  }
+
+  /** Show and open a chapter, wait for it to lay out, then scroll to its heading. */
+  async function jumpToChapter(id: ReportChapterId): Promise<void> {
+    openChapter(id);
+    await tick();
+    scrollToElement(chapterDomId(id));
+  }
+
+  function handleJumpToSection(sectionName: string) {
+    if (!generatedReport?.sections.some((section) => section.name === sectionName)) return;
+    openChapter('markers');
+    setSectionCollapsed(sectionName, false);
+    void tick().then(() => {
+      document.getElementById(sectionAnchorId(sectionName))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
   function handleJumpToMarker(linkId: string) {
     if (!generatedReport) return;
     let foundSectionName = "";
@@ -211,7 +258,7 @@
       }
     }
     if (foundSectionName && foundRsid) {
-      revealFindings([linkId]);
+      openChapter('markers');
       setSectionCollapsed(foundSectionName, false);
       highlightRsid = foundRsid;
       setTimeout(() => {
@@ -273,7 +320,7 @@
       return marker ? [{ sectionName: section.name, rsid: marker.rsid }] : [];
     }));
     const uniqueSections = Array.from(new Set(targets.map((target) => target.sectionName)));
-    revealFindings(linkIds);
+    if (targets.length > 0) openChapter('markers');
     uniqueSections.forEach((sectionName) => setSectionCollapsed(sectionName, false));
     const first = targets[0];
     if (!first) return;
@@ -298,17 +345,18 @@
     if (!browser || !generatedReport || isPreparingPrint) return;
 
     const previousCollapsedSections = { ...collapsedSections };
+    const previousChapterOpen = { ...chapterOpen };
     const previousClinicalProvenanceExpanded = clinicalProvenanceExpanded;
     isPreparingPrint = true;
-    isPrintingReport = true;
     const restore = () => {
       if (printRestore !== restore) return;
       window.removeEventListener('afterprint', restore);
       collapsedSections = previousCollapsedSections;
+      chapterOpen = previousChapterOpen;
+      endPrintBuild();
       clinicalProvenanceExpanded = previousClinicalProvenanceExpanded;
       printRestore = null;
       isPreparingPrint = false;
-      isPrintingReport = false;
     };
 
     printRestore = restore;
@@ -317,6 +365,9 @@
       ...collapsedSections,
       ...Object.fromEntries(filteredSections.map((section) => [section.name, false])),
     };
+    // Print shows every chapter; the on-screen choice is restored afterwards (and never written to storage).
+    requestPrintBuild();
+    chapterOpen = allChaptersOpen();
     if (presentationMode === 'clinical') clinicalProvenanceExpanded = true;
 
     await tick();
@@ -414,9 +465,11 @@
     findingSearch = '';
     sectionFilter = 'all';
     severityFilter = focus;
-    setReportView('findings');
+    openChapter('markers');
     await tick();
     for (const sec of filteredSections) setSectionCollapsed(sec.name, false);
+    await tick();
+    quickFiltersEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function clearReportFilters() {
@@ -497,7 +550,6 @@
   let audienceExportBusy = $state<ReportExportAudience | ''>('');
   let aiJsonBusy = $state(false);
   let audienceExportHint = $state('');
-  const exportStatus = $derived([audienceExportHint, discoveryExportHint].filter(Boolean).join(' '));
 
   /** Curated pack report (same shape as the legacy report v3/v4 fixtures). */
   async function exportCuratedJson() {
@@ -570,6 +622,9 @@
       reproductiveContext: profileContext?.selectedReproductiveContext,
       personalSafetyContext: profileContext?.safety,
       profileContext: profileContext || EMPTY_PROFILE_CONTEXT,
+      // The same ranked summary the reader sees. Personal and AI exports lead with it; the clinician handoff ignores it.
+      // Cached per report (utils/reportSummaryCache.ts): the dashboard already built it, so this costs nothing.
+      summary: summaryForReport(generatedReport, undefined, ancestryGroupFor(profileContext?.ancestry)) ?? undefined,
     };
   }
 
@@ -614,10 +669,12 @@
   }
 </script>
 
+<!-- Ctrl+P or the browser menu: every view and chapter must be in the page before it is laid out for paper. -->
+<svelte:window onbeforeprint={requestPrintBuild} onafterprint={endPrintBuild} />
+
 {#if reportError}
   <div class="error-card card no-print">
     <div class="error-header">
-      <span class="error-icon">⚠️</span>
       <h4>Report Generation Failed</h4>
     </div>
     <p class="error-details">{reportError}</p>
@@ -626,153 +683,74 @@
 
 {#if isGeneratingReport}
   {#key selectedSample.id}
-    <ReportLoadingState sampleName={selectedSample.name} progress={reportProgress} />
+    <ReportLoadingState sampleName={displayName || selectedSample.name} progress={reportProgress} />
   {/key}
 {:else if generatedReport}
-  {#if clinicianPrintSummary}
-    <ClinicianPrintSheet summary={clinicianPrintSummary} />
-  {/if}
-
-  <ViewBar
-    label="Report views"
-    active={reportView}
-    onSelect={setReportView}
-    views={[
-      { id: 'overview', label: 'Overview' },
-      { id: 'conditions', label: 'Conditions' },
-      { id: 'findings', label: 'All findings', count: quickFilterCounts.all },
-    ]}
-  >
-    {#snippet tools()}
-        <div class="mode-group" role="group" aria-labelledby="reading-mode-label">
-        <span id="reading-mode-label" class="filter-label">Reading mode</span>
-        <div class="view-mode-buttons">
-        <button
-          type="button"
-          class="view-mode-btn"
-          class:view-mode-active={presentationMode === 'simple'}
-          aria-pressed={presentationMode === 'simple'}
-          onclick={() => setPresentationMode('simple')}
-        >
-          Simple
-        </button>
-        <button
-          type="button"
-          class="view-mode-btn"
-          class:view-mode-active={presentationMode === 'clinical'}
-          aria-pressed={presentationMode === 'clinical'}
-          onclick={() => setPresentationMode('clinical')}
-        >
-          Clinical
-        </button>
-        <button
-          type="button"
-          class="view-mode-btn"
-          class:view-mode-active={presentationMode === 'compare'}
-          aria-pressed={presentationMode === 'compare'}
-          onclick={() => setPresentationMode('compare')}
-        >
-          Compare
-        </button>
-        </div>
-      </div>
-      <ReportExportActions
-        {audienceExportBusy}
-        {aiJsonBusy}
-        {discoveryExportBusy}
-        {isPreparingPrint}
-        onExportAiJson={exportAiReviewJson}
-        onExportAudience={exportAudienceReport}
-        onExportCuratedJson={exportCuratedJson}
-        onExportFullCatalogJson={exportFullCatalogJson}
-        onPrintReport={printReport}
-        onPrintClinician={printClinicianSummary}
-      />
-    {/snippet}
-  </ViewBar>
-
-  {#if exportStatus}
-    <p class="report-export-status no-print" role="status">{exportStatus}</p>
-  {/if}
-
-  {#if reportView === 'overview' || isPrintingReport}
   <ReportHeader
     {generatedReport}
     {foundMarkersCount}
     {totalMarkersChecked}
     presentationMode={presentationMode}
-    activeFocus={severityFilter}
-    onSelectFocus={focusFindings}
   />
+
+  {#if clinicianPrintSummary}
+    <ClinicianPrintSheet summary={clinicianPrintSummary} />
   {/if}
 
-  {#if reportView !== 'findings' || isPrintingReport}
+  {#if generatedReport}
     <DashboardSummaryPanel
       report={generatedReport}
       sampleId={selectedSample.id}
       presentationMode={presentationMode}
-      view={isPrintingReport ? 'all' : reportView === 'conditions' ? 'conditions' : 'overview'}
       onJumpToMarker={handleJumpToMarker}
       onJumpToMarkers={handleJumpToMarkers}
+      onJumpToSection={handleJumpToSection}
       {onOpenPlan}
-    />
-  {/if}
+      chapterOpen={chapterOpen}
+      onChapterToggle={setChapterOpen}
+      onSelectChapter={jumpToChapter}
+      view={reportView}
+      onSelectView={selectView}
+      onShowView={showView}
+      markerCount={visibleMarkerCount}
+      ancestry={ancestryGroupFor(profileContext?.ancestry)}
+    >
+      <!-- The report actions: one primary "Save personal report" and a quiet "Share or export" menu, reachable from every view. -->
+      {#snippet actions()}
+        <ReportExportActions
+          {audienceExportBusy}
+          {aiJsonBusy}
+          {discoveryExportBusy}
+          {isPreparingPrint}
+          {audienceExportHint}
+          {discoveryExportHint}
+          onExportAiJson={exportAiReviewJson}
+          onExportAudience={exportAudienceReport}
+          onExportCuratedJson={exportCuratedJson}
+          onExportFullCatalogJson={exportFullCatalogJson}
+          onPrintReport={printReport}
+          onPrintClinician={printClinicianSummary}
+        />
+      {/snippet}
 
-  {#if reportView === 'overview' && !isPrintingReport}
-    <nav class="report-next no-print" aria-label="Where to go next">
-      {#if onOpenPlan}
-        <button type="button" onclick={() => onOpenPlan?.()}>
-          <strong>See what you can do</strong>
-          <span>Tests, food, training and medicines to talk about, in your Plan.</span>
-        </button>
-      {/if}
-      <button type="button" onclick={() => setReportView('conditions')}>
-        <strong>Look at conditions</strong>
-        <span>Health conditions that public research links to your DNA.</span>
-      </button>
-      <button type="button" onclick={() => setReportView('findings')}>
-        <strong>Browse every finding</strong>
-        <span>Search and filter {quickFilterCounts.all.toLocaleString()} results by gene or health area.</span>
-      </button>
-    </nav>
-  {/if}
+      <!-- The slim context line: how many markers were checked and the four finding counts as plain links. -->
+      {#snippet contextLine()}
+        <ReportContextLine
+          {generatedReport}
+          {foundMarkersCount}
+          {totalMarkersChecked}
+          activeFocus={severityFilter}
+          onSelectFocus={focusFindings}
+        />
+      {/snippet}
 
-  {#if reportView === 'overview' || isPrintingReport}
-  {#if generatedReport.catalog_warnings?.length}
-    <details class="catalog-warnings-banner" aria-label="Reference catalog status">
-      <summary>
-        <span>Reference data needs attention</span>
-        <span class="catalog-warnings-count">
-          {generatedReport.catalog_warnings.length} {generatedReport.catalog_warnings.length === 1 ? 'detail' : 'details'}
-        </span>
-      </summary>
-      <ul>
-        {#each generatedReport.catalog_warnings as warning}
-          <li>{warning}</li>
-        {/each}
-      </ul>
-    </details>
-  {/if}
+      <!-- "All markers by area": the reading controls, filters and every marker section card. -->
+      {#snippet markersChapter()}
 
-  {#if generatedReport.import_provenance && generatedReport.import_provenance.liftover_unmapped_rows > 0}
-    <p class="report-coverage-note">
-      {generatedReport.import_provenance.liftover_unmapped_rows.toLocaleString()} of
-      {generatedReport.import_provenance.diagnostics.accepted_rows.toLocaleString()} imported records have no GRCh38 position
-      and are skipped by build-specific database lookups.
-    </p>
-  {/if}
-  {/if}
-
-  {#if showFindings}
   {#if presentationMode !== 'simple'}
     <header class="report-hero no-print">
       <div>
         <span class="report-kicker">Curated packs · on-device</span>
-        <h3 class="report-hero-title">Trait report</h3>
-        <p class="report-hero-lead">
-          Curated genetic context for <strong>{selectedSample.name}</strong>.
-          Technical marker symbols and raw calls are available in the detailed view.
-        </p>
         {#if onOpenDiscovery}
           <p class="report-hero-cta">
             Looking beyond packs?
@@ -818,7 +796,47 @@
 
   <!-- Keep advanced filtering out of the Simple-first reading path while keeping it one click away. -->
   <div class="report-controls no-print">
-    <div class="quick-finding-filters" aria-label="Find and filter report entries">
+    <div class="mode-group" role="group" aria-labelledby="reading-mode-label">
+      <span id="reading-mode-label" class="filter-label">Reading mode</span>
+      <div class="view-mode-buttons">
+      <button
+        type="button"
+        class="view-mode-btn"
+        class:view-mode-active={presentationMode === 'simple'}
+        aria-pressed={presentationMode === 'simple'}
+        onclick={() => setPresentationMode('simple')}
+      >
+        Simple
+      </button>
+      <button
+        type="button"
+        class="view-mode-btn"
+        class:view-mode-active={presentationMode === 'clinical'}
+        aria-pressed={presentationMode === 'clinical'}
+        onclick={() => setPresentationMode('clinical')}
+      >
+        Clinical
+      </button>
+      <button
+        type="button"
+        class="view-mode-btn"
+        class:view-mode-active={presentationMode === 'compare'}
+        aria-pressed={presentationMode === 'compare'}
+        onclick={() => setPresentationMode('compare')}
+      >
+        Compare
+      </button>
+      <button
+        type="button"
+        class="view-mode-btn guide-mode-btn"
+        onclick={() => onOpenHelp?.()}
+      >
+        Help &amp; app info
+      </button>
+      </div>
+    </div>
+
+    <div class="quick-finding-filters" aria-label="Find and filter report entries" bind:this={quickFiltersEl}>
       <label class="quick-search-label">
         <span>Find a gene, marker, or condition</span>
         <input type="search" bind:value={findingSearch} placeholder="Search this report" aria-label="Search report genes, markers, conditions, and health areas" />
@@ -830,16 +848,16 @@
             All findings <span>{quickFilterCounts.all}</span>
           </button>
           <button type="button" class:quick-filter-active={severityFilter === 'higher_concern'} aria-pressed={severityFilter === 'higher_concern'} onclick={() => severityFilter = 'higher_concern'}>
-            Higher concern <span>{quickFilterCounts.higherConcern}</span>
+            Worth a closer look <span>{quickFilterCounts.higherConcern}</span>
           </button>
           <button type="button" class:quick-filter-active={severityFilter === 'priority'} aria-pressed={severityFilter === 'priority'} onclick={() => severityFilter = 'priority'}>
             Review first <span>{quickFilterCounts.priority}</span>
           </button>
           <button type="button" class:quick-filter-active={severityFilter === 'context'} aria-pressed={severityFilter === 'context'} onclick={() => severityFilter = 'context'}>
-            Context signals <span>{quickFilterCounts.context}</span>
+            Background findings <span>{quickFilterCounts.context}</span>
           </button>
           <button type="button" class:quick-filter-active={severityFilter === 'protective'} aria-pressed={severityFilter === 'protective'} onclick={() => severityFilter = 'protective'}>
-            Potentially favorable <span>{quickFilterCounts.protective}</span>
+            Possible positives <span>{quickFilterCounts.protective}</span>
           </button>
         </div>
       </div>
@@ -921,11 +939,44 @@
     {/each}
   </div>
 
+      {/snippet}
+
+      <!-- "Reference": reference-data notices and the reference index. -->
+      {#snippet referenceChapter()}
+
+  {#if generatedReport.catalog_warnings?.length}
+    <details class="catalog-warnings-banner" aria-label="Reference catalog status">
+      <summary>
+        <span>Reference data needs attention</span>
+        <span class="catalog-warnings-count">
+          {generatedReport.catalog_warnings.length} {generatedReport.catalog_warnings.length === 1 ? 'detail' : 'details'}
+        </span>
+      </summary>
+      <ul>
+        {#each generatedReport.catalog_warnings as warning}
+          <li>{warning}</li>
+        {/each}
+      </ul>
+    </details>
+  {/if}
+
+  {#if generatedReport.import_provenance && generatedReport.import_provenance.liftover_unmapped_rows > 0}
+    <p class="report-coverage-note">
+      {generatedReport.import_provenance.liftover_unmapped_rows.toLocaleString()} of
+      {generatedReport.import_provenance.diagnostics.accepted_rows.toLocaleString()} imported records have no GRCh38 position
+      and are skipped by build-specific database lookups.
+    </p>
+  {/if}
+
   <ReferenceIndex report={generatedReport} />
 
-  <!-- Secondary research surfaces stay below the core report and remain optional. -->
+      {/snippet}
+      {#snippet researchSurfaces()}
+  <!-- Optional research surfaces, after the report's own findings. -->
   <VectorPromotedSection {selectedSample} {presentationMode} {highlightRsid} {onExploreResearch} onNavigate={onNavigateToVariant} />
   <DiscoveredFindingsBanner {selectedSample} {presentationMode} {onExploreResearch} onNavigate={onNavigateToVariant} />
+      {/snippet}
+    </DashboardSummaryPanel>
   {/if}
 
 {:else}
@@ -939,48 +990,6 @@
 {/if}
 
 <style>
-  .report-export-status {
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin: 0.6rem auto 0;
-    color: var(--text-secondary);
-    font-size: 0.82rem;
-  }
-
-  .report-next {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: 0.75rem;
-    width: min(100%, var(--report-dashboard-surface-width));
-    margin: 0 auto 1rem;
-  }
-
-  .report-next button {
-    display: grid;
-    align-content: start;
-    gap: 0.25rem;
-    padding: 0.9rem 1rem;
-    border: 1px solid var(--border-color);
-    border-radius: 0.75rem;
-    background: var(--surface-card);
-    color: var(--text-primary);
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-  }
-
-  .report-next button:hover { border-color: var(--accent); }
-
-  .report-next button:focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
-  }
-
-  .report-next span {
-    color: var(--text-secondary);
-    font-size: 0.82rem;
-    line-height: 1.45;
-  }
-
   .quick-finding-filters {
     display: grid;
     grid-template-columns: minmax(14rem, 0.85fr) minmax(0, 1.5fr);
@@ -1002,7 +1011,7 @@
   .quick-search-label > span,
   .quick-filter-block > .filter-label {
     color: var(--text-secondary);
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-small);
     font-weight: 650;
   }
 
@@ -1041,7 +1050,7 @@
     background: var(--surface-raised);
     color: var(--text-secondary);
     font: inherit;
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     font-weight: 650;
     cursor: pointer;
   }
@@ -1070,7 +1079,7 @@
     border-radius: 999px;
     background: var(--surface-subtle);
     color: var(--text-secondary);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     text-align: center;
   }
 
@@ -1081,7 +1090,7 @@
     gap: 0.2rem 0.55rem;
     margin: -0.1rem 0 0;
     color: var(--text-secondary);
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
   }
 
 
@@ -1093,9 +1102,9 @@
     border: 0;
     border-radius: 0.4rem;
     background: transparent;
-    color: var(--accent);
+    color: var(--accent-bright);
     font: inherit;
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-small);
     font-weight: 650;
     cursor: pointer;
   }
@@ -1108,7 +1117,7 @@
     align-items: center;
     gap: 0.45rem;
     color: var(--text-secondary);
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
   }
 
   .clinical-extra-columns-toggle input { width: 1rem; height: 1rem; accent-color: var(--accent); }
@@ -1130,7 +1139,7 @@
     border-radius: 0.6rem;
     background: var(--surface-subtle);
     color: var(--text-secondary);
-    font-size: 0.82rem;
+    font-size: var(--ds-fs-small);
   }
 
   .clinical-empty-hint strong {
@@ -1144,11 +1153,11 @@
     border-radius: 0.55rem;
     background: var(--surface-subtle);
     color: var(--text-secondary);
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
   }
 
   .clinical-provenance summary {
-    color: var(--accent);
+    color: var(--accent-bright);
     cursor: pointer;
     font-weight: 700;
   }

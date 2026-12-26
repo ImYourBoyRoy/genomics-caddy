@@ -1,0 +1,172 @@
+/* ./src/lib/styles/components/report-chapters.css */
+/*
+Purpose: Report tab chapters (ReportChapter.svelte). The views they sit in are in report-views.css.
+Static sheet for WebKitGTK first paint; do not move these rules into a Svelte scoped <style> block.
+Tokens only: colors come from theme.css semantic variables. Every flex/grid child that can hold long text sets
+min-width: 0 so nothing widens the page at 640px or 1865px.
+*/
+
+/* ---------- Chapter ---------- */
+
+.report-chapter {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-top: var(--ds-s-4);
+  scroll-margin-top: var(--report-chapter-scroll-offset, 4.5rem);
+}
+
+/* Every anchor on the Report (first-screen cards, guidance groups, lab list, health areas, marker cards, the filter bar)
+   clears the sticky strip. Other rules that set their own scroll-margin-top must use the same variable. */
+.report-chapter-body [id],
+.dashboard-v2 [id],
+.dashboard-v2 .quick-finding-filters {
+  scroll-margin-top: var(--report-chapter-scroll-offset, 4.5rem);
+}
+
+.report-chapter-static {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-s-4);
+}
+
+.report-chapter-heading {
+  margin: 0;
+  font-size: inherit;
+}
+
+.report-chapter-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-s-3);
+  width: 100%;
+  min-width: 0;
+  min-height: 3.25rem;
+  box-sizing: border-box;
+  padding: var(--ds-s-3) var(--ds-s-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-md);
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.report-chapter-toggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.report-chapter-toggle:hover {
+  border-color: var(--accent);
+}
+
+/* An open chapter keeps a neutral, slightly stronger edge (the violet status edge read as a stray colour beside the teal). */
+.report-chapter[data-open='true'] > .report-chapter-heading > .report-chapter-toggle {
+  border-color: var(--border-strong);
+}
+
+.report-chapter-chevron {
+  flex: 0 0 auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg);
+}
+
+.report-chapter[data-open='true'] .report-chapter-chevron {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .report-chapter-chevron {
+    transition: transform 0.15s ease;
+  }
+}
+
+.report-chapter-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--ds-fs-heading);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-heading);
+  overflow-wrap: anywhere;
+}
+
+.report-chapter-count {
+  flex: 0 1 auto;
+  padding: 2px var(--ds-s-3);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-r-pill);
+  background: var(--surface-card);
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-medium);
+  white-space: nowrap;
+}
+
+.report-chapter-purpose {
+  margin: var(--ds-s-2) var(--ds-s-1) 0;
+  max-width: var(--ds-measure);
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.report-chapter-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-s-5);
+  min-width: 0;
+  max-width: 100%;
+  padding-top: var(--ds-s-4);
+}
+
+.report-chapter-body[hidden] {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .report-chapter-count {
+    white-space: normal;
+  }
+}
+
+/* Printing shows every chapter, whatever was collapsed on screen (printReport also opens them in state). */
+@media print {
+  .report-chapter-body[hidden] {
+    display: flex !important;
+  }
+
+  .report-chapter-toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: black;
+  }
+
+  .report-chapter-chevron {
+    display: none;
+  }
+
+  .report-chapter-title,
+  .report-chapter-purpose {
+    color: black;
+  }
+
+  .report-chapter-count {
+    border-color: black;
+    background: white;
+    color: black;
+  }
+
+  /* A chapter title stays with the first thing under it. */
+  .report-chapter-heading {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}

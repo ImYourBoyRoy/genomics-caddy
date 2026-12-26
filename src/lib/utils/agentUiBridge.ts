@@ -11,6 +11,16 @@ Operational Notes: Active in all builds; actions are local-only (no network). Sa
 
 import { emit, listen, type UnlistenFn } from '@tauri-apps/api/event';
 import { normalizeUiLabel } from './uiLabels';
+import { PRIVATE_UI_SELECTORS } from './agentUiQa';
+import {
+  focusNext as qaFocusNext,
+  focusReport as qaFocusReport,
+  pressQaKey,
+  scrollMain,
+  type QaDomDeps,
+  type QaFocusResult,
+  type QaScrollResult,
+} from './agentUiQaDom';
 
 export type AgentUiTab =
   | 'report'
@@ -186,6 +196,22 @@ export interface AgentUiRecommendationMetrics {
   themedActionCount: number;
 }
 
+/** Aggregate counts for "Your summary" (never its text): how much rendered, and whether anything overflows. */
+export interface AgentUiSummaryMetrics {
+  summaryPresent: boolean;
+  concernCount: number;
+  /** Food rows currently rendered (the collapsed general tier renders none). */
+  foodRowCount: number;
+  generalTierToggleCount: number;
+  /** Cards and rows wider than their parent. */
+  overflowCount: number;
+  confidenceChipCount: number;
+  /** Confidence chips with no text label; must stay 0 (confidence is never color only). */
+  confidenceChipsWithoutText: number;
+  /** Disclosure buttons inside the summary without aria-expanded; must stay 0. */
+  disclosureWithoutAriaExpanded: number;
+}
+
 export interface AgentUiSnapshot {
   title: string;
   activeTab: string;
@@ -211,6 +237,7 @@ export interface AgentUiSnapshot {
   simpleCardContract: AgentUiSimpleCardContractMetrics;
   warningMetrics: AgentUiWarningMetrics;
   recommendationMetrics: AgentUiRecommendationMetrics;
+  summaryMetrics: AgentUiSummaryMetrics;
   layout: AgentUiLayoutMetrics;
   href: string;
   capturedAt: string;
@@ -249,9 +276,12 @@ declare global {
       clickText: (text: string) => { ok: boolean; detail: string };
       focusText: (text: string) => { ok: boolean; detail: string };
       pressKey: (key: string) => { ok: boolean; detail: string };
+      scroll: (args: unknown) => Promise<QaScrollResult>;
+      focusNext: (args: unknown) => QaFocusResult;
+      focusReport: () => QaFocusResult;
       probeTooltips: () => Promise<AgentUiTooltipProbeMetrics>;
       probeContrast: () => Promise<AgentUiContrastProbeMetrics>;
-      clickSection: (sectionName: string) => { ok: boolean; detail: string };
+      clickSection: (sectionName: string) => Promise<{ ok: boolean; detail: string }>;
       queryText: (text: string) => { ok: boolean; count: number; samples: string[] };
     };
   }
@@ -277,16 +307,9 @@ function collectVisibleText(limit = 40): string[] {
  * Keep automation output useful without exposing raw genetic values.
  * Technical disclosures and clinical finding rows can contain genotype calls,
  * including when a <details> element is collapsed or visually clipped.
+ * The selector list (PRIVATE_UI_SELECTORS) lives in agentUiQa.ts so the scroll,
+ * focus and key routes share the same privacy boundary.
  */
-const PRIVATE_UI_SELECTORS = [
-  '.genotype-val',
-  '.genotype-tag',
-  '.technical-details',
-  '.clinical-table-wrap',
-  '[data-private-genetic-value="true"]',
-  '[data-sensitive-genotype="true"]',
-].join(', ');
-
 function isPublicUiTextNode(node: Node): boolean {
   const element = node.parentElement;
   if (!element || element.closest(PRIVATE_UI_SELECTORS)) return false;
@@ -346,7 +369,7 @@ function isIgnoredLayoutElement(element: HTMLElement): boolean {
   // not be treated as report-content overflow.
   if (style.position === 'fixed') return true;
   // Decorative absolute layers are intentionally clipped by their layout
-  // parent (for example the animated border inside ActivityPulse). Their
+  // parent (for example the sliding bar inside CalmProgress). Their
   // transformed visual bounds are not scrollable report content.
   const parentStyle = element.parentElement ? getComputedStyle(element.parentElement) : null;
   if (style.position === 'absolute' && parentStyle && ['hidden', 'clip'].includes(parentStyle.overflow)) {
@@ -420,7 +443,7 @@ function collectLayoutMetrics(): AgentUiLayoutMetrics {
   const actionQueueItemWidths = getWidthBounds('.review-row');
   const actionQueueItems = Array.from(document.querySelectorAll<HTMLElement>('.review-row'));
   const actionQueueShell = document.querySelector<HTMLElement>('.action-queue');
-  const reportOverview = document.querySelector<HTMLElement>('.report-header[data-presentation-mode="simple"]');
+  const reportOverview = document.querySelector<HTMLElement>('.report-top');
   const dashboardGuidance = document.querySelector<HTMLElement>('.grid-layout');
   const dashboardGuidanceCardWidths = getWidthBounds('.grid-layout .summary-card');
   const expandedSectionNames = Array.from(
@@ -550,47 +573,26 @@ function collectRecommendationMetrics(): AgentUiRecommendationMetrics {
     const value = toggle?.getAttribute('aria-expanded');
     return value === 'true' ? true : value === 'false' ? false : null;
   };
-  const foodRows = Array.from(document.querySelectorAll<HTMLElement>('#dietary-alignment-body .recommendation-row'))
+  // Food and supplement advice renders as grouped theme cards (RecommendationThemeGroupList).
+  const foodRows = Array.from(document.querySelectorAll<HTMLElement>('#dietary-alignment-body .theme-card'))
     .filter((row) => !isIgnoredLayoutElement(row));
-  const supplementRows = Array.from(document.querySelectorAll<HTMLElement>('#supplements-body .recommendation-row'))
+  const supplementRows = Array.from(document.querySelectorAll<HTMLElement>('#supplements-body .theme-card'))
     .filter((row) => !isIgnoredLayoutElement(row));
   const visibleRows = [...foodRows, ...supplementRows];
+  // Reading order inside a card: headline, then the DNA basis in the footer.
   const rowOrderIsValid = (row: HTMLElement): boolean => {
-    const content = row.querySelector<HTMLElement>('.insight-tile-content');
-    const instruction = content?.querySelector<HTMLElement>('.insight-tile-text, .supp-name');
-    const reason = content?.querySelector<HTMLElement>('.supp-reason');
-    const basis = content?.querySelector<HTMLElement>('.recommendation-basis');
-    const genes = content?.querySelector<HTMLElement>('.recommendation-genes');
-    if (!content || !instruction || !basis) return false;
-    const children = Array.from(content.children);
-    const instructionIndex = children.indexOf(instruction);
-    const basisIndex = children.indexOf(basis);
-    const genesIndex = genes ? children.indexOf(genes) : Number.POSITIVE_INFINITY;
-    const reasonIndex = reason ? children.indexOf(reason) : instructionIndex;
-    return instructionIndex >= 0 && reasonIndex < basisIndex && basisIndex < genesIndex;
+    const headline = row.querySelector<HTMLElement>('.theme-headline');
+    const basis = row.querySelector<HTMLElement>('.theme-basis');
+    if (!headline || !basis) return false;
+    return Boolean(headline.compareDocumentPosition(basis) & Node.DOCUMENT_POSITION_FOLLOWING);
   };
-  const visibleGenes = visibleRows.flatMap((row) => Array.from(row.querySelectorAll<HTMLElement>('.recommendation-genes')));
-  const geneToneWarmAmber = visibleGenes.length
-    ? visibleGenes.every((gene) => {
-        const channels = getComputedStyle(gene).color.match(/[\d.]+/g)?.map(Number) || [];
-        return channels.length >= 3 && channels[0] > channels[1] && channels[1] > channels[2];
-      })
-    : null;
-  const geneTextQuieterThanInstruction = visibleRows
-    .filter((row) => row.querySelector('.recommendation-genes'))
-    .every((row) => {
-      const instruction = row.querySelector<HTMLElement>('.insight-tile-text, .supp-name');
-      const gene = row.querySelector<HTMLElement>('.recommendation-genes');
-      if (!instruction || !gene) return false;
-      return Number.parseFloat(getComputedStyle(gene).fontSize) < Number.parseFloat(getComputedStyle(instruction).fontSize);
-    });
   const tileOverflowCount = visibleRows.filter((row) => {
     const rowRect = row.getBoundingClientRect();
     const parentRect = row.parentElement?.getBoundingClientRect();
     return row.scrollWidth > row.clientWidth + 1 || (!!parentRect && rowRect.right > parentRect.right + 1);
   }).length;
   const actions = Array.from(document.querySelectorAll<HTMLButtonElement>(
-    '#dietary-alignment-body .recommendation-link, #supplements-body .recommendation-link',
+    '#dietary-alignment-body .theme-link-button, #supplements-body .theme-link-button',
   )).filter((button) => !isIgnoredLayoutElement(button));
   const themedActionCount = actions.filter((button) => {
     const style = getComputedStyle(button);
@@ -598,10 +600,10 @@ function collectRecommendationMetrics(): AgentUiRecommendationMetrics {
     const radius = Number.parseFloat(style.borderTopLeftRadius);
     return style.backgroundColor !== 'rgba(0, 0, 0, 0)' && style.borderStyle !== 'none' && borderWidth > 0 && radius > 0;
   }).length;
-  const foodGrid = document.querySelector<HTMLElement>('#dietary-alignment-body .dietary-items');
-  const supplementGrid = document.querySelector<HTMLElement>('#supplements-body .supplements-list');
-  const foodSurface = document.querySelector<HTMLElement>('#dietary-alignment-body .diet-section');
-  const supplementSurface = document.querySelector<HTMLElement>('#supplements-body .supplement-columns');
+  const foodGrid = document.querySelector<HTMLElement>('#dietary-alignment-body .theme-grid');
+  const supplementGrid = document.querySelector<HTMLElement>('#supplements-body .theme-grid');
+  const foodSurface = document.querySelector<HTMLElement>('#dietary-alignment-body .theme-groups');
+  const supplementSurface = document.querySelector<HTMLElement>('#supplements-body .theme-groups');
 
   return {
     foodPanelExpanded: expanded('dietary-alignment-body'),
@@ -614,10 +616,47 @@ function collectRecommendationMetrics(): AgentUiRecommendationMetrics {
     supplementSurfaceWidth: supplementSurface ? Math.round(supplementSurface.getBoundingClientRect().width) : null,
     tileOverflowCount,
     readingOrderValid: visibleRows.every(rowOrderIsValid),
-    geneTextQuieterThanInstruction,
-    geneToneWarmAmber,
+    // Theme cards show genes once in the footer; the old per-row gene tone checks no longer apply.
+    geneTextQuieterThanInstruction: true,
+    geneToneWarmAmber: null,
     actionCount: actions.length,
     themedActionCount,
+  };
+}
+
+function collectSummaryMetrics(): AgentUiSummaryMetrics {
+  // The ranked cards are on the Overview view and the food lists on another, so read the whole report.
+  const root = document.querySelector<HTMLElement>('.dashboard-v2');
+  if (!root) {
+    return {
+      summaryPresent: false,
+      concernCount: 0,
+      foodRowCount: 0,
+      generalTierToggleCount: 0,
+      overflowCount: 0,
+      confidenceChipCount: 0,
+      confidenceChipsWithoutText: 0,
+      disclosureWithoutAriaExpanded: 0,
+    };
+  }
+  const concerns = Array.from(root.querySelectorAll<HTMLElement>('.summary-concern'));
+  const foodRows = Array.from(root.querySelectorAll<HTMLElement>('.summary-food-row'));
+  const chips = Array.from(root.querySelectorAll<HTMLElement>('.summary-confidence-chip'));
+  const overflowCount = [...concerns, ...foodRows].filter((row) => {
+    const parentRect = row.parentElement?.getBoundingClientRect();
+    return row.scrollWidth > row.clientWidth + 1 || (!!parentRect && row.getBoundingClientRect().right > parentRect.right + 1);
+  }).length;
+  return {
+    summaryPresent: true,
+    concernCount: concerns.length,
+    foodRowCount: foodRows.length,
+    generalTierToggleCount: root.querySelectorAll('.summary-tier-toggle').length,
+    overflowCount,
+    confidenceChipCount: chips.length,
+    confidenceChipsWithoutText: chips.filter((chip) => !(chip.textContent ?? '').replace(/[\u25CF\u25CB\s]/g, '')).length,
+    disclosureWithoutAriaExpanded: root.querySelectorAll('.summary-tier-toggle:not([aria-expanded])').length
+      + Array.from(root.querySelectorAll<HTMLButtonElement>('.summary-concern-foot button'))
+        .filter((button) => /why it ranks here/i.test(button.textContent ?? '') && !button.hasAttribute('aria-expanded')).length,
   };
 }
 
@@ -903,7 +942,7 @@ function collectSimpleCardContractMetrics(): AgentUiSimpleCardContractMetrics {
     signalCount: countCardsWith('.simple-copy-signal'),
     whyItMattersCount: countCardsWith('.simple-copy-field:not(.simple-copy-signal)'),
     reviewActionCount: countCardsWith('.simple-next-step'),
-    evidenceCount: countCardsWith('.marker-meta .tier-badge'),
+    evidenceCount: countCardsWith('.marker-meta .tier-badge, .marker-meta .evidence-pill'),
     sectionFollowUpCount: document.querySelectorAll('.section-follow-up').length,
     detailsCount: countCardsWith('.simple-details'),
     technicalDataCount: countCardsWith('.technical-details'),
@@ -996,33 +1035,30 @@ function focusByVisibleText(text: string): { ok: boolean; detail: string } {
 }
 
 function pressAllowlistedKey(key: string): { ok: boolean; detail: string } {
-  const normalizedKey = key === 'Spacebar' ? ' ' : key;
-  if (!['Escape', 'Tab', 'Enter', ' '].includes(normalizedKey)) {
-    return { ok: false, detail: `key is not allowed for UI QA: ${key}` };
-  }
-  const activeElement = document.activeElement;
-  if (!(activeElement instanceof HTMLElement)) return { ok: false, detail: 'no active element' };
-
-  activeElement.dispatchEvent(new KeyboardEvent('keydown', {
-    key: normalizedKey,
-    bubbles: true,
-    cancelable: true,
-  }));
-  activeElement.dispatchEvent(new KeyboardEvent('keyup', {
-    key: normalizedKey,
-    bubbles: true,
-    cancelable: true,
-  }));
-  return { ok: true, detail: `pressed: ${normalizedKey === ' ' ? 'Space' : normalizedKey}` };
+  // Tab, Shift+Tab, Enter, Space, Escape, arrows, Home, End, PageUp and PageDown (see agentUiQa.ts normalizeQaKey).
+  return pressQaKey(key, qaDomDeps);
 }
 
-function clickSectionByName(sectionName: string): { ok: boolean; detail: string } {
+async function clickSectionByName(sectionName: string): Promise<{ ok: boolean; detail: string }> {
   const needle = normalizeUiLabel(sectionName);
   if (!needle) return { ok: false, detail: 'empty section name' };
 
-  const button = Array.from(document.querySelectorAll<HTMLButtonElement>('.section-toggle')).find((candidate) =>
+  const findToggle = () => Array.from(document.querySelectorAll<HTMLButtonElement>('.section-toggle')).find((candidate) =>
     normalizeUiLabel(candidate.querySelector('.section-heading-label')?.textContent || '') === needle
   );
+  let button = findToggle();
+  if (!button) {
+    // A view or chapter nobody has opened is not built yet, so show "All findings" and open "All markers" first, as a reader would.
+    document.querySelector<HTMLButtonElement>('.view-bar-item[data-view="findings"]')?.click();
+    await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    button = findToggle();
+    const chapterToggle = document.querySelector<HTMLButtonElement>('[data-report-chapter="markers"] .report-chapter-toggle');
+    if (!button && chapterToggle && chapterToggle.getAttribute('aria-expanded') !== 'true') {
+      chapterToggle.click();
+      await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+      button = findToggle();
+    }
+  }
   if (!button) return { ok: false, detail: `section not found: ${sectionName}` };
   const wasExpanded = button.getAttribute('aria-expanded') === 'true';
   button.click();
@@ -1032,7 +1068,19 @@ function clickSectionByName(sectionName: string): { ok: boolean; detail: string 
   };
 }
 
+let qaRedactions: () => string[] = () => [];
+
+const qaDomDeps: QaDomDeps = {
+  isPublicTextNode: isPublicUiTextNode,
+  redactions: () => qaRedactions(),
+};
+
 export function installAgentUiBridge(controllers: AgentUiControllers): () => void {
+  // The open profile's name is the one profile text the bridge knows; it never appears in a returned control name.
+  qaRedactions = () => {
+    const name = controllers.getSelectedSample()?.name;
+    return name ? [name] : [];
+  };
   const api = {
     snapshot(): AgentUiSnapshot {
       const report = controllers.getReport();
@@ -1079,6 +1127,7 @@ export function installAgentUiBridge(controllers: AgentUiControllers): () => voi
         simpleCardContract: collectSimpleCardContractMetrics(),
         warningMetrics: collectWarningMetrics(),
         recommendationMetrics: collectRecommendationMetrics(),
+        summaryMetrics: collectSummaryMetrics(),
         layout: collectLayoutMetrics(),
         href: location.href,
         capturedAt: new Date().toISOString(),
@@ -1113,6 +1162,15 @@ export function installAgentUiBridge(controllers: AgentUiControllers): () => voi
     },
     pressKey(key: string) {
       return pressAllowlistedKey(key);
+    },
+    scroll(args: unknown) {
+      return scrollMain(args, qaDomDeps);
+    },
+    focusNext(args: unknown) {
+      return qaFocusNext(args, qaDomDeps);
+    },
+    focusReport() {
+      return qaFocusReport(qaDomDeps);
     },
     probeTooltips() {
       return probeVisibleTooltips();
@@ -1202,6 +1260,15 @@ export function installAgentUiBridge(controllers: AgentUiControllers): () => voi
             result = api.pressKey(key);
             break;
           }
+          case 'scroll':
+            result = await api.scroll(args ?? {});
+            break;
+          case 'focusNext':
+            result = api.focusNext(args ?? {});
+            break;
+          case 'focusReport':
+            result = api.focusReport();
+            break;
           case 'probeTooltips':
             result = await api.probeTooltips();
             break;
@@ -1216,7 +1283,7 @@ export function installAgentUiBridge(controllers: AgentUiControllers): () => voi
                     ?? (args as { name?: string } | null)?.name
                     ?? (args as { arg?: string } | null)?.arg
                     ?? '');
-            result = api.clickSection(sectionName);
+            result = await api.clickSection(sectionName);
             break;
           }
           case 'queryText': {

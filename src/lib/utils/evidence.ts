@@ -47,7 +47,7 @@ export function getTierInfo(tier: string): TierInfo {
 export function getSimpleTierLabel(tier: string): string {
   const band = String(tier || '').trim().charAt(0).toUpperCase();
   const labels: Record<string, string> = {
-    A: 'Higher evidence',
+    A: 'Stronger evidence',
     B: 'Moderate evidence',
     C: 'Limited evidence',
     D: 'Research only',
@@ -239,5 +239,5 @@ export function getSimpleSectionSummaryParts(summary: SectionSummary): string[] 
 // ---------------------------------------------------------------------------
 
 export function getClinicalWarning(gene: string): string {
-  return `🔒 Clinical Confirmation Required: Consumer-grade DNA tests can sometimes report false positives on rare variants. A clinical lab test (CLIA/CAP certified) is needed to confirm any findings for ${gene}.`;
+  return `Clinical Confirmation Required: Consumer-grade DNA tests can sometimes report false positives on rare variants. A clinical lab test (CLIA/CAP certified) is needed to confirm any findings for ${gene}.`;
 }

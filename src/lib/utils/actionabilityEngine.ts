@@ -54,8 +54,13 @@ import {
 } from './conditionEvidence';
 import { isCallableGenotype } from './genotype';
 import { getLaypersonTranslation, getSimpleFindingCopy } from './layperson';
+import { largerByCopyCount } from './reportSummaryRules';
+import type { SelectionMarker } from './reportSummary.types';
+import { selectionMarkersOf } from './reportSummarySelection';
 import { isVerifiedAssertionStatus } from './reportStatuses';
 import { derivePgxComponentCoverage, type PgxComponentCoverage } from './pgxCoverage';
+import { buildActivityThemes, buildFoodThemes, buildSupplementThemes } from './recommendationThemes';
+import type { RecommendationTheme } from './recommendationThemes.types';
 
 export interface TopFinding {
   /** Stable signal identity shared by all source rows for this finding. */
@@ -98,6 +103,18 @@ export interface TopFinding {
   priority_group?: string;
   /** Number of DNA findings represented by the queue item. */
   related_marker_count?: number;
+  /**
+   * Set (true) only when a clinically flagged source marker with the curator flag `effect_magnitude: "large"`,
+   * evidence tier A or B and enough effect-allele copies exists (`largerByCopyCount`). The summary then sizes the
+   * card "larger"; absent means the severity class decides the size as before.
+   */
+  larger_by_copy_count?: true;
+  /**
+   * The carried source markers as the summary's selection rules read them (copy count, the pack's effect-allele
+   * frequency, a comparable curated odds ratio, the curator `large` flag, European-only evidence text). Present only
+   * when some marker has such data; absent means "unknown", which no selection rule holds back. No genotype letters.
+   */
+  selection_markers?: SelectionMarker[];
 }
 
 export interface DietaryGuidance {
@@ -106,6 +123,12 @@ export interface DietaryGuidance {
   /** Canonical DNA-linked recommendation records; legacy strings remain for compatibility. */
   favorItems: RecommendationItem[];
   avoidItems: RecommendationItem[];
+  /**
+   * De-duplicated food themes built from favorItems (polarity `do`) and avoidItems (polarity `limit`).
+   * Every item id stays reachable through a theme's `merged_recommendation_ids`; the item lists above
+   * are kept for exports and provenance.
+   */
+  themes: RecommendationTheme[];
 }
 
 export type RecommendationCategory = 'food' | 'supplement' | 'activity';
@@ -184,6 +207,8 @@ export interface ActivityGuidance {
   relevantDomains: ActivityDomain[];
   /** DNA-linked activity prompts with the matched domain and marker basis. */
   recommendationItems: ActivityRecommendationItem[];
+  /** Activity themes grouped from recommendationItems: build = `do`, watch = `limit`, verify = `watch`. */
+  themes: RecommendationTheme[];
 }
 
 type ActivityGuardrailDomain = typeof activityGuardrails.domains[number];
@@ -300,6 +325,12 @@ export interface PersonalContextGuidance {
 
 export interface ActionablePlan {
   topFindings: TopFinding[];
+  /**
+   * Every reviewable finding in the same ranked order as `topFindings` (which is its first
+   * TOP_FINDINGS_LIMIT entries). Optional for older plan fixtures. The "Your summary" ranking reads
+   * this wider list so a medicine-heavy top nine cannot hide the personal findings below it.
+   */
+  reviewableFindings?: TopFinding[];
   /** Named condition and health-pattern summaries derived from matched DNA signals. */
   conditionEvidence: ConditionEvidenceSummary[];
   /** ClinVar, GWAS, and ClinGen relationships with their source-specific scope retained. */
@@ -311,6 +342,8 @@ export interface ActionablePlan {
   advancedGuidance: string[];
   supplements: SupplementItem[];
   supplementAvoid: SupplementAvoidItem[];
+  /** De-duplicated supplement themes: `supplements` become `do`, `supplementAvoid` become `limit`. */
+  supplementThemes: RecommendationTheme[];
   labTests: LabTest[];
   labGroups: LabTestGroup[];
   activity: ActivityGuidance;
@@ -943,6 +976,11 @@ export function priorityMetadataForMarker(marker: EvaluatedMarker): PriorityMeta
     tone: 'info',
     band: 1,
   };
+}
+
+function selectionMarkersField(sources: readonly EvaluatedMarker[]): { selection_markers?: SelectionMarker[] } {
+  const markers = selectionMarkersOf(sources);
+  return markers ? { selection_markers: markers } : {};
 }
 
 function hasKnownMarkerCall(marker: EvaluatedMarker): boolean {
@@ -1738,6 +1776,8 @@ export function deriveActionablePlan(
           priority_reason: priority.reason,
           priority_urgency: priority.urgency,
           priority_tone: priority.tone,
+          ...(eligibleSources.some(({ marker: source }) => largerByCopyCount(source)) ? { larger_by_copy_count: true as const } : {}),
+          ...selectionMarkersField(eligibleSources.map(({ marker: source }) => source)),
         },
       };
     })
@@ -1783,9 +1823,9 @@ export function deriveActionablePlan(
         } : {}),
       },
     });
-    if (uniqueFindings.length >= TOP_FINDINGS_LIMIT) break;
   }
-  topFindings.push(...uniqueFindings.map((item) => item.finding));
+  const reviewableFindings = uniqueFindings.map((item) => item.finding);
+  topFindings.push(...reviewableFindings.slice(0, TOP_FINDINGS_LIMIT));
 
   // Pack-authored guidance rules (actionability_guidance.json)
   for (const rule of ACTIONABLE_RULES) {
@@ -2046,6 +2086,7 @@ export function deriveActionablePlan(
     candidateDietFavor,
   );
   const allergy = deriveAllergySensitivityGuidance(report);
+  const visibleFavorItems = dietaryFavorItems.filter((item) => !foodSafety.suppressedSuggestions.includes(item.name));
 
   const hairContextsByRsid = new Map(
     hairHealthGuidance.marker_contexts.map((context) => [context.rsid.toLowerCase(), context]),
@@ -2085,18 +2126,21 @@ export function deriveActionablePlan(
 
   return {
     topFindings,
+    reviewableFindings,
     conditionEvidence,
     catalogAssociations,
     hairHealth,
     diet: {
       favor: candidateDietFavor.filter((item) => !foodSafety.suppressedSuggestions.includes(item)),
       avoid: dietaryAvoidItems.map((item) => item.name),
-      favorItems: dietaryFavorItems.filter((item) => !foodSafety.suppressedSuggestions.includes(item.name)),
+      favorItems: visibleFavorItems,
       avoidItems: dietaryAvoidItems,
+      themes: buildFoodThemes(visibleFavorItems, dietaryAvoidItems),
     },
     advancedGuidance: Array.from(advancedGuidanceSet),
     supplements,
     supplementAvoid,
+    supplementThemes: buildSupplementThemes(supplements, supplementAvoid),
     labTests,
     labGroups,
     activity: {
@@ -2105,6 +2149,7 @@ export function deriveActionablePlan(
       stopAndEscalate: activityGuardrails.stop_and_escalate,
       relevantDomains: activityRecommendations.domains,
       recommendationItems: activityRecommendations.recommendations,
+      themes: buildActivityThemes(activityRecommendations.recommendations),
     },
     medication: {
       rules: Array.from(new Set([...medicationSafety.rules, ...medicationContext])),

@@ -29,7 +29,8 @@ export function screenPrintCss(widthPx: number, heightPx: number): string {
   html, body, body > div, .app-shell-stack, .app-layout, .main-slot, .main-content, .nav-region, .nav-rail, .sidebar-region, .sidebar, .sidebar-scroll {
     height: auto !important; max-height: none !important; overflow: visible !important;
   }
-  .content-header { position: static !important; }
+  .content-header, .dashboard-v2 > .view-bar { position: static !important; }
+  .skip-link { display: none !important; }
 }`;
 }
 

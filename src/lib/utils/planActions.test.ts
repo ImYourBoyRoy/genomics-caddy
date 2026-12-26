@@ -62,9 +62,88 @@ describe('planActions', () => {
 
   it('tags every action with one of the six domains and keeps the avoid polarity', () => {
     expect(new Set(items.map((item) => item.domain))).toEqual(new Set(ACTION_DOMAINS));
-    expect(items.find((item) => item.id === 'diet:avoid:d2')?.polarity).toBe('avoid');
-    expect(items.find((item) => item.id === 'supplements:avoid:s2')?.polarity).toBe('avoid');
-    expect(items.find((item) => item.id === 'exercise:a1')?.polarity).toBe('do');
+    expect(items.find((item) => item.id === 'diet:avoid:food:limit-iron-fortified-foods')?.polarity).toBe('avoid');
+    expect(items.find((item) => item.id === 'supplements:avoid:supplement:limit-iron')?.polarity).toBe('avoid');
+    expect(items.find((item) => item.id === 'exercise:do:activity:general')?.polarity).toBe('do');
+  });
+
+  it('writes one row per theme for diet, exercise and supplements and keeps the theme provenance', () => {
+    const diet = items.filter((item) => item.domain === 'diet');
+    expect(diet.map((item) => item.themeId)).toEqual(['food:fiber-and-whole-foods', 'food:limit-iron-fortified-foods']);
+    expect(diet[0]).toMatchObject({
+      text: 'Eat more fiber-rich plant foods',
+      polarity: 'do',
+      // The food guide now writes examples as "Group: foods" lines, so match the group name, not the whole line.
+      examples: expect.arrayContaining([expect.stringContaining('Leafy greens')]),
+      mergedCount: 1,
+      markerCount: 1,
+      genes: ['GENEA'],
+    });
+    expect(items.find((item) => item.themeId === 'supplement:magnesium')).toMatchObject({ needsClinician: true });
+  });
+
+  it('collapses items that share one finding into one row and keeps the link to the DNA rows', () => {
+    const shared = ['link-1', 'link-2', 'link-3', 'link-4'];
+    const crowded = {
+      ...plan,
+      diet: {
+        favor: [],
+        avoid: [],
+        favorItems: [
+          rec('f1', 'Fiber-forward foods and minimally processed meals', shared),
+          rec('f2', 'Oats, beans, vegetables, and other high-fiber foods', shared),
+          rec('f3', 'Fatty fish (salmon, sardines)', shared),
+        ],
+        avoidItems: [
+          rec('a1', 'Alcohol', shared),
+          rec('a2', 'Highly refined carbohydrate-heavy meals', shared),
+          rec('a3', 'Sugar-sweetened beverages', shared),
+        ],
+      },
+    } as unknown as ActionablePlan;
+    const rows = buildPlanActionItems(crowded).filter((item) => item.domain === 'diet');
+    expect(rows).toHaveLength(4);
+    expect(rows.filter((item) => item.polarity === 'do')).toHaveLength(2);
+    expect(rows.filter((item) => item.polarity === 'avoid')).toHaveLength(2);
+    expect(rows.every((item) => shared.every((id) => item.markerIds.includes(id)))).toBe(true);
+    expect(rows.reduce((total, item) => total + (item.mergedCount ?? 0), 0)).toBe(6);
+  });
+
+  it('uses the plan themes when the plan carries them', () => {
+    const themed = {
+      ...plan,
+      diet: {
+        ...(plan as unknown as { diet: object }).diet,
+        themes: [{
+          theme_id: 'food:custom', category: 'food', polarity: 'watch', headline: 'Ask about X', summary: 'Why.',
+          examples: ['One', 'Two'], evidence_level: 'Higher evidence', basis_marker_count: 2, basis_genes: ['G1'],
+          basis_marker_ids: ['rs9'], basis_marker_link_ids: ['link-9'], merged_recommendation_ids: ['food:one', 'food:two'],
+          merged_names: ['One', 'Two'], conflicts: [], needs_clinician: true,
+        }],
+      },
+    } as unknown as ActionablePlan;
+    const row = buildPlanActionItems(themed).find((item) => item.domain === 'diet');
+    expect(row).toMatchObject({
+      id: 'diet:discuss:food:custom',
+      polarity: 'discuss',
+      text: 'Ask about X',
+      detail: 'Why.',
+      mergedCount: 2,
+      needsClinician: true,
+    });
+    expect(row?.markerIds).toEqual(['link-9', 'rs9']);
+  });
+
+  it('writes a test row with a plain name and plain words for its tier, and keeps the raw tier for sorting', () => {
+    const ferritin = items.find((item) => item.id === 'tests:ferritin');
+    expect(ferritin?.text).toBe('Ferritin blood test (iron stores)');
+    expect(ferritin?.evidence).toBe('discuss');
+    expect(ferritin?.evidenceText).toBe('Bring this up at a routine visit');
+    const b12 = items.find((item) => item.id === 'tests:b12');
+    expect(b12?.evidenceText).toBe('Optional, or if you have symptoms');
+    expect(b12?.polarity).toBe('do');
+    // Only labs get a plain tier line; the other areas keep the evidence text they always had.
+    expect(items.find((item) => item.domain === 'medicines')?.evidenceText).toBeUndefined();
   });
 
   it('routes confirmation-bound domains to discuss', () => {
@@ -83,13 +162,13 @@ describe('planActions', () => {
     expect(linked.map((item) => item.id)).toContain('tests:ferritin');
     expect(linked.map((item) => item.id)).toContain('medicines:cyp2c19');
     expect(linked.map((item) => item.id)).not.toContain('tests:b12');
-    expect(linked.map((item) => item.id)).not.toContain('exercise:a1');
+    expect(linked.map((item) => item.id)).not.toContain('exercise:do:activity:general');
     expect(actionDomainsForFinding(items, finding({}))).toEqual(['tests', 'medicines', 'conditions', 'diet', 'supplements']);
   });
 
   it('matches through retained source marker ids for merged findings', () => {
     const merged = finding({ link_id: 'other', rsid: 'rsX', source_marker_ids: ['link-9'] });
-    expect(actionsForFinding(items, merged).map((item) => item.id)).toEqual(['exercise:a1']);
+    expect(actionsForFinding(items, merged).map((item) => item.id)).toEqual(['exercise:do:activity:general']);
   });
 
   it('groups ranked findings by area and preserves global rank', () => {

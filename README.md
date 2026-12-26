@@ -102,24 +102,25 @@ app after it starts.
 
 ## First launch
 
-With no DNA profile yet, the main window is a three-step setup guide. It opens one
-step at a time.
-
-1. Install the required GRCh37-to-GRCh38 coordinate map from the first step
-   or **Settings → Data & updates → Liftover assembly**. The app checks
+1. Install the required GRCh37-to-GRCh38 coordinate map from the welcome
+   screen or **Settings → Data & updates → Liftover assembly**. The app checks
    that the map can be parsed before it enables DNA import or analysis.
-2. Press the download button in the second step, or open **Databases** in the
-   navigation at any time. That page says what to do next, what each database adds,
-   and why one failed. You can go on to the third step while downloads run, or skip
-   them for now. Downloads work before a DNA profile is imported. Wait until ClinVar, dbSNP, GWAS, PharmGKB, and companions
-   show as downloaded **and indexed** before relying on those catalog-backed
-   results. The two current ClinVar summary downloads total about 865 MB
-   compressed; the local SQLite indexes need additional disk space. The
-   downloader uses server-reported size and measured transfer rate, and resumes
+2. Choose **Download all reference catalogs** on the welcome screen, or open
+   **Settings → Data & updates → Sync All Missing**. Downloads work before a DNA
+   profile is imported. The welcome card and the sidebar show one count, "N of 9
+   ready", where ready means downloaded **and indexed**; wait for 9 of 9 before
+   relying on catalog-backed results. The two current ClinVar summary downloads
+   total about 865 MB compressed; the local SQLite indexes need additional disk
+   space, and the app checks free space before it starts and says so early if
+   there is not enough. Up to three files download at once (never two from the
+   same server) and each file is indexed as soon as it lands. The downloader
+   shows size, speed and a time estimate that adjusts as the speed changes. If
+   the connection drops it reconnects and resumes by itself (five tries), and
+   **Cancel** on a downloading row keeps the partial file so a later run continues from it. It resumes
    only when the saved file and remote byte range still match. A notice in the
    workspace shows when one or more reference catalogs still need installation.
 3. After the coordinate map is installed, choose your `.txt`, `.csv`, `.tsv`, or
-   ZIP export in the third step (later, use **Add a DNA profile** in the left bar). A clean local check starts the import
+   ZIP export in the left sidebar. A clean local check starts the import
    automatically; skipped rows, warnings, an unrecognized format/build, or an
    existing profile name pause for review and confirmation. The completed
    import screen advances automatically; if it remains visible, choose
@@ -127,11 +128,15 @@ step at a time.
    marker or genome-scan counts, and exact match counts. It also shows elapsed
    time and an estimate for the active scan after enough progress has been
    measured.
-4. The report opens on **Overview**: the counts and what to review first.
-   **Conditions** and **All findings** hold the rest, and **Plan** holds next steps
-   and food, training, allergy and medicine guidance.
-   Read **Simple** mode first. Use **Clinical** or **Compare** for sources and
-   technical detail.
+   With two or more profiles the app asks which one to open at start
+   ("Whose results do you want to open?"), with an optional "Remember my choice"
+   box; **Settings → General → Open at start** changes it. One profile opens by
+   itself, and start-up never builds a report for a profile you did not pick.
+4. Read **Simple** mode first. Its first card, "The short version", ranks your top
+   results with a **Start here** pick; the bar above it switches to health and
+   medicines, food and movement, and every finding (see
+   [Usage](docs/usage/README.md#how-the-report-is-laid-out)). Use **Clinical** or
+   **Compare** for sources and technical detail.
 5. Fill **Context** / **Diary** yourself if you want food, gut, cycle, menopause,
    postpartum, supplement, or medication prompts. DNA does not infer those.
    Report cards use compact, authored context badges when a finding is
@@ -151,16 +156,22 @@ display scaling. Long startup, import, welcome, and data-control content scroll
 within their own panes instead of being clipped; Library, appearance, and
 version controls stay in the sidebar footer.
 
-Use **More → Help** in the navigation for plain-language guidance, the installed
+Use **Help** in the top navigation for plain-language guidance, the installed
 app version, and a manual signed-update check. Confirm before installing; app
 updates and reference-catalog updates are separate. The updater does not upload
 DNA.
 
-Reference catalogs are checked when the app starts, about once every 24 hours
-while it is open, when network access returns, and when the app becomes visible
-after a long break. Incomplete checks retry with increasing delays. These checks
-only compare local and remote status; they never download a catalog without your
-action. When a complete check finds newer installed sources, the workspace
+Reference data updates only when you choose. In **Settings → Data & updates**,
+pick **Manual** (default), **Tell me when updates are ready**, or **Update
+automatically**, and whether the app looks for updates when it opens (at most
+once a day) or only when you press **Check for updates**. Checks only compare
+local and remote status; only Automatic mode downloads, and only for files you
+have not deleted. Incomplete checks retry with increasing delays. Installed
+data shows instantly at launch from local files; the slower remote check runs
+beside it and never locks the Download buttons. **Settings → Data & updates →
+Storage** (which also says in one line what each database is) shows free disk space, the space missing databases still need, and a
+**Clean up partial downloads** button that asks first and never touches a
+download in progress. When a complete check finds newer installed sources, the workspace
 shows the available update count and the report offers a review banner;
 **Settings → Data & updates** lists the updates.
 To check reference data manually, open **Research → Offline reference data**.
@@ -513,7 +524,7 @@ Notes that affect accuracy:
 - Prioritizes clinical follow-ups and expands deeper lists only when needed
 - Adds quick report search and concern filters, with a compact Clinical view
   that reveals extra fields only when requested; click a Report overview tile
-  (Review first, Higher-priority, Context signals, Potentially favorable) to
+  (Review first, Worth a closer look, Background findings, Possible positives) to
   filter the findings to that group
 - Lifestyle-linked findings offer an "Add diet, medications, or habits" button
   that opens Context, rather than asking you to interpret them unaided
@@ -536,7 +547,13 @@ an external AI or research service, selected findings or raw calls may be sent
 to that provider. Profile deletion removes the local profile, but copies in a
 connected external vector database must be cleared there separately. Review the
 [AI chat data-flow notes](docs/ai-chat/README.md) before sending selected
-findings or raw calls to an AI provider. Do not put DNA exports, local
+findings or raw calls to an AI provider. To open a profile quickly, the app
+also saves the last report it built for each profile (`report_cache.json`, in
+that profile's folder under `samples/`). It is derived from your DNA, so it is
+as private as the profile database: it stays in the data folder, is not
+encrypted, is removed when you delete the profile or erase all data, and is
+rebuilt automatically whenever your data, the marker packs, a reference database
+or the app changes. "Refresh current report" always rebuilds it. Do not put DNA exports, local
 databases, `.env` values, or access tokens in GitHub commits. Development setup
 and repository-secret handling are documented in
 [Development](docs/development/README.md).

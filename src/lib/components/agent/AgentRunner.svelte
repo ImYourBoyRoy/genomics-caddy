@@ -1,6 +1,7 @@
 <!-- ./src/lib/components/agent/AgentRunner.svelte -->
 <script lang="ts">
   import { type AgentStep } from "../../utils/agentApis";
+  import CalmProgress from "../common/loading/CalmProgress.svelte";
 
   interface Props {
     steps: AgentStep[];
@@ -12,10 +13,10 @@
 
   function getStepIcon(status: AgentStep["status"]): string {
     switch (status) {
-      case "success": return "🟢";
-      case "error": return "🔴";
-      case "running": return "🔄";
-      default: return "⚪";
+      case "success": return "Done";
+      case "error": return "Problem";
+      case "running": return "Running";
+      default: return "Waiting";
     }
   }
 </script>
@@ -24,16 +25,11 @@
   <div class="runner-card">
     <div class="runner-header">
       <div class="title-area">
-        <span class="pulse-beacon"></span>
         <h3>Genomics Agent Research Loop Active</h3>
       </div>
-      <span class="percentage font-mono">{progressPercent}%</span>
     </div>
 
-    <!-- Progress bar -->
-    <div class="progress-bar-bg">
-      <div class="progress-bar-fill" style="width: {progressPercent}%"></div>
-    </div>
+    <CalmProgress message="Research is running" percent={progressPercent} />
 
     <!-- Terminal Output -->
     <div class="agent-terminal">
@@ -70,7 +66,7 @@
     margin: 40px auto;
   }
   .runner-card {
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     border-radius: 12px;
     padding: 24px;
@@ -87,49 +83,23 @@
     align-items: center;
     gap: 8px;
   }
-  .pulse-beacon {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #06b6d4;
-    box-shadow: 0 0 8px #06b6d4;
-    animation: beacon-glow 1.5s infinite ease-in-out;
-  }
-  @keyframes beacon-glow {
-    0%, 100% { opacity: 0.5; transform: scale(0.9); }
-    50% { opacity: 1; transform: scale(1.15); box-shadow: 0 0 14px #06b6d4; }
-  }
-  .percentage {
-    color: #06b6d4;
-    font-weight: 700;
-  }
-  .progress-bar-bg {
-    background: rgba(255, 255, 255, 0.05);
-    height: 6px;
-    border-radius: 3px;
-    overflow: hidden;
+  .runner-card :global(.calm-progress) {
     margin-bottom: 24px;
   }
-  .progress-bar-fill {
-    background: linear-gradient(90deg, #06b6d4 0%, var(--accent) 100%);
-    height: 100%;
-    border-radius: 3px;
-    transition: width 0.4s ease;
-  }
   .agent-terminal {
-    background: #08090d;
-    border: 1px solid rgba(6, 182, 212, 0.2);
+    background: var(--surface-inset);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   }
   .terminal-bar {
-    background: #11131c;
+    background: var(--surface-subtle);
     padding: 8px 12px;
     display: flex;
     align-items: center;
     gap: 6px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid var(--border-color);
   }
   .dot {
     width: 8px;
@@ -140,7 +110,7 @@
   .dot.yellow { background: #eab308; }
   .dot.green { background: #22c55e; }
   .terminal-title {
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     margin-left: 8px;
   }
@@ -154,12 +124,12 @@
     gap: 12px;
   }
   .terminal-line {
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     line-height: 1.4;
   }
   .terminal-line.running {
-    color: #06b6d4;
+    color: var(--status-info-text);
     animation: pulse-line 1.5s infinite ease-in-out;
   }
   @keyframes pulse-line {
@@ -167,15 +137,15 @@
     50% { opacity: 1; }
   }
   .terminal-line.success { color: var(--text-primary); }
-  .terminal-line.error { color: var(--danger); }
+  .terminal-line.error { color: var(--status-danger-strong-text); }
   .timestamp {
-    color: rgba(255, 255, 255, 0.2);
+    color: var(--text-muted);
     margin-right: 6px;
   }
   .terminal-message {
     padding-left: 24px;
-    font-size: 0.75rem;
-    color: #67e8f9;
+    font-size: var(--ds-fs-small);
+    color: var(--status-info-text);
     margin-top: 4px;
     opacity: 0.85;
   }
@@ -186,7 +156,7 @@
   .cursor-block {
     width: 6px;
     height: 12px;
-    background: #06b6d4;
+    background: var(--accent-bright);
     display: inline-block;
     animation: cursor-blink 1s infinite steps(2, start);
   }

@@ -37,7 +37,7 @@ describe('report severity theme tokens', () => {
 
   it('keeps shared accent text on the active theme token', () => {
     const accentBlock = source.slice(source.indexOf('.text-accent'), source.indexOf('/* Sections container */'));
-    expect(accentBlock).toContain('color: var(--accent);');
+    expect(accentBlock).toContain('color: var(--accent-bright);');
     expect(accentBlock).not.toContain('#818cf8');
   });
 

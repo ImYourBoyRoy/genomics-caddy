@@ -88,4 +88,62 @@ describe('Simple-first report controls', () => {
     expect(source).toContain('const previousClinicalProvenanceExpanded = clinicalProvenanceExpanded;');
     expect(source).toContain('if (presentationMode === \'clinical\') clinicalProvenanceExpanded = true;');
   });
+  it('owns chapter open state per profile and persists it through the chapter helpers', () => {
+    expect(source).toContain('let chapterOpen = $state<ReportChapterOpenState>(defaultChapterOpen());');
+    expect(source).toContain('chapterOpen = readChapterOpen(localStorage, profileId);');
+    expect(source).toContain('writeChapterOpen(localStorage, selectedSample.id, next);');
+    expect(source).toContain('onChapterToggle={setChapterOpen}');
+    expect(source).toContain('onSelectView={selectView}');
+    expect(source).not.toContain('revealAnchor');
+    expect(source).toContain('markerCount={visibleMarkerCount}');
+  });
+
+  it('opens the markers chapter before every marker, section and focus jump', () => {
+    const jumpToSection = source.slice(source.indexOf('function handleJumpToSection'), source.indexOf('function handleJumpToMarker('));
+    const jumpToMarker = source.slice(source.indexOf('function handleJumpToMarker('), source.indexOf('$effect(() => {\n    if (!generatedReport || !selectedSample?.id) return;'));
+    const jumpToMarkers = source.slice(source.indexOf('function handleJumpToMarkers'), source.indexOf('function collapseAll'));
+    const focus = source.slice(source.indexOf('async function focusFindings'), source.indexOf('function clearReportFilters'));
+    expect(jumpToSection).toContain("openChapter('markers');");
+    expect(jumpToMarker).toContain("openChapter('markers');");
+    expect(jumpToMarkers).toContain("openChapter('markers');");
+    expect(focus).toContain("openChapter('markers');");
+  });
+
+  it('loads chapter state before the Plan "View proof" jump effect runs', () => {
+    const load = source.indexOf('chapterOpen = readChapterOpen(localStorage, profileId);');
+    const jump = source.indexOf('const target = jumpToLinkId;');
+    expect(load).toBeGreaterThan(-1);
+    expect(jump).toBeGreaterThan(load);
+  });
+
+  it('puts the reading controls and marker cards in the markers chapter and the notices in the reference chapter', () => {
+    const markers = source.indexOf('{#snippet markersChapter()}');
+    const reference = source.indexOf('{#snippet referenceChapter()}');
+    expect(markers).toBeGreaterThan(source.indexOf('<DashboardSummaryPanel'));
+    expect(reference).toBeGreaterThan(markers);
+    const markersBody = source.slice(markers, reference);
+    expect(markersBody).toContain('<div class="report-controls no-print">');
+    expect(markersBody).toContain('<div class="sections-container">');
+    expect(markersBody).toContain('<header class="report-hero no-print">');
+    const referenceBody = source.slice(reference, source.indexOf('</DashboardSummaryPanel>'));
+    expect(referenceBody).toContain('<ReferenceIndex report={generatedReport} />');
+    expect(referenceBody).toContain('catalog-warnings-banner');
+    expect(source).toContain('<VectorPromotedSection');
+    expect(source).toContain('<DiscoveredFindingsBanner');
+  });
+
+  it('opens every chapter for printing and restores the on-screen choice without saving it', () => {
+    const print = source.slice(source.indexOf('async function printReport()'), source.indexOf('async function printClinicianSummary'));
+    expect(print).toContain('const previousChapterOpen = { ...chapterOpen };');
+    expect(print).toContain('chapterOpen = allChaptersOpen();');
+    expect(print).toContain('chapterOpen = previousChapterOpen;');
+    expect(print).not.toContain('writeChapterOpen');
+  });
+
+  it('does not restate the chapter title and purpose in the markers chapter hero', () => {
+    expect(source).not.toContain('report-hero-title');
+    expect(source).not.toContain('Curated genetic context for');
+    expect(source).toContain('Looking beyond packs?');
+    expect(source).toContain('Open Discovery');
+  });
 });

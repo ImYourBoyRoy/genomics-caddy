@@ -57,29 +57,48 @@ describe('Plan rows wrap on narrow windows (visual audit 2026-12-18)', () => {
   });
 });
 
-describe('Data controls button never covers the first content block (visual audit 2026-12-18)', () => {
+describe('Data controls button never covers the first content block (visual audit 2026-12-18, band 2026-12-21)', () => {
   const narrowStart = theme.indexOf('/* ===== Responsive Sidebar ===== */');
   const narrowEnd = theme.indexOf('/* ===== View Mode Buttons ===== */');
   const narrow = theme.slice(narrowStart, narrowEnd);
 
-  it('keeps the floating toggle at the top right with a 44px target', () => {
-    expect(narrow).toMatch(/\.mobile-sidebar-toggle \{[^}]*top: 0\.75rem;[^}]*right: 0\.75rem;[^}]*min-height: 44px;/);
+  it('keeps the floating toggle at the top right with a 44px target and a 14px label', () => {
+    expect(narrow).toMatch(/\.mobile-sidebar-toggle \{[^}]*top: 0\.25rem;[^}]*right: 0\.75rem;[^}]*min-height: 44px;/);
+    expect(narrow).toMatch(/\.mobile-sidebar-toggle \{[^}]*font-size: var\(--ds-fs-small\);/);
   });
 
-  it('reserves room below the toggle in the same media query that shows it', () => {
+  it('reserves a band for it above the scrolling page, in the same media query that shows it', () => {
     expect(narrowStart).toBeGreaterThan(-1);
     expect(narrow).toContain('@media (max-width: 900px)');
-    const reserve = narrow.match(/\.main-content,\s*\.app-layout\.focus-mode \.main-content \{[^}]*\}/)?.[0] ?? '';
-    // 0.75rem top offset + 44px (2.75rem) button = 3.5rem; 3.75rem leaves a 0.25rem gap.
-    expect(reserve).toContain('padding-top: 3.75rem;');
+    expect(narrow).toContain('--data-toggle-band: 3.25rem;');
+    // 0.25rem top offset + 44px (2.75rem) button = 3rem; the 3.25rem band leaves a 0.25rem gap.
+    expect(narrow).toMatch(/\.main-slot \{[^}]*padding-top: var\(--data-toggle-band\);/);
   });
 
-  it('wins over the 720px shorthand padding and the focus-mode padding by source order', () => {
+  it('clips the outer frame instead of hiding it, so a Jump link cannot scroll the band away', () => {
+    const rule = theme.match(/\n\.main-slot \{[^}]*\}/)?.[0] ?? '';
+    expect(rule).toContain('overflow: hidden;');
+    expect(rule).toContain('overflow: clip;');
+    expect(rule.indexOf('overflow: clip;')).toBeGreaterThan(rule.indexOf('overflow: hidden;'));
+  });
+
+  it('starts the scrolling page flush under the band (nothing stuck can slide under the button)', () => {
+    const reserve = narrow.match(/\.main-content \{[^}]*\}/)?.[0] ?? '';
+    expect(reserve).toContain('padding-top: 0;');
+    expect(reserve).not.toContain('3.75rem');
+    // Focus mode no longer pads the scrolling page: its button has a band (narrow) or a gutter (wide) of its own.
+    expect(theme).not.toContain('.app-layout.focus-mode .main-content {');
+  });
+
+  it('wins over the 720px shorthand padding by source order', () => {
     const shorthand = theme.indexOf('padding: 16px;');
-    const reserve = theme.indexOf('padding-top: 3.75rem;');
-    const focusMode = theme.indexOf('.app-layout.focus-mode .main-content {');
+    const reserve = theme.indexOf('.main-content {', narrowStart);
     expect(shorthand).toBeGreaterThan(-1);
     expect(reserve).toBeGreaterThan(shorthand);
-    expect(reserve).toBeGreaterThan(focusMode);
+  });
+
+  it('drops the band when printing', () => {
+    const print = theme.slice(theme.lastIndexOf('.main-slot {'));
+    expect(print).toMatch(/\.main-slot \{[^}]*padding: 0;/);
   });
 });

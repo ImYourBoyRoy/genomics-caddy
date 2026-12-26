@@ -49,6 +49,7 @@ Tauri/WebKit confirmation.
    - layout shift between consecutive frames
 5. Fix, rebuild, repeat with a new `--out` so before/after sheets can be compared.
 6. Interact via the bridge when needed: `POST /ui/clickText`, `/ui/resize`,
+   `/ui/scroll`, `/ui/focusNext`, `/ui/focusReport` (see docs/development/README.md, "QA bridge: scroll, keys and focus"),
    `GET /ui/snapshot`. Narrow layout: `GENOMICS_TAURI_AUDIT_WIDTH=640 GENOMICS_TAURI_AUDIT_HEIGHT=720`.
 7. Finish with `pnpm run audit:tauri-ui` (default and 640x720).
 

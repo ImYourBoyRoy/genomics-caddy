@@ -3,24 +3,24 @@
 Purpose: Decide the ONE thing to tell a person about the reference databases right now, and the one button that does it.
 The Databases page, the setup guide and the sidebar all read this, so they can never disagree.
 Inputs: the view the sidebar publishes (it owns every download) and the shared activity. Outputs: plain text and an action id.
-Honesty rules (AGENTS.md): an unknown size is left out, never guessed; progress numbers come from the activity as they are.
+Honesty rules (AGENTS.md): counts come from the catalog model; progress numbers come from the activity as they are.
 Nothing here reads DNA, genotypes or profile data.
 */
 
-import type { OfflineUpdateCheck } from '../../types/research';
-import { formatTransferSize } from '../../utils/offlineDownloadProgress';
-import { LOCK_REASON, indexAssets, type ActionLock, type DatabaseRowView, type DatabaseSummary } from '../sidebar/referenceDatabases';
+import { CATALOG_TOTAL, type CatalogModel } from '../../utils/referenceCatalogModel';
+import type { ReferenceUpdateMode } from '../../utils/referenceAutoPrefs';
+import { LOCK_REASON, type ActionLock, type DatabaseRowView } from '../sidebar/referenceDatabases';
 import type { ReferenceActivity } from '../sidebar/referenceActivity';
 
 /** What the sidebar publishes about the databases. */
 export interface DatabasesView {
   rows: DatabaseRowView[];
-  summary: DatabaseSummary;
-  /** Bytes still to fetch, or null when any size is unknown. */
-  missingBytes: number | null;
+  /** The one catalog model: every count and the headline come from it (nine files, never the number of rows). */
+  catalog: CatalogModel;
+  /** A remote update check is running. It never blocks a button. */
   checking: boolean;
   lock: ActionLock | null;
-  autoEnabled: boolean;
+  mode: ReferenceUpdateMode;
   autoNote: string;
   /** A short message after a button press. */
   notice: string;
@@ -34,20 +34,6 @@ export interface DatabasesGuide {
   title: string;
   body: string;
   action: { id: GuideActionId; label: string; enabled: boolean; disabledReason: string | null } | null;
-}
-
-/** Total size of the files not on disk yet. Null when one of them has no known size, so no total is made up. */
-export function missingDownloadBytes(status: OfflineUpdateCheck | null, missingIds: readonly string[]): number | null {
-  const assets = indexAssets(status);
-  let total = 0;
-  for (const id of missingIds) {
-    const asset = assets[id];
-    if (!asset) return null;
-    if (asset.local_present) continue;
-    if (!asset.remote_content_length || asset.remote_content_length <= 0) return null;
-    total += asset.remote_content_length;
-  }
-  return total > 0 ? total : null;
 }
 
 const databases = (count: number): string => `${count} ${count === 1 ? 'database' : 'databases'}`;
@@ -65,7 +51,7 @@ export function databasesGuide(view: DatabasesView | null, activity: ReferenceAc
   if (view?.lock === 'no_runtime') {
     return { kind: 'unavailable', tone: 'attention', title: 'Open the desktop app', body: LOCK_REASON.no_runtime, action: null };
   }
-  if (!view || view.checking || view.lock === 'status_unknown' || view.rows.every((row) => row.state === 'checking')) {
+  if (!view || view.catalog.unknown || view.lock === 'inventory') {
     return {
       kind: 'checking',
       tone: 'busy',
@@ -78,43 +64,42 @@ export function databasesGuide(view: DatabasesView | null, activity: ReferenceAc
   const enabled = view.lock === null;
   const disabledReason = view.lock ? LOCK_REASON[view.lock] : null;
   const failed = view.rows.filter((row) => row.error !== null);
-  const toFetch = view.rows.filter((row) => row.assetsToFetch.length > 0);
-
-  const toUpdate = view.rows.filter((row) => row.assetsToUpdate.length > 0);
+  const { missing, updates } = view.catalog.counts;
 
   if (failed.length > 0) {
     return {
       kind: 'fix',
       tone: 'attention',
-      title: `${databases(failed.length)} did not finish`,
+      title: failed.length === 1 ? `${failed[0].label} did not finish` : 'Some databases did not finish',
       body: 'What you already have still works. Each database says what went wrong.',
-      action: { id: toFetch.length > 0 ? 'download' : toUpdate.length > 0 ? 'update' : 'check', label: 'Try again', enabled, disabledReason },
+      action: { id: missing > 0 ? 'download' : updates > 0 ? 'update' : 'check', label: 'Try again', enabled, disabledReason },
     };
   }
-  if (toFetch.length > 0) {
-    const size = view.missingBytes === null ? '' : ` (about ${formatTransferSize(view.missingBytes)})`;
+  if (missing > 0) {
     return {
       kind: 'download',
       tone: 'attention',
-      title: `Download ${databases(toFetch.length)} to complete your report`,
-      body: `One press gets everything${size}, one file at a time. The large ones can take a while.`,
-      action: { id: 'download', label: `Download ${databases(toFetch.length)}`, enabled, disabledReason },
+      title: `Download ${databases(missing)} to complete your report`,
+      body: 'One press gets everything. The large files can take a while, and you can keep using the app.',
+      action: { id: 'download', label: `Download ${databases(missing)}`, enabled, disabledReason },
     };
   }
-  if (toUpdate.length > 0) {
+  if (updates > 0) {
     return {
       kind: 'update',
       tone: 'update',
-      title: `Newer data is ready for ${databases(toUpdate.length)}`,
+      title: `Newer data is ready for ${databases(updates)}`,
       body: 'Your current copies keep working until the new ones are in place.',
-      action: { id: 'update', label: `Update ${databases(toUpdate.length)}`, enabled, disabledReason },
+      action: { id: 'update', label: `Update ${databases(updates)}`, enabled, disabledReason },
     };
   }
   return {
     kind: 'ready',
     tone: 'ok',
-    title: `All ${view.summary.total} databases are ready`,
+    title: `All ${CATALOG_TOTAL} databases are ready`,
     body: 'There is nothing you need to do. Your report uses them automatically.',
-    action: { id: 'check', label: 'Check for updates', enabled, disabledReason },
+    action: view.checking
+      ? { id: 'check', label: 'Checking…', enabled: false, disabledReason: null }
+      : { id: 'check', label: 'Check for updates', enabled, disabledReason },
   };
 }

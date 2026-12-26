@@ -1,16 +1,41 @@
 import { describe, expect, it } from 'vitest';
-import { AUTO_RECENT_WINDOW_MS, autoRetryDelay, decideAutoMaintenance, type AutoMaintainInput } from './referenceAutoMaintain';
-import { clearAssetsRemoved, isAutoMaintainEnabled, loadRemovedAssets, markAssetsRemoved, setAutoMaintainEnabled } from './referenceAutoPrefs';
+import {
+  AUTO_RECENT_WINDOW_MS,
+  REFERENCE_CHECK_MAX_AGE_MS,
+  autoRetryDelay,
+  decideAutoMaintenance,
+  launchCheckDecision,
+  referenceUpdateNote,
+  type AutoMaintainInput,
+} from './referenceAutoMaintain';
+import {
+  clearAssetsRemoved,
+  dismissModeNotice,
+  getReferenceCheckTiming,
+  getReferenceUpdateMode,
+  loadRemovedAssets,
+  markAssetsRemoved,
+  setReferenceCheckTiming,
+  setReferenceUpdateMode,
+  shouldShowModeNotice,
+} from './referenceAutoPrefs';
 
 const base: AutoMaintainInput = {
-  enabled: true, runtimeAvailable: true, busy: false, statusFresh: true,
+  mode: 'auto', runtimeAvailable: true, busy: false, statusFresh: true,
   missing: [], outdated: [], removedByUser: new Set(), recentlyHandled: {}, now: 1_000_000, retryNotBefore: 0,
 };
 
 describe('decideAutoMaintenance', () => {
-  it('does nothing when off, busy, unavailable, or the status is not trustworthy', () => {
+  it('acts only in auto mode: manual and notify never download or update', () => {
+    const want = { missing: ['gwas_catalog'], outdated: ['clingen_gene_validity'] };
+    expect(decideAutoMaintenance({ ...base, ...want, mode: 'manual' })).toEqual({ kind: 'idle' });
+    expect(decideAutoMaintenance({ ...base, ...want, mode: 'notify' })).toEqual({ kind: 'idle' });
+    expect(decideAutoMaintenance({ ...base, ...want, mode: 'auto' }).kind).toBe('run');
+  });
+
+  it('does nothing when busy, unavailable, or the status is not trustworthy', () => {
     const want = { missing: ['gwas_catalog'] };
-    for (const off of [{ enabled: false }, { busy: true }, { runtimeAvailable: false }, { statusFresh: false }]) {
+    for (const off of [{ busy: true }, { runtimeAvailable: false }, { statusFresh: false }]) {
       expect(decideAutoMaintenance({ ...base, ...want, ...off })).toEqual({ kind: 'idle' });
     }
   });
@@ -42,19 +67,122 @@ describe('decideAutoMaintenance', () => {
   });
 });
 
+describe('launchCheckDecision', () => {
+  const nowMs = 1_800_000_000_000;
+  const secondsAgo = (ms: number) => Math.floor((nowMs - ms) / 1000);
+  const hour = 3600_000;
+
+  it('skips when every installed asset was checked less than 24 hours ago', () => {
+    const decision = launchCheckDecision('launch', [
+      { local_present: true, last_checked_at: secondsAgo(hour) },
+      { local_present: true, last_checked_at: secondsAgo(5 * hour) },
+    ], nowMs);
+    expect(decision.run).toBe(false);
+    expect(decision.checkDueInMs).toBeGreaterThan(18 * hour);
+    expect(decision.checkDueInMs).toBeLessThanOrEqual(REFERENCE_CHECK_MAX_AGE_MS - 5 * hour + 1000);
+  });
+
+  it('runs when any installed asset is older than 24 hours or was never checked', () => {
+    expect(launchCheckDecision('launch', [{ local_present: true, last_checked_at: secondsAgo(25 * hour) }], nowMs).run).toBe(true);
+    expect(launchCheckDecision('launch', [
+      { local_present: true, last_checked_at: secondsAgo(hour) },
+      { local_present: true, last_checked_at: null },
+    ], nowMs).run).toBe(true);
+  });
+
+  it('ignores assets that are not installed unless nothing is installed', () => {
+    expect(launchCheckDecision('launch', [
+      { local_present: true, last_checked_at: secondsAgo(hour) },
+      { local_present: false, last_checked_at: null },
+    ], nowMs).run).toBe(false);
+    expect(launchCheckDecision('launch', [{ local_present: false, last_checked_at: null }], nowMs).run).toBe(true);
+    expect(launchCheckDecision('launch', [{ local_present: false, last_checked_at: secondsAgo(hour) }], nowMs).run).toBe(false);
+    expect(launchCheckDecision('launch', [], nowMs).run).toBe(true);
+  });
+
+  it('never runs a scheduled check with manual timing', () => {
+    expect(launchCheckDecision('manual', [], nowMs).run).toBe(false);
+    expect(launchCheckDecision('manual', [{ local_present: true, last_checked_at: null }], nowMs).run).toBe(false);
+  });
+});
+
+describe('referenceUpdateNote', () => {
+  const note = { running: false, failures: 0, retryNotBefore: 0, now: 1000, updatesWaiting: 0 };
+
+  it('says in plain words that nothing downloads on its own in manual and notify', () => {
+    expect(referenceUpdateNote({ ...note, mode: 'manual' })).toMatch(/Nothing downloads on its own/);
+    expect(referenceUpdateNote({ ...note, mode: 'notify', updatesWaiting: 2 })).toBe('2 updates are ready. Nothing downloads until you press Update.');
+    expect(referenceUpdateNote({ ...note, mode: 'notify', updatesWaiting: 1 })).toMatch(/^1 update is ready/);
+    expect(referenceUpdateNote({ ...note, mode: 'notify' })).toMatch(/Nothing downloads until you choose/);
+  });
+
+  it('never claims automatic downloading outside auto mode', () => {
+    for (const mode of ['manual', 'notify'] as const) {
+      expect(referenceUpdateNote({ ...note, mode, updatesWaiting: 3 }).toLowerCase()).not.toContain('automatically');
+    }
+  });
+
+  it('describes running, retrying and idle states in auto mode', () => {
+    expect(referenceUpdateNote({ ...note, mode: 'auto', running: true })).toMatch(/background/);
+    expect(referenceUpdateNote({ ...note, mode: 'auto', failures: 1, retryNotBefore: 5000 })).toMatch(/did not finish/);
+    expect(referenceUpdateNote({ ...note, mode: 'auto' })).toMatch(/background/);
+  });
+});
+
 describe('referenceAutoPrefs', () => {
-  const memory = () => {
-    const data = new Map<string, string>();
+  const memory = (initial: Record<string, string> = {}) => {
+    const data = new Map<string, string>(Object.entries(initial));
     return { getItem: (key: string) => data.get(key) ?? null, setItem: (key: string, value: string) => void data.set(key, value) };
   };
 
-  it('is on by default, can be turned off, and survives missing storage', () => {
+  it('migrates the update mode: new key wins, legacy on is auto, legacy off is manual, nothing is manual', () => {
+    expect(getReferenceUpdateMode(memory())).toBe('manual');
+    expect(getReferenceUpdateMode(memory({ 'gc.referenceData.auto': 'on' }))).toBe('auto');
+    expect(getReferenceUpdateMode(memory({ 'gc.referenceData.auto': 'off' }))).toBe('manual');
+    expect(getReferenceUpdateMode(memory({ 'gc.referenceData.mode': 'notify', 'gc.referenceData.auto': 'on' }))).toBe('notify');
+    expect(getReferenceUpdateMode(memory({ 'gc.referenceData.mode': 'manual', 'gc.referenceData.auto': 'on' }))).toBe('manual');
+    expect(getReferenceUpdateMode(memory({ 'gc.referenceData.mode': 'auto', 'gc.referenceData.auto': 'off' }))).toBe('auto');
+    expect(getReferenceUpdateMode(memory({ 'gc.referenceData.mode': 'bogus', 'gc.referenceData.auto': 'on' }))).toBe('auto');
+    expect(getReferenceUpdateMode(memory({ 'gc.referenceData.mode': 'bogus' }))).toBe('manual');
+  });
+
+  it('persists each mode and survives missing or throwing storage', () => {
     const storage = memory();
-    expect(isAutoMaintainEnabled(storage)).toBe(true);
-    setAutoMaintainEnabled(false, storage);
-    expect(isAutoMaintainEnabled(storage)).toBe(false);
-    expect(isAutoMaintainEnabled(null)).toBe(true);
-    expect(() => setAutoMaintainEnabled(false, null)).not.toThrow();
+    for (const mode of ['notify', 'auto', 'manual'] as const) {
+      setReferenceUpdateMode(mode, storage);
+      expect(getReferenceUpdateMode(storage)).toBe(mode);
+    }
+    expect(getReferenceUpdateMode(null)).toBe('manual');
+    expect(() => setReferenceUpdateMode('auto', null)).not.toThrow();
+    const throwing = { getItem: () => { throw new Error('denied'); }, setItem: () => { throw new Error('denied'); } };
+    expect(getReferenceUpdateMode(throwing)).toBe('manual');
+    expect(() => setReferenceUpdateMode('auto', throwing)).not.toThrow();
+    expect(getReferenceCheckTiming(throwing)).toBe('launch');
+    expect(shouldShowModeNotice(throwing)).toBe(true);
+  });
+
+  it('check timing defaults to launch and persists manual', () => {
+    const storage = memory();
+    expect(getReferenceCheckTiming(storage)).toBe('launch');
+    setReferenceCheckTiming('manual', storage);
+    expect(getReferenceCheckTiming(storage)).toBe('manual');
+    setReferenceCheckTiming('launch', storage);
+    expect(getReferenceCheckTiming(storage)).toBe('launch');
+    expect(getReferenceCheckTiming(null)).toBe('launch');
+  });
+
+  it('shows the changed-default notice only to people with no stored choice, and only until dismissed', () => {
+    const storage = memory();
+    expect(shouldShowModeNotice(storage)).toBe(true);
+    dismissModeNotice(storage);
+    expect(shouldShowModeNotice(storage)).toBe(false);
+    expect(shouldShowModeNotice(memory({ 'gc.referenceData.auto': 'on' }))).toBe(false);
+    expect(shouldShowModeNotice(memory({ 'gc.referenceData.auto': 'off' }))).toBe(false);
+    expect(shouldShowModeNotice(memory({ 'gc.referenceData.mode': 'manual' }))).toBe(false);
+    expect(shouldShowModeNotice(null)).toBe(false);
+    const chosen = memory();
+    setReferenceUpdateMode('notify', chosen);
+    expect(shouldShowModeNotice(chosen)).toBe(false);
   });
 
   it('remembers what was deleted and forgets it when the person asks for it back', () => {

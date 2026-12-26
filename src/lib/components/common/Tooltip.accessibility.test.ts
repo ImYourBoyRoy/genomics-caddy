@@ -15,7 +15,13 @@ describe('Tooltip accessibility structure', () => {
     expect(source).toContain("interactiveClickBehavior = 'toggle'");
     expect(source).toContain('aria-label={label}');
     expect(source).toContain('aria-describedby={isOpen ? panelDescriptionId : undefined}');
-    expect(source).not.toContain('tabindex="0"');
+    // Round 10: the plain-text trigger is a press-to-explain control, so it takes a tab stop (keyboard users could not
+    // reach these explanations before) and answers Enter and Space like a button.
+    expect(source).toContain('role="button"');
+    expect(source).toContain('tabindex="0"');
+    expect(source).toContain('aria-expanded={isOpen}');
+    expect(source).toContain('onkeydown={handleTriggerKeydown}');
+    expect(source).toContain("if (event.key !== 'Enter' && event.key !== ' ') return;");
   });
 
   it('keeps interactive tooltip content out of tooltip role semantics', () => {
@@ -40,10 +46,10 @@ describe('Tooltip accessibility structure', () => {
     expect(source).toContain('onclick={handleTriggerClick}');
   });
 
-  it('keeps explanatory chips as inline notes instead of 44px buttons', () => {
+  it('keeps explanatory chips as inline notes (a focusable span, never a 44px button)', () => {
     expect(source).toContain('class={`tooltip-trigger ${triggerClass}`}');
     expect(source).not.toContain('<button');
-    expect(source).not.toContain('tabindex="0"');
+    expect(source).toContain('tabindex="0"');
     expect(source).not.toMatch(/\.tooltip-trigger \{[\s\S]*?min-height: 44px/);
   });
 

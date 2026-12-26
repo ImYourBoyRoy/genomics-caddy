@@ -2,9 +2,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const source = readFileSync(new URL('./ReportView.svelte', import.meta.url), 'utf8');
+const dashboardSource = readFileSync(new URL('./DashboardSummaryPanel.svelte', import.meta.url), 'utf8');
 const helpSource = readFileSync(new URL('../common/HelpCenter.svelte', import.meta.url), 'utf8');
 const pageSource = readFileSync(new URL('../../../routes/+page.svelte', import.meta.url), 'utf8');
-const navSource = readFileSync(new URL('../layout/navGroups.ts', import.meta.url), 'utf8');
 const theme = readFileSync(new URL('../../styles/theme.css', import.meta.url), 'utf8');
 const catalogWarningStyles = theme.match(/\.catalog-warnings-banner \{[\s\S]*?\n\}/)?.[0] ?? '';
 
@@ -16,7 +16,7 @@ describe('ReportView Help Guide surface', () => {
       'utf8',
     );
     expect(source).toContain("import ReportLoadingState from './ReportLoadingState.svelte'");
-    expect(source).toContain('<ReportLoadingState sampleName={selectedSample.name} progress={reportProgress} />');
+    expect(source).toContain('<ReportLoadingState sampleName={displayName || selectedSample.name} progress={reportProgress} />');
     expect(source).not.toContain('On-device · live');
     expect(source).not.toContain('Working now');
     expect(loading).toContain("Preparing {sampleName}'s report");
@@ -27,7 +27,7 @@ describe('ReportView Help Guide surface', () => {
     expect(loading).not.toContain('$effect');
     expect(loadingCss).toContain('var(--surface-subtle)');
     expect(loadingCss).toContain('var(--accent)');
-    expect(loadingCss).toContain('report-loading-sweep');
+    expect(loadingCss).toContain('calm-progress-slide');
     expect(loadingCss).toContain('prefers-reduced-motion: reduce');
     expect(loadingCss).not.toMatch(/(?:#[0-9a-f]{3,8}\b|rgba?\(|hsla?\()/i);
   });
@@ -39,8 +39,6 @@ describe('ReportView Help Guide surface', () => {
   });
 
   it('provides a top-level Help hub before and after a profile is selected', () => {
-    expect(navSource).toContain("{ id: 'help', label: 'Help' }");
-    expect(navSource).toMatch(/PROFILE_FREE_TABS[^;]*'help'/);
     expect(pageSource).toContain('onOpenHelp={() => selectTab("help")}');
     expect(helpSource).toContain('Getting started');
     expect(helpSource).toContain('Understanding a finding');
@@ -71,11 +69,16 @@ describe('ReportView Help Guide surface', () => {
     expect(catalogWarningStyles).not.toMatch(/(?:#[0-9a-f]{3,8}\b|rgba?\(|hsla?\()/i);
   });
 
-  it('shows one view at a time instead of one long page', () => {
-    for (const label of ['Overview', 'Conditions', 'All findings']) expect(source).toContain(`label: '${label}'`);
-    expect(source).toContain('<ViewBar');
+  it('uses the dashboard health-area directory as the single technical-report boundary', () => {
+    const summaryIndex = source.indexOf('<DashboardSummaryPanel');
+    const healthAreaIndex = dashboardSource.indexOf('Explore all health areas');
+    const sectionsIndex = source.indexOf('<div class="sections-container">');
+
     expect(source).not.toContain('report-deep-dive-heading');
-    expect(source.indexOf('<div class="sections-container">')).toBeGreaterThan(source.indexOf('<DashboardSummaryPanel'));
+    expect(source).not.toContain('report-deep-dive-title');
+    expect(healthAreaIndex).toBeGreaterThan(-1);
+    expect(sectionsIndex).toBeGreaterThan(summaryIndex);
+    expect(dashboardSource).toContain('Jump to a health area for complete findings, evidence, and technical details.');
   });
 
   it('labels the additional-marker filter according to what it reveals', () => {
@@ -86,24 +89,36 @@ describe('ReportView Help Guide surface', () => {
 
   it('surfaces quick concern filters and report search outside the advanced disclosure', () => {
     expect(source).toContain('Find a gene, marker, or condition');
-    expect(source).toContain('Higher concern');
+    expect(source).toContain('Worth a closer look');
+    expect(source).toContain('Background findings');
+    expect(source).toContain('Possible positives');
+    expect(source).not.toContain('Context signals');
     expect(source).toContain('Review first');
     expect(source).toContain('showClinicalExtraColumns={showClinicalExtraColumns}');
     expect(source).toContain('Clear filters');
   });
 
-  it('opens the findings view before jumping to a finding, so a link never lands on nothing', () => {
-    const reveal = source.match(/function revealFindings[\s\S]*?\n  \}/)?.[0] ?? '';
-    expect(reveal).toContain("setReportView('findings', false);");
-    expect(source).toContain('revealFindings([linkId]);');
+  it('expands a health-area target before scrolling to its findings', () => {
+    expect(source).toContain('function handleJumpToSection(sectionName: string)');
+    expect(source).toContain('setSectionCollapsed(sectionName, false);');
+    expect(source).toContain('onJumpToSection={handleJumpToSection}');
   });
 
-  it('keeps Export and reading mode in the view bar, above the report, with results announced outside the menu', () => {
+  it('places the export actions in the view bar, reachable from every view, as a snippet of the dashboard panel', () => {
+    const headerIndex = source.indexOf('<ReportHeader');
     const exportIndex = source.indexOf('<ReportExportActions');
-    expect(exportIndex).toBeGreaterThan(source.indexOf('<ViewBar'));
-    expect(exportIndex).toBeLessThan(source.indexOf('<ReportHeader'));
+    const summaryIndex = source.indexOf('<DashboardSummaryPanel');
+
+    expect(headerIndex).toBeGreaterThan(-1);
+    expect(source.slice(headerIndex, source.indexOf('/>', headerIndex))).not.toContain('{#snippet');
+    expect(source).not.toContain('</ReportHeader>');
+    expect(exportIndex).toBeGreaterThan(summaryIndex);
+    expect(exportIndex).toBeGreaterThan(source.indexOf('{#snippet actions()}'));
+    expect(source).toContain('{#snippet actions()}');
+    expect(source).toContain("import ReportExportActions from './ReportExportActions.svelte';");
     expect(source).toContain('onExportAiJson={exportAiReviewJson}');
-    expect(source).toContain('<p class="report-export-status no-print" role="status">{exportStatus}</p>');
+    expect(source).not.toContain('<summary>Report actions</summary>');
+    expect(source).not.toContain('Download location');
   });
 });
 

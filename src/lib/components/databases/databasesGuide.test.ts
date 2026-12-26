@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { DatabaseRowView } from '../sidebar/referenceDatabases';
 import { IDLE_ACTIVITY } from '../sidebar/referenceActivity';
-import { databasesGuide, missingDownloadBytes, type DatabasesView } from './databasesGuide';
+import { databasesGuide, type DatabasesView } from './databasesGuide';
 
 function row(id: string, over: Partial<DatabaseRowView> = {}): DatabaseRowView {
   return {
@@ -11,9 +11,11 @@ function row(id: string, over: Partial<DatabaseRowView> = {}): DatabaseRowView {
 }
 
 function view(rows: DatabaseRowView[], over: Partial<DatabasesView> = {}): DatabasesView {
+  const count = (key: 'assetsToFetch' | 'assetsToUpdate') => rows.reduce((sum, each) => sum + each[key].length, 0);
+  const counts = { missing: count('assetsToFetch'), updates: count('assetsToUpdate') };
   return {
-    rows, summary: { total: rows.length } as DatabasesView['summary'], missingBytes: null, checking: false, lock: null,
-    autoEnabled: true, autoNote: '', notice: '', ...over,
+    rows, catalog: { counts, unknown: false, active: false } as DatabasesView['catalog'], checking: false, lock: null,
+    mode: 'notify', autoNote: '', notice: '', ...over,
   };
 }
 
@@ -29,8 +31,8 @@ describe('databasesGuide', () => {
     expect(databasesGuide(view([row('c')]), IDLE_ACTIVITY)).toMatchObject({ kind: 'ready', action: { id: 'check' } });
   });
 
-  it('counts databases, not files, and never offers to update or download zero', () => {
-    expect(databasesGuide(view([missing]), IDLE_ACTIVITY).action?.label).toBe('Download 1 database');
+  it('uses the catalog count (never the number of rows), and never offers to update or download zero', () => {
+    expect(databasesGuide(view([missing]), IDLE_ACTIVITY).action?.label).toBe('Download 2 databases');
     const views = [view([row('c', { error: failure })]), view([row('c', { error: failure, assetsToUpdate: ['c1'] })]), view([stale]), view([row('c')])];
     for (const each of views) expect(databasesGuide(each, IDLE_ACTIVITY).action?.label).not.toMatch(/\b0\b/);
   });
@@ -42,26 +44,14 @@ describe('databasesGuide', () => {
     expect(failed({})).toBe('check');
   });
 
-  it('leaves the size out when it is not known', () => {
-    expect(databasesGuide(view([missing]), IDLE_ACTIVITY).body).not.toContain('about');
-    expect(databasesGuide(view([missing], { missingBytes: 5_000_000 }), IDLE_ACTIVITY).body).toContain('about');
-  });
-
   it('offers no second button during a run, and says why a locked button is off', () => {
     expect(databasesGuide(view([missing]), { ...IDLE_ACTIVITY, active: true, headline: 'Downloading' })).toMatchObject({ kind: 'working', action: null });
-    const locked = databasesGuide(view([missing], { lock: 'importing' as DatabasesView['lock'] }), IDLE_ACTIVITY).action;
+    const locked = databasesGuide(view([missing], { lock: 'busy' }), IDLE_ACTIVITY).action;
     expect(locked?.enabled).toBe(false);
   });
 
   it('says it is checking until the state is known', () => {
     expect(databasesGuide(null, IDLE_ACTIVITY).kind).toBe('checking');
-    expect(databasesGuide(view([missing], { lock: 'status_unknown' }), IDLE_ACTIVITY).kind).toBe('checking');
-  });
-});
-
-describe('missingDownloadBytes', () => {
-  it('returns null instead of a partial total when a file is unknown', () => {
-    expect(missingDownloadBytes(null, ['a'])).toBeNull();
-    expect(missingDownloadBytes(null, [])).toBeNull();
+    expect(databasesGuide(view([missing], { lock: 'inventory' }), IDLE_ACTIVITY).kind).toBe('checking');
   });
 });

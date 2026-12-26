@@ -22,36 +22,41 @@ import { onMount, onDestroy, untrack } from 'svelte';
     refreshGnomadFrequencyCache,
     deleteOfflineDatabase,
     removeOfflineDownload,
+    cancelOfflineDownloads,
   } from '../../api/tauri';
   import type { ReferenceStatusDetails } from '../../api/tauri';
   import type { GnomadReadinessStatus } from '../../types/research';
   import { PRIMARY_CATALOG_IDS } from '../../utils/primaryCatalogs';
-  import { autoRetryDelay, decideAutoMaintenance } from '../../utils/referenceAutoMaintain';
+  import { autoRetryDelay, decideAutoMaintenance, launchCheckDecision, referenceUpdateNote } from '../../utils/referenceAutoMaintain';
   import {
     clearAssetsRemoved,
-    isAutoMaintainEnabled,
+    dismissModeNotice,
+    getReferenceCheckTiming,
+    getReferenceUpdateMode,
     loadRemovedAssets,
     markAssetsRemoved,
-    setAutoMaintainEnabled,
+    setReferenceCheckTiming,
+    setReferenceUpdateMode,
+    shouldShowModeNotice,
+    type ReferenceCheckTiming,
+    type ReferenceUpdateMode,
   } from '../../utils/referenceAutoPrefs';
+  import { getLocalInventoryForLaunch } from '../../api/offlineStorage';
   import ReferenceStoragePanel from '../settings/ReferenceStoragePanel.svelte';
-  import { clearOfflineUpdate, formatUpdateSummary, hasFreshProvenOfflineUpdate, hasTrustworthyUpdateFlags, isCompleteOfflineStatus, listOfflineUpdates, offlineStatusFailureMessage } from '../../utils/offlineUpdates';
-  import ActivityPulse from '../common/loading/ActivityPulse.svelte';
+  import { formatUpdateSummary, hasFreshProvenOfflineUpdate, hasTrustworthyUpdateFlags, isCompleteOfflineStatus, listOfflineUpdates, offlineStatusFailureMessage } from '../../utils/offlineUpdates';
+  import CalmProgress from '../common/loading/CalmProgress.svelte';
   import Tooltip from '../common/Tooltip.svelte';
   import DownloadProgressDetails from './DownloadProgressDetails.svelte';
   import ProgressTrack from './ProgressTrack.svelte';
   import SettingsDialog, { type SettingsSection } from '../settings/SettingsDialog.svelte';
   import DataStatusCard from './DataStatusCard.svelte';
   import ReferenceDatabasesPanel from './ReferenceDatabasesPanel.svelte';
-  import ReferenceActivityBar from './ReferenceActivityBar.svelte';
   import {
     REFERENCE_DATABASES,
     deleteConfirmation,
     deriveDatabaseRow,
     explainSyncError,
     indexAssets,
-    missingAssetIds,
-    summarizeDatabases,
     type ActionLock,
     type AssetLive,
     type DatabaseRowView,
@@ -60,9 +65,8 @@ import { onMount, onDestroy, untrack } from 'svelte';
   } from './referenceDatabases';
   import {
     buildActivity,
-    completeAsset,
-    noteActiveAsset,
     startPlan,
+    summarizeParallel,
     type ActivityPlan,
     type FinishingPhase,
     type PlanKind,
@@ -72,14 +76,23 @@ import { onMount, onDestroy, untrack } from 'svelte';
   import { packUpdateStore } from '../../utils/packUpdateState.svelte';
   import { classifyUpdateError, type ClassifiedUpdateError } from '../../utils/updateErrors';
   import { appUpdateState } from '../../utils/appUpdateState';
-  import { formatTransferEta, formatTransferSize, updateDownloadProgress, type DownloadProgressSample } from '../../utils/offlineDownloadProgress';
+  import { formatTransferEta, formatTransferSize } from '../../utils/offlineDownloadProgress';
+  import { referenceInventory } from '../../stores/referenceInventory.svelte';
+  import {
+    assetIndexedFlag,
+    effectiveStage,
+    retryRemainingSeconds,
+    shownEtaSeconds,
+    type AssetStateEvent,
+    type ImportProgressEvent,
+  } from '../../utils/referenceInventoryReducer';
   import {
     emptyResourceSync,
     reduceResourceSync,
     type ResourceSyncEvent,
     type ResourceSyncTelemetry,
   } from '../../utils/resourceSyncTelemetry';
-  import { databasesGuide, missingDownloadBytes, type DatabasesView, type GuideActionId } from '../databases/databasesGuide';
+  import type { DatabasesView, GuideActionId } from '../databases/databasesGuide';
   import '#lib/styles/components/sidebar.css';
   import '#lib/styles/components/sidebar-progress.css';
   import '#lib/styles/components/reference-data-panel.css';
@@ -99,8 +112,9 @@ import { onMount, onDestroy, untrack } from 'svelte';
       • Error callout when a download fails.
       • Accurate file sizes from manifest display_size field.
   - Mount GenomeImportPanel and SampleList components.
-  - Own every reference-database download, update and delete, and publish that state to the Databases page and the
-    setup guide; show a short summary with the next step and the sticky activity strip here.
+  - Own every reference-database download, update, delete and retry, and publish that state to the Databases page and
+    the setup guide (onDatabasesChange). The sidebar itself shows a short "Reference data" card: status, one action, a
+    way into the Databases page, and the folded update checks.
   */
 
   interface Props {
@@ -129,7 +143,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
       runGuideAction: (id: GuideActionId) => void;
       /** One database's own button (download, update, try again, delete, stop). */
       runDatabaseAction: (rowId: string, actionId: RowAction['id']) => void;
-      setAutoMaintain: (enabled: boolean) => void;
+      setUpdateMode: (mode: ReferenceUpdateMode) => void;
       openSettings: (section?: SettingsSection) => void;
     }) => void;
     /** Everything the Databases page and the setup guide show; the sidebar stays the owner. */
@@ -190,7 +204,9 @@ import { onMount, onDestroy, untrack } from 'svelte';
   }: Props = $props();
 
   let customDir = $state<string | null>(null);
-  let offlineStatus = $state<OfflineUpdateCheck | null>(null);
+  // One store holds what is on this computer and what is happening to it (see stores/referenceInventory.svelte.ts).
+  // This is the same data in the older status shape; it is null only until the local files have been read.
+  const offlineStatus = $derived<OfflineUpdateCheck | null>(referenceInventory.snapshot);
   let syncingAll = $state(false);
   /** Latest bulk Sync All status line (from `__bulk__` or active asset phases). */
   let bulkSyncMessage = $state('');
@@ -198,18 +214,11 @@ import { onMount, onDestroy, untrack } from 'svelte';
   let forceRedownload = $state(false);
   let syncErrors = $state<Record<string, string>>({});
   let syncMessages = $state<Record<string, string>>({});
-  /** assetId -> in-progress download stats */
-  let downloadProgress = $state<Record<string, DownloadProgressSample>>({});
+  /** assetId -> in-progress download stats (from the shared inventory store) */
+  const downloadProgress = $derived(referenceInventory.state.downloads);
   /** assetId -> currently syncing */
   let syncingAsset = $state<Record<string, boolean>>({});
-  interface ImportProgressInfo {
-    percent?: number | null;
-    rows_processed: number;
-    rows_per_second?: number;
-    eta_seconds?: number | null;
-    message: string;
-  }
-  let importProgress = $state<Record<string, ImportProgressInfo>>({});
+  const importProgress = $derived(referenceInventory.state.imports);
   interface SyncPhaseInfo {
     phase: string;
     step: number;
@@ -233,38 +242,36 @@ import { onMount, onDestroy, untrack } from 'svelte';
   let resourceSyncTelemetry: ResourceSyncTelemetry = emptyResourceSync();
   /** Files the current run set out to handle; drives "Downloading 2 of 6" and the per-row "Waiting" state. */
   let activityPlan = $state<ActivityPlan | null>(null);
-  /** Backend imports run one at a time, so a new importing file means the previous one finished. */
-  let lastImportAssetId: string | null = null;
-  /** Files installed by the run that just ended, shown as ready until the refreshed inventory arrives. */
-  let recentlyFinished = $state<string[]>([]);
+  /** Per file: the event `seq` when a single sync was pressed, so a stale terminal stage is not shown as this sync's result. */
+  const syncStartSeq: Record<string, number> = {};
+  /** Per file: the event `seq` when this run started, so an older "ready" or "failed" is not mistaken for this run's. */
+  const planBaseline: Record<string, number> = {};
   let deletingDatabaseId = $state<string | null>(null);
   let databaseNotice = $state('');
+  /** The last update check (app, marker packs or databases) failed; reported by the embedded update checks. */
+  let dataChecksFailed = $state(false);
   let importPanelChoice = $state<boolean | null>(null);
 
   function beginPlan(kind: PlanKind, assetIds: readonly string[]): void {
-    lastImportAssetId = null;
-    recentlyFinished = [];
+    for (const id of assetIds) planBaseline[id] = referenceInventory.state.assets[id]?.seq ?? 0;
     activityPlan = startPlan(kind, assetIds);
   }
 
   function endPlan(): void {
-    lastImportAssetId = null;
-    if (activityPlan) recentlyFinished = [...activityPlan.completed];
     activityPlan = null;
   }
 
-  function markPlanAssetDone(assetId: string | null): void {
-    if (assetId) activityPlan = completeAsset(activityPlan, assetId);
+  /** A file of the current run is finished (ready, failed or stopped) by an event newer than the run's start. */
+  function planAssetSettled(assetId: string): boolean {
+    const asset = referenceInventory.state.assets[assetId];
+    if (!asset || asset.seq <= (planBaseline[assetId] ?? 0)) return false;
+    return asset.stage === 'ready' || asset.stage === 'failed' || asset.stage === 'cancelled';
   }
 
-  /** A file started importing: whichever file imported before it is done. */
-  function trackImportingAsset(assetId: string): void {
-    if (activityPlan) {
-      const next = noteActiveAsset(activityPlan, lastImportAssetId, assetId);
-      if (next !== activityPlan) activityPlan = next;
-    }
-    lastImportAssetId = assetId;
-  }
+  /** The run's list with its finished files taken from the store, so "2 of 6 done" is never inferred from a guess. */
+  const planView = $derived<ActivityPlan | null>(
+    activityPlan ? { ...activityPlan, completed: activityPlan.assetIds.filter((id) => planAssetSettled(id)) } : null,
+  );
 
   /** Fold one backend event into the overlay's structured telemetry. */
   function pushResourceSyncEvent(event: ResourceSyncEvent): void {
@@ -277,8 +284,8 @@ import { onMount, onDestroy, untrack } from 'svelte';
     });
   }
   // Do not present the previous probe's update flags while a new authoritative
-  // status check is running or has failed.
-  let offlineStatusFresh = $state(false);
+  // status check is running or has failed (the flag lives in the shared inventory store).
+  const offlineStatusFresh = $derived(referenceInventory.state.remote.fresh);
   // Why the last whole-check failed (not a partial one), in plain words; null when it worked.
   let offlineCheckError = $state<ClassifiedUpdateError | null>(null);
   const REFERENCE_STATUS_INTERVAL_MS = 24 * 60 * 60 * 1000;
@@ -290,9 +297,13 @@ import { onMount, onDestroy, untrack } from 'svelte';
   let packUpdateTimer: ReturnType<typeof setTimeout> | null = null;
   let referenceStatusFailures = 0;
   let lastReferenceStatusCheckAt = 0;
+  // When the sources are checked: 'launch' = at most one check per 24 h when the app opens, 'manual' = only the Check button.
+  let referenceCheckTiming = $state<ReferenceCheckTiming>(getReferenceCheckTiming());
 
   function scheduleReferenceStatusCheck(delayMs: number): void {
     if (referenceStatusTimer) clearTimeout(referenceStatusTimer);
+    referenceStatusTimer = null;
+    if (referenceCheckTiming === 'manual') return; // manual timing: nothing is ever scheduled
     referenceStatusTimer = setTimeout(() => {
       referenceStatusTimer = null;
       void runScheduledReferenceStatusCheck();
@@ -302,6 +313,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
   function scheduleAfterReferenceStatusCheck(result: StatusRefreshResult): void {
     if (result === 'stale') return;
     lastReferenceStatusCheckAt = Date.now();
+    if (referenceCheckTiming === 'manual') return; // a manual press never schedules the next check or a retry
     if (result === 'ready') {
       referenceStatusFailures = 0;
       scheduleReferenceStatusCheck(REFERENCE_STATUS_INTERVAL_MS);
@@ -313,7 +325,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
   }
 
   async function runScheduledReferenceStatusCheck(): Promise<void> {
-    if (!isTauri()) return;
+    if (!isTauri() || referenceCheckTiming === 'manual') return;
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
       scheduleReferenceStatusCheck(REFERENCE_STATUS_RETRY_DELAYS_MS[0]);
       return;
@@ -330,10 +342,45 @@ import { onMount, onDestroy, untrack } from 'svelte';
   }
 
   function handleReferenceNetworkOnline(): void {
+    if (referenceCheckTiming === 'manual') return;
+    // Coming back online only re-checks when a check is due or the last one failed.
+    if (referenceStatusFailures === 0 && Date.now() - lastReferenceStatusCheckAt < REFERENCE_STATUS_INTERVAL_MS) return;
     scheduleReferenceStatusCheck(0);
   }
 
+  /**
+   * The first check after launch. It reads the local inventory first (no network) and skips the remote check when every
+   * installed asset was checked in the last 24 h, or when check timing is manual. One check at a time.
+   */
+  async function startFirstReferenceStatusCheck(): Promise<void> {
+    if (isCheckingStatus) return;
+    const inventory = await getLocalInventoryForLaunch();
+    const decision = launchCheckDecision(
+      referenceCheckTiming,
+      (inventory?.tiers ?? []).flatMap((tier) => tier.assets),
+      Date.now(),
+    );
+    // No local inventory (older backend): fall back to the normal check unless the person chose manual timing.
+    if (decision.run || (!inventory && referenceCheckTiming === 'launch')) {
+      await loadSettingsAndStatus();
+      return;
+    }
+    if (!inventory) return;
+    try {
+      customDir = await getCustomDownloadDir();
+    } catch {
+      /* the folder control just shows the default */
+    }
+    // The local files are already in the shared inventory store (seeded at mount), so there is nothing to assign here.
+    if (decision.lastCheckedMs > 0) lastReferenceStatusCheckAt = decision.lastCheckedMs;
+    setUpdateState('ready', referenceCheckTiming === 'manual'
+      ? 'Local resources loaded. Press Check for updates when you want to look for newer versions.'
+      : 'Local resources loaded. Checked within the last day.');
+    if (referenceCheckTiming === 'launch') scheduleReferenceStatusCheck(Math.max(60_000, decision.checkDueInMs));
+  }
+
   function handleReferenceVisibilityChange(): void {
+    if (referenceCheckTiming === 'manual') return;
     const elapsed = Date.now() - lastReferenceStatusCheckAt;
     if (
       document.visibilityState === 'visible'
@@ -455,23 +502,28 @@ import { onMount, onDestroy, untrack } from 'svelte';
   let unlistenProgress: (() => void) | null = null;
   let unlistenImport: (() => void) | null = null;
   let unlistenPhase: (() => void) | null = null;
+  let unlistenAssetState: (() => void) | null = null;
+  let unwatchInventoryFocus: (() => void) | null = null;
   let statusRefreshGeneration = 0;
 
+  /**
+   * The slow remote check. It runs beside everything else and never locks a button: it only MERGES update flags,
+   * remote errors, the check time and remote sizes into the shared inventory. Local presence and counts come from the
+   * fast local inventory and the live events, never from this call.
+   */
   async function loadSettingsAndStatus(): Promise<StatusRefreshResult> {
     const generation = ++statusRefreshGeneration;
     let result: StatusRefreshResult = 'error';
     isCheckingStatus = true;
-    offlineStatusFresh = false;
-    setUpdateState('checking', 'Checking local inventory and remote identities…');
+    referenceInventory.beginRemoteCheck();
+    setUpdateState('checking', 'Checking remote identities for newer versions…');
     try {
       customDir = await getCustomDownloadDir();
       const status = await checkOfflineDataUpdates();
       if (generation !== statusRefreshGeneration) return 'stale';
-      offlineStatus = status;
-      recentlyFinished = [];
       offlineCheckError = null;
       // Updates found by the sources that answered stay visible even when another source could not be reached.
-      offlineStatusFresh = hasTrustworthyUpdateFlags(status);
+      referenceInventory.mergeRemote(status, hasTrustworthyUpdateFlags(status));
       if (!isCompleteOfflineStatus(status)) {
         setUpdateState(
           'attention',
@@ -492,8 +544,8 @@ import { onMount, onDestroy, untrack } from 'svelte';
     } catch (err) {
       if (generation !== statusRefreshGeneration) return 'stale';
       console.error('Failed to load custom download directory / offline status:', err);
-      offlineStatus = null;
-      offlineStatusFresh = false;
+      // What is on this computer is unchanged: only the update flags are no longer trusted.
+      referenceInventory.failRemoteCheck();
       offlineCheckError = classifyUpdateError(err, 'databases');
       setUpdateState(
         'error',
@@ -509,68 +561,42 @@ import { onMount, onDestroy, untrack } from 'svelte';
     }
   }
 
-  /** Refresh inventory asynchronously; the backend waits for an authoritative probe. */
+  /** True when no download, import or removal started from this window is still running. */
+  function noLocalRunActive(): boolean {
+    return !syncingAll && !updatingAllOutdated && !autoRunning && !Object.values(syncingAsset).some(Boolean);
+  }
+
+  /**
+   * Called when a run (or a storage change) finishes: re-read the files on disk (local only, no network) and let
+   * anything still shown as mid-run show the truth. The slow remote check is NOT repeated here.
+   */
   async function refreshStatusInBackground(): Promise<StatusRefreshResult> {
-    const generation = ++statusRefreshGeneration;
-    let result: StatusRefreshResult = 'error';
-    isCheckingStatus = true;
-    offlineStatusFresh = false;
-    setUpdateState('checking', 'Refreshing resource status…');
-    try {
-      const status = await checkOfflineDataUpdates();
-      if (generation !== statusRefreshGeneration) return 'stale';
-      offlineStatus = status;
-      recentlyFinished = [];
-      offlineCheckError = null;
-      // Updates found by the sources that answered stay visible even when another source could not be reached.
-      offlineStatusFresh = hasTrustworthyUpdateFlags(status);
-      if (!isCompleteOfflineStatus(status)) {
-        setUpdateState(
-          'attention',
-          offlineStatusFailureMessage(status),
-          { kind: 'status' },
-        );
+    const ok = await referenceInventory.refreshLocal();
+    if (!ok) {
+      // Older backend without the local inventory: fall back to the full check, which also seeds the store.
+      const before = referenceInventory.state.eventVersion;
+      try {
+        const status = await checkOfflineDataUpdates();
+        referenceInventory.seedFrom(status, before);
+        referenceInventory.mergeRemote(status, hasTrustworthyUpdateFlags(status));
+      } catch (err) {
+        console.error('Background offline status refresh failed:', err);
         return 'error';
       }
-      const pendingCount = listOfflineUpdates(status).length;
-      setUpdateState(
-        pendingCount > 0 ? 'available' : 'ready',
-        pendingCount > 0
-          ? `${pendingCount} newer remote resource version(s) available.`
-          : 'Local resources are current.',
-      );
-      result = 'ready';
-      return result;
-    } catch (err) {
-      if (generation !== statusRefreshGeneration) return 'stale';
-      console.error('Background offline status refresh failed:', err);
-      offlineStatusFresh = false;
-      offlineCheckError = classifyUpdateError(err, 'databases');
-      setUpdateState(
-        'error',
-        offlineCheckError.message,
-        { kind: 'status' },
-      );
-      return 'error';
-    } finally {
-      if (generation === statusRefreshGeneration) {
-        isCheckingStatus = false;
-        scheduleAfterReferenceStatusCheck(result);
-      }
     }
+    if (noLocalRunActive()) referenceInventory.settleRun();
+    return 'ready';
   }
 
   function clearAssetProgress(assetId: string) {
-    const { [assetId]: _d, ...restD } = downloadProgress;
-    downloadProgress = restD;
-    const { [assetId]: _i, ...restI } = importProgress;
-    importProgress = restI;
+    referenceInventory.clearProgress(assetId);
     const { [assetId]: _p, ...restP } = syncPhase;
     syncPhase = restP;
   }
 
+  /** An installed update is no longer pending (the next remote check may add it back). */
   function markAssetCurrent(assetId: string) {
-    offlineStatus = clearOfflineUpdate(offlineStatus, assetId) ?? offlineStatus;
+    referenceInventory.clearUpdateFlag(assetId);
   }
 
   async function runSyncAllMissing(options: { showOverlay?: boolean } = {}): Promise<void> {
@@ -585,7 +611,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
     let failureRetry: UpdateRetryTarget | null = null;
     syncingAll = true;
     databaseNotice = '';
-    beginPlan('download', missingAssetIds(offlineStatus));
+    beginPlan('download', referenceInventory.catalog.missingIds);
     resourceSyncOverlayActive = showOverlay;
     resourceSyncTelemetry = emptyResourceSync();
     if (showOverlay) {
@@ -600,8 +626,6 @@ import { onMount, onDestroy, untrack } from 'svelte';
     bulkActiveAssetId = null;
     syncErrors = {};
     syncMessages = {};
-    downloadProgress = {};
-    importProgress = {};
     syncPhase = {};
     try {
       const results = await syncAllOfflineMissing(selectedSample?.id ?? undefined);
@@ -653,9 +677,8 @@ import { onMount, onDestroy, untrack } from 'svelte';
       }
       bulkSyncMessage = '';
       bulkActiveAssetId = null;
-      importProgress = {};
       syncPhase = {};
-      downloadProgress = {};
+      // Re-read the files on disk only; the remote check is not repeated after a run.
       await refreshStatusInBackground();
       if (failureMessage && failureRetry) setUpdateState('error', failureMessage, failureRetry);
     }
@@ -680,14 +703,22 @@ import { onMount, onDestroy, untrack } from 'svelte';
       showDatabases,
       runGuideAction,
       runDatabaseAction: handleRowAction,
-      setAutoMaintain: setAutoEnabled,
+      setUpdateMode,
       openSettings: (section?: SettingsSection) => {
         if (section) settingsSection = section;
         settingsOpen = true;
       },
     });
 
-    void loadSettingsAndStatus();
+    // The local files are read first (instant, no network) and `offline:asset_state` events patch them in place, so
+    // the welcome card and the rows are truthful within a moment. The slow remote check runs after, beside them.
+    unlistenAssetState = await listen<AssetStateEvent>('offline:asset_state', (event) => {
+      referenceInventory.applyAssetState(event.payload);
+    });
+    unwatchInventoryFocus = referenceInventory.watchFocus();
+    void referenceInventory.refreshLocal();
+
+    void startFirstReferenceStatusCheck();
     // Marker packs are checked once shortly after launch so the sidebar card is truthful without a click.
     if (runtimeAvailable) {
       packUpdateTimer = setTimeout(() => { packUpdateTimer = null; void packUpdateStore.run(); }, 4000);
@@ -703,17 +734,13 @@ import { onMount, onDestroy, untrack } from 'svelte';
       bytes_downloaded: number;
       total_bytes: number;
       resumed_bytes?: number;
+      speed_bps?: number | null;
+      elapsed_secs?: number | null;
+      host?: string | null;
     }>('offline:download_progress', (event) => {
       const { asset_id, label, bytes_downloaded, total_bytes, resumed_bytes } = event.payload;
 
-      downloadProgress = {
-        ...downloadProgress,
-        [asset_id]: updateDownloadProgress(
-          downloadProgress[asset_id],
-          { bytesDone: bytes_downloaded, totalBytes: total_bytes, resumedBytes: resumed_bytes },
-          Date.now(),
-        ),
-      };
+      referenceInventory.applyDownloadProgress(event.payload);
       if (syncingAll || updatingAllOutdated) {
         bulkActiveAssetId = asset_id;
         bulkSyncMessage = `Downloading ${label}…`;
@@ -729,20 +756,12 @@ import { onMount, onDestroy, untrack } from 'svelte';
       });
     });
 
-    unlistenImport = await listen<ImportProgressInfo & { asset_id: string }>(
+    unlistenImport = await listen<ImportProgressEvent>(
       'offline:import_progress',
       (event) => {
         const { asset_id, ...payload } = event.payload;
-        importProgress = {
-          ...importProgress,
-          [asset_id]: payload,
-        };
-        // Clear download bar once import starts.
-        if (downloadProgress[asset_id]) {
-          const { [asset_id]: _, ...rest } = downloadProgress;
-          downloadProgress = rest;
-        }
-        trackImportingAsset(asset_id);
+        // The store drops the download bar once import starts.
+        referenceInventory.applyImportProgress(event.payload);
         if (syncingAll || updatingAllOutdated) {
           bulkActiveAssetId = asset_id;
           if (payload.message) {
@@ -777,10 +796,6 @@ import { onMount, onDestroy, untrack } from 'svelte';
         ...syncPhase,
         [asset_id]: { phase, step, total_steps, message },
       };
-      if (phase === 'import' && state === 'running') trackImportingAsset(asset_id);
-      // A tier boundary or a skipped file closes the file that was importing or not needed.
-      if (phase === 'skip') markPlanAssetDone(asset_id);
-      else if (asset_id === '__bulk__' && typeof tier === 'number') markPlanAssetDone(lastImportAssetId);
       if (syncingAll || updatingAllOutdated) {
         bulkSyncMessage = message;
         if (asset_id !== '__bulk__' && phase !== 'skip') {
@@ -809,6 +824,8 @@ import { onMount, onDestroy, untrack } from 'svelte';
     unlistenProgress?.();
     unlistenImport?.();
     unlistenPhase?.();
+    unlistenAssetState?.();
+    unwatchInventoryFocus?.();
   });
 
   async function handleBrowseDir() {
@@ -835,13 +852,18 @@ import { onMount, onDestroy, untrack } from 'svelte';
   }
 
   async function handleSyncAsset(assetId: string, force: boolean, refreshAfter = true, automatic = false): Promise<boolean> {
-    if (syncingAsset[assetId] || syncingAll) return false;
+    if (syncingAsset[assetId] || syncingAll) {
+      // Never ignore a press silently: say what is already running (an automatic run just waits and retries later).
+      if (!automatic) databaseNotice = 'A download is already running. Its progress is shown here.';
+      return false;
+    }
     // Asking for a database yourself undoes an earlier "delete it and do not bring it back".
     if (!automatic && removedAssets.has(assetId)) removedAssets = clearAssetsRemoved([assetId]);
     let failureMessage: string | null = null;
     let failureRetry: UpdateRetryTarget | null = null;
     let finalStatus: StatusRefreshResult = 'ready';
     syncingAsset = { ...syncingAsset, [assetId]: true };
+    syncStartSeq[assetId] = referenceInventory.state.assets[assetId]?.seq ?? 0;
     databaseNotice = '';
     const ownsPlan = activityPlan === null;
     if (ownsPlan) beginPlan('download', [assetId]);
@@ -896,11 +918,8 @@ import { onMount, onDestroy, untrack } from 'svelte';
       // Clear busy state FIRST so other Download buttons unlock immediately.
       syncingAsset = { ...syncingAsset, [assetId]: false };
       clearAssetProgress(assetId);
-      markPlanAssetDone(assetId);
       if (ownsPlan) endPlan();
-      // Await the authoritative refresh for both single and bulk updates. This
-      // keeps the visible badge and per-asset buttons synchronized with the
-      // final backend status before the update flow completes.
+      // Re-read the files on disk (local only). The slow remote check is not repeated after a single sync.
       if (refreshAfter) finalStatus = await refreshStatusInBackground();
       if (!failureMessage && finalStatus === 'error') {
         failureMessage = 'Update finished, but its final status could not be confirmed. Retry the status check.';
@@ -1031,7 +1050,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
     }
     if (hasFreshProvenOfflineUpdate(offlineStatusFresh, asset)) {
       // Only show Update when the server has a newer identity (not merely force-checked).
-      return { label: '🔄 Update', variant: 'warning', isForce: true };
+      return { label: 'Update', variant: 'warning', isForce: true };
     }
     if (forceRedownload) {
       return { label: '⬇ Re-download', variant: 'warning', isForce: true };
@@ -1089,9 +1108,11 @@ import { onMount, onDestroy, untrack } from 'svelte';
 
   let updatingAllOutdated = $state(false);
 
-  async function handleUpdateAllOutdated() {
+  /** `onlyIds` limits the run to those files (the Reference databases panel passes the model's update list). */
+  async function handleUpdateAllOutdated(onlyIds?: readonly string[]) {
     if (updatingAllOutdated || syncingAll || Object.values(syncingAsset).some(Boolean)) return;
-    const items = listOfflineUpdates(offlineStatusFresh ? offlineStatus : null);
+    const items = listOfflineUpdates(offlineStatusFresh ? offlineStatus : null)
+      .filter((item) => !onlyIds || onlyIds.includes(item.asset_id));
     if (items.length === 0) return;
     updatingAllOutdated = true;
     databaseNotice = '';
@@ -1117,72 +1138,20 @@ import { onMount, onDestroy, untrack } from 'svelte';
     if (retry.kind === 'missing') void handleSyncAllMissing();
     if (retry.kind === 'outdated') void handleUpdateAllOutdated();
   }
-  /** Catalogs with no local file yet (not "downloaded but not indexed"). */
-  let notDownloadedPrimary = $derived.by(() => {
-    if (!offlineStatus) return [] as string[];
-    const byId = new Map<string, OfflineAssetStatus>();
-    for (const tier of offlineStatus.tiers) {
-      for (const asset of tier.assets) byId.set(asset.asset_id, asset);
-    }
-    const labels: Record<string, string> = {
-      gwas_catalog: 'GWAS',
-      clinvar_variant_summary: 'ClinVar',
-      pharmgkb_clinical_variants: 'PharmGKB',
-      dbsnp_merged_json: 'dbSNP',
-    };
-    const out: string[] = [];
-    for (const id of PRIMARY_CATALOG_IDS) {
-      const asset = byId.get(id);
-      if (!asset?.local_present) out.push(labels[id] ?? id);
-    }
-    return out;
-  });
-
-  let localPrimarySummary = $derived.by(() => {
-    const byId = new Map<string, OfflineAssetStatus>();
-    for (const tier of offlineStatus?.tiers ?? []) {
-      for (const asset of tier.assets) byId.set(asset.asset_id, asset);
-    }
-
-    let present = 0;
-    let indexed = 0;
-    for (const id of PRIMARY_CATALOG_IDS) {
-      const asset = byId.get(id);
-      if (!asset?.local_present) continue;
-      present += 1;
-      if (asset.row_count > 0) indexed += 1;
-    }
-    return { present, indexed, total: PRIMARY_CATALOG_IDS.length };
-  });
-
-  /** Local file present but SQLite has 0 indexed rows. */
-  let notIndexedPrimary = $derived.by(() => {
-    if (!offlineStatus) return [] as string[];
-    const byId = new Map<string, OfflineAssetStatus>();
-    for (const tier of offlineStatus.tiers) {
-      for (const asset of tier.assets) byId.set(asset.asset_id, asset);
-    }
-    const labels: Record<string, string> = {
-      gwas_catalog: 'GWAS',
-      clinvar_variant_summary: 'ClinVar',
-      pharmgkb_clinical_variants: 'PharmGKB',
-      dbsnp_merged_json: 'dbSNP',
-    };
-    const out: string[] = [];
-    for (const id of PRIMARY_CATALOG_IDS) {
-      const asset = byId.get(id);
-      if (!asset?.local_present) continue;
-      if (asset.row_count === 0) out.push(labels[id] ?? id);
-    }
-    return out;
-  });
-
-  let missingPrimaryCount = $derived(notDownloadedPrimary.length + notIndexedPrimary.length);
+  /**
+   * THE catalog model (nine files, one state each, one headline). Every number and phrase a person reads about
+   * reference files comes from here; nothing in this component counts files itself. The 4-file "primary" list below
+   * (`missingPrimaryIds`) only feeds Automatic upkeep and is never shown.
+   */
+  const catalog = $derived(referenceInventory.catalog);
+  /** Names of the files that are not ready, for the screen-reader label of the attention pill. */
+  const notReadyNames = $derived(catalog.catalogs.filter((entry) => !entry.ready).map((entry) => entry.technical));
 
   let importingAny = $derived(Object.values(syncingAsset).some(Boolean) || syncingAll);
 
   // ---- Automatic upkeep: download what is missing and update what is outdated, quietly, with backoff ----
-  let autoEnabled = $state(isAutoMaintainEnabled());
+  let referenceMode = $state<ReferenceUpdateMode>(getReferenceUpdateMode());
+  let modeNoticeVisible = $state(shouldShowModeNotice());
   let removedAssets = $state<Set<string>>(loadRemovedAssets());
   let autoRunning = $state(false);
   let autoFailures = $state(0);
@@ -1201,21 +1170,40 @@ import { onMount, onDestroy, untrack } from 'svelte';
   });
 
   /** One plain line saying what the automatic upkeep is doing or will do. */
-  let autoNote = $derived.by(() => {
-    if (!autoEnabled) return 'Automatic upkeep is off. Use the buttons to download and update.';
-    if (autoRunning) return 'Updating reference data automatically…';
-    if (autoFailures > 0 && autoRetryNotBefore > Date.now()) {
-      return `A download did not finish. Trying again automatically around ${new Date(autoRetryNotBefore).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.`;
-    }
-    return 'Kept up to date automatically. Missing and newer databases are downloaded in the background.';
-  });
+  let autoNote = $derived(
+    referenceUpdateNote({
+      mode: referenceMode,
+      running: autoRunning,
+      failures: autoFailures,
+      retryNotBefore: autoRetryNotBefore,
+      now: Date.now(),
+      updatesWaiting: pendingUpdates.filter((item) => item.asset_id !== 'liftover_chain').length,
+    }),
+  );
 
-  function setAutoEnabled(enabled: boolean): void {
-    autoEnabled = enabled;
-    setAutoMaintainEnabled(enabled);
+  function setUpdateMode(mode: ReferenceUpdateMode): void {
+    referenceMode = mode;
+    setReferenceUpdateMode(mode);
+    modeNoticeVisible = false;
     autoFailures = 0;
     autoRetryNotBefore = 0;
     autoTick += 1;
+  }
+
+  function setCheckTiming(timing: ReferenceCheckTiming): void {
+    referenceCheckTiming = timing;
+    setReferenceCheckTiming(timing);
+    if (timing === 'manual') {
+      if (referenceStatusTimer) clearTimeout(referenceStatusTimer);
+      referenceStatusTimer = null;
+    } else {
+      scheduleReferenceStatusCheck(Math.max(60_000, lastReferenceStatusCheckAt + REFERENCE_STATUS_INTERVAL_MS - Date.now()));
+    }
+  }
+
+  function dismissUpdateModeNotice(): void {
+    dismissModeNotice();
+    modeNoticeVisible = false;
   }
 
   async function runAutoMaintenance(download: string[], update: string[]): Promise<void> {
@@ -1243,7 +1231,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
   $effect(() => {
     void autoTick;
     const decision = decideAutoMaintenance({
-      enabled: autoEnabled,
+      mode: referenceMode,
       runtimeAvailable,
       busy: autoRunning || isCheckingStatus || syncingAll || updatingAllOutdated || importingAny || sweepRunning,
       statusFresh: offlineStatusFresh,
@@ -1271,6 +1259,17 @@ import { onMount, onDestroy, untrack } from 'svelte';
     await refreshStatusInBackground();
   }
 
+  /** Stop active and queued downloads; partly saved files are kept and resume later. An import keeps running. */
+  async function handleCancelDownloads() {
+    try {
+      await cancelOfflineDownloads();
+      databaseNotice = 'Stopping the downloads. Partly saved files are kept and will resume.';
+    } catch (err) {
+      console.error('Cancel downloads failed:', err);
+      databaseNotice = `Could not stop the downloads. ${explainSyncError(err).message}`;
+    }
+  }
+
   async function handleCancelImport() {
     try {
       await cancelOfflineImport();
@@ -1285,22 +1284,47 @@ import { onMount, onDestroy, untrack } from 'svelte';
 
   function planQueued(assetId: string): boolean {
     if (!activityPlan || !(syncingAll || updatingAllOutdated || autoRunning)) return false;
-    return activityPlan.assetIds.includes(assetId) && !activityPlan.completed.includes(assetId);
+    return activityPlan.assetIds.includes(assetId) && !planAssetSettled(assetId);
+  }
+
+  /** A terminal stage that belongs to the sync just pressed (newer than when it started), not to an older run. */
+  function stageIsFromThisSync(assetId: string): boolean {
+    const asset = referenceInventory.state.assets[assetId];
+    return Boolean(asset && asset.seq > (syncStartSeq[assetId] ?? 0));
   }
 
   function liveFor(assetId: string, bulkError: ErrorText | null): AssetLive {
+    const inventory = referenceInventory.state;
     const asset = assetsById[assetId];
+    const stored = inventory.assets[assetId];
+    const stage = effectiveStage(inventory, assetId);
     const imp = importProgress[assetId];
-    const finishedInRun = (activityPlan?.completed ?? recentlyFinished).includes(assetId) && !syncingAsset[assetId];
-    const syncing = !finishedInRun && assetIsShowingProgress(assetId);
+    const stageWorking = stage === 'checking' || stage === 'downloading' || stage === 'retrying' || stage === 'indexing';
+    // Older backends send no stage: then the press and the progress events are the only signs, as before.
+    const settled = stage === 'ready' || stage === 'failed' || stage === 'cancelled';
+    const pressWaiting = assetIsShowingProgress(assetId) && !(settled && stageIsFromThisSync(assetId)) && stage !== 'queued' && stage !== 'downloaded';
+    const syncing = stageWorking || pressWaiting;
     const raw = syncErrors[assetId];
-    const finished = finishedInRun && !raw;
-    const stillMissing = asset ? !asset.local_present || asset.row_count <= 0 : false;
+    const cancelled = stage === 'cancelled' || (stage === 'failed' && stored?.errorKind === 'cancelled');
+    const failed = stage === 'failed' && !cancelled;
+    const stillMissing = asset ? !asset.local_present || !assetIndexedFlag(asset) : false;
+    const showError = !syncing && stage !== 'ready' && stage !== 'queued' && stage !== 'downloaded';
+    let error: ErrorText | null = null;
+    if (showError && !cancelled) {
+      if (failed) error = explainSyncError(stored?.stageMessage || raw || '', stored?.errorKind);
+      else if (raw) error = explainSyncError(raw);
+      else if (stillMissing) error = bulkError;
+    }
     return {
       syncing,
-      queued: !syncing && !finishedInRun && planQueued(assetId),
-      finished,
+      queued: !syncing && (stage === 'queued' || stage === 'downloaded' || (stage === null && planQueued(assetId))),
       phase: syncPhase[assetId]?.phase ?? null,
+      stage: stage === 'checking' && syncing ? 'checking' : stage,
+      cancelled: cancelled && !syncing,
+      retry: stage === 'retrying' && stored
+        ? { kind: stored.errorKind, attempt: stored.attempt, maxAttempts: stored.maxAttempts, secondsLeft: retryRemainingSeconds(stored, referenceInventory.now) }
+        : null,
+      etaShownSeconds: shownEtaSeconds(inventory, assetId),
       download: downloadProgress[assetId] ?? null,
       indexing: imp
         ? {
@@ -1311,7 +1335,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
             message: imp.message,
           }
         : null,
-      error: raw ? explainSyncError(raw) : stillMissing ? bulkError : null,
+      error,
     };
   }
 
@@ -1324,16 +1348,19 @@ import { onMount, onDestroy, untrack } from 'svelte';
   });
 
   let bulkBusy = $derived(syncingAll || updatingAllOutdated);
-  /** Why the row buttons are off, or null. Single downloads may overlap; a bulk run or a removal may not. */
+  /**
+   * Why the row buttons are off, or null. A running remote update check is never a reason. The only wait is the first
+   * read of the local files (well under a second). Single downloads may overlap; a bulk run or a removal may not.
+   */
   const actionLock = $derived<ActionLock | null>(
     !runtimeAvailable ? 'no_runtime'
       : sweepRunning ? 'sweep'
-      : !offlineStatus ? 'status_unknown'
-      : isCheckingStatus ? 'checking'
+      : !referenceInventory.seeded ? 'inventory'
       : bulkBusy || deletingDatabaseId !== null ? 'busy'
       : null,
   );
-  const deleteLock = $derived<ActionLock | null>(actionLock ?? (importingAny || autoRunning ? 'busy' : null));
+  /** Removing files needs every transfer and import to be idle, so it keeps the busy lock for real work. */
+  const deleteLock = $derived<ActionLock | null>(actionLock ?? (importingAny || autoRunning || referenceInventory.busy ? 'busy' : null));
 
   const databaseRows = $derived<DatabaseRowView[]>(
     REFERENCE_DATABASES.map((def) => deriveDatabaseRow({
@@ -1344,15 +1371,17 @@ import { onMount, onDestroy, untrack } from 'svelte';
       deleting: deletingDatabaseId === def.id,
       lock: actionLock,
       deleteLock,
+      remoteChecking: isCheckingStatus || referenceInventory.state.remote.checking,
     })),
   );
-  const databaseSummary = $derived(summarizeDatabases(databaseRows));
   const finishingPhase = $derived<FinishingPhase>(
     updatePhase === 'validating' || updatePhase === 'installed' || updatePhase === 'reloading' ? updatePhase : null,
   );
   const referenceActivity = $derived<ReferenceActivity>(buildActivity({
     rows: databaseRows,
-    plan: activityPlan,
+    parallel: summarizeParallel(referenceInventory.state, catalog),
+    catalog,
+    plan: planView,
     deleting: deletingDatabaseId ? (REFERENCE_DATABASES.find((db) => db.id === deletingDatabaseId)?.label ?? 'database') : null,
     finishing: finishingPhase,
   }));
@@ -1362,20 +1391,21 @@ import { onMount, onDestroy, untrack } from 'svelte';
     onActivityChange?.(referenceActivity);
   });
 
+  /** A database failed or needs another try. Missing or newer files are not failures: the card's action handles those. */
+  const databaseNeedsAttention = $derived(databaseRows.some((row) => row.error !== null || row.state === 'needs_attention'));
+  const updateCheckNeedsAttention = $derived(updatePhase === 'error' || updatePhase === 'attention' || dataChecksFailed);
+
   // The Databases page and the setup guide draw from the same facts as this sidebar.
-  const databasesView = $derived<DatabasesView>({
-    rows: databaseRows,
-    summary: databaseSummary,
-    missingBytes: missingDownloadBytes(offlineStatus, missingAssetIds(offlineStatus)),
-    checking: isCheckingStatus,
-    lock: actionLock,
-    autoEnabled,
-    autoNote,
-    notice: databaseNotice,
-  });
-  const databasesNext = $derived(databasesGuide(databasesView, referenceActivity));
   $effect(() => {
-    onDatabasesChange?.(databasesView);
+    onDatabasesChange?.({
+      rows: databaseRows,
+      catalog,
+      checking: isCheckingStatus,
+      lock: actionLock,
+      mode: referenceMode,
+      autoNote,
+      notice: databaseNotice,
+    });
   });
 
   /** The databases have their own page; Settings is the fallback when no page is wired up. */
@@ -1386,7 +1416,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
 
   function runGuideAction(id: GuideActionId): void {
     if (id === 'download') handleSyncAllMissing();
-    else if (id === 'update') void handleUpdateAllOutdated();
+    else if (id === 'update') void handleUpdateAllOutdated(catalog.updateIds);
     else void loadSettingsAndStatus();
   }
 
@@ -1453,7 +1483,9 @@ import { onMount, onDestroy, untrack } from 'svelte';
     const row = databaseRows.find((item) => item.id === rowId);
     const def = REFERENCE_DATABASES.find((item) => item.id === rowId);
     if (!row || !def) return;
-    if (actionId === 'stop') {
+    if (actionId === 'cancel') {
+      void handleCancelDownloads();
+    } else if (actionId === 'stop') {
       void handleCancelImport();
     } else if (actionId === 'delete') {
       confirmDeleteDatabase(row);
@@ -1472,13 +1504,13 @@ import { onMount, onDestroy, untrack } from 'svelte';
     importPanelChoice = !importPanelOpen;
   }
 
-  let needsAttention = $derived(updatesAvailable > 0 || missingPrimaryCount > 0);
+  let needsAttention = $derived(updatesAvailable > 0 || catalog.counts.missing > 0);
 
   let collapsedStatusLabel = $derived.by(() => {
     if (isCheckingStatus || updatePhase === 'checking') return 'Checking…';
     if (updatePhase === 'attention' && updateRetry?.kind === 'status') return 'Remote check incomplete';
     if (updatePhase === 'error') return 'Update issue';
-    if (offlineStatusFresh && updatesAvailable === 0 && missingPrimaryCount === 0) return 'Current';
+    if (offlineStatusFresh && updatesAvailable === 0 && !catalog.unknown && catalog.counts.missing === 0) return 'Current';
     return '';
   });
 
@@ -1514,9 +1546,9 @@ import { onMount, onDestroy, untrack } from 'svelte';
     <div class="liftover-status-copy">
       <strong>Liftover assembly</strong>
       {#if isChainDownloaded}
-        <span class="badge success">🟢 GRCh38 Active</span>
+        <span class="badge success">GRCh38 Active</span>
       {:else}
-        <span class="badge warning">⚠️ GRCh37 Only</span>
+        <span class="badge warning">GRCh37 Only</span>
       {/if}
     </div>
     <div class="liftover-status-actions">
@@ -1565,14 +1597,11 @@ import { onMount, onDestroy, untrack } from 'svelte';
           aria-live="polite"
         >{collapsedStatusLabel}</span>
       {/if}
-      {#if missingPrimaryCount > 0}
+      {#if !catalog.unknown && catalog.counts.missing > 0}
         <span
           class="missing-pill"
-          aria-label="{[
-            notDownloadedPrimary.length ? `${notDownloadedPrimary.join(', ')} not downloaded` : '',
-            notIndexedPrimary.length ? `${notIndexedPrimary.join(', ')} downloaded but not indexed` : '',
-          ].filter(Boolean).join(' · ')}"
-        >{missingPrimaryCount} need attention</span>
+          aria-label="{catalog.headline}. Not ready: {notReadyNames.join(', ')}"
+        >{catalog.headline}</span>
       {/if}
       {#if updatesAvailable > 0}
         <span
@@ -1600,7 +1629,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
         {/if}
         {#if offlineStatus}
           <div class="resource-local-summary">
-            <div><strong>Local catalogs:</strong> {localPrimarySummary.present}/{localPrimarySummary.total} available · {localPrimarySummary.indexed}/{localPrimarySummary.total} indexed.</div>
+            <div><strong>Local catalogs:</strong> {catalog.summary}.</div>
             <div>Imported DNA profiles and remote freshness are checked separately.</div>
           </div>
         {/if}
@@ -1624,31 +1653,59 @@ import { onMount, onDestroy, untrack } from 'svelte';
       <div class="db-attention-banner" role="status">Import in progress. Catalogs are processed in order while the database is busy.</div>
     {/if}
 
-    <label class="data-auto-toggle">
-      <input type="checkbox" checked={autoEnabled} onchange={(event) => setAutoEnabled((event.currentTarget as HTMLInputElement).checked)} />
-      <span>
-        <strong>Keep reference data up to date automatically</strong>
-        <small role="status" aria-live="polite">{autoNote}</small>
-      </span>
-    </label>
+    {#if modeNoticeVisible}
+      <div class="data-mode-notice" role="status">
+        <span>Reference data now updates only when you choose. You can switch on automatic updates here.</span>
+        <button type="button" class="btn btn-secondary btn-xs" onclick={dismissUpdateModeNotice}>Dismiss</button>
+      </div>
+    {/if}
+
+    <fieldset class="data-mode-group" data-auto-toggle>
+      <legend>How should reference data update?</legend>
+      <label class="data-mode-option">
+        <input type="radio" name="reference-update-mode" value="manual" checked={referenceMode === 'manual'} onchange={() => setUpdateMode('manual')} />
+        <span><strong>Manual</strong><small>Nothing downloads until you press a button.</small></span>
+      </label>
+      <label class="data-mode-option">
+        <input type="radio" name="reference-update-mode" value="notify" checked={referenceMode === 'notify'} onchange={() => setUpdateMode('notify')} />
+        <span><strong>Tell me when updates are ready</strong><small>We show a message. You choose when to download.</small></span>
+      </label>
+      <label class="data-mode-option">
+        <input type="radio" name="reference-update-mode" value="auto" checked={referenceMode === 'auto'} onchange={() => setUpdateMode('auto')} />
+        <span><strong>Update automatically</strong><small>Missing and newer databases download in the background.</small></span>
+      </label>
+      <p class="data-mode-note" role="status" aria-live="polite">{autoNote}</p>
+    </fieldset>
+
+    <fieldset class="data-mode-group">
+      <legend>When should the app look for updates?</legend>
+      <label class="data-mode-option">
+        <input type="radio" name="reference-check-timing" value="launch" checked={referenceCheckTiming === 'launch'} onchange={() => setCheckTiming('launch')} />
+        <span><strong>When the app opens</strong><small>At most once a day. It only asks the sources what is newest.</small></span>
+      </label>
+      <label class="data-mode-option">
+        <input type="radio" name="reference-check-timing" value="manual" checked={referenceCheckTiming === 'manual'} onchange={() => setCheckTiming('manual')} />
+        <span><strong>Only when I press Check for updates</strong><small>The app never looks on its own.</small></span>
+      </label>
+    </fieldset>
 
     <div class="data-actions">
       <button
         type="button"
         class="btn btn-sm"
-        class:btn-primary={missingPrimaryCount > 0}
-        class:btn-secondary={missingPrimaryCount === 0}
+        class:btn-primary={catalog.counts.missing > 0}
+        class:btn-secondary={catalog.counts.missing === 0}
         onclick={handleSyncAllMissing}
-        disabled={bulkBusy || Object.values(syncingAsset).some(Boolean) || !offlineStatus || sweepRunning || !runtimeAvailable || (missingPrimaryCount === 0 && !forceRedownload)}
+        disabled={bulkBusy || Object.values(syncingAsset).some(Boolean) || !offlineStatus || sweepRunning || !runtimeAvailable || (catalog.counts.missing === 0 && !forceRedownload)}
       >
-        {syncingAll ? 'Syncing…' : missingPrimaryCount > 0 ? `Download ${missingPrimaryCount} missing` : 'Nothing missing'}
+        {syncingAll ? 'Syncing…' : catalog.counts.missing > 0 ? `Download ${catalog.counts.missing} missing` : 'Nothing missing'}
       </button>
       {#if pendingUpdates.length > 0}
         <button
           type="button"
           class="btn btn-primary btn-sm"
           disabled={bulkBusy || updatingAllOutdated || Object.values(syncingAsset).some(Boolean) || sweepRunning || !runtimeAvailable}
-          onclick={handleUpdateAllOutdated}
+          onclick={() => void handleUpdateAllOutdated()}
         >
           {updatingAllOutdated ? 'Updating all…' : `Update all ${pendingUpdates.length} outdated`}
         </button>
@@ -1670,8 +1727,8 @@ import { onMount, onDestroy, untrack } from 'svelte';
     {/if}
 
     {#if syncingAll}
-      <div class="bulk-sync-panel" role="status" aria-live="polite">
-        <ActivityPulse message={bulkSyncMessage || 'Sync All Missing · working…'} accent="var(--status-success-text)" />
+      <div class="bulk-sync-panel">
+        <CalmProgress message={bulkSyncMessage || 'Sync All Missing · working…'} accent="var(--status-success-text)" />
         {#if bulkActiveAssetId && downloadProgress[bulkActiveAssetId]}
           {@const prog = downloadProgress[bulkActiveAssetId]}
           <DownloadProgressDetails progress={prog} compact label="Bulk download" />
@@ -1697,7 +1754,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
 
     {#if syncErrors.__all__}
       <div class="sync-error-block">
-        <strong>⚠️ Sync errors:</strong>
+        <strong>Sync errors:</strong>
         <pre class="sidebar-error-detail">{syncErrors.__all__}</pre>
       </div>
     {/if}
@@ -1838,7 +1895,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
           <!-- Per-asset error display -->
           {#if syncErrors[db.assetId]}
             <div class="sync-error-block asset-feedback">
-              <strong>⚠️ Error:</strong>
+              <strong>Error:</strong>
               <span>{syncErrors[db.assetId]}</span>
             </div>
           {/if}
@@ -1846,7 +1903,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
           <!-- Per-asset success message -->
           {#if syncMessages[db.assetId] && !isActive}
             <div class="sync-ok-block asset-feedback">
-              <span>✅ {syncMessages[db.assetId].split('\n')[0]}</span>
+              <span>{syncMessages[db.assetId].split('\n')[0]}</span>
             </div>
           {/if}
         </div>
@@ -2011,6 +2068,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
   bind:open={settingsOpen}
   bind:section={settingsSection}
   {runtimeAvailable}
+  {samples}
   version={$appUpdateState.currentVersion || ''}
   liftover={liftoverSetting}
   referenceData={referenceDataSetting}
@@ -2025,8 +2083,6 @@ import { onMount, onDestroy, untrack } from 'svelte';
   </div>
 
   <div class="sidebar-profile-workspace" aria-label="Genome profiles">
-    <span class="sidebar-group-label">Profiles</span>
-
     {#if runtimeAvailable}
       {#if samples.length > 0}
       <SampleList
@@ -2050,7 +2106,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
           aria-controls="sidebar-import-panel"
           onclick={toggleImportPanel}
         >
-          <span class="sidebar-add-profile-caret" aria-hidden="true">{importPanelOpen ? '▾' : '▸'}</span>
+          <span class="sidebar-add-profile-caret" aria-hidden="true">{importPanelOpen ? '−' : '+'}</span>
           Add a DNA profile
         </button>
         {#if importPanelOpen}
@@ -2087,32 +2143,34 @@ import { onMount, onDestroy, untrack } from 'svelte';
 
   {#if runtimeAvailable}
     <ReferenceDatabasesPanel
-      rows={databaseRows}
-      summary={databaseSummary}
+      {catalog}
       activity={referenceActivity}
-      guide={databasesNext}
-      onGuideAction={runGuideAction}
+      checking={isCheckingStatus}
+      lock={actionLock}
+      notice={databaseNotice}
+      attention={databaseNeedsAttention}
+      checkIssue={updateCheckNeedsAttention}
+      onDownloadMissing={handleSyncAllMissing}
+      onUpdateAll={() => void handleUpdateAllOutdated(catalog.updateIds)}
       onOpen={showDatabases}
-    />
-
-    <!-- The panel above already says how the databases are doing; a row here appears only when the check itself failed. -->
-    <DataStatusCard
-      showDatabases={offlineCheckError !== null}
-      databaseStatus={offlineStatus}
-      databasesChecking={isCheckingStatus}
-      databaseError={offlineCheckError}
-      {missingPrimaryCount}
-      assemblyKnown={true}
-      assemblyPresent={isChainDownloaded}
-      assemblyUpdateAvailable={liftoverUpdateAvailable}
-      assemblyDownloading={isDownloadingChain}
-      onCheckDatabases={loadSettingsAndStatus}
-      onOpenSettings={openSettingsAt}
-      autoMaintain={autoEnabled}
-    />
+    >
+      <DataStatusCard
+        bind:needsRetry={dataChecksFailed}
+        databaseStatus={offlineStatus}
+        databasesChecking={isCheckingStatus}
+        databaseError={offlineCheckError}
+        missingCount={catalog.counts.missing}
+        catalogHeadline={catalog.headline}
+        assemblyKnown={true}
+        assemblyPresent={isChainDownloaded}
+        assemblyUpdateAvailable={liftoverUpdateAvailable}
+        assemblyDownloading={isDownloadingChain}
+        onCheckDatabases={loadSettingsAndStatus}
+        onOpenSettings={openSettingsAt}
+        autoMaintain={referenceMode === 'auto'}
+      />
+    </ReferenceDatabasesPanel>
   {/if}
-
-  <ReferenceActivityBar activity={referenceActivity} onShow={showDatabases} />
 
   </div>
 

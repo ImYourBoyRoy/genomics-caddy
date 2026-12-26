@@ -1,8 +1,7 @@
 <!-- ./src/lib/components/common/ViewBar.svelte -->
 <script lang="ts" generics="Id extends string">
   /*
-  Purpose: The one way a page is split into views (Report: Overview / Conditions / All findings; Plan: Next steps / By
-  topic). Same place, same look everywhere, with an optional slot on the right for page tools.
+  Purpose: The one way a page is split into views (the Report tab: utils/reportViews.ts). Same place, same look everywhere, with an optional slot on the right for page tools.
   It is a labelled navigation with aria-current, not a second tablist, so a page keeps exactly one selected tab.
   Styling lives in styles/components/view-bar.css.
   */
@@ -23,7 +22,7 @@
 <div class="view-bar no-print">
   <nav class="view-bar-views" aria-label={label}>
     {#each views as view (view.id)}
-      <button type="button" class="view-bar-item" aria-current={active === view.id ? 'page' : undefined} onclick={() => onSelect(view.id)}>
+      <button type="button" class="view-bar-item" data-view={view.id} aria-current={active === view.id ? 'page' : undefined} onclick={() => onSelect(view.id)}>
         {view.label}{#if view.count != null}<span class="view-bar-count">{view.count.toLocaleString()}</span>{/if}
       </button>
     {/each}

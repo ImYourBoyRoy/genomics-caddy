@@ -143,6 +143,8 @@ export function deriveDisplayMarkers(report: NormalizedReport | null | undefined
       hgvs: link.hgvs ?? null,
       expected_plus_alleles: link.expected_plus_alleles ?? null,
       effect_evidence: link.effect_evidence ?? null,
+      effect_allele_frequency: link.effect_allele_frequency ?? null,
+      effect_magnitude: link.effect_magnitude ?? null,
       clinical_actionability: link.clinical_actionability ?? null,
       category_id: link.category_id,
       chromosome: variant.chromosome || enrichment.dbsnp?.chromosome || '',

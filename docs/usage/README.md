@@ -30,12 +30,27 @@ checks do not download data automatically. A report banner points to
 **Settings → Data & updates** when a complete check finds newer installed
 catalogs; missing catalogs remain available through **Sync All Missing**.
 
-The sidebar's **Updates & data** card shows the state of the app, the marker
-packs, the reference databases and the genome map in one place. **Check now**
-runs every check. When a check cannot finish, the row says why (for example no
-connection, the publisher took too long, or nothing is published at that
-address) and that your installed app, packs and databases keep working. If one
-database source cannot be reached, updates found for the others are still
+The sidebar's **Reference data** card says in one line whether everything is
+ready ("All set", "4 of 9 ready", "Downloading…"), says the progress in words
+("All 9 databases are ready on this computer.") and offers one button when
+something is missing (**Download missing**) or newer (**Update**). Open
+**Details** under it to see each database with its name, a state label
+(**Ready**, **Needs sorting**, **Not downloaded**, **Update available** or
+**Problem**), one plain sentence about that state with the next step (for
+example "The file is downloaded but not sorted yet. Press Index now (takes a few
+minutes)."), and its **Download**, **Update**, **Index now**, **Try again** or
+**Delete** buttons. Details also holds the note that these are public files and
+that downloading them does not send your DNA anywhere. Each database has an **About** line that starts closed.
+Open it to read what the database is, what it adds to your report, what the
+report cannot do without it, and a few quiet facts (records when the app knows
+them, size, last updated, version and who publishes it, with the source address
+behind a small disclosure). Details also shows the state of the app, the marker
+packs, the databases and the genome map in one place. **Check now** (inside Details)
+runs every check. Details opens by itself while a download runs. When
+something did not finish, the card says so and Details stays closed until you open it. When a check cannot finish, the row says why (for
+example no connection, the publisher took too long, or nothing is published at
+that address) and that your installed app, packs and databases keep working. If
+one database source cannot be reached, updates found for the others are still
 listed. **Open in Settings** goes to the panel where that item is changed.
 
 If a profile was imported before the coordinate map was installed, reimport its
@@ -76,7 +91,7 @@ source file afterward when you need mapped genomic positions.
   karyotype. Mixed X/Y calls do
   not diagnose mosaicism or chimerism and do not establish anatomy, fertility,
   pregnancy, or hormone status.
-- Select **Edit sex** in the header or profile list to correct a DNA result that
+- Select **Edit** next to the sex in the header (or the profile list) to correct a DNA result that
   is wrong for the profile. Choose **Male**, **Female**, or **Use DNA result**.
   A correction is stored as user-provided profile context, affects sex-based
   suggestion ordering, and never changes the underlying DNA calls. If the DNA
@@ -156,6 +171,16 @@ entered Context/Diary. A **different name** creates a separate profile.
 **Delete** removes that profile’s genotype database and profile-scoped
 browser state.
 
+### Which profile opens at start
+
+The window opens as soon as start-up finishes; start-up never builds a report. What happens next depends on how many profiles you have:
+
+- **No profile:** the welcome and import screen.
+- **One profile:** it opens by itself.
+- **Two or more:** the app asks **Whose results do you want to open?** with one large row per profile (name, sex and imported date). Use the arrow keys or Tab to move, **Enter** or **Open** to open one. Nothing is calculated for a profile you did not pick. Tick **Remember my choice and open it next time** to skip the question on later starts.
+
+The Report tab then shows its own progress while that one profile's report builds. You can switch profiles any time from **Your DNA** in the left bar. If the remembered profile is deleted, the choice is forgotten and the app asks again. Change it under **Settings → General → Open at start**: **Ask me each time**, or **Always open** a named profile. The setting is kept on this computer as the profile number only (no name and no DNA), and it does nothing while you have a single profile.
+
 GRCh37 sources map forward when the local UCSC chain is present. Explicit
 GRCh38 sources keep source coordinates and use inverse mapping for GRCh37
 when available. Unmapped positions stay explicit.
@@ -167,6 +192,51 @@ when available. Unmapped positions stay explicit.
 | **Simple** (default) | Plain-language findings, next steps, compact guidance |
 | **Clinical** | Sources, claim boundaries, technical coverage |
 | **Compare** | Simple and Clinical side by side |
+
+### How the Report is laid out
+
+The **Report** tab (Simple mode) is four short views, so you can stop reading after
+the first card or go as deep as you like: **Overview**, **Health & medicines**,
+**Food & movement** and **All findings**. The bar at the top switches between them.
+
+- **The short version** is the first card. It says how many results are worth
+  knowing about and lists the top few under **At a glance**, ranked, each with a
+  plain headline, one line of detail and an evidence tag. **Start here** points to
+  the one to read first. Press anywhere on a row (or its **Details** button) to open
+  the full write-up in place. **How to read this**, under the cards, explains the
+  labels. **Save personal report** and **Share or export** sit in the bar at the top
+  of every view; a clinician handoff and AI files include raw genotype calls, so
+  share them on purpose.
+- Under the card, quick cards list foods that supply the nutrients you may be low
+  on, foods to lean on, foods to go easy on, and what to check before taking a
+  medicine. The food cards are general nutrition, not treatment, and the medicine
+  card never tells you to start, stop or change a dose: ask your doctor or
+  pharmacist.
+- **Health & medicines** holds *Review first*, medicine notes, health topics and
+  allergies, and labs. **Food & movement** holds nutrients, foods, supplements and
+  training. **All findings** holds every marker by area, the public databases and the
+  sources. Longer parts open and close, and your choice is remembered per profile.
+- Profiles are shown by name in the sidebar and the header ("Pat", not
+  "Pat_AncestryDNA.txt"). The name you imported is still what is stored, and it
+  appears in tooltips, exports and the **Open at start** list.
+
+Opening a profile you have opened before is fast: the app keeps the last report it
+built for that profile and shows it as "Opened your saved report". It builds a new
+one when your DNA data, the marker packs, a reference database, the genome map or
+the app version changed, and **Refresh current report** (right-click menu) always
+rebuilds it. A saved report that is damaged is ignored and rebuilt. While
+reference databases are downloading or indexing, a new report can take longer; the
+loading card says so. Where the time went is in the app log as
+`[REPORT_TIMING]` lines (one per step, no DNA values).
+
+A ClinVar file indexed by an older version gets two small extra indexes once, in
+the background, at the next start. If you open a report while that runs, the
+loading card says "Optimizing the ClinVar file for faster reports (runs once, takes
+a minute or two)" and the report starts when it finishes; the step is skipped (and
+reports still work, only slower) when the disk is nearly full or a download is
+running, and tried again at the next start. Saved reports are rebuilt once after
+it, because the ClinVar file changed. New or re-indexed ClinVar files get the
+indexes as part of **Index now**.
 
 Use Simple first. Filters can hide benign/uncalled markers; they do not turn
 unknown coverage into a clean bill of health. Cancer and PGx sections that
@@ -253,7 +323,11 @@ GWAS rows remain locus–trait statistics, ClinGen entries gene-level
 disease-validity context, and ClinPGx entries medication-response annotations.
 
 **What this variant is linked to.** Each variant card lists the conditions, lab
-measures and traits that published genome-wide studies tie to that variant. For
+measures and traits that published genome-wide studies tie to that variant. The
+card shows the three most relevant lines and a "Show all N" button for the rest.
+Under a card's title there is one evidence line (press "Evidence: ..." for what
+the level means) and at most one plain status; the other labels sit in the card's
+Technical details. For
 each one it says which way the reported version of the variant pushes it
 ("higher odds", "lower"), how big the effect is, how many copies of that version
 your file carries when the strand can be settled (heterozygous calls always can;
@@ -348,6 +422,14 @@ Optional **Context** and **Diary** fields (medications, allergies, labs,
 cycle/menopause/postpartum notes, diet, and product labels) stay per-profile.
 They inform chat and dashboard prompts.
 They never become genotype evidence.
+
+**Ancestry background** (Context tab, optional, default **Not sure**) lets you pick
+European, African, East Asian, South Asian, or Latin American or mixed. It is used
+only to show how common a result is for people like you, so the summary can say
+whether a version of a gene is common in your group. It is your own choice, is
+never guessed from your DNA, is saved only on this computer with the rest of
+that profile's context, is not included in any export, and is removed when you
+delete the profile. Changing it recomputes the summary right away.
 
 ## Exports and sharing
 
@@ -471,9 +553,11 @@ configured data root):
 
 - `user_genome.db` — profile registry and app settings
 - `samples/<id>/genome.db` — that profile’s genotypes, chat, and research
+- `samples/<id>/report_cache.json` — the last report built for that profile (derived
+  from its DNA, so as private as the database; safe to delete, it is rebuilt)
 
 Prefer full-disk encryption for at-rest protection. Deleting a profile in the
-UI removes its `samples/<id>/` folder.
+UI removes its `samples/<id>/` folder, including the saved report.
 
 ## Related
 

@@ -109,7 +109,9 @@ verify_frontend_markers() {
   local markers=(
     "bootstrap-content"
     "bootstrap-helix-slot"
-    "lab-spotlight"
+    "nav-rail"
+    "view-bar"
+    "report-glance"
     "report-marker-ref-text"
   )
   local missing=0

@@ -86,32 +86,16 @@
     overflow: hidden;
   }
 
-  .stat-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      120deg,
-      transparent 30%,
-      rgba(255, 255, 255, 0.04) 50%,
-      transparent 70%
-    );
-    transform: translateX(-120%);
-    animation: bootstrap-shimmer-slide 2.8s ease-in-out infinite;
-  }
-
   .stat-value {
     display: block;
     font-size: 0.98rem;
     font-weight: 700;
-    color: var(--accent);
+    color: var(--accent-bright);
     font-variant-numeric: tabular-nums;
   }
 
   .stat-label {
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
 

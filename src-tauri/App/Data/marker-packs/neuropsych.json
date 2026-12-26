@@ -30,6 +30,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1360780 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3062,
+          "AFR": 0.4213,
+          "EAS": 0.246,
+          "SAS": 0.3333,
+          "AMR": 0.2882
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "FKBP5 rs1360780 and glucocorticoid response",
@@ -174,6 +185,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4680 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5,
+          "AFR": 0.2806,
+          "EAS": 0.2798,
+          "SAS": 0.4407,
+          "AMR": 0.3775
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "COMT Val158Met impact on cognition and stress",
@@ -215,6 +237,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1800497 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1879,
+          "AFR": 0.385,
+          "EAS": 0.4058,
+          "SAS": 0.3149,
+          "AMR": 0.3112
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "DRD2/ANKK1 TaqIA and in-vivo receptor-availability meta-analysis",
@@ -264,6 +297,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs6277 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele T is written on the opposite strand, so the forward-strand allele counted is A",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.5437,
+          "AFR": 0.0552,
+          "EAS": 0.0625,
+          "SAS": 0.32,
+          "AMR": 0.3256
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "DRD2 C957T and mRNA translation/stability",
@@ -367,6 +411,17 @@
       "orientation_source": "NCBI dbSNP rs1800544 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
       "effect_allele_strand_basis": "gene_strand_nomenclature",
       "effect_allele_strand_evidence": "ADRA2A lies on the forward (+) strand (Ensembl), so the published gene-strand letters in -1291C>G equal the forward-strand letters; EUR G 0.261",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2614,
+          "AFR": 0.7141,
+          "EAS": 0.6964,
+          "SAS": 0.5777,
+          "AMR": 0.3573
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Review and Meta-analysis on the Impact of the ADRA2A Variant rs1800544 on Methylphenidate Outcomes in Attention-Deficit/Hyperactivity Disorder.",
@@ -483,6 +538,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs6265 GRCh38.p14 forward alleles (global frequency >= 0.001); the curated effect allele A is written on the opposite strand, so the forward-strand allele counted is T",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.1968,
+          "AFR": 0.0106,
+          "EAS": 0.4881,
+          "SAS": 0.2025,
+          "AMR": 0.1527
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "BDNF Val66Met and activity-dependent secretion",
@@ -520,6 +586,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs324420 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2107,
+          "AFR": 0.3676,
+          "EAS": 0.1756,
+          "SAS": 0.1953,
+          "AMR": 0.3516
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "FAAH rs324420 and FAAH expression/anandamide signaling",
@@ -557,6 +634,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs5751876 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3907,
+          "AFR": 0.6815,
+          "EAS": 0.5278,
+          "SAS": 0.6636,
+          "AMR": 0.4582
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "ADORA2A rs5751876 and caffeine-induced anxiety",
@@ -594,6 +682,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1799971 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.162,
+          "AFR": 0.0091,
+          "EAS": 0.3929,
+          "SAS": 0.4182,
+          "AMR": 0.2003
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "OPRM1 A118G allele-specific expression",
@@ -632,6 +731,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1611115 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.2097,
+          "AFR": 0.1853,
+          "EAS": 0.1895,
+          "SAS": 0.2025,
+          "AMR": 0.317
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "DBH rs1611115 and tissue-specific expression",
@@ -1896,6 +2006,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs16969968 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3658,
+          "AFR": 0.0234,
+          "EAS": 0.0268,
+          "SAS": 0.182,
+          "AMR": 0.2089
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "CHRNA5 rs16969968 and nicotine dependence in African- and European-ancestry participants",
@@ -2737,6 +2858,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4916723 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 36702997, 40962958, 36477530): C is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4135,
+          "AFR": 0.1142,
+          "EAS": 0.3601,
+          "SAS": 0.2771,
+          "AMR": 0.5418
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide analyses of ADHD identify 27 risk loci, refine the genetic architecture and implicate several cognitive domains.",
@@ -2797,6 +2929,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs704061 GRCh38.p14 forward alleles (global frequency >= 0.001); C is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 36702997, 37689771): C is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.4423,
+          "AFR": 0.5983,
+          "EAS": 0.4236,
+          "SAS": 0.4898,
+          "AMR": 0.5144
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide analyses of ADHD identify 27 risk loci, refine the genetic architecture and implicate several cognitive domains.",
@@ -2849,6 +2992,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs12967855 GRCh38.p14 forward alleles (global frequency >= 0.001); A is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 30718901, 37464041): A is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3419,
+          "AFR": 0.882,
+          "EAS": 0.3393,
+          "SAS": 0.4499,
+          "AMR": 0.5259
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide meta-analysis of depression identifies 102 independent variants and highlights the importance of the prefrontal brain regions.",
@@ -2901,6 +3055,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs1568452 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 30718901, 38177345): T is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3698,
+          "AFR": 0.1316,
+          "EAS": 0.3383,
+          "SAS": 0.3528,
+          "AMR": 0.379
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide meta-analysis of depression identifies 102 independent variants and highlights the importance of the prefrontal brain regions.",
@@ -2953,6 +3118,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs3793577 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 30718901, 37464041): G is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.506,
+          "AFR": 0.5023,
+          "EAS": 0.5208,
+          "SAS": 0.4765,
+          "AMR": 0.464
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide meta-analysis of depression identifies 102 independent variants and highlights the importance of the prefrontal brain regions.",
@@ -3005,6 +3181,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs4772087 GRCh38.p14 forward alleles (global frequency >= 0.001); T is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 30718901, 37464041): T is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.3728,
+          "AFR": 0.1059,
+          "EAS": 0.3938,
+          "SAS": 0.2188,
+          "AMR": 0.2147
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genome-wide meta-analysis of depression identifies 102 independent variants and highlights the importance of the prefrontal brain regions.",
@@ -3110,6 +3297,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs11940694 GRCh38.p14 forward alleles (global frequency >= 0.001); G is the curated effect allele; checked against GWAS Catalog V2 associations (PMIDs 36477530, 30643251): G is the allele associated with the higher trait value, with the same direction in every cited study; non-palindromic site, so strand is unambiguous",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.6123,
+          "AFR": 0.5703,
+          "EAS": 0.4593,
+          "SAS": 0.3701,
+          "AMR": 0.4352
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "Genetic diversity fuels gene discovery for tobacco and alcohol use.",

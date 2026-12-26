@@ -6,9 +6,8 @@
 .dbpage {
   display: grid;
   gap: var(--space-2);
-  width: min(100%, var(--report-dashboard-surface-width));
   min-width: 0;
-  margin: 1.25rem auto 0;
+  margin-top: var(--ds-s-5);
 }
 
 .dbpage h2,
@@ -18,11 +17,11 @@
 }
 
 .dbpage h2 {
-  font-size: 1.35rem;
+  font-size: var(--ds-fs-title);
 }
 
 .dbpage h3 {
-  font-size: 1rem;
+  font-size: var(--ds-fs-card-title);
 }
 
 .dbpage-head p,
@@ -31,7 +30,7 @@
   max-width: 44rem;
   margin-top: 0.3rem;
   color: var(--text-secondary);
-  font-size: 0.88rem;
+  font-size: var(--ds-fs-small);
   line-height: 1.5;
 }
 
@@ -53,7 +52,7 @@
 }
 
 .dbpage-next h3 {
-  font-size: 1.15rem;
+  font-size: var(--ds-fs-heading);
 }
 
 .dbpage-next[data-tone='attention'] {
@@ -73,7 +72,7 @@
   margin-bottom: 0.5rem;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
-  font-weight: 650;
+  font-weight: var(--ds-fw-semibold);
 }
 
 .dbpage-next .dbpage-lock {
@@ -102,7 +101,7 @@
 
 .dbpage-all-head span {
   color: var(--text-secondary);
-  font-size: 0.82rem;
+  font-size: var(--ds-fs-small);
 }
 
 .dbpage-list {
@@ -123,11 +122,7 @@
 }
 
 .dbpage-list .refdb-name {
-  font-size: 0.95rem;
-}
-
-.dbpage-list .refdb-plain {
-  font-size: 0.84rem;
+  font-size: var(--ds-fs-body);
 }
 
 .dbpage-list .refdb-meta,
@@ -135,7 +130,7 @@
 .dbpage-list .refdb-tech,
 .dbpage-list .refdb-progress-line,
 .dbpage-list .refdb-progress-sub {
-  font-size: 0.76rem;
+  font-size: var(--ds-fs-small);
 }
 
 .dbpage-list .refdb-actions {
@@ -152,18 +147,20 @@
   border-top: 1px solid var(--border-color);
 }
 
-.dbpage-switch {
-  display: inline-flex;
+.dbpage-mode {
+  min-width: 0;
+  max-width: 100%;
   min-height: 2.75rem;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.88rem;
-  font-weight: 650;
-  cursor: pointer;
+  padding: 0 var(--ds-s-3);
+  border: 1px solid var(--control-border);
+  border-radius: var(--ds-r-sm);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--ds-fs-small);
 }
 
-.dbpage-switch input {
-  width: 1.15rem;
-  height: 1.15rem;
-  accent-color: var(--accent);
+.dbpage-mode:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }

@@ -16,6 +16,7 @@ import {
   savePersonalSafetyContext,
   type PersonalSafetyContext,
 } from './personalSafetyContext';
+import { normalizeStoredAncestry, type StoredAncestry } from './ancestryGroup';
 import {
   loadReproductiveContext,
   reproductiveContextPromptSeenStorageKey,
@@ -56,6 +57,11 @@ export interface ProfileContext {
   version: number;
   selectedReproductiveContext: string;
   biologicalSexOverride: BiologicalSexOverride;
+  /**
+   * Optional population group the person chose ('' = not sure). Local only; it is used to show how common a result is
+   * for people like them and is never guessed from DNA. Export code picks its fields by name, so it is not exported.
+   */
+  ancestry: StoredAncestry;
   /** @deprecated Retained for compatibility; does not determine profile sex. */
   reproductiveAnatomy: ReproductiveAnatomy;
   notes: ProfileContextNotes;
@@ -71,6 +77,7 @@ export const EMPTY_PROFILE_CONTEXT: ProfileContext = {
   version: PROFILE_CONTEXT_VERSION,
   selectedReproductiveContext: '',
   biologicalSexOverride: '',
+  ancestry: '',
   reproductiveAnatomy: '',
   notes: {
     goals: '',
@@ -120,6 +127,7 @@ export function normalizeProfileContext(value: unknown): ProfileContext {
     biologicalSexOverride: BIOLOGICAL_SEX_OVERRIDE_VALUES.includes(source.biologicalSexOverride as BiologicalSexOverride)
       ? source.biologicalSexOverride as BiologicalSexOverride
       : '',
+    ancestry: normalizeStoredAncestry(source.ancestry),
     reproductiveAnatomy: REPRODUCTIVE_ANATOMY_VALUES.includes(source.reproductiveAnatomy as ReproductiveAnatomy)
       ? source.reproductiveAnatomy as ReproductiveAnatomy
       : '',

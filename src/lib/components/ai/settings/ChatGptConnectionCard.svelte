@@ -102,7 +102,7 @@
     <button type="button" class="btn btn-primary w-full" onclick={signIn}>Continue with ChatGPT</button>
   {/if}
 
-  <p class="gpt-disclosure" role="note">🔒 {CHATGPT_RAW_DATA_DISCLOSURE}</p>
+  <p class="gpt-disclosure" role="note">{CHATGPT_RAW_DATA_DISCLOSURE}</p>
 
   {#if error}
     <div class="gpt-error" role="alert">{error}</div>

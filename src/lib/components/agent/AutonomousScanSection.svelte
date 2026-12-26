@@ -14,7 +14,7 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
 <script lang="ts">
   import { getVariantEvidence, queryRegion, fetchExternalApi, selectSavePath } from "../../api/tauri";
   import { asApiJson } from "../../types/api";
-  import ActivityPulse from "../common/loading/ActivityPulse.svelte";
+  import CalmProgress from "../common/loading/CalmProgress.svelte";
   import type { GenomeSample } from "../../types/genomics";
   import type { VariantEvidence } from "../../types/agent";
   import { dialogStore } from "../../utils/dialogState.svelte";
@@ -230,7 +230,7 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
     class:active={discoveryMode === "catalog"}
     onclick={() => discoveryMode = "catalog"}
   >
-    📁 Curated Catalog
+    Curated Catalog
   </button>
   <button
     type="button"
@@ -241,7 +241,7 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
       discoveredVariants = [];
     }}
   >
-    🧬 Deep Gene Region
+    Deep Gene Region
   </button>
 </div>
 
@@ -261,11 +261,11 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
         class="btn btn-secondary"
         onclick={selectExportFile}
       >
-        📁 Browse
+        Browse
       </button>
     </div>
     <p class="input-hint">
-      💾 Active discoveries will be appended directly to this file in real-time batches of 5.
+      Active discoveries will be appended directly to this file in real-time batches of 5.
     </p>
   </div>
 </div>
@@ -306,7 +306,7 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
         disabled={isScanningDb || !selectedSample}
         onclick={scanCatalogMarkers}
       >
-        {isScanningDb ? "Scanning…" : "🔍 Run Catalog Scan"}
+        {isScanningDb ? "Scanning…" : "Run Catalog Scan"}
       </button>
       <p class="input-hint">
         Scans selected categories against your genome and persists active findings to the local database.
@@ -331,11 +331,11 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
           disabled={isScanningDb}
           onclick={scanGeneRegion}
         >
-          🔍 Scan
+          Scan
         </button>
       </div>
       <p class="input-hint">
-        🧬 Resolves genomic region dynamically, queries SQLite, and fetches batch ClinVar annotations.
+        Resolves genomic region dynamically, queries SQLite, and fetches batch ClinVar annotations.
       </p>
     </div>
   </div>
@@ -344,13 +344,12 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
 <!-- Progress Indicator -->
 {#if isScanningDb && totalToScan > 0}
   <div class="scan-progress-bar-container">
-    <div class="progress-bar-label font-mono">
-      <ActivityPulse message={scanProgressMsg} accent="var(--status-info-text)" maxWidth="100%" />
-      <span class="progress-count">{currentProgress}/{totalToScan}</span>
-    </div>
-    <div class="progress-track">
-      <div class="progress-fill" style="width: {(currentProgress / totalToScan) * 100}%"></div>
-    </div>
+    <CalmProgress
+      message={`${scanProgressMsg || "Scanning your variants…"} (${currentProgress} of ${totalToScan})`}
+      percent={(currentProgress / totalToScan) * 100}
+      accent="var(--status-info-text)"
+      maxWidth="100%"
+    />
   </div>
 {/if}
 
@@ -375,7 +374,7 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
     border-bottom: 2px solid transparent;
     color: var(--text-secondary);
     padding: 8px 16px;
-    font-size: 0.76rem;
+    font-size: var(--ds-fs-small);
     cursor: pointer;
     transition: all 0.2s;
   }
@@ -394,7 +393,7 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
   }
   .input-with-button input {
     flex: 1;
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--surface-inset);
     border: 1px solid var(--border-color);
     color: var(--text-primary);
     padding: 10px 14px;
@@ -403,7 +402,8 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
     box-sizing: border-box;
   }
   .input-with-button input:focus {
-    outline: none;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
     border-color: var(--accent);
   }
   .input-with-button button {
@@ -441,17 +441,17 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
   }
   .catalog-selection-actions button {
     padding: 5px 9px;
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
   }
   .category-tag-btn {
     display: flex;
     align-items: center;
     gap: 4px;
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     border-radius: 6px;
     padding: 8px;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     cursor: pointer;
     transition: all 0.2s;
@@ -459,7 +459,7 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
   }
   .category-tag-btn:hover {
     border-color: var(--accent);
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--surface-subtle);
   }
   .category-tag-btn.active {
     background: rgba(20, 184, 166, 0.15);
@@ -468,20 +468,20 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
   }
   .status-dot {
     flex: 0 0 auto;
-    font-size: 0.85rem;
+    font-size: var(--ds-fs-small);
     transition: color 0.2s;
   }
   .category-count {
     margin-left: auto;
     color: var(--text-secondary);
-    font-size: 0.64rem;
+    font-size: var(--ds-fs-small);
     font-variant-numeric: tabular-nums;
   }
   .category-tag-btn.active .status-dot {
     color: var(--success);
   }
   .category-tag-btn:not(.active) .status-dot {
-    color: rgba(255, 255, 255, 0.2);
+    color: var(--text-muted);
   }
 
   .gene-scan-input-area {
@@ -493,12 +493,12 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
     gap: 6px;
   }
   .input-row label, .label-header {
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     font-weight: 500;
   }
   .input-hint {
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     margin: 0;
     line-height: 1.35;
@@ -507,36 +507,10 @@ Operational Notes: Stays well under the 500-line limit. Scoped styles. Svelte 5 
   /* Progress Bar */
   .scan-progress-bar-container {
     margin-bottom: 12px;
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     padding: 10px;
     border-radius: 6px;
-  }
-  .progress-bar-label {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 0.65rem;
-    color: var(--accent);
-    margin-bottom: 6px;
-  }
-  .progress-count {
-    flex-shrink: 0;
-    font-size: 0.65rem;
-    color: var(--text-secondary);
-  }
-  .progress-track {
-    background: rgba(0, 0, 0, 0.4);
-    height: 6px;
-    border-radius: 3px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    background: var(--accent);
-    height: 100%;
-    border-radius: 3px;
-    transition: width 0.2s ease-out;
   }
 
   .font-mono { font-family: monospace; }

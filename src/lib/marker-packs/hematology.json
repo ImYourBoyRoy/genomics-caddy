@@ -39,6 +39,17 @@
       "orientation_source": "NCBI dbSNP rs334 GRCh38.p14 forward alleles [T,A]; NCBI GeneReviews NM_000518.5:c.20A>T on reverse-strand HBB corresponds to forward A, the HbS variant allele",
       "effect_allele_strand_basis": "primary_source",
       "effect_allele_strand_evidence": "GeneReviews identifies HbS as HBB NM_000518.5:c.20A>T (p.Glu6Val); HBB is on the reverse genomic strand, so the variant is GRCh38 forward A. The A/T site is palindromic and is therefore explicitly resolved from the primary coding consequence.",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0,
+          "AFR": 0.0998,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0072
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NCBI dbSNP rs334",
@@ -98,6 +109,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs33930165 GRCh38 forward representation NC_000011.10:5227002:C>T (1-based position 5,227,003); NCBI ClinVar HBB NM_000518.5:c.19G>A on reverse-strand HBB complements to forward T, the HbC variant. dbSNP population-frequency records include T above 0.1% and C is the reference allele.",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0,
+          "AFR": 0.0129,
+          "EAS": 0.0,
+          "SAS": 0.0,
+          "AMR": 0.0
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NCBI dbSNP rs33930165",
@@ -164,6 +186,17 @@
       ],
       "allele_orientation_verified": true,
       "orientation_source": "NCBI dbSNP rs33950507 GRCh38 forward representation NC_000011.10:5226942:C>T (1-based position 5,226,943); NCBI ClinVar HBB NM_000518.5:c.79G>A on reverse-strand HBB complements to forward T, the HbE variant. dbSNP population-frequency records include T above 0.1% and C is the reference allele.",
+      "effect_allele_frequency": {
+        "populations": {
+          "EUR": 0.0,
+          "AFR": 0.0,
+          "EAS": 0.0079,
+          "SAS": 0.0061,
+          "AMR": 0.0
+        },
+        "source": "1000 Genomes Phase 3 via Ensembl REST",
+        "retrieved": "2026-12-19"
+      },
       "sources": [
         {
           "name": "NCBI dbSNP rs33950507",

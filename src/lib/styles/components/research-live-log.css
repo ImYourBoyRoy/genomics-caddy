@@ -21,15 +21,14 @@
   font-weight: 700;
   color: var(--text-primary);
   margin: 0;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
 }
 
 .debug-toggle {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.74rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
   cursor: pointer;
   user-select: none;
@@ -57,7 +56,7 @@
 }
 
 .log-empty {
-  font-size: 0.8rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
   text-align: center;
   margin: auto;
@@ -70,7 +69,7 @@
 
 .log-debug-hint {
   font-style: normal;
-  font-size: 0.74rem;
+  font-size: var(--ds-fs-small);
   color: var(--status-info-text);
   line-height: 1.4;
 }
@@ -79,15 +78,14 @@
   font-style: normal;
   font-weight: 700;
   color: var(--status-info-text);
-  font-size: 0.76rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: var(--ds-fs-small);
+  letter-spacing: 0;
 }
 
 .log-latest {
   font-style: normal;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.74rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-primary);
   line-height: 1.4;
   word-break: break-word;
@@ -95,7 +93,7 @@
 
 .log-entry {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.74rem;
+  font-size: var(--ds-fs-small);
   color: var(--text-secondary);
   white-space: pre-wrap;
   line-height: 1.4;
@@ -110,5 +108,5 @@
 
 .log-entry.debug-entry {
   color: var(--text-secondary);
-  font-size: 0.72rem;
+  font-size: var(--ds-fs-small);
 }

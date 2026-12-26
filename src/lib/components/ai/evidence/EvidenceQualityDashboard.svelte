@@ -285,35 +285,35 @@
 
   .metric {
 
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-color);
 
     border-radius: 8px;
 
     padding: 10px;
 
-    background: rgba(0, 0, 0, 0.15);
+    background: var(--surface-inset);
 
   }
 
-  .metric .label { display: block; font-size: 0.72rem; opacity: 0.7; text-transform: uppercase; }
+  .metric .label { display: block; font-size: var(--ds-fs-small); opacity: 0.7; }
 
   .metric .value { font-size: 1.1rem; font-weight: 600; }
 
   .coverage-section { margin-top: 16px; }
 
-  .coverage-section h5 { margin: 0 0 8px; font-size: 0.78rem; text-transform: uppercase; opacity: 0.75; }
+  .coverage-section h5 { margin: 0 0 8px; font-size: var(--ds-fs-small); opacity: 0.75; }
 
   .coverage-bars { display: flex; flex-direction: column; gap: 8px; }
 
-  .coverage-row { display: grid; grid-template-columns: 72px 1fr 48px; gap: 8px; align-items: center; font-size: 0.82rem; }
+  .coverage-row { display: grid; grid-template-columns: 72px 1fr 48px; gap: 8px; align-items: center; font-size: var(--ds-fs-small); }
 
-  .cov-bar { height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; }
+  .cov-bar { height: 8px; background: var(--border-color); border-radius: 4px; overflow: hidden; }
 
   .cov-fill { height: 100%; background: rgba(100, 180, 255, 0.55); }
 
-  .meta, .index-msg { font-size: 0.82rem; margin-top: 10px; opacity: 0.85; }
+  .meta, .index-msg { font-size: var(--ds-fs-small); margin-top: 10px; opacity: 0.85; }
 
-  .error { color: #f08080; }
+  .error { color: var(--status-danger-strong-text); }
 
 </style>
 

@@ -2,7 +2,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { openUrl } from "@tauri-apps/plugin-opener";
-  import ActivityPulse from "../common/loading/ActivityPulse.svelte";
+  import CalmProgress from "../common/loading/CalmProgress.svelte";
   import {
     getGnomadConfig,
     saveGnomadConfig,
@@ -198,7 +198,7 @@
       </p>
     </div>
     {#if loading}
-      <ActivityPulse message="Checking setup…" accent="var(--status-info-text)" maxWidth="140px" />
+      <CalmProgress message="Checking setup…" accent="var(--status-info-text)" maxWidth="140px" />
     {:else if readiness}
       <span class:status-pill={true} class:ok={gnomadReady && frequencyCacheReady} class:warn={!gnomadReady || (gnomadReady && !frequencyCacheReady)}>
         {#if !readiness.enabled}
@@ -411,22 +411,22 @@
   .summary,
   .meta,
   .message {
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     margin: 0 0 6px;
   }
   .status-pill {
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
     padding: 4px 8px;
     border-radius: 999px;
     background: rgba(251, 113, 133, 0.15);
-    color: #fb7185;
+    color: var(--status-danger-strong-text);
     white-space: nowrap;
   }
   .status-pill.ok {
     background: rgba(52, 211, 153, 0.15);
-    color: #34d399;
+    color: var(--report-tier-b-text);
   }
   .controls {
     display: flex;
@@ -438,7 +438,7 @@
     display: flex;
     gap: 8px;
     align-items: center;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
   }
   .release-toggle {
     margin-top: 2px;
@@ -447,7 +447,7 @@
   .release-note {
     margin: -2px 0 2px 24px;
     color: var(--text-secondary);
-    font-size: 0.62rem;
+    font-size: var(--ds-fs-small);
     line-height: 1.35;
   }
   .grid-2 {
@@ -459,16 +459,16 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    font-size: 0.68rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
   select {
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--surface-inset);
     border: 1px solid var(--border-color);
     color: var(--text-primary);
     border-radius: 4px;
     padding: 6px;
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
   }
   .actions {
     display: flex;
@@ -478,25 +478,25 @@
   .missing-list {
     margin: 8px 0 0;
     padding-left: 18px;
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     max-height: 120px;
     overflow: auto;
   }
   .index-progress {
     height: 5px;
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--surface-subtle);
     border-radius: 999px;
     overflow: hidden;
     margin: 6px 0 4px;
   }
   .index-progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #38bdf8, #34d399);
+    background: var(--accent);
     transition: width 0.35s ease;
   }
   .unsupported {
-    color: #fb923c;
+    color: var(--status-warning-text);
   }
   .inline-toggle {
     flex-direction: row;

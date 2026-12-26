@@ -138,7 +138,8 @@
     border: 1px solid #ccc !important;
     background: #fdfdfd !important;
     color: #333 !important;
-    font-size: 0.78rem !important;
+    /* 10pt: the smallest note size on paper (body text is 11pt or more). */
+    font-size: 10pt !important;
   }
 
   .clinical-provenance summary {
@@ -199,7 +200,7 @@
     color: black !important;
   }
   .legend-intro {
-    font-size: 0.78rem !important;
+    font-size: 10pt !important;
     color: #444 !important;
     margin-bottom: 12px !important;
   }
@@ -209,17 +210,17 @@
     gap: 8px !important;
   }
   .legend-item {
-    font-size: 0.75rem !important;
+    font-size: 10pt !important;
     display: flex !important;
     align-items: flex-start !important;
     gap: 8px !important;
   }
   .legend-item strong {
-    font-size: 0.75rem !important;
+    font-size: 10pt !important;
     color: black !important;
   }
   .legend-item span {
-    font-size: 0.7rem !important;
+    font-size: 10pt !important;
     color: #555 !important;
   }
   .legend-swatch {
@@ -264,5 +265,120 @@
   .legend-swatch.signal-nodata {
     border-color: #999 !important;
     background-color: #e5e7eb !important;
+  }
+
+  /* ===== Round 12: nothing fixed, sticky, offset or clipped survives on paper =====
+     Rounds 6 to 11 added a skip link, a sticky "Jump to" strip, a sticky page header, data-sidebar buttons with a reserved
+     gutter and band, calm progress, a theme veil and a tooltip layer. Each is a screen control: hidden here, and also made
+     static so that a rule which shows one again can never leave a fixed or sticky box on a printed page.
+     styles/print.styles.test.ts lists every fixed or sticky rule in the app and fails when one is not accounted for. */
+  .skip-link,
+  .content-header,
+  .view-bar,
+  .nav-region,
+  .sidebar-region,
+  .sidebar,
+  .sidebar-focus-toggle,
+  .focus-restore-toggle,
+  .mobile-sidebar-toggle,
+  .mobile-sidebar-backdrop,
+  .app-update-banner,
+  .tooltip-panel,
+  .modal-backdrop,
+  .bootstrap-overlay,
+  .calm-progress,
+  .catalog-strip {
+    display: none !important;
+    position: static !important;
+  }
+
+  :root[data-theme-transition] body::after {
+    display: none !important;
+  }
+
+  /* The main column is one tall block: no band for the Data controls button, no gutter for the restore button, no sticky
+     strip offset, no scroll box, no stable scrollbar gutter, no entrance transform. */
+  .main-slot {
+    display: block !important;
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  .main-content {
+    display: block !important;
+    position: static !important;
+    flex: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    scrollbar-gutter: auto !important;
+    scroll-padding-top: 0 !important;
+    transform: none !important;
+  }
+
+  /* The screen column is a flex stack with a gap; on paper it is a block, so the gap becomes a margin. */
+  .main-content > * + * {
+    margin-top: 16px;
+  }
+
+  /* A sticky table header is a screen aid inside a scroll box. */
+  .main-content th {
+    position: static !important;
+  }
+
+  /* Tables and boxes that scroll or stop at a fixed height on screen print whole, so a long list is never cut off. */
+  .clinical-table-wrap,
+  .fn-sidebar,
+  .fn-table-wrap,
+  .lab-request-content pre {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .lab-request-content pre {
+    white-space: pre-wrap !important;
+  }
+
+  /* Entrance animations are a screen effect; a page printed in the middle of one must not capture a half-faded box. */
+  .main-content,
+  .main-content *,
+  .main-content *::before,
+  .main-content *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .main-content .tab-content > * {
+    transform: none !important;
+  }
+
+  /* A heading stays with the first lines under it; a card or table row is not left alone at a page edge. */
+  .main-content h1,
+  .main-content h2,
+  .main-content h3,
+  .main-content h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .main-content p,
+  .main-content li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .main-content tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Links print dark and underlined on white (a link that is also a button keeps its own colours). */
+  .main-content a:not(.btn) {
+    color: #075985;
+    text-decoration: underline;
   }
 }

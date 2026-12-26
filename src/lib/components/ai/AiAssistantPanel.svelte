@@ -22,6 +22,8 @@
   } from "../../utils/aiAssistantPreferences";
   import { fetchVectorResearchDiagnostics } from "../../utils/aiAssistantVectorDiagnostics";
   import { sendConsultationPrompt, stopConsultationGeneration } from "../../utils/aiAssistantSendActions";
+  import { summaryForReport } from "../../utils/reportSummaryCache";
+  import { ancestryGroupFor } from "../../utils/ancestryGroup";
   import { saveOllamaUrl, loadOllamaUrl } from "../../utils/ollamaSettings";
   import { dialogStore } from "../../utils/dialogState.svelte";
   import { ConsultationSessionStore } from "../../utils/consultationSession.svelte";
@@ -84,7 +86,8 @@
   let maxTokens = $state(2048);
   let extendedThinking = $state(false);
   let showSettingsDrawer = $state(false);
-  let showHistorySidebar = $state(true);
+  // The history rail starts collapsed in a narrow window so the chat column keeps its room.
+  let showHistorySidebar = $state(typeof window === "undefined" || window.innerWidth >= 1100);
 
   let showThinkingProcess = $state(true);
   let autoCollapseThinking = $state(true);
@@ -103,7 +106,7 @@
     else if (onlyActiveFindings && contextMode === "full_selected") contextMode = "selected_pack_active";
   });
 
-  let isScanning = $state(false);
+  let isScanning = $state(true);
   let isChatting = $state(false);
   let isLoadingSession = $state(false);
   let scanError = $state("");
@@ -259,6 +262,7 @@
       reproductiveContext: profileContext.selectedReproductiveContext,
       personalSafetyContext: profileContext.safety,
       systemInstructions,
+      summary: rankedSummary,
       alert: (message) => dialogStore.alert(message),
       onExportModal: () => { showExportModal = true; },
       onPromptInspector: () => { showPromptInspector = true; },
@@ -371,6 +375,9 @@
 
   $effect(() => { if (checkReasoningModel(selectedModel) && !extendedThinking) extendedThinking = true; });
 
+  // The ranked "Your summary", one per report (shared with the Report and Plan tabs). It leads the AI context.
+  let rankedSummary = $derived(summaryForReport(generatedReport, undefined, ancestryGroupFor(profileContext.ancestry)));
+
   let previewContextPack = $derived.by(() => {
     if (!selectedSample || !generatedReport) return null;
     return buildConsultationPack({
@@ -388,6 +395,7 @@
       laypersonMap: LAYPERSON_MAP,
       history: messages.filter((m) => m.role === "user" || m.role === "assistant"),
       contextWindow,
+      summary: rankedSummary ?? undefined,
     });
   });
   let liveBudgetReport = $derived(contextBudgetReport ?? previewContextPack?.report ?? null);
@@ -411,7 +419,7 @@
     return { included: 0, total: 0 };
   });
   let activeCategories = $derived(generatedReport ? getActiveCategories(generatedReport, selectedPacks) : {});
-  let dynamicCuratedQuestions = $derived(getDynamicQuestions(activeCategories));
+  let dynamicCuratedQuestions = $derived(getDynamicQuestions(activeCategories, rankedSummary));
 
   let lastContextSignature = $state("");
   $effect(() => {
@@ -510,6 +518,9 @@
       ollamaUrl={ollamaUrl}
       {chatProvider}
       contextBudgetNotice={contextBudgetNotice || (liveBudgetReport ? formatBudgetNotice(liveBudgetReport) : "")}
+      modelsLoading={isScanning}
+      modelError={scanError}
+      onRetryModels={scanModels}
       vectorHits={lastVectorHits}
       vectorEvidenceCards={lastVectorEvidenceCards}
       vectorIndexBrief={lastVectorIndexBrief}

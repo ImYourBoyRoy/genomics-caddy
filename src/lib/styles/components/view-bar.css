@@ -8,8 +8,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.35rem 1rem;
-  width: min(100%, var(--report-dashboard-surface-width));
-  margin: 0 auto 1rem;
+  margin: 0;
   box-sizing: border-box;
   border-bottom: 1px solid var(--border-color);
 }
@@ -33,8 +32,8 @@
   background: transparent;
   color: var(--text-secondary);
   font: inherit;
-  font-size: 0.88rem;
-  font-weight: 650;
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-semibold);
   cursor: pointer;
 }
 
@@ -56,9 +55,9 @@
 
 .view-bar-count {
   color: var(--text-secondary);
-  font-size: 0.75rem;
+  font-size: var(--ds-fs-small);
   font-variant-numeric: tabular-nums;
-  font-weight: 600;
+  font-weight: var(--ds-fw-semibold);
 }
 
 .view-bar-tools {

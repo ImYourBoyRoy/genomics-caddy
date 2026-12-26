@@ -5057,7 +5057,7 @@
       "name": "Factor V Leiden / Arg506Gln",
       "risk_allele": "A",
       "impact": "Activated protein C resistance / increased venous thromboembolism risk",
-      "description": "F5 rs6025 A is Factor V Leiden, one of the most established inherited thrombophilia variants. It increases venous clot risk, especially with estrogen exposure, surgery, immobility, pregnancy/postpartum, smoking, obesity, or prior VTE."
+      "description": "F5 rs6025 A is Factor V Leiden, one of the most established inherited thrombophilia variants. It is associated with higher venous clot risk, especially with estrogen exposure, surgery, immobility, pregnancy/postpartum, smoking, obesity, or prior VTE."
     },
     {
       "rsid": "rs1799963",

@@ -4523,6 +4523,105 @@
       "reviewAction": "Compare this signal with the relevant measurements and health history.",
       "evidenceLabel": "Research context",
       "direction": "trait"
+    },
+    {
+      "rsid": "rs13376333",
+      "simpleImpact": "KCNN3 — higher atrial fibrillation odds in population studies",
+      "simpleMeaning": "In population studies, one common version of KCNN3 is linked to higher odds of atrial fibrillation (AFib), a common irregular heartbeat. This is a group pattern, not your own odds, and it does not show that you have AFib. Symptoms and a heart test show whether you do.",
+      "plainTitle": "KCNN3 — higher atrial fibrillation odds in studies",
+      "signal": "In population studies, one common version of KCNN3 is linked to higher odds of atrial fibrillation (AFib), a common irregular heartbeat.",
+      "whyItMatters": "This is a group pattern, not your own odds. It does not show that you have AFib; symptoms and a heart test do.",
+      "reviewAction": "Ask your doctor about a heart rhythm check if you notice a racing, fluttering or skipping heartbeat.",
+      "evidenceLabel": "Research context",
+      "direction": "risk"
+    },
+    {
+      "rsid": "rs2106261",
+      "simpleImpact": "ZFHX3 — higher atrial fibrillation odds in population studies",
+      "simpleMeaning": "In population studies, one common version of ZFHX3 is linked to higher odds of atrial fibrillation (AFib), a common irregular heartbeat. This is a group pattern, not your own odds, and it does not show that you have AFib. Symptoms and a heart test show whether you do.",
+      "plainTitle": "ZFHX3 — higher atrial fibrillation odds in studies",
+      "signal": "In population studies, one common version of ZFHX3 is linked to higher odds of atrial fibrillation (AFib), a common irregular heartbeat.",
+      "whyItMatters": "This is a group pattern, not your own odds. It does not show that you have AFib; symptoms and a heart test do.",
+      "reviewAction": "Ask your doctor about a heart rhythm check if you notice a racing, fluttering or skipping heartbeat.",
+      "evidenceLabel": "Research context",
+      "direction": "risk"
+    },
+    {
+      "rsid": "rs2200733",
+      "simpleImpact": "PITX2 — higher atrial fibrillation odds in population studies",
+      "simpleMeaning": "In population studies, one common version in the PITX2 region is linked to higher odds of atrial fibrillation (AFib), a common irregular heartbeat. This is a group pattern, not your own odds, and it does not show that you have AFib. Symptoms and a heart test show whether you do.",
+      "plainTitle": "PITX2 — higher atrial fibrillation odds in studies",
+      "signal": "In population studies, one common version in the PITX2 region is linked to higher odds of atrial fibrillation (AFib), a common irregular heartbeat.",
+      "whyItMatters": "This is a group pattern, not your own odds. It does not show that you have AFib; symptoms and a heart test do.",
+      "reviewAction": "Ask your doctor about a heart rhythm check if you notice a racing, fluttering or skipping heartbeat.",
+      "evidenceLabel": "Research context",
+      "direction": "higher"
+    },
+    {
+      "rsid": "rs9818870",
+      "simpleImpact": "MRAS — higher coronary artery disease odds in population studies",
+      "simpleMeaning": "In population studies, one common version of MRAS is linked to higher odds of coronary artery disease (narrowed arteries that feed the heart). The effect is small. This is a group pattern, not your own odds. Blood pressure, cholesterol, smoking, diabetes and family history tell you more.",
+      "plainTitle": "MRAS — higher coronary artery disease odds in studies",
+      "signal": "In population studies, one common version of MRAS is linked to higher odds of coronary artery disease (narrowed arteries that feed the heart).",
+      "whyItMatters": "The effect is small and this is a group pattern, not your own odds. Blood pressure, cholesterol, smoking, diabetes and family history tell you more.",
+      "reviewAction": "Review your blood pressure, cholesterol and family history with your doctor.",
+      "evidenceLabel": "Research context",
+      "direction": "risk"
+    },
+    {
+      "rsid": "rs501120",
+      "simpleImpact": "CXCL12 — higher coronary artery disease odds in population studies",
+      "simpleMeaning": "In population studies, one common version of CXCL12 is linked to higher odds of coronary artery disease (narrowed arteries that feed the heart). The effect is small. This is a group pattern, not your own odds. Blood pressure, cholesterol, smoking, diabetes and family history tell you more.",
+      "plainTitle": "CXCL12 — higher coronary artery disease odds in studies",
+      "signal": "In population studies, one common version of CXCL12 is linked to higher odds of coronary artery disease (narrowed arteries that feed the heart).",
+      "whyItMatters": "The effect is small and this is a group pattern, not your own odds. Blood pressure, cholesterol, smoking, diabetes and family history tell you more.",
+      "reviewAction": "Review your blood pressure, cholesterol and family history with your doctor.",
+      "evidenceLabel": "Research context",
+      "direction": "risk"
+    },
+    {
+      "rsid": "rs2107595",
+      "simpleImpact": "HDAC9 — higher large-artery stroke odds in population studies",
+      "simpleMeaning": "In population studies, one common version of HDAC9 is linked to higher odds of large-artery stroke, a stroke caused by a blocked large artery. It applies to that stroke type only. This is a group pattern, not your own odds, and it does not replace a doctor's check of your stroke risk.",
+      "plainTitle": "HDAC9 — higher large-artery stroke odds in studies",
+      "signal": "In population studies, one common version of HDAC9 is linked to higher odds of large-artery stroke, a stroke caused by a blocked large artery. It applies to that stroke type only.",
+      "whyItMatters": "This is a group pattern, not your own odds. It does not replace a doctor's check of your stroke risk.",
+      "reviewAction": "Review your blood pressure, cholesterol and family history with your doctor.",
+      "evidenceLabel": "Research context",
+      "direction": "risk"
+    },
+    {
+      "rsid": "rs10494366",
+      "simpleImpact": "NOS1AP — slightly longer QT interval in population studies",
+      "simpleMeaning": "In population studies, one version of NOS1AP is linked to a slightly longer QT interval, a measure of the heart's electrical timing on an ECG (heart tracing). The shift is small on average. It does not show long-QT syndrome or a heart rhythm problem. QT also depends on medicines and other health factors.",
+      "plainTitle": "NOS1AP — slightly longer QT interval in studies",
+      "signal": "In population studies, one version of NOS1AP is linked to a slightly longer QT interval, a measure of the heart's electrical timing on an ECG (heart tracing). The shift is small on average.",
+      "whyItMatters": "It does not show long-QT syndrome or a heart rhythm problem. QT also depends on medicines and other health factors.",
+      "reviewAction": "Ask your doctor about an ECG (heart tracing) if you have fainting spells or a family history of long QT. Do not start, stop or change a medicine because of this result alone.",
+      "evidenceLabel": "Research context",
+      "direction": "trait"
+    },
+    {
+      "rsid": "rs1799889",
+      "simpleImpact": "SERPINE1 4G — higher PAI-1 (a clot-breakdown protein) in many studies",
+      "simpleMeaning": "In many studies, the 4G version near SERPINE1 is linked to higher levels of PAI-1, a protein that can slow the breakdown of blood clots. Studies do not agree that this predicts a blood clot, so it is a research marker only. It does not measure your PAI-1 level or your clot risk.",
+      "plainTitle": "SERPINE1 4G — higher PAI-1 (clot-breakdown protein) in studies",
+      "signal": "In many studies, the 4G version near SERPINE1 is linked to higher levels of PAI-1, a protein that can slow the breakdown of blood clots.",
+      "whyItMatters": "Studies do not agree that this predicts a blood clot, so it is a research marker only. It does not measure your PAI-1 level or your clot risk.",
+      "reviewAction": "If you have had a blood clot or have clots in your family, talk with your doctor. A doctor decides whether any test is needed.",
+      "evidenceLabel": "Research context",
+      "direction": "higher"
+    },
+    {
+      "rsid": "rs12916",
+      "simpleImpact": "HMGCR — slightly lower LDL cholesterol in population studies",
+      "simpleMeaning": "In many studies, one version of HMGCR is linked to slightly lower LDL cholesterol. HMGCR is the gene that statin medicines act on. The effect is small, and this result does not show how you would respond to a statin.",
+      "plainTitle": "HMGCR — slightly lower LDL cholesterol in studies",
+      "signal": "In many studies, one version of HMGCR is linked to slightly lower LDL cholesterol. HMGCR is the gene that statin medicines act on.",
+      "whyItMatters": "The effect is small, and this result does not show how you would respond to a statin.",
+      "reviewAction": "A cholesterol blood test shows your actual LDL. Do not start, stop or change a medicine because of this result alone.",
+      "evidenceLabel": "Research context",
+      "direction": "lower"
     }
   ],
   "translation_groups": [
@@ -4795,22 +4894,13 @@
     {
       "id": "cardiovascular_context",
       "rsids": [
-        "rs12916",
         "rs9349379",
-        "rs9818870",
-        "rs501120",
         "rs579459",
         "rs11191548",
         "rs2681472",
         "rs13333226",
         "rs699",
-        "rs1799889",
-        "rs2200733",
-        "rs2106261",
-        "rs13376333",
-        "rs6795970",
-        "rs10494366",
-        "rs2107595"
+        "rs6795970"
       ],
       "simpleImpact": "Heart and blood vessels — not a personal heart risk",
       "simpleMeaning": "This group collects spots for different heart, blood vessel, cholesterol and blood pressure traits. It does not provide a combined or personal heart risk estimate.",

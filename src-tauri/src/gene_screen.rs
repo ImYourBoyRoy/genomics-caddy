@@ -129,7 +129,7 @@ struct GeneSpan {
     end: i64,
 }
 
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
 struct GeneCounts {
     known: u32,
     testable: u32,
@@ -163,6 +163,40 @@ fn status_for(
     }
 }
 
+/// The ClinVar rows the screen reads, with whether this profile has a called genotype for each, in a fixed order.
+/// Columns: gene field, variation id, chromosome, VCF position, called flag.
+///
+/// Two plans matter, and both return the same rows:
+/// - The `+c.assembly` keeps SQLite from walking the (assembly, chromosome, start) index and fetching each of six
+///   million wide rows one by one (the old plan took minutes). With the partial covering index
+///   `idx_clinvar_reference_screen` the screen reads a few hundred thousand narrow entries; without it (a ClinVar
+///   file built before the index existed) it makes one sequential pass over the table.
+/// - `called` is an `EXISTS` probe on the profile's `(sample_id, rsid)` key for each pathogenic row, instead of
+///   loading every genotype rsID of the profile (millions) into a set first.
+///
+/// The `ORDER BY` reproduces the order the coordinates index gave: the first row of a gene decides which
+/// chromosome its region is measured on, so the order must not depend on the plan.
+fn screen_rows_sql(sequencing: bool, has_start_column: bool) -> String {
+    // A ClinVar table without `start` never had the coordinates index either; order by what it has.
+    let order = if has_start_column { "c.chromosome, c.start, c.rowid" } else { "c.chromosome, c.rowid" };
+    let called = if sequencing {
+        "1".to_string()
+    } else {
+        "EXISTS (SELECT 1 FROM main.genotypes AS g
+                 WHERE g.sample_id = ?2 AND g.rsid = c.rsid
+                   AND g.allele1 NOT IN ('', '-', '0') AND g.allele2 NOT IN ('', '-', '0'))"
+            .to_string()
+    };
+    format!(
+        "SELECT c.gene_symbol, c.variation_id, c.chromosome, c.position_vcf, {called}
+         FROM clinvar.clinvar_reference AS c
+         WHERE +c.assembly = ?1
+           AND {predicate}
+         ORDER BY {order}",
+        predicate = crate::offline::report_indexes::pathogenic_screen_predicate("c.")
+    )
+}
+
 /// Count known and testable pathogenic variants for every gene in one pass over ClinVar. A per-gene query would
 /// re-scan the multi-gigabyte table for each gene; one pass over the qualifying rows (a few hundred thousand) is
 /// seconds. Returns `(known, testable)` keyed by upper-case gene symbol.
@@ -172,56 +206,52 @@ fn count_known_and_testable(
     assembly: &str,
     sequencing: bool,
 ) -> Result<HashMap<String, GeneCounts>, String> {
-    let mut called: HashSet<String> = HashSet::new();
-    if !sequencing {
-        let mut statement = conn
-            .prepare(
-                "SELECT rsid FROM genotypes
-                 WHERE sample_id = ?1
-                   AND allele1 NOT IN ('', '-', '0') AND allele2 NOT IN ('', '-', '0')",
-            )
-            .map_err(|error| format!("Prepare gene screen genotypes: {error}"))?;
-        let rows = statement
-            .query_map([sample_id], |row| row.get::<_, String>(0))
-            .map_err(|error| format!("Read gene screen genotypes: {error}"))?;
-        for row in rows {
-            called.insert(row.map_err(|error| error.to_string())?);
-        }
-    }
-
+    let has_start_column = conn
+        .prepare("SELECT name FROM pragma_table_info('clinvar_reference', 'clinvar') WHERE name = 'start'")
+        .and_then(|mut probe| probe.exists([]))
+        .unwrap_or(false);
     let mut statement = conn
-        .prepare(
-            "SELECT c.gene_symbol, c.variation_id, c.rsid, c.chromosome, c.position_vcf
-             FROM clinvar.clinvar_reference AS c
-             WHERE c.assembly = ?1
-               AND (c.clinical_significance LIKE 'Pathogenic%'
-                    OR c.clinical_significance LIKE 'Likely pathogenic%')
-               AND c.clinical_significance NOT LIKE '%onflict%'
-               AND c.review_status <> ''
-               AND c.review_status NOT LIKE '%no assertion%'
-               AND c.review_status NOT LIKE '%no classification%'
-               AND LOWER(c.origin_simple) NOT IN ('somatic')",
-        )
+        .prepare(&screen_rows_sql(sequencing, has_start_column))
         .map_err(|error| format!("Prepare gene screen: {error}"))?;
-    let rows = statement
-        .query_map([assembly], |row| {
-            Ok((
-                row.get::<_, String>(0)?,
-                row.get::<_, String>(1)?,
-                row.get::<_, String>(2)?,
-                row.get::<_, Option<String>>(3)?.unwrap_or_default(),
-                row.get::<_, Option<i64>>(4)?,
-            ))
+    let map_row = |row: &rusqlite::Row<'_>| {
+        Ok(ScreenRow {
+            gene_field: row.get::<_, String>(0)?,
+            variation_id: row.get::<_, String>(1)?,
+            chromosome: row.get::<_, Option<String>>(2)?.unwrap_or_default(),
+            position: row.get::<_, Option<i64>>(3)?,
+            is_called: row.get::<_, i64>(4)? != 0,
         })
-        .map_err(|error| format!("Run gene screen: {error}"))?;
+    };
+    let rows = if sequencing {
+        statement.query_map([assembly], map_row)
+    } else {
+        statement.query_map(rusqlite::params![assembly, sample_id], map_row)
+    }
+    .map_err(|error| format!("Run gene screen: {error}"))?;
+    let mut collected = Vec::new();
+    for row in rows {
+        collected.push(row.map_err(|error| error.to_string())?);
+    }
+    Ok(tally_rows(collected))
+}
 
+/// One ClinVar row of the screen with the profile's call status already resolved.
+struct ScreenRow {
+    gene_field: String,
+    variation_id: String,
+    chromosome: String,
+    position: Option<i64>,
+    is_called: bool,
+}
+
+/// Fold the screen rows (in the order the query returns them) into per-gene counts and regions.
+fn tally_rows(rows: Vec<ScreenRow>) -> HashMap<String, GeneCounts> {
     let mut known: HashMap<String, HashSet<String>> = HashMap::new();
     let mut testable: HashMap<String, HashSet<String>> = HashMap::new();
     let mut spans: HashMap<String, GeneSpan> = HashMap::new();
     for row in rows {
-        let (gene_field, variation_id, rsid, chromosome, position) = row.map_err(|error| error.to_string())?;
+        let ScreenRow { gene_field, variation_id, chromosome, position, is_called } = row;
         let chromosome = chromosome.trim().to_ascii_uppercase();
-        let is_called = sequencing || called.contains(&rsid);
         // ClinVar lists overlapping genes as "A;B"; the variant counts for each.
         for gene in gene_field.split(';').map(|part| part.trim().to_ascii_uppercase()) {
             if gene.is_empty() {
@@ -246,14 +276,14 @@ fn count_known_and_testable(
         }
     }
     let count = |set: &HashSet<String>| u32::try_from(set.len()).unwrap_or(u32::MAX);
-    Ok(known
+    known
         .into_iter()
         .map(|(gene, ids)| {
             let readable = testable.get(&gene).map_or(0, count);
             let span = spans.remove(&gene);
             (gene, GeneCounts { known: count(&ids), testable: readable, span })
         })
-        .collect())
+        .collect()
 }
 
 /// Per-gene facts gathered by the report before the screen is built.
@@ -381,8 +411,10 @@ mod tests {
                  rsid TEXT NOT NULL, variation_id TEXT NOT NULL DEFAULT '', gene_symbol TEXT NOT NULL DEFAULT '',
                  clinical_significance TEXT NOT NULL DEFAULT '', review_status TEXT NOT NULL DEFAULT '',
                  origin_simple TEXT NOT NULL DEFAULT '', assembly TEXT NOT NULL DEFAULT '',
-                 chromosome TEXT, position_vcf INTEGER
+                 chromosome TEXT, start INTEGER, position_vcf INTEGER,
+                 reference_allele_vcf TEXT NOT NULL DEFAULT '', alternate_allele_vcf TEXT NOT NULL DEFAULT ''
              );
+             CREATE INDEX clinvar.idx_clinvar_reference_coords ON clinvar_reference(assembly, chromosome, start);
              CREATE TABLE sequence_variants (
                  sample_id INTEGER NOT NULL, chromosome TEXT NOT NULL, position INTEGER NOT NULL,
                  ref_allele TEXT NOT NULL DEFAULT 'A', alt_allele TEXT NOT NULL DEFAULT 'G', copies INTEGER NOT NULL DEFAULT 1,
@@ -607,5 +639,240 @@ mod tests {
         assert_eq!(status_for(5, 0, 0, false, Some(0)), STATUS_NOT_TESTABLE);
         assert_eq!(status_for(5, 2, 0, true, Some(0)), STATUS_COVERAGE_UNCLEAR);
         assert_eq!(status_for(5, 2, 0, true, Some(4)), STATUS_SEQUENCED);
+    }
+
+    // ----- Equivalence with the query this replaced -----------------------------------------------------
+
+    /// The previous implementation, kept as the oracle: load every called rsID of the profile into a set, then
+    /// walk the ClinVar rows through the coordinates index, a row at a time. The optimizer chose that index on a
+    /// real ClinVar file (checked with EXPLAIN QUERY PLAN); `INDEXED BY` pins it so the oracle's row order is
+    /// the shipped one on any SQLite build.
+    fn old_count_known_and_testable(
+        conn: &Connection,
+        sample_id: i64,
+        assembly: &str,
+        sequencing: bool,
+    ) -> Result<HashMap<String, GeneCounts>, String> {
+        let mut called: HashSet<String> = HashSet::new();
+        if !sequencing {
+            let mut statement = conn
+                .prepare(
+                    "SELECT rsid FROM genotypes
+                     WHERE sample_id = ?1
+                       AND allele1 NOT IN ('', '-', '0') AND allele2 NOT IN ('', '-', '0')",
+                )
+                .map_err(|error| error.to_string())?;
+            let rows = statement.query_map([sample_id], |row| row.get::<_, String>(0)).map_err(|e| e.to_string())?;
+            for row in rows {
+                called.insert(row.map_err(|error| error.to_string())?);
+            }
+        }
+        let mut statement = conn
+            .prepare(
+                "SELECT c.gene_symbol, c.variation_id, c.rsid, c.chromosome, c.position_vcf
+                 FROM clinvar.clinvar_reference AS c INDEXED BY idx_clinvar_reference_coords
+                 WHERE c.assembly = ?1
+                   AND (c.clinical_significance LIKE 'Pathogenic%'
+                        OR c.clinical_significance LIKE 'Likely pathogenic%')
+                   AND c.clinical_significance NOT LIKE '%onflict%'
+                   AND c.review_status <> ''
+                   AND c.review_status NOT LIKE '%no assertion%'
+                   AND c.review_status NOT LIKE '%no classification%'
+                   AND LOWER(c.origin_simple) NOT IN ('somatic')",
+            )
+            .map_err(|error| error.to_string())?;
+        let rows = statement
+            .query_map([assembly], |row| {
+                Ok((
+                    row.get::<_, String>(0)?,
+                    row.get::<_, String>(1)?,
+                    row.get::<_, String>(2)?,
+                    row.get::<_, Option<String>>(3)?.unwrap_or_default(),
+                    row.get::<_, Option<i64>>(4)?,
+                ))
+            })
+            .map_err(|error| error.to_string())?;
+        let mut collected = Vec::new();
+        for row in rows {
+            let (gene_field, variation_id, rsid, chromosome, position) = row.map_err(|error| error.to_string())?;
+            collected.push(ScreenRow {
+                gene_field,
+                variation_id,
+                chromosome,
+                position,
+                is_called: sequencing || called.contains(&rsid),
+            });
+        }
+        // The folding of rows into counts is unchanged code (`tally_rows`); what is under test is which rows
+        // come back, in which order, and with which call flag.
+        Ok(tally_rows(collected))
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn clinvar_full(
+        conn: &Connection,
+        rsid: &str,
+        var: &str,
+        gene: &str,
+        sig: &str,
+        review: &str,
+        origin: &str,
+        assembly: &str,
+        chromosome: Option<&str>,
+        start: Option<i64>,
+        position: Option<i64>,
+    ) {
+        conn.execute(
+            "INSERT INTO clinvar.clinvar_reference
+             (rsid, variation_id, gene_symbol, clinical_significance, review_status, origin_simple, assembly,
+              chromosome, start, position_vcf)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
+            rusqlite::params![rsid, var, gene, sig, review, origin, assembly, chromosome, start, position],
+        )
+        .unwrap();
+    }
+
+    /// A ClinVar table that exercises every branch of the screen's filter and of the region logic.
+    #[allow(clippy::type_complexity)]
+    fn varied_clinvar(conn: &Connection) {
+        let rev = "criteria provided, single submitter";
+        let rows: &[(&str, &str, &str, &str, &str, &str, &str, Option<&str>, Option<i64>, Option<i64>)] = &[
+            ("rs1", "1", "GENEA", "Pathogenic", rev, "germline", "GRCh38", Some("5"), Some(500), Some(500)),
+            ("rs2", "2", "GENEA", "Likely pathogenic", rev, "germline", "GRCh38", Some("5"), Some(900), Some(900)),
+            // Mixed-case significance still matches LIKE.
+            ("rs3", "3", "GENEA", "pathogenic/likely pathogenic", rev, "germline", "GRCh38", Some("5"), Some(700), Some(700)),
+            // A stray record of the same gene on another contig, listed before the real ones by coordinates.
+            ("rs4", "4", "GENEA", "Pathogenic", rev, "germline", "GRCh38", Some("10"), Some(1), Some(1)),
+            ("rs5", "5", "GENEA", "Pathogenic", rev, "germline", "GRCh38", Some("X"), Some(50), Some(50)),
+            // Excluded rows.
+            ("rs6", "6", "GENEB", "Conflicting classifications of pathogenicity", rev, "germline", "GRCh38", Some("7"), Some(10), Some(10)),
+            ("rs7", "7", "GENEB", "Pathogenic", "", "germline", "GRCh38", Some("7"), Some(11), Some(11)),
+            ("rs8", "8", "GENEB", "Pathogenic", "no assertion criteria provided", "germline", "GRCh38", Some("7"), Some(12), Some(12)),
+            ("rs9", "9", "GENEB", "Pathogenic", "no classification provided", "germline", "GRCh38", Some("7"), Some(13), Some(13)),
+            ("rs10", "10", "GENEB", "Pathogenic", rev, "somatic", "GRCh38", Some("7"), Some(14), Some(14)),
+            ("rs11", "11", "GENEB", "Pathogenic", rev, "Somatic", "GRCh38", Some("7"), Some(15), Some(15)),
+            ("rs12", "12", "GENEB", "Benign", rev, "germline", "GRCh38", Some("7"), Some(16), Some(16)),
+            ("rs13", "13", "GENEB", "Uncertain significance", rev, "germline", "GRCh38", Some("7"), Some(17), Some(17)),
+            // Another assembly is never read.
+            ("rs14", "14", "GENEC", "Pathogenic", rev, "germline", "GRCh37", Some("3"), Some(100), Some(100)),
+            // Overlapping genes, empty gene, no position, zero position, empty chromosome, no rsID.
+            ("rs15", "15", "GENED;GENEE", "Pathogenic", rev, "germline", "GRCh38", Some("2"), Some(20), Some(20)),
+            ("rs16", "16", "", "Pathogenic", rev, "germline", "GRCh38", Some("2"), Some(21), Some(21)),
+            ("rs17", "17", "GENEF", "Pathogenic", rev, "germline", "GRCh38", Some("2"), None, None),
+            ("rs18", "18", "GENEF", "Pathogenic", rev, "germline", "GRCh38", Some("2"), Some(0), Some(0)),
+            ("rs19", "19", "GENEF", "Pathogenic", rev, "germline", "GRCh38", None, None, Some(77)),
+            ("", "20", "GENEG", "Pathogenic", rev, "germline", "GRCh38", Some("4"), Some(30), Some(30)),
+            // The same variation on two rows (two genes) and an rsID with different letter case in ClinVar.
+            ("rs21", "21", "GENEH", "Pathogenic", rev, "germline", "GRCh38", Some("6"), Some(40), Some(40)),
+            ("rs21", "21", "GENEI", "Pathogenic", rev, "germline", "GRCh38", Some("6"), Some(40), Some(40)),
+            ("RS22", "22", "GENEJ", "Pathogenic", rev, "germline", "GRCh38", Some("8"), Some(60), Some(1060)),
+            ("rs23", "23", "GENEJ", "Likely pathogenic", rev, "germline", "GRCh38", Some("8"), Some(2000), Some(2000)),
+        ];
+        for (rsid, var, gene, sig, review, origin, assembly, chromosome, start, position) in rows {
+            clinvar_full(conn, rsid, var, gene, sig, review, origin, assembly, *chromosome, *start, *position);
+        }
+    }
+
+    fn varied_calls(conn: &Connection) {
+        for (rsid, a1, a2) in [
+            ("rs1", "A", "G"),
+            ("rs2", "-", "-"),
+            ("rs3", "0", "0"),
+            ("rs4", "", "A"),
+            ("rs5", "C", "T"),
+            ("rs15", "A", "A"),
+            ("rs16", "A", "G"),
+            ("rs17", "A", "G"),
+            ("rs19", "G", "G"),
+            ("", "A", "A"),
+            ("rs21", "A", "G"),
+            // Letter case differs from ClinVar's "RS22": an exact comparison, so it is not a call for it.
+            ("rs22", "A", "G"),
+            ("rs23", "A", "G"),
+            ("rs999", "A", "G"),
+        ] {
+            call(conn, rsid, a1, a2);
+        }
+        // Another profile's calls never count.
+        conn.execute("INSERT INTO genotypes (sample_id, rsid, allele1, allele2) VALUES (2, 'rs5', 'A', 'G')", [])
+            .unwrap();
+    }
+
+    #[test]
+    fn the_screen_returns_what_the_old_query_returned_with_and_without_the_new_indexes() {
+        for (with_indexes, sequencing) in [(false, false), (true, false), (false, true), (true, true)] {
+            let conn = conn_with_clinvar();
+            varied_clinvar(&conn);
+            varied_calls(&conn);
+            if with_indexes {
+                for (_, sql) in crate::offline::report_indexes::create_statements("clinvar.") {
+                    conn.execute_batch(&sql).unwrap();
+                }
+            }
+            let old = old_count_known_and_testable(&conn, 1, "GRCh38", sequencing).unwrap();
+            let new = count_known_and_testable(&conn, 1, "GRCh38", sequencing).unwrap();
+            assert!(!old.is_empty());
+            assert_eq!(new, old, "indexes: {with_indexes}, sequencing: {sequencing}");
+            // A profile with no calls and an assembly with no rows agree too.
+            for (sample, assembly) in [(9, "GRCh38"), (1, "GRCh37"), (1, "none")] {
+                assert_eq!(
+                    count_known_and_testable(&conn, sample, assembly, sequencing).unwrap(),
+                    old_count_known_and_testable(&conn, sample, assembly, sequencing).unwrap(),
+                    "sample {sample} assembly {assembly}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn the_varied_table_really_exercises_the_region_and_call_logic() {
+        let conn = conn_with_clinvar();
+        varied_clinvar(&conn);
+        varied_calls(&conn);
+        let counts = count_known_and_testable(&conn, 1, "GRCh38", false).unwrap();
+        // Rows come in coordinate order, so GENEA's region starts on contig "10" (the stray record sorts first
+        // as text) and the later contigs are ignored; the old order did the same.
+        let gene_a = &counts["GENEA"];
+        assert_eq!(gene_a.known, 5);
+        assert_eq!(gene_a.span.as_ref().unwrap().chromosome, "10");
+        // rs1 has a call, rs2 and rs3 are missing calls, rs4 half-missing, rs5 called.
+        assert_eq!(gene_a.testable, 2);
+        assert!(!counts.contains_key("GENEC"), "other assemblies are not read");
+        assert!(counts.contains_key("GENEE") && counts.contains_key("GENED"));
+        assert_eq!(counts["GENEF"].span, None, "no usable position");
+        // A ClinVar "RS22" is not the profile's "rs22".
+        assert_eq!(counts["GENEJ"].testable, 1);
+        assert_eq!(counts["GENEG"].testable, 1, "an empty rsID matches an empty called rsID exactly as before");
+    }
+
+    fn plan_of(conn: &Connection, sequencing: bool) -> String {
+        let sql = format!("EXPLAIN QUERY PLAN {}", screen_rows_sql(sequencing, true));
+        let mut statement = conn.prepare(&sql).unwrap();
+        let rows = if sequencing {
+            statement.query_map(["GRCh38"], |row| row.get::<_, String>(3)).unwrap().flatten().collect::<Vec<_>>()
+        } else {
+            statement.query_map(rusqlite::params!["GRCh38", 1], |row| row.get::<_, String>(3)).unwrap().flatten().collect()
+        };
+        rows.join(" | ")
+    }
+
+    #[test]
+    fn the_screen_never_walks_the_coordinates_index_and_uses_the_partial_index_when_it_exists() {
+        let conn = conn_with_clinvar();
+        varied_clinvar(&conn);
+        let without = plan_of(&conn, false);
+        assert!(!without.contains("idx_clinvar_reference_coords"), "random row fetches: {without}");
+        assert!(without.contains("SCAN c"), "one sequential pass: {without}");
+        // The profile's calls are looked up by their key, never loaded as a set.
+        assert!(without.contains("sqlite_autoindex_genotypes_1"), "{without}");
+
+        for (_, sql) in crate::offline::report_indexes::create_statements("clinvar.") {
+            conn.execute_batch(&sql).unwrap();
+        }
+        for sequencing in [false, true] {
+            let with = plan_of(&conn, sequencing);
+            assert!(with.contains("idx_clinvar_reference_screen"), "partial covering index: {with}");
+            assert!(!with.contains("idx_clinvar_reference_coords"), "{with}");
+        }
     }
 }

@@ -121,19 +121,3 @@ pub fn ensure_tier2_meta(data_dir: &Path) -> Result<(), String> {
     Ok(())
 }
 
-/// Sum `variant_locus` rows across all sample databases (registry has no genotypes).
-pub fn count_variant_locus_rows(data_dir: &Path, registry: &Connection) -> u64 {
-    let Ok(samples) = crate::db::get_samples(registry) else {
-        return 0;
-    };
-    samples
-        .iter()
-        .filter_map(|sample| crate::db::connect_sample(data_dir, sample.id).ok())
-        .map(|conn| {
-            conn.query_row("SELECT COUNT(*) FROM variant_locus", [], |row| {
-                row.get::<_, i64>(0)
-            })
-            .unwrap_or(0) as u64
-        })
-        .sum()
-}

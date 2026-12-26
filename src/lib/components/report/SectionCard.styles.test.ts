@@ -9,7 +9,8 @@ describe('SectionCard semantic status styling', () => {
     expect(styleBlock).toContain('var(--status-danger-bg)');
     expect(styleBlock).toContain('var(--status-danger-strong-text)');
     expect(styleBlock).toContain('var(--status-danger-border)');
-    expect(styleBlock).toContain('var(--shadow-subtle)');
+    expect(styleBlock).toContain('var(--status-warning-bg)');
+    expect(styleBlock).toContain('var(--status-info-bg)');
   });
 
   it('does not contain raw color literals in the section-card style block', () => {
@@ -26,20 +27,36 @@ describe('SectionCard semantic status styling', () => {
     expect(source).toContain('{#if viewMode !== \'simple\'}');
     expect(source).toContain('Calls present: {callableCount}/{section.summary.total_markers} ({coveragePercent}%)');
     expect(source).not.toContain('<span class="sec-score-descriptive">Association context</span>');
-    expect(source).toContain("{viewMode === 'simple' ? 'Confirm first' : '⚠️ Clinical validation required'}");
+    expect(source).toContain("{viewMode === 'simple' ? 'Check these first' : 'Clinical validation required'}");
+    expect(source).toContain('<span class="sec-score-badge badge-warning">Check these first</span>');
+    expect(source).not.toContain('Confirm risk markers first');
     expect(source).toContain('Risk-associated copies: {section.summary.risk_effect_count} of {section.summary.risk_possible} possible');
     expect(source).toContain('What this percentage counts');
     expect(source).toContain('not your chance of developing a condition');
     expect(source).toContain('risk_score_suppressed_for_confirmation');
   });
 
-  it('compresses Simple section summaries and avoids repeating uncalled counts', () => {
-    expect(source).toContain('class:simple-summary={viewMode === \'simple\'}');
-    expect(source).toContain('<span class="summary-line">');
+  it('says the Simple section counts as one readable sentence under the title, not as a strip of small text', () => {
+    expect(source).toContain("import { sectionCountSentence } from '../../utils/markerCardCopy';");
+    expect(source).toContain('let summarySentence = $derived(sectionCountSentence(simpleCountParts, section.summary.no_data_count ?? 0));');
+    expect(source).toContain('{#if viewMode === \'simple\' && summarySentence}');
+    expect(source).toContain('<p class="section-summary-sentence summary-line">{summarySentence}</p>');
+    expect(source).not.toContain("simpleCountParts.join(' · ')");
+    expect(source).not.toContain('class:simple-summary');
+    // The sentence sits in the header, so the open body keeps the pills for Clinical and Compare only.
+    expect(source.indexOf('section-summary-sentence')).toBeLessThan(source.indexOf('id={sectionBodyId}'));
     expect(source).toContain("summaryParts.filter((part) => !part.endsWith('not tested'))");
     expect(source).toContain("simpleSummaryParts.filter((part) => !part.endsWith('not called'))");
     expect(source).toContain('{noDataCount} not called');
     expect(source).not.toContain('unknown, not negative');
+  });
+
+  it('has no emoji in the section header badges and keeps the header chips at 14px or more', () => {
+    expect(source).not.toMatch(/[\u{1F300}-\u{1FAFF}\u2139\u26A0]/u);
+    expect(source).toContain('Context and modifier traits');
+    const small = [...styleBlock.matchAll(/font-size:\s*(0?\.\d+)rem/g)].filter((match) => Number(match[1]) < 0.875);
+    expect(small.map((match) => match[0])).toEqual([]);
+    expect(styleBlock).not.toContain('text-transform: uppercase');
   });
 
   it('derives header findings from the visible filtered marker list', () => {
@@ -54,7 +71,7 @@ describe('SectionCard semantic status styling', () => {
   it('gives each section a stable anchor for the dashboard health-area index', () => {
     expect(source).toContain('let sectionAnchorId = $derived(`report-section-${section.name.toLowerCase()');
     expect(source).toContain('id={sectionAnchorId}');
-    expect(styleBlock).toContain('scroll-margin-top: 1rem;');
+    expect(styleBlock).toContain('scroll-margin-top: var(--report-chapter-scroll-offset, 4.5rem);');
   });
 
   it('keeps the section title as a heading outside the expandable button content', () => {

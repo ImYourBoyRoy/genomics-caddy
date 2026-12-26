@@ -16,6 +16,7 @@ import type { PersonalSafetyContext } from "./personalSafetyContext";
 import { runConsultationTurn } from "./consultationChat";
 import type { ChatProvider } from "./chatProvider";
 import type { ContextBudgetReport } from "./consultationContextPack";
+import type { ReportSummary } from "./reportSummary.types";
 
 export interface SendConsultationPromptParams {
   customPrompt?: string;
@@ -45,6 +46,8 @@ export interface SendConsultationPromptParams {
   reproductiveContext: string;
   personalSafetyContext: PersonalSafetyContext;
   systemInstructions: string;
+  /** The ranked "Your summary" for this report. Optional: without it the turn is built exactly as before. */
+  summary?: ReportSummary | null;
   alert: (message: string) => void;
   onExportModal: () => void;
   onPromptInspector: () => void;
@@ -145,6 +148,7 @@ export async function sendConsultationPrompt(params: SendConsultationPromptParam
         reproductiveContext: params.reproductiveContext,
         personalSafetyContext: params.personalSafetyContext,
         systemInstructions: params.systemInstructions,
+        summary: params.summary ?? undefined,
       },
       {
         onMessages: (next) => {

@@ -114,7 +114,7 @@
   }: Props = $props();
 </script>
 
-<aside class="settings-drawer">
+<aside class="settings-drawer" aria-label="Consultation settings">
   <div class="drawer-inner">
 
     <!-- SECTION 1: Connection & Model -->
@@ -169,7 +169,7 @@
 
       <!-- SECTION 4: Biohacking & Health Profile -->
       <details class="settings-details-group">
-        <summary class="settings-details-summary">👤 Biohacking &amp; Health Profile</summary>
+        <summary class="settings-details-summary">Biohacking &amp; Health Profile</summary>
         <div class="settings-details-content">
           <BiohackingProfileSection
             bind:userProfile={userProfile}

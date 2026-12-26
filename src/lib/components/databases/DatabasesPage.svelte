@@ -10,6 +10,8 @@
   import ProgressTrack from '../sidebar/ProgressTrack.svelte';
   import ReferenceDatabaseRow from '../sidebar/ReferenceDatabaseRow.svelte';
   import type { RowAction } from '../sidebar/referenceDatabases';
+  import type { ReferenceUpdateMode } from '../../utils/referenceAutoPrefs';
+  import { storageLine, type StorageSummary } from '../../utils/referenceProgressText';
   import type { ReferenceActivity } from '../sidebar/referenceActivity';
   import { databasesGuide, type DatabasesView, type GuideActionId } from './databasesGuide';
   import '#lib/styles/components/databases-page.css';
@@ -17,6 +19,8 @@
   interface Props {
     view: DatabasesView | null;
     activity: ReferenceActivity;
+    /** Free space and what the missing files need; null when it is not known. */
+    storageSummary?: StorageSummary | null;
     isChainDownloaded: boolean;
     isDownloadingChain: boolean;
     runtimeAvailable: boolean;
@@ -24,25 +28,31 @@
     hasProfile: boolean;
     onGuideAction: (id: GuideActionId) => void;
     onRowAction: (rowId: string, actionId: RowAction['id']) => void;
-    onAutoChange: (enabled: boolean) => void;
+    onModeChange: (mode: ReferenceUpdateMode) => void;
     onDownloadChain: () => void;
     onOpenReport: () => void;
     onOpenSettings: () => void;
   }
 
   let {
-    view, activity, isChainDownloaded, isDownloadingChain, runtimeAvailable, hasProfile,
-    onGuideAction, onRowAction, onAutoChange, onDownloadChain, onOpenReport, onOpenSettings,
+    view, activity, storageSummary = null, isChainDownloaded, isDownloadingChain, runtimeAvailable, hasProfile,
+    onGuideAction, onRowAction, onModeChange, onDownloadChain, onOpenReport, onOpenSettings,
   }: Props = $props();
 
   const guide = $derived(databasesGuide(view, activity));
+  const storage = $derived(guide.kind === 'download' || guide.kind === 'fix' ? storageLine(storageSummary) : null);
+  const MODES: readonly { id: ReferenceUpdateMode; label: string }[] = [
+    { id: 'manual', label: 'Only when I press a button' },
+    { id: 'notify', label: 'Tell me when updates are ready' },
+    { id: 'auto', label: 'Automatically, in the background' },
+  ];
   const trackVariant = $derived(activity.percent == null ? 'preparing' : activity.kind === 'indexing' ? 'indexing' : 'download');
 </script>
 
-<div class="dbpage">
+<div class="dbpage pg-scope">
   <header class="dbpage-head">
-    <h2>Databases</h2>
-    <p>Public research files the app compares your DNA with. They are saved on this computer, and your DNA never leaves it.</p>
+    <h2 class="ds-title">Databases</h2>
+    <p class="ds-lead">Public research files the app compares your DNA with. They are saved on this computer, and your DNA never leaves it.</p>
   </header>
 
   {#if !isChainDownloaded}
@@ -65,6 +75,7 @@
         <ProgressTrack percent={activity.percent ?? -1} variant={trackVariant} label="Reference data progress" />
       {/if}
       <p>{guide.body}</p>
+      {#if storage}<p class:dbpage-lock={storage.warning}>{storage.text}</p>{/if}
       {#if guide.action && !guide.action.enabled && guide.action.disabledReason}
         <p class="dbpage-lock">{guide.action.disabledReason}</p>
       {/if}
@@ -97,7 +108,7 @@
     <section class="dbpage-all" aria-labelledby="dbpage-all-title">
       <div class="dbpage-all-head">
         <h3 id="dbpage-all-title">What each one adds</h3>
-        <span>{view.summary.headline}</span>
+        <span>{view.catalog.headline}</span>
       </div>
       <ul class="dbpage-list">
         {#each view.rows as row (row.id)}
@@ -108,13 +119,18 @@
 
     <section class="dbpage-auto" aria-labelledby="dbpage-auto-title">
       <div>
-        <h3 id="dbpage-auto-title">Keep them up to date for me</h3>
+        <h3 id="dbpage-auto-title">How should they stay up to date?</h3>
         <p>{view.autoNote}</p>
       </div>
-      <label class="dbpage-switch">
-        <input type="checkbox" role="switch" checked={view.autoEnabled} disabled={!runtimeAvailable} onchange={(event) => onAutoChange(event.currentTarget.checked)} aria-labelledby="dbpage-auto-title" />
-        <span>{view.autoEnabled ? 'On' : 'Off'}</span>
-      </label>
+      <select
+        class="dbpage-mode"
+        aria-labelledby="dbpage-auto-title"
+        value={view.mode}
+        disabled={!runtimeAvailable}
+        onchange={(event) => onModeChange(event.currentTarget.value as ReferenceUpdateMode)}
+      >
+        {#each MODES as mode (mode.id)}<option value={mode.id}>{mode.label}</option>{/each}
+      </select>
       <button type="button" class="refdb-link" onclick={onOpenSettings}>Storage folder and advanced options</button>
     </section>
   {/if}

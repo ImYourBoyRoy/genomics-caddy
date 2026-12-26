@@ -6,8 +6,9 @@ const source = readFileSync(new URL('./DownloadProgressDetails.svelte', import.m
 describe('download progress details presentation', () => {
   it('explains unknown totals and retained bytes without fabricating an ETA', () => {
     expect(source).toContain('Total size unavailable · ETA unavailable');
-    expect(source).toContain('Resumed · {formatTransferSize(progress.resumedBytes)} retained');
-    expect(source).toContain('progress.etaSeconds == null');
+    expect(source).toContain('formatResumed(progress)');
+    expect(source).toContain("readout === 'ready'");
+    expect(source).toContain('Measuring…');
     expect(source).toContain('Download percentage');
     expect(source).toContain('share of the known file size received so far');
     expect(source).toContain('finished download may still need verification and indexing');

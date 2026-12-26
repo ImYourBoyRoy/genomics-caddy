@@ -232,7 +232,8 @@ pub async fn agent_ui_invoke(
     invoke_ui(&app, &method, args).await
 }
 
-/// Start loopback HTTP control plane: GET /health, GET /ui/snapshot, POST /ui/{method}.
+/// Start loopback HTTP control plane: GET /health, GET /ui/snapshot, POST /ui/{method}
+/// (setTab, clickText, focusText, pressKey, scroll, focusNext, focusReport, ...). Every /ui/ path needs the session token.
 pub fn start_http_bridge(app: AppHandle) {
     if !agent_ui_enabled() {
         eprintln!(
@@ -455,6 +456,9 @@ async fn handle_http_request(app: &AppHandle, req: &str) -> (u16, String) {
                 "POST /ui/clickText",
                 "POST /ui/focusText",
                 "POST /ui/pressKey",
+                "POST /ui/scroll",
+                "POST /ui/focusNext",
+                "POST /ui/focusReport",
                 "POST /ui/probeTooltips",
                 "POST /ui/probeContrast",
                 "POST /ui/clickSection",

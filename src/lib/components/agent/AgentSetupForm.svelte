@@ -16,6 +16,7 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
   import { dialogStore } from "../../utils/dialogState.svelte";
   import { formatGeneticSexLabel } from "../../utils/uiLabels";
   import AutonomousScanSection from "./AutonomousScanSection.svelte";
+  import CalmProgress from "../common/loading/CalmProgress.svelte";
 
   interface Props {
     selectedSample: GenomeSample | null;
@@ -84,7 +85,7 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
 </script>
 
 <div class="setup-config card">
-  <h3>🕵️ Configure Genomics Research Agent</h3>
+  <h3>Configure Genomics Research Agent</h3>
   <p class="card-hint">
     Research single targets dynamically, or run an autonomous scan on the user's raw DNA sequence for co-occurring risk mapping.
   </p>
@@ -95,7 +96,6 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
       <div class="selected-sample-panel">
         <div class="sample-meta-row">
           <div class="sample-title">
-            <span class="sample-icon">🧬</span>
             <div>
               <div class="sample-name">{selectedSample.name}</div>
               <div class="sample-date">Imported: {selectedSample.imported_at}</div>
@@ -139,7 +139,7 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
       </div>
     {:else}
       <div class="no-sample-warning">
-        ⚠️ No genomic profile selected. Please select a profile from the dashboard first.
+        No genomic profile selected. Please select a profile from the dashboard first.
       </div>
     {/if}
 
@@ -147,7 +147,7 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
     <div class="input-row">
       <label for="query-type-selector">Query Target Type</label>
       <select id="query-type-selector" bind:value={queryType}>
-        <option value="autonomous">🚀 Autonomous Discovery Scan (Local Genome Scan)</option>
+        <option value="autonomous">Autonomous Discovery Scan (Local Genome Scan)</option>
         <option value="rsid">rsID (Single Variant)</option>
         <option value="gene">Gene Symbol (e.g., MTHFR)</option>
         <option value="topic">Health Topic (RAG Semantic Search)</option>
@@ -188,7 +188,7 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
         {/each}
       </select>
       {#if isScanning}
-        <span class="scanning-text font-mono">Scanning Ollama...</span>
+        <CalmProgress message="Looking for models on your computer…" maxWidth="22rem" />
       {/if}
     </div>
 
@@ -201,8 +201,8 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
         bind:value={ncbiApiKey}
         placeholder="e.g. 32-character key"
       />
-      <p style="font-size: 0.65rem; color: var(--text-secondary); margin: 0; line-height: 1.35;">
-        🔑 Speeds up queries to NCBI E-utilities.
+      <p style="font-size: var(--ds-fs-small); color: var(--text-secondary); margin: 0; line-height: 1.35;">
+        Speeds up queries to NCBI E-utilities.
       </p>
     </div>
 
@@ -211,7 +211,7 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
       type="submit"
       disabled={isScanning || isScanningDb || (queryType !== "autonomous" && !queryText.trim())}
     >
-      🕵️ Start Agentic Research
+      Start Agentic Research
     </button>
   </form>
 </div>
@@ -232,12 +232,12 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
     gap: 6px;
   }
   .input-row label {
-    font-size: 0.75rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
     font-weight: 500;
   }
   .input-row input, .input-row select {
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--surface-inset);
     border: 1px solid var(--border-color);
     color: var(--text-primary);
     padding: 10px 14px;
@@ -247,20 +247,16 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
     box-sizing: border-box;
   }
   .input-row input:focus, .input-row select:focus {
-    outline: none;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
     border-color: var(--accent);
   }
   .w-full { width: 100%; }
-  .scanning-text {
-    font-size: 0.65rem;
-    color: var(--accent);
-    margin-top: 4px;
-  }
   .font-mono { font-family: monospace; }
 
   /* QC Metrics & Selected Sample Panel */
   .selected-sample-panel {
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--surface-subtle);
     border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 12px;
@@ -281,39 +277,35 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
     gap: 10px;
     flex-grow: 1;
   }
-  .sample-icon {
-    font-size: 1.35rem;
-  }
   .sample-name {
     font-weight: 600;
     font-size: 0.9rem;
     color: var(--text-primary);
   }
   .sample-date {
-    font-size: 0.72rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
   }
   .qc-badge {
-    font-size: 0.65rem;
+    font-size: var(--ds-fs-small);
     font-weight: 700;
     padding: 2px 8px;
     border-radius: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0;
   }
   .qc-badge.pass {
     background: rgba(16, 185, 129, 0.1);
-    color: #10b981;
+    color: var(--success);
     border: 1px solid rgba(16, 185, 129, 0.25);
   }
   .qc-badge.warning {
     background: rgba(245, 158, 11, 0.1);
-    color: #f59e0b;
+    color: var(--warning);
     border: 1px solid rgba(245, 158, 11, 0.25);
   }
   .qc-badge.fail {
     background: rgba(239, 68, 68, 0.1);
-    color: #ef4444;
+    color: var(--danger);
     border: 1px solid rgba(239, 68, 68, 0.25);
   }
   .qc-metrics-grid {
@@ -327,8 +319,8 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
     }
   }
   .metric-card {
-    background: rgba(0, 0, 0, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.03);
+    background: var(--surface-inset);
+    border: 1px solid var(--border-color);
     border-radius: 6px;
     padding: 6px;
     display: flex;
@@ -336,13 +328,12 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
     align-items: center;
   }
   .metric-label {
-    font-size: 0.6rem;
+    font-size: var(--ds-fs-small);
     color: var(--text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: 0;
   }
   .metric-value {
-    font-size: 0.8rem;
+    font-size: var(--ds-fs-small);
     font-weight: 600;
     color: var(--text-primary);
     font-family: monospace;
@@ -350,11 +341,11 @@ Operational Notes: Uses Svelte 5 runes. Fully typed. Strictly under 500 lines.
   }
   .no-sample-warning {
     background: rgba(245, 158, 11, 0.06);
-    color: #f59e0b;
+    color: var(--warning);
     border: 1px solid rgba(245, 158, 11, 0.15);
     border-radius: 8px;
     padding: 10px;
-    font-size: 0.78rem;
+    font-size: var(--ds-fs-small);
     text-align: center;
     margin-bottom: 4px;
   }

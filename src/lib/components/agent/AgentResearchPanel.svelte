@@ -17,6 +17,7 @@
   } from "../../utils/agentApis";
   import AgentRunner from "./AgentRunner.svelte";
   import AgentReportView from "./AgentReportView.svelte";
+  import CalmProgress from "../common/loading/CalmProgress.svelte";
   import "#lib/styles/components/agent-research-panel.css";
 
   interface Props {
@@ -342,7 +343,7 @@
               {/each}
             </select>
             {#if isScanning}
-              <span class="scanning-text font-mono">Scanning Ollama...</span>
+              <CalmProgress message="Looking for models on your computer…" maxWidth="22rem" />
             {/if}
           </div>
 

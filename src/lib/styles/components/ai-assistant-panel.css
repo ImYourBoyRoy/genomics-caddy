@@ -1,12 +1,42 @@
+/* ./src/lib/styles/components/ai-assistant-panel.css
+ * Ask AI shell: fills the viewport height under the page header (no page scroll for the chat itself),
+ * history rail | chat column. The composer is pinned inside the chat column (chat-window.css).
+ *
+ * Height: the tab panel that holds this shell becomes a flex child that takes whatever the main column
+ * has left, with a floor so a very short window still has a usable composer. Where :has() is missing the
+ * fixed fallback height below applies instead.
+ */
+
+.tab-content:has(> .ai-consultation-container) {
+  flex: 1 1 0;
+  min-height: 32rem;
+  display: flex;
+  flex-direction: column;
+}
+
 .ai-consultation-container {
+  container: ai-shell / inline-size;
+  position: relative;
   display: flex;
   gap: 0;
-  height: calc(100vh - 140px);
+  flex: 1 1 0;
+  min-height: 0;
   width: 100%;
+  height: calc(100dvh - 15rem);
   box-sizing: border-box;
-  border-radius: 12px;
+  border-radius: var(--ds-r-md);
   overflow: hidden;
   border: 1px solid var(--border-color);
-  background: var(--surface-panel);
-  backdrop-filter: blur(16px);
+  background: var(--surface-card);
+}
+
+/* A narrow shell: the history rail floats over the chat column instead of squeezing it. */
+@container ai-shell (max-width: 760px) {
+  .ai-consultation-container > .history-sidebar:not(.collapsed) {
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: 5;
+    background: var(--bg-secondary);
+    box-shadow: var(--ds-shadow-card);
+  }
 }

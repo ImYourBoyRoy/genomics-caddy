@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { statedFunctionDirection } from '../src/lib/utils/functionDirection.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const resourceDir = path.join(root, 'src', 'lib', 'marker-packs');
@@ -90,6 +91,7 @@ const counts = {
   combinationCopyFields: 0,
   crossConditionCopyFields: 0,
   additionalCopyStrings: 0,
+  functionDirections: 0,
 };
 
 function readJson(file) {
@@ -320,11 +322,38 @@ for (const entry of manifest.packs || []) {
 }
 
 const translations = readJson(path.join(resourceDir, 'layperson_translations.json'));
+
+// The report prints a headline and a direction sentence from different fields. Fail when the
+// direction read from the interpretation contradicts the marker's own name, impact, or headline
+// (for example "enzyme may work faster" above "works more slowly").
+const saysIncreasedFunction = /\b(?:increased|gain[- ]of)[- ]function\b|\bfaster\b/i;
+const saysReducedFunction = /\b(?:no|reduced|decreased|loss[- ]of)[- ]function\b|\b(?:slower|more slowly|weaker|less well)\b/i;
+const translationByRsid = new Map((translations.translations || [])
+  .map((item) => [String(item.rsid || '').trim().toLowerCase(), item]));
+function auditFunctionDirectionAgreement(fileName, marker) {
+  const direction = statedFunctionDirection(String(marker.interpretation || ''), marker.variant_type);
+  if (direction !== 'reduced' && direction !== 'increased') return;
+  counts.functionDirections += 1;
+  const headline = marker.report_copy?.plain_title
+    || translationByRsid.get(String(marker.rsid || '').trim().toLowerCase())?.plainTitle;
+  for (const [field, value] of [['variant_name', marker.variant_name], ['impact', marker.impact], ['headline', headline]]) {
+    const text = String(value || '');
+    const increased = saysIncreasedFunction.test(text);
+    const reduced = saysReducedFunction.test(text);
+    if (increased === reduced) continue;
+    if ((direction === 'reduced') === increased) {
+      addIssue('function_direction_contradiction', fileName + ':' + marker.rsid, field, text,
+        `the interpretation reads as ${direction} function`);
+    }
+  }
+}
+
 const markersByRsid = new Map();
 for (const entry of manifest.packs || []) {
   const fileName = typeof entry === 'string' ? entry : (entry.file || (entry.id + '.json'));
   if (!fileName || fileName === 'research_found.json' || fileName === 'discovery_catalog.json') continue;
   for (const marker of readJson(path.join(resourceDir, fileName)).markers || []) {
+    auditFunctionDirectionAgreement(fileName, marker);
     const key = String(marker.rsid || '').trim().toLowerCase();
     if (!key) continue;
     const matches = markersByRsid.get(key) || [];
@@ -721,6 +750,7 @@ console.log('Additional surfaced copy: ' + counts.actionabilityCopies + ' marker
   + ' allergy DNA contexts, and ' + counts.allergySafetyRouteCopies + ' allergy medication-safety routes.');
 console.log('Additional copy-field sweep: ' + counts.additionalCopyStrings + ' strings across marker and support resources; primary marker fields, translations, and discovery have dedicated checks.');
 console.log('Combined-marker associations: ' + counts.combinationCopyFields + ' multi-marker or diplotype outcomes checked for direction and population-risk boundaries.');
+console.log('Function directions: ' + counts.functionDirections + ' markers checked against their name, impact, and headline.');
 console.log('Issues: ' + ([...byKind].map(([kind, count]) => kind + '=' + count).join(', ') || 'none'));
 const maxPrinted = process.argv.includes('--all') ? issues.length : Math.min(100, issues.length);
 for (const issue of issues.slice(0, maxPrinted)) {

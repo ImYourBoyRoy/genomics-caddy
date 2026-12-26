@@ -12,6 +12,7 @@
 
 import type { EffectDirection, EvaluatedMarker } from "../types/genomics";
 import laypersonTranslations from "../marker-packs/layperson_translations.json";
+import { describesOneAllele, statedFunctionDirection } from "./functionDirection";
 
 export interface LaypersonTranslation {
   /** Curator-authored semantic direction; when present it takes precedence over wording heuristics. */
@@ -242,7 +243,8 @@ function findingDirection(marker: Partial<SimpleFindingMarkerContext>, translati
   const explicitHigherOutcome = /\b(?:higher|increased|greater|elevated|raised|raises|increase)\b[^.!?]{0,100}\b(?:risk|odds|susceptib\w*|likelihood|levels?|BMI|weight|glucose|insulin|HDL(?:-C)?|LDL(?:-C)?|CRP|calcium|TSH|blood pressure|bone density|hair[- ]loss|acne|adenomyosis|endometriosis|myelosuppression|toxicity)\b|\b(?:risk|odds|susceptib\w*|likelihood)\b[^.!?]{0,60}\b(?:higher|increased|greater|elevated|raised)\b/i.test(text);
   const explicitLowerOutcome = /\b(?:lower|reduced|decreased|less|lowered|reduces?)\b[^.!?]{0,100}\b(?:risk|odds|susceptib\w*|likelihood|levels?|BMI|weight|glucose|insulin|HDL(?:-C)?|LDL(?:-C)?|CRP|calcium|TSH|blood pressure|bone density|hair[- ]loss|acne|adenomyosis|endometriosis|myelosuppression|toxicity)\b|\b(?:risk|odds|susceptib\w*|likelihood)\b[^.!?]{0,60}\b(?:lower|reduced|decreased|less)\b/i.test(text);
   const explicitDirectionGap = /(?:no standalone|direction (?:of [^.!?]{1,80} )?(?:is )?(?:unresolved|not established|unclear|unknown)|(?:cannot|does not|do not) (?:show|tell|assign|determine|establish)[^.!?]{0,140}direction|(?:cannot|does not|do not) (?:show|tell|assign|determine|establish) whether[^.!?]{0,140}\b(?:higher|lower|faster|slower|increas\w*|decreas\w*|rais\w*|reduc\w*)\b|(?:direction|faster|slower)[^.!?]{0,100}(?:cannot be (?:shown|assigned|determined)|is unresolved|is not established|varies by|differs by)|(?:mixed|inconsistent) (?:effect|evidence|association|result|finding|direction)|effects? (?:are|remain) (?:mixed|inconsistent)|(?:studies|evidence|results|this pack) (?:do not|does not) establish[^.!?]{0,100}(?:consistent|reliable|allele-specific)?[^.!?]{0,50}direction|no allele-specific direction[^.!?]{0,100}(?:established|assigned|known)|does not clearly change)/i.test(text);
-  if (!markerCopy) {
+  const oneAllele = describesOneAllele(marker.variant_type);
+  if (!markerCopy && oneAllele) {
     if (translation?.direction === 'risk') return explicitHigherOutcome ? 'risk' : 'unresolved';
     if (translation?.direction === 'protective') return explicitLowerOutcome ? 'protective' : 'unresolved';
     if (translation?.direction === 'unresolved') return 'unresolved';
@@ -257,6 +259,12 @@ function findingDirection(marker: Partial<SimpleFindingMarkerContext>, translati
   if (explicitDirectionGap) {
     return 'unresolved';
   }
+  // A panel, score, guardrail, or research gap has no single allele to point anywhere. Words such
+  // as "myopathy" or "lower LDL-C" in its text name the topic, not a direction for this person.
+  if (!oneAllele) {
+    if (marker.effect_direction === 'trait') return 'trait';
+    return isMedicationFinding(marker, translation) ? 'unknown' : 'unresolved';
+  }
   const lowerWarfarin = /(?:lower|reduced|decreased|slower|less)\s+(?:warfarin\s+)?(?:dose|requirement|metabolism)|(?:require|requires|need|needs)\s+(?:a\s+)?lower\s+(?:(?:initial|maintenance)\s+)?(?:warfarin\s+)?doses?|lower\s+VKORC1\s+expression/i.test(text);
   const higherWarfarin = /(?:higher|increased|greater)\s+(?:warfarin\s+)?(?:dose|requirement)|(?:increase|increases|increased)\s+(?:the\s+)?(?:warfarin\s+)?dose\s+requirements?|reduced\s+vitamin\s+K\s+oxidation/i.test(text);
   if (/\bwarfarin\b/i.test(markerContextText)) {
@@ -265,12 +273,10 @@ function findingDirection(marker: Partial<SimpleFindingMarkerContext>, translati
     return 'unknown';
   }
 
-  if (/(?:reduced|decreased|impaired|no[- ]function|loss[- ]of[- ]function|slower|poor)\s+(?:[a-z0-9-]+\s+){0,3}(?:function|processing|metabolism|activation|uptake|transport|clearance|activity)|reduced[- ]function|no[- ]function|slow[- ]acetylator/i.test(text)) {
-    return 'reduced';
-  }
-  if (/(?:increased|enhanced|gain[- ]of[- ]function|faster)\s+(?:[a-z0-9-]+\s+){0,3}(?:function|processing|metabolism|activation|uptake|transport|clearance|activity)|increased[- ]function|gain[- ]function/i.test(text)) {
-    return 'increased';
-  }
+  // Mixed text stays unresolved instead of letting whichever pattern runs first win.
+  const functionDirection = statedFunctionDirection(text, marker.variant_type);
+  if (functionDirection === 'mixed') return 'unresolved';
+  if (functionDirection) return functionDirection;
 
   if (explicitHigherOutcome || explicitLowerOutcome) {
     if (marker.effect_direction === 'context_dependent' || marker.effect_direction === 'trait') {

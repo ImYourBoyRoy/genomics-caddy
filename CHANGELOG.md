@@ -62,6 +62,10 @@
 
 ### Fixed
 
+- The cardiovascular CYP2C19*17 row (rs12248560) said "works more slowly" under a "may work faster" headline, because a phrase about other alleles set its direction. It is now labelled as increased function in the report, exports and AI context.
+- G6PD 376A>G (rs1050829), which is normal on its own, is no longer labelled reduced function, and the CYP2D6 whole-gene panel row is no longer labelled increased function. Both now say the direction is not settled.
+- Sixteen panel, guardrail, score-module and research-gap rows (for example the PCSK9, filaggrin and cardiomyopathy gene panels) no longer show "Lower outcome", "Higher outcome" or "Possible sensitivity signal". They do not describe one allele, so they now say the direction is not established or incomplete.
+- The directional-copy audit now fails when a marker's function direction contradicts its name, impact or headline.
 - Going back to the Report from another tab is instant. The Report used to be rebuilt from scratch on every switch (5 to 13 seconds on a full report, while the other tabs took about 0.2 seconds). It now stays loaded but hidden after the first visit, and is dropped if the report or profile changes while you are on another tab. Hidden, it adds no tab stops and the skip link ignores it.
 - **The "Skip to your results" link no longer covers the app title.** When it has keyboard focus it now appears at the top left of the main area (beside the sidebar, not over it; at the window edge when the sidebar is hidden) on an opaque surface with a visible border and the 2px focus ring. Pressing it lands on the first heading of the open tab (the main area itself while the tab has no heading), and the next Tab moves to the first control after it.
 - Three style variables were used but never defined, so their rules silently did nothing: `--font-mono` (code-like values such as ids and versions now really use a monospace font), `--btn-shadow` (two search buttons; removed) and `--space-6` (the reference index margin; now a spacing token).

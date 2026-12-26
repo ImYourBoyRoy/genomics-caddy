@@ -4,9 +4,9 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **1083**
-- Total size: **39.6 MB** (41,518,217 bytes)
-- Text lines (non-binary): **478,402**
+- Files: **1084**
+- Total size: **39.6 MB** (41,529,700 bytes)
+- Text lines (non-binary): **478,583**
 - Directories: **86**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 502.4 KB
+- [`(repository root)`](#repository-root) — 21 files, 503.9 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.9 KB
@@ -33,7 +33,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`reference_files`](#reference_files) — 3 files, 7.4 MB
 - [`research`](#research) — 2 files, 11.2 KB
 - [`research/evidence`](#research-evidence) — 5 files, 2.4 MB
-- [`scripts`](#scripts) — 63 files, 708.6 KB
+- [`scripts`](#scripts) — 63 files, 710.4 KB
 - [`scripts/lib`](#scripts-lib) — 11 files, 53.6 KB
 - [`scripts/remote_build`](#scripts-remote_build) — 17 files, 88.5 KB
 - [`src`](#src) — 1 files, 817 B
@@ -93,7 +93,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/styles`](#src-lib-styles) — 28 files, 325.5 KB
 - [`src/lib/styles/components`](#src-lib-styles-components) — 67 files, 392.4 KB
 - [`src/lib/types`](#src-lib-types) — 4 files, 58.6 KB
-- [`src/lib/utils`](#src-lib-utils) — 236 files, 2.3 MB
+- [`src/lib/utils`](#src-lib-utils) — 237 files, 2.3 MB
 - [`src/routes`](#src-routes) — 2 files, 58.4 KB
 - [`src/routes/__helix-preview`](#src-routes-__helix-preview) — 1 files, 6.4 KB
 - [`src/routes/__loading-lab`](#src-routes-__loading-lab) — 2 files, 3.1 KB
@@ -109,9 +109,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 112.6 KB | 1,168 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 131.2 KB | 1,615 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 92.5 KB | 225 | Tracked file `CHANGELOG.md`. |
+| `AGENTS.md` | 113.2 KB | 1,174 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `ARCHITECTURE.md` | 131.3 KB | 1,616 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `CHANGELOG.md` | 93.4 KB | 229 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -275,7 +275,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `audit_clinician_print.mjs` | 12.3 KB | 218 | Operator script `audit_clinician_print.mjs`. |
 | `audit_content_quality.mjs` | 6.4 KB | 101 | Privacy-safe aggregate audit for report-content quality. |
 | `audit_direction_coverage.mjs` | 7.0 KB | 133 | Operator script `audit_direction_coverage.mjs`. |
-| `audit_directional_copy.mjs` | 54.8 KB | 730 | Audit personalized copy in every curated marker pack. |
+| `audit_directional_copy.mjs` | 56.6 KB | 760 | Audit personalized copy in every curated marker pack. |
 | `audit_dna_fixtures.py` | 10.1 KB | 288 | Read-only audit of local DNA fixtures against curated marker coverage. |
 | `audit_eligibility_axes.mjs` | 8.1 KB | 182 | Report-only four-axis eligibility audit across the curated marker packs (decision D1, 2026-12-14). |
 | `audit_inflammation.mjs` | 8.7 KB | 199 | Audit the inflammation support layer. |
@@ -1413,6 +1413,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `foodGuide.test.ts` | 14.4 KB | 306 | Tests for `foodGuide`. |
 | `foodGuide.ts` | 29.5 KB | 450 | Frontend logic `foodGuide`. |
 | `foodGuide.types.ts` | 2.6 KB | 53 | Frontend logic `foodGuide.types`. |
+| `functionDirection.ts` | 2.8 KB | 48 | Read the enzyme/transporter function direction a marker's own pack text states. |
 | `geneScreen.test.ts` | 4.4 KB | 83 | Tests for `geneScreen`. |
 | `geneScreen.ts` | 6.0 KB | 113 | Plain-language wording and search for the per-gene screen (SYNGAP1, SCN2A, BRCA1 and the other genes the marker packs flag as important but that a consumer SNP file rarely covers). |
 | `genomewideConditionDiscovery.test.ts` | 7.0 KB | 177 | Tests for `genomewideConditionDiscovery`. |
@@ -1424,8 +1425,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `importProgress.test.ts` | 1.8 KB | 37 | Tests for `importProgress`. |
 | `importProgress.ts` | 4.4 KB | 138 | Import progress vocabulary shared by the desktop import orchestrator and its full-screen pending view. |
 | `keyboardActivation.ts` | 884 B | 24 | Make a click-only element (such as a selectable table row) work from the keyboard. |
-| `layperson.test.ts` | 34.6 KB | 747 | Tests for `layperson`. |
-| `layperson.ts` | 46.0 KB | 943 | Provide clear, plain-English translations for genetic marker impacts and meanings. |
+| `layperson.test.ts` | 39.4 KB | 833 | Tests for `layperson`. |
+| `layperson.ts` | 46.3 KB | 949 | Provide clear, plain-English translations for genetic marker impacts and meanings. |
 | `linkedConditions.test.ts` | 16.1 KB | 276 | Tests for `linkedConditions`. |
 | `linkedConditions.ts` | 22.6 KB | 465 | Frontend logic `linkedConditions`. |
 | `loadingTelemetry.test.ts` | 3.0 KB | 73 | Unit tests for the loading telemetry formatters, ETA smoother, and step builders. |

@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import type { MarkerDefinition } from '../types/genomics';
 import hormonePack from '../marker-packs/hormones_reproductive.json';
+import cancerPack from '../marker-packs/cancer_confirmation_only.json';
+import cardiovascularPack from '../marker-packs/cardiovascular.json';
+import digestivePack from '../marker-packs/digestive_gut_microbiome.json';
 import pgxPack from '../marker-packs/pgx.json';
 import {
   DEFAULT_LAYPERSON_TRANSLATION,
@@ -19,8 +22,91 @@ import {
   getLaypersonTranslation,
   LAYPERSON_MAP,
 } from './layperson';
+import { describesOneAllele, statedFunctionDirection } from './functionDirection';
 
 const typedPgxMarkers = pgxPack.markers as unknown as MarkerDefinition[];
+
+describe('function direction labels', () => {
+  const packs = { cancer: cancerPack, cardiovascular: cardiovascularPack, digestive: digestivePack, pgx: pgxPack };
+  const toContext = (marker: MarkerDefinition) =>
+    marker as unknown as Parameters<typeof getSimpleFindingCopy>[0] & Parameters<typeof getLaypersonTranslation>[0];
+  const labelFor = (pack: keyof typeof packs, rsid: string) => {
+    const marker = (packs[pack].markers as unknown as MarkerDefinition[]).find((item) => item.rsid === rsid);
+    if (!marker) throw new Error(`${pack} has no ${rsid}`);
+    return getSimpleDirectionLabel(toContext(marker), getLaypersonTranslation(toContext(marker)));
+  };
+
+  it.each([
+    ['cardiovascular', 'rs12248560', 'Increased-function component'],
+    ['digestive', 'rs12248560', 'Increased-function component'],
+    ['cardiovascular', 'rs4244285', 'Reduced-function component'],
+    ['cardiovascular', 'rs4986893', 'Reduced-function component'],
+    ['pgx', 'rs4244285', 'Reduced-function component'],
+    ['pgx', 'rs4986893', 'Reduced-function component'],
+    ['cancer', 'rs1142345', 'Reduced-function component'],
+    ['cancer', 'rs1800460', 'Reduced-function component'],
+    // Normal alone; only the A- haplotype has reduced activity.
+    ['pgx', 'rs1050829', 'Direction not established'],
+    // Appears on both faster and slower haplotypes.
+    ['pgx', 'rs1041983', 'Direction not established'],
+    // A whole-gene panel is not one allele.
+    ['pgx', 'PANEL_CYP2D6_DIPLOTYPE_CNV_HYBRID', 'Direction incomplete'],
+  ] as const)('labels %s %s as %s', (pack, rsid, label) => {
+    expect(labelFor(pack, rsid)).toBe(label);
+  });
+
+  it('ignores conditions on other alleles but keeps the allele\'s own direction', () => {
+    expect(statedFunctionDirection('An increased-function allele when no-function alleles are absent.')).toBe('increased');
+    expect(statedFunctionDirection('A no-function allele unless an increased-function allele is present.')).toBe('reduced');
+    expect(statedFunctionDirection('When present in a reduced-function diplotype, exposure can rise.')).toBe('reduced');
+    expect(statedFunctionDirection('Only matters when no-function alleles are absent.')).toBeNull();
+  });
+
+  it('does not guess when the text states both directions', () => {
+    const marker = {
+      interpretation: 'This allele has increased function in liver and reduced function in gut.',
+      effect_direction: 'context_dependent' as const,
+    };
+    expect(getSimpleDirectionLabel(marker)).toBe('Direction not established');
+    // A shared rsID translation must not supply the missing direction.
+    expect(getSimpleDirectionLabel(marker, { direction: 'increased', simpleImpact: 'x', simpleMeaning: 'x' }))
+      .toBe('Direction not established');
+  });
+
+  it('gives no direction to any panel, score, guardrail or research-gap row in any pack', () => {
+    const packModules = import.meta.glob<{ markers?: MarkerDefinition[] }>(
+      ['../marker-packs/*.json', '!../marker-packs/discovery_catalog.json', '!../marker-packs/research_found.json'],
+      { eager: true, import: 'default' },
+    );
+    const rows = Object.values(packModules)
+      .flatMap((pack) => pack.markers ?? [])
+      .filter((marker) => !describesOneAllele(marker.variant_type));
+    expect(rows.length).toBeGreaterThan(300);
+    const directed = rows
+      .map((marker) => {
+        const translation = getLaypersonTranslation(toContext(marker));
+        return `${marker.rsid}: ${getSimpleDirectionLabel(toContext(marker), translation)}`;
+      })
+      .filter((row) => !/: (?:Direction not established|Direction incomplete|Trait-associated)$/.test(row));
+    expect(directed).toEqual([]);
+  });
+
+  it('does not let topic words or a shared translation point a panel row', () => {
+    const interpretation = 'Loss-of-function variants lower LDL-C and coronary-disease risk; myopathy needs review.';
+    const panel = { interpretation, variant_type: 'gene_panel', effect_direction: 'context_dependent' as const };
+    expect(getSimpleDirectionLabel(panel)).toBe('Direction not established');
+    expect(getSimpleDirectionLabel(
+      { variant_type: 'gene_panel', effect_direction: 'context_dependent' as const },
+      { direction: 'higher', simpleImpact: 'x', simpleMeaning: 'x' },
+    )).toBe('Direction not established');
+    // The same words on a single allele still give a direction.
+    expect(getSimpleDirectionLabel({
+      interpretation: 'This allele is associated with lower LDL-C levels.',
+      variant_type: 'snp',
+      effect_direction: 'context_dependent' as const,
+    })).toBe('Lower outcome association in studies');
+  });
+});
 
 describe('plain-English claim framing', () => {
   it('avoids personal certainty while allowing explicit measured effect directions', () => {

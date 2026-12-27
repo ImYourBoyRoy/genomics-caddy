@@ -429,3 +429,10 @@
 .sidebar-add-profile .import-card > h3 {
   display: none;
 }
+
+.sidebar-first-profile {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.45;
+}

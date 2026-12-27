@@ -3,45 +3,44 @@ import { describe, expect, it } from 'vitest';
 
 const source = readFileSync(new URL('./EmptyState.svelte', import.meta.url), 'utf8');
 const styles = readFileSync(new URL('../../styles/components/empty-state.css', import.meta.url), 'utf8');
+const page = readFileSync(new URL('../../../routes/+page.svelte', import.meta.url), 'utf8');
 
-describe('welcome data-controls copy', () => {
-  it('describes the responsive data-controls entry point without assuming a visible sidebar', () => {
-    expect(source).toContain('Use Data controls for downloads, profiles, and progress while you work.');
-    expect(source).not.toContain('The left sidebar stays available');
+describe('first-run setup guide', () => {
+  it('walks through the coordinate map, the databases and the DNA file, in the order the import gate needs', () => {
+    const map = source.indexOf("{ id: 'map', title: 'Install the coordinate map' }");
+    const databases = source.indexOf("{ id: 'databases', title: 'Get the research databases' }");
+    const dna = source.indexOf("{ id: 'import', title: 'Add your DNA file' }");
+    expect(map).toBeGreaterThan(-1);
+    expect(databases).toBeGreaterThan(map);
+    expect(dna).toBeGreaterThan(databases);
+    expect(source).toContain("aria-current={state === 'current' ? 'step' : undefined}");
   });
 
-  it('reads the single reference inventory store and counts ready strictly, never from row counts', () => {
-    expect(source).toContain("import { referenceInventory } from '../../stores/referenceInventory.svelte';");
-    expect(source).toContain('welcomeCatalogCard(referenceInventory.state, {');
-    expect(source).toContain('catalog: referenceInventory.catalog');
-    expect(source).not.toContain('REFERENCE_CATALOG_IDS');
-    expect(source).not.toContain('row_count');
-    expect(source).not.toContain('offlineStatus');
+  it('hosts the import form only in the last step and never points at a sidebar that may be hidden', () => {
+    expect(source).toContain("{:else if step.id === 'import' && state === 'current'}");
+    expect(source).toContain('{@render importForm()}');
+    expect(page).toContain('{#snippet importForm()}');
+    expect(source).not.toMatch(/left (?:sidebar|bar)/i);
   });
 
-  it('turns the Step 2 button off while a run is active, but a press that arrives says where progress is', () => {
-    expect(source).toContain("aria-disabled={card.disabled ? 'true' : undefined}");
-    expect(source).toContain('pressNote = card.pressNote;');
-    expect(source).toContain('onShowProgress?.();');
-    expect(source).toContain('{card.reason}');
-    expect(source).toContain('card.storage.warning');
-    expect(source).toContain('storageSummary');
+  it('takes its database wording, counts and button from the shared guide instead of counting again', () => {
+    expect(source).toContain('databasesGuide(databases, activity)');
+    expect(source).toContain('onGuideAction(action.id)');
+    expect(source).not.toContain('update_available');
   });
 
-  it('keeps the welcome stack inside the scroll origin on short scaled viewports', () => {
-    expect(styles).toContain('width: min(100%, 45rem);');
+  it('shows real progress in place, lets people go on, and never invents a percentage', () => {
+    expect(source).toContain('activity.percent ?? -1');
+    expect(source).toContain('Add my DNA while this runs');
+    expect(source).toContain('Skip for now');
+  });
+
+  it('keeps its styles in the static sheet for the first WebKit paint, with tokens only', () => {
+    expect(source).toContain("import '#lib/styles/components/empty-state.css'");
+    expect(source).not.toContain('<style>');
+    expect(styles).toContain('width: min(100%, 46rem);');
     expect(styles).toContain('box-sizing: border-box;');
-    expect(styles).toContain('@media (max-height: 800px)');
-    expect(styles).toContain('justify-content: flex-start;');
-    expect(styles).toContain('min-height: auto;');
-  });
-
-  it('styles the help action in the static welcome sheet for the first WebKit paint', () => {
-    expect(source).toContain('class="welcome-help-icon"');
-    expect(source).toContain('class="welcome-help-arrow"');
-    expect(styles).toContain('.welcome-help-link {');
-    expect(styles).toContain('background: var(--status-accent-bg);');
-    expect(styles).toContain('.welcome-help-link:focus-visible {');
-    expect(source).not.toMatch(/<style>[\s\S]*?\.welcome-help-link/);
+    expect(styles).toContain('var(--focus-ring)');
+    expect(styles).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(/i);
   });
 });

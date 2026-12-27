@@ -1,14 +1,16 @@
 <!-- ./src/lib/components/report/ReportNarrative.svelte -->
 <script lang="ts">
   /*
-  Purpose: The ranked story as a few short paragraphs, kept but folded away under "Read this as a paragraph" so the first
+  Purpose: Two quiet disclosures under the first screen. "How to read this" says what a result is, what evidence means and that
+  none of it is a diagnosis. The other is the ranked story as a few short paragraphs, kept but folded away under "Read this as a paragraph" so the first
   screen is a scan, not a wall of text. Exports and screen readers still use the same text.
   Inputs: paragraphs (the summary's fixed-template story).
-  Outputs: A native disclosure (details). Renders nothing when there are no paragraphs.
+  Outputs: Native disclosures (details). The story is left out when there are no paragraphs.
   Notes: Plain props, no store access, no genotype values. Print opens it: the browser fires beforeprint, the panel opens,
   and the previous state comes back after printing. Styling lives in styles/components/report-home.css.
   */
   import '#lib/styles/components/report-home.css';
+  import { HOW_TO_READ } from './reportHome';
 
   interface Props {
     paragraphs: readonly string[];
@@ -17,21 +19,35 @@
   let { paragraphs }: Props = $props();
 
   let open = $state(false);
-  let wasOpen = false;
+  let howtoOpen = $state(false);
+  let before = { open: false, howto: false };
 
   // A closed details element hides its content from paper too, so open it for the print and put it back afterwards.
+  // The page PDF (utils/pagePdfExport.ts) is a picture of the screen as it is, so nothing opens for it.
   function openForPrint(): void {
-    wasOpen = open;
+    before = { open, howto: howtoOpen };
+    if ('screenPrint' in document.documentElement.dataset) return;
     open = true;
+    howtoOpen = true;
   }
 
   function restoreAfterPrint(): void {
-    open = wasOpen;
+    open = before.open;
+    howtoOpen = before.howto;
   }
 </script>
 
 <svelte:window onbeforeprint={openForPrint} onafterprint={restoreAfterPrint} />
 
+<div class="report-readmore">
+<details class="report-narrative report-howto" bind:open={howtoOpen}>
+  <summary class="report-narrative-summary">How to read this</summary>
+  <ul class="report-narrative-body report-howto-list">
+    {#each HOW_TO_READ as line (line.term)}
+      <li class="report-howto-item"><span class="report-howto-term">{line.term}</span> {line.text}</li>
+    {/each}
+  </ul>
+</details>
 {#if paragraphs.length > 0}
   <details class="report-narrative" bind:open>
     <summary class="report-narrative-summary">Read this as a paragraph</summary>
@@ -42,3 +58,4 @@
     </div>
   </details>
 {/if}
+</div>

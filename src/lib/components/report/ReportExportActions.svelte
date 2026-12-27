@@ -125,8 +125,6 @@
     </details>
   </div>
 
-  <p class="report-export-note">Saved on this computer. The clinician handoff and AI files include raw genotype calls.</p>
-
   {#if hasStatus}
     <div class="report-export-status" role="status">
       {#if audienceExportHint}<span>{audienceExportHint}</span>{/if}
@@ -150,15 +148,15 @@
     min-width: 0;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--ds-s-3);
+    gap: var(--ds-s-2);
   }
 
   /* The one primary action on the page. */
   .report-save-button {
-    min-height: 2.75rem;
-    padding: var(--ds-s-2) var(--ds-s-5);
+    min-height: 2.25rem;
+    padding: var(--ds-s-1) var(--ds-s-4);
     border-radius: var(--ds-r-sm);
-    font-size: var(--ds-fs-body);
+    font-size: var(--ds-fs-small);
     font-weight: var(--ds-fw-semibold);
   }
 
@@ -172,23 +170,13 @@
     opacity: 0.7;
   }
 
-  /* A calm helper line that stays visible under the buttons; it never carries an alarm colour. */
-  .report-export-note {
-    max-width: 34rem;
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: var(--ds-fs-small);
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-  }
-
   .report-export-more {
     position: relative;
   }
 
   .report-export-more > summary {
     display: inline-flex;
-    min-height: 2.75rem;
+    min-height: 2.25rem;
     align-items: center;
     box-sizing: border-box;
     padding: 0 var(--ds-s-4);
@@ -233,7 +221,7 @@
     position: absolute;
     z-index: 40;
     top: calc(100% + var(--ds-s-2));
-    left: 0;
+    right: 0;
     display: flex;
     width: max-content;
     min-width: 16rem;

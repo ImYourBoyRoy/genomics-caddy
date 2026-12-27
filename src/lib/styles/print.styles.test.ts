@@ -64,8 +64,8 @@ function walk(dir: string, out: string[] = []): string[] {
 const PRINT_HIDDEN = [
   '.skip-link',
   '.content-header',
-  '.report-chapter-nav',
-  '.report-chapter-expand-all',
+  '.view-bar',
+  '.nav-region',
   '.sidebar-region',
   '.sidebar',
   '.sidebar-focus-toggle',
@@ -111,7 +111,8 @@ describe('print: every screen control and layer is hidden and static', () => {
     expect(appShell).toContain('class="mobile-sidebar-toggle no-print"');
     expect(appShell).toContain('class="mobile-sidebar-backdrop no-print"');
     expect(read('../components/common/UpdateBanner.svelte')).toContain('class="app-update-banner no-print"');
-    expect(read('../components/report/ReportChapterNav.svelte')).toContain('report-chapter-nav no-print');
+    expect(read('../components/common/ViewBar.svelte')).toContain('view-bar no-print');
+    expect(read('../components/layout/NavRail.svelte')).toContain('nav-rail no-print');
   });
 });
 
@@ -249,7 +250,7 @@ describe('print: black on white, links, page breaks', () => {
     expect(declarationsFor(print, '.main-content tr').join(' ')).toContain('break-inside: avoid;');
     const chapters = stripComments(read('./components/report-chapters.css'));
     expect(chapters).toMatch(/\.report-chapter-heading \{\s*break-after: avoid;/);
-    expect(chapters).toMatch(/\.report-chapter\[data-report-chapter="summary"\] \{\s*break-after: page;/);
+    expect(read('./components/report-views.css')).toMatch(/\[data-report-view='overview'\] \{\s*break-after: page;/);
   });
 
   it('uses no capitals and no pixel sizes under 10pt in print.css', () => {

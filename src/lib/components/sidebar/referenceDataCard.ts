@@ -33,9 +33,6 @@ export interface ReferenceDataCardStatus {
   action: CardAction;
 }
 
-/** Shown inside Details: where these files come from and that fetching them sends no DNA anywhere. */
-export const REFERENCE_PRIVACY_NOTE = 'These are public files. Downloading them does not send your DNA anywhere.';
-
 const BUSY_TITLE: Record<ActivityKind, string> = {
   idle: 'Working…',
   download: 'Downloading…',
@@ -44,15 +41,6 @@ const BUSY_TITLE: Record<ActivityKind, string> = {
   delete: 'Removing…',
   finishing: 'Finishing up…',
 };
-
-/**
- * Whether the Details accordion should open by itself: only while a run is in the foreground. A failure that
- * stays (the publisher cannot be reached, say) is said in the card's own status line and does not push the long
- * list of databases open every time the app starts.
- */
-export function detailsShouldOpen(input: { transferring: boolean; quietUpkeep: boolean }): boolean {
-  return input.transferring && !input.quietUpkeep;
-}
 
 export function referenceDataCardStatus(input: ReferenceDataCardInput): ReferenceDataCardStatus {
   const { catalog, activity, checking, attention, checkIssue } = input;
@@ -72,7 +60,7 @@ export function referenceDataCardStatus(input: ReferenceDataCardInput): Referenc
   if (attention) {
     return {
       title: 'Needs attention',
-      sub: 'Something did not finish. Open Details to try again.',
+      sub: 'Something did not finish. See all databases for what went wrong.',
       tone: 'attention',
       action: retryAction,
     };

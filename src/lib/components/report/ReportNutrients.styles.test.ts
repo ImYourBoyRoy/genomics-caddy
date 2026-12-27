@@ -123,7 +123,7 @@ describe('ReportQuickCards: the nutrient is on every food', () => {
 
   it('shows "Foods that supply these" with the nutrient on each chip, and links to the Nutrients block', () => {
     expect(markup).toContain('<h3 class="ds-card-title">Foods that supply these</h3>');
-    expect(markup).toContain('{#each nutrientChips as chip (chip.food)}');
+    expect(markup).toContain('{#each nutrientChips.slice(0, 5) as chip (chip.food)}');
     expect(markup).toContain('{nutrientChipText(chip)}');
     expect(markup).toContain('onJumpToTarget?.(SUMMARY_TARGET_IDS.nutrients)');
     expect(quick).toContain('let nutrientChips = $derived(nutrientFoodChips(shownNutrients));');
@@ -142,7 +142,7 @@ describe('ReportQuickCards: the nutrient is on every food', () => {
     expect(markup).toContain('{#each limitList as group (group.theme_id)}');
     expect(markup).toContain('<p class="ds-small report-quick-why">{group.reason}</p>');
     expect(markup).toContain('General nutrition, with the result each idea comes from.');
-    expect(quick).toContain('let limitList = $derived(limitGroups(summary.limit, limitThemes));');
+    expect(quick).toContain('let limitList = $derived(limitGroups(summary.limit, limitThemes, 2));');
   });
 });
 

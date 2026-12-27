@@ -48,11 +48,6 @@ No hex or rgb here (the print block uses the named colours black and white).
   gap: 0 var(--ds-s-2);
 }
 
-.report-nutrients-caveat {
-  padding-top: var(--ds-s-3);
-  border-top: 1px solid var(--border-color);
-}
-
 .report-nutrients-none {
   margin: 0;
   color: var(--text-primary);
@@ -81,7 +76,6 @@ No hex or rgb here (the print block uses the named colours black and white).
   margin-inline: calc(-1 * var(--ds-s-3));
   padding: var(--ds-s-3);
   border-top: 1px solid var(--border-color);
-  border-radius: var(--ds-r-sm);
 }
 
 .report-nutrient-row:first-child { border-top: 0; }
@@ -196,7 +190,7 @@ No hex or rgb here (the print block uses the named colours black and white).
 
 /* ---------- "Nutrients" block inside Details for each result ---------- */
 
-.nutrient-details { scroll-margin-top: var(--report-chapter-scroll-offset, 7.5rem); }
+.nutrient-details { scroll-margin-top: var(--report-chapter-scroll-offset, 4.5rem); }
 
 .nutrient-detail-list {
   display: grid;
@@ -221,7 +215,7 @@ No hex or rgb here (the print block uses the named colours black and white).
   background: var(--surface-card);
   box-shadow: var(--shadow-card);
   color: var(--text-primary);
-  scroll-margin-top: var(--report-chapter-scroll-offset, 7.5rem);
+  scroll-margin-top: var(--report-chapter-scroll-offset, 4.5rem);
 }
 
 .nutrient-detail:focus-visible {

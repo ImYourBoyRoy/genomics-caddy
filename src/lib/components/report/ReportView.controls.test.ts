@@ -48,8 +48,15 @@ describe('Simple-first report controls', () => {
   it('routes section collapse changes through an explicit parent updater', () => {
     expect(source).toContain('function setSectionCollapsed(sectionName: string, isCollapsed: boolean)');
     expect(source).toContain('collapsed={collapsedSections[section.name]}');
-    expect(source).toContain('onCollapsedChange={(isCollapsed) => setSectionCollapsed(section.name, isCollapsed)}');
+    expect(source).toContain('onCollapsedChange={(isCollapsed) => void toggleSectionInPlace(section.name, isCollapsed)}');
     expect(source).not.toContain('bind:collapsed={collapsedSections[section.name]}');
+  });
+
+  it('keeps one health area open at a time and offers no way to open them all', () => {
+    expect(source).toContain('collapsedSections = withSectionCollapsed(previous, sectionName, isCollapsed);');
+    expect(source).toContain('collapsedSections = keepOneOpen(initial, sections.map((section) => section.name));');
+    expect(source).not.toMatch(/Expand all|Collapse all|expandAll|collapseAll/);
+    expect(source).not.toMatch(/for \(const sec of filteredSections\) setSectionCollapsed|uniqueSections\.forEach/);
   });
 
   it('owns and scopes section-collapse persistence per profile', () => {
@@ -57,7 +64,7 @@ describe('Simple-first report controls', () => {
     expect(source).toContain('return `section-collapsed-v2-${sampleId}-${sectionName}`;');
     expect(source).toContain('let loadedCollapseProfileId = $state<number | null>(null);');
     expect(source).toContain('const profileChanged = loadedCollapseProfileId !== profileId;');
-    expect(source).toContain('persistSectionCollapsed(sectionName, isCollapsed);');
+    expect(source).toContain('persistSectionCollapsed(name, value);');
     expect(source).not.toContain('section-collapsed-${sec.name}');
   });
 
@@ -75,7 +82,7 @@ describe('Simple-first report controls', () => {
   it('explains how to reveal Clinical tables when report sections are collapsed', () => {
     expect(source).toContain("let clinicalSectionsExpanded = $derived(");
     expect(source).toContain('Clinical view is ready.');
-    expect(source).toContain('Expand a health area below, or use “Expand all” under Filters &amp; ordering');
+    expect(source).toContain('Open a health area below to see its structured findings table. One area is open at a time.');
     expect(source).toContain('class="clinical-empty-hint" role="status"');
   });
 
@@ -93,8 +100,7 @@ describe('Simple-first report controls', () => {
     expect(source).toContain('chapterOpen = readChapterOpen(localStorage, profileId);');
     expect(source).toContain('writeChapterOpen(localStorage, selectedSample.id, next);');
     expect(source).toContain('onChapterToggle={setChapterOpen}');
-    expect(source).toContain('onSelectChapter={jumpToChapter}');
-    expect(source).toContain('onSetAllChapters={setAllChapters}');
+    expect(source).toContain('onSelectView={selectView}');
     expect(source).not.toContain('revealAnchor');
     expect(source).toContain('markerCount={visibleMarkerCount}');
   });
@@ -102,7 +108,7 @@ describe('Simple-first report controls', () => {
   it('opens the markers chapter before every marker, section and focus jump', () => {
     const jumpToSection = source.slice(source.indexOf('function handleJumpToSection'), source.indexOf('function handleJumpToMarker('));
     const jumpToMarker = source.slice(source.indexOf('function handleJumpToMarker('), source.indexOf('$effect(() => {\n    if (!generatedReport || !selectedSample?.id) return;'));
-    const jumpToMarkers = source.slice(source.indexOf('function handleJumpToMarkers'), source.indexOf('function collapseAll'));
+    const jumpToMarkers = source.slice(source.indexOf('function handleJumpToMarkers'), source.indexOf('function setSectionCollapsed'));
     const focus = source.slice(source.indexOf('async function focusFindings'), source.indexOf('function clearReportFilters'));
     expect(jumpToSection).toContain("openChapter('markers');");
     expect(jumpToMarker).toContain("openChapter('markers');");

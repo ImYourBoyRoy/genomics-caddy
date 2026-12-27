@@ -1,0 +1,52 @@
+/* ./src/lib/styles/components/report-views.css
+ * The four views of the Report tab and the bar that switches them (ViewBar.svelte inside .dashboard-v2).
+ * The bar is the ONE sticky strip of the Report tab: the profile name scrolls away (theme.css, .content-header-scrolls).
+ * Tokens only.
+ */
+
+.dashboard-v2 {
+  --report-chapter-scroll-offset: 4.5rem;
+}
+
+.dashboard-v2 > .view-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--bg-primary);
+}
+
+/* A jump target only: out of the flow, so it adds no gap above the bar. */
+.report-views-top { position: absolute; }
+
+.report-view {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  flex-direction: column;
+  gap: var(--ds-s-5);
+  padding-top: var(--ds-s-1);
+}
+
+.report-view[hidden] { display: none; }
+
+.report-view > .report-chapter { margin-top: 0; }
+
+/* A narrow window needs the reading room: the bar scrolls away with the page. */
+@media (max-width: 900px) {
+  .dashboard-v2 { --report-chapter-scroll-offset: 1rem; }
+  .dashboard-v2 > .view-bar { position: static; }
+}
+
+/* Paper shows every view, whichever one was open. The first screen is a page of its own. */
+@media print {
+  .report-view,
+  .report-view[hidden] {
+    display: block !important;
+    padding-top: 0;
+  }
+
+  .report-view[data-report-view='overview'] {
+    break-after: page;
+    page-break-after: always;
+  }
+}

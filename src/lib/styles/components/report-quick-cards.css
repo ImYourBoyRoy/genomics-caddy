@@ -24,7 +24,7 @@ first paint; do not move these rules into a Svelte scoped <style> block. No hex 
   padding: 0;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: var(--ds-s-4);
-  align-items: start;
+  align-items: stretch;
   list-style: none;
 }
 

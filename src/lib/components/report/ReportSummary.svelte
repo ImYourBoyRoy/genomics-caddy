@@ -3,11 +3,11 @@
   /*
   Purpose: "Your summary" in full: a plain story of what stands out, the ranked concerns as numbered cards (with one
   calm "review with your doctor" line), a short "Before you take a medicine" block, a "Nutrients" block (when the report's
-  nutrient insights are passed), what to eat and what to go easy on, goal callouts (lenses), and a fixed disclaimer. In the Report tab it is shown with `detailsOnly`: the first screen
-  (ReportHero, ReportQuickCards, ReportNarrative) already shows the short version, so this section is the "Details for
-  each result" chapter: the full cards, the medicine notes, the nutrients, the food lists and the lenses, with no story above them.
+  nutrient insights are passed), what to eat and what to go easy on, goal callouts (lenses), and a fixed disclaimer. The Report tab shows
+  it in parts (`part`): the ranked cards open inside the first screen (ReportHero), the medicine notes head Health & medicines,
+  and the nutrients, food lists and goal callouts head Food & movement.
   Inputs: summary (ReportSummary), nutrients (NutrientInsights, optional), onJumpToMarker(linkIds), onOpenFullReport(chapterId),
-  headingLevel, showTitle, detailsOnly.
+  headingLevel, showTitle, part.
   Outputs: A labelled section. Renders an empty state in place of the ranked list when there are no
   concerns. Nothing is dropped: the note under the list says how many more results stay in the report
   and a button opens them.
@@ -43,10 +43,10 @@
      */
     showTitle?: boolean;
     /**
-     * The Report tab's "Details for each result" chapter: no story paragraphs (they are folded under the hero) and no
-     * "more results" line (the hero says it once). The cards, medicine notes, food lists and lenses stay.
+     * Which part to show. The Report tab places the parts where they belong: the ranked cards open inside the first screen,
+     * 'medicine' heads Health & medicines, 'food' (nutrients, food lists, goal callouts) heads Food & movement.
      */
-    detailsOnly?: boolean;
+    part?: 'all' | 'medicine' | 'food';
   }
 
   let {
@@ -56,7 +56,7 @@
     onOpenFullReport,
     headingLevel = 2,
     showTitle = true,
-    detailsOnly = false,
+    part = 'all',
   }: Props = $props();
 
   const uid = $props.id();
@@ -102,7 +102,7 @@
     </header>
   {/if}
 
-  {#if !detailsOnly && summary.narrative.length > 0}
+  {#if part === 'all' && summary.narrative.length > 0}
     <div class="summary-narrative">
       {#each summary.narrative as paragraph, index (`${index}:${paragraph}`)}
         <p class="summary-narrative-paragraph">{paragraph}</p>
@@ -110,10 +110,12 @@
     </div>
   {/if}
 
-  {#if hasConcerns}
+  {#if part !== 'all'}
+    <!-- The ranked results are on the first screen (ReportHero). -->
+  {:else if hasConcerns}
     <section class="summary-block" aria-labelledby={concernsId}>
       <svelte:element this={`h${sectionLevel}`} id={concernsId} class="summary-section-title">
-        {detailsOnly ? 'Top results, in order' : 'What matters most'}
+        What matters most
       </svelte:element>
       <p class="summary-review-note" role="note">{REVIEW_ALL_NOTE}</p>
       <ol class="summary-concerns">
@@ -123,7 +125,7 @@
           </li>
         {/each}
       </ol>
-      {#if moreCount > 0 && !detailsOnly}
+      {#if moreCount > 0}
         <p class="summary-more">
           {moreCount} more {pluralize(moreCount, 'result', 'results')} {pluralize(moreCount, 'is', 'are')} in the full
           report.
@@ -149,15 +151,18 @@
     </div>
   {/if}
 
-  <SummaryMedicineNotes notes={medicineNotes} headingLevel={sectionLevel} {onJumpToMarker} />
+  {#if part !== 'food'}
+    <SummaryMedicineNotes notes={medicineNotes} headingLevel={sectionLevel} {onJumpToMarker} />
+  {/if}
 
+  {#if part !== 'medicine'}
   {#if nutrients}
     <NutrientDetails {nutrients} headingLevel={sectionLevel} {onJumpToMarker} />
   {/if}
 
   {#if hasFood}
     <SummaryFoodLists eat={summary.eat} limit={summary.limit} headingLevel={sectionLevel} {onJumpToMarker} />
-    {#if onOpenFullReport}
+    {#if onOpenFullReport && part === 'all'}
       <p class="summary-more">
         Every food idea is in the full report.
         <button type="button" class="summary-link-button" onclick={() => onOpenFullReport?.('food')}>
@@ -186,6 +191,7 @@
       {/if}
     </aside>
   {/each}
+  {/if}
 
-  <p class="summary-disclaimer" role="note">{summary.disclaimer}</p>
+  {#if part === 'all'}<p class="summary-disclaimer" role="note">{summary.disclaimer}</p>{/if}
 </section>

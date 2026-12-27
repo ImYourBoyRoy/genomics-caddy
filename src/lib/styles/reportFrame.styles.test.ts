@@ -46,12 +46,4 @@ describe('Report top: shared page frame', () => {
     }
   });
 
-  it('keeps the "Jump to" links in one row that scrolls inside the frame (the scroller, not the page, overflows)', () => {
-    const scroller = chapters.slice(chapters.indexOf('.report-chapter-nav-scroller {'), chapters.indexOf('\n}', chapters.indexOf('.report-chapter-nav-scroller {')));
-    expect(scroller).toContain('overflow-x: auto;');
-    expect(scroller).toContain('min-width: 0;');
-    const list = chapters.slice(chapters.indexOf('.report-chapter-nav-list {'), chapters.indexOf('\n}', chapters.indexOf('.report-chapter-nav-list {')));
-    expect(list).toContain('flex-wrap: nowrap;');
-    expect(list).not.toMatch(/overflow(?:-x)?:/);
-  });
 });

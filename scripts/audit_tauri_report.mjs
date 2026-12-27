@@ -195,18 +195,24 @@ function validateDesktopSnapshot(snapshot, expectedMode) {
     assert(contract && typeof contract === "object", "Simple card contract metrics are missing");
     for (const [key, label] of [
       ["titleCount", "title"],
-      ["signalCount", "signal"],
-      ["reviewActionCount", "review-action"],
       ["evidenceCount", "evidence"],
-      ["detailsCount", "Details"],
-      ["technicalDataCount", "Technical data"],
     ]) {
       assert(contract[key] === contract.cardCount, `Simple cards are missing a ${label} contract surface`);
     }
+    // Findings are rows; only the open one shows its content, and one opens at a time.
+    assert(contract.openCardCount <= 1, "More than one Simple finding is open");
+    for (const [key, label] of [
+      ["signalCount", "signal"],
+      ["reviewActionCount", "review-action"],
+      ["detailsCount", "Details"],
+      ["technicalDataCount", "Technical data"],
+    ]) {
+      assert(contract[key] === contract.openCardCount, `Open Simple cards are missing a ${label} contract surface`);
+    }
     // Why-it-matters is omitted when it would repeat the card signal.
     assert(
-      contract.whyItMattersCount > 0 && contract.whyItMattersCount <= contract.cardCount,
-      "Simple cards are missing a why-it-matters contract surface",
+      contract.whyItMattersCount <= contract.openCardCount,
+      "Closed Simple findings show why-it-matters text",
     );
     // Follow-up is intentionally a section-level surface, not a repeated
     // per-card block. One section can cover many cards, and sections with no
@@ -358,11 +364,16 @@ function validateAccessibilitySnapshot(snapshot) {
   }
 }
 
+/** --nav-rail-width in styles/theme.css: 6rem. */
+const NAV_RAIL_WIDTH = 96;
+
 function validateFocusModeSnapshot(snapshot) {
   const layout = layoutOf(snapshot);
   assert(layout.focusMode === true, "Focus Report did not enter focus mode");
   assert(layout.sidebarWidth === 0, "Focus Report did not hide the data sidebar");
-  assert(layout.mainContentWidth === layout.viewportWidth, "Focus Report did not use the available desktop width");
+  // The navigation rail stays in focus mode (a bottom bar at 900px and below).
+  const railWidth = layout.viewportWidth > 900 ? NAV_RAIL_WIDTH : 0;
+  assert(Math.abs(layout.mainContentWidth + railWidth - layout.viewportWidth) <= 1, "Focus Report did not use the available desktop width");
   assert(layout.focusControlOverlapsContent === false, "Focus Report overlaps report content in focus mode");
   assert(layout.overflowingElements.length === 0, "Focus mode introduced desktop overflow");
 }
@@ -514,16 +525,22 @@ async function assertAllergySurface() {
   assert(showMore?.ok === true && showMore.count === 0, "Allergy and dietary surfaces still use Show more truncation");
 }
 
+/** A view is built when it is first shown, so show each one before looking inside it; end where a report opens. */
+async function buildEveryReportView() {
+  for (const view of ["Health & medicines", "Food & movement", "All findings", "Overview"]) {
+    await clickText(view);
+    await new Promise((resolve) => setTimeout(resolve, 400));
+  }
+}
+
 async function assertReportOrganization() {
   for (const text of [
-    // The sticky chapter bar (reportChapters.ts) is the one way to move between report areas.
-    "Each result",
-    "Review first",
+    // The view bar (reportViews.ts) is the one way to move between report areas.
+    "Overview",
     "Health & medicines",
-    "Food & supplements",
-    "Movement",
-    "Labs & checkups",
-    "All markers",
+    "Food & movement",
+    "All findings",
+    "All markers by area",
     "Explore all health areas",
   ]) {
     const result = await request("/ui/queryText", {
@@ -534,10 +551,10 @@ async function assertReportOrganization() {
   }
 }
 
-// "Your summary" is the first chapter and opens by default, so it must be on screen, bounded and honest.
+// The ranked summary is the Overview, the view a report opens on, so it must be on screen, bounded and honest.
 function assertSummaryPresentation(metrics) {
   assert(metrics && typeof metrics === "object", "Snapshot has no Your summary metrics");
-  assert(metrics.summaryPresent === true, "Your summary is not rendered at the top of the report");
+  assert(metrics.summaryPresent === true, "The ranked summary is not rendered on the Overview");
   assert(metrics.concernCount >= 0 && metrics.concernCount <= 5, `Your summary shows ${metrics.concernCount} concerns (expected 0 to 5)`);
   assert(metrics.overflowCount === 0, "A Your summary card or food row overflows its container");
   assert(metrics.confidenceChipsWithoutText === 0, "A Your summary confidence chip has no text label (never color only)");
@@ -849,6 +866,7 @@ async function main() {
   await assertNoUnverifiedUpdateCopy(ready);
   validateDesktopSnapshot(ready, "simple");
   validateAccessibilitySnapshot(ready);
+  await buildEveryReportView();
   const diseasePanel = await assertGenomeWideDiseasePanel();
   const catalogPanel = await assertCatalogAssociationPanel();
   await assertNoRedundantPublicCopy();

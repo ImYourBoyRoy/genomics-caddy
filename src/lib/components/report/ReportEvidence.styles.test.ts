@@ -122,23 +122,14 @@ describe('report-hero-layout.css', () => {
     expect(missing).toEqual([]);
   });
 
-  it('is one column: a top row, the headline block, the list and "How to read this"; wider cards put the callout and the three lines side by side', () => {
-    const base = rule(layout, '.report-hero-layout');
-    expect(base).toContain('flex-direction: column;');
+  it('is one column, with the "Start here" callout beside the headline on a wider card', () => {
+    expect(rule(layout, '.report-hero-layout')).toContain('flex-direction: column;');
     expect(layout).not.toContain('grid-template-areas');
-    expect(rule(layout, '.report-hero-top')).toContain('justify-content: space-between;');
-    expect(layout).toContain('@container hero (min-width: 36rem) {');
-    expect(layout).toContain('@container hero (min-width: 48rem) {');
-    const wide = layout.slice(layout.indexOf('@container hero (min-width: 48rem) {'), layout.indexOf('/* ---------- The secondary button'));
-    expect(wide).toContain('.report-hero-intro { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }');
-    expect(wide).toContain('.report-howto-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }');
-    // The actions sit at the right edge and the menu opens leftwards, inside the card.
-    const top = layout.slice(layout.indexOf('@container hero (min-width: 36rem) {'), layout.indexOf('@container hero (min-width: 48rem) {'));
-    expect(top).toContain('.report-export-more-menu { right: 0; left: auto; }');
+    expect(layout).toMatch(/@container hero \(min-width: 48rem\) \{\s*\.report-hero-intro \{ grid-template-columns: minmax\(0, 1\.15fr\) minmax\(0, 1fr\); \}/);
   });
 
   it('lets every flex or grid child shrink, and the side column never sets a page width', () => {
-    for (const selector of ['.report-hero-layout', '.report-hero-top', '.report-hero-actions', '.report-hero-main', '.report-hero-intro', '.report-hero-words', '.report-howto', '.report-howto-list']) {
+    for (const selector of ['.report-hero-layout', '.report-hero-main', '.report-hero-intro', '.report-hero-words', '.report-howto-list']) {
       expect(rule(layout, selector), selector).toContain('min-width: 0;');
     }
     expect(rule(layout, '.report-howto-item')).toContain('overflow-wrap: anywhere;');
@@ -152,12 +143,7 @@ describe('report-hero-layout.css', () => {
     expect(main).toContain('container-type: inline-size;');
   });
 
-  it('keeps the How to read this panel quiet: one surface step, sentence-case title, 14px lines', () => {
-    const panel = rule(layout, '.report-howto');
-    expect(panel).toContain('background: var(--surface-subtle);');
-    expect(panel).not.toContain('accent');
-    expect(rule(layout, '.report-howto-title')).toContain('font-size: var(--ds-fs-card-title);');
-    expect(rule(layout, '.report-howto-title')).not.toContain('uppercase');
+  it('writes the How to read this lines at 14px', () => {
     expect(rule(layout, '.report-howto-item')).toContain('font-size: var(--ds-fs-small);');
   });
 

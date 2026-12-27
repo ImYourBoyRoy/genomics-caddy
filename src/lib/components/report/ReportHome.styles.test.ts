@@ -28,24 +28,13 @@ function rule(selector: string): string {
 }
 
 describe('first screen: order and wiring', () => {
-  it('puts title row, hero, nutrient card, quick cards, folded paragraph, context line, then "Jump to", then the chapters', () => {
-    const order = [
-      '<div class="report-home">',
-      '<ReportHero',
-      '<NutrientAttentionCard',
-      '<ReportQuickCards',
-      '<ReportNarrative',
-      '{@render contextLine?.()}',
-      '<ReportChapterNav',
-      '<ReportChapter id="summary"',
-      '<ReportChapter id="review"',
-    ].map((marker) => panel.indexOf(marker));
+  it('puts hero, nutrient card, quick cards, the folded explanations and the context line in the Overview, and nothing else', () => {
+    const overview = panel.slice(panel.indexOf('<ReportViewPane view="overview"'), panel.indexOf('</ReportViewPane>'));
+    const order = ['<div class="report-home">', '<ReportHero', '<NutrientAttentionCard', '<ReportQuickCards', '<ReportNarrative', '{@render contextLine?.()}', '{rankedSummary.disclaimer}'].map((marker) => overview.indexOf(marker));
     expect(order.every((index) => index > -1)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(overview).not.toContain('<ReportChapter');
     expect(view.indexOf('<ReportHeader')).toBeLessThan(view.indexOf('<DashboardSummaryPanel'));
-    // The report actions are a snippet of the panel (they sit in the hero's side column), not of the title row.
-    expect(view.indexOf('{#snippet heroActions()}')).toBeGreaterThan(view.indexOf('<DashboardSummaryPanel'));
-    expect(view.indexOf('<ReportExportActions')).toBeGreaterThan(view.indexOf('{#snippet heroActions()}'));
     expect(view.indexOf('{#snippet contextLine()}')).toBeGreaterThan(view.indexOf('<DashboardSummaryPanel'));
   });
 
@@ -57,15 +46,6 @@ describe('first screen: order and wiring', () => {
       expect(source).not.toMatch(/deriveActionablePlan|summaryForReport|buildReportSummary/);
       expect(source).not.toMatch(/\$lib\/stores|svelte\/store|localStorage|invoke\(/);
     }
-  });
-
-  it('opens the details chapter before it scrolls to a card, and honours reduced motion', () => {
-    expect(panel).toContain('async function jumpToSummaryTarget(domId: string): Promise<void> {');
-    const fn = panel.slice(panel.indexOf('async function jumpToSummaryTarget'), panel.indexOf('const hairSourceRecords'));
-    expect(fn.indexOf("onChapterToggle('summary', true)")).toBeGreaterThan(-1);
-    expect(fn.indexOf('await tick()')).toBeGreaterThan(fn.indexOf("onChapterToggle('summary', true)"));
-    expect(fn.indexOf('scrollIntoView')).toBeGreaterThan(fn.indexOf('await tick()'));
-    expect(fn).toContain('scrollBehaviorForMotion()');
   });
 
   it('keeps the context line to the Report view, hidden on paper, with the same focus filter as before', () => {
@@ -101,8 +81,7 @@ describe('ReportHero', () => {
     expect(markup).toContain('<ConfidencePill confidence={concern.confidence} />');
     expect(markup).toContain('{#if !sharedLevel}');
     expect(markup).toContain('<EvidenceLegend level={sharedLevel} line={sharedLine} />');
-    expect(markup).toContain('aria-label="Details for {concern.headline}"');
-    expect(markup).toContain('onJumpToTarget?.(concernCardId(concern))');
+    expect(markup).toContain("aria-label=\"{open ? 'Close details' : 'Details'} for {concern.headline}\"");
     // A confirm-first result says so in words, not only by position.
     expect(markup).toContain("{#if concern.kind === 'confirm-first'}");
     expect(markup).toContain('{KIND_LABELS[concern.kind]}');
@@ -112,36 +91,33 @@ describe('ReportHero', () => {
     const markup = markupOf(hero);
     expect(markup).not.toContain('report-link-button');
     expect(markup.match(/class="report-button"/g)).toHaveLength(3);
-    expect(markup).toMatch(/class="report-button"\s+aria-label="Details for \{concern\.headline\}"/);
     expect(markup).toContain('See all results');
     expect(markup).toContain('Open the full report');
   });
 
-  it('lays the card out as one column: a top row with the actions, the headline beside "Start here", the list, then "How to read this"', () => {
+  it('opens a result in place, so the reader never loses their spot, and keeps it in the page for print', () => {
     const markup = markupOf(hero);
-    expect(hero).toContain('actions?: Snippet;');
-    expect(markup).toContain('<div class="report-hero-layout">');
-    expect(markup).toContain('<div class="report-hero-top">');
-    expect(markup).toContain('<div class="report-hero-actions no-print">');
-    expect(markup).toContain('{@render actions()}');
-    expect(markup).toContain('<div class="report-hero-main">');
-    expect(markup).toContain('<div class="report-hero-intro">');
-    expect(markup).toContain('<section class="report-howto" aria-labelledby={howtoId}>');
-    expect(markup).toContain('<h4 id={howtoId} class="report-howto-title">How to read this</h4>');
-    expect(markup).toContain('{#each HOW_TO_READ as line (line.term)}');
-    // Reading order is the layout order: the top row (eyebrow, actions), the headline block, the list, then "How to read this".
-    const order = ['report-hero-top', 'report-hero-actions', 'report-hero-main', 'report-glance"', 'report-howto'].map((name) => markup.indexOf(`class="${name}`));
+    expect(markup).toContain('aria-expanded={open}');
+    expect(markup).toContain('aria-controls={detailId}');
+    expect(markup).toContain('<div class="report-glance-detail" id={detailId} hidden={!open}>');
+    expect(markup).toContain('<SummaryConcernCard {concern} {onJumpToMarker} embedded headingLevel={5} />');
+    expect(css.slice(css.indexOf('@media print'))).toMatch(/\.report-glance-detail\[hidden\] \{ display: block !important/);
+  });
+
+  it('lays the card out as one column: the headline beside "Start here", then the list, with no page tools inside', () => {
+    const markup = markupOf(hero);
+    const order = ['report-hero-main', 'report-hero-intro', 'report-hero-words', 'report-start"', 'report-glance"'].map((name) => markup.indexOf(`class="${name}`));
     expect(order.every((index) => index > -1)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
-    expect(panel).toContain('actions={heroActions}');
-    expect(panel).toContain('heroActions?: Snippet;');
+    expect(hero).not.toContain('report-hero-actions');
+    expect(markup).not.toContain('report-howto');
   });
 
   it('makes the whole result row the click area through its one Details button', () => {
-    expect(rule('.report-glance-row')).toContain('position: relative;');
+    expect(rule('.report-glance-head')).toContain('position: relative;');
     expect(rule('.report-glance-side > .report-button::after')).toContain('inset: 0;');
     expect(rule('.report-glance-tags')).toContain('z-index: 1;');
-    expect(css).toContain('.report-glance-row:hover,\n.report-glance-row:focus-within { background: var(--surface-subtle); }');
+    expect(css).toContain('.report-glance-head:hover,\n.report-glance-head:focus-within { background: var(--surface-subtle); }');
   });
 
   it('says so kindly when nothing was ranked, and keeps the other results reachable', () => {
@@ -200,24 +176,28 @@ describe('ReportQuickCards', () => {
 });
 
 describe('ReportNarrative', () => {
-  it('keeps the story as a native details element, closed by default, under "Read this as a paragraph"', () => {
+  it('keeps "How to read this" and the story as native details elements, closed by default', () => {
     const markup = markupOf(narrative);
+    expect(markup).toContain('bind:open={howtoOpen}>');
+    expect(markup).toContain('How to read this');
+    expect(markup).toContain('{#each HOW_TO_READ as line (line.term)}');
     expect(markup).toContain('<details class="report-narrative" bind:open>');
     expect(markup).toContain('Read this as a paragraph');
     expect(narrative).toContain('let open = $state(false);');
-    expect(markup).toContain('{#each paragraphs as paragraph');
+    expect(narrative).toContain('let howtoOpen = $state(false);');
     expect(markup).toContain('{#if paragraphs.length > 0}');
   });
 
   it('opens for a printed copy and puts the fold back afterwards', () => {
     expect(narrative).toContain('<svelte:window onbeforeprint={openForPrint} onafterprint={restoreAfterPrint} />');
-    expect(narrative).toContain('wasOpen = open;');
-    expect(narrative).toContain('open = wasOpen;');
+    expect(narrative).toContain('howtoOpen = true;');
+    expect(narrative).toContain('open = before.open;');
+    expect(narrative).toContain('howtoOpen = before.howto;');
   });
 
-  it('is shown once: the chapter details no longer repeat the story', () => {
-    expect(panel).toContain('detailsOnly={true}');
-    expect(read('./ReportSummary.svelte')).toContain('{#if !detailsOnly && summary.narrative.length > 0}');
+  it('is shown once: the other views never repeat the story', () => {
+    expect(panel).not.toContain('part="all"');
+    expect(read('./ReportSummary.svelte')).toContain("{#if part === 'all' && summary.narrative.length > 0}");
   });
 });
 

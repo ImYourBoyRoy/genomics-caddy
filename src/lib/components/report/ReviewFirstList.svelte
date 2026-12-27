@@ -60,12 +60,11 @@
   let shownCount = $derived(sections.mainCount);
   // The second group (findings that cannot say yet which way they point) starts collapsed.
   let showUnclear = $state(false);
-  // Rows are collapsed by default except the top finding in the main list, so the list stays calm.
+  // Rows start closed, so the whole list can be read at a glance before opening one.
   let openRows = $state<Record<string, boolean>>({});
-  let firstFindingId = $derived(sections.main[0]?.findings[0]?.finding.finding_id ?? '');
 
   function isOpen(findingId: string): boolean {
-    return openRows[findingId] ?? findingId === firstFindingId;
+    return openRows[findingId] ?? false;
   }
 
   function toggle(findingId: string): void {
@@ -171,8 +170,6 @@
               <span class="review-main">
                 <span class="review-title">{headlineFor(finding)}</span>
                 <span class="review-why">{whyFor(finding)}</span>
-                <span class="review-tech">{technicalFor(finding)}</span>
-                <span class="review-direction">Technical term: {directionFor(finding)}</span>
                 {#if you}
                   <span class="review-you">You: <strong>{you.genotype}</strong>{#if you.phrase} · {you.phrase}{/if}</span>
                 {/if}
@@ -196,6 +193,10 @@
 
             {#if open}
               <div class="review-detail" id="review-detail-{finding.finding_id}">
+                <p class="review-support">
+                  <span class="review-tech">{technicalFor(finding)}</span>
+                  <span class="review-direction">Technical term: {directionFor(finding)}</span>
+                </p>
                 <p class="review-meaning"><strong>Why this matters to you</strong> {meaningFor(finding)}</p>
                 <p class="review-next action-queue-next">
                   <strong>What to do next</strong> {nextStepFor(finding)}
@@ -251,7 +252,6 @@
 <section class="action-queue review-first card" aria-labelledby="review-first-title">
   <header class="review-first-header">
     <div>
-      <span class="review-first-kicker">Start here</span>
       <h3 id="review-first-title">Review first</h3>
       <p>{REVIEW_FIRST_SUBTITLE}</p>
     </div>

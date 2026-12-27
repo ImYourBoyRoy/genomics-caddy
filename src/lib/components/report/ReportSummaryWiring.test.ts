@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { REPORT_CHAPTER_IDS, chapterDefinition } from '../../utils/reportChapters';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const panel = read('./DashboardSummaryPanel.svelte');
@@ -11,7 +10,7 @@ const sendActions = read('../../utils/aiAssistantSendActions.ts');
 const chat = read('../../utils/consultationChat.ts');
 const cache = read('../../utils/reportSummaryCache.ts');
 const page = read('../../../routes/+page.svelte');
-const chaptersCss = read('../../styles/components/report-chapters.css');
+const viewsCss = read('../../styles/components/report-views.css');
 const summaryCss = read('../../styles/components/report-summary.css');
 const planCss = read('../../styles/components/plan-view.css');
 const audit = readFileSync(new URL('../../../../scripts/audit_tauri_report.mjs', import.meta.url), 'utf8');
@@ -21,29 +20,17 @@ function chapterText(id: string): string {
   return panel.slice(start, panel.indexOf('</ReportChapter>', start));
 }
 
-describe('Your summary chapter in the Report', () => {
-  it('is the first chapter, open by default, and Review first is the second', () => {
-    expect(REPORT_CHAPTER_IDS.slice(0, 2)).toEqual(['summary', 'review']);
-    expect(chapterDefinition('summary').defaultOpen).toBe(true);
-    expect(chapterDefinition('summary').navLabel).toBe('Each result');
-    expect(chapterDefinition('summary').title).toBe('Details for each result');
-    expect(chapterDefinition('review').collapsible).toBe(false);
-    expect(panel.indexOf('<ReportChapter id="summary"')).toBeLessThan(panel.indexOf('<ReportChapter id="review"'));
-  });
-
-  it('renders the details section without a second heading or the story, and counts the concerns', () => {
-    const text = chapterText('summary');
-    expect(text).toContain('<ReportSummarySection');
-    expect(text).toContain('showTitle={false}');
-    expect(text).toContain('detailsOnly={true}');
-    expect(text).toContain('onJumpToMarker={jumpToThemeMarkers}');
-    expect(text).toContain('onOpenFullReport={openFullReport}');
-    expect(panel).toContain('summary: rankedSummary.concerns.length,');
-    expect(panel).toContain("count={countFor('summary')}");
+describe('the ranked summary in the Report', () => {
+  it('is the Overview, and its medicine and food details sit in the views that hold those topics', () => {
+    expect(panel).toContain('<ReportHero summary={rankedSummary}');
+    const health = panel.slice(panel.indexOf('view="health"'), panel.indexOf('view="daily"'));
+    const daily = panel.slice(panel.indexOf('view="daily"'), panel.indexOf('view="findings"'));
+    expect(health).toContain('part="medicine"');
+    expect(daily).toContain('part="food"');
   });
 
   it('opens the real chapter for "See all results" and "See all food ideas"', () => {
-    expect(panel).toContain("onSelectChapter(isReportChapterId(chapterId) ? chapterId : 'review');");
+    expect(panel).toMatch(/onSelectChapter\w*\(isReportChapterId\(chapterId\) \? chapterId : 'review'\)/);
     expect(panel).toContain('isReportChapterId,');
   });
 
@@ -65,10 +52,8 @@ describe('Your summary chapter in the Report', () => {
     expect(page).not.toContain('actionabilityEngine');
   });
 
-  it('prints the summary as the first page and keeps its cards whole', () => {
-    expect(chaptersCss).toContain('.report-chapter[data-report-chapter="summary"]');
-    expect(chaptersCss).toContain('break-after: page;');
-    expect(summaryCss).toContain('@media print');
+  it('prints the overview as the first page and keeps its cards whole', () => {
+    expect(viewsCss).toMatch(/\[data-report-view='overview'\] \{\s*break-after: page;/);
     expect(summaryCss).toMatch(/@media print \{[^@]*\.summary-concern,[^}]*break-inside: avoid;/);
   });
 
@@ -132,8 +117,8 @@ describe('Ask AI', () => {
 });
 
 describe('UI audit', () => {
-  it('expects the Each result chip and checks the summary aggregate metrics', () => {
-    expect(audit).toContain('"Each result",');
+  it('checks the report views and the summary aggregate metrics', () => {
+    expect(audit).toContain('"Food & movement"');
     expect(audit).toContain('assertSummaryPresentation(ready.summaryMetrics)');
   });
 });

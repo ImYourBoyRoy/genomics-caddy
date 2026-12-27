@@ -22,13 +22,6 @@ Tokens only: colors come from theme.css semantic variables.
   gap: 1rem;
 }
 
-.review-first-kicker {
-  display: block;
-  margin-bottom: 0.2rem;
-  color: var(--accent-bright);
-  font-size: var(--ds-fs-small);
-  font-weight: 800;
-}
 
 .review-first-header h3 {
   margin: 0;
@@ -389,4 +382,10 @@ li[data-polarity="discuss"] > .polarity-mark { color: var(--status-warning-text)
   color: var(--text-primary);
   font-family: var(--font-mono), ui-monospace, monospace;
   letter-spacing: 0.02em;
+}
+
+.review-support {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
 }

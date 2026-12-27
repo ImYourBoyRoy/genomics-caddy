@@ -18,6 +18,8 @@
   import type { VariantNavTarget } from '../../constants/traitCategories';
   import { getSeverityInfo } from '../../utils/evidence';
   import { tick, untrack } from 'svelte';
+  import { keepInPlace } from '../../utils/keepInPlace';
+  import { keepOneOpen, withSectionCollapsed } from '../../utils/sectionAccordion';
   import { browser } from '$app/env';
   import type { ProfileContext } from '../../utils/profileContext';
   import { EMPTY_PROFILE_CONTEXT } from '../../utils/profileContext';
@@ -46,12 +48,13 @@
     chapterDomId,
     defaultChapterOpen,
     readChapterOpen,
-    withAllChapters,
     withChapterOpen,
     writeChapterOpen,
     type ReportChapterId,
     type ReportChapterOpenState,
   } from '../../utils/reportChapters';
+  import { DEFAULT_REPORT_VIEW, viewForChapter, type ReportViewId } from '../../utils/reportViews';
+  import { endPrintBuild, requestPrintBuild } from '../../utils/reportPrintBuild.svelte';
 
   /*
   Module Docstring:
@@ -128,6 +131,8 @@
   // Report chapters: Your summary and Review first start open. Read per profile, like the section collapse state.
   let chapterOpen = $state<ReportChapterOpenState>(defaultChapterOpen());
   let loadedChapterProfileId = $state<number | null>(null);
+  // Which of the four views is on screen. Not saved: a report always opens on its short first screen.
+  let reportView = $state<ReportViewId>(DEFAULT_REPORT_VIEW);
   let isPreparingPrint = $state(false);
   let clinicianPrintSummary = $state<ClinicianSummary | null>(null);
   let printRestore: (() => void) | null = null;
@@ -192,6 +197,7 @@
     if (!browser || !profileId || loadedChapterProfileId === profileId) return;
     loadedChapterProfileId = profileId;
     chapterOpen = readChapterOpen(localStorage, profileId);
+    reportView = DEFAULT_REPORT_VIEW;
   });
 
   function persistChapters(next: ReportChapterOpenState): void {
@@ -203,20 +209,29 @@
     persistChapters(withChapterOpen(chapterOpen, id, open));
   }
 
-  /** Open a chapter if it is closed (no-op when already open) so a jump target inside it has layout. */
-  function openChapter(id: ReportChapterId): void {
-    if (!chapterOpen[id]) setChapterOpen(id, true);
+  function showView(view: ReportViewId): void {
+    reportView = view;
   }
 
-  function setAllChapters(open: boolean): void {
-    persistChapters(withAllChapters(chapterOpen, open));
+  /** A tab of the view bar was pressed: start that view at its top when the page was scrolled past the bar. */
+  async function selectView(view: ReportViewId): Promise<void> {
+    showView(view);
+    await tick();
+    const start = document.getElementById('report-views');
+    if (start && start.getBoundingClientRect().top < 0) start.scrollIntoView({ block: 'start' });
+  }
+
+  /** Show the view that holds a chapter and open the chapter, so a jump target inside it has layout. */
+  function openChapter(id: ReportChapterId): void {
+    showView(viewForChapter(id));
+    if (!chapterOpen[id]) setChapterOpen(id, true);
   }
 
   function scrollToElement(elementId: string, block: ScrollLogicalPosition = 'start'): void {
     document.getElementById(elementId)?.scrollIntoView({ behavior: 'smooth', block });
   }
 
-  /** Chapter chip pressed: open that chapter, wait for it to lay out, then scroll to its heading. */
+  /** Show and open a chapter, wait for it to lay out, then scroll to its heading. */
   async function jumpToChapter(id: ReportChapterId): Promise<void> {
     openChapter(id);
     await tick();
@@ -282,7 +297,8 @@
       }
       loadedCollapseProfileId = profileId;
       if (changed) {
-        collapsedSections = initial;
+        // Older versions could save several open sections; only one is open at a time now.
+        collapsedSections = keepOneOpen(initial, sections.map((section) => section.name));
       }
     });
   });
@@ -294,38 +310,33 @@
     onJumpHandled?.();
   });
 
-  function expandAll() {
-    for (const sec of filteredSections) {
-      setSectionCollapsed(sec.name, false);
-    }
-  }
-
   function handleJumpToMarkers(linkIds: string[]) {
     if (!generatedReport || linkIds.length === 0) return;
     const targets = linkIds.flatMap((linkId) => generatedReport.sections.flatMap((section) => {
       const marker = section.markers.find((candidate) => candidate.link_id === linkId);
       return marker ? [{ sectionName: section.name, rsid: marker.rsid }] : [];
     }));
-    const uniqueSections = Array.from(new Set(targets.map((target) => target.sectionName)));
-    if (targets.length > 0) openChapter('markers');
-    uniqueSections.forEach((sectionName) => setSectionCollapsed(sectionName, false));
     const first = targets[0];
     if (!first) return;
+    openChapter('markers');
+    setSectionCollapsed(first.sectionName, false);
     highlightRsid = first.rsid;
     void tick().then(() => {
       document.getElementById(`variant-${first.rsid.toLowerCase()}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   }
 
-  function collapseAll() {
-    for (const sec of filteredSections) {
-      setSectionCollapsed(sec.name, true);
+  function setSectionCollapsed(sectionName: string, isCollapsed: boolean) {
+    const previous = collapsedSections;
+    collapsedSections = withSectionCollapsed(previous, sectionName, isCollapsed);
+    for (const [name, value] of Object.entries(collapsedSections)) {
+      if (previous[name] !== value) persistSectionCollapsed(name, value);
     }
   }
 
-  function setSectionCollapsed(sectionName: string, isCollapsed: boolean) {
-    collapsedSections = { ...collapsedSections, [sectionName]: isCollapsed };
-    persistSectionCollapsed(sectionName, isCollapsed);
+  /** A reader's own click. Closing the open section above would pull the page up, so keep the clicked title where it is. */
+  async function toggleSectionInPlace(sectionName: string, isCollapsed: boolean) {
+    await keepInPlace(document.getElementById(sectionAnchorId(sectionName)), () => setSectionCollapsed(sectionName, isCollapsed));
   }
 
   async function printReport() {
@@ -340,6 +351,7 @@
       window.removeEventListener('afterprint', restore);
       collapsedSections = previousCollapsedSections;
       chapterOpen = previousChapterOpen;
+      endPrintBuild();
       clinicalProvenanceExpanded = previousClinicalProvenanceExpanded;
       printRestore = null;
       isPreparingPrint = false;
@@ -352,6 +364,7 @@
       ...Object.fromEntries(filteredSections.map((section) => [section.name, false])),
     };
     // Print shows every chapter; the on-screen choice is restored afterwards (and never written to storage).
+    requestPrintBuild();
     chapterOpen = allChaptersOpen();
     if (presentationMode === 'clinical') clinicalProvenanceExpanded = true;
 
@@ -452,7 +465,8 @@
     severityFilter = focus;
     openChapter('markers');
     await tick();
-    for (const sec of filteredSections) setSectionCollapsed(sec.name, false);
+    const firstMatch = filteredSections[0];
+    if (firstMatch) setSectionCollapsed(firstMatch.name, false);
     await tick();
     quickFiltersEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -654,6 +668,9 @@
   }
 </script>
 
+<!-- Ctrl+P or the browser menu: every view and chapter must be in the page before it is laid out for paper. -->
+<svelte:window onbeforeprint={requestPrintBuild} onafterprint={endPrintBuild} />
+
 {#if reportError}
   <div class="error-card card no-print">
     <div class="error-header">
@@ -668,8 +685,6 @@
     <ReportLoadingState sampleName={displayName || selectedSample.name} progress={reportProgress} />
   {/key}
 {:else if generatedReport}
-  <!-- Title row: "Your results" and the display title. The report actions (one primary "Save personal report" button and a quiet
-       "Share or export" menu) sit in the side column of the hero card, a snippet of the dashboard panel below. -->
   <ReportHeader
     {generatedReport}
     {foundMarkersCount}
@@ -693,12 +708,14 @@
       chapterOpen={chapterOpen}
       onChapterToggle={setChapterOpen}
       onSelectChapter={jumpToChapter}
-      onSetAllChapters={setAllChapters}
+      view={reportView}
+      onSelectView={selectView}
+      onShowView={showView}
       markerCount={visibleMarkerCount}
       ancestry={ancestryGroupFor(profileContext?.ancestry)}
     >
-      <!-- The report actions: one primary "Save personal report" and a quiet "Share or export" menu, beside the headline. -->
-      {#snippet heroActions()}
+      <!-- The report actions: one primary "Save personal report" and a quiet "Share or export" menu, reachable from every view. -->
+      {#snippet actions()}
         <ReportExportActions
           {audienceExportBusy}
           {aiJsonBusy}
@@ -726,7 +743,7 @@
         />
       {/snippet}
 
-      <!-- Chapter 7, "All markers by area": the reading controls, filters and every marker section card. -->
+      <!-- "All markers by area": the reading controls, filters and every marker section card. -->
       {#snippet markersChapter()}
 
   {#if presentationMode !== 'simple'}
@@ -887,10 +904,6 @@
         <option value="default">Default order</option>
         <option value="severity">Highest priority first</option>
       </select>
-      <div class="filter-actions" role="group" aria-label="Section visibility">
-        <button type="button" class="view-mode-btn" onclick={expandAll}>Expand all</button>
-        <button type="button" class="view-mode-btn" onclick={collapseAll}>Collapse all</button>
-      </div>
     </div>
 
       </div>
@@ -902,7 +915,7 @@
     {#if presentationMode === 'clinical' && filteredSections.length > 0 && !clinicalSectionsExpanded}
       <div class="clinical-empty-hint" role="status">
         <strong>Clinical view is ready.</strong>
-        <span>Expand a health area below, or use “Expand all” under Filters &amp; ordering, to open its structured findings table.</span>
+        <span>Open a health area below to see its structured findings table. One area is open at a time.</span>
       </div>
     {/if}
     {#each filteredSections as section}
@@ -915,7 +928,7 @@
         simpleRelatedMarkerCounts={simpleRelatedMarkerCounts}
         showClinicalExtraColumns={showClinicalExtraColumns}
         collapsed={collapsedSections[section.name]}
-        onCollapsedChange={(isCollapsed) => setSectionCollapsed(section.name, isCollapsed)}
+        onCollapsedChange={(isCollapsed) => void toggleSectionInPlace(section.name, isCollapsed)}
         {onOpenContext}
       />
     {/each}
@@ -923,7 +936,7 @@
 
       {/snippet}
 
-      <!-- Chapter 8, "Reference": reference-data notices and the reference index. -->
+      <!-- "Reference": reference-data notices and the reference index. -->
       {#snippet referenceChapter()}
 
   {#if generatedReport.catalog_warnings?.length}
@@ -953,12 +966,13 @@
   <ReferenceIndex report={generatedReport} />
 
       {/snippet}
-    </DashboardSummaryPanel>
-  {/if}
-
-  <!-- Secondary research surfaces stay below the core report and remain optional. -->
+      {#snippet researchSurfaces()}
+  <!-- Optional research surfaces, after the report's own findings. -->
   <VectorPromotedSection {selectedSample} {presentationMode} {highlightRsid} {onExploreResearch} onNavigate={onNavigateToVariant} />
   <DiscoveredFindingsBanner {selectedSample} {presentationMode} {onExploreResearch} onNavigate={onNavigateToVariant} />
+      {/snippet}
+    </DashboardSummaryPanel>
+  {/if}
 
 {:else}
   <div class="report-idle-empty" role="status">

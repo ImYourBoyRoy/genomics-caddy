@@ -280,8 +280,10 @@ export function nutrientChipText(chip: NutrientFoodChip): string {
 }
 
 /** DOM id of one nutrient's block in the details chapter. */
+export const nutrientDetailIdPrefix = 'summary-nutrient-';
+
 export function nutrientDetailId(id: NutrientId): string {
-  return `summary-nutrient-${id}`;
+  return `${nutrientDetailIdPrefix}${id}`;
 }
 
 function joinWords(items: readonly string[]): string {

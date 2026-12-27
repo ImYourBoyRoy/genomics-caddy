@@ -95,29 +95,17 @@ describe('compact profile header', () => {
   });
 });
 
-describe('unboxed underline tab bar and matching second-level strip', () => {
+describe('navigation rail and second-level strip', () => {
   it('keeps every role, id and keyboard hook on the tabs', () => {
-    expect(page).toContain('role="tablist" aria-label="Primary views"');
+    const rail = read('../components/layout/NavRail.svelte');
+    expect(rail).toContain('role="tablist" aria-label="Primary views" aria-orientation="vertical"');
+    expect(rail).toContain('aria-selected={active}');
+    expect(rail).toContain("single ? `panel-${group.tabs[0].id}` : 'nav-subtabs'");
     expect(page).toContain('id="nav-subtabs"');
-    expect(page).toContain('aria-label="{activeGroup.label} views"');
-    expect(page).toContain('aria-controls={single ? `panel-${group.tabs[0].id}` : groupActive ? "nav-subtabs" : undefined}');
-    expect(page).toContain('tabindex={groupActive ? 0 : -1}');
-    expect(page).toContain('onkeydown={onGroupKeydown}');
     expect(page).toContain('aria-controls="panel-{tab.id}"');
-    expect(page).toContain('onkeydown={(e) => onTabKeydown(e, activeGroup.tabs.map((t) => t.id))}');
   });
 
-  it('draws the primary bar with no box, no fill and no radius', () => {
-    const tabs = rule(theme, '.tabs');
-    expect(tabs).not.toMatch(/background:\s*var\(--control-group-bg\)/);
-    expect(tabs).not.toMatch(/\bborder:\s*1px/);
-    expect(tabs).toContain('padding: 0;');
-    expect(tabs).not.toContain('border-radius: 12px');
-  });
-
-  it('marks the current tab with a text-independent underline in both levels', () => {
-    expect(rule(theme, '.tab-btn')).toContain('border-bottom: 2px solid transparent;');
-    expect(rule(theme, '.tab-btn.active')).toContain('border-bottom-color: var(--accent-bright);');
+  it('marks the current second-level tab with an underline, never colour alone', () => {
     expect(rule(theme, '.tabs-advanced-chip')).toContain('border-bottom: 2px solid transparent;');
     expect(rule(theme, '.tabs-advanced-chip.active')).toContain('border-bottom-color: var(--accent-bright);');
   });
@@ -138,15 +126,12 @@ describe('unboxed underline tab bar and matching second-level strip', () => {
   });
 
   it('wraps instead of clipping and moves the menu to its own line when the header is narrow', () => {
-    expect(rule(theme, '.tabs')).toContain('flex-wrap: wrap;');
     expect(rule(theme, '.tabs-advanced-strip')).toContain('flex-wrap: wrap;');
-    expect(theme).toContain('@container page-header (max-width: 46rem)');
     expect(rule(theme, '.content-header')).toContain('container-name: page-header;');
   });
 
-  it('keeps the sticky header selector the chapter bar measures', () => {
+  it('keeps the page header sticky', () => {
     expect(rule(theme, '.content-header')).toContain('position: sticky;');
-    expect(read('../components/report/ReportChapterNav.svelte')).toContain("document.querySelector<HTMLElement>('.content-header')");
   });
 
   it('does not bring the box back in the light theme', () => {

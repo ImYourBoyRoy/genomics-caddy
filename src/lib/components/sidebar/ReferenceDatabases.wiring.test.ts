@@ -35,10 +35,10 @@ describe('sidebar reference databases wiring', () => {
     expect(sidebar).toContain('sidebar-settings-button');
   });
 
-  it('folds the add-profile form so the databases are on the first screen, but opens it for imports and when empty', () => {
+  it('folds the add-profile form so the databases are on the first screen, but opens it for a chosen file, an import or an error (the setup guide has the form when there is no profile)', () => {
     expect(sidebar).toContain('Add a DNA profile');
     expect(sidebar).toContain('aria-controls="sidebar-import-panel"');
-    expect(sidebar).toContain('isImporting || isImportPreparing || importError !== \'\' || (importPanelChoice ?? samples.length === 0)');
+    expect(sidebar).toContain('isImporting || isImportPreparing || importError !== \'\' || (importPanelChoice ?? filePath !== \'\')');
     expect(sidebarCss).toContain('.sidebar-add-profile .import-card > h3');
   });
 
@@ -75,10 +75,9 @@ describe('sidebar reference databases wiring', () => {
     expect(sidebar).toContain('Your DNA profiles and reports were not touched.');
   });
 
-  it('exposes the section to the report strip by id', () => {
-    expect(panel).toContain('id="reference-databases"');
-    expect(panel).toContain('tabindex="-1"');
-    expect(sidebar).toContain("document.getElementById('reference-databases')");
+  it('sends every way in to the Databases page, with Settings as the fallback', () => {
+    expect(sidebar).toMatch(/function showDatabases\(\): void \{\s*if \(onShowDatabases\) onShowDatabases\(\);/);
+    expect(sidebar).toContain('onOpen={showDatabases}');
     expect(sidebar).toContain("openSettingsAt('data');");
   });
 });
@@ -98,7 +97,7 @@ describe('sidebar reference databases presentation', () => {
     expect(row).toContain('<ProgressTrack');
     expect(row).toContain("'preparing'");
     expect(strip).toContain('<p class="visually-hidden" role="status" aria-live="polite">');
-    expect(panel).toContain('aria-expanded={expanded}');
+    expect(panel).toContain('aria-expanded={checksOpen}');
     // The card shows the model's headline and activity phrase (through referenceDataCard.ts), never the run's own
     // "x of y done" or a group count.
     expect(panel).toContain('referenceDataCardStatus({');
@@ -202,7 +201,5 @@ describe('report-page catalog strip', () => {
     expect(page).toContain('onDownloadMissing={handleStripDownloadMissing}');
     expect(page).toContain('onShowDatabases={() => sidebarApi?.showDatabases()}');
     expect(page).toContain('onActivityChange={(activity) => {');
-    // The welcome screen keeps the full-screen overlay path.
-    expect(page).toContain('sidebarApi?.syncAllMissing();');
   });
 });

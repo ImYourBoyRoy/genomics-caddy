@@ -219,12 +219,11 @@ describe('round 11: no size under 14px, no tiny label, no all-capital label', ()
     expect(offenders).toEqual([]);
   });
 
-  it('keeps the eyebrow, the sidebar group label and the "Jump to" label sentence case, semibold, at 14px', () => {
+  it('keeps the eyebrow, the sidebar group label and the "Start here" label sentence case, semibold, at 14px', () => {
     const block = (css: string, selector: string) => css.slice(css.indexOf(`${selector} {`), css.indexOf('}', css.indexOf(`${selector} {`)));
     for (const [css, selector] of [
       [read('./design-tokens.css'), '.ds-eyebrow'],
       [read('./components/sidebar.css'), '.sidebar-group-label'],
-      [read('./components/report-chapters.css'), '.report-chapter-nav-label'],
       [read('./components/report-home.css'), '.report-start-label'],
     ] as const) {
       expect(css.indexOf(`${selector} {`), selector).toBeGreaterThan(-1);

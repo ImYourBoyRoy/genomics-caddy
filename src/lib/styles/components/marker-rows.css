@@ -1,0 +1,95 @@
+/*
+ * marker-rows.css: the findings inside one open health area, Simple mode.
+ * Each finding is one row (title left, evidence and status right). Pressing the title opens it, one at a time.
+ */
+
+.main-content .sections-container .marker-rows {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-s-2);
+}
+
+.main-content .sections-container .marker-rows .marker-card {
+  gap: 0;
+  padding: var(--ds-s-1) var(--ds-s-4);
+}
+
+.main-content .sections-container .marker-rows .marker-card:not(.marker-card-open) {
+  border-color: var(--border-color);
+  background: transparent;
+}
+
+.main-content .sections-container .marker-rows .marker-top {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 0 var(--ds-s-4);
+}
+
+.main-content .sections-container .marker-rows .marker-top > .gene-label {
+  flex: 1 1 24rem;
+  width: auto;
+}
+
+.main-content .sections-container .marker-rows .marker-meta {
+  flex: 0 1 auto;
+  padding-block: var(--ds-s-1);
+}
+
+/* Many findings share a plain title, so the gene and marker ID tell the rows apart. */
+.marker-row-id {
+  margin-left: var(--ds-s-2);
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  font-weight: var(--ds-fw-regular);
+}
+
+@media (max-width: 960px) {
+  .main-content .sections-container .marker-rows .marker-meta {
+    padding-left: calc(1rem + var(--ds-s-2));
+  }
+}
+
+.marker-row-toggle {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: var(--ds-s-2);
+  padding: var(--ds-s-1) 0;
+  border: 0;
+  border-radius: var(--ds-r-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.marker-row-toggle:hover strong {
+  color: var(--accent-bright);
+}
+
+.marker-row-toggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.marker-row-icon {
+  flex: 0 0 1rem;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+}
+
+.main-content .sections-container .marker-rows .marker-card-open > .marker-body {
+  padding: var(--ds-s-3) 0 var(--ds-s-4) calc(1rem + var(--ds-s-2));
+}
+
+@media print {
+  .marker-row-icon {
+    display: none;
+  }
+
+  .main-content .sections-container .marker-rows .marker-card > .marker-body {
+    padding-left: 0;
+  }
+}

@@ -3,7 +3,8 @@
   import '#lib/styles/components/page-header.css';
 
   interface Props {
-    selectedSample: GenomeSample;
+    /** Null before the first DNA profile exists. */
+    selectedSample: GenomeSample | null;
   }
 
   let { selectedSample }: Props = $props();
@@ -54,7 +55,7 @@
   </div>
 
   <footer class="legal-page-footer">
-    <span>Current profile: <strong>{selectedSample.name}</strong></span>
+    {#if selectedSample}<span>Current profile: <strong>{selectedSample.name}</strong></span>{/if}
     <span>Profile data stays scoped to this sample.</span>
   </footer>
 </section>

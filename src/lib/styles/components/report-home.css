@@ -143,6 +143,12 @@ No hex or rgb here (the print block uses the named colours black and white).
 }
 
 .report-glance-row {
+  min-width: 0;
+  border-top: 1px solid var(--border-color);
+}
+
+/* The part of a row that is always shown; the whole of it is the click area. */
+.report-glance-head {
   position: relative;
   display: grid;
   min-width: 0;
@@ -152,19 +158,29 @@ No hex or rgb here (the print block uses the named colours black and white).
   min-height: 4.5rem;
   margin-inline: calc(-1 * var(--ds-s-3));
   padding: var(--ds-s-3);
-  border-top: 1px solid var(--border-color);
   border-radius: var(--ds-r-sm);
+}
+
+/* The full card, opened in place under its own row and lined up with the row's text. */
+.report-glance-detail { padding: 0 0 var(--ds-s-4) calc(3rem + var(--ds-s-4)); }
+.report-glance-detail[hidden] { display: none; }
+
+.report-glance-note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
 }
 
 .report-glance-row:first-child { border-top: 0; }
 
 /* The whole row opens the result: a tint on hover and while its button has focus; the button's own ::after (below) is the
    click area, so there is still one tab stop and one name per row. */
-.report-glance-row:hover,
-.report-glance-row:focus-within { background: var(--surface-subtle); }
+.report-glance-head:hover,
+.report-glance-head:focus-within { background: var(--surface-subtle); }
 
-.report-glance-row:hover .report-button,
-.report-glance-row:focus-within .report-button { border-color: var(--accent-bright); color: var(--accent-bright); }
+.report-glance-head:hover .report-button,
+.report-glance-head:focus-within .report-button { border-color: var(--accent-bright); color: var(--accent-bright); }
 
 .report-glance-rank {
   color: var(--text-primary);
@@ -248,7 +264,9 @@ No hex or rgb here (the print block uses the named colours black and white).
 
 /* A narrow headline block (a narrow window, or the sidebar open) puts the Details button under the text. */
 @container hero-main (max-width: 36rem) {
-  .report-glance-row {
+  .report-glance-detail { padding-left: 0; }
+
+  .report-glance-head {
     grid-template-columns: 2.5rem minmax(0, 1fr);
     row-gap: var(--ds-s-2);
   }
@@ -294,7 +312,16 @@ No hex or rgb here (the print block uses the named colours black and white).
 
 /* ---------- Read this as a paragraph ---------- */
 
+.report-readmore {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 var(--ds-s-5);
+}
+
 .report-narrative { min-width: 0; }
+.report-narrative[open] { flex: 1 1 100%; }
 
 .report-narrative-summary {
   display: inline-flex;
@@ -399,6 +426,9 @@ No hex or rgb here (the print block uses the named colours black and white).
 }
 .report-context-link:disabled { color: var(--text-secondary); cursor: default; }
 
+/* The page footer carries this line on screen; a printed first page needs its own. */
+.report-home-disclaimer { display: none; }
+
 /* ---------- Small windows and motion ---------- */
 
 @media (max-width: 900px) {
@@ -430,11 +460,15 @@ No hex or rgb here (the print block uses the named colours black and white).
     color: black !important;
   }
 
+  .report-home-disclaimer { display: block; }
+
   .report-start { border-left: 4px solid black !important; }
 
   .report-link-button,
   .report-narrative-summary,
   .report-context { display: none !important; }
+
+  .report-glance-detail[hidden] { display: block !important; }
 
   .report-glance-row {
     break-inside: avoid;

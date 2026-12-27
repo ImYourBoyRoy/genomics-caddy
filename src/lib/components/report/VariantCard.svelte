@@ -10,6 +10,7 @@
   import ConfirmWithList from './ConfirmWithList.svelte';
   import Tooltip from '../common/Tooltip.svelte';
   import '#lib/styles/components/report-detail.css';
+  import { printBuild } from '../../utils/reportPrintBuild.svelte';
   import { cardEvidenceLevel, cardLabelModel } from '../../utils/markerCardCopy';
   import { getEffectCount, getEffectAllele, isCallableGenotype } from '../../utils/genotype';
   import { getClaimFrame, getSeverityInfo } from '../../utils/evidence';
@@ -39,6 +40,9 @@
     relatedMarkerCount?: number;
     showSharedInterpretationNote?: boolean;
     onOpenContext?: () => void;
+    /** Simple mode: whether this finding's row is open. The parent keeps one open at a time. */
+    open?: boolean;
+    onToggle?: () => void;
   }
 
   let {
@@ -50,6 +54,8 @@
     relatedMarkerCount = 1,
     showSharedInterpretationNote = false,
     onOpenContext,
+    open = false,
+    onToggle,
   }: Props = $props();
 
   let effectCount = $derived(getEffectCount(marker));
@@ -98,6 +104,13 @@
     }),
   );
   let headerStatus = $derived(labelModel.status);
+  // Paper has nothing to press, so a printed report shows every finding in full.
+  let showBody = $derived(isActiveFindings && (viewMode !== 'simple' || open || printBuild.requested));
+  let bodyId = $derived(`finding-body-${marker.link_id}`);
+  // Many findings share a plain title. The gene (unless the title names it) and marker ID tell the rows apart.
+  let rowId = $derived(
+    simpleFindingTitle.toLowerCase().includes(marker.gene.toLowerCase()) ? marker.rsid : `${marker.gene} ${marker.rsid}`,
+  );
   let isHighlighted = $derived(
     highlightRsid !== "" && marker.rsid.toLowerCase() === highlightRsid.toLowerCase()
   );
@@ -141,13 +154,21 @@
   class="marker-card {severity.cssClass}"
   class:marker-card-collapsed={!isActiveFindings}
   class:marker-card-highlight={isHighlighted}
+  class:marker-card-open={viewMode === 'simple' && showBody}
   aria-label={cardAccessibleName()}
 >
   <!-- Header row: a plain-language title in Simple mode; technical identity stays below. -->
   <div class="marker-top">
     {#if viewMode === 'simple'}
       <h5 class="gene-label simple-finding-title">
-        <strong>{simpleFindingTitle}</strong>
+        {#if isActiveFindings}
+          <button type="button" class="marker-row-toggle" aria-expanded={showBody} aria-controls={showBody ? bodyId : undefined} onclick={() => onToggle?.()}>
+            <span class="marker-row-icon" aria-hidden="true">{showBody ? '▼' : '▶'}</span>
+            <span><strong>{simpleFindingTitle}</strong><span class="marker-row-id">{rowId}</span></span>
+          </button>
+        {:else}
+          <strong>{simpleFindingTitle}</strong>
+        {/if}
       </h5>
     {:else}
       <h5 class="gene-label">
@@ -225,7 +246,7 @@
     </div>
   {/if}
 
-  {#if isActiveFindings}
+  {#if showBody}
     <!-- Simple mode keeps the primary explanation concise; Clinical/Compare retain the full evidence framing. -->
     {#if viewMode !== 'simple'}
       <div class="severity-explainer">
@@ -254,7 +275,7 @@
       </details>
     {/if}
 
-    <div class="marker-body">
+    <div class="marker-body" id={bodyId}>
       <!-- Direction badge: only when variant IS detected -->
       {#if marker.effect_direction && viewMode !== 'simple'}
         <EffectDirectionBadge direction={reportEffectDirection} />

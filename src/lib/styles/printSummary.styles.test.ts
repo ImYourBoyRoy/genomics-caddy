@@ -13,7 +13,7 @@ const concern = read('../components/report/SummaryConcernCard.svelte');
 const foods = read('../components/report/SummaryFoodLists.svelte');
 const themeCard = read('../components/report/RecommendationThemeCard.svelte');
 const themeList = read('../components/report/RecommendationThemeGroupList.svelte');
-const nav = read('../components/report/ReportChapterNav.svelte');
+const viewsCss = read('./components/report-views.css');
 
 /** The body of the first rule whose selector list contains `selector`, inside the print sheet's @media block. */
 function printRule(css: string, selector: string): string {
@@ -83,16 +83,9 @@ describe('native print: Your summary', () => {
 describe('native print: chapters and the food guide', () => {
   const chapterPrint = chaptersCss.slice(chaptersCss.indexOf('@media print'));
 
-  it('drops the sticky chapter bar and its buttons, and opens every chapter body', () => {
-    expect(nav).toContain('class="report-chapter-nav no-print"');
-    expect(chapterPrint).toMatch(/\.report-chapter-nav,\s*\.report-chapter-expand-all \{\s*display: none !important;/);
+  it('opens every view and every chapter body', () => {
+    expect(viewsCss).toMatch(/\.report-view,\s*\.report-view\[hidden\] \{\s*display: block !important;/);
     expect(chapterPrint).toContain('.report-chapter-body[hidden] {\n    display: flex !important;');
-  });
-
-  it('prints the summary chapter first and gives it its own page', () => {
-    expect(chapterPrint).toContain('.report-chapter[data-report-chapter="summary"]');
-    expect(chapterPrint).toContain('break-after: page;');
-    expect(chapterPrint).toContain('page-break-after: always;');
   });
 
   it('uses named black and white only in the chapter print block, and keeps chapter titles with their body', () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { IDLE_ACTIVITY, type ReferenceActivity } from './referenceActivity';
-import { REFERENCE_PRIVACY_NOTE, detailsShouldOpen, referenceDataCardStatus, type ReferenceDataCardInput } from './referenceDataCard';
+import { referenceDataCardStatus, type ReferenceDataCardInput } from './referenceDataCard';
 import type { CatalogModel } from '../../utils/referenceCatalogModel';
 
 function model(over: { missing?: number; updates?: number; unknown?: boolean; active?: boolean; activity?: string } = {}): CatalogModel {
@@ -45,8 +45,6 @@ describe('referenceDataCardStatus', () => {
 
   it('says the progress in words so no segmented bar has to be decoded', () => {
     expect(status({ catalog: model() }).sub).toBe('All 9 databases are ready on this computer.');
-    expect(REFERENCE_PRIVACY_NOTE).toMatch(/public files/);
-    expect(REFERENCE_PRIVACY_NOTE).not.toMatch(/never leaves/);
   });
 
   it('offers an update action only when nothing is missing', () => {
@@ -100,13 +98,5 @@ describe('referenceDataCardStatus', () => {
       status({ catalog: model({ active: true }), activity: busy({ kind: 'indexing', detail: '' }) }),
     ].flatMap((item) => [item.title, item.sub]);
     for (const text of texts) expect(text).not.toMatch(/ClinVar|GWAS|dbSNP|MB\b|GB\b|v\d+\.\d+|https?:/);
-  });
-});
-
-describe('detailsShouldOpen', () => {
-  it('opens only for a foreground run, not for quiet automatic upkeep, a standing failure or an idle state', () => {
-    expect(detailsShouldOpen({ transferring: true, quietUpkeep: false })).toBe(true);
-    expect(detailsShouldOpen({ transferring: true, quietUpkeep: true })).toBe(false);
-    expect(detailsShouldOpen({ transferring: false, quietUpkeep: false })).toBe(false);
   });
 });

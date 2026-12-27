@@ -18,6 +18,8 @@
   import type { VariantNavTarget } from '../../constants/traitCategories';
   import { getSeverityInfo } from '../../utils/evidence';
   import { tick, untrack } from 'svelte';
+  import { keepInPlace } from '../../utils/keepInPlace';
+  import { keepOneOpen, withSectionCollapsed } from '../../utils/sectionAccordion';
   import { browser } from '$app/env';
   import type { ProfileContext } from '../../utils/profileContext';
   import { EMPTY_PROFILE_CONTEXT } from '../../utils/profileContext';
@@ -295,7 +297,8 @@
       }
       loadedCollapseProfileId = profileId;
       if (changed) {
-        collapsedSections = initial;
+        // Older versions could save several open sections; only one is open at a time now.
+        collapsedSections = keepOneOpen(initial, sections.map((section) => section.name));
       }
     });
   });
@@ -307,38 +310,33 @@
     onJumpHandled?.();
   });
 
-  function expandAll() {
-    for (const sec of filteredSections) {
-      setSectionCollapsed(sec.name, false);
-    }
-  }
-
   function handleJumpToMarkers(linkIds: string[]) {
     if (!generatedReport || linkIds.length === 0) return;
     const targets = linkIds.flatMap((linkId) => generatedReport.sections.flatMap((section) => {
       const marker = section.markers.find((candidate) => candidate.link_id === linkId);
       return marker ? [{ sectionName: section.name, rsid: marker.rsid }] : [];
     }));
-    const uniqueSections = Array.from(new Set(targets.map((target) => target.sectionName)));
-    if (targets.length > 0) openChapter('markers');
-    uniqueSections.forEach((sectionName) => setSectionCollapsed(sectionName, false));
     const first = targets[0];
     if (!first) return;
+    openChapter('markers');
+    setSectionCollapsed(first.sectionName, false);
     highlightRsid = first.rsid;
     void tick().then(() => {
       document.getElementById(`variant-${first.rsid.toLowerCase()}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   }
 
-  function collapseAll() {
-    for (const sec of filteredSections) {
-      setSectionCollapsed(sec.name, true);
+  function setSectionCollapsed(sectionName: string, isCollapsed: boolean) {
+    const previous = collapsedSections;
+    collapsedSections = withSectionCollapsed(previous, sectionName, isCollapsed);
+    for (const [name, value] of Object.entries(collapsedSections)) {
+      if (previous[name] !== value) persistSectionCollapsed(name, value);
     }
   }
 
-  function setSectionCollapsed(sectionName: string, isCollapsed: boolean) {
-    collapsedSections = { ...collapsedSections, [sectionName]: isCollapsed };
-    persistSectionCollapsed(sectionName, isCollapsed);
+  /** A reader's own click. Closing the open section above would pull the page up, so keep the clicked title where it is. */
+  async function toggleSectionInPlace(sectionName: string, isCollapsed: boolean) {
+    await keepInPlace(document.getElementById(sectionAnchorId(sectionName)), () => setSectionCollapsed(sectionName, isCollapsed));
   }
 
   async function printReport() {
@@ -467,7 +465,8 @@
     severityFilter = focus;
     openChapter('markers');
     await tick();
-    for (const sec of filteredSections) setSectionCollapsed(sec.name, false);
+    const firstMatch = filteredSections[0];
+    if (firstMatch) setSectionCollapsed(firstMatch.name, false);
     await tick();
     quickFiltersEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -905,10 +904,6 @@
         <option value="default">Default order</option>
         <option value="severity">Highest priority first</option>
       </select>
-      <div class="filter-actions" role="group" aria-label="Section visibility">
-        <button type="button" class="view-mode-btn" onclick={expandAll}>Expand all</button>
-        <button type="button" class="view-mode-btn" onclick={collapseAll}>Collapse all</button>
-      </div>
     </div>
 
       </div>
@@ -920,7 +915,7 @@
     {#if presentationMode === 'clinical' && filteredSections.length > 0 && !clinicalSectionsExpanded}
       <div class="clinical-empty-hint" role="status">
         <strong>Clinical view is ready.</strong>
-        <span>Expand a health area below, or use “Expand all” under Filters &amp; ordering, to open its structured findings table.</span>
+        <span>Open a health area below to see its structured findings table. One area is open at a time.</span>
       </div>
     {/if}
     {#each filteredSections as section}
@@ -933,7 +928,7 @@
         simpleRelatedMarkerCounts={simpleRelatedMarkerCounts}
         showClinicalExtraColumns={showClinicalExtraColumns}
         collapsed={collapsedSections[section.name]}
-        onCollapsedChange={(isCollapsed) => setSectionCollapsed(section.name, isCollapsed)}
+        onCollapsedChange={(isCollapsed) => void toggleSectionInPlace(section.name, isCollapsed)}
         {onOpenContext}
       />
     {/each}

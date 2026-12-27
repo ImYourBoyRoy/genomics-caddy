@@ -215,7 +215,8 @@ the first card or go as deep as you like: **Overview**, **Health & medicines**,
 - **Health & medicines** holds *Review first*, medicine notes, health topics and
   allergies, and labs. **Food & movement** holds nutrients, foods, supplements and
   training. **All findings** holds every marker by area, the public databases and the
-  sources. Longer parts open and close, and your choice is remembered per profile.
+  sources. There, one health area is open at a time, and in the Simple reading mode one
+  finding inside it. Longer parts open and close, and your choice is remembered per profile.
 - Profiles are shown by name in the sidebar and the header ("Pat", not
   "Pat_AncestryDNA.txt"). The name you imported is still what is stored, and it
   appears in tooltips, exports and the **Open at start** list.

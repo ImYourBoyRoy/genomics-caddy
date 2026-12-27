@@ -159,6 +159,7 @@ export interface AgentUiAccessibilityMetrics {
 
 export interface AgentUiSimpleCardContractMetrics {
   cardCount: number;
+  openCardCount: number;
   titleCount: number;
   signalCount: number;
   whyItMattersCount: number;
@@ -938,6 +939,7 @@ function collectSimpleCardContractMetrics(): AgentUiSimpleCardContractMetrics {
 
   return {
     cardCount: cards.length,
+    openCardCount: cards.filter((card) => card.classList.contains('marker-card-open')).length,
     titleCount: countCardsWith('.simple-finding-title'),
     signalCount: countCardsWith('.simple-copy-signal'),
     whyItMattersCount: countCardsWith('.simple-copy-field:not(.simple-copy-signal)'),

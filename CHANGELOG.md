@@ -11,6 +11,7 @@
 
 - **Navigation is a rail** on the left edge (a bar along the bottom in narrow windows) in place of the tab strip. Databases, Help, Connections and Legal open without a DNA profile.
 - **The report is four short views instead of one long page:** Overview, Health & medicines, Food & movement, and All findings. It opens on the Overview, which is "The short version" with your top results, the nutrients worth attention and the quick food and medicine cards. A result now opens in place under its row, so you keep your spot. One bar switches views and holds **Save personal report** and **Share or export**; it replaces the "Jump to" row.
+- **All findings opens one thing at a time.** Opening a health area closes the one before it. In the Simple reading mode its findings are short rows, and one opens at a time. "Expand all" is gone. A printed report still shows everything.
 - The left bar shows a short database summary; the full list is on the Databases page.
 
 ### Fixed

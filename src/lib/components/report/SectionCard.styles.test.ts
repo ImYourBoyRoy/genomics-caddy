@@ -97,12 +97,19 @@ describe('SectionCard semantic status styling', () => {
     expect(source).toContain('class="section-body-target"');
     expect(source).toContain('aria-hidden={isCollapsed ? \'true\' : undefined}');
     expect(source).toContain('inert={isCollapsed}');
-    expect(source).toContain('<div class="section-body" transition:slide');
+    expect(source).toContain('<div class="section-body" in:slide');
   });
 
   it('renders one compact follow-up at section level in Simple mode', () => {
     expect(source).toContain('getSimpleSectionFollowUp(section.markers)');
     expect(source).toContain('class="section-follow-up"');
     expect(source).toContain('<span class="section-follow-up-label">Useful follow-up</span>');
+  });
+
+  it('opens one finding at a time in Simple mode, and opens the one a jump points at', () => {
+    expect(source).toContain('let openFindingId = $state<string | null>(null);');
+    expect(source).toContain('open={openFindingId === marker.link_id}');
+    expect(source).toContain('if (match) openFindingId = match.link_id;');
+    expect(source).toContain("class:marker-rows={viewMode === 'simple'}");
   });
 });

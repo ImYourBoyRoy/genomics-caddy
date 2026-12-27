@@ -195,18 +195,24 @@ function validateDesktopSnapshot(snapshot, expectedMode) {
     assert(contract && typeof contract === "object", "Simple card contract metrics are missing");
     for (const [key, label] of [
       ["titleCount", "title"],
-      ["signalCount", "signal"],
-      ["reviewActionCount", "review-action"],
       ["evidenceCount", "evidence"],
-      ["detailsCount", "Details"],
-      ["technicalDataCount", "Technical data"],
     ]) {
       assert(contract[key] === contract.cardCount, `Simple cards are missing a ${label} contract surface`);
     }
+    // Findings are rows; only the open one shows its content, and one opens at a time.
+    assert(contract.openCardCount <= 1, "More than one Simple finding is open");
+    for (const [key, label] of [
+      ["signalCount", "signal"],
+      ["reviewActionCount", "review-action"],
+      ["detailsCount", "Details"],
+      ["technicalDataCount", "Technical data"],
+    ]) {
+      assert(contract[key] === contract.openCardCount, `Open Simple cards are missing a ${label} contract surface`);
+    }
     // Why-it-matters is omitted when it would repeat the card signal.
     assert(
-      contract.whyItMattersCount > 0 && contract.whyItMattersCount <= contract.cardCount,
-      "Simple cards are missing a why-it-matters contract surface",
+      contract.whyItMattersCount <= contract.openCardCount,
+      "Closed Simple findings show why-it-matters text",
     );
     // Follow-up is intentionally a section-level surface, not a repeated
     // per-card block. One section can cover many cards, and sections with no

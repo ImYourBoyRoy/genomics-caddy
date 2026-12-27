@@ -4,9 +4,9 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **1105**
-- Total size: **39.6 MB** (41,555,901 bytes)
-- Text lines (non-binary): **479,262**
+- Files: **1109**
+- Total size: **39.6 MB** (41,568,584 bytes)
+- Text lines (non-binary): **479,524**
 - Directories: **87**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 506.5 KB
+- [`(repository root)`](#repository-root) — 21 files, 507.5 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.9 KB
@@ -29,11 +29,11 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`docs/images`](#docs-images) — 7 files, 1.5 MB
 - [`docs/mcp`](#docs-mcp) — 1 files, 5.5 KB
 - [`docs/superpowers/specs`](#docs-superpowers-specs) — 14 files, 1.9 MB
-- [`docs/usage`](#docs-usage) — 1 files, 36.0 KB
+- [`docs/usage`](#docs-usage) — 1 files, 36.1 KB
 - [`reference_files`](#reference_files) — 3 files, 7.4 MB
 - [`research`](#research) — 2 files, 11.2 KB
 - [`research/evidence`](#research-evidence) — 5 files, 2.4 MB
-- [`scripts`](#scripts) — 63 files, 711.0 KB
+- [`scripts`](#scripts) — 63 files, 711.3 KB
 - [`scripts/lib`](#scripts-lib) — 11 files, 53.6 KB
 - [`scripts/remote_build`](#scripts-remote_build) — 17 files, 88.5 KB
 - [`src`](#src) — 1 files, 817 B
@@ -80,7 +80,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/components/layout`](#src-lib-components-layout) — 5 files, 18.3 KB
 - [`src/lib/components/legal`](#src-lib-components-legal) — 2 files, 5.3 KB
 - [`src/lib/components/mcp`](#src-lib-components-mcp) — 3 files, 26.5 KB
-- [`src/lib/components/report`](#src-lib-components-report) — 74 files, 651.8 KB
+- [`src/lib/components/report`](#src-lib-components-report) — 74 files, 655.4 KB
 - [`src/lib/components/research`](#src-lib-components-research) — 21 files, 187.2 KB
 - [`src/lib/components/samples`](#src-lib-components-samples) — 3 files, 14.8 KB
 - [`src/lib/components/search`](#src-lib-components-search) — 3 files, 26.8 KB
@@ -91,10 +91,10 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/marker-packs`](#src-lib-marker-packs) — 58 files, 5.8 MB
 - [`src/lib/research`](#src-lib-research) — 4 files, 13.8 KB
 - [`src/lib/stores`](#src-lib-stores) — 1 files, 6.4 KB
-- [`src/lib/styles`](#src-lib-styles) — 28 files, 321.8 KB
-- [`src/lib/styles/components`](#src-lib-styles-components) — 71 files, 394.2 KB
+- [`src/lib/styles`](#src-lib-styles) — 28 files, 321.7 KB
+- [`src/lib/styles/components`](#src-lib-styles-components) — 72 files, 396.4 KB
 - [`src/lib/types`](#src-lib-types) — 4 files, 58.6 KB
-- [`src/lib/utils`](#src-lib-utils) — 244 files, 2.3 MB
+- [`src/lib/utils`](#src-lib-utils) — 247 files, 2.3 MB
 - [`src/routes`](#src-routes) — 2 files, 60.0 KB
 - [`src/routes/__helix-preview`](#src-routes-__helix-preview) — 1 files, 6.4 KB
 - [`src/routes/__loading-lab`](#src-routes-__loading-lab) — 2 files, 3.1 KB
@@ -110,9 +110,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 112.1 KB | 1,168 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 133.7 KB | 1,643 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 94.7 KB | 246 | Tracked file `CHANGELOG.md`. |
+| `AGENTS.md` | 112.5 KB | 1,170 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `ARCHITECTURE.md` | 134.1 KB | 1,647 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `CHANGELOG.md` | 94.9 KB | 247 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -242,7 +242,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `README.md` | 36.0 KB | 565 | How to import DNA, read reports, and share exports. |
+| `README.md` | 36.1 KB | 566 | How to import DNA, read reports, and share exports. |
 
 ## `reference_files`
 
@@ -286,7 +286,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `audit_pack_sources.mjs` | 17.5 KB | 368 | Live-check PubMed identifiers used by curated marker packs. |
 | `audit_reproducibility.mjs` | 3.5 KB | 102 | Enforce the repository's lock-free dependency contract. |
 | `audit_resource_quality.mjs` | 39.2 KB | 750 | Audit curated marker and support resources for evidence, claim-boundary, callability, actionability, and source-registry coverage. |
-| `audit_tauri_report.mjs` | 43.8 KB | 943 | Exercise the running Tauri desktop report through its local UI bridge. |
+| `audit_tauri_report.mjs` | 44.1 KB | 949 | Exercise the running Tauri desktop report through its local UI bridge. |
 | `audit_tauri_update_flow.mjs` | 10.1 KB | 305 | Exercise the desktop Tauri update path against a disposable fixture. |
 | `audit_updater_config.mjs` | 5.6 KB | 121 | Static audit of signed updater pubkey, endpoints, and release wiring. |
 | `backfill_allele_sets.py` | 23.3 KB | 508 | Backfill forward-strand allele sets for curated SNP markers from NCBI dbSNP. |
@@ -614,7 +614,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `report_marker_fixtures.rs` | 12.3 KB | 288 | Rust backend `report_marker_fixtures`. |
 | `report_timing.rs` | 3.5 KB | 105 | Per-phase duration lines for report generation, written to the app log. |
 | `service_ops.rs` | 15.2 KB | 428 | Ollama / vector-DB service operations for Advanced → Connections. |
-| `shipped_pack_hashes.json` | 15.6 KB | 332 | JSON `shipped_pack_hashes.json`. |
+| `shipped_pack_hashes.json` | 17.5 KB | 359 | JSON `shipped_pack_hashes.json`. |
 | `source_capability.rs` | 14.2 KB | 300 | Rust backend `source_capability`. |
 | `stream_control.rs` | 2.0 KB | 69 | Cooperative cancellation and namespaced events for Ollama streaming. |
 | `vcf.rs` | 36.4 KB | 734 | Parse clinical exome / whole-genome VCF files (plain or gzip/bgzip) into the two shapes the app stores: `SequenceVariant` rows (every carried SNV and indel, used for the…. |
@@ -1035,15 +1035,15 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `ReportSummary.styles.test.ts` | 24.5 KB | 491 | CSS/layout tests for `ReportSummary`. |
 | `ReportSummary.svelte` | 8.5 KB | 197 | "Your summary" in full: a plain story of what stands out, the ranked concerns as numbered cards (with one calm "review with your doctor" line), a short "Before you take a…. |
 | `ReportSummaryWiring.test.ts` | 7.0 KB | 133 | Tests for `ReportSummaryWiring`. |
-| `ReportView.controls.test.ts` | 9.0 KB | 149 | Tests for `ReportView.controls`. |
+| `ReportView.controls.test.ts` | 9.5 KB | 156 | Tests for `ReportView.controls`. |
 | `ReportView.styles.test.ts` | 7.6 KB | 134 | CSS/layout tests for `ReportView`. |
-| `ReportView.svelte` | 42.4 KB | 1,187 | Svelte UI component `ReportView`. |
+| `ReportView.svelte` | 42.5 KB | 1,182 | Svelte UI component `ReportView`. |
 | `ReportViewPane.svelte` | 1.1 KB | 30 | One view of the Report tab (Overview, Health & medicines, Food & movement, All findings; utils/reportViews.ts). |
 | `ReportViews.styles.test.ts` | 3.0 KB | 54 | CSS/layout tests for `ReportViews`. |
 | `ReviewFirstList.styles.test.ts` | 4.2 KB | 89 | CSS/layout tests for `ReviewFirstList`. |
 | `ReviewFirstList.svelte` | 12.5 KB | 303 | Report "Review first" list. |
-| `SectionCard.styles.test.ts` | 6.6 KB | 108 | CSS/layout tests for `SectionCard`. |
-| `SectionCard.svelte` | 16.5 KB | 533 | Card representing a thematic section of the genetic report. |
+| `SectionCard.styles.test.ts` | 7.0 KB | 115 | CSS/layout tests for `SectionCard`. |
+| `SectionCard.svelte` | 17.6 KB | 556 | Card representing a thematic section of the genetic report. |
 | `SourcesList.styles.test.ts` | 999 B | 22 | CSS/layout tests for `SourcesList`. |
 | `SourcesList.svelte` | 3.8 KB | 141 | Formatted list of academic/clinical sources for genomic markers. |
 | `SummaryConcernCard.svelte` | 6.1 KB | 148 | One ranked concern of "Your summary" as a calm numbered card: rank, plain headline, one line of why, a clearly separated "What to do" line, who it applies to, an evidence pill…. |
@@ -1051,8 +1051,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `summaryLabels.ts` | 4.0 KB | 96 | Plain-language labels shared by the "Your summary" components and the food theme card, so the confidence, kind and benefit wording is written once. |
 | `SummaryMedicineNotes.styles.test.ts` | 3.9 KB | 73 | CSS/layout tests for `SummaryMedicineNotes`. |
 | `SummaryMedicineNotes.svelte` | 3.3 KB | 69 | The short "Before you take a medicine" block of "Your summary". |
-| `VariantCard.styles.test.ts` | 13.9 KB | 236 | Reference enrichment chips. |
-| `VariantCard.svelte` | 24.6 KB | 519 | Svelte UI component `VariantCard`. |
+| `VariantCard.styles.test.ts` | 14.2 KB | 242 | Reference enrichment chips. |
+| `VariantCard.svelte` | 25.8 KB | 540 | Svelte UI component `VariantCard`. |
 | `VectorPromotedSection.styles.test.ts` | 1.6 KB | 39 | CSS/layout tests for `VectorPromotedSection`. |
 | `VectorPromotedSection.svelte` | 8.9 KB | 265 | Svelte UI component `VectorPromotedSection`. |
 | `WarningBlocks.svelte` | 3.1 KB | 86 | Aggregated safety warnings, diagnostic limitations, and clinical validation flags. |
@@ -1262,7 +1262,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `skipLink.styles.test.ts` | 3.0 KB | 59 | CSS/layout tests for `skipLink`. |
 | `stickyStack.styles.test.ts` | 8.7 KB | 159 | Guard for the lighter sticky stack (round 9, user 2026-12-21: at 900x1000 the profile header, the tab bar and the "Jump to" bar took about 200px). |
 | `summaryTheme.styles.test.ts` | 11.7 KB | 217 | Light-theme guard for "Your summary", the food guide and the report chapters: every color comes from a theme token, every token those sheets use is defined for the light theme,…. |
-| `theme.css` | 122.7 KB | 4,783 | Centralized CSS stylesheet for Genomics Caddy glassmorphic theme. |
+| `theme.css` | 122.6 KB | 4,772 | Centralized CSS stylesheet for Genomics Caddy glassmorphic theme. |
 | `themeControls.styles.test.ts` | 8.4 KB | 193 | CSS/layout tests for `themeControls`. |
 | `undefinedVariables.styles.test.ts` | 1.3 KB | 34 | CSS/layout tests for `undefinedVariables`. |
 
@@ -1301,6 +1301,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `loading-telemetry.css` | 6.1 KB | 330 | Loading telemetry: segmented progress bar + elapsed/step/remaining strip. |
 | `local-reference-browser.css` | 6.5 KB | 328 | Local reference catalog browser (ClinVar / PharmGKB / ClinGen / GWAS / MANE). |
 | `marker-packs-panel.css` | 3.5 KB | 181 | Marker packs section of the Settings dialog: bundle status, packs needing attention, update check, backups. |
+| `marker-rows.css` | 2.2 KB | 95 | marker-rows.css: the findings inside one open health area, Simple mode. |
 | `nav-rail.css` | 3.0 KB | 140 | The app's navigation: a rail on the far left, or a bar along the bottom at 900px and below (the same width at which the data sidebar becomes a drawer). |
 | `page-header.css` | 2.4 KB | 85 | The shared page header for the quieter tabs (Plan, Profile: Context and Diary, More: Help). |
 | `pipeline-steps.css` | 6.5 KB | 329 | Pipeline step list used by startup, reference sync, and DNA import. |
@@ -1359,7 +1360,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `actionabilityEngine.ts` | 85.6 KB | 2,176 | Derive dashboard diet / supplement / lab / activity / medication-safety guidance and top findings from a report. |
 | `activityContext.ts` | 3.5 KB | 80 | Frontend logic `activityContext`. |
 | `agentApis.ts` | 13.3 KB | 361 | Frontend logic `agentApis`. |
-| `agentUiBridge.ts` | 54.8 KB | 1,326 | Dev/agent UI control surface for MCP and automated QA. |
+| `agentUiBridge.ts` | 54.9 KB | 1,328 | Dev/agent UI control surface for MCP and automated QA. |
 | `agentUiBridge.visibility.test.ts` | 16.8 KB | 264 | Tests for `agentUiBridge.visibility`. |
 | `agentUiQa.test.ts` | 17.4 KB | 404 | Tests for `agentUiQa`. |
 | `agentUiQa.ts` | 15.4 KB | 404 | Pure helpers for the QA bridge's scroll, focus and key routes (no DOM access, unit-tested in agentUiQa.test.ts). |
@@ -1444,6 +1445,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `image.ts` | 2.3 KB | 74 | Loads an image file, resizes it using HTML5 Canvas to a maximum dimension of 1024px, and converts it to a standard base64 JPEG format to prevent model context clutter. |
 | `importProgress.test.ts` | 1.8 KB | 37 | Tests for `importProgress`. |
 | `importProgress.ts` | 4.4 KB | 138 | Import progress vocabulary shared by the desktop import orchestrator and its full-screen pending view. |
+| `keepInPlace.ts` | 1007 B | 19 | Keep a clicked row where it is on screen while something above it closes. |
 | `keyboardActivation.ts` | 884 B | 24 | Make a click-only element (such as a selectable table row) work from the keyboard. |
 | `layperson.test.ts` | 39.4 KB | 833 | Tests for `layperson`. |
 | `layperson.ts` | 46.3 KB | 949 | Provide clear, plain-English translations for genetic marker impacts and meanings. |
@@ -1567,6 +1569,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `resourceSyncTelemetry.test.ts` | 6.8 KB | 167 | Unit tests for the reference-sync reducer and its ledger/readout builders. |
 | `resourceSyncTelemetry.ts` | 7.9 KB | 262 | Pure reducer that folds the backend's reference-resource events (`offline:sync_phase`, `offline:download_progress`, `offline:import_progress`) into one structured view-model for…. |
 | `searchOrchestrator.ts` | 8.2 KB | 233 | Search Orchestration Engine for the AI Assistant. |
+| `sectionAccordion.test.ts` | 1.3 KB | 31 | Tests for `sectionAccordion`. |
+| `sectionAccordion.ts` | 1.1 KB | 26 | Keep at most one health area open in "All findings", so the list never becomes one long wall. |
 | `severityGlyphs.ts` | 1.5 KB | 59 | Shared severity / association glyphs for Map, Report, and Browser. |
 | `sharedInterpretations.test.ts` | 1.0 KB | 30 | Tests for `sharedInterpretations`. |
 | `sharedInterpretations.ts` | 1.2 KB | 37 | Group exact marker interpretations that describe the same family-level context. |

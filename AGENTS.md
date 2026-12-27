@@ -650,7 +650,9 @@ SQLite sidecars, and curated marker-pack source data.
   (print CSS and `printReport` reveal it); any jump to a marker, section or anchor must show its view and open its chapter first
   (`openChapter` in `ReportView.svelte`, `viewForTarget` for first-screen links); a new report block needs a chapter. The view bar is the one way to
   move between views: do not add a second jump list, a repeated chapter intro, or a block that restates another view's list. Keep chapter styling in the static sheet
-  `styles/components/report-chapters.css`. The Food, Supplement and Training cards in the dashboard render
+  `styles/components/report-chapters.css`. All findings is a one-at-a-time list (user, 2026-12-26: "we should only ever have one of the windows expanded"): one health area
+  open (`utils/sectionAccordion.ts`), and in Simple one finding open inside it (`marker-rows.css`); no "Expand all". Print shows every finding (`printBuild`), and a click must
+  not move the clicked row (`utils/keepInPlace.ts`). The Food, Supplement and Training cards in the dashboard render
   `plan.diet.themes`, `plan.supplementThemes` and `plan.activity.themes` through `RecommendationThemeGroupList`; the
   Plan tab does the same from its own plan. The Tauri UI audit bridge (`agentUiBridge.ts`) measures `.theme-card`.
 - Grouped recommendations (`RecommendationTheme`, contract in `src/lib/utils/recommendationThemes.types.ts`) render through

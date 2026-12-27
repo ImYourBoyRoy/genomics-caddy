@@ -13,7 +13,9 @@
     normalizeSharedInterpretation,
   } from '../../utils/sharedInterpretations';
   import { sectionCountSentence } from '../../utils/markerCardCopy';
+  import { keepInPlace } from '../../utils/keepInPlace';
   import '#lib/styles/components/report-detail.css';
+  import '#lib/styles/components/marker-rows.css';
 
   /*
   Module Docstring:
@@ -74,6 +76,25 @@
 
   let sectionAnchorId = $derived(`report-section-${section.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`);
   let sectionBodyId = $derived(`section-body-${section.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`);
+
+  // Simple mode shows each finding as one row and opens one at a time, so an open area stays a list and not a wall.
+  let openFindingId = $state<string | null>(null);
+  let listEl = $state<HTMLElement | null>(null);
+
+  // A jump from the Overview or the Plan opens the finding it points at.
+  $effect(() => {
+    const target = highlightRsid.toLowerCase();
+    if (!target) return;
+    const match = section.markers.find((marker) => marker.rsid.toLowerCase() === target);
+    if (match) openFindingId = match.link_id;
+  });
+
+  function toggleFinding(linkId: string, index: number) {
+    const row = listEl?.children[index];
+    void keepInPlace(row instanceof HTMLElement ? row : null, () => {
+      openFindingId = openFindingId === linkId ? null : linkId;
+    });
+  }
 
   function toggleCollapse() {
     const nextCollapsed = !isCollapsed;
@@ -194,7 +215,7 @@
     inert={isCollapsed}
   >
     {#if !isCollapsed}
-      <div class="section-body" transition:slide={{ duration: reduceMotion ? 0 : 200 }}>
+      <div class="section-body" in:slide={{ duration: reduceMotion ? 0 : 200 }}>
         <!-- Direction-aware breakdown pills (Simple mode says it as one sentence in the header). -->
         {#if viewMode !== 'simple'}
           <div class="section-summary-pills" role="group" aria-label="Section finding summary">
@@ -230,8 +251,8 @@
             {onNavigateToVariant}
           />
         {:else}
-          <div class="markers-grid">
-            {#each section.markers as marker}
+          <div class="markers-grid" class:marker-rows={viewMode === 'simple'} bind:this={listEl}>
+            {#each section.markers as marker, index}
               <VariantCard
                 {marker}
                 {viewMode}
@@ -240,6 +261,8 @@
                 {onNavigateToVariant}
                 relatedMarkerCount={simpleRelatedMarkerCounts[marker.link_id]}
                 {onOpenContext}
+                open={openFindingId === marker.link_id}
+                onToggle={() => toggleFinding(marker.link_id, index)}
                 showSharedInterpretationNote={viewMode === 'compare' && sharedInterpretationKeys.has(normalizeSharedInterpretation(marker.interpretation))}
               />
             {/each}

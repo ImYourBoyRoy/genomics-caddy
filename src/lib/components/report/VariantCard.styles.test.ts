@@ -233,4 +233,10 @@ describe('VariantCard enrichment surface', () => {
     expect(highlightStyles).toContain('var(--status-info-border)');
     expect(highlightStyles).not.toMatch(/(?:#[0-9a-f]{3,8}\b|rgba?\(|hsla?\()/i);
   });
+
+  it('shows a Simple finding as one row that opens on request, and prints every finding in full', () => {
+    expect(source).toContain('class="marker-row-toggle" aria-expanded={showBody}');
+    expect(source).toContain("(viewMode !== 'simple' || open || printBuild.requested)");
+    expect(source).toContain('{#if showBody}');
+  });
 });

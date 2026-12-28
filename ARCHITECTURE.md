@@ -4,9 +4,9 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **1109**
-- Total size: **39.6 MB** (41,568,584 bytes)
-- Text lines (non-binary): **479,524**
+- Files: **1114**
+- Total size: **39.8 MB** (41,698,238 bytes)
+- Text lines (non-binary): **479,472**
 - Directories: **87**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 507.5 KB
+- [`(repository root)`](#repository-root) — 21 files, 475.8 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.9 KB
@@ -22,18 +22,18 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`.github/workflows`](#.github-workflows) — 3 files, 13.2 KB
 - [`.vscode`](#.vscode) — 2 files, 168 B
 - [`docker`](#docker) — 4 files, 5.9 KB
-- [`docs`](#docs) — 1 files, 1.4 KB
+- [`docs`](#docs) — 3 files, 17.9 KB
 - [`docs/ai-chat`](#docs-ai-chat) — 1 files, 6.5 KB
 - [`docs/build`](#docs-build) — 1 files, 6.6 KB
 - [`docs/development`](#docs-development) — 1 files, 13.0 KB
-- [`docs/images`](#docs-images) — 7 files, 1.5 MB
+- [`docs/images`](#docs-images) — 10 files, 1.6 MB
 - [`docs/mcp`](#docs-mcp) — 1 files, 5.5 KB
 - [`docs/superpowers/specs`](#docs-superpowers-specs) — 14 files, 1.9 MB
-- [`docs/usage`](#docs-usage) — 1 files, 36.1 KB
+- [`docs/usage`](#docs-usage) — 1 files, 36.9 KB
 - [`reference_files`](#reference_files) — 3 files, 7.4 MB
 - [`research`](#research) — 2 files, 11.2 KB
 - [`research/evidence`](#research-evidence) — 5 files, 2.4 MB
-- [`scripts`](#scripts) — 63 files, 711.3 KB
+- [`scripts`](#scripts) — 63 files, 710.5 KB
 - [`scripts/lib`](#scripts-lib) — 11 files, 53.6 KB
 - [`scripts/remote_build`](#scripts-remote_build) — 17 files, 88.5 KB
 - [`src`](#src) — 1 files, 817 B
@@ -53,7 +53,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src-tauri/icons/ios`](#src-tauri-icons-ios) — 18 files, 1.4 MB
 - [`src-tauri/linux`](#src-tauri-linux) — 2 files, 949 B
 - [`src-tauri/src`](#src-tauri-src) — 36 files, 1.2 MB
-- [`src-tauri/src/offline`](#src-tauri-src-offline) — 25 files, 610.8 KB
+- [`src-tauri/src/offline`](#src-tauri-src-offline) — 25 files, 617.2 KB
 - [`src-tauri/src/report`](#src-tauri-src-report) — 2 files, 86.6 KB
 - [`src-tauri/src/research`](#src-tauri-src-research) — 25 files, 410.9 KB
 - [`src-tauri/src/research/evidence`](#src-tauri-src-research-evidence) — 22 files, 234.5 KB
@@ -110,9 +110,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 112.5 KB | 1,170 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 134.1 KB | 1,647 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 94.9 KB | 247 | Tracked file `CHANGELOG.md`. |
+| `AGENTS.md` | 113.2 KB | 1,178 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `ARCHITECTURE.md` | 134.5 KB | 1,652 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `CHANGELOG.md` | 95.4 KB | 250 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -121,7 +121,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `paths.md` | 9.7 KB | 168 | Internal research-agent pathway map. |
 | `plan.md` | 1.2 KB | 19 | Legacy enhancement checklist kept in the tree. |
 | `pnpm-workspace.yaml` | 832 B | 23 | pnpm workspace definition. |
-| `README.md` | 38.3 KB | 582 | GitHub-facing product page: badges, per-OS install, first launch, screenshot tour. |
+| `README.md` | 5.1 KB | 105 | GitHub-facing product page, kept short: screenshots, install, getting started, privacy. |
 | `TASKS.md` | 86.7 KB | 1,058 | Tracked file `TASKS.md`. |
 | `tsconfig.json` | 754 B | 21 | TypeScript compiler options for the Svelte app. |
 | `vite.config.js` | 3.3 KB | 105 | Vite bundler config for the Tauri webview. |
@@ -181,7 +181,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `README.md` | 1.4 KB | 24 | Index of operator docs for humans and agents. |
+| `choosing-a-test.md` | 2.4 KB | 33 | DNA test types, approximate prices, and what each can find. |
+| `features.md` | 14.0 KB | 219 | What the app does, how findings are stated, and their limits. |
+| `README.md` | 1.6 KB | 26 | Index of operator docs for humans and agents. |
 
 ## `docs/ai-chat`
 
@@ -205,13 +207,16 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `github-social-preview.png` | 96.2 KB | — | 1280×640 GitHub social-preview master (upload in repo Settings). |
-| `readme-chromosome-map-dark.png` | 236.5 KB | — | Tracked file `readme-chromosome-map-dark.png`. |
-| `readme-chromosome-map-light.png` | 219.3 KB | — | Tracked file `readme-chromosome-map-light.png`. |
-| `readme-chromosome-map.webp` | 133.0 KB | — | README animated Dark/Light chromosome map shot with the data sidebar visible. |
-| `readme-report-simple-dark.png` | 279.5 KB | — | Tracked file `readme-report-simple-dark.png`. |
-| `readme-report-simple-light.png` | 288.9 KB | — | Tracked file `readme-report-simple-light.png`. |
-| `readme-report-simple.webp` | 241.5 KB | — | README animated Dark/Light Simple-mode shot with the data sidebar visible. |
+| `github-social-preview.png` | 95.3 KB | — | 1280×640 GitHub social-preview master (upload in repo Settings). |
+| `readme-databases-dark.png` | 145.8 KB | — | Tracked file `readme-databases-dark.png`. |
+| `readme-databases-light.png` | 145.9 KB | — | Tracked file `readme-databases-light.png`. |
+| `readme-databases.webp` | 133.2 KB | — | README animated Dark/Light shot of the Databases page. |
+| `readme-health-dark.png` | 208.1 KB | — | Tracked file `readme-health-dark.png`. |
+| `readme-health-light.png` | 211.1 KB | — | Tracked file `readme-health-light.png`. |
+| `readme-health.webp` | 183.0 KB | — | README animated Dark/Light shot of the Health & medicines view. |
+| `readme-report-simple-dark.png` | 171.8 KB | — | Tracked file `readme-report-simple-dark.png`. |
+| `readme-report-simple-light.png` | 173.1 KB | — | Tracked file `readme-report-simple-light.png`. |
+| `readme-report-simple.webp` | 162.9 KB | — | README animated Dark/Light shot of the Report overview. |
 
 ## `docs/mcp`
 
@@ -242,7 +247,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `README.md` | 36.1 KB | 566 | How to import DNA, read reports, and share exports. |
+| `README.md` | 36.9 KB | 592 | How to import DNA, read reports, and share exports. |
 
 ## `reference_files`
 
@@ -298,10 +303,10 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `build_pack_bundle.mjs` | 6.3 KB | 121 | Operator script `build_pack_bundle.mjs`. |
 | `build_pack_bundle.test.ts` | 3.1 KB | 63 | Tests for `build_pack_bundle`. |
 | `build_shipped_pack_hashes.mjs` | 2.8 KB | 70 | Record the hash of every marker-pack file shipped at each release tag, so the app can tell an untouched old pack (safe to replace on update) from one a user edited (kept and…. |
-| `capture_readme_screenshots.mjs` | 7.6 KB | 223 | Capture README gallery frames (dark + light) and a looping WebP. |
+| `capture_readme_screenshots.mjs` | 6.6 KB | 192 | Capture README gallery frames (dark + light) and a looping WebP. |
 | `clean_deep.mjs` | 4.8 KB | 125 | Remove project-local, rebuildable frontend and Tauri artifacts. |
 | `content_quality_metrics.mjs` | 31.9 KB | 766 | Privacy-safe content-quality metrics for curated genomic resources. |
-| `generate_architecture.py` | 21.1 KB | 482 | Regenerate ARCHITECTURE.md from the non-gitignored tree. |
+| `generate_architecture.py` | 21.3 KB | 485 | Regenerate ARCHITECTURE.md from the non-gitignored tree. |
 | `generate_synthetic_demo_fixture.mjs` | 4.5 KB | 123 | Build a parser-valid AncestryDNA-format fixture from curated pack rsIDs so docs screenshots can use a genome that is not a real person. |
 | `Inspect-GenomicsRefs.ps1` | 20.2 KB | 664 | requires -Version 7.0. |
 | `install_linux_desktop.sh` | 4.8 KB | 173 | Install FreeDesktop .desktop entry + hicolor icons so Genomics Caddy shows the DNA logo in the GNOME/Ubuntu dock (Wayland) instead of a generic gear. |
@@ -627,7 +632,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `commands.rs` | 13.5 KB | 374 | Rust offline catalog/update `commands`. |
 | `compress.rs` | 5.0 KB | 138 | Rust offline catalog/update `compress`. |
 | `discovery_export.rs` | 24.1 KB | 712 | Export marker-pack coverage vs genome-wide catalog hits for pack authoring. |
-| `download.rs` | 104.0 KB | 2,752 | Rust offline catalog/update `download`. |
+| `download.rs` | 107.7 KB | 2,843 | Rust offline catalog/update `download`. |
 | `import_clingen.rs` | 7.9 KB | 215 | Import ClinGen gene–disease validity CSV into the clingen catalog DB. |
 | `import_clinvar.rs` | 28.0 KB | 667 | Rust offline catalog/update `import_clinvar`. |
 | `import_clinvar_submission.rs` | 16.7 KB | 417 | Rust offline catalog/update `import_clinvar_submission`. |
@@ -642,11 +647,11 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `registry.rs` | 35.0 KB | 932 | Rust offline catalog/update `registry`. |
 | `report_indexes.rs` | 13.5 KB | 298 | The two extra ClinVar indexes that keep a report's reads index-backed, and the one-time step that adds them to a ClinVar file that was built before they existed. |
 | `scheduler.rs` | 21.4 KB | 587 | Rust offline catalog/update `scheduler`. |
-| `schema.rs` | 7.7 KB | 225 | Offline/reference SQLite schema migrations that are safe when catalog DBs are absent. |
+| `schema.rs` | 10.0 KB | 281 | Offline/reference SQLite schema migrations that are safe when catalog DBs are absent. |
 | `storage.rs` | 43.4 KB | 1,182 | Rust offline catalog/update `storage`. |
 | `sync.rs` | 138.9 KB | 3,789 | Rust offline catalog/update `sync`. |
 | `tier2.rs` | 4.1 KB | 123 | Rust offline catalog/update `tier2`. |
-| `transfer.rs` | 26.4 KB | 711 | Rust offline catalog/update `transfer`. |
+| `transfer.rs` | 26.8 KB | 721 | Rust offline catalog/update `transfer`. |
 | `transfer_control.rs` | 650 B | 15 | Rust offline catalog/update `transfer_control`. |
 
 ## `src-tauri/src/report`

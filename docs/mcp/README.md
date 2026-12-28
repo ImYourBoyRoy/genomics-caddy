@@ -140,7 +140,7 @@ claude mcp add genomics-caddy /path/to/DNA-Tools -- --mcp
 | `export_evidence_packet` | see live schema | Facts + sources + prohibited claims |
 | `list_candidate_markers` | see live schema | Enrichment candidates |
 
-The in-app MCP panel lists live schemas from the running backend. Prefer that
+**More → MCP Integration** in the app lists live schemas from the running backend. Prefer that
 list if this table and the binary disagree.
 
 `get_variants_by_rsid` and report tools return genotype values. Do not log

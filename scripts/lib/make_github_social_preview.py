@@ -52,7 +52,7 @@ def main() -> None:
 
     title = "Genomics Caddy"
     subtitle = "Local-first desktop DNA explorer"
-    meta = "AncestryDNA  ·  23andMe  ·  MCP  ·  on-device"
+    meta = "Consumer arrays  ·  VCF  ·  MCP  ·  on-device"
 
     draw.text((text_x, 188), title, font=title_font, fill=TITLE)
     draw.text((text_x, 292), subtitle, font=sub_font, fill=SUB)

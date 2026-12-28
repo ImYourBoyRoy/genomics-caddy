@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.17 — 2026-12-28
+
 ### Added
 
 - **Guided setup.** With no profile yet, the main window walks through three steps, one open at a time: coordinate map, research databases, DNA file. Database progress shows inside its step, and you can add your DNA while downloads run or skip them for now.
@@ -17,6 +19,9 @@
 ### Fixed
 
 - A saved Light or Auto theme now applies as soon as the app starts. Before, the app started dark until Settings was opened.
+- On a first install, a download that finished while ClinVar was being indexed was reported as failed. If that indexing was stopped, the same failures continued until the app was restarted.
+- A download now keeps trying for about three minutes (8 tries instead of 5) before it gives up, and says "Could not connect to the download server" when it never connected.
+- The update check tries again when a publisher refuses the connection or has a server error.
 
 ## 0.2.16 — 2026-12-25
 

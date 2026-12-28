@@ -7,9 +7,9 @@ use super::asset_state::{
     local_file_facts as stat_file_facts,
 };
 use super::download::{
-    DownloadOptions, RemoteHead, RemoteProbeMethod, TransferEvent, download_cancelled,
-    download_to_path_with, head_remote, probe_remote, remote_changed, reset_download_cancel,
-    sha256_file, verify_local_hash_sidecar,
+    DEFAULT_MAX_ATTEMPTS, DownloadOptions, RemoteHead, RemoteProbeMethod, TransferEvent,
+    download_cancelled, download_to_path_with, head_remote, probe_remote, remote_changed,
+    reset_download_cancel, sha256_file, verify_local_hash_sidecar,
 };
 use super::import_clingen::import_clingen_gene_validity;
 use super::import_clinvar::import_clinvar_variant_summary;
@@ -1529,7 +1529,7 @@ async fn run_download(ctx: DownloadCtx) -> Result<DownloadDone, JobFailure> {
     let learned_total = Arc::new(AtomicU64::new(0));
     let options = DownloadOptions {
         max_bytes: def.max_bytes,
-        max_attempts: 5,
+        max_attempts: DEFAULT_MAX_ATTEMPTS,
     };
 
     let on_event = {

@@ -9,13 +9,15 @@ use std::io;
 use std::path::{Component, Path, Prefix};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-/// Default number of tries for one file (the first try plus four automatic retries).
-pub const DEFAULT_MAX_ATTEMPTS: u32 = 5;
-/// Longest wait between two tries, whatever the backoff or `Retry-After` says.
-pub const MAX_RETRY_WAIT: Duration = Duration::from_secs(300);
+/// Default number of tries for one file (the first try plus seven automatic retries).
+/// With [`BACKOFF_UNIT`] and [`MAX_BACKOFF_WAIT`] the waits add up to about three minutes, so a
+/// publisher that refuses connections for a short while does not fail the download.
+pub const DEFAULT_MAX_ATTEMPTS: u32 = 8;
+/// Longest wait the app's own backoff picks.
+pub const MAX_BACKOFF_WAIT: Duration = Duration::from_secs(60);
 /// Longest `Retry-After` the engine honors (seconds or HTTP date).
 pub const RETRY_AFTER_CAP: Duration = Duration::from_secs(300);
-/// Backoff for the first retry; each following retry doubles it (2, 4, 8, 16, 32 s).
+/// Backoff for the first retry; each following retry doubles it (2, 4, 8, 16, 32, 60, 60 s).
 pub const BACKOFF_UNIT: Duration = Duration::from_secs(2);
 /// A server that gives no validator cannot resume. For a file over this size the engine allows at
 /// most one automatic restart from zero, because every restart repeats the whole transfer.
@@ -238,13 +240,13 @@ pub fn disk_full_message(path: &Path) -> String {
 #[must_use]
 pub fn backoff_delay(failed_attempt: u32, unit: Duration, jitter: f64) -> Duration {
     let exponent = failed_attempt.saturating_sub(1).min(16);
-    let base = unit.saturating_mul(1u32 << exponent).min(MAX_RETRY_WAIT);
+    let base = unit.saturating_mul(1u32 << exponent).min(MAX_BACKOFF_WAIT);
     let jitter = if jitter.is_finite() {
         jitter.clamp(0.0, 1.0)
     } else {
         0.5
     };
-    base.mul_f64(0.75 + 0.5 * jitter).min(MAX_RETRY_WAIT)
+    base.mul_f64(0.75 + 0.5 * jitter).min(MAX_BACKOFF_WAIT)
 }
 
 /// The wait before the next try: the server's `Retry-After` (capped) when it gave one, else the
@@ -573,7 +575,7 @@ mod tests {
 
     #[test]
     fn backoff_is_capped_and_survives_extreme_input() {
-        assert_eq!(backoff_delay(40, BACKOFF_UNIT, 1.0), MAX_RETRY_WAIT);
+        assert_eq!(backoff_delay(40, BACKOFF_UNIT, 1.0), MAX_BACKOFF_WAIT);
         assert_eq!(backoff_delay(0, BACKOFF_UNIT, 0.5), secs(2));
         assert_eq!(backoff_delay(1, BACKOFF_UNIT, f64::NAN), secs(2));
         assert_eq!(
@@ -698,7 +700,15 @@ mod tests {
         assert_eq!(tuning.idle_timeout, secs(60));
         assert_eq!(tuning.checksum_timeout, secs(20));
         assert_eq!(tuning.progress_interval, Duration::from_millis(250));
-        assert_eq!(DEFAULT_MAX_ATTEMPTS, 5);
+        assert_eq!(DEFAULT_MAX_ATTEMPTS, 8);
+    }
+
+    #[test]
+    fn default_retries_are_spread_over_a_few_minutes() {
+        let total: Duration = (1..DEFAULT_MAX_ATTEMPTS)
+            .map(|failed| backoff_delay(failed, BACKOFF_UNIT, 0.5))
+            .sum();
+        assert_eq!(total, secs(182));
     }
 
     #[test]

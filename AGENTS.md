@@ -433,12 +433,17 @@ SQLite sidecars, and curated marker-pack source data.
   ETag nor Last-Modified. Update flags are never cleared before probing: a source that
   fails keeps its previous flag and gets a `remote_error`. Concurrent checks share one
   run (single-flight). The locus index count is the registry value; only the sync path
-  may open sample databases.
+  may open sample databases. A HEAD that fails to connect or gets a 5xx is repeated up to
+  three times within about 2.5 s; a timeout or a 4xx is not repeated.
+- A catalog sidecar can be attached with no tables (first ClinVar indexing builds in a
+  staging file, and a stopped run leaves `clinvar.db` empty). `migrate_offline_schema`
+  runs on every registry write, so it must skip a missing table instead of altering it.
 - Downloads (`offline/download.rs`, pure rules in `offline/transfer.rs`).
   `download_to_path_with` sends one GET (no HEAD pre-flight); resume sends `Range` plus
   `If-Range` from the saved `.part.meta` validators and still requires a validated byte
-  range. One shared client: 30 s connect, 60 s idle, no total timeout. Up to 5 attempts
-  with 2/4/8/16 s jittered backoff, honouring `Retry-After`; only network, timeout, 5xx
+  range. One shared client: 30 s connect, 60 s idle, no total timeout. Up to 8 attempts
+  with jittered backoff of 2/4/8/16/32 s then 60 s (about 3 minutes in all), honouring
+  `Retry-After` up to 300 s; only network, timeout, 5xx
   and 429 retry (never 404/401/403, disk full, size ceiling or cancel). A server with no
   validator gets at most one restart from zero for files over 100 MiB. The `.md5`
   sidecar is fetched before the body and a mismatch never deletes a good `dest`. The

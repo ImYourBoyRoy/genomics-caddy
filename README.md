@@ -115,8 +115,9 @@ app after it starts.
    there is not enough. Up to three files download at once (never two from the
    same server) and each file is indexed as soon as it lands. The downloader
    shows size, speed and a time estimate that adjusts as the speed changes. If
-   the connection drops it reconnects and resumes by itself (five tries), and
-   **Cancel** on a downloading row keeps the partial file so a later run continues from it. It resumes
+   the connection drops it reconnects and resumes by itself (up to eight tries over
+   about three minutes), and **Cancel** on a downloading row keeps the partial file
+   so a later run continues from it. It resumes
    only when the saved file and remote byte range still match. A notice in the
    workspace shows when one or more reference catalogs still need installation.
 3. After the coordinate map is installed, choose your `.txt`, `.csv`, `.tsv`, or

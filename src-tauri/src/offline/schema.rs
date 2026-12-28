@@ -34,6 +34,12 @@ fn ensure_column(
         .query_map([], |row| row.get::<_, String>(1))?
         .filter_map(|r| r.ok())
         .collect();
+    // No columns means the table does not exist yet. A catalog file can be attached and empty
+    // while it is first indexed, or after that indexing was stopped. Its importer or
+    // `db::ensure_schema` creates the table with every column, so there is nothing to add here.
+    if cols.is_empty() {
+        return Ok(());
+    }
     if !cols.iter().any(|c| c == column) {
         let alter_sql = if schema.is_empty() {
             format!("ALTER TABLE {table} ADD COLUMN {column} {ddl}")
@@ -222,4 +228,54 @@ pub fn table_count(conn: &Connection, table: &str) -> u64 {
     })
     .unwrap_or(0)
     .max(0) as u64
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn column_names(conn: &Connection, sql: &str) -> Vec<String> {
+        let mut stmt = conn.prepare(sql).expect("prepare table_info");
+        stmt.query_map([], |row| row.get::<_, String>(1))
+            .expect("read table_info")
+            .filter_map(|r| r.ok())
+            .collect()
+    }
+
+    /// The state during the first ClinVar indexing, and after it was stopped: `clinvar.db`
+    /// exists and is attached, but has no tables. Saving another download's status must work.
+    #[test]
+    fn migration_accepts_an_attached_catalog_that_has_no_tables_yet() {
+        let directory =
+            std::env::temp_dir().join(format!("dna_tools_empty_catalog_{}", std::process::id()));
+        std::fs::create_dir_all(&directory).expect("fixture directory");
+        let conn = Connection::open_in_memory().expect("open");
+        conn.execute("ATTACH DATABASE ':memory:' AS reference", [])
+            .expect("attach registry");
+        crate::db::ensure_catalog_db_attached(&conn, &directory, "clinvar")
+            .expect("attach an empty ClinVar file");
+
+        migrate_offline_schema(&conn).expect("migration skips the missing table");
+
+        drop(conn);
+        let _ = std::fs::remove_dir_all(&directory);
+    }
+
+    #[test]
+    fn migration_still_adds_columns_to_an_older_clinvar_table() {
+        let conn = Connection::open_in_memory().expect("open");
+        conn.execute_batch(
+            "ATTACH DATABASE ':memory:' AS reference;
+             ATTACH DATABASE ':memory:' AS clinvar;
+             CREATE TABLE clinvar.clinvar_reference (rsid TEXT NOT NULL);",
+        )
+        .expect("older table");
+
+        migrate_offline_schema(&conn).expect("migrate");
+
+        let columns = column_names(&conn, "PRAGMA clinvar.table_info(clinvar_reference)");
+        for expected in ["review_status", "variation_id", "last_evaluated", "assembly"] {
+            assert!(columns.iter().any(|c| c == expected), "{expected}: {columns:?}");
+        }
+    }
 }

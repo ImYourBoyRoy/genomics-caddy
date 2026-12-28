@@ -234,15 +234,43 @@ fn head_content_length(response: &reqwest::Response) -> Option<u64> {
         .or_else(|| response.content_length())
 }
 
+/// Waits before the second, third and fourth HEAD. Some publishers refuse a share of connections
+/// and accept the next one, so one refusal must not fail the check.
+const PROBE_RETRY_WAITS: [Duration; 3] = [
+    Duration::from_millis(250),
+    Duration::from_millis(750),
+    Duration::from_millis(1500),
+];
+
+/// HEAD, repeated after a failed connection or a 5xx answer. A timeout is not repeated: the try
+/// already used its whole time, and the caller has its own deadline.
+async fn head_with_retry(
+    client: &reqwest::Client,
+    url: &str,
+) -> Result<reqwest::Response, reqwest::Error> {
+    let mut waits = PROBE_RETRY_WAITS.iter();
+    loop {
+        let result = client.head(url).timeout(PROBE_HEAD_TIMEOUT).send().await;
+        let worth_another = match &result {
+            Ok(response) => {
+                response.status().is_server_error()
+                    && response.status() != reqwest::StatusCode::NOT_IMPLEMENTED
+            }
+            Err(error) => !error.is_timeout() && !error.is_redirect() && !error.is_builder(),
+        };
+        match waits.next() {
+            Some(wait) if worth_another => tokio::time::sleep(*wait).await,
+            _ => return result,
+        }
+    }
+}
+
 async fn probe_with_policy(
     url: &str,
     policy: SupplementPolicy,
 ) -> Result<RemoteProbeResult, String> {
     let client = remote_probe_client()?;
-    let response = client
-        .head(url)
-        .timeout(PROBE_HEAD_TIMEOUT)
-        .send()
+    let response = head_with_retry(&client, url)
         .await
         .map_err(|e| format!("HEAD failed for {url}: {e}"))?;
     let status = response.status();
@@ -577,7 +605,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::SystemTime;
 
 /// Settings for one file. `max_bytes` is an absolute size ceiling (0 turns it off).
-/// `max_attempts` counts the first try too (default 5, 0 is treated as 1).
+/// `max_attempts` counts the first try too (default [`DEFAULT_MAX_ATTEMPTS`], 0 is treated as 1).
 #[derive(Debug, Clone)]
 pub struct DownloadOptions {
     pub max_bytes: u64,
@@ -691,7 +719,11 @@ fn reqwest_fail(error: &reqwest::Error) -> Fail {
         // Connect errors, resets, and every body or stream error: the link, not the request.
         TransferErrorKind::Network
     };
-    fail(kind, error.to_string())
+    let mut failure = fail(kind, error.to_string());
+    if error.is_connect() {
+        failure.error.message = "Could not connect to the download server.".to_string();
+    }
+    failure
 }
 
 fn status_fail(response: &reqwest::Response) -> Fail {
@@ -2100,6 +2132,65 @@ mod engine_tests {
             drop(fixture);
             cleanup(&directory);
         }
+    }
+
+    /// A complete HEAD answer, so the probe needs no ranged GET.
+    fn write_head_answer(stream: &mut TcpStream) {
+        let _ = stream.write_all(
+            b"HTTP/1.1 200 OK\r\nContent-Length: 10\r\nETag: \"v1\"\r\nConnection: close\r\n\r\n",
+        );
+        let _ = stream.flush();
+    }
+
+    #[tokio::test(flavor = "current_thread")]
+    async fn probe_retries_a_dropped_connection_until_the_publisher_answers() {
+        let fixture = Fixture::start(|_, stream, nth| {
+            // Returning without an answer closes the connection.
+            if nth >= 2 {
+                write_head_answer(stream);
+            }
+        });
+        let result = probe_remote(&fixture.url("/file.bin")).await.expect("third try answers");
+        assert_eq!(result.head.content_length, Some(10));
+        assert_eq!(fixture.heads(), 3);
+    }
+
+    #[tokio::test(flavor = "current_thread")]
+    async fn probe_stops_after_four_heads_and_never_repeats_a_404() {
+        let busy = Fixture::start(|_, stream, _| {
+            write_response(stream, "503 Service Unavailable", "", &[]);
+        });
+        let error = probe_remote(&busy.url("/file.bin")).await.expect_err("always busy");
+        assert!(error.contains("503"), "{error}");
+        assert_eq!(busy.heads(), 4);
+
+        let missing = Fixture::start(|_, stream, _| {
+            write_response(stream, "404 Not Found", "", &[]);
+        });
+        probe_remote(&missing.url("/file.bin")).await.expect_err("missing");
+        assert_eq!(missing.heads(), 1);
+    }
+
+    #[tokio::test(flavor = "current_thread")]
+    async fn refused_connection_says_it_could_not_connect() {
+        let port = TcpListener::bind(("127.0.0.1", 0))
+            .and_then(|listener| listener.local_addr())
+            .expect("reserve a port")
+            .port();
+        let directory = fixture_directory("refused_connect");
+        let (outcome, events) = run(
+            &format!("http://127.0.0.1:{port}/file.bin"),
+            &directory.join("file.bin"),
+            &options(0, 2),
+            &fast(),
+        )
+        .await;
+        let error = outcome.expect_err("nothing listens there");
+        assert_eq!(error.kind, TransferErrorKind::Network);
+        assert!(error.message.starts_with("Could not connect"), "{}", error.message);
+        assert!(error.message.contains("We tried 2 times"), "{}", error.message);
+        assert_eq!(retrying(&events).len(), 1);
+        cleanup(&directory);
     }
 
     #[tokio::test(flavor = "current_thread")]

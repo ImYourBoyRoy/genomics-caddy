@@ -1,6 +1,6 @@
 # Documentation index
 
-Start at the root [README.md](../README.md) for download, first launch, and
+Start at the root [README.md](../README.md) for download, getting started, and
 what Genomics Caddy is. Use this folder for feature and operator detail.
 These pages are written for both people and coding agents: prefer the matching
 file instead of scanning the whole repository.
@@ -8,6 +8,8 @@ file instead of scanning the whole repository.
 | Question | Read |
 | --- | --- |
 | How do I import DNA and read a report? | [usage/README.md](usage/README.md) |
+| How are findings stated, and what are the limits? | [features.md](features.md) |
+| Which DNA test should I get? | [choosing-a-test.md](choosing-a-test.md) |
 | How do I connect Claude, Cursor, or another agent? | [mcp/README.md](mcp/README.md) |
 | How do I wire Ollama, vectors, or Connected Chat? | [ai-chat/README.md](ai-chat/README.md) |
 | How do I build a portable desktop binary or ship a signed GitHub update? | [build/README.md](build/README.md) |

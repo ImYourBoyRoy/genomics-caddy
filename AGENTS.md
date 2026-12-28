@@ -4,8 +4,8 @@
 
 This repository contains the local Tauri/Rust + Svelte DNA analysis tool. Stay
 inside this repository unless a task identifies a concrete external dependency.
-Human and agent operator docs: root `README.md` (download and first launch), `docs/`, and
-`ARCHITECTURE.md` (file map). Durable shared backlog lives in `TASKS.md`; local
+Human and agent operator docs: root `README.md` (screenshots, download, getting started),
+`docs/`, and `ARCHITECTURE.md` (file map). Durable shared backlog lives in `TASKS.md`; local
 session notes live in `MEMORY.md` and must stay untracked.
 
 Product goal (user, 2026-12-17): take raw DNA data from any source, not only AncestryDNA and
@@ -1158,8 +1158,11 @@ audit.
 
 The fixture audit is read-only and must not emit or persist raw genotype values.
 Report source/runtime drift, unverified external behavior, warnings, and
-remaining coverage limits explicitly. Update `README.md` for externally
-visible behavior. After file-layout changes, regenerate `ARCHITECTURE.md`.
+remaining coverage limits explicitly. Update the docs for externally
+visible behavior. Keep `README.md` short (about 120 lines, user 2026-12-28):
+feature detail and limits go in `docs/features.md`, workflow detail in
+`docs/usage/README.md`. Screenshots come from `scripts/capture_readme_screenshots.mjs`
+with the synthetic example only. After file-layout changes, regenerate `ARCHITECTURE.md`.
 Write a concise handoff to local `MEMORY.md` after meaningful work.
 GitHub pull requests and `master` pushes must pass `.github/workflows/ci.yml`.
 The Windows downloader contract runs the Rust unit tests on the Windows CI

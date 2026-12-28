@@ -2,16 +2,18 @@
 // ./scripts/capture_readme_screenshots.mjs
 /**
  * Purpose: Capture README gallery frames (dark + light) and a looping WebP.
- * How to run: start the desktop app with the synthetic example profile and a
- *             public-safe library path (no /home/username), then
+ * How to run: seed a fresh library under /tmp with the synthetic example
+ *             (`seed_demo_profile`), start the desktop app on it with
+ *             `GENOMICS_AGENT_UI=1`, set Settings > Data & updates to look for
+ *             updates only when asked (so no banner appears), then
  *             `node ./scripts/capture_readme_screenshots.mjs`
  * Inputs: live agent-UI endpoint (`pnpm run agent-ui:url`).
  * Outputs: `docs/images/readme-*-dark.png`, `readme-*-light.png`, and
  *          `readme-*.webp` (animated dark→light). Aggregate logs only.
- * Notes: Waits out the 2500ms theme veil before capture. Keeps the data
- *        sidebar visible (import, profiles, Settings > Data & updates). Aborts if
- *        home-directory or LAN-looking text is on screen. Never prints
- *        genotype values, profile names, or image payloads.
+ * Notes: Waits out the 2500ms theme veil before capture. Point XDG_DATA_HOME,
+ *        XDG_CONFIG_HOME and XDG_CACHE_HOME at /tmp too, so theme changes do not
+ *        touch your own app. Aborts if home-directory or LAN-looking text is on
+ *        screen. Never prints genotype values, profile names, or image payloads.
  */
 
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -24,10 +26,10 @@ import { resolveAgentUiEndpoint } from "./lib/agentUiEndpoint.mjs";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = join(root, "docs/images");
 const THEME_TRANSITION_MS = 3200;
-const SIDEBAR_MS = 450;
 const shots = [
-  { file: "readme-report-simple", tab: "report", click: "Simple" },
-  { file: "readme-chromosome-map", tab: "map", waitFor: "Genotyped SNPs", settleMs: 800 },
+  { file: "readme-report-simple", clicks: ["Report", "Overview"], waitFor: "The short version" },
+  { file: "readme-health", clicks: ["Report", "Health & medicines"], waitFor: "Review first" },
+  { file: "readme-databases", clicks: ["Databases"], waitFor: "What each one adds" },
 ];
 
 let endpoint;
@@ -66,43 +68,18 @@ async function clickOptional(text) {
   return result?.ok !== false;
 }
 
-async function setSidebarVisible(visible) {
-  await clickOptional(visible ? "Show data sidebar" : "Hide data sidebar");
-  await sleep(SIDEBAR_MS);
-}
-
-async function applyTheme(shortLabel) {
-  await setSidebarVisible(true);
-  const clicked = await ui("clickText", { text: shortLabel });
-  if (clicked?.ok === false) {
-    throw new Error(`could not select ${shortLabel} theme`);
-  }
-  await sleep(THEME_TRANSITION_MS);
-  await setSidebarVisible(true);
-}
-
-/** Data & updates lives in the Settings dialog; open or close it. */
-async function ensureDataUpdatesExpanded(wantOpen) {
-  const sync = await ui("queryText", { text: "Sync All Missing" });
-  const open = Number(sync?.count) > 0;
-  if (wantOpen === open) return;
-  const clicked = await ui("clickText", { text: wantOpen ? "Open settings" : "Close settings" });
-  if (clicked?.ok === false) {
-    throw new Error("could not toggle the Settings dialog");
-  }
+async function click(text) {
+  if (!(await clickOptional(text))) throw new Error(`could not click ${JSON.stringify(text)}`);
   await sleep(500);
 }
 
-async function settleCatalogStatus() {
-  await ensureDataUpdatesExpanded(true);
-  await clickOptional("Retry");
-  const deadline = Date.now() + 20_000;
-  while (Date.now() < deadline) {
-    const current = await ui("queryText", { text: "Current" });
-    if (Number(current?.count) > 0) break;
-    await sleep(1000);
-  }
-  await ensureDataUpdatesExpanded(false);
+/** Appearance lives in Settings > General. */
+async function applyTheme(label) {
+  await click("Settings");
+  await click("General");
+  await click(label);
+  await sleep(THEME_TRANSITION_MS);
+  await click("Close settings");
 }
 
 async function assertPublicSafe() {
@@ -153,8 +130,7 @@ async function waitForReport() {
   while (Date.now() < deadline) {
     try {
       const snapshot = await ui("snapshot");
-      const summary = summarizeSnapshot(snapshot);
-      if (summary.hasReport && summary.sections > 0) return summary;
+      if (snapshot?.hasReport) return;
     } catch {
       // Window may still be booting.
     }
@@ -175,20 +151,13 @@ async function waitForVisibleText(needle, timeoutMs = 30_000) {
 
 async function captureTheme(theme) {
   for (const shot of shots) {
-    await ui("setTab", { tab: shot.tab });
-    if (shot.click) {
-      const clicked = await ui("clickText", { text: shot.click });
-      if (clicked?.ok === false) {
-        throw new Error(`could not open ${shot.click}`);
-      }
-    }
-    if (shot.waitFor) await waitForVisibleText(shot.waitFor);
-    await ensureDataUpdatesExpanded(false);
-    await sleep(shot.settleMs ?? 700);
-    const summary = summarizeSnapshot(await ui("snapshot"));
-    console.log(`capture_readme_screenshots: ${shot.file} ${theme} tab=${summary.tab} mode=${summary.mode}`);
+    for (const text of shot.clicks) await click(text);
+    await waitForVisibleText(shot.waitFor);
+    // The update banner is noise in a product shot; it is absent when nothing is waiting.
+    await clickOptional("Hide this notice until something changes");
+    await sleep(900);
     await assertPublicSafe();
-    await sleep(250);
+    console.log(`capture_readme_screenshots: ${shot.file} ${theme}`);
     await capturePng(join(outDir, `${shot.file}-${theme}.png`));
   }
 }
@@ -196,16 +165,16 @@ async function captureTheme(theme) {
 async function main() {
   endpoint = await resolveAgentUiEndpoint();
   try {
-    await ui("resize", { width: 1600, height: 1000 });
+    await ui("resize", { width: 1440, height: 920 });
   } catch (error) {
     console.log(`capture_readme_screenshots: resize skipped (${error instanceof Error ? error.message : error})`);
   }
   await sleep(400);
-  const ready = await waitForReport();
-  console.log(`capture_readme_screenshots: report ready sections=${ready.sections} cards=${ready.cards}`);
+  await waitForReport();
+  // A fresh synthetic profile asks about sex once; keep the DNA result.
+  await clickOptional("Use DNA result");
 
   await applyTheme("Dark");
-  await settleCatalogStatus();
   await captureTheme("dark");
   await applyTheme("Light");
   await captureTheme("light");

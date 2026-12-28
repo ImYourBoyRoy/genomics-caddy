@@ -8,8 +8,8 @@ destination for a remote Ollama URL and for the ChatGPT plan provider
 
 ## Connections
 
-Configure hosts in **Advanced → Connections** (also **Open Connections** in
-the sidebar). Values saved in SQLite override `.env`. Copy
+Configure hosts in **More → Connections** (also **Settings → General → Open
+Connections**). Values saved in SQLite override `.env`. Copy
 `.env.example` to `.env` only as bootstrap; never commit `.env`.
 
 Typical keys (Ollama / vectors only — ChatGPT needs none of these):

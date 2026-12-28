@@ -1,60 +1,76 @@
 # Using Genomics Caddy
 
-This page covers the desktop workflow after [first launch](../../README.md#first-launch).
+This page covers the desktop workflow after [getting started](../../README.md#get-started).
 It is not a medical guide.
 
-## Reference catalogs
+## Reference databases
 
-Signed GitHub builds do not ship ClinVar, dbSNP, GWAS, PharmGKB, or the
-liftover chain. Install the coordinate map from the welcome screen or **Settings**
-(left sidebar footer) → **Data & updates** → **Liftover assembly** before any DNA
-file is checked or analyzed. The app validates the chain, not just its presence.
+The app ships without ClinVar, dbSNP, GWAS, PharmGKB or the coordinate map. With
+no profile yet, the main window walks you through three steps: the coordinate map,
+the research databases, then your DNA file. You can add your DNA while downloads
+run, or skip the databases for now.
 
-Curated SNP interpretations also require a forward-strand reference allele set
-from the marker record or installed dbSNP data. If neither is available, that
-marker is labeled not evaluated and contributes no genotype-derived result.
+**The coordinate map** (the liftover chain) comes first: no DNA file is checked or
+analyzed until it is installed and passes validation. It is also in **Settings →
+Data & updates → Liftover assembly**. If a profile was imported before the map was
+installed, reimport its source file when you need mapped positions.
 
-Download public reference catalogs from the welcome screen or **Settings** →
-**Data & updates** → **Sync All Missing**. Catalog downloads can run before a
-profile is imported; wait until each catalog is downloaded **and indexed**
-before relying on its results. The current ClinVar variant and submission
-summary downloads together are about 865 MB compressed; their local indexes
-require extra disk space. Transfer estimates use reported file size and
-observed speed; indexing reports processed rows and does not invent a
-byte-based ETA for decompressed data.
+A curated marker is scored only with a forward-strand allele set from its record
+or installed dbSNP data. Otherwise it is labeled not evaluated.
 
-The app checks catalog freshness at launch, about every 24 hours while open,
-when network access returns, and after it becomes visible again following a
-long break. Failed or incomplete checks retry with increasing delays. Status
-checks do not download data automatically. A report banner points to
-**Settings → Data & updates** when a complete check finds newer installed
-catalogs; missing catalogs remain available through **Sync All Missing**.
+### The Databases page
 
-The sidebar's **Reference data** card says in one line whether everything is
-ready ("All set", "4 of 9 ready", "Downloading…"), says the progress in words
-("All 9 databases are ready on this computer.") and offers one button when
-something is missing (**Download missing**) or newer (**Update**). Open
-**Details** under it to see each database with its name, a state label
-(**Ready**, **Needs sorting**, **Not downloaded**, **Update available** or
-**Problem**), one plain sentence about that state with the next step (for
-example "The file is downloaded but not sorted yet. Press Index now (takes a few
-minutes)."), and its **Download**, **Update**, **Index now**, **Try again** or
-**Delete** buttons. Details also holds the note that these are public files and
-that downloading them does not send your DNA anywhere. Each database has an **About** line that starts closed.
-Open it to read what the database is, what it adds to your report, what the
-report cannot do without it, and a few quiet facts (records when the app knows
-them, size, last updated, version and who publishes it, with the source address
-behind a small disclosure). Details also shows the state of the app, the marker
-packs, the databases and the genome map in one place. **Check now** (inside Details)
-runs every check. Details opens by itself while a download runs. When
-something did not finish, the card says so and Details stays closed until you open it. When a check cannot finish, the row says why (for
-example no connection, the publisher took too long, or nothing is published at
-that address) and that your installed app, packs and databases keep working. If
-one database source cannot be reached, updates found for the others are still
-listed. **Open in Settings** goes to the panel where that item is changed.
+**Databases** in the left rail says what to do next and offers one button for it
+(download, update, try again or check). Below, each database shows what it adds,
+its state (**Ready**, **Needs sorting**, **Not downloaded**, **Update available**
+or **Problem**), the next step, and an **About** line with its size, date,
+publisher and source address. The sidebar's **Reference data** card shows the
+short summary; **Update checks** under it covers the app, marker packs, databases
+and coordinate map.
 
-If a profile was imported before the coordinate map was installed, reimport its
-source file afterward when you need mapped genomic positions.
+A database counts as ready only once it is downloaded **and indexed**. Wait for
+that before relying on its results: a missing database match is not evidence that
+there is no association.
+
+### Downloading
+
+- Allow about 14 GB of free disk space for all nine. The two ClinVar summaries
+  alone are about 865 MB compressed. The app checks free space before it starts.
+- Up to three files download at once, never two from the same server, and each is
+  indexed as soon as it lands. Size, speed and time estimate update as they go.
+- A dropped connection is retried by itself, up to eight tries over about three
+  minutes. **Cancel** keeps the partial file, and a later run continues from it
+  when the saved file and the server's byte range still match.
+- A percentage is bytes received, not progress of indexing or analysis.
+
+### Updates
+
+In **Settings → Data & updates** choose **Manual** (the default), **Tell me when
+updates are ready** or **Update automatically**, and whether the app looks for
+updates when it opens (at most once a day) or only when you press **Check for
+updates**. A check only compares; only Automatic mode downloads, and never a file
+you deleted. Installed data loads from disk without waiting for a check, and if
+one source cannot be reached the others are still listed.
+
+Changes are detected by file content hash when available, with server revision
+metadata as a fallback. Some servers give no stable revision, so a check cannot
+always prove a file is unchanged; **Force re-download** fetches a fresh copy. A
+server's filename or date is not necessarily the publisher's release number, and
+row totals before and after are database size, not record-by-record changes.
+
+ClinPGx offers a live API and downloads; the API schema version is not the data
+release. CPIC publishes its own [release history](https://github.com/cpicpgx/cpic-data/releases),
+and structured data can omit caveats, so read the
+[full CPIC guideline](https://www.clinpgx.org/page/cpicResources) for medicines.
+
+### Freeing space
+
+**Settings → Data & updates → Storage and removal** shows free space and what
+missing databases still need, can clean up partial downloads (it asks first and
+never touches a running one), and removes a source file, a single database, or
+everything the app downloaded. Purging also removes the coordinate map and gnomAD
+indexes. It keeps your DNA profiles, reports, exports, local VCF files and
+settings.
 
 ## Limits
 
@@ -134,7 +150,7 @@ Supported inputs are raw DNA files from any source that uses one of these layout
 | 23andMe-style array export | Four columns: rsid, chromosome, position, genotype (`call` is also accepted) | Living DNA files use this layout; they are labelled Living DNA when the file says so |
 | MyHeritage / FamilyTreeDNA | Four columns with a `RESULT` genotype column, usually quoted CSV | Shown under its own vendor name |
 | ZIP | A `.zip` holding one of the array files above (up to 32 entries, 250 MB uncompressed) | A VCF inside a ZIP is not read; extract it first |
-| Sequencing VCF | `.vcf`, `.vcf.gz` or `.vcf.bgz`, exome or whole genome, GRCh37 or GRCh38 | First sample only; see the VCF notes in the main README. Curated markers need an rsID in the ID column |
+| Sequencing VCF | `.vcf`, `.vcf.gz` or `.vcf.bgz`, exome or whole genome, GRCh37 or GRCh38 | First sample only; see [sequencing files](../features.md#sequencing-files). Curated markers need an rsID in the ID column |
 
 The importer identifies a file by its layout, not by who produced it. It names a vendor (Format/vendor
 in the import review and exports) only when the file's own comment lines name exactly one, or the header is
@@ -148,7 +164,7 @@ A clean local check starts the import automatically. Skipped rows,
 warnings, an unrecognized format/build, or an existing profile name pause for
 review; replacing an existing profile always needs explicit confirmation.
 
-1. Choose the file in the sidebar import panel.
+1. Choose **Add a DNA profile** in the sidebar (or step 3 on a first start) and pick the file.
 2. Clean previews proceed directly to local import. If rows were skipped,
    warnings were found, or the format/build was unrecognized, review
    vendor/format, accepted vs skipped rows, source build, orientation evidence,
@@ -338,8 +354,8 @@ results line up** on the dashboard lists traits that variants in more than one o
 your genes point at the same way, counting each gene once and only carriers whose
 strand is certain. These are population findings, not a diagnosis or a personal
 probability. The direction and strength come from the GWAS Catalog download; if
-your copy was downloaded with an older version, the card says so, and Settings >
-Reference databases downloads a fresh one.
+your copy was downloaded with an older version, the card says so, and the
+**Databases** page downloads a fresh one.
 
 Matched BRCA1/2 hereditary-cancer routes also show a sourced cross-site note
 for clinically confirmed pathogenic/likely pathogenic results. Depending on
@@ -411,15 +427,15 @@ and source identifiers. This cap does not imply that the catalog contains only
 24 associations for that marker. Catalog-reported risk-allele strings are
 population-study metadata and are not aligned to the profile's calls.
 An index created by an earlier app version must be rebuilt to include these
-details: open **Research → Research scope**, choose **Re-sync GWAS Catalog**,
-then confirm the second click. The installed source file is re-indexed locally
+details: open **Explore → Vector Research**, choose **Re-sync GWAS** under the
+research scope, then confirm the second click. The installed source file is re-indexed locally
 when it is available; this step does not read or alter profile databases.
 
 Long lab follow-up lists open with the highest-priority group; lower-priority
 groups and the deep-dive health-area directory expand in place. Counts keep the
 full scope visible without crowding the first report view.
 
-Optional **Context** and **Diary** fields (medications, allergies, labs,
+Optional **Context** and **Diary** fields under **Profile** (medications, allergies, labs,
 cycle/menopause/postpartum notes, diet, and product labels) stay per-profile.
 They inform chat and dashboard prompts.
 They never become genotype evidence.
@@ -434,7 +450,7 @@ delete the profile. Changing it recomputes the summary right away.
 
 ## Exports and sharing
 
-Use **Share this report** under the report header.
+Use **Save personal report** or **Share or export** at the top of the report.
 
 | Format | Raw genotype calls |
 | --- | --- |
@@ -530,12 +546,6 @@ ABO/RhD type, and the field is not a DNA estimate or transfusion record.
   changed, or restored from a backup, is kept and shown as "Customised by you".
   Your own `research_found` pack is never touched. Settings opens on three pages:
   General, Data & updates, and Marker packs.
-- **Reference databases update themselves.** Settings → Data & updates has a
-  **Keep reference data up to date automatically** switch (on by default). The
-  app downloads missing public databases and updates newer ones in the
-  background and retries on its own when a source is down. **Storage and
-  removal** deletes a database's downloaded file or the database itself; deleted
-  items are not downloaded again until you ask.
 - **Reset to built-in** replaces one flagged pack after backing up your copy;
   **Restore** puts a backed-up file back (also backed up first).
 - **Check for pack updates** downloads the public `pack-bundle.json` and pack
@@ -549,16 +559,32 @@ ABO/RhD type, and the field is not a DNA estimate or transfusion record.
 
 ## Where data lives
 
-Plaintext SQLite under `App/Data/` (next to a release binary, or the
-configured data root):
+| How you launched it | Default library |
+| :--- | :--- |
+| Windows portable zip | `Data/` next to `DNA-Tools.exe` |
+| Windows *Install for me only* | `Data/` next to the installed exe |
+| Windows *Install for everyone* | `%LOCALAPPDATA%\Genomics Caddy\Data` |
+| Linux AppImage | `Data/` next to the AppImage |
+| Linux `.deb` / `.rpm` | `~/.local/share/Genomics Caddy/Data` |
+| macOS DMG | `Data/` next to the `.app` |
 
-- `user_genome.db` — profile registry and app settings
-- `samples/<id>/genome.db` — that profile’s genotypes, chat, and research
-- `samples/<id>/report_cache.json` — the last report built for that profile (derived
-  from its DNA, so as private as the database; safe to delete, it is rebuilt)
+Change it under **Settings → General → Library folder**. To wipe a portable copy,
+use **Erase** there, or delete the folder holding the app and `Data/`.
 
-Prefer full-disk encryption for at-rest protection. Deleting a profile in the
-UI removes its `samples/<id>/` folder, including the saved report.
+- `user_genome.db`: profile list and app settings
+- `samples/<id>/genome.db`: one profile's genotypes, chat and research
+- `samples/<id>/report_cache.json`: the last report built for that profile. It is
+  derived from the DNA, so it is as private as the database; safe to delete
+- reference databases: separate, rebuildable SQLite files, so removing them never
+  touches DNA
+
+**Nothing is encrypted by the app.** Use BitLocker, FileVault or LUKS. Deleting a
+profile removes its `samples/<id>/` folder, including the saved report; copies in
+a connected external vector database must be cleared there. Profile numbers start
+again after the last profile is deleted, unless an external vector store is
+configured (then they only increase, so old vectors cannot be mistaken for a new
+profile). Profile databases use SQLite WAL with full commit sync; rebuildable
+databases use normal sync.
 
 ## Related
 

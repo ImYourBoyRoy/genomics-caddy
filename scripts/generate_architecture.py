@@ -23,7 +23,7 @@ SKIP = {"MEMORY.md", "MEMORY.local.md"}
 BIN_EXT = {".png", ".webp", ".ico", ".icns", ".woff", ".woff2", ".wasm"}
 
 EXPLICIT = {
-    "README.md": "GitHub-facing product page: badges, per-OS install, first launch, screenshot tour.",
+    "README.md": "GitHub-facing product page, kept short: screenshots, install, getting started, privacy.",
     "CITATION.cff": "Citation File Format 1.2 so GitHub shows Cite this repository.",
     "docs/images/github-social-preview.png": "1280×640 GitHub social-preview master (upload in repo Settings).",
     "AGENTS.md": "Repo-local agent rules: packs, privacy, and validation gates.",
@@ -47,8 +47,11 @@ EXPLICIT = {
     "paths.md": "Internal research-agent pathway map.",
     "plan.md": "Legacy enhancement checklist kept in the tree.",
     "docs/README.md": "Index of operator docs for humans and agents.",
-    "docs/images/readme-report-simple.webp": "README animated Dark/Light Simple-mode shot with the data sidebar visible.",
-    "docs/images/readme-chromosome-map.webp": "README animated Dark/Light chromosome map shot with the data sidebar visible.",
+    "docs/images/readme-report-simple.webp": "README animated Dark/Light shot of the Report overview.",
+    "docs/images/readme-health.webp": "README animated Dark/Light shot of the Health & medicines view.",
+    "docs/images/readme-databases.webp": "README animated Dark/Light shot of the Databases page.",
+    "docs/features.md": "What the app does, how findings are stated, and their limits.",
+    "docs/choosing-a-test.md": "DNA test types, approximate prices, and what each can find.",
     "docs/usage/README.md": "How to import DNA, read reports, and share exports.",
     "docs/mcp/README.md": "MCP server flags, client configs, and tool catalog.",
     "docs/ai-chat/README.md": "Ollama, vector connections, chat, and evidence workbench.",

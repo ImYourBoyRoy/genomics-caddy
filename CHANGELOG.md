@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.17 — 2026-12-28
+
 ### Added
 
 - **Guided setup.** With no profile yet, the main window walks through three steps, one open at a time: coordinate map, research databases, DNA file. Database progress shows inside its step, and you can add your DNA while downloads run or skip them for now.

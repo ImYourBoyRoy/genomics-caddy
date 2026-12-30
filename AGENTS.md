@@ -284,6 +284,9 @@ SQLite sidecars, and curated marker-pack source data.
   `LIBRARY_FILES` or `LIBRARY_DIRS` in `library.rs`, or "Move library" leaves it behind.
 - macOS genome data must not sit where iCloud can sync it: libraries beside the app are moved into
   Application Support (except on `/Volumes`), and Desktop, Documents and iCloud Drive are refused.
+- Replacing or deleting a profile parks the old folder beside `samples/sample_N`; recovery
+  (`db.rs`, at startup, before imports and deletes) keeps the new data only when it has its
+  `import_provenance` row. Delete and erase-all must remove parked folders too.
 - Never put `c.assembly = ?` beside a `variation_id` lookup in ClinVar SQL without `+c.assembly`:
   SQLite then walks the (assembly, chromosome, start) index and each lookup costs seconds (the
   sequencing scan took 215 s for 75 hits before this was fixed).
@@ -440,7 +443,12 @@ SQLite sidecars, and curated marker-pack source data.
   they never open `user_genome.db` or a profile database and never scan a table: counts
   are the registry `row_count` (a constant-time `EXISTS` only zeroes an emptied table).
   dbSNP merged and withdrawn share one table, so each is "indexed" by its own
-  `indexed_at`, never by the table. Probes are HEAD first on one shared client with a
+  `indexed_at`, never by the table (status and sync planning). A recorded import is installed
+  even after "Delete downloaded file" (`local_present`, 0 bytes); a downloaded file without one
+  is "needs indexing", not missing; an unreadable value is unknown and keeps the previous state.
+- An importer records completion as soon as its import commits, before compressing or hashing,
+  and never replaces a good database after zero rows, an insert error or over 1% unreadable
+  lines. Probes are HEAD first on one shared client with a
   `GenomicsCaddy/<version>` User-Agent; the ranged GET runs only when HEAD gives neither
   ETag nor Last-Modified. Update flags are never cleared before probing: a source that
   fails keeps its previous flag and gets a `remote_error`. Concurrent checks share one
@@ -732,8 +740,8 @@ SQLite sidecars, and curated marker-pack source data.
   Everything on the first screen is built from the same ranked `ReportSummary` the cards
   use (pure helpers in `reportHome.ts`, styles in `styles/components/report-home.css`); never rank, score or reword there, never derive the
   plan a second time. The hero headline counts real totals (`concerns.length + more_concerns_count`, never the cap of five). Links from the hero and cards go through `jumpToSummaryTarget` in `DashboardSummaryPanel.svelte` (shows the view that holds the target,
-  awaits `tick()`, then scrolls; ids come from `SUMMARY_TARGET_IDS`). The export menu holds Clinician PDF, Report PDF, clinician
-  handoff, AI-ready JSON, AI review bundle and the technical files; the raw-genotype privacy line stays beside the
+  awaits `tick()`, then scrolls; ids come from `SUMMARY_TARGET_IDS`). The export menu has one doctor option (the searchable Clinician
+  PDF), then Report PDF under "Full report", AI-ready JSON, AI review bundle and the technical files; the raw-genotype privacy line stays beside the
   technical files and inside the menu. `ReportSummary` takes `part` ('medicine' or 'food') outside the Overview; its honesty header shows only with `showTitle`. Sizes in these files come from the `--ds-*` type scale (nothing under 14px).
 
 - One sticky strip on every tab (round 9 for the Report, round 10 for the rest; user 2026-12-21 and 2026-12-22: the stuck profile header,
@@ -950,11 +958,13 @@ the research evidence registry.
 Personal, clinician, and AI exports are generated deterministically by the tool
 (`reportAudienceExport.ts`, `reportBundleExport.ts`); they are not model output,
 so enforce the relevance contract with tests (`exportInvariants.test.ts`), not a
-runtime checker. The clinician handoff leads with `clinicianSummary.ts` (review
-first, PGx coverage, follow-up for discussion, only patient-reported context),
-keeps lifestyle/food/supplement advice and machine assertion keys out, and its
-printable sheet (`ClinicianPrintSheet.svelte`) must render that
-same summary model so the Markdown and PDF never diverge. Measure the sheet with
+runtime checker. The only clinician export is the printable sheet
+(`ClinicianPrintSheet.svelte`, mounted into its own `body` host by `clinicianPrint.ts` and kept
+until the user is back in the app, because WebView2 returns from `print()` early). It renders
+`clinicianSummary.ts` (review first, PGx coverage, follow-up for discussion, only
+patient-reported context) and keeps lifestyle/food/supplement advice and machine assertion keys
+out. Keyed `{#each}` blocks there must use keys that stay unique when two findings share an rsID
+or two lines read the same: a duplicate key throws and replaces the app with the error page. Measure the sheet with
 `pnpm run audit:clinician-print` (headless Chrome, Letter and A4; needs Chrome and
 poppler's `pdfinfo`, otherwise it skips): empty 1 page, typical and heavy at most 2,
 the extreme case at most 3, every capped table must print its overflow note, and

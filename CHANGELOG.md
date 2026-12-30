@@ -4,6 +4,27 @@
 
 ## 0.2.18 — 2026-12-29
 
+### Fixed (DNA import)
+- A profile replacement interrupted by closing the app or a crash now restores your previous data.
+- Deleting a profile or erasing all data also removes leftover copies from interrupted changes.
+- A failed import offers "Try again" and says whether the profile was saved.
+- Imports build the variant index once, write it faster and show progress while checking and indexing.
+- Closing the window during an import asks first.
+- Opening the app no longer re-reads every profile's genotypes each time.
+
+### Fixed (reference databases)
+- Installed databases are no longer reported as missing, including after you delete their downloaded files.
+- Downloaded files that still need indexing are shown that way, with a button to index them.
+- Settings and downloads no longer slow down from databases being rechecked on every progress update.
+- dbSNP progress and time remaining are accurate, and a stopped import resumes without skipping records.
+- Closing the app just after an import no longer loses it, and an interrupted import is retried.
+- A damaged, locked or bad dbSNP file can no longer block imports or replace a good database.
+- Updating dbSNP merged no longer erases withdrawn markers; multi-part bzip2 files are read completely.
+
+### Fixed (doctor export)
+- A blank Clinician PDF and the "500 Internal Error" page after printing.
+- The searchable Clinician PDF is now the only doctor export; the clinician zip is gone.
+
 ### Fixed (library moves and iCloud)
 - **"Move library" left every reference database behind** (ClinVar, dbSNP, GWAS and the rest) along with gnomAD indexes and exports, on every platform, so the app looked broken in the new folder. They now move with the library. If you moved a library with 0.2.17 or earlier, move those files from the old folder or download them again.
 - **macOS: a library kept beside the app moves to `~/Library/Application Support/Genomics Caddy/Data` on first launch**, so genome data is not left on the Desktop (which iCloud can sync) or in `/Applications`. A library on an external drive, or in a folder you chose, stays where it is.

@@ -1596,11 +1596,29 @@ fn classify_genetic_sex(
     }
 }
 
+/// Bump when `classify_genetic_sex` changes, so stored labels are recomputed once.
+const GENETIC_SEX_RULE: &str = "1";
+const GENETIC_SEX_RULE_KEY: &str = "genetic_sex_rule";
+
 /// Recompute derived chromosome-call labels for samples imported before the
 /// conservative inference rule was introduced. This reads only X/Y rows,
 /// including the numeric 23/24 aliases used by some Ancestry exports, and
-/// never treats missing Y coverage alone as evidence of XX.
+/// never treats missing Y coverage alone as evidence of XX. It scans every
+/// profile's genotypes, so it runs once per rule version, not on every open.
 fn refresh_genetic_sex_labels(conn: &Connection, data_dir: &Path) -> Result<()> {
+    ensure_app_metadata(conn)?;
+    let applied = conn
+        .query_row(
+            "SELECT value FROM app_metadata WHERE key = ?",
+            [GENETIC_SEX_RULE_KEY],
+            |row| row.get::<_, String>(0),
+        )
+        .optional()?;
+    if applied.as_deref() == Some(GENETIC_SEX_RULE) {
+        return Ok(());
+    }
+    let mut complete = true;
+
     let sample_ids = conn
         .prepare("SELECT id FROM samples")?
         .query_map([], |row| row.get::<_, i64>(0))?
@@ -1618,6 +1636,7 @@ fn refresh_genetic_sex_labels(conn: &Connection, data_dir: &Path) -> Result<()> 
                 eprintln!(
                     "Warning: could not refresh chromosome context for sample {sample_id}: {error}"
                 );
+                complete = false;
                 continue;
             }
         };
@@ -1640,6 +1659,12 @@ fn refresh_genetic_sex_labels(conn: &Connection, data_dir: &Path) -> Result<()> 
         conn.execute(
             "UPDATE samples SET genetic_sex = ? WHERE id = ?",
             params![genetic_sex, sample_id],
+        )?;
+    }
+    if complete {
+        conn.execute(
+            "INSERT OR REPLACE INTO app_metadata (key, value) VALUES (?, ?)",
+            [GENETIC_SEX_RULE_KEY, GENETIC_SEX_RULE],
         )?;
     }
     Ok(())
@@ -2207,6 +2232,11 @@ pub fn recover_interrupted_profile_changes(
         })
         .collect();
     drop(lock);
+    // A restored profile may not match the stored chromosome label; recompute on next open.
+    let _ = conn.execute(
+        "DELETE FROM app_metadata WHERE key = ?",
+        [GENETIC_SEX_RULE_KEY],
+    );
     if failures.is_empty() {
         Ok(())
     } else {

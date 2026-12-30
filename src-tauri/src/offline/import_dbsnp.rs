@@ -1014,6 +1014,17 @@ mod tests {
 
     /// `(rsid, merged_into, withdrawn)` in rsid order.
     fn rows(conn: &Connection) -> Vec<(String, Option<String>, i64)> {
+        // Before the first finished import the installed database has no table yet.
+        let installed: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM dbsnp.sqlite_master WHERE name = 'rsid_aliases'",
+                [],
+                |row| row.get(0),
+            )
+            .expect("read schema");
+        if installed == 0 {
+            return Vec::new();
+        }
         let mut statement = conn
             .prepare("SELECT rsid, merged_into, withdrawn FROM dbsnp.rsid_aliases ORDER BY rsid")
             .expect("prepare");

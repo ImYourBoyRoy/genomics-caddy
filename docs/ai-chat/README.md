@@ -106,7 +106,7 @@ connective tissue, thyroid, cardiovascular, hormone/reproductive) change
 prompt emphasis. They do not upgrade evidence or diagnose.
 
 Optional secondary-model review can flag overclaiming, dosing, or diagnosis
-language. That log can travel with clinician handoffs. When ChatGPT is
+language. Those notes travel with the consultation export files. When ChatGPT is
 selected, the review model also uses the ChatGPT plan path.
 
 ## Evidence Workbench

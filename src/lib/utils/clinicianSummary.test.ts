@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import type { EvaluatedMarker, GeneratedReport, GenomeSample, GenomeWideClinVarAssociation } from '../types/genomics';
-import { buildClinicianSummary, clinicianAtAGlance, readableComponents, renderClinicianSummaryMarkdown } from './clinicianSummary';
+import {
+  buildClinicianSummary,
+  clinicianAtAGlance,
+  clinicianClinvarOverflowText,
+  clinicianPriorityOverflowText,
+  clinicianTestsFootnote,
+  readableComponents,
+  renderClinicianSummaryMarkdown,
+  reportedContextRows,
+} from './clinicianSummary';
 
 function marker(overrides: Partial<EvaluatedMarker>): EvaluatedMarker {
   return {
@@ -205,9 +214,9 @@ describe('clinician summary readability for real reports', () => {
     expect(readableComponents([])).toBe('none');
   });
 
-  it('caps a long component list with a pointer to the handoff', () => {
+  it('caps a long component list and says how many it left out', () => {
     const ids = Array.from({ length: 9 }, (_, index) => `rs${index + 1}`);
-    expect(readableComponents(ids)).toBe('rs1, rs2, rs3, rs4, rs5, rs6 (+3 more in the clinician handoff)');
+    expect(readableComponents(ids)).toBe('rs1, rs2, rs3, rs4, rs5, rs6 (+3 more not listed here)');
   });
 
   it('shows only the actionability level on a summary row, not the full guideline text', () => {
@@ -297,5 +306,41 @@ describe('genetic counselor handoff', () => {
 
     const quiet = buildClinicianSummary({ report: reportWith([]), sample, contextLines: [] });
     expect(renderClinicianSummaryMarkdown(quiet).join('\n')).not.toContain('Genetic counselor handoff');
+  });
+});
+
+describe('clinician summary as the printed sheet reads it', () => {
+  it('carries the suggested confirmation and claim limit onto a review-first row', () => {
+    const summary = summaryFor([marker({
+      rsid: 'rs1801133',
+      gene: 'MTHFR',
+      clinical_confirmation_required: true,
+      confirm_with: ['Serum homocysteine'],
+      do_not_claim: ['This is not a diagnosis.'],
+    })]);
+
+    expect(summary.priority[0]).toMatchObject({
+      gene: 'MTHFR',
+      rsid: 'rs1801133',
+      confirmation: 'Serum homocysteine',
+      limit: 'This is not a diagnosis.',
+    });
+  });
+
+  it('reports only the context the person entered', () => {
+    expect(reportedContextRows([
+      '- Medications (self-reported): None recorded',
+      '- Symptoms and timing (self-reported): Synthetic symptom',
+    ])).toEqual([{ label: 'Symptoms and timing (self-reported)', value: 'Synthetic symptom' }]);
+  });
+
+  it('says what a capped table left out without naming a file that does not exist', () => {
+    const summary = { ...summaryFor([marker({})]), priorityOverflow: 2, clinvarOverflow: 1, testsOverflow: 3 };
+    const notes = [clinicianPriorityOverflowText(summary), clinicianClinvarOverflowText(summary), clinicianTestsFootnote(summary)];
+
+    expect(notes[0]).toContain('2 more flagged findings are not shown');
+    expect(notes[1]).toContain('1 more ClinVar variant is not shown');
+    expect(notes[2]).toContain('3 more follow-up items are not shown');
+    expect(notes.join(' ')).not.toContain('handoff');
   });
 });

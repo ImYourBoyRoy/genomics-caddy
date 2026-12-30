@@ -90,7 +90,7 @@ describe('report bundle export', () => {
   it('creates the stable six-file bundle contract and includes context in every audience', () => {
     const expectedFiles = ['report.md', 'dna_analysis.json', 'context.json', 'diary.csv', 'manifest.json', 'PRIVACY.txt'];
 
-    for (const audience of ['personal', 'clinician', 'ai'] as const) {
+    for (const audience of ['personal', 'ai'] as const) {
       const files = buildReportBundleFiles({
         audience,
         report: report(),
@@ -241,8 +241,8 @@ describe('report bundle export', () => {
       profileContext,
       includeRawGenotypes: false,
     });
-    const clinicianFiles = buildReportBundleFiles({
-      audience: 'clinician',
+    const aiFiles = buildReportBundleFiles({
+      audience: 'ai',
       report: report(),
       sample,
       profileContext,
@@ -250,11 +250,11 @@ describe('report bundle export', () => {
     });
 
     const personalMarker = JSON.parse(personalFiles.find((file) => file.filename === 'dna_analysis.json')!.content).sections[0].markers[0];
-    const clinicianMarker = JSON.parse(clinicianFiles.find((file) => file.filename === 'dna_analysis.json')!.content).sections[0].markers[0];
+    const aiMarker = JSON.parse(aiFiles.find((file) => file.filename === 'dna_analysis.json')!.content).sections[0].markers[0];
     expect(personalMarker).not.toHaveProperty('user_genotype');
     expect(personalMarker).not.toHaveProperty('normalized_genotype');
-    expect(clinicianMarker).toHaveProperty('user_genotype');
-    expect(clinicianMarker).toHaveProperty('normalized_genotype');
+    expect(aiMarker).toHaveProperty('user_genotype');
+    expect(aiMarker).toHaveProperty('normalized_genotype');
     expect(personalMarker.clinical_semantics).toEqual({
       condition_label: null,
       interpretation_class: 'research_context',
@@ -331,7 +331,7 @@ describe('report bundle export', () => {
   it('carries typed food, supplement, and activity provenance into DNA JSON', () => {
     const base = report();
     const files = buildReportBundleFiles({
-      audience: 'clinician',
+      audience: 'ai',
       report: {
         ...base,
         sections: [{
@@ -406,7 +406,7 @@ describe('report bundle export', () => {
 
   it('carries canonical lab follow-ups and the grouped request list into DNA JSON', () => {
     const files = buildReportBundleFiles({
-      audience: 'clinician',
+      audience: 'ai',
       report: report(),
       sample,
       profileContext,
@@ -414,7 +414,7 @@ describe('report bundle export', () => {
     });
     const base = JSON.parse(files.find((file) => file.filename === 'dna_analysis.json')!.content);
     const withLab = buildReportBundleFiles({
-      audience: 'clinician',
+      audience: 'ai',
       report: {
         ...report(),
         sections: [{
@@ -463,14 +463,14 @@ describe('report bundle export', () => {
         }],
       };
     };
-    const dna = (audience: 'clinician' | 'personal') => {
+    const dna = (audience: 'ai' | 'personal') => {
       const file = buildReportBundleFiles({ audience, report: tiered(), sample, profileContext })
         .find((item) => item.filename === 'dna_analysis.json')!;
       return JSON.parse(file.content) as Record<string, any>;
     };
 
     it('gives full detail only to notable findings and tiers everything else compactly', () => {
-      const analysis = dna('clinician');
+      const analysis = dna('ai');
 
       expect(analysis.schema_version).toBe(2);
       expect(analysis.coverage).toMatchObject({ notable_findings: 1, no_notable_signal: 1, not_evaluated: 1, not_on_array: 1 });
@@ -493,7 +493,7 @@ describe('report bundle export', () => {
     });
 
     it('lists only the references that the emitted content cites', () => {
-      const analysis = dna('clinician');
+      const analysis = dna('ai');
       const cited = new Set(JSON.stringify({ ...analysis, references: undefined }).match(/REF-[A-F0-9]{8}/g));
       expect(analysis.references.map((reference: any) => reference.id).sort()).toEqual([...cited].sort());
     });
@@ -587,14 +587,13 @@ describe('ranked summary in the JSON exports', () => {
     expect(JSON.stringify(after.ranked_summary)).not.toMatch(GENOTYPE_LOOKING);
   });
 
-  it('adds it to the personal and AI bundle analysis, but not the clinician one', () => {
+  it('adds it to the personal and AI bundle analysis', () => {
     const summary = syntheticReportSummary();
-    const analysis = (audience: 'personal' | 'clinician' | 'ai') => JSON.parse(
+    const analysis = (audience: 'personal' | 'ai') => JSON.parse(
       buildReportBundleFiles({ ...opts, audience, summary }).find((f) => f.filename === 'dna_analysis.json')!.content,
     );
     expect(analysis('ai').ranked_summary).toEqual(summary);
     expect(analysis('personal').ranked_summary).toEqual(summary);
-    expect(analysis('clinician')).not.toHaveProperty('ranked_summary');
     expect(Object.keys(analysis('ai'))[2]).toBe('ranked_summary');
     expect(analysis('ai')).toHaveProperty('recommendations.themes');
   });

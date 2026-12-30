@@ -107,8 +107,8 @@ workflow see [Usage](usage/README.md). This is not a medical guide.
   refresh. Breakpoints still need clinical confirmation. Other copy-number changes
   and repeat expansions are not detected.
 - After a ClinVar update the report lists findings that are new, reclassified or
-  no longer listed, and the clinician handoff adds a genetic-counselor section
-  naming the confirmation test to ask a lab for.
+  no longer listed, and the clinician PDF lists what changed and says to confirm
+  in an accredited clinical laboratory.
 
 ### How it was tested
 

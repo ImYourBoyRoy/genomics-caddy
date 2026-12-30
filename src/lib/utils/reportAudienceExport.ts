@@ -46,7 +46,7 @@ import {
 import { yourCopiesLabel } from './plainConditionCopy';
 import { formatReferenceLine, scopeReferenceLines } from './reportReferenceScope';
 import { plausibilityNote } from './genomewideConditionDiscovery';
-import { buildClinicianSummary, renderClinicianSummaryMarkdown, reportedContextRows } from './clinicianSummary';
+import { reportedContextRows } from './clinicianSummary';
 import {
   citedReferenceIds,
   countTiers,
@@ -73,14 +73,14 @@ import {
   orientationStateLabel,
 } from './callability';
 
-export type ReportExportAudience = 'personal' | 'clinician' | 'ai';
+export type ReportExportAudience = 'personal' | 'ai';
 
 export interface ReportExportOptions {
   audience: ReportExportAudience;
   report: GeneratedReport;
   sample: GenomeSample;
   /**
-   * Deprecated compatibility field. AI and clinician audiences always include
+   * Deprecated compatibility field. The AI audience always includes
    * raw calls; Personal remains summary-oriented regardless of this value.
    */
   includeRawGenotypes?: boolean;
@@ -92,8 +92,7 @@ export interface ReportExportOptions {
   profileContext?: ProfileContext;
   /**
    * The ranked "Your summary". Personal Markdown opens with it; AI Markdown carries the same ranked block
-   * first; the AI JSON gets it as `ranked_summary`. The clinician handoff ignores it on purpose: it stays a
-   * clinician document with no food advice. Absent: every export is unchanged.
+   * first; the AI JSON gets it as `ranked_summary`. Absent: every export is unchanged.
    */
   summary?: ReportSummary;
 }
@@ -145,7 +144,7 @@ const AI_REVIEW_INSTRUCTIONS = aiPromptPolicy.export_disclosures.ai_review_instr
 
 /** Technical handoffs always retain the calls that produced their findings. */
 export function audienceRequiresRawGenotypes(audience: ReportExportAudience): boolean {
-  return audience === 'clinician' || audience === 'ai';
+  return audience === 'ai';
 }
 
 function clean(value: unknown, fallback = 'Not recorded'): string {
@@ -457,7 +456,7 @@ function renderCatalogAssociations(report: GeneratedReport, audience: ReportExpo
         const significance = association.clinical_significance ? ` — ${association.clinical_significance}` : '';
         return `- **${readableLabel(association.label)}** (${association.source_type}; ${where})${significance}`;
       }),
-      ...(associations.length > shown.length ? ['', `Showing ${shown.length} of ${associations.length}. The clinician and AI exports list them all.`] : []),
+      ...(associations.length > shown.length ? ['', `Showing ${shown.length} of ${associations.length}. The AI export lists them all.`] : []),
       '',
       FALSE_ALARM_NOTE,
     ].join('\n');
@@ -531,10 +530,10 @@ function renderGenomewideConditionDiscovery(report: GeneratedReport, audience: R
       ...shown.map((group) =>
         `- **${clean(group.condition)}** — ${clean(group.rsid)}${group.geneSymbol ? ` (${clean(group.geneSymbol)})` : ''}: ${RELEVANCE_EXPORT_LABELS[group.relevance] ?? 'Unclear'}; ${yourCopiesLabel(group.copyCount)}`),
       ...(setAside > 0
-        ? ['', `${setAside} ${setAside === 1 ? 'record was' : 'records were'} set aside because the call is implausible for a consumer DNA array or its frequency could not be checked. The clinician and AI exports list them.`]
+        ? ['', `${setAside} ${setAside === 1 ? 'record was' : 'records were'} set aside because the call is implausible for a consumer DNA array or its frequency could not be checked. The AI export lists them.`]
         : []),
       ...(unique.size > shown.length
-        ? ['', `Showing ${shown.length} of ${unique.size} credible records. The clinician and AI exports list them all, including records where the lab did not name the condition.`]
+        ? ['', `Showing ${shown.length} of ${unique.size} credible records. The AI export lists them all, including records where the lab did not name the condition.`]
         : []),
       '',
       FALSE_ALARM_NOTE,
@@ -594,7 +593,7 @@ function renderConditionCoverage(report: GeneratedReport): string {
   return lines.join('\n').trim();
 }
 
-/** Lay title plus the gene, so two results about the same pathway stay distinguishable and match the clinician copy. */
+/** Lay title plus the gene, so two results about the same pathway stay distinguishable. */
 function personalTitle(finding: ExportFinding): string {
   const gene = (finding.gene || '').trim();
   return gene && !finding.title.toLowerCase().includes(gene.toLowerCase()) ? `${finding.title} (${gene})` : finding.title;
@@ -704,48 +703,33 @@ function renderPersonalFinding(finding: ExportFinding, index: number): string {
   ].join('\n');
 }
 
-/** Values every clinician finding shares unless it says otherwise; printed once, then omitted per finding. */
-const CLINICIAN_FIELD_DEFAULTS = {
-  clinicalState: 'Not determined from this DNA result',
-  inheritanceModel: 'Not established',
-  applicability: 'All users unless context says otherwise',
-  orientationState: 'Orientation check not required',
-  callabilityState: 'Callable by this evaluator',
-  assertionStatus: 'Verified',
-} as const;
-
 function renderTechnicalFinding(
   finding: ExportFinding,
   index: number,
-  audience: ReportExportAudience = 'ai',
   extras: ExportFinding[] = [],
 ): string {
-  const compact = audience === 'clinician';
-  const differs = (value: string | undefined, fallback: string): value is string =>
-    Boolean(value) && (!compact || value !== fallback);
   return [
     `### ${index}. ${finding.gene} — ${finding.rsid}`,
     `- Section: ${finding.section}`,
     `- Variant: ${finding.variant}`,
     ...(finding.conditionLabel ? [`- Condition/topic: ${finding.conditionLabel}`] : []),
     `- Interpretation class: ${finding.interpretationClass}`,
-    ...(differs(finding.inheritanceModel, CLINICIAN_FIELD_DEFAULTS.inheritanceModel) ? [`- Inheritance model: ${finding.inheritanceModel}`] : []),
-    ...(differs(finding.clinicalState, CLINICIAN_FIELD_DEFAULTS.clinicalState) ? [`- Clinical state: ${finding.clinicalState}`] : []),
-    ...(differs(finding.applicability, CLINICIAN_FIELD_DEFAULTS.applicability) ? [`- Applicability: ${finding.applicability}`] : []),
+    ...(finding.inheritanceModel ? [`- Inheritance model: ${finding.inheritanceModel}`] : []),
+    ...(finding.clinicalState ? [`- Clinical state: ${finding.clinicalState}`] : []),
+    ...(finding.applicability ? [`- Applicability: ${finding.applicability}`] : []),
     `- Severity class: ${finding.severity}`,
-    ...(differs(finding.assertionStatus, CLINICIAN_FIELD_DEFAULTS.assertionStatus) ? [`- Assertion status: ${finding.assertionStatus}`] : []),
-    ...(audience === 'ai' ? [`- Assertion key: ${finding.assertionKey}`] : []),
-    ...(differs(finding.callabilityState, CLINICIAN_FIELD_DEFAULTS.callabilityState) ? [`- Callability: ${finding.callabilityState}`] : []),
-    ...(differs(finding.orientationState, CLINICIAN_FIELD_DEFAULTS.orientationState) ? [`- Orientation: ${finding.orientationState}`] : []),
+    ...(finding.assertionStatus ? [`- Assertion status: ${finding.assertionStatus}`] : []),
+    `- Assertion key: ${finding.assertionKey}`,
+    ...(finding.callabilityState ? [`- Callability: ${finding.callabilityState}`] : []),
+    ...(finding.orientationState ? [`- Orientation: ${finding.orientationState}`] : []),
     `- Evidence: ${finding.evidence}`,
     ...(finding.direction ? [`- Plain-language direction: ${finding.direction}`] : []),
     `- Effect allele / count: ${finding.effectAllele} / ${finding.effectCount ?? 'Not recorded'}`,
     `- Clinical confirmation: ${finding.clinicalConfirmation}`,
     ...(finding.genotype ? [`- Raw genotype call: ${finding.genotype}`] : []),
     ...(finding.normalizedGenotype && finding.normalizedGenotype !== finding.genotype ? [`- Normalized genotype: ${finding.normalizedGenotype}`] : []),
-    // Lay wording is category-level filler for a clinician; the technical interpretation carries the substance.
-    ...(compact ? [] : [`- Plain-language meaning: ${finding.plainMeaning}`]),
-    ...(!compact && finding.whyItMatters ? [`- Why it may matter: ${finding.whyItMatters}`] : []),
+    `- Plain-language meaning: ${finding.plainMeaning}`,
+    ...(finding.whyItMatters ? [`- Why it may matter: ${finding.whyItMatters}`] : []),
     ...(finding.actionability ? [`- Clinical actionability: ${finding.actionability}`] : []),
     ...(finding.publishedEffects?.length ? [`- Published effect size${finding.publishedEffects.length > 1 ? 's' : ''}: ${finding.publishedEffects.join(' | ')}`] : []),
     `- Technical interpretation: ${finding.technicalInterpretation}`,
@@ -801,7 +785,7 @@ function renderReferences(references: ReportReference[]): string {
 
 /**
  * One block per theme: the advice and examples once, then the DNA basis once (marker and gene counts,
- * evidence level). AI and clinician-style exports also list every merged idea and the marker ids, so
+ * evidence level). The AI export also lists every merged idea and the marker ids, so
  * grouping removes the repetition without losing the original items.
  */
 function renderRecommendationThemes(
@@ -955,19 +939,15 @@ function shortEvidence(evidence: string): string {
   return evidence.split(' — ')[0] || evidence;
 }
 
-function renderContextTable(groups: FindingGroup[], audience: ReportExportAudience): string[] {
+function renderContextTable(groups: FindingGroup[]): string[] {
   if (groups.length === 0) return [];
-  const header = audience === 'ai'
-    ? '| Gene | Marker | Topic | Call | Copies | Evidence | Interpretation | Refs |'
-    : '| Gene | Marker | Topic | Call | Copies | Evidence | Interpretation |';
-  const rule = audience === 'ai' ? '| --- | --- | --- | --- | --- | --- | --- | --- |' : '| --- | --- | --- | --- | --- | --- | --- |';
   return [
     '### Common and context-dependent variants',
     '',
     `${groups.length} ${groups.length === 1 ? 'variant carried here is common or has an effect that depends on context' : 'variants carried here are common or have an effect that depends on context'}. ${groups.length === 1 ? 'It is not' : 'None is'} diagnostic on its own; read ${groups.length === 1 ? 'it' : 'each'} with symptoms, labs, and history. Claim boundaries, full wording, and every reference are in the JSON export.`,
     '',
-    header,
-    rule,
+    '| Gene | Marker | Topic | Call | Copies | Evidence | Interpretation | Refs |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- |',
     ...groups.map(({ primary, extras }) => {
       const topic = primary.conditionLabel || primary.variant || primary.section;
       const cells = [
@@ -979,59 +959,25 @@ function renderContextTable(groups: FindingGroup[], audience: ReportExportAudien
         tableCell(shortEvidence(primary.evidence)),
         tableCell(firstSentence(primary.technicalInterpretation)),
       ];
-      if (audience === 'ai') {
-        const refs = primary.referenceIds;
-        cells.push(tableCell(refs.length === 0 ? '' : `${refs.slice(0, 2).join(', ')}${refs.length > 2 ? ` (+${refs.length - 2})` : ''}`));
-      }
+      const refs = primary.referenceIds;
+      cells.push(tableCell(refs.length === 0 ? '' : `${refs.slice(0, 2).join(', ')}${refs.length > 2 ? ` (+${refs.length - 2})` : ''}`));
       return `| ${cells.join(' | ')} |`;
     }),
   ];
 }
 
 /** Full cards for findings that ask for attention; a compact table for the rest. */
-function renderFindingCardsAndContext(findings: ExportFinding[], audience: 'clinician' | 'ai'): string[] {
+function renderFindingCardsAndContext(findings: ExportFinding[]): string[] {
   const groups = groupFindings(findings);
   const cards = groups.filter((group) => !group.primary.contextOnly);
   const context = groups.filter((group) => group.primary.contextOnly);
   const out: string[] = [];
   if (cards.length > 0) {
-    out.push(cards.map((group, index) => renderTechnicalFinding(group.primary, index + 1, audience, group.extras)).join('\n\n'));
+    out.push(cards.map((group, index) => renderTechnicalFinding(group.primary, index + 1, group.extras)).join('\n\n'));
   }
-  const table = renderContextTable(context, audience);
+  const table = renderContextTable(context);
   if (table.length > 0) out.push(...(cards.length > 0 ? [''] : []), ...table);
   return out;
-}
-
-function renderClinicianDefaults(): string[] {
-  return [
-    '### Defaults for the findings below',
-    '',
-    'A finding lists these fields only when it differs from:',
-    `- Inheritance model: ${CLINICIAN_FIELD_DEFAULTS.inheritanceModel}; clinical state: ${CLINICIAN_FIELD_DEFAULTS.clinicalState}`,
-    `- Applicability: ${CLINICIAN_FIELD_DEFAULTS.applicability}`,
-    `- Assertion: ${CLINICIAN_FIELD_DEFAULTS.assertionStatus}, ${CLINICIAN_FIELD_DEFAULTS.callabilityState.toLowerCase()}; ${CLINICIAN_FIELD_DEFAULTS.orientationState.toLowerCase()}`,
-  ];
-}
-
-/**
- * Clinician layout: notable findings first (most actionable first), then a compact
- * audit of quiet markers, then counts for rows that produced no conclusion.
- */
-function renderClinicianFindings(entries: TieredEntry[], findings: ExportFinding[]): string {
-  const out: string[] = ['## Detailed findings', ''];
-  if (findings.length === 0) {
-    out.push('No evaluated finding carried a notable signal.');
-  } else {
-    out.push(...renderClinicianDefaults(), '');
-    out.push(...renderFindingCardsAndContext(findings, 'clinician'));
-  }
-  const quiet = renderQuietTable(entriesOfTier(entries, 'quiet'));
-  const notEvaluated = renderNotEvaluatedSection(entriesOfTier(entries, 'not_evaluated'), false);
-  const noData = renderNotOnArray(entriesOfTier(entries, 'no_data'), false);
-  for (const block of [quiet, notEvaluated, noData]) {
-    if (block.length > 0) out.push('', ...block);
-  }
-  return out.join('\n');
 }
 
 /** Plain-language coverage note for the personal report; no per-row filler. */
@@ -1050,7 +996,7 @@ function renderPersonalCoverage(entries: TieredEntry[]): string {
 /** AI layout: full detail only for notable findings; everything else compact and machine-readable. */
 function renderAiFindings(entries: TieredEntry[], findings: ExportFinding[]): string {
   const out: string[] = ['## Structured findings', ''];
-  if (findings.length > 0) out.push(...renderFindingCardsAndContext(findings, 'ai'));
+  if (findings.length > 0) out.push(...renderFindingCardsAndContext(findings));
   else out.push('No evaluated finding carried a notable signal.');
   const quiet = renderQuietTable(entriesOfTier(entries, 'quiet'));
   const notEvaluated = renderNotEvaluatedSection(entriesOfTier(entries, 'not_evaluated'), true);
@@ -1065,25 +1011,6 @@ function renderAiFindings(entries: TieredEntry[], findings: ExportFinding[]): st
 function citedReferences(references: ReportReference[], content: string): ReportReference[] {
   const cited = citedReferenceIds(content);
   return references.filter((reference) => cited.has(reference.id));
-}
-
-function renderClinicianRequestList(report: GeneratedReport): string {
-  const plan = deriveActionablePlan(report);
-  const lines = ['## Full follow-up request list', ''];
-  if (plan.labTests.length === 0) {
-    lines.push('No DNA-linked follow-up tests were generated for this report.');
-    return lines.join('\n');
-  }
-  lines.push(
-    '### Clinician request list',
-    '',
-    'DNA-linked follow-ups grouped by clinical question. Each item is a discussion prompt, not a universal order.',
-    '',
-    '```text',
-    buildLabRequestListText(plan.labTests),
-    '```',
-  );
-  return lines.join('\n');
 }
 
 function renderPgxCoverage(report: GeneratedReport): string {
@@ -1231,8 +1158,7 @@ export function buildReportAudienceMarkdown(options: ReportExportOptions): strin
   ));
   const generatedAt = clean(options.report.generated_at);
   const header = [
-    options.audience === 'personal' ? '# Personal Simple Genomics Report' :
-      options.audience === 'clinician' ? '# Clinician Handoff — Genomics Report' : '# AI Review — Genomics Report',
+    options.audience === 'personal' ? '# Personal Simple Genomics Report' : '# AI Review — Genomics Report',
     '',
     `- Profile: ${clean(options.sample.name)}`,
     `- Sex (DNA): ${formatProfileSexLabel(options.sample.genetic_sex)}`,
@@ -1261,36 +1187,6 @@ export function buildReportAudienceMarkdown(options: ReportExportOptions): strin
       renderPersonalFindings(findings),
       renderPersonalCoverage(entries),
     ]);
-  }
-
-  if (options.audience === 'clinician') {
-    const summary = buildClinicianSummary({
-      report: options.report,
-      sample: options.sample,
-      contextLines: personalContextLines(options),
-    });
-    const allergyGuidance = deriveAllergySensitivityGuidance(options.report);
-    const hasAllergyContent = allergyGuidance.dnaContexts.length > 0 || allergyGuidance.medicationSafety.length > 0;
-    return finish(
-      [
-        ...header,
-        '',
-        ...renderClinicianSummaryMarkdown(summary),
-        '',
-        `> ${aiPromptPolicy.export_disclosures.clinician_handoff_boundary}`,
-      ],
-      [
-        renderClinicianFindings(entries, findings),
-        renderPgxCoverage(options.report),
-        renderConditionEvidence(options.report, options.audience),
-        renderCatalogAssociations(options.report, options.audience),
-        renderGenomewideConditionDiscovery(options.report, options.audience),
-        renderConditionCoverage(options.report),
-        hasAllergyContent ? renderAllergyGuidance(options.report) : '',
-        renderClinicianRequestList(options.report),
-        renderImportProvenance(options.report).join('\n'),
-      ],
-    );
   }
 
   return finish(

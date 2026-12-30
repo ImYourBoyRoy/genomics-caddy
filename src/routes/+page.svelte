@@ -36,6 +36,7 @@
   import type { ReferenceUpdateMode } from "#lib/utils/referenceAutoPrefs.js";
   import Sidebar from "#lib/components/sidebar/Sidebar.svelte";
   import EmptyState from "#lib/components/common/EmptyState.svelte";
+  import LibraryNotice from "#lib/components/common/LibraryNotice.svelte";
   import ProfileChooser from "#lib/components/samples/ProfileChooser.svelte";
   import { forgetRememberedProfileIf, rememberProfileId } from "#lib/utils/startupProfileChoice.js";
   import { trackStickyHeader } from "#lib/utils/stickyHeader.js";
@@ -1128,6 +1129,7 @@
            keep the workspace out of the DOM until the overlay is gone; otherwise the helix
            freezes while the report paints behind it. -->
       {#if !isBootstrapping}
+      <LibraryNotice profileCount={samples.length} />
       {#if isImportPreparing || isImporting || importPhase === "awaiting-confirmation"}
         <ImportWorkspaceState
           phase={importPhase}

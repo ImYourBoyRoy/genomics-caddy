@@ -22,7 +22,7 @@
     <p class="finding-changes-headline">{summary.headline}</p>
     {#if summary.lines.length > 0}
       <ul class="finding-changes-list">
-        {#each summary.lines as line (line)}
+        {#each summary.lines as line, index (index)}
           <li>{line}</li>
         {/each}
       </ul>

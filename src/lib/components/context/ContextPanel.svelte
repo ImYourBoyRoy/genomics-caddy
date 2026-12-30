@@ -350,7 +350,7 @@
   <section class="context-export pg-card" aria-labelledby="context-export-title">
     <div class="context-export-text">
       <h3 id="context-export-title" class="pg-card-title">{hasContent ? 'Your notes can travel with exports' : 'Nothing added yet'}</h3>
-      <p class="pg-helper" role="note">When you export or enable profile context for Connected Chat, these saved details travel with {selectedSample.name}'s DNA review as separate user-provided context. AI and clinician handoffs always include the raw genotype calls needed to trace findings.</p>
+      <p class="pg-helper" role="note">When you export or enable profile context for Connected Chat, these saved details travel with {selectedSample.name}'s DNA review as separate user-provided context. AI exports always include the raw genotype calls needed to trace findings.</p>
     </div>
   </section>
 </div>

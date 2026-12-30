@@ -11,10 +11,9 @@ import { clinicalActionabilityLabel, effectEvidenceLines } from './effectEvidenc
 import { describeFindingChanges, FINDING_CHANGES_CAVEAT } from './findingChanges';
 
 /**
- * Deterministic, tool-generated lead summary for the clinician handoff.
+ * Deterministic, tool-generated summary for the clinician.
  *
- * One model feeds both the Markdown export and the printable clinician sheet so
- * the two never disagree. Every row names the matched marker it is based on; no
+ * The printable clinician sheet renders this model. Every row names the matched marker it is based on; no
  * row is produced from catalog presence alone, and nothing here is model output.
  */
 
@@ -31,7 +30,7 @@ export interface ClinicianPriorityFinding {
   /** Published, source-checked effect size with the outcome it was measured for; empty when none is recorded. */
   effect: string;
   /** What the result lets someone do (guideline step, confirm-then-discuss, or none established), as a short label; the
-   * guideline and reasoning behind it are on the finding's card in the detailed handoff. Empty when not recorded. */
+   * guideline and reasoning behind it are on the finding's card in the app. Empty when not recorded. */
   actionability: string;
 }
 
@@ -52,7 +51,7 @@ export interface ClinicianPgxRow {
 export interface ClinicianClinVarRow {
   gene: string;
   rsid: string;
-  /** Named conditions only (unnamed lab records are left to the detailed handoff). */
+  /** Named conditions only (unnamed lab records are left to the full report). */
   conditions: string;
   copies: string;
   /** ClinVar's classification and the strongest review status among the matched records. */
@@ -120,7 +119,7 @@ export interface ClinicianSummaryInput {
 const READING_GUIDE = [
   'A consumer-array call is an observation, not a diagnosis. Common variants are probabilistic context.',
   '“Not evaluated” means no scored conclusion was produced; it is not a negative result.',
-  'In the detailed clinician handoff, every finding names its evidence tier, allele and assay limits, and source IDs.',
+  'The patient’s full report in Genomics Caddy gives the evidence, limits and sources behind each finding.',
   'Nothing in this document recommends starting, stopping, or changing a medication.',
 ];
 
@@ -131,7 +130,7 @@ const PGX_STATUS_LABELS: Record<string, string> = {
 };
 
 // Only a curator-confirmed large effect (high_risk) or a confirmation request leads the summary. Common
-// variants (moderate_risk, low_risk) are individually small and are listed in the detailed handoff.
+// variants (moderate_risk, low_risk) are individually small and are left to the full report.
 const PRIORITY_RANK: Record<string, number> = {
   high_risk: 1,
   confirmation_required: 2,
@@ -223,7 +222,7 @@ function addDistinct(list: string[], item: string): void {
 
 function summarizeConfirmations(items: string[]): string {
   if (items.length <= MAX_CONFIRMATIONS) return items.join('; ');
-  return `${items.slice(0, MAX_CONFIRMATIONS).join('; ')} (+${items.length - MAX_CONFIRMATIONS} more in the clinician handoff)`;
+  return `${items.slice(0, MAX_CONFIRMATIONS).join('; ')} (+${items.length - MAX_CONFIRMATIONS} more in the full report)`;
 }
 
 /**
@@ -421,7 +420,7 @@ export function readableComponents(ids: readonly string[]): string {
   const panel = internal > 0 ? `${internal} panel-level ${internal === 1 ? 'component' : 'components'} (structural variants, copy number or phasing)` : '';
   const MAX_NAMED = 6;
   const listed = named.length > MAX_NAMED
-    ? `${named.slice(0, MAX_NAMED).join(', ')} (+${named.length - MAX_NAMED} more in the clinician handoff)`
+    ? `${named.slice(0, MAX_NAMED).join(', ')} (+${named.length - MAX_NAMED} more not listed here)`
     : named.join(', ');
   return [listed, panel].filter(Boolean).join('; ');
 }
@@ -478,7 +477,7 @@ export const CLINICIAN_CLINVAR_NOTE = 'ClinVar lists these exact variants as pat
 
 export function clinicianClinvarOverflowText(summary: ClinicianSummary): string {
   const n = summary.clinvarOverflow;
-  return n > 0 ? `${n} more ClinVar ${n === 1 ? 'variant is' : 'variants are'} listed in the clinician handoff.` : '';
+  return n > 0 ? `${n} more ClinVar ${n === 1 ? 'variant is' : 'variants are'} not shown in this summary. The full report in Genomics Caddy lists them.` : '';
 }
 
 export const CLINICIAN_EMPTY_PGX = 'No curated pharmacogenomic pathway had a component in this report.';
@@ -487,12 +486,12 @@ export const CLINICIAN_EMPTY_TESTS = 'No DNA-linked follow-up tests were generat
 export function clinicianPriorityOverflowText(summary: ClinicianSummary): string {
   const n = summary.priorityOverflow;
   if (n <= 0) return '';
-  return `${n} more flagged ${n === 1 ? 'finding is' : 'findings are'} listed in the clinician handoff.`;
+  return `${n} more flagged ${n === 1 ? 'finding is' : 'findings are'} not shown in this summary. The full report in Genomics Caddy lists ${n === 1 ? 'it' : 'them'}.`;
 }
 
 export function clinicianTestsFootnote(summary: ClinicianSummary): string {
   return summary.testsOverflow > 0
-    ? `${summary.testsOverflow} more in the clinician handoff's request list. These are discussion prompts, not orders.`
+    ? `${summary.testsOverflow} more follow-up ${summary.testsOverflow === 1 ? 'item is' : 'items are'} not shown in this summary. These are discussion prompts, not orders.`
     : 'These are discussion prompts, not orders.';
 }
 
@@ -528,7 +527,7 @@ export function renderCounselorHandoffMarkdown(handoff: CounselorHandoff): strin
       COUNSELOR_LAB_NOTE,
     );
     if (handoff.confirmationsOverflow > 0) {
-      lines.push('', `${handoff.confirmationsOverflow} more ${handoff.confirmationsOverflow === 1 ? 'variant is' : 'variants are'} listed in the detailed handoff.`);
+      lines.push('', `${handoff.confirmationsOverflow} more ${handoff.confirmationsOverflow === 1 ? 'variant is' : 'variants are'} not listed here.`);
     }
   }
   if (handoff.changesHeadline) {

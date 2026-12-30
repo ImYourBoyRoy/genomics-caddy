@@ -267,7 +267,7 @@ describe('print: the clinician sheet', () => {
   const sheetPrint = sheet.slice(sheet.indexOf('@media print'));
 
   it('prints alone, black on white, with no capitals', () => {
-    expect(sheetPrint).toContain("html[data-print-target='clinician'] body > *:not(.clinician-print-sheet)");
+    expect(sheetPrint).toContain("html[data-print-target='clinician'] body > *:not(.clinician-print-host)");
     expect(sheetPrint).toMatch(/background: #fff !important;/);
     expect(sheetPrint).not.toContain('text-transform');
     expect(stripComments(sheetPrint)).not.toMatch(/position:\s*(?:fixed|sticky|absolute)/);

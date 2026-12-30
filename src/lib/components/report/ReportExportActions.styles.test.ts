@@ -13,7 +13,6 @@ describe('report export actions', () => {
       'Save personal report',
       'Clinician PDF',
       'Report PDF',
-      'Clinician handoff',
       'AI-ready JSON',
       'AI review bundle',
       'Curated pack JSON',
@@ -30,7 +29,7 @@ describe('report export actions', () => {
     expect(markup.slice(primary - 80, primary + 260)).toContain("onExportAudience('personal')");
     expect(primary).toBeLessThan(menuIndex);
     expect(markup).toContain('<summary>Share or export</summary>');
-    for (const label of ['Clinician PDF', 'Report PDF', 'Clinician handoff', 'AI-ready JSON', 'AI review bundle', 'Curated pack JSON', 'Full catalog associations']) {
+    for (const label of ['Clinician PDF', 'Report PDF', 'AI-ready JSON', 'AI review bundle', 'Curated pack JSON', 'Full catalog associations']) {
       expect(markup.indexOf(label), label).toBeGreaterThan(menuIndex);
     }
     // The old bar is gone: no "Export" heading, no strip, no "More" summary.
@@ -41,11 +40,21 @@ describe('report export actions', () => {
 
   it('groups the menu by who the file is for, with technical files last', () => {
     expect(markup).toContain('aria-label="Share or export options, including technical files"');
-    const order = ['For your doctor', 'For AI tools', 'Technical files'].map((label) => markup.indexOf(label));
+    const order = ['Full report', 'For your doctor', 'For AI tools', 'Technical files'].map((label) => markup.indexOf(label));
     expect(order.every((index) => index > menuIndex)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(markup.indexOf('Curated pack JSON')).toBeGreaterThan(markup.indexOf('Technical files'));
     expect(markup.indexOf('Clinician PDF')).toBeLessThan(markup.indexOf('For AI tools'));
+  });
+
+  it('gives the doctor group exactly one option, the searchable clinician PDF', () => {
+    const doctor = markup.slice(markup.indexOf('For your doctor'), markup.indexOf('For AI tools'));
+    expect(doctor.match(/<button\b/g)).toHaveLength(1);
+    expect(doctor).toContain('runAndClose(onPrintClinician)');
+    expect(doctor).toContain('Clinician PDF');
+    expect(markup.indexOf('Report PDF')).toBeLessThan(markup.indexOf('For your doctor'));
+    expect(markup).not.toContain('Clinician handoff');
+    expect(markup).not.toContain("onExportAudience('clinician')");
   });
 
   it('closes the menu after a choice, on Escape (focus returns to its summary) and on an outside click', () => {
@@ -56,7 +65,7 @@ describe('report export actions', () => {
     expect(source).toContain('if (moreEl) moreEl.open = false;');
     expect(source).toContain('moreEl.contains(event.target)');
     // Every item in the menu closes it.
-    expect(markup.match(/onclick=\{\(\) => runAndClose\(/g)?.length).toBe(7);
+    expect(markup.match(/onclick=\{\(\) => runAndClose\(/g)?.length).toBe(6);
   });
 
   it('says what holds raw genotype calls beside the technical files and in the menu that saves them', () => {

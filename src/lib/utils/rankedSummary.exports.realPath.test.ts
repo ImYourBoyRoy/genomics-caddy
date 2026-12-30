@@ -5,7 +5,7 @@ Real-path check of the ranked "Your summary" in every export and in Ask AI.
 The unit tests beside each module use a hand-written summary. This file instead builds a report from PUBLIC marker
 metadata in the shipped packs (no person's data; the only invented part is a synthetic call so the markers are
 evaluated), derives the summary the way the app does (`summaryForReport`), and runs EVERY export path with it:
-personal / clinician / AI Markdown, the bundle files, the AI review JSON, the Ask AI system prompt, the consultation
+personal / AI Markdown, the bundle files, the AI review JSON, the Ask AI system prompt, the consultation
 pack, and the starter questions. It also runs a synthetic summary that carries the newer optional fields
 (`signal_size`, `medicine_notes`) through the same paths, so they are checked whether or not the ranking engine
 already fills them.
@@ -293,32 +293,19 @@ describe.each(cases)('every export path: $name', ({ report, summary }) => {
     expect(JSON.stringify(parsed.ranked_summary)).not.toMatch(GENOTYPE_LIKE_PATTERN);
   });
 
-  it('puts the summary in the personal and AI bundle files, and not in the clinician ones', () => {
-    for (const audience of ['personal', 'clinician', 'ai'] as const) {
+  it('puts the summary in the personal and AI bundle files', () => {
+    for (const audience of ['personal', 'ai'] as const) {
       const files = buildReportBundleFiles(optionsFor(report, summary, audience));
       const analysis = JSON.parse(files.find((file) => file.filename === 'dna_analysis.json')!.content);
       const markdown = files.find((file) => file.filename === 'report.md')!.content;
-      if (audience === 'clinician') {
-        expect(analysis).not.toHaveProperty('ranked_summary');
-        expect(markdown).not.toContain('Your summary');
-        expect(markdown).not.toContain('Ranked summary');
-      } else {
-        expect(analysis.ranked_summary).toEqual(JSON.parse(JSON.stringify(summary)));
-        expect(markdown).toContain(audience === 'personal' ? '## Your summary' : '## Ranked summary');
-      }
+      expect(analysis.ranked_summary).toEqual(JSON.parse(JSON.stringify(summary)));
+      expect(markdown).toContain(audience === 'personal' ? '## Your summary' : '## Ranked summary');
     }
   });
 
-  it('leaves the clinician handoff and the print sheet exactly as they are without a summary', () => {
-    const withSummary = buildReportAudienceMarkdown(optionsFor(report, summary, 'clinician'));
-    const without = buildReportAudienceMarkdown(optionsFor(report, undefined, 'clinician'));
-    expect(withSummary).toBe(without);
-    // Same files and bytes in the bundle (the manifest carries a clock, so it is left out).
-    const bundle = (value: ReportSummary | undefined) => buildReportBundleFiles(optionsFor(report, value, 'clinician'))
-      .filter((file) => file.filename !== 'manifest.json');
-    expect(bundle(summary)).toEqual(bundle(undefined));
+  it('keeps the ranked summary and its food picks out of the clinician print sheet', () => {
     // The print sheet reads the clinician summary only; it takes no ranked summary at all.
-    const contextLines = personalContextLines(optionsFor(report, summary, 'clinician'));
+    const contextLines = personalContextLines(optionsFor(report, summary, 'ai'));
     const print = JSON.stringify(buildClinicianSummary({ report, sample, contextLines }));
     expect(print).not.toContain('Your summary');
     expect(print).not.toContain('Foods to eat');
@@ -346,7 +333,7 @@ describe.each(cases)('every export path: $name', ({ report, summary }) => {
         hits.push(`${where}: ...${flat(text.slice(Math.max(0, at - 40), at + 90))}...`);
       }
     };
-    for (const audience of ['personal', 'clinician', 'ai'] as const) {
+    for (const audience of ['personal', 'ai'] as const) {
       scan(`${audience} Markdown`, buildReportAudienceMarkdown(optionsFor(report, summary, audience)));
       for (const file of buildReportBundleFiles(optionsFor(report, summary, audience))) scan(`${audience} bundle ${file.filename}`, file.content);
     }

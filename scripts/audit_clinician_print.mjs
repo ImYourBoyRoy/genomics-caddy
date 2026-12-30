@@ -58,7 +58,7 @@ const wordy = markers
 const READING_GUIDE = [
   'A consumer-array call is an observation, not a diagnosis. Common variants are probabilistic context.',
   '“Not evaluated” means no scored conclusion was produced; it is not a negative result.',
-  'In the detailed clinician handoff, every finding names its evidence tier, allele and assay limits, and source IDs.',
+  'The patient’s full report in Genomics Caddy gives the evidence, limits and sources behind each finding.',
   'Nothing in this document recommends starting, stopping, or changing a medication.',
 ];
 
@@ -73,7 +73,7 @@ function priorityRows(count) {
       rsid: m.rsid,
       topic: m.variant_name || m.gene,
       evidence: 'Tier A: clinical guideline',
-      confirmation: `${m.confirm_with.slice(0, 3).join('; ')}${m.confirm_with.length > 3 ? ` (+${m.confirm_with.length - 3} more in the clinician handoff)` : ''}`,
+      confirmation: `${m.confirm_with.slice(0, 3).join('; ')}${m.confirm_with.length > 3 ? ` (+${m.confirm_with.length - 3} more in the full report)` : ''}`,
       limit: m.do_not_claim[0],
     });
     if (rows.length === count) break;
@@ -131,6 +131,7 @@ function summary(kind) {
     readingGuide: READING_GUIDE,
     counts: { evaluated: 612, priority: 3, notEvaluated: 310, notOnArray: 180, pgxIncomplete: 4, clinvar: 1 },
     priority: [], priorityOverflow: 0, clinvar: [], clinvarOverflow: 0, tests: [], testsOverflow: 0, pgx: [], context: [],
+    counselor: { confirmations: [], confirmationsOverflow: 0, changesHeadline: '', changeLines: [], questions: [] },
   };
   if (kind === 'empty') return { ...base, counts: { ...base.counts, priority: 0, pgxIncomplete: 0, clinvar: 0 } };
   if (kind === 'typical') {
@@ -179,7 +180,7 @@ try {
   for (const kind of ['empty', 'typical', 'heavy', 'worst']) {
     const output = ssrRender(module.default, { props: { summary: summary(kind) } });
     for (const paper of ['Letter', 'A4']) {
-      const html = `<!doctype html><html lang="en" data-print-target="clinician"><head><meta charset="utf-8"><title>Clinician summary ${kind}</title>${output.head}<style>@media print { @page { size: ${paper}; margin: 0.55in; } }</style></head><body>${output.body}</body></html>`;
+      const html = `<!doctype html><html lang="en" data-print-target="clinician"><head><meta charset="utf-8"><title>Clinician summary ${kind}</title>${output.head}<style>@media print { @page { size: ${paper}; margin: 0.55in; } }</style></head><body><div class="clinician-print-host">${output.body}</div></body></html>`;
       const file = path.join(workDir, `clinician-${kind}-${paper}.html`);
       const pdf = path.join(workDir, `clinician-${kind}-${paper}.pdf`);
       fs.writeFileSync(file, html);
@@ -205,7 +206,7 @@ for (const r of results) {
   if (!r.hasHeading) problems.push('Review first section missing');
   if (r.kind === 'worst') {
     // Capped tables must say what they left out instead of silently dropping it.
-    const notes = [['flagged findings? (is|are) listed', 'priority overflow'], ['ClinVar variants? (is|are) listed', 'ClinVar overflow'], ["more in the clinician\\s+handoff's request list", 'follow-up overflow']];
+    const notes = [['flagged findings? (is|are) not shown', 'priority overflow'], ['ClinVar variants? (is|are) not shown', 'ClinVar overflow'], ['more follow-up items? (is|are) not shown', 'follow-up overflow']];
     for (const [pattern, label] of notes) {
       if (!new RegExp(pattern, 'i').test(r.text.replace(/\s+/g, ' ').replace(/\s+/g, ' '))) problems.push(`${label} note not printed`);
     }

@@ -77,7 +77,7 @@ Consumer arrays miss most rare variants. See
   sequencing files it also asks gnomAD about your ClinVar-matched variants
   (position and alleles only); you can turn that off.
 - If you connect an AI or research service, selected findings or raw genotype
-  calls may be sent to it. AI and clinician exports include raw calls.
+  calls may be sent to it. AI exports include raw calls.
 - Your library is **not encrypted**. Use full-disk encryption, and never commit
   DNA files to GitHub.
 

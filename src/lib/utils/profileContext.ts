@@ -37,9 +37,9 @@ export interface ProfileContextNotes {
 }
 
 export interface ProfileExportPreferences {
-  /** @deprecated AI and clinician handoffs always include raw calls. */
+  /** @deprecated AI handoffs always include raw calls. */
   includeRawGenotypesInClinician: boolean;
-  /** @deprecated AI and clinician handoffs always include raw calls. */
+  /** @deprecated AI handoffs always include raw calls. */
   includeRawGenotypesInAi: boolean;
 }
 

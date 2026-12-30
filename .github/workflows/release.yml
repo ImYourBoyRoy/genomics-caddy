@@ -2,7 +2,8 @@
 # Tag-only desktop publish. Quality gate is the reusable CI workflow; this job
 # only builds signed installers after Validate passes. Push a v* tag (e.g. v0.2.5)
 # that matches package.json / tauri.conf.json. Draft GitHub Releases include
-# latest.json for in-app updates. Publish the draft after smoke-checking artifacts.
+# latest.json for in-app updates. Publish the draft only after verify-release passes: it checks
+# the signatures and launches the downloaded packages (.github/workflows/verify-release.yml).
 # Signing secrets: TAURI_SIGNING_PRIVATE_KEY and TAURI_SIGNING_PRIVATE_KEY_PASSWORD.
 # Matrix jobs run one at a time so tauri-action can merge latest.json safely.
 # Use tauri-apps/tauri-action@v1 (latest 1.0.0). There is no @v2 action tag.
@@ -17,8 +18,22 @@ on:
       - "v*"
 
 jobs:
+  verify-tag:
+    name: Tag matches the manifest versions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Compare the pushed tag with every manifest
+        env:
+          TAG: ${{ github.ref_name }}
+        run: node ./scripts/check_release_version.mjs "$TAG"
+
   validate:
     name: Validate release candidate
+    needs: verify-tag
     uses: ./.github/workflows/ci.yml
 
   publish-tauri:
@@ -198,3 +213,12 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: node ./scripts/build_pack_bundle.mjs --out "${RUNNER_TEMP}/pack-bundle" --sign --upload --tag "${{ github.ref_name }}"
+
+  verify-release:
+    name: Verify the draft release
+    needs: [publish-tauri, publish-pack-bundle]
+    permissions:
+      contents: write
+    uses: ./.github/workflows/verify-release.yml
+    with:
+      tag: ${{ github.ref_name }}

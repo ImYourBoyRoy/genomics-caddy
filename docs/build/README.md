@@ -58,13 +58,37 @@ build. That zip is a PKZip of `DNA-Tools.exe` plus `Data/.keep` with no `./`
 prefixes, so Windows Explorer can open it, and the job signs it with the
 same minisign key (`GenomicsCaddy-portable-windows.zip.sig`). Do not create
 it with `tar -a` (Windows bsdtar stores `./…` entries that look empty in
-Explorer; GNU tar writes a tar archive named `.zip`). The macOS job rebuilds the DMG as a folder containing the `.app` and
-an empty `Data/` directory. Tauri deletes the live `.app` after it writes the
+Explorer; GNU tar writes a tar archive named `.zip`). The macOS job rebuilds the DMG as a drag-to-install window with the
+`.app` beside a link to `/Applications`. It has no `Data/` folder: the app keeps its
+library in `~/Library/Application Support/Genomics Caddy/Data`. When the Apple
+secrets are set the app and DMG are Developer ID signed and notarized. Tauri deletes the live `.app` after it writes the
 DMG, so that rebuild unpacks `Genomics Caddy.app.tar.gz` (and falls back to
 the just-built DMG) instead of looking only at `bundle/macos/*.app`.
 `bundle.targets` includes `app` so macOS updater artifacts are first-class.
 Other formats: [compile_instructions.md](../../compile_instructions.md).
-Publish the draft from the GitHub Releases UI after you inspect artifacts.
+Publish the draft from the GitHub Releases UI only after the run is green and
+you have inspected the artifacts. The draft exists even when a later check
+fails.
+
+### What the release run verifies
+
+- The tag matches `package.json`, `tauri.conf.json` and `Cargo.toml`
+  (`scripts/check_release_version.mjs`), before anything is built.
+- `verify-release.yml`: every `.sig` and every `latest.json` entry checks
+  against the updater public key in `tauri.conf.json`, and that key is the one
+  the previous release shipped (`scripts/verify_release_signatures.mjs`).
+- The downloaded AppImage, DMG, `app.tar.gz`, portable zip and NSIS installer
+  are launched on clean runners (`scripts/release_smoke.mjs`). Each must create
+  its library, including the database that only the loaded interface creates,
+  and stay up. The AppImage, `app.tar.gz` and portable zip are also upgraded
+  from the previous release in place.
+
+Run **Verify Release** by hand (Actions, with a tag) to repeat these checks on
+an existing draft or published release.
+
+A Windows portable update that cannot replace a file (usually a second window
+still open) keeps the old version, shows a message and writes
+`portable-update-error.txt` beside the exe.
 
 The desktop app checks that endpoint quietly on launch. A dismissible banner
 offers the new version; confirm then downloads the signed artifact. Windows

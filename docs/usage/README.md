@@ -179,6 +179,10 @@ review; replacing an existing profile always needs explicit confirmation.
    exact matches found, and elapsed time. A current-step estimate appears after
    enough scan progress is available.
 
+If an import fails, the error screen says whether the profile was saved and offers
+**Try again**. Closing the window during an import asks first. If the app is stopped
+while replacing a profile, the previous data is put back at the next start.
+
 Empty files and conflicting duplicate marker rows are rejected. `NN` stays
 no-data. Mixed `N` calls are blocked as ambiguous.
 

@@ -101,6 +101,11 @@ export async function importGenome(
   });
 }
 
+/** The answer to the "an import is still running" warning: close the app anyway. */
+export async function closeDuringImport(): Promise<void> {
+  return invoke<void>("close_during_import");
+}
+
 export async function inspectGenome(filePath: string): Promise<GenomeImportPreview> {
   return invoke<GenomeImportPreview>("inspect_genome", { filePath });
 }

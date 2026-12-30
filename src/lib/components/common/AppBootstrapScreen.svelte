@@ -70,6 +70,10 @@
     resourceSync?: ResourceSyncTelemetry | null;
     workspaceActionLabel?: string;
     onContinue?: () => void;
+    /** What a failed import left behind, stated on the error screen. */
+    errorLead?: string;
+    /** Shows "Try again" on a failed import. */
+    onRetry?: () => void;
   }
 
   let {
@@ -88,6 +92,8 @@
     resourceSync = null,
     workspaceActionLabel = "",
     onContinue,
+    errorLead = "",
+    onRetry,
   }: Props = $props();
 
   let isError = $derived(phase === "error");
@@ -325,7 +331,7 @@
           : "Your local genome workspace is loaded and waiting."}
       {:else if isError}
         {mode === "import"
-          ? "The import stopped safely. No incomplete profile was left behind; return to the workspace to retry."
+          ? errorLead || "The import did not finish. Try again, or return to the workspace."
           : "Check the database path and try restarting the app."}
       {:else if mode === "resources"}
         Downloading and indexing local catalogs — this may take a while for large references.{#if resourceSync?.skipped}{" "}{resourceSync.skipped} already up to date.{/if}
@@ -413,6 +419,12 @@
 
     {#if status && !isError && mode === "startup"}
       <BootstrapStatReveal {status} {phase} />
+    {/if}
+
+    {#if mode === "import" && isError && onRetry}
+      <button type="button" class="workspace-action bootstrap-motion" onclick={() => onRetry?.()}>
+        Try again
+      </button>
     {/if}
 
     {#if showWorkspaceAction}

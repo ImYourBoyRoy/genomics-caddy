@@ -9,6 +9,7 @@
     selectFile,
     checkChainStatus,
     downloadChain as apiDownloadChain,
+    closeDuringImport,
     getResearchJobStatus,
     getOllamaToken,
     logJsError,
@@ -57,6 +58,8 @@
   import { runPageBootstrap } from "#lib/utils/pageBootstrap.js";
   import {
     runImportGenome,
+    loadImportedProfile,
+    type ImportGenomeParams,
     warmReport as runWarmReport,
     triggerReport as runTriggerReport,
     reloadReport as runReloadReport,
@@ -142,6 +145,7 @@
   let pendingImportConfirmation = $state<(() => void | Promise<void>) | null>(null);
   let importFailedStep = $state<ImportStepId | null>(null);
   let importOverlayDismissed = $state(false);
+  let importSavedSampleId = $state<number | null>(null);
   let isChainDownloaded = $state(false);
   let isDownloadingChain = $state(false);
 
@@ -663,6 +667,23 @@
       unlistenProgress = unlisten;
     });
 
+    let unlistenCloseRequest: (() => void) | null = null;
+    listen("import-close-requested", () => {
+      dialogStore.choice(
+        "A DNA import is still running. If you close now it stops: an unfinished new profile is not saved, and a profile being replaced keeps its previous data.",
+        [
+          { id: "keep", label: "Keep importing", variant: "accent" },
+          { id: "close", label: "Close anyway", variant: "danger" },
+        ],
+        async (choice) => {
+          if (choice === "close") await closeDuringImport();
+        },
+        "Import still running",
+      );
+    }).then(unlisten => {
+      unlistenCloseRequest = unlisten;
+    });
+
     let unlistenBootstrap: (() => void) | null = null;
     listen<string>("bootstrap-progress", (event) => {
       bootstrapMessage = event.payload;
@@ -682,6 +703,7 @@
       if (unlistenProgress) unlistenProgress();
       if (unlistenReportProgress) unlistenReportProgress();
       if (unlistenBootstrap) unlistenBootstrap();
+      if (unlistenCloseRequest) unlistenCloseRequest();
       stopResearchEventListeners();
     };
   });
@@ -808,42 +830,58 @@
       filePath,
       sampleNameInput,
       existingSamples: samples,
+      reportFailure: () => reportError,
       selectedSampleId: selectedSample?.id ?? null,
       onConfirmationRequired: (onConfirm, replacingExisting) => {
         pendingImportConfirmation = onConfirm;
         importReplacingExisting = replacingExisting;
       },
-      onState: (patch) => {
-        if (patch.importPhase === "error") {
-          importFailedStep = importStepForPhase(importPhase) ?? "validate";
-          importOverlayDismissed = false;
-        } else if (patch.importPhase !== undefined) {
-          importFailedStep = null;
-          if (patch.importPhase !== "awaiting-confirmation") importOverlayDismissed = false;
-        }
-        if (patch.isImportPreparing !== undefined) isImportPreparing = patch.isImportPreparing;
-        if (patch.isImporting !== undefined) {
-          isImporting = patch.isImporting;
-          if (patch.isImporting) importOverlayDismissed = false;
-        }
-        if (patch.importError !== undefined) importError = patch.importError;
-        if (patch.importSuccess !== undefined) importSuccess = patch.importSuccess;
-        if (patch.progressPercent !== undefined) progressPercent = patch.progressPercent;
-        if (patch.progressStatus !== undefined) progressStatus = patch.progressStatus;
-        if (patch.importPhase !== undefined) importPhase = patch.importPhase;
-        if (patch.importPreview !== undefined) importPreview = patch.importPreview;
-        if (patch.importProfileName !== undefined) importProfileName = patch.importProfileName;
-        if (patch.filePath !== undefined) filePath = patch.filePath;
-        if (patch.sampleNameInput !== undefined) sampleNameInput = patch.sampleNameInput;
-      },
-      refreshSamples: async () => {
-        // Refresh without selecting the first row implicitly. The import
-        // waterfall selects and warms the exact returned profile next.
-        const loaded = await fetchSamples();
-        samples = loaded;
-        return loaded;
-      },
+      onState: applyImportState,
+      // Refresh without selecting the first row implicitly. The import
+      // waterfall selects and warms the exact returned profile next.
+      refreshSamples,
       selectSample,
+    });
+  }
+
+  function applyImportState(patch: Parameters<ImportGenomeParams["onState"]>[0]) {
+    if (patch.importPhase === "error") {
+      importFailedStep = importStepForPhase(importPhase) ?? "validate";
+      importOverlayDismissed = false;
+    } else if (patch.importPhase !== undefined) {
+      importFailedStep = null;
+      if (patch.importPhase !== "awaiting-confirmation") importOverlayDismissed = false;
+    }
+    if (patch.isImportPreparing !== undefined) isImportPreparing = patch.isImportPreparing;
+    if (patch.isImporting !== undefined) {
+      isImporting = patch.isImporting;
+      if (patch.isImporting) importOverlayDismissed = false;
+    }
+    if (patch.importError !== undefined) importError = patch.importError;
+    if (patch.importSuccess !== undefined) importSuccess = patch.importSuccess;
+    if (patch.progressPercent !== undefined) progressPercent = patch.progressPercent;
+    if (patch.progressStatus !== undefined) progressStatus = patch.progressStatus;
+    if (patch.importPhase !== undefined) importPhase = patch.importPhase;
+    if (patch.importPreview !== undefined) importPreview = patch.importPreview;
+    if (patch.importProfileName !== undefined) importProfileName = patch.importProfileName;
+    if (patch.importSavedSampleId !== undefined) importSavedSampleId = patch.importSavedSampleId;
+    if (patch.filePath !== undefined) filePath = patch.filePath;
+    if (patch.sampleNameInput !== undefined) sampleNameInput = patch.sampleNameInput;
+  }
+
+  /** "Try again": a saved profile is only reopened; otherwise the same file is checked and imported again. */
+  function retryImport() {
+    if (importSavedSampleId === null) {
+      void importGenome(new Event("submit"));
+      return;
+    }
+    void loadImportedProfile({
+      sampleId: importSavedSampleId,
+      successMessage: `Profile ${importProfileName} is ready.`,
+      onState: applyImportState,
+      refreshSamples,
+      selectSample,
+      reportFailure: () => reportError,
     });
   }
 
@@ -970,6 +1008,10 @@
     importFailedStep={importFailedStep}
     showWorkspaceAction={importPhase === "error"}
     workspaceActionLabel="Return to workspace"
+    errorLead={importSavedSampleId === null
+      ? "The import did not finish. No new data was saved; any profile you already had is kept."
+      : "Your profile was saved. Only opening it or building its report failed."}
+    onRetry={retryImport}
     onContinue={() => {
       importOverlayDismissed = true;
     }}

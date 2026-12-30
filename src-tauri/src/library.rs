@@ -802,6 +802,8 @@ pub fn erase_library_data() -> Result<(), String> {
     let inputs = gather_inputs(None);
     let data_dir = paths::resolve_data_dir();
     erase_library_leaves(&data_dir)?;
+    // Folders from an interrupted profile replacement or deletion hold genotypes too.
+    crate::db::remove_all_profile_leftovers(&data_dir)?;
     reset_pointer(&inputs)?;
     for cache_root in webview_cache_dirs() {
         for leaf in ["WebKitCache", "CacheStorage", "GPUCache"] {

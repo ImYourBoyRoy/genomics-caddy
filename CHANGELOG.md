@@ -40,6 +40,8 @@
 
 ### Fixed (PDF export)
 - **macOS: neither PDF export did anything.**
+- macOS and Linux: the Report PDF no longer slices lines, overlaps headings or leaves large blank areas, and
+  collapsed panels such as the lab follow-ups now print.
 - The clinician PDF now includes what to ask a lab for and questions for a genetic counselor, and words sequencing files correctly.
 
 ### Fixed (doctor export)

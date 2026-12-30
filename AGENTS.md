@@ -980,7 +980,9 @@ Personal, clinician, and AI exports are generated deterministically by the tool
 so enforce the relevance contract with tests (`exportInvariants.test.ts`), not a
 runtime checker.
 All printing goes through `utils/printDialog.ts`: `window.print()` is a promise on macOS (it needs
-`core:webview:allow-print`), so await it and never restore on `afterprint`. The clinician sheet words VCF
+`core:webview:allow-print`), so await it and never restore on `afterprint`.
+WebKit splits tall grid and flex boxes badly across pages: the full report print runs `utils/printFlow.ts` first
+(restored with the rest of the screen). Check report layout changes by printing on macOS or Linux, not only Chromium. The clinician sheet words VCF
 sources as sequencing. The only clinician export is the printable sheet
 (`ClinicianPrintSheet.svelte`, mounted into its own `body` host by `clinicianPrint.ts` and kept
 until the user is back in the app, because WebView2 returns from `print()` early). It renders

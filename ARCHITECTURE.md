@@ -5,8 +5,8 @@ untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
 - Files: **1120**
-- Total size: **39.9 MB** (41,815,243 bytes)
-- Text lines (non-binary): **482,136**
+- Total size: **39.9 MB** (41,820,043 bytes)
+- Text lines (non-binary): **482,240**
 - Directories: **88**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,7 +14,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 482.1 KB
+- [`(repository root)`](#repository-root) — 21 files, 482.4 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.9 KB
@@ -29,7 +29,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`docs/images`](#docs-images) — 10 files, 1.6 MB
 - [`docs/mcp`](#docs-mcp) — 1 files, 5.5 KB
 - [`docs/superpowers/specs`](#docs-superpowers-specs) — 14 files, 1.9 MB
-- [`docs/usage`](#docs-usage) — 1 files, 37.7 KB
+- [`docs/usage`](#docs-usage) — 1 files, 37.9 KB
 - [`reference_files`](#reference_files) — 3 files, 7.4 MB
 - [`research`](#research) — 2 files, 11.2 KB
 - [`research/evidence`](#research-evidence) — 5 files, 2.4 MB
@@ -86,7 +86,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/components/samples`](#src-lib-components-samples) — 3 files, 14.8 KB
 - [`src/lib/components/search`](#src-lib-components-search) — 3 files, 26.8 KB
 - [`src/lib/components/settings`](#src-lib-components-settings) — 8 files, 66.5 KB
-- [`src/lib/components/sidebar`](#src-lib-components-sidebar) — 20 files, 251.5 KB
+- [`src/lib/components/sidebar`](#src-lib-components-sidebar) — 20 files, 251.7 KB
 - [`src/lib/constants`](#src-lib-constants) — 3 files, 2.6 KB
 - [`src/lib/dev`](#src-lib-dev) — 4 files, 39.1 KB
 - [`src/lib/marker-packs`](#src-lib-marker-packs) — 58 files, 5.8 MB
@@ -111,9 +111,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 115.3 KB | 1,200 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `AGENTS.md` | 115.4 KB | 1,201 | Repo-local agent rules: packs, privacy, and validation gates. |
 | `ARCHITECTURE.md` | 135.5 KB | 1,664 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 98.5 KB | 292 | Tracked file `CHANGELOG.md`. |
+| `CHANGELOG.md` | 98.7 KB | 294 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -248,7 +248,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `README.md` | 37.7 KB | 604 | How to import DNA, read reports, and share exports. |
+| `README.md` | 37.9 KB | 607 | How to import DNA, read reports, and share exports. |
 
 ## `reference_files`
 
@@ -614,7 +614,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `gene_screen.rs` | 42.8 KB | 878 | Per-gene "rare syndrome" screen for genes the marker packs flag as clinically important but that an ordinary SNP file rarely covers (for example SYNGAP1, SCN2A, CHD8, BRCA1, TSC2). |
 | `inference_host.rs` | 21.3 KB | 635 | Dynamic inference-host and Ollama model capability discovery. |
 | `lib.rs` | 109.2 KB | 2,806 | Tauri library entry point and command handler declarations. |
-| `library.rs` | 47.2 KB | 1,254 | Resolve, display, and relocate the personal Genomics Caddy library folder. |
+| `library.rs` | 51.2 KB | 1,350 | Resolve, display, and relocate the personal Genomics Caddy library folder. |
 | `liftover.rs` | 15.8 KB | 435 | Memory-efficient coordinate liftover (GRCh37 → GRCh38) using UCSC chain files. |
 | `main.rs` | 3.1 KB | 84 | Entry point for the Tauri app. |
 | `mcp.rs` | 84.2 KB | 2,000 | Model Context Protocol (MCP) server implementation for genomic database interaction. |
@@ -1137,7 +1137,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `DownloadProgressDetails.styles.test.ts` | 1.5 KB | 31 | CSS/layout tests for `DownloadProgressDetails`. |
 | `DownloadProgressDetails.svelte` | 4.4 KB | 150 | Svelte UI component `DownloadProgressDetails`. |
 | `LibraryPanel.styles.test.ts` | 1.3 KB | 34 | CSS/layout tests for `LibraryPanel`. |
-| `LibraryPanel.svelte` | 4.9 KB | 152 | Open, change, reset, and erase the resolved library folder. |
+| `LibraryPanel.svelte` | 5.0 KB | 152 | Open, change, reset, and erase the resolved library folder. |
 | `ProgressTrack.svelte` | 1.4 KB | 46 | Svelte UI component `ProgressTrack`. |
 | `referenceActivity.test.ts` | 10.8 KB | 239 | Tests for `referenceActivity`. |
 | `referenceActivity.ts` | 9.6 KB | 215 | Pure "what is the app doing with reference data right now?" model. |
@@ -1150,7 +1150,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `ReferenceDatabasesPanel.svelte` | 4.1 KB | 103 | The sidebar's ONE "Reference data" card: a plain status line ("All set", "4 of 9 databases ready", "Downloading…"), one calm sentence, a single primary action when something is…. |
 | `referenceDataCard.test.ts` | 5.2 KB | 109 | Tests for `referenceDataCard`. |
 | `referenceDataCard.ts` | 3.8 KB | 100 | The plain wording of the sidebar's one "Reference data" card: a one-line status ("All set", "4 of 9 databases ready", "Downloading…"), one calm sentence under it, and the single…. |
-| `Sidebar.svelte` | 94.3 KB | 2,211 | Svelte UI component `Sidebar`. |
+| `Sidebar.svelte` | 94.4 KB | 2,213 | Svelte UI component `Sidebar`. |
 | `Sidebar.update-state.test.ts` | 8.1 KB | 116 | Tests for `Sidebar.update-state`. |
 | `sidebarSurfaces.styles.test.ts` | 9.6 KB | 194 | CSS/layout tests for `sidebarSurfaces`. |
 

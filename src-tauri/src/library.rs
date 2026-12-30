@@ -621,36 +621,95 @@ fn owned_by_same_user(_source: &Path, _per_user_home: &Path) -> bool {
     true
 }
 
-/// macOS: move a library that 0.2.17 or earlier kept beside the app into Application Support, so
-/// it is not left on the Desktop (which iCloud can sync) or in /Applications. Entries are renamed,
-/// never copied or deleted, and an interrupted move resumes on the next launch. A library on
-/// another drive (`/Volumes`) or in a folder the user chose stays put.
-pub fn adopt_adjacent_mac_library(inputs: &DataDirInputs) -> Result<bool, String> {
-    let chosen = inputs.env_override.as_deref().is_some_and(|raw| !raw.trim().is_empty())
-        || pointer_path_for_user(inputs.pointer_contents.as_deref(), &sanitize_username(&inputs.username))
-            .is_some();
-    if !inputs.mac_app_bundle || chosen || inputs.portable_root.starts_with("/Volumes") {
-        return Ok(false);
-    }
-    let source = inputs.portable_root.join("Data");
-    let dest = inputs.per_user_home.join("Data");
-    let staging = inputs.per_user_home.join(ADOPT_STAGING_DIR);
-    let resuming = staging.is_dir();
-    if !resuming && (!inputs.adjacent_library || inputs.per_user_library || !inputs.adjacent_writable) {
-        return Ok(false);
+/// Written when an older library in an iCloud-synced folder is picked; the next start moves it
+/// into Application Support, before any database is open.
+const ADOPT_REQUEST_FILE: &str = "adopt-library.txt";
+
+/// The library in `folder`, or in its `Data/` (the folder an older app sat in).
+fn older_library_in(folder: &Path) -> Option<PathBuf> {
+    [folder.to_path_buf(), folder.join("Data")]
+        .into_iter()
+        .find(|dir| dir.join("user_genome.db").is_file() || dir.join("user_genome.db.enc").is_file())
+}
+
+fn has_profiles(dir: &Path) -> bool {
+    paths::samples_dir(dir)
+        .read_dir()
+        .is_ok_and(|entries| entries.flatten().any(|entry| entry.path().is_dir()))
+}
+
+/// Records that `source` should replace a library that has no profiles yet. Returns the folder it
+/// will be in after the restart.
+fn request_adoption(source: &Path, current: &Path, inputs: &DataDirInputs) -> Result<PathBuf, String> {
+    if has_profiles(current) {
+        return Err("This library already has profiles, so an older library cannot be brought in over it.".to_string());
     }
     fs::create_dir_all(&inputs.per_user_home)
         .map_err(|error| format!("Could not create {}: {error}", inputs.per_user_home.display()))?;
-    if source.is_dir() && !owned_by_same_user(&source, &inputs.per_user_home) {
+    file_utils::atomic_write(
+        &inputs.per_user_home.join(ADOPT_REQUEST_FILE),
+        source.to_string_lossy().as_bytes(),
+    )?;
+    reset_pointer(inputs)?;
+    Ok(inputs.per_user_home.join("Data"))
+}
+
+/// macOS: move a library into Application Support, so it is not left on the Desktop (which iCloud
+/// can sync) or in /Applications. That is the one the user picked, or else one that 0.2.17 or
+/// earlier kept beside the app. A library on another drive (`/Volumes`) or in a folder the user
+/// chose stays put.
+pub fn adopt_adjacent_mac_library(inputs: &DataDirInputs) -> Result<bool, String> {
+    if !inputs.mac_app_bundle {
         return Ok(false);
     }
-    // An existing folder without a library (a log, say) is set aside, not overwritten.
+    let request = inputs.per_user_home.join(ADOPT_REQUEST_FILE);
+    if let Ok(picked) = fs::read_to_string(&request) {
+        let source = PathBuf::from(picked.trim());
+        let resuming = inputs.per_user_home.join(ADOPT_STAGING_DIR).is_dir();
+        let moved = (resuming || older_library_in(&source).is_some())
+            && move_into_app_support(&source, inputs, has_profiles)?;
+        let _ = fs::remove_file(request);
+        return Ok(moved);
+    }
+    let chosen = inputs.env_override.as_deref().is_some_and(|raw| !raw.trim().is_empty())
+        || pointer_path_for_user(inputs.pointer_contents.as_deref(), &sanitize_username(&inputs.username))
+            .is_some();
+    if chosen || inputs.portable_root.starts_with("/Volumes") {
+        return Ok(false);
+    }
+    let resuming = inputs.per_user_home.join(ADOPT_STAGING_DIR).is_dir();
+    if !resuming && (!inputs.adjacent_library || inputs.per_user_library || !inputs.adjacent_writable) {
+        return Ok(false);
+    }
+    move_into_app_support(&inputs.portable_root.join("Data"), inputs, library_looks_occupied)
+}
+
+/// Entries are renamed, never copied or deleted, through a staging folder so that an interrupted
+/// move resumes on the next launch. `keep` says whether the library already there must stay.
+fn move_into_app_support(
+    source: &Path,
+    inputs: &DataDirInputs,
+    keep: fn(&Path) -> bool,
+) -> Result<bool, String> {
+    let dest = inputs.per_user_home.join("Data");
+    let staging = inputs.per_user_home.join(ADOPT_STAGING_DIR);
+    fs::create_dir_all(&inputs.per_user_home)
+        .map_err(|error| format!("Could not create {}: {error}", inputs.per_user_home.display()))?;
+    if source.is_dir() && !owned_by_same_user(source, &inputs.per_user_home) {
+        return Ok(false);
+    }
+    // What is already there is set aside, never overwritten.
     if dest.exists() {
-        if library_looks_occupied(&dest) {
+        if keep(&dest) {
             return Ok(false);
         }
         if fs::remove_dir(&dest).is_err() {
-            let aside = inputs.per_user_home.join("Data.previous");
+            let mut aside = inputs.per_user_home.join("Data.previous");
+            let mut number = 1;
+            while aside.exists() {
+                number += 1;
+                aside = inputs.per_user_home.join(format!("Data.previous-{number}"));
+            }
             fs::rename(&dest, &aside)
                 .map_err(|error| format!("Could not set aside {}: {error}", dest.display()))?;
         }
@@ -677,8 +736,10 @@ pub fn adopt_adjacent_mac_library(inputs: &DataDirInputs) -> Result<bool, String
     fs::rename(&staging, &dest)
         .map_err(|error| format!("Could not finish moving the library to {}: {error}", dest.display()))?;
     // Only removed when nothing else is left in them.
-    let _ = fs::remove_file(inputs.portable_root.join(UNINSTALL_HINT_FILE));
-    let _ = fs::remove_dir(&source);
+    if let Some(beside) = source.parent() {
+        let _ = fs::remove_file(beside.join(UNINSTALL_HINT_FILE));
+    }
+    let _ = fs::remove_dir(source);
     Ok(true)
 }
 
@@ -704,6 +765,11 @@ pub fn relocate_library(current: &Path, dest: &Path, mode: RelocateMode, inputs:
     if inputs.mac_app_bundle
         && std::env::var_os("HOME").is_some_and(|home| is_icloud_folder(&dest, Path::new(&home)))
     {
+        if mode == RelocateMode::Use
+            && let Some(source) = older_library_in(&dest)
+        {
+            return request_adoption(&source, current, inputs);
+        }
         return Err("iCloud can upload Desktop, Documents and iCloud Drive. Choose a folder outside them.".to_string());
     }
     // "Use" opens whatever is in the folder. "Move" copies over it, so it must not hold a library.
@@ -777,9 +843,9 @@ pub fn set_library_dir(dest: String, mode: String) -> Result<LibraryStatus, Stri
     let relocate = RelocateMode::parse(&mode)?;
     let inputs = gather_inputs(None);
     let current = paths::resolve_data_dir();
-    relocate_library(&current, Path::new(&dest), relocate, &inputs)?;
+    let path = relocate_library(&current, Path::new(&dest), relocate, &inputs)?;
     let resolved = ResolvedDataDir {
-        path: PathBuf::from(&dest),
+        path,
         mode: DataDirMode::CustomPointer,
     };
     Ok(status_from_resolved(&resolved, &inputs))
@@ -1060,6 +1126,33 @@ mod tests {
         assert!(adopt_adjacent_mac_library(&inputs).expect("resume"));
         assert!(inputs.per_user_home.join("Data/user_genome.db").is_file());
         assert!(inputs.per_user_home.join("Data/clinvar.db").is_file());
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn macos_brings_in_a_picked_library_over_one_without_profiles() {
+        let root = temp_dir("adopt-picked");
+        let mut inputs = adoptable_inputs(&root);
+        // The old app folder; the new app runs from somewhere without a library beside it.
+        let old_app_folder = inputs.portable_root.clone();
+        inputs.portable_root = root.join("Applications");
+        inputs.adjacent_library = false;
+        let dest = inputs.per_user_home.join("Data");
+        fs::create_dir_all(dest.join("samples")).expect("fresh library");
+        fs::write(dest.join("user_genome.db"), "fresh").expect("fresh database");
+
+        let source = older_library_in(&old_app_folder).expect("old library");
+        assert_eq!(request_adoption(&source, &dest, &inputs), Ok(dest.clone()));
+        assert!(adopt_adjacent_mac_library(&inputs).expect("adopt"));
+
+        assert_eq!(fs::read_to_string(dest.join("user_genome.db")).expect("moved"), "user_genome.db");
+        assert_eq!(
+            fs::read_to_string(inputs.per_user_home.join("Data.previous/user_genome.db")).expect("kept"),
+            "fresh"
+        );
+        assert!(!inputs.per_user_home.join(ADOPT_REQUEST_FILE).exists());
+        // A library with profiles is never replaced.
+        assert!(request_adoption(&source, &dest, &inputs).is_err());
         let _ = fs::remove_dir_all(root);
     }
 

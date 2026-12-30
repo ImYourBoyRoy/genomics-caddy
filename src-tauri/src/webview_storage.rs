@@ -33,6 +33,15 @@ pub(crate) fn migrate_before_first_window() {
     }
 }
 
+/// Removes the pre-0.2.18 copy, for "Erase".
+#[cfg(target_os = "macos")]
+pub(crate) fn forget_old_storage() {
+    if let Some(home) = std::env::var_os("HOME") {
+        let old = Path::new(&home).join("Library/WebKit").join(OLD_ID).join("WebsiteData");
+        let _ = fs::remove_dir_all(old);
+    }
+}
+
 fn has_local_storage(dir: &Path) -> bool {
     fs::read_dir(dir).is_ok_and(|entries| {
         entries.flatten().any(|entry| {

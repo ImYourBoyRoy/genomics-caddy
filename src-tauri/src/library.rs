@@ -1232,6 +1232,18 @@ pub fn reset_library_dir() -> Result<LibraryStatus, String> {
     Ok(status_from_resolved(&resolved, &inputs))
 }
 
+/// The uninstaller's erase of a folder the person chose: only what the app wrote there.
+pub fn erase_for_uninstall(dir: &Path) -> Result<(), String> {
+    if !dir.is_dir() {
+        return Ok(());
+    }
+    if in_use_elsewhere(dir) {
+        return Err(OPEN_ELSEWHERE_MESSAGE.to_string());
+    }
+    erase_library_leaves(dir, false)?;
+    crate::db::remove_all_profile_leftovers(dir)
+}
+
 fn erase_library_data_blocking() -> Result<(), String> {
     let change = LibraryChange::start()?;
     let inputs = gather_inputs(None);
@@ -1256,6 +1268,9 @@ fn erase_library_data_blocking() -> Result<(), String> {
             }
         }
     }
+    // Or the next start would carry the old version's saved health context back in.
+    #[cfg(target_os = "macos")]
+    crate::webview_storage::forget_old_storage();
     change.keep_until_restart();
     Ok(())
 }
@@ -1270,6 +1285,20 @@ pub async fn erase_library_data() -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn uninstall_erase_keeps_the_persons_own_files() {
+        let folder = temp_dir("uninstall");
+        fs::create_dir_all(folder.join("exports")).expect("folders");
+        fs::write(folder.join("user_genome.db"), "synthetic").expect("database");
+        fs::write(folder.join("exports/holiday.txt"), "mine").expect("own file");
+        fs::write(folder.join("notes.txt"), "mine").expect("own file");
+        erase_for_uninstall(&folder).expect("erase");
+        assert!(!folder.join("user_genome.db").exists());
+        assert!(folder.join("exports/holiday.txt").is_file());
+        assert!(folder.join("notes.txt").is_file());
+        let _ = fs::remove_dir_all(folder);
+    }
     use std::sync::atomic::{AtomicUsize, Ordering};
 
     static TEST_COUNTER: AtomicUsize = AtomicUsize::new(0);

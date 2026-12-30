@@ -73,7 +73,7 @@ EXPLICIT = {
     "scripts/print_agent_ui_endpoint.mjs": "Print the live 127.0.0.1 agent-UI URL from the runtime endpoint file.",
     "scripts/lib/agentUiEndpoint.mjs": "Discover and canonicalize loopback agent-UI / Vite endpoints.",
     "scripts/sign_updater_artifact.sh": "Minisign one updater artifact without printing the private key.",
-    "src-tauri/windows/hooks.nsh": "NSIS uninstall: follow uninstall-library.txt, including custom folders.",
+    "src-tauri/windows/hooks.nsh": "NSIS hooks: delete a library only on request; protect it from old uninstallers.",
     "src/lib/styles/components/global-dialogs.css": "Alert, confirm, and choice overlay using theme tokens.",
     "src/lib/styles/components/library-panel.css": "Sidebar library-folder control using theme tokens.",
     "src/lib/components/sidebar/LibraryPanel.svelte": "Open, change, reset, and erase the resolved library folder.",

@@ -74,7 +74,9 @@ export async function resetLibraryDir(): Promise<LibraryStatus> {
 }
 
 export async function eraseLibraryData(): Promise<void> {
-  return invoke<void>("erase_library_data");
+  await invoke<void>("erase_library_data");
+  // Medications, allergies and the diary are saved by the webview, not in the library.
+  localStorage.clear();
 }
 
 export async function getAppBootstrap(): Promise<AppBootstrapStatus> {

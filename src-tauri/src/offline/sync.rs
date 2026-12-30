@@ -22,8 +22,8 @@ use super::manifest::{
     asset_def, local_path, tier_budget_bytes,
 };
 use super::registry::{
-    ProbeWrite, RegistryRow, indexed_row_count, read_registry, record_remote_probe,
-    record_remote_probes, row_count_for_asset, table_has_rows,
+    ProbeWrite, RegistryRow, catalog_sidecar_file, catalog_table_for, indexed_row_count,
+    read_registry, record_remote_probe, record_remote_probes, row_count_for_asset, table_has_rows,
     table_max_rowid, upsert_registry,
 };
 use super::scheduler::{self, ByteBudget, Job, JobState, MAX_PARALLEL_DOWNLOADS};
@@ -302,6 +302,9 @@ fn asset_semantic_refresh_required(conn: &Connection, asset_id: OfflineAssetId) 
     if asset_id == OfflineAssetId::ClinvarVariantSummary {
         return clinvar_lacks_variants_without_rsids(conn);
     }
+    if asset_id == OfflineAssetId::DbsnpWithdrawnJson {
+        return dbsnp_lost_withdrawn_flags(conn);
+    }
     if asset_id != OfflineAssetId::PharmgkbClinicalVariants {
         return false;
     }
@@ -373,6 +376,32 @@ fn clinvar_lacks_variants_without_rsids(conn: &Connection) -> bool {
         )
         .unwrap_or(true);
     !has_unindexed
+}
+
+/// True when the withdrawn import is recorded but the database holds no withdrawn flag: older versions erased
+/// the flags when the merged file was imported again. Index lookups only.
+fn dbsnp_lost_withdrawn_flags(conn: &Connection) -> bool {
+    let recorded = read_registry(conn, OfflineAssetId::DbsnpWithdrawnJson.as_str())
+        .is_some_and(|row| row.indexed_at.is_some());
+    if !recorded
+        || !super::schema::schema_attached(conn, "dbsnp")
+        || !table_has_rows(conn, "dbsnp.rsid_aliases")
+    {
+        return false;
+    }
+    let has_flag: bool = conn
+        .query_row(
+            "SELECT EXISTS(SELECT 1 FROM dbsnp.rsid_aliases WHERE withdrawn = 1)",
+            [],
+            |row| row.get(0),
+        )
+        .unwrap_or(true);
+    !has_flag
+}
+
+/// True when this asset's own import is on record with rows. A new download clears the record.
+fn has_recorded_import(registry: Option<&RegistryRow>) -> bool {
+    registry.is_some_and(|row| row.indexed_at.is_some() && row.row_count > 0)
 }
 
 const APP_OWNED_SQLITE_DATABASES: &[&str] = &[
@@ -902,7 +931,13 @@ pub(super) fn assemble_tiers(inputs: &[AssetInput]) -> (Vec<OfflineTierStatus>, 
         for input in inputs.iter().filter(|input| input.def.tier == tier) {
             let def = input.def;
             let reg = input.reg.as_ref();
-            let (local_present, row_count) = (input.local_present, input.row_count);
+            let row_count = input.row_count;
+            // An imported database keeps working after "Delete downloaded file", so it
+            // still counts as installed.
+            let local_present = input.local_present
+                || (catalog_table_for(def.id).is_some()
+                    && row_count > 0
+                    && has_recorded_import(reg));
             let semantic_refresh_required = input.semantic_refresh_required;
 
             let mut update_available = semantic_refresh_required
@@ -935,6 +970,8 @@ pub(super) fn assemble_tiers(inputs: &[AssetInput]) -> (Vec<OfflineTierStatus>, 
                 "Refresh required: study alleles and effect directions need re-import".to_string()
             } else if semantic_refresh_required && def.id == OfflineAssetId::ClinvarVariantSummary {
                 "Refresh required: pathogenic variants without rsIDs need re-import (sequencing files and gene coverage)".to_string()
+            } else if semantic_refresh_required && def.id == OfflineAssetId::DbsnpWithdrawnJson {
+                "Refresh required: withdrawn rsID flags need re-import".to_string()
             } else if semantic_refresh_required {
                 "Refresh required: ClinPGx annotations need re-import".to_string()
             } else if !local_present {
@@ -1251,6 +1288,8 @@ struct DecisionInput {
     skip_if_current: bool,
     sample_given: bool,
     present: bool,
+    /// The downloaded file is gone but the database built from it is recorded and usable.
+    database_only: bool,
     remote_newer: bool,
     semantic_refresh_required: bool,
     indexed_rows: u64,
@@ -1259,6 +1298,18 @@ struct DecisionInput {
 
 /// Same rules as the old sequential loop, as a pure function.
 fn decide_action(input: &DecisionInput) -> PlannedAction {
+    if input.database_only {
+        // There is no file to import from: anything but "keep it" needs a download.
+        let outdated = input.force
+            || input.remote_newer
+            || input.semantic_refresh_required
+            || (input.kind == AssetKind::GwasSync && input.registry_update_available);
+        return if input.skip_if_current && !outdated {
+            PlannedAction::UpToDate
+        } else {
+            PlannedAction::Download
+        };
+    }
     match input.kind {
         AssetKind::RemoteFile => {
             if input.force || !input.present || input.remote_newer {
@@ -1413,6 +1464,10 @@ fn emit_view(app: Option<&AppHandle>, view: &JobView, stage: AssetStage, detail:
         return;
     }
     let (mut present, bytes) = stat_file_facts(&view.path);
+    if !present && view.row_count > 0 && has_recorded_import(view.reg.as_ref()) {
+        present = catalog_sidecar_file(view.def.id)
+            .is_some_and(|file| view.data_dir.join(file).is_file());
+    }
     if !present && view.def.id == OfflineAssetId::GwasCatalog {
         present = asset_local_present(
             &view.data_dir,
@@ -1509,6 +1564,43 @@ fn lock_ignoring_poison<T>(mutex: &StdMutex<T>) -> std::sync::MutexGuard<'_, T> 
     mutex
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
+/// Record a finished download. The new file has not been imported, so the asset's
+/// "indexed" record is cleared in the same transaction.
+fn record_download(
+    conn: &Connection,
+    def: &OfflineAssetDef,
+    path: &Path,
+    url: &str,
+    head: &RemoteHead,
+    bytes: u64,
+    sha256: Option<&str>,
+) -> Result<(), String> {
+    let tx = conn.unchecked_transaction().map_err(|e| e.to_string())?;
+    upsert_registry(
+        &tx,
+        def.id,
+        def.tier,
+        path,
+        url,
+        Some(head),
+        bytes,
+        sha256,
+        0,
+        head.content_filename
+            .as_deref()
+            .or(head.last_modified.as_deref()),
+        false,
+    )?;
+    if catalog_table_for(def.id).is_some() {
+        tx.execute(
+            "UPDATE reference.offline_asset_registry SET indexed_at = NULL WHERE asset_id = ?",
+            rusqlite::params![def.id.as_str()],
+        )
+        .map_err(|e| e.to_string())?;
+    }
+    tx.commit().map_err(|e| e.to_string())
 }
 
 /// Download one asset with retries, keep the registry current and report
@@ -1643,20 +1735,14 @@ async fn run_download(ctx: DownloadCtx) -> Result<DownloadDone, JobFailure> {
     let record_path = path.clone();
     let recorded = tauri::async_runtime::spawn_blocking(move || {
         with_conn(&db_path, |conn| {
-            upsert_registry(
+            record_download(
                 conn,
-                def.id,
-                def.tier,
+                def,
                 &record_path,
                 url,
-                Some(&head),
+                &head,
                 bytes,
                 hash.as_deref(),
-                0,
-                head.content_filename
-                    .as_deref()
-                    .or(head.last_modified.as_deref()),
-                false,
             )?;
             Ok(read_registry(conn, def.id.as_str()))
         })
@@ -1728,6 +1814,7 @@ struct AssetFacts {
     def: &'static OfflineAssetDef,
     path: PathBuf,
     present: bool,
+    database_only: bool,
     reg: Option<RegistryRow>,
     registry_rows: u64,
     indexed_rows: u64,
@@ -1745,14 +1832,18 @@ fn gather_fact(
     let present = asset_local_present(data_dir, custom_dir, def, &path);
     let reg = read_registry(conn, def.id.as_str());
     let registry_rows = registry_row_count(conn, def.id);
-    let semantic_refresh_required = def.kind == AssetKind::RemoteFile
-        && present
-        && !force
-        && asset_semantic_refresh_required(conn, def.id);
-    // The registry holds the count the last import recorded. Only an asset
-    // whose registry count is empty is counted in its table, and never the
-    // variant index (that would open every profile database).
-    let indexed_rows = if registry_rows > 0 {
+    // A catalog counts as indexed only on this asset's own recorded import: dbSNP
+    // merged and withdrawn share a table, and an interrupted import leaves old rows.
+    // Otherwise the registry holds the count the last import recorded, and only an
+    // asset whose registry count is empty is counted in its table (never the
+    // variant index, which would open every profile database).
+    let indexed_rows = if catalog_table_for(def.id).is_some() {
+        if has_recorded_import(reg.as_ref()) {
+            indexed_row_count(conn, def.id, reg.as_ref())
+        } else {
+            0
+        }
+    } else if registry_rows > 0 {
         registry_rows
     } else if def.id == OfflineAssetId::Tier2VariantLocus {
         0
@@ -1761,10 +1852,16 @@ fn gather_fact(
     } else {
         0
     };
+    let database_only = !present && catalog_table_for(def.id).is_some() && indexed_rows > 0;
+    let checks_content = (def.kind == AssetKind::RemoteFile && (present || database_only))
+        || (def.kind == AssetKind::GwasSync && database_only);
+    let semantic_refresh_required =
+        checks_content && !force && asset_semantic_refresh_required(conn, def.id);
     AssetFacts {
         def,
         path,
         present,
+        database_only,
         reg,
         registry_rows,
         indexed_rows,
@@ -2323,7 +2420,11 @@ async fn run_sync(request: SyncRequest<'_>) -> Result<Vec<OfflineSyncResult>, St
 
     let probe_candidates: Vec<_> = facts
         .iter()
-        .filter(|fact| fact.def.kind == AssetKind::RemoteFile && fact.present && !force)
+        .filter(|fact| {
+            fact.def.kind == AssetKind::RemoteFile
+                && (fact.present || fact.database_only)
+                && !force
+        })
         .filter_map(|fact| fact.def.url.map(|url| (fact.def.id, url, fact.reg.clone())))
         .collect();
     for fact in facts
@@ -2359,6 +2460,7 @@ async fn run_sync(request: SyncRequest<'_>) -> Result<Vec<OfflineSyncResult>, St
             skip_if_current,
             sample_given: sample_id.is_some(),
             present: fact.present,
+            database_only: fact.database_only,
             remote_newer: newer.get(&def.id).copied().unwrap_or(false),
             semantic_refresh_required: fact.semantic_refresh_required,
             indexed_rows: fact.indexed_rows,
@@ -2717,6 +2819,13 @@ fn import_asset_outcome(
             | OfflineAssetId::GwasCatalog
     ) {
         if let Some(local) = resolve_local_asset_path(&path) {
+            emit_import_step(
+                app,
+                id,
+                0,
+                0,
+                &format!("Checking the downloaded {} file…", def.label),
+            );
             verify_local_hash_sidecar(&local)?;
         }
     }
@@ -2842,31 +2951,9 @@ fn import_asset_outcome(
         }
     };
 
-    // The count the registry stores is the table's real count; the ready event
-    // reports the same number so the live view and the next status check agree.
     let mut final_rows = row_count;
     if id != OfflineAssetId::Tier2VariantLocus && id != OfflineAssetId::GnomadIndexManifest {
-        let final_path = if let Some(local_path) = resolve_local_asset_path(&path) {
-            compress_if_large(&local_path, DEFAULT_COMPRESSION_THRESHOLD_BYTES)?
-        } else {
-            path.clone()
-        };
-        let n = std::fs::metadata(&final_path).map(|m| m.len()).unwrap_or(0);
-        let hash = sha256_file(&final_path).ok();
-        final_rows = row_count_for_asset(conn, id);
-        upsert_registry(
-            conn,
-            id,
-            def.tier,
-            &final_path,
-            def.url.unwrap_or("derived"),
-            None,
-            n,
-            hash.as_deref(),
-            final_rows,
-            None,
-            false,
-        )?;
+        final_rows = record_import(conn, def, &path, row_count, app)?;
     }
 
     Ok(ImportOutcome {
@@ -2874,6 +2961,109 @@ fn import_asset_outcome(
         row_count: final_rows,
         registry: None,
     })
+}
+
+/// Indeterminate (`percent` 0 with no rows) or near-complete progress for the steps
+/// around an import that report nothing themselves.
+fn emit_import_step(
+    app: Option<&AppHandle>,
+    id: OfflineAssetId,
+    rows: u64,
+    percent: u64,
+    message: &str,
+) {
+    if let Some(handle) = app {
+        let _ = handle.emit(
+            "offline:import_progress",
+            serde_json::json!({
+                "asset_id": id.as_str(),
+                "rows_processed": rows,
+                "percent": percent,
+                "rows_per_second": 0,
+                "eta_seconds": null,
+                "message": message,
+            }),
+        );
+    }
+}
+
+/// Record a committed import, then tidy the source file. Returns the row count stored.
+///
+/// The record comes first: closing the app while the file is compressed or hashed must
+/// not leave a finished database marked as not indexed.
+fn record_import(
+    conn: &Connection,
+    def: &OfflineAssetDef,
+    path: &Path,
+    imported_rows: u64,
+    app: Option<&AppHandle>,
+) -> Result<u64, String> {
+    let id = def.id;
+    let local_path = resolve_local_asset_path(path).unwrap_or_else(|| path.to_path_buf());
+    let file_len = |file: &Path| std::fs::metadata(file).map_or(0, |m| m.len());
+    let downloaded = read_registry(conn, id.as_str());
+    let downloaded_bytes = file_len(&local_path);
+    upsert_registry(
+        conn,
+        id,
+        def.tier,
+        &local_path,
+        def.url.unwrap_or("derived"),
+        None,
+        downloaded_bytes,
+        downloaded.as_ref().and_then(|r| r.local_sha256.as_deref()),
+        imported_rows,
+        None,
+        false,
+    )?;
+
+    emit_import_step(
+        app,
+        id,
+        imported_rows,
+        99,
+        &format!("Finishing {}: checking the downloaded file…", def.label),
+    );
+    // The import is already recorded, so a failed compression only costs disk space.
+    let final_path = compress_if_large(&local_path, DEFAULT_COMPRESSION_THRESHOLD_BYTES)
+        .unwrap_or_else(|error| {
+            crate::app_log::log("OFFLINE_SYNC", &format!("compress {}: {error}", id.as_str()));
+            local_path.clone()
+        });
+    let final_bytes = file_len(&final_path);
+    // The download already hashed this exact file; do not read gigabytes again.
+    let known_hash = downloaded
+        .filter(|row| final_path == local_path && row.local_bytes as u64 == final_bytes)
+        .and_then(|row| row.local_sha256);
+    let hash = known_hash.or_else(|| sha256_file(&final_path).ok());
+
+    // dbSNP merged and withdrawn share a table, so each keeps its importer's own count.
+    let rows = if matches!(
+        id,
+        OfflineAssetId::DbsnpMergedJson | OfflineAssetId::DbsnpWithdrawnJson
+    ) {
+        imported_rows
+    } else {
+        row_count_for_asset(conn, id)
+    };
+    let indexed_at = (catalog_table_for(id).is_some() && rows > 0)
+        .then(crate::research::util::unix_now);
+    conn.execute(
+        "UPDATE reference.offline_asset_registry
+         SET local_path = ?, local_bytes = ?, local_sha256 = ?, row_count = ?,
+             indexed_at = COALESCE(indexed_at, ?)
+         WHERE asset_id = ?",
+        rusqlite::params![
+            final_path.to_string_lossy(),
+            final_bytes as i64,
+            hash,
+            rows as i64,
+            indexed_at,
+            id.as_str()
+        ],
+    )
+    .map_err(|e| e.to_string())?;
+    Ok(rows)
 }
 
 fn asset_local_present(
@@ -3553,6 +3743,7 @@ mod tests {
             skip_if_current: true,
             sample_given: false,
             present: true,
+            database_only: false,
             remote_newer: false,
             semantic_refresh_required: false,
             indexed_rows: 10,
@@ -3594,6 +3785,109 @@ mod tests {
         input.file_only = true;
         input.indexed_rows = 0;
         assert_eq!(decide_action(&input), PlannedAction::UpToDate);
+    }
+
+    #[test]
+    fn a_usable_database_without_its_download_is_kept_until_something_needs_the_file() {
+        for kind in [AssetKind::RemoteFile, AssetKind::GwasSync] {
+            let mut input = decision(kind);
+            input.present = false;
+            input.database_only = true;
+            assert_eq!(decide_action(&input), PlannedAction::UpToDate);
+            input.semantic_refresh_required = true;
+            assert_eq!(decide_action(&input), PlannedAction::Download);
+            input.semantic_refresh_required = false;
+            input.skip_if_current = false;
+            assert_eq!(decide_action(&input), PlannedAction::Download);
+        }
+    }
+
+    fn write_bz2_asset(data_dir: &Path, id: OfflineAssetId, lines: &[&str]) -> PathBuf {
+        use std::io::Write;
+        let path = local_path(data_dir, None, asset_def(id).expect("asset definition"));
+        std::fs::create_dir_all(path.parent().expect("asset parent")).expect("create asset parent");
+        let file = std::fs::File::create(&path).expect("create asset fixture");
+        let mut encoder = bzip2::write::BzEncoder::new(file, bzip2::Compression::default());
+        for line in lines {
+            writeln!(encoder, "{line}").expect("write asset fixture");
+        }
+        encoder.finish().expect("finish asset fixture");
+        path
+    }
+
+    #[test]
+    fn dbsnp_imports_record_their_own_rows_and_survive_deleting_the_download() {
+        let data_dir = fixture_data_dir("dbsnp_record");
+        std::fs::create_dir_all(&data_dir).expect("create dbSNP fixture directory");
+        let db_path = data_dir.join("user_genome.db");
+        let merged_path = write_bz2_asset(
+            &data_dir,
+            OfflineAssetId::DbsnpMergedJson,
+            &[
+                r#"{"refsnp_id":"100","merged_snapshot_data":{"merged_into":["200"]}}"#,
+                r#"{"refsnp_id":"300","dbsnp1_merges":[{"merged_rsid":"301"}]}"#,
+            ],
+        );
+        let withdrawn_path = write_bz2_asset(
+            &data_dir,
+            OfflineAssetId::DbsnpWithdrawnJson,
+            &[r#"{"refsnp_id":"400"}"#, r#"{"refsnp_id":"100"}"#],
+        );
+
+        // Merged again in a second run: it replaces a database the connection already reads.
+        for ids in [
+            &[
+                OfflineAssetId::DbsnpMergedJson,
+                OfflineAssetId::DbsnpWithdrawnJson,
+            ][..],
+            &[OfflineAssetId::DbsnpMergedJson][..],
+        ] {
+            let done = import_assets_sync(&data_dir, &db_path, ids, None, None)
+                .expect("dbSNP imports");
+            assert!(done.errors.is_empty(), "{:?}", done.errors);
+        }
+
+        let conn = crate::db::connect(&db_path).expect("open imported registry");
+        for id in ["dbsnp_merged_json", "dbsnp_withdrawn_json"] {
+            let row = read_registry(&conn, id).expect("registry row");
+            assert_eq!(row.row_count, 2, "{id} counts only its own rows");
+            assert!(row.indexed_at.is_some());
+        }
+        assert!(!asset_semantic_refresh_required(&conn, OfflineAssetId::DbsnpWithdrawnJson));
+
+        std::fs::remove_file(&withdrawn_path).expect("delete the downloaded file");
+        let withdrawn = asset_def(OfflineAssetId::DbsnpWithdrawnJson).expect("withdrawn");
+        let fact = gather_fact(&conn, &data_dir, None, withdrawn, false);
+        assert!(fact.database_only);
+        assert_eq!(fact.indexed_rows, 2);
+        let inputs = read_status_inputs(&conn, &data_dir, None, &HashMap::new());
+        let (tiers, _) = assemble_tiers(&inputs);
+        let status = tiers
+            .iter()
+            .flat_map(|tier| tier.assets.iter())
+            .find(|asset| asset.asset_id == "dbsnp_withdrawn_json")
+            .expect("withdrawn status");
+        assert!(status.local_present);
+        assert_eq!(status.local_bytes, 0);
+
+        // A newly downloaded file is not indexed, whatever the shared table holds.
+        let merged = asset_def(OfflineAssetId::DbsnpMergedJson).expect("merged");
+        record_download(
+            &conn,
+            merged,
+            &merged_path,
+            "https://example.invalid/merged.json.bz2",
+            &RemoteHead::default(),
+            1,
+            None,
+        )
+        .expect("record a new download");
+        let row = read_registry(&conn, "dbsnp_merged_json").expect("registry row");
+        assert_eq!(row.indexed_at, None);
+        assert_eq!(gather_fact(&conn, &data_dir, None, merged, false).indexed_rows, 0);
+
+        drop(conn);
+        std::fs::remove_dir_all(&data_dir).expect("remove dbSNP fixture directory");
     }
 
     #[test]

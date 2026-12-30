@@ -5,11 +5,13 @@
 //! disk use. Compression is atomic at the destination and validates the
 //! decompressed byte count before the caller removes the source file.
 
-use bzip2::read::BzDecoder;
+use bzip2::read::MultiBzDecoder;
 use flate2::{Compression, read::GzDecoder, write::GzEncoder};
 use std::fs::{self, File};
-use std::io::{self, BufRead, BufReader, BufWriter};
+use std::io::{self, BufRead, BufReader, BufWriter, Read};
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicU64, Ordering};
 
 pub const DEFAULT_COMPRESSION_THRESHOLD_BYTES: u64 = 64 * 1024 * 1024;
 const BUFFER_BYTES: usize = 1024 * 1024;
@@ -44,21 +46,50 @@ pub fn resolve_local_asset_path(path: &Path) -> Option<PathBuf> {
     candidates.into_iter().find(|candidate| candidate.is_file())
 }
 
+/// Counts the bytes taken from the file itself (the compressed bytes for `.gz`/`.bz2`),
+/// so progress can be measured against the size on disk.
+struct CountingReader<R> {
+    inner: R,
+    count: Arc<AtomicU64>,
+}
+
+impl<R: Read> Read for CountingReader<R> {
+    fn read(&mut self, buffer: &mut [u8]) -> io::Result<usize> {
+        let read = self.inner.read(buffer)?;
+        self.count.fetch_add(read as u64, Ordering::Relaxed);
+        Ok(read)
+    }
+}
+
 pub fn open_text_auto(path: &Path) -> Result<Box<dyn BufRead>, String> {
-    let file = File::open(path).map_err(|error| format!("Open {}: {error}", path.display()))?;
+    open_text_counted(path).map(|(reader, _)| reader)
+}
+
+/// [`open_text_auto`] plus a live count of the bytes read from disk so far.
+pub fn open_text_counted(path: &Path) -> Result<(Box<dyn BufRead>, Arc<AtomicU64>), String> {
+    let count = Arc::new(AtomicU64::new(0));
+    let file = CountingReader {
+        inner: File::open(path).map_err(|error| format!("Open {}: {error}", path.display()))?,
+        count: Arc::clone(&count),
+    };
     let reader: Box<dyn BufRead> = match path
         .extension()
         .and_then(|extension| extension.to_str())
         .map(str::to_ascii_lowercase)
         .as_deref()
     {
-        Some("gz") | Some("bgz") => {
+        Some("gz" | "bgz") => {
             Box::new(BufReader::with_capacity(BUFFER_BYTES, GzDecoder::new(file)))
         }
-        Some("bz2") => Box::new(BufReader::with_capacity(BUFFER_BYTES, BzDecoder::new(file))),
+        // Multi-stream: a `.bz2` made of several concatenated streams (parallel
+        // compressors write these) must not stop after the first one.
+        Some("bz2") => Box::new(BufReader::with_capacity(
+            BUFFER_BYTES,
+            MultiBzDecoder::new(file),
+        )),
         _ => Box::new(BufReader::with_capacity(BUFFER_BYTES, file)),
     };
-    Ok(reader)
+    Ok((reader, count))
 }
 
 /// Stream `src` to a gzip file, replacing `dest` only after a complete write.
@@ -135,4 +166,39 @@ pub fn compress_if_large(path: &Path, min_bytes: u64) -> Result<PathBuf, String>
 
     fs::remove_file(path).map_err(|error| format!("Remove {}: {error}", path.display()))?;
     Ok(compressed)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::io::Write;
+
+    fn bz2_stream(text: &str) -> Vec<u8> {
+        let mut encoder = bzip2::write::BzEncoder::new(Vec::new(), bzip2::Compression::default());
+        encoder
+            .write_all(text.as_bytes())
+            .expect("compress fixture");
+        encoder.finish().expect("finish fixture stream")
+    }
+
+    #[test]
+    fn every_bzip2_stream_is_read_and_compressed_bytes_are_counted() {
+        let path = std::env::temp_dir().join(format!(
+            "dna_tools_multi_bz2_{}.txt.bz2",
+            std::process::id()
+        ));
+        let mut bytes = bz2_stream("first\n");
+        bytes.extend(bz2_stream("second\n"));
+        std::fs::write(&path, &bytes).expect("write fixture");
+
+        let (reader, count) = open_text_counted(&path).expect("open fixture");
+        let lines: Vec<String> = reader
+            .lines()
+            .collect::<Result<_, _>>()
+            .expect("read every stream");
+        assert_eq!(lines, ["first", "second"]);
+        assert_eq!(count.load(Ordering::Relaxed), bytes.len() as u64);
+
+        std::fs::remove_file(&path).expect("remove fixture");
+    }
 }

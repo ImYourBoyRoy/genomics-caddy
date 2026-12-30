@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
-import { MAX_PAGE_HEIGHT_PX, isPagePdfShortcut, screenPrintCss, suspendPrintRules } from './pagePdfExport';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { MAX_PAGE_HEIGHT_PX, exportScreenAsPdf, isPagePdfShortcut, screenPrintCss, suspendPrintRules } from './pagePdfExport';
 
 const key = (over: Partial<KeyboardEvent> = {}) => ({ key: 'P', ctrlKey: true, metaKey: false, shiftKey: true, altKey: false, ...over });
 
@@ -44,5 +44,54 @@ describe('hidden page PDF export', () => {
       .filter((file) => /\.(?:svelte|ts)$/.test(file) && !/pagePdfExport/.test(file))
       .filter((file) => readFileSync(new URL(file, root), 'utf8').match(/import[^;]*pagePdfExport/));
     expect(users.map((file) => file.replaceAll('\\', '/'))).toEqual(['routes/+page.svelte']);
+  });
+});
+
+describe('hidden page PDF export and the print call', () => {
+  function stubPage(print: () => unknown) {
+    const target = Object.assign(new EventTarget(), {
+      print,
+      setTimeout: (handler: () => void, delay: number) => setTimeout(handler, delay),
+    });
+    const dataset: Record<string, string> = {};
+    vi.stubGlobal('window', target);
+    vi.stubGlobal('document', {
+      querySelector: () => null,
+      styleSheets: [],
+      createElement: () => ({ remove: vi.fn() }),
+      head: { append: vi.fn() },
+      documentElement: { dataset, clientWidth: 1200, clientHeight: 800 },
+    });
+    return { target, dataset };
+  }
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('keeps the screen layout after a promise-returning print until the person is back', async () => {
+    vi.useFakeTimers();
+    const { target, dataset } = stubPage(() => Promise.resolve());
+    const onError = vi.fn();
+
+    await exportScreenAsPdf(onError);
+    target.dispatchEvent(new Event('afterprint'));
+    expect(dataset.screenPrint).toBe('true');
+
+    vi.advanceTimersByTime(1000);
+    target.dispatchEvent(new Event('keydown'));
+    expect(dataset.screenPrint).toBeUndefined();
+    expect(onError).not.toHaveBeenCalled();
+  });
+
+  it('restores the page and reports a rejected print', async () => {
+    const { dataset } = stubPage(() => Promise.reject(new Error('webview.print not allowed')));
+    const onError = vi.fn();
+
+    await exportScreenAsPdf(onError);
+
+    expect(dataset.screenPrint).toBeUndefined();
+    expect(onError).toHaveBeenCalledWith(expect.stringContaining('not allowed'));
   });
 });

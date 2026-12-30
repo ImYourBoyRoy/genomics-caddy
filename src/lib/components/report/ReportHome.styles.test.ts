@@ -189,7 +189,10 @@ describe('ReportNarrative', () => {
   });
 
   it('opens for a printed copy and puts the fold back afterwards', () => {
-    expect(narrative).toContain('<svelte:window onbeforeprint={openForPrint} onafterprint={restoreAfterPrint} />');
+    expect(narrative).toContain('if (printBuild.requested) {');
+    expect(narrative).toContain('untrack(openForPrint);');
+    expect(narrative).toContain('return restoreAfterPrint;');
+    expect(narrative).not.toContain('onbeforeprint');
     expect(narrative).toContain('howtoOpen = true;');
     expect(narrative).toContain('open = before.open;');
     expect(narrative).toContain('howtoOpen = before.howto;');

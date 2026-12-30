@@ -42,7 +42,13 @@ static RESOLVED_DATA_DIR: OnceLock<ResolvedDataDir> = OnceLock::new();
 
 /// Called once from Tauri setup so all later `resolve_data_dir()` calls agree with the running app.
 pub fn initialize_data_dir(app: &AppHandle) -> PathBuf {
-    let inputs = crate::library::gather_inputs(Some(app));
+    let mut inputs = crate::library::gather_inputs(Some(app));
+    match crate::library::adopt_adjacent_mac_library(&inputs) {
+        Ok(true) => inputs = crate::library::gather_inputs(Some(app)),
+        Ok(false) => {}
+        // The library stays where it is and the app keeps using it.
+        Err(error) => eprintln!("[library] {error}"),
+    }
     let resolved = compute_data_dir(Some(app));
     crate::library::migrate_legacy_if_needed(&resolved.path, &inputs, Some(app));
     crate::library::finish_library_startup(&resolved.path, &inputs);

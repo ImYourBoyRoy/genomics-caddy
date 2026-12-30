@@ -5,8 +5,8 @@ untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
 - Files: **1116**
-- Total size: **39.8 MB** (41,710,277 bytes)
-- Text lines (non-binary): **479,707**
+- Total size: **39.8 MB** (41,721,818 bytes)
+- Text lines (non-binary): **479,953**
 - Directories: **87**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,12 +14,12 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 477.8 KB
+- [`(repository root)`](#repository-root) — 21 files, 479.0 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.9 KB
 - [`.cursor/skills/vector-research-sweep-qa`](#.cursor-skills-vector-research-sweep-qa) — 1 files, 5.3 KB
-- [`.github/workflows`](#.github-workflows) — 3 files, 13.9 KB
+- [`.github/workflows`](#.github-workflows) — 3 files, 14.0 KB
 - [`.vscode`](#.vscode) — 2 files, 168 B
 - [`docker`](#docker) — 4 files, 5.9 KB
 - [`docs`](#docs) — 3 files, 17.9 KB
@@ -29,7 +29,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`docs/images`](#docs-images) — 10 files, 1.6 MB
 - [`docs/mcp`](#docs-mcp) — 1 files, 5.5 KB
 - [`docs/superpowers/specs`](#docs-superpowers-specs) — 14 files, 1.9 MB
-- [`docs/usage`](#docs-usage) — 1 files, 37.1 KB
+- [`docs/usage`](#docs-usage) — 1 files, 37.5 KB
 - [`reference_files`](#reference_files) — 3 files, 7.4 MB
 - [`research`](#research) — 2 files, 11.2 KB
 - [`research/evidence`](#research-evidence) — 5 files, 2.4 MB
@@ -110,9 +110,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 113.9 KB | 1,186 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `AGENTS.md` | 114.3 KB | 1,190 | Repo-local agent rules: packs, privacy, and validation gates. |
 | `ARCHITECTURE.md` | 134.8 KB | 1,654 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 96.2 KB | 263 | Tracked file `CHANGELOG.md`. |
+| `CHANGELOG.md` | 97.0 KB | 270 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -157,7 +157,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `ci.yml` | 4.0 KB | 147 | PR and master Validate workflow, including updater-config audit. |
+| `ci.yml` | 4.0 KB | 148 | PR and master Validate workflow, including updater-config audit. |
 | `publish-packs.yml` | 2.8 KB | 74 | GitHub Actions workflow. |
 | `release.yml` | 7.2 KB | 200 | Tag publish: signed installers and latest.json for in-app updates. |
 
@@ -247,7 +247,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `README.md` | 37.1 KB | 597 | How to import DNA, read reports, and share exports. |
+| `README.md` | 37.5 KB | 601 | How to import DNA, read reports, and share exports. |
 
 ## `reference_files`
 
@@ -606,7 +606,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `gene_screen.rs` | 42.8 KB | 878 | Per-gene "rare syndrome" screen for genes the marker packs flag as clinically important but that an ordinary SNP file rarely covers (for example SYNGAP1, SCN2A, CHD8, BRCA1, TSC2). |
 | `inference_host.rs` | 21.3 KB | 635 | Dynamic inference-host and Ollama model capability discovery. |
 | `lib.rs` | 107.9 KB | 2,786 | Tauri library entry point and command handler declarations. |
-| `library.rs` | 37.6 KB | 1,029 | Resolve, display, and relocate the personal Genomics Caddy library folder. |
+| `library.rs` | 47.1 KB | 1,252 | Resolve, display, and relocate the personal Genomics Caddy library folder. |
 | `liftover.rs` | 15.8 KB | 435 | Memory-efficient coordinate liftover (GRCh37 → GRCh38) using UCSC chain files. |
 | `main.rs` | 3.1 KB | 84 | Entry point for the Tauri app. |
 | `mcp.rs` | 84.3 KB | 2,001 | Model Context Protocol (MCP) server implementation for genomic database interaction. |
@@ -614,14 +614,14 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `pack_refresh.rs` | 38.1 KB | 854 | Rust backend `pack_refresh`. |
 | `pack_update.rs` | 36.7 KB | 877 | Rust backend `pack_update`. |
 | `parser.rs` | 49.1 KB | 1,189 | Validated parser for raw genomic data files (AncestryDNA and 23andMe formats), including CSV/TSV files and ZIP archives. |
-| `paths.rs` | 9.2 KB | 274 | Resolve portable application data paths for Genomics Caddy. |
+| `paths.rs` | 9.5 KB | 280 | Resolve portable application data paths for Genomics Caddy. |
 | `portable_update.rs` | 15.9 KB | 442 | Rust backend `portable_update`. |
 | `report.rs` | 286.3 KB | 6,860 | Direction-aware, template-based report generator for genetic trait profiling. |
 | `report_cache.rs` | 56.5 KB | 1,290 | Keep the last generated report for each profile so opening it again is instant. |
 | `report_marker_fixtures.rs` | 12.3 KB | 288 | Rust backend `report_marker_fixtures`. |
 | `report_timing.rs` | 3.5 KB | 105 | Per-phase duration lines for report generation, written to the app log. |
 | `service_ops.rs` | 15.2 KB | 428 | Ollama / vector-DB service operations for Advanced → Connections. |
-| `shipped_pack_hashes.json` | 17.5 KB | 359 | JSON `shipped_pack_hashes.json`. |
+| `shipped_pack_hashes.json` | 17.5 KB | 360 | JSON `shipped_pack_hashes.json`. |
 | `source_capability.rs` | 14.2 KB | 300 | Rust backend `source_capability`. |
 | `stream_control.rs` | 2.0 KB | 69 | Cooperative cancellation and namespaced events for Ollama streaming. |
 | `vcf.rs` | 36.4 KB | 734 | Parse clinical exome / whole-genome VCF files (plain or gzip/bgzip) into the two shapes the app stores: `SequenceVariant` rows (every carried SNV and indel, used for the…. |

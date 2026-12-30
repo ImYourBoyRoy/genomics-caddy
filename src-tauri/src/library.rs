@@ -27,13 +27,31 @@ const PRODUCT_DIR: &str = "Genomics Caddy";
 const POINTER_FILE: &str = "data-location.json";
 const UNINSTALL_HINT_FILE: &str = "uninstall-library.txt";
 
-const LIBRARY_FILES: &[&str] = &[
+/// Everything the app writes at the top of the data folder. "Move" and "Erase" act on exactly these,
+/// so a new database or folder must be added here or a move leaves it behind.
+const LIBRARY_DATABASES: &[&str] = &[
     "user_genome.db",
+    "genomics_reference.db",
+    "api_cache.db",
+    "clinvar.db",
+    "clinvar_staging.db",
+    "clinvar_submissions.db",
+    "dbsnp.db",
+    "dbsnp_staging.db",
+    "gwas.db",
+    "pharmgkb.db",
+    "clingen.db",
+    "mane.db",
+];
+/// SQLite sidecar suffixes, including none for the database itself.
+const DATABASE_SUFFIXES: &[&str] = &["", "-wal", "-shm", "-journal"];
+
+const LIBRARY_FILES: &[&str] = &[
     "user_genome.db.enc",
-    "user_genome.db-wal",
-    "user_genome.db-shm",
     "GRCh37_to_GRCh38.chain.gz",
     "GRCh38_to_GRCh37.chain.gz",
+    "chatgpt-host.json",
+    "genomics_caddy.log",
 ];
 
 const LIBRARY_DIRS: &[&str] = &[
@@ -41,7 +59,20 @@ const LIBRARY_DIRS: &[&str] = &[
     "references",
     "marker-packs",
     "raw_downloads",
+    "gnomad_indexes",
+    "tier2",
+    "exports",
 ];
+
+/// Staging folder for a library on its way into Application Support.
+const ADOPT_STAGING_DIR: &str = "Data.moving";
+
+fn library_file_names() -> impl Iterator<Item = String> {
+    LIBRARY_DATABASES
+        .iter()
+        .flat_map(|db| DATABASE_SUFFIXES.iter().map(move |suffix| format!("{db}{suffix}")))
+        .chain(LIBRARY_FILES.iter().map(|name| (*name).to_string()))
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 struct DataLocationFile {
@@ -460,10 +491,10 @@ fn copy_library(src: &Path, dest: &Path) -> Result<(), String> {
         return Ok(());
     }
     fs::create_dir_all(dest).map_err(|error| format!("Could not create {}: {error}", dest.display()))?;
-    for name in LIBRARY_FILES {
-        let from = src.join(name);
+    for name in library_file_names() {
+        let from = src.join(&name);
         if from.is_file() {
-            let to = dest.join(name);
+            let to = dest.join(&name);
             fs::copy(&from, &to).map_err(|error| format!("Could not copy {}: {error}", from.display()))?;
         }
     }
@@ -495,8 +526,8 @@ fn copy_dir_recursive(src: &Path, dest: &Path) -> Result<(), String> {
 }
 
 fn erase_library_leaves(dir: &Path) -> Result<(), String> {
-    for name in LIBRARY_FILES {
-        let path = dir.join(name);
+    for name in library_file_names() {
+        let path = dir.join(&name);
         if path.exists() {
             fs::remove_file(&path).map_err(|error| format!("Could not remove {}: {error}", path.display()))?;
         }
@@ -568,6 +599,89 @@ pub fn status_from_resolved(resolved: &ResolvedDataDir, inputs: &DataDirInputs) 
     }
 }
 
+/// Folders macOS can sync to iCloud. Whether sync is on cannot be read reliably, so all count.
+pub fn is_icloud_folder(path: &Path, home: &Path) -> bool {
+    let home = home.canonicalize().unwrap_or_else(|_| home.to_path_buf());
+    ["Desktop", "Documents", "Library/Mobile Documents"]
+        .iter()
+        .any(|name| path.starts_with(home.join(name)))
+}
+
+#[cfg(unix)]
+fn owned_by_same_user(source: &Path, per_user_home: &Path) -> bool {
+    use std::os::unix::fs::MetadataExt;
+    match (fs::metadata(source), fs::metadata(per_user_home)) {
+        (Ok(a), Ok(b)) => a.uid() == b.uid(),
+        _ => false,
+    }
+}
+
+#[cfg(not(unix))]
+fn owned_by_same_user(_source: &Path, _per_user_home: &Path) -> bool {
+    true
+}
+
+/// macOS: move a library that 0.2.17 or earlier kept beside the app into Application Support, so
+/// it is not left on the Desktop (which iCloud can sync) or in /Applications. Entries are renamed,
+/// never copied or deleted, and an interrupted move resumes on the next launch. A library on
+/// another drive (`/Volumes`) or in a folder the user chose stays put.
+pub fn adopt_adjacent_mac_library(inputs: &DataDirInputs) -> Result<bool, String> {
+    let chosen = inputs.env_override.as_deref().is_some_and(|raw| !raw.trim().is_empty())
+        || pointer_path_for_user(inputs.pointer_contents.as_deref(), &sanitize_username(&inputs.username))
+            .is_some();
+    if !inputs.mac_app_bundle || chosen || inputs.portable_root.starts_with("/Volumes") {
+        return Ok(false);
+    }
+    let source = inputs.portable_root.join("Data");
+    let dest = inputs.per_user_home.join("Data");
+    let staging = inputs.per_user_home.join(ADOPT_STAGING_DIR);
+    let resuming = staging.is_dir();
+    if !resuming && (!inputs.adjacent_library || inputs.per_user_library || !inputs.adjacent_writable) {
+        return Ok(false);
+    }
+    fs::create_dir_all(&inputs.per_user_home)
+        .map_err(|error| format!("Could not create {}: {error}", inputs.per_user_home.display()))?;
+    if source.is_dir() && !owned_by_same_user(&source, &inputs.per_user_home) {
+        return Ok(false);
+    }
+    // An existing folder without a library (a log, say) is set aside, not overwritten.
+    if dest.exists() {
+        if library_looks_occupied(&dest) {
+            return Ok(false);
+        }
+        if fs::remove_dir(&dest).is_err() {
+            let aside = inputs.per_user_home.join("Data.previous");
+            fs::rename(&dest, &aside)
+                .map_err(|error| format!("Could not set aside {}: {error}", dest.display()))?;
+        }
+    }
+    fs::create_dir_all(&staging)
+        .map_err(|error| format!("Could not create {}: {error}", staging.display()))?;
+
+    let names = library_file_names().chain(LIBRARY_DIRS.iter().map(|name| (*name).to_string()));
+    let mut moved: Vec<String> = Vec::new();
+    for name in names {
+        let from = source.join(&name);
+        if !from.exists() {
+            continue;
+        }
+        if let Err(error) = fs::rename(&from, staging.join(&name)) {
+            for done in &moved {
+                let _ = fs::rename(staging.join(done), source.join(done));
+            }
+            let _ = fs::remove_dir(&staging);
+            return Err(format!("Could not move {}: {error}", from.display()));
+        }
+        moved.push(name);
+    }
+    fs::rename(&staging, &dest)
+        .map_err(|error| format!("Could not finish moving the library to {}: {error}", dest.display()))?;
+    // Only removed when nothing else is left in them.
+    let _ = fs::remove_file(inputs.portable_root.join(UNINSTALL_HINT_FILE));
+    let _ = fs::remove_dir(&source);
+    Ok(true)
+}
+
 pub fn relocate_library(current: &Path, dest: &Path, mode: RelocateMode, inputs: &DataDirInputs) -> Result<PathBuf, String> {
     if !dest.exists() {
         fs::create_dir_all(dest)
@@ -586,6 +700,11 @@ pub fn relocate_library(current: &Path, dest: &Path, mode: RelocateMode, inputs:
     }
     if !dir_is_writable(&dest) {
         return Err(format!("That folder is not writable: {}", dest.display()));
+    }
+    if inputs.mac_app_bundle
+        && std::env::var_os("HOME").is_some_and(|home| is_icloud_folder(&dest, Path::new(&home)))
+    {
+        return Err("iCloud can upload Desktop, Documents and iCloud Drive. Choose a folder outside them.".to_string());
     }
     // "Use" opens whatever is in the folder. "Move" copies over it, so it must not hold a library.
     if mode == RelocateMode::Move {
@@ -871,6 +990,110 @@ mod tests {
         // Once Application Support holds a library, it wins.
         inputs.per_user_library = true;
         assert_eq!(resolve_from_inputs(&inputs).path, inputs.per_user_home.join("Data"));
+    }
+
+    #[test]
+    fn relocate_move_carries_the_reference_databases() {
+        let root = temp_dir("move-refs");
+        let current = root.join("current");
+        let dest = root.join("dest");
+        fs::create_dir_all(current.join("tier2")).expect("current");
+        let names = ["user_genome.db", "clinvar.db", "clinvar.db-wal", "gwas.db", "mane.db", "tier2/variant_locus.meta"];
+        for name in names {
+            fs::write(current.join(name), name).expect("seed");
+        }
+        fs::write(current.join("keep-me.txt"), b"user file").expect("unrelated");
+        relocate_library(&current, &dest, RelocateMode::Move, &base_inputs(root.clone())).expect("move");
+        for name in names {
+            assert!(dest.join(name).is_file(), "{name} did not move");
+            assert!(!current.join(name).exists(), "{name} was left behind");
+        }
+        assert!(current.join("keep-me.txt").is_file());
+        let _ = fs::remove_dir_all(root);
+    }
+
+    fn adoptable_inputs(root: &Path) -> DataDirInputs {
+        let beside = root.join("Desktop/folder");
+        fs::create_dir_all(beside.join("Data/samples/1")).expect("samples");
+        for name in ["user_genome.db", "clinvar.db", "samples/1/genome.db", "notes.txt"] {
+            fs::write(beside.join("Data").join(name), name).expect("seed");
+        }
+        DataDirInputs {
+            mac_app_bundle: true,
+            adjacent_library: true,
+            pointer_contents: None,
+            env_override: None,
+            portable_root: beside,
+            per_user_home: root.join("Application Support/Genomics Caddy"),
+            adjacent_writable: true,
+            per_user_library: false,
+            ..base_inputs(root.to_path_buf())
+        }
+    }
+
+    #[test]
+    fn macos_moves_a_library_beside_the_app_into_application_support() {
+        let root = temp_dir("adopt");
+        let inputs = adoptable_inputs(&root);
+        assert!(adopt_adjacent_mac_library(&inputs).expect("adopt"));
+        let dest = inputs.per_user_home.join("Data");
+        for name in ["user_genome.db", "clinvar.db", "samples/1/genome.db"] {
+            assert_eq!(fs::read_to_string(dest.join(name)).expect(name), name);
+            assert!(!inputs.portable_root.join("Data").join(name).exists());
+        }
+        assert!(inputs.portable_root.join("Data/notes.txt").is_file(), "unrelated files stay");
+        assert!(!adopt_adjacent_mac_library(&inputs).expect("second run"));
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn macos_finishes_an_interrupted_move() {
+        let root = temp_dir("adopt-resume");
+        let mut inputs = adoptable_inputs(&root);
+        let staging = inputs.per_user_home.join(ADOPT_STAGING_DIR);
+        fs::create_dir_all(&staging).expect("staging");
+        fs::rename(inputs.portable_root.join("Data/user_genome.db"), staging.join("user_genome.db"))
+            .expect("half moved");
+        inputs.adjacent_library = false;
+        assert!(adopt_adjacent_mac_library(&inputs).expect("resume"));
+        assert!(inputs.per_user_home.join("Data/user_genome.db").is_file());
+        assert!(inputs.per_user_home.join("Data/clinvar.db").is_file());
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn macos_leaves_external_drives_and_chosen_folders_alone() {
+        let root = temp_dir("adopt-skip");
+        let inputs = adoptable_inputs(&root);
+        let drive = DataDirInputs {
+            portable_root: PathBuf::from("/Volumes/USB/Genomics Caddy"),
+            ..inputs.clone()
+        };
+        assert!(!adopt_adjacent_mac_library(&drive).expect("external drive"));
+        let mut users = BTreeMap::new();
+        users.insert(sanitize_username(&inputs.username), root.join("chosen").display().to_string());
+        let pointer = DataLocationFile {
+            version: POINTER_VERSION,
+            users,
+            pending_delete: BTreeMap::new(),
+        };
+        let chosen = DataDirInputs {
+            pointer_contents: Some(serde_json::to_string(&pointer).expect("json")),
+            ..inputs.clone()
+        };
+        assert!(!adopt_adjacent_mac_library(&chosen).expect("chosen folder"));
+        assert!(inputs.portable_root.join("Data/user_genome.db").is_file());
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn icloud_folders_are_recognized() {
+        let home = Path::new("/Users/someone");
+        assert!(is_icloud_folder(&home.join("Desktop/Genomics"), home));
+        assert!(is_icloud_folder(&home.join("Documents"), home));
+        assert!(is_icloud_folder(&home.join("Library/Mobile Documents/x"), home));
+        assert!(!is_icloud_folder(&home.join("Library/Application Support/Genomics Caddy"), home));
+        assert!(!is_icloud_folder(Path::new("/Volumes/USB/Desktop"), home));
     }
 
     #[test]

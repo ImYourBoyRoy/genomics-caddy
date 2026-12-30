@@ -280,6 +280,10 @@ SQLite sidecars, and curated marker-pack source data.
   all five `APPLE_*` secrets exist, builds unsigned when none do, and fails on a partial set. The macOS
   bundle ID lives in `tauri.macos.conf.json`; Linux and Windows keep `com.dna.explorer` (launchers,
   uninstall cleanup and webview storage depend on it). Never commit a certificate or key.
+- A new database or folder at the top of the data folder must be added to `LIBRARY_DATABASES`,
+  `LIBRARY_FILES` or `LIBRARY_DIRS` in `library.rs`, or "Move library" leaves it behind.
+- macOS genome data must not sit where iCloud can sync it: libraries beside the app are moved into
+  Application Support (except on `/Volumes`), and Desktop, Documents and iCloud Drive are refused.
 - Never put `c.assembly = ?` beside a `variation_id` lookup in ClinVar SQL without `+c.assembly`:
   SQLite then walks the (assembly, chromosome, start) index and each lookup costs seconds (the
   sequencing scan took 215 s for 75 hits before this was fixed).

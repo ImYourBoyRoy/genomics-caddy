@@ -257,14 +257,58 @@ STAGING="$(mktemp -d "${TMPDIR:-/tmp}/genomics-caddy-dmg.XXXXXX")"
 
 cp -R "$APP_PATH" "$STAGING/$APP_NAME"
 ln -s /Applications "$STAGING/Applications"
+# Window layout: the arrow background and fixed icon positions. Finder writes it, so the image is
+# built writable first. Without a Finder that answers (no desktop session, or no permission to
+# control it) the image still ships with the app and the Applications link, just unarranged.
+mkdir -p "$STAGING/.background"
+cp "$ROOT/src-tauri/dmg/background.png" "$STAGING/.background/background.png"
+RW_DMG="$STAGING.rw.dmg"
+rm -f "$DMG_OUT" "$RW_DMG"
+hdiutil create -volname "$PRODUCT_NAME" -srcfolder "$STAGING" -fs HFS+ -format UDRW -ov "$RW_DMG"
+ATTACHED_MOUNT="$(hdiutil attach "$RW_DMG" -readwrite -noautoopen | grep -o '/Volumes/.*' | head -1)"
+[[ -n "$ATTACHED_MOUNT" ]] || { echo "package_macos_folder_dmg: could not mount $RW_DMG" >&2; exit 1; }
 
-rm -f "$DMG_OUT"
-hdiutil create \
-  -volname "$PRODUCT_NAME" \
-  -srcfolder "$STAGING" \
-  -ov \
-  -format UDZO \
-  "$DMG_OUT"
+if perl -e 'alarm 90; exec @ARGV' osascript - "$(basename "$ATTACHED_MOUNT")" "$APP_NAME" <<'APPLESCRIPT'
+on run argv
+  set volumeName to item 1 of argv
+  set appName to item 2 of argv
+  tell application "Finder"
+    tell disk volumeName
+      open
+      set current view of container window to icon view
+      set toolbar visible of container window to false
+      set statusbar visible of container window to false
+      set the bounds of container window to {200, 120, 860, 548}
+      set viewOptions to the icon view options of container window
+      set arrangement of viewOptions to not arranged
+      set icon size of viewOptions to 128
+      set text size of viewOptions to 13
+      set background picture of viewOptions to file ".background:background.png"
+      set position of item appName of container window to {170, 185}
+      set position of item "Applications" of container window to {490, 185}
+      close
+      open
+      delay 2
+      close
+    end tell
+  end tell
+end run
+APPLESCRIPT
+then
+  sleep 2
+  echo "DMG window layout applied: $(test -s "$ATTACHED_MOUNT/.DS_Store" && echo yes || echo no-DS_Store)"
+else
+  echo "::warning::Finder did not lay out the disk image window; shipping it unarranged."
+fi
+sync
+for attempt in 1 2 3 4 5; do
+  hdiutil detach "$ATTACHED_MOUNT" -quiet && break
+  [[ "$attempt" -lt 5 ]] || hdiutil detach "$ATTACHED_MOUNT" -force -quiet
+  sleep 3
+done
+ATTACHED_MOUNT=""
+hdiutil convert "$RW_DMG" -format UDZO -o "$DMG_OUT" -ov
+rm -f "$RW_DMG"
 
 echo "Wrote DMG $DMG_OUT"
 # Tauri has already signed and notarized the .app; the rebuilt disk image needs its own.

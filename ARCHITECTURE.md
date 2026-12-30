@@ -4,17 +4,17 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **1116**
-- Total size: **39.8 MB** (41,721,818 bytes)
-- Text lines (non-binary): **479,953**
-- Directories: **87**
+- Files: **1118**
+- Total size: **39.8 MB** (41,731,396 bytes)
+- Text lines (non-binary): **480,072**
+- Directories: **88**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
 Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_architecture.py`.
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 479.0 KB
+- [`(repository root)`](#repository-root) — 21 files, 479.4 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.9 KB
@@ -33,7 +33,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`reference_files`](#reference_files) — 3 files, 7.4 MB
 - [`research`](#research) — 2 files, 11.2 KB
 - [`research/evidence`](#research-evidence) — 5 files, 2.4 MB
-- [`scripts`](#scripts) — 64 files, 713.8 KB
+- [`scripts`](#scripts) — 65 files, 718.0 KB
 - [`scripts/lib`](#scripts-lib) — 11 files, 53.6 KB
 - [`scripts/remote_build`](#scripts-remote_build) — 17 files, 88.5 KB
 - [`src`](#src) — 1 files, 817 B
@@ -42,6 +42,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src-tauri/capabilities`](#src-tauri-capabilities) — 1 files, 284 B
 - [`src-tauri/dev-bins`](#src-tauri-dev-bins) — 1 files, 800 B
 - [`src-tauri/dev-bins/src`](#src-tauri-dev-bins-src) — 3 files, 7.3 KB
+- [`src-tauri/dmg`](#src-tauri-dmg) — 1 files, 4.8 KB
 - [`src-tauri/icons`](#src-tauri-icons) — 17 files, 3.0 MB
 - [`src-tauri/icons/android/mipmap-anydpi-v26`](#src-tauri-icons-android-mipmap-anydpi-v26) — 1 files, 261 B
 - [`src-tauri/icons/android/mipmap-hdpi`](#src-tauri-icons-android-mipmap-hdpi) — 3 files, 49.5 KB
@@ -111,8 +112,8 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
 | `AGENTS.md` | 114.3 KB | 1,190 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 134.8 KB | 1,654 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 97.0 KB | 270 | Tracked file `CHANGELOG.md`. |
+| `ARCHITECTURE.md` | 135.1 KB | 1,662 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `CHANGELOG.md` | 97.1 KB | 271 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -311,8 +312,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `Inspect-GenomicsRefs.ps1` | 20.2 KB | 664 | requires -Version 7.0. |
 | `install_linux_desktop.sh` | 4.8 KB | 173 | Install FreeDesktop .desktop entry + hicolor icons so Genomics Caddy shows the DNA logo in the GNOME/Ubuntu dock (Wayland) instead of a generic gear. |
 | `load_env.py` | 1.3 KB | 43 | Load key=value pairs from a `.env` file without third-party dependencies. |
+| `make_dmg_background.py` | 2.1 KB | 66 | Draw the macOS disk-image window background: an arrow from the app to Applications. |
 | `migrate_data_to_app.ps1` | 1.4 KB | 42 | One-time copy from legacy ./data to ./App/Data (does not delete source unless -Move). |
-| `package_macos_folder_dmg.sh` | 8.3 KB | 277 | Rebuild the macOS DMG as the usual drag-to-install window: Genomics Caddy.app beside a link to /Applications. |
+| `package_macos_folder_dmg.sh` | 10.4 KB | 321 | Rebuild the macOS DMG as the usual drag-to-install window: Genomics Caddy.app beside a link to /Applications. |
 | `package_macos_folder_dmg.test.ts` | 721 B | 15 | Tests for `package_macos_folder_dmg`. |
 | `package_windows_portable.mjs` | 8.7 KB | 255 | Build a USB-clean Windows zip (exe + Data/.keep) for GitHub. |
 | `package_windows_portable.test.ts` | 977 B | 23 | Tests for `package_windows_portable`. |
@@ -480,6 +482,12 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `inspect_db.rs` | 1.7 KB | 52 | CLI helper: print resolved data-dir and genome DB paths. |
 | `seed_demo_profile.rs` | 4.3 KB | 119 | Rust `seed_demo_profile.rs`. |
 | `seed_mcp_fixture.rs` | 1.3 KB | 34 | CLI helper: seed a disposable MCP test fixture database. |
+
+## `src-tauri/dmg`
+
+| File | Size | Lines | Role |
+| --- | ---: | ---: | --- |
+| `background.png` | 4.8 KB | — | Tracked file `background.png`. |
 
 ## `src-tauri/icons`
 

@@ -8,6 +8,7 @@
 - **"Move library" left every reference database behind** (ClinVar, dbSNP, GWAS and the rest) along with gnomAD indexes and exports, on every platform, so the app looked broken in the new folder. They now move with the library. If you moved a library with 0.2.17 or earlier, move those files from the old folder or download them again.
 - **macOS: a library kept beside the app moves to `~/Library/Application Support/Genomics Caddy/Data` on first launch**, so genome data is not left on the Desktop (which iCloud can sync) or in `/Applications`. A library on an external drive, or in a folder you chose, stays where it is.
 - **macOS: the library can no longer be pointed at Desktop, Documents or iCloud Drive.**
+- **macOS: the install window shows the app, an arrow and the Applications folder** in fixed places.
 
 ### Changed
 

@@ -19,6 +19,11 @@ use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 const DB_BOOTSTRAP_KEY: &str = "db_bootstrapped_v1";
+/// Secondary indexes a fresh import builds once after its rows instead of updating them row by row.
+const GENOTYPE_INDEX_SQL: &str = "CREATE INDEX IF NOT EXISTS idx_genotypes_rsid ON genotypes(rsid);
+     CREATE INDEX IF NOT EXISTS idx_genotypes_coords ON genotypes(chromosome, position_grch38);";
+const VARIANT_LOCUS_INDEX_SQL: &str = "CREATE INDEX IF NOT EXISTS idx_variant_locus_rsid ON variant_locus(rsid);
+     CREATE INDEX IF NOT EXISTS idx_variant_locus_coords ON variant_locus(assembly, chrom, pos);";
 /// Page cache (64 MiB) for connections that bulk-write a freshly imported genome.
 const BULK_WRITE_CACHE_PRAGMA: &str = "PRAGMA cache_size = -65536;";
 /// Wait for locks instead of failing immediately when registry/sample/sidecar
@@ -178,7 +183,15 @@ pub fn build_imported_sample_index(
     let conn = open_sample(data_dir, sample_id).map_err(|e| e.to_string())?;
     conn.execute_batch(BULK_WRITE_CACHE_PRAGMA)
         .map_err(|e| e.to_string())?;
-    crate::offline::tier2::build_variant_locus_for_sample_with_progress(&conn, sample_id, progress)
+    // If the app closes before they are back, the next open of the profile creates them.
+    conn.execute_batch(
+        "DROP INDEX IF EXISTS idx_variant_locus_rsid; DROP INDEX IF EXISTS idx_variant_locus_coords;",
+    )
+    .map_err(|e| e.to_string())?;
+    let built = crate::offline::tier2::build_variant_locus_for_sample_with_progress(&conn, sample_id, progress);
+    conn.execute_batch(VARIANT_LOCUS_INDEX_SQL)
+        .map_err(|e| e.to_string())?;
+    built
 }
 
 fn open_sample(data_dir: &Path, sample_id: i64) -> Result<Connection> {
@@ -1241,8 +1254,6 @@ fn ensure_sample_schema(conn: &Connection) -> Result<()> {
             allele2 TEXT NOT NULL,
             PRIMARY KEY (sample_id, rsid)
         );
-        CREATE INDEX IF NOT EXISTS idx_genotypes_rsid ON genotypes(rsid);
-        CREATE INDEX IF NOT EXISTS idx_genotypes_coords ON genotypes(chromosome, position_grch38);
         CREATE TABLE IF NOT EXISTS sequence_variants (
             sample_id INTEGER NOT NULL,
             chromosome TEXT NOT NULL,
@@ -1289,8 +1300,6 @@ fn ensure_sample_schema(conn: &Connection) -> Result<()> {
             sample_id INTEGER,
             source TEXT NOT NULL DEFAULT 'genotype'
         );
-        CREATE INDEX IF NOT EXISTS idx_variant_locus_rsid ON variant_locus(rsid);
-        CREATE INDEX IF NOT EXISTS idx_variant_locus_coords ON variant_locus(assembly, chrom, pos);
         CREATE TABLE IF NOT EXISTS chat_sessions (
             id TEXT PRIMARY KEY,
             sample_id INTEGER NOT NULL,
@@ -1377,6 +1386,8 @@ fn ensure_sample_schema(conn: &Connection) -> Result<()> {
         );
         CREATE INDEX IF NOT EXISTS idx_vector_promoted_sample ON vector_promoted_findings(sample_id);",
     )?;
+    conn.execute_batch(GENOTYPE_INDEX_SQL)?;
+    conn.execute_batch(VARIANT_LOCUS_INDEX_SQL)?;
     migrate_genotype_coordinate_schema(conn)?;
     // Import provenance was introduced after the first isolated sample DBs.
     // Keep a tolerant migration for databases created by an intermediate build.
@@ -1873,7 +1884,14 @@ pub fn import_genome_with_sequence_variants<F: Fn(u32, &str)>(
                 .map_err(|e| format!("Failed to clear old {table}: {e}"))?;
         }
 
+        // Inside the transaction, so a failed import leaves the indexes as they were.
+        tx.execute_batch("DROP INDEX IF EXISTS idx_genotypes_rsid; DROP INDEX IF EXISTS idx_genotypes_coords;")
+            .map_err(|e| format!("Failed to prepare genotype indexes: {e}"))?;
+
         let total = records.len();
+        let source_build = provenance.diagnostics.source_build.to_ascii_uppercase();
+        let from_grch38 = source_build.contains("GRCH38");
+        let from_grch37 = source_build.contains("GRCH37");
         let mut stmt = tx
             .prepare(
                 "INSERT INTO genotypes
@@ -1891,12 +1909,11 @@ pub fn import_genome_with_sequence_variants<F: Fn(u32, &str)>(
                 );
             }
 
-            let source_build = provenance.diagnostics.source_build.to_ascii_uppercase();
-            let (pos_grch37, pos_grch38, mapped) = if source_build.contains("GRCH38") {
+            let (pos_grch37, pos_grch38, mapped) = if from_grch38 {
                 let inverse = liftover_engine
                     .and_then(|engine| engine.liftover_inverse_1_based(&record.chromosome, record.position));
                 (inverse, Some(record.position), inverse.is_some())
-            } else if source_build.contains("GRCH37") {
+            } else if from_grch37 {
                 let forward = liftover_engine
                     .and_then(|engine| engine.liftover_1_based(&record.chromosome, record.position));
                 (Some(record.position), forward, forward.is_some())
@@ -1921,6 +1938,8 @@ pub fn import_genome_with_sequence_variants<F: Fn(u32, &str)>(
             .map_err(|e| format!("Failed to insert record {}: {e}", record.rsid))?;
         }
         drop(stmt);
+        tx.execute_batch(GENOTYPE_INDEX_SQL)
+            .map_err(|e| format!("Failed to index the genotypes: {e}"))?;
         if !sequence_variants.is_empty() {
             progress_callback(90, "Saving sequencing variants...");
             let mut variant_stmt = tx
@@ -4225,6 +4244,30 @@ mod import_lifecycle_tests {
             .expect("read replacement provenance");
         assert_eq!(import_id, "import-two");
         assert_eq!(hash, "sha256-replacement");
+        let _ = fs::remove_dir_all(data_dir);
+    }
+
+    #[test]
+    fn imports_and_replacements_keep_every_lookup_index() {
+        let data_dir = test_data_dir();
+        let mut conn = registry();
+        let indexes = |sample_id| -> i64 {
+            connect_sample(&data_dir, sample_id)
+                .expect("open sample")
+                .query_row(
+                    "SELECT COUNT(*) FROM sqlite_master WHERE type = 'index' AND name IN
+                     ('idx_genotypes_rsid', 'idx_genotypes_coords', 'idx_variant_locus_rsid', 'idx_variant_locus_coords')",
+                    [],
+                    |row| row.get(0),
+                )
+                .expect("count indexes")
+        };
+        let sample_id = import_fixture(&mut conn, &data_dir, &["rs1", "rs2"], None);
+        super::build_imported_sample_index(&data_dir, sample_id, &|_, _| {}).expect("index");
+        assert_eq!(indexes(sample_id), 4);
+        import_fixture(&mut conn, &data_dir, &["rs3"], Some(sample_id));
+        assert_eq!(indexes(sample_id), 4);
+        assert_eq!(genotype_count(&data_dir, sample_id), 1);
         let _ = fs::remove_dir_all(data_dir);
     }
 

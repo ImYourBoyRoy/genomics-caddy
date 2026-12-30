@@ -38,6 +38,7 @@ const LIBRARY_DATABASES: &[&str] = &[
     "clinvar_submissions.db",
     "dbsnp.db",
     "dbsnp_staging.db",
+    "dbsnp_withdrawn_staging.db",
     "gwas.db",
     "pharmgkb.db",
     "clingen.db",

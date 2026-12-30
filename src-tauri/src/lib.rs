@@ -230,12 +230,22 @@ async fn select_directory() -> Result<Option<String>, String> {
     Ok(folder.map(|p| p.to_string_lossy().to_string()))
 }
 
+/// The records the last file check parsed, waiting for the matching import.
+static CHECKED_IMPORT: parser::CheckedImport = parser::CheckedImport::new();
+
+/// The person cancelled after the check: free the parsed records now.
+#[tauri::command]
+fn discard_genome_check() {
+    CHECKED_IMPORT.clear();
+}
+
 #[tauri::command]
 async fn inspect_genome(app: AppHandle, file_path: String) -> Result<GenomeImportPreview, String> {
     config::validate_import_path(&file_path)?;
     let data_dir = get_data_dir(&app);
     let db_path = get_db_path(&app);
     tauri::async_runtime::spawn_blocking(move || {
+        CHECKED_IMPORT.clear();
         emit_import_progress(&app, 5, "Checking the coordinate map...");
         drop(load_required_liftover_engine(&data_dir, &db_path)?);
         let source_path = Path::new(&file_path);
@@ -252,10 +262,15 @@ async fn inspect_genome(app: AppHandle, file_path: String) -> Result<GenomeImpor
                     .to_string(),
             );
         }
+        let diagnostics = parsed.diagnostics.clone();
+        CHECKED_IMPORT.store(
+            parser::SourceIdentity::of(source_path, source_file_sha256.clone())?,
+            parsed,
+        );
         Ok(GenomeImportPreview {
             source_file_name: source_file_name(source_path),
             source_file_sha256,
-            diagnostics: parsed.diagnostics,
+            diagnostics,
             liftover_available: true,
         })
     })
@@ -922,21 +937,29 @@ async fn import_genome(
         let liftover_engine = load_required_liftover_engine(&data_dir, &db_path)?;
         let source_path = Path::new(&file_path);
         let source_file_sha256 = sha256_file(source_path)?;
+        let checked = CHECKED_IMPORT.take(&parser::SourceIdentity::of(
+            source_path,
+            source_file_sha256.clone(),
+        )?);
         if source_file_sha256 != expected_source_file_sha256 {
             return Err(
                 "The DNA export changed after its local check; check it again before importing."
                     .to_string(),
             );
         }
-        let app_clone = app_handle.clone();
-        let parsed = parser::parse_dna_file_with_metadata(&file_path, move |status| {
-            emit_import_progress(&app_clone, 15, status);
-        })?;
-
-        let post_parse_sha256 = sha256_file(source_path)?;
-        if source_file_sha256 != post_parse_sha256 {
-            return Err("The DNA export changed while it was being read; import was cancelled.".to_string());
-        }
+        let parsed = if let Some(parsed) = checked {
+            emit_import_progress(&app_handle, 15, "Using the records from the file check...");
+            parsed
+        } else {
+            let app_clone = app_handle.clone();
+            let parsed = parser::parse_dna_file_with_metadata(&file_path, move |status| {
+                emit_import_progress(&app_clone, 15, status);
+            })?;
+            if source_file_sha256 != sha256_file(source_path)? {
+                return Err("The DNA export changed while it was being read; import was cancelled.".to_string());
+            }
+            parsed
+        };
         let import_id = format!(
             "import-{}-{}",
             std::time::SystemTime::now()
@@ -989,6 +1012,7 @@ async fn import_genome(
         )?;
 
         // The profile is saved from here on: nothing below may report the import as failed.
+        drop(parsed);
         emit_import_progress(&app_handle, 96, "Building variant placement index...");
         let index_progress = |done: u64, total: u64| {
             let step = (done * 3).checked_div(total).unwrap_or(0).min(3) as u32;
@@ -2611,6 +2635,7 @@ pub fn run() {
             import_genome,
             close_during_import,
             inspect_genome,
+            discard_genome_check,
             get_samples,
             query_rsids,
             query_region,

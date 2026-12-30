@@ -1,0 +1,137 @@
+# ./.github/workflows/verify-release.yml
+# Checks a draft release the way a user gets it: every updater signature against the public key the
+# app embeds, then each downloaded package is launched on a clean runner (and the previous release
+# upgraded in place). Called by Publish Release; can also be run by hand against an existing tag.
+# It never publishes or changes the release.
+
+name: Verify Release
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to verify (draft or published), for example v0.2.18
+        type: string
+        required: true
+
+jobs:
+  signatures:
+    name: Updater signatures
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      # Draft releases are only visible with write access.
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: pnpm/setup@v3
+        with:
+          version: "12"
+          runtime: node@26
+          install: false
+          cache: false
+
+      - name: Download the signed assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" --json assets > "$RUNNER_TEMP/assets.json"
+          gh release download "$TAG" --dir "$RUNNER_TEMP/release" \
+            --pattern '*.sig' --pattern 'latest.json' --pattern 'pack-bundle.json' \
+            --pattern '*.AppImage' --pattern '*-setup.exe' --pattern '*.app.tar.gz' \
+            --pattern '*.dmg' --pattern 'GenomicsCaddy-portable-windows.zip'
+
+      - name: Verify every signature against the embedded updater key
+        shell: bash
+        run: |
+          set -euo pipefail
+          previous="$( { gh release list --exclude-drafts --exclude-pre-releases --limit 100 --json tagName --jq '.[].tagName'; echo "$TAG"; } | sort -uV | grep -B1 -Fx -- "$TAG" | head -n 1)"
+          extra=()
+          if [ "$previous" != "$TAG" ]; then
+            gh api -H 'Accept: application/vnd.github.raw+json' \
+              "repos/$GITHUB_REPOSITORY/contents/src-tauri/tauri.conf.json?ref=$previous" \
+              > "$RUNNER_TEMP/previous.tauri.conf.json"
+            extra=(--previous-conf "$RUNNER_TEMP/previous.tauri.conf.json")
+          fi
+          node ./scripts/verify_release_signatures.mjs --dir "$RUNNER_TEMP/release" \
+            --assets "$RUNNER_TEMP/assets.json" --tag "$TAG" "${extra[@]}"
+
+  smoke:
+    name: Launch packaged app (${{ matrix.os }})
+    needs: signatures
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: pnpm/setup@v3
+        with:
+          version: "12"
+          runtime: node@26
+          install: false
+          cache: false
+
+      - name: Install a virtual display (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth dbus libegl1 libgl1 libgles2
+
+      - name: Download this release and the previous one
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$RUNNER_OS" in
+            Linux) packages=('*.AppImage') ;;
+            macOS) packages=('*.dmg' '*.app.tar.gz') ;;
+            *) packages=('*-setup.exe' 'GenomicsCaddy-portable-windows.zip') ;;
+          esac
+          patterns=()
+          for package in "${packages[@]}"; do
+            patterns+=(--pattern "$package" --pattern "$package.sig")
+          done
+          mkdir -p "$RUNNER_TEMP/release" "$RUNNER_TEMP/previous"
+          gh release download "$TAG" --dir "$RUNNER_TEMP/release" "${patterns[@]}"
+          previous="$( { gh release list --exclude-drafts --exclude-pre-releases --limit 100 --json tagName --jq '.[].tagName'; echo "$TAG"; } | sort -uV | grep -B1 -Fx -- "$TAG" | head -n 1)"
+          if [ "$previous" != "$TAG" ]; then
+            gh release download "$previous" --dir "$RUNNER_TEMP/previous" "${patterns[@]}"
+          fi
+
+      - name: Verify the downloads before running them
+        shell: bash
+        run: |
+          node ./scripts/verify_release_signatures.mjs \
+            --downloads "$RUNNER_TEMP/release" --downloads "$RUNNER_TEMP/previous"
+
+      - name: Launch each package and upgrade the previous release
+        shell: bash
+        run: |
+          set -euo pipefail
+          smoke=(node ./scripts/release_smoke.mjs --dir "$RUNNER_TEMP/release" --previous-dir "$RUNNER_TEMP/previous")
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            dbus-run-session -- xvfb-run -a --server-args="-screen 0 1440x900x24" "${smoke[@]}"
+          else
+            "${smoke[@]}"
+          fi

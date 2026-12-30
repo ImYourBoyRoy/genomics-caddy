@@ -255,6 +255,18 @@ function findAsset(dir, pattern) {
   return name ? resolve(dir, name) : "";
 }
 
+/** Without "Delete app data" ticked, an uninstall (also the one a newer installer runs) keeps genomes. */
+function uninstallKeepsLibrary(exe, dataDir) {
+  const folder = join(exe, "..");
+  const uninstaller = join(folder, "uninstall.exe");
+  // `_?=` makes NSIS wait for the uninstall; it must come last and stay unquoted.
+  run(uninstaller, ["/S", `_?=${folder}`], { argv0: `"${uninstaller}"`, windowsVerbatimArguments: true });
+  if (existsSync(exe)) throw new Error("the silent uninstaller did not remove the app");
+  if (!existsSync(join(dataDir, "user_genome.db"))) {
+    throw new Error("uninstalling without \"Delete app data\" removed the library");
+  }
+}
+
 async function smoke({ kind, asset, upgrade }, releaseDir, previousDir) {
   const artifact = findAsset(releaseDir, asset);
   if (!artifact) throw new Error(`no release asset matches ${asset}`);
@@ -269,8 +281,12 @@ async function smoke({ kind, asset, upgrade }, releaseDir, previousDir) {
 
   const fresh = workDir();
   const exe = install(kind, staged(artifact, fresh), fresh);
-  await launch(exe, sandbox(kind, fresh, exe, false));
+  const freshDataDir = await launch(exe, sandbox(kind, fresh, exe, false));
   console.log(`PASS ${kind}: packaged app started and set up its library`);
+  if (kind === "windows-installer") {
+    uninstallKeepsLibrary(exe, freshDataDir);
+    console.log(`PASS ${kind}: uninstalling left the library in place`);
+  }
 
   const previous = upgrade ? findAsset(previousDir, asset) : "";
   if (!previous) {

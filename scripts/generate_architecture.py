@@ -38,6 +38,7 @@ EXPLICIT = {
     "vitest.config.ts": "Vitest test runner config.",
     "src-tauri/Cargo.toml": "Rust crate manifest, edition, dependencies, and production custom-protocol feature.",
     "src-tauri/tauri.conf.json": "Tauri window, CSP, bundle, updater pubkey, and identifier config.",
+    "src-tauri/tauri.macos.conf.json": "macOS override: the Glass Providence bundle ID.",
     "src-tauri/build.rs": "Tauri build script hook.",
     "src-tauri/capabilities/default.json": "Tauri capability permissions including updater and relaunch.",
     "src-tauri/.gitignore": "Ignore Cargo target/ and generated Tauri schemas.",

@@ -45,7 +45,7 @@ No git, Node or Rust needed.
 | Windows | `*_x64-setup.exe` | Installer. If SmartScreen warns: *More info* → *Run anyway*. Needs WebView2. |
 | Windows (portable) | [`GenomicsCaddy-portable-windows.zip`](https://github.com/ImYourBoyRoy/genomics-caddy/releases/latest/download/GenomicsCaddy-portable-windows.zip) | Unzip and run `DNA-Tools.exe`. |
 | Linux | `*_amd64.AppImage` | `chmod +x`, then run. For `.deb` / `.rpm`, [build your own](compile_instructions.md). |
-| macOS | `*_universal.dmg` | Not Apple-notarized: right-click the app → **Open**. |
+| macOS | `*_universal.dmg` | Drag the app to Applications. Not Apple-notarized: if macOS blocks it, allow it under **System Settings → Privacy & Security → Open Anyway**. |
 
 ## Get started
 

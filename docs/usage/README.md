@@ -566,9 +566,14 @@ ABO/RhD type, and the field is not a DNA estimate or transfusion record.
 | Windows *Install for everyone* | `%LOCALAPPDATA%\Genomics Caddy\Data` |
 | Linux AppImage | `Data/` next to the AppImage |
 | Linux `.deb` / `.rpm` | `~/.local/share/Genomics Caddy/Data` |
-| macOS DMG | `Data/` next to the `.app` |
+| macOS | `~/Library/Application Support/Genomics Caddy/Data` |
 
-Change it under **Settings → General → Library folder**. To wipe a portable copy,
+On macOS, a library that version 0.2.17 or earlier created next to the app stays
+there and keeps working.
+
+Change it under **Settings → General → Library folder**: **Move library** copies
+it into an empty folder, **Use this folder** opens a library you already have or
+starts a new one. To wipe a portable copy,
 use **Erase** there, or delete the folder holding the app and `Data/`.
 
 - `user_genome.db`: profile list and app settings

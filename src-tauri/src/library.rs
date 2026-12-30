@@ -2,7 +2,8 @@
 /*
 Purpose: Resolve, display, and relocate the personal Genomics Caddy library folder.
 Responsibilities:
-- Pick a default Data folder from launch layout (portable vs per-user machine install).
+- Pick a default Data folder from launch layout (portable vs per-user machine install;
+  per-user for a macOS .app, unless a library already sits beside it).
 - Honor GENOMICS_DATA_DIR and a per-user pointer file.
 - Copy or empty a user-chosen folder, open it, or erase known library files.
 How to run: covered by `pnpm run cargo:test`.
@@ -64,6 +65,12 @@ pub struct DataDirInputs {
     pub per_user_home: PathBuf,
     pub adjacent_writable: bool,
     pub machine_install: bool,
+    /// Running from a macOS `.app` bundle.
+    pub mac_app_bundle: bool,
+    /// A library already exists in `Data/` beside the app.
+    pub adjacent_library: bool,
+    /// A library already exists in the per-user `Data/` folder.
+    pub per_user_library: bool,
     pub pointer_contents: Option<String>,
 }
 
@@ -81,14 +88,14 @@ pub struct LibraryStatus {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum RelocateMode {
     Move,
-    UseEmpty,
+    Use,
 }
 
 impl RelocateMode {
     fn parse(raw: &str) -> Result<Self, String> {
         match raw.trim().to_ascii_lowercase().as_str() {
             "move" => Ok(Self::Move),
-            "use" | "empty" | "use_empty" => Ok(Self::UseEmpty),
+            "use" => Ok(Self::Use),
             other => Err(format!("Unknown library relocate mode '{other}'")),
         }
     }
@@ -146,34 +153,30 @@ pub fn portable_root_from_exe(exe_dir: &Path, appimage: Option<&Path>) -> PathBu
         }
     }
 
-    let dir = exe_dir.to_path_buf();
-    if dir
-        .file_name()
-        .and_then(|name| name.to_str())
-        .is_some_and(|name| name.eq_ignore_ascii_case("MacOS"))
-    {
-        if let Some(contents) = dir.parent() {
-            if contents
-                .file_name()
-                .and_then(|name| name.to_str())
-                .is_some_and(|name| name.eq_ignore_ascii_case("Contents"))
-            {
-                if let Some(bundle) = contents.parent() {
-                    if bundle
-                        .extension()
-                        .and_then(|ext| ext.to_str())
-                        .is_some_and(|ext| ext.eq_ignore_ascii_case("app"))
-                    {
-                        if let Some(parent) = bundle.parent() {
-                            return parent.to_path_buf();
-                        }
-                    }
-                }
-            }
-        }
+    if let Some(parent) = app_bundle_of(exe_dir).and_then(Path::parent) {
+        return parent.to_path_buf();
     }
 
-    dir
+    exe_dir.to_path_buf()
+}
+
+/// The `.app` folder when `exe_dir` is `<name>.app/Contents/MacOS`.
+pub fn app_bundle_of(exe_dir: &Path) -> Option<&Path> {
+    let named = |path: &Path, expected: &str| {
+        path.file_name()
+            .and_then(|name| name.to_str())
+            .is_some_and(|name| name.eq_ignore_ascii_case(expected))
+    };
+    let contents = exe_dir.parent()?;
+    if !named(exe_dir, "MacOS") || !named(contents, "Contents") {
+        return None;
+    }
+    contents.parent().filter(|bundle| {
+        bundle
+            .extension()
+            .and_then(|ext| ext.to_str())
+            .is_some_and(|ext| ext.eq_ignore_ascii_case("app"))
+    })
 }
 
 pub fn pointer_path_for(portable_root: &Path, adjacent_writable: bool, per_user_home: &Path) -> PathBuf {
@@ -184,14 +187,22 @@ pub fn pointer_path_for(portable_root: &Path, adjacent_writable: bool, per_user_
     }
 }
 
-pub fn default_data_dir(inputs: &DataDirInputs) -> PathBuf {
-    if inputs.adjacent_writable {
-        inputs.portable_root.join("Data")
-    } else if inputs.machine_install {
-        inputs.per_user_home.join("Data")
-    } else {
-        inputs.portable_root.join("Data")
+/// Where the pointer and uninstall hint live. A macOS app writes nothing beside itself, but still
+/// honors a pointer that an earlier version put there.
+fn pointer_path(inputs: &DataDirInputs) -> PathBuf {
+    if inputs.mac_app_bundle && !inputs.portable_root.join(POINTER_FILE).is_file() {
+        return inputs.per_user_home.join(POINTER_FILE);
     }
+    pointer_path_for(&inputs.portable_root, inputs.adjacent_writable, &inputs.per_user_home)
+}
+
+pub fn default_data_dir(inputs: &DataDirInputs) -> PathBuf {
+    resolve_from_inputs(&DataDirInputs {
+        env_override: None,
+        pointer_contents: None,
+        ..inputs.clone()
+    })
+    .path
 }
 
 pub fn resolve_from_inputs(inputs: &DataDirInputs) -> ResolvedDataDir {
@@ -210,6 +221,24 @@ pub fn resolve_from_inputs(inputs: &DataDirInputs) -> ResolvedDataDir {
         return ResolvedDataDir {
             path: custom,
             mode: DataDirMode::CustomPointer,
+        };
+    }
+
+    // macOS keeps app data in Application Support. Beside the app may be /Applications, a disk
+    // image, or the read-only App Translocation copy of a downloaded app. A library that 0.2.17
+    // or earlier created beside the app stays where it is.
+    if inputs.mac_app_bundle {
+        let keep_adjacent = inputs.adjacent_writable && inputs.adjacent_library && !inputs.per_user_library;
+        return if keep_adjacent {
+            ResolvedDataDir {
+                path: inputs.portable_root.join("Data"),
+                mode: DataDirMode::AppLayout,
+            }
+        } else {
+            ResolvedDataDir {
+                path: inputs.per_user_home.join("Data"),
+                mode: DataDirMode::PerUser,
+            }
         };
     }
 
@@ -317,17 +346,23 @@ pub fn gather_inputs(app: Option<&AppHandle>) -> DataDirInputs {
     let machine_install = is_machine_install_dir(&portable_root);
     let adjacent_writable = dir_is_writable(&portable_root);
     let per_user_home = per_user_home();
-    let pointer_path = pointer_path_for(&portable_root, adjacent_writable, &per_user_home);
-    let pointer_contents = fs::read_to_string(pointer_path).ok();
-    DataDirInputs {
+    let mac_app_bundle = cfg!(target_os = "macos") && app_bundle_of(&exe_dir).is_some();
+    let adjacent_library = paths::data_dir_has_content(&portable_root.join("Data"));
+    let per_user_library = paths::data_dir_has_content(&per_user_home.join("Data"));
+    let mut inputs = DataDirInputs {
         env_override: std::env::var("GENOMICS_DATA_DIR").ok(),
         portable_root,
         username: current_username(),
         per_user_home,
         adjacent_writable,
         machine_install,
-        pointer_contents,
-    }
+        mac_app_bundle,
+        adjacent_library,
+        per_user_library,
+        pointer_contents: None,
+    };
+    inputs.pointer_contents = fs::read_to_string(pointer_path(&inputs)).ok();
+    inputs
 }
 
 pub fn finish_library_startup(resolved: &Path, inputs: &DataDirInputs) {
@@ -336,7 +371,7 @@ pub fn finish_library_startup(resolved: &Path, inputs: &DataDirInputs) {
 }
 
 fn write_uninstall_hint(data_dir: &Path, inputs: &DataDirInputs) -> Result<(), String> {
-    let hint_path = pointer_path_for(&inputs.portable_root, inputs.adjacent_writable, &inputs.per_user_home)
+    let hint_path = pointer_path(inputs)
         .with_file_name(UNINSTALL_HINT_FILE);
     let text = format!("{}\n", data_dir.display());
     #[cfg(windows)]
@@ -355,7 +390,7 @@ fn write_uninstall_hint(data_dir: &Path, inputs: &DataDirInputs) -> Result<(), S
 
 fn apply_pending_deletes(resolved: &Path, inputs: &DataDirInputs) {
     let username = sanitize_username(&inputs.username);
-    let pointer_path = pointer_path_for(&inputs.portable_root, inputs.adjacent_writable, &inputs.per_user_home);
+    let pointer_path = pointer_path(inputs);
     if !pointer_path.exists() {
         return;
     }
@@ -488,8 +523,11 @@ fn webview_cache_dirs() -> Vec<PathBuf> {
     {
         if let Some(home) = std::env::var_os("HOME") {
             let home = PathBuf::from(home);
-            dirs.push(home.join("Library/Caches/com.dna.explorer"));
-            dirs.push(home.join("Library/WebKit/com.dna.explorer"));
+            // The current macOS bundle ID (tauri.macos.conf.json) and the one used through 0.2.17.
+            for id in ["com.glassprovidence.labs.genomicscaddy", "com.dna.explorer"] {
+                dirs.push(home.join("Library/Caches").join(id));
+                dirs.push(home.join("Library/WebKit").join(id));
+            }
         }
     }
     #[cfg(not(any(target_os = "windows", target_os = "macos")))]
@@ -518,7 +556,7 @@ fn truncate_path(path: &Path) -> String {
 
 pub fn status_from_resolved(resolved: &ResolvedDataDir, inputs: &DataDirInputs) -> LibraryStatus {
     let default_dir = default_data_dir(inputs);
-    let pointer = pointer_path_for(&inputs.portable_root, inputs.adjacent_writable, &inputs.per_user_home);
+    let pointer = pointer_path(inputs);
     LibraryStatus {
         truncated_path: truncate_path(&resolved.path),
         data_dir: resolved.path.to_string_lossy().into_owned(),
@@ -549,18 +587,15 @@ pub fn relocate_library(current: &Path, dest: &Path, mode: RelocateMode, inputs:
     if !dir_is_writable(&dest) {
         return Err(format!("That folder is not writable: {}", dest.display()));
     }
-    match mode {
-        RelocateMode::UseEmpty => {
-            if library_looks_occupied(&dest) && dest != current {
-                return Err("That folder already has a Genomics Caddy library. Pick an empty folder or choose Move.".to_string());
-            }
+    // "Use" opens whatever is in the folder. "Move" copies over it, so it must not hold a library.
+    if mode == RelocateMode::Move {
+        if library_looks_occupied(&dest) && dest != current {
+            return Err("That folder already has a Genomics Caddy library. Choose \"Use this folder\" to open it.".to_string());
         }
-        RelocateMode::Move => {
-            copy_library(current, &dest)?;
-        }
+        copy_library(current, &dest)?;
     }
     let username = sanitize_username(&inputs.username);
-    let pointer_path = pointer_path_for(&inputs.portable_root, inputs.adjacent_writable, &inputs.per_user_home);
+    let pointer_path = pointer_path(inputs);
     let mut file = read_pointer(&pointer_path);
     file.version = POINTER_VERSION;
     file.users
@@ -568,6 +603,14 @@ pub fn relocate_library(current: &Path, dest: &Path, mode: RelocateMode, inputs:
     if mode == RelocateMode::Move && current != dest {
         file.pending_delete
             .insert(username.clone(), current.to_string_lossy().into_owned());
+    }
+    // Never leave a queued delete pointing at the folder now in use.
+    let queued_is_dest = file
+        .pending_delete
+        .get(&username)
+        .is_some_and(|old| Path::new(old).canonicalize().is_ok_and(|old| old == dest));
+    if queued_is_dest {
+        file.pending_delete.remove(&username);
     }
     write_pointer(&pointer_path, &file)?;
     write_uninstall_hint(&dest, inputs)?;
@@ -580,7 +623,7 @@ pub fn relocate_library(current: &Path, dest: &Path, mode: RelocateMode, inputs:
 
 pub fn reset_pointer(inputs: &DataDirInputs) -> Result<(), String> {
     let username = sanitize_username(&inputs.username);
-    let pointer_path = pointer_path_for(&inputs.portable_root, inputs.adjacent_writable, &inputs.per_user_home);
+    let pointer_path = pointer_path(inputs);
     if pointer_path.exists() {
         let mut file = read_pointer(&pointer_path);
         file.users.remove(&username);
@@ -677,6 +720,9 @@ mod tests {
             per_user_home: root.join("per-user"),
             adjacent_writable: true,
             machine_install: false,
+            mac_app_bundle: false,
+            adjacent_library: false,
+            per_user_library: false,
             pointer_contents: None,
         }
     }
@@ -785,6 +831,78 @@ mod tests {
         assert!(!is_machine_install_dir(Path::new("/media/usb/Genomics Caddy")));
     }
 
+    fn mac_inputs(beside_app: &str, per_user: &str) -> DataDirInputs {
+        let mut inputs = base_inputs(PathBuf::from(beside_app));
+        inputs.per_user_home = PathBuf::from(per_user);
+        inputs.mac_app_bundle = true;
+        inputs
+    }
+
+    #[test]
+    fn macos_translocated_app_uses_application_support() {
+        // A downloaded, unmoved app runs from a read-only copy with no Data folder beside it.
+        let mut inputs = mac_inputs(
+            "/private/var/folders/2c/xyz/T/AppTranslocation/0D75/d",
+            "/Users/ada/Library/Application Support/Genomics Caddy",
+        );
+        inputs.adjacent_writable = false;
+        let resolved = resolve_from_inputs(&inputs);
+        assert_eq!(resolved.path, inputs.per_user_home.join("Data"));
+        assert_eq!(resolved.mode, DataDirMode::PerUser);
+    }
+
+    #[test]
+    fn macos_new_install_writes_nothing_beside_the_app() {
+        // /Applications is writable for an admin account; that must not make it the library.
+        let mut inputs = mac_inputs("/Applications", "/Users/ada/Library/Application Support/Genomics Caddy");
+        inputs.machine_install = true;
+        assert_eq!(resolve_from_inputs(&inputs).path, inputs.per_user_home.join("Data"));
+        assert_eq!(pointer_path(&inputs), inputs.per_user_home.join("data-location.json"));
+        assert_eq!(default_data_dir(&inputs), inputs.per_user_home.join("Data"));
+    }
+
+    #[test]
+    fn macos_keeps_a_library_already_beside_the_app() {
+        let mut inputs = mac_inputs("/Users/ada/Desktop", "/Users/ada/Library/Application Support/Genomics Caddy");
+        inputs.adjacent_library = true;
+        let resolved = resolve_from_inputs(&inputs);
+        assert_eq!(resolved.path, inputs.portable_root.join("Data"));
+        assert_eq!(resolved.mode, DataDirMode::AppLayout);
+        // Once Application Support holds a library, it wins.
+        inputs.per_user_library = true;
+        assert_eq!(resolve_from_inputs(&inputs).path, inputs.per_user_home.join("Data"));
+    }
+
+    #[test]
+    fn relocate_move_never_overwrites_another_library() {
+        let root = temp_dir("move-occupied");
+        let current = root.join("Data");
+        let dest = root.join("old");
+        fs::create_dir_all(&current).expect("current");
+        fs::create_dir_all(&dest).expect("dest");
+        fs::write(current.join("user_genome.db"), b"new and empty").expect("current db");
+        fs::write(dest.join("user_genome.db"), b"the old library").expect("old db");
+        let inputs = base_inputs(root);
+        let error = relocate_library(&current, &dest, RelocateMode::Move, &inputs).expect_err("occupied");
+        assert!(error.contains("already has a Genomics Caddy library"));
+        assert_eq!(fs::read(dest.join("user_genome.db")).expect("old db"), b"the old library");
+    }
+
+    #[test]
+    fn relocate_use_opens_an_existing_library_untouched() {
+        let root = temp_dir("use-existing");
+        let current = root.join("Data");
+        let dest = root.join("old");
+        fs::create_dir_all(&current).expect("current");
+        fs::create_dir_all(&dest).expect("dest");
+        fs::write(dest.join("user_genome.db"), b"the old library").expect("old db");
+        let inputs = base_inputs(root.clone());
+        relocate_library(&current, &dest, RelocateMode::Use, &inputs).expect("use existing");
+        assert_eq!(fs::read(dest.join("user_genome.db")).expect("old db"), b"the old library");
+        let pointer = fs::read_to_string(root.join("data-location.json")).expect("pointer");
+        assert!(pointer.contains("old"));
+    }
+
     #[test]
     fn pointer_file_is_per_user_when_install_dir_is_not_writable() {
         let portable = PathBuf::from(r"C:\Program Files\Genomics Caddy");
@@ -807,7 +925,7 @@ mod tests {
         let dest = current.join("nested");
         fs::create_dir_all(&dest).expect("nested dest");
         let inputs = base_inputs(root);
-        let error = relocate_library(&current, &dest, RelocateMode::UseEmpty, &inputs)
+        let error = relocate_library(&current, &dest, RelocateMode::Use, &inputs)
             .expect_err("nested dest");
         assert!(error.contains("outside the current library"));
     }
@@ -879,7 +997,7 @@ mod tests {
         fs::write(current.join("user_genome.db"), b"sqlite").expect("db");
         fs::create_dir_all(&dest).expect("dest");
         let inputs = base_inputs(root);
-        relocate_library(&current, &dest, RelocateMode::UseEmpty, &inputs).expect("use empty");
+        relocate_library(&current, &dest, RelocateMode::Use, &inputs).expect("use empty");
         assert!(current.join("user_genome.db").is_file());
         assert!(!dest.join("user_genome.db").is_file());
     }

@@ -130,7 +130,7 @@ else
 fi
 
 if [ -d "$GUEST_DIR/src-tauri/target/universal-apple-darwin/release/bundle/macos/Genomics Caddy.app" ]; then
-    echo "[MACOS] Rebuilding folder-layout DMG (.app + Data/)"
+    echo "[MACOS] Rebuilding drag-to-Applications DMG"
     bash "$GUEST_DIR/scripts/package_macos_folder_dmg.sh"
 fi
 echo "MACOS_PACKAGING=OK"

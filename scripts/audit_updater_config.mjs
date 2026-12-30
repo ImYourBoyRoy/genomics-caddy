@@ -107,9 +107,12 @@ mustContain("src-tauri/src/lib.rs", "CloseRequested");
 mustContain("src/lib/utils/updater.ts", "kind === 'portable'");
 mustContain("src/lib/utils/updater.ts", "apply_portable_update");
 mustContain("scripts/lib/write_explorer_zip.py", "Explorer-hostile");
-mustContain("scripts/package_macos_folder_dmg.sh", "Data/.keep");
+mustContain("scripts/package_macos_folder_dmg.sh", 'ln -s /Applications "$STAGING/Applications"');
 mustContain("scripts/package_macos_folder_dmg.sh", "sign_updater_artifact.sh");
 mustContain("scripts/package_macos_folder_dmg.sh", ".app.tar.gz");
+mustContain("scripts/package_macos_folder_dmg.sh", "stapler staple");
+mustContain(".github/workflows/release.yml", "prepare_apple_signing.sh");
+mustContain("src-tauri/tauri.macos.conf.json", "com.glassprovidence.labs.genomicscaddy");
 mustContain("LICENSE", "PolyForm Noncommercial License 1.0.0");
 
 if (problems.length) {

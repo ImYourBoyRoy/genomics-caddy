@@ -272,6 +272,14 @@ SQLite sidecars, and curated marker-pack source data.
   builder lint means a green CI clippy step. Keep the two in step if either changes.
 - Windows test lane: run the standard Rust tests in debug mode. A `--release` test build fails
   `portable_update::tests::debug_builds_use_the_installer_channel` by design.
+- macOS keeps the library in `~/Library/Application Support/Genomics Caddy/Data`, never inside or beside
+  the `.app` (`library.rs`): a downloaded app runs from a read-only App Translocation copy, and updates
+  replace the bundle. A library already beside the app (0.2.17 and earlier) keeps being used. The DMG
+  holds only the app and an `/Applications` link. "Move" must never copy over another library.
+- macOS signing: `scripts/prepare_apple_signing.sh` signs with the Glass Providence LLC Developer ID when
+  all five `APPLE_*` secrets exist, builds unsigned when none do, and fails on a partial set. The macOS
+  bundle ID lives in `tauri.macos.conf.json`; Linux and Windows keep `com.dna.explorer` (launchers,
+  uninstall cleanup and webview storage depend on it). Never commit a certificate or key.
 - Never put `c.assembly = ?` beside a `variation_id` lookup in ClinVar SQL without `+c.assembly`:
   SQLite then walks the (assembly, chromosome, start) index and each lookup costs seconds (the
   sequencing scan took 215 s for 75 hits before this was fixed).

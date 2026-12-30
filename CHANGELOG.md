@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.18 — 2026-12-29
+
 ### Changed
 
 - **macOS: your library now lives in `~/Library/Application Support/Genomics Caddy/Data`**, and the download is the usual drag-to-Applications window without a `Data` folder. A library that an earlier version put next to the app stays where it is and keeps working.

@@ -805,7 +805,11 @@ Male / Female / Unknown sex with a user-supplied anatomy prompt. Remaining:
   read from the same file as the small variants).
 - CRAM support (needs a reference genome and a decoder dependency); inversions and translocations.
 - Per-sample "what changed" history beyond the latest comparison, and a notification when a refresh changes a finding.
-- Signed and notarized installers (deferred by the owner).
+- Windows Authenticode signing. macOS builds are Developer ID signed and notarized when the Apple secrets
+  are set, and updater artifacts carry minisign signatures that `verify-release.yml` checks.
+- Release verification gaps: the NSIS installer upgrade path is not exercised (its uninstall hook can show a
+  dialog), only the arm64 slice of the macOS binary is launched, and the Windows ARM and Linux ARM
+  platforms are not built.
 - In-app (desktop) walk-through of the gene screen, "What changed" panel and counselor handoff; only unit tests and
   type checks ran.
 

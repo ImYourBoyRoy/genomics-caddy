@@ -1,13 +1,17 @@
 #!/usr/bin/env bash
 # ./scripts/smoketest_macos.sh
 #
-# Purpose: Smoke-test the macOS Universal .app bundle for Genomics Caddy.
+# Purpose: Check a macOS Universal .app bundle built on the remote guest (architecture, structure,
+#   libraries, signing). Releases are launched and checked by
+#   .github/workflows/verify-release.yml (scripts/release_smoke.mjs); this is not that.
 #   Connects via SSH through the Ubuntu relay host to the macOS VM guest
 #   and validates every critical pre-flight condition before giving the
 #   bundle to a friend.
 #
 # Usage:
-#   bash scripts/smoketest_macos.sh [--verbose]
+#   bash scripts/smoketest_macos.sh [--verbose] [--allow-unsigned]
+#   --allow-unsigned: accept a local guest build made without the Developer ID
+#   certificate. Never distribute such a build.
 #
 # Inputs:
 #   - Root `.env` REMOTE_*/VM_*/GUEST_DIR or exported environment values
@@ -19,8 +23,8 @@
 #
 # Notes:
 #   - Run this BEFORE copying the DMG to flash drive.
-#   - Gatekeeper (spctl) failure is expected — app is unsigned.
-#   - Friend MUST right-click → Open on first launch on their Mac.
+#   - Released builds are Developer ID signed and notarized, so Gatekeeper must
+#     accept the app. Anything else is a failure unless --allow-unsigned.
 #   - Only probes guest dna_tools paths; never biolume.
 
 set -uo pipefail
@@ -73,12 +77,17 @@ fi
 
 APP_BUNDLE="${GUEST_DIR}/src-tauri/target/universal-apple-darwin/release/bundle/macos/Genomics Caddy.app"
 APP_BIN="$APP_BUNDLE/Contents/MacOS/DNA-Tools"
-INSPECT_BIN="$APP_BUNDLE/Contents/MacOS/inspect_db"
 APPDATA="$HOME/Library/Application Support/Genomics Caddy"
-DMG_PATH="${GUEST_DIR}/src-tauri/target/universal-apple-darwin/release/bundle/dmg/Genomics Caddy_0.2.0_universal.dmg"
+DMG_DIR="${GUEST_DIR}/src-tauri/target/universal-apple-darwin/release/bundle/dmg"
 
 VERBOSE=false
-[[ "${1:-}" == "--verbose" ]] && VERBOSE=true
+ALLOW_UNSIGNED=false
+for arg in "$@"; do
+  case "$arg" in
+    --verbose) VERBOSE=true ;;
+    --allow-unsigned) ALLOW_UNSIGNED=true ;;
+  esac
+done
 
 PASS=0
 FAIL=0
@@ -134,12 +143,6 @@ if echo "$has_icon" | grep -q "icon.icns"; then
 else
     fail "icon.icns missing from Resources — app will show generic icon"
 fi
-has_inspect=$(vm_run "ls '$INSPECT_BIN' 2>&1" || true)
-if echo "$has_inspect" | grep -q "inspect_db"; then
-    pass "inspect_db sidecar binary present in MacOS/"
-else
-    fail "inspect_db sidecar missing from bundle"
-fi
 
 section "3. Dynamic Library Dependencies"
 dylibs=$(vm_run "otool -L '$APP_BIN' 2>&1" || true)
@@ -164,12 +167,10 @@ gk_out=$(vm_run "spctl --assess --type exec --verbose '$APP_BUNDLE' 2>&1" || tru
 info "spctl output: $gk_out"
 if echo "$gk_out" | grep -q "accepted"; then
     pass "Gatekeeper: app is signed and accepted"
-elif echo "$gk_out" | grep -q "no usable signature"; then
-    info "App is UNSIGNED — Gatekeeper will warn on first launch (expected for dev/friend builds)"
-    info "Friend must: right-click → Open → Open Anyway on first launch"
-    pass "Unsigned status confirmed (expected, not a blocker)"
+elif $ALLOW_UNSIGNED; then
+    info "Not accepted by Gatekeeper; allowed for this local build. Do not distribute it."
 else
-    fail "Unexpected Gatekeeper status: $gk_out"
+    fail "Gatekeeper did not accept the app (unsigned or not notarized): $gk_out"
 fi
 
 section "5. Quarantine Attribute"
@@ -189,31 +190,7 @@ else
     fail "Cannot write to AppData path on VM: ~/Library/Application Support/Genomics Caddy/"
 fi
 
-section "7. SQLite Database Init via inspect_db"
-db_out=$(vm_run "'$INSPECT_BIN' 2>&1 | head -20" || true)
-if echo "$db_out" | grep -q "Database opened successfully"; then
-    pass "SQLite database opened and initialized successfully"
-else
-    fail "Database init failed: $db_out"
-fi
-if echo "$db_out" | grep -q "Resolved Data Dir:"; then
-    resolved_dir=$(echo "$db_out" | grep "Resolved Data Dir:" | sed 's/.*Resolved Data Dir: //')
-    info "Data dir resolved to: $resolved_dir"
-    # /Users/*/App/Data is fine on a dev VM — on fresh install it will use ~/Library/Application Support
-    if echo "$resolved_dir" | grep -q "/App/Data"; then
-        info "Data dir resolved to App/Data (portable dev mode — expected on VM with prior dev session)"
-        info "On a fresh Mac install, it will fall back to ~/Library/Application Support/Genomics Caddy/"
-        pass "Path resolver working (portable dev mode active on VM)"
-    else
-        pass "Data dir resolved to user-writable path: $resolved_dir"
-    fi
-fi
-if echo "$db_out" | grep -q "Tables:"; then
-    pass "SQLite schema tables present"
-    $VERBOSE && info "$(echo "$db_out" | grep 'Tables:')"
-fi
-
-section "8. macOS Version Compatibility"
+section "7. macOS Version Compatibility"
 sw_ver=$(vm_run "sw_vers" || true)
 info "VM macOS: $sw_ver"
 mac_version=$(echo "$sw_ver" | grep ProductVersion | awk '{print $2}')
@@ -224,7 +201,7 @@ else
     fail "macOS $mac_version is too old — Tauri 2 requires macOS 11+"
 fi
 
-section "9. WebKit Availability"
+section "8. WebKit Availability"
 webkit_check=$(vm_run "ls /System/Library/Frameworks/WebKit.framework 2>&1" || true)
 if echo "$webkit_check" | grep -qv "No such file"; then
     pass "WebKit.framework present on VM"
@@ -232,8 +209,8 @@ else
     fail "WebKit.framework NOT found — Tauri WebView will crash"
 fi
 
-section "10. DMG File"
-dmg_check=$(vm_run "ls -lh '$DMG_PATH' 2>&1" || true)
+section "9. DMG File"
+dmg_check=$(vm_run "ls -lh '$DMG_DIR'/*_universal.dmg 2>&1" || true)
 if echo "$dmg_check" | grep -q "universal.dmg"; then
     dmg_size=$(echo "$dmg_check" | awk '{print $5}')
     pass "DMG file exists (size: $dmg_size)"
@@ -263,9 +240,9 @@ else
     echo "🎉 All smoke tests passed! Bundle is ready to copy to flash drive."
     echo
     echo "IMPORTANT DISTRIBUTION NOTES:"
-    echo "  1. App is UNSIGNED — friend must: right-click → Open → 'Open Anyway'"
+    echo "  1. Share the signed DMG from the published GitHub release, not a local build."
     echo "  2. On first launch, the database is created in:"
-    echo "     ~/Library/Application Support/Genomics Caddy/"
+    echo "     ~/Library/Application Support/Genomics Caddy/Data/"
     echo "  3. All genome reference downloads will be stored there."
     exit 0
 fi

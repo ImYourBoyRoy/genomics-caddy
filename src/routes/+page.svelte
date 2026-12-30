@@ -10,6 +10,7 @@
     checkChainStatus,
     downloadChain as apiDownloadChain,
     closeDuringImport,
+    discardGenomeCheck,
     getResearchJobStatus,
     getOllamaToken,
     logJsError,
@@ -907,6 +908,7 @@
     importError = "";
     progressPercent = 0;
     progressStatus = "";
+    void discardGenomeCheck().catch((error) => console.error("Could not release the checked DNA file", error));
   }
 
   function continueToImportedReport() {

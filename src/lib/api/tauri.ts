@@ -110,6 +110,11 @@ export async function inspectGenome(filePath: string): Promise<GenomeImportPrevi
   return invoke<GenomeImportPreview>("inspect_genome", { filePath });
 }
 
+/** Frees the records a file check kept for its import, after the person cancels. */
+export async function discardGenomeCheck(): Promise<void> {
+  return invoke<void>("discard_genome_check");
+}
+
 export async function getSamples(): Promise<GenomeSample[]> {
   return invoke<GenomeSample[]>("get_samples");
 }

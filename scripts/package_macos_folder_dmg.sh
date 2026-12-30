@@ -300,6 +300,7 @@ then
 else
   echo "::warning::Finder did not lay out the disk image window; shipping it unarranged."
 fi
+rm -rf "$ATTACHED_MOUNT/.fseventsd"
 sync
 for attempt in 1 2 3 4 5; do
   hdiutil detach "$ATTACHED_MOUNT" -quiet && break

@@ -471,6 +471,7 @@ async fn get_marker_pack_status(app: AppHandle) -> Result<MarkerPackStatus, Stri
 
 #[tauri::command]
 async fn reset_marker_pack(app: AppHandle, pack_id: String) -> Result<bool, String> {
+    let _job = crate::busy::JobGuard::start()?;
     let data_dir = get_data_dir(&app);
     tauri::async_runtime::spawn_blocking(move || pack_refresh::reset_pack(&data_dir, &pack_id))
         .await
@@ -483,6 +484,7 @@ async fn restore_marker_pack_backup(
     backup_name: String,
     file: String,
 ) -> Result<(), String> {
+    let _job = crate::busy::JobGuard::start()?;
     let data_dir = get_data_dir(&app);
     tauri::async_runtime::spawn_blocking(move || {
         pack_refresh::restore_backup(&data_dir, &backup_name, &file)
@@ -502,6 +504,7 @@ async fn check_marker_pack_update(app: AppHandle) -> Result<pack_update::UpdateC
 
 #[tauri::command]
 async fn apply_marker_pack_update(app: AppHandle) -> Result<pack_update::ApplyResult, String> {
+    let _job = crate::busy::JobGuard::start()?;
     let data_dir = get_data_dir(&app);
     tauri::async_runtime::spawn_blocking(move || pack_update::apply_staged_update(&data_dir))
         .await
@@ -936,6 +939,7 @@ async fn import_genome(
     let running = RunningImport::start();
     tauri::async_runtime::spawn_blocking(move || {
         let _running = running;
+        let _job = crate::busy::JobGuard::start()?;
         emit_import_progress(&app_handle, 2, "Loading file...");
         let data_dir = get_data_dir(&app_handle);
         let db_path = paths::db_path(&data_dir);
@@ -1439,6 +1443,7 @@ async fn generate_report(
 
 #[tauri::command]
 async fn delete_sample(app: AppHandle, sample_id: i64) -> Result<(), String> {
+    let _job = crate::busy::JobGuard::start()?;
     let db_path = get_db_path(&app);
     let data_dir = get_data_dir(&app);
     // The saved report is derived from this profile's genotype data: remove it first, so it is gone even if the

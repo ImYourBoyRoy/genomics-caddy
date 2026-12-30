@@ -2390,6 +2390,7 @@ async fn run_sync(request: SyncRequest<'_>) -> Result<Vec<OfflineSyncResult>, St
     if stop_count() != stops_before {
         return Ok(stopped_before_start(&request.ids, &request.ensure_tiers));
     }
+    let _job = crate::busy::JobGuard::start()?;
     reset_offline_import_cancel();
     reset_download_cancel();
     set_running_label(&run_label(&request.ids));

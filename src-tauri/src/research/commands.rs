@@ -146,6 +146,7 @@ pub async fn get_reference_status(app: AppHandle) -> Result<ReferenceStatus, Str
 
 #[tauri::command]
 pub async fn sync_gwas_reference(app: AppHandle) -> Result<GwasSyncResult, String> {
+    let _job = crate::busy::JobGuard::start()?;
     let data_dir = get_data_dir(&app);
     let db_path = get_db_path(&app);
     references::sync_gwas_reference(&data_dir, &db_path).await
@@ -684,6 +685,7 @@ pub async fn save_ollama_url(app: AppHandle, url: String) -> Result<(), String> 
 
 #[tauri::command]
 pub async fn purge_database_cache(app: AppHandle) -> Result<DatabaseCachePurgeResult, String> {
+    let _job = crate::busy::JobGuard::start()?;
     db_runtime::with_connection_mut(get_db_path(&app), purge_database_cache_tables).await
 }
 

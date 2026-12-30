@@ -574,7 +574,10 @@ ABO/RhD type, and the field is not a DNA estimate or transfusion record.
 On macOS, a library that version 0.2.17 or earlier created next to the app is
 moved to Application Support on first launch, so it is not left on the Desktop or
 in `/Applications`. A library on an external drive, or in a folder you chose,
-stays where it is. iCloud does not sync Application Support; Time Machine does
+stays where it is. If you put the new app somewhere else (for example
+`/Applications`) and your profiles are missing, choose **Use this folder** on the
+old app's folder before importing anything: the app restarts and moves that
+library into Application Support. iCloud does not sync Application Support; Time Machine does
 back it up. macOS does not let you choose Desktop, Documents or iCloud Drive as
 the library folder.
 

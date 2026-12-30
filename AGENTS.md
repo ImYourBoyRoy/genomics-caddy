@@ -283,7 +283,8 @@ SQLite sidecars, and curated marker-pack source data.
 - A new database or folder at the top of the data folder must be added to `LIBRARY_DATABASES`,
   `LIBRARY_FILES` or `LIBRARY_DIRS` in `library.rs`, or "Move library" leaves it behind.
 - macOS genome data must not sit where iCloud can sync it: libraries beside the app are moved into
-  Application Support (except on `/Volumes`), and Desktop, Documents and iCloud Drive are refused.
+  Application Support (except on `/Volumes`), and Desktop, Documents and iCloud Drive are refused. "Use this folder"
+  on an older library there schedules a move into Application Support at the next start.
 - Replacing or deleting a profile parks the old folder beside `samples/sample_N`; recovery
   (`db.rs`, at startup, before imports and deletes) keeps the new data only when it has its
   `import_provenance` row. Delete and erase-all must remove parked folders too.

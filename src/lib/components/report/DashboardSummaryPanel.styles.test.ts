@@ -247,7 +247,10 @@ describe('DashboardSummaryPanel semantic styling', () => {
 
   it('progressively discloses lower-priority follow-ups and keeps the list visually quiet', () => {
     expect(source).toContain('{#each plan.labGroups as group, groupIndex (group.label)}');
-    expect(source).toContain('<details class="lab-tier-block" open={groupIndex === 0}>');
+    // On screen only the first tier starts open; paper shows every tier and every folded panel.
+    expect(source).toContain('<details class="lab-tier-block" open={groupIndex === 0 || printBuild.requested}>');
+    expect(source).toContain('let shut = $derived(printBuild.requested');
+    expect(source).not.toMatch(/\{#if collapsed\./);
     expect(source).toContain('aria-label={`${group.tests.length} follow-ups`}');
     expect(styleBlock).toContain('.lab-tier-toggle:focus-visible');
     expect(styleBlock).toContain('.lab-tier-content {');

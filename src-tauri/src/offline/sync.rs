@@ -4139,7 +4139,7 @@ mod tests {
         assert_eq!((snapshot.local_present, snapshot.local_bytes), (true, 4));
         assert_eq!(snapshot.remote_bytes, Some(9));
         assert_eq!(snapshot.row_count, 1234);
-        assert!(!snapshot.indexed, "a new file is not indexed until its import ends");
+        assert!(snapshot.indexed, "the installed database stays indexed while a newer file waits");
         assert_eq!(snapshot.version_label.as_deref(), Some("2026-12-01"));
         std::fs::remove_dir_all(&dir).expect("remove fixture dir");
     }

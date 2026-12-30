@@ -55,6 +55,7 @@
   } from '../../utils/reportChapters';
   import { DEFAULT_REPORT_VIEW, viewForChapter, type ReportViewId } from '../../utils/reportViews';
   import { endPrintBuild, requestPrintBuild } from '../../utils/reportPrintBuild.svelte';
+  import { printThenRestoreOnReturn } from '../../utils/printDialog';
 
   /*
   Module Docstring:
@@ -342,13 +343,14 @@
     if (!browser || !generatedReport || isPreparingPrint) return;
 
     releaseClinicianPrintSheet();
+    // An earlier print still waiting for the person goes back first, so its layout is not remembered as theirs.
+    printRestore?.();
     const previousCollapsedSections = { ...collapsedSections };
     const previousChapterOpen = { ...chapterOpen };
     const previousClinicalProvenanceExpanded = clinicalProvenanceExpanded;
     isPreparingPrint = true;
     const restore = () => {
       if (printRestore !== restore) return;
-      window.removeEventListener('afterprint', restore);
       collapsedSections = previousCollapsedSections;
       chapterOpen = previousChapterOpen;
       endPrintBuild();
@@ -358,7 +360,6 @@
     };
 
     printRestore = restore;
-    window.addEventListener('afterprint', restore, { once: true });
     collapsedSections = {
       ...collapsedSections,
       ...Object.fromEntries(filteredSections.map((section) => [section.name, false])),
@@ -372,17 +373,21 @@
     await new Promise<void>((resolve) => window.setTimeout(resolve, 300));
     if (printRestore !== restore) return;
 
+    // The expanded layout stays until the person is back (utils/printDialog.ts); the buttons are free at once.
     try {
-      window.print();
-    } catch {
-      restore();
+      await printThenRestoreOnReturn(restore);
+    } catch (e: unknown) {
+      await dialogStore.alert('Report PDF failed: ' + String(e));
+      return;
     }
+    if (printRestore === restore) isPreparingPrint = false;
   }
 
   /** Prints only the one-to-two page clinician summary. */
   async function printClinicianSummary() {
     if (!browser || !generatedReport || isPreparingPrint) return;
 
+    printRestore?.();
     isPreparingPrint = true;
     try {
       await printClinicianSheet(buildClinicianSummary({
@@ -401,7 +406,15 @@
     }
   }
 
-  onDestroy(releaseClinicianPrintSheet);
+  /** A button print keeps the built report until the person is back, even if `afterprint` fires early. */
+  function handleAfterPrint(): void {
+    if (!printRestore) endPrintBuild();
+  }
+
+  onDestroy(() => {
+    releaseClinicianPrintSheet();
+    printRestore?.();
+  });
 
   function getSeverityRank(severity: string): number {
     switch (severity) {
@@ -660,7 +673,7 @@
 </script>
 
 <!-- Ctrl+P or the browser menu: every view and chapter must be in the page before it is laid out for paper. -->
-<svelte:window onbeforeprint={requestPrintBuild} onafterprint={endPrintBuild} />
+<svelte:window onbeforeprint={requestPrintBuild} onafterprint={handleAfterPrint} />
 
 {#if reportError}
   <div class="error-card card no-print">

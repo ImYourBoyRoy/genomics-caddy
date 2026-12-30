@@ -84,7 +84,11 @@ export interface ClinicianContextRow {
   value: string;
 }
 
+/** The technology behind the file, which decides how calls are described. */
+export type ClinicianCallType = 'array' | 'sequencing';
+
 export interface ClinicianSummary {
+  callType: ClinicianCallType;
   profileName: string;
   sexLabel: string;
   generatedAt: string;
@@ -116,8 +120,9 @@ export interface ClinicianSummaryInput {
   contextLines: readonly string[];
 }
 
+const ARRAY_READING_LINE = 'A consumer-array call is an observation, not a diagnosis. Common variants are probabilistic context.';
+const SEQUENCING_READING_LINE = 'A sequencing-file call is an observation, not a diagnosis. Common variants are probabilistic context.';
 const READING_GUIDE = [
-  'A consumer-array call is an observation, not a diagnosis. Common variants are probabilistic context.',
   '“Not evaluated” means no scored conclusion was produced; it is not a negative result.',
   'The patient’s full report in Genomics Caddy gives the evidence, limits and sources behind each finding.',
   'Nothing in this document recommends starting, stopping, or changing a medication.',
@@ -329,8 +334,16 @@ const CALL_SOURCE_LABELS = {
   structural: 'Deletion or duplication read from a sequencing file',
 } as const;
 
+/** A VCF import is a sequencing file here, whether or not the gene screen ran. */
+function callTypeFor(report: GeneratedReport): ClinicianCallType {
+  const sequencing = report.source_capability?.data_kind === 'vcf'
+    || report.genomewide_clinvar?.gene_screen?.source === 'sequencing'
+    || cleanText(report.import_provenance?.diagnostics.format).toUpperCase() === 'VCF';
+  return sequencing ? 'sequencing' : 'array';
+}
+
 function counselorHandoff(report: GeneratedReport, all: Array<ClinicianClinVarRow & { structural: boolean }>): CounselorHandoff {
-  const sequencing = report.genomewide_clinvar?.gene_screen?.source === 'sequencing';
+  const sequencing = callTypeFor(report) === 'sequencing';
   const confirmations = all.slice(0, COUNSELOR_CONFIRMATION_LIMIT).map((row) => {
     const source = row.structural ? 'structural' : sequencing ? 'sequencing' : 'array';
     return {
@@ -434,7 +447,10 @@ export function buildClinicianSummary(input: ClinicianSummaryInput): ClinicianSu
   const tests = testRows(plan.labTests);
   const coverage = plan.pgxGuidance.componentCoverage.filter((pathway) => pathway.status !== 'not_observed');
 
+  const callType = callTypeFor(report);
+
   return {
+    callType,
     profileName: cleanText(sample.name, 'Unnamed profile'),
     sexLabel: formatProfileSexLabel(sample.genetic_sex),
     generatedAt: cleanText(report.generated_at),
@@ -466,7 +482,7 @@ export function buildClinicianSummary(input: ClinicianSummaryInput): ClinicianSu
       ]),
     })),
     context: reportedContextRows(input.contextLines),
-    readingGuide: READING_GUIDE,
+    readingGuide: [callType === 'sequencing' ? SEQUENCING_READING_LINE : ARRAY_READING_LINE, ...READING_GUIDE],
   };
 }
 
@@ -474,10 +490,49 @@ export function buildClinicianSummary(input: ClinicianSummaryInput): ClinicianSu
 export const CLINICIAN_EMPTY_PRIORITY = 'No evaluated finding in this report was flagged for priority confirmation.';
 export const CLINICIAN_PGX_LIMIT = 'An array call cannot assign a star allele, metabolizer phenotype, or dose. A validated clinical PGx result is required before any medication decision.';
 export const CLINICIAN_CLINVAR_NOTE = 'ClinVar lists these exact variants as pathogenic, and the population-frequency check found the call credible. A consumer array can mis-call rare variants: confirm with a clinical test before any decision.';
+/* Sequencing matches can be overlap matches, and not every one has a population frequency to check. */
+export const CLINICIAN_SEQUENCING_PGX_LIMIT = 'These sequencing-file calls do not assign a star allele, metabolizer phenotype, or dose. A validated clinical PGx result is required before any medication decision.';
+export const CLINICIAN_SEQUENCING_CLINVAR_NOTE = 'ClinVar lists these variants as pathogenic; a deletion or duplication is matched by overlap. Not every one has a population frequency to check, and a sequencing file can mis-call variants: confirm with a clinical test before any decision.';
+
+export function clinicianPgxLimit(summary: ClinicianSummary): string {
+  return summary.callType === 'sequencing' ? CLINICIAN_SEQUENCING_PGX_LIMIT : CLINICIAN_PGX_LIMIT;
+}
+
+export function clinicianClinvarNote(summary: ClinicianSummary): string {
+  return summary.callType === 'sequencing' ? CLINICIAN_SEQUENCING_CLINVAR_NOTE : CLINICIAN_CLINVAR_NOTE;
+}
+
+/** There is something to take to a clinical lab: a variant to confirm, or a finding that a ClinVar update changed. */
+export function needsLabHandoff(handoff: CounselorHandoff): boolean {
+  return handoff.confirmations.length > 0 || handoff.changeLines.length > 0;
+}
+
+export interface CounselorLabRequest {
+  callSource: string;
+  labRequest: string;
+  /** "GENE marker" for every variant this request covers. */
+  findings: string[];
+}
+
+/** One entry per type of call, so the printed sheet names every variant without repeating the request. */
+export function counselorLabRequests(handoff: CounselorHandoff): CounselorLabRequest[] {
+  const requests = new Map<string, CounselorLabRequest>();
+  for (const row of handoff.confirmations) {
+    const request = requests.get(row.labRequest) ?? { callSource: row.callSource, labRequest: row.labRequest, findings: [] };
+    request.findings.push(`${row.gene} ${row.marker}`);
+    requests.set(row.labRequest, request);
+  }
+  return [...requests.values()];
+}
+
+export function counselorOverflowText(handoff: CounselorHandoff): string {
+  const n = handoff.confirmationsOverflow;
+  return n > 0 ? `${n} more ${n === 1 ? 'variant is' : 'variants are'} not listed here.` : '';
+}
 
 export function clinicianClinvarOverflowText(summary: ClinicianSummary): string {
   const n = summary.clinvarOverflow;
-  return n > 0 ? `${n} more ClinVar ${n === 1 ? 'variant is' : 'variants are'} not shown in this summary. The full report in Genomics Caddy lists them.` : '';
+  return n > 0 ? `${n} more ClinVar ${n === 1 ? 'variant is' : 'variants are'} not shown in this table. The full report in Genomics Caddy lists them.` : '';
 }
 
 export const CLINICIAN_EMPTY_PGX = 'No curated pharmacogenomic pathway had a component in this report.';
@@ -515,7 +570,7 @@ function table(header: string[], rows: string[][]): string[] {
 
 /** Counselor handoff: what to confirm with a clinical lab, what changed since the last ClinVar update, what to ask. */
 export function renderCounselorHandoffMarkdown(handoff: CounselorHandoff): string[] {
-  if (handoff.confirmations.length === 0 && handoff.changeLines.length === 0 && !handoff.changesHeadline) return [];
+  if (!needsLabHandoff(handoff) && !handoff.changesHeadline) return [];
   const lines: string[] = ['', '### Genetic counselor handoff: confirm with a clinical lab', ''];
   if (handoff.confirmations.length > 0) {
     lines.push(
@@ -523,18 +578,16 @@ export function renderCounselorHandoffMarkdown(handoff: CounselorHandoff): strin
         ['Gene', 'Marker', 'Condition', 'Copies', 'ClinVar classification', 'Type of call', 'Ask the lab for'],
         handoff.confirmations.map((row) => [row.gene, row.marker, row.conditions, row.copies, row.classification, row.callSource, row.labRequest]),
       ),
-      '',
-      COUNSELOR_LAB_NOTE,
     );
-    if (handoff.confirmationsOverflow > 0) {
-      lines.push('', `${handoff.confirmationsOverflow} more ${handoff.confirmationsOverflow === 1 ? 'variant is' : 'variants are'} not listed here.`);
-    }
+    if (handoff.confirmationsOverflow > 0) lines.push('', counselorOverflowText(handoff));
   }
   if (handoff.changesHeadline) {
     lines.push('', `**What changed:** ${handoff.changesHeadline}`);
     if (handoff.changeLines.length > 0) lines.push('', ...handoff.changeLines.map((line) => `- ${line}`), '', FINDING_CHANGES_CAVEAT);
   }
-  lines.push('', '**Questions to bring to the counselor:**', '', ...handoff.questions.map((question) => `- ${question}`));
+  if (needsLabHandoff(handoff)) {
+    lines.push('', COUNSELOR_LAB_NOTE, '', '**Questions to bring to the counselor:**', '', ...handoff.questions.map((question) => `- ${question}`));
+  }
   return lines;
 }
 
@@ -566,7 +619,7 @@ export function renderClinicianSummaryMarkdown(summary: ClinicianSummary): strin
     lines.push('', '### ClinVar variants to confirm', '', ...table(
       ['Gene', 'Marker', 'Condition', 'Copies', 'ClinVar classification'],
       summary.clinvar.map((row) => [row.gene, row.rsid, row.conditions, row.copies, row.classification]),
-    ), '', CLINICIAN_CLINVAR_NOTE);
+    ), '', clinicianClinvarNote(summary));
     if (summary.clinvarOverflow > 0) lines.push('', clinicianClinvarOverflowText(summary));
   }
 
@@ -580,7 +633,7 @@ export function renderClinicianSummaryMarkdown(summary: ClinicianSummary): strin
       ['Pathway', 'Coverage', 'Callable components', 'No usable call'],
       summary.pgx.map((row) => [row.label, row.status, row.callable, row.unavailable]),
     ));
-    lines.push('', CLINICIAN_PGX_LIMIT);
+    lines.push('', clinicianPgxLimit(summary));
   }
 
   lines.push('', '### Suggested follow-up for discussion', '');

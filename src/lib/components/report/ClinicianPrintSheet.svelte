@@ -1,16 +1,20 @@
 <!-- ./src/lib/components/report/ClinicianPrintSheet.svelte -->
 <script lang="ts">
   import aiPromptPolicy from '../../marker-packs/ai_prompt_policy.json';
+  import { FINDING_CHANGES_CAVEAT } from '../../utils/findingChanges';
   import {
-    CLINICIAN_CLINVAR_NOTE,
     CLINICIAN_EMPTY_PGX,
     CLINICIAN_EMPTY_PRIORITY,
     CLINICIAN_EMPTY_TESTS,
-    CLINICIAN_PGX_LIMIT,
     COUNSELOR_LAB_NOTE,
+    clinicianClinvarNote,
     clinicianClinvarOverflowText,
+    clinicianPgxLimit,
     clinicianPriorityOverflowText,
     clinicianTestsFootnote,
+    counselorLabRequests,
+    counselorOverflowText,
+    needsLabHandoff,
     type ClinicianSummary,
   } from '../../utils/clinicianSummary';
 
@@ -36,6 +40,8 @@
   let generatedDate = $derived(summary.generatedAt.slice(0, 10));
   let overflowText = $derived(clinicianPriorityOverflowText(summary));
   let clinvarOverflowText = $derived(clinicianClinvarOverflowText(summary));
+  let labRequests = $derived(counselorLabRequests(summary.counselor));
+  let labOverflowText = $derived(counselorOverflowText(summary.counselor));
   /** One printed line per pathway: the model's wording minus the word "phenotype", which the PGx note below already explains. */
   const shortStatus = (status: string): string => status.replace('phenotype needs clinical interpretation', 'needs clinical interpretation');
   /** Patient-typed text can be arbitrarily long; the sheet bounds it and says so, never silently cuts. */
@@ -134,9 +140,8 @@
           {/each}
         </tbody>
       </table>
-      <p class="cps-note">{CLINICIAN_CLINVAR_NOTE}</p>
+      <p class="cps-note">{clinicianClinvarNote(summary)}</p>
       {#if clinvarOverflowText}<p class="cps-note">{clinvarOverflowText}</p>{/if}
-      <p class="cps-note">{COUNSELOR_LAB_NOTE}</p>
     </section>
   {/if}
   {#if summary.counselor.changesHeadline}
@@ -147,7 +152,27 @@
         <ul class="cps-tests">
           {#each summary.counselor.changeLines as line, index (index)}<li>{line}</li>{/each}
         </ul>
+        <p class="cps-note">{FINDING_CHANGES_CAVEAT}</p>
       {/if}
+    </section>
+  {/if}
+
+  {#if needsLabHandoff(summary.counselor)}
+    <section>
+      <h2>Confirm with a clinical lab</h2>
+      <p class="cps-note">{COUNSELOR_LAB_NOTE}</p>
+      {#if labRequests.length > 0}
+        <ul>
+          {#each labRequests as request, index (index)}
+            <li><strong>{request.callSource}:</strong> {request.findings.join(', ')}. <span class="cps-label">Ask the lab for:</span> {request.labRequest}.</li>
+          {/each}
+        </ul>
+        {#if labOverflowText}<p class="cps-note">{labOverflowText}</p>{/if}
+      {/if}
+      <p class="cps-label">Questions to bring to the counselor</p>
+      <ul class="cps-questions">
+        {#each summary.counselor.questions as question, index (index)}<li>{question}</li>{/each}
+      </ul>
     </section>
   {/if}
 
@@ -182,7 +207,7 @@
           {/each}
         </tbody>
       </table>
-      <p class="cps-note">{CLINICIAN_PGX_LIMIT}</p>
+      <p class="cps-note">{clinicianPgxLimit(summary)}</p>
     {/if}
   </section>
 
@@ -376,6 +401,10 @@
       font-weight: 700;
     }
 
+    p.cps-label {
+      break-after: avoid;
+    }
+
     thead {
       display: table-header-group;
     }
@@ -445,7 +474,8 @@
       break-inside: avoid;
     }
 
-    footer ul {
+    footer ul,
+    .cps-questions {
       columns: 2;
       column-gap: 14pt;
     }

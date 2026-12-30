@@ -6,10 +6,13 @@
   screen is a scan, not a wall of text. Exports and screen readers still use the same text.
   Inputs: paragraphs (the summary's fixed-template story).
   Outputs: Native disclosures (details). The story is left out when there are no paragraphs.
-  Notes: Plain props, no store access, no genotype values. Print opens it: the browser fires beforeprint, the panel opens,
-  and the previous state comes back after printing. Styling lives in styles/components/report-home.css.
+  Notes: Plain props, no genotype values. Print opens it: while the report is built for paper (utils/reportPrintBuild.svelte.ts)
+  both panels are open, and the previous state comes back when that ends. Print events are not relied on, because WKWebView may
+  not fire them. Styling lives in styles/components/report-home.css.
   */
+  import { untrack } from 'svelte';
   import '#lib/styles/components/report-home.css';
+  import { printBuild } from '../../utils/reportPrintBuild.svelte';
   import { HOW_TO_READ } from './reportHome';
 
   interface Props {
@@ -23,10 +26,9 @@
   let before = { open: false, howto: false };
 
   // A closed details element hides its content from paper too, so open it for the print and put it back afterwards.
-  // The page PDF (utils/pagePdfExport.ts) is a picture of the screen as it is, so nothing opens for it.
+  // The page PDF and the clinician sheet never ask for the print build, so nothing opens for them.
   function openForPrint(): void {
     before = { open, howto: howtoOpen };
-    if ('screenPrint' in document.documentElement.dataset) return;
     open = true;
     howtoOpen = true;
   }
@@ -35,9 +37,14 @@
     open = before.open;
     howtoOpen = before.howto;
   }
-</script>
 
-<svelte:window onbeforeprint={openForPrint} onafterprint={restoreAfterPrint} />
+  $effect.pre(() => {
+    if (printBuild.requested) {
+      untrack(openForPrint);
+      return restoreAfterPrint;
+    }
+  });
+</script>
 
 <div class="report-readmore">
 <details class="report-narrative report-howto" bind:open={howtoOpen}>

@@ -593,7 +593,7 @@
 
   // Hidden design-review shortcut (Ctrl/Cmd+Shift+P); it also works in the browser preview.
   onMount(applyStoredTheme);
-  onMount(() => installPagePdfShortcut());
+  onMount(() => installPagePdfShortcut((message) => dialogStore.alert(message)));
 
   onMount(() => {
     runtimeAvailable = isTauri();

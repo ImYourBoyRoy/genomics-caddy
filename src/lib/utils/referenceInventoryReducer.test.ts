@@ -13,6 +13,7 @@ import {
   emptyInventory,
   isAssetReady,
   mergeRemoteCheck,
+  referenceAssetKey,
   retryRemainingSeconds,
   seedInventory,
   settleRun,
@@ -20,6 +21,7 @@ import {
   stageCounts,
   tickInventory,
   toOfflineUpdateCheck,
+  type InventoryState,
 } from './referenceInventoryReducer';
 
 const GWAS = 'gwas_catalog';
@@ -275,5 +277,19 @@ describe('aggregate time left across parallel downloads', () => {
   it('shows the grouped counts the activity strip needs', () => {
     const state = applyAll(seeded(), [event(GWAS, 1, 'downloading'), event(MERGED, 1, 'downloading'), event(WITHDRAWN, 1, 'indexing'), event('pharmgkb_genes', 1, 'queued')]);
     expect(stageCounts(state)).toMatchObject({ downloading: 2, indexing: 1, waiting: 1 });
+  });
+});
+
+describe('referenceAssetKey', () => {
+  it('stays the same while progress ticks and changes when a file appears or is indexed', () => {
+    const key = (state: InventoryState) => referenceAssetKey(toOfflineUpdateCheck(state));
+    expect(referenceAssetKey(null)).toBe('');
+    const state = applyAll(seeded(), [event(GWAS, 1, 'downloading')]);
+    const ticking = applyDownloadProgress(state, { asset_id: GWAS, bytes_downloaded: 10, total_bytes: 100 }, 2_000);
+    expect(ticking).not.toBe(state);
+    expect(key(ticking)).toBe(key(state));
+    const downloaded = applyAll(ticking, [event(GWAS, 2, 'downloaded')]);
+    expect(key(downloaded)).not.toBe(key(state));
+    expect(key(applyAll(downloaded, [event(GWAS, 3, 'ready')]))).not.toBe(key(downloaded));
   });
 });

@@ -10,7 +10,7 @@ Rules:
 - The remote check only MERGES update flags, remote errors, check time and remote sizes. It never replaces local
   presence, indexed flags or counts.
 - "Ready" is strict: the asset's own `indexed` flag, never `row_count > 0` of a table that two assets share (dbSNP
-  merged and withdrawn).
+  merged and withdrawn). A download the person deleted after indexing stays ready while its indexed rows are there.
 - Nothing here reads DNA, genotypes or profile data.
 */
 
@@ -161,9 +161,25 @@ export function assetIndexedFlag(asset: Pick<OfflineAssetStatus, 'indexed_at'> &
   return asset.indexed ?? asset.indexed_at != null;
 }
 
-/** Strict "ready": on disk and this asset's own import recorded. */
-export function isAssetReady(asset: Pick<InventoryAsset, 'local_present' | 'indexed'> | undefined | null): boolean {
-  return Boolean(asset && asset.local_present && asset.indexed);
+/** Installed: the download is on disk, or it was deleted after indexing and the indexed rows are still there. */
+export function isAssetInstalled(asset: Pick<InventoryAsset, 'local_present' | 'indexed' | 'row_count'> | undefined | null): boolean {
+  return Boolean(asset && (asset.local_present || (asset.indexed && asset.row_count > 0)));
+}
+
+/** Strict "ready": installed and this asset's own import recorded. */
+export function isAssetReady(asset: Pick<InventoryAsset, 'local_present' | 'indexed' | 'row_count'> | undefined | null): boolean {
+  return Boolean(asset?.indexed && isAssetInstalled(asset));
+}
+
+/**
+ * The part of a status payload that changes what the catalogs contain: each file's presence and import. It stays the
+ * same while progress events tick, so work keyed on it runs once per real change. '' until the inventory is read.
+ */
+export function referenceAssetKey(status: OfflineUpdateCheck | null | undefined): string {
+  if (!status) return '';
+  return status.tiers
+    .flatMap((tier) => tier.assets.map((asset) => `${asset.asset_id}:${asset.local_present}:${assetIndexedFlag(asset)}:${asset.indexed_at ?? ''}`))
+    .join('|');
 }
 
 function blankAsset(assetId: string): InventoryAsset {
@@ -516,7 +532,7 @@ export function catalogCounts(state: InventoryState, ids: readonly string[]): Ca
       if (state.remote.fresh && asset.update_available) updates += 1;
       continue;
     }
-    if (!asset.local_present) notDownloaded += 1;
+    if (!isAssetInstalled(asset)) notDownloaded += 1;
     else notIndexed += 1;
     switch (effectiveStage(state, id)) {
       case 'downloaded': segments.downloaded += 1; break;
@@ -616,7 +632,7 @@ export function toOfflineUpdateCheck(state: InventoryState): OfflineUpdateCheck 
     .sort((a, b) => a[0] - b[0])
     .map(([tier, assets]) => {
       const updates = assets.filter((a) => a.update_available && a.local_present).length;
-      return { tier, assets, ready: assets.every((a) => a.local_present && (a.indexed ?? true)), updates_available: updates };
+      return { tier, assets, ready: assets.every((a) => isAssetInstalled({ ...a, indexed: a.indexed ?? false }) && (a.indexed ?? true)), updates_available: updates };
     });
   return {
     ...state.meta,

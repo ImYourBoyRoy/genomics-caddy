@@ -1343,7 +1343,7 @@ fn clinvar_enrichment_sql(rcv_accession: &str, placeholders: &str, exact_rsid: b
 /// `LOWER(rsid) = x` select the same rows for a lower-case `x`. One pass over the narrow rsID index (about a
 /// second), remembered per file identity (size, modified time, write-ahead log) so it is paid once per run.
 /// Any doubt (no table, a read error, a changed file) answers `false`: the caller keeps the `LOWER(rsid)` form.
-fn stored_rsids_are_lower_case(conn: &Connection, schema: &str, table: &str) -> bool {
+pub(crate) fn stored_rsids_are_lower_case(conn: &Connection, schema: &str, table: &str) -> bool {
     static KNOWN: std::sync::OnceLock<std::sync::Mutex<HashMap<String, bool>>> = std::sync::OnceLock::new();
     let file: Option<String> = conn
         .query_row("SELECT file FROM pragma_database_list WHERE name = ?1", [schema], |row| row.get(0))

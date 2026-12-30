@@ -325,9 +325,8 @@ async fn get_app_bootstrap(app: AppHandle) -> Result<db::AppBootstrapStatus, Str
     tauri::async_runtime::spawn_blocking(move || {
         let conn =
             db::open_user_db_with_progress(&db_path, Some(&app)).map_err(|e| e.to_string())?;
-        let mut status = db::get_bootstrap_status(&conn, &data_dir)?;
-        status.chain_present = load_required_liftover_engine(&data_dir, &db_path).is_ok();
-        Ok(status)
+        // `chain_present` is set there from one full load of the chain, the same check the import gate makes.
+        db::get_bootstrap_status(&conn, &data_dir)
     })
     .await
     .map_err(|e| format!("Bootstrap worker failed: {}", e))?

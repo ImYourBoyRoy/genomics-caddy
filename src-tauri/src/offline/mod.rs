@@ -24,7 +24,7 @@ pub(crate) mod import_clinvar_submission;
 mod import_dbsnp;
 mod import_mane;
 mod import_pharmgkb;
-mod registry;
+pub(crate) mod registry;
 pub(crate) mod report_indexes;
 mod scheduler;
 mod sync;

@@ -1194,8 +1194,7 @@ async fn execute_tool(
         }
         "get_app_bootstrap" => {
             let data_dir = db_path.parent().ok_or("Could not resolve data directory")?;
-            let mut status = crate::db::get_bootstrap_status(&conn, data_dir)?;
-            status.chain_present = crate::load_required_liftover_engine(data_dir, db_path).is_ok();
+            let status = crate::db::get_bootstrap_status(&conn, data_dir)?;
             Ok(serde_json::to_value(status).map_err(|e| format!("Serialization error: {}", e))?)
         }
         "get_research_job_status" => {

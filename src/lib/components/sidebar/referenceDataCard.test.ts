@@ -3,10 +3,10 @@ import { IDLE_ACTIVITY, type ReferenceActivity } from './referenceActivity';
 import { referenceDataCardStatus, type ReferenceDataCardInput } from './referenceDataCard';
 import type { CatalogModel } from '../../utils/referenceCatalogModel';
 
-function model(over: { missing?: number; updates?: number; unknown?: boolean; active?: boolean; activity?: string } = {}): CatalogModel {
+function model(over: { missing?: number; needsIndex?: number; updates?: number; unknown?: boolean; active?: boolean; activity?: string } = {}): CatalogModel {
   const missing = over.missing ?? 0;
   return {
-    counts: { missing, updates: over.updates ?? 0 },
+    counts: { missing, needsIndex: over.needsIndex ?? 0, updates: over.updates ?? 0 },
     headline: `${9 - missing} of 9 databases ready`,
     activity: over.activity ?? '',
     unknown: over.unknown ?? false,
@@ -41,6 +41,13 @@ describe('referenceDataCardStatus', () => {
     expect(result.sub).toContain('fewer matches');
     expect(result.sub).toContain('5 databases are still missing');
     expect(status({ catalog: model({ missing: 1 }) }).sub).toContain('1 database is still missing');
+  });
+
+  it('offers to index downloaded files, and never calls them missing', () => {
+    const result = status({ catalog: model({ needsIndex: 2 }) });
+    expect(result.action).toEqual({ kind: 'index', label: 'Index now' });
+    expect(result.sub).toContain('2 downloaded files need indexing');
+    expect(result.sub).not.toContain('missing');
   });
 
   it('says the progress in words so no segmented bar has to be decoded', () => {

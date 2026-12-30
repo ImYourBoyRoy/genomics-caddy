@@ -76,7 +76,9 @@ export async function runPageBootstrap(callbacks: BootstrapCallbacks): Promise<B
 
     callbacks.onPhase(
       "stats",
-      `Indexed ${status.genotype_count.toLocaleString()} genotypes across your local database`
+      status.genotype_count === null
+        ? "Local database ready"
+        : `Indexed ${status.genotype_count.toLocaleString()} genotypes across your local database`
     );
     await yieldToUi();
     await bootstrapSleep(300);

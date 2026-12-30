@@ -917,7 +917,8 @@ export interface AppBootstrapStatus {
   chain_present: boolean;
   env_path: string;
   sample_count: number;
-  genotype_count: number;
+  /** The imports' recorded totals; null when a profile has no record. */
+  genotype_count: number | null;
   discovered_findings_count: number;
   gwas_reference_count: number;
   evidence_library_count: number;

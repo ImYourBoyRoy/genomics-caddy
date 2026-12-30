@@ -29,6 +29,8 @@
     /** The last update check did not finish. */
     checkIssue?: boolean;
     onDownloadMissing: () => void;
+    /** Index files that are already downloaded. */
+    onIndexDownloaded: () => void;
     onUpdateAll: () => void;
     /** Open the Databases page. */
     onOpen: () => void;
@@ -45,6 +47,7 @@
     attention = false,
     checkIssue = false,
     onDownloadMissing,
+    onIndexDownloaded,
     onUpdateAll,
     onOpen,
     children,
@@ -56,6 +59,7 @@
 
   function runPrimary(): void {
     if (status.action?.kind === 'download') onDownloadMissing();
+    else if (status.action?.kind === 'index') onIndexDownloaded();
     else if (status.action?.kind === 'update') onUpdateAll();
   }
 </script>

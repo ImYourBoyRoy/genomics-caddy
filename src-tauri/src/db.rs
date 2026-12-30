@@ -3137,11 +3137,32 @@ pub struct AppBootstrapStatus {
     pub chain_present: bool,
     pub env_path: String,
     pub sample_count: u64,
-    pub genotype_count: u64,
+    /// The imports' recorded totals; `None` when a profile has no record (rows are never counted at start-up).
+    pub genotype_count: Option<u64>,
     pub discovered_findings_count: u64,
     pub gwas_reference_count: u64,
     pub evidence_library_count: u64,
     pub samples: Vec<SampleInfo>,
+}
+
+/// What the splash screen shows about one profile, from one plain read-only open: no catalog is attached and no
+/// genotype row is read. Returns the genotype total its import recorded and the number of agent findings.
+fn startup_sample_stats(data_dir: &Path, sample_id: i64) -> (Option<u64>, u64) {
+    let path = crate::paths::sample_db_path(data_dir, sample_id);
+    let Ok(conn) =
+        Connection::open_with_flags(path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)
+    else {
+        return (None, 0);
+    };
+    let number = |sql: &str| {
+        conn.query_row(sql, [], |row| row.get::<_, i64>(0))
+            .ok()
+            .map(|value| value.max(0) as u64)
+    };
+    (
+        number("SELECT accepted_rows FROM import_provenance LIMIT 1"),
+        number("SELECT COUNT(*) FROM discovered_findings").unwrap_or(0),
+    )
 }
 
 /// Collect database stats after schema init/migrations for the startup splash screen.
@@ -3158,19 +3179,23 @@ pub fn get_bootstrap_status(
     let db_path = crate::paths::db_path(data_dir);
     let chain_path = crate::offline::liftover_chain_path(data_dir, &db_path);
     let chain_valid = crate::load_required_liftover_engine(data_dir, &db_path).is_ok();
-    let sample_table_count = |table: &str| {
-        samples
-            .iter()
-            .filter_map(|sample| connect_sample(data_dir, sample.id).ok())
-            .map(|sample_conn| {
-                sample_conn
-                    .query_row(&format!("SELECT COUNT(*) FROM {table}"), [], |row| {
-                        row.get::<_, i64>(0)
-                    })
-                    .unwrap_or(0) as u64
-            })
-            .sum()
-    };
+    // Nothing DNA-derived is read before the chain validates.
+    let mut genotype_count = Some(0_u64);
+    let mut discovered_findings_count = 0_u64;
+    if chain_valid {
+        for sample in &samples {
+            let (genotypes, findings) = startup_sample_stats(data_dir, sample.id);
+            genotype_count = genotype_count.zip(genotypes).map(|(total, more)| total + more);
+            discovered_findings_count += findings;
+        }
+    }
+    // The registry's recorded count (constant time), never a count of the catalog.
+    let gwas_registry = crate::offline::registry::read_registry(conn, "gwas_catalog");
+    let gwas_reference_count = crate::offline::registry::indexed_row_count(
+        conn,
+        crate::offline::OfflineAssetId::GwasCatalog,
+        gwas_registry.as_ref(),
+    );
 
     Ok(AppBootstrapStatus {
         data_dir: data_dir.to_string_lossy().to_string(),
@@ -3181,13 +3206,9 @@ pub fn get_bootstrap_status(
             .to_string_lossy()
             .to_string(),
         sample_count: samples.len() as u64,
-        genotype_count: if chain_valid { sample_table_count("genotypes") } else { 0 },
-        discovered_findings_count: if chain_valid {
-            sample_table_count("discovered_findings")
-        } else {
-            0
-        },
-        gwas_reference_count: count_query("SELECT COUNT(*) FROM gwas_reference"),
+        genotype_count,
+        discovered_findings_count,
+        gwas_reference_count,
         evidence_library_count: count_query("SELECT COUNT(*) FROM evidence_library"),
         samples,
     })
@@ -3462,6 +3483,7 @@ mod import_lifecycle_tests {
         connect_sample, connect_sample_from_registry_path, delete_sample,
         delete_sample_with_id_reuse, import_raw_genome,
         import_raw_genome_with_provenance, ensure_sample_schema, sample_is_registered,
+        startup_sample_stats,
     };
     use crate::parser::{ImportProvenance, ParseDiagnostics, SnpRecord};
     use rusqlite::{Connection, params};
@@ -3535,6 +3557,28 @@ mod import_lifecycle_tests {
             |row| row.get(0),
         )
         .expect("count genotypes")
+    }
+
+    #[test]
+    fn startup_stats_come_from_the_import_record_without_opening_the_sample_for_work() {
+        let data_dir = test_data_dir();
+        let mut conn = registry();
+        let sample_id = import_raw_genome_with_provenance(
+            &mut conn,
+            &data_dir,
+            "Fixture",
+            &[record("rs1", 100), record("rs2", 200)],
+            None,
+            None,
+            Some(provenance("import-startup")),
+            |_, _| {},
+        )
+        .expect("import fixture");
+        assert_eq!(startup_sample_stats(&data_dir, sample_id), (Some(2), 0));
+        // A profile with no database has no recorded total, and none is created for it.
+        assert_eq!(startup_sample_stats(&data_dir, sample_id + 1), (None, 0));
+        assert!(!crate::paths::sample_db_path(&data_dir, sample_id + 1).exists());
+        fs::remove_dir_all(&data_dir).expect("remove test data directory");
     }
 
     #[test]

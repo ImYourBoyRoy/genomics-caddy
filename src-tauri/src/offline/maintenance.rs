@@ -105,7 +105,11 @@ const DATABASES: &[CatalogDatabase] = &[
         assets: DBSNP_ASSETS,
         tables: &["rsid_aliases", "refsnp_meta"],
         temp_views: &["rsid_aliases"],
-        staging_files: &["dbsnp_staging.db", "dbsnp_staging.checkpoint.json"],
+        staging_files: &[
+            "dbsnp_staging.db",
+            "dbsnp_staging.checkpoint.json",
+            "dbsnp_withdrawn_staging.db",
+        ],
     },
 ];
 
@@ -317,7 +321,11 @@ fn remove_import_staging(
     let staging_files: &[&str] = match id {
         OfflineAssetId::ClinvarVariantSummary => &["clinvar_staging.db"],
         OfflineAssetId::DbsnpMergedJson | OfflineAssetId::DbsnpWithdrawnJson => {
-            &["dbsnp_staging.db", "dbsnp_staging.checkpoint.json"]
+            &[
+                "dbsnp_staging.db",
+                "dbsnp_staging.checkpoint.json",
+                "dbsnp_withdrawn_staging.db",
+            ]
         }
         _ => &[],
     };

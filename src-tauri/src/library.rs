@@ -961,8 +961,8 @@ pub fn adopt_adjacent_mac_library(inputs: &DataDirInputs) -> Result<bool, String
                 source.display()
             ));
         }
-        let _ = fs::remove_file(inputs.per_user_home.join(ADOPT_REQUEST_FILE));
         reset_pointer(inputs)?;
+        let _ = fs::remove_file(inputs.per_user_home.join(ADOPT_REQUEST_FILE));
         return Ok(true);
     }
     let chosen = inputs.env_override.as_deref().is_some_and(|raw| !raw.trim().is_empty())

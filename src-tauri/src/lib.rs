@@ -1183,6 +1183,10 @@ const CLINVAR_OPTIMIZATION_WAIT: std::time::Duration = std::time::Duration::from
 /// because both would otherwise fight over the same multi-gigabyte file and the report would be slower than either alone.
 fn start_clinvar_report_index_step(data_dir: PathBuf) {
     std::thread::spawn(move || {
+        // Keeps Move and Erase away from clinvar.db while it is being rewritten.
+        let Ok(_job) = busy::JobGuard::start() else {
+            return;
+        };
         let Some(_work) = offline::try_begin_reference_work() else {
             app_log::log("REPORT_INDEXES", "Skipped: a reference download or import is running; trying again at the next start.");
             return;
@@ -1260,6 +1264,7 @@ async fn generate_report(
     template_json: String,
     force_refresh: Option<bool>,
 ) -> Result<serde_json::Value, String> {
+    let _job = busy::JobGuard::start()?;
     let force_refresh = force_refresh.unwrap_or(false);
     let mut clock = report_timing::PhaseClock::new(sample_id);
     app_log::log(

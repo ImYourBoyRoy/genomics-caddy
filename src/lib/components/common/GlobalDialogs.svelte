@@ -37,7 +37,12 @@
     const returnFocusEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     node.showModal();
     node.querySelector<HTMLElement>('.dialog-content')?.focus();
+    const keepOpen = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') event.preventDefault();
+    };
+    document.addEventListener('keydown', keepOpen, true);
     return () => {
+      document.removeEventListener('keydown', keepOpen, true);
       node.close();
       if (returnFocusEl?.isConnected) returnFocusEl.focus();
     };

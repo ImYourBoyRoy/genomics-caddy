@@ -69,7 +69,7 @@ describe('Sidebar update-state ordering', () => {
     expect(sidebarSource).toContain("if (isCheckingStatus || updatePhase === 'checking') return 'Checking…';");
     expect(sidebarSource).toContain("if (updatePhase === 'attention' && updateRetry?.kind === 'status') return 'Remote check incomplete';");
     expect(sidebarSource).toContain("if (updatePhase === 'error') return 'Update issue';");
-    expect(sidebarSource).toContain("if (offlineStatusFresh && updatesAvailable === 0 && !catalog.unknown && catalog.counts.missing === 0) return 'Current';");
+    expect(sidebarSource).toContain("if (offlineStatusFresh && updatesAvailable === 0 && !catalog.unknown && catalog.counts.missing === 0 && catalog.counts.needsIndex === 0) return 'Current';");
     expect(sidebarSource).toContain('class="resource-status-pill"');
     expect(sidebarSource).toContain('class:resource-status-current={collapsedStatusLabel === \'Current\'}');
     expect(sidebarSource).toContain('class:resource-status-incomplete={collapsedStatusLabel === \'Remote check incomplete\'}');

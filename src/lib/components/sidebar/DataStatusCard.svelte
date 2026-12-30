@@ -23,6 +23,8 @@
     databaseError: ClassifiedUpdateError | null;
     /** Missing among the nine catalogs (the catalog model's count). */
     missingCount: number;
+    /** Downloaded files still waiting to be indexed. */
+    needsIndexCount?: number;
     /** The catalog model's headline, "4 of 9 databases ready". */
     catalogHeadline?: string;
     assemblyKnown: boolean;
@@ -43,6 +45,7 @@
     databasesChecking,
     databaseError,
     missingCount,
+    needsIndexCount = 0,
     catalogHeadline,
     assemblyKnown,
     assemblyPresent,
@@ -70,7 +73,7 @@
         matchesApp: packUpdateStore.installed ? packUpdateStore.installed.bundle.status === 'matches_app' : null,
         editedCount: (packUpdateStore.installed?.packs ?? []).filter((pack) => pack.status === 'edited').length,
       },
-      databases: { checking: databasesChecking, status: databaseStatus, error: databaseError, missingCount, catalogHeadline, autoMaintain },
+      databases: { checking: databasesChecking, status: databaseStatus, error: databaseError, missingCount, needsIndexCount, catalogHeadline, autoMaintain },
       assembly: { known: assemblyKnown, present: assemblyPresent, updateAvailable: assemblyUpdateAvailable, downloading: assemblyDownloading },
     }),
   );

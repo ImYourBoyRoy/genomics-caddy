@@ -50,6 +50,12 @@ describe('databasesGuide', () => {
     expect(locked?.enabled).toBe(false);
   });
 
+  it('offers to index downloaded files instead of downloading them again', () => {
+    const resting = view([row('a')]);
+    resting.catalog.counts.needsIndex = 2;
+    expect(databasesGuide(resting, IDLE_ACTIVITY)).toMatchObject({ kind: 'index', action: { id: 'index', label: 'Index 2 downloaded files' } });
+  });
+
   it('says it is checking until the state is known', () => {
     expect(databasesGuide(null, IDLE_ACTIVITY).kind).toBe('checking');
     expect(databasesGuide(view([missing], { lock: 'inventory' }), IDLE_ACTIVITY).kind).toBe('checking');

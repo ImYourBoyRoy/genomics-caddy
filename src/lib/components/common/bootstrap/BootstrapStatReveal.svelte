@@ -23,12 +23,15 @@
   let gwasCount = $state(0);
   let findingsCount = $state(0);
 
-  const stats = $derived([
-    { label: "Profiles", value: sampleCount, raw: status.sample_count },
-    { label: "Genotypes", value: genotypeCount, raw: status.genotype_count },
-    { label: "GWAS refs", value: gwasCount, raw: status.gwas_reference_count },
-    { label: "Agent findings", value: findingsCount, raw: status.discovered_findings_count },
-  ]);
+  // A genotype total that no import recorded is left out rather than shown as zero.
+  const stats = $derived(
+    [
+      { label: "Profiles", value: sampleCount, raw: status.sample_count },
+      { label: "Genotypes", value: genotypeCount, raw: status.genotype_count },
+      { label: "GWAS refs", value: gwasCount, raw: status.gwas_reference_count },
+      { label: "Agent findings", value: findingsCount, raw: status.discovered_findings_count },
+    ].filter((stat) => stat.raw !== null),
+  );
 
   let animateKey = $state("");
 
@@ -47,7 +50,7 @@
     animateKey = key;
 
     void animateCountUp(status.sample_count, 700, (v) => (sampleCount = v));
-    void animateCountUp(status.genotype_count, 1100, (v) => (genotypeCount = v));
+    void animateCountUp(status.genotype_count ?? 0, 1100, (v) => (genotypeCount = v));
     void animateCountUp(status.gwas_reference_count, 900, (v) => (gwasCount = v));
     void animateCountUp(status.discovered_findings_count, 800, (v) => (findingsCount = v));
   });

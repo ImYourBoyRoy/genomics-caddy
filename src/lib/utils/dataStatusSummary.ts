@@ -56,6 +56,8 @@ export interface DataStatusInput {
     error: ClassifiedUpdateError | null;
     /** Missing among the nine catalogs, from the one catalog model (`referenceCatalogModel.ts`). */
     missingCount: number;
+    /** Downloaded files still waiting to be indexed, from the same model. */
+    needsIndexCount?: number;
     /** The model's headline ("4 of 9 databases ready"), so this card says the same thing as every other surface. */
     catalogHeadline?: string;
     /** Automatic upkeep is on: unreachable sources are retried, and missing or newer databases are fetched, unasked. */
@@ -190,7 +192,8 @@ function databasesRow(input: NonNullable<DataStatusInput['databases']>): DataSta
     };
   }
   const status = input.status;
-  if (!status) return { ...base, tone: 'neutral', headline: 'Not checked yet', detail: '', action: 'retry' };
+  // Nothing has been read yet: that is "checking", never "missing".
+  if (!status) return { ...base, tone: 'checking', headline: 'Checking…', detail: '', action: null };
 
   const updates = listOfflineUpdates(status);
   const failed = status.remote_check.assets_failed;
@@ -213,6 +216,16 @@ function databasesRow(input: NonNullable<DataStatusInput['databases']>): DataSta
       detail: input.autoMaintain
         ? `This happens in the background and retries if a source is down. ${couldNotReach}`.trim()
         : `Reports need these. Nothing downloads on its own: use Step 2 on the welcome screen, or download them in Settings. ${couldNotReach}`.trim(),
+      action: 'open_settings',
+    };
+  }
+  const needsIndex = input.needsIndexCount ?? 0;
+  if (needsIndex > 0) {
+    return {
+      ...base,
+      tone: 'attention',
+      headline: input.catalogHeadline ?? `${plural(needsIndex, 'file')} to index`,
+      detail: `${plural(needsIndex, 'downloaded file')} still ${needsIndex === 1 ? 'needs' : 'need'} indexing. Nothing has to be downloaded again. ${couldNotReach}`.trim(),
       action: 'open_settings',
     };
   }

@@ -383,10 +383,12 @@
     const summary = summarizeStorage(await getOfflineStorageReport());
     if (request === storageSummaryRequest) storageSummary = summary; // null when the command is unavailable: no banner
   }
-  // Refresh when the welcome screen shows, after a run ends (sync flag falls), and when its status changes.
+  // Refresh when the welcome screen shows, after a run ends (sync flag falls), and when a file's state changes (not on
+  // every progress tick).
+  const catalogFileStates = $derived(referenceCatalog.catalogs.map((entry) => entry.state).join());
   $effect(() => {
     void isResourceSyncing;
-    void referenceCatalog;
+    void catalogFileStates;
     if (runtimeAvailable && !isBootstrapping && (selectedSample === null || activeTab === "databases")) void refreshStorageSummary();
   });
   // --- end storageSummary ---
@@ -400,6 +402,7 @@
     syncAllMissingInline: () => void;
     showDatabases: () => void;
     runGuideAction: (id: GuideActionId) => void;
+    indexDownloaded: () => void;
     runDatabaseAction: (rowId: string, actionId: RowAction['id']) => void;
     setUpdateMode: (mode: ReferenceUpdateMode) => void;
     openSettings: (section?: 'general' | 'data' | 'packs') => void;
@@ -985,6 +988,9 @@
     } else if (!referenceCatalog.unknown && referenceCatalog.counts.missing > 0) {
       const count = referenceCatalog.counts.missing;
       pills.databases = { text: String(count), tone: "attention", title: `${count} ${count === 1 ? "database" : "databases"} to download` };
+    } else if (!referenceCatalog.unknown && referenceCatalog.counts.needsIndex > 0) {
+      const count = referenceCatalog.counts.needsIndex;
+      pills.databases = { text: String(count), tone: "attention", title: `${count} downloaded ${count === 1 ? "database" : "databases"} to index` };
     }
     return pills;
   });
@@ -1182,6 +1188,7 @@
           downloading={isResourceSyncing}
           activity={referenceActivity}
           onDownloadMissing={handleStripDownloadMissing}
+          onIndexDownloaded={() => sidebarApi?.indexDownloaded()}
           onOpenSettings={() => sidebarApi?.openSettings('data')}
           onShowDatabases={() => sidebarApi?.showDatabases()}
         />

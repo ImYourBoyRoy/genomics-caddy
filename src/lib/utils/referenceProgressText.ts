@@ -170,8 +170,8 @@ export function welcomeCatalogCard(
     return {
       ...base,
       mode: 'unknown',
-      title: 'Download missing catalogs',
-      headline: 'ClinVar, GWAS, ClinPGx, ClinGen, MANE, and dbSNP reference files',
+      title: 'Checking reference databases',
+      headline: catalog.headline,
       segments: '',
       storage: null,
     };
@@ -196,6 +196,15 @@ export function welcomeCatalogCard(
       mode: 'missing',
       title: 'Download missing catalogs',
       headline: `${catalog.headline} · ${counts.missing} still missing`,
+      segments: catalog.activity,
+    };
+  }
+  if (counts.needsIndex > 0) {
+    return {
+      ...base,
+      mode: 'missing',
+      title: 'Index downloaded files',
+      headline: `${catalog.headline} · ${counts.needsIndex} downloaded, not indexed yet`,
       segments: catalog.activity,
     };
   }

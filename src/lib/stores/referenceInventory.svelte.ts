@@ -36,6 +36,7 @@ import {
   type InventoryState,
 } from '../utils/referenceInventoryReducer';
 import { buildCatalogModel, type CatalogModel } from '../utils/referenceCatalogModel';
+import { localReadRetryDelayMs } from '../utils/referenceRefresh';
 
 const FOCUS_REFRESH_MIN_GAP_MS = 5_000;
 
@@ -51,6 +52,8 @@ class ReferenceInventoryStore {
   #timer: ReturnType<typeof setInterval> | null = null;
   #refreshing: Promise<boolean> | null = null;
   #lastRefreshAt = 0;
+  #retry: ReturnType<typeof setTimeout> | null = null;
+  #failures = 0;
 
   get seeded(): boolean {
     return this.state.seeded;
@@ -109,11 +112,6 @@ class ReferenceInventoryStore {
     this.#set(settleRun(this.state));
   }
 
-  /** Seed from a payload that already arrived (for example an older backend's full status). */
-  seedFrom(check: OfflineUpdateCheck, sinceVersion?: number): void {
-    this.#set(seedInventory(this.state, check, { sinceVersion }));
-  }
-
   setRemoteChecking(checking: boolean): void {
     this.#set(setRemoteChecking(this.state, checking));
   }
@@ -134,7 +132,8 @@ class ReferenceInventoryStore {
 
   /**
    * Re-read the local inventory (no network). An event that arrives while the read is in flight wins for its asset.
-   * Returns false when the read failed (the store keeps what it had).
+   * Returns false when the read failed (the database was busy or unreadable): the store keeps what it had, or stays
+   * "checking", and reads again by itself.
    */
   refreshLocal(): Promise<boolean> {
     if (this.#refreshing) return this.#refreshing;
@@ -144,15 +143,35 @@ class ReferenceInventoryStore {
         const inventory = await getLocalOfflineInventory();
         this.#set(seedInventory(this.state, inventory, { sinceVersion: since }));
         this.#lastRefreshAt = Date.now();
+        this.#failures = 0;
+        this.#cancelRetry();
         return true;
       } catch (error) {
         console.warn('Reading the local reference inventory failed:', error);
+        this.#scheduleRetry();
         return false;
       } finally {
         this.#refreshing = null;
       }
     })();
     return this.#refreshing;
+  }
+
+  #scheduleRetry(): void {
+    if (this.#retry != null) return;
+    const delay = localReadRetryDelayMs(this.#failures, this.state.seeded);
+    if (delay == null) return;
+    this.#failures += 1;
+    this.#retry = setTimeout(() => {
+      this.#retry = null;
+      void this.refreshLocal();
+    }, delay);
+  }
+
+  #cancelRetry(): void {
+    if (this.#retry == null) return;
+    clearTimeout(this.#retry);
+    this.#retry = null;
   }
 
   /** Re-read from disk when the window regains focus or the webview comes back. Returns a disposer. */
@@ -169,6 +188,7 @@ class ReferenceInventoryStore {
     window.addEventListener('pageshow', refresh);
     document.addEventListener('visibilitychange', onVisible);
     return () => {
+      this.#cancelRetry();
       window.removeEventListener('focus', refresh);
       window.removeEventListener('pageshow', refresh);
       document.removeEventListener('visibilitychange', onVisible);

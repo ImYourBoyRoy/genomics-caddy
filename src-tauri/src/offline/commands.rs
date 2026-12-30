@@ -3,10 +3,18 @@ use super::sync::{
     OfflineSyncResult, OfflineUpdateCheck, build_tier2_for_sample, check_offline_updates,
     sync_all_missing, sync_offline_tier, sync_single_asset,
 };
+use super::manifest::{OfflineAssetId, asset_def, local_path};
+use super::registry::{
+    read_custom_download_dir, try_indexed_row_count, try_read_registry, try_table_has_rows,
+};
+use super::schema::schema_attached;
 use super::maintenance::{
     OfflineMaintenanceResult, delete_database, purge_all_downloads, remove_download,
 };
+use crate::report::stored_rsids_are_lower_case;
 use crate::{get_data_dir, get_db_path};
+use rusqlite::{Connection, params_from_iter};
+use std::path::Path;
 use tauri::AppHandle;
 
 #[tauri::command]
@@ -240,18 +248,20 @@ pub async fn set_custom_download_dir(app: AppHandle, path: Option<String>) -> Re
     Ok(())
 }
 
+/// What the Settings "Catalog readiness" block shows. A `None` field could not be read (a busy or unreadable
+/// database): the app keeps what it showed before and never turns it into "not downloaded".
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct ReferenceStatusDetails {
-    pub clinvar_raw_found: bool,
-    pub clinvar_indexed_rows: u64,
-    pub clinvar_rsid_hits: u64,
+    pub clinvar_raw_found: Option<bool>,
+    pub clinvar_indexed_rows: Option<u64>,
+    pub clinvar_rsid_hits: Option<u64>,
     pub clinvar_last_indexed: Option<i64>,
-    pub dbsnp_merged_raw_found: bool,
-    pub dbsnp_merge_mappings_indexed: u64,
-    pub dbsnp_rsids_normalized: u64,
-    pub dbsnp_merge_index_available: bool,
-    pub dbsnp_placement_index_available: bool,
-    pub orientation_verification_available: bool,
+    pub dbsnp_merged_raw_found: Option<bool>,
+    pub dbsnp_merge_mappings_indexed: Option<u64>,
+    pub dbsnp_rsids_normalized: Option<u64>,
+    pub dbsnp_merge_index_available: Option<bool>,
+    pub dbsnp_placement_index_available: Option<bool>,
+    pub orientation_verification_available: Option<bool>,
 }
 
 #[tauri::command]
@@ -261,114 +271,257 @@ pub async fn get_offline_reference_status(
 ) -> Result<ReferenceStatusDetails, String> {
     let data_dir = get_data_dir(&app);
     let db_path = get_db_path(&app);
-
-    let custom_dir = super::sync::get_custom_download_dir_from_db(&db_path);
-
-    // 1. ClinVar raw file path check
-    let clinvar_def = super::manifest::all_assets()
-        .iter()
-        .find(|a| a.id == super::manifest::OfflineAssetId::ClinvarVariantSummary)
-        .ok_or_else(|| "ClinVar manifest definition missing".to_string())?;
-    let clinvar_gz_path =
-        super::manifest::local_path(&data_dir, custom_dir.as_deref(), clinvar_def);
-    let clinvar_raw_found = super::compress::resolve_local_asset_path(&clinvar_gz_path).is_some();
-
-    // 2. dbSNP merged raw file path check
-    let dbsnp_def = super::manifest::all_assets()
-        .iter()
-        .find(|a| a.id == super::manifest::OfflineAssetId::DbsnpMergedJson)
-        .ok_or_else(|| "dbSNP manifest definition missing".to_string())?;
-    let dbsnp_bz2_path = super::manifest::local_path(&data_dir, custom_dir.as_deref(), dbsnp_def);
-    let dbsnp_merged_raw_found =
-        super::compress::resolve_local_asset_path(&dbsnp_bz2_path).is_some();
-
     tauri::async_runtime::spawn_blocking(move || {
-        let conn = crate::db::connect(&db_path).map_err(|e| e.to_string())?;
-
-        let clinvar_indexed_rows = conn
-            .query_row("SELECT COUNT(*) FROM clinvar.clinvar_reference", [], |r| r.get::<_, i64>(0))
-            .unwrap_or(0) as u64;
-
-        let dbsnp_merge_mappings_indexed = conn
-            .query_row("SELECT COUNT(*) FROM dbsnp.rsid_aliases WHERE source = 'dbsnp_merged'", [], |r| r.get::<_, i64>(0))
-            .unwrap_or(0) as u64;
-
-        let clinvar_last_indexed: Option<i64> = conn.query_row(
-            "SELECT synced_at FROM reference.offline_asset_registry WHERE asset_id = 'clinvar_variant_summary'",
-            [],
-            |r| r.get::<_, i64>(0),
-        ).ok();
-
-        let mut clinvar_rsid_hits = 0;
-        let mut dbsnp_rsids_normalized = 0;
-
-        if let Some(ref rsids) = report_rsids {
-            if !rsids.is_empty() {
-                // Pre-normalize all rsIDs passed from the report
-                let normalized_rsids: Vec<String> = rsids
-                    .iter()
-                    .map(|r| r.trim().to_lowercase())
-                    .filter(|r| !r.is_empty())
-                    .collect();
-
-                if !normalized_rsids.is_empty() {
-                    let placeholders = normalized_rsids
-                        .iter()
-                        .enumerate()
-                        .map(|(i, _)| format!("?{}", i + 1))
-                        .collect::<Vec<_>>()
-                        .join(",");
-
-                    // Count ClinVar hits
-                    let sql_clinvar = format!(
-                        "SELECT COUNT(DISTINCT LOWER(rsid)) FROM clinvar.clinvar_reference WHERE LOWER(rsid) IN ({})",
-                        placeholders
-                    );
-                    let params_clinvar: Vec<&dyn rusqlite::types::ToSql> = normalized_rsids
-                         .iter()
-                         .map(|s| s as &dyn rusqlite::types::ToSql)
-                         .collect();
-                    if let Ok(c) = conn.query_row(&sql_clinvar, params_clinvar.as_slice(), |r| r.get::<_, i64>(0)) {
-                        clinvar_rsid_hits = c as u64;
-                    }
-
-                    // Count dbSNP normalized
-                    let sql_dbsnp = format!(
-                        "SELECT COUNT(DISTINCT LOWER(rsid)) FROM dbsnp.rsid_aliases WHERE LOWER(rsid) IN ({}) AND merged_into IS NOT NULL",
-                        placeholders
-                    );
-                    let params_dbsnp: Vec<&dyn rusqlite::types::ToSql> = normalized_rsids
-                        .iter()
-                        .map(|s| s as &dyn rusqlite::types::ToSql)
-                        .collect();
-                    if let Ok(c) = conn.query_row(&sql_dbsnp, params_dbsnp.as_slice(), |r| r.get::<_, i64>(0)) {
-                        dbsnp_rsids_normalized = c as u64;
-                    }
-                }
-            }
-        }
-
-        let dbsnp_placement_index_available = conn
-            .query_row("SELECT COUNT(*) FROM variant_locus", [], |r| r.get::<_, i64>(0))
-            .unwrap_or(0) > 0;
-
-        let orientation_verification_available = conn
-            .query_row("SELECT COUNT(*) FROM dbsnp.rsid_aliases WHERE withdrawn = 1", [], |r| r.get::<_, i64>(0))
-            .unwrap_or(0) > 0;
-
-        Ok(ReferenceStatusDetails {
-            clinvar_raw_found,
-            clinvar_indexed_rows,
-            clinvar_rsid_hits,
-            clinvar_last_indexed,
-            dbsnp_merged_raw_found,
-            dbsnp_merge_mappings_indexed,
-            dbsnp_rsids_normalized,
-            dbsnp_merge_index_available: dbsnp_merge_mappings_indexed > 0,
-            dbsnp_placement_index_available,
-            orientation_verification_available,
-        })
+        reference_status(&data_dir, &db_path, &report_rsids.unwrap_or_default())
     })
     .await
     .map_err(|e| format!("Database query failed: {e}"))?
+}
+
+/// Bound parameters per statement, well under SQLite's limit.
+const RSID_CHUNK: usize = 500;
+
+fn clinvar_hits_sql(placeholders: &str) -> String {
+    format!(
+        "SELECT COUNT(DISTINCT rsid) FROM clinvar.clinvar_reference WHERE rsid IN ({placeholders})"
+    )
+}
+
+/// `rsid` is the primary key; the `+` keeps SQLite from driving the lookup through the `merged_into` index.
+fn dbsnp_remapped_sql(placeholders: &str) -> String {
+    format!(
+        "SELECT COUNT(*) FROM dbsnp.rsid_aliases
+         WHERE rsid IN ({placeholders}) AND +merged_into IS NOT NULL"
+    )
+}
+
+/// Sum of an rsID count over chunks of `rsids`, which must be sorted and without duplicates.
+fn count_report_rsids(
+    conn: &Connection,
+    rsids: &[String],
+    sql_for: fn(&str) -> String,
+) -> Option<u64> {
+    rsids.chunks(RSID_CHUNK).try_fold(0, |total, chunk| {
+        let placeholders = vec!["?"; chunk.len()].join(",");
+        conn.query_row(&sql_for(&placeholders), params_from_iter(chunk), |row| {
+            row.get::<_, i64>(0)
+        })
+        .ok()
+        .map(|count| total + count.max(0) as u64)
+    })
+}
+
+/// Whether any withdrawn rsID is indexed (one index lookup). `None` when dbSNP is there but cannot be read.
+fn withdrawn_rsids_indexed(conn: &Connection, sidecar_dir: &Path) -> Option<bool> {
+    if !schema_attached(conn, "dbsnp") {
+        return (!sidecar_dir.join("dbsnp.db").is_file()).then_some(false);
+    }
+    if !try_table_has_rows(conn, "dbsnp.rsid_aliases").ok()? {
+        return Some(false);
+    }
+    conn.query_row(
+        "SELECT EXISTS(SELECT 1 FROM dbsnp.rsid_aliases WHERE withdrawn = 1)",
+        [],
+        |row| row.get::<_, bool>(0),
+    )
+    .ok()
+}
+
+/// Cheap on purpose: the registry connection only (no profile database), registry row counts and `EXISTS`
+/// instead of table counts, and indexed rsID lookups.
+fn reference_status(
+    data_dir: &Path,
+    db_path: &Path,
+    report_rsids: &[String],
+) -> Result<ReferenceStatusDetails, String> {
+    let custom_dir = read_custom_download_dir(db_path);
+    let raw_found = |id: OfflineAssetId| -> Option<bool> {
+        let custom = custom_dir.as_ref().ok()?;
+        let definition = asset_def(id)?;
+        let path = local_path(data_dir, custom.as_deref(), definition);
+        Some(super::compress::resolve_local_asset_path(&path).is_some())
+    };
+
+    let conn = crate::db::connect_registry_status(db_path).map_err(|e| e.to_string())?;
+    let sidecar_dir = db_path.parent().unwrap_or(data_dir);
+    let rows = |id: OfflineAssetId| try_indexed_row_count(&conn, id, sidecar_dir);
+
+    let mut rsids: Vec<String> = report_rsids
+        .iter()
+        .map(|rsid| rsid.trim().to_lowercase())
+        .filter(|rsid| !rsid.is_empty())
+        .collect();
+    rsids.sort_unstable();
+    rsids.dedup();
+
+    let clinvar_indexed_rows = rows(OfflineAssetId::ClinvarVariantSummary);
+    let dbsnp_merge_mappings_indexed = rows(OfflineAssetId::DbsnpMergedJson);
+
+    let clinvar_rsid_hits = if rsids.is_empty() || clinvar_indexed_rows == Some(0) {
+        Some(0)
+    } else if clinvar_indexed_rows.is_some()
+        && stored_rsids_are_lower_case(&conn, "clinvar", "clinvar_reference")
+    {
+        count_report_rsids(&conn, &rsids, clinvar_hits_sql)
+    } else {
+        // Only an exact comparison can use the rsID index; anything else would read every ClinVar row.
+        None
+    };
+    let dbsnp_rsids_normalized = if rsids.is_empty() || dbsnp_merge_mappings_indexed == Some(0) {
+        Some(0)
+    } else {
+        count_report_rsids(&conn, &rsids, dbsnp_remapped_sql)
+    };
+
+    Ok(ReferenceStatusDetails {
+        clinvar_raw_found: raw_found(OfflineAssetId::ClinvarVariantSummary),
+        clinvar_indexed_rows,
+        clinvar_rsid_hits,
+        clinvar_last_indexed: try_read_registry(
+            &conn,
+            OfflineAssetId::ClinvarVariantSummary.as_str(),
+        )
+        .ok()
+        .flatten()
+        .and_then(|row| row.indexed_at),
+        dbsnp_merged_raw_found: raw_found(OfflineAssetId::DbsnpMergedJson),
+        dbsnp_merge_mappings_indexed,
+        dbsnp_rsids_normalized,
+        dbsnp_merge_index_available: dbsnp_merge_mappings_indexed.map(|count| count > 0),
+        dbsnp_placement_index_available: rows(OfflineAssetId::Tier2VariantLocus)
+            .map(|count| count > 0),
+        orientation_verification_available: withdrawn_rsids_indexed(&conn, sidecar_dir),
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::offline::registry::upsert_registry;
+    use crate::offline::schema::migrate_offline_schema;
+
+    fn fixture_dir(label: &str) -> std::path::PathBuf {
+        static NEXT_ID: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+        let dir = std::env::temp_dir().join(format!(
+            "dna_tools_reference_status_{label}_{}_{}",
+            std::process::id(),
+            NEXT_ID.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
+        ));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).expect("create status fixture directory");
+        dir
+    }
+
+    /// Synthetic rsIDs only.
+    fn write_catalogs(dir: &Path) {
+        let clinvar = Connection::open(dir.join("clinvar.db")).expect("create clinvar fixture");
+        clinvar
+            .execute_batch(
+                "CREATE TABLE clinvar_reference (rsid TEXT NOT NULL);
+                 CREATE INDEX idx_clinvar_reference_rsid ON clinvar_reference(rsid);
+                 INSERT INTO clinvar_reference (rsid) VALUES ('rs1'), ('rs1'), ('rs2'), ('rs9');",
+            )
+            .expect("seed clinvar fixture");
+        let dbsnp = Connection::open(dir.join("dbsnp.db")).expect("create dbsnp fixture");
+        dbsnp
+            .execute_batch(
+                "CREATE TABLE rsid_aliases (
+                     rsid TEXT PRIMARY KEY, merged_into TEXT, withdrawn INTEGER NOT NULL DEFAULT 0,
+                     source TEXT NOT NULL DEFAULT 'dbsnp', raw_refsnp_id TEXT);
+                 CREATE INDEX idx_rsid_aliases_merged_into ON rsid_aliases(merged_into);
+                 CREATE INDEX idx_rsid_aliases_withdrawn ON rsid_aliases(withdrawn);
+                 INSERT INTO rsid_aliases (rsid, merged_into, withdrawn) VALUES ('rs1', 'rs2', 0), ('rs3', NULL, 1);",
+            )
+            .expect("seed dbsnp fixture");
+    }
+
+    fn record_import(dir: &Path, id: OfflineAssetId, rows: u64) {
+        let conn = crate::db::connect_registry_status(&dir.join("user_genome.db"))
+            .expect("open registry fixture");
+        migrate_offline_schema(&conn).expect("migrate registry fixture");
+        upsert_registry(
+            &conn,
+            id,
+            0,
+            Path::new("fixture"),
+            "https://example.invalid/fixture",
+            None,
+            1,
+            None,
+            rows,
+            None,
+            false,
+        )
+        .expect("record the import");
+    }
+
+    fn report() -> Vec<String> {
+        ["RS1", "rs1", " rs2 ", "rs3", "rs404", ""]
+            .iter()
+            .map(ToString::to_string)
+            .collect()
+    }
+
+    #[test]
+    fn nothing_installed_reads_as_zero_and_creates_no_catalog_or_profile_database() {
+        let dir = fixture_dir("empty");
+        let status = reference_status(&dir, &dir.join("user_genome.db"), &report()).expect("status");
+        assert_eq!(status.clinvar_raw_found, Some(false));
+        assert_eq!(status.clinvar_indexed_rows, Some(0));
+        assert_eq!(status.clinvar_rsid_hits, Some(0));
+        assert_eq!(status.dbsnp_merge_index_available, Some(false));
+        assert_eq!(status.orientation_verification_available, Some(false));
+        assert!(!dir.join("user_genome.db").exists());
+        assert!(!dir.join("clinvar.db").exists());
+        std::fs::remove_dir_all(&dir).expect("remove status fixture");
+    }
+
+    #[test]
+    fn counts_come_from_the_registry_and_hits_from_the_rsid_index() {
+        let dir = fixture_dir("indexed");
+        write_catalogs(&dir);
+        record_import(&dir, OfflineAssetId::ClinvarVariantSummary, 4_000);
+        record_import(&dir, OfflineAssetId::DbsnpMergedJson, 2_000);
+        let status = reference_status(&dir, &dir.join("user_genome.db"), &report()).expect("status");
+        assert_eq!(status.clinvar_indexed_rows, Some(4_000));
+        assert!(status.clinvar_last_indexed.is_some());
+        assert_eq!(status.clinvar_rsid_hits, Some(2));
+        assert_eq!(status.dbsnp_merge_mappings_indexed, Some(2_000));
+        assert_eq!(status.dbsnp_rsids_normalized, Some(1));
+        assert_eq!(status.orientation_verification_available, Some(true));
+        std::fs::remove_dir_all(&dir).expect("remove status fixture");
+    }
+
+    #[test]
+    fn an_unreadable_catalog_is_unknown_not_empty() {
+        let dir = fixture_dir("unreadable");
+        std::fs::write(dir.join("clinvar.db"), vec![b'x'; 4096]).expect("write a damaged catalog");
+        record_import(&dir, OfflineAssetId::ClinvarVariantSummary, 4_000);
+        let status = reference_status(&dir, &dir.join("user_genome.db"), &report()).expect("status");
+        assert_eq!(status.clinvar_indexed_rows, None);
+        assert_eq!(status.clinvar_rsid_hits, None);
+        std::fs::remove_dir_all(&dir).expect("remove status fixture");
+    }
+
+    #[test]
+    fn report_rsid_lookups_search_an_index() {
+        let dir = fixture_dir("plan");
+        write_catalogs(&dir);
+        let conn = crate::db::connect_registry_status(&dir.join("user_genome.db")).expect("open");
+        for sql in [clinvar_hits_sql("?,?"), dbsnp_remapped_sql("?,?")] {
+            let mut statement = conn
+                .prepare(&format!("EXPLAIN QUERY PLAN {sql}"))
+                .expect("prepare plan");
+            let plan: Vec<String> = statement
+                .query_map(["rs1", "rs2"], |row| row.get::<_, String>(3))
+                .expect("read plan")
+                .collect::<Result<_, _>>()
+                .expect("plan rows");
+            let plan = plan.join("\n");
+            assert!(plan.contains("SEARCH"), "{plan}");
+            assert!(!plan.contains("SCAN"), "{plan}");
+            assert!(!plan.contains("merged_into"), "{plan}");
+        }
+        std::fs::remove_dir_all(&dir).expect("remove status fixture");
+    }
 }

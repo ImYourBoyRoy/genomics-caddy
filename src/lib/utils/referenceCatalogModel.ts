@@ -21,8 +21,10 @@ Outside the nine, on purpose:
 dbSNP merged and withdrawn are two files in one group and are counted independently (each by its own `indexed`
 flag, never by a shared table's row count).
 
-"Ready" is strict: the file is on disk AND its own import is recorded (`isAssetReady`). A ready file whose update is
+"Ready" is strict: the file is installed AND its own import is recorded (`isAssetReady`). A ready file whose update is
 being fetched is still ready; its state shows what is happening now.
+A file that is not ready counts in exactly one place: `missing` (nothing on this computer) or `needsIndex` (on disk,
+waiting for someone to index it). A downloaded file is never called missing.
 
 Pure: no DOM, no Tauri, no timers. Nothing here reads DNA, genotypes or profile data.
 */
@@ -119,8 +121,10 @@ export interface CatalogEntry {
   state: CatalogState;
   /** The backend is working on this file right now (a stage in the current run), as opposed to resting on disk. */
   working: boolean;
-  /** Strict: on disk and its own import recorded. */
+  /** Strict: installed and its own import recorded. */
   ready: boolean;
+  /** On disk, not indexed, and nothing is working on it. */
+  needsIndex: boolean;
   /** A newer version exists (only after a remote check answered). */
   updateAvailable: boolean;
 }
@@ -149,8 +153,10 @@ export interface CatalogCountsModel {
   waiting: number;
   failed: number;
   cancelled: number;
-  /** Not ready (not downloaded, not indexed, failed or stopped). What "Download N missing" fetches. */
+  /** Not ready and not on this computer (including one being fetched right now). "Download N missing". */
   missing: number;
+  /** Downloaded, not indexed, and nothing is working on it. "Index N downloaded". */
+  needsIndex: number;
   /** Of `missing`, how many are required for reports. */
   requiredMissing: number;
   /** Ready files with a newer version. */
@@ -161,8 +167,12 @@ export interface CatalogModel {
   catalogs: CatalogEntry[];
   groups: GroupEntry[];
   counts: CatalogCountsModel;
-  /** Not-ready files in model order; "Download N missing" downloads exactly these. */
+  /** The `missing` files in model order. */
   missingIds: string[];
+  /** The `needsIndex` files in model order; indexing them downloads nothing. */
+  needsIndexIds: string[];
+  /** Every not-ready file in model order: what one "get everything" run works through. */
+  incompleteIds: string[];
   /** Ready files with a newer version, in model order. */
   updateIds: string[];
   /** The ONE headline: "4 of 9 databases ready". While the inventory is unread: "Checking what is on this computer…". */
@@ -254,15 +264,19 @@ export const CATALOG_UNKNOWN_HEADLINE = 'Checking what is on this computer…';
 export function buildCatalogModel(state: InventoryState, options: CatalogModelOptions = {}): CatalogModel {
   const waiting = new Set(options.waitingIds ?? []);
   const groupLabel = new Map(CATALOG_GROUPS.map((group) => [group.id, group.label]));
-  const catalogs: CatalogEntry[] = CATALOG_DEFS.map((def) => ({
-    id: def.id,
-    name: def.name,
-    technical: def.technical,
-    groupId: def.groupId,
-    groupLabel: groupLabel.get(def.groupId) ?? def.groupId,
-    required: isPrimaryCatalogId(def.id),
-    ...fileState(state, def.id, waiting),
-  }));
+  const catalogs: CatalogEntry[] = CATALOG_DEFS.map((def) => {
+    const file = fileState(state, def.id, waiting);
+    return {
+      id: def.id,
+      name: def.name,
+      technical: def.technical,
+      groupId: def.groupId,
+      groupLabel: groupLabel.get(def.groupId) ?? def.groupId,
+      required: isPrimaryCatalogId(def.id),
+      ...file,
+      needsIndex: !file.ready && !file.working && Boolean(state.assets[def.id]?.local_present),
+    };
+  });
 
   const unknown = !state.seeded || catalogs.every((entry) => !state.assets[entry.id]);
   const counts: CatalogCountsModel = {
@@ -275,12 +289,14 @@ export function buildCatalogModel(state: InventoryState, options: CatalogModelOp
     failed: 0,
     cancelled: 0,
     missing: 0,
+    needsIndex: 0,
     requiredMissing: 0,
     updates: 0,
   };
   for (const entry of catalogs) {
     if (entry.ready) counts.ready += 1;
-    else {
+    else if (entry.needsIndex) counts.needsIndex += 1;
+    else if (!state.assets[entry.id]?.local_present) {
       counts.missing += 1;
       if (entry.required) counts.requiredMissing += 1;
     }
@@ -310,7 +326,7 @@ export function buildCatalogModel(state: InventoryState, options: CatalogModelOp
   let tone: CatalogTone;
   if (unknown) tone = 'idle';
   else if (active) tone = 'busy';
-  else if (counts.missing > 0) tone = 'attention';
+  else if (counts.missing > 0 || counts.needsIndex > 0) tone = 'attention';
   else if (counts.updates > 0) tone = 'update';
   else tone = 'ok';
 
@@ -318,7 +334,9 @@ export function buildCatalogModel(state: InventoryState, options: CatalogModelOp
     catalogs,
     groups,
     counts,
-    missingIds: unknown ? [] : catalogs.filter((entry) => !entry.ready).map((entry) => entry.id),
+    missingIds: unknown ? [] : catalogs.filter((entry) => !entry.ready && !state.assets[entry.id]?.local_present).map((entry) => entry.id),
+    needsIndexIds: unknown ? [] : catalogs.filter((entry) => entry.needsIndex).map((entry) => entry.id),
+    incompleteIds: unknown ? [] : catalogs.filter((entry) => !entry.ready).map((entry) => entry.id),
     updateIds: catalogs.filter((entry) => entry.updateAvailable).map((entry) => entry.id),
     headline,
     activity,

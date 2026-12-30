@@ -72,7 +72,7 @@ describe('the one catalog model: states and counts', () => {
     const model = buildCatalogModel(state);
     const states = model.catalogs.map((c) => c.state);
     expect(states).toEqual(['ready', 'queued', 'downloading', 'retrying', 'downloaded', 'indexing', 'failed', 'cancelled', 'not_downloaded']);
-    expect(model.counts).toMatchObject({ ready: 1, downloading: 2, retrying: 1, indexing: 1, waiting: 2, failed: 1, cancelled: 1, missing: 8 });
+    expect(model.counts).toMatchObject({ ready: 1, downloading: 2, retrying: 1, indexing: 1, waiting: 2, failed: 1, cancelled: 1, missing: 6, needsIndex: 0 });
     expect(model.activity).toBe('1 downloading · 1 reconnecting · 1 indexing · 2 waiting · 1 needs another try · 1 stopped');
     expect(model.headline).toBe('1 of 9 databases ready');
     expect(model.active).toBe(true);
@@ -101,14 +101,24 @@ describe('the one catalog model: states and counts', () => {
     expect(model.counts).toMatchObject({ ready: 1, failed: 0 });
   });
 
-  it('counts a file that is on disk but not indexed as missing, never as ready', () => {
+  it('counts a downloaded file that is not indexed as needing indexing: not missing, not ready', () => {
     const state = seeded({ [ids[0]]: { local_present: true, local_bytes: 5_000_000, row_count: 900, indexed: false } });
     const model = buildCatalogModel(state);
     expect(model.catalogs[0].state).toBe('downloaded');
-    expect(model.counts).toMatchObject({ ready: 0, missing: 9, waiting: 0 });
+    expect(model.counts).toMatchObject({ ready: 0, missing: 8, needsIndex: 1, waiting: 0 });
     // Resting on disk is not "waiting": nothing is running.
     expect(model.active).toBe(false);
-    expect(model.missingIds).toContain(ids[0]);
+    expect(model.needsIndexIds).toEqual([ids[0]]);
+    expect(model.missingIds).not.toContain(ids[0]);
+    expect(model.incompleteIds).toEqual(ids);
+  });
+
+  it('keeps an indexed database ready after its download was deleted, while the indexed rows are there', () => {
+    const removed = { local_present: false, local_bytes: 0, row_count: 900, indexed: true, indexed_at: 1 };
+    expect(buildCatalogModel(seeded({ [ids[0]]: removed })).catalogs[0]).toMatchObject({ state: 'ready', ready: true });
+    const emptied = buildCatalogModel(seeded({ [ids[0]]: { ...removed, row_count: 0 } }));
+    expect(emptied.catalogs[0].state).toBe('not_downloaded');
+    expect(emptied.counts.missing).toBe(9);
   });
 
   it('shows presses the backend has not announced yet as waiting, not as missing', () => {
@@ -118,7 +128,7 @@ describe('the one catalog model: states and counts', () => {
     expect(model.activity).toBe('2 waiting');
   });
 
-  it('lists the files "Download N missing" fetches: every one that is not ready, N from the same count', () => {
+  it('lists the files "Download N missing" fetches, N from the same count', () => {
     const model = buildCatalogModel(seeded(ready(ids[0], ids[1], ids[2])));
     expect(model.missingIds).toHaveLength(model.counts.missing);
     expect(model.missingIds).toEqual(ids.slice(3));
@@ -147,8 +157,8 @@ describe('dbSNP merged and withdrawn are counted independently', () => {
   it('says the group is partly done when only one of the two is ready, and names the missing one', () => {
     const model = buildCatalogModel(stateWith(true, false));
     expect(model.groups.find((g) => g.id === 'dbsnp')).toMatchObject({ state: 'partial', chip: 'Partly downloaded' });
-    expect(model.missingIds).toContain(withdrawn);
-    expect(model.missingIds).not.toContain(merged);
+    expect(model.needsIndexIds).toContain(withdrawn);
+    expect(model.incompleteIds).not.toContain(merged);
   });
 
   it('shows them with independent stages while they run', () => {
@@ -258,7 +268,10 @@ describe('the headline is consistent everywhere, for every state combination', (
       const model = buildCatalogModel(state);
       expect(model.counts.total, String(seed)).toBe(9);
       expect(model.headline, String(seed)).toMatch(/^\d of 9 databases ready$/);
-      expect(model.counts.ready + model.counts.missing, String(seed)).toBe(9);
+      // A file being indexed right now is in neither count.
+      expect(model.counts.ready + model.counts.missing + model.counts.needsIndex, String(seed)).toBeLessThanOrEqual(9);
+      expect(model.incompleteIds, String(seed)).toHaveLength(9 - model.counts.ready);
+      expect(model.needsIndexIds, String(seed)).toHaveLength(model.counts.needsIndex);
       expect(model.headline).toBe(`${model.counts.ready} of 9 databases ready`);
       expect(model.catalogs).toHaveLength(9);
       expect(model.activity).not.toMatch(/\bof\b/);

@@ -1,8 +1,9 @@
 // ./src-tauri/src/offline/registry.rs
 use super::download::RemoteHead;
 use super::manifest::OfflineAssetId;
-use rusqlite::{Connection, params};
-use std::path::Path;
+use rusqlite::{Connection, OptionalExtension, params};
+use std::path::{Path, PathBuf};
+use std::time::Duration;
 
 #[derive(Debug, Clone, Default)]
 pub struct RegistryRow {
@@ -28,8 +29,24 @@ pub struct RegistryRow {
     pub row_count: i64,
 }
 
+/// A table that was never created holds nothing: that is an answer. Every other error (busy, locked, unreadable,
+/// damaged) means the answer is unknown and must not be read as "nothing there".
+fn is_missing_table(error: &rusqlite::Error) -> bool {
+    error.to_string().contains("no such table")
+}
+
+/// The registry row of one asset, `None` when nothing is recorded. For callers that can do without the row;
+/// status checks use [`try_read_registry`], so a busy database never reads as "not installed".
 pub fn read_registry(conn: &Connection, asset_id: &str) -> Option<RegistryRow> {
-    conn.query_row(
+    try_read_registry(conn, asset_id).ok().flatten()
+}
+
+/// [`read_registry`] that reports a read failure instead of hiding it.
+pub fn try_read_registry(
+    conn: &Connection,
+    asset_id: &str,
+) -> rusqlite::Result<Option<RegistryRow>> {
+    let row = conn.query_row(
         "SELECT remote_etag, remote_last_modified, remote_content_length, local_bytes,
                 version_label, synced_at, update_available, local_sha256,
                 checked_etag, checked_last_modified, checked_content_filename, checked_at,
@@ -60,7 +77,39 @@ pub fn read_registry(conn: &Connection, asset_id: &str) -> Option<RegistryRow> {
             })
         },
     )
-    .ok()
+    .optional();
+    match row {
+        Err(error) if is_missing_table(&error) => Ok(None),
+        other => other,
+    }
+}
+
+/// The custom download folder saved in the app database. `Ok(None)` when none is set (or the database does not
+/// exist yet, which this never creates); an error means it could not be read, so no file may be reported as absent.
+pub fn read_custom_download_dir(db_path: &Path) -> rusqlite::Result<Option<PathBuf>> {
+    if !db_path.is_file() {
+        return Ok(None);
+    }
+    let conn = Connection::open_with_flags(
+        db_path,
+        rusqlite::OpenFlags::SQLITE_OPEN_READ_WRITE | rusqlite::OpenFlags::SQLITE_OPEN_NO_MUTEX,
+    )?;
+    conn.busy_timeout(Duration::from_secs(2))?;
+    let value = conn
+        .query_row(
+            "SELECT value FROM app_metadata WHERE key = 'custom_download_dir'",
+            [],
+            |row| row.get::<_, String>(0),
+        )
+        .optional();
+    match value {
+        Ok(value) => Ok(value
+            .map(|text| text.trim().to_string())
+            .filter(|text| !text.is_empty())
+            .map(PathBuf::from)),
+        Err(error) if is_missing_table(&error) => Ok(None),
+        Err(error) => Err(error),
+    }
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -314,12 +363,20 @@ fn qualified_catalog_table(conn: &Connection, schema: &str, table: &str) -> Stri
 
 /// Constant-time "does this table have any row" (reads at most one row).
 pub fn table_has_rows(conn: &Connection, qualified_table: &str) -> bool {
-    conn.query_row(
+    try_table_has_rows(conn, qualified_table).unwrap_or(false)
+}
+
+/// [`table_has_rows`] that reports a read failure. A table that does not exist has no rows.
+pub fn try_table_has_rows(conn: &Connection, qualified_table: &str) -> rusqlite::Result<bool> {
+    let found = conn.query_row(
         &format!("SELECT EXISTS(SELECT 1 FROM {qualified_table} LIMIT 1)"),
         [],
         |row| row.get::<_, bool>(0),
-    )
-    .unwrap_or(false)
+    );
+    match found {
+        Err(error) if is_missing_table(&error) => Ok(false),
+        other => other,
+    }
 }
 
 /// Highest row id of a table: a B-tree edge lookup (no scan). Equals the row count for
@@ -372,6 +429,26 @@ pub fn indexed_row_count(
             table_max_rowid(conn, &qualified).max(1)
         }
     }
+}
+
+/// [`indexed_row_count`] for a status read that may fail: `None` when the registry or the catalog could not be
+/// read, including a catalog file that is on disk in `sidecar_dir` but is not attached.
+pub fn try_indexed_row_count(
+    conn: &Connection,
+    asset_id: OfflineAssetId,
+    sidecar_dir: &Path,
+) -> Option<u64> {
+    let registry = try_read_registry(conn, asset_id.as_str()).ok()?;
+    if let Some((schema, table)) = catalog_table_for(asset_id) {
+        if super::schema::schema_attached(conn, schema) {
+            try_table_has_rows(conn, &format!("{schema}.{table}")).ok()?;
+        } else if catalog_sidecar_file(asset_id)
+            .is_some_and(|file| sidecar_dir.join(file).is_file())
+        {
+            return None;
+        }
+    }
+    Some(indexed_row_count(conn, asset_id, registry.as_ref()))
 }
 
 /// Inventory variant of [`indexed_row_count`]: no database is opened, so the sidecar file's
@@ -877,6 +954,18 @@ mod tests {
         assert!(!clinvar.update_available);
         assert!(clinvar.checked_at.is_some_and(|t| t > 111));
         assert_eq!(clinvar.remote_content_length, Some(120));
+    }
+
+    #[test]
+    fn a_missing_registry_table_is_empty_but_a_read_failure_is_unknown() {
+        let conn = Connection::open_in_memory().expect("open test connection");
+        assert!(matches!(try_read_registry(&conn, "gwas_catalog"), Ok(None)));
+        assert!(matches!(try_table_has_rows(&conn, "no_such_table"), Ok(false)));
+        // The table exists but cannot answer the query: that is not "nothing recorded".
+        conn.execute("CREATE TABLE offline_asset_registry (asset_id TEXT)", [])
+            .expect("create a registry without the expected columns");
+        assert!(try_read_registry(&conn, "gwas_catalog").is_err());
+        assert!(read_registry(&conn, "gwas_catalog").is_none());
     }
 
     #[test]

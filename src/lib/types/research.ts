@@ -131,6 +131,8 @@ export interface OfflineAssetStatus {
   synced_at: number | null;
   downloaded_at: number | null;
   indexed_at: number | null;
+  /** A newer downloaded file is waiting to be imported; the installed database still works. */
+  import_pending?: boolean;
   update_available: boolean;
   remote_content_length: number | null;
   version_label: string | null;
@@ -200,6 +202,8 @@ export interface OfflineSyncResult {
   assets_synced: string[];
   messages: string[];
   errors: string[];
+  /** Files the person stopped: neither installed nor failed. */
+  cancelled?: string[];
 }
 
 export type ConnectionActivityPhase =

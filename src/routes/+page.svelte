@@ -1438,6 +1438,7 @@
                 bind:ollamaUrl={aiOllamaUrl}
                 bind:ollamaToken={aiOllamaToken}
                 bind:job={researchJob}
+                onShowDatabases={() => selectTab("databases")}
               />
             {:else}
               <TabLoadingState label="Vector Research" failed={panelFailed("research")} onRetry={() => retryDeferredPanel("research")} />

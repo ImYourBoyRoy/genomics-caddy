@@ -72,13 +72,15 @@
     ollamaUrl: string;
     ollamaToken?: string;
     job?: ResearchJob | null;
+    onShowDatabases?: () => void;
   }
 
   let {
     selectedSample = null,
     ollamaUrl = $bindable(""),
     ollamaToken = $bindable(""),
-    job = $bindable(null)
+    job = $bindable(null),
+    onShowDatabases,
   }: Props = $props();
 
   let config = $state<QdrantConfigPublic>({ ...DEFAULT_QDRANT_CONFIG });
@@ -699,6 +701,7 @@
           bind:preview={scopePreview}
           bind:previewLoading={scopePreviewLoading}
           onLog={pushLog}
+          {onShowDatabases}
           onGnomadReadyChange={(ready) => {
             gnomadSweepReadyState = ready;
           }}

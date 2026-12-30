@@ -4,6 +4,7 @@ import {
   REFERENCE_CHECK_MAX_AGE_MS,
   autoRetryDelay,
   decideAutoMaintenance,
+  effectiveCheckTiming,
   launchCheckDecision,
   referenceUpdateNote,
   type AutoMaintainInput,
@@ -67,10 +68,26 @@ describe('decideAutoMaintenance', () => {
   });
 });
 
+describe('effectiveCheckTiming', () => {
+  it('never checks on its own in manual update mode', () => {
+    expect(effectiveCheckTiming('manual', 'launch')).toBe('manual');
+    expect(effectiveCheckTiming('notify', 'launch')).toBe('launch');
+    expect(effectiveCheckTiming('auto', 'manual')).toBe('manual');
+  });
+});
+
 describe('launchCheckDecision', () => {
   const nowMs = 1_800_000_000_000;
   const secondsAgo = (ms: number) => Math.floor((nowMs - ms) / 1000);
   const hour = 3600_000;
+
+  it('ignores files built on this computer, which have no publisher to check', () => {
+    const decision = launchCheckDecision('launch', [
+      { local_present: true, last_checked_at: secondsAgo(hour), source_url: 'https://example.invalid/a' },
+      { local_present: true, last_checked_at: null, source_url: null },
+    ], nowMs);
+    expect(decision.run).toBe(false);
+  });
 
   it('skips when every installed asset was checked less than 24 hours ago', () => {
     const decision = launchCheckDecision('launch', [

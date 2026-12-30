@@ -204,6 +204,17 @@ pub fn upsert_registry(
     Ok(())
 }
 
+/// True when a newer file was downloaded than the one the installed database was built from.
+/// The database keeps working; the next run imports the file without downloading it again.
+pub fn import_pending(asset_id: OfflineAssetId, registry: Option<&RegistryRow>) -> bool {
+    catalog_table_for(asset_id).is_some()
+        && registry.is_some_and(|row| {
+            row.indexed_at
+                .zip(row.downloaded_at)
+                .is_some_and(|(indexed, downloaded)| downloaded > indexed)
+        })
+}
+
 fn is_catalog_index(asset_id: OfflineAssetId) -> bool {
     matches!(
         asset_id,

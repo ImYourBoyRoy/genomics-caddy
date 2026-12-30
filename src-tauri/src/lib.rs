@@ -1470,7 +1470,9 @@ async fn download_chain_file(app: AppHandle) -> Result<(), String> {
         Some(&app),
     )
     .await?;
-    if result.errors.is_empty() {
+    if !result.cancelled.is_empty() {
+        Err("Download stopped.".to_string())
+    } else if result.errors.is_empty() {
         drop(load_required_liftover_engine(&data_dir, &db_path)?);
         Ok(())
     } else {

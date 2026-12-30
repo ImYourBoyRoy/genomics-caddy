@@ -491,9 +491,6 @@ fn import_gwas_reference_tsv(
     } else {
         "reference.gwas_reference"
     };
-    conn.execute(&format!("DELETE FROM {gwas_table}"), [])
-        .map_err(|e| e.to_string())?;
-
     let tx = conn.unchecked_transaction().map_err(|e| e.to_string())?;
     let mut seen: HashMap<String, GwasRsidAggregate> = HashMap::new();
     let start = Instant::now();
@@ -636,6 +633,13 @@ fn import_gwas_reference_tsv(
 
     let unique_count = seen.len() as u64;
     let mut written = 0u64;
+    // The old rows go in the same transaction as the new ones: a failed or interrupted
+    // import leaves the installed catalog as it was.
+    if seen.is_empty() {
+        return Err("The GWAS file had no usable rows, so the installed catalog was kept.".into());
+    }
+    tx.execute(&format!("DELETE FROM {gwas_table}"), [])
+        .map_err(|e| e.to_string())?;
     for (rsid, agg) in seen {
         let mapped_genes = agg
             .mapped_genes

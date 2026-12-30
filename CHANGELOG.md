@@ -2,13 +2,14 @@
 
 ## Unreleased
 
-## 0.2.18 — 2026-12-29
+## 0.2.18 — 2026-12-30
 
 ### Fixed (DNA import)
 - A profile replacement interrupted by closing the app or a crash now restores your previous data.
 - Deleting a profile or erasing all data also removes leftover copies from interrupted changes.
 - A failed import offers "Try again" and says whether the profile was saved.
 - Imports build the variant index once, write it faster and show progress while checking and indexing.
+- A DNA file is read once instead of twice.
 - Closing the window during an import asks first.
 - Opening the app no longer re-reads every profile's genotypes each time.
 
@@ -20,6 +21,26 @@
 - Closing the app just after an import no longer loses it, and an interrupted import is retried.
 - A damaged, locked or bad dbSNP file can no longer block imports or replace a good database.
 - Updating dbSNP merged no longer erases withdrawn markers; multi-part bzip2 files are read completely.
+- The dbSNP withdrawn import resumes after closing and replaces old withdrawn flags.
+
+### Fixed (keeping your data)
+- **macOS: opening the new app once no longer hides an older library.** If the app has no profiles, it offers to find your old folder, and it warns about a library still in an iCloud-synced folder.
+- **Windows: uninstalling removes a library only when you tick "Delete app data"**, and erases only the app's files from a folder you chose. Installing a newer version by hand keeps your saved settings, even if the old uninstaller runs.
+- A library move copies into a temporary folder and switches over only when the copy is complete, and Move and Erase wait until downloads, imports and reports have finished.
+- Erase also removes saved medications, allergies and the diary.
+- Confirm dialogs no longer open behind Settings, where they could not be clicked.
+- A portable Windows update that cannot replace a file keeps the old version and says why.
+
+### Fixed (downloads)
+- Stop also stops waiting and multi-file downloads, and a stopped download is not reported as installed.
+- A database you already have no longer looks missing while a newer file is downloaded or indexed.
+- A bad downloaded file shows the real error and offers "Download again".
+- Closing the app while a download is being checked no longer downloads it all again.
+- A waiting download says what it is queued behind.
+
+### Fixed (PDF export)
+- **macOS: neither PDF export did anything.**
+- The clinician PDF now includes what to ask a lab for and questions for a genetic counselor, and words sequencing files correctly.
 
 ### Fixed (doctor export)
 - A blank Clinician PDF and the "500 Internal Error" page after printing.
@@ -36,7 +57,10 @@
 ### Changed
 
 - **macOS: your library now lives in `~/Library/Application Support/Genomics Caddy/Data`**, and the download is the usual drag-to-Applications window without a `Data` folder. A library that an earlier version put next to the app stays where it is and keeps working.
-- **macOS: the app's bundle ID is now `com.glassprovidence.labs.genomicscaddy`.** Interface preferences such as the theme reset once; profiles and databases are not affected.
+- **macOS: the app's bundle ID is now `com.glassprovidence.labs.genomicscaddy`.** Saved settings, including medications, allergies and the diary, are copied over on the first start.
+- **Downloads change installed databases only when you ask**: Update, "Download again", or automatic updates if you turned them on. "Download missing", "Index" and "Try again" no longer fetch newer files. In manual mode nothing checks the database servers on its own.
+- **Database management is in one place.** The second panel in Research now points to Databases, and removing all downloads moved to Settings.
+- **"Move library" needs an empty folder**, and "Use this folder" needs a library or an empty folder.
 - **Settings → General → Library folder → "Use this folder"** can now open a library you already have, not only an empty folder.
 
 ### Fixed

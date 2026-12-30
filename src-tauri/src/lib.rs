@@ -69,6 +69,7 @@ mod agent_ui;
 mod agent_ui_capture;
 mod agent_ui_endpoint;
 pub mod app_log;
+pub mod busy;
 pub mod chatgpt;
 pub mod config;
 pub mod db;
@@ -80,6 +81,8 @@ pub mod frequency_guard;
 pub mod gene_screen;
 pub mod inference_host;
 pub mod library;
+pub mod library_lock;
+mod library_notice;
 mod portable_update;
 pub mod liftover;
 pub mod mcp;
@@ -99,6 +102,8 @@ mod report_marker_fixtures;
 pub mod research;
 mod service_ops;
 mod stream_control;
+#[cfg(any(target_os = "macos", test))]
+mod webview_storage;
 
 use db::{DbSnpRecord, SampleInfo};
 use sha2::{Digest, Sha256};
@@ -2522,6 +2527,9 @@ fn get_mcp_tools() -> Result<serde_json::Value, String> {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     config::init_env();
+    // Before the builder: the window, and its localStorage, are created before `setup` runs.
+    #[cfg(target_os = "macos")]
+    webview_storage::migrate_before_first_window();
 
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
@@ -2620,6 +2628,9 @@ pub fn run() {
             library::set_library_dir,
             library::reset_library_dir,
             library::erase_library_data,
+            library_notice::get_library_notice,
+            library_notice::import_older_library,
+            library_notice::cancel_library_move,
             portable_update::get_update_channel,
             portable_update::set_update_in_progress,
             portable_update::apply_portable_update,

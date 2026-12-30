@@ -35,6 +35,7 @@ fn main() {
     if args.iter().any(|arg| arg == "--mcp") {
         let data_dir = tauri_app_lib::paths::resolve_data_dir_info().path;
         tauri_app_lib::paths::ensure_data_layout(&data_dir).ok();
+        tauri_app_lib::library_lock::hold(&data_dir);
         let db_path = tauri_app_lib::paths::db_path(&data_dir);
         let auth_token = parse_mcp_auth_token(&args);
 
@@ -51,6 +52,7 @@ fn main() {
     } else if let Some(headless) = tauri_app_lib::research::parse_headless_args(&args) {
         let data_dir = tauri_app_lib::paths::resolve_data_dir_info().path;
         tauri_app_lib::paths::ensure_data_layout(&data_dir).ok();
+        tauri_app_lib::library_lock::hold(&data_dir);
 
         let rt = match tokio::runtime::Runtime::new() {
             Ok(rt) => rt,

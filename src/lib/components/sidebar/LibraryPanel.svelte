@@ -78,15 +78,13 @@
     const dest = await selectDirectory();
     if (!dest) return;
     dialogStore.choice(
-      `Use this folder for genomes and downloads?\n${dest}\n\nMove copies this library into an empty folder, then removes it from the old one. Use this folder opens the library already there, or starts a new one, and leaves the old files where they are. On a Mac, a library in Desktop, Documents or iCloud Drive is moved into the app's own folder instead. Cancel keeps the current folder.`,
+      `Use this folder for genomes and downloads?\n${dest}\n\nMove copies this library into an empty folder, then removes it from the old one; a large library takes a while, so keep the app open. Use this folder opens the library in it or in its Data folder, or starts a new one if the folder is empty, and leaves the old files where they are. On a Mac, a library in Desktop, Documents or iCloud Drive is moved into the app's own folder instead. Cancel keeps the current folder.`,
       [
         { id: 'move', label: 'Move library', variant: 'accent' },
         { id: 'use', label: 'Use this folder', variant: 'secondary' },
       ],
-      (id) => {
-        if (id !== 'move' && id !== 'use') return;
-        void restartApp(() => setLibraryDir(dest, id), 'relaunch');
-      },
+      // Returned so the dialog stays up, and the app untouchable, until the copy has finished.
+      (id) => (id === 'move' || id === 'use' ? restartApp(() => setLibraryDir(dest, id), 'relaunch') : undefined),
       'Change library folder',
     );
   }

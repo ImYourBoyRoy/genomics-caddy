@@ -8,7 +8,7 @@
 //! stage change.
 
 use super::manifest::OfflineAssetDef;
-use super::registry::RegistryRow;
+use super::registry::{RegistryRow, import_pending};
 use serde::Serialize;
 use std::path::Path;
 use std::sync::Mutex;
@@ -20,7 +20,6 @@ use tauri::{AppHandle, Emitter};
 #[serde(rename_all = "snake_case")]
 pub enum AssetStage {
     Queued,
-    Checking,
     Downloading,
     Retrying,
     Downloaded,
@@ -34,7 +33,6 @@ impl AssetStage {
     pub fn as_str(self) -> &'static str {
         match self {
             Self::Queued => "queued",
-            Self::Checking => "checking",
             Self::Downloading => "downloading",
             Self::Retrying => "retrying",
             Self::Downloaded => "downloaded",
@@ -94,6 +92,7 @@ pub struct AssetStateSnapshot {
     pub row_count: u64,
     pub indexed: bool,
     pub indexed_at: Option<i64>,
+    pub import_pending: bool,
     pub version_label: Option<String>,
     pub update_available: bool,
     pub attempt: Option<u32>,
@@ -106,12 +105,8 @@ pub struct AssetStateSnapshot {
 /// Build a snapshot (with `seq` 0; [`emit_asset_state`] assigns the real one).
 pub fn build_snapshot(input: &SnapshotInput<'_>) -> AssetStateSnapshot {
     let registry = input.registry;
-    // A freshly downloaded or still-indexing file has not been indexed yet,
-    // even when the registry keeps the previous import's timestamp.
-    let index_matches_file = !matches!(
-        input.stage,
-        AssetStage::Downloaded | AssetStage::Indexing
-    );
+    // The installed database stays "indexed" while a newer file is downloaded and imported:
+    // it keeps working until the new import replaces it.
     let indexed_at = registry.and_then(|row| row.indexed_at);
     AssetStateSnapshot {
         asset_id: input.def.id.as_str().to_string(),
@@ -124,8 +119,9 @@ pub fn build_snapshot(input: &SnapshotInput<'_>) -> AssetStateSnapshot {
             .and_then(|bytes| u64::try_from(bytes).ok())
             .filter(|bytes| *bytes > 0),
         row_count: input.row_count,
-        indexed: index_matches_file && indexed_at.is_some(),
+        indexed: indexed_at.is_some(),
         indexed_at,
+        import_pending: input.local_bytes > 0 && import_pending(input.def.id, registry),
         version_label: registry.and_then(|row| row.version_label.clone()),
         update_available: registry.is_some_and(|row| row.update_available),
         attempt: input.detail.attempt,
@@ -233,6 +229,7 @@ mod tests {
             "row_count",
             "indexed",
             "indexed_at",
+            "import_pending",
             "version_label",
             "update_available",
             "attempt",
@@ -256,13 +253,14 @@ mod tests {
     }
 
     #[test]
-    fn a_new_file_is_not_indexed_until_its_import_ends() {
-        let row = registry();
-        for (stage, expected) in [
-            (AssetStage::Downloading, true),
-            (AssetStage::Downloaded, false),
-            (AssetStage::Indexing, false),
-            (AssetStage::Ready, true),
+    fn the_installed_database_stays_indexed_while_a_newer_file_is_imported() {
+        let mut row = registry();
+        row.downloaded_at = row.indexed_at.map(|at| at + 60);
+        for stage in [
+            AssetStage::Downloading,
+            AssetStage::Downloaded,
+            AssetStage::Indexing,
+            AssetStage::Failed,
         ] {
             let snapshot = build_snapshot(&SnapshotInput {
                 def: def(OfflineAssetId::ClinvarVariantSummary),
@@ -273,7 +271,7 @@ mod tests {
                 local_bytes: 1,
                 detail: StageDetail::default(),
             });
-            assert_eq!(snapshot.indexed, expected, "{stage:?}");
+            assert!(snapshot.indexed && snapshot.import_pending, "{stage:?}");
         }
         // With no registry row nothing is indexed and no remote size is known.
         let empty = build_snapshot(&SnapshotInput {
@@ -383,6 +381,7 @@ mod tests {
                             row_count: 0,
                             indexed: false,
                             indexed_at: None,
+                            import_pending: false,
                             version_label: None,
                             update_available: false,
                             attempt: None,

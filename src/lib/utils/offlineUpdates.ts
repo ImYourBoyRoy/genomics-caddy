@@ -1,7 +1,7 @@
 // ./src/lib/utils/offlineUpdates.ts
 /*
 Purpose: Build a clear, named list of offline assets that need updates.
-Used by Sidebar + OfflineDataPanel so "N updates" always names each asset.
+Used by the Sidebar so "N updates" always names each asset.
 */
 
 import { isPrimaryCatalogId } from "./primaryCatalogs";

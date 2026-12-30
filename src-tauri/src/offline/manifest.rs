@@ -324,6 +324,8 @@ pub struct OfflineAssetStatus {
     pub synced_at: Option<i64>,
     pub downloaded_at: Option<i64>,
     pub indexed_at: Option<i64>,
+    /// A newer downloaded file is waiting to be imported; the installed database still works.
+    pub import_pending: bool,
     pub update_available: bool,
     pub remote_content_length: Option<u64>,
     pub version_label: Option<String>,

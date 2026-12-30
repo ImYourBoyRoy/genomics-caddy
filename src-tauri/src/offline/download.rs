@@ -193,36 +193,19 @@ fn merge_missing_remote_metadata(head: &mut RemoteHead, supplement: RemoteHead) 
     }
 }
 
-/// How much a HEAD answer must contain before the extra one-byte ranged GET is skipped.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum SupplementPolicy {
-    /// Status checks: ask again only when HEAD gave nothing to compare against.
-    Minimal,
-    /// Download start (unchanged behavior): ask again when any field is missing.
-    AnyMissing,
-}
-
 /// Pure decision: does this HEAD answer need a ranged GET to be useful?
 ///
-/// `Minimal` (update checks): a HEAD is enough when it carries an identity (ETag or
-/// Last-Modified) and a usable size. A missing Content-Disposition is normal (only ClinGen and
-/// ClinPGx send one) and the ranged GET never supplies it for the other sources.
-fn needs_supplement(head: &RemoteHead, policy: SupplementPolicy) -> bool {
+/// A HEAD is enough when it carries an identity (ETag or Last-Modified) and a usable size. A
+/// missing Content-Disposition is normal (only ClinGen and ClinPGx send one) and the ranged GET
+/// never supplies it for the other sources.
+fn needs_supplement(head: &RemoteHead) -> bool {
     let has_length = head.content_length.is_some_and(|length| length > 0);
     let has_identity = head.etag.as_deref().is_some_and(|v| !v.trim().is_empty())
         || head
             .last_modified
             .as_deref()
             .is_some_and(|v| !v.trim().is_empty());
-    match policy {
-        SupplementPolicy::Minimal => !has_length || !has_identity,
-        SupplementPolicy::AnyMissing => {
-            !has_length
-                || head.content_filename.is_none()
-                || head.etag.is_none()
-                || head.last_modified.is_none()
-        }
-    }
+    !has_length || !has_identity
 }
 
 fn head_content_length(response: &reqwest::Response) -> Option<u64> {
@@ -265,10 +248,9 @@ async fn head_with_retry(
     }
 }
 
-async fn probe_with_policy(
-    url: &str,
-    policy: SupplementPolicy,
-) -> Result<RemoteProbeResult, String> {
+/// Update-check probe: one HEAD, plus a one-byte ranged GET only when HEAD carried no
+/// ETag/Last-Modified or no usable size (see [`needs_supplement`]).
+pub(crate) async fn probe_remote(url: &str) -> Result<RemoteProbeResult, String> {
     let client = remote_probe_client()?;
     let response = head_with_retry(&client, url)
         .await
@@ -292,7 +274,7 @@ async fn probe_with_policy(
     // Some CDNs omit Content-Length or identity headers on HEAD. A bounded ranged GET can
     // supplement those fields, but it is never used when the server ignores Range or
     // returns a full response, and never when HEAD already answered what we compare.
-    if needs_supplement(&head, policy)
+    if needs_supplement(&head)
         && let Ok(supplement) = range_metadata_probe(&client, url).await
     {
         merge_missing_remote_metadata(&mut head, supplement);
@@ -303,20 +285,6 @@ async fn probe_with_policy(
     })
 }
 
-/// Update-check probe: one HEAD, plus a one-byte ranged GET only when HEAD carried no
-/// ETag/Last-Modified or no usable size (see [`needs_supplement`]).
-pub(crate) async fn probe_remote(url: &str) -> Result<RemoteProbeResult, String> {
-    probe_with_policy(url, SupplementPolicy::Minimal).await
-}
-
-/// Download-start head: keeps the earlier, more thorough supplement rule so the transfer
-/// path sees exactly the same requests as before.
-pub async fn head_remote(url: &str) -> Result<RemoteHead, String> {
-    Ok(probe_with_policy(url, SupplementPolicy::AnyMissing)
-        .await?
-        .head)
-}
-
 #[cfg(test)]
 mod probe_policy_tests {
     use super::*;
@@ -325,10 +293,6 @@ mod probe_policy_tests {
     use std::sync::atomic::{AtomicBool, Ordering};
     use std::sync::{Arc, Mutex};
     use std::thread;
-
-    fn needs_supplement_minimal(head: &RemoteHead) -> bool {
-        needs_supplement(head, SupplementPolicy::Minimal)
-    }
 
     fn head(
         length: Option<u64>,
@@ -347,28 +311,28 @@ mod probe_policy_tests {
     #[test]
     fn head_with_identity_and_size_needs_no_ranged_get() {
         // NCBI hosts: Last-Modified and Content-Length only.
-        assert!(!needs_supplement_minimal(&head(
+        assert!(!needs_supplement(&head(
             Some(10),
             None,
             Some("Sat, 11 Jul 2026 00:00:00 GMT"),
             None
         )));
         // EBI/UCSC: ETag and size, no Content-Disposition.
-        assert!(!needs_supplement_minimal(&head(
+        assert!(!needs_supplement(&head(
             Some(10),
             Some("\"a\""),
             None,
             None
         )));
         // ClinPGx: everything.
-        assert!(!needs_supplement_minimal(&head(
+        assert!(!needs_supplement(&head(
             Some(10),
             Some("\"a\""),
             Some("Sat, 11 Jul 2026 00:00:00 GMT"),
             Some("a.zip")
         )));
         // ClinGen: Content-Disposition and Last-Modified.
-        assert!(!needs_supplement_minimal(&head(
+        assert!(!needs_supplement(&head(
             Some(10),
             None,
             Some("Sat, 11 Jul 2026 00:00:00 GMT"),
@@ -378,19 +342,10 @@ mod probe_policy_tests {
 
     #[test]
     fn head_without_identity_or_size_asks_for_a_ranged_get() {
-        assert!(needs_supplement_minimal(&head(Some(10), None, None, Some("a.csv"))));
-        assert!(needs_supplement_minimal(&head(Some(10), Some("  "), Some(""), None)));
-        assert!(needs_supplement_minimal(&head(None, Some("\"a\""), None, None)));
-        assert!(needs_supplement_minimal(&head(Some(0), Some("\"a\""), None, None)));
-    }
-
-    #[test]
-    fn download_start_keeps_the_thorough_supplement_rule() {
-        let partial = head(Some(10), Some("\"a\""), None, None);
-        assert!(!needs_supplement(&partial, SupplementPolicy::Minimal));
-        assert!(needs_supplement(&partial, SupplementPolicy::AnyMissing));
-        let full = head(Some(10), Some("\"a\""), Some("x"), Some("a.zip"));
-        assert!(!needs_supplement(&full, SupplementPolicy::AnyMissing));
+        assert!(needs_supplement(&head(Some(10), None, None, Some("a.csv"))));
+        assert!(needs_supplement(&head(Some(10), Some("  "), Some(""), None)));
+        assert!(needs_supplement(&head(None, Some("\"a\""), None, None)));
+        assert!(needs_supplement(&head(Some(0), Some("\"a\""), None, None)));
     }
 
     /// Loopback server that answers every request and records `METHOD path [range]`.
@@ -601,7 +556,7 @@ use super::transfer::{
     is_disk_full, parse_md5_sidecar, parse_retry_after, retry_wait,
 };
 use std::sync::LazyLock;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::time::SystemTime;
 
 /// Settings for one file. `max_bytes` is an absolute size ceiling (0 turns it off).
@@ -623,11 +578,24 @@ impl Default for DownloadOptions {
 
 /// The one process-wide cancel flag. The scheduler clears it when a run starts.
 static DOWNLOAD_CANCEL: AtomicBool = AtomicBool::new(false);
+/// How many times a stop was asked for. A run that was still waiting its turn compares this, so
+/// clearing the flag for the next run cannot lose the stop.
+static DOWNLOAD_STOPS: AtomicU64 = AtomicU64::new(0);
 
 /// Ask the active transfer to stop. It returns `Cancelled` within about a second and keeps the
 /// `.part` and `.part.meta` files so a later run can resume.
 pub fn request_download_cancel() {
+    count_download_stop();
     DOWNLOAD_CANCEL.store(true, Ordering::SeqCst);
+}
+
+/// Record a stop request without raising the flag (part of [`request_download_cancel`]).
+pub(super) fn count_download_stop() {
+    DOWNLOAD_STOPS.fetch_add(1, Ordering::SeqCst);
+}
+
+pub(super) fn download_stop_count() -> u64 {
+    DOWNLOAD_STOPS.load(Ordering::SeqCst)
 }
 
 /// Clear the cancel flag (called at the start of a run).
@@ -827,12 +795,23 @@ fn load_resume(part: &Path, meta: &Path) -> Option<Resume> {
     if !(part.is_file() && meta.is_file()) {
         return None;
     }
-    let bytes = std::fs::metadata(part).map(|m| m.len()).unwrap_or(0);
+    let mut bytes = std::fs::metadata(part).map(|m| m.len()).unwrap_or(0);
     let metadata = std::fs::read(meta)
         .ok()
         .and_then(|raw| serde_json::from_slice::<PartMetadata>(&raw).ok())?;
     let validator = if_range_validator(metadata.etag.as_deref(), metadata.last_modified.as_deref())?;
-    // A part that already holds the whole file (or more) is not resumable; start clean.
+    // Every byte arrived but the app closed before the file was checked and renamed. Give up the
+    // last byte so the normal validated resume asks for it: that proves the object is still the
+    // same one, and the size and checksum checks then run over the whole file.
+    if bytes > 1 && bytes == metadata.total_bytes {
+        std::fs::OpenOptions::new()
+            .write(true)
+            .open(part)
+            .and_then(|file| file.set_len(bytes - 1))
+            .ok()?;
+        bytes -= 1;
+    }
+    // A part longer than the file is not resumable; start clean.
     (bytes > 0 && (metadata.total_bytes == 0 || metadata.total_bytes > bytes)).then_some(Resume {
         bytes,
         metadata,
@@ -2047,6 +2026,45 @@ mod engine_tests {
             event,
             TransferEvent::Progress { resumed_bytes, .. } if *resumed_bytes == resumed_from
         )));
+        drop(fixture);
+        cleanup(&directory);
+    }
+
+    #[tokio::test(flavor = "current_thread")]
+    async fn a_complete_part_left_before_verification_is_checked_not_downloaded_again() {
+        let directory = fixture_directory("complete_part");
+        let dest = directory.join("file.bin");
+        let data = Arc::new(payload(5_000));
+        let served = data.clone();
+        let fixture = Fixture::start(move |request, stream, _| {
+            if request.path.ends_with(".md5") {
+                write_response(stream, "200 OK", "", md5_hex(&served).as_bytes());
+            } else {
+                serve_object(stream, request, &served);
+            }
+        });
+        let (part, meta) = part_files(&dest);
+        std::fs::write(&part, data.as_slice()).expect("write complete part");
+        std::fs::write(
+            &meta,
+            serde_json::to_vec(&PartMetadata {
+                etag: Some(ETAG.to_string()),
+                last_modified: None,
+                total_bytes: 5_000,
+            })
+            .expect("encode metadata"),
+        )
+        .expect("write metadata");
+
+        let (outcome, _) = run(&fixture.url("/file.bin"), &dest, &options(0, 3), &fast()).await;
+
+        let (bytes, _) = outcome.expect("the finished part is accepted");
+        assert_eq!(bytes, 5_000);
+        assert_eq!(std::fs::read(&dest).expect("read result"), *data);
+        let gets = fixture.requests("GET", "/file.bin");
+        assert_eq!(gets.len(), 1);
+        assert_eq!(gets[0].range_start, Some(4_999), "only the last byte is asked for");
+        assert!(!part.exists() && !meta.exists());
         drop(fixture);
         cleanup(&directory);
     }

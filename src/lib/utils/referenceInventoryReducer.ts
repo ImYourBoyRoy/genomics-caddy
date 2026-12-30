@@ -59,6 +59,7 @@ export interface AssetStateEvent {
   row_count: number;
   indexed: boolean;
   indexed_at: number | null;
+  import_pending?: boolean;
   version_label: string | null;
   update_available: boolean;
   attempt: number | null;
@@ -314,6 +315,7 @@ export function applyAssetState(state: InventoryState, event: AssetStateEvent, n
     row_count: Math.max(0, numberOr(event.row_count, base.row_count)),
     indexed: Boolean(event.indexed),
     indexed_at: event.indexed_at ?? null,
+    import_pending: Boolean(event.import_pending),
     version_label: event.version_label ?? base.version_label,
     update_available: Boolean(event.update_available),
     attempt: event.attempt ?? null,

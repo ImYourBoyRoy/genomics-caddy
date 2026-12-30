@@ -493,3 +493,39 @@ describe('a download deleted after indexing', () => {
     expect(row.facts.map((fact) => fact.label)).not.toContain('Download size');
   });
 });
+
+describe('a downloaded file that could not be indexed', () => {
+  const broken = { local_present: true, local_bytes: 10, downloaded_at: 200 };
+  const failure = () => explainSyncError('Could not build the GWAS Catalog index: not a zip archive. The downloaded file is kept.', 'other');
+
+  it('shows the real reason, not a generic one', () => {
+    expect(failure().message).toContain('not a zip archive');
+  });
+
+  it('offers to download again without deleting anything', () => {
+    const row = derive('gwas', [asset('gwas_catalog', broken)], { gwas_catalog: { error: failure() } });
+    expect(row.state).toBe('needs_attention');
+    expect(row.actions.map((action) => action.id)).toEqual(['retry', 'redownload', 'delete']);
+    expect(row.assetsToRedownload).toEqual(['gwas_catalog']);
+  });
+
+  it('keeps the working database when only the newer file is waiting', () => {
+    const pending = asset('gwas_catalog', { ...broken, row_count: 900, indexed: true, indexed_at: 100, import_pending: true });
+    const row = derive('gwas', [pending]);
+    expect(row.state).toBe('ready');
+    expect(row.note).toContain('keeps working');
+    expect(row.actions.map((action) => action.id)).toEqual(['index', 'delete']);
+    expect(row.assetsToFetch).toEqual(['gwas_catalog']);
+  });
+});
+
+describe('a download waiting behind another one', () => {
+  it('names what it is queued behind', () => {
+    const row = derive('gwas', [asset('gwas_catalog')], {
+      gwas_catalog: { syncing: true, phase: 'queued', phaseMessage: 'Queued behind ClinVar…' },
+    });
+    expect(row.state).toBe('queued');
+    expect(row.progress?.primary).toBe('Queued behind ClinVar…');
+    expect(row.actions.map((action) => action.id)).toEqual(['cancel']);
+  });
+});

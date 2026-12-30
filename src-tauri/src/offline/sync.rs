@@ -8,7 +8,7 @@ use super::asset_state::{
 };
 use super::download::{
     DEFAULT_MAX_ATTEMPTS, DownloadOptions, RemoteHead, RemoteProbeMethod, TransferEvent,
-    download_cancelled, download_to_path_with, head_remote, probe_remote, remote_changed,
+    download_cancelled, download_stop_count, download_to_path_with, probe_remote, remote_changed,
     reset_download_cancel, sha256_file, verify_local_hash_sidecar,
 };
 use super::import_clingen::import_clingen_gene_validity;
@@ -23,7 +23,7 @@ use super::manifest::{
 };
 use super::registry::{
     ProbeWrite, RegistryRow, catalog_sidecar_file, catalog_table_for, indexed_row_count,
-    read_registry, record_remote_probe, record_remote_probes, row_count_for_asset, table_has_rows,
+    import_pending, read_registry, record_remote_probes, row_count_for_asset, table_has_rows,
     table_max_rowid, upsert_registry,
 };
 use super::scheduler::{self, ByteBudget, Job, JobState, MAX_PARALLEL_DOWNLOADS};
@@ -59,7 +59,62 @@ pub fn reset_offline_import_cancel() {
 }
 
 pub fn cancel_offline_import() {
+    IMPORT_STOPS.fetch_add(1, Ordering::SeqCst);
     IMPORT_CANCEL.store(true, Ordering::SeqCst);
+}
+
+/// How many import stops were asked for (see `stop_count`).
+static IMPORT_STOPS: AtomicU64 = AtomicU64::new(0);
+
+/// Every stop asked for so far, downloads and imports. It only grows, so a run that waited its
+/// turn can tell that the person pressed Stop or Cancel meanwhile.
+fn stop_count() -> u64 {
+    download_stop_count() + IMPORT_STOPS.load(Ordering::SeqCst)
+}
+
+/// What the run holding the resource lock is working on, for "Queued behind …".
+static RUNNING_LABEL: StdMutex<String> = StdMutex::new(String::new());
+
+fn set_running_label(label: &str) {
+    let mut running = lock_ignoring_poison(&RUNNING_LABEL);
+    running.clear();
+    running.push_str(label);
+}
+
+/// Clears the running label however the run ends.
+struct RunningLabel;
+
+impl Drop for RunningLabel {
+    fn drop(&mut self) {
+        set_running_label("");
+    }
+}
+
+fn run_label(ids: &[OfflineAssetId]) -> String {
+    let mut labels = ids.iter().filter_map(|id| asset_def(*id)).map(|def| def.label);
+    let first = labels.next().unwrap_or("another download");
+    match labels.count() {
+        0 => first.to_string(),
+        more => format!("{first} and {more} more"),
+    }
+}
+
+fn queued_message(running: &str) -> String {
+    if running.is_empty() {
+        "Queued behind another reference task…".to_string()
+    } else {
+        format!("Queued behind {running}…")
+    }
+}
+
+/// The result of a run the person stopped while it was still waiting its turn.
+fn stopped_before_start(ids: &[OfflineAssetId], ensure_tiers: &[u8]) -> Vec<OfflineSyncResult> {
+    let mut sink = ResultSink::new(ensure_tiers.iter().copied());
+    for def in ids.iter().filter_map(|id| asset_def(*id)) {
+        sink.message(def.tier, format!("{} download cancelled", def.label));
+        sink.cancelled(def.tier, def.id.as_str());
+    }
+    sink.into_vec()
 }
 
 pub fn is_offline_import_cancelled() -> bool {
@@ -253,6 +308,8 @@ pub struct OfflineSyncResult {
     pub assets_synced: Vec<String>,
     pub messages: Vec<String>,
     pub errors: Vec<String>,
+    /// Assets the person stopped. They are neither synced nor failed.
+    pub cancelled: Vec<String>,
 }
 
 fn with_conn<T>(
@@ -399,7 +456,8 @@ fn dbsnp_lost_withdrawn_flags(conn: &Connection) -> bool {
     !has_flag
 }
 
-/// True when this asset's own import is on record with rows. A new download clears the record.
+/// True when this asset's own import is on record with rows. A new download keeps the record
+/// (see `import_pending`); only deleting the database clears it.
 fn has_recorded_import(registry: Option<&RegistryRow>) -> bool {
     registry.is_some_and(|row| row.indexed_at.is_some() && row.row_count > 0)
 }
@@ -939,6 +997,8 @@ pub(super) fn assemble_tiers(inputs: &[AssetInput]) -> (Vec<OfflineTierStatus>, 
                     && row_count > 0
                     && has_recorded_import(reg));
             let semantic_refresh_required = input.semantic_refresh_required;
+            // Only a file that is really on disk can be waiting for its import.
+            let pending = input.local_bytes > 0 && import_pending(def.id, reg);
 
             let mut update_available = semantic_refresh_required
                 || (local_present && reg.is_some_and(|r| r.update_available));
@@ -976,6 +1036,8 @@ pub(super) fn assemble_tiers(inputs: &[AssetInput]) -> (Vec<OfflineTierStatus>, 
                 "Refresh required: ClinPGx annotations need re-import".to_string()
             } else if !local_present {
                 "Not downloaded".to_string()
+            } else if pending {
+                "New file downloaded — not indexed yet".to_string()
             } else if update_available {
                 "Update available on server".to_string()
             } else if row_count > 0 {
@@ -995,6 +1057,7 @@ pub(super) fn assemble_tiers(inputs: &[AssetInput]) -> (Vec<OfflineTierStatus>, 
                 synced_at: reg.map(|r| r.synced_at),
                 downloaded_at: reg.and_then(|r| r.downloaded_at),
                 indexed_at: reg.and_then(|r| r.indexed_at),
+                import_pending: pending,
                 update_available,
                 remote_content_length: remote_len,
                 version_label: reg.and_then(|r| r.version_label.clone()),
@@ -1290,33 +1353,34 @@ struct DecisionInput {
     present: bool,
     /// The downloaded file is gone but the database built from it is recorded and usable.
     database_only: bool,
-    remote_newer: bool,
     semantic_refresh_required: bool,
     indexed_rows: u64,
-    registry_update_available: bool,
+    /// A newer file is on disk than the one the installed database was built from.
+    import_pending: bool,
 }
 
-/// Same rules as the old sequential loop, as a pure function.
+/// What a run does with one asset.
+///
+/// Only `force` (an explicit Update or "Download again", or automatic upkeep) replaces something
+/// installed. Every other run fetches what is missing and imports what is already on disk, even
+/// when the publisher has something newer.
 fn decide_action(input: &DecisionInput) -> PlannedAction {
     if input.database_only {
-        // There is no file to import from: anything but "keep it" needs a download.
-        let outdated = input.force
-            || input.remote_newer
-            || input.semantic_refresh_required
-            || (input.kind == AssetKind::GwasSync && input.registry_update_available);
-        return if input.skip_if_current && !outdated {
-            PlannedAction::UpToDate
-        } else {
+        // There is no file to import from, so anything but "keep it" needs a download.
+        return if input.force {
             PlannedAction::Download
+        } else {
+            PlannedAction::UpToDate
         };
     }
     match input.kind {
         AssetKind::RemoteFile => {
-            if input.force || !input.present || input.remote_newer {
+            if input.force || !input.present {
                 return PlannedAction::Download;
             }
             if input.skip_if_current
                 && !input.semantic_refresh_required
+                && !input.import_pending
                 && (input.file_only || input.indexed_rows > 0)
             {
                 PlannedAction::UpToDate
@@ -1325,13 +1389,9 @@ fn decide_action(input: &DecisionInput) -> PlannedAction {
             }
         }
         AssetKind::GwasSync => {
-            if gwas_download_required(
-                input.force,
-                input.present,
-                input.registry_update_available,
-            ) {
+            if gwas_download_required(input.force, input.present) {
                 PlannedAction::Download
-            } else if input.skip_if_current && input.indexed_rows > 0 {
+            } else if input.skip_if_current && input.indexed_rows > 0 && !input.import_pending {
                 PlannedAction::UpToDate
             } else {
                 PlannedAction::ImportOnly
@@ -1386,8 +1446,10 @@ fn merge_results(tier: u8, parts: Vec<OfflineSyncResult>) -> OfflineSyncResult {
         assets_synced: Vec::new(),
         messages: Vec::new(),
         errors: Vec::new(),
+        cancelled: Vec::new(),
     };
     for part in parts {
+        merged.cancelled.extend(part.cancelled);
         merged.assets_synced.extend(part.assets_synced);
         merged.messages.extend(part.messages);
         merged.errors.extend(part.errors);
@@ -1418,6 +1480,7 @@ impl ResultSink {
             assets_synced: Vec::new(),
             messages: Vec::new(),
             errors: Vec::new(),
+            cancelled: Vec::new(),
         })
     }
 
@@ -1427,6 +1490,10 @@ impl ResultSink {
 
     fn error(&mut self, tier: u8, text: impl Into<String>) {
         self.entry(tier).errors.push(text.into());
+    }
+
+    fn cancelled(&mut self, tier: u8, asset_id: &str) {
+        self.entry(tier).cancelled.push(asset_id.to_string());
     }
 
     fn synced(&mut self, tier: u8, asset_id: &str) {
@@ -1566,8 +1633,8 @@ fn lock_ignoring_poison<T>(mutex: &StdMutex<T>) -> std::sync::MutexGuard<'_, T> 
         .unwrap_or_else(std::sync::PoisonError::into_inner)
 }
 
-/// Record a finished download. The new file has not been imported, so the asset's
-/// "indexed" record is cleared in the same transaction.
+/// Record a finished download. The installed database stays on record until the new file is
+/// imported: it keeps working meanwhile, and `import_pending` says the file on disk is newer.
 fn record_download(
     conn: &Connection,
     def: &OfflineAssetDef,
@@ -1578,6 +1645,9 @@ fn record_download(
     sha256: Option<&str>,
 ) -> Result<(), String> {
     let tx = conn.unchecked_transaction().map_err(|e| e.to_string())?;
+    let installed_rows = read_registry(&tx, def.id.as_str())
+        .filter(|row| row.indexed_at.is_some())
+        .map_or(0, |row| u64::try_from(row.row_count).unwrap_or(0));
     upsert_registry(
         &tx,
         def.id,
@@ -1587,19 +1657,12 @@ fn record_download(
         Some(head),
         bytes,
         sha256,
-        0,
+        installed_rows,
         head.content_filename
             .as_deref()
             .or(head.last_modified.as_deref()),
         false,
     )?;
-    if catalog_table_for(def.id).is_some() {
-        tx.execute(
-            "UPDATE reference.offline_asset_registry SET indexed_at = NULL WHERE asset_id = ?",
-            rusqlite::params![def.id.as_str()],
-        )
-        .map_err(|e| e.to_string())?;
-    }
     tx.commit().map_err(|e| e.to_string())
 }
 
@@ -1762,53 +1825,6 @@ async fn run_download(ctx: DownloadCtx) -> Result<DownloadDone, JobFailure> {
     }
 }
 
-/// Probe the publisher for assets that are already on disk, all at once, so
-/// the "is the remote newer" answer costs one round trip instead of one per
-/// asset. A failed or slow probe counts as "not newer" (the installed copy
-/// keeps working).
-async fn probe_newer(
-    db_path: &Path,
-    candidates: Vec<(OfflineAssetId, &'static str, Option<RegistryRow>)>,
-) -> std::collections::HashMap<OfflineAssetId, bool> {
-    let mut handles = JoinSet::new();
-    for (id, url, reg) in candidates {
-        handles.spawn(async move {
-            let head = tokio::time::timeout(
-                std::time::Duration::from_secs(PLAN_PROBE_TIMEOUT_SECS),
-                head_remote(url),
-            )
-            .await
-            .ok()?
-            .ok()?;
-            let newer = remote_changed(
-                &head,
-                reg.as_ref().and_then(|r| r.remote_etag.as_deref()),
-                reg.as_ref().and_then(|r| r.remote_last_modified.as_deref()),
-                reg.as_ref().and_then(|r| r.remote_content_length),
-                reg.as_ref().and_then(|r| r.version_label.as_deref()),
-            );
-            Some((id, newer, head))
-        });
-    }
-    let mut answers = std::collections::HashMap::new();
-    while let Some(joined) = handles.join_next().await {
-        if let Ok(Some((id, newer, head))) = joined {
-            let db_path = db_path.to_path_buf();
-            let _ = tauri::async_runtime::spawn_blocking(move || {
-                with_conn(&db_path, |conn| {
-                    record_remote_probe(conn, id.as_str(), newer, &head)
-                })
-            })
-            .await;
-            answers.insert(id, newer);
-        }
-    }
-    answers
-}
-
-/// How long the plan waits for one "is it newer" answer.
-const PLAN_PROBE_TIMEOUT_SECS: u64 = 15;
-
 /// Everything read from the registry for one asset, in one pass.
 struct AssetFacts {
     def: &'static OfflineAssetDef,
@@ -1833,7 +1849,7 @@ fn gather_fact(
     let reg = read_registry(conn, def.id.as_str());
     let registry_rows = registry_row_count(conn, def.id);
     // A catalog counts as indexed only on this asset's own recorded import: dbSNP
-    // merged and withdrawn share a table, and an interrupted import leaves old rows.
+    // merged and withdrawn share a table, so its rows prove nothing about the other file.
     // Otherwise the registry holds the count the last import recorded, and only an
     // asset whose registry count is empty is counted in its table (never the
     // variant index, which would open every profile database).
@@ -1939,6 +1955,8 @@ impl Run {
                 let tier = self.tier(idx);
                 self.sink
                     .message(tier, format!("{label} download cancelled"));
+                self.sink
+                    .cancelled(tier, self.rts[idx].view.def.id.as_str());
                 self.emit(
                     idx,
                     AssetStage::Cancelled,
@@ -1956,10 +1974,13 @@ impl Run {
             if !waiting.is_empty() && !self.import_cancel_seen {
                 self.import_cancel_seen = true;
                 let tier = self.tier(waiting[0]);
-                self.sink.error(tier, "Import cancelled by user.");
+                self.sink.message(tier, "Import cancelled by user.");
             }
             for idx in waiting {
                 self.jobs[idx].state = JobState::Cancelled;
+                let tier = self.tier(idx);
+                self.sink
+                    .cancelled(tier, self.rts[idx].view.def.id.as_str());
                 self.emit(
                     idx,
                     AssetStage::Cancelled,
@@ -2033,6 +2054,7 @@ impl Run {
         }
 
         self.jobs[idx].state = JobState::Downloading;
+        set_running_label(def.label);
         let step = if def.id == OfflineAssetId::GwasCatalog {
             "Step 1/2 · Downloading GWAS catalog…".to_string()
         } else {
@@ -2089,6 +2111,7 @@ impl Run {
                 self.jobs[idx].state = JobState::Cancelled;
                 self.sink
                     .message(tier, format!("{} download cancelled", def.label));
+                self.sink.cancelled(tier, def.id.as_str());
                 self.emit(
                     idx,
                     AssetStage::Cancelled,
@@ -2178,6 +2201,7 @@ impl Run {
             );
         }
         self.imports_started += 1;
+        set_running_label(def.label);
         self.jobs[idx].state = JobState::Importing;
         self.emit(idx, AssetStage::Indexing, StageDetail::default());
 
@@ -2229,7 +2253,8 @@ impl Run {
             }
             Err(error) if error.contains("cancelled") => {
                 self.jobs[idx].state = JobState::Cancelled;
-                self.sink.error(tier, error);
+                self.sink.message(tier, error);
+                self.sink.cancelled(tier, def.id.as_str());
                 self.emit(
                     idx,
                     AssetStage::Cancelled,
@@ -2241,18 +2266,11 @@ impl Run {
             }
             Err(error) => {
                 self.jobs[idx].state = JobState::Failed;
+                // The importer's own reason reaches the person: "try again" alone would
+                // re-read the same bad file without saying why.
+                let message = import_failure_message(def.label, &error);
                 self.sink.error(tier, error);
-                self.emit(
-                    idx,
-                    AssetStage::Failed,
-                    StageDetail::failure(
-                        "other",
-                        format!(
-                            "Could not build the {} index. The downloaded file is kept, so you can try again.",
-                            def.label
-                        ),
-                    ),
-                );
+                self.emit(idx, AssetStage::Failed, StageDetail::failure("other", message));
             }
         }
     }
@@ -2287,6 +2305,13 @@ impl Run {
         }
         self.sink
     }
+}
+
+fn import_failure_message(label: &str, reason: &str) -> String {
+    format!(
+        "Could not build the {label} index: {}. The downloaded file is kept.",
+        reason.trim().trim_end_matches('.')
+    )
 }
 
 fn skip_message(id: OfflineAssetId) -> String {
@@ -2349,9 +2374,26 @@ struct SyncRequest<'a> {
 /// hosts and import one file at a time as each lands. One run holds the
 /// resource mutex from start to finish.
 async fn run_sync(request: SyncRequest<'_>) -> Result<Vec<OfflineSyncResult>, String> {
-    let _resource_guard = resource_operation_mutex().lock().await;
+    // Read before queueing: a stop pressed while this run waits its turn applies to it too,
+    // and the flags below must not be cleared for it.
+    let stops_before = stop_count();
+    let _resource_guard = if let Ok(guard) = resource_operation_mutex().try_lock() {
+        guard
+    } else {
+        let message = queued_message(&lock_ignoring_poison(&RUNNING_LABEL));
+        let asset_ids = request.ids.iter().map(|id| id.as_str());
+        for asset_id in asset_ids.chain(["__bulk__"]) {
+            emit_sync_phase(request.app, asset_id, "queued", 1, &message);
+        }
+        resource_operation_mutex().lock().await
+    };
+    if stop_count() != stops_before {
+        return Ok(stopped_before_start(&request.ids, &request.ensure_tiers));
+    }
     reset_offline_import_cancel();
     reset_download_cancel();
+    set_running_label(&run_label(&request.ids));
+    let _running = RunningLabel;
 
     let SyncRequest {
         data_dir,
@@ -2399,7 +2441,7 @@ async fn run_sync(request: SyncRequest<'_>) -> Result<Vec<OfflineSyncResult>, St
         );
     }
 
-    // --- Plan: read the registry once, probe the publishers in parallel. ---
+    // --- Plan: read the registry once. A run never asks publishers what is newest. ---
     let facts: Vec<AssetFacts> = {
         let db = db_path.to_path_buf();
         let data = data_dir.to_path_buf();
@@ -2418,35 +2460,6 @@ async fn run_sync(request: SyncRequest<'_>) -> Result<Vec<OfflineSyncResult>, St
         .map_err(|e| format!("Plan worker failed: {e}"))??
     };
 
-    let probe_candidates: Vec<_> = facts
-        .iter()
-        .filter(|fact| {
-            fact.def.kind == AssetKind::RemoteFile
-                && (fact.present || fact.database_only)
-                && !force
-        })
-        .filter_map(|fact| fact.def.url.map(|url| (fact.def.id, url, fact.reg.clone())))
-        .collect();
-    for fact in facts
-        .iter()
-        .filter(|fact| probe_candidates.iter().any(|c| c.0 == fact.def.id))
-    {
-        let view = JobView {
-            def: fact.def,
-            path: fact.path.clone(),
-            data_dir: data_dir.to_path_buf(),
-            custom_dir: custom_dir.clone(),
-            reg: fact.reg.clone(),
-            row_count: fact.registry_rows,
-        };
-        emit_view(app, &view, AssetStage::Checking, StageDetail::default());
-    }
-    let newer = if probe_candidates.is_empty() {
-        std::collections::HashMap::new()
-    } else {
-        probe_newer(db_path, probe_candidates).await
-    };
-
     let mut planned: Vec<Planned> = Vec::new();
     for fact in facts {
         let def = fact.def;
@@ -2461,10 +2474,9 @@ async fn run_sync(request: SyncRequest<'_>) -> Result<Vec<OfflineSyncResult>, St
             sample_given: sample_id.is_some(),
             present: fact.present,
             database_only: fact.database_only,
-            remote_newer: newer.get(&def.id).copied().unwrap_or(false),
             semantic_refresh_required: fact.semantic_refresh_required,
             indexed_rows: fact.indexed_rows,
-            registry_update_available: fact.reg.as_ref().is_some_and(|r| r.update_available),
+            import_pending: fact.present && import_pending(def.id, fact.reg.as_ref()),
         });
         // Files that stay as they are still count against the tier budget.
         if def.kind == AssetKind::RemoteFile
@@ -2791,8 +2803,8 @@ pub async fn sync_all_missing(
     Ok(results)
 }
 
-fn gwas_download_required(force: bool, local_present: bool, update_available: bool) -> bool {
-    force || !local_present || update_available
+fn gwas_download_required(force: bool, local_present: bool) -> bool {
+    force || !local_present
 }
 
 fn import_asset_outcome(
@@ -3051,7 +3063,7 @@ fn record_import(
     conn.execute(
         "UPDATE reference.offline_asset_registry
          SET local_path = ?, local_bytes = ?, local_sha256 = ?, row_count = ?,
-             indexed_at = COALESCE(indexed_at, ?)
+             indexed_at = COALESCE(?, indexed_at)
          WHERE asset_id = ?",
         rusqlite::params![
             final_path.to_string_lossy(),
@@ -3092,6 +3104,7 @@ fn asset_local_present(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::offline::download::count_download_stop;
 
     fn fixture_data_dir(label: &str) -> std::path::PathBuf {
         static NEXT_ID: std::sync::atomic::AtomicUsize =
@@ -3178,11 +3191,6 @@ mod tests {
     }
 
     #[test]
-    fn gwas_downloads_when_a_newer_remote_identity_is_proven() {
-        assert!(gwas_download_required(false, true, true));
-    }
-
-    #[test]
     fn a_single_asset_update_does_not_expand_to_unrelated_catalogs() {
         assert_eq!(
             single_asset_ids("pharmgkb_clinical_variants").expect("ClinPGx asset id"),
@@ -3200,14 +3208,14 @@ mod tests {
     }
 
     #[test]
-    fn gwas_skips_an_installed_current_catalog() {
-        assert!(!gwas_download_required(false, true, false));
+    fn gwas_keeps_an_installed_catalog_unless_an_update_is_asked_for() {
+        assert!(!gwas_download_required(false, true));
     }
 
     #[test]
     fn gwas_downloads_when_missing_or_forced() {
-        assert!(gwas_download_required(false, false, false));
-        assert!(gwas_download_required(true, true, false));
+        assert!(gwas_download_required(false, false));
+        assert!(gwas_download_required(true, true));
     }
 
     #[test]
@@ -3744,24 +3752,29 @@ mod tests {
             sample_given: false,
             present: true,
             database_only: false,
-            remote_newer: false,
             semantic_refresh_required: false,
             indexed_rows: 10,
-            registry_update_available: false,
+            import_pending: false,
         }
     }
 
     #[test]
-    fn a_remote_file_is_downloaded_when_missing_forced_or_newer_on_the_server() {
+    fn a_remote_file_is_downloaded_only_when_missing_or_forced() {
         let mut input = decision(AssetKind::RemoteFile);
         input.present = false;
         assert_eq!(decide_action(&input), PlannedAction::Download);
         let mut input = decision(AssetKind::RemoteFile);
         input.force = true;
         assert_eq!(decide_action(&input), PlannedAction::Download);
-        let mut input = decision(AssetKind::RemoteFile);
-        input.remote_newer = true;
-        assert_eq!(decide_action(&input), PlannedAction::Download);
+    }
+
+    #[test]
+    fn a_downloaded_file_that_was_never_imported_is_imported_not_fetched_again() {
+        for kind in [AssetKind::RemoteFile, AssetKind::GwasSync] {
+            let mut input = decision(kind);
+            input.import_pending = true;
+            assert_eq!(decide_action(&input), PlannedAction::ImportOnly);
+        }
     }
 
     #[test]
@@ -3780,7 +3793,7 @@ mod tests {
         let mut input = decision(AssetKind::RemoteFile);
         input.semantic_refresh_required = true;
         assert_eq!(decide_action(&input), PlannedAction::ImportOnly);
-        // File-only assets (the chain) are done once present and not newer.
+        // File-only assets (the chain) are done once present.
         let mut input = decision(AssetKind::RemoteFile);
         input.file_only = true;
         input.indexed_rows = 0;
@@ -3794,10 +3807,11 @@ mod tests {
             input.present = false;
             input.database_only = true;
             assert_eq!(decide_action(&input), PlannedAction::UpToDate);
+            // Only an explicit update replaces the database, even when it needs a refresh.
             input.semantic_refresh_required = true;
-            assert_eq!(decide_action(&input), PlannedAction::Download);
-            input.semantic_refresh_required = false;
             input.skip_if_current = false;
+            assert_eq!(decide_action(&input), PlannedAction::UpToDate);
+            input.force = true;
             assert_eq!(decide_action(&input), PlannedAction::Download);
         }
     }
@@ -3870,7 +3884,14 @@ mod tests {
         assert!(status.local_present);
         assert_eq!(status.local_bytes, 0);
 
-        // A newly downloaded file is not indexed, whatever the shared table holds.
+        // A newly downloaded file leaves the installed database on record and marks it
+        // as waiting for its import.
+        conn.execute(
+            "UPDATE reference.offline_asset_registry SET indexed_at = indexed_at - 60
+             WHERE asset_id = 'dbsnp_merged_json'",
+            [],
+        )
+        .expect("age the earlier import");
         let merged = asset_def(OfflineAssetId::DbsnpMergedJson).expect("merged");
         record_download(
             &conn,
@@ -3883,8 +3904,23 @@ mod tests {
         )
         .expect("record a new download");
         let row = read_registry(&conn, "dbsnp_merged_json").expect("registry row");
-        assert_eq!(row.indexed_at, None);
-        assert_eq!(gather_fact(&conn, &data_dir, None, merged, false).indexed_rows, 0);
+        assert!(row.indexed_at.is_some());
+        assert_eq!(row.row_count, 2);
+        assert!(import_pending(OfflineAssetId::DbsnpMergedJson, Some(&row)));
+        assert_eq!(gather_fact(&conn, &data_dir, None, merged, false).indexed_rows, 2);
+
+        // Importing that file clears the mark.
+        let done = import_assets_sync(
+            &data_dir,
+            &db_path,
+            &[OfflineAssetId::DbsnpMergedJson],
+            None,
+            None,
+        )
+        .expect("import the new file");
+        assert!(done.errors.is_empty(), "{:?}", done.errors);
+        let row = read_registry(&conn, "dbsnp_merged_json").expect("registry row");
+        assert!(!import_pending(OfflineAssetId::DbsnpMergedJson, Some(&row)));
 
         drop(conn);
         std::fs::remove_dir_all(&data_dir).expect("remove dbSNP fixture directory");
@@ -3895,7 +3931,7 @@ mod tests {
         let input = decision(AssetKind::GwasSync);
         assert_eq!(decide_action(&input), PlannedAction::UpToDate);
         let mut input = decision(AssetKind::GwasSync);
-        input.registry_update_available = true;
+        input.force = true;
         assert_eq!(decide_action(&input), PlannedAction::Download);
         let mut input = decision(AssetKind::GwasSync);
         input.present = false;
@@ -3903,6 +3939,59 @@ mod tests {
         let mut input = decision(AssetKind::GwasSync);
         input.skip_if_current = false;
         assert_eq!(decide_action(&input), PlannedAction::ImportOnly);
+    }
+
+    #[test]
+    fn an_import_failure_keeps_the_real_reason() {
+        assert_eq!(
+            import_failure_message("ClinVar", "ClinVar file is not a gzip archive."),
+            "Could not build the ClinVar index: ClinVar file is not a gzip archive. The downloaded file is kept."
+        );
+    }
+
+    #[test]
+    fn a_waiting_run_names_the_work_it_is_queued_behind() {
+        assert_eq!(queued_message("ClinVar"), "Queued behind ClinVar…");
+        assert_eq!(queued_message(""), "Queued behind another reference task…");
+        assert_eq!(
+            run_label(&[OfflineAssetId::PharmgkbGenes]),
+            asset_def(OfflineAssetId::PharmgkbGenes).expect("genes").label
+        );
+    }
+
+    #[test]
+    fn a_run_stopped_while_it_waits_does_no_work() {
+        let runtime = tokio::runtime::Builder::new_current_thread()
+            .enable_time()
+            .build()
+            .expect("runtime");
+        let data_dir = fixture_data_dir("stopped_while_queued");
+        let db_path = data_dir.join("user_genome.db");
+        let result = runtime.block_on(async {
+            let held = resource_operation_mutex().lock().await;
+            let run = sync_offline_assets_subset(
+                &data_dir,
+                &db_path,
+                vec![OfflineAssetId::PharmgkbGenes],
+                false,
+                false,
+                None,
+                None,
+            );
+            tokio::pin!(run);
+            // Poll once so the run notes the stop count and queues for the lock.
+            assert!(
+                tokio::time::timeout(Duration::from_millis(50), &mut run)
+                    .await
+                    .is_err()
+            );
+            count_download_stop();
+            drop(held);
+            run.await.expect("stopped run")
+        });
+        assert_eq!(result.cancelled, ["pharmgkb_genes"]);
+        assert!(result.assets_synced.is_empty() && result.errors.is_empty());
+        assert!(!db_path.exists(), "nothing was read or written");
     }
 
     #[test]

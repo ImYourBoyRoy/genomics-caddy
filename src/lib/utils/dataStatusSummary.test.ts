@@ -48,6 +48,12 @@ describe('data status summary', () => {
     expect(row(summary, 'packs').headline).toBe('Not checked yet');
   });
 
+  it('does not call databases up to date when no publisher has been asked', () => {
+    const summary = buildDataStatus(input({ databases: { status: offline([asset()], { assets_checked: 0 }) } }));
+    expect(row(summary, 'databases').headline).toBe('Not checked yet');
+    expect(row(summary, 'databases').tone).toBe('neutral');
+  });
+
   it('says the app handles it itself when automatic upkeep is on', () => {
     const summary = buildDataStatus(input({
       databases: { autoMaintain: true, status: offline([asset({ update_available: true, label: 'ClinGen' })]) },

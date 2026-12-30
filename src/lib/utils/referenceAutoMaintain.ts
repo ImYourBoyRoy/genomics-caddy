@@ -71,6 +71,13 @@ export interface CheckedAsset {
   local_present: boolean;
   /** Unix seconds of the last remote check, as stored in the registry. */
   last_checked_at: number | null;
+  /** `null` for files the app builds itself: they have no publisher, so they are never "checked". */
+  source_url?: string | null;
+}
+
+/** Manual update mode means nothing asks a publisher on its own, whatever the check timing says. */
+export function effectiveCheckTiming(mode: ReferenceUpdateMode, timing: ReferenceCheckTiming): ReferenceCheckTiming {
+  return mode === 'manual' ? 'manual' : timing;
 }
 
 /**
@@ -84,8 +91,9 @@ export function launchCheckDecision(
   nowMs: number,
 ): { run: boolean; checkDueInMs: number; lastCheckedMs: number } {
   if (timing === 'manual') return { run: false, checkDueInMs: Number.POSITIVE_INFINITY, lastCheckedMs: 0 };
-  const installed = assets.filter((asset) => asset.local_present);
-  const relevant = installed.length > 0 ? installed : assets;
+  const published = assets.filter((asset) => asset.source_url !== null);
+  const installed = published.filter((asset) => asset.local_present);
+  const relevant = installed.length > 0 ? installed : published;
   if (relevant.length === 0 || relevant.some((asset) => !asset.last_checked_at)) {
     return { run: true, checkDueInMs: 0, lastCheckedMs: 0 };
   }

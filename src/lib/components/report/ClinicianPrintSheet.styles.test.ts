@@ -6,8 +6,13 @@ const source = readFileSync(new URL('./ClinicianPrintSheet.svelte', import.meta.
 describe('clinician print sheet', () => {
   it('stays invisible on screen and isolates itself from the app chrome when printing', () => {
     expect(source).toMatch(/\.clinician-print-sheet\s*{\s*display:\s*none;/);
-    expect(source).toContain("html[data-print-target='clinician'] body > *:not(.clinician-print-sheet)");
-    expect(source).toContain('use:portal');
+    expect(source).toContain("html[data-print-target='clinician'] body > *:not(.clinician-print-host)");
+  });
+
+  it('keys every list by position, because a repeated key makes the sheet throw and prints a blank page', () => {
+    const blocks = [...source.matchAll(/\{#each [^}]*\}/g)].map((match) => match[0]);
+    expect(blocks.length).toBeGreaterThan(5);
+    for (const block of blocks) expect(block).toMatch(/, index \(index\)\}$/);
   });
 
   it('renders the shared summary wording instead of its own copy', () => {
@@ -30,7 +35,25 @@ describe('clinician print sheet', () => {
   it('shows the published effect size and actionability next to the finding, and bounds long patient text out loud', () => {
     expect(source).toContain('Published effect:');
     expect(source).toContain('Actionability:');
-    expect(source).toContain('(full text in the clinician handoff)');
+    expect(source).toContain('(shortened here)');
+    expect(source).not.toContain('clinician handoff)');
   });
 });
 
+
+describe('clinician print lifetime', () => {
+  const helper = readFileSync(new URL('./clinicianPrint.ts', import.meta.url), 'utf8');
+  const view = readFileSync(new URL('./ReportView.svelte', import.meta.url), 'utf8');
+
+  it('mounts the sheet in its own element under body, outside the report tree', () => {
+    expect(helper).toContain('document.body.appendChild(host);');
+    expect(helper).toContain('mount(ClinicianPrintSheet, { target: host');
+    expect(view).not.toContain('<ClinicianPrintSheet');
+  });
+
+  it('keeps the sheet until the person is back, never on afterprint, and reports a failure', () => {
+    expect(helper).not.toMatch(/EventListener\('afterprint'/);
+    expect(helper).toContain("const RETURN_EVENTS = ['pointerdown', 'keydown'] as const;");
+    expect(view).toContain("await dialogStore.alert('Clinician PDF failed: ' + String(e));");
+  });
+});

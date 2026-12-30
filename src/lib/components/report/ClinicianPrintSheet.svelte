@@ -13,16 +13,16 @@
     clinicianTestsFootnote,
     type ClinicianSummary,
   } from '../../utils/clinicianSummary';
-  import { portal } from '../../utils/portal';
 
   /*
   Module Docstring:
   Purpose: Printable clinician summary (paper / PDF): one to two pages for typical and heavy reports, at most
   three when every capped table is full. `node scripts/audit_clinician_print.mjs` measures it in headless Chrome.
   Responsibilities:
-  - Render the deterministic ClinicianSummary model, the same one that leads the Markdown handoff.
-  - Stay invisible on screen; ReportView mounts it only while printing.
-  Operational Notes: The node is moved to document.body so print CSS can hide the rest of the app.
+  - Render the deterministic ClinicianSummary model.
+  - Stay invisible on screen.
+  Operational Notes: clinicianPrint.ts mounts it in its own element under document.body so print CSS can hide the rest of
+  the app. List keys are positions: two rows may share a marker or a sentence, and a repeated key makes Svelte throw.
   */
 
   interface Props {
@@ -41,7 +41,7 @@
   /** Patient-typed text can be arbitrarily long; the sheet bounds it and says so, never silently cuts. */
   const CONTEXT_LIMIT = 260;
   function printable(value: string): string {
-    return value.length > CONTEXT_LIMIT ? `${value.slice(0, CONTEXT_LIMIT).trimEnd()}… (full text in the clinician handoff)` : value;
+    return value.length > CONTEXT_LIMIT ? `${value.slice(0, CONTEXT_LIMIT).trimEnd()}… (shortened here)` : value;
   }
   let metaLine = $derived(
     [summary.sexLabel ? `Sex (DNA): ${summary.sexLabel}` : '', `Generated ${generatedDate}`]
@@ -50,7 +50,7 @@
   );
 </script>
 
-<article class="clinician-print-sheet" aria-label="Clinician summary for printing" use:portal>
+<article class="clinician-print-sheet" aria-label="Clinician summary for printing">
   <header class="cps-head">
     <p class="cps-kicker">Genomics Caddy · Clinician summary</p>
     <h1>{summary.profileName}</h1>
@@ -84,7 +84,7 @@
           </tr>
         </thead>
         <tbody>
-          {#each summary.priority as row (row.rsid + row.gene)}
+          {#each summary.priority as row, index (index)}
             <tr>
               <th scope="row"><strong>{row.gene}</strong><span class="cps-sub">{row.rsid}</span></th>
               <td>
@@ -124,7 +124,7 @@
           </tr>
         </thead>
         <tbody>
-          {#each summary.clinvar as row (row.rsid)}
+          {#each summary.clinvar as row, index (index)}
             <tr>
               <th scope="row"><strong>{row.gene}</strong><span class="cps-sub">{row.rsid}</span></th>
               <td>{row.conditions}</td>
@@ -145,7 +145,7 @@
       <p class="cps-note">{summary.counselor.changesHeadline}</p>
       {#if summary.counselor.changeLines.length > 0}
         <ul class="cps-tests">
-          {#each summary.counselor.changeLines as line (line)}<li>{line}</li>{/each}
+          {#each summary.counselor.changeLines as line, index (index)}<li>{line}</li>{/each}
         </ul>
       {/if}
     </section>
@@ -170,7 +170,7 @@
           </tr>
         </thead>
         <tbody>
-          {#each summary.pgx as row (row.label)}
+          {#each summary.pgx as row, index (index)}
             <tr>
               <th scope="row">{row.label}</th>
               <td>{shortStatus(row.status)}</td>
@@ -192,7 +192,7 @@
       <p>{CLINICIAN_EMPTY_TESTS}</p>
     {:else}
       <ul>
-        {#each summary.tests as test (test.name)}
+        {#each summary.tests as test, index (index)}
           <li><strong>{test.name}</strong> — {test.reason} <span class="cps-sub">basis: {test.basis}</span></li>
         {/each}
       </ul>
@@ -204,7 +204,7 @@
     <section>
       <h2>Reported by the patient</h2>
       <ul>
-        {#each summary.context as row (row.label)}
+        {#each summary.context as row, index (index)}
           <li><strong>{row.label}:</strong> {printable(row.value)}</li>
         {/each}
       </ul>
@@ -214,7 +214,7 @@
   <footer>
     <h2>How to read this summary</h2>
     <ul>
-      {#each summary.readingGuide as item (item)}
+      {#each summary.readingGuide as item, index (index)}
         <li>{item}</li>
       {/each}
     </ul>
@@ -229,7 +229,7 @@
   }
 
   @media print {
-    :global(html[data-print-target='clinician'] body > *:not(.clinician-print-sheet)) {
+    :global(html[data-print-target='clinician'] body > *:not(.clinician-print-host)) {
       display: none !important;
     }
 

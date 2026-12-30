@@ -2,13 +2,12 @@
 <script lang="ts">
   /*
   Purpose: The report actions in the side column of the first-screen hero card (ReportHero): ONE primary "Save personal report" button and one quiet
-  "Share or export" menu holding every other export (clinician PDF, report PDF, clinician handoff, AI-ready JSON, AI review
-  bundle and the technical files). The old export bar is gone.
+  "Share or export" menu holding every other export (report PDF, the one doctor option "Clinician PDF", AI-ready JSON, AI
+  review bundle and the technical files). The old export bar is gone.
   Inputs: busy flags, hints and the export callbacks from ReportView (unchanged).
   Outputs: A labelled group. The menu closes after a choice, on Escape (focus returns to its summary) and on an outside click.
   Notes: Privacy stays visible: one calm line sits under the buttons, the menu repeats it, and a one-line note sits
-  beside the technical files. The personal report and both PDFs are summaries; the clinician handoff and AI files include
-  raw genotype calls. Type and spacing come from design-tokens.css. No width of its own: it is left aligned, and on a wide
+  beside the technical files. The personal report and both PDFs are summaries; the AI files include raw genotype calls. Type and spacing come from design-tokens.css. No width of its own: it is left aligned, and on a wide
   hero card report-hero-layout.css stacks the two buttons the full width of the side column.
   */
   import type { ReportExportAudience } from '../../utils/reportAudienceExport';
@@ -83,21 +82,20 @@
     <details class="report-export-more" bind:this={moreEl}>
       <summary>Share or export</summary>
       <div class="report-export-more-menu" role="group" aria-label="Share or export options, including technical files">
+        <p class="report-export-group-label">Full report</p>
+        <button type="button" class="report-export-item" onclick={() => runAndClose(onPrintReport)} disabled={isPreparingPrint}>
+          {isPreparingPrint ? 'Preparing PDF…' : 'Report PDF'}
+        </button>
+
         <p class="report-export-group-label">For your doctor</p>
         <button
           type="button"
           class="report-export-item"
-          title="A short summary, usually one to two pages (up to three with many findings)"
+          title="A short searchable summary, usually one to two pages (up to three with many findings). Choose Save as PDF in the print window."
           onclick={() => runAndClose(onPrintClinician)}
           disabled={isPreparingPrint}
         >
           {isPreparingPrint ? 'Preparing PDF…' : 'Clinician PDF'}
-        </button>
-        <button type="button" class="report-export-item" onclick={() => runAndClose(onPrintReport)} disabled={isPreparingPrint}>
-          {isPreparingPrint ? 'Preparing PDF…' : 'Report PDF'}
-        </button>
-        <button type="button" class="report-export-item" onclick={() => runAndClose(() => onExportAudience('clinician'))} disabled={Boolean(audienceExportBusy)}>
-          {audienceExportBusy === 'clinician' ? 'Saving…' : 'Clinician handoff'}
         </button>
 
         <p class="report-export-group-label">For AI tools</p>
@@ -118,8 +116,8 @@
         </button>
 
         <p class="report-export-more-note">
-          Files are saved on this computer. The clinician handoff and the AI files include raw genotype calls, the actual
-          letters of your DNA. The personal report and both PDFs are summaries.
+          Files are saved on this computer. The AI files include raw genotype calls, the actual letters of your DNA. The
+          personal report and both PDFs are summaries.
         </p>
       </div>
     </details>

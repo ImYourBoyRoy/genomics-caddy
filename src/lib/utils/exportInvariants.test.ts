@@ -14,7 +14,7 @@ import {
  * catalog-wide content must never appear.
  */
 
-const AUDIENCES: ReportExportAudience[] = ['personal', 'clinician', 'ai'];
+const AUDIENCES: ReportExportAudience[] = ['personal', 'ai'];
 
 // Condition routes that exist in the catalog but are unrelated to the synthetic marker below.
 const UNMATCHED_CONDITION_LABELS = [
@@ -103,7 +103,6 @@ describe('export personal-relevance invariants', () => {
   it('only technical audiences carry raw genotype calls', () => {
     const base = { report: report([marker()]), sample };
     expect(buildReportAudienceMarkdown({ ...base, audience: 'personal' })).not.toContain('SYNTHETIC_CALL');
-    expect(buildReportAudienceMarkdown({ ...base, audience: 'clinician' })).toContain('SYNTHETIC_CALL');
     expect(buildReportAudienceMarkdown({ ...base, audience: 'ai' })).toContain('SYNTHETIC_CALL');
   });
 

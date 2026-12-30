@@ -187,8 +187,8 @@ function dnaAnalysisPayload(options: ReportBundleOptions): Record<string, unknow
   const payload: Record<string, unknown> = {
     schema_version: 2,
     audience: options.audience,
-    // The deterministic ranked summary, exactly as built. The clinician file leaves it out: it carries food picks.
-    ...(options.summary && options.audience !== 'clinician' ? { ranked_summary: options.summary } : {}),
+    // The deterministic ranked summary, exactly as built.
+    ...(options.summary ? { ranked_summary: options.summary } : {}),
     generated_at: options.report.generated_at,
     pack_bundle: options.report.pack_bundle ?? null,
     raw_genotypes_included: includeRawGenotypes,

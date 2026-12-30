@@ -65,14 +65,15 @@
 
   let importStartOffsetMs = $state<number | null>(null);
   $effect(() => {
-    if (!clockRunning || percentage <= 0) return;
+    // The pre-import check has its own percentages; the estimate covers the import only.
+    if (!clockRunning || phase === "preview" || percentage <= 0) return;
     untrack(() => {
       if (importStartOffsetMs === null) importStartOffsetMs = clock.elapsedMs;
     });
   });
 
   $effect(() => {
-    if (!clockRunning || phase === "ready" || phase === "error" || percentage <= 0 || percentage >= 100) {
+    if (!clockRunning || phase === "preview" || phase === "ready" || phase === "error" || percentage <= 0 || percentage >= 100) {
       clock.observeEta("settled", null);
       return;
     }

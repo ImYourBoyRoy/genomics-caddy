@@ -177,7 +177,7 @@ describe('report-page reference-data bar is one slim line', () => {
   });
 
   it('is not rendered when everything is ready and nothing runs, and keeps the existing actions', () => {
-    expect(strip).toContain('const visible = $derived(busy || ((missing > 0 || updates > 0) && dismissedSignature !== signature));');
+    expect(strip).toContain('const visible = $derived(busy || ((incomplete || updates > 0) && dismissedSignature !== signature));');
     expect(strip).toContain('{#if visible}');
     for (const text of ['onDownloadMissing', 'onShowDatabases ?? onOpenSettings', 'Review updates', 'Manage databases', 'Show details', 'Hide this notice until something changes']) {
       expect(strip).toContain(text);

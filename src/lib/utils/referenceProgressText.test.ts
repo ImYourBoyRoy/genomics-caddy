@@ -22,8 +22,8 @@ function installed(count: number) {
 describe('welcome Step 2 card text for each state', () => {
   it('is quiet and generic until the local inventory has been read', () => {
     const card = welcomeCatalogCard(emptyInventory(), { now: 0 });
-    expect(card).toMatchObject({ mode: 'unknown', title: 'Download missing catalogs', disabled: false });
-    expect(card.headline).toContain('ClinVar, GWAS');
+    expect(card).toMatchObject({ mode: 'unknown', title: 'Checking reference databases', disabled: false });
+    expect(card.headline).toBe('Checking what is on this computer…');
   });
 
   it('says "N of 9 databases ready" and how many are still missing', () => {

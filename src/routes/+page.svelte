@@ -9,6 +9,7 @@
     selectFile,
     checkChainStatus,
     downloadChain as apiDownloadChain,
+    closeDuringImport,
     getResearchJobStatus,
     getOllamaToken,
     logJsError,
@@ -57,6 +58,8 @@
   import { runPageBootstrap } from "#lib/utils/pageBootstrap.js";
   import {
     runImportGenome,
+    loadImportedProfile,
+    type ImportGenomeParams,
     warmReport as runWarmReport,
     triggerReport as runTriggerReport,
     reloadReport as runReloadReport,
@@ -142,6 +145,7 @@
   let pendingImportConfirmation = $state<(() => void | Promise<void>) | null>(null);
   let importFailedStep = $state<ImportStepId | null>(null);
   let importOverlayDismissed = $state(false);
+  let importSavedSampleId = $state<number | null>(null);
   let isChainDownloaded = $state(false);
   let isDownloadingChain = $state(false);
 
@@ -379,16 +383,18 @@
     const summary = summarizeStorage(await getOfflineStorageReport());
     if (request === storageSummaryRequest) storageSummary = summary; // null when the command is unavailable: no banner
   }
-  // Refresh when the welcome screen shows, after a run ends (sync flag falls), and when its status changes.
+  // The welcome card, the report strip and the sidebar all render the ONE catalog model (referenceInventory.catalog).
+  let referenceCatalog = $derived(referenceInventory.catalog);
+  // Refresh when the welcome screen shows, after a run ends (sync flag falls), and when a file's state changes (not on
+  // every progress tick).
+  const catalogFileStates = $derived(referenceCatalog.catalogs.map((entry) => entry.state).join());
   $effect(() => {
     void isResourceSyncing;
-    void referenceCatalog;
+    void catalogFileStates;
     if (runtimeAvailable && !isBootstrapping && (selectedSample === null || activeTab === "databases")) void refreshStorageSummary();
   });
   // --- end storageSummary ---
 
-  // The welcome card, the report strip and the sidebar all render the ONE catalog model (referenceInventory.catalog).
-  let referenceCatalog = $derived(referenceInventory.catalog);
   // The sidebar owns every download; it publishes one view that the setup guide and the Databases page share.
   let databasesView = $state.raw<DatabasesView | null>(null);
   let sidebarApi = $state<{
@@ -396,6 +402,7 @@
     syncAllMissingInline: () => void;
     showDatabases: () => void;
     runGuideAction: (id: GuideActionId) => void;
+    indexDownloaded: () => void;
     runDatabaseAction: (rowId: string, actionId: RowAction['id']) => void;
     setUpdateMode: (mode: ReferenceUpdateMode) => void;
     openSettings: (section?: 'general' | 'data' | 'packs') => void;
@@ -663,6 +670,23 @@
       unlistenProgress = unlisten;
     });
 
+    let unlistenCloseRequest: (() => void) | null = null;
+    listen("import-close-requested", () => {
+      dialogStore.choice(
+        "A DNA import is still running. If you close now it stops: an unfinished new profile is not saved, and a profile being replaced keeps its previous data.",
+        [
+          { id: "keep", label: "Keep importing", variant: "accent" },
+          { id: "close", label: "Close anyway", variant: "danger" },
+        ],
+        async (choice) => {
+          if (choice === "close") await closeDuringImport();
+        },
+        "Import still running",
+      );
+    }).then(unlisten => {
+      unlistenCloseRequest = unlisten;
+    });
+
     let unlistenBootstrap: (() => void) | null = null;
     listen<string>("bootstrap-progress", (event) => {
       bootstrapMessage = event.payload;
@@ -682,6 +706,7 @@
       if (unlistenProgress) unlistenProgress();
       if (unlistenReportProgress) unlistenReportProgress();
       if (unlistenBootstrap) unlistenBootstrap();
+      if (unlistenCloseRequest) unlistenCloseRequest();
       stopResearchEventListeners();
     };
   });
@@ -808,42 +833,58 @@
       filePath,
       sampleNameInput,
       existingSamples: samples,
+      reportFailure: () => reportError,
       selectedSampleId: selectedSample?.id ?? null,
       onConfirmationRequired: (onConfirm, replacingExisting) => {
         pendingImportConfirmation = onConfirm;
         importReplacingExisting = replacingExisting;
       },
-      onState: (patch) => {
-        if (patch.importPhase === "error") {
-          importFailedStep = importStepForPhase(importPhase) ?? "validate";
-          importOverlayDismissed = false;
-        } else if (patch.importPhase !== undefined) {
-          importFailedStep = null;
-          if (patch.importPhase !== "awaiting-confirmation") importOverlayDismissed = false;
-        }
-        if (patch.isImportPreparing !== undefined) isImportPreparing = patch.isImportPreparing;
-        if (patch.isImporting !== undefined) {
-          isImporting = patch.isImporting;
-          if (patch.isImporting) importOverlayDismissed = false;
-        }
-        if (patch.importError !== undefined) importError = patch.importError;
-        if (patch.importSuccess !== undefined) importSuccess = patch.importSuccess;
-        if (patch.progressPercent !== undefined) progressPercent = patch.progressPercent;
-        if (patch.progressStatus !== undefined) progressStatus = patch.progressStatus;
-        if (patch.importPhase !== undefined) importPhase = patch.importPhase;
-        if (patch.importPreview !== undefined) importPreview = patch.importPreview;
-        if (patch.importProfileName !== undefined) importProfileName = patch.importProfileName;
-        if (patch.filePath !== undefined) filePath = patch.filePath;
-        if (patch.sampleNameInput !== undefined) sampleNameInput = patch.sampleNameInput;
-      },
-      refreshSamples: async () => {
-        // Refresh without selecting the first row implicitly. The import
-        // waterfall selects and warms the exact returned profile next.
-        const loaded = await fetchSamples();
-        samples = loaded;
-        return loaded;
-      },
+      onState: applyImportState,
+      // Refresh without selecting the first row implicitly. The import
+      // waterfall selects and warms the exact returned profile next.
+      refreshSamples,
       selectSample,
+    });
+  }
+
+  function applyImportState(patch: Parameters<ImportGenomeParams["onState"]>[0]) {
+    if (patch.importPhase === "error") {
+      importFailedStep = importStepForPhase(importPhase) ?? "validate";
+      importOverlayDismissed = false;
+    } else if (patch.importPhase !== undefined) {
+      importFailedStep = null;
+      if (patch.importPhase !== "awaiting-confirmation") importOverlayDismissed = false;
+    }
+    if (patch.isImportPreparing !== undefined) isImportPreparing = patch.isImportPreparing;
+    if (patch.isImporting !== undefined) {
+      isImporting = patch.isImporting;
+      if (patch.isImporting) importOverlayDismissed = false;
+    }
+    if (patch.importError !== undefined) importError = patch.importError;
+    if (patch.importSuccess !== undefined) importSuccess = patch.importSuccess;
+    if (patch.progressPercent !== undefined) progressPercent = patch.progressPercent;
+    if (patch.progressStatus !== undefined) progressStatus = patch.progressStatus;
+    if (patch.importPhase !== undefined) importPhase = patch.importPhase;
+    if (patch.importPreview !== undefined) importPreview = patch.importPreview;
+    if (patch.importProfileName !== undefined) importProfileName = patch.importProfileName;
+    if (patch.importSavedSampleId !== undefined) importSavedSampleId = patch.importSavedSampleId;
+    if (patch.filePath !== undefined) filePath = patch.filePath;
+    if (patch.sampleNameInput !== undefined) sampleNameInput = patch.sampleNameInput;
+  }
+
+  /** "Try again": a saved profile is only reopened; otherwise the same file is checked and imported again. */
+  function retryImport() {
+    if (importSavedSampleId === null) {
+      void importGenome(new Event("submit"));
+      return;
+    }
+    void loadImportedProfile({
+      sampleId: importSavedSampleId,
+      successMessage: `Profile ${importProfileName} is ready.`,
+      onState: applyImportState,
+      refreshSamples,
+      selectSample,
+      reportFailure: () => reportError,
     });
   }
 
@@ -947,6 +988,9 @@
     } else if (!referenceCatalog.unknown && referenceCatalog.counts.missing > 0) {
       const count = referenceCatalog.counts.missing;
       pills.databases = { text: String(count), tone: "attention", title: `${count} ${count === 1 ? "database" : "databases"} to download` };
+    } else if (!referenceCatalog.unknown && referenceCatalog.counts.needsIndex > 0) {
+      const count = referenceCatalog.counts.needsIndex;
+      pills.databases = { text: String(count), tone: "attention", title: `${count} downloaded ${count === 1 ? "database" : "databases"} to index` };
     }
     return pills;
   });
@@ -970,6 +1014,10 @@
     importFailedStep={importFailedStep}
     showWorkspaceAction={importPhase === "error"}
     workspaceActionLabel="Return to workspace"
+    errorLead={importSavedSampleId === null
+      ? "The import did not finish. No new data was saved; any profile you already had is kept."
+      : "Your profile was saved. Only opening it or building its report failed."}
+    onRetry={retryImport}
     onContinue={() => {
       importOverlayDismissed = true;
     }}
@@ -1140,6 +1188,7 @@
           downloading={isResourceSyncing}
           activity={referenceActivity}
           onDownloadMissing={handleStripDownloadMissing}
+          onIndexDownloaded={() => sidebarApi?.indexDownloaded()}
           onOpenSettings={() => sidebarApi?.openSettings('data')}
           onShowDatabases={() => sidebarApi?.showDatabases()}
         />

@@ -26,10 +26,10 @@ export interface DatabasesView {
   notice: string;
 }
 
-export type GuideActionId = 'download' | 'update' | 'check';
+export type GuideActionId = 'download' | 'index' | 'update' | 'check';
 
 export interface DatabasesGuide {
-  kind: 'checking' | 'working' | 'fix' | 'download' | 'update' | 'ready' | 'unavailable';
+  kind: 'checking' | 'working' | 'fix' | 'download' | 'index' | 'update' | 'ready' | 'unavailable';
   tone: 'ok' | 'busy' | 'update' | 'attention';
   title: string;
   body: string;
@@ -64,7 +64,7 @@ export function databasesGuide(view: DatabasesView | null, activity: ReferenceAc
   const enabled = view.lock === null;
   const disabledReason = view.lock ? LOCK_REASON[view.lock] : null;
   const failed = view.rows.filter((row) => row.error !== null);
-  const { missing, updates } = view.catalog.counts;
+  const { missing, needsIndex = 0, updates } = view.catalog.counts;
 
   if (failed.length > 0) {
     return {
@@ -72,7 +72,7 @@ export function databasesGuide(view: DatabasesView | null, activity: ReferenceAc
       tone: 'attention',
       title: failed.length === 1 ? `${failed[0].label} did not finish` : 'Some databases did not finish',
       body: 'What you already have still works. Each database says what went wrong.',
-      action: { id: missing > 0 ? 'download' : updates > 0 ? 'update' : 'check', label: 'Try again', enabled, disabledReason },
+      action: { id: missing > 0 ? 'download' : needsIndex > 0 ? 'index' : updates > 0 ? 'update' : 'check', label: 'Try again', enabled, disabledReason },
     };
   }
   if (missing > 0) {
@@ -82,6 +82,16 @@ export function databasesGuide(view: DatabasesView | null, activity: ReferenceAc
       title: `Download ${databases(missing)} to complete your report`,
       body: 'One press gets everything. The large files can take a while, and you can keep using the app.',
       action: { id: 'download', label: `Download ${databases(missing)}`, enabled, disabledReason },
+    };
+  }
+  if (needsIndex > 0) {
+    const files = `${needsIndex} downloaded ${needsIndex === 1 ? 'file' : 'files'}`;
+    return {
+      kind: 'index',
+      tone: 'attention',
+      title: `Index ${files} to complete your report`,
+      body: 'They are already on this computer, so nothing is downloaded. Large files can take a while.',
+      action: { id: 'index', label: `Index ${files}`, enabled, disabledReason },
     };
   }
   if (updates > 0) {

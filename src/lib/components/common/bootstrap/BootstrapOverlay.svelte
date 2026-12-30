@@ -23,6 +23,10 @@
     resourceSync?: ResourceSyncTelemetry | null;
     workspaceActionLabel?: string;
     onContinue?: () => void;
+    /** What a failed import left behind, stated on the error screen. */
+    errorLead?: string;
+    /** Shows "Try again" on a failed import. */
+    onRetry?: () => void;
   }
 
   let {
@@ -41,6 +45,8 @@
     resourceSync = null,
     workspaceActionLabel = "",
     onContinue,
+    errorLead = "",
+    onRetry,
   }: Props = $props();
 </script>
 
@@ -75,6 +81,8 @@
     {resourceSync}
     {workspaceActionLabel}
     {onContinue}
+    {errorLead}
+    {onRetry}
   />
 </div>
 

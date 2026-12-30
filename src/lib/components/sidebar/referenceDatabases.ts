@@ -25,7 +25,7 @@ import {
   type DownloadProgressSample,
 } from '../../utils/offlineDownloadProgress';
 import { REFERENCE_CATALOG_IDS } from '../../utils/primaryCatalogs';
-import { assetIndexedFlag, type AssetStage, type TransferErrorKind } from '../../utils/referenceInventoryReducer';
+import { assetIndexedFlag, isAssetInstalled, type AssetStage, type TransferErrorKind } from '../../utils/referenceInventoryReducer';
 import { failureMessage, isTransferErrorKind, KEEPS_WORKING, retryLine, STOPPED_TEXT } from '../../utils/transferErrorText';
 import { attentionChip, FALLBACK_INFO, referenceInfoFor, stateExplanation, type ReferenceDatabaseInfo } from './referenceDatabaseInfo';
 
@@ -308,8 +308,9 @@ export function sourceHost(url: string | null | undefined): string {
   }
 }
 
+/** On disk, or indexed with its download since deleted (the database keeps working). */
 function isPresent(asset: OfflineAssetStatus | undefined): asset is OfflineAssetStatus {
-  return Boolean(asset?.local_present);
+  return Boolean(asset && isAssetInstalled({ ...asset, indexed: assetIndexedFlag(asset) }));
 }
 
 /** This asset's own import is recorded. Never `row_count > 0`: dbSNP merged and withdrawn share one table. */
@@ -385,7 +386,7 @@ function assetPhase(asset: OfflineAssetStatus | undefined, live: AssetLive | und
   if (live?.queued) return 'queued';
   if (live?.finished) return 'ready';
   if (!asset) return 'unknown';
-  if (!asset.local_present) return 'missing';
+  if (!isPresent(asset)) return 'missing';
   if (!isIndexed(asset)) return 'unindexed';
   if (statusFresh && asset.update_available) return 'update';
   return 'ready';
@@ -526,7 +527,7 @@ function factsFor(input: FactsInput): DatabaseFact[] {
       label: 'Installed size',
       value: sizes.length > 0 ? `${formatTransferSize(localBytes)} (update about ${sizes.join(' + ')})` : formatTransferSize(localBytes),
     });
-  } else {
+  } else if (present.length === 0 || missing.length > 0) {
     facts.push({ label: 'Download size', value: downloadSizeFor(missing) ?? 'Not known yet' });
   }
   const when = formatShortDate(first?.indexed_at ?? first?.synced_at ?? first?.downloaded_at, options.locale, options.timeZone);
@@ -576,13 +577,13 @@ export function deriveDatabaseRow(input: DeriveInput): DatabaseRowView {
   const present = list.filter(isPresent);
   const assetsToFetch = def.assets.filter((id) => {
     const asset = assets[id];
-    return Boolean(asset) && (!asset!.local_present || needsIndex(asset!));
+    return Boolean(asset) && (!isPresent(asset) || needsIndex(asset!));
   });
   const assetsToUpdate = def.assets.filter((id) => {
     const asset = assets[id];
     return input.statusFresh && Boolean(asset?.local_present && asset.update_available);
   });
-  const missingAssets = def.assets.filter((id) => assets[id] && !assets[id]!.local_present).map((id) => assets[id]);
+  const missingAssets = def.assets.filter((id) => assets[id] && !isPresent(assets[id])).map((id) => assets[id]);
   // Counts come from each asset's own indexed flag; a shared table's row count would double count dbSNP.
   const rows = present.reduce((sum, asset) => sum + (isIndexed(asset) ? Math.max(0, asset.row_count) : 0), 0);
   const cancelled = def.assets.some((id) => live[id]?.cancelled === true);

@@ -52,7 +52,7 @@ describe('sidebar reference databases wiring', () => {
   });
 
   it('follows every run with a plan so any button, and automatic upkeep, shows what is happening', () => {
-    expect(sidebar).toContain("beginPlan('download', referenceInventory.catalog.missingIds);");
+    expect(sidebar).toContain("beginPlan('download', referenceInventory.catalog.incompleteIds);");
     expect(sidebar).toContain("beginPlan('update', items.map((item) => item.asset_id));");
     expect(sidebar).toContain("beginPlan(download.length > 0 ? 'download' : 'update', [...download, ...update]);");
     expect(sidebar).toContain('const ownsPlan = activityPlan === null;');

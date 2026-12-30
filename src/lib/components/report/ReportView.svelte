@@ -7,7 +7,7 @@
   import ReportLoadingState from './ReportLoadingState.svelte';
   import ReportExportActions from './ReportExportActions.svelte';
   import ReportContextLine from './ReportContextLine.svelte';
-  import ClinicianPrintSheet from './ClinicianPrintSheet.svelte';
+  import { printClinicianSheet, releaseClinicianPrintSheet } from './clinicianPrint';
   import ReferenceIndex from './ReferenceIndex.svelte';
   import SectionCard from './SectionCard.svelte';
   import DashboardSummaryPanel from './DashboardSummaryPanel.svelte';
@@ -17,7 +17,7 @@
   import VectorPromotedSection from './VectorPromotedSection.svelte';
   import type { VariantNavTarget } from '../../constants/traitCategories';
   import { getSeverityInfo } from '../../utils/evidence';
-  import { tick, untrack } from 'svelte';
+  import { onDestroy, tick, untrack } from 'svelte';
   import { keepInPlace } from '../../utils/keepInPlace';
   import { keepOneOpen, withSectionCollapsed } from '../../utils/sectionAccordion';
   import { browser } from '$app/env';
@@ -33,7 +33,7 @@
     personalContextLines,
     type ReportExportAudience,
   } from '../../utils/reportAudienceExport';
-  import { buildClinicianSummary, type ClinicianSummary } from '../../utils/clinicianSummary';
+  import { buildClinicianSummary } from '../../utils/clinicianSummary';
   import { buildAiReviewJson, buildReportBundleFiles, reportBundleFilename } from '../../utils/reportBundleExport';
   import { buildCanonicalFindingGroups } from '../../utils/findingIdentity';
   import {
@@ -134,7 +134,6 @@
   // Which of the four views is on screen. Not saved: a report always opens on its short first screen.
   let reportView = $state<ReportViewId>(DEFAULT_REPORT_VIEW);
   let isPreparingPrint = $state(false);
-  let clinicianPrintSummary = $state<ClinicianSummary | null>(null);
   let printRestore: (() => void) | null = null;
   let clinicalProvenanceExpanded = $state(false);
   let showClinicalExtraColumns = $state(false);
@@ -342,6 +341,7 @@
   async function printReport() {
     if (!browser || !generatedReport || isPreparingPrint) return;
 
+    releaseClinicianPrintSheet();
     const previousCollapsedSections = { ...collapsedSections };
     const previousChapterOpen = { ...chapterOpen };
     const previousClinicalProvenanceExpanded = clinicalProvenanceExpanded;
@@ -379,22 +379,13 @@
     }
   }
 
-  /** Prints only the one-to-two page clinician summary; the sheet is mounted just for the print. */
+  /** Prints only the one-to-two page clinician summary. */
   async function printClinicianSummary() {
     if (!browser || !generatedReport || isPreparingPrint) return;
 
     isPreparingPrint = true;
-    const root = document.documentElement;
-    const restore = () => {
-      window.removeEventListener('afterprint', restore);
-      delete root.dataset.printTarget;
-      clinicianPrintSummary = null;
-      isPreparingPrint = false;
-    };
-
-    window.addEventListener('afterprint', restore, { once: true });
     try {
-      clinicianPrintSummary = buildClinicianSummary({
+      await printClinicianSheet(buildClinicianSummary({
         report: generatedReport,
         sample: selectedSample,
         contextLines: personalContextLines({
@@ -402,15 +393,15 @@
           personalSafetyContext: profileContext?.safety,
           reproductiveContext: profileContext?.selectedReproductiveContext,
         }),
-      });
-      root.dataset.printTarget = 'clinician';
-      await tick();
-      await new Promise<void>((resolve) => window.setTimeout(resolve, 150));
-      window.print();
-    } catch {
-      restore();
+      }));
+    } catch (e: unknown) {
+      await dialogStore.alert('Clinician PDF failed: ' + String(e));
+    } finally {
+      isPreparingPrint = false;
     }
   }
+
+  onDestroy(releaseClinicianPrintSheet);
 
   function getSeverityRank(severity: string): number {
     switch (severity) {
@@ -621,7 +612,7 @@
       reproductiveContext: profileContext?.selectedReproductiveContext,
       personalSafetyContext: profileContext?.safety,
       profileContext: profileContext || EMPTY_PROFILE_CONTEXT,
-      // The same ranked summary the reader sees. Personal and AI exports lead with it; the clinician handoff ignores it.
+      // The same ranked summary the reader sees. Personal and AI exports lead with it.
       // Cached per report (utils/reportSummaryCache.ts): the dashboard already built it, so this costs nothing.
       summary: summaryForReport(generatedReport, undefined, ancestryGroupFor(profileContext?.ancestry)) ?? undefined,
     };
@@ -657,7 +648,7 @@
         reportBundleFilename(selectedSample.name, audience),
       );
       audienceExportHint = saved
-        ? `${audience === 'personal' ? 'Personal Simple' : audience === 'clinician' ? 'Clinician Handoff' : 'AI Review'} bundle saved locally.`
+        ? `${audience === 'personal' ? 'Personal Simple' : 'AI Review'} bundle saved locally.`
         : 'Export canceled; no file was written.';
     } catch (e: unknown) {
       audienceExportHint = `Export failed: ${String(e)}`;
@@ -691,10 +682,6 @@
     {totalMarkersChecked}
     presentationMode={presentationMode}
   />
-
-  {#if clinicianPrintSummary}
-    <ClinicianPrintSheet summary={clinicianPrintSummary} />
-  {/if}
 
   {#if generatedReport}
     <DashboardSummaryPanel

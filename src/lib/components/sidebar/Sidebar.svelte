@@ -78,8 +78,12 @@ import { onMount, onDestroy, untrack } from 'svelte';
   import { appUpdateState } from '../../utils/appUpdateState';
   import { formatTransferEta, formatTransferSize } from '../../utils/offlineDownloadProgress';
   import { referenceInventory } from '../../stores/referenceInventory.svelte';
+  import { coalesced, mergeReferenceDetails } from '../../utils/referenceRefresh';
   import {
     assetIndexedFlag,
+    isAssetInstalled,
+    isAssetReady,
+    referenceAssetKey,
     effectiveStage,
     retryRemainingSeconds,
     shownEtaSeconds,
@@ -141,6 +145,8 @@ import { onMount, onDestroy, untrack } from 'svelte';
       showDatabases: () => void;
       /** The one-button steps on the Databases page and in the setup guide. */
       runGuideAction: (id: GuideActionId) => void;
+      /** Index the files that are downloaded but not yet indexed. */
+      indexDownloaded: () => void;
       /** One database's own button (download, update, try again, delete, stop). */
       runDatabaseAction: (rowId: string, actionId: RowAction['id']) => void;
       setUpdateMode: (mode: ReferenceUpdateMode) => void;
@@ -439,12 +445,18 @@ import { onMount, onDestroy, untrack } from 'svelte';
     report ? Object.keys(report.variants || {}) : []
   );
 
-  async function refreshReferenceDetails() {
-    // Detail enrichment only — never gate Download buttons on this.
+  let referenceDetailsSample: number | null = null;
+
+  // Detail enrichment only — never gate Download buttons on this. One read at a time.
+  const refreshReferenceDetails = coalesced(async () => {
+    const sampleId = selectedSample?.id ?? null;
     try {
-      referenceDetails = await getOfflineReferenceStatus(
+      const next = await getOfflineReferenceStatus(
         reportRsids.length > 0 ? reportRsids : null
       );
+      // A field the app could not read keeps its last value, except across profiles (their hits differ).
+      referenceDetails = mergeReferenceDetails(sampleId === referenceDetailsSample ? referenceDetails : null, next);
+      referenceDetailsSample = sampleId;
     } catch (err) {
       console.error('Failed to get reference status details:', err);
     }
@@ -454,7 +466,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
       console.warn('Failed to get gnomAD readiness:', err);
       gnomadReadiness = null;
     }
-  }
+  });
 
   async function handleDownloadGnomadIndexes() {
     if (gnomadBusy) return;
@@ -488,13 +500,13 @@ import { onMount, onDestroy, untrack } from 'svelte';
     }
   }
 
-  // Refresh details when report rsIDs or offline inventory changes.
+  // Refresh details when the report's rsIDs or a file's presence or import changes (never on a progress tick).
   // Keep this off the download enable/disable path.
+  const referenceDetailsKey = $derived(referenceAssetKey(offlineStatus));
   $effect(() => {
     const _ = reportRsids;
-    const __ = offlineStatus;
-    if (offlineStatus) {
-      void refreshReferenceDetails();
+    if (referenceDetailsKey !== '') {
+      untrack(() => void refreshReferenceDetails());
     }
   });
 
@@ -571,21 +583,10 @@ import { onMount, onDestroy, untrack } from 'svelte';
    * anything still shown as mid-run show the truth. The slow remote check is NOT repeated here.
    */
   async function refreshStatusInBackground(): Promise<StatusRefreshResult> {
+    // A failed read keeps what was known (the store reads again); it never turns into "missing".
     const ok = await referenceInventory.refreshLocal();
-    if (!ok) {
-      // Older backend without the local inventory: fall back to the full check, which also seeds the store.
-      const before = referenceInventory.state.eventVersion;
-      try {
-        const status = await checkOfflineDataUpdates();
-        referenceInventory.seedFrom(status, before);
-        referenceInventory.mergeRemote(status, hasTrustworthyUpdateFlags(status));
-      } catch (err) {
-        console.error('Background offline status refresh failed:', err);
-        return 'error';
-      }
-    }
     if (noLocalRunActive()) referenceInventory.settleRun();
-    return 'ready';
+    return ok ? 'ready' : 'error';
   }
 
   function clearAssetProgress(assetId: string) {
@@ -611,7 +612,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
     let failureRetry: UpdateRetryTarget | null = null;
     syncingAll = true;
     databaseNotice = '';
-    beginPlan('download', referenceInventory.catalog.missingIds);
+    beginPlan('download', referenceInventory.catalog.incompleteIds);
     resourceSyncOverlayActive = showOverlay;
     resourceSyncTelemetry = emptyResourceSync();
     if (showOverlay) {
@@ -702,6 +703,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
       syncAllMissingInline: () => handleSyncAllMissing(),
       showDatabases,
       runGuideAction,
+      indexDownloaded,
       runDatabaseAction: handleRowAction,
       setUpdateMode,
       openSettings: (section?: SettingsSection) => {
@@ -1016,6 +1018,9 @@ import { onMount, onDestroy, untrack } from 'svelte';
       }
       return `${sizeStr} on disk`;
     }
+    if (isAssetReady({ ...asset, indexed: assetIndexedFlag(asset) })) {
+      return `${asset.row_count.toLocaleString()} rows indexed (download file removed)`;
+    }
     const remoteHint = asset.remote_content_length
       ? formatRemoteSize(asset.remote_content_length)
       : asset.display_size;
@@ -1164,7 +1169,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
     const ids: string[] = [];
     for (const id of PRIMARY_CATALOG_IDS) {
       const asset = findAssetById(id);
-      if (asset && (!asset.local_present || asset.row_count === 0)) ids.push(id);
+      if (asset && (!isAssetInstalled({ ...asset, indexed: assetIndexedFlag(asset) }) || asset.row_count === 0)) ids.push(id);
     }
     return ids;
   });
@@ -1307,7 +1312,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
     const raw = syncErrors[assetId];
     const cancelled = stage === 'cancelled' || (stage === 'failed' && stored?.errorKind === 'cancelled');
     const failed = stage === 'failed' && !cancelled;
-    const stillMissing = asset ? !asset.local_present || !assetIndexedFlag(asset) : false;
+    const stillMissing = asset ? !isAssetReady({ ...asset, indexed: assetIndexedFlag(asset) }) : false;
     const showError = !syncing && stage !== 'ready' && stage !== 'queued' && stage !== 'downloaded';
     let error: ErrorText | null = null;
     if (showError && !cancelled) {
@@ -1416,8 +1421,14 @@ import { onMount, onDestroy, untrack } from 'svelte';
 
   function runGuideAction(id: GuideActionId): void {
     if (id === 'download') handleSyncAllMissing();
+    else if (id === 'index') indexDownloaded();
     else if (id === 'update') void handleUpdateAllOutdated(catalog.updateIds);
     else void loadSettingsAndStatus();
+  }
+
+  /** Index files that are already downloaded. Each one is synced on its own, which downloads nothing. */
+  function indexDownloaded(): void {
+    void runDatabaseAssets('download', [...referenceInventory.catalog.needsIndexIds], false);
   }
 
   async function runDatabaseAssets(kind: PlanKind, assetIds: string[], force: boolean): Promise<void> {
@@ -1504,13 +1515,13 @@ import { onMount, onDestroy, untrack } from 'svelte';
     importPanelChoice = !importPanelOpen;
   }
 
-  let needsAttention = $derived(updatesAvailable > 0 || catalog.counts.missing > 0);
+  let needsAttention = $derived(updatesAvailable > 0 || catalog.counts.missing > 0 || catalog.counts.needsIndex > 0);
 
   let collapsedStatusLabel = $derived.by(() => {
     if (isCheckingStatus || updatePhase === 'checking') return 'Checking…';
     if (updatePhase === 'attention' && updateRetry?.kind === 'status') return 'Remote check incomplete';
     if (updatePhase === 'error') return 'Update issue';
-    if (offlineStatusFresh && updatesAvailable === 0 && !catalog.unknown && catalog.counts.missing === 0) return 'Current';
+    if (offlineStatusFresh && updatesAvailable === 0 && !catalog.unknown && catalog.counts.missing === 0 && catalog.counts.needsIndex === 0) return 'Current';
     return '';
   });
 
@@ -1597,7 +1608,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
           aria-live="polite"
         >{collapsedStatusLabel}</span>
       {/if}
-      {#if !catalog.unknown && catalog.counts.missing > 0}
+      {#if !catalog.unknown && (catalog.counts.missing > 0 || catalog.counts.needsIndex > 0)}
         <span
           class="missing-pill"
           aria-label="{catalog.headline}. Not ready: {notReadyNames.join(', ')}"
@@ -1693,12 +1704,12 @@ import { onMount, onDestroy, untrack } from 'svelte';
       <button
         type="button"
         class="btn btn-sm"
-        class:btn-primary={catalog.counts.missing > 0}
-        class:btn-secondary={catalog.counts.missing === 0}
-        onclick={handleSyncAllMissing}
-        disabled={bulkBusy || Object.values(syncingAsset).some(Boolean) || !offlineStatus || sweepRunning || !runtimeAvailable || (catalog.counts.missing === 0 && !forceRedownload)}
+        class:btn-primary={catalog.counts.missing > 0 || catalog.counts.needsIndex > 0}
+        class:btn-secondary={catalog.counts.missing === 0 && catalog.counts.needsIndex === 0}
+        onclick={() => (catalog.counts.missing === 0 && catalog.counts.needsIndex > 0 ? indexDownloaded() : handleSyncAllMissing())}
+        disabled={bulkBusy || Object.values(syncingAsset).some(Boolean) || !offlineStatus || sweepRunning || !runtimeAvailable || (catalog.counts.missing === 0 && catalog.counts.needsIndex === 0 && !forceRedownload)}
       >
-        {syncingAll ? 'Syncing…' : catalog.counts.missing > 0 ? `Download ${catalog.counts.missing} missing` : 'Nothing missing'}
+        {syncingAll ? 'Syncing…' : catalog.unknown ? 'Checking…' : catalog.counts.missing > 0 ? `Download ${catalog.counts.missing} missing` : catalog.counts.needsIndex > 0 ? `Index ${catalog.counts.needsIndex} downloaded` : 'Nothing missing'}
       </button>
       {#if pendingUpdates.length > 0}
         <button
@@ -1964,8 +1975,10 @@ import { onMount, onDestroy, untrack } from 'svelte';
           <div class="status-group-title">ClinVar</div>
           <div class="status-group-grid">
             <span>Status:</span>
-            <strong class:status-ready={referenceDetails.clinvar_indexed_rows > 0} class:status-pending={referenceDetails.clinvar_indexed_rows === 0 && referenceDetails.clinvar_raw_found} class:status-missing={referenceDetails.clinvar_indexed_rows === 0 && !referenceDetails.clinvar_raw_found}>
-              {#if referenceDetails.clinvar_indexed_rows > 0}
+            <strong class:status-ready={(referenceDetails.clinvar_indexed_rows ?? 0) > 0} class:status-pending={referenceDetails.clinvar_indexed_rows === 0 && referenceDetails.clinvar_raw_found === true} class:status-missing={referenceDetails.clinvar_indexed_rows === 0 && referenceDetails.clinvar_raw_found === false}>
+              {#if referenceDetails.clinvar_indexed_rows === null || (referenceDetails.clinvar_indexed_rows === 0 && referenceDetails.clinvar_raw_found === null)}
+                Checking…
+              {:else if referenceDetails.clinvar_indexed_rows > 0}
                 Ready · {referenceDetails.clinvar_indexed_rows.toLocaleString()} rows
               {:else if referenceDetails.clinvar_raw_found}
                 Downloaded · not indexed
@@ -1975,8 +1988,8 @@ import { onMount, onDestroy, untrack } from 'svelte';
             </strong>
             {#if report}
               <span>Hits in current report:</span>
-              <strong class:status-hit-active={referenceDetails.clinvar_rsid_hits > 0} class:status-hit-empty={referenceDetails.clinvar_rsid_hits === 0}>
-                {referenceDetails.clinvar_rsid_hits.toLocaleString()}
+              <strong class:status-hit-active={(referenceDetails.clinvar_rsid_hits ?? 0) > 0} class:status-hit-empty={referenceDetails.clinvar_rsid_hits === 0}>
+                {referenceDetails.clinvar_rsid_hits?.toLocaleString() ?? '—'}
               </strong>
             {/if}
             {#if referenceDetails.clinvar_last_indexed}
@@ -1993,8 +2006,10 @@ import { onMount, onDestroy, untrack } from 'svelte';
           <div class="status-group-title">dbSNP (rsID merge map)</div>
           <div class="status-group-grid">
             <span>Status:</span>
-            <strong class:status-ready={referenceDetails.dbsnp_merge_mappings_indexed > 0} class:status-pending={referenceDetails.dbsnp_merge_mappings_indexed === 0 && referenceDetails.dbsnp_merged_raw_found} class:status-missing={referenceDetails.dbsnp_merge_mappings_indexed === 0 && !referenceDetails.dbsnp_merged_raw_found}>
-              {#if referenceDetails.dbsnp_merge_mappings_indexed > 0}
+            <strong class:status-ready={(referenceDetails.dbsnp_merge_mappings_indexed ?? 0) > 0} class:status-pending={referenceDetails.dbsnp_merge_mappings_indexed === 0 && referenceDetails.dbsnp_merged_raw_found === true} class:status-missing={referenceDetails.dbsnp_merge_mappings_indexed === 0 && referenceDetails.dbsnp_merged_raw_found === false}>
+              {#if referenceDetails.dbsnp_merge_mappings_indexed === null || (referenceDetails.dbsnp_merge_mappings_indexed === 0 && referenceDetails.dbsnp_merged_raw_found === null)}
+                Checking…
+              {:else if referenceDetails.dbsnp_merge_mappings_indexed > 0}
                 Ready · {referenceDetails.dbsnp_merge_mappings_indexed.toLocaleString()} mappings
               {:else if referenceDetails.dbsnp_merged_raw_found}
                 Downloaded · not indexed
@@ -2004,8 +2019,8 @@ import { onMount, onDestroy, untrack } from 'svelte';
             </strong>
             {#if report}
               <span>rsIDs remapped in report:</span>
-              <strong class:status-hit-active={referenceDetails.dbsnp_rsids_normalized > 0} class:status-hit-empty={referenceDetails.dbsnp_rsids_normalized === 0}>
-                {referenceDetails.dbsnp_rsids_normalized.toLocaleString()}
+              <strong class:status-hit-active={(referenceDetails.dbsnp_rsids_normalized ?? 0) > 0} class:status-hit-empty={referenceDetails.dbsnp_rsids_normalized === 0}>
+                {referenceDetails.dbsnp_rsids_normalized?.toLocaleString() ?? '—'}
               </strong>
             {/if}
           </div>
@@ -2150,6 +2165,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
       notice={databaseNotice}
       attention={databaseNeedsAttention}
       checkIssue={updateCheckNeedsAttention}
+      onIndexDownloaded={indexDownloaded}
       onDownloadMissing={handleSyncAllMissing}
       onUpdateAll={() => void handleUpdateAllOutdated(catalog.updateIds)}
       onOpen={showDatabases}
@@ -2160,6 +2176,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
         databasesChecking={isCheckingStatus}
         databaseError={offlineCheckError}
         missingCount={catalog.counts.missing}
+        needsIndexCount={catalog.counts.needsIndex}
         catalogHeadline={catalog.headline}
         assemblyKnown={true}
         assemblyPresent={isChainDownloaded}

@@ -151,26 +151,19 @@ describe('audience-specific report exports', () => {
     expect(output).toContain(reportExportPrivacyWarning);
   });
 
-  it('includes structured technical data and deduplicates shared references for clinician handoff', () => {
+  it('includes structured technical data and deduplicates shared references for the AI export', () => {
     const output = buildReportAudienceMarkdown({
-      audience: 'clinician',
+      audience: 'ai',
       report: report([marker({ severity_class: 'high_risk' }), marker({ severity_class: 'high_risk', link_id: 'test:marker-2', rsid: 'rs456' })]),
       sample,
       includeRawGenotypes: false,
     });
 
-    expect(output).toContain('# Clinician Handoff');
+    expect(output).toContain('# AI Review');
     expect(output).toContain('TEST1 — rs123');
     expect(output).toContain('Raw genotype call: SYNTHETIC_CALL');
     expect(output).toContain('Technical interpretation: Clinical interpretation text');
     expect(output).toContain('Interpretation class: Research context');
-    // Fields equal to the document defaults are stated once, then omitted per finding.
-    expect(output).toContain('### Defaults for the findings below');
-    expect(output).toContain('Inheritance model: Not established');
-    expect(output).toContain('Not determined from this DNA result');
-    expect(output).toContain('orientation check not required');
-    expect(output).not.toMatch(/^- Clinical state:/m);
-    expect(output).not.toMatch(/^- Orientation:/m);
     const referenceId = reportReferenceId(marker().sources[0]);
     expect(output.match(new RegExp(`- \\*\\*${referenceId}\\*\\* —`, 'g'))).toHaveLength(1);
     expect(output.match(/- \*\*REF-[A-F0-9]{8}\*\* —/g)).toHaveLength(1);
@@ -178,7 +171,7 @@ describe('audience-specific report exports', () => {
 
   it('adds source-scoped full-genome disease associations to a handoff without allele strings', () => {
     const output = buildReportAudienceMarkdown({
-      audience: 'clinician',
+      audience: 'ai',
       report: {
         ...report([]),
         genomewide_clinvar: {
@@ -276,7 +269,7 @@ describe('audience-specific report exports', () => {
 
     it('keeps every record in the technical exports with a plain credibility note', () => {
       const output = buildReportAudienceMarkdown({
-        audience: 'clinician',
+        audience: 'ai',
         report: withAssociations([
           { condition: 'Implausible condition', plausibility: 'implausible_homozygous_rare' },
           { condition: 'Credible condition', plausibility: 'plausible' },
@@ -292,7 +285,7 @@ describe('audience-specific report exports', () => {
 
   it('enumerates incomplete PGx components in technical handoffs', () => {
     const output = buildReportAudienceMarkdown({
-      audience: 'clinician',
+      audience: 'ai',
       report: report([marker({
         rsid: 'rs4244285',
         gene: 'CYP2C19',
@@ -320,23 +313,11 @@ describe('audience-specific report exports', () => {
       report: report([nonEvaluated]),
       sample,
     });
-    const clinician = buildReportAudienceMarkdown({
-      audience: 'clinician',
-      report: report([nonEvaluated]),
-      sample,
-    });
-
     // Unscored rows are counted once, never printed as findings with filler text.
     expect(personal).toContain('1 check could not be scored from this file type. That is not a negative result.');
     expect(personal).not.toContain('Normal / Benign');
     expect(personal).not.toContain('SYNTHETIC_CALL');
     expect(personal).not.toContain('### 1.');
-    expect(clinician).toContain('### Not evaluated');
-    expect(clinician).toContain('1 marker was not scored. It is not a negative or benign result.');
-    expect(clinician).toContain('No matchable allele rule for this marker: 1');
-    expect(clinician).not.toContain('Assertion key:');
-    expect(clinician).not.toContain('### 1.');
-
     const ai = buildReportAudienceMarkdown({
       audience: 'ai',
       report: report([nonEvaluated]),
@@ -348,15 +329,15 @@ describe('audience-specific report exports', () => {
     expect(ai).not.toContain('### 1.');
   });
 
-  it('keeps assertion keys on notable findings in the AI export only', () => {
+  it('keeps assertion keys on notable findings in the AI export', () => {
     const notable = [marker({ severity_class: 'high_risk' })];
     const ai = buildReportAudienceMarkdown({ audience: 'ai', report: report(notable), sample });
-    const clinician = buildReportAudienceMarkdown({ audience: 'clinician', report: report(notable), sample });
+    const personal = buildReportAudienceMarkdown({ audience: 'personal', report: report(notable), sample });
     expect(ai).toContain('Assertion key: {');
-    expect(clinician).not.toContain('Assertion key:');
+    expect(personal).not.toContain('Assertion key:');
   });
 
-  it('prints a published effect size with its exact outcome in clinician and AI cards, and nothing when none is recorded', () => {
+  it('prints a published effect size with its exact outcome in AI cards, and nothing when none is recorded', () => {
     const withEvidence = marker({
       severity_class: 'high_risk',
       effect_evidence: [{
@@ -370,9 +351,9 @@ describe('audience-specific report exports', () => {
         verification_status: 'primary_source_checked',
       }],
     });
-    const clinician = buildReportAudienceMarkdown({ audience: 'clinician', report: report([withEvidence]), sample });
-    expect(clinician).toContain('Published effect size: odds ratio 4.57 (95% CI 2.35-8.89), two copies vs none: Rheumatoid-factor-positive rheumatoid arthritis (PMID 15674368)');
-    const without = buildReportAudienceMarkdown({ audience: 'clinician', report: report([marker({ severity_class: 'high_risk' })]), sample });
+    const ai = buildReportAudienceMarkdown({ audience: 'ai', report: report([withEvidence]), sample });
+    expect(ai).toContain('Published effect size: odds ratio 4.57 (95% CI 2.35-8.89), two copies vs none: Rheumatoid-factor-positive rheumatoid arthritis (PMID 15674368)');
+    const without = buildReportAudienceMarkdown({ audience: 'ai', report: report([marker({ severity_class: 'high_risk' })]), sample });
     expect(without).not.toContain('Published effect size');
     const personal = buildReportAudienceMarkdown({ audience: 'personal', report: report([withEvidence]), sample });
     expect(personal).not.toContain('PMID');
@@ -382,14 +363,14 @@ describe('audience-specific report exports', () => {
     const base = report([marker({ severity_class: 'high_risk' })]);
     const matching = { ...base, pack_bundle: { schema_version: 1, bundle_id: 'f0e6fdce849a7846', app_bundle_id: 'f0e6fdce849a7846', status: 'matches_app' as const, pack_count: 24 } };
     const differing = { ...base, pack_bundle: { schema_version: 1, bundle_id: '1111111111111111', app_bundle_id: 'f0e6fdce849a7846', status: 'differs_from_app' as const, pack_count: 24, differing_packs: ['core.json', 'pgx.json'] } };
-    expect(buildReportAudienceMarkdown({ audience: 'clinician', report: matching, sample })).toContain("- Marker packs: f0e6fdce849a7846 (this app's built-in set)");
+    expect(buildReportAudienceMarkdown({ audience: 'ai', report: matching, sample })).toContain("- Marker packs: f0e6fdce849a7846 (this app's built-in set)");
     const stale = buildReportAudienceMarkdown({ audience: 'ai', report: differing, sample });
     expect(stale).toContain('differs from this app');
     expect(stale).toContain('core.json, pgx.json');
     // The personal report stays quiet unless the packs differ, and then says so in plain words.
     expect(buildReportAudienceMarkdown({ audience: 'personal', report: matching, sample })).not.toContain('Marker packs');
     expect(buildReportAudienceMarkdown({ audience: 'personal', report: differing, sample })).toContain('may not match a fresh install');
-    expect(buildReportAudienceMarkdown({ audience: 'clinician', report: base, sample })).not.toContain('Marker packs');
+    expect(buildReportAudienceMarkdown({ audience: 'ai', report: base, sample })).not.toContain('Marker packs');
     // A user pack that holds markers is named but does not make the built-in set look edited.
     const withUserPack = { ...base, pack_bundle: { ...matching.pack_bundle, bundle_id: '2222222222222222', user_packs: ['research_found'] } };
     const userLine = buildReportAudienceMarkdown({ audience: 'ai', report: withUserPack, sample });
@@ -504,8 +485,8 @@ describe('audience-specific report exports', () => {
       }],
     });
 
-    it('keeps source scope and allele-match status in the clinician export', () => {
-      const output = buildReportAudienceMarkdown({ audience: 'clinician', report: report([catalogMarker()]), sample });
+    it('keeps source scope and allele-match status in the AI export', () => {
+      const output = buildReportAudienceMarkdown({ audience: 'ai', report: report([catalogMarker()]), sample });
 
       expect(output).toContain('## Catalog-linked conditions, traits & medication responses');
       expect(output).toContain('Synthetic catalog condition');
@@ -530,7 +511,7 @@ describe('audience-specific report exports', () => {
           alternate_allele: 'G',
         }],
       });
-      for (const audience of ['personal', 'clinician', 'ai'] as const) {
+      for (const audience of ['personal', 'ai'] as const) {
         const output = buildReportAudienceMarkdown({ audience, report: report([counted]), sample });
         expect(output).toContain('Multiple conditions listed by ClinVar');
         expect(output).not.toMatch(/\*\*6 conditions\*\*|### 6 conditions/);
@@ -551,7 +532,7 @@ describe('audience-specific report exports', () => {
 
   it('does not expose one-marker condition coverage as a disease-style handoff', () => {
     const output = buildReportAudienceMarkdown({
-      audience: 'clinician',
+      audience: 'ai',
       report: report([marker({ rsid: 'rs1800012', gene: 'COL1A1' })]),
       sample,
     });
@@ -565,7 +546,7 @@ describe('audience-specific report exports', () => {
 
   it('includes a concise grouped clinician request list for DNA-linked labs', () => {
     const output = buildReportAudienceMarkdown({
-      audience: 'clinician',
+      audience: 'ai',
       report: report([marker({
         rsid: 'rs602662',
         gene: 'FUT2',
@@ -577,10 +558,11 @@ describe('audience-specific report exports', () => {
     expect(output).toContain('### Clinician request list');
     expect(output).toContain('Nutrients & methylation');
     expect(output).toContain('Serum or plasma vitamin B12 — DNA-linked FUT2/TCN2/CUBN pathway');
-    expect(output).not.toContain('A1c');
+    const requestList = output.slice(output.indexOf('### Clinician request list')).split('```')[1];
+    expect(requestList).not.toContain('A1c');
   });
 
-  describe('clinician layout', () => {
+  describe('AI findings layout', () => {
     const priority = () => marker({
       link_id: 'test:priority',
       rsid: 'rs1801133',
@@ -598,51 +580,9 @@ describe('audience-specific report exports', () => {
       effect_direction: 'protective',
     });
 
-    function clinicianOutput(markers: EvaluatedMarker[]): string {
-      return buildReportAudienceMarkdown({ audience: 'clinician', report: report(markers), sample });
-    }
-
-    it('leads with a summary and puts the findings before the long reference sections', () => {
-      const output = clinicianOutput([priority(), quiet()]);
-      const order = [
-        '# Clinician Handoff',
-        '## Summary for the clinician',
-        '### Review first',
-        '## Detailed findings',
-        '## Full follow-up request list',
-        '## Import provenance',
-        '## Source index',
-      ].map((heading) => output.indexOf(heading));
-
-      expect(order.every((index) => index >= 0)).toBe(true);
-      expect([...order].sort((a, b) => a - b)).toEqual(order);
-      expect(output.indexOf('## Detailed findings')).toBeLessThan(output.indexOf('## Source index'));
-    });
-
-    it('lists the flagged finding with its suggested confirmation in the review-first table', () => {
-      const output = clinicianOutput([priority()]);
-      const summary = output.slice(
-        output.indexOf('### Review first'),
-        output.indexOf('### Medication-relevant pharmacogenomics'),
-      );
-
-      expect(summary).toContain('| MTHFR | rs1801133 |');
-      expect(summary).toContain('Serum homocysteine');
-      expect(summary).toContain('This is not a diagnosis.');
-    });
-
-    it('says plainly when nothing was flagged instead of inventing a priority', () => {
-      const output = clinicianOutput([quiet()]);
-      expect(output).toContain('No evaluated finding in this report was flagged for priority confirmation.');
-    });
-
-    it('omits empty context placeholders and shows only what the patient reported', () => {
-      const empty = clinicianOutput([priority()]);
-      expect(empty).not.toContain('None recorded\n- Symptoms');
-      expect(empty).not.toContain('### Reported by the patient');
-
+    it('shows only the context the person reported', () => {
       const reported = buildReportAudienceMarkdown({
-        audience: 'clinician',
+        audience: 'ai',
         report: report([priority()]),
         sample,
         personalSafetyContext: {
@@ -653,28 +593,14 @@ describe('audience-specific report exports', () => {
           labObservations: [],
         } as unknown as PersonalSafetyContext,
       });
-      expect(reported).toContain('### Reported by the patient');
       expect(reported).toContain('Synthetic medicine');
       expect(reported).toContain('Synthetic symptom');
       expect(reported).not.toMatch(/Supplements \/ OTC products \(self-reported\): None recorded/);
     });
 
-    it('keeps food, supplement, and activity advice out of the clinician document', () => {
-      const output = clinicianOutput([
-        priority(),
-        marker({ link_id: 'test:b12', rsid: 'rs602662', gene: 'FUT2', interpretation: 'FUT2 B12-status context marker; not diagnostic.' }),
-      ]);
-
-      expect(output).not.toContain('### Food ideas');
-      expect(output).not.toContain('### Supplements to consider');
-      expect(output).not.toContain('### Activity prompts');
-      expect(output).not.toContain('Based on your');
-      expect(output).toContain('### Clinician request list');
-    });
-
     it('prints a variant asserted by several packs once, with the other assessments listed beneath', () => {
       const output = buildReportAudienceMarkdown({
-        audience: 'clinician',
+        audience: 'ai',
         report: {
           ...report([]),
           sections: [
@@ -695,32 +621,13 @@ describe('audience-specific report exports', () => {
       expect(output).toContain('Pain pack — Example pathway marker: Different pain-pathway interpretation.');
     });
 
-    it('leaves category-level lay wording out of clinician findings', () => {
-      const output = clinicianOutput([priority()]);
-      expect(output).not.toContain('Plain-language meaning:');
-      expect(output).not.toContain('Why it may matter:');
-      expect(output).toContain('Technical interpretation:');
-    });
-
     it('keeps raw calls for quiet markers in a compact audit table', () => {
-      const output = clinicianOutput([priority(), quiet()]);
+      const output = buildReportAudienceMarkdown({ audience: 'ai', report: report([priority(), quiet()]), sample });
       const table = output.slice(output.indexOf('### Evaluated with no notable signal'));
 
       expect(table).toContain('| QUIET1 | rs-quiet | SYNTHETIC_CALL |');
       expect(table).toContain('1 marker was evaluated and showed nothing notable.');
       expect(output).not.toContain('### 2. QUIET1');
-    });
-
-    it('does not summarize PGx coverage as a phenotype or dose', () => {
-      const output = clinicianOutput([marker({ rsid: 'rs4244285', gene: 'CYP2C19', link_id: 'test:pgx' })]);
-      const pgx = output.slice(
-        output.indexOf('### Medication-relevant pharmacogenomics'),
-        output.indexOf('### Suggested follow-up for discussion'),
-      );
-
-      expect(pgx).toContain('| Pathway | Coverage |');
-      expect(pgx).toContain('Incomplete');
-      expect(pgx).toContain('cannot assign a star allele, metabolizer phenotype, or dose');
     });
   });
 
@@ -808,21 +715,19 @@ describe('audience-specific report exports', () => {
     });
   });
 
-  describe('signal tiers in the clinician and AI findings', () => {
+  describe('signal tiers in the AI findings', () => {
     it('keeps a confirmation-required finding as a card and a context-dependent one as a table row', () => {
       const markers = [
         marker({ rsid: 'rs1', gene: 'AAA1', link_id: 'a', severity_class: 'confirmation_required', clinical_confirmation_required: true }),
         marker({ rsid: 'rs2', gene: 'BBB2', link_id: 'b', severity_class: 'context_dependent', interpretation: 'Common variant. Second sentence stays out of the row.' }),
       ];
-      for (const audience of ['clinician', 'ai'] as const) {
-        const output = buildReportAudienceMarkdown({ audience, report: report(markers), sample });
-        expect(output).toMatch(/^### 1\. AAA1 — rs1/m);
-        expect(output).not.toMatch(/^### \d+\. BBB2/m);
-        const table = output.slice(output.indexOf('### Common and context-dependent variants'));
-        expect(table).toContain('| BBB2 | rs2 |');
-        expect(table).toContain('Common variant.');
-        expect(table).not.toContain('Second sentence stays out of the row.');
-      }
+      const output = buildReportAudienceMarkdown({ audience: 'ai', report: report(markers), sample });
+      expect(output).toMatch(/^### 1\. AAA1 — rs1/m);
+      expect(output).not.toMatch(/^### \d+\. BBB2/m);
+      const table = output.slice(output.indexOf('### Common and context-dependent variants'));
+      expect(table).toContain('| BBB2 | rs2 |');
+      expect(table).toContain('Common variant.');
+      expect(table).not.toContain('Second sentence stays out of the row.');
     });
 
     it('puts a common moderate or low risk variant in the compact table, never a full card', () => {
@@ -831,14 +736,12 @@ describe('audience-specific report exports', () => {
         marker({ rsid: 'rs2', gene: 'BBB2', link_id: 'b', severity_class: 'moderate_risk' }),
         marker({ rsid: 'rs3', gene: 'CCC3', link_id: 'c', severity_class: 'low_risk' }),
       ];
-      for (const audience of ['clinician', 'ai'] as const) {
-        const output = buildReportAudienceMarkdown({ audience, report: report(markers), sample });
-        expect(output).toMatch(/^### 1\. AAA1 — rs1/m);
-        expect(output).not.toMatch(/^### \d+\. (BBB2|CCC3)/m);
-        const table = output.slice(output.indexOf('### Common and context-dependent variants'));
-        expect(table).toContain('| BBB2 | rs2 |');
-        expect(table).toContain('| CCC3 | rs3 |');
-      }
+      const output = buildReportAudienceMarkdown({ audience: 'ai', report: report(markers), sample });
+      expect(output).toMatch(/^### 1\. AAA1 — rs1/m);
+      expect(output).not.toMatch(/^### \d+\. (BBB2|CCC3)/m);
+      const table = output.slice(output.indexOf('### Common and context-dependent variants'));
+      expect(table).toContain('| BBB2 | rs2 |');
+      expect(table).toContain('| CCC3 | rs3 |');
     });
 
     it('escapes pipes and keeps each row on one line', () => {
@@ -859,7 +762,7 @@ describe('audience-specific report exports', () => {
 });
 
 describe('ranked summary in the audience exports', () => {
-  const build = (audience: 'personal' | 'clinician' | 'ai', withSummary: boolean) => buildReportAudienceMarkdown({
+  const build = (audience: 'personal' | 'ai', withSummary: boolean) => buildReportAudienceMarkdown({
     audience,
     report: report([marker()]),
     sample,
@@ -867,7 +770,7 @@ describe('ranked summary in the audience exports', () => {
   });
 
   it('leaves every audience byte-for-byte unchanged without a summary', () => {
-    for (const audience of ['personal', 'clinician', 'ai'] as const) {
+    for (const audience of ['personal', 'ai'] as const) {
       const plain = build(audience, false);
       expect(buildReportAudienceMarkdown({ audience, report: report([marker()]), sample, summary: undefined })).toBe(plain);
       expect(plain).not.toContain('Your summary');
@@ -903,12 +806,5 @@ describe('ranked summary in the audience exports', () => {
     expect(summaryText).not.toMatch(GENOTYPE_LOOKING);
     // The existing AI sections still follow the ranked block.
     expect(output.indexOf('## Ranked summary')).toBeLessThan(output.search(/\n## (?!AI review instructions|Ranked summary)/));
-  });
-
-  it('keeps the clinician handoff a clinician document: no food advice, no summary', () => {
-    const output = build('clinician', true);
-    expect(output).toBe(build('clinician', false));
-    expect(output).not.toContain('Your summary');
-    expect(output).not.toContain('Foods to eat more of');
   });
 });

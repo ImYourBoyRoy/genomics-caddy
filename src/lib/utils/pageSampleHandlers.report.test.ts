@@ -328,3 +328,66 @@ describe('deleteSampleWithConfirm', () => {
     expect(alert).toHaveBeenCalledWith(expect.stringContaining('permission denied'));
   });
 });
+
+describe('import failure outcomes', () => {
+  const cleanPreview = {
+    source_file_name: 'fixture.txt',
+    source_file_sha256: 'preview-hash',
+    diagnostics: {
+      format: '23andMe',
+      vendor: '23andMe',
+      delimiter: 'TSV',
+      source_build: 'GRCh37',
+      coordinate_system: '1-based inclusive input; GRCh37 database coordinates',
+      allele_orientation: 'Unknown (vendor strand not stated)',
+      total_rows: 1,
+      accepted_rows: 1,
+      malformed_rows: 0,
+      duplicate_rows: 0,
+      warnings: [],
+    },
+    liftover_available: true,
+  };
+  const saved = { id: 8, name: 'New profile', genetic_sex: 'Unknown', imported_at: '2026-08-27T00:00:00Z' };
+
+  async function importWith(reportFailure: () => string) {
+    vi.mocked(inspectGenome).mockResolvedValueOnce(cleanPreview);
+    const onState = vi.fn();
+    await runImportGenome(new Event('submit'), {
+      filePath: '/private/fixture.txt',
+      sampleNameInput: 'New profile',
+      existingSamples: [],
+      onConfirmationRequired: vi.fn(),
+      onState,
+      refreshSamples: vi.fn().mockResolvedValue([saved]),
+      selectSample: vi.fn(),
+      reportFailure,
+    });
+    return onState;
+  }
+
+  it('says nothing was saved when the backend rejects the import', async () => {
+    vi.mocked(apiImportGenome).mockRejectedValueOnce('disk full');
+
+    const onState = await importWith(() => '');
+
+    expect(onState).toHaveBeenCalledWith(expect.objectContaining({
+      importPhase: 'error',
+      importError: 'No profile was saved. disk full',
+    }));
+    expect(onState).not.toHaveBeenCalledWith(expect.objectContaining({ importSavedSampleId: 8 }));
+  });
+
+  it('reports a saved profile, not success, when its report fails', async () => {
+    vi.mocked(apiImportGenome).mockResolvedValueOnce(8);
+
+    const onState = await importWith(() => 'Report generation failed: synthetic');
+
+    expect(onState).toHaveBeenCalledWith({ importSavedSampleId: 8 });
+    expect(onState).toHaveBeenCalledWith(expect.objectContaining({
+      importPhase: 'error',
+      importError: expect.stringContaining('The profile was saved'),
+    }));
+    expect(onState).not.toHaveBeenCalledWith(expect.objectContaining({ importPhase: 'ready' }));
+  });
+});

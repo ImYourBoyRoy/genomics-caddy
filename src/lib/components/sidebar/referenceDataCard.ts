@@ -10,7 +10,7 @@ Nothing here reads DNA, genotypes or profile data.
 import { CATALOG_TOTAL, type CatalogModel, type CatalogTone } from '../../utils/referenceCatalogModel';
 import type { ActivityKind, ReferenceActivity } from './referenceActivity';
 
-export type CardAction = { kind: 'download' | 'update'; label: string } | null;
+export type CardAction = { kind: 'download' | 'index' | 'update'; label: string } | null;
 
 export interface ReferenceDataCardInput {
   catalog: CatalogModel;
@@ -44,7 +44,7 @@ const BUSY_TITLE: Record<ActivityKind, string> = {
 
 export function referenceDataCardStatus(input: ReferenceDataCardInput): ReferenceDataCardStatus {
   const { catalog, activity, checking, attention, checkIssue } = input;
-  const { missing, updates } = catalog.counts;
+  const { missing, needsIndex, updates } = catalog.counts;
   if (catalog.unknown) {
     return { title: 'Checking…', sub: 'Looking at what is on this computer.', tone: 'idle', action: null };
   }
@@ -56,7 +56,10 @@ export function referenceDataCardStatus(input: ReferenceDataCardInput): Referenc
       action: null,
     };
   }
-  const retryAction: CardAction = missing > 0 ? { kind: 'download', label: 'Download missing' } : null;
+  const retryAction: CardAction =
+    missing > 0 ? { kind: 'download', label: 'Download missing' }
+    : needsIndex > 0 ? { kind: 'index', label: 'Index now' }
+    : null;
   if (attention) {
     return {
       title: 'Needs attention',
@@ -66,10 +69,14 @@ export function referenceDataCardStatus(input: ReferenceDataCardInput): Referenc
     };
   }
   const checkNote = checkIssue ? ' The last check for updates did not finish.' : '';
-  if (missing > 0) {
+  if (missing > 0 || needsIndex > 0) {
+    const waiting = needsIndex === 1 ? '1 downloaded file needs indexing' : `${needsIndex} downloaded files need indexing`;
+    const problem = missing > 0
+      ? `${missing === 1 ? '1 database is' : `${missing} databases are`} still missing${needsIndex > 0 ? ` and ${waiting}` : ''}`
+      : waiting;
     return {
       title: catalog.headline,
-      sub: `${missing === 1 ? '1 database is' : `${missing} databases are`} still missing, so your report finds fewer matches.${checkNote}`,
+      sub: `${problem}, so your report finds fewer matches.${checkNote}`,
       tone: 'attention',
       action: retryAction,
     };

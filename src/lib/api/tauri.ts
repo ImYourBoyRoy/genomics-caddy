@@ -101,6 +101,11 @@ export async function importGenome(
   });
 }
 
+/** The answer to the "an import is still running" warning: close the app anyway. */
+export async function closeDuringImport(): Promise<void> {
+  return invoke<void>("close_during_import");
+}
+
 export async function inspectGenome(filePath: string): Promise<GenomeImportPreview> {
   return invoke<GenomeImportPreview>("inspect_genome", { filePath });
 }
@@ -1051,17 +1056,18 @@ export async function purgeOfflineDownloads(): Promise<OfflineMaintenanceResult>
   return invoke<OfflineMaintenanceResult>("purge_offline_downloads");
 }
 
+/** A null field could not be read (the database was busy): unknown, never "not there". */
 export interface ReferenceStatusDetails {
-  clinvar_raw_found: boolean;
-  clinvar_indexed_rows: number;
-  clinvar_rsid_hits: number;
+  clinvar_raw_found: boolean | null;
+  clinvar_indexed_rows: number | null;
+  clinvar_rsid_hits: number | null;
   clinvar_last_indexed: number | null;
-  dbsnp_merged_raw_found: boolean;
-  dbsnp_merge_mappings_indexed: number;
-  dbsnp_rsids_normalized: number;
-  dbsnp_merge_index_available: boolean;
-  dbsnp_placement_index_available: boolean;
-  orientation_verification_available: boolean;
+  dbsnp_merged_raw_found: boolean | null;
+  dbsnp_merge_mappings_indexed: number | null;
+  dbsnp_rsids_normalized: number | null;
+  dbsnp_merge_index_available: boolean | null;
+  dbsnp_placement_index_available: boolean | null;
+  orientation_verification_available: boolean | null;
 }
 
 export async function getOfflineReferenceStatus(

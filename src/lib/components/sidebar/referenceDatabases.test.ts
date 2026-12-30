@@ -485,3 +485,11 @@ describe('retrying, failing, stopping, and the remote check', () => {
     expect(running.actions[0]).toMatchObject({ id: 'cancel', enabled: true });
   });
 });
+
+describe('a download deleted after indexing', () => {
+  it('leaves the database ready with nothing to fetch', () => {
+    const row = derive('gwas', [asset('gwas_catalog', { row_count: 900, indexed: true, indexed_at: 1_700_000_000 })]);
+    expect(row).toMatchObject({ state: 'ready', assetsToFetch: [], hasLocalData: true });
+    expect(row.facts.map((fact) => fact.label)).not.toContain('Download size');
+  });
+});

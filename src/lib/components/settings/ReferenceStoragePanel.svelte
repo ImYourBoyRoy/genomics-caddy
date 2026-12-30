@@ -26,6 +26,8 @@
   } from '../../api/offlineStorage';
   import type { OfflineAssetStatus, OfflineUpdateCheck } from '../../types/research';
   import { referenceInfoFor } from '../sidebar/referenceDatabaseInfo';
+  import { referenceAssetKey } from '../../utils/referenceInventoryReducer';
+  import { coalesced } from '../../utils/referenceRefresh';
   import { dialogStore } from '../../utils/dialogState.svelte';
   import '#lib/styles/components/reference-storage-panel.css';
 
@@ -63,13 +65,15 @@
   let report = $state<OfflineStorageReport | null>(null);
   let cleaning = $state(false);
 
-  async function loadReport(): Promise<void> {
+  const loadReport = coalesced(async () => {
     report = await getOfflineStorageReport();
-  }
+  });
 
-  // Load on open and again after anything changes (new status) or an operation ends (busy goes false).
+  // Load on open and again after a file appears, goes or is indexed, or an operation ends (busy goes false).
+  // Keyed on those facts, not on the status object, which is rebuilt on every progress tick.
+  const assetKey = $derived(referenceAssetKey(status));
   $effect(() => {
-    void status;
+    void assetKey;
     void busy;
     void loadReport();
   });
